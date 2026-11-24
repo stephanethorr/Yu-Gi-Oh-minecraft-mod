@@ -14,7 +14,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 ## À faire (dans l'ordre)
 1. [x] **Illustrations** : brancher `CardImageCache` dans l'écran (miniatures sur les cartes, grande image dans le détail),
        texture GPU via `DynamicTexture`, repli immédiat sur le cadre coloré.
-2. [ ] **Profils joueurs persistants** : `ProfileManager` (JSON par joueur, sauvegarde asynchrone atomique),
+2. [x] **Profils joueurs persistants** : `ProfileManager` (JSON par joueur, sauvegarde asynchrone atomique),
        monnaie de départ, collection de départ (booster d'accueil).
 3. [ ] **Config serveur** `config/ygocraft/server.json` : chargement, valeurs par défaut, déblocages/banlist/économie.
 4. [ ] **Classeur** (item lié au joueur) + écran collection paginé (filtres, recherche).
