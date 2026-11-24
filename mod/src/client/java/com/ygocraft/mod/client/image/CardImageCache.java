@@ -99,6 +99,8 @@ public final class CardImageCache<T> implements AutoCloseable {
         Key key = new Key(cardId, size);
         T tex = lru(size).get(key);
         if (tex != null) return tex;
+        for (DecodedImage pending : ready)                   // déjà décodée, en attente d'upload : ne pas relancer
+            if (pending.cardId() == cardId && pending.size() == size) return null;
         request(key, priority);
         return null;
     }
@@ -110,8 +112,10 @@ public final class CardImageCache<T> implements AutoCloseable {
             if (img == null) break;
             Key key = new Key(img.cardId(), img.size());
             LinkedHashMap<Key, T> lru = lru(img.size());
-            T old = lru.put(key, uploader.upload(img));
-            if (old != null) uploader.release(old);
+            // Image déjà présente (double téléchargement concurrent) : on garde l'existante. Ré-uploader
+            // puis libérer « l'ancienne » libérerait la nouvelle, qui a le même identifiant de texture.
+            if (lru.containsKey(key)) continue;
+            lru.put(key, uploader.upload(img));
             int max = img.size() == Size.SMALL ? maxSmall : maxFull;
             var it = lru.entrySet().iterator();
             while (lru.size() > max && it.hasNext()) {

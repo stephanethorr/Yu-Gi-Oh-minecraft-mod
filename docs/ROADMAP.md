@@ -12,7 +12,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 - [x] CI : démarrage d'un vrai serveur + test du vrai client avec captures d'écran
 
 ## À faire (dans l'ordre)
-1. [ ] **Illustrations** : brancher `CardImageCache` dans l'écran (miniatures sur les cartes, grande image dans le détail),
+1. [x] **Illustrations** : brancher `CardImageCache` dans l'écran (miniatures sur les cartes, grande image dans le détail),
        texture GPU via `DynamicTexture`, repli immédiat sur le cadre coloré.
 2. [ ] **Profils joueurs persistants** : `ProfileManager` (JSON par joueur, sauvegarde asynchrone atomique),
        monnaie de départ, collection de départ (booster d'accueil).

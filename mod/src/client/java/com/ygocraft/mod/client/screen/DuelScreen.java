@@ -180,9 +180,9 @@ public final class DuelScreen extends Screen {
                 boolean def = c.position() != null && c.position().isDefense();
                 int shown = def ? c.def() : c.atk(), printed = info == null ? shown : def ? info.def() : info.atk();
                 int color = shown > printed ? GREEN : shown < printed ? RED : TEXT;
-                g.text(font, String.valueOf(shown), r.x() + 2, r.y() + r.h() - 9, color, true);
+                statLabel(g, String.valueOf(shown), r, color);
             } else if (info != null && info.isMonster() && r.w() >= 36) {
-                g.text(font, String.valueOf(info.atk()), r.x() + 2, r.y() + r.h() - 9, TEXT, true);
+                statLabel(g, String.valueOf(info.atk()), r, TEXT);
             }
             if (c.zone() == ZoneType.MONSTER_ZONE && !c.faceUp() || c.zone().isOnField() && !c.faceUp() && c.zone() != ZoneType.MONSTER_ZONE) {
                 g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + 3, BACK);         // posée : on voit sa carte, mais marquée « verso »
@@ -284,6 +284,13 @@ public final class DuelScreen extends Screen {
     private int wrap(GuiGraphicsExtractor g, Component text, int x, int y, int width, int color) {
         g.textWithWordWrap(font, text, x, y, width, color);
         return y + font.split(text, width).size() * font.lineHeight;
+    }
+
+    /** ATK/DEF en bas de la carte, sur un fond sombre pour rester lisible sur l'illustration. */
+    private void statLabel(GuiGraphicsExtractor g, String value, Rect r, int color) {
+        int w = font.width(value) + 4;
+        g.fill(r.x() + 1, r.y() + r.h() - 11, r.x() + 1 + w, r.y() + r.h() - 1, 0xC0000000);
+        g.text(font, value, r.x() + 3, r.y() + r.h() - 10, color, false);
     }
 
     // =========================================================================== invites & actions
