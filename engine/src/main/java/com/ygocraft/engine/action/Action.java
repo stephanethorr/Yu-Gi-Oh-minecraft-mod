@@ -1,0 +1,48 @@
+package com.ygocraft.engine.action;
+
+import java.util.List;
+
+/**
+ * Intention d'un joueur. C'est exactement ce que le client envoie au serveur (après
+ * sérialisation) : le moteur valide TOUT, le client ne décide jamais du résultat.
+ * Les cartes sont désignées par leur {@code uid} de duel, jamais par leur ID de carte.
+ */
+public sealed interface Action {
+
+    /** Invocation Normale ; si {@code tributeUids} non vide → Invocation Sacrifice. */
+    record NormalSummon(int handUid, List<Integer> tributeUids) implements Action {
+        public NormalSummon { tributeUids = List.copyOf(tributeUids); }
+    }
+
+    /** Pose d'un monstre en Verso DEF (avec sacrifices si Niveau 5+). */
+    record SetMonster(int handUid, List<Integer> tributeUids) implements Action {
+        public SetMonster { tributeUids = List.copyOf(tributeUids); }
+    }
+
+    /** Invocation par Retournement (Flip Summon) d'un monstre Verso DEF. */
+    record FlipSummon(int uid) implements Action {}
+
+    /** Changement de position manuel (Recto ATK ↔ Recto DEF). */
+    record ChangePosition(int uid) implements Action {}
+
+    /** Pose d'une Magie/Piège face verso. */
+    record SetSpellTrap(int handUid) implements Action {}
+
+    /** Activation d'une carte ou d'un effet ; les cibles correspondent à la partie avant « ; ». */
+    record Activate(int uid, String effectKey, List<Integer> targetUids) implements Action {
+        public Activate { targetUids = List.copyOf(targetUids); }
+    }
+
+    /** Déclaration d'attaque ; {@code targetUid = -1} = attaque directe. */
+    record DeclareAttack(int attackerUid, int targetUid) implements Action {
+        public static final int DIRECT = -1;
+    }
+
+    /** Passer la priorité / ne pas répondre. */
+    record Pass() implements Action {}
+
+    /** Passer à la phase suivante (joueur du tour, chaîne vide). */
+    record NextPhase() implements Action {}
+
+    record Surrender() implements Action {}
+}

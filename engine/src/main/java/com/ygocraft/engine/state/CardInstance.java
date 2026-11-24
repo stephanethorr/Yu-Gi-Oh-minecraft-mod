@@ -1,0 +1,96 @@
+package com.ygocraft.engine.state;
+
+import com.ygocraft.engine.card.CardData;
+
+/**
+ * Exemplaire physique d'une carte pendant un duel. {@code uid} est unique dans le duel et
+ * n'est PAS l'ID de la carte : c'est ce que le réseau utilise pour désigner une carte, ce qui
+ * permet de cacher l'identité d'une carte face verso (le client reçoit l'uid, pas l'ID).
+ *
+ * <p>Les setters sont publics pour le moteur ({@code com.ygocraft.engine}) ; les scripts de
+ * cartes ne reçoivent jamais d'accès direct : ils passent par {@code EffectContext}.</p>
+ */
+public final class CardInstance {
+    public final int uid;
+    public final CardData data;
+    public final int owner;
+
+    private int controller;
+    private ZoneType zone;
+    private int sequence = -1;            // index de zone sur le terrain, -1 sinon
+    private BattlePosition position;      // monstres sur le terrain uniquement
+    private boolean faceUp;               // Magie/Piège sur le terrain, cartes bannies face verso…
+    private int turnPlaced = -1;
+    private boolean summonedThisTurn;
+    private boolean positionChangedThisTurn;
+    private int attacksThisTurn;
+    private int atkModifier;
+    private int defModifier;
+    private Integer equippedToUid;
+
+    CardInstance(int uid, CardData data, int owner, ZoneType zone) {
+        this.uid = uid;
+        this.data = data;
+        this.owner = owner;
+        this.controller = owner;
+        this.zone = zone;
+    }
+
+    public int controller() { return controller; }
+    public ZoneType zone() { return zone; }
+    public int sequence() { return sequence; }
+    public BattlePosition position() { return position; }
+    public boolean isFaceUp() { return zone == ZoneType.MONSTER_ZONE ? position.isFaceUp() : faceUp; }
+    public int turnPlaced() { return turnPlaced; }
+    public boolean summonedThisTurn() { return summonedThisTurn; }
+    public boolean positionChangedThisTurn() { return positionChangedThisTurn; }
+    public int attacksThisTurn() { return attacksThisTurn; }
+    public Integer equippedToUid() { return equippedToUid; }
+
+    public int currentAtk() {
+        int base = data.monster().atk();
+        return Math.max(0, Math.max(base, 0) + atkModifier);
+    }
+
+    public int currentDef() {
+        int base = data.monster().def();
+        return Math.max(0, Math.max(base, 0) + defModifier);
+    }
+
+    // ---- mutations (moteur uniquement) ----
+    public void setPosition(BattlePosition p) { this.position = p; }
+    public void setFaceUp(boolean faceUp) { this.faceUp = faceUp; }
+    public void setTurnPlaced(int turn) { this.turnPlaced = turn; }
+    public void markSummonedThisTurn() { this.summonedThisTurn = true; }
+    public void markPositionChanged() { this.positionChangedThisTurn = true; }
+    public void markAttacked() { this.attacksThisTurn++; }
+    public void addStatModifier(int atk, int def) { atkModifier += atk; defModifier += def; }
+    public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
+
+    void place(ZoneType zone, int controller, int sequence) {
+        boolean leavingField = this.zone.isOnField() && !zone.isOnField();
+        this.zone = zone;
+        this.controller = controller;
+        this.sequence = sequence;
+        if (leavingField) resetOnLeaveField();
+    }
+
+    void resetTurnFlags() {
+        summonedThisTurn = false;
+        positionChangedThisTurn = false;
+        attacksThisTurn = 0;
+    }
+
+    /** Une carte qui quitte le terrain redevient une « nouvelle » carte (perd ses modificateurs). */
+    private void resetOnLeaveField() {
+        sequence = -1;
+        position = null;
+        faceUp = true;
+        atkModifier = 0;
+        defModifier = 0;
+        equippedToUid = null;
+        controller = owner;
+    }
+
+    @Override public String toString() { return data.name() + "#" + uid; }
+}

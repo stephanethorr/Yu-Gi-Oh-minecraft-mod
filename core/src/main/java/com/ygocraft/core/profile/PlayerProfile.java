@@ -1,0 +1,78 @@
+package com.ygocraft.core.profile;
+
+import com.ygocraft.core.deck.Deck;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.locks.ReentrantLock;
+
+/**
+ * Données persistantes d'un joueur côté serveur : collection virtuelle (ID → exemplaires),
+ * decks, porte-monnaie. Aucune carte n'existe en tant qu'item Minecraft.
+ *
+ * <p>Concurrence : toute modification se fait sous {@link #lock()}. Pour deux profils
+ * (échange), verrouiller dans l'ordre des UUID (voir {@code TradeService}).</p>
+ */
+public final class PlayerProfile {
+    public static final int MAX_DECKS = 50;
+
+    private final UUID uuid;
+    private final Map<Long, Integer> collection = new HashMap<>();
+    private final Map<String, Deck> decks = new LinkedHashMap<>();
+    private long wallet;
+    private long revision;
+    private volatile boolean dirty;
+    private final ReentrantLock lock = new ReentrantLock();
+
+    public PlayerProfile(UUID uuid) { this.uuid = uuid; }
+
+    public UUID uuid() { return uuid; }
+    public ReentrantLock lock() { return lock; }
+    public long wallet() { return wallet; }
+    public long revision() { return revision; }
+    public boolean isDirty() { return dirty; }
+    public void clearDirty() { dirty = false; }
+
+    public int count(long cardId) { return collection.getOrDefault(cardId, 0); }
+    public Map<Long, Integer> collectionView() { return Collections.unmodifiableMap(collection); }
+    public Map<String, Deck> decks() { return Collections.unmodifiableMap(decks); }
+
+    // ---- mutations : appeler sous lock() ----
+    public void addCards(long cardId, int n) {
+        if (n <= 0) throw new IllegalArgumentException("n=" + n);
+        collection.merge(cardId, n, Integer::sum);
+        touch();
+    }
+
+    /** @throws IllegalStateException si le joueur n'a pas assez d'exemplaires (aucune modification). */
+    public void removeCards(long cardId, int n) {
+        int have = count(cardId);
+        if (n <= 0 || have < n) throw new IllegalStateException("Not enough copies of " + cardId + ": " + have + " < " + n);
+        if (have == n) collection.remove(cardId); else collection.put(cardId, have - n);
+        touch();
+    }
+
+    public void setWallet(long amount) {
+        if (amount < 0) throw new IllegalArgumentException("negative wallet");
+        wallet = amount;
+        touch();
+    }
+
+    public void putDeck(Deck deck) {
+        if (!decks.containsKey(deck.id()) && decks.size() >= MAX_DECKS) throw new IllegalStateException("Too many decks");
+        decks.put(deck.id(), deck);
+        touch();
+    }
+
+    public void removeDeck(String deckId) {
+        if (decks.remove(deckId) != null) touch();
+    }
+
+    private void touch() {
+        revision++;
+        dirty = true;
+    }
+}

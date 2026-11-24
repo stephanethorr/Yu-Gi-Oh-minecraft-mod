@@ -1,0 +1,40 @@
+// Mod Fabric : un seul JAR, source sets séparés (main = commun/serveur, client = client uniquement).
+// Minecraft 26.x n'est plus obfusqué : pas de mappings, dépendances via implementation.
+// En cas de doute, comparer avec le générateur officiel : https://fabricmc.net/develop/template/
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+base { archivesName = 'ygocraft' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        ygocraft {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    // engine + core sont embarqués dans le JAR du mod (jar-in-jar).
+    implementation project(':core')
+    include project(':core')
+    include project(':engine')
+}
+
+processResources {
+    def props = [version: project.version, protocol_version: project.protocol_version,
+                 minecraft_version: minecraft_version, loader_version: loader_version]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }

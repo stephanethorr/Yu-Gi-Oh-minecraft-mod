@@ -1,0 +1,176 @@
+package com.ygocraft.engine.state;
+
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.chain.Chain;
+import com.ygocraft.engine.phase.BattleStep;
+import com.ygocraft.engine.phase.DamageStepTiming;
+import com.ygocraft.engine.phase.Phase;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * État complet (omniscient) d'un duel. Ne doit JAMAIS être envoyé tel quel à un client :
+ * utiliser {@link #viewFor(int)}, qui applique les règles d'information cachée.
+ *
+ * <p>Les méthodes de mutation sont publiques pour le paquet moteur mais ne sont jamais
+ * exposées aux scripts de cartes (qui passent par {@code EffectContext}).</p>
+ */
+public final class DuelState {
+    private final PlayerState[] players = new PlayerState[2];
+    private final Map<Integer, CardInstance> byUid = new LinkedHashMap<>();
+    private final Chain chain = new Chain();
+    private int nextUid = 1;
+
+    private int turnNumber = 0;
+    private int turnPlayer = 0;
+    private Phase phase = Phase.DRAW;
+    private BattleStep battleStep;
+    private DamageStepTiming damageTiming;
+    private int priorityPlayer = 0;
+    private int consecutivePasses = 0;
+    private int winner = -1;               // -1 = en cours, 0/1 = vainqueur, 2 = égalité
+    private String endReason;
+
+    public DuelState(int startingLp) {
+        players[0] = new PlayerState(0, startingLp);
+        players[1] = new PlayerState(1, startingLp);
+    }
+
+    // ------------------------------------------------------------------ lecture
+    public PlayerState player(int i) { return players[i]; }
+    public static int opponentOf(int p) { return 1 - p; }
+    public CardInstance card(int uid) { return byUid.get(uid); }
+    public Chain chain() { return chain; }
+    public int turnNumber() { return turnNumber; }
+    public int turnPlayer() { return turnPlayer; }
+    public Phase phase() { return phase; }
+    public BattleStep battleStep() { return battleStep; }
+    public DamageStepTiming damageTiming() { return damageTiming; }
+    public int priorityPlayer() { return priorityPlayer; }
+    public int consecutivePasses() { return consecutivePasses; }
+    public int winner() { return winner; }
+    public String endReason() { return endReason; }
+    public boolean isOver() { return winner >= 0; }
+    public List<CardInstance> allCards() { return List.copyOf(byUid.values()); }
+
+    public List<CardInstance> monstersOnField() {
+        List<CardInstance> out = new ArrayList<>(players[0].monsters());
+        out.addAll(players[1].monsters());
+        return out;
+    }
+
+    // ------------------------------------------------------------------ mutations (moteur)
+    public CardInstance createCard(CardData data, int owner, ZoneType zone) {
+        CardInstance c = new CardInstance(nextUid++, data, owner, zone);
+        byUid.put(c.uid, c);
+        PlayerState p = players[owner];
+        List<CardInstance> list = p.listFor(zone);
+        if (list == null) throw new IllegalArgumentException("createCard only in list zones");
+        list.add(c);
+        return c;
+    }
+
+    /**
+     * Déplace une carte. {@code sequence} = index de zone pour MONSTER_ZONE / SPELL_TRAP_ZONE,
+     * ignoré ailleurs ({@code -1} = ajout en fin de liste, ex. dessus du cimetière).
+     */
+    public void moveCard(CardInstance c, ZoneType to, int controller, int sequence) {
+        detach(c);
+        PlayerState dest = players[to.isOnField() ? controller : c.owner];  // hors terrain → chez le propriétaire
+        switch (to) {
+            case MONSTER_ZONE -> requireFree(dest.monsterZones, sequence)[sequence] = c;
+            case SPELL_TRAP_ZONE -> requireFree(dest.spellTrapZones, sequence)[sequence] = c;
+            case FIELD_ZONE -> {
+                if (dest.fieldZone != null) throw new IllegalStateException("field zone occupied");
+                dest.fieldZone = c;
+            }
+            default -> {
+                if (to == ZoneType.DECK && sequence == 0) dest.deck.addFirst(c);
+                else dest.listFor(to).add(c);
+            }
+        }
+        c.place(to, to.isOnField() ? controller : c.owner, to.isOnField() ? sequence : -1);
+    }
+
+    private static CardInstance[] requireFree(CardInstance[] zones, int seq) {
+        if (seq < 0 || seq >= zones.length || zones[seq] != null)
+            throw new IllegalStateException("zone " + seq + " not free");
+        return zones;
+    }
+
+    private void detach(CardInstance c) {
+        PlayerState p = players[c.controller()];
+        switch (c.zone()) {
+            case MONSTER_ZONE -> p.monsterZones[c.sequence()] = null;
+            case SPELL_TRAP_ZONE -> p.spellTrapZones[c.sequence()] = null;
+            case FIELD_ZONE -> p.fieldZone = null;
+            default -> players[c.owner].listFor(c.zone()).remove(c);
+        }
+    }
+
+    public void shuffleDeck(int player, java.util.random.RandomGenerator rng) {
+        List<CardInstance> d = players[player].deck;
+        for (int i = d.size() - 1; i > 0; i--) {
+            int j = rng.nextInt(i + 1);
+            CardInstance t = d.get(i);
+            d.set(i, d.get(j));
+            d.set(j, t);
+        }
+    }
+
+    public void setLifePoints(int player, int lp) { players[player].lifePoints = Math.max(0, lp); }
+    public void setPhase(Phase p) { this.phase = p; }
+    public void setBattleStep(BattleStep s) { this.battleStep = s; }
+    public void setDamageTiming(DamageStepTiming t) { this.damageTiming = t; }
+    public void setPriority(int player) { this.priorityPlayer = player; }
+    public void setConsecutivePasses(int n) { this.consecutivePasses = n; }
+
+    public void startNewTurn(int player) {
+        turnNumber++;
+        turnPlayer = player;
+        priorityPlayer = player;
+        consecutivePasses = 0;
+        for (PlayerState p : players) p.normalSummonUsed = false;
+        for (CardInstance c : byUid.values()) c.resetTurnFlags();
+    }
+
+    public void endDuel(int winner, String reason) {
+        if (this.winner < 0) {
+            this.winner = winner;
+            this.endReason = reason;
+        }
+    }
+
+    // ------------------------------------------------------------------ visibilité
+    /**
+     * Vue filtrée : {@code viewer} = 0/1 (duelliste) ou {@link DuelView#SPECTATOR}.
+     * La règle d'information cachée est appliquée ICI, jamais dans l'UI.
+     */
+    public DuelView viewFor(int viewer) {
+        List<CardView> cards = new ArrayList<>();
+        for (CardInstance c : byUid.values()) {
+            if (c.zone() == ZoneType.DECK || c.zone() == ZoneType.EXTRA_DECK) continue; // tailles seulement
+            boolean ownSecret = viewer == c.controller()
+                    && (c.zone() == ZoneType.HAND || c.zone().isOnField());
+            boolean visible = ownSecret || (c.isFaceUp() && c.zone() != ZoneType.HAND);
+            boolean monster = c.zone() == ZoneType.MONSTER_ZONE;
+            cards.add(new CardView(c.uid, visible ? c.data.id() : CardView.HIDDEN, c.controller(), c.zone(),
+                    c.sequence(), c.position(), c.isFaceUp(),
+                    visible && monster ? c.currentAtk() : 0,
+                    visible && monster ? c.currentDef() : 0));
+        }
+        List<String> chainView = chain.links().stream()
+                .map(l -> l.number() + ":" + l.source().uid + ":" + l.effect().key()).toList();
+        String phaseLabel = phase + (battleStep != null ? "/" + battleStep : "")
+                + (damageTiming != null ? "/" + damageTiming : "");
+        return new DuelView(viewer, turnNumber, turnPlayer, phaseLabel,
+                List.of(players[0].lifePoints, players[1].lifePoints),
+                List.of(players[0].hand.size(), players[1].hand.size()),
+                List.of(players[0].deck.size(), players[1].deck.size()),
+                List.of(players[0].extraDeck.size(), players[1].extraDeck.size()),
+                cards, chainView);
+    }
+}

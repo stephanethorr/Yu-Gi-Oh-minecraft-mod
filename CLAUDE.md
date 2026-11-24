@@ -1,0 +1,18 @@
+# Règles pour l'IA qui génère le code de YGOCraft
+
+Lire `docs/ARCHITECTURE.md` avant toute modification. Résumé des règles non négociables :
+
+1. **100 % Java** (Java 25). Pas de Lua, pas de scripts dans d'autres langages dans le projet.
+2. **`engine/` et `core/` n'importent jamais `net.minecraft.*` ni `net.fabricmc.*`.** Ils doivent rester testables en JUnit pur.
+3. **Le serveur fait autorité** : le client n'envoie que des `Action` / intentions ; tout est revalidé côté serveur.
+4. **Information cachée** : seul `DuelState.viewFor` / `DuelEngine.viewFor` produit ce qui part vers un client.
+   Ne jamais sérialiser `CardInstance` ni `DuelState`. Un filtre de *cible* ne doit pas dépendre de l'identité d'une carte face verso.
+5. **Scripts de cartes** : seulement via `EffectContext` (jamais de mutation directe de `DuelState`).
+   Un script = quelques lignes ; si une mécanique manque, l'ajouter à `EffectContext`/`Filters`, pas dans le script.
+6. **Pas d'I/O ni de réseau sur le thread serveur ou de rendu** : exécuteurs dédiés, sauvegardes atomiques (`.tmp` + `ATOMIC_MOVE`).
+7. **Profils joueurs** : toute mutation sous `PlayerProfile.lock()` ; deux profils = verrouillage dans l'ordre des UUID.
+8. **Erreurs utilisateur** = clés de traduction (`ygocraft.…`), jamais de texte en dur côté serveur.
+9. Chaque règle de jeu ajoutée au moteur vient avec un test JUnit (`engine/src/test`).
+10. Données de cartes = JSON (`docs/FORMATS.md`). Pas une carte par fichier : un fichier par extension.
+
+Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gradlew :mod:runClient`.

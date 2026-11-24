@@ -1,0 +1,57 @@
+package com.ygocraft.engine.effect;
+
+import com.ygocraft.engine.card.MonsterRace;
+import com.ygocraft.engine.effect.EffectParts.CardFilter;
+import com.ygocraft.engine.state.ZoneType;
+
+import java.util.EnumSet;
+import java.util.Set;
+
+/**
+ * Filtres réutilisables pour écrire des scripts courts.
+ * ATTENTION information cachée : un filtre de CIBLE ne doit jamais dépendre de l'identité d'une
+ * carte face verso (sinon la liste des cibles légales révèle la carte). Ex. « cibler 1 Piège » :
+ * on cible n'importe quelle carte posée, et on vérifie le type à la résolution.
+ */
+public final class Filters {
+    private Filters() {}
+
+    public static CardFilter monsterOnField() { return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE; }
+
+    public static CardFilter faceUpMonster() {
+        return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp();
+    }
+
+    public static CardFilter spellTrapOnField() {
+        return (ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE;
+    }
+
+    /** Carte posée (identité cachée) OU face recto du bon type : sûr pour le ciblage. */
+    public static CardFilter setOrFaceUpTrap() {
+        return spellTrapOnField().and((ctx, c) -> !c.isFaceUp() || c.data.isTrap());
+    }
+
+    public static CardFilter setOrFaceUpSpell() {
+        return spellTrapOnField().and((ctx, c) -> !c.isFaceUp() || c.data.isSpell());
+    }
+
+    public static CardFilter faceUpTrap() { return spellTrapOnField().and((ctx, c) -> c.isFaceUp() && c.data.isTrap()); }
+
+    public static CardFilter monsterInGraveyard() {
+        return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.data.isMonster();
+    }
+
+    public static CardFilter controlledByOpponent() { return (ctx, c) -> c.controller() == ctx.opponent(); }
+    public static CardFilter controlledByYou() { return (ctx, c) -> c.controller() == ctx.controller(); }
+    public static CardFilter ownedByOpponent() { return (ctx, c) -> c.owner == ctx.opponent(); }
+    public static CardFilter notSelf() { return (ctx, c) -> c != ctx.source(); }
+
+    public static CardFilter defensePosition() {
+        return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.position().isDefense();
+    }
+
+    public static CardFilter race(MonsterRace first, MonsterRace... more) {
+        Set<MonsterRace> set = EnumSet.of(first, more);
+        return (ctx, c) -> c.data.isMonster() && set.contains(c.data.monster().race());
+    }
+}

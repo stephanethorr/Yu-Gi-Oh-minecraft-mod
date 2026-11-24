@@ -1,0 +1,18 @@
+// Configuration commune aux modules Java purs (engine, core).
+subprojects {
+    group = project.maven_group
+    version = project.mod_version
+    repositories { mavenCentral() }
+}
+
+configure([project(':engine'), project(':core')]) {
+    apply plugin: 'java-library'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+    dependencies {
+        testImplementation platform("org.junit:junit-bom:${junit_version}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
+    test { useJUnitPlatform() }
+}

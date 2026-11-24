@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "code": "LOB",
+  "name": {
+    "en": "Legend of Blue Eyes White Dragon",
+    "fr": "La Légende du Dragon Blanc aux Yeux Bleus"
+  },
+  "release_date": "2002-03-08",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 126,
+  "cards": "ygocraft:cards/lob.json",
+  "boosters": ["ygocraft:lob_classic"],
+  "cover_card": 89631139
+}

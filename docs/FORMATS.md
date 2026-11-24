@@ -1,0 +1,37 @@
+# Formats de données (datapacks)
+
+Tous les fichiers vivent dans `data/<namespace>/ygocraft/…` d'un datapack ou d'un mod.
+`format` = version du format (refus explicite au chargement si inconnue).
+
+## `cards/<set>.json` — une extension = un fichier
+| Champ | Type | Notes |
+|---|---|---|
+| `id` | long | Passcode officiel (8 chiffres). **Clé globale unique** ; sert aussi à l'illustration. |
+| `set_number` | string | `LOB-001` |
+| `rarity` | string | ID défini dans `rarities/*.json` (`common`, `short_print`, `rare`, `super_rare`, `ultra_rare`, `secret_rare`…) |
+| `name` | {lang: string} | `en` obligatoire, autres langues optionnelles (repli sur `en`) |
+| `kind` | `monster` \| `spell` \| `trap` | |
+| `frame` | `normal` \| `effect` \| `ritual` \| `fusion` \| `synchro` \| `xyz` \| `pendulum` \| `link` | monstres |
+| `abilities` | [string] | `flip`, `toon`, `spirit`, `union`, `gemini`, `tuner` |
+| `attribute`, `race`, `level`, `atk`, `def` | | monstres ; `atk/def = -1` pour « ? » |
+| `spell_type` | `normal` \| `quick_play` \| `continuous` \| `equip` \| `field` \| `ritual` | magies |
+| `trap_type` | `normal` \| `continuous` \| `counter` | pièges |
+| `text` | {lang: string} | Texte officiel. Parsé (PSCT) pour l'affichage ; le comportement est dans le script Java. |
+| `image` | `{ "id": long }` ou `{ "url": "..." }` | `id` → URL construite avec le modèle configuré par le serveur |
+
+Une carte réimprimée dans une autre extension : même `id`, même données, autre `set_number`/`rarity`.
+Deux définitions **différentes** pour le même `id` = erreur de chargement.
+
+## `sets/<set>.json`
+`code`, `name`, `release_date` (`AAAA-MM-JJ`, sert au déblocage), `category` (`classic` / `special` / `event`),
+`card_count`, `boosters`, `cover_card`.
+
+## `rarities/<table>.json`
+`sort` (ordre de rareté, sert au repli), `pull_as` (slot de tirage), `card_weight` (poids d'une carte dans son slot), `color`, `name`.
+
+## `boosters/<id>.json`
+`category` (seul `classic` est vendu par défaut), `price`, `sets` (pool), `rarity_table`,
+`slots: [{ count, weights: { rareté: poids } }]`. Plus un poids est petit, plus la rareté est rare.
+
+## Config serveur
+Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.

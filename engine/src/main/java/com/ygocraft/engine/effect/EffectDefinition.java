@@ -1,0 +1,78 @@
+package com.ygocraft.engine.effect;
+
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.card.SpellSpeed;
+import com.ygocraft.engine.effect.EffectParts.Condition;
+import com.ygocraft.engine.effect.EffectParts.Cost;
+import com.ygocraft.engine.effect.EffectParts.Resolution;
+import com.ygocraft.engine.effect.EffectParts.StatAura;
+import com.ygocraft.engine.effect.EffectParts.Targeting;
+
+import java.util.Objects;
+
+/**
+ * Définition immuable d'un effet, construite par un {@link CardScript}.
+ *
+ * @param key                  identifiant unique dans la carte (ex. "activate", "flip")
+ * @param speedOverride        {@code null} = vitesse déduite (voir {@link #speedFor(CardData)})
+ * @param oncePerTurn          « Once per turn » (OPT souple, par exemplaire)
+ * @param hardOncePerTurn      « You can only use this effect of "X" once per turn » (OPT dur, par nom)
+ * @param optional             « you can » → le joueur peut refuser un déclencheur
+ * @param canMissTiming        « When … , you can » optionnel → peut manquer le timing
+ * @param allowedInDamageStep  activable pendant la Damage Step (modifie ATK/DEF, Contre-Piège…)
+ */
+public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
+                               Condition condition, Cost cost, Targeting targeting,
+                               Resolution resolution, StatAura aura,
+                               boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
+                               boolean canMissTiming, boolean allowedInDamageStep) {
+
+    public EffectDefinition {
+        Objects.requireNonNull(key);
+        Objects.requireNonNull(type);
+    }
+
+    /** Vitesse de sort effective de cet effet sur cette carte. */
+    public SpellSpeed speedFor(CardData card) {
+        if (speedOverride != null) return speedOverride;
+        return switch (type) {
+            case CARD_ACTIVATION -> card.activationSpeed();
+            case QUICK -> SpellSpeed.TWO;
+            case IGNITION, CONTINUOUS -> SpellSpeed.ONE;
+            case TRIGGER, FLIP -> card.isMonster() ? SpellSpeed.ONE : SpellSpeed.TWO;
+        };
+    }
+
+    public static Builder builder(String key, EffectType type) { return new Builder(key, type); }
+
+    public static final class Builder {
+        private final String key;
+        private final EffectType type;
+        private SpellSpeed speed;
+        private Condition condition = Condition.ALWAYS;
+        private Cost cost = Cost.NONE;
+        private Targeting targeting = Targeting.NONE;
+        private Resolution resolution = Resolution.NOTHING;
+        private StatAura aura;
+        private boolean opt, hopt, optional, missTiming, damageStep;
+
+        private Builder(String key, EffectType type) { this.key = key; this.type = type; }
+
+        public Builder speed(SpellSpeed s) { this.speed = s; return this; }
+        public Builder condition(Condition c) { this.condition = c; return this; }
+        public Builder cost(Cost c) { this.cost = c; return this; }
+        public Builder target(Targeting t) { this.targeting = t; return this; }
+        public Builder resolve(Resolution r) { this.resolution = r; return this; }
+        public Builder aura(StatAura a) { this.aura = a; return this; }
+        public Builder oncePerTurn() { this.opt = true; return this; }
+        public Builder hardOncePerTurn() { this.hopt = true; return this; }
+        public Builder optional() { this.optional = true; return this; }
+        public Builder canMissTiming() { this.missTiming = true; return this; }
+        public Builder allowedInDamageStep() { this.damageStep = true; return this; }
+
+        public EffectDefinition build() {
+            return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura,
+                    opt, hopt, optional, missTiming, damageStep);
+        }
+    }
+}

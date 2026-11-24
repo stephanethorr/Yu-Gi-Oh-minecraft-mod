@@ -1,0 +1,2805 @@
+{
+  "format": 1,
+  "set": "LOB",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-11-24",
+  "cards": [
+    {
+      "id": 39111158,
+      "set_number": "LOB-000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Tri-Horned Dragon",
+        "fr": "Dragon à Trois Cornes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2850,
+      "def": 2350,
+      "text": {
+        "en": "An unworthy dragon with three sharp horns sprouting from its head.",
+        "fr": "Dragon indigne possédant trois cornes pointues sur la tête."
+      },
+      "image": {
+        "id": 39111158
+      }
+    },
+    {
+      "id": 89631139,
+      "set_number": "LOB-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 76184692,
+      "set_number": "LOB-002",
+      "rarity": "common",
+      "name": {
+        "en": "Hitotsu-Me Giant",
+        "fr": "Géant Hitotsu-Me"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A one-eyed behemoth with thick, powerful arms made for delivering punishing blows.",
+        "fr": "Cyclope dont les bras puissants ont pour mission d'asséner des coups impitoyables."
+      },
+      "image": {
+        "id": 76184692
+      }
+    },
+    {
+      "id": 45231177,
+      "set_number": "LOB-003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flame Swordsman",
+        "fr": "Spadassin des Flammes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\"",
+        "fr": "\"Manipulateur de Flammes\" + \"Masaki le Spadassin Légendaire\""
+      },
+      "image": {
+        "id": 45231177
+      }
+    },
+    {
+      "id": 32274490,
+      "set_number": "LOB-004",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Servant",
+        "fr": "Crâne Serviteur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "A skeletal ghost that isn't strong but can mean trouble in large numbers.",
+        "fr": "Fantôme squelette qui n'est pas très fort, mais qui, en nombre, peut devenir embarrassant."
+      },
+      "image": {
+        "id": 32274490
+      }
+    },
+    {
+      "id": 36996508,
+      "set_number": "LOB-005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    },
+    {
+      "id": 6368038,
+      "set_number": "LOB-006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gaia The Fierce Knight",
+        "fr": "Gaïa le Chevalier Implacable"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2300,
+      "def": 2100,
+      "text": {
+        "en": "''A knight whose horse travels faster than the wind. His battle-charge is a force to be reckoned with.''",
+        "fr": "Chevalier dont le destrier voyage plus vite que le vent. Sa charge de bataille est une force à ne pas sous-estimer."
+      },
+      "image": {
+        "id": 6368038
+      }
+    },
+    {
+      "id": 91152256,
+      "set_number": "LOB-007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Celtic Guardian",
+        "fr": "Gardien Celte"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "An elf who learned to wield a sword, he baffles enemies with lightning-swift attacks.",
+        "fr": "Cet elfe qui a appris à manier l'épée déroute l'ennemi par des attaques éclair."
+      },
+      "image": {
+        "id": 91152256
+      }
+    },
+    {
+      "id": 89091579,
+      "set_number": "LOB-008",
+      "rarity": "common",
+      "name": {
+        "en": "Basic Insect",
+        "fr": "Insecte Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 2,
+      "atk": 500,
+      "def": 700,
+      "text": {
+        "en": "Usually found traveling in swarms, this creature's ideal environment is the forest.",
+        "fr": "La forêt est l'environnement préféré de cet insecte que l'on aperçoit généralement dans les marais."
+      },
+      "image": {
+        "id": 89091579
+      }
+    },
+    {
+      "id": 40374923,
+      "set_number": "LOB-009",
+      "rarity": "common",
+      "name": {
+        "en": "Mammoth Graveyard",
+        "fr": "Cimetière de Mammouth"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A mammoth that protects the graves of its pack and is absolutely merciless when facing grave-robbers.",
+        "fr": "Mammouth qui protège les tombes des siens et qui est absolument sans pitié face aux déterreurs de cadavres."
+      },
+      "image": {
+        "id": 40374923
+      }
+    },
+    {
+      "id": 90357090,
+      "set_number": "LOB-010",
+      "rarity": "common",
+      "name": {
+        "en": "Silver Fang",
+        "fr": "Croc Argenté"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A snow wolf that's beautiful to the eye, but absolutely vicious in battle.",
+        "fr": "Un loup des neiges magnifique, mais terriblement violent au combat."
+      },
+      "image": {
+        "id": 90357090
+      }
+    },
+    {
+      "id": 9159938,
+      "set_number": "LOB-011",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Gray",
+        "fr": "Anthracite"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 900,
+      "text": {
+        "en": "Entirely gray, this beast has rarely been seen by mortal eyes.",
+        "fr": "Ce monstre entièrement gris n'a que rarement été aperçu par des yeux de mortels."
+      },
+      "image": {
+        "id": 9159938
+      }
+    },
+    {
+      "id": 77827521,
+      "set_number": "LOB-012",
+      "rarity": "common",
+      "name": {
+        "en": "Trial of Nightmare",
+        "fr": "Jugement Cauchemardesque"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1300,
+      "def": 900,
+      "text": {
+        "en": "This fiend passes judgment on enemies that are locked in coffins.",
+        "fr": "Ce démon rend son jugement sur les ennemis qu'il maintient prisonniers dans des cercueils."
+      },
+      "image": {
+        "id": 77827521
+      }
+    },
+    {
+      "id": 90963488,
+      "set_number": "LOB-013",
+      "rarity": "common",
+      "name": {
+        "en": "Nemuriko",
+        "fr": "Nemuriko"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 800,
+      "def": 700,
+      "text": {
+        "en": "A child-like creature that controls a sleep fiend to beckon enemies into eternal slumber.",
+        "fr": "Créature infantile qui commande au démon du sommeil de plonger ses ennemis dans le sommeil éternel."
+      },
+      "image": {
+        "id": 90963488
+      }
+    },
+    {
+      "id": 32864,
+      "set_number": "LOB-014",
+      "rarity": "common",
+      "name": {
+        "en": "The 13th Grave",
+        "fr": "La 13ème Tombe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "A zombie that suddenly appeared from plot #13 - an empty grave.",
+        "fr": "Un zombie qui surgit de l'emplacement n°13, une tombe vide."
+      },
+      "image": {
+        "id": 32864
+      }
+    },
+    {
+      "id": 37421579,
+      "set_number": "LOB-015",
+      "rarity": "rare",
+      "name": {
+        "en": "Charubin the Fire Knight",
+        "fr": "Charubin le Chevalier de Feu"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 1100,
+      "def": 800,
+      "text": {
+        "en": "\"Monster Egg\" + \"Hinotama Soul\"",
+        "fr": "\"Œuf de Monstre\" + \"Âme Hinotama\""
+      },
+      "image": {
+        "id": 37421579
+      }
+    },
+    {
+      "id": 34460851,
+      "set_number": "LOB-016",
+      "rarity": "common",
+      "name": {
+        "en": "Flame Manipulator",
+        "fr": "Manipulateur de Flammes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 900,
+      "def": 1000,
+      "text": {
+        "en": "This Spellcaster attacks enemies with fire-related spells such as \"Sea of Flames\" and \"Wall of Fire\".",
+        "fr": "Ce magicien attaque ses ennemis à l'aide de sorts liés au feu, tels que \"Mer de Flammes\" et \"Mur de Feu\"."
+      },
+      "image": {
+        "id": 34460851
+      }
+    },
+    {
+      "id": 36121917,
+      "set_number": "LOB-017",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Egg",
+        "fr": "Œuf de Monstre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 900,
+      "text": {
+        "en": "A warrior hidden within an egg that attacks enemies by flinging eggshells.",
+        "fr": "Guerrier caché dans un œuf et qui attaque ses ennemis en lançant des coquilles d'œuf."
+      },
+      "image": {
+        "id": 36121917
+      }
+    },
+    {
+      "id": 53293545,
+      "set_number": "LOB-018",
+      "rarity": "common",
+      "name": {
+        "en": "Firegrass",
+        "fr": "Plante de Feu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 2,
+      "atk": 700,
+      "def": 600,
+      "text": {
+        "en": "A fire-breathing plant found growing near volcanoes.",
+        "fr": "Plante qui respire du feu et que l'on trouve poussant près des volcans."
+      },
+      "image": {
+        "id": 53293545
+      }
+    },
+    {
+      "id": 17881964,
+      "set_number": "LOB-019",
+      "rarity": "rare",
+      "name": {
+        "en": "Darkfire Dragon",
+        "fr": "Dragon du Feu Noir"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1500,
+      "def": 1250,
+      "text": {
+        "en": "\"Firegrass\" + \"Petit Dragon\"",
+        "fr": "\"Plante de Feu\" + \"Petit Dragon\""
+      },
+      "image": {
+        "id": 17881964
+      }
+    },
+    {
+      "id": 53375573,
+      "set_number": "LOB-020",
+      "rarity": "common",
+      "name": {
+        "en": "Dark King of the Abyss",
+        "fr": "Roi Sombre des Abysses"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "It's said that this King of the Netherworld once had the power to rule over the dark.",
+        "fr": "On dit que ce roi du néant a le pouvoir de régner sur les ténèbres."
+      },
+      "image": {
+        "id": 53375573
+      }
+    },
+    {
+      "id": 2863439,
+      "set_number": "LOB-021",
+      "rarity": "common",
+      "name": {
+        "en": "Fiend Reflection #2",
+        "fr": "Reflet Infernal N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1100,
+      "def": 1400,
+      "text": {
+        "en": "A bird-beast that summons reinforcements with a hand mirror.",
+        "fr": "Monstre à plumes qui invoque des renforcements d'un miroir qu'il tient dans ses mains."
+      },
+      "image": {
+        "id": 2863439
+      }
+    },
+    {
+      "id": 1641882,
+      "set_number": "LOB-022",
+      "rarity": "rare",
+      "name": {
+        "en": "Fusionist",
+        "fr": "Fusionniste"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 900,
+      "def": 700,
+      "text": {
+        "en": "\"Petit Angel\" + \"Mystical Sheep #2\"",
+        "fr": "\"Petit Ange\" + \"Mouton Mystique N°2\""
+      },
+      "image": {
+        "id": 1641882
+      }
+    },
+    {
+      "id": 37313348,
+      "set_number": "LOB-023",
+      "rarity": "common",
+      "name": {
+        "en": "Turtle Tiger",
+        "fr": "Tigre Tortue"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "A tiger encased in a protective shell that attacks with razor-sharp fangs.",
+        "fr": "Tigre recouvert d'une cuirasse protectrice qui attaque à l'aide de griffes acérées comme des lames de rasoir."
+      },
+      "image": {
+        "id": 37313348
+      }
+    },
+    {
+      "id": 75356564,
+      "set_number": "LOB-024",
+      "rarity": "common",
+      "name": {
+        "en": "Petit Dragon",
+        "fr": "Petit Dragon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 2,
+      "atk": 600,
+      "def": 700,
+      "text": {
+        "en": "A very small dragon known for its vicious attacks.",
+        "fr": "Dragon minuscule utilise toute la surface de son corps et toute sa force pour attaquer."
+      },
+      "image": {
+        "id": 75356564
+      }
+    },
+    {
+      "id": 38142739,
+      "set_number": "LOB-025",
+      "rarity": "common",
+      "name": {
+        "en": "Petit Angel",
+        "fr": "Petit Ange"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 600,
+      "def": 900,
+      "text": {
+        "en": "A quick-moving and tiny fairy that's very difficult to hit.",
+        "fr": "Minuscule fée très rapide et difficile à toucher."
+      },
+      "image": {
+        "id": 38142739
+      }
+    },
+    {
+      "id": 96851799,
+      "set_number": "LOB-026",
+      "rarity": "common",
+      "name": {
+        "en": "Hinotama Soul",
+        "fr": "Âme Hinotama"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 600,
+      "def": 500,
+      "text": {
+        "en": "An intensely hot flame creature that rams anything standing in its way.",
+        "fr": "Créature incandescente qui détruit tout ce qu'elle trouve sur son passage."
+      },
+      "image": {
+        "id": 96851799
+      }
+    },
+    {
+      "id": 85639257,
+      "set_number": "LOB-027",
+      "rarity": "rare",
+      "name": {
+        "en": "Aqua Madoor",
+        "fr": "Aqua Madoor"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "A wizard of the waters that conjures a liquid wall to crush any enemies that oppose him.",
+        "fr": "Mage des eaux qui conjure un mur liquide afin d'écraser tous les ennemis qui s'opposent à lui."
+      },
+      "image": {
+        "id": 85639257
+      }
+    },
+    {
+      "id": 15401633,
+      "set_number": "LOB-028",
+      "rarity": "common",
+      "name": {
+        "en": "Kagemusha of the Blue Flame",
+        "fr": "Kagémusha de la Flamme Bleue"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 800,
+      "def": 400,
+      "text": {
+        "en": "Serving as a double for the Ruler of the Blue Flame, he's a master swordsman that wields a fine blade.",
+        "fr": "Double du souverain de la flamme bleue et véritable fine lame."
+      },
+      "image": {
+        "id": 15401633
+      }
+    },
+    {
+      "id": 58528964,
+      "set_number": "LOB-029",
+      "rarity": "rare",
+      "name": {
+        "en": "Flame Ghost",
+        "fr": "Fantôme de Flamme"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "\"Skull Servant\" + \"Dissolverock\"",
+        "fr": "\"Crâne Serviteur\" + \"Dissolveroc\""
+      },
+      "image": {
+        "id": 58528964
+      }
+    },
+    {
+      "id": 57305373,
+      "set_number": "LOB-030",
+      "rarity": "common",
+      "name": {
+        "en": "Two-Mouth Darkruler",
+        "fr": "Seigneur des Ténèbres à Deux Bouches"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 900,
+      "def": 700,
+      "text": {
+        "en": "A dinosaur with two deadly jaws, it stores electricity in its horn and releases high voltage bolts from the mouth on its back.",
+        "fr": "Dinosaure à la double mâchoire meurtrière, il stocke de l'électricité dans sa corne et crache de grands éclairs de sa bouche arrière."
+      },
+      "image": {
+        "id": 57305373
+      }
+    },
+    {
+      "id": 40826495,
+      "set_number": "LOB-031",
+      "rarity": "common",
+      "name": {
+        "en": "Dissolverock",
+        "fr": "Dissolveroc"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 1000,
+      "text": {
+        "en": "A monster born in the lava pits, it generates intense heat that can melt away its enemies.",
+        "fr": "Monstre né dans les douves, il produit une chaleur intense capable de faire fondre ses ennemis."
+      },
+      "image": {
+        "id": 40826495
+      }
+    },
+    {
+      "id": 39004808,
+      "set_number": "LOB-032",
+      "rarity": "common",
+      "name": {
+        "en": "Root Water",
+        "fr": "Aqua Racine"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 900,
+      "def": 800,
+      "text": {
+        "en": "An amphibian capable of calling up a massive tidal wave from the dark seas to wipe out enemy monsters.",
+        "fr": "Amphibien capable d'invoquer un énorme raz-de-marée sur les mers des ténèbres pour éliminer ses ennemis monstrueux."
+      },
+      "image": {
+        "id": 39004808
+      }
+    },
+    {
+      "id": 18710707,
+      "set_number": "LOB-033",
+      "rarity": "common",
+      "name": {
+        "en": "The Furious Sea King",
+        "fr": "Le Furieux Roi des Mers"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 800,
+      "def": 700,
+      "text": {
+        "en": "Grand King of the Seven Seas, he's able to summon massive tidal waves to drown the enemy.",
+        "fr": "Grand Roi des sept mers, il est capable d'invoquer d'énormes raz-de-marée pour faire couler ses ennemis."
+      },
+      "image": {
+        "id": 18710707
+      }
+    },
+    {
+      "id": 22910685,
+      "set_number": "LOB-034",
+      "rarity": "common",
+      "name": {
+        "en": "Green Phantom King",
+        "fr": "Roi Fantôme Vert"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 3,
+      "atk": 500,
+      "def": 1600,
+      "text": {
+        "en": "This youthful king of the forests lives in a green world, abundant with trees and wildlife.",
+        "fr": "Ce jeune roi des forêts vit dans un monde de verdure, entouré d'arbres et d'animaux."
+      },
+      "image": {
+        "id": 22910685
+      }
+    },
+    {
+      "id": 85309439,
+      "set_number": "LOB-035",
+      "rarity": "common",
+      "name": {
+        "en": "Ray & Temperature",
+        "fr": "Rayon et Température"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "The Sun and the North Wind join hands to deliver a devastating combination of heat and gale-force winds.",
+        "fr": "Le Soleil et le Vent du nord se donnent la main pour créer une combinaison dévastatrice de chaleur et de vents soufflant en tempête."
+      },
+      "image": {
+        "id": 85309439
+      }
+    },
+    {
+      "id": 84686841,
+      "set_number": "LOB-036",
+      "rarity": "common",
+      "name": {
+        "en": "King Fog",
+        "fr": "Roi Brume"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 900,
+      "text": {
+        "en": "A fiend that dwells in a blinding curtain of smoke.",
+        "fr": "Démon qui vit dans un écran aveuglant de fumée."
+      },
+      "image": {
+        "id": 84686841
+      }
+    },
+    {
+      "id": 83464209,
+      "set_number": "LOB-037",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Sheep #2",
+        "fr": "Mouton Mystique N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "A monstrous sheep with a long tail for hypnotizing enemies.",
+        "fr": "Mouton monstrueux doté d'une longue queue qui hypnotise ses ennemis."
+      },
+      "image": {
+        "id": 83464209
+      }
+    },
+    {
+      "id": 44287299,
+      "set_number": "LOB-038",
+      "rarity": "common",
+      "name": {
+        "en": "Masaki the Legendary Swordsman",
+        "fr": "Masaki le Spadassin Légendaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1100,
+      "def": 1100,
+      "text": {
+        "en": "Legendary swordmaster Masaki is a veteran of over 100 battles.",
+        "fr": "Masaki, maître légendaire de l'épée, a survécu à plus de 100 batailles."
+      },
+      "image": {
+        "id": 44287299
+      }
+    },
+    {
+      "id": 85705804,
+      "set_number": "LOB-039",
+      "rarity": "common",
+      "name": {
+        "en": "Kurama",
+        "fr": "Kurama"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "A vicious bird that attacks from the skies with its whip-like tail.",
+        "fr": "Oiseau cruel qui attaque des cieux avec une queue qui ressemble à un fouet."
+      },
+      "image": {
+        "id": 85705804
+      }
+    },
+    {
+      "id": 61854111,
+      "set_number": "LOB-040",
+      "rarity": "short_print",
+      "name": {
+        "en": "Legendary Sword",
+        "fr": "Épée Légendaire"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Warrior monster. It gains 300 ATK/DEF.",
+        "fr": "Équipable uniquement à un monstre Guerrier. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 61854111
+      }
+    },
+    {
+      "id": 46009906,
+      "set_number": "LOB-041",
+      "rarity": "short_print",
+      "name": {
+        "en": "Beast Fangs",
+        "fr": "Crocs Démoniaques"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Beast-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Bête équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 46009906
+      }
+    },
+    {
+      "id": 15052462,
+      "set_number": "LOB-042",
+      "rarity": "short_print",
+      "name": {
+        "en": "Violet Crystal",
+        "fr": "Cristal Violet"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "(This card is not treated as a \"Crystal\" card.)\r\nEquip only to a Zombie monster. It gains 300 ATK/DEF.",
+        "fr": "(Cette carte n'est pas traitée comme une carte \"Cristal\".)\nÉquipable uniquement à un monstre Zombie. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 15052462
+      }
+    },
+    {
+      "id": 91595718,
+      "set_number": "LOB-043",
+      "rarity": "short_print",
+      "name": {
+        "en": "Book of Secret Arts",
+        "fr": "Livre d'Arts Secrets"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Spellcaster-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Magicien équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 91595718
+      }
+    },
+    {
+      "id": 77027445,
+      "set_number": "LOB-044",
+      "rarity": "short_print",
+      "name": {
+        "en": "Power of Kaishin",
+        "fr": "Puissance de Kaishin"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to an Aqua monster. It gains 300 ATK/DEF.",
+        "fr": "Équipable uniquement à un monstre Aqua. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 77027445
+      }
+    },
+    {
+      "id": 50045299,
+      "set_number": "LOB-045",
+      "rarity": "rare",
+      "name": {
+        "en": "Dragon Capture Jar",
+        "fr": "Jarre de Capture du Dragon"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Change all face-up Dragon-Type monsters on the field to Defense Position, also they cannot change their battle positions.",
+        "fr": "Changez tous les monstres de Type Dragon face recto sur le Terrain en Position de Défense, et aussi, ils ne peuvent pas changer leur position de combat."
+      },
+      "image": {
+        "id": 50045299
+      }
+    },
+    {
+      "id": 87430998,
+      "set_number": "LOB-046",
+      "rarity": "common",
+      "name": {
+        "en": "Forest",
+        "fr": "Forêt"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Insect, Beast, Plant, and Beast-Warrior monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Insecte/Bête/Plante/Bête-Guerrier sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 87430998
+      }
+    },
+    {
+      "id": 23424603,
+      "set_number": "LOB-047",
+      "rarity": "common",
+      "name": {
+        "en": "Wasteland",
+        "fr": "Terre Dévastée"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Dinosaur, Zombie, and Rock monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Dinosaure, Zombie et Rocher sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 23424603
+      }
+    },
+    {
+      "id": 50913601,
+      "set_number": "LOB-048",
+      "rarity": "common",
+      "name": {
+        "en": "Mountain",
+        "fr": "Montagne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Dragon, Winged Beast, and Thunder monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Dragon, Bête Ailée et Tonnerre sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 50913601
+      }
+    },
+    {
+      "id": 86318356,
+      "set_number": "LOB-049",
+      "rarity": "common",
+      "name": {
+        "en": "Sogen",
+        "fr": "Sogen"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Warrior and Beast-Warrior monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Guerrier et Bête-Guerrier sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 86318356
+      }
+    },
+    {
+      "id": 22702055,
+      "set_number": "LOB-050",
+      "rarity": "common",
+      "name": {
+        "en": "Umi",
+        "fr": "Umi"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Fish, Sea Serpent, Thunder, and Aqua monsters on the field gain 200 ATK/DEF, also all Machine and Pyro monsters on the field lose 200 ATK/DEF.",
+        "fr": "Tous les monstres Poisson/Serpent de Mer/Tonnerre/Aqua sur le Terrain gagnent 200 ATK/DEF, et aussi, tous les monstres Machine et Pyro sur le Terrain perdent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 22702055
+      }
+    },
+    {
+      "id": 59197169,
+      "set_number": "LOB-051",
+      "rarity": "common",
+      "name": {
+        "en": "Yami",
+        "fr": "Yami"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Fiend and Spellcaster monsters on the field gain 200 ATK/DEF, also all Fairy monsters on the field lose 200 ATK/DEF.",
+        "fr": "Tous les monstres Démon et Magicien sur le Terrain gagnent 200 ATK/DEF, et aussi, tous les monstres Elfe sur le Terrain perdent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 59197169
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "LOB-052",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 12580477,
+      "set_number": "LOB-053",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Raigeki",
+        "fr": "Raigeki"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters your opponent controls.",
+        "fr": "Détruisez tous les monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 12580477
+      }
+    },
+    {
+      "id": 38199696,
+      "set_number": "LOB-054",
+      "rarity": "common",
+      "name": {
+        "en": "Red Medicine",
+        "fr": "Médicament Rouge"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 500 points.",
+        "fr": "Augmentez vos Life Points de 500 points."
+      },
+      "image": {
+        "id": 38199696
+      }
+    },
+    {
+      "id": 76103675,
+      "set_number": "LOB-055",
+      "rarity": "common",
+      "name": {
+        "en": "Sparks",
+        "fr": "Étincelles"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 200 points of damage to your opponent's Life Points.",
+        "fr": "Inflige 200 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 76103675
+      }
+    },
+    {
+      "id": 46130346,
+      "set_number": "LOB-056",
+      "rarity": "common",
+      "name": {
+        "en": "Hinotama",
+        "fr": "Hinotama"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 500 damage to your opponent.",
+        "fr": "Infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 46130346
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "LOB-057",
+      "rarity": "rare",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "LOB-058",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 24094653,
+      "set_number": "LOB-059",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Polymerization",
+        "fr": "Polymérisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion."
+      },
+      "image": {
+        "id": 24094653
+      }
+    },
+    {
+      "id": 51482758,
+      "set_number": "LOB-060",
+      "rarity": "common",
+      "name": {
+        "en": "Remove Trap",
+        "fr": "Piège Supprimé"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up Trap Card on the field and destroy it.",
+        "fr": "Détruit 1 Carte Piège face recto sur le Terrain."
+      },
+      "image": {
+        "id": 51482758
+      }
+    },
+    {
+      "id": 83887306,
+      "set_number": "LOB-061",
+      "rarity": "rare",
+      "name": {
+        "en": "Two-Pronged Attack",
+        "fr": "Attaque en Double Fourche"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select and destroy 2 of your monsters and 1 of your opponent's monsters.",
+        "fr": "Sélectionnez et détruisez 2 de vos monstres et 1 des monstres de votre adversaire."
+      },
+      "image": {
+        "id": 83887306
+      }
+    },
+    {
+      "id": 15025844,
+      "set_number": "LOB-062",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mystical Elf",
+        "fr": "Elfe Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A delicate elf that lacks offense, but has a terrific defense backed by mystical power.",
+        "fr": "Une délicate elfe qui manque d'offensive, mais dont la fantastique défense est renforcée par un pouvoir mystique."
+      },
+      "image": {
+        "id": 15025844
+      }
+    },
+    {
+      "id": 72842870,
+      "set_number": "LOB-063",
+      "rarity": "common",
+      "name": {
+        "en": "Tyhone",
+        "fr": "Tyhone"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "Capable of firing cannonballs from its mouth for long-range attacks, this creature is particularly effective in mountain battles.",
+        "fr": "Cette créature capable de cracher des boulets de canon pour les attaques à longue portée est particulièrement efficace dans les batailles en montagne."
+      },
+      "image": {
+        "id": 72842870
+      }
+    },
+    {
+      "id": 32452818,
+      "set_number": "LOB-064",
+      "rarity": "common",
+      "name": {
+        "en": "Beaver Warrior",
+        "fr": "Guerrier Castor"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "What this creature lacks in size it makes up for in defense when battling in the prairie.",
+        "fr": "Cette créature compense sa petite taille par une excellente méthode défensive dans les batailles en plaine."
+      },
+      "image": {
+        "id": 32452818
+      }
+    },
+    {
+      "id": 82542267,
+      "set_number": "LOB-065",
+      "rarity": "rare",
+      "name": {
+        "en": "Gravedigger Ghoul",
+        "fr": "Goule Fossoyeur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select up to 2 Monster Card(s) from your opponent's Graveyard. Remove the selected card(s) from play.",
+        "fr": "Sélectionnez 1 ou 2 Cartes Monstre dans le Cimetière de votre adversaire et retirez cette ou ces cartes du jeu."
+      },
+      "image": {
+        "id": 82542267
+      }
+    },
+    {
+      "id": 28279543,
+      "set_number": "LOB-066",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Curse of Dragon",
+        "fr": "Malédiction du Dragon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1500,
+      "text": {
+        "en": "A wicked dragon that taps into dark forces to execute a powerful attack.",
+        "fr": "Dragon malfaisant qui exploite les forces des ténèbres pour exécuter une attaque puissante."
+      },
+      "image": {
+        "id": 28279543
+      }
+    },
+    {
+      "id": 54541900,
+      "set_number": "LOB-067",
+      "rarity": "rare",
+      "name": {
+        "en": "Karbonala Warrior",
+        "fr": "Guerrier Karbonala"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "\"M-Warrior #1\" + \"M-Warrior #2\"",
+        "fr": "\"M-Guerrier N°1\" + \"M-Guerrier N°2\""
+      },
+      "image": {
+        "id": 54541900
+      }
+    },
+    {
+      "id": 13039848,
+      "set_number": "LOB-068",
+      "rarity": "rare",
+      "name": {
+        "en": "Giant Soldier of Stone",
+        "fr": "Soldat Géant de Pierre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1300,
+      "def": 2000,
+      "text": {
+        "en": "A giant warrior made of stone. A punch from this creature has earth-shaking results.",
+        "fr": "Guerrier géant en pierre. Un coup de poing de cette créature est capable de faire trembler la terre."
+      },
+      "image": {
+        "id": 13039848
+      }
+    },
+    {
+      "id": 1784619,
+      "set_number": "LOB-069",
+      "rarity": "common",
+      "name": {
+        "en": "Uraby",
+        "fr": "Uraby"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "Fast on its feet, this dinosaur rips enemies to shreds with its sharp claws.",
+        "fr": "Rapide sur ses pattes, ce dinosaure lacère ses ennemis avec ses griffes acérées."
+      },
+      "image": {
+        "id": 1784619
+      }
+    },
+    {
+      "id": 74677422,
+      "set_number": "LOB-070",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Red-Eyes Black Dragon",
+        "fr": "Dragon Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "''A ferocious dragon with a deadly attack.''",
+        "fr": "Dragon féroce à l'attaque meurtrière."
+      },
+      "image": {
+        "id": 74677422
+      }
+    },
+    {
+      "id": 33066139,
+      "set_number": "LOB-071",
+      "rarity": "rare",
+      "name": {
+        "en": "Reaper of the Cards",
+        "fr": "Déchireur de Cartes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 1380,
+      "def": 1930,
+      "text": {
+        "en": "FLIP: Select 1 Trap Card on the field and destroy it. If the selected card is Set, pick up and see the card. If it is a Trap Card, it is destroyed. If it is a Spell Card, return it to its original position.",
+        "fr": "FLIP : Détruit 1 Carte Piège sur le Terrain. Si la cible de cette carte est face verso, retournez-la face recto. S'il s'agit d'une Carte Piège, elle est détruite. Sinon, retournez-la dans sa position face verso. La carte retournée n'est pas Activée."
+      },
+      "image": {
+        "id": 33066139
+      }
+    },
+    {
+      "id": 36304921,
+      "set_number": "LOB-072",
+      "rarity": "common",
+      "name": {
+        "en": "Witty Phantom",
+        "fr": "Fantôme Spirituel"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1400,
+      "def": 1300,
+      "text": {
+        "en": "Dressed in a night-black tuxedo, this creature presides over the darkness.",
+        "fr": "Vêtue d'un smoking noir, cette créature préside les ténèbres."
+      },
+      "image": {
+        "id": 36304921
+      }
+    },
+    {
+      "id": 94675535,
+      "set_number": "LOB-073",
+      "rarity": "common",
+      "name": {
+        "en": "Larvas",
+        "fr": "Larvas"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "A fast-moving, bird-like creature that strangles opposing monsters with its long, thin arms.",
+        "fr": "Créature ressemblant à un oiseau très rapide. Elle étrangle les monstres adverses avec ses longs bras fins."
+      },
+      "image": {
+        "id": 94675535
+      }
+    },
+    {
+      "id": 20060230,
+      "set_number": "LOB-074",
+      "rarity": "common",
+      "name": {
+        "en": "Hard Armor",
+        "fr": "Cuirasse Épaisse"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 300,
+      "def": 1200,
+      "text": {
+        "en": "A living suit of armor that attacks enemies with a bone-jarring tackle.",
+        "fr": "Armure vivante qui attaque ses ennemis avec une prise capable de broyer les os."
+      },
+      "image": {
+        "id": 20060230
+      }
+    },
+    {
+      "id": 93553943,
+      "set_number": "LOB-075",
+      "rarity": "common",
+      "name": {
+        "en": "Man Eater",
+        "fr": "Mangeur d'Hommes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 2,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "Man-eating plant with poison feelers for attacking enemies.",
+        "fr": "Plante mangeuse d'hommes dotée d'antennes venimeuses pour attaquer ses ennemis."
+      },
+      "image": {
+        "id": 93553943
+      }
+    },
+    {
+      "id": 56342351,
+      "set_number": "LOB-076",
+      "rarity": "common",
+      "name": {
+        "en": "M-Warrior #1",
+        "fr": "M-Guerrier N°1"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Specializing in combination attacks, this warrior uses magnetism to block an enemy's escape.",
+        "fr": "Spécialisé dans les attaques combinées, ce guerrier utilise le magnétisme pour empêcher l'ennemi de fuir."
+      },
+      "image": {
+        "id": 56342351
+      }
+    },
+    {
+      "id": 92731455,
+      "set_number": "LOB-077",
+      "rarity": "common",
+      "name": {
+        "en": "M-Warrior #2",
+        "fr": "M-Guerrier N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1000,
+      "text": {
+        "en": "Specializing in combination attacks, this warrior is equipped with a tough, magnetically coated armor.",
+        "fr": "Spécialisé dans les attaques combinées, ce guerrier est équipé d'une armure épaisse à couche magnétique."
+      },
+      "image": {
+        "id": 92731455
+      }
+    },
+    {
+      "id": 80770678,
+      "set_number": "LOB-078",
+      "rarity": "rare",
+      "name": {
+        "en": "Spirit of the Harp",
+        "fr": "Esprit de la Harpe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A spirit that soothes the soul with the music of its heavenly harp.",
+        "fr": "Esprit qui apaise l'âme grâce à la musique de sa harpe divine."
+      },
+      "image": {
+        "id": 80770678
+      }
+    },
+    {
+      "id": 53153481,
+      "set_number": "LOB-079",
+      "rarity": "common",
+      "name": {
+        "en": "Armaill",
+        "fr": "Armaill"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 700,
+      "def": 1300,
+      "text": {
+        "en": "A strange warrior who manipulates three deadly blades with both hands and his tail.",
+        "fr": "Guerrier étrange qui manie trois lames meurtrières avec ses deux mains et sa queue."
+      },
+      "image": {
+        "id": 53153481
+      }
+    },
+    {
+      "id": 63308047,
+      "set_number": "LOB-080",
+      "rarity": "common",
+      "name": {
+        "en": "Terra the Terrible",
+        "fr": "Terra le Terrible"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "Known as a swamp dweller, this creature is a minion of the dark forces.",
+        "fr": "Cette créature qui vit dans les marais est un serviteur des forces du mal."
+      },
+      "image": {
+        "id": 63308047
+      }
+    },
+    {
+      "id": 98818516,
+      "set_number": "LOB-081",
+      "rarity": "common",
+      "name": {
+        "en": "Frenzied Panda",
+        "fr": "Panda Fou"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A savage beast that carries a big bamboo stick for beating down its enemies.",
+        "fr": "Bête sauvage qui transporte un gros bâton en bambou pour frapper ses ennemis."
+      },
+      "image": {
+        "id": 98818516
+      }
+    },
+    {
+      "id": 56283725,
+      "set_number": "LOB-082",
+      "rarity": "common",
+      "name": {
+        "en": "Kumootoko",
+        "fr": "Kumootoko"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 700,
+      "def": 1400,
+      "text": {
+        "en": "A massive, intelligent spider that traps enemies with webbing.",
+        "fr": "Énorme araignée intelligente qui piège ses ennemis dans sa toile."
+      },
+      "image": {
+        "id": 56283725
+      }
+    },
+    {
+      "id": 76211194,
+      "set_number": "LOB-083",
+      "rarity": "common",
+      "name": {
+        "en": "Meda Bat",
+        "fr": "Chauve-Souris Meda"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 800,
+      "def": 400,
+      "text": {
+        "en": "An eyeball fiend created by a servant of the wicked, it uses \"Dark Blasts\" to blow away its enemies.",
+        "fr": "Démon cyclope créé par un serviteur des forces des ténèbres, il utilise \"Souffles des ténèbres\" pour supprimer ses ennemis."
+      },
+      "image": {
+        "id": 76211194
+      }
+    },
+    {
+      "id": 75376965,
+      "set_number": "LOB-084",
+      "rarity": "common",
+      "name": {
+        "en": "Enchanting Mermaid",
+        "fr": "Sirène Envoûtante"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "A beautiful mermaid that lures voyagers to a watery grave.",
+        "fr": "Magnifique sirène qui attire les voyageurs dans une tombe d'eau."
+      },
+      "image": {
+        "id": 75376965
+      }
+    },
+    {
+      "id": 71407486,
+      "set_number": "LOB-085",
+      "rarity": "common",
+      "name": {
+        "en": "Fireyarou",
+        "fr": "Fireyarou"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1300,
+      "def": 1000,
+      "text": {
+        "en": "A malevolent creature wrapped in flames that attacks enemies with intense fire.",
+        "fr": "Créature malveillante entourée de flammes qui attaque ses ennemis avec des flammes intenses."
+      },
+      "image": {
+        "id": 71407486
+      }
+    },
+    {
+      "id": 70681994,
+      "set_number": "LOB-086",
+      "rarity": "rare",
+      "name": {
+        "en": "Dragoness the Wicked Knight",
+        "fr": "Dragoness le Chevalier Malfaisant"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "\"Armaill\" + \"One-Eyed Shield Dragon\"",
+        "fr": "\"Armaill\" + \"Dragon Bouclier à un Œil\""
+      },
+      "image": {
+        "id": 70681994
+      }
+    },
+    {
+      "id": 33064647,
+      "set_number": "LOB-087",
+      "rarity": "common",
+      "name": {
+        "en": "One-Eyed Shield Dragon",
+        "fr": "Dragon Bouclier à un Œil"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 700,
+      "def": 1300,
+      "text": {
+        "en": "This dragon wears a shield not only for its own protection, but also for ramming its enemies.",
+        "fr": "Ce dragon porte un bouclier non seulement pour sa protection, mais également pour écraser ses ennemis."
+      },
+      "image": {
+        "id": 33064647
+      }
+    },
+    {
+      "id": 4614116,
+      "set_number": "LOB-088",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dark Energy",
+        "fr": "Énergie Sombre"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Increase the ATK and DEF of a Fiend-Type monster equipped with this card by 300 points.",
+        "fr": "Un monstre de Type Démon équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 4614116
+      }
+    },
+    {
+      "id": 77007920,
+      "set_number": "LOB-089",
+      "rarity": "short_print",
+      "name": {
+        "en": "Laser Cannon Armor",
+        "fr": "Armure Canon-Laser"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to an Insect monster. It gains 300 ATK/DEF.",
+        "fr": "Équipable uniquement à un monstre Insecte. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 77007920
+      }
+    },
+    {
+      "id": 39774685,
+      "set_number": "LOB-090",
+      "rarity": "short_print",
+      "name": {
+        "en": "Vile Germs",
+        "fr": "Germes Ignobles"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Plant-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Plante équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 39774685
+      }
+    },
+    {
+      "id": 1557499,
+      "set_number": "LOB-091",
+      "rarity": "short_print",
+      "name": {
+        "en": "Silver Bow and Arrow",
+        "fr": "Arc et Flèches d'Argent"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Fairy-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Elfe équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 1557499
+      }
+    },
+    {
+      "id": 1435851,
+      "set_number": "LOB-092",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dragon Treasure",
+        "fr": "Trésor de Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Dragon-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Dragon équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 1435851
+      }
+    },
+    {
+      "id": 37820550,
+      "set_number": "LOB-093",
+      "rarity": "common",
+      "name": {
+        "en": "Electro-Whip",
+        "fr": "Électrofouet"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Increase the ATK and DEF of a Thunder-Type monster equipped with this card by 300 points.",
+        "fr": "Un monstre de Type Tonnerre équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 37820550
+      }
+    },
+    {
+      "id": 36607978,
+      "set_number": "LOB-094",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mystical Moon",
+        "fr": "Lune Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Beast-Warrior-Type monster. It gains 300 ATK and DEF.",
+        "fr": "Équipable uniquement à un monstre de Type Bête-Guerrier. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 36607978
+      }
+    },
+    {
+      "id": 63102017,
+      "set_number": "LOB-095",
+      "rarity": "rare",
+      "name": {
+        "en": "Stop Defense",
+        "fr": "Stop Défense"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 Defense Position monster on your opponent's side of the field and change it to Attack Position.",
+        "fr": "Sélectionnez 1 des monstres de votre adversaire et passez-le en Position d'Attaque. Si la carte est face verso, retournez-la face recto. Si la carte a un Effet Flip, celui-ci est immédiatement Activée."
+      },
+      "image": {
+        "id": 63102017
+      }
+    },
+    {
+      "id": 25769732,
+      "set_number": "LOB-096",
+      "rarity": "short_print",
+      "name": {
+        "en": "Machine Conversion Factory",
+        "fr": "Usine de Convertisseurs"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Machine monster. It gains 300 ATK/DEF.",
+        "fr": "Équipable uniquement à un monstre Machine. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 25769732
+      }
+    },
+    {
+      "id": 51267887,
+      "set_number": "LOB-097",
+      "rarity": "short_print",
+      "name": {
+        "en": "Raise Body Heat",
+        "fr": "Élévateur de Chaleur Corporelle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Dinosaur monster. It gains 300 ATK/DEF.",
+        "fr": "Équipable uniquement à un monstre Dinosaure. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 51267887
+      }
+    },
+    {
+      "id": 98252586,
+      "set_number": "LOB-098",
+      "rarity": "short_print",
+      "name": {
+        "en": "Follow Wind",
+        "fr": "Suit le Vent"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Increase the ATK and DEF of a Winged Beast-Type monster equipped with this card by 300 points.",
+        "fr": "Un monstre de Type Bête Ailée équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 98252586
+      }
+    },
+    {
+      "id": 11868825,
+      "set_number": "LOB-099",
+      "rarity": "rare",
+      "name": {
+        "en": "Goblin's Secret Remedy",
+        "fr": "Remède Secret du Gobelin"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 600 points.",
+        "fr": "Augmente vos Life Points de 600 points."
+      },
+      "image": {
+        "id": 11868825
+      }
+    },
+    {
+      "id": 73134081,
+      "set_number": "LOB-100",
+      "rarity": "rare",
+      "name": {
+        "en": "Final Flame",
+        "fr": "Flamme Ultime"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 600 points of damage to your opponent's Life Points.",
+        "fr": "Inflige 600 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 73134081
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "LOB-101",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 9293977,
+      "set_number": "LOB-102",
+      "rarity": "rare",
+      "name": {
+        "en": "Metal Dragon",
+        "fr": "Dragon Métallique"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 6,
+      "atk": 1850,
+      "def": 1700,
+      "text": {
+        "en": "\"Steel Ogre Grotto #1\" + \"Lesser Dragon\"",
+        "fr": "\"Ogre d'Acier N°1\" + \"Dragon Inférieur\""
+      },
+      "image": {
+        "id": 9293977
+      }
+    },
+    {
+      "id": 85326399,
+      "set_number": "LOB-103",
+      "rarity": "common",
+      "name": {
+        "en": "Spike Seadra",
+        "fr": "Seadra Perçant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 5,
+      "atk": 1600,
+      "def": 1300,
+      "text": {
+        "en": "Using the spikes sprouting from its body, this creature stabs its opponents and floods them with electricity.",
+        "fr": "En utilisant les pointes qui ressortent de son corps, cette créature poignarde ses adversaires et les remplit d'électricité."
+      },
+      "image": {
+        "id": 85326399
+      }
+    },
+    {
+      "id": 45042329,
+      "set_number": "LOB-104",
+      "rarity": "common",
+      "name": {
+        "en": "Tripwire Beast",
+        "fr": "Bête au Fil Tendu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "This creature attacks with electromagnetic waves.",
+        "fr": "Cette créature attaque à coup d'ondes électromagnétiques."
+      },
+      "image": {
+        "id": 45042329
+      }
+    },
+    {
+      "id": 10202894,
+      "set_number": "LOB-105",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Red Bird",
+        "fr": "Oiseau au Crâne Rouge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1550,
+      "def": 1200,
+      "text": {
+        "en": "This monster swoops down and attacks with a rain of knives stored in its wings.",
+        "fr": "Ce monstre attaque en piqué avec une pluie de couteaux cachés sous ses ailes."
+      },
+      "image": {
+        "id": 10202894
+      }
+    },
+    {
+      "id": 9076207,
+      "set_number": "LOB-106",
+      "rarity": "rare",
+      "name": {
+        "en": "Armed Ninja",
+        "fr": "Ninja Armé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 1,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "FLIP: Target 1 Spell Card on the field; destroy that target. (If the target is Set, reveal it, and destroy it if it is a Spell Card. Otherwise, return it to its original position.)",
+        "fr": "FLIP : Ciblez 1 Carte Magie sur le Terrain ; détruisez la cible. (Si la cible est Posée, révélez-la et détruisez-la si c'est une Carte Magie. Sinon, remettez-la dans sa position d'origine.)"
+      },
+      "image": {
+        "id": 9076207
+      }
+    },
+    {
+      "id": 95952802,
+      "set_number": "LOB-107",
+      "rarity": "rare",
+      "name": {
+        "en": "Flower Wolf",
+        "fr": "Loup Fleuri"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 5,
+      "atk": 1800,
+      "def": 1400,
+      "text": {
+        "en": "\"Silver Fang\" + \"Darkworld Thorns\"",
+        "fr": "\"Croc Argenté\" + \"Épines des Ténèbres\""
+      },
+      "image": {
+        "id": 95952802
+      }
+    },
+    {
+      "id": 54652250,
+      "set_number": "LOB-108",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Man-Eater Bug",
+        "fr": "Insecte Mangeur d'Hommes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 2,
+      "atk": 450,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Target 1 monster on the field; destroy it.",
+        "fr": "FLIP : Ciblez 1 monstre sur le Terrain ; détruisez-le."
+      },
+      "image": {
+        "id": 54652250
+      }
+    },
+    {
+      "id": 73051941,
+      "set_number": "LOB-109",
+      "rarity": "common",
+      "name": {
+        "en": "Sand Stone",
+        "fr": "Grès"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1300,
+      "def": 1600,
+      "text": {
+        "en": "Appears from underground and attacks with long, snake-like tentacles.",
+        "fr": "Surgit du sous-sol et attaque avec ses longues tentacules qui ressemblent à des serpents."
+      },
+      "image": {
+        "id": 73051941
+      }
+    },
+    {
+      "id": 7089711,
+      "set_number": "LOB-110",
+      "rarity": "rare",
+      "name": {
+        "en": "Hane-Hane",
+        "fr": "Hane-Hane"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+        "fr": "FLIP : Renvoyez 1 monstre sur le Terrain dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 7089711
+      }
+    },
+    {
+      "id": 33178416,
+      "set_number": "LOB-111",
+      "rarity": "common",
+      "name": {
+        "en": "Misairuzame",
+        "fr": "Misairuzamé"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 5,
+      "atk": 1400,
+      "def": 1600,
+      "text": {
+        "en": "A missile-launching fish protected by deadly spikes.",
+        "fr": "Poisson lanceur de missiles protégé par des pointes meurtrières."
+      },
+      "image": {
+        "id": 33178416
+      }
+    },
+    {
+      "id": 29172562,
+      "set_number": "LOB-112",
+      "rarity": "common",
+      "name": {
+        "en": "Steel Ogre Grotto #1",
+        "fr": "Ogre d'Acier N°1"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 5,
+      "atk": 1400,
+      "def": 1800,
+      "text": {
+        "en": "A steel idol worshipped in the Land of Machines.",
+        "fr": "Idole d'acier vénérée dans la Lande des Machines."
+      },
+      "image": {
+        "id": 29172562
+      }
+    },
+    {
+      "id": 55444629,
+      "set_number": "LOB-113",
+      "rarity": "common",
+      "name": {
+        "en": "Lesser Dragon",
+        "fr": "Dragon Inférieur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A minor dragon incapable of breathing fire.",
+        "fr": "Dragon inférieur incapable de lancer des flammes."
+      },
+      "image": {
+        "id": 55444629
+      }
+    },
+    {
+      "id": 43500484,
+      "set_number": "LOB-114",
+      "rarity": "common",
+      "name": {
+        "en": "Darkworld Thorns",
+        "fr": "Épines des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "A thorny plant found in the darklands that wraps itself around any unwary traveler.",
+        "fr": "Plante épineuse que l'on trouve dans les landes des ténèbres et qui encercle des voyageurs imprudents."
+      },
+      "image": {
+        "id": 43500484
+      }
+    },
+    {
+      "id": 16353197,
+      "set_number": "LOB-115",
+      "rarity": "common",
+      "name": {
+        "en": "Drooling Lizard",
+        "fr": "Lézard Bavant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 3,
+      "atk": 900,
+      "def": 800,
+      "text": {
+        "en": "A blood-sucking snake in human form that attacks any living being that passes nearby.",
+        "fr": "Serpent de forme humaine suceur de sang qui attaque tout être vivant qui s'en approche."
+      },
+      "image": {
+        "id": 16353197
+      }
+    },
+    {
+      "id": 17535588,
+      "set_number": "LOB-116",
+      "rarity": "common",
+      "name": {
+        "en": "Armored Starfish",
+        "fr": "Étoile de Mer Cuirassée"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 850,
+      "def": 1400,
+      "text": {
+        "en": "A bluish starfish with a solid hide capable of fending off attacks.",
+        "fr": "Étoile de mer bleutée à la peau épaisse capable de repousser les attaques."
+      },
+      "image": {
+        "id": 17535588
+      }
+    },
+    {
+      "id": 55291359,
+      "set_number": "LOB-117",
+      "rarity": "common",
+      "name": {
+        "en": "Succubus Knight",
+        "fr": "Chevalier Succubus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1650,
+      "def": 1300,
+      "text": {
+        "en": "A warrior wizard adept in casting bone-chilling spells.",
+        "fr": "Mage guerrière adepte de la création de sports à vous faire froid dans le dos."
+      },
+      "image": {
+        "id": 55291359
+      }
+    },
+    {
+      "id": 83764718,
+      "set_number": "LOB-118",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Monster Reborn",
+        "fr": "Monster Reborn"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster in either GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 83764718
+      }
+    },
+    {
+      "id": 55144522,
+      "set_number": "LOB-119",
+      "rarity": "rare",
+      "name": {
+        "en": "Pot of Greed",
+        "fr": "Pot de Cupidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards.",
+        "fr": "Piochez 2 cartes."
+      },
+      "image": {
+        "id": 55144522
+      }
+    },
+    {
+      "id": 8124921,
+      "set_number": "LOB-120",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Right Leg of the Forbidden One",
+        "fr": "Jambe Droite de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden right leg sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Jambe droite interdite scellée par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 8124921
+      }
+    },
+    {
+      "id": 44519536,
+      "set_number": "LOB-121",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Left Leg of the Forbidden One",
+        "fr": "Jambe Gauche de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden left leg sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Jambe gauche interdite scellée par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 44519536
+      }
+    },
+    {
+      "id": 70903634,
+      "set_number": "LOB-122",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Right Arm of the Forbidden One",
+        "fr": "Bras Droit de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden right arm sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Bras droit interdit scellé par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 70903634
+      }
+    },
+    {
+      "id": 7902349,
+      "set_number": "LOB-123",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Left Arm of the Forbidden One",
+        "fr": "Bras Gauche de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden left arm sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Bras gauche interdit scellé par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 7902349
+      }
+    },
+    {
+      "id": 33396948,
+      "set_number": "LOB-124",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Exodia the Forbidden One",
+        "fr": "Éxodia l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If you have \"Right Leg of the Forbidden One\", \"Left Leg of the Forbidden One\", \"Right Arm of the Forbidden One\" and \"Left Arm of the Forbidden One\" in addition to this card in your hand, you win the Duel.",
+        "fr": "Si vous avez \"Jambe Droite de l'Interdit\", \"Jambe Gauche de l'Interdit\", \"Bras Droit de l'Interdit\" et \"Bras Gauche de l'Interdit\" en plus de cette carte dans votre main, vous gagnez le Duel."
+      },
+      "image": {
+        "id": 33396948
+      }
+    },
+    {
+      "id": 66889139,
+      "set_number": "LOB-125",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gaia the Dragon Champion",
+        "fr": "Gaïa le Dragon Champion"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 2100,
+      "text": {
+        "en": "\"Gaia The Fierce Knight\" + \"Curse of Dragon\"",
+        "fr": "\"Gaïa le Chevalier Implacable\" + \"Malédiction du Dragon\""
+      },
+      "image": {
+        "id": 66889139
+      }
+    }
+  ]
+}

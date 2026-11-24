@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Legend of Blue Eyes White Dragon — Booster",
+    "fr": "La Légende du Dragon Blanc aux Yeux Bleus — Booster"
+  },
+  "category": "classic",
+  "price": 100,
+  "sets": ["LOB"],
+  "rarity_table": "ygocraft:tcg_standard",
+  "_comment": "Slot 1 : 8 communes. Slot 2 : 1 carte rare ou mieux. Poids 26/6/3/1 => Rare 72 %, Super 17 %, Ultra 8 %, Secrète 3 %.",
+  "slots": [
+    { "count": 8, "weights": { "common": 1 } },
+    { "count": 1, "weights": { "rare": 26, "super_rare": 6, "ultra_rare": 3, "secret_rare": 1 } }
+  ],
+  "cover_card": 89631139
+}

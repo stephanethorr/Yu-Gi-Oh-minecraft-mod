@@ -1,0 +1,20 @@
+package com.ygocraft.mod.client;
+
+import net.fabricmc.api.ClientModInitializer;
+
+/**
+ * Entrypoint client uniquement.
+ * <ol>
+ *   <li>{@code ClientSettings} : config/ygocraft/client.json (aides visuelles, langue des cartes, quota cache).</li>
+ *   <li>{@code CardImageCache} : cache d'illustrations (disque + LRU mémoire) ; {@code tickRenderThread()} appelé à chaque frame.</li>
+ *   <li>{@code ClientCardData} : index des extensions reçu au handshake + cache disque des JSON par hash.</li>
+ *   <li>Écrans : {@code BinderScreen} (collection + decks), {@code DuelScreen}, {@code TradeScreen}, {@code ShopScreen}.</li>
+ *   <li>Récepteurs réseau client (handshake, pages de collection, états/événements de duel, invites de réponse).</li>
+ * </ol>
+ */
+public final class YgoCraftClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        // TODO(étape 3) : ClientSettings.load(); CardImageCache.init(); YgoClientNetworking.init(); …
+    }
+}

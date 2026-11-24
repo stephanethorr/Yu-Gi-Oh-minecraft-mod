@@ -1,0 +1,13 @@
+package com.ygocraft.mod.builtin;
+
+import com.ygocraft.cards.lob.LobScripts;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import com.ygocraft.mod.api.CardScriptProvider;
+
+/** Scripts fournis par YGOCraft lui-même (une ligne par extension). */
+public final class BuiltinCardScripts implements CardScriptProvider {
+    @Override
+    public void registerScripts(CardScriptRegistry registry) {
+        LobScripts.registerAll(registry);
+    }
+}

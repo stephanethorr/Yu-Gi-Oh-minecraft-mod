@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "_comment": "sort = ordre de rareté (0 = la plus commune, sert au repli). pull_as = slot dans lequel la rareté est tirée. card_weight = poids relatif d'une carte dans son slot.",
+  "rarities": {
+    "common":            { "sort": 0, "card_weight": 1.0,  "color": "#FFFFFF", "name": { "en": "Common", "fr": "Commune" } },
+    "short_print":       { "sort": 0, "pull_as": "common", "card_weight": 0.5,  "color": "#FFFFFF", "name": { "en": "Short Print", "fr": "Short Print" } },
+    "super_short_print": { "sort": 0, "pull_as": "common", "card_weight": 0.25, "color": "#FFFFFF", "name": { "en": "Super Short Print", "fr": "Super Short Print" } },
+    "rare":              { "sort": 1, "card_weight": 1.0,  "color": "#C0C0C0", "name": { "en": "Rare", "fr": "Rare" } },
+    "super_rare":        { "sort": 2, "card_weight": 1.0,  "color": "#4FC3F7", "name": { "en": "Super Rare", "fr": "Super Rare" } },
+    "ultra_rare":        { "sort": 3, "card_weight": 1.0,  "color": "#FFD54F", "name": { "en": "Ultra Rare", "fr": "Ultra Rare" } },
+    "secret_rare":       { "sort": 4, "card_weight": 1.0,  "color": "#E1BEE7", "name": { "en": "Secret Rare", "fr": "Rare Secrète" } }
+  }
+}

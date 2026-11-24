@@ -1,0 +1,46 @@
+package com.ygocraft.mod;
+
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import com.ygocraft.mod.api.CardScriptProvider;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Entrypoint commun (client + serveur dédié). Ne JAMAIS référencer de classe client ici.
+ *
+ * Ordre d'initialisation (chaque étape = une classe dédiée, à implémenter étape par étape) :
+ * <ol>
+ *   <li>{@code YgoRegistries} : items (Classeur, Duel Disk, Booster scellé), bloc Table de duel + BlockEntity,
+ *       composants de données (ygocraft:owner).</li>
+ *   <li>{@code YgoNetworking} : payloads (handshake, données de cartes fragmentées, collection paginée,
+ *       actions/états de duel, échanges) + tâche de configuration pour le handshake de version.</li>
+ *   <li>{@code CardDataReloader} : listener de ressources serveur (datapacks ygocraft/…) asynchrone,
+ *       construit un {@code InMemoryCardCatalog} puis le publie atomiquement.</li>
+ *   <li>{@code ServerConfigLoader} : config/ygocraft/server.json (déblocages, banlist, économie…).</li>
+ *   <li>{@code ProfileManager} : chargement à la connexion, sauvegarde asynchrone atomique, flush périodique.</li>
+ *   <li>{@code DuelManager} : duels actifs, timeouts, portée Duel Disk, spectateurs.</li>
+ *   <li>Commandes admin : /ygo reload, /ygo give, /ygo currency, /ygo unlock.</li>
+ * </ol>
+ */
+public final class YgoCraftMod implements ModInitializer {
+    public static final String MOD_ID = "ygocraft";
+    public static final Logger LOG = LoggerFactory.getLogger(MOD_ID);
+
+    /** Registre global des scripts, rempli une fois au démarrage (thread-safe, lecture seule ensuite). */
+    public static final CardScriptRegistry SCRIPTS = new CardScriptRegistry();
+
+    @Override
+    public void onInitialize() {
+        for (var container : FabricLoader.getInstance().getEntrypointContainers("ygocraft:card_scripts", CardScriptProvider.class)) {
+            try {
+                container.getEntrypoint().registerScripts(SCRIPTS);
+            } catch (RuntimeException e) {
+                LOG.error("Card scripts from mod '{}' failed to register", container.getProvider().getMetadata().getId(), e);
+            }
+        }
+        LOG.info("YGOCraft initialised: {} card scripts registered", SCRIPTS.size());
+        // TODO(étape 3) : YgoRegistries.init(); YgoNetworking.init(); CardDataReloader.register(); …
+    }
+}

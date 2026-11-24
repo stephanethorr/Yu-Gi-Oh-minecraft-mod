@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "ygocraft",
+  "version": "${version}",
+  "name": "YGOCraft",
+  "description": "Duels de cartes inspirés de Yu-Gi-Oh! : moteur de règles complet, collection virtuelle, boosters, échanges, Table de duel et Duel Disks.",
+  "authors": ["stephanethorr"],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.ygocraft.mod.YgoCraftMod"],
+    "client": ["com.ygocraft.mod.client.YgoCraftClient"],
+    "ygocraft:card_scripts": ["com.ygocraft.mod.builtin.BuiltinCardScripts"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "custom": {
+    "ygocraft:protocol": ${protocol_version}
+  }
+}
