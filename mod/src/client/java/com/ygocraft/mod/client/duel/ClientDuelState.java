@@ -31,6 +31,7 @@ public final class ClientDuelState {
     private DuelPrompt prompt;
     private final Map<Integer, CardView> byUid = new HashMap<>();
     private final Deque<DuelEvent> pendingAnimations = new ArrayDeque<>();
+    private final Deque<DuelEvent> eventLog = new ArrayDeque<>();      // historique borné (tests, futur journal de duel)
     private String lastErrorKey;
     private DuelClosed closed;
 
@@ -56,6 +57,7 @@ public final class ClientDuelState {
                 byUid.clear();
                 for (CardView c : view.cards()) byUid.put(c.uid(), c);
                 pendingAnimations.addAll(s.events());
+                for (DuelEvent ev : s.events()) { eventLog.addLast(ev); if (eventLog.size() > 256) eventLog.removeFirst(); }
                 return true;
             }
             case DuelPrompt p -> {
@@ -87,6 +89,9 @@ public final class ClientDuelState {
     public CardView card(int uid) { return byUid.get(uid); }
     public String lastErrorKey() { return lastErrorKey; }
     public DuelClosed closed() { return closed; }
+
+    /** Derniers événements reçus (les 256 plus récents), sans les consommer. */
+    public List<DuelEvent> eventLog() { return List.copyOf(eventLog); }
 
     /** Prochain événement à animer, ou null. */
     public DuelEvent pollAnimation() { return pendingAnimations.poll(); }

@@ -29,6 +29,7 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -106,6 +107,7 @@ public final class DuelScreen extends Screen {
 
         drawSlots(g);
         layoutCards(v, me);
+        consumeEvents();
         hoveredUid = -1;
         for (Map.Entry<Integer, Rect> e : cardRects.entrySet()) if (e.getValue().contains(mouseX, mouseY)) hoveredUid = e.getKey();
         // la carte survolée / sélectionnée est dessinée en dernier (par-dessus les autres)
@@ -119,6 +121,8 @@ public final class DuelScreen extends Screen {
         drawPromptAndActions(g, v, me);
         drawButtons(g, mouseX, mouseY);
         if (duel.closed() != null) drawEnd(g, duel.closed(), me);
+        drawDrag(g);
+        drawFloating(g);
         handleAutoPass();
     }
 
@@ -173,6 +177,7 @@ public final class DuelScreen extends Screen {
 
     private void drawCard(GuiGraphicsExtractor g, CardView c, Rect r) {
         if (r == null) return;
+        r = animated(c, r);
         // Effet de survol : la carte se soulève (surtout en main), grossit un peu et projette une ombre.
         boolean hovered = c.uid() == hoveredUid, selected = c.uid() == selectedUid;
         if (hovered || selected) {
@@ -562,13 +567,16 @@ public final class DuelScreen extends Screen {
 
     private UiButton action(String key, Runnable r) { return new UiButton(new Rect(0, 0, 0, 0), Component.translatable(key), r); }
 
-    private void summon(int handUid, int tributes, boolean set) {
-        if (tributes == 0) { send(set ? new Action.SetMonster(handUid, List.of()) : new Action.NormalSummon(handUid, List.of())); return; }
+    private void summon(int handUid, int tributes, boolean set) { summon(handUid, tributes, set, Action.ANY_ZONE); }
+
+    /** @param zone case choisie par glisser-déposer, ou {@link Action#ANY_ZONE} */
+    private void summon(int handUid, int tributes, boolean set, int zone) {
+        if (tributes == 0) { send(set ? new Action.SetMonster(handUid, List.of(), zone) : new Action.NormalSummon(handUid, List.of(), zone)); return; }
         Set<Integer> mine = new HashSet<>();
         for (CardView c : duel.view().cards())
             if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer()) mine.add(c.uid());
-        beginPick(mine, tributes, tributes, chosen -> send(set ? new Action.SetMonster(handUid, chosen)
-                : new Action.NormalSummon(handUid, chosen)), Mode.TRIBUTES);
+        beginPick(mine, tributes, tributes, chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
+                : new Action.NormalSummon(handUid, chosen, zone)), Mode.TRIBUTES);
     }
 
     private void activate(ActivatableEffect e) {
@@ -683,12 +691,227 @@ public final class DuelScreen extends Screen {
                 }
             } else {
                 selectedUid = uid;
+                pressUid = uid; pressX = x; pressY = y; dragX = x; dragY = y;
                 confirmSurrender = false;
             }
             return true;
         }
         if (mode == Mode.IDLE) selectedUid = -1;
         return super.mouseClicked(event, doubleClick);
+    }
+
+    // =========================================================================== glisser-déposer
+
+    private int pressUid = -1;
+    private double pressX, pressY, dragX, dragY;
+    private boolean dragging;
+
+    /** Une cible de dépôt valide : où elle est, et ce qui se passe si on lâche la carte dessus. */
+    private record DropTarget(Rect rect, java.util.function.Consumer<Boolean> onDrop) {}
+
+    /**
+     * Cibles valides pour la carte glissée (le serveur reste seul juge ; ceci ne fait que proposer).
+     * Main → case de Monstre (Invoquer, Maj = Poser) ; Magie/Piège → case Magie-Piège libre
+     * (Magie activable = Activer, sinon Poser ; Maj = Poser) ; monstre en Battle Phase → monstre adverse (attaque),
+     * ou n'importe quelle case adverse si l'adversaire n'a aucun monstre (attaque directe).
+     */
+    private List<DropTarget> dropTargets(int uid) {
+        List<DropTarget> out = new ArrayList<>();
+        DuelView v = duel.view();
+        DuelPrompt prompt = duel.prompt();
+        CardView c = duel.card(uid);
+        if (v == null || c == null || prompt == null || duel.isSpectator() || c.controller() != duel.bottomPlayer()) return out;
+        CardInfo info = c.hidden() ? null : info(c.cardId());
+        boolean open = prompt.kind() == PromptKind.OPEN;
+        boolean main = v.phase().startsWith("MAIN");
+        int me = duel.bottomPlayer();
+
+        if (c.zone() == ZoneType.HAND && info != null && open && main) {
+            if (info.isMonster() && !"fusion".equals(info.subtype())) {
+                int tributes = SummonRules.tributesRequired(info.level());
+                for (int i = 0; i < 5; i++) {
+                    int zone = i;
+                    if (!occupied(ZoneType.MONSTER_ZONE, me, i) || tributes > 0)
+                        out.add(new DropTarget(layout.slot(true, ZoneType.MONSTER_ZONE, i), shift -> summon(uid, tributes, shift, zone)));
+                }
+            } else if (!info.isMonster()) {
+                ActivatableEffect act = prompt.activatable().stream().filter(e -> e.uid() == uid).findFirst().orElse(null);
+                if ("field".equals(info.subtype())) {
+                    out.add(new DropTarget(layout.slot(true, ZoneType.FIELD_ZONE, 0),
+                            shift -> { if (act != null && !shift) activate(act); else send(new Action.SetSpellTrap(uid)); }));
+                } else {
+                    for (int i = 0; i < 5; i++) {
+                        int zone = i;
+                        if (occupied(ZoneType.SPELL_TRAP_ZONE, me, i)) continue;
+                        out.add(new DropTarget(layout.slot(true, ZoneType.SPELL_TRAP_ZONE, i), shift -> {
+                            if (act != null && !shift && "spell".equals(info.kind())) activate(act);
+                            else send(new Action.SetSpellTrap(uid, zone));
+                        }));
+                    }
+                }
+            }
+        }
+        if (c.zone() == ZoneType.MONSTER_ZONE && open && v.phase().startsWith("BATTLE")
+                && c.position() == com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK) {
+            List<CardView> theirs = v.cards().stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE && x.controller() != me).toList();
+            for (CardView t : theirs) {
+                Rect r = cardRects.get(t.uid());
+                if (r != null) out.add(new DropTarget(r, shift -> send(new Action.DeclareAttack(uid, t.uid()))));
+            }
+            if (theirs.isEmpty()) {
+                for (int i = 0; i < 5; i++)
+                    out.add(new DropTarget(layout.slot(false, ZoneType.MONSTER_ZONE, i),
+                            shift -> send(new Action.DeclareAttack(uid, Action.DeclareAttack.DIRECT))));
+            }
+        }
+        return out;
+    }
+
+    private boolean occupied(ZoneType zone, int player, int seq) {
+        return duel.view().cards().stream().anyMatch(x -> x.zone() == zone && x.controller() == player && x.sequence() == seq);
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+        if (pressUid >= 0 && mode == Mode.IDLE) {
+            dragX = event.x();
+            dragY = event.y();
+            if (!dragging && Math.hypot(dragX - pressX, dragY - pressY) > 5 && !dropTargets(pressUid).isEmpty()) dragging = true;
+            return true;
+        }
+        return super.mouseDragged(event, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (dragging) {
+            int uid = pressUid;
+            for (DropTarget t : dropTargets(uid)) {
+                if (t.rect().contains(event.x(), event.y())) { t.onDrop().accept(event.hasShiftDown()); break; }
+            }
+            dragging = false;
+            pressUid = -1;
+            return true;
+        }
+        pressUid = -1;
+        return super.mouseReleased(event);
+    }
+
+    /** Carte qui suit la souris + cases où on peut la lâcher (vert, la case survolée plus vive). */
+    private void drawDrag(GuiGraphicsExtractor g) {
+        if (!dragging) return;
+        for (DropTarget t : dropTargets(pressUid)) {
+            Rect r = t.rect();
+            boolean over = r.contains(dragX, dragY);
+            g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), over ? 0x6040FF70 : 0x2040FF70);
+            g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, over ? 0xFF7CFF9A : 0xA040FF70);
+        }
+        CardView c = duel.card(pressUid);
+        if (c == null) return;
+        int w = layout.cardW, h = layout.cardH;
+        Rect ghost = new Rect((int) dragX - w / 2, (int) dragY - h / 2, w, h);
+        g.fill(ghost.x() + 4, ghost.y() + 6, ghost.x() + w + 4, ghost.y() + h + 6, 0x80000000);
+        ClientImages.CardTexture tex = c.hidden() ? null : ClientImages.small(c.cardId());
+        if (tex != null) blitScaled(g, tex, ghost.x(), ghost.y(), w, h);
+        else g.fill(ghost.x(), ghost.y(), ghost.x() + w, ghost.y() + h, frameColor(info(c.cardId())));
+        g.outline(ghost.x() - 1, ghost.y() - 1, w + 2, h + 2, 0xFFFFF2C0);
+    }
+
+    /** Pour les tests client : simule un glisser-déposer complet d'une carte vers un point de l'écran. */
+    public void testDrag(int uid, double toX, double toY, boolean shift) {
+        Rect from = cardRects.get(uid);
+        if (from == null) return;
+        selectedUid = uid;
+        pressUid = uid;
+        pressX = from.x() + from.w() / 2.0;
+        pressY = from.y() + from.h() / 2.0;
+        dragX = toX;
+        dragY = toY;
+        dragging = !dropTargets(uid).isEmpty();
+        if (!dragging) { pressUid = -1; return; }
+        for (DropTarget t : dropTargets(uid)) {
+            if (t.rect().contains(toX, toY)) { t.onDrop().accept(shift); break; }
+        }
+        dragging = false;
+        pressUid = -1;
+    }
+
+    /** Pour les tests client : rectangle d'une case du terrain. */
+    public Rect testSlot(boolean mine, ZoneType zone, int index) { return layout.slot(mine, zone, index); }
+
+    // =========================================================================== petites animations
+
+    private final Map<Integer, float[]> shownPos = new HashMap<>();        // position affichée (glisse vers la vraie)
+    private int lungeAttacker = -1, lungeTarget = -1;
+    private long lungeStart;
+    private record FloatingText(String text, float x, float y, int color, long start) {}
+    private final List<FloatingText> floating = new ArrayList<>();
+
+    /** Fait glisser la carte depuis sa position précédente (pioche, invocation, retour en main…). */
+    private Rect animated(CardView c, Rect target) {
+        float[] p = shownPos.get(c.uid());
+        if (p == null) {
+            // nouvelle carte à l'écran : elle part de la pioche si elle arrive en main, sinon apparaît sur place
+            Rect from = c.zone() == ZoneType.HAND
+                    ? layout.slot(c.controller() == duel.bottomPlayer(), ZoneType.DECK, 0) : target;
+            p = new float[]{from.x(), from.y()};
+            shownPos.put(c.uid(), p);
+        }
+        p[0] += (target.x() - p[0]) * 0.22f;
+        p[1] += (target.y() - p[1]) * 0.22f;
+        if (Math.abs(target.x() - p[0]) < 0.5f && Math.abs(target.y() - p[1]) < 0.5f) { p[0] = target.x(); p[1] = target.y(); }
+        Rect r = new Rect(Math.round(p[0]), Math.round(p[1]), target.w(), target.h());
+        // l'attaquant fonce vers sa cible puis revient (0,45 s)
+        if (c.uid() == lungeAttacker) {
+            float t = (System.currentTimeMillis() - lungeStart) / 450f;
+            if (t >= 1) lungeAttacker = -1;
+            else {
+                Rect to = lungeTarget >= 0 ? cardRects.get(lungeTarget) : layout.oppLp;
+                if (to != null) {
+                    float k = (float) Math.sin(Math.PI * t) * 0.7f;
+                    r = new Rect(Math.round(r.x() + (to.x() + to.w() / 2f - r.x() - r.w() / 2f) * k),
+                            Math.round(r.y() + (to.y() + to.h() / 2f - r.y() - r.h() / 2f) * k), r.w(), r.h());
+                }
+            }
+        }
+        return r;
+    }
+
+    /** Consomme les événements reçus pour déclencher les effets visuels. */
+    private void consumeEvents() {
+        if (duel.view() == null) return;
+        int me = duel.bottomPlayer();
+        for (var ev = duel.pollAnimation(); ev != null; ev = duel.pollAnimation()) {
+            switch (ev) {
+                case com.ygocraft.engine.event.DuelEvent.AttackDeclared a -> {
+                    lungeAttacker = a.attackerUid();
+                    lungeTarget = a.targetUid();
+                    lungeStart = System.currentTimeMillis();
+                }
+                case com.ygocraft.engine.event.DuelEvent.LifePointsChanged l -> {
+                    int delta = l.newLp() - l.oldLp();
+                    Rect panel = l.player() == me ? layout.myLp : layout.oppLp;
+                    floating.add(new FloatingText((delta > 0 ? "+" : "") + delta, panel.x() + panel.w() - 50,
+                            panel.y() + (l.player() == me ? -6 : panel.h() + 4), delta < 0 ? RED : GREEN, System.currentTimeMillis()));
+                }
+                default -> { }
+            }
+        }
+    }
+
+    /** Dégâts / soins qui montent en s'estompant pendant 1,4 s. */
+    private void drawFloating(GuiGraphicsExtractor g) {
+        long now = System.currentTimeMillis();
+        floating.removeIf(f -> now - f.start() > 1400);
+        for (FloatingText f : floating) {
+            float t = (now - f.start()) / 1400f;
+            int alpha = (int) (255 * (1 - t * t));
+            g.pose().pushMatrix();
+            g.pose().translate(f.x(), f.y() - 18 * t);
+            g.pose().scale(1.5f, 1.5f);
+            g.text(font, f.text(), 0, 0, (Math.max(alpha, 8) << 24) | (f.color() & 0xFFFFFF), true);
+            g.pose().popMatrix();
+        }
     }
 
     private void send(Action action) {

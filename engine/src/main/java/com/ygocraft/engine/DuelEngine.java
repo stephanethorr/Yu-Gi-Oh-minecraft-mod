@@ -155,11 +155,11 @@ public final class DuelEngine {
             case Action.Pass p -> pass(player);
             case Action.Activate a -> activate(player, a);
             case Action.NextPhase n -> nextPhase(player);
-            case Action.NormalSummon s -> normalSummon(player, s.handUid(), s.tributeUids(), false);
-            case Action.SetMonster s -> normalSummon(player, s.handUid(), s.tributeUids(), true);
+            case Action.NormalSummon s -> normalSummon(player, s.handUid(), s.tributeUids(), false, s.zone());
+            case Action.SetMonster s -> normalSummon(player, s.handUid(), s.tributeUids(), true, s.zone());
             case Action.FlipSummon f -> flipSummon(player, f.uid());
             case Action.ChangePosition c -> changePosition(player, c.uid());
-            case Action.SetSpellTrap s -> setSpellTrap(player, s.handUid());
+            case Action.SetSpellTrap s -> setSpellTrap(player, s.handUid(), s.zone());
             case Action.DeclareAttack d -> declareAttack(player, d.attackerUid(), d.targetUid());
         };
         if (error != null) {
@@ -180,7 +180,7 @@ public final class DuelEngine {
         return null;
     }
 
-    private String normalSummon(int player, int handUid, List<Integer> tributeUids, boolean set) {
+    private String normalSummon(int player, int handUid, List<Integer> tributeUids, boolean set, int wantedZone) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance c = state.card(handUid);
@@ -197,7 +197,9 @@ public final class DuelEngine {
         if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
 
         for (int t : tributeUids) moveCard(state.card(t), ZoneType.GRAVEYARD, -1);
-        moveCard(c, ZoneType.MONSTER_ZONE, ps.freeMonsterZone(), player);
+        // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
+        int zone = wantedZone >= 0 && wantedZone < PlayerState.MONSTER_ZONES && ps.monsterZone(wantedZone) == null ? wantedZone : ps.freeMonsterZone();
+        moveCard(c, ZoneType.MONSTER_ZONE, zone, player);
         c.setPosition(set ? BattlePosition.FACE_DOWN_DEFENSE : BattlePosition.FACE_UP_ATTACK);
         c.setTurnPlaced(state.turnNumber());
         c.markSummonedThisTurn();
@@ -243,7 +245,7 @@ public final class DuelEngine {
         return null;
     }
 
-    private String setSpellTrap(int player, int handUid) {
+    private String setSpellTrap(int player, int handUid, int wantedZone) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance c = state.card(handUid);
@@ -253,7 +255,8 @@ public final class DuelEngine {
             if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
             moveCard(c, ZoneType.FIELD_ZONE, 0, player);
         } else {
-            int zone = ps.freeSpellTrapZone();
+            int zone = wantedZone >= 0 && wantedZone < PlayerState.SPELL_TRAP_ZONES && ps.spellTrapZone(wantedZone) == null
+                    ? wantedZone : ps.freeSpellTrapZone();
             if (zone < 0) return E_NO_ZONE;
             moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
         }

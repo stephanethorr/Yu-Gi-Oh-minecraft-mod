@@ -73,6 +73,22 @@ class DuelEngineTest {
     }
 
     @Test
+    void chosenZoneIsHonouredWhenFree() {
+        DuelDeck mixed = new DuelDeck(java.util.stream.Stream.concat(
+                java.util.Collections.nCopies(20, BEAVER_WARRIOR.id()).stream(),
+                java.util.Collections.nCopies(20, TRAP_HOLE.id()).stream()).toList(), List.of());
+        DuelEngine e = newEngine(mixed, deckOf(MYSTIC_HORSEMAN, 40));
+        int monster = e.state().player(0).hand().stream().filter(c -> c.data.isMonster()).findFirst().orElseThrow().uid;
+        ok(e.submit(0, new Action.NormalSummon(monster, List.of(), 3)));
+        assertEquals(3, e.state().card(monster).sequence(), "posé dans la case glissée");
+        e.state().player(0).hand().stream().filter(c -> c.data.isTrap()).findFirst().ifPresent(trap -> {
+            ok(e.submit(1, new Action.Pass()));
+            ok(e.submit(0, new Action.SetSpellTrap(trap.uid, 4)));
+            assertEquals(4, e.state().card(trap.uid).sequence());
+        });
+    }
+
+    @Test
     void tributeSummonRequiresTributes() {
         DuelEngine e = newEngine(deckOf(GAIA, 40), deckOf(MYSTIC_HORSEMAN, 40));
         SubmitResult r = e.submit(0, new Action.NormalSummon(firstInHand(e, 0), List.of()));

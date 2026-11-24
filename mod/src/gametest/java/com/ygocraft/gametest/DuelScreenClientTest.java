@@ -86,22 +86,25 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
 
             List<CardView> attackers = myAttackers(me);
             if (attackers.isEmpty()) throw new AssertionError("Aucun monstre en position d'attaque pour tester l'attaque");
-            while (YgoClientNetworking.DUEL.pollAnimation() != null) { /* on vide les événements déjà reçus */ }
+            int logBefore = YgoClientNetworking.DUEL.eventLog().size();
             int attacker = attackers.getFirst().uid();
-            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(attacker));
-            ctx.waitTicks(2);
-            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.action.attack"));
-            ctx.waitTicks(2);
-            ctx.takeScreenshot("07_choix_de_la_cible");
-            YgoClientNetworking.DUEL.view().cards().stream()
-                    .filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() != me).findFirst()
-                    .ifPresent(target -> ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(target.uid())));
+            var target = YgoClientNetworking.DUEL.view().cards().stream()
+                    .filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() != me).findFirst();
+            // GLISSER-DÉPOSER : notre monstre lâché sur le monstre adverse (ou sur le terrain adverse = attaque directe)
+            ctx.runOnClient(mc -> {
+                DuelScreen s = (DuelScreen) mc.gui.screen();
+                var r = target.isPresent() ? s.testCardRects().get(target.get().uid())
+                        : s.testSlot(false, ZoneType.MONSTER_ZONE, 2);
+                s.testDrag(attacker, r.x() + r.w() / 2.0, r.y() + r.h() / 2.0, false);
+            });
+            ctx.waitTicks(8);
+            ctx.takeScreenshot("07_attaque_animee");
             ctx.waitTicks(40);
             ctx.takeScreenshot("08_apres_attaque");
-            boolean attacked = false;
-            for (var ev = YgoClientNetworking.DUEL.pollAnimation(); ev != null; ev = YgoClientNetworking.DUEL.pollAnimation())
-                if (ev instanceof com.ygocraft.engine.event.DuelEvent.AttackDeclared a && a.attackerUid() == attacker) attacked = true;
-            if (!attacked) throw new AssertionError("L'attaque n'a pas été déclarée (erreur : "
+            var log = YgoClientNetworking.DUEL.eventLog();
+            boolean attacked = log.subList(Math.min(logBefore, log.size()), log.size()).stream().anyMatch(ev ->
+                    ev instanceof com.ygocraft.engine.event.DuelEvent.AttackDeclared a && a.attackerUid() == attacker);
+            if (!attacked) throw new AssertionError("L'attaque par glisser-déposer n'a pas été déclarée (erreur : "
                     + YgoClientNetworking.DUEL.lastErrorKey() + ")");
 
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)
@@ -134,7 +137,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 .filter(v -> v.zone() == ZoneType.HAND && v.controller() == me).toList()) {
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(c.uid()));
             ctx.waitTicks(2);
-            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.action.summon"));
+            ctx.runOnClient(mc -> { DuelScreen s = (DuelScreen) mc.gui.screen(); var z = s.testSlot(true, ZoneType.MONSTER_ZONE, 3);
+                s.testDrag(c.uid(), z.x() + z.w() / 2.0, z.y() + z.h() / 2.0, false); });   // glisser vers la case 4
             ctx.waitTicks(10);
             if (!myAttackers(me).isEmpty()) return;
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.cancel"));

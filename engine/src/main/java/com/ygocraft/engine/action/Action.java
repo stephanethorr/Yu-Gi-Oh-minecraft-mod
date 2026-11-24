@@ -9,14 +9,22 @@ import java.util.List;
  */
 public sealed interface Action {
 
-    /** Invocation Normale ; si {@code tributeUids} non vide → Invocation Sacrifice. */
-    record NormalSummon(int handUid, List<Integer> tributeUids) implements Action {
+    /** Zone non précisée : le moteur prend la première libre. */
+    int ANY_ZONE = -1;
+
+    /**
+     * Invocation Normale ; si {@code tributeUids} non vide → Invocation Sacrifice.
+     * {@code zone} = case choisie (glisser-déposer) ou {@link #ANY_ZONE}.
+     */
+    record NormalSummon(int handUid, List<Integer> tributeUids, int zone) implements Action {
         public NormalSummon { tributeUids = List.copyOf(tributeUids); }
+        public NormalSummon(int handUid, List<Integer> tributeUids) { this(handUid, tributeUids, ANY_ZONE); }
     }
 
     /** Pose d'un monstre en Verso DEF (avec sacrifices si Niveau 5+). */
-    record SetMonster(int handUid, List<Integer> tributeUids) implements Action {
+    record SetMonster(int handUid, List<Integer> tributeUids, int zone) implements Action {
         public SetMonster { tributeUids = List.copyOf(tributeUids); }
+        public SetMonster(int handUid, List<Integer> tributeUids) { this(handUid, tributeUids, ANY_ZONE); }
     }
 
     /** Invocation par Retournement (Flip Summon) d'un monstre Verso DEF. */
@@ -26,7 +34,9 @@ public sealed interface Action {
     record ChangePosition(int uid) implements Action {}
 
     /** Pose d'une Magie/Piège face verso. */
-    record SetSpellTrap(int handUid) implements Action {}
+    record SetSpellTrap(int handUid, int zone) implements Action {
+        public SetSpellTrap(int handUid) { this(handUid, ANY_ZONE); }
+    }
 
     /** Activation d'une carte ou d'un effet ; les cibles correspondent à la partie avant « ; ». */
     record Activate(int uid, String effectKey, List<Integer> targetUids) implements Action {

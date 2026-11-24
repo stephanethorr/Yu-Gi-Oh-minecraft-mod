@@ -81,11 +81,11 @@ public final class ProtocolCodec {
 
     static void writeAction(WireWriter w, Action a) {
         switch (a) {
-            case Action.NormalSummon s -> w.varInt(0).varInt(s.handUid()).intList(s.tributeUids());
-            case Action.SetMonster s -> w.varInt(1).varInt(s.handUid()).intList(s.tributeUids());
+            case Action.NormalSummon s -> w.varInt(0).varInt(s.handUid()).intList(s.tributeUids()).varInt(s.zone());
+            case Action.SetMonster s -> w.varInt(1).varInt(s.handUid()).intList(s.tributeUids()).varInt(s.zone());
             case Action.FlipSummon f -> w.varInt(2).varInt(f.uid());
             case Action.ChangePosition c -> w.varInt(3).varInt(c.uid());
-            case Action.SetSpellTrap s -> w.varInt(4).varInt(s.handUid());
+            case Action.SetSpellTrap s -> w.varInt(4).varInt(s.handUid()).varInt(s.zone());
             case Action.Activate ac -> w.varInt(5).varInt(ac.uid()).string(ac.effectKey()).intList(ac.targetUids());
             case Action.DeclareAttack d -> w.varInt(6).varInt(d.attackerUid()).varInt(d.targetUid());
             case Action.Pass p -> w.varInt(7);
@@ -96,11 +96,11 @@ public final class ProtocolCodec {
 
     static Action readAction(WireReader r) {
         return switch (r.varInt()) {
-            case 0 -> new Action.NormalSummon(r.varInt(), r.intList());
-            case 1 -> new Action.SetMonster(r.varInt(), r.intList());
+            case 0 -> new Action.NormalSummon(r.varInt(), r.intList(), r.varInt());
+            case 1 -> new Action.SetMonster(r.varInt(), r.intList(), r.varInt());
             case 2 -> new Action.FlipSummon(r.varInt());
             case 3 -> new Action.ChangePosition(r.varInt());
-            case 4 -> new Action.SetSpellTrap(r.varInt());
+            case 4 -> new Action.SetSpellTrap(r.varInt(), r.varInt());
             case 5 -> new Action.Activate(r.varInt(), r.string(), r.intList());
             case 6 -> new Action.DeclareAttack(r.varInt(), r.varInt());
             case 7 -> new Action.Pass();
