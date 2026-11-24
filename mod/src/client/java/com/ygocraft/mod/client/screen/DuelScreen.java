@@ -456,6 +456,39 @@ public final class DuelScreen extends Screen {
         selectedUid = -1;
     }
 
+    // =========================================================================== accès pour les tests automatisés
+
+    /** Positions des cartes affichées à la dernière image (tests client). */
+    public Map<Integer, Rect> testCardRects() { return Map.copyOf(cardRects); }
+
+    /** Clés de traduction des boutons affichés à la dernière image (tests client). */
+    public List<String> testButtonKeys() {
+        List<String> keys = new ArrayList<>();
+        for (UiButton b : buttons)
+            if (b.label().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) keys.add(t.getKey());
+        return keys;
+    }
+
+    /** Simule un clic au centre d'une carte (passe par le vrai code de clic). */
+    public boolean testClickCard(int uid) {
+        Rect r = cardRects.get(uid);
+        if (r == null) return false;
+        return mouseClicked(new MouseButtonEvent(r.x() + r.w() / 2.0, r.y() + r.h() / 2.0,
+                new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+    }
+
+    /** Simule un clic sur le bouton portant cette clé de traduction. */
+    public boolean testClickButton(String key) {
+        for (UiButton b : List.copyOf(buttons)) {
+            if (b.label().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t && t.getKey().equals(key)) {
+                Rect r = b.rect();
+                return mouseClicked(new MouseButtonEvent(r.x() + r.w() / 2.0, r.y() + r.h() / 2.0,
+                        new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+            }
+        }
+        return false;
+    }
+
     // =========================================================================== utilitaires
 
     private static CardInfo info(long cardId) {

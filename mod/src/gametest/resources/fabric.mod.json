@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ygocraft-gametest",
+  "version": "1.0.0",
+  "name": "YGOCraft client tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["com.ygocraft.gametest.DuelScreenClientTest"]
+  },
+  "depends": {
+    "ygocraft": "*"
+  }
+}

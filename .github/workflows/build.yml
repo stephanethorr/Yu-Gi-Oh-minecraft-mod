@@ -47,6 +47,22 @@ jobs:
           grep -q 'YGOCraft: loaded 126 cards' server.log
           grep -q 'Done (' server.log
 
+      - name: Test du vrai client Minecraft (écran virtuel + captures)
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers libgl1-mesa-dri > /dev/null
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle :mod:runClientGameTest --console=plain 2>&1 | tee client.log | grep -E 'YGOCraft|ygocraft|ERROR|Exception|FAIL|passed|failed' | head -80
+
+      - name: Captures d'écran du test client
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            mod/build/run/clientGameTest/screenshots/
+            client.log
+          if-no-files-found: warn
+
       - name: Jar disponible en artefact
         uses: actions/upload-artifact@v4
         with:
