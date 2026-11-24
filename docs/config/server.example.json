@@ -30,6 +30,7 @@
   "economy": {
     "currency_name": { "en": "Duel Points", "fr": "Points de Duel" },
     "starting_balance": 500,
+    "welcome_boosters": 3,
     "win_reward": 100,
     "loss_reward": 30,
     "daily_login_reward": 50,
@@ -62,7 +63,7 @@
 
   "images": {
     "_comment": "Envoyé aux clients au handshake. {id} = passcode. Mettre l'URL d'un miroir perso pour ne pas solliciter l'API publique.",
-    "full": "https://images.ygoprodeck.com/images/cards/{id}.jpg",
+    "full": "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg",
     "small": "https://images.ygoprodeck.com/images/cards_small/{id}.jpg",
     "max_requests_per_second": 10
   },

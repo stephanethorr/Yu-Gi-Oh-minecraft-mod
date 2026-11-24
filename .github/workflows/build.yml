@@ -46,6 +46,8 @@ jobs:
           echo "----- fin du journal serveur -----"; tail -60 server.log
           grep -q 'YGOCraft: loaded 126 cards' server.log
           grep -q 'Done (' server.log
+          grep -q 'YGOCraft config loaded' server.log
+          test -f mod/run/config/ygocraft/server.json
 
       - name: Test du vrai client Minecraft (écran virtuel + captures)
         run: |

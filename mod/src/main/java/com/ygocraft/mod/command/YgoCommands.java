@@ -37,6 +37,13 @@ public final class YgoCommands {
                             ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
                             return reply(ctx.getSource(), DuelManager.get().challenge(p, target));
                         })))
+                .then(Commands.literal("reloadconfig")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(ctx -> {
+                            CommandSourceStack src = ctx.getSource();
+                            com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(src.getServer(), key -> reply(src, key));
+                            return 1;
+                        }))
                 .then(Commands.literal("me").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var profile = com.ygocraft.mod.profile.ProfileManager.get().online(p.getUUID());

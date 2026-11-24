@@ -5,7 +5,6 @@ import com.ygocraft.core.booster.BoosterOpener;
 import com.ygocraft.core.profile.FileProfileStore;
 import com.ygocraft.core.profile.PlayerProfile;
 import com.ygocraft.core.profile.StarterKit;
-import com.ygocraft.core.rules.UnlockPolicy;
 import com.ygocraft.mod.YgoCraftMod;
 import com.ygocraft.mod.data.CardDataReloader;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -85,9 +84,9 @@ public final class ProfileManager {
             YgoCraftMod.LOG.warn("No classic booster loaded: welcome gift postponed for {}", player.getName().getString());
             return;
         }
-        // TODO(étape 3) : règle de déblocage + réglages du cadeau issus de config/ygocraft/server.json
-        BoosterOpener opener = new BoosterOpener(data.catalog(), UnlockPolicy.everythingUnlocked(), data.rarities());
-        var cards = StarterKit.grantIfNeeded(p, StarterKit.Settings.DEFAULT, opener, welcome, new SplittableRandom());
+        var config = com.ygocraft.mod.config.ServerConfigLoader.get();
+        BoosterOpener opener = new BoosterOpener(data.catalog(), config.unlock().policy(java.time.LocalDate.now()), data.rarities());
+        var cards = StarterKit.grantIfNeeded(p, config.economy().starter(), opener, welcome, new SplittableRandom());
         store.save(p);
         player.sendSystemMessage(Component.translatable("ygocraft.profile.welcome", cards.size(), p.wallet()));
         YgoCraftMod.LOG.info("Welcome gift for {}: {} cards, {} currency", player.getName().getString(), cards.size(), p.wallet());

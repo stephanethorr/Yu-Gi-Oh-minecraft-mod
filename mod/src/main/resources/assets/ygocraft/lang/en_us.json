@@ -69,6 +69,8 @@
   "ygocraft.profile.welcome": "Welcome to YGOCraft! You receive %s cards (welcome boosters) and a balance of %s.",
   "ygocraft.profile.summary": "Balance: %s · Cards: %s (%s unique) · Decks: %s",
   "ygocraft.command.error.profile_loading": "Your profile is still loading, try again in a moment.",
+  "ygocraft.config.reloaded": "YGOCraft configuration reloaded.",
+  "ygocraft.config.error.reload": "Could not reload config/ygocraft/server.json (see console): the previous configuration stays active.",
   "ygocraft.ui.level": "Lv. %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Preparing the duel…",

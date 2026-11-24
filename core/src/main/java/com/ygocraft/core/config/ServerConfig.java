@@ -1,0 +1,48 @@
+package com.ygocraft.core.config;
+
+import com.ygocraft.core.profile.StarterKit;
+import com.ygocraft.core.rules.Banlist;
+import com.ygocraft.core.rules.DeckRules;
+import com.ygocraft.core.rules.UnlockPolicy;
+
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Configuration serveur ({@code config/ygocraft/server.json}), immuable. Rechargée à chaud par
+ * {@code /ygo reloadconfig} : les nouveaux objets remplacent les anciens d'un bloc.
+ */
+public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlistInDuels, DeckRules deckRules,
+                           Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl) {
+
+    /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */
+    public record Unlock(String mode, LocalDate currentDate, LocalDate startRealDate, LocalDate startFormatDate,
+                         int daysPerStep, int stepMonths, Set<String> forceUnlock, Set<String> forceLock) {
+
+        /** Date « du format » effective aujourd'hui (fixe, ou avancée par paliers en mode progressif). */
+        public LocalDate formatDate(LocalDate today) {
+            if (!"progressive".equals(mode)) return currentDate;
+            long days = Math.max(0, ChronoUnit.DAYS.between(startRealDate, today));
+            long steps = days / Math.max(1, daysPerStep);
+            return startFormatDate.plusMonths(steps * stepMonths);
+        }
+
+        public UnlockPolicy policy(LocalDate today) {
+            return new UnlockPolicy(formatDate(today), forceUnlock, forceLock);
+        }
+    }
+
+    public record Economy(String currencyNameFr, String currencyNameEn, long startingBalance, int welcomeBoosters,
+                          long winReward, long lossReward, long dailyLoginReward, long maxBalance) {
+        public StarterKit.Settings starter() { return new StarterKit.Settings(startingBalance, welcomeBoosters); }
+    }
+
+    public record Boosters(boolean shopEnabled, List<String> allowedCategories, Set<String> disabled) {}
+
+    public record Duel(int startingLp, int startingHand, int turnTimeoutSeconds, int responseTimeoutSeconds,
+                       int duelDiskMaxRange, int leaveGraceSeconds, int spectatorRange) {}
+
+    public record Images(String full, String small, int maxRequestsPerSecond) {}
+}

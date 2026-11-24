@@ -1,0 +1,165 @@
+package com.ygocraft.core.config;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.ygocraft.core.rules.Banlist;
+import com.ygocraft.core.rules.DeckRules;
+
+import java.io.Reader;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Lecture tolérante de {@code server.json} : tout champ absent prend sa valeur par défaut, et chaque
+ * valeur invalide est signalée dans {@link Result#warnings()} (affichées dans la console) sans bloquer
+ * le démarrage. Un fichier illisible (JSON cassé) lève une exception : le serveur garde alors l'ancienne config.
+ */
+public final class ServerConfigParser {
+    private ServerConfigParser() {}
+
+    public record Result(ServerConfig config, List<String> warnings) {}
+
+    public static Result parse(Reader reader) {
+        JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+        List<String> w = new ArrayList<>();
+
+        JsonObject u = obj(root, "unlock");
+        JsonObject prog = obj(u, "progressive");
+        String mode = str(u, "mode", "fixed");
+        if (!mode.equals("fixed") && !mode.equals("progressive")) {
+            w.add("unlock.mode '" + mode + "' inconnu (fixed|progressive) : 'fixed' utilisé");
+            mode = "fixed";
+        }
+        ServerConfig.Unlock unlock = new ServerConfig.Unlock(mode,
+                date(u, "current_date", LocalDate.of(2002, 3, 8), w),
+                date(prog, "start_real_date", LocalDate.now(), w),
+                date(prog, "start_format_date", LocalDate.of(2002, 3, 8), w),
+                positive(prog, "days_per_step", 14, w), positive(prog, "step_months", 3, w),
+                strings(u, "force_unlock"), strings(u, "force_lock"));
+
+        JsonObject b = obj(root, "banlist");
+        Banlist banlist = new Banlist(ids(b, "forbidden", w), ids(b, "limited", w), ids(b, "semi_limited", w));
+
+        JsonObject d = obj(root, "deck_rules");
+        DeckRules rules = new DeckRules(positive(d, "min_main", 40, w), positive(d, "max_main", 60, w),
+                nonNegative(d, "max_extra", 15, w), nonNegative(d, "max_side", 15, w), positive(d, "max_copies", 3, w),
+                bool(d, "require_unlocked_cards", true));
+        if (rules.minMain() > rules.maxMain()) w.add("deck_rules.min_main > max_main");
+
+        JsonObject e = obj(root, "economy");
+        JsonObject currency = obj(e, "currency_name");
+        ServerConfig.Economy economy = new ServerConfig.Economy(str(currency, "fr", "Points de Duel"),
+                str(currency, "en", "Duel Points"), nonNegative(e, "starting_balance", 500, w),
+                nonNegative(e, "welcome_boosters", 3, w), nonNegative(e, "win_reward", 100, w),
+                nonNegative(e, "loss_reward", 30, w), nonNegative(e, "daily_login_reward", 50, w),
+                positive(e, "max_balance", 1_000_000, w));
+
+        JsonObject bo = obj(root, "boosters");
+        List<String> categories = new ArrayList<>(strings(bo, "allowed_categories"));
+        if (categories.isEmpty()) categories.add("classic");
+        ServerConfig.Boosters boosters = new ServerConfig.Boosters(bool(bo, "shop_enabled", true), List.copyOf(categories),
+                strings(bo, "disabled"));
+
+        JsonObject du = obj(root, "duel");
+        int range = positive(du, "duel_disk_max_range", 15, w);
+        if (range < 10 || range > 20) {
+            w.add("duel.duel_disk_max_range doit être entre 10 et 20 : " + range + " ramené dans l'intervalle");
+            range = Math.clamp(range, 10, 20);
+        }
+        ServerConfig.Duel duel = new ServerConfig.Duel(positive(du, "starting_lp", 8000, w), positive(du, "starting_hand", 5, w),
+                positive(du, "turn_timeout_seconds", 180, w), positive(du, "response_timeout_seconds", 30, w),
+                range, positive(du, "leave_grace_seconds", 10, w), positive(du, "spectator_range", 32, w));
+
+        JsonObject im = obj(root, "images");
+        ServerConfig.Images images = new ServerConfig.Images(
+                str(im, "full", "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg"),
+                str(im, "small", "https://images.ygoprodeck.com/images/cards_small/{id}.jpg"),
+                positive(im, "max_requests_per_second", 10, w));
+        for (String url : List.of(images.full(), images.small()))
+            if (!url.contains("{id}")) w.add("images : l'URL '" + url + "' ne contient pas {id}");
+
+        String download = str(obj(root, "client_requirement"), "download_url",
+                "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
+
+        return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), rules, economy,
+                boosters, duel, images, download), List.copyOf(w));
+    }
+
+    // ------------------------------------------------------------------ lecture tolérante
+
+    private static JsonObject obj(JsonObject o, String key) {
+        JsonElement e = o == null ? null : o.get(key);
+        return e != null && e.isJsonObject() ? e.getAsJsonObject() : new JsonObject();
+    }
+
+    private static String str(JsonObject o, String key, String def) {
+        JsonElement e = o.get(key);
+        return e != null && e.isJsonPrimitive() ? e.getAsString() : def;
+    }
+
+    private static boolean bool(JsonObject o, String key, boolean def) {
+        JsonElement e = o.get(key);
+        return e != null && e.isJsonPrimitive() ? e.getAsBoolean() : def;
+    }
+
+    private static int positive(JsonObject o, String key, int def, List<String> w) {
+        long v = number(o, key, def, w);
+        if (v <= 0) { w.add(key + " doit être > 0 : " + def + " utilisé"); return def; }
+        return (int) Math.min(v, Integer.MAX_VALUE);
+    }
+
+    private static int nonNegative(JsonObject o, String key, int def, List<String> w) {
+        long v = number(o, key, def, w);
+        if (v < 0) { w.add(key + " doit être >= 0 : " + def + " utilisé"); return def; }
+        return (int) Math.min(v, Integer.MAX_VALUE);
+    }
+
+    private static long number(JsonObject o, String key, long def, List<String> w) {
+        JsonElement e = o.get(key);
+        if (e == null) return def;
+        try {
+            return e.getAsLong();
+        } catch (RuntimeException ex) {
+            w.add(key + " n'est pas un nombre : " + def + " utilisé");
+            return def;
+        }
+    }
+
+    private static LocalDate date(JsonObject o, String key, LocalDate def, List<String> w) {
+        JsonElement e = o.get(key);
+        if (e == null) return def;
+        try {
+            return LocalDate.parse(e.getAsString());
+        } catch (RuntimeException ex) {
+            w.add(key + " : date invalide '" + e + "' (format AAAA-MM-JJ) : " + def + " utilisé");
+            return def;
+        }
+    }
+
+    private static Set<String> strings(JsonObject o, String key) {
+        Set<String> out = new LinkedHashSet<>();
+        JsonElement e = o.get(key);
+        if (e != null && e.isJsonArray()) for (JsonElement x : e.getAsJsonArray()) out.add(x.getAsString().trim());
+        return Set.copyOf(out);
+    }
+
+    private static Set<Long> ids(JsonObject o, String key, List<String> w) {
+        Set<Long> out = new LinkedHashSet<>();
+        JsonElement e = o.get(key);
+        if (e != null && e.isJsonArray()) {
+            for (JsonElement x : (JsonArray) e) {
+                try {
+                    out.add(x.getAsLong());
+                } catch (RuntimeException ex) {
+                    w.add("banlist." + key + " : ID de carte invalide " + x);
+                }
+            }
+        }
+        return Set.copyOf(out);
+    }
+}

@@ -108,8 +108,10 @@ public final class DuelManager {
         server = srv;
         String id = UUID.randomUUID().toString();
         long seed = ThreadLocalRandom.current().nextLong();
-        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, DuelConfig.STANDARD, seed);
-        DuelSession session = new DuelSession(id, a, b, List.of(nameA, nameB), engine, DuelSession.Timeouts.STANDARD);
+        var cfg = com.ygocraft.mod.config.ServerConfigLoader.get().duel();
+        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(cfg.startingLp(), cfg.startingHand(), false), seed);
+        DuelSession session = new DuelSession(id, a, b, List.of(nameA, nameB), engine,
+                new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         duels.put(id, session);
         duelOf.put(a, id);
         if (bot) botOf.put(id, b); else duelOf.put(b, id);

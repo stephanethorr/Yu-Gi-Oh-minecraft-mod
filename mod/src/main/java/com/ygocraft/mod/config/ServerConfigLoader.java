@@ -1,0 +1,89 @@
+package com.ygocraft.mod.config;
+
+import com.ygocraft.core.config.ServerConfig;
+import com.ygocraft.core.config.ServerConfigParser;
+import com.ygocraft.mod.YgoCraftMod;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.server.MinecraftServer;
+
+import java.io.InputStream;
+import java.io.Reader;
+import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Charge {@code config/ygocraft/server.json} (créé à partir du modèle par défaut s'il n'existe pas).
+ * Valeurs invalides → avertissements dans la console + valeur par défaut. JSON illisible → la config
+ * précédente reste active. {@code /ygo reloadconfig} relit le fichier hors du thread serveur.
+ */
+public final class ServerConfigLoader {
+    private ServerConfigLoader() {}
+
+    private static final String DEFAULT_RESOURCE = "/ygocraft/server.default.json";
+    private static volatile ServerConfig current = parseDefault();
+
+    public static ServerConfig get() { return current; }
+
+    public static Path path() { return FabricLoader.getInstance().getConfigDir().resolve("ygocraft").resolve("server.json"); }
+
+    public static void init() {
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            try {
+                current = load();
+            } catch (Exception e) {
+                YgoCraftMod.LOG.error("Invalid {} — default configuration used: {}", path(), e.getMessage());
+            }
+        });
+    }
+
+    /** Relit la config hors du thread serveur ; {@code onDone} reçoit la clé du message à afficher. */
+    public static void reloadAsync(MinecraftServer server, java.util.function.Consumer<String> onDone) {
+        CompletableFuture.supplyAsync(ServerConfigLoader::load).whenComplete((cfg, err) -> server.execute(() -> {
+            if (err != null) {
+                YgoCraftMod.LOG.error("Could not reload {}: {}", path(), err.getMessage());
+                onDone.accept("ygocraft.config.error.reload");
+            } else {
+                current = cfg;
+                onDone.accept("ygocraft.config.reloaded");
+            }
+        }));
+    }
+
+    private static ServerConfig load() {
+        Path file = path();
+        try {
+            if (!Files.exists(file)) {
+                Files.createDirectories(file.getParent());
+                try (InputStream in = ServerConfigLoader.class.getResourceAsStream(DEFAULT_RESOURCE)) {
+                    Files.copy(in, file);
+                }
+                YgoCraftMod.LOG.info("Created default YGOCraft config at {}", file);
+            }
+            ServerConfigParser.Result r;
+            try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
+                r = ServerConfigParser.parse(reader);
+            }
+            r.warnings().forEach(w -> YgoCraftMod.LOG.warn("server.json : {}", w));
+            ServerConfig c = r.config();
+            YgoCraftMod.LOG.info("YGOCraft config loaded: format date {} ({}), {} forbidden / {} limited cards, LP {}",
+                    c.unlock().formatDate(LocalDate.now()), c.unlock().mode(), c.banlist().forbidden().size(),
+                    c.banlist().limited().size(), c.duel().startingLp());
+            return c;
+        } catch (Exception e) {
+            throw new IllegalStateException(e.getMessage(), e);
+        }
+    }
+
+    private static ServerConfig parseDefault() {
+        try (InputStream in = ServerConfigLoader.class.getResourceAsStream(DEFAULT_RESOURCE)) {
+            return ServerConfigParser.parse(new StringReader(new String(in.readAllBytes(), StandardCharsets.UTF_8))).config();
+        } catch (Exception e) {
+            throw new IllegalStateException("Missing built-in default config", e);
+        }
+    }
+}

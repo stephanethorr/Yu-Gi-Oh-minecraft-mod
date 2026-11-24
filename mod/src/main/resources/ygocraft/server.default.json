@@ -1,0 +1,74 @@
+{
+  "config_version": 1,
+
+  "unlock": {
+    "_comment": "mode 'fixed' : current_date fixe. mode 'progressive' : current_date avance de days_per_step jours réels à partir de start_date, par paliers de step_months mois du calendrier TCG.",
+    "mode": "fixed",
+    "current_date": "2002-03-08",
+    "progressive": { "start_real_date": "2026-12-01", "start_format_date": "2002-03-08", "days_per_step": 14, "step_months": 3 },
+    "force_unlock": [],
+    "force_lock": []
+  },
+
+  "banlist": {
+    "_comment": "IDs de cartes. Les cartes restent possédables et peuvent tomber des boosters ; elles sont refusées en validation de deck / duel.",
+    "enforce_in_duels": true,
+    "forbidden": [],
+    "limited": [],
+    "semi_limited": []
+  },
+
+  "deck_rules": {
+    "min_main": 40,
+    "max_main": 60,
+    "max_extra": 15,
+    "max_side": 15,
+    "max_copies": 3,
+    "require_unlocked_cards": true
+  },
+
+  "economy": {
+    "currency_name": { "en": "Duel Points", "fr": "Points de Duel" },
+    "starting_balance": 500,
+    "welcome_boosters": 3,
+    "win_reward": 100,
+    "loss_reward": 30,
+    "daily_login_reward": 50,
+    "max_balance": 1000000
+  },
+
+  "boosters": {
+    "shop_enabled": true,
+    "allowed_categories": ["classic"],
+    "disabled": [],
+    "price_overrides": { "ygocraft:lob_classic": 100 }
+  },
+
+  "trading": {
+    "enabled": true,
+    "max_range_blocks": 16,
+    "confirm_lock_seconds": 3,
+    "allow_currency": true
+  },
+
+  "duel": {
+    "starting_lp": 8000,
+    "starting_hand": 5,
+    "turn_timeout_seconds": 180,
+    "response_timeout_seconds": 30,
+    "duel_disk_max_range": 15,
+    "leave_grace_seconds": 10,
+    "spectator_range": 32
+  },
+
+  "images": {
+    "_comment": "Envoyé aux clients au handshake. {id} = passcode. Mettre l'URL d'un miroir perso pour ne pas solliciter l'API publique.",
+    "full": "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg",
+    "small": "https://images.ygoprodeck.com/images/cards_small/{id}.jpg",
+    "max_requests_per_second": 10
+  },
+
+  "client_requirement": {
+    "download_url": "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases"
+  }
+}
