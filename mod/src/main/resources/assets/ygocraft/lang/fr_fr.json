@@ -66,6 +66,7 @@
   "ygocraft.settings.highlight_playable": "Surbrillance des cartes jouables",
   "ygocraft.settings.auto_pass": "Passer automatiquement sans réponse possible",
 
+  "ygocraft.ui.level": "Niv. %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Préparation du duel…",
   "ygocraft.ui.turn": "Tour %s",

@@ -234,19 +234,25 @@ public final class DuelScreen extends Screen {
         if (info == null) return;
         Rect p = layout.detailPanel;
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
+        g.enableScissor(p.x(), p.y(), p.x() + p.w(), p.y() + p.h());     // le texte ne déborde jamais du panneau
         int artH = Math.min(p.w() - 8, p.h() / 3);
         g.fill(p.x() + 4, p.y() + 4, p.x() + p.w() - 4, p.y() + 4 + artH, frameColor(info));   // TODO : illustration (CardImageCache)
         int y = p.y() + 8 + artH;
-        y += g.textWithWordWrap(font, Component.literal(info.name()), p.x() + 4, y, p.w() - 8, GOLD) + 2;
-        String type = info.isMonster()
-                ? "Niv." + info.level() + " " + info.attribute() + " " + info.race() + " [" + info.subtype() + "]"
-                : info.kind() + " (" + info.subtype() + ")";
-        y += g.textWithWordWrap(font, Component.literal(type), p.x() + 4, y, p.w() - 8, DIM) + 2;
-        if (info.isMonster()) {
-            g.text(font, "ATK " + info.atk() + " / DEF " + info.def(), p.x() + 4, y, TEXT, false);
-            y += 12;
-        }
-        g.textWithWordWrap(font, Component.literal(info.text()), p.x() + 4, y, p.w() - 8, TEXT);
+        y = wrap(g, Component.literal(info.name()), p.x() + 4, y, p.w() - 8, GOLD) + 2;
+        Component type = info.isMonster()
+                ? Component.translatable("ygocraft.ui.level", info.level()).append(" " + info.attribute() + " "
+                        + info.race() + " [" + info.subtype() + "]")
+                : Component.literal(info.kind() + " (" + info.subtype() + ")");
+        y = wrap(g, type, p.x() + 4, y, p.w() - 8, DIM) + 2;
+        if (info.isMonster()) y = wrap(g, Component.literal("ATK " + info.atk() + " / DEF " + info.def()), p.x() + 4, y, p.w() - 8, TEXT) + 2;
+        wrap(g, Component.literal(info.text()), p.x() + 4, y, p.w() - 8, TEXT);
+        g.disableScissor();
+    }
+
+    /** Texte sur plusieurs lignes ; renvoie la position Y sous la dernière ligne. */
+    private int wrap(GuiGraphicsExtractor g, Component text, int x, int y, int width, int color) {
+        g.textWithWordWrap(font, text, x, y, width, color);
+        return y + font.split(text, width).size() * font.lineHeight;
     }
 
     // =========================================================================== invites & actions
@@ -267,14 +273,14 @@ public final class DuelScreen extends Screen {
         if (ui.titleKey() != null) {
             g.fill(box.x(), box.y(), box.x() + box.w(), box.y() + box.h(), ui.modal() ? PANEL : 0x80101420);
             if (ui.modal()) g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
-            y += g.textWithWordWrap(font, Component.translatable(ui.titleKey()), box.x() + 4, y, box.w() - 8, ui.modal() ? GOLD : TEXT) + 4;
+            y = wrap(g, Component.translatable(ui.titleKey()), box.x() + 4, y, box.w() - 8, ui.modal() ? GOLD : TEXT) + 4;
             if (ui.detailKey() != null)
-                y += g.textWithWordWrap(font, Component.translatable(ui.detailKey()), box.x() + 4, y, box.w() - 8, DIM) + 4;
+                y = wrap(g, Component.translatable(ui.detailKey()), box.x() + 4, y, box.w() - 8, DIM) + 4;
             long left = ui.secondsLeft() - (System.currentTimeMillis() - promptReceivedAt) / 1000;
-            if (left > 0) y += g.textWithWordWrap(font, Component.literal(left + " s"), box.x() + 4, y, box.w() - 8, left <= 10 ? RED : DIM) + 4;
+            if (left > 0) y = wrap(g, Component.literal(left + " s"), box.x() + 4, y, box.w() - 8, left <= 10 ? RED : DIM) + 4;
         }
         if (duel.lastErrorKey() != null)
-            y += g.textWithWordWrap(font, Component.translatable(duel.lastErrorKey()), box.x() + 4, y, box.w() - 8, RED) + 4;
+            y = wrap(g, Component.translatable(duel.lastErrorKey()), box.x() + 4, y, box.w() - 8, RED) + 4;
         // boutons empilés en bas de la colonne (grands, faciles à viser)
         int by = box.y() + box.h() - ui.buttons().size() * 18;
         for (ResponsePrompt.Button b : ui.buttons()) {
@@ -329,11 +335,12 @@ public final class DuelScreen extends Screen {
             if (c.zone() == ZoneType.MONSTER_ZONE && phase.startsWith("BATTLE") && c.position() == BattlePosition.FACE_UP_ATTACK)
                 acts.add(action("ygocraft.ui.action.attack", () -> beginAttack(c.uid(), v, me)));
         }
-        Rect p = layout.detailPanel;
-        int y = p.y() + p.h() - 4 - acts.size() * 16;
+        Rect a = layout.actionArea;
+        int y = a.y();
         for (UiButton b : acts) {
-            buttons.add(new UiButton(new Rect(p.x() + 4, y, p.w() - 8, 14), b.label(), b.onClick()));
-            y += 16;
+            if (y + 16 > a.y() + a.h()) break;
+            buttons.add(new UiButton(new Rect(a.x() + 4, y, a.w() - 8, 16), b.label(), b.onClick()));
+            y += 18;
         }
     }
 

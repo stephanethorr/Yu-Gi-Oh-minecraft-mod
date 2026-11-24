@@ -21,7 +21,7 @@ public final class DuelLayout {
     public record Slot(boolean mine, ZoneType zone, int index) {}
 
     private final Map<Slot, Rect> slots = new LinkedHashMap<>();
-    public final Rect detailPanel, chainPanel, phaseBar, promptBox, myLp, oppLp, myHand, oppHand;
+    public final Rect detailPanel, actionArea, chainPanel, phaseBar, promptBox, myLp, oppLp, myHand, oppHand;
     public final int cardW, cardH;
 
     public DuelLayout(int width, int height) {
@@ -68,7 +68,9 @@ public final class DuelLayout {
 
         myHand = new Rect(left, Math.min(height - cardH / 2 - 2, mySt + rowStep), gridW, cardH);
         oppHand = new Rect(left, Math.max(-cardH / 2, oppSt - rowStep + cardH / 2 - cardH), gridW, cardH);
-        detailPanel = new Rect(4, 24, sidePanel, height - 48);
+        // colonne de gauche : détail de la carte en haut, boutons d'action en dessous, LP tout en bas
+        actionArea = new Rect(4, height - 26 - 4 * 18, sidePanel, 4 * 18);
+        detailPanel = new Rect(4, 24, sidePanel, actionArea.y() - 28);
         chainPanel = new Rect(width - sidePanel - 4, 24, sidePanel, height / 2 - 28);
         myLp = new Rect(4, height - 20, sidePanel, 16);
         oppLp = new Rect(4, 4, sidePanel, 16);

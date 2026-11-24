@@ -66,6 +66,7 @@
   "ygocraft.settings.highlight_playable": "Highlight playable cards",
   "ygocraft.settings.auto_pass": "Auto-pass when no response is possible",
 
+  "ygocraft.ui.level": "Lv. %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Preparing the duel…",
   "ygocraft.ui.turn": "Turn %s",
