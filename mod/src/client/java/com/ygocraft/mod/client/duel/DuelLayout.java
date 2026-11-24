@@ -30,14 +30,14 @@ public final class DuelLayout {
         int fieldW = width - 2 * sidePanel - 16;
         // Hauteur : main adverse (à moitié visible) + 4 rangées + barre de phase + NOTRE MAIN ENTIÈRE avec marge
         int byHeight = (int) ((height - 60) / 5.8 / CARD_RATIO);
-        int byWidth = (fieldW - 8 * 4) / 7;                                 // 5 zones + 2 colonnes latérales
+        int byWidth = (fieldW - 8 * 4) / 9;                                 // 5 zones + 2 colonnes de chaque côté (dont Bannies)
         cardW = Math.max(16, Math.min(byHeight, byWidth));
         cardH = (int) Math.round(cardW * CARD_RATIO);
         int gap = Math.max(2, cardW / 12);
 
         int rowStep = cardH + gap;
         int midY = height / 2;
-        int gridW = 7 * cardW + 6 * gap;
+        int gridW = 9 * cardW + 8 * gap;
         int left = fieldX + (fieldW - gridW) / 2;
 
         // placement de bas en haut : la main du joueur n'est jamais coupée
@@ -49,25 +49,25 @@ public final class DuelLayout {
         int oppHandY = oppSt - gap - cardH;
 
         for (int i = 0; i < 5; i++) {
-            int x = left + (i + 1) * (cardW + gap);
+            int x = left + (i + 2) * (cardW + gap);
             put(true, ZoneType.MONSTER_ZONE, i, x, myMon);
             put(true, ZoneType.SPELL_TRAP_ZONE, i, x, mySt);
             // l'adversaire est vu « en miroir » : sa colonne 0 est à notre droite
-            int ox = left + (5 - i) * (cardW + gap);
+            int ox = left + (6 - i) * (cardW + gap);
             put(false, ZoneType.MONSTER_ZONE, i, ox, oppMon);
             put(false, ZoneType.SPELL_TRAP_ZONE, i, ox, oppSt);
         }
-        int leftCol = left, rightCol = left + 6 * (cardW + gap);
+        int col0 = left, leftCol = left + (cardW + gap), rightCol = left + 7 * (cardW + gap), col8 = left + 8 * (cardW + gap);
         put(true, ZoneType.FIELD_ZONE, 0, leftCol, myMon);
         put(true, ZoneType.EXTRA_DECK, 0, leftCol, mySt);
         put(true, ZoneType.GRAVEYARD, 0, rightCol, myMon);
         put(true, ZoneType.DECK, 0, rightCol, mySt);
-        put(true, ZoneType.BANISHED, 0, rightCol + cardW / 2, myMon - cardH / 3);
+        put(true, ZoneType.BANISHED, 0, col8, myMon);                    // zone des cartes bannies, à côté du cimetière
         put(false, ZoneType.FIELD_ZONE, 0, rightCol, oppMon);
         put(false, ZoneType.EXTRA_DECK, 0, rightCol, oppSt);
         put(false, ZoneType.GRAVEYARD, 0, leftCol, oppMon);
         put(false, ZoneType.DECK, 0, leftCol, oppSt);
-        put(false, ZoneType.BANISHED, 0, leftCol - cardW / 2, oppMon + cardH / 3);
+        put(false, ZoneType.BANISHED, 0, col0, oppMon);
 
         myHand = new Rect(left, myHandY, gridW, cardH);
         oppHand = new Rect(left, oppHandY, gridW, cardH);

@@ -123,9 +123,23 @@ public final class DuelScreen extends Screen {
 
     private void drawSlots(GuiGraphicsExtractor g) {
         for (var e : layout.slots().entrySet()) {
-            if (e.getKey().zone() == ZoneType.BANISHED) continue;
+            ZoneType z = e.getKey().zone();
             Rect r = e.getValue();
-            g.outline(r.x(), r.y(), r.w(), r.h(), SLOT);
+            boolean ban = z == ZoneType.BANISHED;
+            if (ban) g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x402A1640);   // zone des bannies : fond violet
+            g.outline(r.x(), r.y(), r.w(), r.h(), ban ? 0xFF6A4FA0 : SLOT);
+            // libellé discret dans les zones spéciales (visible tant qu'elles sont vides)
+            String key = switch (z) {
+                case GRAVEYARD -> "ygocraft.ui.zone.graveyard";
+                case BANISHED -> "ygocraft.ui.zone.banished";
+                case FIELD_ZONE -> "ygocraft.ui.zone.field";
+                case EXTRA_DECK -> "ygocraft.ui.zone.extra";
+                default -> null;
+            };
+            if (key != null) {
+                Component label = Component.translatable(key);
+                g.centeredText(font, label, r.x() + r.w() / 2, r.y() + r.h() / 2 - 4, ban ? 0xFF8A72C0 : 0xFF4A5570);
+            }
         }
     }
 
@@ -229,9 +243,11 @@ public final class DuelScreen extends Screen {
             pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), true);
             pile(g, layout.slot(mine, ZoneType.EXTRA_DECK, 0), v.extraSizes().get(p), true);
             int player = p;
-            long gy = v.cards().stream().filter(c -> c.zone() == ZoneType.GRAVEYARD && c.controller() == player).count();
-            Rect gr = layout.slot(mine, ZoneType.GRAVEYARD, 0);
-            if (gy > 0) { String n = String.valueOf(gy); int bw = font.width(n) + 6; g.fill(gr.x() + gr.w() - bw - 1, gr.y() + 1, gr.x() + gr.w() - 1, gr.y() + 12, 0xD0000000); g.text(font, n, gr.x() + gr.w() - bw + 2, gr.y() + 3, DIM, false); }
+            for (ZoneType pileZone : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {   // compteur en pastille
+                long n = v.cards().stream().filter(c -> c.zone() == pileZone && c.controller() == player).count();
+                Rect gr = layout.slot(mine, pileZone, 0);
+                if (n > 0) { String s = String.valueOf(n); int bw = font.width(s) + 6; g.fill(gr.x() + gr.w() - bw - 1, gr.y() + 1, gr.x() + gr.w() - 1, gr.y() + 12, 0xD0000000); g.text(font, s, gr.x() + gr.w() - bw + 2, gr.y() + 3, pileZone == ZoneType.BANISHED ? 0xFFC0A8FF : DIM, false); }
+            }
         }
     }
 
