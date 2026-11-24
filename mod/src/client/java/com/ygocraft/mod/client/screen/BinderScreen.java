@@ -74,9 +74,10 @@ public final class BinderScreen extends Screen {
         buttons.clear();
         cellRects.clear();
         String player = Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName();
-        g.text(font, Component.translatable("ygocraft.binder.heading", player), 12, 10, GOLD, true);
+        Component heading = Component.translatable("ygocraft.binder.heading", player);
+        g.text(font, heading, 12, 10, GOLD, true);
         g.text(font, Component.translatable("ygocraft.binder.stats", page.totalCards(), page.uniqueCards(), page.wallet()),
-                12 + Math.min(200, width / 4) + 14, 34, DIM, true);
+                12 + font.width(heading) + 20, 10, DIM, true);
 
         // filtres par type
         int fx = width - 4 * 74 - 12;

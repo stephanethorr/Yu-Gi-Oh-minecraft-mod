@@ -19,7 +19,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 2. [x] **Profils joueurs persistants** : `ProfileManager` (JSON par joueur, sauvegarde asynchrone atomique),
        monnaie de départ, collection de départ (booster d'accueil).
 3. [x] **Config serveur** `config/ygocraft/server.json` : chargement, valeurs par défaut, déblocages/banlist/économie.
-4. [ ] **Classeur** (item lié au joueur) + écran collection paginé (filtres, recherche).
+4. [x] **Classeur** (item lié au joueur) + écran collection paginé (filtres, recherche).
 5. [ ] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
 6. [ ] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
