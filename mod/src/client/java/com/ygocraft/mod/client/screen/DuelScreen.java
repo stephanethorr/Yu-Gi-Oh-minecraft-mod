@@ -107,7 +107,10 @@ public final class DuelScreen extends Screen {
         layoutCards(v, me);
         hoveredUid = -1;
         for (Map.Entry<Integer, Rect> e : cardRects.entrySet()) if (e.getValue().contains(mouseX, mouseY)) hoveredUid = e.getKey();
-        for (CardView c : v.cards()) drawCard(g, c, cardRects.get(c.uid()));
+        // la carte survolée / sélectionnée est dessinée en dernier (par-dessus les autres)
+        for (CardView c : v.cards()) if (c.uid() != hoveredUid && c.uid() != selectedUid) drawCard(g, c, cardRects.get(c.uid()));
+        for (CardView c : v.cards()) if (c.uid() == selectedUid && c.uid() != hoveredUid) drawCard(g, c, cardRects.get(c.uid()));
+        for (CardView c : v.cards()) if (c.uid() == hoveredUid) drawCard(g, c, cardRects.get(c.uid()));
         drawPiles(g, v, me, opp);
         drawHeader(g, v, me, opp);
         drawChain(g, v);
@@ -149,6 +152,14 @@ public final class DuelScreen extends Screen {
 
     private void drawCard(GuiGraphicsExtractor g, CardView c, Rect r) {
         if (r == null) return;
+        // Effet de survol : la carte se soulève (surtout en main), grossit un peu et projette une ombre.
+        boolean hovered = c.uid() == hoveredUid, selected = c.uid() == selectedUid;
+        if (hovered || selected) {
+            int lift = c.zone() == ZoneType.HAND ? (hovered ? layout.cardH / 5 : layout.cardH / 10) : (hovered ? 2 : 0);
+            int grow = hovered ? 3 : 1;
+            r = new Rect(r.x() - grow, r.y() - grow - lift, r.w() + 2 * grow, r.h() + 2 * grow);
+            g.fill(r.x() + 3, r.y() + 5, r.x() + r.w() + 3, r.y() + r.h() + 5, 0x70000000);
+        }
         Rect portrait = r;
         boolean sideways = c.zone() == ZoneType.MONSTER_ZONE && c.position() != null && c.position().isDefense();
         if (sideways) r = new Rect(r.x() + (r.w() - r.h()) / 2, r.y() + (r.h() - r.w()) / 2, r.h(), r.w());
@@ -204,7 +215,12 @@ public final class DuelScreen extends Screen {
             int alpha = (int) (160 + 95 * Math.sin(System.currentTimeMillis() / 180.0));
             g.outline(r.x() - 2, r.y() - 2, r.w() + 4, r.h() + 4, (alpha << 24) | (GOLD & 0xFFFFFF));
         }
-        if (c.uid() == selectedUid) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, TEXT);
+        if (hovered) {                                                   // halo lumineux au survol
+            g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, 0xFFFFF2C0);
+            g.outline(r.x() - 3, r.y() - 3, r.w() + 6, r.h() + 6, 0x60FFC83D);
+        } else if (selected) {
+            g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, TEXT);
+        }
     }
 
     private void drawPiles(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
