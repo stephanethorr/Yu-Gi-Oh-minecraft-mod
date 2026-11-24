@@ -24,6 +24,21 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         try (TestSingleplayerContext world = ctx.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
 
+            // profil créé à la connexion + cadeau de bienvenue (3 boosters de 9 cartes, solde 500)
+            world.getServer().waitFor(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                return com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID())
+                        .map(p -> p.starterGranted()).orElse(false);
+            }, 20 * 20);
+            int[] stats = world.getServer().computeOnServer(server -> {
+                var p = com.ygocraft.mod.profile.ProfileManager.get()
+                        .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow();
+                return new int[]{p.totalCards(), (int) p.wallet()};
+            });
+            if (stats[0] != 27 || stats[1] != 500)
+                throw new AssertionError("Cadeau de bienvenue inattendu : " + stats[0] + " cartes, solde " + stats[1]);
+            ctx.takeScreenshot("00_bienvenue");
+
             world.getServer().runOnServer(server ->
                     DuelManager.get().startBotDuel(server.getPlayerList().getPlayers().getFirst()));
             ctx.waitForScreen(DuelScreen.class);

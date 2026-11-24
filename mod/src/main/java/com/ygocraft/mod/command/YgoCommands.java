@@ -37,6 +37,15 @@ public final class YgoCommands {
                             ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
                             return reply(ctx.getSource(), DuelManager.get().challenge(p, target));
                         })))
+                .then(Commands.literal("me").executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    var profile = com.ygocraft.mod.profile.ProfileManager.get().online(p.getUUID());
+                    if (profile.isEmpty()) return reply(ctx.getSource(), "ygocraft.command.error.profile_loading");
+                    var pr = profile.get();
+                    ctx.getSource().sendSuccess(() -> Component.translatable("ygocraft.profile.summary",
+                            pr.wallet(), pr.totalCards(), pr.collectionView().size(), pr.decks().size()), false);
+                    return 1;
+                }))
                 .then(Commands.literal("accept").executes(ctx ->
                         reply(ctx.getSource(), DuelManager.get().accept(ctx.getSource().getPlayerOrException()))))
                 .then(Commands.literal("spectate")

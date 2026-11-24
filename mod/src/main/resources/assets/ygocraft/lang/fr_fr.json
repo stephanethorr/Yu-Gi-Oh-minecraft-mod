@@ -66,6 +66,9 @@
   "ygocraft.settings.highlight_playable": "Surbrillance des cartes jouables",
   "ygocraft.settings.auto_pass": "Passer automatiquement sans réponse possible",
 
+  "ygocraft.profile.welcome": "Bienvenue dans YGOCraft ! Vous recevez %s cartes (boosters de bienvenue) et un solde de %s.",
+  "ygocraft.profile.summary": "Solde : %s · Cartes : %s (%s différentes) · Decks : %s",
+  "ygocraft.command.error.profile_loading": "Votre profil est en cours de chargement, réessayez dans un instant.",
   "ygocraft.ui.level": "Niv. %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Préparation du duel…",

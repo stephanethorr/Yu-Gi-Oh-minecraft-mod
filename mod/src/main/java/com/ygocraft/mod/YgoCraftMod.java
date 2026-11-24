@@ -45,6 +45,7 @@ public final class YgoCraftMod implements ModInitializer {
         YgoNetworking.init();
         DuelManager.init();
         com.ygocraft.mod.data.CardDataReloader.register();
+        com.ygocraft.mod.profile.ProfileManager.init();
         com.ygocraft.mod.command.YgoCommands.init();
         LOG.info("YGOCraft initialised: {} card scripts registered", SCRIPTS.size());
         // TODO(étape suivante) : YgoRegistries.init(); CardDataReloader.register(); ServerConfigLoader; ProfileManager…

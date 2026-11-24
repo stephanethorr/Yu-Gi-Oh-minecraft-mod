@@ -24,6 +24,8 @@ public final class PlayerProfile {
     private final Map<String, Deck> decks = new LinkedHashMap<>();
     private long wallet;
     private long revision;
+    private boolean starterGranted;
+    private String activeDeckId;
     private volatile boolean dirty;
     private final ReentrantLock lock = new ReentrantLock();
 
@@ -35,6 +37,14 @@ public final class PlayerProfile {
     public long revision() { return revision; }
     public boolean isDirty() { return dirty; }
     public void clearDirty() { dirty = false; }
+
+    public boolean starterGranted() { return starterGranted; }
+    public void markStarterGranted() { starterGranted = true; touch(); }
+    public String activeDeckId() { return activeDeckId; }
+    public void setActiveDeck(String deckId) { activeDeckId = deckId; touch(); }
+
+    /** Nombre total de cartes possédées (tous exemplaires). */
+    public int totalCards() { return collection.values().stream().mapToInt(Integer::intValue).sum(); }
 
     public int count(long cardId) { return collection.getOrDefault(cardId, 0); }
     public Map<Long, Integer> collectionView() { return Collections.unmodifiableMap(collection); }
