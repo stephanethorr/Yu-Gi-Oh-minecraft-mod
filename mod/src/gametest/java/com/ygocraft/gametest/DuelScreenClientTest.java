@@ -62,6 +62,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                         .contains("ygocraft.ui.action.summon"));
                 if (!canSummon) continue;
                 ctx.takeScreenshot("03_carte_selectionnee");
+                ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testScrollDetail(-10));   // molette vers le bas
+                ctx.waitTicks(2);
+                ctx.takeScreenshot("03b_detail_defile");
                 ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.action.summon"));
                 ctx.waitTicks(10);
                 if (YgoClientNetworking.DUEL.view().cards().stream()

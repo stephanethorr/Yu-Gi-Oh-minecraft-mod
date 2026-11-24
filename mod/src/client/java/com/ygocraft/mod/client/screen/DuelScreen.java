@@ -72,6 +72,7 @@ public final class DuelScreen extends Screen {
     private final float[] displayedLp = {-1, -1};     // LP affichés (animés vers la vraie valeur)
     private int startLp = 8000;
     private int autoPassSeq = -1, promptSeq = -1;
+    private int detailUid = -1, detailScroll, detailMaxScroll;     // défilement du panneau de détail
     private long promptReceivedAt;
     private long autoPassAt;
 
@@ -264,6 +265,7 @@ public final class DuelScreen extends Screen {
             if (count > 1) drawCardBack(g, new Rect(r.x() + 2, r.y() + 2, r.w(), r.h()));
             drawCardBack(g, r);
         }
+        if (count <= 0) return;                                          // zone vide : seul le libellé reste
         String n = String.valueOf(count);
         int w = font.width(n) + 6, x = r.x() + (r.w() - w) / 2, y = r.y() + r.h() - 13;
         g.fill(x, y, x + w, y + 11, 0xD0000000);
@@ -386,27 +388,50 @@ public final class DuelScreen extends Screen {
         if (c == null || c.hidden()) return;
         CardInfo info = info(c.cardId());
         if (info == null) return;
+        if (uid != detailUid) { detailUid = uid; detailScroll = 0; }        // nouvelle carte : on revient en haut
         Rect p = layout.detailPanel;
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         g.enableScissor(p.x(), p.y(), p.x() + p.w(), p.y() + p.h());     // le texte ne déborde jamais du panneau
-        int artH = Math.min(p.w() - 8, p.h() / 4);
+        int top = p.y() - detailScroll;                                     // tout le contenu défile (molette)
+        int textW = p.w() - 12;
+        int artH = Math.min(p.w() - 8, p.h() / 3);
         ClientImages.CardTexture art = ClientImages.art(c.cardId());
         if (art != null) {
             int w = Math.min(p.w() - 8, artH * art.width() / Math.max(1, art.height()));
-            blitScaled(g, art, p.x() + (p.w() - w) / 2, p.y() + 4, w, artH);
+            blitScaled(g, art, p.x() + (p.w() - w) / 2, top + 4, w, artH);
         } else {
-            g.fill(p.x() + 4, p.y() + 4, p.x() + p.w() - 4, p.y() + 4 + artH, frameColor(info));   // repli pendant le téléchargement
+            g.fill(p.x() + 4, top + 4, p.x() + p.w() - 4, top + 4 + artH, frameColor(info));   // repli pendant le téléchargement
         }
-        int y = p.y() + 8 + artH;
-        y = wrap(g, Component.literal(info.name()), p.x() + 4, y, p.w() - 8, GOLD) + 2;
+        int y = top + 8 + artH;
+        y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
         Component type = info.isMonster()
                 ? Component.translatable("ygocraft.ui.level", info.level()).append(" " + info.attribute() + " "
                         + info.race() + " [" + info.subtype() + "]")
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");
-        y = wrap(g, type, p.x() + 4, y, p.w() - 8, DIM) + 2;
-        if (info.isMonster()) y = wrap(g, Component.literal("ATK " + info.atk() + " / DEF " + info.def()), p.x() + 4, y, p.w() - 8, TEXT) + 2;
-        wrap(g, Component.literal(info.text()), p.x() + 4, y, p.w() - 8, TEXT);
+        y = wrap(g, type, p.x() + 4, y, textW, DIM) + 2;
+        if (info.isMonster()) y = wrap(g, Component.literal("ATK " + info.atk() + " / DEF " + info.def()), p.x() + 4, y, textW, TEXT) + 4;
+        y = wrap(g, Component.literal(info.text()), p.x() + 4, y, textW, TEXT) + 4;
         g.disableScissor();
+
+        // barre de défilement si le contenu dépasse
+        int contentH = y - top;
+        detailMaxScroll = Math.max(0, (y + detailScroll) - (p.y() + p.h()));
+        if (detailMaxScroll > 0) {
+            int trackH = p.h() - 4, thumbH = Math.max(12, trackH * p.h() / Math.max(p.h(), contentH));
+            int thumbY = p.y() + 2 + (trackH - thumbH) * detailScroll / detailMaxScroll;
+            g.fill(p.x() + p.w() - 5, p.y() + 2, p.x() + p.w() - 2, p.y() + 2 + trackH, 0x40FFFFFF);
+            g.fill(p.x() + p.w() - 5, thumbY, p.x() + p.w() - 2, thumbY + thumbH, 0xC0FFC83D);
+        }
+    }
+
+    /** Molette sur le panneau de détail : fait défiler le texte de la carte. */
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (layout != null && layout.detailPanel.contains(mouseX, mouseY) && detailMaxScroll > 0) {
+            detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     /** Dessine toute la texture, mise à l'échelle dans le rectangle donné. */
@@ -423,9 +448,14 @@ public final class DuelScreen extends Screen {
 
     /** ATK/DEF en bas de la carte, sur un fond sombre pour rester lisible sur l'illustration. */
     private void statLabel(GuiGraphicsExtractor g, String value, Rect r, int color) {
-        int w = font.width(value) + 4;
-        g.fill(r.x() + 1, r.y() + r.h() - 11, r.x() + 1 + w, r.y() + r.h() - 1, 0xC0000000);
-        g.text(font, value, r.x() + 3, r.y() + r.h() - 10, color, false);
+        float s = Math.min(1f, (r.w() - 4) / (float) (font.width(value) + 4));   // ne dépasse jamais de la carte
+        int w = Math.round((font.width(value) + 4) * s), h = Math.round(10 * s);
+        g.fill(r.x() + 1, r.y() + r.h() - h - 1, r.x() + 1 + w, r.y() + r.h() - 1, 0xC0000000);
+        g.pose().pushMatrix();
+        g.pose().translate(r.x() + 3, r.y() + r.h() - h);
+        g.pose().scale(s, s);
+        g.text(font, value, 0, 0, color, false);
+        g.pose().popMatrix();
     }
 
     // =========================================================================== invites & actions
@@ -667,6 +697,12 @@ public final class DuelScreen extends Screen {
         for (UiButton b : buttons)
             if (b.label().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) keys.add(t.getKey());
         return keys;
+    }
+
+    /** Simule la molette sur le panneau de détail (tests client). */
+    public void testScrollDetail(double amount) {
+        Rect p = layout.detailPanel;
+        mouseScrolled(p.x() + p.w() / 2.0, p.y() + p.h() / 2.0, 0, amount);
     }
 
     /** Simule un clic au centre d'une carte (passe par le vrai code de clic). */
