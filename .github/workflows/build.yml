@@ -46,4 +46,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           JAR=$(ls mod/build/libs/*.jar | grep -v -- '-sources' | head -1)
-          gh release create "${GITHUB_REF_NAME}" "$JAR" --title "YGOCraft ${GITHUB_REF_NAME}" --generate-notes
+          PRE=""; case "${GITHUB_REF_NAME}" in *-*) PRE="--prerelease";; esac   # v0.2.0-alpha.1 → pré-version
+          gh release create "${GITHUB_REF_NAME}" "$JAR" --title "YGOCraft ${GITHUB_REF_NAME}" --generate-notes $PRE
