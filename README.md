@@ -23,8 +23,10 @@ Documentation : [Architecture](docs/ARCHITECTURE.md) · [Formats JSON](docs/FORM
   restent Polymerization, Swords of Revealing Light, Dragon Capture Jar, Two-Pronged Attack, Exodia
 - ✅ Core : validation de deck détaillée, réconciliation des decks après échange, échanges atomiques, boosters pondérés
 - ✅ Données : les 126 cartes de *Legend of Blue Eyes White Dragon* (EN + FR), raretés, booster classique
-- ⏳ Mod Fabric : squelette (entrypoints, API/événements, handshake de version, cache d'images) — enregistrement
-  des blocs/items, réseau et écrans à l'étape suivante
+- ✅ Synchro réseau ([détails](docs/UI_NETWORK.md)) : protocole binaire testé, session de duel serveur
+  (instantanés filtrés, anti double-clic, délais, spectateurs), canal Fabric `ygocraft:main`, modèles client
+  (état, invites « Voulez-vous répondre ? », mise en page)
+- ⏳ À venir : chargement des datapacks, Classeur / Table de duel / Duel Disk, rendu de l'écran de duel
 
 ## Télécharger le mod
 Le `.jar` est compilé automatiquement par GitHub Actions à chaque push (onglet *Actions* → artefact `ygocraft-jar`)
