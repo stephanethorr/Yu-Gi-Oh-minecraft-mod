@@ -138,7 +138,13 @@ public final class DuelScreen extends Screen {
             };
             if (key != null) {
                 Component label = Component.translatable(key);
-                g.centeredText(font, label, r.x() + r.w() / 2, r.y() + r.h() / 2 - 4, ban ? 0xFF8A72C0 : 0xFF4A5570);
+                // réduit automatiquement pour toujours tenir dans la case
+                float s = Math.min(1f, (r.w() - 6) / (float) Math.max(1, font.width(label)));
+                g.pose().pushMatrix();
+                g.pose().translate(r.x() + r.w() / 2f, r.y() + r.h() / 2f - 4 * s);
+                g.pose().scale(s, s);
+                g.centeredText(font, label, 0, 0, ban ? 0xFF8A72C0 : 0xFF4A5570);
+                g.pose().popMatrix();
             }
         }
     }
@@ -383,7 +389,7 @@ public final class DuelScreen extends Screen {
         Rect p = layout.detailPanel;
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         g.enableScissor(p.x(), p.y(), p.x() + p.w(), p.y() + p.h());     // le texte ne déborde jamais du panneau
-        int artH = Math.min(p.w() - 8, p.h() / 3);
+        int artH = Math.min(p.w() - 8, p.h() / 4);
         ClientImages.CardTexture art = ClientImages.art(c.cardId());
         if (art != null) {
             int w = Math.min(p.w() - 8, artH * art.width() / Math.max(1, art.height()));
