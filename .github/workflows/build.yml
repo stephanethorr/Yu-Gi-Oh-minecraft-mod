@@ -40,7 +40,7 @@ jobs:
           (timeout 420 gradle :mod:runServer --console=plain > server.log 2>&1 || true) &
           for i in $(seq 1 80); do
             sleep 5
-            if grep -qE 'Done \(|Exception in server tick|Failed to start|crash' server.log; then break; fi
+            if grep -qE 'Done \(|Exception in server tick|Failed to start the minecraft server|This crash report|BUILD FAILED' server.log; then break; fi
           done
           pkill -f 'net.fabricmc' || true; sleep 3
           echo "----- fin du journal serveur -----"; tail -60 server.log
