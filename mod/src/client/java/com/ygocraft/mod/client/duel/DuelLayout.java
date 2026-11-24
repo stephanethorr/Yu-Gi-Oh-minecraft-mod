@@ -28,22 +28,25 @@ public final class DuelLayout {
         int sidePanel = Math.max(90, width / 5);
         int fieldX = sidePanel + 8;
         int fieldW = width - 2 * sidePanel - 16;
-        // 4 rangées de terrain + 2 mains (moitié de carte visible) + barre de phase
-        int byHeight = (int) ((height - 40) / (4 + 1.2) / CARD_RATIO);
+        // Hauteur : main adverse (à moitié visible) + 4 rangées + barre de phase + NOTRE MAIN ENTIÈRE avec marge
+        int byHeight = (int) ((height - 60) / 5.8 / CARD_RATIO);
         int byWidth = (fieldW - 8 * 4) / 7;                                 // 5 zones + 2 colonnes latérales
         cardW = Math.max(16, Math.min(byHeight, byWidth));
         cardH = (int) Math.round(cardW * CARD_RATIO);
-        int gap = Math.max(2, cardW / 10);
+        int gap = Math.max(2, cardW / 12);
 
         int rowStep = cardH + gap;
         int midY = height / 2;
         int gridW = 7 * cardW + 6 * gap;
         int left = fieldX + (fieldW - gridW) / 2;
 
-        phaseBar = new Rect(left, midY - 7, gridW, 14);
-        // rangées : adversaire (Magie/Piège en haut, Monstres au-dessus du milieu) / moi (Monstres puis Magie/Piège)
-        int oppSt = midY - 10 - 2 * rowStep, oppMon = midY - 10 - rowStep;
-        int myMon = midY + 10, mySt = midY + 10 + rowStep;
+        // placement de bas en haut : la main du joueur n'est jamais coupée
+        int myHandY = height - cardH - 6;
+        int mySt = myHandY - 10 - cardH, myMon = mySt - rowStep;
+        int phaseY = myMon - 20;
+        phaseBar = new Rect(left, phaseY, gridW, 16);
+        int oppMon = phaseY - 4 - cardH, oppSt = oppMon - rowStep;
+        int oppHandY = oppSt - gap - cardH;
 
         for (int i = 0; i < 5; i++) {
             int x = left + (i + 1) * (cardW + gap);
@@ -66,14 +69,15 @@ public final class DuelLayout {
         put(false, ZoneType.DECK, 0, leftCol, oppSt);
         put(false, ZoneType.BANISHED, 0, leftCol - cardW / 2, oppMon + cardH / 3);
 
-        myHand = new Rect(left, Math.min(height - cardH / 2 - 2, mySt + rowStep), gridW, cardH);
-        oppHand = new Rect(left, Math.max(-cardH / 2, oppSt - rowStep + cardH / 2 - cardH), gridW, cardH);
+        myHand = new Rect(left, myHandY, gridW, cardH);
+        oppHand = new Rect(left, oppHandY, gridW, cardH);
         // colonne de gauche : détail de la carte en haut, boutons d'action en dessous, LP tout en bas
-        actionArea = new Rect(4, height - 26 - 4 * 18, sidePanel, 4 * 18);
-        detailPanel = new Rect(4, 24, sidePanel, actionArea.y() - 28);
+        // panneaux de LP (nom, grand compteur, barre de vie) en haut à gauche (adversaire) et en bas à gauche (moi)
+        oppLp = new Rect(4, 4, sidePanel, 36);
+        myLp = new Rect(4, height - 40, sidePanel, 36);
+        actionArea = new Rect(4, myLp.y() - 4 - 4 * 18, sidePanel, 4 * 18);
+        detailPanel = new Rect(4, oppLp.y() + oppLp.h() + 4, sidePanel, actionArea.y() - oppLp.h() - 12);
         chainPanel = new Rect(width - sidePanel - 4, 24, sidePanel, height / 2 - 28);
-        myLp = new Rect(4, height - 20, sidePanel, 16);
-        oppLp = new Rect(4, 4, sidePanel, 16);
         // invite de réponse dans la colonne de droite : elle ne cache jamais le terrain
         promptBox = new Rect(width - sidePanel - 4, height / 2, sidePanel, height / 2 - 8);
     }

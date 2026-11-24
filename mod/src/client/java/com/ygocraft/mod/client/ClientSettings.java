@@ -13,5 +13,5 @@ package com.ygocraft.mod.client;
  */
 public record ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone,
                              String cardLanguage, int imageCacheMb) {
-    public static final ClientSettings DEFAULT = new ClientSettings(true, true, false, "fr", 1024);
+    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, "fr", 1024);
 }

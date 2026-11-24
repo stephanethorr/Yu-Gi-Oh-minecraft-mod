@@ -73,7 +73,8 @@ public final class ServerConfigParser {
         }
         ServerConfig.Duel duel = new ServerConfig.Duel(positive(du, "starting_lp", 8000, w), positive(du, "starting_hand", 5, w),
                 positive(du, "turn_timeout_seconds", 180, w), positive(du, "response_timeout_seconds", 30, w),
-                range, positive(du, "leave_grace_seconds", 10, w), positive(du, "spectator_range", 32, w));
+                range, positive(du, "leave_grace_seconds", 10, w), positive(du, "spectator_range", 32, w),
+                bool(du, "auto_pass_no_response", true));
 
         JsonObject im = obj(root, "images");
         ServerConfig.Images images = new ServerConfig.Images(

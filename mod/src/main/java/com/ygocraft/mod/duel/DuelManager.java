@@ -112,6 +112,7 @@ public final class DuelManager {
         DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(cfg.startingLp(), cfg.startingHand(), false), seed);
         DuelSession session = new DuelSession(id, a, b, List.of(nameA, nameB), engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
+        session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
         duels.put(id, session);
         duelOf.put(a, id);
         if (bot) botOf.put(id, b); else duelOf.put(b, id);

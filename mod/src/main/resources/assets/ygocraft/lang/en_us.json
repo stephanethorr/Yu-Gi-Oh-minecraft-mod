@@ -71,6 +71,7 @@
   "ygocraft.command.error.profile_loading": "Your profile is still loading, try again in a moment.",
   "ygocraft.config.reloaded": "YGOCraft configuration reloaded.",
   "ygocraft.config.error.reload": "Could not reload config/ygocraft/server.json (see console): the previous configuration stays active.",
+  "ygocraft.ui.set_card": "SET",
   "ygocraft.ui.level": "Lv. %s",
   "ygocraft.ui.duel.title": "Duel",
   "ygocraft.ui.duel.loading": "Preparing the duel…",

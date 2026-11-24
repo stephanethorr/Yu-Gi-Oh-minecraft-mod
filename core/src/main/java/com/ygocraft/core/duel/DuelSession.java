@@ -149,7 +149,29 @@ public final class DuelSession {
 
     // ------------------------------------------------------------------ diffusion
 
-    private List<Outbound> broadcast(List<DuelEvent> events, long nowTick) {
+    /**
+     * Option serveur {@code duel.auto_pass_no_response} : si le joueur qui doit répondre n'a AUCUNE carte
+     * activable, on passe pour lui tout de suite (pas d'invite inutile à chaque action).
+     * Contrepartie assumée : l'adversaire peut en déduire qu'il n'avait pas de réponse.
+     */
+    public void setAutoPassWhenNoResponse(boolean enabled) { this.autoPassNoResponse = enabled; }
+
+    private boolean autoPassNoResponse;
+
+    private List<DuelEvent> autoPass(List<DuelEvent> events) {
+        if (!autoPassNoResponse) return events;
+        List<DuelEvent> all = new ArrayList<>(events);
+        for (int guard = 0; guard < 64; guard++) {
+            if (!(engine.pendingDecision() instanceof PendingDecision.RespondWindow w) || !w.activatable().isEmpty()) break;
+            SubmitResult r = engine.submit(w.player(), new Action.Pass());
+            if (!r.accepted()) break;
+            all.addAll(r.events());
+        }
+        return all;
+    }
+
+    private List<Outbound> broadcast(List<DuelEvent> rawEvents, long nowTick) {
+        List<DuelEvent> events = autoPass(rawEvents);
         seq++;
         PendingDecision decision = engine.pendingDecision();
         deadlineTick = nowTick + (decision instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());

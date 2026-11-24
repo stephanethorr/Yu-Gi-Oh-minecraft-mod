@@ -58,7 +58,9 @@
     "response_timeout_seconds": 30,
     "duel_disk_max_range": 15,
     "leave_grace_seconds": 10,
-    "spectator_range": 32
+    "spectator_range": 32,
+    "_auto_pass": "true = si un joueur ne peut répondre à rien, le serveur passe pour lui immédiatement (plus fluide). false = il doit cliquer Passer (ne révèle pas qu'il n'avait rien).",
+    "auto_pass_no_response": true
   },
 
   "images": {

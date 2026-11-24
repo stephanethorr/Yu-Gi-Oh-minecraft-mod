@@ -42,7 +42,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     public record Boosters(boolean shopEnabled, List<String> allowedCategories, Set<String> disabled) {}
 
     public record Duel(int startingLp, int startingHand, int turnTimeoutSeconds, int responseTimeoutSeconds,
-                       int duelDiskMaxRange, int leaveGraceSeconds, int spectatorRange) {}
+                       int duelDiskMaxRange, int leaveGraceSeconds, int spectatorRange, boolean autoPassNoResponse) {}
 
     public record Images(String full, String small, int maxRequestsPerSecond) {}
 }

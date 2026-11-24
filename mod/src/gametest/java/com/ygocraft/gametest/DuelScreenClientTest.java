@@ -80,15 +80,54 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));
             ctx.waitTicks(10);
 
-            // tour du bot, puis notre tour 3 : Battle Phase et attaque si possible
+            // tour du bot, puis notre tour suivant : Battle Phase et VRAIE attaque (bug « impossible d'attaquer »)
             waitForOurTurn(ctx);
             ctx.takeScreenshot("05_tour_suivant");
+            if (myAttackers(me).isEmpty()) summonAnyMonster(ctx, me);
             ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));   // → Battle
             ctx.waitTicks(10);
             ctx.takeScreenshot("06_battle_phase");
 
+            List<CardView> attackers = myAttackers(me);
+            if (attackers.isEmpty()) throw new AssertionError("Aucun monstre en position d'attaque pour tester l'attaque");
+            while (YgoClientNetworking.DUEL.pollAnimation() != null) { /* on vide les événements déjà reçus */ }
+            int attacker = attackers.getFirst().uid();
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(attacker));
+            ctx.waitTicks(2);
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.action.attack"));
+            ctx.waitTicks(2);
+            ctx.takeScreenshot("07_choix_de_la_cible");
+            YgoClientNetworking.DUEL.view().cards().stream()
+                    .filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() != me).findFirst()
+                    .ifPresent(target -> ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(target.uid())));
+            ctx.waitTicks(40);
+            ctx.takeScreenshot("08_apres_attaque");
+            boolean attacked = false;
+            for (var ev = YgoClientNetworking.DUEL.pollAnimation(); ev != null; ev = YgoClientNetworking.DUEL.pollAnimation())
+                if (ev instanceof com.ygocraft.engine.event.DuelEvent.AttackDeclared a && a.attackerUid() == attacker) attacked = true;
+            if (!attacked) throw new AssertionError("L'attaque n'a pas été déclarée (erreur : "
+                    + YgoClientNetworking.DUEL.lastErrorKey() + ")");
+
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)
                 System.out.println("[YGOCraft test] dernière erreur affichée : " + YgoClientNetworking.DUEL.lastErrorKey());
+        }
+    }
+
+    private static List<CardView> myAttackers(int me) {
+        return YgoClientNetworking.DUEL.view().cards().stream()
+                .filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == me
+                        && c.position() == com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK).toList();
+    }
+
+    private static void summonAnyMonster(ClientGameTestContext ctx, int me) {
+        for (CardView c : YgoClientNetworking.DUEL.view().cards().stream()
+                .filter(v -> v.zone() == ZoneType.HAND && v.controller() == me).toList()) {
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(c.uid()));
+            ctx.waitTicks(2);
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.action.summon"));
+            ctx.waitTicks(10);
+            if (!myAttackers(me).isEmpty()) return;
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.cancel"));
         }
     }
 

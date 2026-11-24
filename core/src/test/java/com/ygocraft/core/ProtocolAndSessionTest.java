@@ -124,6 +124,34 @@ class ProtocolAndSessionTest {
     }
 
     @Test
+    void autoPassSkipsPointlessResponseWindows() {
+        DuelSession s = newSession();
+        s.setAutoPassWhenNoResponse(true);
+        s.start(new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()),
+                new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()), 0, 0);
+        int handUid = s.engine().state().player(0).hand().getFirst().uid;
+        var out = s.handle(alice, new DuelActionMsg("d1", s.seq(), new Action.NormalSummon(handUid, List.of())), 1);
+        assertEquals(PromptKind.WAIT, sentTo(out, bob, DuelPrompt.class).getLast().kind(), "Bob n'a rien : aucune invite");
+        assertEquals(PromptKind.OPEN, sentTo(out, alice, DuelPrompt.class).getLast().kind(), "Alice continue directement");
+    }
+
+    @Test
+    void autoPassStillAsksWhenAResponseExists() {
+        DuelSession s = newSession();
+        s.setAutoPassWhenNoResponse(true);
+        s.start(new DuelDeck(Collections.nCopies(40, TRAP_HOLE.id()), List.of()),
+                new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()), 0, 0);
+        int trap = s.engine().state().player(0).hand().getFirst().uid;
+        s.handle(alice, new DuelActionMsg("d1", s.seq(), new Action.SetSpellTrap(trap)), 1);
+        s.handle(alice, new DuelActionMsg("d1", s.seq(), new Action.NextPhase()), 2);
+        int horseman = s.engine().state().player(1).hand().getFirst().uid;
+        var out = s.handle(bob, new DuelActionMsg("d1", s.seq(), new Action.NormalSummon(horseman, List.of())), 3);
+        DuelPrompt p = sentTo(out, alice, DuelPrompt.class).getLast();
+        assertEquals(PromptKind.RESPOND, p.kind(), "Alice a Trap Hole : on lui propose de répondre");
+        assertEquals(1, p.activatable().size());
+    }
+
+    @Test
     void timeoutPassesAutomaticallyThenForfeitsAfterThreeStrikes() {
         DuelSession s = newSession();
         s.start(new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()),

@@ -42,6 +42,51 @@ public final class ClientImages {
 
     public static CardTexture art(long cardId) { return get().getOrRequest(cardId, Size.FULL, Priority.VISIBLE); }
 
+    // ------------------------------------------------------------------ dos de carte personnalisé (par joueur)
+
+    private static final Uploader UPLOADER = new Uploader();
+    private static CardTexture back;
+    private static boolean backRequested;
+    private static volatile DecodedImage backPending;
+
+    /** Fichier que le joueur peut ajouter pour choisir SON dos de carte (visible uniquement chez lui). */
+    public static java.nio.file.Path cardBackFile(String ext) {
+        return FabricLoader.getInstance().getConfigDir().resolve("ygocraft").resolve("card_back." + ext);
+    }
+
+    /**
+     * Dos de carte personnalisé ({@code config/ygocraft/card_back.png} ou {@code .jpg}), ou {@code null}
+     * pour utiliser le dos dessiné par le mod. Lu une fois, hors du thread de rendu.
+     */
+    public static CardTexture cardBack() {
+        if (back != null) return back;
+        DecodedImage pending = backPending;
+        if (pending != null) {
+            backPending = null;
+            back = UPLOADER.upload(pending);
+            return back;
+        }
+        if (!backRequested) {
+            backRequested = true;
+            java.util.concurrent.CompletableFuture.runAsync(() -> {
+                for (String ext : new String[]{"png", "jpg", "jpeg"}) {
+                    java.nio.file.Path f = cardBackFile(ext);
+                    if (!java.nio.file.Files.isRegularFile(f)) continue;
+                    try {
+                        java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(f.toFile());
+                        if (img == null) continue;
+                        int w = img.getWidth(), h = img.getHeight();
+                        backPending = new DecodedImage(-1, Size.FULL, w, h, img.getRGB(0, 0, w, h, null, 0, w));
+                        return;
+                    } catch (Exception e) {
+                        com.ygocraft.mod.YgoCraftMod.LOG.warn("Unreadable custom card back {}: {}", f, e.getMessage());
+                    }
+                }
+            });
+        }
+        return null;
+    }
+
     private static final class Uploader implements CardImageCache.TextureUploader<CardTexture> {
         @Override
         public CardTexture upload(DecodedImage img) {

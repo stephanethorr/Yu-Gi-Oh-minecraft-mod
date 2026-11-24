@@ -66,8 +66,11 @@ public final class DuelScreen extends Screen {
     private final List<Integer> picks = new ArrayList<>();
     private Set<Integer> pickable = Set.of();
     private int pickMin, pickMax;
-    private Runnable onPicksConfirmed = () -> {};
+    /** Reçoit une COPIE des choix : la sélection est effacée avant l'envoi (bug corrigé : on envoyait une liste vide). */
+    private java.util.function.Consumer<List<Integer>> onPicksConfirmed = chosen -> {};
     private boolean confirmSurrender;
+    private final float[] displayedLp = {-1, -1};     // LP affichés (animés vers la vraie valeur)
+    private int startLp = 8000;
     private int autoPassSeq = -1, promptSeq = -1;
     private long promptReceivedAt;
     private long autoPassAt;
@@ -151,8 +154,7 @@ public final class DuelScreen extends Screen {
         if (sideways) r = new Rect(r.x() + (r.w() - r.h()) / 2, r.y() + (r.h() - r.w()) / 2, r.h(), r.w());
         boolean showFace = !c.hidden();
         if (!showFace) {
-            g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), BACK);
-            g.outline(r.x() + 2, r.y() + 2, r.w() - 4, r.h() - 4, 0xFF8A6A3A);
+            drawCardBack(g, r);
         } else {
             CardInfo info = info(c.cardId());
             ClientImages.CardTexture tex = ClientImages.small(c.cardId());
@@ -184,8 +186,15 @@ public final class DuelScreen extends Screen {
             } else if (info != null && info.isMonster() && r.w() >= 36) {
                 statLabel(g, String.valueOf(info.atk()), r, TEXT);
             }
-            if (c.zone() == ZoneType.MONSTER_ZONE && !c.faceUp() || c.zone().isOnField() && !c.faceUp() && c.zone() != ZoneType.MONSTER_ZONE) {
-                g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + 3, BACK);         // posée : on voit sa carte, mais marquée « verso »
+            if (c.zone().isOnField() && !c.faceUp()) {
+                // Carte POSÉE (face verso) : seul son propriétaire la voit, assombrie et marquée clairement.
+                // L'adversaire, lui, ne reçoit que le dos de la carte (filtrage côté serveur).
+                g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x99301A0A);
+                g.outline(r.x(), r.y(), r.w(), r.h(), 0xFFB5651D);
+                Component set = Component.translatable("ygocraft.ui.set_card");
+                int lw = font.width(set) + 6, lx = r.x() + (r.w() - lw) / 2, ly = r.y() + r.h() / 2 - 6;
+                g.fill(lx, ly, lx + lw, ly + 12, 0xE0000000);
+                g.centeredText(font, set, r.x() + r.w() / 2, ly + 2, 0xFFFFB050);
             }
         }
         boolean highlight = highlighted().contains(c.uid());
@@ -212,21 +221,111 @@ public final class DuelScreen extends Screen {
 
     private void pile(GuiGraphicsExtractor g, Rect r, int count, boolean faceDown) {
         if (r == null) return;
-        if (count > 0 && faceDown) g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), BACK);
-        g.centeredText(font, String.valueOf(count), r.x() + r.w() / 2, r.y() + r.h() / 2 - 4, TEXT);
+        if (count > 0 && faceDown) {
+            // effet de pile : deux dos décalés
+            if (count > 1) drawCardBack(g, new Rect(r.x() + 2, r.y() + 2, r.w(), r.h()));
+            drawCardBack(g, r);
+        }
+        String n = String.valueOf(count);
+        int w = font.width(n) + 6, x = r.x() + (r.w() - w) / 2, y = r.y() + r.h() - 13;
+        g.fill(x, y, x + w, y + 11, 0xD0000000);
+        g.centeredText(font, n, r.x() + r.w() / 2, y + 2, TEXT);
+    }
+
+    /**
+     * Dos de carte. Si le joueur a mis sa propre image ({@code config/ygocraft/card_back.png}), elle est utilisée ;
+     * sinon un dos dessiné dans l'esprit des cartes à jouer de duel (cadre brun, vortex ovale) —
+     * volontairement pas une copie du dos officiel, qui est une illustration protégée.
+     */
+    private void drawCardBack(GuiGraphicsExtractor g, Rect r) {
+        ClientImages.CardTexture custom = ClientImages.cardBack();
+        if (custom != null) { blitScaled(g, custom, r.x(), r.y(), r.w(), r.h()); return; }
+        g.fillGradient(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xFF7A4A22, 0xFF3E200C);
+        g.outline(r.x(), r.y(), r.w(), r.h(), 0xFF1E0F05);
+        g.outline(r.x() + 2, r.y() + 2, r.w() - 4, r.h() - 4, 0xFFB07A3A);
+        int cx = r.x() + r.w() / 2, cy = r.y() + r.h() / 2;
+        int a = Math.max(4, r.w() / 2 - 5), b = Math.max(6, r.h() / 2 - 8);
+        // anneaux concentriques : bronze → sombre → orange incandescent → cœur noir
+        int[] colors = {0xFFC08040, 0xFF2A1406, 0xFFE8842A, 0xFF7A2A08, 0xFF140804};
+        float[] scale = {1f, 0.86f, 0.7f, 0.5f, 0.32f};
+        for (int i = 0; i < colors.length; i++) ellipse(g, cx, cy, Math.round(a * scale[i]), Math.round(b * scale[i]), colors[i]);
+    }
+
+    /** Ellipse pleine dessinée par bandes horizontales (2 px). */
+    private static void ellipse(GuiGraphicsExtractor g, int cx, int cy, int a, int b, int color) {
+        if (a < 1 || b < 1) return;
+        for (int dy = -b; dy < b; dy += 2) {
+            double t = (dy + 1.0) / b;
+            int half = (int) Math.round(a * Math.sqrt(Math.max(0, 1 - t * t)));
+            if (half > 0) g.fill(cx - half, cy + dy, cx + half, cy + dy + 2, color);
+        }
     }
 
     private void drawHeader(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
         List<String> names = duel.playerNames();
-        g.text(font, names.get(opp) + "  LP " + v.lifePoints().get(opp), layout.oppLp.x(), layout.oppLp.y(), opp == v.turnPlayer() ? GOLD : TEXT, true);
-        g.text(font, names.get(me) + "  LP " + v.lifePoints().get(me), layout.myLp.x(), layout.myLp.y(), me == v.turnPlayer() ? GOLD : TEXT, true);
-        Component phase = Component.translatable("ygocraft.ui.turn", v.turnNumber())
-                .append("  ").append(Component.translatable("ygocraft.ui.phase." + v.phase().split("/")[0].toLowerCase(java.util.Locale.ROOT)));
-        g.centeredText(font, phase, layout.phaseBar.x() + layout.phaseBar.w() / 2, layout.phaseBar.y() + 3, GOLD);
+        drawLpPanel(g, layout.oppLp, names.get(opp), opp, v, true);
+        drawLpPanel(g, layout.myLp, names.get(me), me, v, false);
+        drawPhaseChips(g, v);
         // abandon (deux clics)
         Rect sur = new Rect(width - 90, 4, 86, 14);
         buttons.add(new UiButton(sur, Component.translatable(confirmSurrender ? "ygocraft.ui.surrender_confirm" : "ygocraft.ui.surrender"),
                 () -> { if (confirmSurrender) send(new Action.Surrender()); confirmSurrender = !confirmSurrender; }));
+    }
+
+    /**
+     * Panneau de LP « style duel » : cadre doré pour le joueur du tour, nom, grand compteur animé
+     * (les LP défilent vers leur nouvelle valeur) et barre de vie qui passe du vert au rouge.
+     */
+    private void drawLpPanel(GuiGraphicsExtractor g, Rect r, String name, int player, DuelView v, boolean top) {
+        int lp = v.lifePoints().get(player);
+        float shown = displayedLp[player] < 0 ? lp : displayedLp[player];
+        shown += (lp - shown) * 0.12f;                                  // animation du compteur
+        if (Math.abs(lp - shown) < 1) shown = lp;
+        displayedLp[player] = shown;
+        boolean active = player == v.turnPlayer();
+        boolean dropping = shown > lp + 1;
+
+        g.fillGradient(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xF0202838, 0xF0101420);
+        g.outline(r.x(), r.y(), r.w(), r.h(), active ? GOLD : 0xFF3A4560);
+        if (active) g.outline(r.x() + 1, r.y() + 1, r.w() - 2, r.h() - 2, 0x80FFC83D);
+        g.text(font, font.plainSubstrByWidth(name, r.w() - 40), r.x() + 5, r.y() + 4, active ? GOLD : DIM, true);
+        if (active) g.text(font, "▶", r.x() + r.w() - 12, r.y() + 4, GOLD, true);
+
+        // « LP » + valeur en double taille
+        g.text(font, "LP", r.x() + 5, r.y() + 19, 0xFFE0C070, true);
+        g.pose().pushMatrix();
+        g.pose().translate(r.x() + 22, r.y() + 14);
+        g.pose().scale(2f, 2f);
+        g.text(font, String.valueOf(Math.round(shown)), 0, 0, dropping ? RED : TEXT, true);
+        g.pose().popMatrix();
+
+        // barre de vie (proportion des LP de départ)
+        int barY = r.y() + r.h() - 5, barW = r.w() - 10;
+        float ratio = Math.max(0, Math.min(1, shown / Math.max(1f, startLp)));
+        int barColor = ratio > 0.5f ? 0xFF4CD964 : ratio > 0.25f ? 0xFFFFC83D : RED;
+        g.fill(r.x() + 5, barY, r.x() + 5 + barW, barY + 3, 0xFF1A1F2B);
+        g.fill(r.x() + 5, barY, r.x() + 5 + Math.round(barW * ratio), barY + 3, barColor);
+    }
+
+    /** Frise des phases : DP SP M1 BP M2 EP, la phase en cours en doré + numéro du tour. */
+    private void drawPhaseChips(GuiGraphicsExtractor g, DuelView v) {
+        String[] keys = {"draw", "standby", "main1", "battle", "main2", "end"};
+        String[] labels = {"DP", "SP", "M1", "BP", "M2", "EP"};
+        String current = v.phase().split("/")[0].toLowerCase(java.util.Locale.ROOT);
+        Rect bar = layout.phaseBar;
+        String turn = Component.translatable("ygocraft.ui.turn", v.turnNumber()).getString();
+        int chipW = 22, gap = 4, total = labels.length * chipW + (labels.length - 1) * gap;
+        int x = bar.x() + (bar.w() - total) / 2;
+        g.text(font, turn, x - font.width(turn) - 8, bar.y() + 4, DIM, true);
+        for (int i = 0; i < labels.length; i++) {
+            boolean on = keys[i].equals(current);
+            g.fill(x, bar.y(), x + chipW, bar.y() + bar.h(), on ? 0xFF8A6A1E : 0xFF1E2433);
+            g.outline(x, bar.y(), chipW, bar.h(), on ? GOLD : 0xFF3A4560);
+            g.centeredText(font, labels[i], x + chipW / 2, bar.y() + 4, on ? 0xFFFFF2C0 : DIM);
+            x += chipW + gap;
+        }
+        Component phaseName = Component.translatable("ygocraft.ui.phase." + current);
+        g.text(font, phaseName, x + 6, bar.y() + 4, GOLD, true);
     }
 
     private void drawChain(GuiGraphicsExtractor g, DuelView v) {
@@ -389,24 +488,24 @@ public final class DuelScreen extends Screen {
         Set<Integer> mine = new HashSet<>();
         for (CardView c : duel.view().cards())
             if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer()) mine.add(c.uid());
-        beginPick(mine, tributes, tributes, () -> send(set ? new Action.SetMonster(handUid, List.copyOf(picks))
-                : new Action.NormalSummon(handUid, List.copyOf(picks))), Mode.TRIBUTES);
+        beginPick(mine, tributes, tributes, chosen -> send(set ? new Action.SetMonster(handUid, chosen)
+                : new Action.NormalSummon(handUid, chosen)), Mode.TRIBUTES);
     }
 
     private void activate(ActivatableEffect e) {
         if (e.maxTargets() == 0) { send(new Action.Activate(e.uid(), e.effectKey(), List.of())); return; }
         beginPick(new HashSet<>(e.targetCandidates()), e.minTargets(), e.maxTargets(),
-                () -> send(new Action.Activate(e.uid(), e.effectKey(), List.copyOf(picks))), Mode.TARGETS);
+                chosen -> send(new Action.Activate(e.uid(), e.effectKey(), chosen)), Mode.TARGETS);
     }
 
     private void beginAttack(int attackerUid, DuelView v, int me) {
         Set<Integer> targets = new HashSet<>();
         for (CardView c : v.cards()) if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() != me) targets.add(c.uid());
         if (targets.isEmpty()) { send(new Action.DeclareAttack(attackerUid, Action.DeclareAttack.DIRECT)); return; }
-        beginPick(targets, 1, 1, () -> send(new Action.DeclareAttack(attackerUid, picks.getFirst())), Mode.ATTACK);
+        beginPick(targets, 1, 1, chosen -> send(new Action.DeclareAttack(attackerUid, chosen.getFirst())), Mode.ATTACK);
     }
 
-    private void beginPick(Set<Integer> candidates, int min, int max, Runnable onConfirm, Mode m) {
+    private void beginPick(Set<Integer> candidates, int min, int max, java.util.function.Consumer<List<Integer>> onConfirm, Mode m) {
         mode = m;
         picks.clear();
         pickable = candidates;
@@ -427,10 +526,18 @@ public final class DuelScreen extends Screen {
         if (mode != Mode.ATTACK)
             buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 36, box.w() - 8, 16),
                     Component.translatable("ygocraft.prompt.confirm"), () -> {
-                if (picks.size() >= pickMin && picks.size() <= pickMax) { Runnable r = onPicksConfirmed; endPick(); r.run(); }
+                if (picks.size() >= pickMin && picks.size() <= pickMax) { confirmPicks(); }
             }));
         buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 18, box.w() - 8, 16),
                 Component.translatable("ygocraft.ui.cancel"), this::endPick));
+    }
+
+    /** Copie les choix AVANT de vider la sélection, puis les envoie. */
+    private void confirmPicks() {
+        List<Integer> chosen = List.copyOf(picks);
+        var callback = onPicksConfirmed;
+        endPick();
+        callback.accept(chosen);
     }
 
     private void endPick() {
@@ -493,7 +600,7 @@ public final class DuelScreen extends Screen {
                 if (pickable.contains(uid)) {
                     if (picks.contains(uid)) picks.remove(Integer.valueOf(uid));
                     else if (picks.size() < pickMax) picks.add(uid);
-                    if (mode == Mode.ATTACK && picks.size() == 1) { Runnable r = onPicksConfirmed; endPick(); r.run(); }
+                    if (mode == Mode.ATTACK && picks.size() == 1) { confirmPicks(); }
                 }
             } else {
                 selectedUid = uid;
