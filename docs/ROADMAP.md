@@ -20,6 +20,9 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
        monnaie de départ, collection de départ (booster d'accueil).
 3. [x] **Config serveur** `config/ygocraft/server.json` : chargement, valeurs par défaut, déblocages/banlist/économie.
 4. [x] **Classeur** (item lié au joueur) + écran collection paginé (filtres, recherche).
+4b. [ ] **Classeur : tri et filtres combinables** (demande utilisateur, PRIORITAIRE) : tri par nom / niveau / ATK / DEF / nombre / type,
+       croissant ou décroissant ; filtres cumulables : type de carte (Monstre/Magie/Piège), attribut, niveau, type de monstre,
+       sous-type de Magie/Piège ; recherche par nom en plus. Filtre partagé côté core (CollectionQuery) + protocole + écran.
 5. [ ] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
 6. [ ] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
