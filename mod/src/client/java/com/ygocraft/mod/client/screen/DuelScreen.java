@@ -19,6 +19,7 @@ import com.ygocraft.mod.client.duel.DuelLayout;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
 import com.ygocraft.mod.client.duel.ResponsePrompt;
 import com.ygocraft.mod.client.duel.ResponsePrompt.PromptUi;
+import com.ygocraft.mod.client.image.ClientImages;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -87,6 +88,7 @@ public final class DuelScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
+        ClientImages.get().tickRenderThread();          // uploads GPU bornés (quelques images par image)
         buttons.clear();
         cardRects.clear();
         DuelView v = duel.view();
@@ -144,6 +146,7 @@ public final class DuelScreen extends Screen {
 
     private void drawCard(GuiGraphicsExtractor g, CardView c, Rect r) {
         if (r == null) return;
+        Rect portrait = r;
         boolean sideways = c.zone() == ZoneType.MONSTER_ZONE && c.position() != null && c.position().isDefense();
         if (sideways) r = new Rect(r.x() + (r.w() - r.h()) / 2, r.y() + (r.h() - r.w()) / 2, r.h(), r.w());
         boolean showFace = !c.hidden();
@@ -152,10 +155,26 @@ public final class DuelScreen extends Screen {
             g.outline(r.x() + 2, r.y() + 2, r.w() - 4, r.h() - 4, 0xFF8A6A3A);
         } else {
             CardInfo info = info(c.cardId());
-            g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), frameColor(info));
-            g.fill(r.x() + 2, r.y() + 10, r.x() + r.w() - 2, r.y() + r.h() - 10, 0x66000000);
-            String name = info == null ? "#" + c.cardId() : info.name();
-            g.text(font, font.plainSubstrByWidth(name, r.w() - 3), r.x() + 2, r.y() + 1, 0xFF000000, false);
+            ClientImages.CardTexture tex = ClientImages.small(c.cardId());
+            if (tex != null) {
+                // vraie carte (scan) ; en position de défense, tournée de 90°
+                if (sideways) {
+                    g.pose().pushMatrix();
+                    g.pose().translate(portrait.x() + portrait.w() / 2f, portrait.y() + portrait.h() / 2f);
+                    g.pose().rotate((float) (-Math.PI / 2));
+                    g.pose().translate(-portrait.w() / 2f, -portrait.h() / 2f);
+                    blitScaled(g, tex, 0, 0, portrait.w(), portrait.h());
+                    g.pose().popMatrix();
+                } else {
+                    blitScaled(g, tex, r.x(), r.y(), r.w(), r.h());
+                }
+            } else {
+                // repli immédiat pendant le téléchargement : cadre coloré + nom
+                g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), frameColor(info));
+                g.fill(r.x() + 2, r.y() + 10, r.x() + r.w() - 2, r.y() + r.h() - 10, 0x66000000);
+                String name = info == null ? "#" + c.cardId() : info.name();
+                g.text(font, font.plainSubstrByWidth(name, r.w() - 3), r.x() + 2, r.y() + 1, 0xFF000000, false);
+            }
             if (c.zone() == ZoneType.MONSTER_ZONE) {
                 // la stat qui compte dans la position actuelle (ATK en attaque, DEF en défense), colorée si modifiée
                 boolean def = c.position() != null && c.position().isDefense();
@@ -236,7 +255,13 @@ public final class DuelScreen extends Screen {
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         g.enableScissor(p.x(), p.y(), p.x() + p.w(), p.y() + p.h());     // le texte ne déborde jamais du panneau
         int artH = Math.min(p.w() - 8, p.h() / 3);
-        g.fill(p.x() + 4, p.y() + 4, p.x() + p.w() - 4, p.y() + 4 + artH, frameColor(info));   // TODO : illustration (CardImageCache)
+        ClientImages.CardTexture art = ClientImages.art(c.cardId());
+        if (art != null) {
+            int w = Math.min(p.w() - 8, artH * art.width() / Math.max(1, art.height()));
+            blitScaled(g, art, p.x() + (p.w() - w) / 2, p.y() + 4, w, artH);
+        } else {
+            g.fill(p.x() + 4, p.y() + 4, p.x() + p.w() - 4, p.y() + 4 + artH, frameColor(info));   // repli pendant le téléchargement
+        }
         int y = p.y() + 8 + artH;
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, p.w() - 8, GOLD) + 2;
         Component type = info.isMonster()
@@ -247,6 +272,12 @@ public final class DuelScreen extends Screen {
         if (info.isMonster()) y = wrap(g, Component.literal("ATK " + info.atk() + " / DEF " + info.def()), p.x() + 4, y, p.w() - 8, TEXT) + 2;
         wrap(g, Component.literal(info.text()), p.x() + 4, y, p.w() - 8, TEXT);
         g.disableScissor();
+    }
+
+    /** Dessine toute la texture, mise à l'échelle dans le rectangle donné. */
+    private static void blitScaled(GuiGraphicsExtractor g, ClientImages.CardTexture t, int x, int y, int w, int h) {
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, t.id(), x, y, 0f, 0f, w, h,
+                t.width(), t.height(), t.width(), t.height());
     }
 
     /** Texte sur plusieurs lignes ; renvoie la position Y sous la dernière ligne. */

@@ -32,7 +32,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
 
             // attendre notre tour (le bot joue peut-être en premier) en cliquant « Passer » à chaque invite de réponse
             waitForOurTurn(ctx);
-            ctx.waitTicks(5);
+            ctx.waitTicks(100);          // laisser le temps aux illustrations de se télécharger
             ctx.takeScreenshot("02_notre_tour");
 
             // sélectionner un monstre de Niveau <= 4 de notre main, puis « Invoquer »
