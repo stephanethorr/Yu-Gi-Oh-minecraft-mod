@@ -215,7 +215,7 @@ public final class DuelScreen extends Screen {
             int player = p;
             long gy = v.cards().stream().filter(c -> c.zone() == ZoneType.GRAVEYARD && c.controller() == player).count();
             Rect gr = layout.slot(mine, ZoneType.GRAVEYARD, 0);
-            if (gy > 0) g.text(font, "GY " + gy, gr.x() + 2, gr.y() + gr.h() + 1, DIM, false);
+            if (gy > 0) { String n = String.valueOf(gy); int bw = font.width(n) + 6; g.fill(gr.x() + gr.w() - bw - 1, gr.y() + 1, gr.x() + gr.w() - 1, gr.y() + 12, 0xD0000000); g.text(font, n, gr.x() + gr.w() - bw + 2, gr.y() + 3, DIM, false); }
         }
     }
 
@@ -313,10 +313,10 @@ public final class DuelScreen extends Screen {
         String[] labels = {"DP", "SP", "M1", "BP", "M2", "EP"};
         String current = v.phase().split("/")[0].toLowerCase(java.util.Locale.ROOT);
         Rect bar = layout.phaseBar;
-        String turn = Component.translatable("ygocraft.ui.turn", v.turnNumber()).getString();
-        int chipW = 22, gap = 4, total = labels.length * chipW + (labels.length - 1) * gap;
+        String turn = "T" + v.turnNumber();
+        int chipW = 22, gap = 4, n = labels.length + 1, total = n * chipW + (n - 1) * gap;
         int x = bar.x() + (bar.w() - total) / 2;
-        g.text(font, turn, x - font.width(turn) - 8, bar.y() + 4, DIM, true);
+        g.fill(x, bar.y(), x + chipW, bar.y() + bar.h(), 0xFF2A2030); g.outline(x, bar.y(), chipW, bar.h(), 0xFF6A4FA0); g.centeredText(font, turn, x + chipW / 2, bar.y() + 4, 0xFFD8C8FF); x += chipW + gap;
         for (int i = 0; i < labels.length; i++) {
             boolean on = keys[i].equals(current);
             g.fill(x, bar.y(), x + chipW, bar.y() + bar.h(), on ? 0xFF8A6A1E : 0xFF1E2433);
@@ -324,8 +324,6 @@ public final class DuelScreen extends Screen {
             g.centeredText(font, labels[i], x + chipW / 2, bar.y() + 4, on ? 0xFFFFF2C0 : DIM);
             x += chipW + gap;
         }
-        Component phaseName = Component.translatable("ygocraft.ui.phase." + current);
-        g.text(font, phaseName, x + 6, bar.y() + 4, GOLD, true);
     }
 
     private void drawChain(GuiGraphicsExtractor g, DuelView v) {
@@ -411,6 +409,8 @@ public final class DuelScreen extends Screen {
             g.fill(box.x(), box.y(), box.x() + box.w(), box.y() + box.h(), ui.modal() ? PANEL : 0x80101420);
             if (ui.modal()) g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
             y = wrap(g, Component.translatable(ui.titleKey()), box.x() + 4, y, box.w() - 8, ui.modal() ? GOLD : TEXT) + 4;
+            if (prompt.kind() == PromptKind.OPEN)   // nom complet de la phase pour les débutants (la frise n'a que des sigles)
+                y = wrap(g, Component.translatable("ygocraft.ui.phase." + v.phase().split("/")[0].toLowerCase(java.util.Locale.ROOT)), box.x() + 4, y, box.w() - 8, GOLD) + 4;
             if (ui.detailKey() != null)
                 y = wrap(g, Component.translatable(ui.detailKey()), box.x() + 4, y, box.w() - 8, DIM) + 4;
             long left = ui.secondsLeft() - (System.currentTimeMillis() - promptReceivedAt) / 1000;
