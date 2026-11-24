@@ -20,6 +20,7 @@ import java.util.List;
 public final class DuelScreenClientTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
+        ctx.getInput().resizeWindow(1280, 720);
         try (TestSingleplayerContext world = ctx.worldBuilder().create()) {
             world.getConnection().waitForChunksRender();
 
@@ -29,11 +30,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             ctx.takeScreenshot("01_duel_ouvert");
 
-            // attendre notre tour (le bot joue peut-être en premier)
-            ctx.waitFor(mc -> {
-                var p = YgoClientNetworking.DUEL.prompt();
-                return p != null && p.kind() == PromptKind.OPEN;
-            }, 20 * 60);
+            // attendre notre tour (le bot joue peut-être en premier) en cliquant « Passer » à chaque invite de réponse
+            waitForOurTurn(ctx);
             ctx.waitTicks(5);
             ctx.takeScreenshot("02_notre_tour");
 
@@ -62,18 +60,38 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("04_apres_invocation");
             if (!summoned) throw new AssertionError("Aucun monstre n'a pu être invoqué depuis l'écran de duel");
 
-            // fin de tour puis quelques tours du bot
-            for (int i = 0; i < 3; i++) {
-                ctx.runOnClient(mc -> {
-                    if (mc.gui.screen() instanceof DuelScreen s) s.testClickButton("ygocraft.prompt.next_phase");
-                });
-                ctx.waitTicks(10);
-            }
-            ctx.waitTicks(20 * 8);
-            ctx.takeScreenshot("05_quelques_tours_plus_tard");
+            // laisser l'adversaire répondre si besoin, puis finir le tour (tour 1 : pas de Battle Phase)
+            waitForOurTurn(ctx);
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));
+            ctx.waitTicks(10);
+
+            // tour du bot, puis notre tour 3 : Battle Phase et attaque si possible
+            waitForOurTurn(ctx);
+            ctx.takeScreenshot("05_tour_suivant");
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));   // → Battle
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("06_battle_phase");
 
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)
                 System.out.println("[YGOCraft test] dernière erreur affichée : " + YgoClientNetworking.DUEL.lastErrorKey());
         }
+    }
+
+    /** Passe toutes les fenêtres de réponse jusqu'à ce que ce soit à nous de jouer (ou fin du duel). */
+    private static void waitForOurTurn(ClientGameTestContext ctx) {
+        for (int i = 0; i < 20 * 120; i++) {
+            var p = YgoClientNetworking.DUEL.prompt();
+            if (YgoClientNetworking.DUEL.closed() != null) return;
+            if (p != null && p.kind() == PromptKind.OPEN) return;
+            if (p != null && (p.kind() == PromptKind.RESPOND || p.kind() == PromptKind.TRIGGER)) {
+                ctx.runOnClient(mc -> {
+                    if (mc.gui.screen() instanceof DuelScreen s
+                            && !s.testClickButton("ygocraft.prompt.pass")) s.testClickButton("ygocraft.prompt.activate");
+                });
+                ctx.waitTicks(5);
+            }
+            ctx.waitTick();
+        }
+        throw new AssertionError("Notre tour n'est jamais arrivé");
     }
 }

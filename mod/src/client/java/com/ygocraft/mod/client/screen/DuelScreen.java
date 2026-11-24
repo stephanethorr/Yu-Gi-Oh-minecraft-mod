@@ -67,7 +67,8 @@ public final class DuelScreen extends Screen {
     private int pickMin, pickMax;
     private Runnable onPicksConfirmed = () -> {};
     private boolean confirmSurrender;
-    private int autoPassSeq = -1;
+    private int autoPassSeq = -1, promptSeq = -1;
+    private long promptReceivedAt;
     private long autoPassAt;
 
     public DuelScreen() { super(Component.translatable("ygocraft.ui.duel.title")); }
@@ -156,10 +157,13 @@ public final class DuelScreen extends Screen {
             String name = info == null ? "#" + c.cardId() : info.name();
             g.text(font, font.plainSubstrByWidth(name, r.w() - 3), r.x() + 2, r.y() + 1, 0xFF000000, false);
             if (c.zone() == ZoneType.MONSTER_ZONE) {
-                int atkColor = info != null && c.atk() > info.atk() ? GREEN : info != null && c.atk() < info.atk() ? RED : TEXT;
-                g.text(font, c.atk() + "/" + c.def(), r.x() + 2, r.y() + r.h() - 9, atkColor, true);
-            } else if (info != null && info.isMonster()) {
-                g.text(font, info.atk() + "/" + info.def(), r.x() + 2, r.y() + r.h() - 9, TEXT, true);
+                // la stat qui compte dans la position actuelle (ATK en attaque, DEF en défense), colorée si modifiée
+                boolean def = c.position() != null && c.position().isDefense();
+                int shown = def ? c.def() : c.atk(), printed = info == null ? shown : def ? info.def() : info.atk();
+                int color = shown > printed ? GREEN : shown < printed ? RED : TEXT;
+                g.text(font, String.valueOf(shown), r.x() + 2, r.y() + r.h() - 9, color, true);
+            } else if (info != null && info.isMonster() && r.w() >= 36) {
+                g.text(font, String.valueOf(info.atk()), r.x() + 2, r.y() + r.h() - 9, TEXT, true);
             }
             if (c.zone() == ZoneType.MONSTER_ZONE && !c.faceUp() || c.zone().isOnField() && !c.faceUp() && c.zone() != ZoneType.MONSTER_ZONE) {
                 g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + 3, BACK);         // posée : on voit sa carte, mais marquée « verso »
@@ -250,29 +254,33 @@ public final class DuelScreen extends Screen {
     private void drawPromptAndActions(GuiGraphicsExtractor g, DuelView v, int me) {
         DuelPrompt prompt = duel.prompt();
         Rect box = layout.promptBox;
-        if (duel.lastErrorKey() != null)
-            g.centeredText(font, Component.translatable(duel.lastErrorKey()), box.x() + box.w() / 2, box.y() - 12, RED);
         if (duel.isSpectator()) {
-            g.centeredText(font, Component.translatable("ygocraft.ui.spectating"), box.x() + box.w() / 2, box.y(), DIM);
+            g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 4, box.y() + 4, box.w() - 8, DIM);
             return;
         }
         if (mode != Mode.IDLE) { drawPickBar(g, box); return; }
         if (prompt == null) return;
+        if (prompt.seq() != promptSeq) { promptSeq = prompt.seq(); promptReceivedAt = System.currentTimeMillis(); }
 
         PromptUi ui = ResponsePrompt.build(prompt, settings, rng);
+        int y = box.y() + 4;
         if (ui.titleKey() != null) {
-            if (ui.modal()) g.fill(box.x(), box.y(), box.x() + box.w(), box.y() + box.h(), PANEL);
-            g.centeredText(font, Component.translatable(ui.titleKey()), box.x() + box.w() / 2, box.y() + 4, ui.modal() ? GOLD : TEXT);
+            g.fill(box.x(), box.y(), box.x() + box.w(), box.y() + box.h(), ui.modal() ? PANEL : 0x80101420);
+            if (ui.modal()) g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
+            y += g.textWithWordWrap(font, Component.translatable(ui.titleKey()), box.x() + 4, y, box.w() - 8, ui.modal() ? GOLD : TEXT) + 4;
             if (ui.detailKey() != null)
-                g.centeredText(font, Component.translatable(ui.detailKey()), box.x() + box.w() / 2, box.y() + 15, DIM);
-            if (ui.secondsLeft() > 0)
-                g.text(font, ui.secondsLeft() + "s", box.x() + box.w() - 20, box.y() + 4, DIM, false);
+                y += g.textWithWordWrap(font, Component.translatable(ui.detailKey()), box.x() + 4, y, box.w() - 8, DIM) + 4;
+            long left = ui.secondsLeft() - (System.currentTimeMillis() - promptReceivedAt) / 1000;
+            if (left > 0) y += g.textWithWordWrap(font, Component.literal(left + " s"), box.x() + 4, y, box.w() - 8, left <= 10 ? RED : DIM) + 4;
         }
-        int bw = 110, bx = box.x() + (box.w() - ui.buttons().size() * (bw + 6)) / 2;
+        if (duel.lastErrorKey() != null)
+            y += g.textWithWordWrap(font, Component.translatable(duel.lastErrorKey()), box.x() + 4, y, box.w() - 8, RED) + 4;
+        // boutons empilés en bas de la colonne (grands, faciles à viser)
+        int by = box.y() + box.h() - ui.buttons().size() * 18;
         for (ResponsePrompt.Button b : ui.buttons()) {
-            Rect r = new Rect(bx, box.y() + box.h() - 18, bw, 14);
+            Rect r = new Rect(box.x() + 4, by, box.w() - 8, 16);
             buttons.add(new UiButton(r, Component.translatable(b.labelKey()), () -> onPromptButton(b.action(), prompt)));
-            bx += bw + 6;
+            by += 18;
         }
         if (ui.autoPassDelayMs() > 0 && autoPassSeq != prompt.seq()) {
             autoPassSeq = prompt.seq();
@@ -369,12 +377,14 @@ public final class DuelScreen extends Screen {
             case ATTACK -> "ygocraft.ui.pick.attack";
             default -> "ygocraft.ui.pick.targets";
         };
-        g.centeredText(font, Component.translatable(key, picks.size(), pickMax), box.x() + box.w() / 2, box.y() + 4, GOLD);
-        buttons.add(new UiButton(new Rect(box.x() + box.w() / 2 - 116, box.y() + box.h() - 18, 110, 14),
-                Component.translatable("ygocraft.prompt.confirm"), () -> {
-            if (picks.size() >= pickMin && picks.size() <= pickMax) { Runnable r = onPicksConfirmed; endPick(); r.run(); }
-        }));
-        buttons.add(new UiButton(new Rect(box.x() + box.w() / 2 + 6, box.y() + box.h() - 18, 110, 14),
+        g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
+        g.textWithWordWrap(font, Component.translatable(key, picks.size(), pickMax), box.x() + 4, box.y() + 4, box.w() - 8, GOLD);
+        if (mode != Mode.ATTACK)
+            buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 36, box.w() - 8, 16),
+                    Component.translatable("ygocraft.prompt.confirm"), () -> {
+                if (picks.size() >= pickMin && picks.size() <= pickMax) { Runnable r = onPicksConfirmed; endPick(); r.run(); }
+            }));
+        buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 18, box.w() - 8, 16),
                 Component.translatable("ygocraft.ui.cancel"), this::endPick));
     }
 

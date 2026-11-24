@@ -69,11 +69,11 @@ public final class DuelLayout {
         myHand = new Rect(left, Math.min(height - cardH / 2 - 2, mySt + rowStep), gridW, cardH);
         oppHand = new Rect(left, Math.max(-cardH / 2, oppSt - rowStep + cardH / 2 - cardH), gridW, cardH);
         detailPanel = new Rect(4, 24, sidePanel, height - 48);
-        chainPanel = new Rect(width - sidePanel - 4, 24, sidePanel, height / 2);
+        chainPanel = new Rect(width - sidePanel - 4, 24, sidePanel, height / 2 - 28);
         myLp = new Rect(4, height - 20, sidePanel, 16);
         oppLp = new Rect(4, 4, sidePanel, 16);
-        int boxW = Math.min(gridW, 320);
-        promptBox = new Rect((width - boxW) / 2, midY + 10 + rowStep / 2, boxW, 48);
+        // invite de réponse dans la colonne de droite : elle ne cache jamais le terrain
+        promptBox = new Rect(width - sidePanel - 4, height / 2, sidePanel, height / 2 - 8);
     }
 
     private void put(boolean mine, ZoneType zone, int index, int x, int y) {
