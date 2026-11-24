@@ -1,0 +1,96 @@
+package com.ygocraft.mod.client.duel;
+
+import com.ygocraft.core.protocol.Message;
+import com.ygocraft.core.protocol.Message.ActionRejected;
+import com.ygocraft.core.protocol.Message.DuelClosed;
+import com.ygocraft.core.protocol.Message.DuelOpened;
+import com.ygocraft.core.protocol.Message.DuelPrompt;
+import com.ygocraft.core.protocol.Message.DuelSnapshot;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.state.CardView;
+import com.ygocraft.engine.state.DuelView;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * État du duel côté client = dernier instantané reçu (jamais calculé localement).
+ * Les événements sont mis en file pour les animations ; l'affichage se base toujours
+ * sur {@link #view()}, donc une animation sautée ne désynchronise rien.
+ * Thread : client (render/main) uniquement.
+ */
+public final class ClientDuelState {
+    private String duelId;
+    private int seat = DuelView.SPECTATOR;
+    private List<String> playerNames = List.of();
+    private int seq = -1;
+    private DuelView view;
+    private DuelPrompt prompt;
+    private final Map<Integer, CardView> byUid = new HashMap<>();
+    private final Deque<DuelEvent> pendingAnimations = new ArrayDeque<>();
+    private String lastErrorKey;
+    private DuelClosed closed;
+
+    /** @return true si l'écran doit se redessiner. */
+    public boolean apply(Message.S2C msg) {
+        switch (msg) {
+            case DuelOpened o -> {
+                duelId = o.duelId();
+                seat = o.seat();
+                playerNames = o.playerNames();
+                seq = -1;
+                view = null;
+                prompt = null;
+                closed = null;
+                byUid.clear();
+                pendingAnimations.clear();
+                return true;
+            }
+            case DuelSnapshot s -> {
+                if (!s.duelId().equals(duelId) || s.seq() < seq) return false;   // message périmé
+                seq = s.seq();
+                view = s.view();
+                byUid.clear();
+                for (CardView c : view.cards()) byUid.put(c.uid(), c);
+                pendingAnimations.addAll(s.events());
+                return true;
+            }
+            case DuelPrompt p -> {
+                if (!p.duelId().equals(duelId) || p.seq() < seq) return false;
+                prompt = p;
+                lastErrorKey = null;
+                return true;
+            }
+            case ActionRejected r -> {
+                if (!r.duelId().equals(duelId)) return false;
+                lastErrorKey = r.errorKey();
+                return true;
+            }
+            case DuelClosed c -> {
+                if (!c.duelId().equals(duelId)) return false;
+                closed = c;
+                return true;
+            }
+        }
+    }
+
+    public String duelId() { return duelId; }
+    public int seat() { return seat; }
+    public boolean isSpectator() { return seat == DuelView.SPECTATOR; }
+    public List<String> playerNames() { return playerNames; }
+    public int seq() { return seq; }
+    public DuelView view() { return view; }
+    public DuelPrompt prompt() { return prompt; }
+    public CardView card(int uid) { return byUid.get(uid); }
+    public String lastErrorKey() { return lastErrorKey; }
+    public DuelClosed closed() { return closed; }
+
+    /** Prochain événement à animer, ou null. */
+    public DuelEvent pollAnimation() { return pendingAnimations.poll(); }
+
+    /** Joueur affiché en bas de l'écran (soi-même, ou le joueur 0 pour un spectateur). */
+    public int bottomPlayer() { return isSpectator() ? 0 : seat; }
+}

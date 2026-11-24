@@ -15,6 +15,7 @@ import net.fabricmc.api.ClientModInitializer;
 public final class YgoCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        // TODO(étape 3) : ClientSettings.load(); CardImageCache.init(); YgoClientNetworking.init(); …
+        com.ygocraft.mod.client.network.YgoClientNetworking.init();
+        // TODO(étape suivante) : ClientSettings.load(); CardImageCache.init(); DuelScreen…
     }
 }

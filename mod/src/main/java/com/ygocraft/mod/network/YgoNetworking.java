@@ -1,0 +1,40 @@
+package com.ygocraft.mod.network;
+
+import com.ygocraft.core.protocol.Message;
+import com.ygocraft.core.protocol.ProtocolCodec;
+import com.ygocraft.core.protocol.ProtocolException;
+import com.ygocraft.mod.YgoCraftMod;
+import com.ygocraft.mod.duel.DuelManager;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.level.ServerPlayer;
+
+/** Enregistrement du canal et routage des messages côté serveur. */
+public final class YgoNetworking {
+    private YgoNetworking() {}
+
+    /** Appelé depuis l'entrypoint commun (les types de payload doivent exister des deux côtés). */
+    public static void init() {
+        PayloadTypeRegistry.clientboundPlay().register(YgoPayload.TYPE, YgoPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(YgoPayload.TYPE, YgoPayload.CODEC);
+
+        // Les handlers de payload « play » sont exécutés sur le thread serveur.
+        ServerPlayNetworking.registerGlobalReceiver(YgoPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            Message.C2S msg;
+            try {
+                msg = ProtocolCodec.decodeFromClient(payload.data());
+            } catch (ProtocolException e) {
+                YgoCraftMod.LOG.warn("Malformed YGOCraft message from {}: {}", player.getName().getString(), e.getMessage());
+                return;
+            }
+            DuelManager.get().onClientMessage(player, msg);
+        });
+    }
+
+    public static void send(ServerPlayer player, Message.S2C message) {
+        if (ServerPlayNetworking.canSend(player, YgoPayload.TYPE)) {
+            ServerPlayNetworking.send(player, new YgoPayload(ProtocolCodec.encode(message)));
+        }
+    }
+}

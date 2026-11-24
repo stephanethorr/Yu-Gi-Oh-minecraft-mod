@@ -1,0 +1,113 @@
+# Interface de duel & synchronisation réseau
+
+Complète `ARCHITECTURE.md` §8-9. Tout ce qui est décrit ici est découpé en deux couches :
+
+| Couche | Où | Dépend de Minecraft ? | Testée en JUnit ? |
+|---|---|---|---|
+| Protocole (messages + codec binaire) | `core/…/protocol` | Non | Oui |
+| Session de duel serveur (diffusion, filtrage, timeouts) | `core/…/duel` | Non | Oui |
+| Modèles client (état, invite de réponse, mise en page) | `mod/src/client/…/duel` | Non | Compilés en CI |
+| Transport Fabric (payload unique `ygocraft:main`) + `DuelScreen` (rendu) | `mod/` | Oui | — |
+
+Garder le maximum hors de Minecraft rend le code testable et le rend résistant aux changements d'API entre versions.
+
+---
+
+## 1. Transport
+
+* **Un seul canal** Fabric `ygocraft:main` dans chaque sens, transportant un `byte[]`.
+  Le premier varint est l'identifiant de message (`MessageType`), le reste est encodé par `ProtocolCodec`.
+* Avantages : un seul payload Fabric à enregistrer, codec 100 % Java testé, versionné par `protocol_version`.
+* Taille : un instantané de duel complet ≈ 1-2 Ko (≤ 80 cartes visibles × ~15 octets). On envoie donc
+  **l'instantané filtré complet** à chaque changement (+ la liste des événements pour les animations) :
+  pas de diff à resynchroniser, pas de dérive possible entre client et serveur.
+* Limites anti-abus : message entrant > 8 Ko → rejeté ; > 20 actions/s par joueur → ignorées.
+
+## 2. Messages
+
+### Client → Serveur
+| Message | Contenu | Règle |
+|---|---|---|
+| `DuelAction` | `duelId`, `expectedSeq`, `Action` | refusé si le joueur n'est pas duelliste, ou si `expectedSeq ≠ seq` (double clic, action périmée) |
+
+### Serveur → Client
+| Message | Contenu |
+|---|---|
+| `DuelOpened` | `duelId`, `seat` (0, 1 ou -1 = spectateur), noms des duellistes → ouvre `DuelScreen` |
+| `DuelSnapshot` | `duelId`, `seq`, `DuelView` **filtrée pour ce destinataire**, `events` (pour animer) |
+| `DuelPrompt` | `duelId`, `seq`, `kind` (OPEN / RESPOND / TRIGGER / WAIT), `actingPlayer`, `trigger`, effets activables + cibles légales, `deadlineSeconds` |
+| `ActionRejected` | `duelId`, `seq`, clé d'erreur traduisible |
+| `DuelClosed` | `duelId`, vainqueur, clé de raison |
+
+Le joueur qui n'a pas la main reçoit `WAIT` **sans** liste d'effets : l'adversaire ne sait jamais si vous
+avez une carte activable. Les spectateurs reçoivent la vue `SPECTATOR` (aucune main, aucune carte face verso).
+
+### Information cachée — règles strictes
+1. Seul `viewFor(seat)` produit une vue envoyable ; `CardInstance` n'est jamais sérialisé.
+2. Les événements ne contiennent que des `uid`, jamais d'ID de carte.
+3. Une carte qui retourne dans le Deck reçoit un **nouvel uid** (`DuelState.moveCard`) : sinon l'adversaire
+   pourrait la reconnaître quand elle est piochée plus tard.
+
+## 3. Session de duel (serveur)
+
+`DuelSession` enveloppe un `DuelEngine` et renvoie une liste de `Outbound(destinataire, message)` ;
+le mod se contente de les envoyer. Elle gère :
+* **`seq`** incrémenté à chaque changement d'état ;
+* **timeouts** (en ticks serveur, pas de thread) : fenêtre de réponse expirée → *Passer* automatiquement ;
+  déclencheur optionnel → *Ne pas activer* ; tour expiré → phase suivante ; 3 expirations → abandon ;
+* **spectateurs** : ajout/retrait à tout moment, reçoivent immédiatement l'instantané courant.
+
+Le mod ajoute autour : portée du Duel Disk (distance vérifiée toutes les 20 ticks, avertissement puis
+abandon après `leave_grace_seconds`), déconnexion = abandon après 60 s, récompenses de fin de duel.
+
+## 4. Écran de duel (`DuelScreen`, client)
+
+```
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ [Adversaire  LP 8000]        ▢ ▢ ▢ ▢ ▢  (main adverse, dos)          [Phase] │
+│ ┌──────────┐   GY Deck   ▢ ▢ ▢ ▢ ▢   Terrain                       ┌───────┐ │
+│ │ Détail   │   Ban Extra ▢ ▢ ▢ ▢ ▢                                 │ Chaîne│ │
+│ │ carte    │   ───────────────── Barre de phase ─────────────────   │  CL3  │ │
+│ │ (illus.  │   Terrain   ▢ ▢ ▢ ▢ ▢   Ban Extra                     │  CL2  │ │
+│ │ + texte) │             ▢ ▢ ▢ ▢ ▢   GY  Deck                      │  CL1  │ │
+│ └──────────┘                                                       └───────┘ │
+│ [Vous  LP 8000]            ▣ ▣ ▣ ▣ ▣ ▣  (votre main)                         │
+│        ┌───────────── Voulez-vous répondre à cette action ? ─────────────┐   │
+│        │        [ Choisir une carte ]            [ Passer ]               │   │
+│        └─────────────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
+* Positions calculées par `DuelLayout` (proportionnelles, cartes au ratio 59:86) → s'adapte à toute
+  taille de fenêtre et à l'échelle d'interface.
+* **Panneau de détail** : illustration via `CardImageCache` (cadre coloré + texte immédiatement si l'image n'est
+  pas encore là), nom, type, ATK/DEF, et texte d'effet coloré selon la ponctuation PSCT :
+  condition (avant `:`) en orange, coût/cible (avant `;`) en bleu, résolution en blanc.
+* **Monstres** : Recto DEF / Verso DEF dessinés tournés de 90° ; ATK/DEF effectives sous la carte
+  (vert si augmentées, rouge si diminuées).
+* **Chaîne** : pile verticale à droite, CL1 en bas ; le maillon en cours de résolution clignote.
+* **Animations** : pilotées par `events` (pioche, invocation, destruction, dégâts flottants) ; l'état affiché
+  est toujours celui de l'instantané → une animation sautée ne désynchronise jamais rien.
+
+## 5. Aides « style Master Duel » (`ResponsePrompt`)
+
+| Situation (`kind`) | Invite affichée | Surbrillance |
+|---|---|---|
+| `RESPOND` avec effets activables | « Voulez-vous répondre à cette action ? » + description du déclencheur — **[Choisir une carte] / [Passer]** | cartes activables (contour doré pulsé) |
+| `RESPOND` sans effet activable | « Aucune réponse possible » — **[Passer]** (ou passage auto si activé) | — |
+| `TRIGGER` | « Activer l'effet de X ? » — **[Activer] / [Ne pas activer]** (2e bouton seulement si optionnel) | la carte + ses cibles légales |
+| `OPEN` | barre discrète « À vous de jouer » + bouton **[Phase suivante]** | cartes jouables |
+| `WAIT` | « L'adversaire réfléchit… » + compte à rebours | — |
+
+Après « Choisir une carte » → clic sur une carte en surbrillance → si l'effet cible, les cibles légales
+s'allument et un compteur « 1/2 cibles » s'affiche → **[Confirmer]**.
+
+Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` désactivables ;
+`autoPassWhenNone` passe tout seul après un délai **aléatoire** (0,6-1,5 s) pour ne pas révéler
+à l'adversaire qu'on n'avait rien. Ces réglages ne changent jamais les règles côté serveur.
+
+## 6. Autres écrans (mêmes principes)
+* `BinderScreen` (clic droit sur le Classeur) : grille paginée (le serveur envoie 60 cartes/page avec filtres),
+  onglet Decks (liste, créer/renommer/dupliquer/supprimer, édition par glisser-déposer, barre d'erreurs
+  issue de `DeckValidator`).
+* `TradeScreen` : deux colonnes d'offre, verrou de 3 s après toute modification, double confirmation.
+* `ShopScreen` : boosters `classic` débloqués, prix, probabilités affichées (`BoosterOpener.slotOdds`), ouverture animée.

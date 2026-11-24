@@ -1,0 +1,201 @@
+package com.ygocraft.core.duel;
+
+import com.ygocraft.core.protocol.Message;
+import com.ygocraft.core.protocol.Message.ActionRejected;
+import com.ygocraft.core.protocol.Message.DuelActionMsg;
+import com.ygocraft.core.protocol.Message.DuelClosed;
+import com.ygocraft.core.protocol.Message.DuelOpened;
+import com.ygocraft.core.protocol.Message.DuelPrompt;
+import com.ygocraft.core.protocol.Message.DuelSnapshot;
+import com.ygocraft.core.protocol.Message.PromptKind;
+import com.ygocraft.engine.DuelDeck;
+import com.ygocraft.engine.DuelEngine;
+import com.ygocraft.engine.SubmitResult;
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.decision.PendingDecision;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.state.DuelView;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Un duel en cours côté serveur : relie le moteur aux joueurs et aux spectateurs.
+ *
+ * <p>Ne fait AUCUN envoi réseau : chaque méthode renvoie la liste des messages à envoyer
+ * ({@link Outbound}). Le mod les sérialise avec {@code ProtocolCodec} et les envoie. Tout est
+ * donc testable sans Minecraft.</p>
+ *
+ * <p>Thread : appelé uniquement depuis le thread serveur (actions reçues, puis {@link #tick} chaque tick).</p>
+ */
+public final class DuelSession {
+    public static final String E_NOT_DUELIST = "ygocraft.duel.error.not_a_duelist";
+    public static final String E_STALE = "ygocraft.duel.error.stale_action";
+    public static final String E_OVER = "ygocraft.duel.error.duel_over";
+    public static final String REASON_TIMEOUT = "timeout";
+
+    public record Outbound(UUID to, Message.S2C message) {}
+
+    /** Délais en ticks serveur (20 ticks = 1 s). */
+    public record Timeouts(int turnTicks, int responseTicks, int maxStrikes) {
+        public static final Timeouts STANDARD = new Timeouts(180 * 20, 30 * 20, 3);
+    }
+
+    private final String id;
+    private final UUID[] seats;
+    private final List<String> names;
+    private final DuelEngine engine;
+    private final Timeouts timeouts;
+    private final Set<UUID> spectators = new LinkedHashSet<>();
+    private final int[] strikes = new int[2];
+    private int seq;
+    private long deadlineTick;
+    private boolean closed;
+
+    public DuelSession(String id, UUID player0, UUID player1, List<String> names, DuelEngine engine, Timeouts timeouts) {
+        this.id = id;
+        this.seats = new UUID[]{player0, player1};
+        this.names = List.copyOf(names);
+        this.engine = engine;
+        this.timeouts = timeouts;
+    }
+
+    public String id() { return id; }
+    public int seq() { return seq; }
+    public boolean isClosed() { return closed; }
+    public DuelEngine engine() { return engine; }
+    public Set<UUID> spectators() { return Set.copyOf(spectators); }
+
+    /** 0/1 pour un duelliste, -1 sinon. */
+    public int seatOf(UUID player) {
+        if (seats[0].equals(player)) return 0;
+        if (seats[1].equals(player)) return 1;
+        return DuelView.SPECTATOR;
+    }
+
+    // ------------------------------------------------------------------ cycle de vie
+
+    public List<Outbound> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer, long nowTick) {
+        List<DuelEvent> events = engine.start(deck0, deck1, firstPlayer);
+        List<Outbound> out = new ArrayList<>();
+        for (int s = 0; s < 2; s++) out.add(new Outbound(seats[s], new DuelOpened(id, s, names)));
+        out.addAll(broadcast(events, nowTick));
+        return out;
+    }
+
+    public List<Outbound> addSpectator(UUID player, long nowTick) {
+        if (seatOf(player) >= 0 || !spectators.add(player)) return List.of();
+        return List.of(
+                new Outbound(player, new DuelOpened(id, DuelView.SPECTATOR, names)),
+                new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(DuelView.SPECTATOR), List.of())),
+                new Outbound(player, prompt(DuelView.SPECTATOR, engine.pendingDecision(), nowTick)));
+    }
+
+    public void removeSpectator(UUID player) { spectators.remove(player); }
+
+    /** Abandon forcé (déconnexion prolongée, sortie de portée du Duel Disk…). */
+    public List<Outbound> forfeit(UUID player, long nowTick) {
+        int seat = seatOf(player);
+        if (seat < 0 || closed) return List.of();
+        return broadcast(engine.submit(seat, new Action.Surrender()).events(), nowTick);
+    }
+
+    // ------------------------------------------------------------------ actions
+
+    public List<Outbound> handle(UUID from, DuelActionMsg msg, long nowTick) {
+        int seat = seatOf(from);
+        if (seat < 0) return List.of(new Outbound(from, new ActionRejected(id, seq, E_NOT_DUELIST)));
+        if (closed) return List.of(new Outbound(from, new ActionRejected(id, seq, E_OVER)));
+        if (msg.expectedSeq() != seq) return List.of(new Outbound(from, new ActionRejected(id, seq, E_STALE)));
+
+        SubmitResult r = engine.submit(seat, msg.action());
+        if (!r.accepted()) return List.of(new Outbound(from, new ActionRejected(id, seq, r.errorKey())));
+        strikes[seat] = 0;
+        return broadcast(r.events(), nowTick);
+    }
+
+    /** À appeler chaque tick (coût négligeable : une comparaison). Gère les délais dépassés. */
+    public List<Outbound> tick(long nowTick) {
+        if (closed || nowTick < deadlineTick) return List.of();
+        PendingDecision d = engine.pendingDecision();
+        int p = d.player();
+        if (p < 0) return List.of();
+        SubmitResult r;
+        if (++strikes[p] >= timeouts.maxStrikes()) {
+            r = engine.submit(p, new Action.Surrender());
+        } else {
+            r = engine.submit(p, defaultAction(d));
+            if (!r.accepted()) r = engine.submit(p, new Action.Pass());
+            if (!r.accepted()) r = engine.submit(p, new Action.Surrender());   // garde-fou : jamais de duel bloqué
+        }
+        return broadcast(r.events(), nowTick);
+    }
+
+    /** Action « la plus neutre » quand un joueur ne répond pas. */
+    private static Action defaultAction(PendingDecision d) {
+        return switch (d) {
+            case PendingDecision.RespondWindow w -> new Action.Pass();
+            case PendingDecision.OpenGameState o -> new Action.NextPhase();
+            case PendingDecision.PlaceTrigger t -> t.optional()
+                    ? new Action.Pass()
+                    : new Action.Activate(t.trigger().uid(), t.trigger().effectKey(),
+                    t.trigger().targetCandidates().subList(0, Math.min(t.trigger().minTargets(), t.trigger().targetCandidates().size())));
+            case PendingDecision.DuelOver o -> new Action.Pass();
+        };
+    }
+
+    // ------------------------------------------------------------------ diffusion
+
+    private List<Outbound> broadcast(List<DuelEvent> events, long nowTick) {
+        seq++;
+        PendingDecision decision = engine.pendingDecision();
+        deadlineTick = nowTick + (decision instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());
+
+        List<Outbound> out = new ArrayList<>();
+        for (int s = 0; s < 2; s++) {
+            out.add(new Outbound(seats[s], new DuelSnapshot(id, seq, engine.viewFor(s), events)));
+            out.add(new Outbound(seats[s], prompt(s, decision, nowTick)));
+        }
+        if (!spectators.isEmpty()) {
+            DuelSnapshot spectatorSnap = new DuelSnapshot(id, seq, engine.viewFor(DuelView.SPECTATOR), events);
+            DuelPrompt spectatorPrompt = prompt(DuelView.SPECTATOR, decision, nowTick);
+            for (UUID u : spectators) {
+                out.add(new Outbound(u, spectatorSnap));
+                out.add(new Outbound(u, spectatorPrompt));
+            }
+        }
+        if (decision instanceof PendingDecision.DuelOver over) {
+            closed = true;
+            DuelClosed msg = new DuelClosed(id, over.winner(), "ygocraft.duel.end." + over.reason());
+            for (UUID u : seats) out.add(new Outbound(u, msg));
+            for (UUID u : spectators) out.add(new Outbound(u, msg));
+        }
+        return out;
+    }
+
+    /**
+     * Invite pour un observateur. Celui qui n'a pas la main reçoit WAIT sans aucune option :
+     * il ne peut pas déduire si l'autre joueur a une carte activable.
+     */
+    private DuelPrompt prompt(int viewer, PendingDecision d, long nowTick) {
+        int secondsLeft = (int) Math.max(0, (deadlineTick - nowTick) / 20);
+        if (d instanceof PendingDecision.DuelOver) {
+            return new DuelPrompt(id, seq, PromptKind.OVER, -1, null, false, List.of(), 0);
+        }
+        int acting = d.player();
+        if (viewer != acting) return new DuelPrompt(id, seq, PromptKind.WAIT, acting, null, false, List.of(), secondsLeft);
+        return switch (d) {
+            case PendingDecision.OpenGameState o ->
+                    new DuelPrompt(id, seq, PromptKind.OPEN, acting, null, false, o.activatable(), secondsLeft);
+            case PendingDecision.RespondWindow w ->
+                    new DuelPrompt(id, seq, PromptKind.RESPOND, acting, w.trigger(), true, w.activatable(), secondsLeft);
+            case PendingDecision.PlaceTrigger t ->
+                    new DuelPrompt(id, seq, PromptKind.TRIGGER, acting, "trigger:" + t.trigger().uid(), t.optional(),
+                            List.of(t.trigger()), secondsLeft);
+            case PendingDecision.DuelOver o -> throw new IllegalStateException();
+        };
+    }
+}

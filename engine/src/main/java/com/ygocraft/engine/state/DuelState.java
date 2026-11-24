@@ -76,9 +76,19 @@ public final class DuelState {
     /**
      * Déplace une carte. {@code sequence} = index de zone pour MONSTER_ZONE / SPELL_TRAP_ZONE,
      * ignoré ailleurs ({@code -1} = ajout en fin de liste, ex. dessus du cimetière).
+     *
+     * <p>Information cachée : une carte qui retourne dans le Deck reçoit un NOUVEL uid, sinon un
+     * adversaire qui l'a vue pourrait la reconnaître quand elle sera piochée.</p>
+     *
+     * @return l'instance déplacée (nouvelle instance si destination = Deck)
      */
-    public void moveCard(CardInstance c, ZoneType to, int controller, int sequence) {
+    public CardInstance moveCard(CardInstance c, ZoneType to, int controller, int sequence) {
         detach(c);
+        if (to == ZoneType.DECK) {
+            byUid.remove(c.uid);
+            c = new CardInstance(nextUid++, c.data, c.owner, ZoneType.DECK);
+            byUid.put(c.uid, c);
+        }
         PlayerState dest = players[to.isOnField() ? controller : c.owner];  // hors terrain → chez le propriétaire
         switch (to) {
             case MONSTER_ZONE -> requireFree(dest.monsterZones, sequence)[sequence] = c;
@@ -93,6 +103,7 @@ public final class DuelState {
             }
         }
         c.place(to, to.isOnField() ? controller : c.owner, to.isOnField() ? sequence : -1);
+        return c;
     }
 
     private static CardInstance[] requireFree(CardInstance[] zones, int seq) {

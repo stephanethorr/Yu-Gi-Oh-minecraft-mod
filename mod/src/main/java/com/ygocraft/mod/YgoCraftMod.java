@@ -2,6 +2,8 @@ package com.ygocraft.mod;
 
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.mod.api.CardScriptProvider;
+import com.ygocraft.mod.duel.DuelManager;
+import com.ygocraft.mod.network.YgoNetworking;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
@@ -40,7 +42,9 @@ public final class YgoCraftMod implements ModInitializer {
                 LOG.error("Card scripts from mod '{}' failed to register", container.getProvider().getMetadata().getId(), e);
             }
         }
+        YgoNetworking.init();
+        DuelManager.init();
         LOG.info("YGOCraft initialised: {} card scripts registered", SCRIPTS.size());
-        // TODO(étape 3) : YgoRegistries.init(); YgoNetworking.init(); CardDataReloader.register(); …
+        // TODO(étape suivante) : YgoRegistries.init(); CardDataReloader.register(); ServerConfigLoader; ProfileManager…
     }
 }

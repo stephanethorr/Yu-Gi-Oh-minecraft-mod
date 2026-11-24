@@ -1,0 +1,50 @@
+package com.ygocraft.core.protocol;
+
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.state.DuelView;
+
+import java.util.List;
+
+/**
+ * Tous les messages du canal {@code ygocraft:main}. Ajouter un message = ajouter un record ici,
+ * un cas dans {@link ProtocolCodec} et incrémenter {@code protocol_version} (gradle.properties).
+ */
+public sealed interface Message {
+
+    // ======================================================== client → serveur
+    sealed interface C2S extends Message {}
+
+    /** {@code expectedSeq} = dernier seq reçu ; protège contre les doubles clics et actions périmées. */
+    record DuelActionMsg(String duelId, int expectedSeq, Action action) implements C2S {}
+
+    // ======================================================== serveur → client
+    sealed interface S2C extends Message {}
+
+    /** Ouvre l'écran de duel. {@code seat} = 0/1, ou -1 pour un spectateur. */
+    record DuelOpened(String duelId, int seat, List<String> playerNames) implements S2C {
+        public DuelOpened { playerNames = List.copyOf(playerNames); }
+    }
+
+    /** Instantané filtré pour le destinataire + événements à animer depuis le précédent. */
+    record DuelSnapshot(String duelId, int seq, DuelView view, List<DuelEvent> events) implements S2C {
+        public DuelSnapshot { events = List.copyOf(events); }
+    }
+
+    enum PromptKind { OPEN, RESPOND, TRIGGER, WAIT, OVER }
+
+    /**
+     * Ce que le destinataire doit faire. Pour {@link PromptKind#WAIT}, {@code activatable} est
+     * toujours vide (on ne révèle pas les options de l'autre joueur).
+     */
+    record DuelPrompt(String duelId, int seq, PromptKind kind, int actingPlayer, String trigger,
+                      boolean optional, List<ActivatableEffect> activatable, int deadlineSeconds) implements S2C {
+        public DuelPrompt { activatable = List.copyOf(activatable); }
+    }
+
+    record ActionRejected(String duelId, int seq, String errorKey) implements S2C {}
+
+    /** {@code winner} = 0/1, 2 = égalité, -1 = annulé. */
+    record DuelClosed(String duelId, int winner, String reasonKey) implements S2C {}
+}

@@ -1,0 +1,190 @@
+package com.ygocraft.core.protocol;
+
+import com.ygocraft.core.protocol.Message.ActionRejected;
+import com.ygocraft.core.protocol.Message.DuelActionMsg;
+import com.ygocraft.core.protocol.Message.DuelClosed;
+import com.ygocraft.core.protocol.Message.DuelOpened;
+import com.ygocraft.core.protocol.Message.DuelPrompt;
+import com.ygocraft.core.protocol.Message.DuelSnapshot;
+import com.ygocraft.core.protocol.Message.PromptKind;
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.phase.BattleStep;
+import com.ygocraft.engine.phase.DamageStepTiming;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
+import com.ygocraft.engine.state.CardView;
+import com.ygocraft.engine.state.DuelView;
+import com.ygocraft.engine.state.ZoneType;
+import com.ygocraft.engine.summon.SummonType;
+
+/**
+ * Codec binaire de tous les {@link Message}. Format : varint type, puis champs dans l'ordre.
+ * Les identifiants de type sont FIGÉS : ne jamais renuméroter, seulement en ajouter
+ * (et incrémenter protocol_version).
+ */
+public final class ProtocolCodec {
+    private ProtocolCodec() {}
+
+    public static final int MAX_C2S_BYTES = 8 * 1024;
+
+    // identifiants de messages
+    static final int DUEL_ACTION = 1;
+    static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
+
+    // ===================================================================== messages
+
+    public static byte[] encode(Message m) {
+        WireWriter w = new WireWriter();
+        switch (m) {
+            case DuelActionMsg a -> { w.varInt(DUEL_ACTION).string(a.duelId()).varInt(a.expectedSeq()); writeAction(w, a.action()); }
+            case DuelOpened o -> w.varInt(DUEL_OPENED).string(o.duelId()).varInt(o.seat()).list(o.playerNames(), WireWriter::string);
+            case DuelSnapshot s -> {
+                w.varInt(DUEL_SNAPSHOT).string(s.duelId()).varInt(s.seq());
+                writeView(w, s.view());
+                w.list(s.events(), ProtocolCodec::writeEvent);
+            }
+            case DuelPrompt p -> w.varInt(DUEL_PROMPT).string(p.duelId()).varInt(p.seq()).enumOrNull(p.kind())
+                    .varInt(p.actingPlayer()).nullableString(p.trigger()).bool(p.optional())
+                    .list(p.activatable(), ProtocolCodec::writeActivatable).varInt(p.deadlineSeconds());
+            case ActionRejected r -> w.varInt(ACTION_REJECTED).string(r.duelId()).varInt(r.seq()).string(r.errorKey());
+            case DuelClosed c -> w.varInt(DUEL_CLOSED).string(c.duelId()).varInt(c.winner()).string(c.reasonKey());
+        }
+        return w.toBytes();
+    }
+
+    /** Décode un message venant d'un client : seuls les messages C2S sont acceptés. */
+    public static Message.C2S decodeFromClient(byte[] data) {
+        if (data.length > MAX_C2S_BYTES) throw new ProtocolException("message too large: " + data.length);
+        if (decode(data) instanceof Message.C2S c) return c;
+        throw new ProtocolException("server-bound message expected");
+    }
+
+    public static Message decode(byte[] data) {
+        WireReader r = new WireReader(data);
+        Message m = switch (r.varInt()) {
+            case DUEL_ACTION -> new DuelActionMsg(r.string(), r.varInt(), readAction(r));
+            case DUEL_OPENED -> new DuelOpened(r.string(), r.varInt(), r.list(WireReader::string));
+            case DUEL_SNAPSHOT -> new DuelSnapshot(r.string(), r.varInt(), readView(r), r.list(ProtocolCodec::readEvent));
+            case DUEL_PROMPT -> new DuelPrompt(r.string(), r.varInt(), r.enumValue(PromptKind.class), r.varInt(),
+                    r.nullableString(), r.bool(), r.list(ProtocolCodec::readActivatable), r.varInt());
+            case ACTION_REJECTED -> new ActionRejected(r.string(), r.varInt(), r.string());
+            case DUEL_CLOSED -> new DuelClosed(r.string(), r.varInt(), r.string());
+            default -> throw new ProtocolException("unknown message type");
+        };
+        r.expectEnd();
+        return m;
+    }
+
+    // ===================================================================== actions
+
+    static void writeAction(WireWriter w, Action a) {
+        switch (a) {
+            case Action.NormalSummon s -> w.varInt(0).varInt(s.handUid()).intList(s.tributeUids());
+            case Action.SetMonster s -> w.varInt(1).varInt(s.handUid()).intList(s.tributeUids());
+            case Action.FlipSummon f -> w.varInt(2).varInt(f.uid());
+            case Action.ChangePosition c -> w.varInt(3).varInt(c.uid());
+            case Action.SetSpellTrap s -> w.varInt(4).varInt(s.handUid());
+            case Action.Activate ac -> w.varInt(5).varInt(ac.uid()).string(ac.effectKey()).intList(ac.targetUids());
+            case Action.DeclareAttack d -> w.varInt(6).varInt(d.attackerUid()).varInt(d.targetUid());
+            case Action.Pass p -> w.varInt(7);
+            case Action.NextPhase n -> w.varInt(8);
+            case Action.Surrender s -> w.varInt(9);
+        }
+    }
+
+    static Action readAction(WireReader r) {
+        return switch (r.varInt()) {
+            case 0 -> new Action.NormalSummon(r.varInt(), r.intList());
+            case 1 -> new Action.SetMonster(r.varInt(), r.intList());
+            case 2 -> new Action.FlipSummon(r.varInt());
+            case 3 -> new Action.ChangePosition(r.varInt());
+            case 4 -> new Action.SetSpellTrap(r.varInt());
+            case 5 -> new Action.Activate(r.varInt(), r.string(), r.intList());
+            case 6 -> new Action.DeclareAttack(r.varInt(), r.varInt());
+            case 7 -> new Action.Pass();
+            case 8 -> new Action.NextPhase();
+            case 9 -> new Action.Surrender();
+            default -> throw new ProtocolException("unknown action");
+        };
+    }
+
+    // ===================================================================== vues
+
+    static void writeView(WireWriter w, DuelView v) {
+        w.varInt(v.viewer()).varInt(v.turnNumber()).varInt(v.turnPlayer()).string(v.phase())
+                .intList(v.lifePoints()).intList(v.handSizes()).intList(v.deckSizes()).intList(v.extraSizes())
+                .list(v.cards(), ProtocolCodec::writeCard).list(v.chain(), WireWriter::string);
+    }
+
+    static DuelView readView(WireReader r) {
+        return new DuelView(r.varInt(), r.varInt(), r.varInt(), r.string(), r.intList(), r.intList(), r.intList(),
+                r.intList(), r.list(ProtocolCodec::readCard), r.list(WireReader::string));
+    }
+
+    static void writeCard(WireWriter w, CardView c) {
+        w.varInt(c.uid()).varLong(c.cardId()).varInt(c.controller()).enumOrNull(c.zone()).varInt(c.sequence())
+                .enumOrNull(c.position()).bool(c.faceUp()).varInt(c.atk()).varInt(c.def());
+    }
+
+    static CardView readCard(WireReader r) {
+        return new CardView(r.varInt(), r.varLong(), r.varInt(), r.enumValue(ZoneType.class), r.varInt(),
+                r.enumOrNull(BattlePosition.class), r.bool(), r.varInt(), r.varInt());
+    }
+
+    static void writeActivatable(WireWriter w, ActivatableEffect e) {
+        w.varInt(e.uid()).string(e.effectKey()).varInt(e.minTargets()).varInt(e.maxTargets()).intList(e.targetCandidates());
+    }
+
+    static ActivatableEffect readActivatable(WireReader r) {
+        return new ActivatableEffect(r.varInt(), r.string(), r.varInt(), r.varInt(), r.intList());
+    }
+
+    // ===================================================================== événements
+
+    static void writeEvent(WireWriter w, DuelEvent e) {
+        switch (e) {
+            case DuelEvent.TurnStarted t -> w.varInt(0).varInt(t.turn()).varInt(t.player());
+            case DuelEvent.PhaseChanged p -> w.varInt(1).enumOrNull(p.phase()).enumOrNull(p.step()).enumOrNull(p.timing());
+            case DuelEvent.CardDrawn d -> w.varInt(2).varInt(d.player()).varInt(d.uid());
+            case DuelEvent.CardMoved m -> w.varInt(3).varInt(m.uid()).enumOrNull(m.from()).enumOrNull(m.to());
+            case DuelEvent.Summoned s -> w.varInt(4).varInt(s.uid()).varInt(s.player()).enumOrNull(s.type());
+            case DuelEvent.MonsterSet s -> w.varInt(5).varInt(s.uid()).varInt(s.player());
+            case DuelEvent.SpellTrapSet s -> w.varInt(6).varInt(s.uid()).varInt(s.player());
+            case DuelEvent.PositionChanged p -> w.varInt(7).varInt(p.uid()).enumOrNull(p.position());
+            case DuelEvent.ChainLinkAdded c -> w.varInt(8).varInt(c.number()).varInt(c.uid()).string(c.effectKey()).varInt(c.player());
+            case DuelEvent.ChainLinkResolved c -> w.varInt(9).varInt(c.number()).varInt(c.uid()).bool(c.fizzled());
+            case DuelEvent.ChainResolved c -> w.varInt(10);
+            case DuelEvent.PriorityPassed p -> w.varInt(11).varInt(p.player());
+            case DuelEvent.AttackDeclared a -> w.varInt(12).varInt(a.attackerUid()).varInt(a.targetUid());
+            case DuelEvent.BattleDamage b -> w.varInt(13).varInt(b.player()).varInt(b.amount());
+            case DuelEvent.CardDestroyed d -> w.varInt(14).varInt(d.uid()).bool(d.byBattle());
+            case DuelEvent.LifePointsChanged l -> w.varInt(15).varInt(l.player()).varInt(l.oldLp()).varInt(l.newLp());
+            case DuelEvent.DuelEnded d -> w.varInt(16).varInt(d.winner()).nullableString(d.reason());
+        }
+    }
+
+    static DuelEvent readEvent(WireReader r) {
+        return switch (r.varInt()) {
+            case 0 -> new DuelEvent.TurnStarted(r.varInt(), r.varInt());
+            case 1 -> new DuelEvent.PhaseChanged(r.enumValue(Phase.class), r.enumOrNull(BattleStep.class), r.enumOrNull(DamageStepTiming.class));
+            case 2 -> new DuelEvent.CardDrawn(r.varInt(), r.varInt());
+            case 3 -> new DuelEvent.CardMoved(r.varInt(), r.enumValue(ZoneType.class), r.enumValue(ZoneType.class));
+            case 4 -> new DuelEvent.Summoned(r.varInt(), r.varInt(), r.enumValue(SummonType.class));
+            case 5 -> new DuelEvent.MonsterSet(r.varInt(), r.varInt());
+            case 6 -> new DuelEvent.SpellTrapSet(r.varInt(), r.varInt());
+            case 7 -> new DuelEvent.PositionChanged(r.varInt(), r.enumValue(BattlePosition.class));
+            case 8 -> new DuelEvent.ChainLinkAdded(r.varInt(), r.varInt(), r.string(), r.varInt());
+            case 9 -> new DuelEvent.ChainLinkResolved(r.varInt(), r.varInt(), r.bool());
+            case 10 -> new DuelEvent.ChainResolved();
+            case 11 -> new DuelEvent.PriorityPassed(r.varInt());
+            case 12 -> new DuelEvent.AttackDeclared(r.varInt(), r.varInt());
+            case 13 -> new DuelEvent.BattleDamage(r.varInt(), r.varInt());
+            case 14 -> new DuelEvent.CardDestroyed(r.varInt(), r.bool());
+            case 15 -> new DuelEvent.LifePointsChanged(r.varInt(), r.varInt(), r.varInt());
+            case 16 -> new DuelEvent.DuelEnded(r.varInt(), r.nullableString());
+            default -> throw new ProtocolException("unknown event");
+        };
+    }
+}

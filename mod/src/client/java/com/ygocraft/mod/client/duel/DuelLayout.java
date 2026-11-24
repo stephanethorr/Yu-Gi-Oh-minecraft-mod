@@ -1,0 +1,94 @@
+package com.ygocraft.mod.client.duel;
+
+import com.ygocraft.engine.state.ZoneType;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Calcul (pur) des emplacements de l'écran de duel pour une taille de fenêtre donnée.
+ * Tout est proportionnel ; les cartes gardent le ratio officiel 59:86.
+ * {@code mine = true} = rangées du joueur affiché en bas.
+ */
+public final class DuelLayout {
+    public static final double CARD_RATIO = 86.0 / 59.0;   // hauteur / largeur
+
+    public record Rect(int x, int y, int w, int h) {
+        public boolean contains(double px, double py) { return px >= x && px < x + w && py >= y && py < y + h; }
+    }
+
+    /** Emplacement d'une zone ; {@code index} = colonne pour les zones Monstre / Magie-Piège, 0 sinon. */
+    public record Slot(boolean mine, ZoneType zone, int index) {}
+
+    private final Map<Slot, Rect> slots = new LinkedHashMap<>();
+    public final Rect detailPanel, chainPanel, phaseBar, promptBox, myLp, oppLp, myHand, oppHand;
+    public final int cardW, cardH;
+
+    public DuelLayout(int width, int height) {
+        int sidePanel = Math.max(90, width / 5);
+        int fieldX = sidePanel + 8;
+        int fieldW = width - 2 * sidePanel - 16;
+        // 4 rangées de terrain + 2 mains (moitié de carte visible) + barre de phase
+        int byHeight = (int) ((height - 40) / (4 + 1.2) / CARD_RATIO);
+        int byWidth = (fieldW - 8 * 4) / 7;                                 // 5 zones + 2 colonnes latérales
+        cardW = Math.max(16, Math.min(byHeight, byWidth));
+        cardH = (int) Math.round(cardW * CARD_RATIO);
+        int gap = Math.max(2, cardW / 10);
+
+        int rowStep = cardH + gap;
+        int midY = height / 2;
+        int gridW = 7 * cardW + 6 * gap;
+        int left = fieldX + (fieldW - gridW) / 2;
+
+        phaseBar = new Rect(left, midY - 7, gridW, 14);
+        // rangées : adversaire (Magie/Piège en haut, Monstres au-dessus du milieu) / moi (Monstres puis Magie/Piège)
+        int oppSt = midY - 10 - 2 * rowStep, oppMon = midY - 10 - rowStep;
+        int myMon = midY + 10, mySt = midY + 10 + rowStep;
+
+        for (int i = 0; i < 5; i++) {
+            int x = left + (i + 1) * (cardW + gap);
+            put(true, ZoneType.MONSTER_ZONE, i, x, myMon);
+            put(true, ZoneType.SPELL_TRAP_ZONE, i, x, mySt);
+            // l'adversaire est vu « en miroir » : sa colonne 0 est à notre droite
+            int ox = left + (5 - i) * (cardW + gap);
+            put(false, ZoneType.MONSTER_ZONE, i, ox, oppMon);
+            put(false, ZoneType.SPELL_TRAP_ZONE, i, ox, oppSt);
+        }
+        int leftCol = left, rightCol = left + 6 * (cardW + gap);
+        put(true, ZoneType.FIELD_ZONE, 0, leftCol, myMon);
+        put(true, ZoneType.EXTRA_DECK, 0, leftCol, mySt);
+        put(true, ZoneType.GRAVEYARD, 0, rightCol, myMon);
+        put(true, ZoneType.DECK, 0, rightCol, mySt);
+        put(true, ZoneType.BANISHED, 0, rightCol + cardW / 2, myMon - cardH / 3);
+        put(false, ZoneType.FIELD_ZONE, 0, rightCol, oppMon);
+        put(false, ZoneType.EXTRA_DECK, 0, rightCol, oppSt);
+        put(false, ZoneType.GRAVEYARD, 0, leftCol, oppMon);
+        put(false, ZoneType.DECK, 0, leftCol, oppSt);
+        put(false, ZoneType.BANISHED, 0, leftCol - cardW / 2, oppMon + cardH / 3);
+
+        myHand = new Rect(left, Math.min(height - cardH / 2 - 2, mySt + rowStep), gridW, cardH);
+        oppHand = new Rect(left, Math.max(-cardH / 2, oppSt - rowStep + cardH / 2 - cardH), gridW, cardH);
+        detailPanel = new Rect(4, 24, sidePanel, height - 48);
+        chainPanel = new Rect(width - sidePanel - 4, 24, sidePanel, height / 2);
+        myLp = new Rect(4, height - 20, sidePanel, 16);
+        oppLp = new Rect(4, 4, sidePanel, 16);
+        int boxW = Math.min(gridW, 320);
+        promptBox = new Rect((width - boxW) / 2, midY + 10 + rowStep / 2, boxW, 48);
+    }
+
+    private void put(boolean mine, ZoneType zone, int index, int x, int y) {
+        slots.put(new Slot(mine, zone, index), new Rect(x, y, cardW, cardH));
+    }
+
+    public Rect slot(boolean mine, ZoneType zone, int index) { return slots.get(new Slot(mine, zone, index)); }
+
+    public Map<Slot, Rect> slots() { return Map.copyOf(slots); }
+
+    /** Position de la i-ème carte d'une main de n cartes (éventail qui se resserre si la main est grande). */
+    public Rect handCard(boolean mine, int i, int n) {
+        Rect hand = mine ? myHand : oppHand;
+        int step = n <= 1 ? 0 : Math.min(cardW + 4, (hand.w() - cardW) / (n - 1));
+        int total = cardW + step * Math.max(0, n - 1);
+        return new Rect(hand.x() + (hand.w() - total) / 2 + i * step, hand.y(), cardW, cardH);
+    }
+}
