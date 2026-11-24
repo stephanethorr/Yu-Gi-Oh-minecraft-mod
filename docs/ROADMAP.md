@@ -10,6 +10,8 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 - [x] Chargement des cartes depuis les datapacks
 - [x] Écran de duel jouable + `/ygo duel bot|<joueur>`, `/ygo accept`, `/ygo spectate`
 - [x] CI : démarrage d'un vrai serveur + test du vrai client avec captures d'écran
+- [x] Retours de test (alpha.6-7) : attaque / Sacrifice / ciblage réparés, main visible, LP stylés, réponses auto, zone Bannies,
+      dos de carte (+ image perso), survol, défilement du texte, glisser-déposer, animations
 
 ## À faire (dans l'ordre)
 1. [x] **Illustrations** : brancher `CardImageCache` dans l'écran (miniatures sur les cartes, grande image dans le détail),
