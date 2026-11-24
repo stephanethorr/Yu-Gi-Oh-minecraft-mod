@@ -402,6 +402,13 @@ public final class DuelScreen extends Screen {
         } else {
             g.fill(p.x() + 4, top + 4, p.x() + p.w() - 4, top + 4 + artH, frameColor(info));   // repli pendant le téléchargement
         }
+        if (info.isMonster()) {                                             // ATK / DEF en bandeau sur l'illustration : visibles sans défiler
+            int by = top + 4 + artH - 12;
+            g.fill(p.x() + 4, by, p.x() + p.w() - 4, by + 12, 0xD0000000);
+            g.centeredText(font, Component.literal("ATK ").withColor(0xFFFF8A5C).append(Component.literal(String.valueOf(info.atk())).withColor(TEXT))
+                    .append(Component.literal("  DEF ").withColor(0xFF6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(TEXT)),
+                    p.x() + p.w() / 2, by + 2, TEXT);
+        }
         int y = top + 8 + artH;
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
         Component type = info.isMonster()
@@ -409,7 +416,6 @@ public final class DuelScreen extends Screen {
                         + info.race() + " [" + info.subtype() + "]")
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");
         y = wrap(g, type, p.x() + 4, y, textW, DIM) + 2;
-        if (info.isMonster()) y = wrap(g, Component.literal("ATK " + info.atk() + " / DEF " + info.def()), p.x() + 4, y, textW, TEXT) + 4;
         y = wrap(g, Component.literal(info.text()), p.x() + 4, y, textW, TEXT) + 4;
         g.disableScissor();
 
