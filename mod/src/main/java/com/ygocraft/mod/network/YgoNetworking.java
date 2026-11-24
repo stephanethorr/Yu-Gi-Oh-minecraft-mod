@@ -28,7 +28,10 @@ public final class YgoNetworking {
                 YgoCraftMod.LOG.warn("Malformed YGOCraft message from {}: {}", player.getName().getString(), e.getMessage());
                 return;
             }
-            DuelManager.get().onClientMessage(player, msg);
+            switch (msg) {
+                case Message.DuelActionMsg a -> DuelManager.get().onDuelAction(player, a);
+                case Message.CollectionRequest r -> com.ygocraft.mod.collection.CollectionService.onRequest(player, r);
+            }
         });
     }
 

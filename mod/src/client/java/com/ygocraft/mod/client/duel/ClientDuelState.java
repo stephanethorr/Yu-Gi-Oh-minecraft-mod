@@ -71,6 +71,7 @@ public final class ClientDuelState {
                 lastErrorKey = r.errorKey();
                 return true;
             }
+            case Message.CollectionPage page -> { return false; }   // géré par l'écran du Classeur
             case DuelClosed c -> {
                 if (!c.duelId().equals(duelId)) return false;
                 closed = c;

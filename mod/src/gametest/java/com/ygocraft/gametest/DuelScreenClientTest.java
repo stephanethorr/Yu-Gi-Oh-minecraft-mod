@@ -39,6 +39,24 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 throw new AssertionError("Cadeau de bienvenue inattendu : " + stats[0] + " cartes, solde " + stats[1]);
             ctx.takeScreenshot("00_bienvenue");
 
+            // Classeur offert à la bienvenue → clic droit (simulé côté serveur) → écran de collection
+            boolean hasBinder = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .getInventory().contains(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER)));
+            if (!hasBinder) throw new AssertionError("Le Classeur n'a pas été offert à la bienvenue");
+            world.getServer().runOnServer(server ->
+                    com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);
+            ctx.waitTicks(80);                                   // téléchargement des miniatures
+            ctx.takeScreenshot("00b_classeur");
+            int collected = ctx.computeOnClient(mc ->
+                    ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).page().totalCards());
+            if (collected != 27) throw new AssertionError("Le Classeur affiche " + collected + " cartes au lieu de 27");
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch("a"));
+            ctx.waitTicks(20);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch(""));
+            ctx.waitTicks(10);
+            ctx.setScreen(() -> null);
+
             world.getServer().runOnServer(server ->
                     DuelManager.get().startBotDuel(server.getPlayerList().getPlayers().getFirst()));
             ctx.waitForScreen(DuelScreen.class);

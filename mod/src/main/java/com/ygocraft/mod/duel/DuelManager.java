@@ -129,14 +129,10 @@ public final class DuelManager {
 
     // ------------------------------------------------------------------ messages & ticks
 
-    public void onClientMessage(ServerPlayer player, Message.C2S msg) {
-        switch (msg) {
-            case Message.DuelActionMsg action -> {
-                DuelSession s = duels.get(action.duelId());
-                if (s == null || !action.duelId().equals(duelOf.get(player.getUUID()))) return;
-                dispatch(s.handle(player.getUUID(), action, player.level().getServer().getTickCount()));
-            }
-        }
+    public void onDuelAction(ServerPlayer player, Message.DuelActionMsg action) {
+        DuelSession s = duels.get(action.duelId());
+        if (s == null || !action.duelId().equals(duelOf.get(player.getUUID()))) return;
+        dispatch(s.handle(player.getUUID(), action, player.level().getServer().getTickCount()));
     }
 
     private void tick(MinecraftServer server) {

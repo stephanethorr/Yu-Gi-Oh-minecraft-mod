@@ -30,7 +30,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2;
+    static final int COLLECTION_PAGE = 105;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -50,6 +51,10 @@ public final class ProtocolCodec {
                     .list(p.activatable(), ProtocolCodec::writeActivatable).varInt(p.deadlineSeconds());
             case ActionRejected r -> w.varInt(ACTION_REJECTED).string(r.duelId()).varInt(r.seq()).string(r.errorKey());
             case DuelClosed c -> w.varInt(DUEL_CLOSED).string(c.duelId()).varInt(c.winner()).string(c.reasonKey());
+            case Message.CollectionRequest q -> w.varInt(COLLECTION_REQUEST).varInt(q.page()).string(q.search()).string(q.kind());
+            case Message.CollectionPage p -> w.varInt(COLLECTION_PAGE).bool(p.open()).varInt(p.page()).varInt(p.pageCount())
+                    .varInt(p.matching()).varInt(p.totalCards()).varInt(p.uniqueCards()).varLong(p.wallet()).string(p.search())
+                    .string(p.kind()).list(p.entries(), (ww, e) -> ww.varLong(e.cardId()).varInt(e.count()));
         }
         return w.toBytes();
     }
@@ -71,6 +76,9 @@ public final class ProtocolCodec {
                     r.nullableString(), r.bool(), r.list(ProtocolCodec::readActivatable), r.varInt());
             case ACTION_REJECTED -> new ActionRejected(r.string(), r.varInt(), r.string());
             case DUEL_CLOSED -> new DuelClosed(r.string(), r.varInt(), r.string());
+            case COLLECTION_REQUEST -> new Message.CollectionRequest(r.varInt(), r.string(), r.string());
+            case COLLECTION_PAGE -> new Message.CollectionPage(r.bool(), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt(),
+                    r.varLong(), r.string(), r.string(), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())));
             default -> throw new ProtocolException("unknown message type");
         };
         r.expectEnd();

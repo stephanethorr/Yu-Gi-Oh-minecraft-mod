@@ -89,6 +89,9 @@ public final class ProfileManager {
         var cards = StarterKit.grantIfNeeded(p, config.economy().starter(), opener, welcome, new SplittableRandom());
         store.save(p);
         player.sendSystemMessage(Component.translatable("ygocraft.profile.welcome", cards.size(), p.wallet()));
+        var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);   // Classeur offert
+        com.ygocraft.mod.item.BinderItem.bind(binder, player);
+        player.getInventory().add(binder);
         YgoCraftMod.LOG.info("Welcome gift for {}: {} cards, {} currency", player.getName().getString(), cards.size(), p.wallet());
     }
 

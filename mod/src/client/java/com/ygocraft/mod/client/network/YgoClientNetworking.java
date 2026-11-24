@@ -24,6 +24,12 @@ public final class YgoClientNetworking {
             } catch (ProtocolException e) {
                 return;   // serveur incompatible : le handshake de version l'aurait normalement refusé
             }
+            if (msg instanceof Message.CollectionPage page) {          // Classeur : ouvrir ou mettre à jour l'écran
+                Minecraft mc = context.client();
+                if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(page);
+                else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
+                return;
+            }
             if (msg instanceof Message.S2C s2c) {
                 DUEL.apply(s2c);
                 // Ouvre l'écran au début du duel, et le rouvre si le joueur l'a fermé (Échap) mais doit agir.

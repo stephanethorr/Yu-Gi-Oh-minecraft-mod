@@ -44,6 +44,13 @@ public final class YgoCommands {
                             com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(src.getServer(), key -> reply(src, key));
                             return 1;
                         }))
+                .then(Commands.literal("binder").executes(ctx -> {        // obtenir un (nouveau) Classeur
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);
+                    com.ygocraft.mod.item.BinderItem.bind(binder, p);
+                    p.getInventory().add(binder);
+                    return 1;
+                }))
                 .then(Commands.literal("me").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var profile = com.ygocraft.mod.profile.ProfileManager.get().online(p.getUUID());

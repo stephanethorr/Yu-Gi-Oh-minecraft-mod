@@ -42,6 +42,7 @@ public final class YgoCraftMod implements ModInitializer {
                 LOG.error("Card scripts from mod '{}' failed to register", container.getProvider().getMetadata().getId(), e);
             }
         }
+        com.ygocraft.mod.item.YgoItems.init();
         YgoNetworking.init();
         DuelManager.init();
         com.ygocraft.mod.data.CardDataReloader.register();

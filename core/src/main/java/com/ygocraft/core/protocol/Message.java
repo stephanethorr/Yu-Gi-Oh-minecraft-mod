@@ -19,8 +19,23 @@ public sealed interface Message {
     /** {@code expectedSeq} = dernier seq reçu ; protège contre les doubles clics et actions périmées. */
     record DuelActionMsg(String duelId, int expectedSeq, Action action) implements C2S {}
 
+    /** Classeur : demande une page de la collection (recherche + type : all/monster/spell/trap). */
+    record CollectionRequest(int page, String search, String kind) implements C2S {}
+
     // ======================================================== serveur → client
     sealed interface S2C extends Message {}
+
+    /** Une carte de la collection et son nombre d'exemplaires. */
+    record CollectionEntry(long cardId, int count) {}
+
+    /**
+     * Page de collection pour le Classeur. {@code open} = ouvrir l'écran (clic droit sur l'item),
+     * sinon simple mise à jour de l'écran déjà ouvert.
+     */
+    record CollectionPage(boolean open, int page, int pageCount, int matching, int totalCards, int uniqueCards,
+                          long wallet, String search, String kind, List<CollectionEntry> entries) implements S2C {
+        public CollectionPage { entries = List.copyOf(entries); }
+    }
 
     /** Ouvre l'écran de duel. {@code seat} = 0/1, ou -1 pour un spectateur. */
     record DuelOpened(String duelId, int seat, List<String> playerNames) implements S2C {
