@@ -26,7 +26,15 @@ Documentation : [Architecture](docs/ARCHITECTURE.md) · [Formats JSON](docs/FORM
 - ⏳ Mod Fabric : squelette (entrypoints, API/événements, handshake de version, cache d'images) — enregistrement
   des blocs/items, réseau et écrans à l'étape suivante
 
-## Construire
+## Télécharger le mod
+Le `.jar` est compilé automatiquement par GitHub Actions à chaque push (onglet *Actions* → artefact `ygocraft-jar`)
+et publié dans les [Releases](https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases) pour chaque tag `v*` :
+```
+git tag v0.1.0-alpha.2 && git push origin v0.1.0-alpha.2
+```
+Installer : le `.jar` + [Fabric API](https://modrinth.com/mod/fabric-api) dans `mods/`, côté client **et** serveur.
+
+## Construire en local
 Le wrapper Gradle n'est pas encore versionné : générez-le une fois avec une installation Gradle (`gradle wrapper`)
 ou copiez-le depuis le [générateur de template Fabric](https://fabricmc.net/develop/template/).
 ```
