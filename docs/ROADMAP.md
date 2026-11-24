@@ -16,7 +16,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
        texture GPU via `DynamicTexture`, repli immédiat sur le cadre coloré.
 2. [x] **Profils joueurs persistants** : `ProfileManager` (JSON par joueur, sauvegarde asynchrone atomique),
        monnaie de départ, collection de départ (booster d'accueil).
-3. [ ] **Config serveur** `config/ygocraft/server.json` : chargement, valeurs par défaut, déblocages/banlist/économie.
+3. [x] **Config serveur** `config/ygocraft/server.json` : chargement, valeurs par défaut, déblocages/banlist/économie.
 4. [ ] **Classeur** (item lié au joueur) + écran collection paginé (filtres, recherche).
 5. [ ] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
