@@ -75,17 +75,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("04_apres_invocation");
             if (!summoned) throw new AssertionError("Aucun monstre n'a pu être invoqué depuis l'écran de duel");
 
-            // laisser l'adversaire répondre si besoin, puis finir le tour (tour 1 : pas de Battle Phase)
-            waitForOurTurn(ctx);
-            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));
-            ctx.waitTicks(10);
-
-            // tour du bot, puis notre tour suivant : Battle Phase et VRAIE attaque (bug « impossible d'attaquer »)
-            waitForOurTurn(ctx);
+            // aller jusqu'à une Battle Phase où l'on a un attaquant (le 1er tour du 1er joueur n'en a pas)
             ctx.takeScreenshot("05_tour_suivant");
-            if (myAttackers(me).isEmpty()) summonAnyMonster(ctx, me);
-            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));   // → Battle
-            ctx.waitTicks(10);
+            goToBattlePhaseWithAttacker(ctx, me);
             ctx.takeScreenshot("06_battle_phase");
 
             List<CardView> attackers = myAttackers(me);
@@ -111,6 +103,20 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)
                 System.out.println("[YGOCraft test] dernière erreur affichée : " + YgoClientNetworking.DUEL.lastErrorKey());
         }
+    }
+
+    /** Fait avancer les phases (et les tours) jusqu'à notre Battle Phase avec au moins un monstre en ATK. */
+    private static void goToBattlePhaseWithAttacker(ClientGameTestContext ctx, int me) {
+        for (int i = 0; i < 30; i++) {
+            waitForOurTurn(ctx);
+            var v = YgoClientNetworking.DUEL.view();
+            String phase = v.phase();
+            if (phase.startsWith("BATTLE") && !myAttackers(me).isEmpty()) return;
+            if (phase.startsWith("MAIN1") && v.turnNumber() > 1 && myAttackers(me).isEmpty()) summonAnyMonster(ctx, me);
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.next_phase"));
+            ctx.waitTicks(10);
+        }
+        throw new AssertionError("Impossible d'atteindre une Battle Phase avec un attaquant");
     }
 
     private static List<CardView> myAttackers(int me) {
