@@ -405,9 +405,14 @@ public final class DuelScreen extends Screen {
         if (info.isMonster()) {                                             // ATK / DEF en bandeau sur l'illustration : visibles sans défiler
             int by = top + 4 + artH - 12;
             g.fill(p.x() + 4, by, p.x() + p.w() - 4, by + 12, 0xD0000000);
-            g.centeredText(font, Component.literal("ATK ").withColor(0xFFFF8A5C).append(Component.literal(String.valueOf(info.atk())).withColor(TEXT))
-                    .append(Component.literal("  DEF ").withColor(0xFF6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(TEXT)),
-                    p.x() + p.w() / 2, by + 2, TEXT);
+            Component stats = Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(String.valueOf(info.atk())).withColor(0xFFFFFF))
+                    .append(Component.literal("  DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(0xFFFFFF));
+            float s = Math.min(1f, (p.w() - 14) / (float) Math.max(1, font.width(stats)));   // toujours dans le panneau
+            g.pose().pushMatrix();
+            g.pose().translate(p.x() + p.w() / 2f, by + 2 + (1 - s) * 4);
+            g.pose().scale(s, s);
+            g.centeredText(font, stats, 0, 0, TEXT);
+            g.pose().popMatrix();
         }
         int y = top + 8 + artH;
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
