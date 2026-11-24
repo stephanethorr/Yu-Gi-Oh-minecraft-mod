@@ -1,0 +1,75 @@
+package com.ygocraft.core;
+
+import com.ygocraft.cards.lob.LobScripts;
+import com.ygocraft.core.catalog.CardJsonParser;
+import com.ygocraft.core.catalog.CardSetInfo;
+import com.ygocraft.core.catalog.InMemoryCardCatalog;
+import com.ygocraft.core.duel.SimpleBot;
+import com.ygocraft.core.duel.TestDecks;
+import com.ygocraft.engine.DuelConfig;
+import com.ygocraft.engine.DuelEngine;
+import com.ygocraft.engine.SubmitResult;
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import org.junit.jupiter.api.Test;
+
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.SplittableRandom;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Charge les VRAIES données du set LOB et fait jouer bot contre bot. */
+class LobDataAndBotTest {
+    static final Path DATA = Path.of("..", "mod", "src", "main", "resources", "data", "ygocraft", "ygocraft");
+
+    static InMemoryCardCatalog loadLob() throws Exception {
+        InMemoryCardCatalog.Builder b = InMemoryCardCatalog.builder();
+        try (Reader r = Files.newBufferedReader(DATA.resolve("sets/lob.json"), StandardCharsets.UTF_8)) {
+            b.set(CardJsonParser.parseSet(r, "sets/lob.json"));
+        }
+        try (Reader r = Files.newBufferedReader(DATA.resolve("cards/lob.json"), StandardCharsets.UTF_8)) {
+            var parsed = CardJsonParser.parseCards(r, "cards/lob.json");
+            parsed.cards().forEach(b::card);
+            parsed.printings().forEach(b::printing);
+        }
+        return b.build();
+    }
+
+    @Test
+    void lobDataLoads() throws Exception {
+        InMemoryCardCatalog catalog = loadLob();
+        assertEquals(126, catalog.size());
+        CardSetInfo lob = catalog.set("LOB").orElseThrow();
+        assertEquals(java.time.LocalDate.of(2002, 3, 8), lob.releaseDate());
+        CardData bewd = catalog.get(89631139L);
+        assertEquals("Blue-Eyes White Dragon", bewd.name());
+        assertEquals(3000, bewd.monster().atk());
+        assertEquals("ultra_rare", catalog.printings(89631139L).getFirst().rarity());
+    }
+
+    @Test
+    void botsPlayFullDuelsWithRealCards() throws Exception {
+        InMemoryCardCatalog catalog = loadLob();
+        CardScriptRegistry scripts = new CardScriptRegistry();
+        LobScripts.registerAll(scripts);
+        for (long seed = 1; seed <= 20; seed++) {
+            SplittableRandom rng = new SplittableRandom(seed);
+            DuelEngine engine = new DuelEngine(catalog, scripts, DuelConfig.STANDARD, seed);
+            engine.start(TestDecks.random(catalog, scripts, rng), TestDecks.random(catalog, scripts, rng), 0);
+            int actions = 0;
+            while (!engine.state().isOver() && actions < 5000) {
+                int p = engine.pendingDecision().player();
+                SubmitResult r = engine.submit(p, SimpleBot.choose(engine, p));
+                if (!r.accepted()) r = engine.submit(p, new Action.NextPhase());
+                if (!r.accepted()) r = engine.submit(p, new Action.Pass());
+                assertTrue(r.accepted(), "le bot ne doit jamais rester bloqué (seed " + seed + ")");
+                actions++;
+            }
+            assertTrue(engine.state().isOver(), "duel terminé (seed " + seed + ", " + actions + " actions)");
+        }
+    }
+}

@@ -1,0 +1,58 @@
+package com.ygocraft.mod.command;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.ygocraft.mod.duel.DuelManager;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * Commandes de test (en attendant la Table de duel et le Duel Disk) :
+ * <ul>
+ *   <li>{@code /ygo duel bot} : duel contre le bot de test, en solo ;</li>
+ *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
+ *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur.</li>
+ * </ul>
+ * Les decks sont aléatoires (40 cartes jouables du catalogue) tant que le deck builder n'existe pas.
+ */
+public final class YgoCommands {
+    private YgoCommands() {}
+
+    public static void init() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> register(dispatcher));
+    }
+
+    private static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("ygo")
+                .then(Commands.literal("duel")
+                        .then(Commands.literal("bot").executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            return reply(ctx.getSource(), DuelManager.get().startBotDuel(p));
+                        }))
+                        .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
+                            return reply(ctx.getSource(), DuelManager.get().challenge(p, target));
+                        })))
+                .then(Commands.literal("accept").executes(ctx ->
+                        reply(ctx.getSource(), DuelManager.get().accept(ctx.getSource().getPlayerOrException()))))
+                .then(Commands.literal("spectate")
+                        .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
+                                DuelManager.get().spectatePlayer(ctx.getSource().getPlayerOrException(),
+                                        EntityArgument.getPlayer(ctx, "player")))))));
+    }
+
+    /** {@code key == null} = succès silencieux ; sinon message traduisible (succès ou erreur selon le préfixe). */
+    private static int reply(CommandSourceStack src, String key) {
+        if (key == null) return 1;
+        if (key.contains(".error.")) {
+            src.sendFailure(Component.translatable(key));
+            return 0;
+        }
+        src.sendSuccess(() -> Component.translatable(key), false);
+        return 1;
+    }
+}

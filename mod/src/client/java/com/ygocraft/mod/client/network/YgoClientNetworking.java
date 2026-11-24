@@ -5,7 +5,9 @@ import com.ygocraft.core.protocol.ProtocolCodec;
 import com.ygocraft.core.protocol.ProtocolException;
 import com.ygocraft.mod.client.duel.ClientDuelState;
 import com.ygocraft.mod.network.YgoPayload;
+import com.ygocraft.mod.client.screen.DuelScreen;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
 
 /** Réception/envoi côté client. Les handlers « play » s'exécutent sur le thread client. */
 public final class YgoClientNetworking {
@@ -24,7 +26,13 @@ public final class YgoClientNetworking {
             }
             if (msg instanceof Message.S2C s2c) {
                 DUEL.apply(s2c);
-                // TODO(étape suivante) : ouvrir DuelScreen sur DuelOpened, le fermer sur DuelClosed
+                // Ouvre l'écran au début du duel, et le rouvre si le joueur l'a fermé (Échap) mais doit agir.
+                boolean mustAct = s2c instanceof Message.DuelPrompt p && p.kind() != Message.PromptKind.WAIT
+                        && p.kind() != Message.PromptKind.OVER && !DUEL.isSpectator();
+                if (s2c instanceof Message.DuelOpened || mustAct) {
+                    Minecraft mc = context.client();
+                    if (!(mc.gui.screen() instanceof DuelScreen)) mc.gui.setScreen(new DuelScreen());
+                }
             }
         });
     }

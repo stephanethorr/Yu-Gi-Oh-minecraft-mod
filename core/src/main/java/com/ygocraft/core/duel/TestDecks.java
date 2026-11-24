@@ -1,0 +1,39 @@
+package com.ygocraft.core.duel;
+
+import com.ygocraft.core.catalog.CardCatalog;
+import com.ygocraft.core.catalog.CardPrinting;
+import com.ygocraft.engine.DuelDeck;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.random.RandomGenerator;
+
+/**
+ * Decks de test aléatoires (commande /ygo duel, tests) : 40 cartes du Main Deck, max 3 exemplaires,
+ * uniquement des cartes jouables (Monstres Normaux ou cartes déjà scriptées).
+ */
+public final class TestDecks {
+    private TestDecks() {}
+
+    public static DuelDeck random(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng) {
+        List<Long> pool = new ArrayList<>();
+        for (var set : catalog.sets()) {
+            for (CardPrinting p : catalog.printingsInSet(set.code())) {
+                CardData c = catalog.get(p.cardId());
+                if (!c.isExtraDeck() && (c.isNormalMonster() || scripts.has(c.id())) && !pool.contains(c.id())) pool.add(c.id());
+            }
+        }
+        if (pool.size() < 14) throw new IllegalStateException("Not enough playable cards for a test deck: " + pool.size());
+        Map<Long, Integer> copies = new HashMap<>();
+        List<Long> main = new ArrayList<>();
+        while (main.size() < 40) {
+            long id = pool.get(rng.nextInt(pool.size()));
+            if (copies.merge(id, 1, Integer::sum) <= 3) main.add(id);
+        }
+        return new DuelDeck(main, List.of());
+    }
+}

@@ -1,4 +1,7 @@
-// Logique métier serveur (collection, decks, boosters, économie, échanges) : Java pur.
+// Logique métier serveur (collection, decks, boosters, économie, échanges, protocole) : Java pur.
 dependencies {
     api project(':engine')
+    // Gson est fourni par Minecraft à l'exécution : seulement pour compiler et tester.
+    compileOnly "com.google.code.gson:gson:${gson_version}"
+    testImplementation "com.google.code.gson:gson:${gson_version}"
 }

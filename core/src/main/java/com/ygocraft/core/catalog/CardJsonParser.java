@@ -1,0 +1,92 @@
+package com.ygocraft.core.catalog;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.card.MonsterAbility;
+import com.ygocraft.engine.card.MonsterData;
+import com.ygocraft.engine.card.MonsterFrame;
+import com.ygocraft.engine.card.MonsterRace;
+import com.ygocraft.engine.card.SpellType;
+import com.ygocraft.engine.card.TrapType;
+
+import java.io.Reader;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * Lecture des fichiers JSON de datapack ({@code cards/*.json}, {@code sets/*.json}).
+ * Gson est fourni par Minecraft à l'exécution. Les noms/textes moteur sont en anglais
+ * (langue de référence) ; les traductions sont affichées côté client.
+ * Toute erreur lève {@link IllegalArgumentException} avec le contexte (fichier + carte).
+ */
+public final class CardJsonParser {
+    private CardJsonParser() {}
+
+    public static final int SUPPORTED_FORMAT = 1;
+
+    public record ParsedCards(String setCode, List<CardData> cards, List<CardPrinting> printings) {}
+
+    public static ParsedCards parseCards(Reader reader, String source) {
+        JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+        checkFormat(root, source);
+        String set = root.get("set").getAsString();
+        List<CardData> cards = new ArrayList<>();
+        List<CardPrinting> printings = new ArrayList<>();
+        for (JsonElement el : root.getAsJsonArray("cards")) {
+            JsonObject c = el.getAsJsonObject();
+            long id = c.get("id").getAsLong();
+            try {
+                cards.add(parseCard(c));
+                printings.add(new CardPrinting(id, set, c.get("set_number").getAsString(), c.get("rarity").getAsString()));
+            } catch (RuntimeException e) {
+                throw new IllegalArgumentException(source + ": card " + id + ": " + e.getMessage(), e);
+            }
+        }
+        return new ParsedCards(set, cards, printings);
+    }
+
+    public static CardData parseCard(JsonObject c) {
+        long id = c.get("id").getAsLong();
+        String name = c.getAsJsonObject("name").get("en").getAsString();
+        String text = c.getAsJsonObject("text").get("en").getAsString();
+        return switch (c.get("kind").getAsString()) {
+            case "monster" -> {
+                Set<MonsterAbility> abilities = EnumSet.noneOf(MonsterAbility.class);
+                JsonArray abs = c.has("abilities") ? c.getAsJsonArray("abilities") : new JsonArray();
+                for (JsonElement a : abs) abilities.add(MonsterAbility.valueOf(upper(a.getAsString())));
+                MonsterData m = new MonsterData(MonsterFrame.valueOf(upper(c.get("frame").getAsString())), abilities,
+                        Attribute.valueOf(upper(c.get("attribute").getAsString())), MonsterRace.parse(c.get("race").getAsString()),
+                        c.get("level").getAsInt(), c.get("atk").getAsInt(), c.get("def").getAsInt());
+                yield CardData.monster(id, name, m, text);
+            }
+            case "spell" -> CardData.spell(id, name, SpellType.valueOf(upper(c.get("spell_type").getAsString())), text);
+            case "trap" -> CardData.trap(id, name, TrapType.valueOf(upper(c.get("trap_type").getAsString())), text);
+            default -> throw new IllegalArgumentException("unknown kind " + c.get("kind"));
+        };
+    }
+
+    public static CardSetInfo parseSet(Reader reader, String source) {
+        JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
+        checkFormat(root, source);
+        return new CardSetInfo(root.get("code").getAsString(), root.getAsJsonObject("name").get("en").getAsString(),
+                LocalDate.parse(root.get("release_date").getAsString()),
+                root.has("category") ? root.get("category").getAsString() : CardSetInfo.CLASSIC,
+                root.has("card_count") ? root.get("card_count").getAsInt() : 0);
+    }
+
+    private static void checkFormat(JsonObject root, String source) {
+        int format = root.has("format") ? root.get("format").getAsInt() : 0;
+        if (format != SUPPORTED_FORMAT)
+            throw new IllegalArgumentException(source + ": unsupported format " + format + " (expected " + SUPPORTED_FORMAT + ")");
+    }
+
+    private static String upper(String s) { return s.trim().toUpperCase(Locale.ROOT).replace('-', '_'); }
+}
