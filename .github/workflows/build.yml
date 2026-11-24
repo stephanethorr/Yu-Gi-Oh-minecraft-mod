@@ -43,7 +43,7 @@ jobs:
             if grep -qE 'Done \(|Exception in server tick|Failed to start|crash' server.log; then break; fi
           done
           pkill -f 'net.fabricmc' || true; sleep 3
-          grep -E 'YGOCraft|Done \(|ERROR' server.log | head -40
+          echo "----- fin du journal serveur -----"; tail -60 server.log
           grep -q 'YGOCraft: loaded 126 cards' server.log
           grep -q 'Done (' server.log
 
