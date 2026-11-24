@@ -41,7 +41,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
 
             // Classeur offert à la bienvenue → clic droit (simulé côté serveur) → écran de collection
             boolean hasBinder = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()
-                    .getInventory().contains(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER)));
+                    .getInventory().contains((java.util.function.Predicate<net.minecraft.world.item.ItemStack>)
+                            s -> s.getItem() == com.ygocraft.mod.item.YgoItems.BINDER));
             if (!hasBinder) throw new AssertionError("Le Classeur n'a pas été offert à la bienvenue");
             world.getServer().runOnServer(server ->
                     com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
