@@ -33,6 +33,20 @@ jobs:
       - name: Build du mod Fabric
         run: gradle :mod:build --stacktrace
 
+      - name: Démarrage réel d'un serveur Minecraft avec le mod
+        run: |
+          mkdir -p mod/run && echo "eula=true" > mod/run/eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\n' > mod/run/server.properties
+          (timeout 420 gradle :mod:runServer --console=plain > server.log 2>&1 || true) &
+          for i in $(seq 1 80); do
+            sleep 5
+            if grep -qE 'Done \(|Exception in server tick|Failed to start|crash' server.log; then break; fi
+          done
+          pkill -f 'net.fabricmc' || true; sleep 3
+          grep -E 'YGOCraft|Done \(|ERROR' server.log | head -40
+          grep -q 'YGOCraft: loaded 126 cards' server.log
+          grep -q 'Done (' server.log
+
       - name: Jar disponible en artefact
         uses: actions/upload-artifact@v4
         with:
