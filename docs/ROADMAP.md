@@ -31,3 +31,12 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 11. [ ] Handshake de version client/serveur (message clair + lien de téléchargement).
 12. [ ] Réglages client (`config/ygocraft/client.json`) : aides visuelles désactivables, langue des cartes.
 13. [ ] Importeur Java d'extensions (`tools/`) pour le set suivant.
+14. [ ] **Économie complète** : récompenses de victoire / défaite / connexion quotidienne (config `economy`), solde plafonné,
+        affichage du solde ; événements API `YgoEvents` réellement déclenchés (duel, booster, carte obtenue, échange, deck).
+15. [ ] **Validation avant duel partout** (commande, Table, Duel Disk) : banlist, déblocages, possession, taille ;
+        message clair listant chaque problème et quoi corriger ; deck actif choisi dans le Classeur.
+16. [ ] **Spectateurs depuis la Table de duel** (rayon `spectator_range`) et liste des duels en cours.
+
+Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
+decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
+— chaque point doit être couvert par au moins une case ci-dessus.
