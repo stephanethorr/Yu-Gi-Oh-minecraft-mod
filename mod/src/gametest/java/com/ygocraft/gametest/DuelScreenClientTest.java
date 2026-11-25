@@ -305,6 +305,27 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     && s.opening().boosterId().equals(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID), 200);
             ctx.waitTicks(100);
             ctx.takeScreenshot("23_booster_aleatoire_ouvert");
+
+            // ---------------------------------------------------------------- modèles 3D du Classeur et du Duel Disk
+            ctx.setScreen(() -> null);
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                        new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER));
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND,
+                        new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.DUEL_DISK));
+            });
+            ctx.waitTicks(40);
+            ctx.takeScreenshot("30_objets_en_main_1re_personne");
+            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("31_objets_en_main_3e_personne");
+            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            ctx.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(
+                    net.minecraft.client.Minecraft.getInstance().player));
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("32_inventaire_icones");
+            ctx.setScreen(() -> null);
         }
     }
 
