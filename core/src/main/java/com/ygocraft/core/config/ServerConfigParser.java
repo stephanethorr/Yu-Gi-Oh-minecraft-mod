@@ -63,7 +63,7 @@ public final class ServerConfigParser {
         List<String> categories = new ArrayList<>(strings(bo, "allowed_categories"));
         if (categories.isEmpty()) categories.add("classic");
         ServerConfig.Boosters boosters = new ServerConfig.Boosters(bool(bo, "shop_enabled", true), List.copyOf(categories),
-                strings(bo, "disabled"));
+                strings(bo, "disabled"), chance(bo, "chest_booster_chance", 0.5, w));
 
         JsonObject du = obj(root, "duel");
         int range = positive(du, "duel_disk_max_range", 15, w);
@@ -104,6 +104,22 @@ public final class ServerConfigParser {
         return e != null && e.isJsonPrimitive() ? e.getAsString() : def;
     }
 
+
+    /** Probabilité entre 0 et 1 (valeur hors limites ramenée dans l'intervalle, avec avertissement). */
+    private static double chance(JsonObject o, String key, double def, List<String> w) {
+        if (o == null || !o.has(key)) return def;
+        try {
+            double v = o.get(key).getAsDouble();
+            if (v < 0 || v > 1 || Double.isNaN(v)) {
+                w.add(key + " doit être entre 0 et 1 : " + v + " ramené dans l'intervalle");
+                return Double.isNaN(v) ? def : Math.max(0, Math.min(1, v));
+            }
+            return v;
+        } catch (RuntimeException e) {
+            w.add(key + " invalide : " + o.get(key) + " (" + def + " utilisé)");
+            return def;
+        }
+    }
     private static boolean bool(JsonObject o, String key, boolean def) {
         JsonElement e = o.get(key);
         return e != null && e.isJsonPrimitive() ? e.getAsBoolean() : def;

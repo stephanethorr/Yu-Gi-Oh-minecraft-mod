@@ -41,6 +41,8 @@
     "shop_enabled": true,
     "allowed_categories": ["classic"],
     "disabled": [],
+    "_chest_comment": "Probabilité (0 à 1) de trouver un booster scellé (d'une extension débloquée) dans chaque coffre généré.",
+    "chest_booster_chance": 0.5,
     "price_overrides": { "ygocraft:lob_classic": 100 }
   },
 

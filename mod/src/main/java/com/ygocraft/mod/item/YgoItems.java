@@ -19,6 +19,9 @@ public final class YgoItems {
     public static final Item DUEL_DISK = register("duel_disk",
             new DuelDiskItem(props("duel_disk").stacksTo(1).rarity(Rarity.RARE)));
 
+    public static final Item SEALED_BOOSTER = register("sealed_booster",
+            new SealedBoosterItem(props("sealed_booster").stacksTo(16).rarity(Rarity.UNCOMMON)));
+
     private static Item.Properties props(String name) {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, name)));
     }

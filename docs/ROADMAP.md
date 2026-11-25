@@ -107,12 +107,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         YGOPRODeck, téléchargée à l'exécution comme les cartes), repli : un paquet dessiné (couleur de l'extension, nom,
         code). + **Aperçu du contenu** : bouton « Contenu » dans la boutique → liste paginée des cartes du paquet avec
         leur rareté (et le nombre déjà possédé), survol = détail de la carte. Capture de la boutique et de l'aperçu.
-21b. [ ] **Boosters scellés dans les coffres** : objet « Booster scellé » (un par booster défini + un « Booster
+21b. [x] **Boosters scellés dans les coffres** : objet « Booster scellé » (un par booster défini + un « Booster
         aléatoire » qui tire dans le pool de toutes les extensions débloquées, mêmes taux), clic droit = même écran
         d'ouverture animée que la boutique, cartes ajoutées à la collection. Ajout à TOUTES les tables de loot de
         coffres (vanilla, autres mods, datapacks : toute table `chests/…`), 1 chance sur 2 d'y trouver un booster, tiré
         parmi les boosters dont l'extension est débloquée sur le serveur (jamais une extension future) — le choix se
         fait à l'ouverture du coffre côté serveur. Tests (tirage, déblocage, booster aléatoire) + capture.
+21c. [ ] **Détail des cartes dans l'éditeur de deck** : cliquer une carte (collection ou deck) l'ajoute/retire comme
+        aujourd'hui ET affiche son détail dans un panneau : grande image, nom, type/attribut/niveau, ATK/DEF, texte
+        d'effet complet (défilable), extension et rareté, nombre possédé / dans le deck. Capture vérifiée.
 22. [ ] **Filtres du Classeur et de l'éditeur de deck** : ATK min/max, DEF min/max, cadre (Normal, Effet, Fusion,
         Rituel, Synchro, Xyz, Lien, Pendule, Jeton), capacités (Syntoniseur, Flip, Toon, Spirit, Union, Gémeau),
         Note Lien, Échelle Pendule, extension, rareté, doublons (×2, ×3+). Tous présents même si aucune carte ne les

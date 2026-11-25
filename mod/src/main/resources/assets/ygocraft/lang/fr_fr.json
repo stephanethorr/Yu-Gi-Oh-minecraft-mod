@@ -1,5 +1,9 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "item.ygocraft.sealed_booster": "Booster scellé",
+  "item.ygocraft.sealed_booster.named": "Booster scellé : %s",
+  "item.ygocraft.sealed_booster.random": "Booster aléatoire (toutes les extensions débloquées)",
+  "ygocraft.booster.unavailable": "Ce booster n'est pas disponible sur ce serveur (extension non débloquée ou désactivée).",
   "ygocraft.shop.contents": "Contenu",
   "ygocraft.shop.contents_title": "%s — %s cartes possibles",
   "ygocraft.shop.pack": "Booster",

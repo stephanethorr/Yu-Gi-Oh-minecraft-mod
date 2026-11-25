@@ -40,7 +40,12 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
         public StarterKit.Settings starter() { return new StarterKit.Settings(startingBalance, welcomeBoosters); }
     }
 
-    public record Boosters(boolean shopEnabled, List<String> allowedCategories, Set<String> disabled) {}
+    /** @param chestBoosterChance probabilité (0 à 1) de trouver un booster scellé dans un coffre généré */
+    public record Boosters(boolean shopEnabled, List<String> allowedCategories, Set<String> disabled, double chestBoosterChance) {
+        public Boosters(boolean shopEnabled, List<String> allowedCategories, Set<String> disabled) {
+            this(shopEnabled, allowedCategories, disabled, 0.5);
+        }
+    }
 
     public record Duel(int startingLp, int startingHand, int turnTimeoutSeconds, int responseTimeoutSeconds,
                        int duelDiskMaxRange, int leaveGraceSeconds, int spectatorRange, boolean autoPassNoResponse,

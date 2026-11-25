@@ -45,6 +45,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.item.YgoItems.init();
         com.ygocraft.mod.block.YgoBlocks.init();
         com.ygocraft.mod.item.BinderGuard.init();
+        com.ygocraft.mod.item.ChestBoosters.init();
         YgoNetworking.init();
         com.ygocraft.mod.network.HandshakeServer.init();
         com.ygocraft.mod.data.CardSyncServer.init();

@@ -270,6 +270,38 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 throw new AssertionError("Booster ouvert : " + opened.cards().size() + " cartes au lieu de " + booster.cardsPerPack());
             if (opened.wallet() != walletBefore - booster.price())
                 throw new AssertionError("Solde après achat : " + opened.wallet() + " (attendu " + (walletBefore - booster.price()) + ")");
+
+            // ---------------------------------------------------------------- boosters scellés dans les coffres
+            int[] chest = world.getServer().computeOnServer(server -> {
+                var table = server.reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+                var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(server.overworld())
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO)
+                        .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+                int withBooster = 0, locked = 0;
+                for (int i = 0; i < 200; i++) {
+                    boolean found = false;
+                    for (var stack : table.getRandomItems(params)) {
+                        if (stack.getItem() != com.ygocraft.mod.item.YgoItems.SEALED_BOOSTER) continue;
+                        found = true;
+                        String id = com.ygocraft.mod.item.SealedBoosterItem.boosterId(stack);
+                        if (id.contains("mrd")) locked++;                      // Metal Raiders n'est pas débloqué
+                    }
+                    if (found) withBooster++;
+                }
+                return new int[]{withBooster, locked};
+            });
+            System.out.println("YGOCraft gametest: " + chest[0] + "/200 dungeon chests had a sealed booster");
+            if (chest[0] < 60 || chest[0] > 140) throw new AssertionError("Boosters dans les coffres : " + chest[0] + "/200 (≈ 100 attendu)");
+            if (chest[1] != 0) throw new AssertionError("Un booster d'une extension verrouillée est sorti d'un coffre");
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                String err = com.ygocraft.mod.collection.ShopService.openSealed(player, com.ygocraft.core.booster.SealedBoosters.RANDOM_ID);
+                if (err != null) throw new AssertionError("Ouverture du Booster aléatoire refusée : " + err);
+            });
+            ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() != null
+                    && s.opening().boosterId().equals(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID), 200);
+            ctx.waitTicks(100);
+            ctx.takeScreenshot("23_booster_aleatoire_ouvert");
         }
     }
 

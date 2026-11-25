@@ -61,6 +61,31 @@ public final class ShopService {
     }
 
 
+
+    /**
+     * Ouvre un booster scellé (objet trouvé dans un coffre) : gratuit, mais seulement s'il est encore disponible
+     * (extension débloquée, booster non désactivé). @return null si ouvert, sinon la clé du message d'erreur
+     */
+    public static String openSealed(ServerPlayer player, String boosterId) {
+        PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
+        if (profile == null) return "ygocraft.command.error.profile_loading";
+        BoosterOpener opener = opener();
+        List<BoosterDefinition> available = com.ygocraft.core.booster.SealedBoosters.available(
+                CardDataReloader.data().boosters().values(), opener, ServerConfigLoader.get().boosters().disabled());
+        BoosterDefinition def = com.ygocraft.core.booster.SealedBoosters.resolve(boosterId, available).orElse(null);
+        if (def == null) return "ygocraft.booster.unavailable";
+        List<com.ygocraft.core.catalog.CardPrinting> cards = opener.open(def, new SplittableRandom());
+        profile.lock().lock();
+        try { for (var c : cards) profile.addCards(c.cardId(), 1); } finally { profile.lock().unlock(); }
+        YgoCraftMod.LOG.info("{} opened a sealed {} ({} cards)", player.getName().getString(), def.id(), cards.size());
+        com.ygocraft.mod.api.YgoEvents.BOOSTER_OPENED.invoker().onOpen(player.getUUID(), def.id(), cards);
+        for (var c : cards)
+            com.ygocraft.mod.api.YgoEvents.CARD_GRANTED.invoker().onGrant(player.getUUID(), c.cardId(), 1, "sealed:" + def.id());
+        send(player, true, "");                                // ouvre l'écran (boutique) puis l'animation d'ouverture
+        YgoNetworking.send(player, new Message.BoosterOpened(def.id(), profile.wallet(),
+                cards.stream().map(c -> new Message.OpenedCard(c.cardId(), c.rarity())).toList()));
+        return null;
+    }
     /** Aperçu du contenu d'un booster en vente (cartes débloquées du pool, nombre possédé). */
     public static void onContents(ServerPlayer player, Message.BoosterContentsRequest req) {
         PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
