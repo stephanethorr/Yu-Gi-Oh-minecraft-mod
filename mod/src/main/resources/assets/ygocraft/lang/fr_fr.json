@@ -1,4 +1,11 @@
 {
+  "ygocraft.select.fusion_monster": "Choisissez le monstre Fusion à Invoquer",
+  "ygocraft.select.fusion_materials": "Choisissez les matériels de Fusion",
+  "ygocraft.select.ritual_monster": "Choisissez le monstre Rituel à Invoquer",
+  "ygocraft.select.ritual_tributes": "Choisissez les monstres à sacrifier",
+  "ygocraft.select.any": "Choisissez une carte",
+  "ygocraft.ui.pick.select": "Sélection : %s / %s",
+  "ygocraft.duel.error.bad_selection": "Ce choix n'est pas valide.",
   "ygocraft.prompt.trigger.draw_phase": "Draw Phase : vous pouvez activer un effet.",
   "ygocraft.prompt.trigger.standby_phase": "Standby Phase : vous pouvez activer un effet.",
   "ygocraft.prompt.trigger.battle_start": "Début de la Battle Phase.",

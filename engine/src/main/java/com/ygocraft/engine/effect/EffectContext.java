@@ -32,6 +32,21 @@ public interface EffectContext {
     int effectiveAtk(CardInstance c);
     int effectiveDef(CardInstance c);
 
+
+    // ---- choix pendant la résolution ----
+
+    /**
+     * Demande à {@code player} de choisir entre {@code min} et {@code max} cartes parmi {@code candidates}.
+     * La résolution est suspendue puis REJOUÉE depuis le début une fois la réponse connue : appeler select()
+     * AVANT toute modification du duel (sinon IllegalStateException). Sans candidat : liste vide, sans question.
+     * @param promptKey clé de traduction de la question (ex. {@code ygocraft.select.fusion_monster})
+     */
+    List<CardInstance> select(int player, String promptKey, List<CardInstance> candidates, int min, int max);
+
+    /** Choix fait par le contrôleur de l'effet. */
+    default List<CardInstance> select(String promptKey, List<CardInstance> candidates, int min, int max) {
+        return select(controller(), promptKey, candidates, min, max);
+    }
     // ---- actions ----
     boolean destroy(CardInstance c);
     void sendToGraveyard(CardInstance c);

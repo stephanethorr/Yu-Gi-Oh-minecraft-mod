@@ -148,7 +148,7 @@ public sealed interface Message {
         public DuelSnapshot { events = List.copyOf(events); }
     }
 
-    enum PromptKind { OPEN, RESPOND, TRIGGER, WAIT, OVER, DISCARD }
+    enum PromptKind { OPEN, RESPOND, TRIGGER, WAIT, OVER, DISCARD, SELECT }
 
     /**
      * Ce que le destinataire doit faire. Pour {@link PromptKind#WAIT}, {@code activatable} est

@@ -145,6 +145,7 @@ public final class DuelSession {
                     t.trigger().targetCandidates().subList(0, Math.min(t.trigger().minTargets(), t.trigger().targetCandidates().size())));
             case PendingDecision.DiscardExcess x ->                 // délai écoulé : on défausse les dernières cartes piochées
                     new Action.Discard(x.handUids().subList(x.handUids().size() - x.count(), x.handUids().size()));
+            case PendingDecision.SelectCards x -> new Action.Select(x.candidates().subList(0, x.min()));
             case PendingDecision.DuelOver o -> new Action.Pass();
         };
     }
@@ -222,6 +223,12 @@ public final class DuelSession {
             case PendingDecision.DiscardExcess x ->
                     new DuelPrompt(id, seq, PromptKind.DISCARD, acting, "discard:" + x.count(), false,
                             x.handUids().stream().map(u -> new PendingDecision.ActivatableEffect(u, "discard", x.count(), x.count(), List.of())).toList(),
+                            secondsLeft);
+            case PendingDecision.SelectCards x ->                   // pour SELECT : effectKey = ID de la carte montrée (0 = cachée)
+                    new DuelPrompt(id, seq, PromptKind.SELECT, acting, x.promptKey(), false,
+                            java.util.stream.IntStream.range(0, x.candidates().size())
+                                    .mapToObj(i -> new PendingDecision.ActivatableEffect(x.candidates().get(i),
+                                            Long.toString(x.shownIds().get(i)), x.min(), x.max(), List.of())).toList(),
                             secondsLeft);
             case PendingDecision.DuelOver o -> throw new IllegalStateException();
         };

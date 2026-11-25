@@ -60,4 +60,9 @@ public sealed interface Action {
     record Discard(List<Integer> handUids) implements Action {
         public Discard { handUids = List.copyOf(handUids); }
     }
+
+    /** Réponse à un choix demandé pendant la résolution d'un effet (cartes désignées par leur uid). */
+    record Select(List<Integer> uids) implements Action {
+        public Select { uids = List.copyOf(uids); }
+    }
 }

@@ -51,7 +51,7 @@ public final class DuelScreen extends Screen {
             DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D, RED = 0xFFFF5A5A, GREEN = 0xFF6BE675, PANEL = 0xE0101420,
             BACK = 0xFF5A3A1E, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D;
 
-    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD }
+    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT }
 
     private record UiButton(Rect rect, Component label, Runnable onClick) {}
 
@@ -120,6 +120,7 @@ public final class DuelScreen extends Screen {
         drawDetail(g);
         drawPromptAndActions(g, v, me);
         drawButtons(g, mouseX, mouseY);
+        if (mode == Mode.SELECT) { g.nextStratum(); drawSelectPanel(g, mouseX, mouseY); }
         if (duel.closed() != null) { g.nextStratum(); drawEnd(g, duel.closed(), me); }
         if (dragging) g.nextStratum();                  // la carte glissée passe au-dessus des textes
         drawDrag(g);
@@ -484,12 +485,28 @@ public final class DuelScreen extends Screen {
             g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 4, box.y() + 4, box.w() - 8, DIM);
             return;
         }
+        // choix pendant la résolution d'un effet : panneau des cartes candidates (même hors du terrain)
+        if (prompt != null && prompt.kind() == PromptKind.SELECT && mode == Mode.IDLE && !prompt.activatable().isEmpty()
+                && prompt.seq() != answeredSeq) {
+            Set<Integer> cands = new HashSet<>();
+            selectShown.clear();
+            for (ActivatableEffect e : prompt.activatable()) {
+                cands.add(e.uid());
+                selectShown.put(e.uid(), Long.parseLong(e.effectKey()));    // pour SELECT : effectKey = ID montré (0 = caché)
+            }
+            ActivatableEffect first = prompt.activatable().getFirst();
+            selectTitle = prompt.trigger();
+            int seqNow = prompt.seq();
+            beginPick(cands, first.minTargets(), first.maxTargets(), chosen -> { answeredSeq = seqNow; send(new Action.Select(chosen)); }, Mode.SELECT);
+        }
         // limite de main : le choix des cartes à défausser s'ouvre tout seul (pas d'annulation possible)
-        if (prompt != null && prompt.kind() == PromptKind.DISCARD && mode == Mode.IDLE && !prompt.activatable().isEmpty()) {
+        if (prompt != null && prompt.kind() == PromptKind.DISCARD && mode == Mode.IDLE && !prompt.activatable().isEmpty()
+                && prompt.seq() != answeredSeq) {
             Set<Integer> hand = new HashSet<>();
             for (ActivatableEffect e : prompt.activatable()) hand.add(e.uid());
             int n = prompt.activatable().getFirst().minTargets();
-            beginPick(hand, n, n, chosen -> send(new Action.Discard(chosen)), Mode.DISCARD);
+            int seqNow = prompt.seq();
+            beginPick(hand, n, n, chosen -> { answeredSeq = seqNow; send(new Action.Discard(chosen)); }, Mode.DISCARD);
         }
         if (mode != Mode.IDLE) { drawPickBar(g, box); return; }
         if (prompt == null) return;
@@ -615,6 +632,7 @@ public final class DuelScreen extends Screen {
             case TRIBUTES -> "ygocraft.ui.pick.tributes";
             case ATTACK -> "ygocraft.ui.pick.attack";
             case DISCARD -> "ygocraft.ui.pick.discard";
+            case SELECT -> "ygocraft.ui.pick.select";
             default -> "ygocraft.ui.pick.targets";
         };
         g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
@@ -624,7 +642,7 @@ public final class DuelScreen extends Screen {
                     Component.translatable("ygocraft.prompt.confirm"), () -> {
                 if (picks.size() >= pickMin && picks.size() <= pickMax) { confirmPicks(); }
             }));
-        if (mode != Mode.DISCARD)                                   // la défausse est obligatoire
+        if (mode != Mode.DISCARD && mode != Mode.SELECT)          // défausse et choix de résolution : obligatoires
             buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 18, box.w() - 8, 16),
                     Component.translatable("ygocraft.ui.cancel"), this::endPick));
     }
@@ -682,6 +700,64 @@ public final class DuelScreen extends Screen {
         }
     }
 
+    // =========================================================================== choix pendant la résolution
+
+    private final Map<Integer, Long> selectShown = new java.util.LinkedHashMap<>();
+    private final Map<Integer, Rect> selectRects = new java.util.LinkedHashMap<>();
+    private String selectTitle = "";
+    private int answeredSeq = -1;                                // invite déjà répondue (évite de rouvrir le choix)
+
+    /**
+     * Panneau central (au-dessus de tout) : cartes candidates en grille — y compris hors du terrain (Extra Deck, deck,
+     * Cimetière) ; les cartes cachées apparaissent de dos. Clic = (dé)sélectionner, puis « Confirmer ».
+     */
+    private void drawSelectPanel(GuiGraphicsExtractor g, int mx, int my) {
+        buttons.clear();                                         // les boutons sous le panneau ne sont plus cliquables
+        selectRects.clear();
+        int n = selectShown.size();
+        int cw = Math.max(24, Math.min(54, layout.cardW)), ch = cw * 86 / 59;
+        int cols = Math.max(1, Math.min(n, (width - 80) / (cw + 6)));
+        int rows = (n + cols - 1) / cols;
+        int pw = Math.max(220, cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + 30;
+        int px = (width - pw) / 2, py = Math.max(4, (height - ph) / 2);
+        g.fill(0, 0, width, height, 0x90000000);
+        g.fill(px, py, px + pw, py + ph, 0xF0101420);
+        g.outline(px, py, pw, ph, GOLD);
+        g.centeredText(font, Component.translatable(selectTitle), width / 2, py + 8, GOLD);
+        g.centeredText(font, Component.translatable("ygocraft.ui.pick.select", picks.size(), pickMax), width / 2, py + 22, DIM);
+        int i = 0;
+        for (Map.Entry<Integer, Long> e : selectShown.entrySet()) {
+            Rect r = new Rect(px + 10 + (i % cols) * (cw + 6) + (pw - 20 - cols * (cw + 6) + 6) / 2,
+                    py + 38 + (i / cols) * (ch + 6), cw, ch);
+            selectRects.put(e.getKey(), r);
+            ClientImages.CardTexture tex = e.getValue() == 0 ? null : ClientImages.small(e.getValue());
+            if (tex != null) blitScaled(g, tex, r.x(), r.y(), r.w(), r.h());
+            else if (e.getValue() == 0) drawCardBack(g, r);
+            else g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), BACK);
+            boolean picked = picks.contains(e.getKey());
+            if (picked) g.outline(r.x() - 2, r.y() - 2, r.w() + 4, r.h() + 4, GOLD);
+            else if (r.contains(mx, my)) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, TEXT);
+            i++;
+        }
+        Rect ok = new Rect(width / 2 - 50, py + ph - 24, 100, 18);
+        boolean ready = picks.size() >= pickMin && picks.size() <= pickMax;
+        g.fill(ok.x(), ok.y(), ok.x() + ok.w(), ok.y() + ok.h(), ready ? (ok.contains(mx, my) ? BUTTON_HOVER : BUTTON) : 0xFF262A33);
+        g.outline(ok.x(), ok.y(), ok.w(), ok.h(), ready ? 0xFF6A7FA8 : 0xFF3A3F4A);
+        g.centeredText(font, Component.translatable("ygocraft.prompt.confirm"), ok.x() + ok.w() / 2, ok.y() + 5, ready ? TEXT : DIM);
+        buttons.add(new UiButton(ok, Component.translatable("ygocraft.prompt.confirm"), () -> { if (ready) confirmPicks(); }));
+    }
+
+    /** Pour les tests : uids proposés dans le panneau de choix. */
+    public List<Integer> testSelectCandidates() { return List.copyOf(selectShown.keySet()); }
+
+    /** Pour les tests : clic sur une carte du panneau de choix. */
+    public boolean testClickSelect(int uid) {
+        Rect r = selectRects.get(uid);
+        if (r == null) return false;
+        return mouseClicked(new MouseButtonEvent(r.x() + r.w() / 2.0, r.y() + r.h() / 2.0,
+                new net.minecraft.client.input.MouseButtonInfo(0, 0)), false);
+    }
+
     // =========================================================================== entrées
 
     @Override
@@ -689,6 +765,16 @@ public final class DuelScreen extends Screen {
         double x = event.x(), y = event.y();
         for (UiButton b : List.copyOf(buttons)) {
             if (b.rect().contains(x, y)) { b.onClick().run(); return true; }
+        }
+        if (mode == Mode.SELECT) {                                   // panneau de choix : seules ses cartes réagissent
+            for (Map.Entry<Integer, Rect> e : selectRects.entrySet()) {
+                if (!e.getValue().contains(x, y)) continue;
+                int uid = e.getKey();
+                if (picks.contains(uid)) picks.remove(Integer.valueOf(uid));
+                else if (picks.size() < pickMax) picks.add(uid);
+                return true;
+            }
+            return true;
         }
         for (Map.Entry<Integer, Rect> e : cardRects.entrySet()) {
             if (!e.getValue().contains(x, y)) continue;

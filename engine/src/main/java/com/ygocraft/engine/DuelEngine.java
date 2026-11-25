@@ -89,6 +89,7 @@ public final class DuelEngine {
 
     public static final int HAND_LIMIT = 6;
     public static final String E_DISCARD = "ygocraft.duel.error.discard";
+    public static final String E_BAD_SELECTION = "ygocraft.duel.error.bad_selection";
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Set<String> softOptUsed = new HashSet<>();
@@ -127,6 +128,7 @@ public final class DuelEngine {
 
     public PendingDecision pendingDecision() {
         if (state.isOver()) return new PendingDecision.DuelOver(-1, state.winner(), state.endReason());
+        if (pendingSelect != null) return pendingSelect;
         if (!pendingTriggers.isEmpty()) {
             PendingTrigger t = pendingTriggers.peek();
             CardInstance c = state.card(t.uid());
@@ -163,6 +165,9 @@ public final class DuelEngine {
 
     public SubmitResult submit(int player, Action action) {
         if (state.isOver()) return SubmitResult.rejected(E_DUEL_OVER, pendingDecision());
+        // un choix de résolution est en attente : seuls ce choix (et l'abandon) sont possibles
+        if (pendingSelect != null && !(action instanceof Action.Select) && !(action instanceof Action.Surrender))
+            return SubmitResult.rejected(E_CHAIN_OPEN, pendingDecision());
         events.clear();
         String error = switch (action) {
             case Action.Surrender s -> { state.endDuel(DuelState.opponentOf(player), "surrender"); yield null; }
@@ -176,6 +181,7 @@ public final class DuelEngine {
             case Action.SetSpellTrap s -> setSpellTrap(player, s.handUid(), s.zone());
             case Action.DeclareAttack d -> declareAttack(player, d.attackerUid(), d.targetUid());
             case Action.Discard d -> discard(player, d.handUids());
+            case Action.Select s -> select(player, s.uids());
         };
         if (error != null) {
             events.clear();
@@ -410,23 +416,83 @@ public final class DuelEngine {
         }
     }
 
-    private void resolveChain() {
-        while (!state.chain().isEmpty()) {
-            ChainLink link = state.chain().pop();
-            CardInstance src = link.source();
-            EffectDefinition e = link.effect();
-            boolean isCardActivation = e.type() == EffectType.CARD_ACTIVATION;
-            // une Magie/Piège détruite en chaîne avant sa résolution ne se résout pas
-            boolean fizzled = isCardActivation && !(src.zone().isOnField() && src.isFaceUp());
-            if (!fizzled) {
-                List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
-                e.resolution().resolve(new Ctx(src, link.controller(), targets));
+    // ---------------------------------------------------------------- choix pendant la résolution
+
+    /** Levée par {@link Ctx#select} quand le joueur doit encore choisir : la résolution est suspendue. */
+    private static final class NeedSelection extends RuntimeException {
+        final PendingDecision.SelectCards request;
+        NeedSelection(PendingDecision.SelectCards request) { super(null, null, false, false); this.request = request; }
+    }
+
+    private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
+    private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
+    private PendingDecision.SelectCards pendingSelect;
+
+    private void resolveChain() { continueResolving(); }
+
+    /**
+     * Résout la chaîne maillon par maillon. Si un effet demande un choix ({@link EffectContext#select}), la résolution
+     * s'arrête ; quand le joueur a répondu, l'effet est REJOUÉ depuis le début avec les réponses déjà données.
+     * Un script doit donc faire ses choix AVANT de modifier le duel (vérifié : sinon IllegalStateException).
+     */
+    private void continueResolving() {
+        while (resolving != null || !state.chain().isEmpty()) {
+            if (resolving == null) {
+                resolving = state.chain().pop();
+                answers = new ArrayList<>();
             }
-            events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
-            if (isCardActivation && src.zone().isOnField() && !staysOnField(src)) {
-                moveCard(src, ZoneType.GRAVEYARD, -1);
+            if (!resolveLink(resolving)) return;              // en attente d'un choix
+            resolving = null;
+        }
+        finishChain();
+    }
+
+    private boolean resolveLink(ChainLink link) {
+        CardInstance src = link.source();
+        EffectDefinition e = link.effect();
+        boolean isCardActivation = e.type() == EffectType.CARD_ACTIVATION;
+        // une Magie/Piège détruite en chaîne avant sa résolution ne se résout pas
+        boolean fizzled = isCardActivation && !(src.zone().isOnField() && src.isFaceUp());
+        if (!fizzled) {
+            List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
+            try {
+                e.resolution().resolve(new Ctx(src, link.controller(), targets, answers));
+            } catch (NeedSelection n) {
+                pendingSelect = n.request;
+                return false;
             }
         }
+        events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
+        if (isCardActivation && src.zone().isOnField() && !staysOnField(src)) {
+            moveCard(src, ZoneType.GRAVEYARD, -1);
+        }
+        return true;
+    }
+
+    private String select(int player, List<Integer> uids) {
+        PendingDecision.SelectCards s = pendingSelect;
+        if (s == null) return E_WRONG_PHASE;
+        if (player != s.player()) return E_NO_PRIORITY;
+        if (uids.size() < s.min() || uids.size() > s.max() || new HashSet<>(uids).size() != uids.size()
+                || !s.candidates().containsAll(uids))
+            return E_BAD_SELECTION;
+        pendingSelect = null;
+        answers.add(List.copyOf(uids));
+        continueResolving();
+        return null;
+    }
+
+    /**
+     * Le joueur peut-il voir cette carte pendant un choix ? Ses propres zones privées (main, deck, Extra Deck), les zones
+     * publiques et les cartes face recto : oui. Les cartes cachées de l'adversaire : non (affichées comme un dos de carte).
+     */
+    private boolean visibleTo(int player, CardInstance c) {
+        if (c.zone().isPublic()) return true;
+        if (c.zone().isOnField()) return c.isFaceUp() || c.controller() == player;
+        return c.owner == player;
+    }
+
+    private void finishChain() {
         events.add(new DuelEvent.ChainResolved());
         recentEvents = List.copyOf(events);
         checkStateBased();
@@ -858,12 +924,32 @@ public final class DuelEngine {
         private final int controller;
         private final List<CardInstance> targets;
         private final Map<Integer, ZoneType> targetZones = new HashMap<>();
+        private final List<List<Integer>> answers;
+        private int answerIndex;
+        private final int eventsAtStart = events.size();
+        private boolean silentMutation;                        // modifications sans événement (stats, équipement)
 
-        Ctx(CardInstance source, int controller, List<CardInstance> targets) {
+        Ctx(CardInstance source, int controller, List<CardInstance> targets) { this(source, controller, targets, List.of()); }
+
+        Ctx(CardInstance source, int controller, List<CardInstance> targets, List<List<Integer>> answers) {
             this.source = source;
             this.controller = controller;
             this.targets = targets;
+            this.answers = answers;
             for (CardInstance t : targets) targetZones.put(t.uid, t.zone());
+        }
+
+        @Override public List<CardInstance> select(int player, String promptKey, List<CardInstance> candidates, int min, int max) {
+            if (answerIndex < answers.size()) {                    // rejeu : réponse déjà donnée
+                return answers.get(answerIndex++).stream().map(state::card).toList();
+            }
+            if (candidates.isEmpty() || max <= 0) return List.of();      // rien à choisir (identique au rejeu)
+            if (events.size() > eventsAtStart || silentMutation)
+                throw new IllegalStateException("script " + source.data.id() + ": select() after modifying the duel");
+            int lo = Math.min(min, candidates.size()), hi = Math.min(max, candidates.size());
+            List<Integer> uids = candidates.stream().map(c -> c.uid).toList();
+            List<Long> shown = candidates.stream().map(c -> visibleTo(player, c) ? c.data.id() : 0L).toList();
+            throw new NeedSelection(new PendingDecision.SelectCards(player, promptKey, uids, shown, lo, hi));
         }
 
         @Override public DuelState state() { return state; }
@@ -963,9 +1049,10 @@ public final class DuelEngine {
             if (flipped) queueFlipTriggers(c);          // retourné face recto par un effet : son effet FLIP se déclenche
         }
 
-        @Override public void modifyStats(CardInstance c, int atk, int def) { c.addStatModifier(atk, def); }
+        @Override public void modifyStats(CardInstance c, int atk, int def) { silentMutation = true; c.addStatModifier(atk, def); }
 
         @Override public void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus) {
+            silentMutation = true;
             equipCard.setEquippedTo(monster.uid);
             monster.addStatModifier(atkBonus, defBonus);
             equipBonus.put(equipCard.uid, new int[]{monster.uid, atkBonus, defBonus});

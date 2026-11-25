@@ -1,4 +1,11 @@
 {
+  "ygocraft.select.fusion_monster": "Choose the Fusion Monster to Summon",
+  "ygocraft.select.fusion_materials": "Choose the Fusion Materials",
+  "ygocraft.select.ritual_monster": "Choose the Ritual Monster to Summon",
+  "ygocraft.select.ritual_tributes": "Choose the monsters to Tribute",
+  "ygocraft.select.any": "Choose a card",
+  "ygocraft.ui.pick.select": "Selected: %s / %s",
+  "ygocraft.duel.error.bad_selection": "This choice is not valid.",
   "ygocraft.prompt.trigger.draw_phase": "Draw Phase: you may activate an effect.",
   "ygocraft.prompt.trigger.standby_phase": "Standby Phase: you may activate an effect.",
   "ygocraft.prompt.trigger.battle_start": "Start of the Battle Phase.",

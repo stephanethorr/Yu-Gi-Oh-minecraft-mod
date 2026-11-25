@@ -173,6 +173,29 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)
                 System.out.println("[YGOCraft test] dernière erreur affichée : " + YgoClientNetworking.DUEL.lastErrorKey());
 
+            // ---------------------------------------------------------------- choix pendant la résolution (panneau)
+            // invite SELECT simulée côté client (aucune carte du LOB scriptée ne demande encore de choix) :
+            // 2 cartes de notre main visibles + 1 carte cachée (dos), choisir exactement 1
+            var mineHand = YgoClientNetworking.DUEL.view().cards().stream()
+                    .filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND && c.controller() == YgoClientNetworking.DUEL.bottomPlayer())
+                    .limit(2).toList();
+            var oppHand = YgoClientNetworking.DUEL.view().cards().stream()
+                    .filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND && c.controller() != YgoClientNetworking.DUEL.bottomPlayer())
+                    .findFirst().orElseThrow();
+            java.util.List<com.ygocraft.engine.decision.PendingDecision.ActivatableEffect> choices = new java.util.ArrayList<>();
+            for (var c : mineHand) choices.add(new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(c.uid(), Long.toString(c.cardId()), 1, 1, java.util.List.of()));
+            choices.add(new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(oppHand.uid(), "0", 1, 1, java.util.List.of()));
+            var fake = new com.ygocraft.core.protocol.Message.DuelPrompt(YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(),
+                    PromptKind.SELECT, YgoClientNetworking.DUEL.bottomPlayer(), "ygocraft.select.fusion_monster", false, choices, 30);
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(fake));
+            ctx.waitTicks(30);
+            int shown = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testSelectCandidates().size());
+            if (shown != 3) throw new AssertionError("Le panneau de choix montre " + shown + " cartes au lieu de 3");
+            int pick = mineHand.getFirst().uid();
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(pick));
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("09_choix_resolution");
+
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
             ctx.waitTicks(5);

@@ -29,6 +29,16 @@ public sealed interface PendingDecision {
         public DiscardExcess { handUids = List.copyOf(handUids); }
     }
 
+    /**
+     * Un effet en cours de résolution demande au joueur de choisir entre {@code min} et {@code max} cartes parmi
+     * {@code candidates} (uids). {@code shownIds[i]} = ID de la carte {@code candidates[i]} telle que le joueur la voit
+     * (0 = carte cachée, montrée de dos). {@code promptKey} = clé de traduction de la question.
+     */
+    record SelectCards(int player, String promptKey, List<Integer> candidates, List<Long> shownIds, int min, int max)
+            implements PendingDecision {
+        public SelectCards { candidates = List.copyOf(candidates); shownIds = List.copyOf(shownIds); }
+    }
+
     /** Effet activable + ses cibles légales (pour pré-surligner les cibles dans l'UI). */
     record ActivatableEffect(int uid, String effectKey, int minTargets, int maxTargets,
                              List<Integer> targetCandidates) {}

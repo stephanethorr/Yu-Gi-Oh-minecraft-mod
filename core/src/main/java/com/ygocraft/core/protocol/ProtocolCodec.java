@@ -199,6 +199,7 @@ public final class ProtocolCodec {
             case Action.NextPhase n -> w.varInt(8);
             case Action.Surrender s -> w.varInt(9);
             case Action.Discard dc -> w.varInt(10).intList(dc.handUids());
+            case Action.Select se -> w.varInt(11).intList(se.uids());
         }
     }
 
@@ -215,6 +216,7 @@ public final class ProtocolCodec {
             case 8 -> new Action.NextPhase();
             case 9 -> new Action.Surrender();
             case 10 -> new Action.Discard(r.intList());
+            case 11 -> new Action.Select(r.intList());
             default -> throw new ProtocolException("unknown action");
         };
     }
