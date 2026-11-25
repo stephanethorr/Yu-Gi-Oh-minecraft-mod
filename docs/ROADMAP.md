@@ -168,7 +168,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 22g-3 : pochette personnalisée : image du fichier (config/ygocraft/card_back.png) avec un bouton « Ouvrir le
               dossier », ou image depuis une URL https (téléchargée, mise en cache) ; visible par soi (les autres voient
               la pochette prédéfinie choisie).
-22h. [ ] **Monnaie : symbole, affichage dans l'inventaire, sacs d'argent** (demandé le 2026-11-25) : la monnaie est
+22h. [x] **Monnaie : symbole, affichage dans l'inventaire, sacs d'argent** (demandé le 2026-11-25) : la monnaie est
         représentée par un symbole original « œil dans une pyramide » (pièce dorée, pas de reproduction d'un objet
         officiel) partout (boutique, Classeur, échanges, récompenses) ; solde affiché à droite de l'inventaire (symbole +
         quantité) ; sacs d'argent NON craftables trouvés dans les coffres (petit / moyen / gros : plus il rapporte, plus il
