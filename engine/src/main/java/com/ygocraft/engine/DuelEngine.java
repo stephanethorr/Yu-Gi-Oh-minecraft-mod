@@ -101,6 +101,8 @@ public final class DuelEngine {
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
+    private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
+    private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
     private final List<Object[]> delayedDestroy = new ArrayList<>();    // {carte, incarnation, n° de tour} : End Phase
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
@@ -223,7 +225,8 @@ public final class DuelEngine {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance c = state.card(handUid);
-        if (c == null || c.zone() != ZoneType.HAND || c.owner != player || !SummonRules.canBeNormalSummoned(c.data))
+        if (c == null || c.zone() != ZoneType.HAND || c.owner != player || !SummonRules.canBeNormalSummoned(c.data)
+                || summonProcedureOf(c.data) != null)
             return E_INVALID_CARD;
         PlayerState ps = state.player(player);
         if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
@@ -317,6 +320,7 @@ public final class DuelEngine {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance m = state.card(extraUid);
+        if (m != null && m.zone() == ZoneType.HAND) return handProcedure(player, m, materialUids);
         if (m == null || m.zone() != ZoneType.EXTRA_DECK || m.owner != player || !m.data.isMonster()) return E_INVALID_CARD;
         com.ygocraft.engine.card.MonsterFrame frame = m.data.monster().frame();
         if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
@@ -365,6 +369,32 @@ public final class DuelEngine {
         return null;
     }
 
+
+    /** Procédure d'Invocation Spéciale d'un monstre « Cannot be Normal Summoned » depuis la main (ex. Gate Guardian). */
+    private String handProcedure(int player, CardInstance m, List<Integer> materialUids) {
+        EffectParts.SummonProcedure proc = summonProcedureOf(m.data);
+        if (m.owner != player || proc == null || proc.materials() == null) return E_INVALID_CARD;
+        if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
+        List<CardInstance> mats = new ArrayList<>();
+        for (int uid : materialUids) {
+            CardInstance c = state.card(uid);
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player) return E_MATERIALS;
+            mats.add(c);
+        }
+        if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
+        for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
+        int zone = state.player(player).freeMonsterZone();
+        if (zone < 0) return E_NO_ZONE;
+        placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
+        openResponseWindow("summon:" + m.uid);
+        return null;
+    }
+
+    /** Procédure d'Invocation (« Cannot be Normal Summoned ») déclarée par le script de cette carte, sinon null. */
+    private EffectParts.SummonProcedure summonProcedureOf(CardData data) {
+        for (EffectDefinition e : scripts.effectsOf(data.id())) if (e.summonProcedure() != null) return e.summonProcedure();
+        return null;
+    }
     private void placeProcedureMonster(CardInstance m, int zone, int player, SummonType type) {
         moveCard(m, ZoneType.MONSTER_ZONE, zone, player);
         m.setPosition(BattlePosition.FACE_UP_ATTACK);
@@ -687,6 +717,7 @@ public final class DuelEngine {
     private void finishChain() {
         events.add(new DuelEvent.ChainResolved());
         negatedLinks.clear();
+        trapShields.clear();
         costValues.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
@@ -1303,6 +1334,8 @@ public final class DuelEngine {
 
         @Override public boolean destroy(CardInstance c) {
             if (!c.zone().isOnField()) return false;
+            Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
+            if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             moveCard(c, ZoneType.GRAVEYARD, -1);
             return true;
@@ -1455,6 +1488,33 @@ public final class DuelEngine {
         @Override public void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber) {
             silentMutation = true;
             delayedDestroy.add(new Object[]{c, c.incarnation(), turnNumber});
+        }
+
+        @Override public int cardCounter(CardInstance c, String key) {
+            int[] v = cardCounters.get(c.uid + ":" + key);
+            return v == null || v[0] != c.incarnation() ? 0 : v[1];
+        }
+
+        @Override public void setCardCounter(CardInstance c, String key, int value) {
+            silentMutation = true;
+            cardCounters.put(c.uid + ":" + key, new int[]{c.incarnation(), value});
+        }
+
+        @Override public boolean equipFromHand(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus) {
+            int seq = -1;
+            for (int i = 0; i < 5 && seq < 0; i++) if (state.player(controller).spellTrapZone(i) == null) seq = i;
+            if (seq < 0 || monster.zone() != ZoneType.MONSTER_ZONE) return false;
+            ZoneType from = equipCard.zone();
+            CardInstance placed = state.moveCard(equipCard, ZoneType.SPELL_TRAP_ZONE, controller, seq);
+            placed.setFaceUp(true);
+            events.add(new DuelEvent.CardMoved(placed.uid, from, ZoneType.SPELL_TRAP_ZONE));
+            equip(placed, monster, atkBonus, defBonus);
+            return true;
+        }
+
+        @Override public void protectTrapsDuring(com.ygocraft.engine.chain.ChainLink link) {
+            silentMutation = true;
+            trapShields.put(link.number(), controller);
         }
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
 

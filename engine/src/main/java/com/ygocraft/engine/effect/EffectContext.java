@@ -174,4 +174,19 @@ public interface EffectContext {
 
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
+
+    // ---- actions ajoutées pour Metal Raiders (lot F) ----
+
+    /** Compteur attaché à une carte (remis à 0 quand elle change de zone / redevient face verso). */
+    int cardCounter(CardInstance c, String key);
+    void setCardCounter(CardInstance c, String key, int value);
+
+    /** Équipe une carte depuis la main (ex. Cocoon of Evolution) : elle va dans une zone Magie/Piège libre, face recto. */
+    boolean equipFromHand(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus);
+
+    /**
+     * Fake Trap : pendant la résolution du maillon {@code link}, les Pièges de {@link #controller()} ne peuvent pas être
+     * détruits.
+     */
+    void protectTrapsDuring(com.ygocraft.engine.chain.ChainLink link);
 }

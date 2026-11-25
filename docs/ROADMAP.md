@@ -78,7 +78,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         son duel en revenant. — fait : duel en pause (le moteur n'agit pas à sa place), `duel.reconnect_grace_seconds` (60 par défaut), resynchronisation complète au retour (écran, état filtré, invite), adversaire prévenu ; abandon à l'expiration.
 19. [x] **Fidélité** : identité « nouvelle carte » complète pour les cibles (une carte qui a quitté puis retrouvé le
         terrain n'est plus la même cible) ; Fissure : choix du joueur en cas d'égalité d'ATK. — fait : « incarnation » de chaque carte (change à chaque changement de zone ou remise face verso), relevée à l'activation et vérifiée à la résolution ; Fissure demande au joueur en cas d'égalité.
-20. [ ] **Metal Raiders (MRD)** : scripts des 93 cartes à effet (par lots), puis ajout des données importées par
+20. [x] **Metal Raiders (MRD)** : scripts des 93 cartes à effet (par lots), puis ajout des données importées par
         `tools/` (débloquées par date comme le LOB).
         Découpage (78 cartes à scripter, les 15 Fusions n'en ont pas besoin) :
         - [x] 20a : données MRD dans le mod (verrouillées par date : sortie 2002-06-26) + lot A (20 cartes : attaquants
@@ -96,7 +96,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20e : contrôle et effets différés (Blast Juggler — en Standby Phase, Change of Heart, Mushroom Man #2,
               Dark Elf — coût d'attaque, Ring of Magnetism — attaque forcée, Electric Lizard, Steel Scorpion,
               Shield & Sword) ; les déclencheurs de Standby / End Phase s'évaluent pendant la phase concernée.
-        - [ ] 20f : le reste (Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters + Elegant Egotist,
+        - [x] 20f : le reste (Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters + Elegant Egotist,
               Moths + Cocoon of Evolution ; Castle of Dark Illusions, Pumpking, Fake Trap) + test « toutes les cartes à
               effet de MRD ont un script ».
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,

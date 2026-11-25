@@ -1,5 +1,7 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.ui.action.special_summon": "Special Summon",
+  "ygocraft.select.special_summon": "Choose the monster to Special Summon",
   "ygocraft.select.discard": "Choose up to 3 monsters to send to the Graveyard",
   "ygocraft.select.tribute_forced": "Choose 1 of your monsters to Tribute",
   "ygocraft.select.big_eye": "Choose the order of the top cards of your Deck (first = top)",

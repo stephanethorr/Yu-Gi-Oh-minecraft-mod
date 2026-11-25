@@ -41,6 +41,7 @@ public final class MrdScripts {
         registerBatchC(r);
         registerBatchD(r);
         registerBatchE(r);
+        registerBatchF(r);
     }
 
     /** Lot A. */
@@ -434,7 +435,114 @@ public final class MrdScripts {
                 }));
     }
 
+    static final long SANGA = 25955164L, KAZEJIN = 62340868L, SUIJIN = 98434877L;
+    static final long HARPIE_LADY = 76812113L, HARPIE_SISTERS = 12206212L;
+    static final long PETIT_MOTH = 58192742L, COCOON = 40240595L, CASTLE = 62121L;
+
+    /** Lot F : Invocations Spéciales sous condition, Castle of Dark Illusions / Pumpking, Fake Trap. */
+    public static void registerBatchF(CardScriptRegistry r) {
+        // Gate Guardian : Must first be Special Summoned (from your hand) by Tributing 1 "Sanga of the Thunder", "Kazejin", and "Suijin".
+        add(r, SimpleScript.of(25833572L, EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                .summonProcedure((ctx, mats) -> mats.size() == 3
+                        && mats.stream().map(c -> c.data.id()).collect(java.util.stream.Collectors.toSet()).equals(java.util.Set.of(SANGA, KAZEJIN, SUIJIN)))
+                .build()));
+        // Harpie Lady Sisters : Cannot be Normal Summoned/Set. Must first be Special Summoned with "Elegant Egotist".
+        add(r, SimpleScript.of(HARPIE_SISTERS, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
+        // Elegant Egotist : If "Harpie Lady" is on the field: Special Summon 1 "Harpie Lady" or "Harpie Lady Sisters" from your hand or Deck.
+        add(r, spell(90219263L, ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == HARPIE_LADY)
+                        && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !harpies(ctx).isEmpty(), Targeting.NONE,
+                ctx -> {
+                    List<CardInstance> harpies = harpies(ctx);
+                    if (harpies.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance h = ctx.select("ygocraft.select.special_summon", harpies, 1, 1).getFirst();
+                    ctx.specialSummon(h, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
+                }));
+        // Cocoon of Evolution : target 1 "Petit Moth" you control; equip this card from your hand to that target. While
+        // equipped, the original ATK/DEF of that "Petit Moth" become those of "Cocoon of Evolution".
+        add(r, SimpleScript.of(COCOON, EffectDefinition.builder("cocoon", EffectType.IGNITION).fromHand()
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()).and((ctx, c) -> c.data.id() == PETIT_MOTH)))
+                .resolve(ctx -> {
+                    CardInstance moth = ctx.target(0);
+                    if (!ctx.isStillValidTarget(moth) || ctx.source().zone() != ZoneType.HAND) return;
+                    var me = ctx.source().data.monster();
+                    var pm = moth.data.monster();
+                    if (ctx.equipFromHand(ctx.source(), moth, me.atk() - pm.atk(), me.def() - pm.def()))
+                        ctx.setCardCounter(ctx.source(), "equipped_turn", ctx.state().turnNumber());
+                }).build()));
+        // Larvae Moth / Great Moth : Special Summoned by Tributing "Petit Moth" during your 2nd / 4th turn after
+        // "Petit Moth" has been equipped with "Cocoon of Evolution".
+        add(r, SimpleScript.of(87756343L, EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                .summonProcedure((ctx, mats) -> cocoonReady(ctx, mats, 2)).build()));
+        add(r, SimpleScript.of(14141448L, EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                .summonProcedure((ctx, mats) -> cocoonReady(ctx, mats, 4)).build()));
+
+        // Castle of Dark Illusions — FLIP: All Zombie-Type monsters gain 200 ATK/DEF. During each of your next 4 Standby
+        // Phases, they gain 200 more. These effects last as long as this card is face-up on the field.
+        add(r, new SimpleScript(CASTLE, List.of(
+                EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()) ctx.setCardCounter(ctx.source(), "level", 1);
+                }).build(),
+                EffectDefinition.builder("zombies", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.faceUpMonster().and(Filters.race(MonsterRace.ZOMBIE)),
+                                ctx -> 200 * ctx.cardCounter(ctx.source(), "level"), ctx -> 200 * ctx.cardCounter(ctx.source(), "level")).build(),
+                EffectDefinition.builder("grow", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && between(ctx.cardCounter(ctx.source(), "level"), 1, 4))
+                        .resolve(ctx -> {
+                            int level = ctx.cardCounter(ctx.source(), "level");
+                            if (ctx.source().isFaceUp() && between(level, 1, 4)) ctx.setCardCounter(ctx.source(), "level", level + 1);
+                        }).build())));
+        // Pumpking the King of Ghosts : gains 100 ATK/DEF while "Castle of Dark Illusions" is on the field ; during your
+        // Standby Phase, if it is on the field: gains 100 ATK/DEF (for four of your Standby Phases).
+        add(r, new SimpleScript(29155212L, List.of(
+                EffectDefinition.builder("castle", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> castleOnField(ctx) ? 100 : 0, ctx -> castleOnField(ctx) ? 100 : 0).build(),
+                EffectDefinition.builder("grow", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && castleOnField(ctx) && ctx.cardCounter(ctx.source(), "grown") < 4)
+                        .resolve(ctx -> {
+                            int grown = ctx.cardCounter(ctx.source(), "grown");
+                            if (!castleOnField(ctx) || grown >= 4 || ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
+                            ctx.modifyStats(ctx.source(), 100, 100);
+                            ctx.setCardCounter(ctx.source(), "grown", grown + 1);
+                        }).build())));
+
+        // Fake Trap : when your opponent activates a card or effect that would destroy a Trap you control: destroy this
+        // card instead. (Pièges de son contrôleur protégés pendant la résolution du maillon auquel elle répond.)
+        add(r, SimpleScript.of(3027001L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent()
+                        && allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source() && c.controller() == ctx.controller() && c.data.isTrap()))
+                .resolve(ctx -> {
+                    if (ctx.respondingTo() != null) ctx.protectTrapsDuring(ctx.respondingTo());
+                    if (ctx.source().zone().isOnField()) ctx.destroy(ctx.source());
+                }).build()));
+    }
+
     // =========================================================================== helpers
+
+    private static boolean between(int v, int min, int max) { return v >= min && v <= max; }
+
+    private static List<CardInstance> harpies(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        var p = ctx.state().player(ctx.controller());
+        for (CardInstance c : p.hand()) if (c.data.id() == HARPIE_LADY || c.data.id() == HARPIE_SISTERS) out.add(c);
+        for (CardInstance c : p.deck()) if (c.data.id() == HARPIE_LADY || c.data.id() == HARPIE_SISTERS) out.add(c);
+        return out;
+    }
+
+    private static boolean castleOnField(EffectContext ctx) {
+        return ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == CASTLE);
+    }
+
+    /** Un seul matériel : « Petit Moth » équipé de « Cocoon of Evolution » depuis au moins {@code turns} de vos tours. */
+    private static boolean cocoonReady(EffectContext ctx, List<CardInstance> mats, int turns) {
+        if (mats.size() != 1 || mats.getFirst().data.id() != PETIT_MOTH) return false;
+        CardInstance moth = mats.getFirst();
+        for (CardInstance c : allSpellTraps(ctx)) {
+            if (c.data.id() != COCOON || ctx.equippedMonster(c) != moth) continue;
+            int since = ctx.cardCounter(c, "equipped_turn");
+            if (since > 0 && ctx.state().turnPlayer() == ctx.controller() && ctx.state().turnNumber() >= since + 2 * turns) return true;
+        }
+        return false;
+    }
 
     /** Monstres face recto avec 1000 ATK ou moins (Blast Juggler). */
     private static List<CardInstance> weakFaceUp(EffectContext ctx) {

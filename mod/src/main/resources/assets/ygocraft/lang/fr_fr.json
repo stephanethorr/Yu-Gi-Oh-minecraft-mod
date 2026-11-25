@@ -1,5 +1,7 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.ui.action.special_summon": "Invocation Spéciale",
+  "ygocraft.select.special_summon": "Choisissez le monstre à Invoquer Spécialement",
   "ygocraft.select.discard": "Choisissez jusqu'à 3 monstres à envoyer au Cimetière",
   "ygocraft.select.tribute_forced": "Choisissez 1 de vos monstres à sacrifier",
   "ygocraft.select.big_eye": "Choisissez l'ordre des cartes du dessus de votre Deck (1re = dessus)",

@@ -583,7 +583,10 @@ public final class DuelScreen extends Screen {
         }
         if (myOpenTurn && info != null) {
             boolean main = phase.startsWith("MAIN");
-            if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure()) {
+            boolean nomi = ClientCardData.cannotNormalSummon(c.cardId());
+            if (c.zone() == ZoneType.HAND && main && info.isMonster() && nomi && ClientCardData.tributeProcedure(c.cardId()))
+                acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
+            if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = SummonRules.tributesRequired(info.level());
                 acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), tributes, false)));
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
@@ -772,6 +775,16 @@ public final class DuelScreen extends Screen {
                 Mode.MATERIALS);
     }
 
+
+    /** Invocation Spéciale depuis la main par sacrifice (Gate Guardian, Larvae Moth…) : le serveur vérifie les matériels. */
+    private void beginHandProcedure(int handUid, DuelView v, int me) {
+        Set<Integer> mine = new HashSet<>();
+        for (CardView c : v.cards())
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == me) mine.add(c.uid());
+        if (mine.isEmpty()) return;
+        beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
+                Mode.MATERIALS);
+    }
     /** Pour les tests : ouvre le panneau de l'Extra Deck. */
     public void testOpenExtraDeck() { openExtraDeck(); }
 

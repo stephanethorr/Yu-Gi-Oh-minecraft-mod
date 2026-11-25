@@ -28,7 +28,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                Resolution resolution, StatAura aura, Restriction restriction, WinCondition winCondition,
                                EffectParts.TriggerWhen triggerWhen, boolean activateFromHand, EffectParts.ScalingAura scalingAura,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
-                               boolean canMissTiming, boolean allowedInDamageStep) {
+                               boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -63,6 +63,15 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private boolean fromHand;
         private EffectParts.ScalingAura scalingAura;
         private boolean opt, hopt, optional, missTiming, damageStep;
+        private EffectParts.SummonProcedure summonProcedure;
+
+        /** « Cannot be Normal Summoned/Set » ; Invocation Spéciale depuis la main par sacrifice si {@code materials} != null. */
+        public Builder summonProcedure(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
+            this.summonProcedure = new EffectParts.SummonProcedure(materials); return this;
+        }
+
+        /** « Cannot be Normal Summoned/Set », Invocable seulement par un effet (ex. Harpie Lady Sisters). */
+        public Builder cannotNormalSummon() { this.summonProcedure = EffectParts.SummonProcedure.NONE; return this; }
 
         private Builder(String key, EffectType type) { this.key = key; this.type = type; }
 
@@ -92,7 +101,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
-                    opt, hopt, optional, missTiming, damageStep);
+                    opt, hopt, optional, missTiming, damageStep, summonProcedure);
         }
     }
 }

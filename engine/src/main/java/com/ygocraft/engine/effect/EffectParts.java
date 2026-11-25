@@ -129,4 +129,13 @@ public final class EffectParts {
      * l'effet (là où elle est : Terrain, Cimetière…), {@code e} = un événement qui vient de se produire.
      */
     public interface TriggerWhen { boolean test(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e); }
+
+    /**
+     * Monstre « Cannot be Normal Summoned/Set » : il ne peut pas être Invoqué Normalement ni Posé. Si {@code materials}
+     * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui
+     * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
+     */
+    public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) {
+        public static final SummonProcedure NONE = new SummonProcedure(null);
+    }
 }

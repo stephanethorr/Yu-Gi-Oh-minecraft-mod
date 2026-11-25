@@ -46,6 +46,25 @@ public final class ClientCardData {
         });
     }
 
+    /** Monstre « Cannot be Normal Summoned/Set » (d'après le texte anglais) : affichage des bons boutons seulement. */
+    public static synchronized boolean cannotNormalSummon(long id) {
+        String en = englishText(id);
+        return en.contains("cannot be Normal Summoned") || en.contains("Cannot be Normal Summoned");
+    }
+
+    /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
+    public static synchronized boolean tributeProcedure(long id) {
+        return cannotNormalSummon(id) && englishText(id).contains("by Tributing");
+    }
+
+    private static String englishText(long id) {
+        if (raw == null) load();
+        JsonObject c = raw.get(id);
+        if (c == null || !c.has("text")) return "";
+        JsonElement en = c.getAsJsonObject("text").get("en");
+        return en == null || en.isJsonNull() ? "" : en.getAsString();
+    }
+
     private static CardInfo toInfo(JsonObject c, String lang) {
         String kind = c.get("kind").getAsString();
         boolean monster = "monster".equals(kind);
