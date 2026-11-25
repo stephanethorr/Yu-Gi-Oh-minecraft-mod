@@ -42,7 +42,7 @@ public final class ProtocolCodec {
 
     // identifiants de messages
     static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -84,6 +84,7 @@ public final class ProtocolCodec {
             case Message.ShopRequest s -> w.varInt(SHOP_REQUEST);
             case Message.BuyBooster b -> w.varInt(BUY_BOOSTER).string(b.boosterId());
             case Message.BoosterContentsRequest q -> w.varInt(BOOSTER_CONTENTS_REQUEST).string(q.boosterId());
+            case Message.DiskWearers d -> w.varInt(DISK_WEARERS).list(d.wearers(), (ww, x) -> ww.string(x.playerUuid()).varInt(x.rgb() & 0xFFFFFF));
             case Message.BoosterContents c -> w.varInt(BOOSTER_CONTENTS).string(c.boosterId())
                     .list(c.cards(), (ww, x) -> ww.varLong(x.cardId()).string(x.rarity()).varInt(x.owned()));
             case Message.ShopState s -> w.varInt(SHOP_STATE).bool(s.open()).varLong(s.wallet())
@@ -140,6 +141,7 @@ public final class ProtocolCodec {
             case SHOP_REQUEST -> new Message.ShopRequest();
             case BUY_BOOSTER -> new Message.BuyBooster(r.string());
             case BOOSTER_CONTENTS_REQUEST -> new Message.BoosterContentsRequest(r.string());
+            case DISK_WEARERS -> new Message.DiskWearers(r.list(rr -> new Message.DiskWearer(rr.string(), rr.varInt())));
             case BOOSTER_CONTENTS -> new Message.BoosterContents(r.string(), r.list(rr -> new Message.ContentCard(rr.varLong(), rr.string(), rr.varInt())));
             case SHOP_STATE -> new Message.ShopState(r.bool(), r.varLong(), r.list(rr -> new Message.ShopItem(rr.string(), rr.string(),
                     rr.varLong(), rr.varLong(), rr.varInt(), rr.list(r3 -> new Message.RarityOdds(r3.string(), r3.varInt())),

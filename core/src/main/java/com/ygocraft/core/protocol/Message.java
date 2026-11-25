@@ -124,6 +124,14 @@ public sealed interface Message {
         }
     }
 
+    /** Un joueur qui porte un Duel Disk (dans son inventaire) : UUID et couleur RGB du disque. */
+    record DiskWearer(String playerUuid, int rgb) {}
+
+    /** Liste complète des porteurs de Duel Disk (affichage au bras gauche), envoyée à chaque changement. */
+    record DiskWearers(List<DiskWearer> wearers) implements S2C {
+        public DiskWearers { wearers = List.copyOf(wearers); }
+    }
+
     /** Demande l'aperçu du contenu d'un booster de la boutique. */
     record BoosterContentsRequest(String boosterId) implements C2S {}
 

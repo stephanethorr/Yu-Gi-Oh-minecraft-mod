@@ -354,6 +354,18 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(20);
             ctx.takeScreenshot("33_duel_disks_couleurs");
+            // ---------------------------------------------------------------- Duel Disk porté au bras gauche (dans l'inventaire)
+            world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY));
+            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            ctx.waitTicks(45);
+            int wearers = ctx.computeOnClient(mc -> com.ygocraft.mod.client.render.DuelDiskArmLayer.knownWearers());
+            if (wearers < 1) throw new AssertionError("Le client ne sait pas que le joueur porte un Duel Disk");
+            ctx.takeScreenshot("34_duel_disk_au_bras_face");
+            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("35_duel_disk_au_bras_dos");
+            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         }
     }
 

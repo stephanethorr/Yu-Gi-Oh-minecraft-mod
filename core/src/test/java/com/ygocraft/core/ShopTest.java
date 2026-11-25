@@ -90,6 +90,8 @@ class ShopTest {
         assertEquals(ask, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(ask)));
         var contents = new Message.BoosterContents("ygocraft:lob_classic", List.of(new Message.ContentCard(89631139L, "ultra_rare", 2)));
         assertEquals(contents, ProtocolCodec.decode(ProtocolCodec.encode(contents)));
+        var wearers = new Message.DiskWearers(List.of(new Message.DiskWearer("0b1e4c2e-1234-4567-89ab-0123456789ab", 0x7A5CE0)));
+        assertEquals(wearers, ProtocolCodec.decode(ProtocolCodec.encode(wearers)));
     }
 
     @Test
