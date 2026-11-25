@@ -151,6 +151,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         Table de duel (planches + laine verte + lingot d'or) ; nouvelle **Table d'échange** (bloc : deux joueurs s'y
         installent → écran d'échange, alternative au Duel Disk et à /ygo trade) ; beaux modèles 3D (style Minecraft) pour
         la Table de duel (refaite) et la Table d'échange ; tests des recettes + captures.
+22f. [ ] **Écarts restants des cartes** (docs/CARD_FIDELITY.md, demandé le 2026-11-25) :
+        - [ ] 22f-1 : vrai choix d'option dans le duel (décision « ChooseOption » : moteur, protocole, panneau client) ;
+              position Attaque / Défense proposée avec deux boutons (remplace le choix « cliquer la carte »).
+        - [ ] 22f-2 : position au choix aussi pour les Invocations par procédure (Gate Guardian, Moths, Synchro, Xyz ;
+              Lien toujours en Attaque) ; pile ou face annoncé par le joueur (Time Wizard, Jirai Gumo).
+        - [ ] 22f-3 : Two-Pronged Attack au texte actuel (« Target 2 monsters you control and 1 monster your opponent
+              controls; destroy them. ») + mise à jour de CARD_FIDELITY.md (plus aucun écart connu).
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
