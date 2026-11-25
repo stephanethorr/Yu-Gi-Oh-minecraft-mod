@@ -23,7 +23,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 4b. [x] **Classeur : tri et filtres combinables** (demande utilisateur, PRIORITAIRE) : tri par nom / niveau / ATK / DEF / nombre / type,
        croissant ou décroissant ; filtres cumulables : type de carte (Monstre/Magie/Piège), attribut, niveau, type de monstre,
        sous-type de Magie/Piège ; recherche par nom en plus. Filtre partagé côté core (CollectionQuery) + protocole + écran.
-5. [ ] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
+5. [x] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
 6. [ ] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
 7. [ ] **Duel Disk** (item, défi à 10-20 blocs, abandon si on s'éloigne) et **Table de duel** (bloc, places, spectateurs).
