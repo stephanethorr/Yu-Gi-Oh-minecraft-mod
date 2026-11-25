@@ -6,7 +6,7 @@
   "ygocraft.deck.ui.set_cover": "Choose the cover",
   "ygocraft.deck.ui.pick_cover": "Click a card of the deck (list on the right) to make it the cover",
   "ygocraft.deck.ui.my_decks": "My decks",
-  "ygocraft.deck.ui.counts": "%s / %s / %s",
+  "ygocraft.deck.ui.tile_counts": "%s / %s / %s",
   "ygocraft.select.position": "In which position?",
   "ygocraft.select.coin_call": "Call it: Heads or Tails?",
   "ygocraft.option.attack": "Face-up Attack Position",

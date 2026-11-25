@@ -549,7 +549,7 @@ public final class BinderScreen extends Screen {
         g.text(font, Component.translatable("ygocraft.deck.ui.my_decks"), ax, ay, GOLD, false);
         ay += 12; ah -= 12;
         List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
-        int tileW = 76, cardW = 44, cardH = (int) Math.round(cardW * 86.0 / 59.0), tileH = cardH + 34, gap = 8;
+        int tileW = 92, cardW = 44, cardH = (int) Math.round(cardW * 86.0 / 59.0), tileH = cardH + 34, gap = 8;
         int cols = Math.max(2, (aw + gap) / (tileW + gap));
         int total = list.size() + 1, rows = (total + cols - 1) / cols;
         galleryMaxScroll = Math.max(0, rows * (tileH + gap) - ah);
@@ -583,7 +583,7 @@ public final class BinderScreen extends Screen {
             if (active) g.text(font, Component.literal("★"), t.x() + 3, t.y() + 3, GOLD, true);
             int ty = card.y() + cardH + 3;
             g.centeredText(font, Component.literal(font.plainSubstrByWidth(d.name(), tileW - 6)), t.x() + tileW / 2, ty, TEXT);
-            g.centeredText(font, Component.translatable("ygocraft.deck.ui.counts", d.main(), d.extra(), d.side()), t.x() + tileW / 2, ty + 10, DIM);
+            g.centeredText(font, Component.translatable("ygocraft.deck.ui.tile_counts", d.main(), d.extra(), d.side()), t.x() + tileW / 2, ty + 10, DIM);
             g.centeredText(font, Component.literal(d.valid() ? "✔" : "✘"), t.x() + tileW / 2, ty + 20, d.valid() ? GREEN : RED);
             deckRows.add(new UiButton("decktile:" + d.id(), t, Component.empty(), false, () -> {
                 gallery = false;
