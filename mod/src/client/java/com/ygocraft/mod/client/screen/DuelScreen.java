@@ -120,7 +120,8 @@ public final class DuelScreen extends Screen {
         drawDetail(g);
         drawPromptAndActions(g, v, me);
         drawButtons(g, mouseX, mouseY);
-        if (duel.closed() != null) drawEnd(g, duel.closed(), me);
+        if (duel.closed() != null) { g.nextStratum(); drawEnd(g, duel.closed(), me); }
+        if (dragging) g.nextStratum();                  // la carte glissée passe au-dessus des textes
         drawDrag(g);
         drawFloating(g);
         handleAutoPass();

@@ -13,6 +13,8 @@ Lire `docs/ARCHITECTURE.md` avant toute modification. Résumé des règles non n
 7. **Profils joueurs** : toute mutation sous `PlayerProfile.lock()` ; deux profils = verrouillage dans l'ordre des UUID.
 8. **Erreurs utilisateur** = clés de traduction (`ygocraft.…`), jamais de texte en dur côté serveur.
 9. Chaque règle de jeu ajoutée au moteur vient avec un test JUnit (`engine/src/test`).
+11. **Rendu GUI (26.3)** : dans une même couche, le TEXTE est toujours dessiné au-dessus des FONDS, quel que soit l'ordre.
+    Pour qu'un panneau/superposition recouvre vraiment ce qui est derrière (textes compris), appeler `g.nextStratum()` avant.
 10. Données de cartes = JSON (`docs/FORMATS.md`). Pas une carte par fichier : un fichier par extension.
 
 Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gradlew :mod:runClient`.

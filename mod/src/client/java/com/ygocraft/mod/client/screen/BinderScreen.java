@@ -43,7 +43,7 @@ import java.util.Set;
  */
 public final class BinderScreen extends Screen {
     private static final int BG = 0xFF0E1118, PANEL = 0xE0101420, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
-            BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BUTTON_ON = 0xFF8A6A1E, FILTER_BG = 0xF5141A28,
+            BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BUTTON_ON = 0xFF8A6A1E, FILTER_BG = 0xFF141A28,
             RED = 0xFFFF6B6B, GREEN = 0xFF7CE08A;
     private static final int TAB_Y = 6, TAB_H = 14, DECK_ROW_H = 10;
     private static final int COLS = 10, ROWS = 4, BAR_Y = 28, BAR_H = 16, CHIP_H = 11, ROW_STEP = 13;
@@ -237,7 +237,7 @@ public final class BinderScreen extends Screen {
             drawDetail(g, sidePanel());
         }
         drawButtons(g, buttons, mouseX, mouseY);
-        if (filtersOpen) drawFilterPanel(g, mouseX, mouseY);
+        if (filtersOpen) { g.nextStratum(); drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
         super.extractRenderState(g, mouseX, mouseY, partialTick);   // champ de recherche
     }
 
