@@ -85,7 +85,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (!saved.contains("\"highlight_playable\": false"))
                 throw new AssertionError("client.json non enregistré : " + saved);
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(1));   // on remet
-            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(4));   // Terminé
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testDone());        // Terminé
             ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);
             ctx.waitTicks(10);
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch("a"));

@@ -118,6 +118,9 @@ public final class SettingsScreen extends Screen {
 
     /** Pour les tests : choisit une pochette. */
     public void testChooseSleeve(String id) { chooseSleeve(id); }
+
+    /** Pour les tests : bouton « Terminé ». */
+    public void testDone() { onClose(); }
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         for (Hit h : List.copyOf(hits)) if (h.rect().contains(event.x(), event.y())) { h.onClick().run(); return true; }
