@@ -246,7 +246,9 @@ public final class BinderScreen extends Screen {
             drawDeckPanel(g, sidePanel(), mouseX, mouseY);
             // bas d'écran : refus de la dernière opération, sinon nom de la carte survolée
             int bx = gridX + 250, bw = Math.max(0, gridX + gridW - bx);
-            if (shownError != null && System.currentTimeMillis() < errorUntil)
+            if (coverPick)                                     // mode « Choisir la couverture »
+                g.text(font, font.plainSubstrByWidth(Component.translatable("ygocraft.deck.ui.pick_cover").getString(), bw), bx, py + 5, GOLD, false);
+            else if (shownError != null && System.currentTimeMillis() < errorUntil)
                 g.text(font, font.plainSubstrByWidth(Component.translatable(shownError).getString(), bw), bx, py + 5, RED, false);
             else if (hovered >= 0 && info(page.entries().get(hovered).cardId()) != null)
                 g.text(font, font.plainSubstrByWidth(info(page.entries().get(hovered).cardId()).name(), bw), bx, py + 5, GOLD, false);
@@ -638,9 +640,6 @@ public final class BinderScreen extends Screen {
         if (sel == null) {
             g.textWithWordWrap(font, Component.translatable("ygocraft.deck.ui.none"), left, y, p.w() - 8, DIM);
             return;
-        }
-        if (coverPick) {
-            y = wrap(g, Component.translatable("ygocraft.deck.ui.pick_cover"), left, y, p.w() - 8, GOLD) + 2;
         }
         g.text(font, Component.translatable("ygocraft.deck.ui.counts", sel.main(), sel.extra(), sel.side()), left, y, TEXT, false);
         y += 11;
