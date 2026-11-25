@@ -26,7 +26,7 @@ import java.util.Objects;
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
                                Resolution resolution, StatAura aura, Restriction restriction, WinCondition winCondition,
-                               EffectParts.TriggerWhen triggerWhen,
+                               EffectParts.TriggerWhen triggerWhen, boolean activateFromHand,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
                                boolean canMissTiming, boolean allowedInDamageStep) {
 
@@ -60,6 +60,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private Restriction restriction;
         private WinCondition winCondition;
         private EffectParts.TriggerWhen triggerWhen;
+        private boolean fromHand;
         private boolean opt, hopt, optional, missTiming, damageStep;
 
         private Builder(String key, EffectType type) { this.key = key; this.type = type; }
@@ -74,6 +75,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder winCondition(WinCondition w) { this.winCondition = w; return this; }
         /** Pour un effet TRIGGER : l'événement qui le déclenche. */
         public Builder when(EffectParts.TriggerWhen w) { this.triggerWhen = w; return this; }
+        /** Effet de monstre activé depuis la main (« Vous pouvez défausser cette carte ; … »). */
+        public Builder fromHand() { this.fromHand = true; return this; }
         public Builder oncePerTurn() { this.opt = true; return this; }
         public Builder hardOncePerTurn() { this.hopt = true; return this; }
         public Builder optional() { this.optional = true; return this; }
@@ -82,7 +85,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
 
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
-                    triggerWhen,
+                    triggerWhen, fromHand,
                     opt, hopt, optional, missTiming, damageStep);
         }
     }

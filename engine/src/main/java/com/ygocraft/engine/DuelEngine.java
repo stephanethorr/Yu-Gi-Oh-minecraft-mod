@@ -468,7 +468,8 @@ public final class DuelEngine {
                 } else return false;
             }
             case IGNITION, QUICK -> {
-                if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return false;
+                if (e.activateFromHand()) { if (c.zone() != ZoneType.HAND) return false; }   // « défaussez cette carte ; … »
+                else if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return false;
             }
             default -> { return false; }
         }
@@ -493,6 +494,24 @@ public final class DuelEngine {
             return E_BAD_TARGETS;
         for (int t : a.targetUids()) if (candidates.stream().noneMatch(x -> x.uid == t)) return E_BAD_TARGETS;
 
+        // coût avec un choix : demandé AVANT toute modification du duel, puis l'activation est rejouée avec la réponse
+        List<CardInstance> costChosen = List.of();
+        EffectParts.CostChoice choice = e.cost().choice(ctx);
+        if (choice != null) {
+            if (pendingCostAnswer == null) {
+                pendingActivation = new Object[]{player, a};
+                List<Integer> uids = choice.candidates().stream().map(x -> x.uid).toList();
+                List<Long> shown = choice.candidates().stream().map(x -> visibleTo(player, x) ? x.data.id() : 0L).toList();
+                pendingSelect = new PendingDecision.SelectCards(player, choice.promptKey(), uids, shown, choice.min(), choice.max());
+                return null;
+            }
+            for (int uid : pendingCostAnswer) {
+                if (choice.candidates().stream().noneMatch(x -> x.uid == uid)) { pendingCostAnswer = null; return E_BAD_SELECTION; }
+            }
+            costChosen = pendingCostAnswer.stream().map(state::card).toList();
+            pendingCostAnswer = null;
+        }
+
         if (isTrigger) pendingTriggers.poll();
 
         // 1) la carte va sur le terrain / se retourne (activation d'une Magie/Piège)
@@ -512,9 +531,11 @@ public final class DuelEngine {
         if (e.oncePerTurn()) softOptUsed.add(c.uid + ":" + e.key());
         if (e.hardOncePerTurn()) hardOptUsed.add(player + ":" + c.data.id() + ":" + e.key());
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
-        e.cost().pay(new Ctx(c, player, targets));
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
+        Ctx payCtx = new Ctx(c, player, targets);
+        if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids(), incarnations);
+        costValues.put(link.number(), payCtx.costValue);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
 
@@ -575,6 +596,13 @@ public final class DuelEngine {
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
     private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
     private PendingDecision.SelectCards pendingSelect;
+    private Object[] pendingActivation;                       // {joueur, Action.Activate} en attente du choix de son coût
+    private List<Integer> pendingCostAnswer;
+    private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
+    private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
+    private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk, def, échéance}
+    private final boolean[] noBattleDamage = new boolean[2];
+    private final Set<String> usedWhileFaceUp = new HashSet<>();        // « uid:incarnation:clé »
 
     private void resolveChain() { continueResolving(); }
 
@@ -600,11 +628,14 @@ public final class DuelEngine {
         EffectDefinition e = link.effect();
         boolean isCardActivation = e.type() == EffectType.CARD_ACTIVATION;
         // une Magie/Piège détruite en chaîne avant sa résolution ne se résout pas
-        boolean fizzled = isCardActivation && !(src.zone().isOnField() && src.isFaceUp());
+        boolean fizzled = negatedLinks.contains(link.number())                 // activation annulée (Contre-Piège)
+                || (isCardActivation && !(src.zone().isOnField() && src.isFaceUp()));
         if (!fizzled) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
-                e.resolution().resolve(new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations()));
+                Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
+                rctx.costValue = costValues.getOrDefault(link.number(), 0);
+                e.resolution().resolve(rctx);
             } catch (NeedSelection n) {
                 pendingSelect = n.request;
                 return false;
@@ -625,6 +656,12 @@ public final class DuelEngine {
                 || !s.candidates().containsAll(uids))
             return E_BAD_SELECTION;
         pendingSelect = null;
+        if (pendingActivation != null) {                      // choix d'un coût : on rejoue l'activation avec la réponse
+            Object[] pa = pendingActivation;
+            pendingActivation = null;
+            pendingCostAnswer = List.copyOf(uids);
+            return activate((Integer) pa[0], (Action.Activate) pa[1]);
+        }
         answers.add(List.copyOf(uids));
         continueResolving();
         return null;
@@ -642,6 +679,8 @@ public final class DuelEngine {
 
     private void finishChain() {
         events.add(new DuelEvent.ChainResolved());
+        negatedLinks.clear();
+        costValues.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
         if (state.isOver()) { responseWindow = null; flow = Flow.NONE; return; }
@@ -759,6 +798,9 @@ public final class DuelEngine {
 
     /** Retour à l'Étape de Combat (fin d'une attaque, avec ou sans calcul des dommages). */
     private void backToBattleStep() {
+        noBattleDamage[0] = false;
+        noBattleDamage[1] = false;
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         pendingAttack = null;
         state.setDamageTiming(null);
         state.setBattleStep(BattleStep.BATTLE);
@@ -851,7 +893,7 @@ public final class DuelEngine {
     }
 
     private void battleDamage(int player, int amount, int sourceUid) {
-        if (amount <= 0) return;
+        if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         events.add(new DuelEvent.BattleDamage(player, amount, sourceUid));
         changeLp(player, -amount);
     }
@@ -864,6 +906,16 @@ public final class DuelEngine {
                 pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
         }
         segoc();
+    }
+
+    /** Annule les modifications temporaires arrivées à échéance (si la carte est toujours la même sur le Terrain). */
+    private void revertTempMods(EffectContext.Until until) {
+        for (Object[] m : List.copyOf(tempMods)) {
+            if (m[4] != until) continue;
+            tempMods.remove(m);
+            CardInstance c = (CardInstance) m[0];
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
+        }
     }
 
     /**
@@ -882,6 +934,7 @@ public final class DuelEngine {
             for (EffectDefinition e : scripts.effectsOf(c.data.id())) {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (queued.contains(c.uid + ":" + e.key())) continue;
+                if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 boolean fired = false;
                 for (DuelEvent ev : happened) if (e.triggerWhen().test(ctx, ev)) { fired = true; break; }
@@ -945,6 +998,7 @@ public final class DuelEngine {
     }
 
     private void startTurn(int player) {
+        revertTempMods(EffectContext.Until.END_OF_TURN);
         state.startNewTurn(player);
         softOptUsed.clear();
         hardOptUsed.clear();
@@ -1258,6 +1312,67 @@ public final class DuelEngine {
             replayAttacker = -1;
             setPhase(Phase.BATTLE, BattleStep.END);
             setPhase(Phase.MAIN2, null);
+        }
+
+        int costValue;
+
+        @Override public void setCostValue(int value) { costValue = value; }
+        @Override public int costValue() { return costValue; }
+
+        @Override public void payLifePoints(int amount) { changeLp(controller, -amount); }
+
+        @Override public boolean tossCoin() {
+            boolean heads = rng.nextBoolean();
+            events.add(new DuelEvent.CoinTossed(controller, heads));
+            return heads;
+        }
+
+        @Override public CardInstance attacker() { return pendingAttack == null ? null : state.card(pendingAttack[0]); }
+
+        @Override public CardInstance attackTarget() {
+            return pendingAttack == null || pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+        }
+
+        @Override public ChainLink respondingTo() { return state.chain().top(); }
+
+        @Override public void negateActivation(ChainLink link) {
+            if (link == null) return;
+            negatedLinks.add(link.number());
+            events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
+            if (link.source().zone().isOnField()) destroy(link.source());
+        }
+
+        @Override public void negateSummon(CardInstance monster) {
+            if (monster.zone() != ZoneType.MONSTER_ZONE) return;
+            events.add(new DuelEvent.SummonNegated(monster.uid));
+            destroy(monster);
+        }
+
+        @Override public List<CardInstance> beingSummoned() {
+            if (responseWindow == null || !responseWindow.startsWith("summon:")) return List.of();
+            List<CardInstance> out = new ArrayList<>();
+            for (DuelEvent ev : recentEvents)
+                if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null && state.card(s.uid()).zone() == ZoneType.MONSTER_ZONE)
+                    out.add(state.card(s.uid()));
+            return out;
+        }
+
+        @Override public void modifyStatsUntil(CardInstance c, int atk, int def, Until until) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            c.addStatModifier(atk, def);
+            tempMods.add(new Object[]{c, c.incarnation(), atk, def, until});
+        }
+
+        @Override public void preventBattleDamage(int player) { silentMutation = true; noBattleDamage[player] = true; }
+
+        @Override public boolean usedWhileFaceUp(String key) {
+            return usedWhileFaceUp.contains(source.uid + ":" + source.incarnation() + ":" + key);
+        }
+
+        @Override public void markUsedWhileFaceUp(String key) {
+            silentMutation = true;
+            usedWhileFaceUp.add(source.uid + ":" + source.incarnation() + ":" + key);
         }
 
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }

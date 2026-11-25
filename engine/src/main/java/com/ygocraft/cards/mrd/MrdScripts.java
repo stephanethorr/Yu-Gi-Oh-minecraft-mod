@@ -37,6 +37,7 @@ public final class MrdScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchB(r);
+        registerBatchC(r);
     }
 
     /** Lot A. */
@@ -125,9 +126,12 @@ public final class MrdScripts {
 
         // Sangan : If this card is sent from the field to the GY: Add 1 monster with 1500 or less ATK from your Deck to
         // your hand, but you cannot activate cards, or the effects of cards, with that name for the rest of this turn.
-        add(r, trigger(26202165L, MrdScripts::sentFromFieldToGraveyard, ctx -> searchMonster(ctx, true)));
+        // (« You can only use this effect of 'Sangan' once per turn » : OPT dur)
+        add(r, SimpleScript.of(26202165L, EffectDefinition.builder("trigger", EffectType.TRIGGER).hardOncePerTurn()
+                .when(MrdScripts::sentFromFieldToGraveyard).resolve(ctx -> searchMonster(ctx, true)).build()));
         // Witch of the Black Forest : … with 1500 or less DEF …
-        add(r, trigger(78010363L, MrdScripts::sentFromFieldToGraveyard, ctx -> searchMonster(ctx, false)));
+        add(r, SimpleScript.of(78010363L, EffectDefinition.builder("trigger", EffectType.TRIGGER).hardOncePerTurn()
+                .when(MrdScripts::sentFromFieldToGraveyard).resolve(ctx -> searchMonster(ctx, false)).build()));
         // The Unhappy Maiden : When this card is sent to the GY as a result of battle, the Battle Phase ends immediately.
         add(r, trigger(51275027L, (ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle(),
                 EffectContext::endBattlePhase));
@@ -166,7 +170,133 @@ public final class MrdScripts {
                 .build()));
     }
 
+    /** Lot C : effets activables des monstres (coûts avec choix, pièces, main) et Contre-Pièges (annulation). */
+    public static void registerBatchC(CardScriptRegistry r) {
+        // Catapult Turtle : Once per turn: You can Tribute 1 monster; inflict damage equal to half its ATK on the field.
+        add(r, SimpleScript.of(95727991L, EffectDefinition.builder("catapult", EffectType.IGNITION).oncePerTurn()
+                .cost(tribute(1, (ctx, m) -> ctx.setCostValue(ctx.effectiveAtk(m) / 2)))
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build()));
+        // Cannon Soldier : You can Tribute 1 monster; inflict 500 damage to your opponent.
+        add(r, SimpleScript.of(11384280L, EffectDefinition.builder("cannon", EffectType.IGNITION)
+                .cost(tribute(1, (ctx, m) -> {}))
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+        // The Little Swordsman of Aile : Tribute 1 other monster you control; +700 ATK until the end of the turn.
+        add(r, SimpleScript.of(25109950L, EffectDefinition.builder("aile", EffectType.IGNITION)
+                .cost(EffectParts.Cost.choose("ygocraft.select.tribute",
+                        ctx -> ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m != ctx.source()).toList(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                        ctx.modifyStatsUntil(ctx.source(), 700, 0, EffectContext.Until.END_OF_TURN);
+                }).build()));
+        // Time Wizard : Once per turn: toss a coin and call it. Right: destroy all monsters your opponent controls.
+        // Wrong: destroy as many monsters you control as possible, and take damage equal to half their total ATK.
+        add(r, SimpleScript.of(71625222L, EffectDefinition.builder("wizard", EffectType.IGNITION).oncePerTurn()
+                .resolve(ctx -> {
+                    if (ctx.tossCoin()) {
+                        ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy);
+                    } else {
+                        List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
+                        int total = 0;
+                        for (CardInstance m : mine) if (m.isFaceUp()) total += ctx.effectiveAtk(m);
+                        mine.forEach(ctx::destroy);
+                        ctx.inflictDamage(ctx.controller(), total / 2);
+                    }
+                }).build()));
+        // Barrel Dragon : Once per turn: target 1 monster your opponent controls; toss a coin 3 times, destroy it if 2+ heads.
+        add(r, SimpleScript.of(81480460L, EffectDefinition.builder("barrel", EffectType.IGNITION).oncePerTurn()
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    int heads = 0;
+                    for (int i = 0; i < 3; i++) if (ctx.tossCoin()) heads++;
+                    if (heads >= 2 && ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
+                }).build()));
+        // Thunder Dragon : You can discard this card; add up to 2 "Thunder Dragon" from your Deck to your hand.
+        add(r, SimpleScript.of(31786629L, EffectDefinition.builder("search", EffectType.IGNITION).fromHand()
+                .condition(ctx -> !namedInDeck(ctx, 31786629L).isEmpty())
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .resolve(ctx -> {
+                    List<CardInstance> found = namedInDeck(ctx, 31786629L);
+                    ctx.select("ygocraft.select.search_deck", found, 1, Math.min(2, found.size())).forEach(ctx::returnToHand);
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+        // Kuriboh : During damage calculation, if your opponent's monster attacks (Quick Effect): discard this card;
+        // you take no battle damage from that battle.
+        add(r, SimpleScript.of(40640057L, EffectDefinition.builder("kuriboh", EffectType.QUICK).fromHand().allowedInDamageStep()
+                .condition(ctx -> duringDamageCalculation(ctx) && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .resolve(ctx -> ctx.preventBattleDamage(ctx.controller())).build()));
+        // Sanga of the Thunder / Kazejin / Suijin : During damage calculation in your opponent's turn, if this card is
+        // being attacked: target the attacking monster; its ATK becomes 0 during damage calculation only.
+        // Once while this card is face-up on the field.
+        for (long id : new long[]{25955164L, 62340868L, 98434877L})
+            add(r, SimpleScript.of(id, EffectDefinition.builder("guardian", EffectType.QUICK).allowedInDamageStep()
+                    .condition(ctx -> duringDamageCalculation(ctx) && ctx.attackTarget() == ctx.source()
+                            && ctx.state().turnPlayer() == ctx.opponent() && !ctx.usedWhileFaceUp("guardian"))
+                    .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
+                    .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.markUsedWhileFaceUp("guardian")))
+                    .resolve(ctx -> {
+                        CardInstance a = ctx.target(0);
+                        if (ctx.isStillValidTarget(a))
+                            ctx.modifyStatsUntil(a, -ctx.effectiveAtk(a), 0, EffectContext.Until.END_OF_DAMAGE_STEP);
+                    }).build()));
+
+        // --- Contre-Pièges ---------------------------------------------------------------------------------------
+        // Solemn Judgment : When a monster would be Summoned, OR a Spell/Trap Card is activated: Pay half your LP;
+        // negate the Summon or activation, and if you do, destroy that card.
+        add(r, SimpleScript.of(41420027L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !summonToNegate(ctx).isEmpty() || cardActivationBelow(ctx, true, true))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS,
+                        ctx -> ctx.payLifePoints(ctx.state().player(ctx.controller()).lifePoints() / 2)))
+                .resolve(ctx -> {
+                    if (ctx.respondingTo() != null) ctx.negateActivation(ctx.respondingTo());
+                    else ctx.beingSummoned().forEach(ctx::negateSummon);
+                }).build()));
+        // Magic Jammer : When a Spell Card is activated: Discard 1 card; negate the activation, and if you do, destroy it.
+        add(r, SimpleScript.of(77414722L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> cardActivationBelow(ctx, true, false))
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
+        // Seven Tools of the Bandit : When a Trap Card is activated: Pay 1000 LP; negate the activation, and if you do, destroy it.
+        add(r, SimpleScript.of(3819470L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> cardActivationBelow(ctx, false, true))
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 1000, ctx -> ctx.payLifePoints(1000)))
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
+        // Horn of Heaven : When a monster(s) would be Summoned: Tribute 1 monster; negate the Summon, and destroy it.
+        add(r, SimpleScript.of(98069388L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !summonToNegate(ctx).isEmpty())
+                .cost(tribute(1, (ctx, m) -> {}))
+                .resolve(ctx -> ctx.beingSummoned().forEach(ctx::negateSummon)).build()));
+    }
+
     // =========================================================================== helpers
+
+    /** Coût « Sacrifiez N monstre(s) que vous contrôlez » ; {@code each} est appelé avant l'envoi au Cimetière. */
+    private static EffectParts.Cost tribute(int n, java.util.function.BiConsumer<EffectContext, CardInstance> each) {
+        return EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters(), n,
+                (ctx, chosen) -> chosen.forEach(m -> { each.accept(ctx, m); ctx.sendToGraveyard(m); }));
+    }
+
+    private static List<CardInstance> namedInDeck(EffectContext ctx, long cardId) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == cardId).toList();
+    }
+
+    private static boolean duringDamageCalculation(EffectContext ctx) {
+        return ctx.state().damageTiming() == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION;
+    }
+
+    /** Fenêtre de réponse à une Invocation, avant toute chaîne : monstres dont l'Invocation peut être annulée. */
+    private static List<CardInstance> summonToNegate(EffectContext ctx) {
+        return ctx.respondingTo() == null ? ctx.beingSummoned() : List.of();
+    }
+
+    /** Le maillon auquel on répondrait est l'activation d'une Magie ({@code spell}) / d'un Piège ({@code trap}). */
+    private static boolean cardActivationBelow(EffectContext ctx, boolean spell, boolean trap) {
+        var link = ctx.respondingTo();
+        if (link == null || link.effect().type() != EffectType.CARD_ACTIVATION) return false;
+        return (spell && link.source().data.isSpell()) || (trap && link.source().data.isTrap());
+    }
 
     private static SimpleScript trigger(long id, EffectParts.TriggerWhen when, EffectParts.Resolution res) {
         return SimpleScript.of(id, EffectDefinition.builder("trigger", EffectType.TRIGGER).when(when).resolve(res).build());

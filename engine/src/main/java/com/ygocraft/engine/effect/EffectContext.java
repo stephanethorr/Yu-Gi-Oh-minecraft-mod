@@ -103,4 +103,47 @@ public interface EffectContext {
 
     /** « Vous ne pouvez plus activer de cartes ni d'effets de ce nom pour le reste du tour. » */
     void lockCardName(int player, String cardName);
+
+    // ---- actions ajoutées pour Metal Raiders (lot C) ----
+
+    /** Payer des LP (coût : ce ne sont pas des dommages). */
+    void payLifePoints(int amount);
+
+    /** Lancer une pièce : true = Face. */
+    boolean tossCoin();
+
+    /** Monstre qui attaque actuellement (Battle Phase), sinon null. */
+    CardInstance attacker();
+
+    /** Monstre attaqué actuellement (null pour une attaque directe ou hors combat). */
+    CardInstance attackTarget();
+
+    /** Maillon auquel cet effet répond (celui juste en dessous dans la chaîne), ou null. */
+    com.ygocraft.engine.chain.ChainLink respondingTo();
+
+    /** Annule l'activation de ce maillon et détruit la carte (Contre-Pièges). */
+    void negateActivation(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Annule l'Invocation de ce monstre (il est détruit ; il n'a pas été Invoqué). */
+    void negateSummon(CardInstance monster);
+
+    /** Monstres dont l'Invocation est en cours de réponse (fenêtre de réponse à une Invocation), sinon vide. */
+    List<CardInstance> beingSummoned();
+
+    /** Jusqu'à quand dure une modification temporaire. */
+    enum Until { END_OF_DAMAGE_STEP, END_OF_TURN }
+
+    /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
+    void modifyStatsUntil(CardInstance c, int atk, int def, Until until);
+
+    /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
+    void preventBattleDamage(int player);
+
+    /** Valeur retenue par le coût (ex. ATK du monstre sacrifié), lue à la résolution. */
+    void setCostValue(int value);
+    int costValue();
+
+    /** « Une seule fois tant que cette carte est face recto » : déjà utilisé ? / le marquer. */
+    boolean usedWhileFaceUp(String key);
+    void markUsedWhileFaceUp(String key);
 }

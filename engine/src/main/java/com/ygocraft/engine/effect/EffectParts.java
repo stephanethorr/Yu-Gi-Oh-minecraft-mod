@@ -30,7 +30,39 @@ public final class EffectParts {
         };
         boolean canPay(EffectContext ctx);
         void pay(EffectContext ctx);
+
+        /** Coût avec un choix (« Sacrifiez 1 monstre », « Défaussez 1 carte ») : demandé AVANT toute modification du duel. */
+        default CostChoice choice(EffectContext ctx) { return null; }
+
+        /** Paiement avec les cartes choisies (pour un coût avec {@link #choice}). */
+        default void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { pay(ctx); }
+
+        /**
+         * Coût « choisir N cartes parmi … puis payer avec elles ». {@code payWith} peut appeler
+         * {@link EffectContext#setCostValue} (ex. ATK du monstre sacrifié pour Catapult Turtle).
+         */
+        static Cost choose(String promptKey,
+                           java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
+                           int count,
+                           java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return candidates.apply(ctx).size() >= count; }
+                public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
+                public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, candidates.apply(ctx), count, count); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
+            };
+        }
+
+        /** Coût simple (sans choix). */
+        static Cost of(Condition canPay, java.util.function.Consumer<EffectContext> pay) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return canPay.test(ctx); }
+                public void pay(EffectContext ctx) { pay.accept(ctx); }
+            };
+        }
     }
+
+    public record CostChoice(String promptKey, java.util.List<com.ygocraft.engine.state.CardInstance> candidates, int min, int max) {}
 
     /** Filtre de carte (cibles, effets de zone, auras). */
     @FunctionalInterface

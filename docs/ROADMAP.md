@@ -87,10 +87,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20b : déclencheurs génériques (dommages de combat infligés, envoyé au Cimetière, changement de position…) +
               les cartes qui en dépendent (White Magical Hat, Masked Sorcerer, Sangan, Witch of the Black Forest, Crass / Dream
               Clown, The Unhappy Maiden, Robbin' Goblin, The Bistro Butcher, The Immortal of Thunder…).
-        - [ ] 20c : effets d'ignition / rapides des monstres (Catapult Turtle, Cannon Soldier, Time Wizard, Barrel Dragon,
+        - [x] 20c : effets d'ignition / rapides des monstres (Catapult Turtle, Cannon Soldier, Time Wizard, Barrel Dragon,
               Thunder Dragon, Kuriboh, Sanga / Kazejin / Suijin…) et Contre-Pièges avec négation (Solemn Judgment, Magic
               Jammer, Seven Tools of the Bandit, Horn of Heaven).
-        - [ ] 20d : le reste (Change of Heart, Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters,
+        - [ ] 20d : le reste (Blast Juggler — activation en Standby Phase, Change of Heart, Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters,
               Moths ; Équipements à effet continu ; Shield & Sword ; stats variables…) + test « toutes les cartes à effet
               de MRD ont un script ».
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,

@@ -1,4 +1,6 @@
 {
+  "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.select.discard_cost": "Cost: choose the card to discard",
   "ygocraft.select.return_to_hand": "Choose the monster to return to the hand",
   "ygocraft.select.destroy": "Choose the monster to destroy",
   "ygocraft.select.deck_bottom": "Choose the cards to place at the bottom of your Deck (in this order)",

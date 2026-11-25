@@ -41,4 +41,10 @@ public sealed interface DuelEvent {
     record CardDiscarded(int uid, int player) implements DuelEvent {}
     /** Monstre Pendule activé comme Échelle (zone Pendule 0 ou 4). */
     record PendulumScaleActivated(int uid, int player, int zone) implements DuelEvent {}
+    /** Pièce lancée par {@code player} : {@code heads} = Face. */
+    record CoinTossed(int player, boolean heads) implements DuelEvent {}
+    /** Activation du maillon {@code chainLink} annulée (Contre-Piège). */
+    record ActivationNegated(int chainLink, int uid) implements DuelEvent {}
+    /** Invocation du monstre {@code uid} annulée. */
+    record SummonNegated(int uid) implements DuelEvent {}
 }
