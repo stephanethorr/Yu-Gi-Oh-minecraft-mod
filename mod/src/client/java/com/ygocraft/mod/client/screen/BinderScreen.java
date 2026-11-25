@@ -429,7 +429,8 @@ public final class BinderScreen extends Screen {
         int labelW = 0;
         for (Section s : sections) labelW = Math.max(labelW, font.width(Component.translatable(s.title())));
         int left = p.x() + 6, chipsX = left + labelW + 6, right = p.x() + p.w() - 6;
-        int top = p.y() + 6 - filterScroll, y = top;
+        int bar = CHIP_H + 8;                               // barre fixe en haut : « Réinitialiser »
+        int top = p.y() + bar + 4 - filterScroll, y = top;
         List<UiButton> placed = new ArrayList<>();
         List<int[]> titles = new ArrayList<>();
         for (int si = 0; si < sections.size(); si++) {
@@ -447,22 +448,26 @@ public final class BinderScreen extends Screen {
         }
         Component clear = Component.translatable("ygocraft.binder.filter.clear");
         int cw = font.width(clear) + 10;
-        placed.add(new UiButton("clear", new Rect(right - cw, y, cw, CHIP_H + 2), clear, false,
-                () -> apply(filter.cleared())));
-        y += CHIP_H + 2;
         filterMaxScroll = Math.max(0, y + filterScroll - (p.y() + p.h() - 6));
 
-        g.enableScissor(p.x() + 1, p.y() + 1, p.x() + p.w() - 1, p.y() + p.h() - 1);
+        g.enableScissor(p.x() + 1, p.y() + bar, p.x() + p.w() - 1, p.y() + p.h() - 1);
         for (int[] t : titles)
             g.text(font, Component.translatable(sections.get(t[0]).title()), left, t[1] + 2, GOLD, false);
         if (sections.get(2).chips().isEmpty())
             g.text(font, Component.translatable("ygocraft.binder.filter.none"), chipsX, titles.get(2)[1] + 2, DIM, false);
         // seules les pastilles visibles sont cliquables
         List<UiButton> visible = placed.stream()
-                .filter(b -> b.rect().y() >= p.y() && b.rect().y() + b.rect().h() <= p.y() + p.h()).toList();
+                .filter(b -> b.rect().y() >= p.y() + bar && b.rect().y() + b.rect().h() <= p.y() + p.h()).toList();
         drawButtons(g, visible, mouseX, mouseY);
         g.disableScissor();
         buttons.addAll(visible);
+        // barre fixe : nombre de critères actifs + « Réinitialiser » (toujours visible, quel que soit le défilement)
+        g.fill(p.x() + 1, p.y() + 1, p.x() + p.w() - 1, p.y() + bar - 2, 0xFF1B2233);
+        g.text(font, Component.translatable("ygocraft.binder.filter.active", filter.activeCriteria()), left, p.y() + 6, DIM, false);
+        UiButton clearButton = new UiButton("clear", new Rect(right - cw, p.y() + 3, cw, CHIP_H + 2), clear, false,
+                () -> apply(filter.cleared()));
+        drawButtons(g, List.of(clearButton), mouseX, mouseY);
+        buttons.add(clearButton);
     }
 
 

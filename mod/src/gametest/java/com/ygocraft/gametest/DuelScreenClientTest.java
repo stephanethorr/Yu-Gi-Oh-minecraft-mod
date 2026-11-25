@@ -577,8 +577,6 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         int strongNormal = ctx.computeOnClient(mc -> binder(mc).page().matching());
         if (strongNormal > strong) throw new AssertionError("ATK min + cadre Normal : " + strongNormal + " > " + strong);
         ctx.takeScreenshot("00g3_filtres_avances_actifs");
-        ctx.runOnClient(mc -> binder(mc).testScrollFilters(10_000));
-        ctx.waitTicks(3);
         clickBinder(ctx, "clear");
         clickBinder(ctx, "filters");
     }

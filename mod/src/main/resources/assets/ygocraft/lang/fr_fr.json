@@ -1,5 +1,6 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.binder.filter.active": "Filtres actifs : %s",
   "ygocraft.binder.filter.atk_min": "ATK min",
   "ygocraft.binder.filter.atk_max": "ATK max",
   "ygocraft.binder.filter.def_min": "DEF min",

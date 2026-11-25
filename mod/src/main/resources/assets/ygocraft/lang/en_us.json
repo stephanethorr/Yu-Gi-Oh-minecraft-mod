@@ -1,5 +1,6 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.binder.filter.active": "Active filters: %s",
   "ygocraft.binder.filter.atk_min": "ATK min",
   "ygocraft.binder.filter.atk_max": "ATK max",
   "ygocraft.binder.filter.def_min": "DEF min",
