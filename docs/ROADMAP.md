@@ -182,6 +182,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 24j : Soul of the Duelist (SOD)
         Quand la liste est finie : ajouter ici les 10 extensions suivantes (ordre de sortie, liste YGOPRODeck) et continuer.
         Une extension trop grosse pour une itération est découpée en sous-cases (données + lots de scripts).
+        Pour CHAQUE extension : audit de fidélité carte par carte (texte affiché ↔ script : timing, cibles, coûts, OPT,
+        positions), un test par interaction particulière, 50 duels de bots sans erreur moteur avec les extensions
+        débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.
