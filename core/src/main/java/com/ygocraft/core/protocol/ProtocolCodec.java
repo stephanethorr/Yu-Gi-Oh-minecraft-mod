@@ -75,7 +75,7 @@ public final class ProtocolCodec {
                     .varLong(e.cardId()).enumOrNull(e.section());
             case Message.DeckState d -> {
                 w.varInt(DECK_STATE).list(d.decks(), (ww, s) -> ww.string(s.id()).string(s.name()).varInt(s.main())
-                                .varInt(s.extra()).varInt(s.side()).bool(s.valid()))
+                                .varInt(s.extra()).varInt(s.side()).bool(s.valid()).varLong(s.coverCardId()))
                         .string(d.activeDeckId()).string(d.selectedDeckId())
                         .list(d.main(), WireWriter::varLong).list(d.extra(), WireWriter::varLong).list(d.side(), WireWriter::varLong)
                         .list(d.problems(), (ww, p) -> ww.enumOrNull(p.code()).varLong(p.cardId()).varInt(p.expected()).varInt(p.actual()))
@@ -136,7 +136,7 @@ public final class ProtocolCodec {
             case DECK_EDIT -> new Message.DeckEdit(r.enumValue(Message.DeckOp.class), r.string(), r.string(), r.varLong(),
                     r.enumValue(com.ygocraft.core.deck.DeckEditor.Section.class));
             case DECK_STATE -> new Message.DeckState(
-                    r.list(rr -> new Message.DeckSummary(rr.string(), rr.string(), rr.varInt(), rr.varInt(), rr.varInt(), rr.bool())),
+                    r.list(rr -> new Message.DeckSummary(rr.string(), rr.string(), rr.varInt(), rr.varInt(), rr.varInt(), rr.bool(), rr.varLong())),
                     r.string(), r.string(), r.list(WireReader::varLong), r.list(WireReader::varLong), r.list(WireReader::varLong),
                     r.list(rr -> new com.ygocraft.core.deck.DeckProblem(rr.enumValue(com.ygocraft.core.deck.DeckProblem.Code.class),
                             rr.varLong(), rr.varInt(), rr.varInt())),

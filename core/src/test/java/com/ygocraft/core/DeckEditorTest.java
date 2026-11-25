@@ -194,4 +194,23 @@ class DeckEditorTest {
         assertEquals(empty, ProtocolCodec.decode(ProtocolCodec.encode(empty)));
         assertTrue(empty.selected().isEmpty());
     }
+
+    @Test
+    void coverCardIsChosenFromTheDeckOrPickedAutomaticallyAndSaved() {
+        PlayerProfile p = profileWith(3);
+        String id = editor.create(p, "Cover").deckId();
+        assertEquals(0, p.decks().get(id).displayedCover(), "deck vide : pas de couverture");
+        assertNull(editor.addCard(p, id, 1, Section.MAIN));
+        assertNull(editor.addCard(p, id, 2, Section.MAIN));
+        long auto = p.decks().get(id).displayedCover();
+        assertTrue(auto == 1 || auto == 2, "automatique : une carte du deck");
+        assertEquals(auto, p.decks().get(id).displayedCover(), "stable d'un affichage à l'autre");
+        assertEquals("ygocraft.deck.error.cover_not_in_deck", editor.setCover(p, id, 3));
+        assertNull(editor.setCover(p, id, 2));
+        assertEquals(2, p.decks().get(id).displayedCover());
+        PlayerProfile back = ProfileCodec.decode(ProfileCodec.encode(p));
+        assertEquals(2, back.decks().get(id).coverCardId(), "la couverture est sauvegardée");
+        assertNull(editor.removeCard(p, id, 2, Section.MAIN));
+        assertEquals(1, p.decks().get(id).displayedCover(), "couverture retirée du deck : retour à l'automatique");
+    }
 }

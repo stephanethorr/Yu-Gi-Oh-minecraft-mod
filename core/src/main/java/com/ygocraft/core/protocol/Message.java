@@ -30,7 +30,7 @@ public sealed interface Message {
         public CollectionRequest { filter = filter == null ? CollectionQuery.Filter.ALL : filter; }
     }
 
-    enum DeckOp { OPEN, CREATE, RENAME, DUPLICATE, DELETE, SET_ACTIVE, ADD_CARD, REMOVE_CARD }
+    enum DeckOp { OPEN, CREATE, RENAME, DUPLICATE, DELETE, SET_ACTIVE, ADD_CARD, REMOVE_CARD, SET_COVER }
 
     /**
      * Gestionnaire de decks du Classeur. {@code deckId} = deck concerné (et deck affiché ensuite) ;
@@ -77,7 +77,10 @@ public sealed interface Message {
     }
 
     /** Résumé d'un deck pour la liste du Classeur ({@code valid} = utilisable en duel tel quel). */
-    record DeckSummary(String id, String name, int main, int extra, int side, boolean valid) {}
+    /** {@code coverCardId} = carte de couverture affichée (choisie, sinon une carte du deck ; 0 = deck vide). */
+    record DeckSummary(String id, String name, int main, int extra, int side, boolean valid, long coverCardId) {
+        public DeckSummary(String id, String name, int main, int extra, int side, boolean valid) { this(id, name, main, extra, side, valid, 0L); }
+    }
 
     /**
      * Decks du joueur + contenu et problèmes ({@code DeckValidator}) du deck affiché. {@code selectedDeckId} vide

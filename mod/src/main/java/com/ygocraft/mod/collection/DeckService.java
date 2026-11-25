@@ -57,6 +57,7 @@ public final class DeckService {
                 if (r.ok()) selected = r.deckId(); else error = r.errorKey();
             }
             case RENAME -> error = editor.rename(profile, edit.deckId(), edit.name());
+            case SET_COVER -> error = editor.setCover(profile, edit.deckId(), edit.cardId());
             case DELETE -> {
                 error = editor.delete(profile, edit.deckId());
                 if (error == null) selected = "";
@@ -90,7 +91,8 @@ public final class DeckService {
         List<DeckProblem> problems = List.of();
         for (Deck d : decks) {
             List<DeckProblem> pr = validator.validate(d, id -> owned.getOrDefault(id, 0));
-            summaries.add(new Message.DeckSummary(d.id(), d.name(), d.main().size(), d.extra().size(), d.side().size(), pr.isEmpty()));
+            summaries.add(new Message.DeckSummary(d.id(), d.name(), d.main().size(), d.extra().size(), d.side().size(), pr.isEmpty(),
+                    d.displayedCover()));
             if (d.id().equals(selected)) { shown = d; problems = pr; }
         }
         return new Message.DeckState(summaries, active, selected,

@@ -51,6 +51,7 @@ public final class ProfileCodec {
                 o.add("main", ids(d.main()));
                 o.add("extra", ids(d.extra()));
                 o.add("side", ids(d.side()));
+                if (d.coverCardId() != 0) o.addProperty("cover", d.coverCardId());
                 decks.add(o);
             }
             root.add("decks", decks);
@@ -75,7 +76,8 @@ public final class ProfileCodec {
         for (JsonElement el : root.getAsJsonArray("decks")) {
             JsonObject o = el.getAsJsonObject();
             p.putDeck(new Deck(o.get("id").getAsString(), o.get("name").getAsString(),
-                    longs(o.getAsJsonArray("main")), longs(o.getAsJsonArray("extra")), longs(o.getAsJsonArray("side"))));
+                    longs(o.getAsJsonArray("main")), longs(o.getAsJsonArray("extra")), longs(o.getAsJsonArray("side")),
+                    o.has("cover") ? o.get("cover").getAsLong() : 0L));
         }
         if (root.has("active_deck")) p.setActiveDeck(root.get("active_deck").getAsString());
         p.clearDirty();

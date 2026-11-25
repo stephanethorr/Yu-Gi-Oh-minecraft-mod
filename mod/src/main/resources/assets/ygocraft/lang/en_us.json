@@ -1,5 +1,12 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.deck.error.cover_not_in_deck": "The cover card must be in this deck.",
+  "ygocraft.deck.ui.new_tile": "+ New deck",
+  "ygocraft.deck.ui.back_to_list": "< My decks",
+  "ygocraft.deck.ui.set_cover": "Choose the cover",
+  "ygocraft.deck.ui.pick_cover": "Click a card of the deck (list on the right) to make it the cover",
+  "ygocraft.deck.ui.my_decks": "My decks",
+  "ygocraft.deck.ui.counts": "%s / %s / %s",
   "ygocraft.select.position": "In which position?",
   "ygocraft.select.coin_call": "Call it: Heads or Tails?",
   "ygocraft.option.attack": "Face-up Attack Position",

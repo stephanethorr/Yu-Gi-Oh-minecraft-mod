@@ -76,6 +76,9 @@ public final class BinderScreen extends Screen {
     private Rect nameRect = new Rect(0, 0, 0, 0);
     private String nameText = "";
     private boolean addToSide, confirmDelete;
+    private boolean gallery;                     // onglet Decks : galerie de cases (true) ou éditeur du deck choisi
+    private boolean coverPick;                   // éditeur : le prochain clic sur une carte du deck choisit la couverture
+    private int galleryScroll, galleryMaxScroll;
     private final List<UiButton> deckRows = new ArrayList<>();
     private Rect deckList;
     private int deckScroll, deckMaxScroll;
@@ -91,6 +94,7 @@ public final class BinderScreen extends Screen {
         this.page = page;
         this.filter = filter;
         this.deckMode = deckMode;
+        this.gallery = deckMode;                    // l'onglet Decks s'ouvre sur la galerie
         this.decks = decks;
     }
 
@@ -196,6 +200,16 @@ public final class BinderScreen extends Screen {
         g.text(font, statsText(heading), 12 + font.width(heading) + 20, 10, DIM, true);
 
         layoutTabs();
+        if (deckMode && gallery) {                       // galerie de decks : pas de collection ni de barre de filtres
+            search.setVisible(false);
+            if (nameBox != null) nameBox.setVisible(false);
+            drawGallery(g, mouseX, mouseY);
+            drawButtons(g, buttons, mouseX, mouseY);
+            super.extractRenderState(g, mouseX, mouseY, partialTick);
+            return;
+        }
+        search.setVisible(true);
+        if (nameBox != null) nameBox.setVisible(true);
         layoutTopBar();
 
         // grille de cartes
@@ -522,6 +536,61 @@ public final class BinderScreen extends Screen {
      * Gestionnaire de decks : choix du deck (◀ nom ▶, le nom est modifiable), actions, compteurs, problèmes du
      * {@code DeckValidator}, puis la liste des cartes du deck (clic = retirer un exemplaire ; molette pour défiler).
      */
+
+    /**
+     * Galerie de l'onglet Decks : une case par deck (carte de couverture, nom, Main / Extra / Side, validité, deck
+     * actif) et une case « + Nouveau deck ». Clic = ouvrir le deck dans l'éditeur.
+     */
+    private void drawGallery(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+        deckRows.clear();
+        int ax = 12, ay = 34, aw = width - 24, ah = height - ay - 10;
+        g.text(font, Component.translatable("ygocraft.deck.ui.my_decks"), ax, ay, GOLD, false);
+        ay += 12; ah -= 12;
+        List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
+        int tileW = 76, cardW = 44, cardH = (int) Math.round(cardW * 86.0 / 59.0), tileH = cardH + 34, gap = 8;
+        int cols = Math.max(2, (aw + gap) / (tileW + gap));
+        int total = list.size() + 1, rows = (total + cols - 1) / cols;
+        galleryMaxScroll = Math.max(0, rows * (tileH + gap) - ah);
+        galleryScroll = Math.clamp(galleryScroll, 0, galleryMaxScroll);
+        int x0 = ax + (aw - (cols * (tileW + gap) - gap)) / 2;
+        g.enableScissor(ax, ay, ax + aw, ay + ah);
+        for (int i = 0; i < total; i++) {
+            Rect t = new Rect(x0 + (i % cols) * (tileW + gap), ay + (i / cols) * (tileH + gap) - galleryScroll, tileW, tileH);
+            if (t.y() + t.h() < ay || t.y() > ay + ah) continue;
+            boolean hover = t.contains(mouseX, mouseY) && mouseY >= ay && mouseY <= ay + ah;
+            g.fill(t.x(), t.y(), t.x() + t.w(), t.y() + t.h(), hover ? 0xF0242C40 : PANEL);
+            Rect card = new Rect(t.x() + (tileW - cardW) / 2, t.y() + 4, cardW, cardH);
+            if (i == list.size()) {                                      // case « + Nouveau deck »
+                g.outline(t.x(), t.y(), t.w(), t.h(), hover ? GOLD : 0xFF6A7FA8);
+                g.fill(card.x(), card.y(), card.x() + card.w(), card.y() + card.h(), 0x40FFFFFF);
+                g.centeredText(font, Component.literal("+"), card.x() + card.w() / 2, card.y() + card.h() / 2 - 4, GOLD);
+                g.centeredText(font, Component.translatable("ygocraft.deck.ui.new_tile"), t.x() + tileW / 2, card.y() + cardH + 8, TEXT);
+                deckRows.add(new UiButton("deck:new", t, Component.empty(), false, () -> {
+                    gallery = false;
+                    deckEdit(Message.DeckOp.CREATE, "", "", 0, null);
+                }));
+                continue;
+            }
+            Message.DeckSummary d = list.get(i);
+            boolean active = d.id().equals(decks.activeDeckId());
+            g.outline(t.x(), t.y(), t.w(), t.h(), active ? GOLD : hover ? 0xFFB0B8C8 : 0xFF3A4458);
+            ClientImages.CardTexture tex = d.coverCardId() == 0 ? null : ClientImages.small(d.coverCardId());
+            if (tex != null) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex.id(), card.x(), card.y(), 0f, 0f,
+                    card.w(), card.h(), tex.width(), tex.height(), tex.width(), tex.height());
+            else g.fillGradient(card.x(), card.y(), card.x() + card.w(), card.y() + card.h(), 0xFF7A4A22, 0xFF3E200C);
+            if (active) g.text(font, Component.literal("★"), t.x() + 3, t.y() + 3, GOLD, true);
+            int ty = card.y() + cardH + 3;
+            g.centeredText(font, Component.literal(font.plainSubstrByWidth(d.name(), tileW - 6)), t.x() + tileW / 2, ty, TEXT);
+            g.centeredText(font, Component.translatable("ygocraft.deck.ui.counts", d.main(), d.extra(), d.side()), t.x() + tileW / 2, ty + 10, DIM);
+            g.centeredText(font, Component.literal(d.valid() ? "✔" : "✘"), t.x() + tileW / 2, ty + 20, d.valid() ? GREEN : RED);
+            deckRows.add(new UiButton("decktile:" + d.id(), t, Component.empty(), false, () -> {
+                gallery = false;
+                coverPick = false;
+                deckEdit(Message.DeckOp.OPEN, d.id(), "", 0, null);
+            }));
+        }
+        g.disableScissor();
+    }
     private void drawDeckPanel(GuiGraphicsExtractor g, Rect p, int mouseX, int mouseY) {
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         deckRows.clear();
@@ -544,6 +613,7 @@ public final class BinderScreen extends Screen {
 
         // actions (mise en page en flux)
         List<UiButton> acts = new ArrayList<>();
+        acts.add(chip("deck:back", Component.translatable("ygocraft.deck.ui.back_to_list"), false, () -> { gallery = true; coverPick = false; }));
         acts.add(chip("deck:new", Component.translatable("ygocraft.deck.ui.new"), false,
                 () -> deckEdit(Message.DeckOp.CREATE, "", "", 0, null)));
         if (sel != null) {
@@ -561,6 +631,7 @@ public final class BinderScreen extends Screen {
             boolean active = id.equals(decks.activeDeckId());
             acts.add(chip("deck:active", Component.translatable(active ? "ygocraft.deck.ui.active" : "ygocraft.deck.ui.activate"),
                     active, () -> deckEdit(Message.DeckOp.SET_ACTIVE, active ? "" : id, "", 0, null)));
+            acts.add(chip("deck:cover", Component.translatable("ygocraft.deck.ui.set_cover"), coverPick, () -> coverPick = !coverPick));
             acts.add(chip("deck:section", Component.translatable("ygocraft.deck.ui.add_to",
                             Component.translatable(addToSide ? "ygocraft.deck.ui.section.side" : "ygocraft.deck.ui.section.main")),
                     addToSide, () -> addToSide = !addToSide));
@@ -577,6 +648,9 @@ public final class BinderScreen extends Screen {
         if (sel == null) {
             g.textWithWordWrap(font, Component.translatable("ygocraft.deck.ui.none"), left, y, p.w() - 8, DIM);
             return;
+        }
+        if (coverPick) {
+            y = wrap(g, Component.translatable("ygocraft.deck.ui.pick_cover"), left, y, p.w() - 8, GOLD) + 2;
         }
         g.text(font, Component.translatable("ygocraft.deck.ui.counts", sel.main(), sel.extra(), sel.side()), left, y, TEXT, false);
         y += 11;
@@ -638,7 +712,10 @@ public final class BinderScreen extends Screen {
                 String label = e.getValue() + "× " + (info == null ? Long.toString(id) : info.name());
                 g.text(font, font.plainSubstrByWidth(label, r.w() - 6), r.x() + 3, r.y() + 1, hover ? GOLD : TEXT, false);
                 deckRows.add(new UiButton("row:" + section.name() + ":" + id, r, Component.literal(label), false,
-                        () -> deckEdit(Message.DeckOp.REMOVE_CARD, selectedId(), "", id, section)));
+                        () -> {
+                            if (coverPick) { coverPick = false; deckEdit(Message.DeckOp.SET_COVER, selectedId(), "", id, section); }
+                            else deckEdit(Message.DeckOp.REMOVE_CARD, selectedId(), "", id, section);
+                        }));
             }
             y += DECK_ROW_H;
         }
@@ -715,6 +792,10 @@ public final class BinderScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (deckMode && gallery) {
+            galleryScroll = (int) Math.max(0, Math.min(galleryMaxScroll, galleryScroll - scrollY * 16));
+            return true;
+        }
         if (filtersOpen && filterPanel != null && filterPanel.contains(mouseX, mouseY)) {
             filterScroll = (int) Math.max(0, Math.min(filterMaxScroll, filterScroll - scrollY * 12));
             return true;
@@ -790,6 +871,8 @@ public final class BinderScreen extends Screen {
 
     /** Tests client : tape un nom de deck comme le ferait le joueur. */
     public void testDeckName(String name) { if (nameBox != null) nameBox.setValue(name); }
+
+    public boolean testIsGallery() { return deckMode && gallery; }
 
     public CollectionQuery.Filter testFilter() { return filter; }
 

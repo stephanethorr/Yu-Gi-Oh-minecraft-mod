@@ -1,5 +1,12 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.deck.error.cover_not_in_deck": "La carte de couverture doit faire partie du deck.",
+  "ygocraft.deck.ui.new_tile": "+ Nouveau deck",
+  "ygocraft.deck.ui.back_to_list": "< Mes decks",
+  "ygocraft.deck.ui.set_cover": "Choisir la couverture",
+  "ygocraft.deck.ui.pick_cover": "Cliquez une carte du deck (liste à droite) pour en faire la couverture",
+  "ygocraft.deck.ui.my_decks": "Mes decks",
+  "ygocraft.deck.ui.counts": "%s / %s / %s",
   "ygocraft.select.position": "Dans quelle position ?",
   "ygocraft.select.coin_call": "Annoncez : Face ou Pile ?",
   "ygocraft.option.attack": "Attaque face recto",

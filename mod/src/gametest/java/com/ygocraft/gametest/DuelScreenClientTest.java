@@ -512,6 +512,20 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         ctx.takeScreenshot("00h2_deck_detail_carte");
         ctx.runOnClient(mc -> binder(mc).testClearPopup());
+        // couverture : « Choisir la couverture » puis clic sur une carte du deck, retour à la galerie de decks
+        clickBinder(ctx, "deck:cover");
+        String coverRow = ctx.computeOnClient(mc -> binder(mc).testButtonKeys()).stream().filter(k -> k.startsWith("row:MAIN:")).reduce((a, b) -> b).orElseThrow();
+        long coverId = Long.parseLong(coverRow.substring("row:MAIN:".length()));
+        clickBinder(ctx, coverRow);
+        var withCover = deckState(ctx);
+        if (withCover.selected().orElseThrow().coverCardId() != coverId)
+            throw new AssertionError("Couverture choisie : " + withCover.selected().orElseThrow().coverCardId() + " au lieu de " + coverId);
+        if (withCover.main().stream().noneMatch(id -> id == coverId)) throw new AssertionError("Le clic de couverture a retiré la carte");
+        clickBinder(ctx, "deck:back");
+        if (!ctx.computeOnClient(mc -> binder(mc).testIsGallery())) throw new AssertionError("Retour à la galerie de decks");
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("00h3_galerie_decks");
+        clickBinder(ctx, "decktile:" + withCover.selectedDeckId());
         ctx.waitTicks(5);
 
         // retirer un exemplaire en cliquant sur une ligne du deck

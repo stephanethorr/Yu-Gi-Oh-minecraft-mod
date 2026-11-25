@@ -65,8 +65,22 @@ public final class DeckEditor {
             if (d == null) return Result.error("ygocraft.deck.error.unknown");
             if (p.decks().size() >= PlayerProfile.MAX_DECKS) return Result.error("ygocraft.deck.error.too_many");
             String id = newId(p);
-            p.putDeck(new Deck(id, uniqueName(p, d.name(), null), d.main(), d.extra(), d.side()));
+            p.putDeck(new Deck(id, uniqueName(p, d.name(), null), d.main(), d.extra(), d.side(), d.coverCardId()));
             return Result.ok(id);
+        } finally {
+            p.lock().unlock();
+        }
+    }
+
+    /** Carte de couverture : une carte du deck (0 = revenir à la couverture automatique). */
+    public String setCover(PlayerProfile p, String deckId, long cardId) {
+        p.lock().lock();
+        try {
+            Deck d = p.decks().get(deckId);
+            if (d == null) return "ygocraft.deck.error.unknown";
+            if (cardId != 0 && !d.copiesById().containsKey(cardId)) return "ygocraft.deck.error.cover_not_in_deck";
+            p.putDeck(d.withCover(cardId));
+            return null;
         } finally {
             p.lock().unlock();
         }
