@@ -25,6 +25,7 @@ public final class ItemArt {
         Path assets = Path.of(args.length > 0 ? args[0] : "../mod/src/main/resources/assets/ygocraft");
         writeBinder(assets);
         writeDuelDisk(assets);
+        writeDyeRecipes(assets.getParent().getParent().resolve("data/ygocraft"));
         System.out.println("Item art written to " + assets.toAbsolutePath().normalize());
     }
 
@@ -35,7 +36,11 @@ public final class ItemArt {
             SILVER = 0xFFC8CDD6, SILVER_D = 0xFF8A919C, SILVER_L = 0xFFEEF1F5,
             STEEL = 0xFF3E4A5C, STEEL_D = 0xFF2A323F, STEEL_L = 0xFF586780, PURPLE = 0xFF5B3FA8, PURPLE_D = 0xFF3D2A78,
             SLOT = 0xFF22283A, RED = 0xFFD2302A, RED_L = 0xFFFF7A6A, GREEN = 0xFF4CFF6A, BLACK = 0xFF0E1016,
-            CARD_BACK = 0xFF7A4A22, CARD_BACK_D = 0xFF3E200C, CARD_BACK_L = 0xFFE8842A;
+            CARD_BACK = 0xFF7A4A22, CARD_BACK_D = 0xFF3E200C, CARD_BACK_L = 0xFFE8842A,
+            PLATE = 0xFFC8C8C8, PLATE_D = 0xFF8C8C8C, PLATE_L = 0xFFF0F0F0, SLOT_G = 0xFF3C3C3C;
+
+    /** Couleur de base (violette) du Duel Disk non teint. */
+    static final int DISK_DEFAULT = 0xFF7A5CE0;
 
     /** Planche de texture avec ses régions nommées. */
     static final class Sheet {
@@ -64,6 +69,9 @@ public final class ItemArt {
 
     static final String[] FACE_NAMES = {"north", "south", "east", "west", "up", "down"};
 
+    /** Régions UV teintées par la couleur du Duel Disk (tintindex 1 ; la couche 0 n'est jamais teinte). */
+    static final java.util.Set<double[]> TINTED = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
     static Cube cube(double x1, double y1, double z1, double x2, double y2, double z2, double[]... faces) {
         return new Cube(new double[]{x1, y1, z1}, new double[]{x2, y2, z2}, faces, null);
     }
@@ -89,7 +97,8 @@ public final class ItemArt {
             for (int f = 0; f < 6; f++) {
                 double[] uv = f < c.faces().length ? c.faces()[f] : null;
                 if (uv == null) continue;
-                faces.add("        \"" + FACE_NAMES[f] + "\": {\"uv\": [" + n(uv[0]) + ", " + n(uv[1]) + ", " + n(uv[2]) + ", " + n(uv[3]) + "], \"texture\": \"#0\"}");
+                faces.add("        \"" + FACE_NAMES[f] + "\": {\"uv\": [" + n(uv[0]) + ", " + n(uv[1]) + ", " + n(uv[2]) + ", " + n(uv[3]) + "], \"texture\": \"#0\""
+                        + (TINTED.contains(uv) ? ", \"tintindex\": 1" : "") + "}");
             }
             sb.append(String.join(",\n", faces)).append("\n      }\n    }").append(i < cubes.size() - 1 ? ",\n" : "\n");
         }
@@ -102,6 +111,37 @@ public final class ItemArt {
         return "{\n  \"model\": {\n    \"type\": \"minecraft:select\",\n    \"property\": \"minecraft:display_context\",\n"
                 + "    \"cases\": [\n      {\n        \"when\": [\"gui\"],\n        \"model\": {\"type\": \"minecraft:model\", \"model\": \"ygocraft:item/" + name + "\"}\n"
                 + "      }\n    ],\n    \"fallback\": {\"type\": \"minecraft:model\", \"model\": \"ygocraft:item/" + name + "_3d\"}\n  }\n}\n";
+    }
+
+    /**
+     * Comme {@link #itemDefinition} mais teinté : couche / faces d'indice 1 = composant {@code minecraft:dyed_color}
+     * (couleur de base violette si absent), indice 0 = sans teinte.
+     */
+    static String dyedItemDefinition(String name, int defaultColor) {
+        String tints = "\"tints\": [{\"type\": \"minecraft:constant\", \"value\": -1}, {\"type\": \"minecraft:dye\", \"default\": "
+                + defaultColor + "}]";
+        return "{\n  \"model\": {\n    \"type\": \"minecraft:select\",\n    \"property\": \"minecraft:display_context\",\n"
+                + "    \"cases\": [\n      {\n        \"when\": [\"gui\"],\n        \"model\": {\"type\": \"minecraft:model\", \"model\": \"ygocraft:item/"
+                + name + "\", " + tints + "}\n      }\n    ],\n    \"fallback\": {\"type\": \"minecraft:model\", \"model\": \"ygocraft:item/"
+                + name + "_3d\", " + tints + "}\n  }\n}\n";
+    }
+
+    /** Couleurs des 16 colorants (couleur de texture des teintures de Minecraft). */
+    static final String[][] DYES = {
+            {"white", "F9FFFE"}, {"orange", "F9801D"}, {"magenta", "C74EBD"}, {"light_blue", "3AB3DA"}, {"yellow", "FED83D"},
+            {"lime", "80C71F"}, {"pink", "F38BAA"}, {"gray", "474F52"}, {"light_gray", "9D9D97"}, {"cyan", "169C9C"},
+            {"purple", "8932B8"}, {"blue", "3C44AA"}, {"brown", "835432"}, {"green", "5E7C16"}, {"red", "B02E26"},
+            {"black", "1D1D21"}};
+
+    /** Recettes de recoloration : Duel Disk (de n'importe quelle couleur) + colorant → Duel Disk de cette couleur. */
+    static void writeDyeRecipes(Path data) throws IOException {
+        for (String[] d : DYES) {
+            int rgb = Integer.parseInt(d[1], 16);
+            write(data.resolve("recipe/duel_disk_" + d[0] + ".json"), "{\n  \"type\": \"minecraft:crafting_shapeless\",\n"
+                    + "  \"group\": \"ygocraft_duel_disk_dye\",\n  \"category\": \"equipment\",\n"
+                    + "  \"ingredients\": [\"ygocraft:duel_disk\", \"minecraft:" + d[0] + "_dye\"],\n"
+                    + "  \"result\": {\"id\": \"ygocraft:duel_disk\", \"components\": {\"minecraft:dyed_color\": " + rgb + "}}\n}\n");
+        }
     }
 
     static void write(Path file, String text) throws IOException {
@@ -205,9 +245,9 @@ public final class ItemArt {
         s.noise(0, 0, 8, 8, STEEL, STEEL_D, STEEL_L, 11);
         s.fill(0, 3, 8, 1, STEEL_D); s.border(0, 0, 8, 8, STEEL_D);
         // plateau (dessus 6×16) : violet, bord doré, 5 emplacements de cartes
-        s.fill(8, 0, 6, 16, PURPLE);
-        s.border(8, 0, 6, 16, GOLD_D);
-        for (int k = 0; k < 5; k++) { s.fill(9, 1 + k * 3, 4, 2, SLOT); s.px(9, 1 + k * 3, PURPLE_D); }
+        s.fill(8, 0, 6, 16, PLATE);                       // gris : teinté par la couleur du disque
+        s.border(8, 0, 6, 16, PLATE_L);
+        for (int k = 0; k < 5; k++) { s.fill(9, 1 + k * 3, 4, 2, SLOT_G); s.px(9, 1 + k * 3, PLATE_D); }
         // tranche du plateau 2×16 : or
         s.fill(14, 0, 2, 16, GOLD); for (int j = 0; j < 16; j += 3) s.px(14, j, GOLD_L);
         // dos de carte (dessus du deck) 3×3 et tranche du deck (cartes empilées) 3×2
@@ -223,6 +263,7 @@ public final class ItemArt {
         double[] body = s.uv(0, 0, 8, 8), bodySide = s.uv(0, 0, 8, 3), wingTop = s.uv(8, 0, 6, 16), wingEdge = s.uv(14, 0, 2, 16),
                 wingEdgeShort = s.uv(14, 0, 2, 6), wingUnder = s.uv(0, 16, 6, 16), deckTop = s.uv(16, 0, 3, 3), deckSide = s.uv(19, 0, 3, 2),
                 lp = s.uv(16, 4, 3, 3), gem = s.uv(22, 0, 2, 2);
+        TINTED.add(wingTop);
         List<Cube> cubes = new ArrayList<>();
         cubes.add(cube(5.5, 5, 3, 10.5, 9, 13, bodySide, bodySide, body, body, body, body));            // bracelet
         cubes.add(cube(6, 9, 4, 10, 10, 7.5, deckSide, deckSide, deckSide, deckSide, deckTop, null));    // deck inséré
@@ -241,7 +282,7 @@ public final class ItemArt {
                     "thirdperson_righthand": {"rotation": [0, 180, 0], "translation": [0, 0, 1], "scale": [0.6, 0.6, 0.6]},
                     "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 0, 1], "scale": [0.6, 0.6, 0.6]},
                     "firstperson_righthand": {"rotation": [20, 160, 0], "translation": [3, 2, -3], "scale": [0.4, 0.4, 0.4]},
-                    "firstperson_lefthand": {"rotation": [20, 20, 0], "translation": [3, 2, -3], "scale": [0.4, 0.4, 0.4]},
+                    "firstperson_lefthand": {"rotation": [20, 200, 0], "translation": [3, 2, -3], "scale": [0.4, 0.4, 0.4]},
                     "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
                     "fixed": {"rotation": [90, 0, 0], "translation": [0, 0, -2], "scale": [0.9, 0.9, 0.9]},
                     "head": {"translation": [0, 13, 0], "scale": [0.8, 0.8, 0.8]},
@@ -249,13 +290,22 @@ public final class ItemArt {
                   }""";
         png(assets.resolve("textures/item/duel_disk_model.png"), s.img);
         write(assets.resolve("models/item/duel_disk_3d.json"), modelJson("duel_disk_model", cubes, display));
-        write(assets.resolve("items/duel_disk.json"), itemDefinition("duel_disk"));
-        png(assets.resolve("textures/item/duel_disk.png"), duelDiskIcon());
+        write(assets.resolve("items/duel_disk.json"), dyedItemDefinition("duel_disk", DISK_DEFAULT));
+        png(assets.resolve("textures/item/duel_disk.png"), pixelArt(DISK_ICON, false));
+        png(assets.resolve("textures/item/duel_disk_plate.png"), pixelArt(DISK_ICON, true));
+        write(assets.resolve("models/item/duel_disk.json"), """
+                {
+                  "parent": "minecraft:item/generated",
+                  "textures": {
+                    "layer0": "ygocraft:item/duel_disk",
+                    "layer1": "ygocraft:item/duel_disk_plate"
+                  }
+                }
+                """);
     }
 
     /** Icône 16×16 : Duel Disk de trois quarts (bracelet avec deck et compteur, lame dorée à emplacements de cartes). */
-    static BufferedImage duelDiskIcon() {
-        String[] rows = {
+    static final String[] DISK_ICON = {
                 "................",
                 "...........gGL..",
                 "..........gPPG..",
@@ -272,15 +322,17 @@ public final class ItemArt {
                 ".mMMMMm.........",
                 "..mmmm..........",
                 "................"};
-        return pixelArt(rows);
-    }
 
     /** Dessin à partir de lignes de caractères (une lettre = une couleur de la palette, '.' = transparent). */
-    static BufferedImage pixelArt(String[] rows) {
+    static BufferedImage pixelArt(String[] rows, boolean plateLayer) {
         Sheet s = new Sheet(rows.length);
         for (int y = 0; y < rows.length; y++)
             for (int x = 0; x < rows[y].length(); x++) {
-                int c = switch (rows[y].charAt(x)) {
+                char ch = rows[y].charAt(x);
+                boolean plate = ch == 'P' || ch == 'p' || ch == 'S';      // plateau : couche teinte, en gris
+                if (plate != plateLayer) continue;
+                if (plate) { s.px(x, y, ch == 'P' ? PLATE : ch == 'p' ? PLATE_D : SLOT_G); continue; }
+                int c = switch (ch) {
                     case 'G' -> GOLD; case 'g' -> GOLD_D; case 'L' -> GOLD_L; case 'P' -> PURPLE; case 'p' -> PURPLE_D;
                     case 'S' -> SLOT; case 'M' -> STEEL; case 'm' -> STEEL_D; case 'h' -> STEEL_L; case 'B' -> CARD_BACK;
                     case 'b' -> CARD_BACK_L; case 'K' -> BLACK; case 'E' -> GREEN; case 'R' -> RED;

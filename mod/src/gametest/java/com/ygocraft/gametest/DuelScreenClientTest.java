@@ -330,6 +330,30 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             ctx.takeScreenshot("32_inventaire_icones");
             ctx.setScreen(() -> null);
+            // ---------------------------------------------------------------- Duel Disk en 16 couleurs
+            int dyeRecipes = world.getServer().computeOnServer(server -> {
+                int n = 0;
+                for (String c : new String[]{"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+                        "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"})
+                    if (server.getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                            net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "duel_disk_" + c))).isPresent()) n++;
+                return n;
+            });
+            if (dyeRecipes != 16) throw new AssertionError("Recettes de teinture du Duel Disk chargées : " + dyeRecipes + "/16");
+            world.getServer().runOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                int[] colors = {0xB02E26, 0x3C44AA, 0x5E7C16, 0xFED83D, 0x1D1D21, 0xF9FFFE};
+                for (int i = 0; i < colors.length; i++) {
+                    var disk = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.DUEL_DISK);
+                    disk.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(colors[i]));
+                    player.getInventory().setItem(3 + i, disk);
+                }
+                var red = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.DUEL_DISK);
+                red.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xB02E26));
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, red);
+            });
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("33_duel_disks_couleurs");
         }
     }
 

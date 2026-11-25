@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "ygocraft_duel_disk_dye",
+  "category": "equipment",
+  "ingredients": ["ygocraft:duel_disk", "minecraft:light_gray_dye"],
+  "result": {"id": "ygocraft:duel_disk", "components": {"minecraft:dyed_color": 10329495}}
+}

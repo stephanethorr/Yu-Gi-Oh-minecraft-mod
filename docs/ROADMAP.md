@@ -127,7 +127,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         doré gravé ; Duel Disk = bracelet + plateau en éventail à 5 emplacements de cartes, compteur de LP, deck
         inséré. Positions d'affichage soignées (main droite/gauche, 1re/3e personne, GUI, sol, cadre). Captures.
 22c. [ ] **Duel Disk : 16 couleurs, porté au bras, touche de défi** (demandé le 2026-11-25) :
-        - [ ] 22c-1 : le Duel Disk existe dans les 16 couleurs de teinture de Minecraft (même modèle, seules les couleurs
+        - [x] 22c-1 : le Duel Disk existe dans les 16 couleurs de teinture de Minecraft (même modèle, seules les couleurs
               du plateau changent ; couleur de base = actuelle) ; teinture par recette (Duel Disk + colorant) ; captures.
         - [ ] 22c-2 : un joueur qui a un Duel Disk dans son inventaire le porte visiblement à l'avant-bras gauche (couche
               de rendu du joueur, visible par les autres), avec la couleur de son disque ; capture 3e personne.
@@ -138,7 +138,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         Duel Disk dans les 16 couleurs, boosters scellés, Table de duel, Table d'échange) ; recettes simples : Duel Disk
         (lingots de fer, barres de fer, cuir, redstone), recoloration (Duel Disk + colorant), Classeur (livre + cuir + or),
         Table de duel (planches + laine verte + lingot d'or) ; nouvelle **Table d'échange** (bloc : deux joueurs s'y
-        installent → écran d'échange, alternative au Duel Disk et à /ygo trade) ; tests des recettes + captures.
+        installent → écran d'échange, alternative au Duel Disk et à /ygo trade) ; beaux modèles 3D (style Minecraft) pour
+        la Table de duel (refaite) et la Table d'échange ; tests des recettes + captures.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et

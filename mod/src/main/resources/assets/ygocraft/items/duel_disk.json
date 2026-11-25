@@ -5,9 +5,9 @@
     "cases": [
       {
         "when": ["gui"],
-        "model": {"type": "minecraft:model", "model": "ygocraft:item/duel_disk"}
+        "model": {"type": "minecraft:model", "model": "ygocraft:item/duel_disk", "tints": [{"type": "minecraft:constant", "value": -1}, {"type": "minecraft:dye", "default": -8758048}]}
       }
     ],
-    "fallback": {"type": "minecraft:model", "model": "ygocraft:item/duel_disk_3d"}
+    "fallback": {"type": "minecraft:model", "model": "ygocraft:item/duel_disk_3d", "tints": [{"type": "minecraft:constant", "value": -1}, {"type": "minecraft:dye", "default": -8758048}]}
   }
 }
