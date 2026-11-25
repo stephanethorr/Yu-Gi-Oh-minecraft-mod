@@ -295,3 +295,18 @@ Toute modification passe par `EconomyService` (journalisée).
 4. Boosters, monnaie, échanges, config serveur.
 5. Table de duel, Duel Disk, réseau de duel, `DuelScreen`, aides de réponse.
 6. Importeur Java (`tools/`) pour générer les extensions suivantes depuis une API publique.
+
+## 11. Invocations spéciales de l'Extra Deck et autres (prévues)
+
+Le moteur est conçu pour toutes les mécaniques, même si le premier set n'utilise que la Fusion et le Rituel :
+
+| Mécanique | Données de carte | Zones / état | Procédure (action moteur) |
+|---|---|---|---|
+| Fusion | matériels listés (script) | Extra Deck | `FusionSummon` via Polymerization (main/terrain → GY), Fusion de contact |
+| Rituel | Niveau | Main | Magie Rituelle + sacrifices dont le total des Niveaux est suffisant |
+| Synchro | Niveau, capacité Syntoniseur | Extra Deck | 1 Syntoniseur + non-Syntoniseurs, somme des Niveaux = Niveau |
+| Xyz | Rang (pas de Niveau) | Extra Deck ; matériels superposés | N monstres de même Niveau ; unités de matériel détachables (coûts) |
+| Pendule | Échelle gauche/droite | zones Pendule (zones M/P 1 et 5) ; Extra Deck face recto | Invocation Pendule 1×/tour, Niveaux strictement entre les échelles |
+| Lien | Note Lien, flèches | 2 zones Monstre Extra ; zones pointées | matériels dont la somme (Lien comptant pour sa note) = Note Lien |
+
+Chaque procédure = une `Action` dédiée + une `PendingDecision` de choix des matériels (surbrillance dans l'UI).

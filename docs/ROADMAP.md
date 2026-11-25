@@ -25,10 +25,20 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
        sous-type de Magie/Piège ; recherche par nom en plus. Filtre partagé côté core (CollectionQuery) + protocole + écran.
 5. [x] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
-6. [ ] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
+6. [x] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
 7. [ ] **Duel Disk** (item, défi à 10-20 blocs, abandon si on s'éloigne) et **Table de duel** (bloc, places, spectateurs).
 8. [ ] **Échanges** entre joueurs (écran, verrou anti-arnaque, réconciliation des decks).
 9. [ ] Moteur : fenêtres de réponse dans toutes les (sous-)étapes, SEGOC, rejeu d'attaque, limite de main (6).
+9b. [ ] **Toutes les mécaniques d'invocation** (demande utilisateur : à prévoir dès maintenant dans le moteur, même si les
+        extensions qui les utilisent viendront plus tard) :
+        - données de carte : Rang (Xyz), Note Lien + flèches (Lien), Échelle Pendule, matériels requis (texte → script) ;
+        - zones : 2 zones Monstre Extra (règles Lien), zones Pendule (dans les zones Magie/Piège 1 et 5) ;
+        - **Fusion** (Polymerization + matériels de la main/du terrain, Fusion de contact), **Rituel** (Magie Rituelle +
+          sacrifices dont le total des Niveaux convient), **Synchro** (1 Syntoniseur + non-Syntoniseurs, somme des Niveaux),
+          **Xyz** (monstres de même Niveau superposés, Rang, unités de matériel détachables), **Pendule** (zones Pendule,
+          échelles, Invocation Pendule depuis la main / l'Extra Deck face recto), **Lien** (matériels = Note Lien, flèches,
+          zones pointées, pas de DEF ni de position défense) ;
+        - actions + décisions moteur pour chaque procédure, tests JUnit par mécanique, et UI (choix des matériels dans l'écran de duel).
 10. [ ] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
         Two-Pronged Attack, Exodia (victoire spéciale).
 11. [ ] Handshake de version client/serveur (message clair + lien de téléchargement).
