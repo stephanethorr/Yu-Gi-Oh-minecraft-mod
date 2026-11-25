@@ -264,6 +264,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(16);
             ctx.takeScreenshot("21_ouverture_en_cours");
             ctx.waitTicks(80);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testFocusCard(
+                    ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).opening().cards().getLast().cardId()));
+            ctx.waitTicks(40);
             ctx.takeScreenshot("22_booster_ouvert");
             var opened = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).opening());
             if (opened.cards().size() != booster.cardsPerPack())
@@ -417,6 +420,12 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         assertBinderLayout(ctx, "deck en cours d'édition");
         ctx.takeScreenshot("00h_deck_edition");
+        long focused = ctx.computeOnClient(mc -> binder(mc).testFocusFirstCard());
+        if (focused == 0) throw new AssertionError("Aucune carte à afficher en détail");
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("00h2_deck_detail_carte");
+        clickBinder(ctx, "detail:back");
+        ctx.waitTicks(5);
 
         // retirer un exemplaire en cliquant sur une ligne du deck
         List<String> rows = ctx.computeOnClient(mc -> binder(mc).testButtonKeys()).stream().filter(k -> k.startsWith("row:")).toList();

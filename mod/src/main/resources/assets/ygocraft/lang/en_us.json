@@ -1,5 +1,9 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.shop.detail_hint": "Hover or click a card to see its details.",
+  "ygocraft.binder.owned": "Owned: %s",
+  "ygocraft.binder.in_deck": "In deck: %s",
+  "ygocraft.binder.back_to_deck": "< Back to the deck",
   "item.ygocraft.sealed_booster": "Sealed Booster",
   "item.ygocraft.sealed_booster.named": "Sealed Booster: %s",
   "item.ygocraft.sealed_booster.random": "Random Booster (all unlocked sets)",

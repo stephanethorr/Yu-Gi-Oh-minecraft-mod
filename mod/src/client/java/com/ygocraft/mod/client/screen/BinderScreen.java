@@ -64,6 +64,7 @@ public final class BinderScreen extends Screen {
     private int hovered = -1;
     private int detailScroll, detailMaxScroll;
     private long lastHoveredId;
+    private long focusedCard;                    // éditeur de deck : carte cliquée dont on affiche le détail (0 = aucune)
 
     // ---- onglet Decks
     private final boolean deckMode;
@@ -225,7 +226,14 @@ public final class BinderScreen extends Screen {
                 () -> request(page.page() + 1)));
 
         if (deckMode) {
-            drawDeckPanel(g, sidePanel(), mouseX, mouseY);
+            if (focusedCard != 0) {                                 // détail de la carte cliquée, avec retour au deck
+                Rect sp = sidePanel();
+                buttons.add(new UiButton("detail:back", new Rect(sp.x(), sp.y(), sp.w(), 16),
+                        Component.translatable("ygocraft.binder.back_to_deck"), false, () -> focusedCard = 0));
+                drawDetail(g, new Rect(sp.x(), sp.y() + 18, sp.w(), sp.h() - 18), focusedCard);
+            } else {
+                drawDeckPanel(g, sidePanel(), mouseX, mouseY);
+            }
             // bas d'écran : refus de la dernière opération, sinon nom de la carte survolée
             int bx = gridX + 250, bw = Math.max(0, gridX + gridW - bx);
             if (shownError != null && System.currentTimeMillis() < errorUntil)
@@ -233,7 +241,7 @@ public final class BinderScreen extends Screen {
             else if (hovered >= 0 && info(page.entries().get(hovered).cardId()) != null)
                 g.text(font, font.plainSubstrByWidth(info(page.entries().get(hovered).cardId()).name(), bw), bx, py + 5, GOLD, false);
         } else {
-            drawDetail(g, sidePanel());
+            drawDetail(g, sidePanel(), hovered >= 0 ? page.entries().get(hovered).cardId() : 0);
         }
         drawButtons(g, buttons, mouseX, mouseY);
         if (filtersOpen) { g.nextStratum(); drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
@@ -569,41 +577,30 @@ public final class BinderScreen extends Screen {
                 pr.expected(), pr.actual());
     }
 
-    /** Détail de la carte survolée : illustration, ATK/DEF, nom, type, texte (molette pour défiler). */
-    private void drawDetail(GuiGraphicsExtractor g, Rect p) {
-        g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
-        if (hovered < 0) {
+    /** Détail de la carte survolée (Classeur) ou cliquée (éditeur de deck) ; molette pour défiler. */
+    private void drawDetail(GuiGraphicsExtractor g, Rect p, long id) {
+        if (id == 0) {
+            g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
             g.textWithWordWrap(font, Component.translatable("ygocraft.binder.hint"), p.x() + 6, p.y() + 6, p.w() - 12, DIM);
             return;
         }
-        long id = page.entries().get(hovered).cardId();
         if (id != lastHoveredId) { lastHoveredId = id; detailScroll = 0; }
-        CardInfo info = info(id);
-        if (info == null) return;
-        g.enableScissor(p.x(), p.y(), p.x() + p.w(), p.y() + p.h());
-        int top = p.y() - detailScroll;
-        int artH = Math.min(p.w() - 8, p.h() / 2);
-        ClientImages.CardTexture art = ClientImages.art(id);
-        if (art != null) {
-            int w = Math.min(p.w() - 8, artH * art.width() / Math.max(1, art.height()));
-            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, art.id(), p.x() + (p.w() - w) / 2, top + 4, 0f, 0f,
-                    w, artH, art.width(), art.height(), art.width(), art.height());
-        }
-        int y = top + 8 + artH;
-        y = wrap(g, Component.literal(info.name()), p.x() + 6, y, p.w() - 14, GOLD) + 2;
-        if (info.isMonster()) {
-            y = wrap(g, Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(info.atk() + "  ").withColor(0xFFFFFF))
-                    .append(Component.literal("DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(0xFFFFFF)),
-                    p.x() + 6, y, p.w() - 14, TEXT) + 2;
-            y = wrap(g, Component.translatable("ygocraft.ui.level", info.level()).append(" " + info.attribute() + " " + info.race()),
-                    p.x() + 6, y, p.w() - 14, DIM) + 4;
-        } else {
-            y = wrap(g, Component.literal(info.kind() + " (" + info.subtype() + ")"), p.x() + 6, y, p.w() - 14, DIM) + 4;
-        }
-        y = wrap(g, Component.literal(info.text()), p.x() + 6, y, p.w() - 14, TEXT) + 4;
-        g.disableScissor();
-        detailMaxScroll = Math.max(0, y + detailScroll - (p.y() + p.h()));
+        detailMaxScroll = CardDetailPanel.draw(g, font, p, id, detailScroll, countsLine(id));
     }
+
+    /** « Possédées : n · Dans le deck : m » (ce qui est connu côté client). */
+    private Component countsLine(long id) {
+        int owned = -1;
+        for (Message.CollectionEntry e : page.entries()) if (e.cardId() == id) owned = e.count();
+        int inDeck = 0;
+        if (deckMode && decks != null)
+            for (List<Long> sec : List.of(decks.main(), decks.extra(), decks.side())) for (long c : sec) if (c == id) inDeck++;
+        Component line = owned >= 0 ? Component.translatable("ygocraft.binder.owned", owned) : Component.empty();
+        if (deckMode && decks != null && !selectedId().isEmpty())
+            line = line.copy().append(owned >= 0 ? " · " : "").append(Component.translatable("ygocraft.binder.in_deck", inDeck));
+        return line;
+    }
+
 
     private int wrap(GuiGraphicsExtractor g, Component text, int x, int y, int width, int color) {
         g.textWithWordWrap(font, text, x, y, width, color);
@@ -627,9 +624,10 @@ public final class BinderScreen extends Screen {
             for (UiButton b : List.copyOf(deckRows)) {
                 if (b.rect().contains(event.x(), event.y())) { b.onClick().run(); return true; }
             }
-            if (!selectedId().isEmpty()) {
-                for (int i = 0; i < cellRects.size() && i < page.entries().size(); i++) {
-                    if (cellRects.get(i).contains(event.x(), event.y())) {
+            for (int i = 0; i < cellRects.size() && i < page.entries().size(); i++) {
+                if (cellRects.get(i).contains(event.x(), event.y())) {
+                    focusedCard = page.entries().get(i).cardId();      // détail de la carte cliquée
+                    if (!selectedId().isEmpty()) {
                         deckEdit(Message.DeckOp.ADD_CARD, selectedId(), "", page.entries().get(i).cardId(),
                                 addToSide ? DeckEditor.Section.SIDE : DeckEditor.Section.MAIN);
                         return true;
@@ -647,6 +645,10 @@ public final class BinderScreen extends Screen {
             return true;
         }
         if (deckMode) {
+            if (focusedCard != 0 && mouseX > width - sideWidth() - 12) {        // détail de la carte cliquée
+                detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
+                return true;
+            }
             if (deckList != null && deckList.contains(mouseX, mouseY))
                 deckScroll = (int) Math.max(0, Math.min(deckMaxScroll, deckScroll - scrollY * 12));
             if (mouseX > width - sideWidth() - 12) return true;
@@ -663,6 +665,9 @@ public final class BinderScreen extends Screen {
 
     /** Tests client : tape une recherche comme le ferait le joueur. */
     public void testSearch(String text) { search.setValue(text); }
+
+    /** Pour les tests : affiche le détail de la première carte de la page (comme un clic dans l'éditeur de deck). */
+    public long testFocusFirstCard() { focusedCard = page.entries().isEmpty() ? 0 : page.entries().getFirst().cardId(); return focusedCard; }
 
     /** Tests client : clique sur le bouton ou la pastille {@code key} (ex. "sort", "filters", "attr:DARK"). */
     public boolean testClick(String key) {
