@@ -132,8 +132,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 22c-2 : un joueur qui a un Duel Disk dans son inventaire le porte visiblement à l'avant-bras gauche (couche
               de rendu du joueur, visible par les autres), avec la couleur de son disque ; capture 3e personne.
         - [ ] 22c-3 : touche « Défier » (R par défaut, modifiable dans les Contrôles) : en visant un joueur proche qui a
-              aussi un Duel Disk, propose « Duel » ou « Échange » ; l'autre reçoit une notification cliquable
-              ([Accepter] / [Refuser]). La Table de duel et les échanges par commande restent disponibles.
+              aussi un Duel Disk, ouvre un petit écran « Duel » / « Échange » ; l'autre reçoit un ÉCRAN de proposition
+              (pas un message de chat) : qui le défie, quoi, [Accepter] / [Refuser], expiration après 30 s. La Table de duel
+              et les échanges par commande restent disponibles.
 22d. [ ] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
         Duel Disk dans les 16 couleurs, boosters scellés, Table de duel, Table d'échange) ; recettes simples : Duel Disk
         (lingots de fer, barres de fer, cuir, redstone), recoloration (Duel Disk + colorant), Classeur (livre + cuir + or),
