@@ -20,4 +20,7 @@ public interface CardCatalog extends CardRepository {
 
     /** Toutes les impressions d'une extension (pour les boosters). */
     List<CardPrinting> printingsInSet(String setCode);
+
+    /** Noms de la carte dans toutes les langues connues (recherche du Classeur) ; par défaut le nom anglais. */
+    default List<String> names(long cardId) { return find(cardId).map(c -> List.of(c.name())).orElse(List.of()); }
 }

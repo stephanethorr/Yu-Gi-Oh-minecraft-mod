@@ -19,6 +19,7 @@ public final class InMemoryCardCatalog implements CardCatalog {
     private final Map<String, CardSetInfo> sets;
     private final Map<Long, List<CardPrinting>> printingsByCard;
     private final Map<String, List<CardPrinting>> printingsBySet;
+    private final Map<Long, List<String>> names;
 
     private InMemoryCardCatalog(Builder b) {
         this.cards = Map.copyOf(b.cards);
@@ -33,6 +34,7 @@ public final class InMemoryCardCatalog implements CardCatalog {
         bySet.replaceAll((k, v) -> List.copyOf(v));
         this.printingsByCard = Map.copyOf(byCard);
         this.printingsBySet = Map.copyOf(bySet);
+        this.names = Map.copyOf(b.names);
     }
 
     @Override public Optional<CardData> find(long id) { return Optional.ofNullable(cards.get(id)); }
@@ -40,6 +42,10 @@ public final class InMemoryCardCatalog implements CardCatalog {
     @Override public Collection<CardSetInfo> sets() { return sets.values(); }
     @Override public List<CardPrinting> printings(long id) { return printingsByCard.getOrDefault(id, List.of()); }
     @Override public List<CardPrinting> printingsInSet(String code) { return printingsBySet.getOrDefault(code, List.of()); }
+    @Override public List<String> names(long id) {
+        List<String> n = names.get(id);
+        return n != null && !n.isEmpty() ? n : CardCatalog.super.names(id);
+    }
 
     public int size() { return cards.size(); }
 
@@ -49,6 +55,7 @@ public final class InMemoryCardCatalog implements CardCatalog {
         private final Map<Long, CardData> cards = new HashMap<>();
         private final Map<String, CardSetInfo> sets = new HashMap<>();
         private final List<CardPrinting> printings = new ArrayList<>();
+        private final Map<Long, List<String>> names = new HashMap<>();
 
         /** Conflit d'ID = erreur explicite (deux datapacks définissent la même carte différemment). */
         public Builder card(CardData data) {
@@ -64,6 +71,9 @@ public final class InMemoryCardCatalog implements CardCatalog {
         }
 
         public Builder printing(CardPrinting p) { printings.add(p); return this; }
+
+        /** Noms de la carte dans toutes les langues (en, fr…), pour la recherche. */
+        public Builder names(long cardId, List<String> all) { names.put(cardId, List.copyOf(all)); return this; }
 
         public InMemoryCardCatalog build() { return new InMemoryCardCatalog(this); }
     }

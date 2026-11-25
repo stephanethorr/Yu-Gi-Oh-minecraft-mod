@@ -121,9 +121,23 @@ public final class CollectionQuery {
                 boolean ok = (c.isSpell() && spellTypes.contains(c.spellType())) || (c.isTrap() && trapTypes.contains(c.trapType()));
                 if (!ok) return false;
             }
-            String q = search.trim().toLowerCase(Locale.ROOT);
-            return q.isEmpty() || c.name().toLowerCase(Locale.ROOT).contains(q) || Long.toString(c.id()).equals(q);
+            String q = fold(search.trim());
+            if (q.isEmpty() || Long.toString(c.id()).equals(q) || fold(c.name()).contains(q)) return true;
+            if (catalog != null) for (String n : catalog.names(c.id())) if (fold(n).contains(q)) return true;
+            return false;
         }
+
+        /**
+         * Texte de recherche normalisé : minuscules, sans accents ni ligatures, apostrophes et tirets unifiés —
+         * « dragon a trois cornes » trouve « Dragon à Trois Cornes », « oeil » trouve « Œil ».
+         */
+        public static String fold(String s) {
+            String lower = s.toLowerCase(Locale.ROOT).replace("œ", "oe").replace("æ", "ae")
+                    .replace('’', '\'').replace('‘', '\'').replace('‐', '-').replace('–', '-');
+            return MARKS.matcher(java.text.Normalizer.normalize(lower, java.text.Normalizer.Form.NFD)).replaceAll("");
+        }
+
+        private static final java.util.regex.Pattern MARKS = java.util.regex.Pattern.compile("\\p{M}+");
     }
 
     /**

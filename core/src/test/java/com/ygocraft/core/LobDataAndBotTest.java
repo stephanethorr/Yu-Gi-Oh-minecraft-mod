@@ -58,8 +58,22 @@ class LobDataAndBotTest {
             var parsed = CardJsonParser.parseCards(r, "cards/lob.json");
             parsed.cards().forEach(b::card);
             parsed.printings().forEach(b::printing);
+            parsed.names().forEach(b::names);
         }
         return b.build();
+    }
+
+    @Test
+    void collectionSearchFindsFrenchNamesWithOrWithoutAccents() throws Exception {
+        InMemoryCardCatalog catalog = loadLob();
+        java.util.Map<Long, Integer> owned = java.util.Map.of(39111158L, 1, 89631139L, 2, 46986414L, 1);
+        for (String q : java.util.List.of("Dragon à Trois", "dragon a trois cornes", "TROIS CORNES", "Tri-Horned"))
+            assertEquals(java.util.List.of(39111158L), com.ygocraft.core.profile.CollectionQuery.query(owned, catalog,
+                    com.ygocraft.core.profile.CollectionQuery.Filter.ALL.withSearch(q), 0).entries().stream()
+                    .map(e -> e.cardId()).toList(), q);
+        assertEquals(2, com.ygocraft.core.profile.CollectionQuery.query(owned, catalog,
+                com.ygocraft.core.profile.CollectionQuery.Filter.ALL.withSearch("dragon"), 0).matching(), "nom anglais et français");
+        assertEquals("oeil", com.ygocraft.core.profile.CollectionQuery.Filter.fold("Œil"));
     }
 
     @Test

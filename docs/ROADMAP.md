@@ -181,6 +181,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         bouton « vendre tout le surplus » (toutes les cartes, ne garde que 3 de chaque) avec confirmation ; impossible
         sous 4 exemplaires ; revalidé côté serveur sous le verrou du profil (cartes proposées dans un échange
         exclues) ; tests + captures.
+22h2b. [x] **Recherche des cartes en français** (demandé le 2026-11-25) : la recherche du Classeur et de l'éditeur de
+        deck trouve le nom d'une carte dans toutes les langues des fichiers de cartes (anglais, français…), sans tenir
+        compte des majuscules, des accents ni des ligatures (« dragon a trois cornes » → Dragon à Trois Cornes) ;
+        test JUnit.
 22h3. [ ] **Duel : compteurs et tours restants affichés sur les cartes** (demandé le 2026-11-25) : sur le Terrain,
         un badge sur la carte montre ses compteurs (ex. compteurs de Magie) et le nombre de tours restants des effets
         à durée (Swords of Revealing Light : « 3 tours », etc.) ; aussi dans le panneau de détail au survol ; données
