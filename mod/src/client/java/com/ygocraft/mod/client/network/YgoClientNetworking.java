@@ -30,6 +30,13 @@ public final class YgoClientNetworking {
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
                 return;
             }
+            if (msg instanceof Message.TradeState trade) {             // échange : ouvrir, mettre à jour ou fermer
+                Minecraft mc = context.client();
+                if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.TradeScreen t) {
+                    if (trade.open()) t.update(trade); else t.closedByServer();
+                } else if (trade.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.TradeScreen(trade));
+                return;
+            }
             if (msg instanceof Message.ShopState shop) {               // boutique : ouvrir ou mettre à jour
                 Minecraft mc = context.client();
                 if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.update(shop);

@@ -67,6 +67,11 @@ class ProtocolAndSessionTest {
         for (Outbound o : out) assertEquals(o.message(), ProtocolCodec.decode(ProtocolCodec.encode(o.message())));
         DuelActionMsg a = new DuelActionMsg("d1", 3, new Action.Activate(12, "activate", List.of(4, 5)));
         assertEquals(a, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(a)));
+        var trade = new Message.TradeState(true, "Bob", 500, List.of(new Message.CollectionEntry(89631139L, 2)),
+                List.of(new Message.CollectionEntry(89631139L, 1)), 10, List.of(), 0, 1, 0, 2500, null);
+        assertEquals(trade, ProtocolCodec.decode(ProtocolCodec.encode(trade)));
+        var ta = new Message.TradeAction(Message.TradeOp.SET_CARD, 89631139L, 1);
+        assertEquals(ta, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(ta)));
     }
 
     @Test

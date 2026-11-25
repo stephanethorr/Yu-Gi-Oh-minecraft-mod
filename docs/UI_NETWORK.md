@@ -121,5 +121,5 @@ Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` dé
   `DeckValidator`, liste des cartes (clic = retirer un exemplaire). Clic sur une carte de la collection = l'ajouter
   (refus immédiat si plus d'exemplaires que possédés, > 3 copies ou section pleine). `/ygo duel` utilise le deck actif,
   revalidé à chaque duel (refus détaillé dans le chat s'il est invalide) ; sans deck actif → deck de prêt aléatoire.
-* `TradeScreen` : deux colonnes d'offre, verrou de 3 s après toute modification, double confirmation.
+* `TradeScreen` (`/ygo trade <joueur>` puis [Accepter]) : collection à gauche (clic = offrir), mon offre / son offre + pièces à droite ; double confirmation « Prêt » puis « Confirmer », verrou de 3 s après toute modification ou mise en Prêt ; messages `TradeAction` (C2S 6) / `TradeState` (S2C 109). Fermer l’écran = annuler.
 * `ShopScreen` : boosters `classic` débloqués, prix, probabilités affichées (`BoosterOpener.slotOdds`), ouverture animée.

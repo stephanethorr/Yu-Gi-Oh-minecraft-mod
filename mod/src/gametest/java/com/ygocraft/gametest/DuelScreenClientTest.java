@@ -62,6 +62,20 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             testBinderSortAndFilters(ctx);
             java.util.Set<Long> deckIds = testDeckManager(ctx, world);
+            // Écran d'échange (un seul joueur en test : on affiche un état d'échange avec la vraie collection)
+            java.util.List<com.ygocraft.core.protocol.Message.CollectionEntry> mine = world.getServer().computeOnServer(server -> {
+                var p = com.ygocraft.mod.profile.ProfileManager.get()
+                        .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow();
+                return p.collectionView().entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
+                        .map(e -> new com.ygocraft.core.protocol.Message.CollectionEntry(e.getKey(), e.getValue())).toList();
+            });
+            var tradeState = new com.ygocraft.core.protocol.Message.TradeState(true, "Rival", 500, mine,
+                    java.util.List.of(mine.getFirst()), 50, java.util.List.of(mine.get(1), mine.get(2)), 0, 1, 0, 2000, null);
+            ctx.runOnClient(mc -> mc.gui.setScreen(new com.ygocraft.mod.client.screen.TradeScreen(tradeState)));
+            ctx.waitTicks(60);
+            ctx.takeScreenshot("00d_echange");
+            ctx.setScreen(() -> null);
+            ctx.waitTicks(5);
             ctx.setScreen(() -> null);
 
             // Table de duel offerte, posée devant le joueur ; Maj + clic droit seul → duel d'entraînement contre le bot

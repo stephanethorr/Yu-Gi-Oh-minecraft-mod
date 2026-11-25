@@ -40,8 +40,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -87,6 +87,11 @@ public final class ProtocolCodec {
                     .string(s.errorKey());
             case Message.BoosterOpened o -> w.varInt(BOOSTER_OPENED).string(o.boosterId()).varLong(o.wallet())
                     .list(o.cards(), (ww, c) -> ww.varLong(c.cardId()).string(c.rarity()));
+            case Message.TradeAction t -> w.varInt(TRADE_ACTION).enumOrNull(t.op()).varLong(t.cardId()).varLong(t.amount());
+            case Message.TradeState t -> w.varInt(TRADE_STATE).bool(t.open()).string(t.partnerName()).varLong(t.wallet())
+                    .list(t.myCollection(), ProtocolCodec::writeEntry).list(t.myOffer(), ProtocolCodec::writeEntry).varLong(t.myCurrency())
+                    .list(t.theirOffer(), ProtocolCodec::writeEntry).varLong(t.theirCurrency())
+                    .varInt(t.myStage()).varInt(t.theirStage()).varInt(t.lockMs()).string(t.messageKey());
         }
         return w.toBytes();
     }
@@ -126,12 +131,19 @@ public final class ProtocolCodec {
                     rr.varLong(), rr.varLong(), rr.varInt(), rr.list(r3 -> new Message.RarityOdds(r3.string(), r3.varInt())))), r.string());
             case BOOSTER_OPENED -> new Message.BoosterOpened(r.string(), r.varLong(),
                     r.list(rr -> new Message.OpenedCard(rr.varLong(), rr.string())));
+            case TRADE_ACTION -> new Message.TradeAction(r.enumValue(Message.TradeOp.class), r.varLong(), r.varLong());
+            case TRADE_STATE -> new Message.TradeState(r.bool(), r.string(), r.varLong(), r.list(ProtocolCodec::readEntry),
+                    r.list(ProtocolCodec::readEntry), r.varLong(), r.list(ProtocolCodec::readEntry), r.varLong(),
+                    r.varInt(), r.varInt(), r.varInt(), r.string());
             default -> throw new ProtocolException("unknown message type");
         };
         r.expectEnd();
         return m;
     }
 
+
+    private static void writeEntry(WireWriter w, Message.CollectionEntry e) { w.varLong(e.cardId()).varInt(e.count()); }
+    private static Message.CollectionEntry readEntry(WireReader r) { return new Message.CollectionEntry(r.varLong(), r.varInt()); }
     // ===================================================================== filtre du Classeur
 
     static void writeFilter(WireWriter w, CollectionQuery.Filter f) {

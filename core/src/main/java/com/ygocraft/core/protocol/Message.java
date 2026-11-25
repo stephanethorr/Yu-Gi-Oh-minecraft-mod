@@ -119,6 +119,25 @@ public sealed interface Message {
         public BoosterOpened { cards = List.copyOf(cards); }
     }
 
+    // ===================================================================== échanges
+    enum TradeOp { SET_CARD, SET_CURRENCY, READY, UNREADY, CONFIRM, CANCEL }
+
+    /** Intention d'échange : fixer le nombre d'exemplaires offerts d'une carte / la monnaie offerte, prêt, confirmer, annuler. */
+    record TradeAction(TradeOp op, long cardId, long amount) implements C2S {}
+
+    /**
+     * État d'un échange pour un joueur. {@code open=false} = l'échange est terminé ({@code messageKey} dit pourquoi).
+     * {@code myStage}/{@code theirStage} : 0 = en édition, 1 = prêt, 2 = confirmé. {@code lockMs} = attente avant confirmation.
+     */
+    record TradeState(boolean open, String partnerName, long wallet, List<CollectionEntry> myCollection,
+                      List<CollectionEntry> myOffer, long myCurrency, List<CollectionEntry> theirOffer, long theirCurrency,
+                      int myStage, int theirStage, int lockMs, String messageKey) implements S2C {
+        public TradeState {
+            myCollection = List.copyOf(myCollection); myOffer = List.copyOf(myOffer); theirOffer = List.copyOf(theirOffer);
+            messageKey = messageKey == null ? "" : messageKey;
+        }
+    }
+
     /** Ouvre l'écran de duel. {@code seat} = 0/1, ou -1 pour un spectateur. */
     record DuelOpened(String duelId, int seat, List<String> playerNames) implements S2C {
         public DuelOpened { playerNames = List.copyOf(playerNames); }

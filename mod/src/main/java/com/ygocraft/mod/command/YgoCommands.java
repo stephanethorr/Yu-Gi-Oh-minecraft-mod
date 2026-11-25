@@ -52,6 +52,12 @@ public final class YgoCommands {
                     p.getInventory().add(binder);
                     return 1;
                 }))
+                .then(Commands.literal("trade")                            // échange de cartes / monnaie
+                        .then(Commands.literal("accept").executes(ctx -> reply(ctx.getSource(),
+                                com.ygocraft.mod.trade.TradeManager.get().accept(ctx.getSource().getPlayerOrException()))))
+                        .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
+                                com.ygocraft.mod.trade.TradeManager.get().invite(ctx.getSource().getPlayerOrException(),
+                                        EntityArgument.getPlayer(ctx, "player"))))))
                 .then(Commands.literal("shop").executes(ctx -> {          // boutique de boosters classiques
                     com.ygocraft.mod.collection.ShopService.openFor(ctx.getSource().getPlayerOrException());
                     return 1;
