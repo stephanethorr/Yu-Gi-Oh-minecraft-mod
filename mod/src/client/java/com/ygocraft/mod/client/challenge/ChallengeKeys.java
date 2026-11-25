@@ -23,7 +23,7 @@ public final class ChallengeKeys {
     public static KeyMapping challenge;
 
     public static void init() {
-        challenge = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ygocraft.challenge", InputConstants.Type.KEYSYM,
+        challenge = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ygocraft.challenge", InputConstants.Type.KEYBOARD,
                 InputConstants.KEY_R, CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (challenge.consumeClick()) onPress(mc);
