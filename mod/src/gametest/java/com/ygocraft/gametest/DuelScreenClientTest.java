@@ -722,6 +722,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             throw new AssertionError("Deck de 40 cartes attendu valide : " + valid.main().size() + " cartes, " + valid.problems());
         assertBinderLayout(ctx, "deck valide");
         ctx.takeScreenshot("00i_deck_valide");
+        // survol d'une ligne de la liste du deck : fiche complète de la carte (pas seulement son nom)
+        if (ctx.computeOnClient(mc -> binder(mc).testHoverFirstDeckRow()) == 0) throw new AssertionError("Liste du deck vide");
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("00i2_deck_ligne_survolee");
+        ctx.runOnClient(mc -> binder(mc).testClearPopup());
         clickBinder(ctx, "tab:collection");
         if (ctx.computeOnClient(mc -> binder(mc).deckMode())) throw new AssertionError("Retour à l'onglet Collection impossible");
         return ids;

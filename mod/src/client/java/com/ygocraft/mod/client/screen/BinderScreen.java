@@ -68,6 +68,8 @@ public final class BinderScreen extends Screen {
     private int detailScroll, detailMaxScroll;
     private long lastHoveredId;
     private long testPopupCard;                  // tests : détail affiché sans survol (0 = aucun)
+    private long hoveredDeckCard;                // éditeur : carte de la liste du deck survolée (0 = aucune)
+    private long testDeckRowCard;                // tests : survol simulé d'une ligne du deck
 
     // ---- onglet Decks
     private final boolean deckMode;
@@ -269,6 +271,7 @@ public final class BinderScreen extends Screen {
                 () -> request(page.page() + 1)));
 
         if (deckMode) {
+            hoveredDeckCard = testDeckRowCard;
             drawDeckPanel(g, sidePanel(), mouseX, mouseY);
             // bas d'écran : refus de la dernière opération, sinon nom de la carte survolée
             int bx = gridX + 250, bw = Math.max(0, gridX + gridW - bx);
@@ -284,7 +287,8 @@ public final class BinderScreen extends Screen {
         }
         drawButtons(g, buttons, mouseX, mouseY);
         if (deckMode && !filtersOpen) {                  // éditeur de deck : bulle de détail de la carte survolée
-            long pid = hovered >= 0 ? page.entries().get(hovered).cardId() : testPopupCard;
+            // carte survolée dans la grille, sinon dans la liste du deck (nom seul) : fiche complète (effet, niveau, ATK…)
+            long pid = hovered >= 0 ? page.entries().get(hovered).cardId() : hoveredDeckCard != 0 ? hoveredDeckCard : testPopupCard;
             if (pid != 0) {
                 int pw = Math.min(sideWidth(), gridW / 2 + 20);
                 boolean onRight = hovered >= 0 && cellRects.get(hovered).x() + cellRects.get(hovered).w() / 2 > gridX + gridW / 2;
@@ -761,7 +765,7 @@ public final class BinderScreen extends Screen {
             boolean visible = r.y() >= area.y() && r.y() + r.h() <= area.y() + area.h();
             if (visible) {
                 boolean hover = r.contains(mouseX, mouseY);
-                if (hover) g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x40FFFFFF);
+                if (hover) { g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x40FFFFFF); hoveredDeckCard = id; }
                 CardInfo info = info(id);
                 String label = e.getValue() + "× " + (info == null ? Long.toString(id) : info.name());
                 g.text(font, font.plainSubstrByWidth(label, r.w() - 6), r.x() + 3, r.y() + 1, hover ? GOLD : TEXT, false);
@@ -890,7 +894,13 @@ public final class BinderScreen extends Screen {
     /** Pour les tests : affiche le détail de la première carte de la page (comme un clic dans l'éditeur de deck). */
     public long testFocusFirstCard() { testPopupCard = page.entries().isEmpty() ? 0 : page.entries().getFirst().cardId(); return testPopupCard; }
 
-    public void testClearPopup() { testPopupCard = 0; }
+    public void testClearPopup() { testPopupCard = 0; testDeckRowCard = 0; }
+
+    /** Tests client : simule le survol de la première ligne de la liste du deck. @return la carte, 0 si deck vide */
+    public long testHoverFirstDeckRow() {
+        testDeckRowCard = decks == null || decks.main().isEmpty() ? 0 : decks.main().getFirst();
+        return testDeckRowCard;
+    }
 
     /** Pour les tests : fait défiler le panneau des filtres (borné au maximum utile). */
     public void testScrollFilters(int px) { filterScroll = Math.max(0, Math.min(Math.max(filterMaxScroll, 0), px)); }
