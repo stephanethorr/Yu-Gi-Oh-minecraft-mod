@@ -91,6 +91,34 @@ public sealed interface Message {
         }
     }
 
+    // ------------------------------------------------------------------ boutique de boosters
+
+    /** Ouvrir / rafraîchir la boutique. */
+    record ShopRequest() implements C2S {}
+
+    /** Acheter et ouvrir un booster (le serveur vérifie catégorie, déblocage et solde). */
+    record BuyBooster(String boosterId) implements C2S {}
+
+    /** Probabilité d'une rareté dans le slot « rare » du booster (en pour mille). */
+    record RarityOdds(String rarity, int permille) {}
+
+    /** Un booster en vente : prix, carte de couverture (la plus rare du pool), cartes par paquet, probabilités. */
+    record ShopItem(String id, String name, long price, long coverCard, int cardsPerPack, List<RarityOdds> odds) {
+        public ShopItem { odds = List.copyOf(odds); }
+    }
+
+    /** État de la boutique ; {@code errorKey} non nul = achat refusé (solde insuffisant…). */
+    record ShopState(boolean open, long wallet, List<ShopItem> items, String errorKey) implements S2C {
+        public ShopState { items = List.copyOf(items); errorKey = errorKey == null ? "" : errorKey; }
+    }
+
+    record OpenedCard(long cardId, String rarity) {}
+
+    /** Résultat d'un achat : les cartes tirées (déjà ajoutées à la collection) et le nouveau solde. */
+    record BoosterOpened(String boosterId, long wallet, List<OpenedCard> cards) implements S2C {
+        public BoosterOpened { cards = List.copyOf(cards); }
+    }
+
     /** Ouvre l'écran de duel. {@code seat} = 0/1, ou -1 pour un spectateur. */
     record DuelOpened(String duelId, int seat, List<String> playerNames) implements S2C {
         public DuelOpened { playerNames = List.copyOf(playerNames); }

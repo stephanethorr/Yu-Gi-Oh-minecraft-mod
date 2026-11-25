@@ -52,6 +52,10 @@ public final class YgoCommands {
                     p.getInventory().add(binder);
                     return 1;
                 }))
+                .then(Commands.literal("shop").executes(ctx -> {          // boutique de boosters classiques
+                    com.ygocraft.mod.collection.ShopService.openFor(ctx.getSource().getPlayerOrException());
+                    return 1;
+                }))
                 .then(Commands.literal("me").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var profile = com.ygocraft.mod.profile.ProfileManager.get().online(p.getUUID());

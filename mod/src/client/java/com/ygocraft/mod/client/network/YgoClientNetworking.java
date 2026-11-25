@@ -30,6 +30,16 @@ public final class YgoClientNetworking {
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
                 return;
             }
+            if (msg instanceof Message.ShopState shop) {               // boutique : ouvrir ou mettre à jour
+                Minecraft mc = context.client();
+                if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.update(shop);
+                else if (shop.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.ShopScreen(shop));
+                return;
+            }
+            if (msg instanceof Message.BoosterOpened opened) {         // ouverture animée du booster acheté
+                if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.opened(opened);
+                return;
+            }
             if (msg instanceof Message.DeckState deckState) {         // onglet Decks du Classeur
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(deckState);
                 return;

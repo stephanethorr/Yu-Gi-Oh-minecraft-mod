@@ -73,6 +73,8 @@ public final class ClientDuelState {
             }
             case Message.CollectionPage page -> { return false; }   // géré par l'écran du Classeur
             case Message.DeckState deckState -> { return false; }   // onglet Decks du Classeur
+            case Message.ShopState shop -> { return false; }         // écran de la boutique
+            case Message.BoosterOpened opened -> { return false; }
             case DuelClosed c -> {
                 if (!c.duelId().equals(duelId)) return false;
                 closed = c;

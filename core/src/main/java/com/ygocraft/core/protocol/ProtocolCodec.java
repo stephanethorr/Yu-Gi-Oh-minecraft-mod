@@ -40,8 +40,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -79,6 +79,14 @@ public final class ProtocolCodec {
                         .list(d.problems(), (ww, p) -> ww.enumOrNull(p.code()).varLong(p.cardId()).varInt(p.expected()).varInt(p.actual()))
                         .nullableString(d.errorKey());
             }
+            case Message.ShopRequest s -> w.varInt(SHOP_REQUEST);
+            case Message.BuyBooster b -> w.varInt(BUY_BOOSTER).string(b.boosterId());
+            case Message.ShopState s -> w.varInt(SHOP_STATE).bool(s.open()).varLong(s.wallet())
+                    .list(s.items(), (ww, it) -> ww.string(it.id()).string(it.name()).varLong(it.price()).varLong(it.coverCard())
+                            .varInt(it.cardsPerPack()).list(it.odds(), (w3, o) -> w3.string(o.rarity()).varInt(o.permille())))
+                    .string(s.errorKey());
+            case Message.BoosterOpened o -> w.varInt(BOOSTER_OPENED).string(o.boosterId()).varLong(o.wallet())
+                    .list(o.cards(), (ww, c) -> ww.varLong(c.cardId()).string(c.rarity()));
         }
         return w.toBytes();
     }
@@ -112,6 +120,12 @@ public final class ProtocolCodec {
                     r.list(rr -> new com.ygocraft.core.deck.DeckProblem(rr.enumValue(com.ygocraft.core.deck.DeckProblem.Code.class),
                             rr.varLong(), rr.varInt(), rr.varInt())),
                     r.nullableString());
+            case SHOP_REQUEST -> new Message.ShopRequest();
+            case BUY_BOOSTER -> new Message.BuyBooster(r.string());
+            case SHOP_STATE -> new Message.ShopState(r.bool(), r.varLong(), r.list(rr -> new Message.ShopItem(rr.string(), rr.string(),
+                    rr.varLong(), rr.varLong(), rr.varInt(), rr.list(r3 -> new Message.RarityOdds(r3.string(), r3.varInt())))), r.string());
+            case BOOSTER_OPENED -> new Message.BoosterOpened(r.string(), r.varLong(),
+                    r.list(rr -> new Message.OpenedCard(rr.varLong(), rr.string())));
             default -> throw new ProtocolException("unknown message type");
         };
         r.expectEnd();

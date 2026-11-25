@@ -138,6 +138,30 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
 
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)
                 System.out.println("[YGOCraft test] dernière erreur affichée : " + YgoClientNetworking.DUEL.lastErrorKey());
+
+            // ---------------------------------------------------------------- boutique de boosters
+            ctx.setScreen(() -> null);
+            ctx.waitTicks(5);
+            world.getServer().runOnServer(server ->
+                    com.ygocraft.mod.collection.ShopService.openFor(server.getPlayerList().getPlayers().getFirst()));
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.ShopScreen.class);
+            ctx.waitTicks(60);
+            ctx.takeScreenshot("20_boutique");
+            var shopState = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).state());
+            if (shopState.items().isEmpty()) throw new AssertionError("La boutique ne propose aucun booster");
+            var booster = shopState.items().getFirst();
+            long walletBefore = shopState.wallet();
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testBuy(booster.id()));
+            ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() != null, 200);
+            ctx.waitTicks(16);
+            ctx.takeScreenshot("21_ouverture_en_cours");
+            ctx.waitTicks(80);
+            ctx.takeScreenshot("22_booster_ouvert");
+            var opened = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).opening());
+            if (opened.cards().size() != booster.cardsPerPack())
+                throw new AssertionError("Booster ouvert : " + opened.cards().size() + " cartes au lieu de " + booster.cardsPerPack());
+            if (opened.wallet() != walletBefore - booster.price())
+                throw new AssertionError("Solde après achat : " + opened.wallet() + " (attendu " + (walletBefore - booster.price()) + ")");
         }
     }
 
