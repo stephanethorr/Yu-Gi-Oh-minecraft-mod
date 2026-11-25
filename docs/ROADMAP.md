@@ -56,8 +56,8 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
               comptant les zones libérées), unités de matériel Xyz (zone OVERLAY, détachement, Cimetière avec le Xyz),
               Lien toujours en attaque, `Action.PendulumSummon` (une fois par tour, main + Pendules face recto de l'Extra
               Deck) ; écran : clic sur l'Extra Deck → panneau → matériels ; bouton « Invocation Pendule ».
-10. [ ] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
-        Two-Pronged Attack, Exodia (victoire spéciale).
+10. [x] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
+        Two-Pronged Attack, Exodia (victoire spéciale). — fait : toutes les cartes à effet du LOB sont scriptées ; nouvelles briques moteur : restrictions continues (attaque interdite, défense forcée), cartes qui restent N tours adverses, conditions de victoire spéciale (vérifiées dès la pioche).
 11. [ ] Handshake de version client/serveur (message clair + lien de téléchargement).
 12. [ ] Réglages client (`config/ygocraft/client.json`) : aides visuelles désactivables, langue des cartes.
 13. [ ] Importeur Java d'extensions (`tools/`) pour le set suivant.

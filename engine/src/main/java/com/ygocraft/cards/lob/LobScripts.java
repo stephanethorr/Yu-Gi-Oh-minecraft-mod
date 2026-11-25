@@ -4,6 +4,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.StatAura;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -29,8 +30,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Convention : 1 méthode courte par carte, le commentaire reprend le texte PSCT en
  * séparant [condition] : [coût/cible] ; [résolution].</p>
  *
- * TODO(étape 2) : Polymerization (24094653), Swords of Revealing Light (72302403),
- * Dragon Capture Jar (50045299), Two-Pronged Attack (83887306), Exodia (33396948).
+ * Toutes les cartes à effet du LOB sont scriptées (Polymerization, Swords of Revealing Light, Dragon Capture Jar,
+ * Two-Pronged Attack et Exodia comprises).
  */
 public final class LobScripts {
     private LobScripts() {}
@@ -132,6 +133,97 @@ public final class LobScripts {
                 .target(Targeting.exactly(1, (ctx, c) -> c == trapHoleTarget(ctx)))
                 .resolve(ctx -> destroyIfValid(ctx, ctx.target(0)))
                 .build()));
+
+        // Two-Pronged Attack : Select and destroy 2 of your monsters and 1 of your opponent's monsters.
+        // (ancien texte « Select » : choix à la résolution, pas de ciblage)
+        r.register(SimpleScript.of(83887306L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().player(ctx.controller()).monsters().size() >= 2
+                        && !ctx.state().player(ctx.opponent()).monsters().isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> mine = ctx.select("ygocraft.select.two_pronged_mine",
+                            ctx.state().player(ctx.controller()).monsters(), 2, 2);
+                    List<CardInstance> theirs = ctx.select("ygocraft.select.two_pronged_theirs",
+                            ctx.state().player(ctx.opponent()).monsters(), 1, 1);
+                    if (mine.size() < 2 || theirs.isEmpty()) return;      // plus assez de monstres à la résolution
+                    mine.forEach(ctx::destroy);
+                    theirs.forEach(ctx::destroy);
+                })
+                .build()));
+
+        // Dragon Capture Jar : Change all face-up Dragon-Type monsters on the field to Defense Position,
+        // also they cannot change their battle positions. (Piège Continu : restriction tant qu'il est face recto)
+        r.register(new SimpleScript(50045299L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("jar", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.FORCED_DEFENSE, Filters.faceUpMonster().and(Filters.race(DRAGON)))
+                        .build())));
+
+        // Swords of Revealing Light : reste sur le Terrain jusqu'à la fin du 3e tour adverse ; à l'activation, si
+        // l'adversaire contrôle un monstre face verso, retourne tous ses monstres face recto ; tant qu'elle est face
+        // recto, les monstres adverses ne peuvent pas déclarer d'attaque.
+        r.register(new SimpleScript(72302403L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                    List<CardInstance> theirs = ctx.state().player(ctx.opponent()).monsters();
+                    if (theirs.stream().anyMatch(c -> !c.isFaceUp()))
+                        for (CardInstance c : theirs)
+                            if (!c.isFaceUp()) ctx.changePosition(c, BattlePosition.FACE_UP_DEFENSE);
+                    ctx.keepOnFieldForOpponentTurns(ctx.source(), 3);
+                }).build(),
+                EffectDefinition.builder("lock", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, Filters.controlledByOpponent())
+                        .build())));
+
+        // Polymerization : Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand
+        // or field as Fusion Material. (choix à la résolution : le monstre Fusion, puis ses matériels)
+        r.register(SimpleScript.of(24094653L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !fusionOptions(ctx).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> options = fusionOptions(ctx);
+                    if (options.isEmpty()) return;
+                    CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
+                    List<CardInstance> pool = materialPool(ctx).stream()
+                            .filter(c -> fusion.data.monster().namedMaterials().contains(c.data.id())).toList();
+                    int n = fusion.data.monster().namedMaterials().size();
+                    List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
+                    ctx.fusionSummon(fusion, mats);                      // revérifie tout (matériels exacts, zone)
+                })
+                .build()));
+
+        // Exodia the Forbidden One : If you have this card and the 4 other pieces in your hand, you win the Duel.
+        r.register(SimpleScript.of(33396948L, EffectDefinition.builder("exodia", EffectType.CONTINUOUS)
+                .winCondition(ctx -> {
+                    if (ctx.source().zone() != ZoneType.HAND) return false;
+                    java.util.Set<Long> hand = new java.util.HashSet<>();
+                    for (CardInstance c : ctx.state().player(ctx.controller()).hand()) hand.add(c.data.id());
+                    return hand.containsAll(EXODIA_PIECES);
+                })
+                .build()));
+    }
+
+    /** Right Leg, Left Leg, Right Arm, Left Arm of the Forbidden One. */
+    static final List<Long> EXODIA_PIECES = List.of(8124921L, 44519536L, 70903634L, 7902349L);
+
+    /** Monstres de la main (sauf la carte source) et du Terrain du contrôleur, utilisables comme matériels. */
+    private static List<CardInstance> materialPool(EffectContext ctx) {
+        List<CardInstance> pool = new java.util.ArrayList<>();
+        for (CardInstance c : ctx.state().player(ctx.controller()).hand())
+            if (c.data.isMonster() && c != ctx.source()) pool.add(c);
+        pool.addAll(ctx.state().player(ctx.controller()).monsters());
+        return pool;
+    }
+
+    /** Monstres Fusion de l'Extra Deck dont les matériels nommés sont tous disponibles (main + Terrain). */
+    private static List<CardInstance> fusionOptions(EffectContext ctx) {
+        List<CardInstance> pool = materialPool(ctx);
+        List<CardInstance> out = new java.util.ArrayList<>();
+        for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
+            if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION) continue;
+            List<Long> need = new java.util.ArrayList<>(f.data.monster().namedMaterials());
+            if (need.isEmpty()) continue;
+            for (CardInstance c : pool) need.remove(Long.valueOf(c.data.id()));
+            if (need.isEmpty()) out.add(f);
+        }
+        return out;
     }
 
     // =========================================================================== helpers

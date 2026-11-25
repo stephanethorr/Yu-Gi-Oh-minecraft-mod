@@ -5,6 +5,8 @@ import com.ygocraft.engine.card.SpellSpeed;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.Cost;
 import com.ygocraft.engine.effect.EffectParts.Resolution;
+import com.ygocraft.engine.effect.EffectParts.Restriction;
+import com.ygocraft.engine.effect.EffectParts.WinCondition;
 import com.ygocraft.engine.effect.EffectParts.StatAura;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 
@@ -23,7 +25,7 @@ import java.util.Objects;
  */
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
-                               Resolution resolution, StatAura aura,
+                               Resolution resolution, StatAura aura, Restriction restriction, WinCondition winCondition,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
                                boolean canMissTiming, boolean allowedInDamageStep) {
 
@@ -54,6 +56,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private Targeting targeting = Targeting.NONE;
         private Resolution resolution = Resolution.NOTHING;
         private StatAura aura;
+        private Restriction restriction;
+        private WinCondition winCondition;
         private boolean opt, hopt, optional, missTiming, damageStep;
 
         private Builder(String key, EffectType type) { this.key = key; this.type = type; }
@@ -64,6 +68,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder target(Targeting t) { this.targeting = t; return this; }
         public Builder resolve(Resolution r) { this.resolution = r; return this; }
         public Builder aura(StatAura a) { this.aura = a; return this; }
+        public Builder restriction(EffectParts.RestrictionKind k, EffectParts.CardFilter affected) { this.restriction = new Restriction(k, affected); return this; }
+        public Builder winCondition(WinCondition w) { this.winCondition = w; return this; }
         public Builder oncePerTurn() { this.opt = true; return this; }
         public Builder hardOncePerTurn() { this.hopt = true; return this; }
         public Builder optional() { this.optional = true; return this; }
@@ -71,7 +77,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder allowedInDamageStep() { this.damageStep = true; return this; }
 
         public EffectDefinition build() {
-            return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura,
+            return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     opt, hopt, optional, missTiming, damageStep);
         }
     }

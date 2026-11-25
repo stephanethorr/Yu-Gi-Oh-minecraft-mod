@@ -80,4 +80,10 @@ public interface EffectContext {
 
     /** Détache {@code count} unités de matériel (vers le Cimetière), typiquement comme coût. @return false si impossible. */
     boolean detachMaterials(CardInstance xyz, int count);
+
+    /**
+     * Cette carte reste sur le Terrain après sa résolution (Magie Normale « reste pendant N tours », ex. Swords of
+     * Revealing Light) et est envoyée au Cimetière à la fin du {@code opponentTurns}-ième tour adverse.
+     */
+    void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns);
 }

@@ -11,6 +11,7 @@ import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.phase.BattleStep;
@@ -96,6 +97,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
+    private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
         this.cards = cards;
@@ -121,6 +123,8 @@ public final class DuelEngine {
             for (int i = 0; i < config.startingHand(); i++) draw(p);
         }
         startTurn(firstPlayer);
+        checkStateBased();                               // ex. Exodia dans la main de départ
+        if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
         return flush();
     }
 
@@ -263,7 +267,8 @@ public final class DuelEngine {
         CardInstance c = state.card(uid);
         if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.position().isFaceUp()
                 || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn()
-                || c.data.monster().isLink())                                  // un monstre Lien est toujours en attaque
+                || c.data.monster().isLink()                                   // un monstre Lien est toujours en attaque
+                || restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE))  // ex. Dragon Capture Jar
             return E_INVALID_CARD;
         BattlePosition np = c.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
         c.setPosition(np);
@@ -647,6 +652,7 @@ public final class DuelEngine {
     }
 
     private boolean staysOnField(CardInstance c) {
+        if (lingering.containsKey(c.uid)) return true;
         if (c.data.isSpell()) {
             if (c.data.spellType() == SpellType.EQUIP) return equipBonus.containsKey(c.uid);
             return c.data.spellType().staysOnField();
@@ -733,6 +739,7 @@ public final class DuelEngine {
         } else if (oppMonsters.stream().noneMatch(m -> m.uid == targetUid)) {
             return E_CANNOT_ATTACK;
         }
+        if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
         if (!replay) atk.markAttacked();
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
@@ -910,6 +917,7 @@ public final class DuelEngine {
         setPhase(Phase.DRAW, null);
         boolean skipDraw = state.turnNumber() == 1 && !config.firstPlayerDraws();
         if (!skipDraw && !draw(player)) return;
+        if (state.isOver()) return;
         if (openWindow("draw_phase", player, Flow.DRAW)) return;
         enterStandbyPhase();
     }
@@ -929,6 +937,14 @@ public final class DuelEngine {
     /** Fin de la End Phase : limite de main (le joueur choisit quoi défausser), puis tour suivant. */
     private void finishEndPhase() {
         int tp = state.turnPlayer();
+        // cartes qui restent « N tours adverses » : décompte à la fin de chaque tour adverse, puis Cimetière
+        for (Map.Entry<Integer, Integer> en : List.copyOf(lingering.entrySet())) {
+            CardInstance c = state.card(en.getKey());
+            if (c == null || c.controller() == tp) continue;
+            int left = en.getValue() - 1;
+            if (left > 0) lingering.put(en.getKey(), left);
+            else { lingering.remove(en.getKey()); moveCard(c, ZoneType.GRAVEYARD, -1); }
+        }
         if (state.player(tp).hand().size() > HAND_LIMIT) {
             discardPending = tp;
             return;
@@ -966,6 +982,7 @@ public final class DuelEngine {
         CardInstance top = deck.getFirst();
         state.moveCard(top, ZoneType.HAND, player, -1);
         events.add(new DuelEvent.CardDrawn(player, top.uid));
+        checkWinConditions();                                   // ex. Exodia : victoire dès la pioche
         return true;
     }
 
@@ -981,6 +998,7 @@ public final class DuelEngine {
     }
 
     private void onLeaveField(CardInstance c) {
+        lingering.remove(c.uid);
         // un monstre Xyz qui quitte le terrain : ses unités de matériel vont au Cimetière
         for (CardInstance u : c.overlayUnits()) moveCard(u, ZoneType.GRAVEYARD, -1);
         int[] eq = equipBonus.remove(c.uid);
@@ -997,7 +1015,44 @@ public final class DuelEngine {
     }
 
     /** Vérifications d'état permanentes (LP à 0, Équipements orphelins…). */
+    /** Une restriction continue (carte source face recto sur le Terrain) s'applique-t-elle à ce monstre ? */
+    private boolean restricted(CardInstance target, EffectParts.RestrictionKind kind) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            for (EffectDefinition e : scripts.effectsOf(src.data.id())) {
+                if (e.restriction() == null || e.restriction().kind() != kind) continue;
+                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** Conditions de victoire spéciales (ex. Exodia : les 5 pièces en main). Les deux à la fois = match nul. */
+    private void checkWinConditions() {
+        boolean[] wins = new boolean[2];
+        for (CardInstance c : state.allCards()) {
+            if (c.zone() != ZoneType.HAND && !c.zone().isOnField()) continue;
+            for (EffectDefinition e : scripts.effectsOf(c.data.id())) {
+                if (e.winCondition() != null && e.winCondition().test(new Ctx(c, c.owner, List.of()))) wins[c.owner] = true;
+            }
+        }
+        if (wins[0] && wins[1]) state.endDuel(2, "special_win_both");
+        else if (wins[0]) state.endDuel(0, "special_win");
+        else if (wins[1]) state.endDuel(1, "special_win");
+    }
+
     private void checkStateBased() {
+        if (state.isOver()) return;
+        checkWinConditions();
+        if (state.isOver()) return;
+        // positions imposées (Dragon Capture Jar…) : les monstres face recto concernés passent en défense
+        for (CardInstance m : state.monstersOnField()) {
+            if (m.isFaceUp() && m.position().isAttack() && !m.data.monster().isLink()
+                    && restricted(m, EffectParts.RestrictionKind.FORCED_DEFENSE)) {
+                m.setPosition(BattlePosition.FACE_UP_DEFENSE);
+                events.add(new DuelEvent.PositionChanged(m.uid, BattlePosition.FACE_UP_DEFENSE));
+            }
+        }
         for (Map.Entry<Integer, int[]> en : List.copyOf(equipBonus.entrySet())) {
             CardInstance m = state.card(en.getValue()[0]);
             if (m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp()) moveCard(state.card(en.getKey()), ZoneType.GRAVEYARD, -1);
@@ -1126,6 +1181,10 @@ public final class DuelEngine {
         @Override public void gainLifePoints(int player, int amount) { changeLp(player, amount); }
 
 
+
+        @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {
+            if (card.zone().isOnField()) lingering.put(card.uid, opponentTurns);
+        }
         @Override public int overlayCount(CardInstance xyz) { return xyz.overlayUnits().size(); }
 
         @Override public boolean detachMaterials(CardInstance xyz, int count) {

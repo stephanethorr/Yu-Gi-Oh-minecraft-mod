@@ -67,4 +67,20 @@ public final class EffectParts {
 
     /** Effet continu modifiant ATK/DEF (Magies de Terrain, auras). */
     public record StatAura(CardFilter affected, int atk, int def) {}
+
+    /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
+    public enum RestrictionKind {
+        /** les monstres concernés ne peuvent pas déclarer d'attaque (ex. Swords of Revealing Light) */
+        CANNOT_ATTACK,
+        /** les monstres concernés passent en position de défense et ne peuvent pas changer de position (ex. Dragon Capture Jar) */
+        FORCED_DEFENSE
+    }
+
+    public record Restriction(RestrictionKind kind, CardFilter affected) {}
+
+    /**
+     * Condition de victoire spéciale, vérifiée en permanence pour la carte qui la porte (ex. Exodia en main).
+     * {@code ctx.source()} = la carte, {@code ctx.controller()} = son propriétaire (qui gagnerait).
+     */
+    public interface WinCondition { boolean test(EffectContext ctx); }
 }
