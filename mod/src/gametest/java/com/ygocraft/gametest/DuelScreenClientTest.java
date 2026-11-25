@@ -38,6 +38,12 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (stats[0] != 27 || stats[1] != 500)
                 throw new AssertionError("Cadeau de bienvenue inattendu : " + stats[0] + " cartes, solde " + stats[1]);
             ctx.takeScreenshot("00_bienvenue");
+            // handshake de version (phase de configuration) : le serveur intégré a envoyé son ServerHello, même protocole
+            var hello = com.ygocraft.mod.client.network.HandshakeClient.lastServerHello();
+            if (hello == null) throw new AssertionError("Aucun handshake de version reçu");
+            if (hello.protocol() != com.ygocraft.mod.network.ModInfo.protocol() || hello.protocol() <= 0)
+                throw new AssertionError("Protocole du handshake inattendu : " + hello.protocol());
+            System.out.println("[YGOCraft test] handshake OK : protocole " + hello.protocol() + ", version " + hello.modVersion());
 
             // Classeur offert à la bienvenue → clic droit (simulé côté serveur) → écran de collection
             boolean hasBinder = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()

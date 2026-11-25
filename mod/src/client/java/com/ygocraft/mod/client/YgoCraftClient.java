@@ -16,6 +16,7 @@ public final class YgoCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         com.ygocraft.mod.client.network.YgoClientNetworking.init();
+        com.ygocraft.mod.client.network.HandshakeClient.init();
         // TODO(étape suivante) : ClientSettings.load(); CardImageCache.init(); DuelScreen…
     }
 }

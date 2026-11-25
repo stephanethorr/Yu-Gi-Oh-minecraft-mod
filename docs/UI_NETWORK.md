@@ -123,3 +123,11 @@ Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` dé
   revalidé à chaque duel (refus détaillé dans le chat s'il est invalide) ; sans deck actif → deck de prêt aléatoire.
 * `TradeScreen` (`/ygo trade <joueur>` puis [Accepter]) : collection à gauche (clic = offrir), mon offre / son offre + pièces à droite ; double confirmation « Prêt » puis « Confirmer », verrou de 3 s après toute modification ou mise en Prêt ; messages `TradeAction` (C2S 6) / `TradeState` (S2C 109). Fermer l’écran = annuler.
 * `ShopScreen` : boosters `classic` débloqués, prix, probabilités affichées (`BoosterOpener.slotOdds`), ouverture animée.
+
+## Handshake de version (étape 11)
+
+Canal dédié `ygocraft:handshake`, pendant la phase de **configuration** (avant l'entrée dans le monde) :
+serveur → `ServerHello` (protocole, version, lien de téléchargement, URLs d'images) ; client → `ClientHello`
+(protocole, version, langue). Protocole différent, ou client sans le mod (si `client_requirement.required`) :
+déconnexion avec un message traduit (repli anglais pour un client sans le mod) contenant le lien de téléchargement.
+Le format de ces deux messages est **gelé** (`core/protocol/Handshake`) : on ne peut qu'ajouter des champs à la fin.

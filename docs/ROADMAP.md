@@ -58,7 +58,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
               Deck) ; écran : clic sur l'Extra Deck → panneau → matériels ; bouton « Invocation Pendule ».
 10. [x] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
         Two-Pronged Attack, Exodia (victoire spéciale). — fait : toutes les cartes à effet du LOB sont scriptées ; nouvelles briques moteur : restrictions continues (attaque interdite, défense forcée), cartes qui restent N tours adverses, conditions de victoire spéciale (vérifiées dès la pioche).
-11. [ ] Handshake de version client/serveur (message clair + lien de téléchargement).
+11. [x] Handshake de version client/serveur (message clair + lien de téléchargement). — fait : phase de configuration, canal gelé `ygocraft:handshake`, refus clair avec lien (repli anglais pour les clients sans le mod), option `client_requirement.required`.
 12. [ ] Réglages client (`config/ygocraft/client.json`) : aides visuelles désactivables, langue des cartes.
 13. [ ] Importeur Java d'extensions (`tools/`) pour le set suivant.
 14. [ ] **Économie complète** : récompenses de victoire / défaite / connexion quotidienne (config `economy`), solde plafonné,

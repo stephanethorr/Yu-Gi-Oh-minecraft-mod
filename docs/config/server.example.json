@@ -71,6 +71,8 @@
   },
 
   "client_requirement": {
+    "_comment": "required = un joueur sans le mod (ou avec un protocole différent) est refusé à la connexion, avec ce lien.",
+    "required": true,
     "download_url": "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases"
   }
 }

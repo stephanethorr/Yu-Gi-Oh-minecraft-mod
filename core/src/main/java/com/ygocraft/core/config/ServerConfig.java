@@ -15,7 +15,8 @@ import java.util.Set;
  * {@code /ygo reloadconfig} : les nouveaux objets remplacent les anciens d'un bloc.
  */
 public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlistInDuels, DeckRules deckRules,
-                           Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl) {
+                           Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl,
+                           boolean requireClientMod) {
 
     /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */
     public record Unlock(String mode, LocalDate currentDate, LocalDate startRealDate, LocalDate startFormatDate,

@@ -88,7 +88,7 @@ public final class ServerConfigParser {
                 "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
 
         return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), rules, economy,
-                boosters, duel, images, download), List.copyOf(w));
+                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true)), List.copyOf(w));
     }
 
     // ------------------------------------------------------------------ lecture tolérante

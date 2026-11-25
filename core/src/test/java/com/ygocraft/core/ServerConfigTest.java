@@ -45,6 +45,8 @@ class ServerConfigTest {
         assertEquals(8000, c.duel().startingLp());
         assertEquals(0, c.banlist().maxCopies(123L, 3));
         assertEquals(40, c.deckRules().minMain());
+        assertTrue(c.requireClientMod(), "par défaut, le mod est exigé côté client");
+        assertTrue(c.downloadUrl().startsWith("https://"));
         assertTrue(r.warnings().size() >= 4, r.warnings()::toString);
     }
 
