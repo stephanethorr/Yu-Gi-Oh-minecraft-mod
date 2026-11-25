@@ -82,7 +82,7 @@
   "ygocraft.binder.sell.all": "Sell extras (%s)",
   "ygocraft.binder.sell.confirm_all": "Confirm: %s cards",
   "ygocraft.binder.sell.hint": "Click an orange card (over 3) to sell it.",
-  "ygocraft.binder.sell.done": "%s card(s) sold: +%s",
+  "ygocraft.binder.sell.done": "Sold: %s (+%s)",
   "ygocraft.binder.sell.not_surplus": "You need more than 3 copies to sell this card.",
   "ygocraft.binder.sell.nothing": "No extra copies (3 of each are always kept).",
   "ygocraft.binder.sell.cap": "Your balance is at its maximum: nothing can be sold.",
