@@ -22,6 +22,13 @@ public final class YgoItems {
     public static final Item SEALED_BOOSTER = register("sealed_booster",
             new SealedBoosterItem(props("sealed_booster").stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    public static final Item MONEY_BAG_SMALL = register("money_bag_small",
+            new MoneyBagItem("small", props("money_bag_small").stacksTo(16)));
+    public static final Item MONEY_BAG_MEDIUM = register("money_bag_medium",
+            new MoneyBagItem("medium", props("money_bag_medium").stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final Item MONEY_BAG_LARGE = register("money_bag_large",
+            new MoneyBagItem("large", props("money_bag_large").stacksTo(16).rarity(Rarity.RARE)));
+
     private static Item.Properties props(String name) {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, name)));
     }

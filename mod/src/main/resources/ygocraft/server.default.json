@@ -34,7 +34,13 @@
     "win_reward": 100,
     "loss_reward": 30,
     "daily_login_reward": 50,
-    "max_balance": 1000000
+    "max_balance": 1000000,
+    "_money_bags_comment": "Sacs d'argent dans les coffres (non fabricables) : probabilité par coffre (0 à 1) et montant min / max.",
+    "money_bags": {
+      "small": { "chance": 0.20, "min": 25, "max": 50 },
+      "medium": { "chance": 0.07, "min": 100, "max": 200 },
+      "large": { "chance": 0.02, "min": 400, "max": 800 }
+    }
   },
 
   "boosters": {

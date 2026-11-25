@@ -90,7 +90,7 @@ public final class TradeScreen extends Screen {
         offerSlots.clear();
         Component title = Component.translatable("ygocraft.trade.title", state.partnerName());
         g.text(font, title, 12, 8, GOLD, true);
-        g.text(font, Component.translatable("ygocraft.shop.wallet", state.wallet()), 12 + font.width(title) + 20, 8, DIM, true);
+        WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 7, GOLD);   // pièce + solde
         if (!state.messageKey().isEmpty()) g.text(font, Component.translatable(state.messageKey()), 12, 20, RED, true);
 
         int split = Math.max(200, width * 11 / 20);
@@ -166,7 +166,8 @@ public final class TradeScreen extends Screen {
             i++;
         }
         int cy = p.y() + p.h() - 18;
-        g.text(font, Component.translatable("ygocraft.trade.currency", currency), p.x() + 6, cy + 4, GOLD, false);
+        WalletHud.coin(g, p.x() + 6, cy + 2, 10);
+        g.text(font, Component.translatable("ygocraft.trade.currency", WalletHud.format(currency)), p.x() + 19, cy + 4, GOLD, false);
         if (mine) {
             int[] deltas = {-100, -10, 10, 100};
             int bx = p.x() + p.w() - 4 * 28 - 4;

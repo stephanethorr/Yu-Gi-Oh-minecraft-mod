@@ -28,6 +28,7 @@ public final class ItemArt {
         writeDyeRecipes(assets.getParent().getParent().resolve("data/ygocraft"));
         BlockArt.writeDuelTable(assets);
         BlockArt.writeTradeTable(assets);
+        writeCurrency(assets);
         System.out.println("Item art written to " + assets.toAbsolutePath().normalize());
     }
 
@@ -156,6 +157,59 @@ public final class ItemArt {
         ImageIO.write(img, "png", file.toFile());
     }
 
+
+    // =========================================================================== Monnaie
+
+    /** Pièce 16×16 : disque doré, pyramide sombre et œil (symbole original de la monnaie du mod). */
+    static BufferedImage coinIcon() {
+        Sheet s = new Sheet(16);
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++) {
+                double dx = x - 7.5, dy = y - 7.5, d = Math.sqrt(dx * dx + dy * dy);
+                if (d > 7.6) continue;
+                s.px(x, y, d > 6.5 ? GOLD_D : (dx + dy < -4 ? GOLD_L : GOLD));
+            }
+        for (int y = 4; y <= 11; y++) {                              // pyramide (triangle sombre)
+            int half = (y - 3) * 5 / 8 + 1;
+            for (int x = 8 - half; x < 8 + half; x++) s.px(x, y, y == 11 || x == 8 - half || x == 7 + half ? GOLD_D : 0xFFC08E26);
+        }
+        s.fill(6, 8, 4, 2, 0xFFF4F0E0);                              // œil
+        s.px(7, 8, 0xFF201040); s.px(8, 8, 0xFF201040); s.px(7, 9, 0xFF201040); s.px(8, 9, 0xFF201040);
+        s.px(5, 8, GOLD_D); s.px(10, 9, GOLD_D);
+        return s.img;
+    }
+
+    /** Sac d'argent : bourse nouée ({@code w} = largeur du ventre), cordon doré, pièce sur le devant. */
+    static BufferedImage moneyBag(int w, int body, int bodyD, int bodyL) {
+        Sheet s = new Sheet(16);
+        int cx = 8, top = 16 - w - 2;
+        s.fill(cx - 2, top, 4, 2, bodyD);                            // col noué
+        s.fill(cx - 3, top - 1, 6, 1, bodyL);                        // ouverture
+        s.fill(cx - 2, top + 2, 4, 1, GOLD);                         // cordon
+        for (int y = top + 3; y < 16; y++) {
+            double t = (y - (top + 3)) / (double) Math.max(1, 15 - (top + 3));
+            int half = (int) Math.round(2 + (w / 2.0 - 2) * Math.sin(Math.PI * Math.min(1, t * 0.95 + 0.25)));
+            for (int x = cx - half; x < cx + half; x++)
+                s.px(x, y, x == cx - half || x == cx + half - 1 || y == 15 ? bodyD : (x < cx - half / 2 ? bodyL : body));
+        }
+        int coinY = top + 3 + (16 - top - 3) / 2 - 1;
+        s.fill(cx - 1, coinY - 1, 3, 3, GOLD); s.px(cx, coinY, GOLD_D); s.px(cx - 1, coinY - 1, GOLD_L);
+        return s.img;
+    }
+
+    static void writeCurrency(Path assets) throws IOException {
+        png(assets.resolve("textures/gui/currency.png"), coinIcon());
+        String[][] bags = {{"money_bag_small", "10"}, {"money_bag_medium", "12"}, {"money_bag_large", "14"}};
+        int[][] colors = {{0xFF8A5A2E, 0xFF5E3A1A, 0xFFA8743E}, {0xFF9E2B2B, 0xFF6A1818, 0xFFC04848}, {0xFF5B3FA8, 0xFF3D2A78, 0xFF7A5CE0}};
+        for (int i = 0; i < 3; i++) {
+            String name = bags[i][0];
+            png(assets.resolve("textures/item/" + name + ".png"), moneyBag(Integer.parseInt(bags[i][1]), colors[i][0], colors[i][1], colors[i][2]));
+            write(assets.resolve("models/item/" + name + ".json"),
+                    "{\n  \"parent\": \"minecraft:item/generated\",\n  \"textures\": {\n    \"layer0\": \"ygocraft:item/" + name + "\"\n  }\n}\n");
+            write(assets.resolve("items/" + name + ".json"),
+                    "{\n  \"model\": {\n    \"type\": \"minecraft:model\",\n    \"model\": \"ygocraft:item/" + name + "\"\n  }\n}\n");
+        }
+    }
     // =========================================================================== Classeur
 
     static void writeBinder(Path assets) throws IOException {

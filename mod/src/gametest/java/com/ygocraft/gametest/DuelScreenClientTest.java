@@ -334,6 +334,45 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(100);
             ctx.takeScreenshot("23_booster_aleatoire_ouvert");
 
+            // ---------------------------------------------------------------- monnaie : sacs d'argent et solde dans l'inventaire
+            int[] bags = world.getServer().computeOnServer(server -> {
+                var table = server.reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+                var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(server.overworld())
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, net.minecraft.world.phys.Vec3.ZERO)
+                        .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+                int[] n = new int[3];
+                for (int i = 0; i < 500; i++)
+                    for (var stack : table.getRandomItems(params)) {
+                        if (stack.getItem() == com.ygocraft.mod.item.YgoItems.MONEY_BAG_SMALL) n[0]++;
+                        if (stack.getItem() == com.ygocraft.mod.item.YgoItems.MONEY_BAG_MEDIUM) n[1]++;
+                        if (stack.getItem() == com.ygocraft.mod.item.YgoItems.MONEY_BAG_LARGE) n[2]++;
+                    }
+                return n;
+            });
+            System.out.println("YGOCraft gametest: money bags in 500 chests: " + bags[0] + " small, " + bags[1] + " medium, " + bags[2] + " large");
+            if (bags[0] < 30 || bags[0] > 140 || bags[1] < 5 || bags[1] > 70 || bags[2] > bags[1] || bags[1] > bags[0])
+                throw new AssertionError("Sacs d'argent dans les coffres : " + java.util.Arrays.toString(bags));
+            long[] bagUse = world.getServer().computeOnServer(server -> {
+                var player = server.getPlayerList().getPlayers().getFirst();
+                var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
+                long before = profile.wallet();
+                player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                        new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.MONEY_BAG_LARGE, 2));
+                player.getItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND)
+                        .use(player.level(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
+                player.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.MONEY_BAG_SMALL, 3));
+                player.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.MONEY_BAG_MEDIUM));
+                return new long[]{before, profile.wallet()};
+            });
+            long gained = bagUse[1] - bagUse[0];
+            if (gained < 400 || gained > 800) throw new AssertionError("Gros sac d'argent : +" + gained + " (400–800 attendu)");
+            ctx.waitFor(mc -> com.ygocraft.mod.client.screen.WalletHud.balance() == bagUse[1], 100);
+            ctx.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(
+                    net.minecraft.client.Minecraft.getInstance().player));
+            ctx.waitTicks(10);
+            ctx.takeScreenshot("38_inventaire_solde");
+            ctx.setScreen(() -> null);
+
             // ---------------------------------------------------------------- modèles 3D du Classeur et du Duel Disk
             ctx.setScreen(() -> null);
             world.getServer().runOnServer(server -> {

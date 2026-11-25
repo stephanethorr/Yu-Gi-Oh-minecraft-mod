@@ -73,6 +73,10 @@ public final class YgoClientNetworking {
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.contents(contents);
                 return;
             }
+            if (msg instanceof Message.WalletState wallet) {           // solde affiché à droite de l'inventaire
+                com.ygocraft.mod.client.screen.WalletHud.set(wallet.balance());
+                return;
+            }
             if (msg instanceof Message.DeckState deckState) {         // onglet Decks du Classeur
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(deckState);
                 return;

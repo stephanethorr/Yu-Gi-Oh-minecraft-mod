@@ -49,4 +49,27 @@ class EconomyTest {
         assertEquals(50, EconomyRules.daily(reloaded, CFG, d.plusDays(1)));
         assertEquals(100, reloaded.wallet());
     }
+
+    @Test
+    void moneyBagsAreRarerTheMoreTheyGiveAndRespectTheirRange() {
+        var bags = com.ygocraft.core.config.ServerConfig.MoneyBag.DEFAULTS;
+        java.util.SplittableRandom rng = new java.util.SplittableRandom(7);
+        java.util.Map<String, Integer> found = new java.util.HashMap<>();
+        for (int i = 0; i < 20_000; i++)
+            com.ygocraft.core.economy.MoneyBags.pickForChest(bags, rng).ifPresent(b -> found.merge(b.size(), 1, Integer::sum));
+        int small = found.getOrDefault("small", 0), medium = found.getOrDefault("medium", 0), large = found.getOrDefault("large", 0);
+        assertTrue(small > medium && medium > large && large > 0, "petit > moyen > gros : " + found);
+        assertTrue(large > 300 && large < 500, "gros ≈ 2 % : " + large);
+        for (var b : bags)
+            for (int i = 0; i < 200; i++) {
+                long a = com.ygocraft.core.economy.MoneyBags.amount(b, rng);
+                assertTrue(a >= b.min() && a <= b.max(), b.size() + " : " + a);
+            }
+        var parsed = com.ygocraft.core.config.ServerConfigParser.parse(new java.io.StringReader("""
+                {"economy": {"money_bags": {"large": {"chance": 5, "min": 900, "max": 100}}}}""")).config().economy().moneyBags();
+        var large2 = com.ygocraft.core.economy.MoneyBags.bySize(parsed, "large");
+        assertEquals(1.0, large2.chance(), "probabilité ramenée à 1");
+        assertEquals(900, large2.max(), "max jamais sous min");
+        assertEquals(0.20, com.ygocraft.core.economy.MoneyBags.bySize(parsed, "small").chance(), "absent : valeur par défaut");
+    }
 }

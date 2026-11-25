@@ -127,6 +127,9 @@ public sealed interface Message {
         }
     }
 
+    /** Solde du joueur (affiché à côté de l'inventaire), envoyé à la connexion et à chaque changement. */
+    record WalletState(long balance) implements S2C {}
+
     /** Pochette choisie par le joueur (identifiant de {@code Sleeves} ; validée par le serveur). */
     record SetSleeve(String sleeveId) implements C2S {}
 

@@ -175,6 +175,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         est rare ; ex. 25–50 / 100–200 / 400–800, probabilités 20 % / 7 % / 2 % par coffre, réglables) ; clic droit =
         crédité ; échange de monnaie dans l'écran d'échange (existe déjà) vérifié et affiché avec le nouveau symbole ;
         tests + captures.
+22h2. [ ] **Classeur : vendre les exemplaires en trop (au-delà de 3)** (demandé le 2026-11-25) : une carte possédée
+        en x3 sert dans tous les decks (inchangé) ; au-delà de 3 exemplaires, le joueur PEUT (jamais automatique)
+        échanger chaque exemplaire en trop contre 1 point de monnaie : bouton « vendre 1 » sur la carte (un par un) et
+        bouton « vendre tout le surplus » (toutes les cartes, ne garde que 3 de chaque) avec confirmation ; impossible
+        sous 4 exemplaires ; revalidé côté serveur sous le verrou du profil (cartes proposées dans un échange
+        exclues) ; tests + captures.
 22i. [ ] **Duel : Cimetières consultables, carte du dessus, cartes révélées** (demandé le 2026-11-25) : clic sur un
         Cimetière (le sien ou celui de l'adversaire) → panneau avec toutes ses cartes (détail au survol) ; la carte du
         dessus du Cimetière est affichée sur la zone (= la dernière carte envoyée) ; quand un effet ajoute une carte du

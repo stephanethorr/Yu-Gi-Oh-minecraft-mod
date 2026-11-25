@@ -57,7 +57,7 @@ public final class ServerConfigParser {
                 str(currency, "en", "Duel Points"), nonNegative(e, "starting_balance", 500, w),
                 nonNegative(e, "welcome_boosters", 3, w), nonNegative(e, "win_reward", 100, w),
                 nonNegative(e, "loss_reward", 30, w), nonNegative(e, "daily_login_reward", 50, w),
-                positive(e, "max_balance", 1_000_000, w));
+                positive(e, "max_balance", 1_000_000, w), moneyBags(obj(e, "money_bags"), w));
 
         JsonObject bo = obj(root, "boosters");
         List<String> categories = new ArrayList<>(strings(bo, "allowed_categories"));
@@ -105,6 +105,17 @@ public final class ServerConfigParser {
     }
 
 
+
+    /** {@code economy.money_bags} : {"small": {"chance": 0.2, "min": 25, "max": 50}, …} ; absent → valeurs par défaut. */
+    private static List<ServerConfig.MoneyBag> moneyBags(JsonObject o, List<String> w) {
+        List<ServerConfig.MoneyBag> out = new ArrayList<>();
+        for (ServerConfig.MoneyBag d : ServerConfig.MoneyBag.DEFAULTS) {
+            JsonObject b = obj(o, d.size());
+            out.add(new ServerConfig.MoneyBag(d.size(), chance(b, "chance", d.chance(), w),
+                    nonNegative(b, "min", (int) d.min(), w), nonNegative(b, "max", (int) d.max(), w)));
+        }
+        return out;
+    }
     /** Probabilité entre 0 et 1 (valeur hors limites ramenée dans l'intervalle, avec avertissement). */
     private static double chance(JsonObject o, String key, double def, List<String> w) {
         if (o == null || !o.has(key)) return def;

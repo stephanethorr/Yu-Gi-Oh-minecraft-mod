@@ -79,7 +79,7 @@ public final class ShopScreen extends Screen {
         cardHits.clear();
         Component title = Component.translatable("ygocraft.shop.title");
         g.text(font, title, 12, 10, GOLD, true);
-        g.text(font, Component.translatable("ygocraft.shop.wallet", state.wallet()), 12 + font.width(title) + 20, 10, DIM, true);
+        WalletHud.amount(g, font, state.wallet(), 12 + font.width(title) + 20, 9, GOLD);   // pièce + solde
         if (opening != null) drawOpening(g);
         else if (contents != null) drawContents(g);
         if (opening != null || contents != null) drawDetailPanel(g);

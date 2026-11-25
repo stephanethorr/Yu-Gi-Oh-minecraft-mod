@@ -36,8 +36,33 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     }
 
     public record Economy(String currencyNameFr, String currencyNameEn, long startingBalance, int welcomeBoosters,
-                          long winReward, long lossReward, long dailyLoginReward, long maxBalance) {
+                          long winReward, long lossReward, long dailyLoginReward, long maxBalance, java.util.List<MoneyBag> moneyBags) {
+        public Economy {
+            moneyBags = moneyBags == null ? MoneyBag.DEFAULTS : java.util.List.copyOf(moneyBags);
+        }
+
+        public Economy(String currencyNameFr, String currencyNameEn, long startingBalance, int welcomeBoosters,
+                       long winReward, long lossReward, long dailyLoginReward, long maxBalance) {
+            this(currencyNameFr, currencyNameEn, startingBalance, welcomeBoosters, winReward, lossReward, dailyLoginReward, maxBalance,
+                    MoneyBag.DEFAULTS);
+        }
+
         public StarterKit.Settings starter() { return new StarterKit.Settings(startingBalance, welcomeBoosters); }
+    }
+
+    /**
+     * Sac d'argent trouvé dans les coffres (non fabricable) : {@code chance} par coffre généré (0 à 1), montant tiré
+     * entre {@code min} et {@code max}. Plus il rapporte, plus il est rare.
+     */
+    public record MoneyBag(String size, double chance, long min, long max) {
+        public static final java.util.List<MoneyBag> DEFAULTS = java.util.List.of(
+                new MoneyBag("small", 0.20, 25, 50), new MoneyBag("medium", 0.07, 100, 200), new MoneyBag("large", 0.02, 400, 800));
+
+        public MoneyBag {
+            chance = Double.isNaN(chance) ? 0 : Math.max(0, Math.min(1, chance));
+            min = Math.max(0, min);
+            max = Math.max(min, max);
+        }
     }
 
     /** @param chestBoosterChance probabilité (0 à 1) de trouver un booster scellé dans un coffre généré */
