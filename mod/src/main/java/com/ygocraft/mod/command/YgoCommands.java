@@ -79,12 +79,12 @@ public final class YgoCommands {
                     CommandSourceStack src = ctx.getSource();
                     if (list.isEmpty()) return reply(src, "ygocraft.duel.list.empty");
                     src.sendSuccess(() -> Component.translatable("ygocraft.duel.list.title", list.size()), false);
-                    for (var d : list) {
-                        String target = d.names().getFirst();
+                    for (var duel : list) {
+                        String target = duel.names().getFirst();
                         Component watch = Component.translatable("ygocraft.duel.list.watch").withStyle(st -> st.withColor(0x55FF55)
                                 .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo spectate " + target)));
-                        src.sendSuccess(() -> Component.translatable("ygocraft.duel.list.entry", d.names().get(0), d.names().get(1),
-                                d.turn(), d.lifePoints0(), d.lifePoints1(), d.spectators()).append(" ").append(watch), false);
+                        src.sendSuccess(() -> Component.translatable("ygocraft.duel.list.entry", duel.names().get(0), duel.names().get(1),
+                                duel.turn(), duel.lifePoints0(), duel.lifePoints1(), duel.spectators()).append(" ").append(watch), false);
                     }
                     return list.size();
                 }))
