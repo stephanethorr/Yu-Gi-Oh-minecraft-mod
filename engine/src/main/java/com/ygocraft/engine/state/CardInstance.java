@@ -31,6 +31,7 @@ public final class CardInstance {
     private int defModifier;
     private Integer equippedToUid;
     private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
+    private int incarnation;
     final List<CardInstance> overlay = new ArrayList<>();   // unités de matériel Xyz attachées à cette carte
 
     CardInstance(int uid, CardData data, int owner, ZoneType zone) {
@@ -52,6 +53,11 @@ public final class CardInstance {
     public int attacksThisTurn() { return attacksThisTurn; }
     public Integer equippedToUid() { return equippedToUid; }
     public boolean properlySummoned() { return properlySummoned; }
+    /**
+     * Identité de la carte pour les effets : change quand elle change de zone ou est remise face verso. Une cible dont
+     * l'incarnation a changé entre l'activation et la résolution n'est plus la même carte (l'effet ne l'affecte pas).
+     */
+    public int incarnation() { return incarnation; }
     /** Unités de matériel Xyz attachées (vide pour les autres cartes). */
     public List<CardInstance> overlayUnits() { return List.copyOf(overlay); }
 
@@ -66,7 +72,10 @@ public final class CardInstance {
     }
 
     // ---- mutations (moteur uniquement) ----
-    public void setPosition(BattlePosition p) { this.position = p; }
+    public void setPosition(BattlePosition p) {
+        if (position != null && position.isFaceUp() && p != null && !p.isFaceUp()) incarnation++;   // remise face verso : nouvelle carte
+        this.position = p;
+    }
     public void setFaceUp(boolean faceUp) { this.faceUp = faceUp; }
     public void setTurnPlaced(int turn) { this.turnPlaced = turn; }
     public void markSummonedThisTurn() { this.summonedThisTurn = true; }
@@ -78,6 +87,7 @@ public final class CardInstance {
 
     void place(ZoneType zone, int controller, int sequence) {
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
+        if (this.zone != zone) incarnation++;                 // changer de zone = devenir une « nouvelle » carte
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;

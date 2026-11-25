@@ -1,4 +1,5 @@
 {
+  "ygocraft.select.fissure": "Égalité d'ATK : choisissez le monstre adverse à détruire",
   "ygocraft.duel.opponent_disconnected": "%s s'est déconnecté : le duel est en pause, il a %s s pour revenir (sinon il abandonne).",
   "ygocraft.duel.opponent_reconnected": "%s est revenu : le duel reprend.",
   "ygocraft.duel.rejoined": "Vous avez retrouvé votre duel.",

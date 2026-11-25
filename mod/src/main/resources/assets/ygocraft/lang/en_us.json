@@ -1,4 +1,5 @@
 {
+  "ygocraft.select.fissure": "ATK tie: choose the opponent's monster to destroy",
   "ygocraft.duel.opponent_disconnected": "%s disconnected: the duel is paused, they have %s s to come back (otherwise they forfeit).",
   "ygocraft.duel.opponent_reconnected": "%s is back: the duel resumes.",
   "ygocraft.duel.rejoined": "You are back in your duel.",

@@ -17,7 +17,6 @@ import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
 
-import java.util.Comparator;
 import java.util.List;
 
 import static com.ygocraft.engine.card.MonsterRace.*;
@@ -55,9 +54,16 @@ public final class LobScripts {
                 ctx -> ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy)));
         // Fissure : Destroy the 1 face-up monster your opponent controls that has the lowest ATK.
         r.register(spell(66788016L, ctx -> !opponentFaceUpMonsters(ctx).isEmpty(), Targeting.NONE,
-                ctx -> opponentFaceUpMonsters(ctx).stream()
-                        .min(Comparator.comparingInt(ctx::effectiveAtk))   // TODO : choix du joueur si égalité
-                        .ifPresent(ctx::destroy)));
+                ctx -> {
+                    List<CardInstance> faceUp = opponentFaceUpMonsters(ctx);
+                    if (faceUp.isEmpty()) return;
+                    int lowest = faceUp.stream().mapToInt(ctx::effectiveAtk).min().orElseThrow();
+                    List<CardInstance> tied = faceUp.stream().filter(c -> ctx.effectiveAtk(c) == lowest).toList();
+                    // égalité : le joueur qui active Fissure choisit lequel détruire
+                    CardInstance victim = tied.size() == 1 ? tied.getFirst()
+                            : ctx.select("ygocraft.select.fissure", tied, 1, 1).getFirst();
+                    ctx.destroy(victim);
+                }));
         // Remove Trap : Target 1 face-up Trap on the field ; destroy it.
         r.register(spell(51482758L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpTrap()),
                 ctx -> destroyIfValid(ctx, ctx.target(0))));

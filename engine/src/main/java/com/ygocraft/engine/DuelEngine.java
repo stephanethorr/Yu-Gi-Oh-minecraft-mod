@@ -509,7 +509,8 @@ public final class DuelEngine {
         if (e.hardOncePerTurn()) hardOptUsed.add(player + ":" + c.data.id() + ":" + e.key());
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         e.cost().pay(new Ctx(c, player, targets));
-        ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids());
+        List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
+        ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids(), incarnations);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
 
@@ -599,7 +600,7 @@ public final class DuelEngine {
         if (!fizzled) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
-                e.resolution().resolve(new Ctx(src, link.controller(), targets, answers));
+                e.resolution().resolve(new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations()));
             } catch (NeedSelection n) {
                 pendingSelect = n.request;
                 return false;
@@ -1133,7 +1134,7 @@ public final class DuelEngine {
             this.controller = controller;
             this.targets = targets;
             this.answers = answers;
-            for (CardInstance t : targets) targetZones.put(t.uid, t.zone());
+            for (CardInstance t : targets) if (t != null) targetZones.put(t.uid, t.zone());
         }
 
         @Override public List<CardInstance> select(int player, String promptKey, List<CardInstance> candidates, int min, int max) {
@@ -1157,8 +1158,22 @@ public final class DuelEngine {
         @Override public int effectiveAtk(CardInstance c) { return DuelEngine.this.effectiveAtk(c); }
         @Override public int effectiveDef(CardInstance c) { return DuelEngine.this.effectiveDef(c); }
 
+        /** Incarnation de chaque cible au moment de l'activation (uid → incarnation). */
+        private final Map<Integer, Integer> expectedIncarnation = new HashMap<>();
+
+        Ctx expect(List<Integer> uids, List<Integer> incarnations) {
+            for (int i = 0; i < Math.min(uids.size(), incarnations.size()); i++) expectedIncarnation.put(uids.get(i), incarnations.get(i));
+            return this;
+        }
+
+        /**
+         * Une cible est encore valide si c'est toujours « la même carte » qu'à l'activation : même incarnation (elle n'a
+         * pas quitté sa zone puis été remise, ni été remise face verso). Une carte retournée dans le deck n'existe plus.
+         */
         @Override public boolean isStillValidTarget(CardInstance t) {
-            // simplification : même zone qu'à l'activation (TODO : identité « nouvelle carte » complète)
+            if (t == null || state.card(t.uid) != t) return false;
+            Integer expected = expectedIncarnation.get(t.uid);
+            if (expected != null) return expected == t.incarnation();
             return targetZones.get(t.uid) == t.zone();
         }
 
