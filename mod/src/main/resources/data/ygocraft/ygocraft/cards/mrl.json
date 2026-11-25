@@ -1,0 +1,2901 @@
+{
+  "format": 1,
+  "set": "MRL",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-11-25",
+  "cards": [
+    {
+      "id": 53183600,
+      "set_number": "MRL-000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blue-Eyes Toon Dragon",
+        "fr": "Dragon Toon aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 2 monsters, while you control \"Toon World\". Cannot attack the turn it is Special Summoned. You must pay 500 LP to declare an attack with this monster. If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en Sacrifiant 2 monstres, tant que vous contrôlez \"Monde des Toons\". Ne peut pas attaquer le tour où elle est Invoquée Spécialement. Vous devez payer 500 LP pour déclarer une attaque avec ce monstre. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Peut attaquer directement votre adversaire, sauf s'il contrôle un monstre Toon, auquel cas cette carte doit cibler un monstre Toon avec ses attaques."
+      },
+      "image": {
+        "id": 53183600
+      }
+    },
+    {
+      "id": 36039163,
+      "set_number": "MRL-001",
+      "rarity": "common",
+      "name": {
+        "en": "Penguin Knight",
+        "fr": "Chevalier Pingouin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 900,
+      "def": 800,
+      "text": {
+        "en": "When this card is sent directly from your Deck to the Graveyard by an effect of a card controlled by your opponent, unite your Graveyard cards and your own Deck, shuffle them and form a new Deck.",
+        "fr": "Lorsque cette carte est directement envoyée de votre Deck au Cimetière par l'effet d'une carte de votre adversaire, regroupez vos cartes du Cimetière et celles de votre Deck, mélangez-les et formez un nouveau Deck."
+      },
+      "image": {
+        "id": 36039163
+      }
+    },
+    {
+      "id": 40619825,
+      "set_number": "MRL-002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Axe of Despair",
+        "fr": "Hache du Désespoir"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "(This card is always treated as an \"Archfiend\" card.)\nThe equipped monster gains 1000 ATK. When this card is sent from the field to the Graveyard: You can Tribute 1 monster; place this card on the top of your Deck.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nLe monstre équipé gagne 1000 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez Sacrifier 1 monstre ; placez cette carte au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 40619825
+      }
+    },
+    {
+      "id": 65169794,
+      "set_number": "MRL-003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Pendant",
+        "fr": "Pendentif Noir"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK. When this card is sent from the field to the Graveyard: Inflict 500 damage to your opponent.",
+        "fr": "Le monstre équipé gagne 500 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 65169794
+      }
+    },
+    {
+      "id": 38552107,
+      "set_number": "MRL-004",
+      "rarity": "common",
+      "name": {
+        "en": "Horn of Light",
+        "fr": "Corne de Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Increase the DEF of a monster equipped with this card by 800 points. When this card is sent from the field to the Graveyard, if you pay 500 Life Points, this card returns to the top of your Deck.",
+        "fr": "Un monstre équipé de cette carte augmente sa DEF de 800 points. Lorsque cette carte est envoyée du Terrain au Cimetière, vous pouvez la renvoyer sur le dessus de votre Deck en payant 500 Life Points."
+      },
+      "image": {
+        "id": 38552107
+      }
+    },
+    {
+      "id": 99597615,
+      "set_number": "MRL-005",
+      "rarity": "common",
+      "name": {
+        "en": "Malevolent Nuzzler",
+        "fr": "Nuzzler Maléfique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 700 ATK. When this card is sent from the field to the Graveyard: You can pay 500 LP; place this card on the top of your Deck.",
+        "fr": "Le monstre équipé gagne 700 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez payer 500 LP ; placez cette carte au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 99597615
+      }
+    },
+    {
+      "id": 18807108,
+      "set_number": "MRL-006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Spellbinding Circle",
+        "fr": "Cercle Envoûtant"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster your opponent controls; it cannot attack or change its battle position. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre contrôlé par votre adversaire ; il ne peut ni attaquer ni changer sa position de combat. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 18807108
+      }
+    },
+    {
+      "id": 55998462,
+      "set_number": "MRL-007",
+      "rarity": "common",
+      "name": {
+        "en": "Metal Fish",
+        "fr": "Poisson Métallique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "machine",
+      "level": 5,
+      "atk": 1600,
+      "def": 1900,
+      "text": {
+        "en": "A metal fish with a razor-sharp caudal fin.",
+        "fr": "Poisson métallique muni d'une nageoire caudale acérée comme une lame de rasoir."
+      },
+      "image": {
+        "id": 55998462
+      }
+    },
+    {
+      "id": 11324436,
+      "set_number": "MRL-008",
+      "rarity": "common",
+      "name": {
+        "en": "Electric Snake",
+        "fr": "Serpent Électrique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 3,
+      "atk": 800,
+      "def": 900,
+      "text": {
+        "en": "When this card is discarded from your hand to the Graveyard by an effect of a card controlled by your opponent, draw 2 cards from your Deck.",
+        "fr": "Lorsque cette carte est envoyé directement de votre main au Cimetière par l'effet d'une carte de votre adversaire, piochez 2 cartes de votre Deck."
+      },
+      "image": {
+        "id": 11324436
+      }
+    },
+    {
+      "id": 73081602,
+      "set_number": "MRL-009",
+      "rarity": "common",
+      "name": {
+        "en": "Queen Bird",
+        "fr": "Reine Oiseau"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "This monster attacks enemies using its huge beak.",
+        "fr": "Ce monstre attaque ses ennemis de son énorme bec."
+      },
+      "image": {
+        "id": 73081602
+      }
+    },
+    {
+      "id": 95174353,
+      "set_number": "MRL-010",
+      "rarity": "rare",
+      "name": {
+        "en": "Ameba",
+        "fr": "Ameba"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 1,
+      "atk": 300,
+      "def": 350,
+      "text": {
+        "en": "When the control of this face-up card on the field shifts to your opponent, inflict 2000 points of damage to your opponent's Life Points. This effect can only be used once as long as this card remains face-up on the field.",
+        "fr": "Lorsque cette carte est face recto sur le Terrain et qu'elle passe sous le contrôle de votre adversaire, infligez 2000 points de Dommages Directs à ses Life Points. Cet effet ne peut être utilisé qu'une seule fois tant que cette carte reste face recto sur le Terrain."
+      },
+      "image": {
+        "id": 95174353
+      }
+    },
+    {
+      "id": 20624263,
+      "set_number": "MRL-011",
+      "rarity": "common",
+      "name": {
+        "en": "Peacock",
+        "fr": "Paon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 5,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "A large peacock that launches its feathers in a lethal attack.",
+        "fr": "Ce redoutable paon géant attaque en utilisant ses plumes comme projectiles."
+      },
+      "image": {
+        "id": 20624263
+      }
+    },
+    {
+      "id": 93013676,
+      "set_number": "MRL-012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Maha Vailo",
+        "fr": "Maha Vailo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1550,
+      "def": 1400,
+      "text": {
+        "en": "This card gains 500 ATK for each Equip Card equipped to this card.",
+        "fr": "Gagne 500 ATK pour chaque Carte d'Équipement équipée à cette carte."
+      },
+      "image": {
+        "id": 93013676
+      }
+    },
+    {
+      "id": 47879985,
+      "set_number": "MRL-013",
+      "rarity": "common",
+      "name": {
+        "en": "Guardian of the Throne Room",
+        "fr": "Gardien de la Salle du Trône"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1650,
+      "def": 1600,
+      "text": {
+        "en": "A robot guard built to protect throne rooms, it is armed with homing missiles.",
+        "fr": "Ce robot armé de missiles à tête chercheuse a été construit pour protéger la salle du trône."
+      },
+      "image": {
+        "id": 47879985
+      }
+    },
+    {
+      "id": 46534755,
+      "set_number": "MRL-014",
+      "rarity": "common",
+      "name": {
+        "en": "Fire Kraken",
+        "fr": "Kraken de Feu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "A squid that thrives on fire and heat.",
+        "fr": "Même dans l'eau, ce calamar reste incandescent."
+      },
+      "image": {
+        "id": 46534755
+      }
+    },
+    {
+      "id": 32539892,
+      "set_number": "MRL-015",
+      "rarity": "common",
+      "name": {
+        "en": "Minar",
+        "fr": "Minar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 850,
+      "def": 750,
+      "text": {
+        "en": "When this card is discarded directly from your hand to the Graveyard by an effect of a card controlled by your opponent, inflict 1000 points of damage to your opponent's Life Points.",
+        "fr": "Lorsque cette carte est envoyée directement de votre main au Cimetière par l'effet d'une carte de votre adversaire, infligez 1000 points de Dommages Directs à ses Life Points."
+      },
+      "image": {
+        "id": 32539892
+      }
+    },
+    {
+      "id": 95744531,
+      "set_number": "MRL-016",
+      "rarity": "common",
+      "name": {
+        "en": "Griggle",
+        "fr": "Griggle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 1,
+      "atk": 350,
+      "def": 300,
+      "text": {
+        "en": "When the control of this face-up card on the field shifts to your opponent, increase your Life Points by 3000 points. This effect can only be used once as long as this card remains face-up on the field.",
+        "fr": "Lorsque cette carte est face recto sur le Terrain et qu'elle passe sous le contrôle de votre adversaire, augmentez vos Life Points de 3000 points. Cet effet ne peut être utilisé qu'une seule fois tant que cette carte reste face recto sur le Terrain."
+      },
+      "image": {
+        "id": 95744531
+      }
+    },
+    {
+      "id": 56789759,
+      "set_number": "MRL-017",
+      "rarity": "common",
+      "name": {
+        "en": "Tyhone #2",
+        "fr": "Tyhone N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 6,
+      "atk": 1700,
+      "def": 1900,
+      "text": {
+        "en": "A crimson dragon that spits fireballs to create a blazing sea of fire.",
+        "fr": "Ce dragon pourpre crache des boules de feu pour créer une mer de flammes."
+      },
+      "image": {
+        "id": 56789759
+      }
+    },
+    {
+      "id": 14015067,
+      "set_number": "MRL-018",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient One of the Deep Forest",
+        "fr": "L'Ancien de la Forêt"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 6,
+      "atk": 1800,
+      "def": 1900,
+      "text": {
+        "en": "This creature adopts the form of a white goat living in the forest, but is actually a Forest Elder.",
+        "fr": "Cette créature prend la forme d'une chèvre blanche, mais il s'agit en fait d'un Ancien de la forêt."
+      },
+      "image": {
+        "id": 14015067
+      }
+    },
+    {
+      "id": 35565537,
+      "set_number": "MRL-019",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Witch",
+        "fr": "Dark Witch"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1800,
+      "def": 1700,
+      "text": {
+        "en": "A popular creature in mythology that delivers fatal attacks with a sharp spear.",
+        "fr": "Cette créature de la mythologie des abysses transperce le corps de ses ennemis avec sa lance acérée."
+      },
+      "image": {
+        "id": 35565537
+      }
+    },
+    {
+      "id": 72053645,
+      "set_number": "MRL-020",
+      "rarity": "common",
+      "name": {
+        "en": "Weather Report",
+        "fr": "Bulletin Météo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 950,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: Destroys all of your opponent's face-up \"Swords of Revealing Light\" on the field. If \"Swords of Revealing Light\" is destroyed, you can perform your Battle Phase twice this turn (or your next turn, if activated during your opponent's turn).",
+        "fr": "FLIP : Détruisez toutes les \"Épées de Révélation de la Lumière\" face recto sur le Terrain de votre adversaire. Si \"Épées de Révélation de la Lumière\" est détruite, vous pouvez réaliser deux Battles Phases durant ce tour (ou durant votre prochain tour, si l'effet est Activé durant le tour de votre adversaire)."
+      },
+      "image": {
+        "id": 72053645
+      }
+    },
+    {
+      "id": 34442949,
+      "set_number": "MRL-021",
+      "rarity": "common",
+      "name": {
+        "en": "Mechanical Snail",
+        "fr": "Escargot Mécanique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "A cyborg snail that still travels at a slow pace.",
+        "fr": "Bien que mécanisé, cet escargot se déplace encore lentement."
+      },
+      "image": {
+        "id": 34442949
+      }
+    },
+    {
+      "id": 96981563,
+      "set_number": "MRL-022",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Turtle Who Feeds on Flames",
+        "fr": "Tortue Géante Mangeuse de Flammes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 5,
+      "atk": 1400,
+      "def": 1800,
+      "text": {
+        "en": "A crimson-shelled tortoise that feeds on flames.",
+        "fr": "Cette tortue à la carapace écarlate se nourrit de flammes."
+      },
+      "image": {
+        "id": 96981563
+      }
+    },
+    {
+      "id": 93108297,
+      "set_number": "MRL-023",
+      "rarity": "common",
+      "name": {
+        "en": "Liquid Beast",
+        "fr": "Bête Liquéfiée"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 950,
+      "def": 800,
+      "text": {
+        "en": "A liquid life form that thrives on water.",
+        "fr": "Cette forme de vie presque liquide vit habituellement dans un milieu aquatique."
+      },
+      "image": {
+        "id": 93108297
+      }
+    },
+    {
+      "id": 81863068,
+      "set_number": "MRL-024",
+      "rarity": "rare",
+      "name": {
+        "en": "Hiro's Shadow Scout",
+        "fr": "Éclaireur de Hiro"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 650,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Your opponent draws 3 cards. Both players look at the cards. If there are any Spell Cards among them, discard all those Spell Card(s) to the Graveyard.",
+        "fr": "FLIP : Votre adversaire pioche 3 cartes, les révèle et défausse immédiatement au Cimetière toutes les Cartes Magie trouvées."
+      },
+      "image": {
+        "id": 81863068
+      }
+    },
+    {
+      "id": 54579801,
+      "set_number": "MRL-025",
+      "rarity": "common",
+      "name": {
+        "en": "High Tide Gyojin",
+        "fr": "Gyojin du Raz-de-Marée"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1650,
+      "def": 1300,
+      "text": {
+        "en": "A very agile half-fish warrior known for its relentless attacks.",
+        "fr": "Cet homme-poisson est un guerrier très agile connu pour ses attaques implacables."
+      },
+      "image": {
+        "id": 54579801
+      }
+    },
+    {
+      "id": 3056267,
+      "set_number": "MRL-026",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Invader of the Throne",
+        "fr": "Usurpatrice du Trône"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1350,
+      "def": 1700,
+      "text": {
+        "en": "FLIP: Select 1 monster on your opponent's side of the field and switch control of it with this card. This effect cannot be activated during the Battle Phase.",
+        "fr": "FLIP : Sélectionnez 1 monstre de votre adversaire et échangez-le avec celui-ci. Cette effet ne peut pas être Activé durant la Battle Phase."
+      },
+      "image": {
+        "id": 3056267
+      }
+    },
+    {
+      "id": 91996584,
+      "set_number": "MRL-027",
+      "rarity": "common",
+      "name": {
+        "en": "Whiptail Crow",
+        "fr": "Corbeau à Fouet"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1650,
+      "def": 1600,
+      "text": {
+        "en": "Attacks from the skies with a whip-like tail.",
+        "fr": "Attaque du ciel avec une queue en forme de fouet."
+      },
+      "image": {
+        "id": 91996584
+      }
+    },
+    {
+      "id": 3797883,
+      "set_number": "MRL-028",
+      "rarity": "super_short_print",
+      "name": {
+        "en": "Slot Machine",
+        "fr": "Machine à Sous"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 7,
+      "atk": 2000,
+      "def": 2300,
+      "text": {
+        "en": "The machine's ability is said to vary according to its slot results.",
+        "fr": "On dit que les capacités de cette machine varient en fonction de ses résultats."
+      },
+      "image": {
+        "id": 3797883
+      }
+    },
+    {
+      "id": 64631466,
+      "set_number": "MRL-029",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Relinquished",
+        "fr": "Le Renoncé"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Black Illusion Ritual\". Once per turn: You can target 1 monster your opponent controls; equip that target to this card (max. 1). This card's ATK/DEF become equal to that equipped monster's. If this card would be destroyed by battle, destroy that equipped monster instead. While equipped with that monster, any battle damage you take from battles involving this card inflicts equal effect damage to your opponent.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel de la Noire Illusion\". Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; équipez la cible à cette carte (max. 1). L'ATK/DEF de cette carte deviennent égales à celles du monstre équipé. Si cette carte va être détruite au combat, détruisez le monstre équipé à la place. Tant qu'elle est équipée avec le monstre, les dommages de combat que vous recevez de combats impliquant cette carte infligent des dommages d'effet équivalents à votre adversaire."
+      },
+      "image": {
+        "id": 64631466
+      }
+    },
+    {
+      "id": 65570596,
+      "set_number": "MRL-030",
+      "rarity": "common",
+      "name": {
+        "en": "Red Archery Girl",
+        "fr": "Archère Pourpre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1400,
+      "def": 1500,
+      "text": {
+        "en": "A mermaid archer that hides in a protective shell, waiting for the right moment to strike.",
+        "fr": "Cette sirène archère dissimulée dans son coquillage protecteur attend le bon moment pour frapper."
+      },
+      "image": {
+        "id": 65570596
+      }
+    },
+    {
+      "id": 16762927,
+      "set_number": "MRL-031",
+      "rarity": "short_print",
+      "name": {
+        "en": "Gravekeeper's Servant",
+        "fr": "Serviteur des Protecteurs du Tombeau"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Your opponent must send 1 card from the top of their Deck to the Graveyard to declare an attack.",
+        "fr": "Votre adversaire doit envoyer au Cimetière 1 carte du dessus de son Deck pour déclarer une attaque."
+      },
+      "image": {
+        "id": 16762927
+      }
+    },
+    {
+      "id": 12470447,
+      "set_number": "MRL-032",
+      "rarity": "short_print",
+      "name": {
+        "en": "Curse of Fiend",
+        "fr": "Malédiction du Démon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Change the battle positions of all Attack Position monsters on the field to Defense Position and vice-versa. These positions cannot be changed during the turn this card is activated except by the effect of a Spell, Trap or Effect Monster Card. You can only activate this card during your Standby Phase.",
+        "fr": "Inversez les positions de combat de tous les monstres sur le Terrain. Ces positions ne peuvent être changées durant le tour où cette carte est Activée, sauf par l'effet d'une Carte Magie, Piège ou Monstre à Effet. Vous ne pouvez Activer cette carte que durant votre Standby Phase."
+      },
+      "image": {
+        "id": 12470447
+      }
+    },
+    {
+      "id": 70368879,
+      "set_number": "MRL-033",
+      "rarity": "common",
+      "name": {
+        "en": "Upstart Goblin",
+        "fr": "Gobelin Parvenu"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 1 card, then your opponent gains 1000 LP.",
+        "fr": "Piochez 1 carte, puis votre adversaire gagne 1000 LP."
+      },
+      "image": {
+        "id": 70368879
+      }
+    },
+    {
+      "id": 82003859,
+      "set_number": "MRL-034",
+      "rarity": "super_short_print",
+      "name": {
+        "en": "Toll",
+        "fr": "Péage"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each player must pay 500 Life Points to declare an attack.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, vous et votre adversaire ne pouvez attaquer sans payer 500 Life Points pour chacune des attaques des monstres."
+      },
+      "image": {
+        "id": 82003859
+      }
+    },
+    {
+      "id": 18591904,
+      "set_number": "MRL-035",
+      "rarity": "common",
+      "name": {
+        "en": "Final Destiny",
+        "fr": "Destin Final"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 5 cards from your hand. Destroy all cards on the field.",
+        "fr": "Défaussez 5 cartes de votre main pour détruire toutes les cartes sur le Terrain."
+      },
+      "image": {
+        "id": 18591904
+      }
+    },
+    {
+      "id": 45986603,
+      "set_number": "MRL-036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Snatch Steal",
+        "fr": "Vol à l'Arraché"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a monster your opponent controls. Take control of the equipped monster. During each of your opponent's Standby Phases: They gain 1000 Life Points.",
+        "fr": "Équipable uniquement à un monstre contrôlé par votre adversaire. Prenez le contrôle du monstre équipé. Durant chacune des Standby Phases de votre adversaire : il gagne 1000 Life Points."
+      },
+      "image": {
+        "id": 45986603
+      }
+    },
+    {
+      "id": 81380218,
+      "set_number": "MRL-037",
+      "rarity": "common",
+      "name": {
+        "en": "Chorus of Sanctuary",
+        "fr": "Chœur du Sanctuaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Increase the DEF of all Defense Position monsters by 500 points.",
+        "fr": "Augmente la DEF de tous les monstres en Position de Défense de 500 points."
+      },
+      "image": {
+        "id": 81380218
+      }
+    },
+    {
+      "id": 17375316,
+      "set_number": "MRL-038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Confiscation",
+        "fr": "Confiscation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 Life Points. Look at your opponent's hand, select 1 card in it and discard that card.",
+        "fr": "Payez 1000 Life Points pour regarder la main de votre adversaire. Sélectionnez 1 carte et défaussez-la au Cimetière."
+      },
+      "image": {
+        "id": 17375316
+      }
+    },
+    {
+      "id": 44763025,
+      "set_number": "MRL-039",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Delinquent Duo",
+        "fr": "Duo de Délinquants"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 LP; your opponent discards 1 random card, and if they have any other cards in their hand, discard 1 more card of their choice.",
+        "fr": "Payez 1000 LP ; votre adversaire défausse 1 carte au hasard, et s'il a d'autres cartes dans sa main, il défausse 1 carte supplémentaire de son choix."
+      },
+      "image": {
+        "id": 44763025
+      }
+    },
+    {
+      "id": 80168720,
+      "set_number": "MRL-040",
+      "rarity": "super_short_print",
+      "name": {
+        "en": "Darkness Approaches",
+        "fr": "Approche des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 2 cards from your hand. Select 1 face-up monster and change it to face-down Defense Position.",
+        "fr": "Défaussez 2 cartes de votre main. Sélectionnez 1 monstre face recto et retournez-le face verso sans changer sa position de combat."
+      },
+      "image": {
+        "id": 80168720
+      }
+    },
+    {
+      "id": 17653779,
+      "set_number": "MRL-041",
+      "rarity": "short_print",
+      "name": {
+        "en": "Fairy's Hand Mirror",
+        "fr": "Miroir de Fée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent activates a Spell Card that targets exactly 1 monster (and no other cards) on the field: Target another card that would be an appropriate target; that Spell now targets the new target.",
+        "fr": "Lorsque votre adversaire active une Carte Magie qui cible exactement 1 monstre (et aucune autre carte) sur le Terrain : ciblez une autre carte qui serait une cible appropriée ; la Magie cible maintenant la nouvelle cible."
+      },
+      "image": {
+        "id": 17653779
+      }
+    },
+    {
+      "id": 43641473,
+      "set_number": "MRL-042",
+      "rarity": "short_print",
+      "name": {
+        "en": "Tailor of the Fickle",
+        "fr": "Tailleur de l'Indécis"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Switch 1 Equip Card equipped to a monster to another correct target.",
+        "fr": "Sélectionnez 1 Carte d'Équipement et transférez-la sur une nouvelle cible valide."
+      },
+      "image": {
+        "id": 43641473
+      }
+    },
+    {
+      "id": 70046172,
+      "set_number": "MRL-043",
+      "rarity": "rare",
+      "name": {
+        "en": "Rush Recklessly",
+        "fr": "Charge Intrépide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 700 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 700 ATK."
+      },
+      "image": {
+        "id": 70046172
+      }
+    },
+    {
+      "id": 16430187,
+      "set_number": "MRL-044",
+      "rarity": "common",
+      "name": {
+        "en": "The Reliable Guardian",
+        "fr": "Le Gardien Fiable"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Increase 1 face-up monster's DEF by 700 points until the end of this turn.",
+        "fr": "Augmente la DEF d'1 monstre de 700 points durant le tour où cette carte est Activée."
+      },
+      "image": {
+        "id": 16430187
+      }
+    },
+    {
+      "id": 42829885,
+      "set_number": "MRL-045",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Forceful Sentry",
+        "fr": "La Sentinelle Inflexible"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Look at your opponent's hand. Select 1 card among them and return it to his/her Deck. The Deck is then shuffled.",
+        "fr": "Regardez la main de votre adversaire, sélectionnez 1 carte et renvoyez-la dans le Deck de son propriétaire. Mélangez ensuite le Deck."
+      },
+      "image": {
+        "id": 42829885
+      }
+    },
+    {
+      "id": 79323590,
+      "set_number": "MRL-046",
+      "rarity": "common",
+      "name": {
+        "en": "Chain Energy",
+        "fr": "Énergie en Chaîne"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each player must pay 500 Life Points per card to Normal Summon, Special Summon, Set or activate cards from his/her respective hand.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, vous et votre adversaire devez payer 500 Life Points par carte Invoquée/Activée ou Posée de vos mains respectives."
+      },
+      "image": {
+        "id": 79323590
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "MRL-047",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 42703248,
+      "set_number": "MRL-048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Giant Trunade",
+        "fr": "Tornade Géante"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Return all Spell and Trap Cards on the field to the hand.",
+        "fr": "Renvoyez toutes les Cartes Magie/Piège sur le Terrain à la main."
+      },
+      "image": {
+        "id": 42703248
+      }
+    },
+    {
+      "id": 74191942,
+      "set_number": "MRL-049",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Painful Choice",
+        "fr": "Choix Douloureux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 5 cards from your Deck and show them to your opponent. Your opponent selects 1 card among them. Add that card to your hand and discard the remaining cards to the Graveyard.",
+        "fr": "Sélectionnez 5 cartes de votre Deck et révélez-les à votre adversaire. Votre adversaire sélectionne 1 carte parmi elles. Ajoutez cette carte à votre main et défaussez les autres."
+      },
+      "image": {
+        "id": 74191942
+      }
+    },
+    {
+      "id": 596051,
+      "set_number": "MRL-050",
+      "rarity": "common",
+      "name": {
+        "en": "Snake Fang",
+        "fr": "Crochet de Serpent"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Decrease 1 selected monster's DEF by 500 points during the turn this card is activated.",
+        "fr": "Diminuez la DEF du monstre sélectionné de 500 points durant le tour où cette carte est Activée."
+      },
+      "image": {
+        "id": 596051
+      }
+    },
+    {
+      "id": 41426869,
+      "set_number": "MRL-051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Illusion Ritual",
+        "fr": "Rituel de la Noire Illusion"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Relinquished\". You must also Tribute a monster from your hand or field whose Level is 1 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Le Renoncé\". Vous devez aussi Sacrifier un monstre depuis votre main ou Terrain dont le Niveau est min. 1."
+      },
+      "image": {
+        "id": 41426869
+      }
+    },
+    {
+      "id": 74637266,
+      "set_number": "MRL-052",
+      "rarity": "common",
+      "name": {
+        "en": "Octoberser",
+        "fr": "Octoberser"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 5,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "With the head of a fish and the legs of an octopus, this strange creature attacks enemies by flinging spears.",
+        "fr": "Avec sa tête de poisson et ses pattes de pieuvre, cet étrange personnage attaque ses ennemis avec des harpons."
+      },
+      "image": {
+        "id": 74637266
+      }
+    },
+    {
+      "id": 7892180,
+      "set_number": "MRL-053",
+      "rarity": "common",
+      "name": {
+        "en": "Psychic Kappa",
+        "fr": "Kappa Psychique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 400,
+      "def": 1000,
+      "text": {
+        "en": "An amphibian with a myriad of powers to shield it from enemy attacks.",
+        "fr": "Un monstre amphibien doté de nombreux pouvoirs qui le protége des attaques ennemies."
+      },
+      "image": {
+        "id": 7892180
+      }
+    },
+    {
+      "id": 64047146,
+      "set_number": "MRL-054",
+      "rarity": "rare",
+      "name": {
+        "en": "Horn of the Unicorn",
+        "fr": "Corne de l'Unicorne"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 700 ATK and DEF. When this card is sent from the field to the Graveyard: Return it to the top of the Deck.",
+        "fr": "Le monstre équipé gagne 700 ATK/DEF. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : renvoyez-la au-dessus du Deck."
+      },
+      "image": {
+        "id": 64047146
+      }
+    },
+    {
+      "id": 67284908,
+      "set_number": "MRL-055",
+      "rarity": "common",
+      "name": {
+        "en": "Labyrinth Wall",
+        "fr": "Mur du Labyrinthe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "These walls form a labyrinth with no exit for enemies.",
+        "fr": "Ce mur forme un labyrinthe sans issue pour les ennemis."
+      },
+      "image": {
+        "id": 67284908
+      }
+    },
+    {
+      "id": 63162310,
+      "set_number": "MRL-056",
+      "rarity": "common",
+      "name": {
+        "en": "Wall Shadow",
+        "fr": "Ombre du Mur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 7,
+      "atk": 1600,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned with \"Magical Labyrinth\".",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement avec \"Labyrinthe Magique\"."
+      },
+      "image": {
+        "id": 63162310
+      }
+    },
+    {
+      "id": 29692206,
+      "set_number": "MRL-057",
+      "rarity": "common",
+      "name": {
+        "en": "Twin Long Rods #2",
+        "fr": "Twin Long Rods N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 850,
+      "def": 700,
+      "text": {
+        "en": "An amphibious creature with two whip-like tails.",
+        "fr": "Cette amphibien utilise ses deux queues comme des fouets."
+      },
+      "image": {
+        "id": 29692206
+      }
+    },
+    {
+      "id": 15023985,
+      "set_number": "MRL-058",
+      "rarity": "common",
+      "name": {
+        "en": "Stone Ogre Grotto",
+        "fr": "Ogre de Granit Grotto"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "A behemoth shaped by giant boulders.",
+        "fr": "Béhémoth constitué de rochers géants."
+      },
+      "image": {
+        "id": 15023985
+      }
+    },
+    {
+      "id": 64389297,
+      "set_number": "MRL-059",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Labyrinth",
+        "fr": "Labyrinthe Magique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Labyrinth Wall\". You can Tribute the equipped monster; Special Summon \"Wall Shadow\" from your Deck.",
+        "fr": "Équipable uniquement à \"Mur du Labyrinthe\". Vous pouvez Sacrifier le monstre équipé ; Invoquez Spécialement \"Ombre du Mur\" depuis votre Deck."
+      },
+      "image": {
+        "id": 64389297
+      }
+    },
+    {
+      "id": 95051344,
+      "set_number": "MRL-060",
+      "rarity": "super_short_print",
+      "name": {
+        "en": "Eternal Rest",
+        "fr": "Repos Éternel"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters equipped with Equip Cards.",
+        "fr": "Détruisez tous les monstres équipés avec des Cartes d'Équipement."
+      },
+      "image": {
+        "id": 95051344
+      }
+    },
+    {
+      "id": 22046459,
+      "set_number": "MRL-061",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Megamorph",
+        "fr": "Mégamorphe"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "While your LP is lower than your opponent's, the equipped monster's ATK becomes double its original ATK. While your LP is higher, the equipped monster's ATK becomes half its original ATK.",
+        "fr": "Tant que vos LP sont inférieurs à ceux de votre adversaire, l'ATK du monstre équipé devient le double de son ATK d'origine. Tant que vos LP sont supérieurs, l'ATK du monstre équipé devient la moitié de son ATK d'origine."
+      },
+      "image": {
+        "id": 22046459
+      }
+    },
+    {
+      "id": 43417563,
+      "set_number": "MRL-062",
+      "rarity": "common",
+      "name": {
+        "en": "Commencement Dance",
+        "fr": "Danse Inaugurale"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Performance of Sword\". You must also Tribute monsters whose total Level Stars equal 6 or more from the field or your hand.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Performance de l'Épée\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 6."
+      },
+      "image": {
+        "id": 43417563
+      }
+    },
+    {
+      "id": 80811661,
+      "set_number": "MRL-063",
+      "rarity": "common",
+      "name": {
+        "en": "Hamburger Recipe",
+        "fr": "Recette de Hamburger"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Hungry Burger\". You must also Tribute monsters whose total Level Stars equal 6 or more from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire une Invocation Rituelle de \"Burger Affamé\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 6 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 80811661
+      }
+    },
+    {
+      "id": 15083728,
+      "set_number": "MRL-064",
+      "rarity": "common",
+      "name": {
+        "en": "House of Adhesive Tape",
+        "fr": "Maison du Ruban Adhésif"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If the DEF of a monster summoned by your opponent (excluding Special Summon) is 500 points or less, the monster is destroyed.",
+        "fr": "Lorsque votre adversaire fait une Invocation Normale ou une Invocation Flip d'un monstre avec une DEF de 500 points ou moins, ce monstre est détruit."
+      },
+      "image": {
+        "id": 15083728
+      }
+    },
+    {
+      "id": 42578427,
+      "set_number": "MRL-065",
+      "rarity": "common",
+      "name": {
+        "en": "Eatgaboon",
+        "fr": "Mangegaboon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If the ATK of a monster summoned by your opponent (excluding Special Summon) is 500 points or less, the monster is destroyed.",
+        "fr": "Lorsque votre adversaire fait une Invocation Normale ou une Invocation Flip d'un monstre avec une ATK de 500 points ou moins, ce monstre est détruit."
+      },
+      "image": {
+        "id": 42578427
+      }
+    },
+    {
+      "id": 76806714,
+      "set_number": "MRL-066",
+      "rarity": "common",
+      "name": {
+        "en": "Turtle Oath",
+        "fr": "Serment de la Tortue"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Crab Turtle\". You must also offer monsters whose total Level Stars equal 8 or more as a Tribute from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire une Invocation Rituelle de \"Crabe-Tortue\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 8 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 76806714
+      }
+    },
+    {
+      "id": 4849037,
+      "set_number": "MRL-067",
+      "rarity": "common",
+      "name": {
+        "en": "Performance of Sword",
+        "fr": "Performance de l'Épée"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1950,
+      "def": 1850,
+      "text": {
+        "en": "This monster can only be Ritual Summoned with the Ritual Spell Card, \"Commencement Dance\". You must also offer monsters whose total Level Stars equal 6 or more as a Tribute from the field or your hand.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Danse Inaugurale\"."
+      },
+      "image": {
+        "id": 4849037
+      }
+    },
+    {
+      "id": 30243636,
+      "set_number": "MRL-068",
+      "rarity": "common",
+      "name": {
+        "en": "Hungry Burger",
+        "fr": "Burger Affamé"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 1850,
+      "text": {
+        "en": "This monster can only be Ritual Summoned with the Ritual Spell Card, \"Hamburger Recipe\". You must also Tribute monsters whose total Level Stars equal 6 or more from the field or your hand.",
+        "fr": "Ce monstre ne peut être Invoqué que par Invocation Rituelle avec la Carte Magie Rituelle, \"Recette de Hamburger\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 6 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 30243636
+      }
+    },
+    {
+      "id": 91782219,
+      "set_number": "MRL-069",
+      "rarity": "common",
+      "name": {
+        "en": "Crab Turtle",
+        "fr": "Crabe-Tortue"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 8,
+      "atk": 2550,
+      "def": 2500,
+      "text": {
+        "en": "This monster can only be Ritual Summoned with the Ritual Spell Card, \"Turtle Oath\". You must also offer monsters whose total Level Stars equal 8 or more as a Tribute from the field or your hand.",
+        "fr": "Ce monstre ne peut être Invoqué que par Invocation Rituelle avec la Carte Magie Rituelle, \"Serment de la Tortue\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 8 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 91782219
+      }
+    },
+    {
+      "id": 2964201,
+      "set_number": "MRL-070",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu-Ran",
+        "fr": "Ryu-Ran"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2200,
+      "def": 2600,
+      "text": {
+        "en": "A vicious little dragon sheltered in an egg that looks deceptively harmless.",
+        "fr": "Ce féroce petit dragon se cache dans un œuf à l'air faussement inoffensif."
+      },
+      "image": {
+        "id": 2964201
+      }
+    },
+    {
+      "id": 38369349,
+      "set_number": "MRL-071",
+      "rarity": "rare",
+      "name": {
+        "en": "Manga Ryu-Ran",
+        "fr": "Manga Ryu-Ran"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2200,
+      "def": 2600,
+      "text": {
+        "en": "(This card is always treated as a \"Toon\" card.)\nCannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 2 monsters, while you control \"Toon World\". Cannot attack the turn it is Special Summoned. You must pay 500 LP to declare an attack with this monster. If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Toon\".)\nNi Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en Sacrifiant 2 monstres, tant que vous contrôlez \"Monde des Toons\". Ne peut pas attaquer le tour où elle est Invoquée Spécialement. Vous devez payer 500 LP pour déclarer une attaque avec ce monstre. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Peut attaquer directement votre adversaire, sauf s'il contrôle un monstre Toon, auquel cas cette carte doit cibler un monstre Toon avec ses attaques."
+      },
+      "image": {
+        "id": 38369349
+      }
+    },
+    {
+      "id": 65458948,
+      "set_number": "MRL-072",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Toon Mermaid",
+        "fr": "Sirène Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1400,
+      "def": 1500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand), while you control \"Toon World\". Cannot attack the turn it is Special Summoned. You must pay 500 LP to declare an attack with this monster. If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main), tant que vous contrôlez \"Monde des Toons\". Ne peut pas attaquer le tour où elle est Invoquée Spécialement. Vous devez payer 500 LP pour déclarer une attaque avec ce monstre. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Peut attaquer directement votre adversaire, sauf s'il contrôle un monstre Toon, auquel cas cette carte doit cibler un monstre Toon avec ses attaques."
+      },
+      "image": {
+        "id": 65458948
+      }
+    },
+    {
+      "id": 91842653,
+      "set_number": "MRL-073",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Toon Summoned Skull",
+        "fr": "Crâne Invoqué Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "(This card is always treated as an \"Archfiend\" card.)\nCannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 1 monster, while you control \"Toon World\". Cannot attack the turn it is Special Summoned. You must pay 500 LP to declare an attack with this monster. If \"Toon World\" on the field is destroyed, destroy this card. Can attack your opponent directly, unless they control a Toon monster, in which case this card must target a Toon monster for its attacks.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nNi Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en Sacrifiant 1 monstre, tant que vous contrôlez \"Monde des Toons\". Ne peut pas attaquer le tour où elle est Invoquée Spécialement. Vous devez payer 500 LP pour déclarer une attaque avec ce monstre. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Peut attaquer directement votre adversaire, sauf s'il contrôle un monstre Toon, auquel cas cette carte doit cibler un monstre Toon avec ses attaques."
+      },
+      "image": {
+        "id": 91842653
+      }
+    },
+    {
+      "id": 90020065,
+      "set_number": "MRL-074",
+      "rarity": "short_print",
+      "name": {
+        "en": "Jigen Bakudan",
+        "fr": "Jigen Bakudan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 200,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: After this card is flipped, Tribute it during your Standby Phase to destroy all monsters you control and inflict damage equal to half of the total ATK of the destroyed cards (excluding this monster) to your opponent.",
+        "fr": "FLIP : Une fois que cette carte est retournée, sacrifiez-la durant votre Standby Phase pour détruire tous les monstres de votre Terrain et infligez aux Life Points de votre adversaire des dommages égaux à la moitié du total des ATK des monstres détruits (ce monstre exclu)."
+      },
+      "image": {
+        "id": 90020065
+      }
+    },
+    {
+      "id": 62397231,
+      "set_number": "MRL-075",
+      "rarity": "rare",
+      "name": {
+        "en": "Hyozanryu",
+        "fr": "Hyozanryu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2100,
+      "def": 2800,
+      "text": {
+        "en": "A dragon created from a massive diamond that sparkles with blinding light.",
+        "fr": "Dragon de diamant qui scintille de mille feux."
+      },
+      "image": {
+        "id": 62397231
+      }
+    },
+    {
+      "id": 15259703,
+      "set_number": "MRL-076",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon World",
+        "fr": "Monde des Toons"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate this card by paying 1000 LP.",
+        "fr": "Activez cette carte en payant 1000 LP."
+      },
+      "image": {
+        "id": 15259703
+      }
+    },
+    {
+      "id": 34124316,
+      "set_number": "MRL-077",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Jar",
+        "fr": "Cyberjarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 900,
+      "text": {
+        "en": "FLIP: Destroy all monsters on the field, then both players reveal the top 5 cards from their Decks, then Special Summon all revealed Level 4 or lower monsters in face-up Attack Position or face-down Defense Position, also add any remaining cards to their hand. (If either player has less than 5 cards in their Deck, reveal as many as possible.)",
+        "fr": "FLIP : Détruisez tous les monstres sur le Terrain, puis les deux joueurs révèlent les 5 cartes du dessus de leur Deck, puis Invoquent Spécialement tous les monstres de max. Niveau 4 révélés en Position d'Attaque face recto ou en Position de Défense face verso, et aussi, ajoutent les cartes restantes à leur main. (Si un joueur a moins de 5 cartes dans son Deck, il en révèle autant que possible.)"
+      },
+      "image": {
+        "id": 34124316
+      }
+    },
+    {
+      "id": 61528025,
+      "set_number": "MRL-078",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Banisher of the Light",
+        "fr": "Chasseur de la Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "Any card sent to the Graveyard is banished instead.",
+        "fr": "Les cartes envoyées au Cimetière sont bannies à la place."
+      },
+      "image": {
+        "id": 61528025
+      }
+    },
+    {
+      "id": 97017120,
+      "set_number": "MRL-079",
+      "rarity": "rare",
+      "name": {
+        "en": "Giant Rat",
+        "fr": "Rat Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1450,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 EARTH monster with 1500 or less ATK from your Deck, in Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TERRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 97017120
+      }
+    },
+    {
+      "id": 23401839,
+      "set_number": "MRL-080",
+      "rarity": "rare",
+      "name": {
+        "en": "Senju of the Thousand Hands",
+        "fr": "Senju aux Mille Mains"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can add 1 Ritual Monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez ajouter 1 Monstre Rituel depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 23401839
+      }
+    },
+    {
+      "id": 60806437,
+      "set_number": "MRL-081",
+      "rarity": "rare",
+      "name": {
+        "en": "UFO Turtle",
+        "fr": "Tortue OVNI"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 FIRE monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre FEU avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 60806437
+      }
+    },
+    {
+      "id": 96890582,
+      "set_number": "MRL-082",
+      "rarity": "common",
+      "name": {
+        "en": "Flash Assailant",
+        "fr": "Attaquant Éclair"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "Decrease the ATK and DEF of this card by 400 points for each card in your hand.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, diminuez l'ATK et la DEF de cette carte de 400 points pour chaque carte dans la main de son contrôleur."
+      },
+      "image": {
+        "id": 96890582
+      }
+    },
+    {
+      "id": 23289281,
+      "set_number": "MRL-083",
+      "rarity": "rare",
+      "name": {
+        "en": "Karate Man",
+        "fr": "Karatéka"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can double the original ATK of this card once per turn. If you used this effect, destroy this card during the End Phase.",
+        "fr": "Une fois par tour, l'ATK d'origine de cette carte peut être doublée. Lorsque cet effet est appliqué, la carte est détruite à la fin du tour."
+      },
+      "image": {
+        "id": 23289281
+      }
+    },
+    {
+      "id": 59784896,
+      "set_number": "MRL-084",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Zebra",
+        "fr": "Zèbre des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "If this is the only Monster Card in your control during your Standby Phase, it is changed to Defense Position. You cannot change the position of this card during the same turn.",
+        "fr": "Durant votre Standby Phase, si ce monstre est le seul sous votre contrôle, celui-ci est automatiquement placé en Position de Défense. Vous ne pouvez pas changer la position de ce monstre durant le même tour."
+      },
+      "image": {
+        "id": 59784896
+      }
+    },
+    {
+      "id": 95178994,
+      "set_number": "MRL-085",
+      "rarity": "rare",
+      "name": {
+        "en": "Giant Germ",
+        "fr": "Germe Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 1000,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Inflict 500 damage to your opponent, then you can Special Summon any number of \"Giant Germs\" from your Deck in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : infligez 500 points de dommages à votre adversaire, puis vous pouvez Invoquer Spécialement un nombre de votre choix de \"Germe Géant\" depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 95178994
+      }
+    },
+    {
+      "id": 22567609,
+      "set_number": "MRL-086",
+      "rarity": "rare",
+      "name": {
+        "en": "Nimble Momonga",
+        "fr": "Momonga Agile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 1000,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Gain 1000 Life Points, then you can Special Summon any number of \"Nimble Momongas\" from your Deck in face-down Defense Position.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : gagnez 1000 LP, puis vous pouvez Invoquer Spécialement un nombre de votre choix de \"Momonga Agile\" depuis votre Deck en Position de Défense face verso."
+      },
+      "image": {
+        "id": 22567609
+      }
+    },
+    {
+      "id": 58551308,
+      "set_number": "MRL-087",
+      "rarity": "common",
+      "name": {
+        "en": "Spear Cretin",
+        "fr": "Familier des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "FLIP: When this card is sent to the Graveyard after being flipped, each player selects 1 monster from their Graveyard, and Special Summons it in face-up Attack Position or face-down Defense Position.",
+        "fr": "FLIP : Lorsque cette carte est envoyée au Cimetière après avoir été retournée, chaque joueur Invoque Spécialement 1 monstre de son Cimetière soit en Position d'Attaque face recto soit en Position de Défense face verso."
+      },
+      "image": {
+        "id": 58551308
+      }
+    },
+    {
+      "id": 95956346,
+      "set_number": "MRL-088",
+      "rarity": "rare",
+      "name": {
+        "en": "Shining Angel",
+        "fr": "Ange Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 LIGHT monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre LUMIÈRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 95956346
+      }
+    },
+    {
+      "id": 21340051,
+      "set_number": "MRL-089",
+      "rarity": "common",
+      "name": {
+        "en": "Boar Soldier",
+        "fr": "Sanglier-Soldat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 2000,
+      "def": 500,
+      "text": {
+        "en": "If this card is Normal Summoned, destroy this card. If your opponent controls 1 or more monsters, decrease the ATK of this card by 1000 points.",
+        "fr": "Cette carte ne peut être invoquée que par Invocation Flip. Si elle est Invoquée par une Invocation Normale, la carte est détruite. Si votre adversaire a 1 ou plusieurs monstres sous son contrôle, l'ATK de cette carte est diminuée de 1000 points."
+      },
+      "image": {
+        "id": 21340051
+      }
+    },
+    {
+      "id": 57839750,
+      "set_number": "MRL-090",
+      "rarity": "rare",
+      "name": {
+        "en": "Mother Grizzly",
+        "fr": "Mère Grizzly"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 WATER monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre EAU avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 57839750
+      }
+    },
+    {
+      "id": 84834865,
+      "set_number": "MRL-091",
+      "rarity": "rare",
+      "name": {
+        "en": "Flying Kamakiri #1",
+        "fr": "Kamakiri Volant N°1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 4,
+      "atk": 1400,
+      "def": 900,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 WIND monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre VENT avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 84834865
+      }
+    },
+    {
+      "id": 20228463,
+      "set_number": "MRL-092",
+      "rarity": "common",
+      "name": {
+        "en": "Ceremonial Bell",
+        "fr": "Cloche de Cérémonie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 0,
+      "def": 1850,
+      "text": {
+        "en": "Both players must keep their hands revealed.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, vous et votre adversaire devez révéler vos mains."
+      },
+      "image": {
+        "id": 20228463
+      }
+    },
+    {
+      "id": 57617178,
+      "set_number": "MRL-093",
+      "rarity": "common",
+      "name": {
+        "en": "Sonic Bird",
+        "fr": "Oiseau Supersonique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can add 1 Ritual Spell from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez ajouter 1 Magie Rituelle depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 57617178
+      }
+    },
+    {
+      "id": 83011277,
+      "set_number": "MRL-094",
+      "rarity": "rare",
+      "name": {
+        "en": "Mystic Tomato",
+        "fr": "Tomate Mystique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "plant",
+      "level": 4,
+      "atk": 1400,
+      "def": 1100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 DARK monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TÉNÈBRES avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 83011277
+      }
+    },
+    {
+      "id": 19406822,
+      "set_number": "MRL-095",
+      "rarity": "common",
+      "name": {
+        "en": "Kotodama",
+        "fr": "Kotodama"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 3,
+      "atk": 0,
+      "def": 1600,
+      "text": {
+        "en": "If there are face-up monsters with the same name on the field, destroy those monsters. (If a monster is Summoned or flipped face-up that has the same name as a monster that is already face-up on the field, the new face-up monster is destroyed. If they are Summoned or flipped face-up at the same time, they are all destroyed.)",
+        "fr": "S'il y a des monstres de même nom sur le Terrain, détruisez les monstres. (Si un monstre du même nom qu'un monstre déjà face recto sur le Terrain est Invoqué ou retourné face recto, le nouveau monstre face recto est détruit. S'ils sont Invoqués ou retournés face recto en même temps, ils sont tous détruits.)"
+      },
+      "image": {
+        "id": 19406822
+      }
+    },
+    {
+      "id": 56594520,
+      "set_number": "MRL-096",
+      "rarity": "short_print",
+      "name": {
+        "en": "Gaia Power",
+        "fr": "Puissance de Gaïa"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All EARTH monsters gain 500 ATK and lose 400 DEF.",
+        "fr": "Tous les monstres TERRE gagnent 500 points d'ATK et perdent 400 points de DEF."
+      },
+      "image": {
+        "id": 56594520
+      }
+    },
+    {
+      "id": 82999629,
+      "set_number": "MRL-097",
+      "rarity": "short_print",
+      "name": {
+        "en": "Umiiruka",
+        "fr": "Umiiruka"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Increase the ATK of all WATER monsters by 500 points and decrease their DEF by 400 points.",
+        "fr": "Tous les monstres EAU gagnent 500 points d'ATK et perdent 400 points de DEF."
+      },
+      "image": {
+        "id": 82999629
+      }
+    },
+    {
+      "id": 19384334,
+      "set_number": "MRL-098",
+      "rarity": "short_print",
+      "name": {
+        "en": "Molten Destruction",
+        "fr": "Destruction de Lave"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All FIRE monsters gain 500 ATK and lose 400 DEF.",
+        "fr": "Tous les monstres FEU gagnent 500 points d'ATK et perdent 400 points de DEF."
+      },
+      "image": {
+        "id": 19384334
+      }
+    },
+    {
+      "id": 45778932,
+      "set_number": "MRL-099",
+      "rarity": "short_print",
+      "name": {
+        "en": "Rising Air Current",
+        "fr": "Courant d'Air Ascendant"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All WIND monsters gain 500 ATK and lose 400 DEF.",
+        "fr": "Tous les monstres VENT gagnent 500 points d'ATK et perdent 400 points de DEF."
+      },
+      "image": {
+        "id": 45778932
+      }
+    },
+    {
+      "id": 81777047,
+      "set_number": "MRL-100",
+      "rarity": "short_print",
+      "name": {
+        "en": "Luminous Spark",
+        "fr": "Éclat Lumineux"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All LIGHT monsters gain 500 ATK and lose 400 DEF.",
+        "fr": "Tous les monstres LUMIÈRE gagnent 500 points d'ATK et perdent 400 points de DEF."
+      },
+      "image": {
+        "id": 81777047
+      }
+    },
+    {
+      "id": 18161786,
+      "set_number": "MRL-101",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Plasma Zone",
+        "fr": "Zone de Plasma Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Increase the ATK of all DARK monsters by 500 points and decreases their DEF by 400 points.",
+        "fr": "Augmente l'ATK de tous les monstres TÉNÈBRES de 500 points et diminue leur DEF de 400 points."
+      },
+      "image": {
+        "id": 18161786
+      }
+    },
+    {
+      "id": 44656491,
+      "set_number": "MRL-102",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Messenger of Peace",
+        "fr": "Messager de Paix"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Monsters with 1500 or more ATK cannot declare an attack. Once per turn, during your Standby Phase, pay 100 LP or destroy this card.",
+        "fr": "Les monstres avec min. 1500 ATK ne peuvent pas déclarer d'attaque. Une fois par tour, durant votre Standby Phase, payez 100 LP ou détruisez cette carte."
+      },
+      "image": {
+        "id": 44656491
+      }
+    },
+    {
+      "id": 66516792,
+      "set_number": "MRL-103",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Serpent Night Dragon",
+        "fr": "Dragon-Serpent Nocturne"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2350,
+      "def": 2400,
+      "text": {
+        "en": "A dragon created from the soul of a wicked knight.",
+        "fr": "Dragon créé avec l'âme d'un chevalier maléfique."
+      },
+      "image": {
+        "id": 66516792
+      }
+    },
+    {
+      "id": 32452818,
+      "set_number": "MRL-E103",
+      "rarity": "common",
+      "name": {
+        "en": "Beaver Warrior",
+        "fr": "Guerrier Castor"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "What this creature lacks in size it makes up for in defense when battling in the prairie.",
+        "fr": "Cette créature compense sa petite taille par une excellente méthode défensive dans les batailles en plaine."
+      },
+      "image": {
+        "id": 32452818
+      }
+    },
+    {
+      "id": 40374923,
+      "set_number": "MRL-E104",
+      "rarity": "common",
+      "name": {
+        "en": "Mammoth Graveyard",
+        "fr": "Cimetière de Mammouth"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A mammoth that protects the graves of its pack and is absolutely merciless when facing grave-robbers.",
+        "fr": "Mammouth qui protège les tombes des siens et qui est absolument sans pitié face aux déterreurs de cadavres."
+      },
+      "image": {
+        "id": 40374923
+      }
+    },
+    {
+      "id": 50930991,
+      "set_number": "MRL-E105",
+      "rarity": "common",
+      "name": {
+        "en": "Neo the Magic Swordsman",
+        "fr": "Néo le Spadassin Magique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "A dimensional drifter who not only practices sorcery, but is also a sword and martial arts master.",
+        "fr": "Voyageur dimensionnel qui non seulement pratique la sorcellerie, mais qui est aussi maître en arts martiaux et au maniement de l'épée."
+      },
+      "image": {
+        "id": 50930991
+      }
+    },
+    {
+      "id": 13723605,
+      "set_number": "MRL-E106",
+      "rarity": "common",
+      "name": {
+        "en": "Man-Eating Treasure Chest",
+        "fr": "Coffre Mangeur d'Hommes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "A monster disguised as a treasure chest that is known to attack the unwary adventurer.",
+        "fr": "Monstre déguisé en coffre à trésors réputé pour s'abattre sur l'aventurier imprudent."
+      },
+      "image": {
+        "id": 13723605
+      }
+    },
+    {
+      "id": 76184692,
+      "set_number": "MRL-E107",
+      "rarity": "common",
+      "name": {
+        "en": "Hitotsu-Me Giant",
+        "fr": "Géant Hitotsu-Me"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A one-eyed behemoth with thick, powerful arms made for delivering punishing blows.",
+        "fr": "Cyclope dont les bras puissants ont pour mission d'asséner des coups impitoyables."
+      },
+      "image": {
+        "id": 76184692
+      }
+    },
+    {
+      "id": 19523799,
+      "set_number": "MRL-E108",
+      "rarity": "common",
+      "name": {
+        "en": "Ookazi",
+        "fr": "Ookazi"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 800 damage to your opponent.",
+        "fr": "Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 19523799
+      }
+    },
+    {
+      "id": 21263083,
+      "set_number": "MRL-E109",
+      "rarity": "common",
+      "name": {
+        "en": "Pale Beast",
+        "fr": "Monstre Pâle"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "With skin tinged a bluish-white, this strange creature is a fearsome sight to behold.",
+        "fr": "On a des frissons dans le dos à la vue de cette étrange créature à la peau bleutée."
+      },
+      "image": {
+        "id": 21263083
+      }
+    },
+    {
+      "id": 7089711,
+      "set_number": "MRL-E110",
+      "rarity": "common",
+      "name": {
+        "en": "Hane-Hane",
+        "fr": "Hane-Hane"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+        "fr": "FLIP : Renvoyez 1 monstre sur le Terrain dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 7089711
+      }
+    },
+    {
+      "id": 45231177,
+      "set_number": "MRL-E111",
+      "rarity": "common",
+      "name": {
+        "en": "Flame Swordsman",
+        "fr": "Spadassin des Flammes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        34460851,
+        44287299
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\"",
+        "fr": "\"Manipulateur de Flammes\" + \"Masaki le Spadassin Légendaire\""
+      },
+      "image": {
+        "id": 45231177
+      }
+    },
+    {
+      "id": 77827521,
+      "set_number": "MRL-E112",
+      "rarity": "common",
+      "name": {
+        "en": "Trial of Nightmare",
+        "fr": "Jugement Cauchemardesque"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1300,
+      "def": 900,
+      "text": {
+        "en": "This fiend passes judgment on enemies that are locked in coffins.",
+        "fr": "Ce démon rend son jugement sur les ennemis qu'il maintient prisonniers dans des cercueils."
+      },
+      "image": {
+        "id": 77827521
+      }
+    },
+    {
+      "id": 1641882,
+      "set_number": "MRL-E113",
+      "rarity": "common",
+      "name": {
+        "en": "Fusionist",
+        "fr": "Fusionniste"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        38142739,
+        83464209
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 900,
+      "def": 700,
+      "text": {
+        "en": "\"Petit Angel\" + \"Mystical Sheep #2\"",
+        "fr": "\"Petit Ange\" + \"Mouton Mystique N°2\""
+      },
+      "image": {
+        "id": 1641882
+      }
+    },
+    {
+      "id": 38142739,
+      "set_number": "MRL-E114",
+      "rarity": "common",
+      "name": {
+        "en": "Petit Angel",
+        "fr": "Petit Ange"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 600,
+      "def": 900,
+      "text": {
+        "en": "A quick-moving and tiny fairy that's very difficult to hit.",
+        "fr": "Minuscule fée très rapide et difficile à toucher."
+      },
+      "image": {
+        "id": 38142739
+      }
+    },
+    {
+      "id": 83464209,
+      "set_number": "MRL-E115",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Sheep #2",
+        "fr": "Mouton Mystique N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "A monstrous sheep with a long tail for hypnotizing enemies.",
+        "fr": "Mouton monstrueux doté d'une longue queue qui hypnotise ses ennemis."
+      },
+      "image": {
+        "id": 83464209
+      }
+    },
+    {
+      "id": 44287299,
+      "set_number": "MRL-E116",
+      "rarity": "common",
+      "name": {
+        "en": "Masaki the Legendary Swordsman",
+        "fr": "Masaki le Spadassin Légendaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1100,
+      "def": 1100,
+      "text": {
+        "en": "Legendary swordmaster Masaki is a veteran of over 100 battles.",
+        "fr": "Masaki, maître légendaire de l'épée, a survécu à plus de 100 batailles."
+      },
+      "image": {
+        "id": 44287299
+      }
+    },
+    {
+      "id": 85705804,
+      "set_number": "MRL-E117",
+      "rarity": "common",
+      "name": {
+        "en": "Kurama",
+        "fr": "Kurama"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "A vicious bird that attacks from the skies with its whip-like tail.",
+        "fr": "Oiseau cruel qui attaque des cieux avec une queue qui ressemble à un fouet."
+      },
+      "image": {
+        "id": 85705804
+      }
+    },
+    {
+      "id": 77027445,
+      "set_number": "MRL-E118",
+      "rarity": "common",
+      "name": {
+        "en": "Power of Kaishin",
+        "fr": "Puissance de Kaishin"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to an Aqua monster. It gains 300 ATK/DEF.",
+        "fr": "Équipable uniquement à un monstre Aqua. Il gagne 300 ATK/DEF."
+      },
+      "image": {
+        "id": 77027445
+      }
+    },
+    {
+      "id": 50913601,
+      "set_number": "MRL-E119",
+      "rarity": "common",
+      "name": {
+        "en": "Mountain",
+        "fr": "Montagne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Dragon, Winged Beast, and Thunder monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Dragon, Bête Ailée et Tonnerre sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 50913601
+      }
+    },
+    {
+      "id": 46130346,
+      "set_number": "MRL-E120",
+      "rarity": "common",
+      "name": {
+        "en": "Hinotama",
+        "fr": "Hinotama"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 500 damage to your opponent.",
+        "fr": "Infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 46130346
+      }
+    },
+    {
+      "id": 54541900,
+      "set_number": "MRL-E121",
+      "rarity": "common",
+      "name": {
+        "en": "Karbonala Warrior",
+        "fr": "Guerrier Karbonala"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        56342351,
+        92731455
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "\"M-Warrior #1\" + \"M-Warrior #2\"",
+        "fr": "\"M-Guerrier N°1\" + \"M-Guerrier N°2\""
+      },
+      "image": {
+        "id": 54541900
+      }
+    },
+    {
+      "id": 94675535,
+      "set_number": "MRL-E122",
+      "rarity": "common",
+      "name": {
+        "en": "Larvas",
+        "fr": "Larvas"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "A fast-moving, bird-like creature that strangles opposing monsters with its long, thin arms.",
+        "fr": "Créature ressemblant à un oiseau très rapide. Elle étrangle les monstres adverses avec ses longs bras fins."
+      },
+      "image": {
+        "id": 94675535
+      }
+    },
+    {
+      "id": 56342351,
+      "set_number": "MRL-E123",
+      "rarity": "common",
+      "name": {
+        "en": "M-Warrior #1",
+        "fr": "M-Guerrier N°1"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Specializing in combination attacks, this warrior uses magnetism to block an enemy's escape.",
+        "fr": "Spécialisé dans les attaques combinées, ce guerrier utilise le magnétisme pour empêcher l'ennemi de fuir."
+      },
+      "image": {
+        "id": 56342351
+      }
+    },
+    {
+      "id": 92731455,
+      "set_number": "MRL-E124",
+      "rarity": "common",
+      "name": {
+        "en": "M-Warrior #2",
+        "fr": "M-Guerrier N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1000,
+      "text": {
+        "en": "Specializing in combination attacks, this warrior is equipped with a tough, magnetically coated armor.",
+        "fr": "Spécialisé dans les attaques combinées, ce guerrier est équipé d'une armure épaisse à couche magnétique."
+      },
+      "image": {
+        "id": 92731455
+      }
+    },
+    {
+      "id": 98818516,
+      "set_number": "MRL-E125",
+      "rarity": "common",
+      "name": {
+        "en": "Frenzied Panda",
+        "fr": "Panda Fou"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A savage beast that carries a big bamboo stick for beating down its enemies.",
+        "fr": "Bête sauvage qui transporte un gros bâton en bambou pour frapper ses ennemis."
+      },
+      "image": {
+        "id": 98818516
+      }
+    },
+    {
+      "id": 70681994,
+      "set_number": "MRL-E126",
+      "rarity": "rare",
+      "name": {
+        "en": "Dragoness the Wicked Knight",
+        "fr": "Dragoness le Chevalier Malfaisant"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        53153481,
+        33064647
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "\"Armaill\" + \"One-Eyed Shield Dragon\"",
+        "fr": "\"Armaill\" + \"Dragon Bouclier à un Œil\""
+      },
+      "image": {
+        "id": 70681994
+      }
+    },
+    {
+      "id": 33064647,
+      "set_number": "MRL-E127",
+      "rarity": "common",
+      "name": {
+        "en": "One-Eyed Shield Dragon",
+        "fr": "Dragon Bouclier à un Œil"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 700,
+      "def": 1300,
+      "text": {
+        "en": "This dragon wears a shield not only for its own protection, but also for ramming its enemies.",
+        "fr": "Ce dragon porte un bouclier non seulement pour sa protection, mais également pour écraser ses ennemis."
+      },
+      "image": {
+        "id": 33064647
+      }
+    },
+    {
+      "id": 73051941,
+      "set_number": "MRL-E128",
+      "rarity": "common",
+      "name": {
+        "en": "Sand Stone",
+        "fr": "Grès"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1300,
+      "def": 1600,
+      "text": {
+        "en": "Appears from underground and attacks with long, snake-like tentacles.",
+        "fr": "Surgit du sous-sol et attaque avec ses longues tentacules qui ressemblent à des serpents."
+      },
+      "image": {
+        "id": 73051941
+      }
+    },
+    {
+      "id": 55144522,
+      "set_number": "MRL-E129",
+      "rarity": "rare",
+      "name": {
+        "en": "Pot of Greed",
+        "fr": "Pot de Cupidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards.",
+        "fr": "Piochez 2 cartes."
+      },
+      "image": {
+        "id": 55144522
+      }
+    }
+  ]
+}

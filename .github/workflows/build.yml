@@ -44,7 +44,7 @@ jobs:
           done
           pkill -f 'net.fabricmc' || true; sleep 3
           echo "----- fin du journal serveur -----"; tail -60 server.log
-          grep -q 'YGOCraft: loaded 270 cards' server.log
+          grep -q 'YGOCraft: loaded 377 cards' server.log
           grep -q 'Done (' server.log
           grep -q 'YGOCraft config loaded' server.log
           test -f mod/run/config/ygocraft/server.json

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MRL",
+  "name": {
+    "en": "Magic Ruler"
+  },
+  "release_date": "2002-09-16",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 131,
+  "cards": "ygocraft:cards/mrl.json",
+  "boosters": [
+    "ygocraft:mrl_classic"
+  ],
+  "cover_card": 53183600
+}

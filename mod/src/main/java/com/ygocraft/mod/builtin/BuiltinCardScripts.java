@@ -10,5 +10,6 @@ public final class BuiltinCardScripts implements CardScriptProvider {
     public void registerScripts(CardScriptRegistry registry) {
         LobScripts.registerAll(registry);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(registry);
+        com.ygocraft.cards.mrl.MrlScripts.registerAll(registry);
     }
 }
