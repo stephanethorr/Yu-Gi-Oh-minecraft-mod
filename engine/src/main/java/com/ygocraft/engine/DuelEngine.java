@@ -1384,7 +1384,14 @@ public final class DuelEngine {
 
         @Override public void sendToGraveyard(CardInstance c) { moveCard(c, ZoneType.GRAVEYARD, -1); }
         @Override public void banish(CardInstance c) { moveCard(c, ZoneType.BANISHED, -1); }
-        @Override public void returnToHand(CardInstance c) { moveCard(c, ZoneType.HAND, -1); }
+        @Override public void returnToHand(CardInstance c) {
+            ZoneType from = c.zone();
+            boolean hidden = from == ZoneType.DECK || (from == ZoneType.EXTRA_DECK && !c.isFaceUp());
+            moveCard(c, ZoneType.HAND, -1);
+            // recherche dans une zone cachée : la carte est montrée à l'adversaire
+            if (hidden)
+                events.add(new DuelEvent.CardRevealed(c.controller(), c.uid, c.data.id()));
+        }
 
         @Override public void draw(int player, int count) {
             for (int i = 0; i < count; i++) if (!DuelEngine.this.draw(player)) return;

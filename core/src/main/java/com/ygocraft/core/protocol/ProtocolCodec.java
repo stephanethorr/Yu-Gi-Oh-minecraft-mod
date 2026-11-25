@@ -332,6 +332,7 @@ public final class ProtocolCodec {
             case DuelEvent.CoinTossed c -> w.varInt(20).varInt(c.player()).bool(c.heads());
             case DuelEvent.ActivationNegated n -> w.varInt(21).varInt(n.chainLink()).varInt(n.uid());
             case DuelEvent.SummonNegated n -> w.varInt(22).varInt(n.uid());
+            case DuelEvent.CardRevealed c -> w.varInt(23).varInt(c.player()).varInt(c.uid()).varLong(c.cardId());
         }
     }
 
@@ -360,6 +361,7 @@ public final class ProtocolCodec {
             case 20 -> new DuelEvent.CoinTossed(r.varInt(), r.bool());
             case 21 -> new DuelEvent.ActivationNegated(r.varInt(), r.varInt());
             case 22 -> new DuelEvent.SummonNegated(r.varInt());
+            case 23 -> new DuelEvent.CardRevealed(r.varInt(), r.varInt(), r.varLong());
             default -> throw new ProtocolException("unknown event");
         };
     }

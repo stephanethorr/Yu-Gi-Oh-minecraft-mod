@@ -84,6 +84,49 @@ class MrdBatchBTest {
     }
 
     @Test
+    void searchedCardIsRevealedAndGraveyardOrderIsPublic() {
+        DuelEngine e = engine(List.of(BIG, BIG, MASKED_SORCERER));
+        CardInstance sangan = put(e, SANGAN, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance hole = e.state().createCard(DARK_HOLE, 0, ZoneType.HAND);
+        ok(e.submit(0, new Action.Activate(hole.uid, "activate", List.of())));
+        ok(e.submit(1, new Action.Pass()));
+        ok(e.submit(0, new Action.Pass()));
+        PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, e.pendingDecision());
+        List<com.ygocraft.engine.event.DuelEvent> events = new java.util.ArrayList<>();
+        events.addAll(e.submit(0, new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of())).events());
+        for (int i = 0; i < 60; i++) {
+            PendingDecision d = e.pendingDecision();
+            SubmitResult r;
+            if (d instanceof PendingDecision.RespondWindow w) r = e.submit(w.player(), new Action.Pass());
+            else if (d instanceof PendingDecision.SelectCards x) r = e.submit(x.player(), new Action.Select(x.candidates().subList(0, x.min())));
+            else break;
+            ok(r);
+            events.addAll(r.events());
+        }
+        var reveal = events.stream().filter(ev -> ev instanceof com.ygocraft.engine.event.DuelEvent.CardRevealed)
+                .map(ev -> (com.ygocraft.engine.event.DuelEvent.CardRevealed) ev).toList();
+        assertEquals(1, reveal.size(), "la carte cherchée dans le Deck est montrée à l'adversaire");
+        CardInstance searched = e.state().card(reveal.getFirst().uid());
+        assertEquals(ZoneType.HAND, searched.zone());
+        assertEquals(searched.data.id(), reveal.getFirst().cardId());
+        assertEquals(0, reveal.getFirst().player());
+        // vue de l'adversaire : la carte en main reste cachée (seul l'événement la montre)
+        var oppView = e.viewFor(1);
+        assertTrue(oppView.cards().stream().filter(c -> c.uid() == searched.uid).allMatch(c -> c.hidden()));
+        // ordre du Cimetière public : Sangan (détruit) puis Dark Hole (résolu) — le dessus = la dernière carte envoyée
+        var gy = oppView.cards().stream().filter(c -> c.zone() == ZoneType.GRAVEYARD && c.controller() == 0)
+                .sorted(java.util.Comparator.comparingInt(com.ygocraft.engine.state.CardView::sequence)).toList();
+        List<CardInstance> real = e.state().player(0).graveyard();
+        assertEquals(real.size(), gy.size());
+        for (int i = 0; i < gy.size(); i++) {
+            assertEquals(i, gy.get(i).sequence());
+            assertEquals(real.get(i).uid, gy.get(i).uid());
+        }
+        assertEquals(sangan.uid, gy.getFirst().uid(), "Sangan est envoyé avant Dark Hole");
+        assertEquals(hole.uid, gy.getLast().uid(), "Dark Hole (dernière carte envoyée) est sur le dessus");
+    }
+
+    @Test
     void sanganSearchesAMonsterWith1500OrLessAtkWhenSentToTheGraveyard() {
         DuelEngine e = engine(List.of(BIG, BIG, MASKED_SORCERER));
         CardInstance sangan = put(e, SANGAN, 0, ZoneType.MONSTER_ZONE, 0);

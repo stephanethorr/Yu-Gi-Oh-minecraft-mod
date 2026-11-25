@@ -268,6 +268,35 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             ctx.takeScreenshot("09_choix_resolution");
 
+            // ---------------------------------------------------------------- Cimetières consultables + carte révélée
+            var gyView = YgoClientNetworking.DUEL.view();
+            int meSeat = YgoClientNetworking.DUEL.bottomPlayer();
+            boolean myGy = gyView.cards().stream().anyMatch(c -> c.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD && c.controller() == meSeat);
+            boolean oppGy = gyView.cards().stream().anyMatch(c -> c.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD && c.controller() != meSeat);
+            if (myGy || oppGy) {
+                boolean opened = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen())
+                        .testOpenPile(myGy, com.ygocraft.engine.state.ZoneType.GRAVEYARD));
+                if (!opened) throw new AssertionError("Le Cimetière ne s'ouvre pas au clic");
+                // dessus de la pile = plus grande séquence = première carte du panneau
+                var shownPile = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testSelectCandidates());
+                int topUid = gyView.cards().stream().filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD
+                                && (c.controller() == meSeat) == myGy)
+                        .max(java.util.Comparator.comparingInt(com.ygocraft.engine.state.CardView::sequence)).orElseThrow().uid();
+                if (shownPile.getFirst() != topUid) throw new AssertionError("Le panneau du Cimetière ne commence pas par la dernière carte envoyée");
+                ctx.waitTicks(20);
+                int focusUid = shownPile.getFirst();
+                ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(focusUid));   // clic = détail de la carte
+                ctx.waitTicks(10);
+                ctx.takeScreenshot("10_cimetiere_consulte");
+                ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClosePile());
+            } else {
+                System.out.println("[YGOCraft test] aucun Cimetière non vide à ce stade : panneau non capturé");
+            }
+            long revealedId = gyView.cards().stream().filter(c -> !c.hidden()).findFirst().orElseThrow().cardId();
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testReveal(1 - meSeat, revealedId));
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("11_carte_revelee");
+
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
             ctx.waitTicks(5);

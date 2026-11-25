@@ -47,4 +47,9 @@ public sealed interface DuelEvent {
     record ActivationNegated(int chainLink, int uid) implements DuelEvent {}
     /** Invocation du monstre {@code uid} annulée. */
     record SummonNegated(int uid) implements DuelEvent {}
+    /**
+     * Carte montrée aux deux joueurs : ajoutée à la main depuis le Deck ou l'Extra Deck par un effet (recherche),
+     * comme dans le vrai jeu. Seul événement qui porte un identifiant de carte : c'est une information publique.
+     */
+    record CardRevealed(int player, int uid, long cardId) implements DuelEvent {}
 }

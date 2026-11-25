@@ -51,7 +51,7 @@ public final class DuelScreen extends Screen {
             DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D, RED = 0xFFFF5A5A, GREEN = 0xFF6BE675, PANEL = 0xE0101420,
             BACK = 0xFF5A3A1E, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D;
 
-    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM }
+    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM, PILE_VIEW }
 
     private record UiButton(Rect rect, Component label, Runnable onClick) {}
 
@@ -121,7 +121,9 @@ public final class DuelScreen extends Screen {
         drawDetail(g);
         drawPromptAndActions(g, v, me);
         drawButtons(g, mouseX, mouseY);
-        if (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW) { g.nextStratum(); drawSelectPanel(g, mouseX, mouseY); }
+        if (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW || mode == Mode.PILE_VIEW) { g.nextStratum(); drawSelectPanel(g, mouseX, mouseY); }
+        if (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW || mode == Mode.PILE_VIEW) drawPanelDetail(g, mouseX, mouseY);   // effet, ATK…
+        drawReveal(g, mouseX, mouseY);
         if (duel.closed() != null) { g.nextStratum(); drawEnd(g, duel.closed(), me); }
         if (dragging) g.nextStratum();                  // la carte glissée passe au-dessus des textes
         drawDrag(g);
@@ -170,7 +172,7 @@ public final class DuelScreen extends Screen {
             for (int i = 0; i < hand.size(); i++) cardRects.put(hand.get(i).uid(), layout.handCard(mine, i, hand.size()));
             for (ZoneType pile : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {
                 v.cards().stream().filter(c -> c.zone() == pile && c.controller() == player)
-                        .max(Comparator.comparingInt(CardView::uid))
+                        .max(Comparator.comparingInt(CardView::sequence))      // dessus = dernière carte envoyée
                         .ifPresent(top -> cardRects.put(top.uid(), layout.slot(mine, pile, 0)));
             }
         }
@@ -400,7 +402,41 @@ public final class DuelScreen extends Screen {
         int uid = hoveredUid >= 0 ? hoveredUid : selectedUid;
         CardView c = uid < 0 ? null : duel.card(uid);
         if (c == null || c.hidden()) return;
-        CardInfo info = info(c.cardId());
+        drawCardDetail(g, uid, c.cardId());
+    }
+
+    /**
+     * Panneaux de choix et de consultation (Cimetière, bannies, Extra Deck, « choisissez une carte… ») : détail de la
+     * carte survolée, sinon de la dernière cliquée — y compris les cartes du Deck proposées par une recherche.
+     */
+    private void drawPanelDetail(GuiGraphicsExtractor g, int mx, int my) {
+        int uid = -1;
+        for (Map.Entry<Integer, Rect> e : selectRects.entrySet()) if (e.getValue().contains(mx, my)) uid = e.getKey();
+        if (uid < 0) uid = panelFocusUid;
+        Long id = uid < 0 ? null : selectShown.get(uid);
+        if (id == null || id == 0) return;
+        Rect p = layout.detailPanel;
+        if (pilePanel != null && overlapsPanel(p)) return;          // jamais par-dessus les cartes à choisir
+        g.nextStratum();
+        drawCardDetail(g, uid, id);
+        g.outline(p.x(), p.y(), p.w(), p.h(), GOLD);
+    }
+
+    private boolean overlapsPanel(Rect p) {
+        Rect q = pilePanel;
+        return p.x() < q.x() + q.w() && q.x() < p.x() + p.w() && p.y() < q.y() + q.h() && q.y() < p.y() + p.h();
+    }
+
+    private int panelFocusUid = -1;
+
+    /** Largeur utile du panneau de choix : centré, sans recouvrir le panneau de détail (à gauche) ni son symétrique. */
+    private int panelRoom() {
+        Rect d = layout.detailPanel;
+        return Math.max(120, width - 2 * (d.x() + d.w() + 6) - 20);
+    }
+
+    private void drawCardDetail(GuiGraphicsExtractor g, int uid, long cardId) {
+        CardInfo info = info(cardId);
         if (info == null) return;
         if (uid != detailUid) { detailUid = uid; detailScroll = 0; }        // nouvelle carte : on revient en haut
         Rect p = layout.detailPanel;
@@ -409,7 +445,7 @@ public final class DuelScreen extends Screen {
         int top = p.y() - detailScroll;                                     // tout le contenu défile (molette)
         int textW = p.w() - 12;
         int artH = Math.min(p.w() - 8, p.h() / 3);
-        ClientImages.CardTexture art = ClientImages.art(c.cardId());
+        ClientImages.CardTexture art = ClientImages.art(cardId);
         if (art != null) {
             int w = Math.min(p.w() - 8, artH * art.width() / Math.max(1, art.height()));
             blitScaled(g, art, p.x() + (p.w() - w) / 2, top + 4, w, artH);
@@ -650,6 +686,7 @@ public final class DuelScreen extends Screen {
 
     private void beginPick(Set<Integer> candidates, int min, int max, java.util.function.Consumer<List<Integer>> onConfirm, Mode m) {
         mode = m;
+        panelFocusUid = -1;
         picks.clear();
         pickable = candidates;
         pickMin = min;
@@ -690,6 +727,7 @@ public final class DuelScreen extends Screen {
 
     private void endPick() {
         mode = Mode.IDLE;
+        panelFocusUid = -1;
         picks.clear();
         pickable = Set.of();
     }
@@ -813,16 +851,25 @@ public final class DuelScreen extends Screen {
         buttons.clear();                                         // les boutons sous le panneau ne sont plus cliquables
         selectRects.clear();
         int n = selectShown.size();
+        boolean pile = mode == Mode.PILE_VIEW;
         int cw = Math.max(24, Math.min(54, layout.cardW)), ch = cw * 86 / 59;
-        int cols = Math.max(1, Math.min(n, (width - 80) / (cw + 6)));
+        int cols = Math.max(1, Math.min(n, panelRoom() / (cw + 6)));
         int rows = (n + cols - 1) / cols;
-        int pw = Math.max(220, cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + 30;
+        int footer = pile ? 8 : 30;
+        while (cw > 16 && 44 + rows * (ch + 6) + footer > height - 8) {   // beaucoup de cartes : plus petites, tout tient
+            cw -= 2;
+            ch = cw * 86 / 59;
+            cols = Math.max(1, Math.min(n, panelRoom() / (cw + 6)));
+            rows = (n + cols - 1) / cols;
+        }
+        int pw = Math.max(220, cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + footer;
         int px = (width - pw) / 2, py = Math.max(4, (height - ph) / 2);
         g.fill(0, 0, width, height, 0x90000000);
         g.fill(px, py, px + pw, py + ph, 0xF0101420);
         g.outline(px, py, pw, ph, GOLD);
-        g.centeredText(font, Component.translatable(selectTitle), width / 2, py + 8, GOLD);
-        g.centeredText(font, Component.translatable("ygocraft.ui.pick.select", picks.size(), pickMax), width / 2, py + 22, DIM);
+        g.centeredText(font, pile ? pileTitle : Component.translatable(selectTitle), width / 2, py + 8, GOLD);
+        g.centeredText(font, pile ? Component.translatable("ygocraft.ui.pile.hint")
+                : Component.translatable("ygocraft.ui.pick.select", picks.size(), pickMax), width / 2, py + 22, DIM);
         int i = 0;
         for (Map.Entry<Integer, Long> e : selectShown.entrySet()) {
             Rect r = new Rect(px + 10 + (i % cols) * (cw + 6) + (pw - 20 - cols * (cw + 6) + 6) / 2,
@@ -837,13 +884,16 @@ public final class DuelScreen extends Screen {
             else if (r.contains(mx, my)) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, TEXT);
             i++;
         }
-        Rect ok = new Rect(width / 2 - 50, py + ph - 24, 100, 18);
-        boolean ready = picks.size() >= pickMin && picks.size() <= pickMax;
-        g.fill(ok.x(), ok.y(), ok.x() + ok.w(), ok.y() + ok.h(), ready ? (ok.contains(mx, my) ? BUTTON_HOVER : BUTTON) : 0xFF262A33);
-        g.outline(ok.x(), ok.y(), ok.w(), ok.h(), ready ? 0xFF6A7FA8 : 0xFF3A3F4A);
-        g.centeredText(font, Component.translatable("ygocraft.prompt.confirm"), ok.x() + ok.w() / 2, ok.y() + 5, ready ? TEXT : DIM);
-        buttons.add(new UiButton(ok, Component.translatable("ygocraft.prompt.confirm"), () -> { if (ready) confirmPicks(); }));
-        if (mode == Mode.EXTRA_VIEW) {                                // simple consultation : bouton Fermer
+        if (!pile) {
+            Rect ok = new Rect(width / 2 - 50, py + ph - 24, 100, 18);
+            boolean ready = picks.size() >= pickMin && picks.size() <= pickMax;
+            g.fill(ok.x(), ok.y(), ok.x() + ok.w(), ok.y() + ok.h(), ready ? (ok.contains(mx, my) ? BUTTON_HOVER : BUTTON) : 0xFF262A33);
+            g.outline(ok.x(), ok.y(), ok.w(), ok.h(), ready ? 0xFF6A7FA8 : 0xFF3A3F4A);
+            g.centeredText(font, Component.translatable("ygocraft.prompt.confirm"), ok.x() + ok.w() / 2, ok.y() + 5, ready ? TEXT : DIM);
+            buttons.add(new UiButton(ok, Component.translatable("ygocraft.prompt.confirm"), () -> { if (ready) confirmPicks(); }));
+        }
+        pilePanel = new Rect(px, py, pw, ph);
+        if (mode == Mode.EXTRA_VIEW || pile) {                        // simple consultation : bouton Fermer
             Rect close = new Rect(px + pw - 22, py + 4, 18, 14);
             g.fill(close.x(), close.y(), close.x() + close.w(), close.y() + close.h(), close.contains(mx, my) ? BUTTON_HOVER : BUTTON);
             g.centeredText(font, "x", close.x() + close.w() / 2, close.y() + 3, TEXT);
@@ -851,6 +901,100 @@ public final class DuelScreen extends Screen {
         }
     }
 
+
+    // =========================================================================== Cimetières / bannies consultables
+
+    private Component pileTitle = Component.empty();
+    private Rect pilePanel;
+
+    /**
+     * Ouvre le Cimetière (ou les bannies) d'un joueur : toutes ses cartes, la dernière envoyée en premier ; survol =
+     * détail. Information publique, donc aussi celui de l'adversaire et pour les spectateurs.
+     */
+    private void openPile(boolean mine, ZoneType zone) {
+        DuelView v = duel.view();
+        if (v == null) return;
+        int player = mine ? duel.bottomPlayer() : 1 - duel.bottomPlayer();
+        List<CardView> cards = v.cards().stream().filter(c -> c.zone() == zone && c.controller() == player)
+                .sorted(Comparator.comparingInt(CardView::sequence).reversed()).toList();
+        if (cards.isEmpty()) return;
+        selectShown.clear();
+        for (CardView c : cards) selectShown.put(c.uid(), c.cardId());
+        String key = (zone == ZoneType.GRAVEYARD ? "ygocraft.ui.pile.graveyard_" : "ygocraft.ui.pile.banished_") + (mine ? "mine" : "opp");
+        pileTitle = Component.translatable(key, cards.size());
+        beginPick(Set.of(), 0, 0, chosen -> {}, Mode.PILE_VIEW);
+    }
+
+    /** Clic sur une zone Cimetière / bannies (la sienne ou celle de l'adversaire) ? */
+    private boolean clickPile(double x, double y) {
+        DuelPrompt p = duel.prompt();
+        for (boolean mine : new boolean[]{true, false})
+            for (ZoneType z : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {
+                Rect r = layout.slot(mine, z, 0);
+                if (r == null || !r.contains(x, y)) continue;
+                // une carte du dessus qui a une action possible (effet depuis le Cimetière) garde son comportement normal
+                for (Map.Entry<Integer, Rect> e : cardRects.entrySet())
+                    if (e.getValue().equals(r) && p != null && p.activatable().stream().anyMatch(a -> a.uid() == e.getKey())) return false;
+                openPile(mine, z);
+                return mode == Mode.PILE_VIEW;
+            }
+        return false;
+    }
+
+    // =========================================================================== cartes révélées
+
+    private record Reveal(int player, long cardId, long start) {}
+    private final java.util.ArrayDeque<Reveal> reveals = new java.util.ArrayDeque<>();
+    private Rect revealRect;
+    private static final long REVEAL_MS = 4000;
+
+    /** Carte ajoutée à la main depuis le Deck (recherche) : montrée aux deux joueurs quelques secondes (clic = fermer). */
+    private void drawReveal(GuiGraphicsExtractor g, int mx, int my) {
+        revealRect = null;
+        long now = System.currentTimeMillis();
+        while (!reveals.isEmpty() && now - reveals.peekFirst().start() > REVEAL_MS) {
+            reveals.pollFirst();
+            if (!reveals.isEmpty()) {                   // la suivante commence maintenant
+                Reveal next = reveals.pollFirst();
+                reveals.addFirst(new Reveal(next.player(), next.cardId(), now));
+            }
+        }
+        Reveal r = reveals.peekFirst();
+        if (r == null) return;
+        int cw = Math.max(40, Math.min(80, layout.cardW * 3 / 2)), ch = cw * 86 / 59;
+        boolean mine = r.player() == duel.bottomPlayer();
+        Component title = Component.translatable(mine ? "ygocraft.ui.reveal.mine" : "ygocraft.ui.reveal.opp");
+        CardInfo info = info(r.cardId());
+        String name = info == null ? "" : info.name();
+        int pw = Math.max(cw + 20, Math.max(font.width(title), font.width(name)) + 16), ph = ch + 40;
+        int px = (width - pw) / 2, py = Math.max(4, height / 2 - ph / 2 - 30);
+        g.nextStratum();
+        g.fill(px, py, px + pw, py + ph, 0xF0101420);
+        g.outline(px, py, pw, ph, GOLD);
+        g.centeredText(font, title, width / 2, py + 5, GOLD);
+        Rect card = new Rect(width / 2 - cw / 2, py + 17, cw, ch);
+        ClientImages.CardTexture tex = ClientImages.small(r.cardId());
+        if (tex != null) blitScaled(g, tex, card.x(), card.y(), card.w(), card.h());
+        else g.fill(card.x(), card.y(), card.x() + card.w(), card.y() + card.h(), BACK);
+        g.centeredText(font, font.plainSubstrByWidth(name, pw - 8), width / 2, py + ph - 14, TEXT);
+        revealRect = new Rect(px, py, pw, ph);
+    }
+
+    /** Pour les tests : ouvre un Cimetière / les bannies comme un clic sur la zone. */
+    public boolean testOpenPile(boolean mine, ZoneType zone) {
+        endPick();                                       // comme un clic sur la zone, depuis l'état normal
+        Rect r = layout.slot(mine, zone, 0);
+        if (r == null || !clickPile(r.x() + r.w() / 2.0, r.y() + r.h() / 2.0)) openPile(mine, zone);
+        return mode == Mode.PILE_VIEW;
+    }
+
+    public void testClosePile() { if (mode == Mode.PILE_VIEW) endPick(); }
+
+    /** Pour les tests : cartes révélées en attente d'affichage (identifiants). */
+    public List<Long> testReveals() { return reveals.stream().map(Reveal::cardId).toList(); }
+
+    /** Pour les tests : affiche une carte révélée (comme à la réception de l'événement). */
+    public void testReveal(int player, long cardId) { reveals.addLast(new Reveal(player, cardId, System.currentTimeMillis())); }
     /** Pour les tests : uids proposés dans le panneau de choix. */
     public List<Integer> testSelectCandidates() { return List.copyOf(selectShown.keySet()); }
 
@@ -870,14 +1014,23 @@ public final class DuelScreen extends Screen {
         for (UiButton b : List.copyOf(buttons)) {
             if (b.rect().contains(x, y)) { b.onClick().run(); return true; }
         }
+        if (revealRect != null && revealRect.contains(x, y)) { reveals.pollFirst(); return true; }   // carte révélée : fermer
+        if (mode == Mode.PILE_VIEW) {                                 // consultation : un clic hors du panneau le ferme
+            for (Map.Entry<Integer, Rect> e : selectRects.entrySet())     // clic sur une carte = son détail reste affiché
+                if (e.getValue().contains(x, y)) { panelFocusUid = e.getKey(); return true; }
+            if (pilePanel == null || !pilePanel.contains(x, y)) endPick();
+            return true;
+        }
         if (mode == Mode.IDLE) {                                      // clic sur son Extra Deck : voir / Invoquer
             Rect extraPile = layout.slot(true, ZoneType.EXTRA_DECK, 0);
             if (extraPile != null && extraPile.contains(x, y)) { openExtraDeck(); return true; }
+            if (clickPile(x, y)) return true;                         // Cimetière / bannies (les siens ou ceux de l'adversaire)
         }
         if (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW) {      // panneau de choix : seules ses cartes réagissent
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet()) {
                 if (!e.getValue().contains(x, y)) continue;
                 int uid = e.getKey();
+                panelFocusUid = uid;                                  // détail de la carte cliquée (effet, ATK…)
                 if (picks.contains(uid)) picks.remove(Integer.valueOf(uid));
                 else if (picks.size() < pickMax) picks.add(uid);
                 return true;
@@ -1106,6 +1259,8 @@ public final class DuelScreen extends Screen {
                     floating.add(new FloatingText((delta > 0 ? "+" : "") + delta, panel.x() + panel.w() - 50,
                             panel.y() + (l.player() == me ? -6 : panel.h() + 4), delta < 0 ? RED : GREEN, System.currentTimeMillis()));
                 }
+                case com.ygocraft.engine.event.DuelEvent.CardRevealed rv ->        // recherche : carte montrée aux deux joueurs
+                        reveals.addLast(new Reveal(rv.player(), rv.cardId(), System.currentTimeMillis()));
                 case com.ygocraft.engine.event.DuelEvent.AttackReplay r -> {      // « Rejeu » au-dessus du terrain
                     Rect panel = layout.myLp;
                     floating.add(new FloatingText(Component.translatable("ygocraft.ui.replay").getString(),

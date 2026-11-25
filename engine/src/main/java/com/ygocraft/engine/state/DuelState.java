@@ -192,6 +192,16 @@ public final class DuelState {
     }
 
     // ------------------------------------------------------------------ visibilité
+
+    /**
+     * Séquence publiée d'une carte : sur le terrain, sa zone ; au Cimetière et parmi les bannies, sa place dans la pile
+     * (0 = la plus ancienne, la plus grande = le dessus = la dernière carte envoyée) — l'ordre du Cimetière est public.
+     */
+    private int pileIndex(CardInstance c) {
+        if (c.zone() == ZoneType.GRAVEYARD) return players[c.owner].graveyard.indexOf(c);
+        if (c.zone() == ZoneType.BANISHED) return players[c.owner].banished.indexOf(c);
+        return c.sequence();
+    }
     /**
      * Vue filtrée : {@code viewer} = 0/1 (duelliste) ou {@link DuelView#SPECTATOR}.
      * La règle d'information cachée est appliquée ICI, jamais dans l'UI.
@@ -207,7 +217,7 @@ public final class DuelState {
             boolean visible = ownSecret || (c.isFaceUp() && c.zone() != ZoneType.HAND);
             boolean monster = c.zone() == ZoneType.MONSTER_ZONE;
             cards.add(new CardView(c.uid, visible ? c.data.id() : CardView.HIDDEN, c.controller(), c.zone(),
-                    c.sequence(), c.position(), c.isFaceUp(),
+                    pileIndex(c), c.position(), c.isFaceUp(),
                     visible && monster ? c.currentAtk() : 0,
                     visible && monster ? c.currentDef() : 0));
         }
