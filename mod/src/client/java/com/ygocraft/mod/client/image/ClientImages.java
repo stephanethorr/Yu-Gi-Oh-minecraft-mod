@@ -101,7 +101,43 @@ public final class ClientImages {
         return null;
     }
 
+
+    // ------------------------------------------------------------------ images des boosters (une URL par paquet)
+
+    private static final java.util.Map<Long, String> packUrls = new java.util.concurrent.ConcurrentHashMap<>();
+    private static CardImageCache<CardTexture> packs;
+
+    /** Image d'un booster (URL https fournie par le serveur), ou null si pas (encore) disponible. */
+    public static synchronized CardTexture pack(String url) {
+        if (url == null || !url.startsWith("https://")) return null;
+        if (packs == null) {
+            packs = new CardImageCache<>(FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("packs"),
+                    "", "", new Uploader("pack"), 8, 32, 2, 4, 2).withUrlResolver(packUrls::get);
+        }
+        long key = packKey(url);
+        packUrls.put(key, url);
+        return packs.getOrRequest(key, Size.FULL, Priority.VISIBLE);
+    }
+
+    /** Clé stable (positive) d'une URL : nom du fichier en cache. */
+    static long packKey(String url) {
+        try {
+            byte[] h = java.security.MessageDigest.getInstance("SHA-256").digest(url.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            long k = 0;
+            for (int i = 0; i < 8; i++) k = (k << 8) | (h[i] & 0xFF);
+            return k & Long.MAX_VALUE;
+        } catch (java.security.NoSuchAlgorithmException e) {
+            return url.hashCode() & 0x7FFFFFFFL;
+        }
+    }
+
+    /** À appeler à chaque image : envoie au GPU les images de paquets téléchargées. */
+    public static synchronized void tickPacks() { if (packs != null) packs.tickRenderThread(); }
     private static final class Uploader implements CardImageCache.TextureUploader<CardTexture> {
+        private final String prefix;
+        Uploader() { this("card"); }
+        Uploader(String prefix) { this.prefix = prefix; }
+
         @Override
         public CardTexture upload(DecodedImage img) {
             NativeImage ni = new NativeImage(img.width(), img.height(), false);
@@ -109,7 +145,7 @@ public final class ClientImages {
             for (int y = 0; y < img.height(); y++)
                 for (int x = 0; x < img.width(); x++) ni.setPixel(x, y, argb[y * img.width() + x]);
             Identifier id = Identifier.fromNamespaceAndPath("ygocraft",
-                    "card/" + img.size().name().toLowerCase(Locale.ROOT) + "/" + img.cardId());
+                    prefix + "/" + img.size().name().toLowerCase(Locale.ROOT) + "/" + img.cardId());
             DynamicTexture tex = new DynamicTexture(() -> "ygocraft card " + img.cardId(), ni);
             Minecraft.getInstance().getTextureManager().register(id, tex);
             return new CardTexture(id, img.width(), img.height());

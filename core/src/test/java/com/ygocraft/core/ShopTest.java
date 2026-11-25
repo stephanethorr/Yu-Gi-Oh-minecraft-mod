@@ -80,10 +80,35 @@ class ShopTest {
     @Test
     void shopMessagesSurviveTheCodec() {
         var state = new Message.ShopState(true, 400, List.of(new Message.ShopItem("ygocraft:lob_classic", "LOB", 100, 89631139L, 9,
-                List.of(new Message.RarityOdds("rare", 722), new Message.RarityOdds("secret_rare", 28)))), "");
+                List.of(new Message.RarityOdds("rare", 722), new Message.RarityOdds("secret_rare", 28)),
+                "https://images.ygoprodeck.com/images/sets/LOB.jpg", "LOB")), "");
         assertEquals(state, ProtocolCodec.decode(ProtocolCodec.encode(state)));
         var opened = new Message.BoosterOpened("ygocraft:lob_classic", 300, List.of(new Message.OpenedCard(89631139L, "ultra_rare")));
         assertEquals(opened, ProtocolCodec.decode(ProtocolCodec.encode(opened)));
         assertEquals(new Message.BuyBooster("x"), ProtocolCodec.decodeFromClient(ProtocolCodec.encode(new Message.BuyBooster("x"))));
+        var ask = new Message.BoosterContentsRequest("ygocraft:lob_classic");
+        assertEquals(ask, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(ask)));
+        var contents = new Message.BoosterContents("ygocraft:lob_classic", List.of(new Message.ContentCard(89631139L, "ultra_rare", 2)));
+        assertEquals(contents, ProtocolCodec.decode(ProtocolCodec.encode(contents)));
+    }
+
+    @Test
+    void shopShowsThePackImageAndPreviewsItsContents() throws Exception {
+        InMemoryCardCatalog catalog = LobDataAndBotTest.loadLob();
+        BoosterDefinition lob = lob();
+        assertEquals("https://images.ygoprodeck.com/images/sets/LOB.jpg", lob.imageUrl(), "image du paquet, pas d'une carte");
+        BoosterOpener open = new BoosterOpener(catalog, UnlockPolicy.everythingUnlocked(), rarities());
+        Message.ShopItem item = ShopListing.items(List.of(lob), open, Set.of("classic"), Set.of()).getFirst();
+        assertEquals(lob.imageUrl(), item.imageUrl());
+        assertEquals("LOB", item.setCode());
+
+        List<Message.ContentCard> contents = ShopListing.contents(lob, open, Map.of(89631139L, 2));
+        assertEquals(contents.size(), contents.stream().map(Message.ContentCard::cardId).distinct().count(), "chaque carte une seule fois");
+        assertTrue(contents.size() > 100, "tout le pool du LOB");
+        assertNotEquals("common", contents.getFirst().rarity(), "les plus rares d'abord");
+        assertEquals("common", contents.getLast().rarity());
+        assertEquals(2, contents.stream().filter(c -> c.cardId() == 89631139L).findFirst().orElseThrow().owned());
+        // une URL non https est ignorée (paquet dessiné par le client)
+        assertEquals("", new BoosterDefinition("x", "X", "classic", 1, List.of("LOB"), List.of(), "http://evil/x.jpg").imageUrl());
     }
 }

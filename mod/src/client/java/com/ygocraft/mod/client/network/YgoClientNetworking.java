@@ -55,6 +55,10 @@ public final class YgoClientNetworking {
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.opened(opened);
                 return;
             }
+            if (msg instanceof Message.BoosterContents contents) {      // aperçu du contenu d'un booster
+                if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.contents(contents);
+                return;
+            }
             if (msg instanceof Message.DeckState deckState) {         // onglet Decks du Classeur
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(deckState);
                 return;

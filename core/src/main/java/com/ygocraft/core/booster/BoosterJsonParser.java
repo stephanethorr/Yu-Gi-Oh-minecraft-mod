@@ -43,6 +43,6 @@ public final class BoosterJsonParser {
         }
         JsonObject name = root.getAsJsonObject("name");
         return new BoosterDefinition(id, name.get("en").getAsString(), root.get("category").getAsString(),
-                root.get("price").getAsLong(), sets, slots);
+                root.get("price").getAsLong(), sets, slots, root.has("image_url") ? root.get("image_url").getAsString() : "");
     }
 }

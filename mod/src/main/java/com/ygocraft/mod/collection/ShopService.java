@@ -60,6 +60,18 @@ public final class ShopService {
                 result.cards().stream().map(c -> new Message.OpenedCard(c.cardId(), c.rarity())).toList()));
     }
 
+
+    /** Aperçu du contenu d'un booster en vente (cartes débloquées du pool, nombre possédé). */
+    public static void onContents(ServerPlayer player, Message.BoosterContentsRequest req) {
+        PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
+        BoosterDefinition def = CardDataReloader.data().boosters().get(req.boosterId());
+        ServerConfig.Boosters cfg = ServerConfigLoader.get().boosters();
+        if (profile == null || def == null || cfg.disabled().contains(def.id())) return;
+        java.util.Map<Long, Integer> owned;
+        profile.lock().lock();
+        try { owned = java.util.Map.copyOf(profile.collectionView()); } finally { profile.lock().unlock(); }
+        YgoNetworking.send(player, new Message.BoosterContents(def.id(), ShopListing.contents(def, opener(), owned)));
+    }
     private static void send(ServerPlayer player, boolean open, String error) {
         PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
         if (profile == null) {

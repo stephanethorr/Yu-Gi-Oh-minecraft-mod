@@ -75,6 +75,7 @@ public final class ClientDuelState {
             case Message.DeckState deckState -> { return false; }   // onglet Decks du Classeur
             case Message.ShopState shop -> { return false; }         // écran de la boutique
             case Message.BoosterOpened opened -> { return false; }
+            case Message.BoosterContents contents -> { return false; }      // aperçu du contenu (boutique)
             case Message.TradeState trade -> { return false; }       // écran d'échange
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }

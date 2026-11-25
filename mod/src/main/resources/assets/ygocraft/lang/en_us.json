@@ -1,5 +1,9 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.shop.contents": "Contents",
+  "ygocraft.shop.contents_title": "%s — %s possible cards",
+  "ygocraft.shop.pack": "Booster",
+  "ygocraft.shop.owned": "owned: %s",
   "ygocraft.ui.action.special_summon": "Special Summon",
   "ygocraft.select.special_summon": "Choose the monster to Special Summon",
   "ygocraft.select.discard": "Choose up to 3 monsters to send to the Graveyard",

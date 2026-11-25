@@ -1,5 +1,9 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.shop.contents": "Contenu",
+  "ygocraft.shop.contents_title": "%s — %s cartes possibles",
+  "ygocraft.shop.pack": "Booster",
+  "ygocraft.shop.owned": "possédée(s) : %s",
   "ygocraft.ui.action.special_summon": "Invocation Spéciale",
   "ygocraft.select.special_summon": "Choisissez le monstre à Invoquer Spécialement",
   "ygocraft.select.discard": "Choisissez jusqu'à 3 monstres à envoyer au Cimetière",

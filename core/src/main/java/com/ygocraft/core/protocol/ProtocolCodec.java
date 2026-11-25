@@ -40,8 +40,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -81,9 +81,13 @@ public final class ProtocolCodec {
             }
             case Message.ShopRequest s -> w.varInt(SHOP_REQUEST);
             case Message.BuyBooster b -> w.varInt(BUY_BOOSTER).string(b.boosterId());
+            case Message.BoosterContentsRequest q -> w.varInt(BOOSTER_CONTENTS_REQUEST).string(q.boosterId());
+            case Message.BoosterContents c -> w.varInt(BOOSTER_CONTENTS).string(c.boosterId())
+                    .list(c.cards(), (ww, x) -> ww.varLong(x.cardId()).string(x.rarity()).varInt(x.owned()));
             case Message.ShopState s -> w.varInt(SHOP_STATE).bool(s.open()).varLong(s.wallet())
                     .list(s.items(), (ww, it) -> ww.string(it.id()).string(it.name()).varLong(it.price()).varLong(it.coverCard())
-                            .varInt(it.cardsPerPack()).list(it.odds(), (w3, o) -> w3.string(o.rarity()).varInt(o.permille())))
+                            .varInt(it.cardsPerPack()).list(it.odds(), (w3, o) -> w3.string(o.rarity()).varInt(o.permille()))
+                            .string(it.imageUrl()).string(it.setCode()))
                     .string(s.errorKey());
             case Message.BoosterOpened o -> w.varInt(BOOSTER_OPENED).string(o.boosterId()).varLong(o.wallet())
                     .list(o.cards(), (ww, c) -> ww.varLong(c.cardId()).string(c.rarity()));
@@ -132,8 +136,11 @@ public final class ProtocolCodec {
                     r.nullableString());
             case SHOP_REQUEST -> new Message.ShopRequest();
             case BUY_BOOSTER -> new Message.BuyBooster(r.string());
+            case BOOSTER_CONTENTS_REQUEST -> new Message.BoosterContentsRequest(r.string());
+            case BOOSTER_CONTENTS -> new Message.BoosterContents(r.string(), r.list(rr -> new Message.ContentCard(rr.varLong(), rr.string(), rr.varInt())));
             case SHOP_STATE -> new Message.ShopState(r.bool(), r.varLong(), r.list(rr -> new Message.ShopItem(rr.string(), rr.string(),
-                    rr.varLong(), rr.varLong(), rr.varInt(), rr.list(r3 -> new Message.RarityOdds(r3.string(), r3.varInt())))), r.string());
+                    rr.varLong(), rr.varLong(), rr.varInt(), rr.list(r3 -> new Message.RarityOdds(r3.string(), r3.varInt())),
+                    rr.string(), rr.string())), r.string());
             case BOOSTER_OPENED -> new Message.BoosterOpened(r.string(), r.varLong(),
                     r.list(rr -> new Message.OpenedCard(rr.varLong(), rr.string())));
             case TRADE_ACTION -> new Message.TradeAction(r.enumValue(Message.TradeOp.class), r.varLong(), r.varLong());

@@ -256,6 +256,7 @@ public final class YgoprodeckConverter {
         slots.add(rare);
         b.add("slots", slots);
         b.addProperty("cover_card", cover);
+        b.addProperty("image_url", "https://images.ygoprodeck.com/images/sets/" + setCode + ".jpg");   // image du paquet
         return b;
     }
 

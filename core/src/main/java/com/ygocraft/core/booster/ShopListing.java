@@ -27,9 +27,26 @@ public final class ShopListing {
             if (pool.isEmpty()) continue;                              // extension pas encore débloquée
             long cover = pool.lastEntry().getValue().getFirst().cardId();   // une carte de la plus haute rareté
             int perPack = def.slots().stream().mapToInt(BoosterDefinition.Slot::count).sum();
-            out.add(new Message.ShopItem(def.id(), def.name(), def.price(), cover, perPack, odds(def)));
+            out.add(new Message.ShopItem(def.id(), def.name(), def.price(), cover, perPack, odds(def), def.imageUrl(),
+                    def.sets().isEmpty() ? "" : def.sets().getFirst()));
         }
         out.sort(Comparator.comparing(Message.ShopItem::name));
+        return out;
+    }
+
+    /**
+     * Aperçu du contenu d'un booster : chaque carte débloquée du pool une seule fois (avec sa rareté la plus haute
+     * dans ce paquet), de la plus rare à la plus commune puis par numéro d'impression, et le nombre possédé.
+     */
+    public static List<Message.ContentCard> contents(BoosterDefinition def, BoosterOpener opener, Map<Long, Integer> owned) {
+        List<Message.ContentCard> out = new ArrayList<>();
+        Set<Long> seen = new java.util.HashSet<>();
+        for (List<CardPrinting> bucket : opener.pool(def).descendingMap().values()) {
+            List<CardPrinting> sorted = new ArrayList<>(bucket);
+            sorted.sort(Comparator.comparing(CardPrinting::setNumber));
+            for (CardPrinting p : sorted)
+                if (seen.add(p.cardId())) out.add(new Message.ContentCard(p.cardId(), p.rarity(), owned.getOrDefault(p.cardId(), 0)));
+        }
         return out;
     }
 

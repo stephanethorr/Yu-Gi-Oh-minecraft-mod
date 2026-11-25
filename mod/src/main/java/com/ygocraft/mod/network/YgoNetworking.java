@@ -34,6 +34,7 @@ public final class YgoNetworking {
                 case Message.DeckEdit e -> com.ygocraft.mod.collection.DeckService.onEdit(player, e);
                 case Message.ShopRequest s -> com.ygocraft.mod.collection.ShopService.onRequest(player);
                 case Message.BuyBooster b -> com.ygocraft.mod.collection.ShopService.onBuy(player, b);
+                case Message.BoosterContentsRequest q -> com.ygocraft.mod.collection.ShopService.onContents(player, q);
                 case Message.TradeAction t -> com.ygocraft.mod.trade.TradeManager.get().onAction(player, t);
                 case Message.CardFilesRequest q -> com.ygocraft.mod.data.CardSyncServer.onRequest(player, q);
             }

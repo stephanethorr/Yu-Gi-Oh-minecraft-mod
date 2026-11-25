@@ -10,10 +10,15 @@ import java.util.Map;
  * @param slots composition ; chaque slot a soit une rareté fixe, soit des poids par rareté
  */
 public record BoosterDefinition(String id, String name, String category, long price,
-                                List<String> sets, List<Slot> slots) {
+                                List<String> sets, List<Slot> slots, String imageUrl) {
     public BoosterDefinition {
         sets = List.copyOf(sets);
         slots = List.copyOf(slots);
+        imageUrl = imageUrl != null && imageUrl.startsWith("https://") ? imageUrl : "";   // image du paquet (https seulement)
+    }
+
+    public BoosterDefinition(String id, String name, String category, long price, List<String> sets, List<Slot> slots) {
+        this(id, name, category, price, sets, slots, "");
     }
 
     public boolean isClassic() { return "classic".equals(category); }

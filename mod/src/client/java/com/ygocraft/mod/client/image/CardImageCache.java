@@ -69,6 +69,13 @@ public final class CardImageCache<T> implements AutoCloseable {
     private final LinkedHashMap<Key, T> small, full;                         // LRU (thread de rendu)
     private final AtomicLong nextRequestAt = new AtomicLong();
     private final AtomicLong seq = new AtomicLong();
+    private volatile java.util.function.LongFunction<String> urlResolver;   // non nul : URL par clé (images de paquets)
+
+    /** Utilise une URL propre à chaque clé au lieu des modèles {id} (ex. images de boosters). */
+    public CardImageCache<T> withUrlResolver(java.util.function.LongFunction<String> resolver) {
+        this.urlResolver = resolver;
+        return this;
+    }
 
     public CardImageCache(Path cacheDir, String urlFull, String urlSmall, TextureUploader<T> uploader,
                           int maxSmall, int maxFull, int uploadsPerFrame, int maxRequestsPerSecond, int threads) {
@@ -167,7 +174,10 @@ public final class CardImageCache<T> implements AutoCloseable {
 
         throttle();
         String template = key.size() == Size.SMALL ? urlSmall : urlFull;
-        URI uri = URI.create(template.replace("{id}", Long.toString(key.cardId())));
+        java.util.function.LongFunction<String> resolver = urlResolver;
+        String url = resolver != null ? resolver.apply(key.cardId()) : template.replace("{id}", Long.toString(key.cardId()));
+        if (url == null || !url.startsWith("https://")) throw new IOException("no https image URL for " + key);
+        URI uri = URI.create(url);
         HttpResponse<byte[]> resp = http.send(HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(20))
                 .header("User-Agent", "YGOCraft-Minecraft-Mod").GET().build(), HttpResponse.BodyHandlers.ofByteArray());
         if (resp.statusCode() != 200) throw new IOException("HTTP " + resp.statusCode() + " for " + uri);

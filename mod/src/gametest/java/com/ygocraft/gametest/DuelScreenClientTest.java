@@ -251,6 +251,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var shopState = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).state());
             if (shopState.items().isEmpty()) throw new AssertionError("La boutique ne propose aucun booster");
             var booster = shopState.items().getFirst();
+            if (booster.imageUrl().isEmpty()) throw new AssertionError("Le booster n'a pas d'image de paquet");
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testShowContents(booster.id()));
+            ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.contentsShown() != null, 200);
+            ctx.waitTicks(60);
+            ctx.takeScreenshot("20b_contenu_booster");
+            var shown = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).contentsShown());
+            if (shown.cards().size() < 50) throw new AssertionError("Aperçu du contenu : seulement " + shown.cards().size() + " cartes");
             long walletBefore = shopState.wallet();
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testBuy(booster.id()));
             ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() != null, 200);

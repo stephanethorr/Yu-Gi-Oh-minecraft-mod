@@ -102,9 +102,28 @@ public sealed interface Message {
     /** Probabilité d'une rareté dans le slot « rare » du booster (en pour mille). */
     record RarityOdds(String rarity, int permille) {}
 
-    /** Un booster en vente : prix, carte de couverture (la plus rare du pool), cartes par paquet, probabilités. */
-    record ShopItem(String id, String name, long price, long coverCard, int cardsPerPack, List<RarityOdds> odds) {
-        public ShopItem { odds = List.copyOf(odds); }
+    /**
+     * Un booster en vente : prix, image du paquet ({@code imageUrl}, https, vide = paquet dessiné par le client),
+     * code de l'extension, carte de repli (la plus rare du pool), cartes par paquet, probabilités.
+     */
+    record ShopItem(String id, String name, long price, long coverCard, int cardsPerPack, List<RarityOdds> odds,
+                    String imageUrl, String setCode) {
+        public ShopItem {
+            odds = List.copyOf(odds);
+            imageUrl = imageUrl == null ? "" : imageUrl;
+            setCode = setCode == null ? "" : setCode;
+        }
+    }
+
+    /** Demande l'aperçu du contenu d'un booster de la boutique. */
+    record BoosterContentsRequest(String boosterId) implements C2S {}
+
+    /** Une carte possible d'un booster : sa rareté dans ce paquet et le nombre d'exemplaires déjà possédés. */
+    record ContentCard(long cardId, String rarity, int owned) {}
+
+    /** Aperçu du contenu d'un booster (cartes débloquées du pool, de la plus rare à la plus commune). */
+    record BoosterContents(String boosterId, List<ContentCard> cards) implements S2C {
+        public BoosterContents { cards = List.copyOf(cards); }
     }
 
     /** État de la boutique ; {@code errorKey} non nul = achat refusé (solde insuffisant…). */
