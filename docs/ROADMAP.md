@@ -45,7 +45,8 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
               règles pures de matériels pour les 6 mécaniques (`MaterialRules`), procédures moteur **Fusion** et **Rituel**
               (`EffectContext.fusionSummon/ritualSummon`), règle « Invoqué correctement » avant résurrection, matériels des
               10 Fusions du LOB.
-        - [ ] 9b-2 : choix pendant la résolution (décision moteur « choisir des cartes » + écran) — requis par Polymerization.
+        - [x] 9b-2 : choix pendant la résolution (décision moteur « choisir des cartes » + écran) — requis par Polymerization.
+              Fait : `EffectContext.select` (résolution suspendue puis rejouée), cartes cachées montrées de dos, panneau de choix.
         - [ ] 9b-3 : zones Monstre Extra + zones Pendule (Master Rule 5), placement depuis l'Extra Deck.
         - [ ] 9b-4 : procédures Synchro / Xyz (unités de matériel, détachement) / Lien (flèches, zones pointées) /
               Pendule (Échelles posées, Invocation Pendule une fois par tour) : actions + tests + UI.
