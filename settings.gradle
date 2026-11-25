@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 rootProject.name = 'ygocraft'
-include 'engine', 'core', 'mod'
+include 'engine', 'core', 'tools', 'mod'

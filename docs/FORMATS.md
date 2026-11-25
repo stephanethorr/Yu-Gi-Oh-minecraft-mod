@@ -40,3 +40,21 @@ Deux définitions **différentes** pour le même `id` = erreur de chargement.
 
 ## Config serveur
 Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.
+
+## Importer une extension (`tools/`, étape 13)
+
+Outil Java hors jeu qui interroge l'API publique YGOPRODeck v7 et écrit les trois fichiers du datapack :
+
+```
+gradle :tools:run --args="--set MRD"                       # nom + date lus dans cardsets.php
+gradle :tools:run --args="--set MRD --langs fr,de --out mod/src/main/resources/data/ygocraft/ygocraft"
+```
+
+* `cards/<set>.json` : une entrée par carte (la plus rare si plusieurs impressions dans l'extension), noms et textes
+  dans chaque langue demandée, Rang / Note Lien + flèches / Échelle, matériels nommés des Fusions (y compris ceux
+  d'autres extensions, cherchés par nom exact) ; Jetons et Skills ignorés.
+* `sets/<set>.json` (catégorie `classic`, couverture = carte la plus rare) et `boosters/<set>_classic.json`
+  (8 communes + 1 rare ou mieux, poids limités aux raretés présentes).
+* Chaque carte produite est relue par `CardJsonParser` : un fichier invalide n'est jamais écrit. L'outil affiche le
+  nombre de cartes à effet à scripter en Java (`cards/<set>/…Scripts`) avant d'ouvrir l'extension aux joueurs
+  (sinon, la garder verrouillée avec `unlock.force_lock`).

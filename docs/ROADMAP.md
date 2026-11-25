@@ -60,7 +60,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
         Two-Pronged Attack, Exodia (victoire spéciale). — fait : toutes les cartes à effet du LOB sont scriptées ; nouvelles briques moteur : restrictions continues (attaque interdite, défense forcée), cartes qui restent N tours adverses, conditions de victoire spéciale (vérifiées dès la pioche).
 11. [x] Handshake de version client/serveur (message clair + lien de téléchargement). — fait : phase de configuration, canal gelé `ygocraft:handshake`, refus clair avec lien (repli anglais pour les clients sans le mod), option `client_requirement.required`.
 12. [x] Réglages client (`config/ygocraft/client.json`) : aides visuelles désactivables, langue des cartes. — fait : bouton « Réglages » du Classeur, écran dédié, enregistrement atomique en arrière-plan, langue Auto / forcée appliquée à tous les écrans.
-13. [ ] Importeur Java d'extensions (`tools/`) pour le set suivant.
+13. [x] Importeur Java d'extensions (`tools/`) pour le set suivant. — fait : module `tools` (`gradle :tools:run --args="--set MRD"`), conversion testée hors ligne, essai réel sur Metal Raiders (144 cartes, 15 Fusions avec matériels) ; l'ajout de MRD au mod attendra ses scripts.
 14. [ ] **Économie complète** : récompenses de victoire / défaite / connexion quotidienne (config `economy`), solde plafonné,
         affichage du solde ; événements API `YgoEvents` réellement déclenchés (duel, booster, carte obtenue, échange, deck).
 15. [ ] **Validation avant duel partout** (commande, Table, Duel Disk) : banlist, déblocages, possession, taille ;

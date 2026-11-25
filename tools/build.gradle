@@ -1,0 +1,12 @@
+// Outils hors jeu (Java pur) : importeur d'extensions depuis l'API publique YGOPRODeck → fichiers de datapack.
+// Lancer : gradle :tools:run --args="--set MRD --out mod/src/main/resources/data/ygocraft/ygocraft"
+plugins { id 'application' }
+
+dependencies {
+    implementation project(':core')
+    implementation "com.google.code.gson:gson:${gson_version}"
+    testImplementation "com.google.code.gson:gson:${gson_version}"
+}
+
+application { mainClass = 'com.ygocraft.tools.SetImporter' }
+run { workingDir = rootProject.projectDir }

@@ -28,7 +28,7 @@ jobs:
           gradle-version: '9.9.2'
 
       - name: Tests (moteur + core, sans Minecraft)
-        run: gradle :engine:test :core:test --stacktrace
+        run: gradle :engine:test :core:test :tools:test --stacktrace
 
       - name: Build du mod Fabric
         run: gradle :mod:build --stacktrace

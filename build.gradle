@@ -5,7 +5,7 @@ subprojects {
     repositories { mavenCentral() }
 }
 
-configure([project(':engine'), project(':core')]) {
+configure([project(':engine'), project(':core'), project(':tools')]) {
     apply plugin: 'java-library'
     java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
     dependencies {
