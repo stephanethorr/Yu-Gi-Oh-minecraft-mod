@@ -2,7 +2,7 @@ package com.ygocraft.mod.client.duel;
 
 import com.ygocraft.core.protocol.Message.DuelPrompt;
 import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
-import com.ygocraft.mod.client.ClientSettings;
+import com.ygocraft.core.settings.ClientSettings;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;

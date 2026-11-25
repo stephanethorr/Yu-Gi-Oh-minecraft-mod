@@ -62,6 +62,25 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             int collected = ctx.computeOnClient(mc ->
                     ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).page().totalCards());
             if (collected != 27) throw new AssertionError("Le Classeur affiche " + collected + " cartes au lieu de 27");
+            // réglages du joueur : bouton du Classeur → écran, bascule enregistrée dans config/ygocraft/client.json
+            clickBinder(ctx, "tab:settings");
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.SettingsScreen.class);
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("00c_reglages");
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(1));
+            ctx.waitTicks(10);
+            if (com.ygocraft.mod.client.ClientConfig.current().highlightPlayable())
+                throw new AssertionError("Le réglage « surbrillance » n'a pas basculé");
+            String saved = ctx.computeOnClient(mc -> {
+                try { return java.nio.file.Files.readString(com.ygocraft.mod.client.ClientConfig.file()); }
+                catch (java.io.IOException e) { return ""; }
+            });
+            if (!saved.contains("\"highlight_playable\": false"))
+                throw new AssertionError("client.json non enregistré : " + saved);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(1));   // on remet
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(4));   // Terminé
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);
+            ctx.waitTicks(10);
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch("a"));
             ctx.waitTicks(20);
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch(""));

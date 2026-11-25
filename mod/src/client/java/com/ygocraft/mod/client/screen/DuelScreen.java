@@ -11,7 +11,7 @@ import com.ygocraft.engine.state.CardView;
 import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonRules;
-import com.ygocraft.mod.client.ClientSettings;
+import com.ygocraft.core.settings.ClientSettings;
 import com.ygocraft.mod.client.data.ClientCardData;
 import com.ygocraft.mod.client.data.ClientCardData.CardInfo;
 import com.ygocraft.mod.client.duel.ClientDuelState;
@@ -56,7 +56,7 @@ public final class DuelScreen extends Screen {
     private record UiButton(Rect rect, Component label, Runnable onClick) {}
 
     private final ClientDuelState duel = YgoClientNetworking.DUEL;
-    private final ClientSettings settings = ClientSettings.DEFAULT;     // TODO : charger config/ygocraft/client.json
+    private ClientSettings settings = ClientSettings.DEFAULT;          // relu à chaque image (config/ygocraft/client.json)
     private final SplittableRandom rng = new SplittableRandom();
     private final Map<Integer, Rect> cardRects = new LinkedHashMap<>();
     private final List<UiButton> buttons = new ArrayList<>();
@@ -92,6 +92,7 @@ public final class DuelScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        settings = com.ygocraft.mod.client.ClientConfig.current();
         super.extractRenderState(g, mouseX, mouseY, partialTick);
         ClientImages.get().tickRenderThread();          // uploads GPU bornés (quelques images par image)
         buttons.clear();
@@ -1155,7 +1156,7 @@ public final class DuelScreen extends Screen {
     // =========================================================================== utilitaires
 
     private static CardInfo info(long cardId) {
-        return ClientCardData.get(cardId, Minecraft.getInstance().getLanguageManager().getSelected());
+        return ClientCardData.get(cardId, com.ygocraft.mod.client.ClientConfig.cardLanguage());
     }
 
     /** Couleur de cadre officielle approximative selon le type. */

@@ -262,12 +262,17 @@ public final class BinderScreen extends Screen {
         int ws = font.width(shopLabel) + 12;
         buttons.add(new UiButton("tab:shop", new Rect(x - wd - 3 - wc - 3 - ws, TAB_Y, ws, TAB_H), shopLabel, false,
                 () -> YgoClientNetworking.send(new Message.ShopRequest())));
+        Component gear = Component.translatable("ygocraft.binder.settings");      // réglages du joueur
+        int wg = font.width(gear) + 12;
+        buttons.add(new UiButton("tab:settings", new Rect(x - wd - 3 - wc - 3 - ws - 3 - wg, TAB_Y, wg, TAB_H), gear, false,
+                () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new SettingsScreen(this))));
     }
 
     private int tabsLeft() {
         return width - 12 - (font.width(Component.translatable("ygocraft.binder.tab.decks")) + 12) - 3
                 - (font.width(Component.translatable("ygocraft.binder.tab.collection")) + 12)
-                - 3 - (font.width(Component.translatable("ygocraft.binder.shop")) + 12);
+                - 3 - (font.width(Component.translatable("ygocraft.binder.shop")) + 12)
+                - 3 - (font.width(Component.translatable("ygocraft.binder.settings")) + 12);
     }
 
     /** Barre du haut, de droite à gauche : sens du tri, clé de tri, Filtres, puis types de carte. */
@@ -606,7 +611,7 @@ public final class BinderScreen extends Screen {
     }
 
     private static CardInfo info(long id) {
-        return ClientCardData.get(id, Minecraft.getInstance().getLanguageManager().getSelected());
+        return ClientCardData.get(id, com.ygocraft.mod.client.ClientConfig.cardLanguage());
     }
 
     // =========================================================================== entrées

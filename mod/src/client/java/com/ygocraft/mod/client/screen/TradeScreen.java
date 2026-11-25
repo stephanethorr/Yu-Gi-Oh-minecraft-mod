@@ -203,7 +203,7 @@ public final class TradeScreen extends Screen {
         for (CardSlot s : all) {
             if (!s.rect().contains(mx, my)) continue;
             long id = s.cardId() < 0 ? -s.cardId() - 1 : s.cardId();
-            var info = ClientCardData.get(id, Minecraft.getInstance().getLanguageManager().getSelected());
+            var info = ClientCardData.get(id, com.ygocraft.mod.client.ClientConfig.cardLanguage());
             if (info == null) return;
             g.nextStratum();                                   // l'infobulle recouvre les textes derrière elle
             String name = info.name();

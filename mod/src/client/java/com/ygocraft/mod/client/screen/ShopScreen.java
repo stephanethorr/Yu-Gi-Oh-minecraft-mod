@@ -165,7 +165,7 @@ public final class ShopScreen extends Screen {
             g.blit(RenderPipelines.GUI_TEXTURED, tex.id(), r.x(), r.y(), 0f, 0f, r.w(), r.h(), tex.width(), tex.height(), tex.width(), tex.height());
         } else {
             g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xFF6B5A3A);
-            var info = ClientCardData.get(cardId, Minecraft.getInstance().getLanguageManager().getSelected());
+            var info = ClientCardData.get(cardId, com.ygocraft.mod.client.ClientConfig.cardLanguage());
             if (info != null && r.w() > 20) g.text(font, font.plainSubstrByWidth(info.name(), r.w() - 3), r.x() + 2, r.y() + 2, 0xFF000000, false);
         }
     }
