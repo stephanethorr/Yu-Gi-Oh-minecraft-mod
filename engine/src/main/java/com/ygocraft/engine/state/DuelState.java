@@ -132,6 +132,21 @@ public final class DuelState {
         return zones;
     }
 
+    /**
+     * Change le contrôle d'un monstre (Change of Heart…) : il passe dans la 1re zone Monstre principale libre du
+     * nouveau contrôleur, sans changer de position ni d'« incarnation » (ce n'est pas un changement de zone).
+     * @return false si le nouveau contrôleur n'a pas de zone libre (le contrôle ne change pas)
+     */
+    public boolean switchControl(CardInstance c, int newController) {
+        if (c.zone() != ZoneType.MONSTER_ZONE || c.controller() == newController) return false;
+        int seq = players[newController].freeMonsterZone();
+        if (seq < 0) return false;
+        detach(c);
+        players[newController].monsterZones[seq] = c;
+        c.place(ZoneType.MONSTER_ZONE, newController, seq);
+        return true;
+    }
+
     private void detach(CardInstance c) {
         PlayerState p = players[c.controller()];
         switch (c.zone()) {

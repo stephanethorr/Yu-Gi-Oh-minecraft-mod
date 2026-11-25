@@ -1,6 +1,7 @@
 package com.ygocraft.cards.mrd;
 
 import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
@@ -39,6 +40,7 @@ public final class MrdScripts {
         registerBatchB(r);
         registerBatchC(r);
         registerBatchD(r);
+        registerBatchE(r);
     }
 
     /** Lot A. */
@@ -361,7 +363,91 @@ public final class MrdScripts {
         }));
     }
 
+    /** Lot E : contrôle, effets en Standby Phase, coût d'attaque, effets différés sur l'attaquant, Shield &amp; Sword. */
+    public static void registerBatchE(CardScriptRegistry r) {
+        // Blast Juggler : only during your Standby Phase. Tribute this face-up card to select and destroy 2 face-up
+        // monsters with 1000 or less ATK. (effet déclenché optionnel au début de votre Standby Phase)
+        add(r, SimpleScript.of(70138455L, EffectDefinition.builder("juggle", EffectType.TRIGGER).optional()
+                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                        && !weakFaceUp(ctx).isEmpty())
+                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                        ctx -> ctx.sendToGraveyard(ctx.source())))
+                .resolve(ctx -> {
+                    List<CardInstance> weak = weakFaceUp(ctx);
+                    if (weak.isEmpty()) return;
+                    ctx.select("ygocraft.select.destroy", weak, Math.min(2, weak.size()), Math.min(2, weak.size()))
+                            .forEach(ctx::destroy);
+                }).build()));
+        // Change of Heart : Target 1 monster your opponent controls; take control of it until the End Phase.
+        add(r, spell(4031928L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
+                Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())),
+                ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.takeControl(ctx.target(0), EffectContext.Until.END_OF_TURN); }));
+        // Mushroom Man #2 : its controller loses 300 LP during each of their Standby Phases ; at your End Phase you can
+        // pay 500 LP to give control of this card to your opponent.
+        add(r, new SimpleScript(93900406L, List.of(
+                EffectDefinition.builder("spores", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.source().controller()) && ctx.source().zone() == ZoneType.MONSTER_ZONE)
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.payLifePoints(300); }).build(),
+                EffectDefinition.builder("pass", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.END
+                                && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                                && ctx.source().isFaceUp() && ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0)
+                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.giveControl(ctx.source(), ctx.opponent()); }).build())));
+        // Dark Elf : This card requires a cost of 1000 of your own Life Points to attack.
+        add(r, new SimpleScript(21417692L, List.of(
+                EffectDefinition.builder("no_lp", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK,
+                                (ctx, c) -> c == ctx.source() && ctx.state().player(ctx.controller()).lifePoints() < 1000).build(),
+                EffectDefinition.builder("attack_cost", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.attackerUid() == ctx.source().uid)
+                        .resolve(ctx -> ctx.payLifePoints(1000)).build())));
+        // Ring of Magnetism : equip only to a monster you control ; it loses 500 ATK/DEF ; your opponent's monsters
+        // can only attack the equipped monster, if they attack.
+        add(r, new SimpleScript(20436034L, List.of(
+                equipActivation(Filters.faceUpMonster().and(Filters.controlledByYou()), -500, -500),
+                EffectDefinition.builder("magnet", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.MUST_BE_ATTACKED, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+        // Electric Lizard : A non Zombie-Type monster attacking this card cannot attack on its following turn.
+        add(r, trigger(55875323L, (ctx, e) -> attackedBy(ctx, e, MonsterRace.ZOMBIE) != null,
+                ctx -> {
+                    CardInstance atk = ctx.attacker();
+                    if (atk != null && atk.data.monster().race() != MonsterRace.ZOMBIE)
+                        ctx.forbidAttackUntilTurn(atk, ctx.state().turnNumber() + 2);
+                }));
+        // Steel Scorpion : A non Machine-Type monster attacking this card is destroyed at the End Phase of your
+        // opponent's 2nd turn after the attack.
+        add(r, trigger(13599884L, (ctx, e) -> attackedBy(ctx, e, MonsterRace.MACHINE) != null,
+                ctx -> {
+                    CardInstance atk = ctx.attacker();
+                    if (atk != null && atk.data.monster().race() != MonsterRace.MACHINE)
+                        ctx.destroyAtEndPhaseOfTurn(atk, ctx.state().turnNumber() + 4);
+                }));
+        // Shield & Sword : Switch the original ATK and DEF of all face-up monsters currently on the field, until the end of this turn.
+        add(r, spell(52097679L, ctx -> ctx.state().monstersOnField().stream().anyMatch(CardInstance::isFaceUp), Targeting.NONE,
+                ctx -> {
+                    for (CardInstance m : ctx.state().monstersOnField()) {
+                        if (!m.isFaceUp()) continue;
+                        int a = Math.max(0, m.data.monster().atk()), d = Math.max(0, m.data.monster().def());
+                        ctx.modifyStatsUntil(m, d - a, a - d, EffectContext.Until.END_OF_TURN);
+                    }
+                }));
+    }
+
     // =========================================================================== helpers
+
+    /** Monstres face recto avec 1000 ATK ou moins (Blast Juggler). */
+    private static List<CardInstance> weakFaceUp(EffectContext ctx) {
+        return ctx.state().monstersOnField().stream()
+                .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.effectiveAtk(m) <= 1000).toList();
+    }
+
+    /** L'attaquant qui vient de déclarer une attaque contre cette carte (s'il n'est pas du Type {@code immune}), sinon null. */
+    private static CardInstance attackedBy(EffectContext ctx, DuelEvent e, MonsterRace immune) {
+        if (!(e instanceof DuelEvent.AttackDeclared a) || a.targetUid() != ctx.source().uid) return null;
+        CardInstance atk = ctx.state().card(a.attackerUid());
+        return atk != null && atk.data.monster().race() != immune ? atk : null;
+    }
 
     private static SimpleScript selfScaling(long id, java.util.function.ToIntFunction<EffectContext> atk,
                                             java.util.function.ToIntFunction<EffectContext> def) {

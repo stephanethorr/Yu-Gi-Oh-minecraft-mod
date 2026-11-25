@@ -93,10 +93,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20d : stats variables (Swamp / Lava Battleguard, Shadow Ghoul, Muka Muka, Insect Soldiers of the Sky),
               Équipements à effet continu (Stim-Pack, Germ Infection, Paralyzing Potion, Sword of Deep-Seated),
               Tribute to the Doomed, The Cheerful Coffin, Share the Pain, Jirai Gumo, Dragon Piper, Big Eye.
-        - [ ] 20e : le reste (Blast Juggler — activation en Standby Phase, Change of Heart, Invocations spéciales sous
-              condition : Gate Guardian, Harpie Lady Sisters + Elegant Egotist, Moths + Cocoon of Evolution ; Castle of
-              Dark Illusions, Pumpking, Mushroom Man #2, Dark Elf, Ring of Magnetism, Electric Lizard, Steel Scorpion,
-              Shield & Sword, Fake Trap) + test « toutes les cartes à effet de MRD ont un script ».
+        - [x] 20e : contrôle et effets différés (Blast Juggler — en Standby Phase, Change of Heart, Mushroom Man #2,
+              Dark Elf — coût d'attaque, Ring of Magnetism — attaque forcée, Electric Lizard, Steel Scorpion,
+              Shield & Sword) ; les déclencheurs de Standby / End Phase s'évaluent pendant la phase concernée.
+        - [ ] 20f : le reste (Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters + Elegant Egotist,
+              Moths + Cocoon of Evolution ; Castle of Dark Illusions, Pumpking, Fake Trap) + test « toutes les cartes à
+              effet de MRD ont un script ».
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.

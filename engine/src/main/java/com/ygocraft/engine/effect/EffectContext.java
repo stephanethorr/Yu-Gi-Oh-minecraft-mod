@@ -157,4 +157,21 @@ public interface EffectContext {
 
     /** Place une carte sur le dessus du deck de son propriétaire. */
     void sendToDeckTop(CardInstance c);
+
+    // ---- actions ajoutées pour Metal Raiders (lot E) ----
+
+    /**
+     * Prend le contrôle d'un monstre pour {@link #controller()} : {@code until} = {@link Until#END_OF_TURN} pour « jusqu'à
+     * la End Phase » (il revient à la fin du tour), {@code null} = définitivement. false si aucune zone libre.
+     */
+    boolean takeControl(CardInstance c, Until until);
+
+    /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */
+    boolean giveControl(CardInstance c, int player);
+
+    /** Ce monstre ne peut pas attaquer jusqu'à la fin du tour {@code turnNumber} inclus (s'il reste la même carte). */
+    void forbidAttackUntilTurn(CardInstance c, int turnNumber);
+
+    /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
+    void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
 }

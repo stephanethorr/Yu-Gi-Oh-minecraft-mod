@@ -111,7 +111,9 @@ public final class EffectParts {
         /** les monstres concernés passent en position de défense et ne peuvent pas changer de position (ex. Dragon Capture Jar) */
         FORCED_DEFENSE,
         /** capacité (et non interdiction) : le monstre concerné peut attaquer directement même si l'adversaire a des monstres */
-        CAN_ATTACK_DIRECTLY
+        CAN_ATTACK_DIRECTLY,
+        /** si un monstre adverse attaque, il doit attaquer un des monstres concernés (ex. Ring of Magnetism) */
+        MUST_BE_ATTACKED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

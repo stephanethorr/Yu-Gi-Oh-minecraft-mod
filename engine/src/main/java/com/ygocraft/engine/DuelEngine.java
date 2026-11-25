@@ -77,6 +77,7 @@ public final class DuelEngine {
     private final SplittableRandom rng;
 
     private final List<DuelEvent> events = new ArrayList<>();
+    private int triggerScan;                                          // événements déjà examinés par collectTriggers
     private List<DuelEvent> recentEvents = List.of();
     private String responseWindow;            // null = pas de fenêtre ouverte
     private int windowPassesNeeded = 1;       // 2 = fenêtre de phase : les DEUX joueurs doivent passer
@@ -99,6 +100,9 @@ public final class DuelEngine {
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
+    private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
+    private final List<Object[]> delayedDestroy = new ArrayList<>();    // {carte, incarnation, n° de tour} : End Phase
+    private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
         this.cards = cards;
@@ -116,6 +120,7 @@ public final class DuelEngine {
 
     public List<DuelEvent> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer) {
         events.clear();
+        triggerScan = 0;
         DuelDeck[] decks = {deck0, deck1};
         for (int p = 0; p < 2; p++) {
             for (long id : decks[p].main()) state.createCard(cards.get(id), p, ZoneType.DECK);
@@ -176,6 +181,7 @@ public final class DuelEngine {
         if (pendingSelect != null && !(action instanceof Action.Select) && !(action instanceof Action.Surrender))
             return SubmitResult.rejected(E_CHAIN_OPEN, pendingDecision());
         events.clear();
+        triggerScan = 0;
         String error = switch (action) {
             case Action.Surrender s -> { state.endDuel(DuelState.opponentOf(player), "surrender"); yield null; }
             case Action.Pass p -> pass(player);
@@ -195,6 +201,7 @@ public final class DuelEngine {
         };
         if (error != null) {
             events.clear();
+            triggerScan = 0;
             return SubmitResult.rejected(error, pendingDecision());
         }
         checkStateBased();
@@ -729,6 +736,8 @@ public final class DuelEngine {
         state.setPriority(second);
         boolean secondCan = !activatable(second).isEmpty();
         state.setPriority(first);
+        collectTriggers();                                  // un changement de phase peut déclencher des effets (Standby, End…)
+        if (!pendingTriggers.isEmpty()) return true;
         if (secondCan || !activatable(first).isEmpty()) {
             recentEvents = List.copyOf(events);
             return true;
@@ -784,6 +793,11 @@ public final class DuelEngine {
             return E_CANNOT_ATTACK;
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
+        int[] ban = attackBans.get(atk.uid);
+        if (ban != null && ban[0] == atk.incarnation() && state.turnNumber() <= ban[1]) return E_CANNOT_ATTACK;
+        List<CardInstance> mustTarget = oppMonsters.stream()
+                .filter(m -> restricted(m, EffectParts.RestrictionKind.MUST_BE_ATTACKED)).toList();
+        if (!mustTarget.isEmpty() && mustTarget.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
         if (!replay) atk.markAttacked();
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
@@ -925,7 +939,9 @@ public final class DuelEngine {
      */
     private void collectTriggers() {
         if (events.isEmpty()) return;
-        List<DuelEvent> happened = List.copyOf(events);
+        if (triggerScan >= events.size()) return;
+        List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
+        triggerScan = events.size();
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
         boolean added = false;
@@ -1028,6 +1044,21 @@ public final class DuelEngine {
     /** Fin de la End Phase : limite de main (le joueur choisit quoi défausser), puis tour suivant. */
     private void finishEndPhase() {
         int tp = state.turnPlayer();
+        // « jusqu'à la End Phase » : le contrôle revient ; destructions différées prévues pour ce tour
+        for (Object[] r : List.copyOf(controlReturns)) {
+            CardInstance c = (CardInstance) r[0];
+            controlReturns.remove(r);
+            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.MONSTER_ZONE) state.switchControl(c, (int) r[2]);
+        }
+        for (Object[] d : List.copyOf(delayedDestroy)) {
+            if ((int) d[2] > state.turnNumber()) continue;
+            delayedDestroy.remove(d);
+            CardInstance c = (CardInstance) d[0];
+            if (c.incarnation() == (int) d[1] && c.zone().isOnField()) {
+                events.add(new DuelEvent.CardDestroyed(c.uid, false));
+                moveCard(c, ZoneType.GRAVEYARD, -1);
+            }
+        }
         // cartes qui restent « N tours adverses » : décompte à la fin de chaque tour adverse, puis Cimetière
         for (Map.Entry<Integer, Integer> en : List.copyOf(lingering.entrySet())) {
             CardInstance c = state.card(en.getKey());
@@ -1157,6 +1188,7 @@ public final class DuelEngine {
     private List<DuelEvent> flush() {
         List<DuelEvent> out = List.copyOf(events);
         events.clear();
+        triggerScan = 0;
         return out;
     }
 
@@ -1400,6 +1432,30 @@ public final class DuelEngine {
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 
+
+        @Override public boolean takeControl(CardInstance c, Until until) {
+            int from = c.controller();
+            if (!state.switchControl(c, controller)) return false;
+            silentMutation = true;
+            if (until == Until.END_OF_TURN) controlReturns.add(new Object[]{c, c.incarnation(), from});
+            return true;
+        }
+
+        @Override public boolean giveControl(CardInstance c, int player) {
+            if (!state.switchControl(c, player)) return false;
+            silentMutation = true;
+            return true;
+        }
+
+        @Override public void forbidAttackUntilTurn(CardInstance c, int turnNumber) {
+            silentMutation = true;
+            attackBans.put(c.uid, new int[]{c.incarnation(), turnNumber});
+        }
+
+        @Override public void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber) {
+            silentMutation = true;
+            delayedDestroy.add(new Object[]{c, c.incarnation(), turnNumber});
+        }
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
 
         @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {
