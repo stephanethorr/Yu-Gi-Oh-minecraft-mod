@@ -103,6 +103,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             ctx.setScreen(() -> null);
 
+            // API Java pour les autres mods : disponible, et l'événement DUEL_STARTED est déclenché
+            java.util.concurrent.atomic.AtomicInteger duelsStarted = new java.util.concurrent.atomic.AtomicInteger();
+            boolean apiCards = world.getServer().computeOnServer(server -> {
+                com.ygocraft.mod.api.YgoEvents.DUEL_STARTED.register((id, a, b) -> duelsStarted.incrementAndGet());
+                return com.ygocraft.mod.api.YgoApi.get().cards().find(89631139L).isPresent();
+            });
+            if (!apiCards) throw new AssertionError("YgoApi : Blue-Eyes White Dragon introuvable");
             // Table de duel offerte, posée devant le joueur ; Maj + clic droit seul → duel d'entraînement contre le bot
             boolean hasTable = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()
                     .getInventory().contains((java.util.function.Predicate<net.minecraft.world.item.ItemStack>)
@@ -124,6 +131,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitForScreen(DuelScreen.class);
             ctx.waitTicks(20);
             ctx.takeScreenshot("01_duel_ouvert");
+            if (duelsStarted.get() < 1) throw new AssertionError("Événement DUEL_STARTED non déclenché");
             // le duel utilise le deck actif validé, pas un deck aléatoire
             int seatMe = YgoClientNetworking.DUEL.bottomPlayer();
             var myHand = YgoClientNetworking.DUEL.view().cards().stream()

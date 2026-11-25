@@ -29,7 +29,7 @@ public final class ShopService {
 
     public static final String E_DISABLED = "ygocraft.shop.error.disabled";
 
-    private static BoosterOpener opener() {
+    public static BoosterOpener opener() {
         var data = CardDataReloader.data();
         return new BoosterOpener(data.catalog(), ServerConfigLoader.get().unlock().policy(LocalDate.now()), data.rarities());
     }
@@ -53,6 +53,9 @@ public final class ShopService {
                 .buy(profile, def, new SplittableRandom());
         if (!result.success()) { send(player, false, result.errorKey()); return; }
         YgoCraftMod.LOG.info("{} opened {} ({} cards)", player.getName().getString(), def.id(), result.cards().size());
+        com.ygocraft.mod.api.YgoEvents.BOOSTER_OPENED.invoker().onOpen(player.getUUID(), def.id(), result.cards());
+        for (var c : result.cards())
+            com.ygocraft.mod.api.YgoEvents.CARD_GRANTED.invoker().onGrant(player.getUUID(), c.cardId(), 1, "booster:" + def.id());
         YgoNetworking.send(player, new Message.BoosterOpened(def.id(), profile.wallet(),
                 result.cards().stream().map(c -> new Message.OpenedCard(c.cardId(), c.rarity())).toList()));
     }

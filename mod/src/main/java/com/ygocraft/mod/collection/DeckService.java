@@ -30,10 +30,14 @@ public final class DeckService {
     private DeckService() {}
 
     /** Validateur construit avec la config serveur du moment (banlist, déblocages, règles de deck). */
-    public static DeckValidator validator() {
+    public static DeckValidator validator() { return validator(null); }
+
+    /** Validateur pour ce joueur : les règles ajoutées par d'autres mods (événement DECK_VALIDATE) s'appliquent. */
+    public static DeckValidator validator(java.util.UUID player) {
         ServerConfig cfg = ServerConfigLoader.get();
         Banlist banlist = cfg.enforceBanlistInDuels() ? cfg.banlist() : Banlist.NONE;
-        return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, cfg.unlock().policy(LocalDate.now()));
+        return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, cfg.unlock().policy(LocalDate.now()),
+                (deck, problems) -> com.ygocraft.mod.api.YgoEvents.DECK_VALIDATE.invoker().validate(player, deck, problems));
     }
 
     public static void onEdit(ServerPlayer player, Message.DeckEdit edit) {
@@ -66,7 +70,7 @@ public final class DeckService {
 
     /** État envoyé au client ; si {@code selected} est vide ou inconnu : deck actif, sinon le premier deck. */
     static Message.DeckState state(PlayerProfile p, String selected, String error) {
-        DeckValidator validator = validator();
+        DeckValidator validator = validator(p.uuid());
         List<Deck> decks;
         String active;
         Map<Long, Integer> owned = new HashMap<>();

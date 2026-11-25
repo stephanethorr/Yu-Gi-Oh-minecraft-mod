@@ -55,6 +55,7 @@ public final class DuelManager {
     private final Map<String, DuelSession> duels = new HashMap<>();
     private final Map<UUID, String> duelOf = new HashMap<>();          // duellistes ET spectateurs
     private final Map<String, UUID> botOf = new HashMap<>();           // duelId → uuid du bot
+    private final Map<String, UUID[]> seatsOf = new HashMap<>();       // duelId → {joueur 0, joueur 1}
     private final Map<String, Long> botNextMove = new HashMap<>();
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
@@ -190,12 +191,15 @@ public final class DuelManager {
         DuelSession session = new DuelSession(id, a, b, List.of(nameA, nameB), engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
+        session.setEventListener(ev -> com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev));
         duels.put(id, session);
         duelOf.put(a, id);
         if (bot) botOf.put(id, b); else duelOf.put(b, id);
+        seatsOf.put(id, new UUID[]{a, b});
         int first = ThreadLocalRandom.current().nextInt(2);           // pile ou face
         dispatch(session.start(deckA, deckB, first, srv.getTickCount()));
         YgoCraftMod.LOG.info("Duel {} started: {} vs {} (seed {})", id, nameA, nameB, seed);
+        com.ygocraft.mod.api.YgoEvents.DUEL_STARTED.invoker().onStart(id, a, b);
         return id;
     }
 
@@ -208,7 +212,7 @@ public final class DuelManager {
         var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID());
         if (profile.isPresent()) {
             var choice = com.ygocraft.core.deck.DeckEditor.activeDeckForDuel(profile.get(),
-                    com.ygocraft.mod.collection.DeckService.validator());
+                    com.ygocraft.mod.collection.DeckService.validator(player.getUUID()));
             if (choice.valid()) {
                 player.sendSystemMessage(Component.translatable("ygocraft.deck.using", choice.deck().name()));
                 return new DuelDeck(choice.deck().main(), choice.deck().extra());
@@ -247,6 +251,7 @@ public final class DuelManager {
             if (now % 20 == 0) checkRange(s, now);            // Duel Disk : proximité vérifiée 1x/s
             dispatch(s.tick(now));
             if (s.isClosed()) {
+                finishDuel(s);
                 duelOf.values().removeIf(id -> id.equals(s.id()));
                 botOf.remove(s.id());
                 botNextMove.remove(s.id());
@@ -256,6 +261,25 @@ public final class DuelManager {
         }
     }
 
+
+    /** Fin d'un duel : récompenses (EconomyRules, anti-farm) et événement DUEL_ENDED. Appelé une seule fois. */
+    private void finishDuel(DuelSession s) {
+        UUID[] seats = seatsOf.remove(s.id());
+        if (seats == null) return;
+        var st = s.engine().state();
+        int winner = st.winner();
+        boolean vsBot = botOf.containsKey(s.id()), draw = winner == 2;
+        boolean surrendered = "surrender".equals(st.endReason());
+        var eco = com.ygocraft.mod.config.ServerConfigLoader.get().economy();
+        for (int seat = 0; seat < 2; seat++) {
+            if (vsBot && seats[seat].equals(botOf.get(s.id()))) continue;
+            long reward = com.ygocraft.core.economy.EconomyRules.duelReward(eco, winner == seat, draw, vsBot, st.turnNumber(), surrendered);
+            if (reward > 0) com.ygocraft.mod.profile.EconomyService.reward(seats[seat], reward,
+                    winner == seat ? "ygocraft.economy.reward.win" : "ygocraft.economy.reward.loss");
+        }
+        UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
+        com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(s.id(), winnerId, st.endReason());
+    }
     /** Duel Disk : les deux duellistes doivent rester proches ; sinon avertissement puis abandon du plus éloigné. */
     private void checkRange(DuelSession s, long now) {
         RangeWatch w = rangeWatched.get(s.id());

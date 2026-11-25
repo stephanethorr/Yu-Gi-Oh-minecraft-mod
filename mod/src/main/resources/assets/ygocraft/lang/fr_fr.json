@@ -1,4 +1,9 @@
 {
+  "ygocraft.economy.reward": "+%s %s (%s) — solde : %s",
+  "ygocraft.economy.cap_reached": "Solde maximal atteint (%s %s) : aucune récompense supplémentaire.",
+  "ygocraft.economy.reward.win": "victoire",
+  "ygocraft.economy.reward.loss": "participation",
+  "ygocraft.economy.reward.daily": "connexion du jour",
   "ygocraft.binder.settings": "Réglages",
   "ygocraft.settings.title": "Réglages YGOCraft",
   "ygocraft.settings.on": "Activé",

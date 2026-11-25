@@ -1,4 +1,9 @@
 {
+  "ygocraft.economy.reward": "+%s %s (%s) — balance: %s",
+  "ygocraft.economy.cap_reached": "Maximum balance reached (%s %s): no extra reward.",
+  "ygocraft.economy.reward.win": "victory",
+  "ygocraft.economy.reward.loss": "participation",
+  "ygocraft.economy.reward.daily": "daily login",
   "ygocraft.binder.settings": "Settings",
   "ygocraft.settings.title": "YGOCraft settings",
   "ygocraft.settings.on": "On",

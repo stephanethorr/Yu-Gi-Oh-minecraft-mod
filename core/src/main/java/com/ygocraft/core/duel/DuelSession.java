@@ -159,6 +159,11 @@ public final class DuelSession {
      */
     public void setAutoPassWhenNoResponse(boolean enabled) { this.autoPassNoResponse = enabled; }
 
+    private java.util.function.Consumer<List<DuelEvent>> eventListener = ev -> {};
+
+    /** Observateur des événements du duel (ex. événement API {@code DUEL_ACTION}). */
+    public void setEventListener(java.util.function.Consumer<List<DuelEvent>> listener) { this.eventListener = listener; }
+
     private boolean autoPassNoResponse;
 
     private List<DuelEvent> autoPass(List<DuelEvent> events) {
@@ -175,6 +180,7 @@ public final class DuelSession {
 
     private List<Outbound> broadcast(List<DuelEvent> rawEvents, long nowTick) {
         List<DuelEvent> events = autoPass(rawEvents);
+        if (!events.isEmpty()) eventListener.accept(events);
         seq++;
         PendingDecision decision = engine.pendingDecision();
         deadlineTick = nowTick + (decision instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());

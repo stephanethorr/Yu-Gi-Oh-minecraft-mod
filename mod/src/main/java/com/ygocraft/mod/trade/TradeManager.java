@@ -106,6 +106,8 @@ public final class TradeManager {
         PlayerProfile pa = ProfileManager.get().online(s.player(0)).orElse(null);
         PlayerProfile pb = ProfileManager.get().online(s.player(1)).orElse(null);
         if (pa == null || pb == null) { close(server, s, "ygocraft.trade.cancelled_left"); return; }
+        String veto = com.ygocraft.mod.api.YgoEvents.TRADE_PRE.invoker().check(s.player(0), s.offer(0), s.player(1), s.offer(1));
+        if (veto != null) { s.resetStages(System.currentTimeMillis()); sendBoth(server, s, null, veto); return; }
         TradeService.Result r = service.execute(pa, s.offer(0), pb, s.offer(1));
         if (!r.success()) {
             s.resetStages(System.currentTimeMillis());
@@ -114,6 +116,7 @@ public final class TradeManager {
         }
         YgoCraftMod.LOG.info("Trade done between {} and {}: {} / {}", s.player(0), s.player(1), s.offer(0), s.offer(1));
         close(server, s, "ygocraft.trade.done");
+        com.ygocraft.mod.api.YgoEvents.TRADE_POST.invoker().onTrade(s.player(0), s.offer(0), s.player(1), s.offer(1));
         report(server.getPlayerList().getPlayer(s.player(0)), r.adjustmentsA());
         report(server.getPlayerList().getPlayer(s.player(1)), r.adjustmentsB());
     }

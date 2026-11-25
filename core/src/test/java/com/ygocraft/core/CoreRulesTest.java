@@ -74,6 +74,10 @@ class CoreRulesTest {
         Set<DeckProblem.Code> codes = problems.stream().map(DeckProblem::code).collect(java.util.stream.Collectors.toSet());
         assertTrue(codes.containsAll(Set.of(DeckProblem.Code.MAIN_TOO_SMALL, DeckProblem.Code.TOO_MANY_COPIES,
                 DeckProblem.Code.NOT_ENOUGH_OWNED, DeckProblem.Code.FORBIDDEN)), codes::toString);
+        // règles ajoutées par un autre mod (événement DECK_VALIDATE) : elles s'ajoutent aux problèmes
+        DeckValidator custom = new DeckValidator(CATALOG, DeckRules.STANDARD, Banlist.NONE, UNLOCK_2002,
+                (d, list) -> list.add(DeckProblem.deck(DeckProblem.Code.MAIN_TOO_LARGE, 1, d.main().size())));
+        assertTrue(custom.validate(deck, id -> 9).stream().anyMatch(p -> p.code() == DeckProblem.Code.MAIN_TOO_LARGE));
     }
 
     @Test

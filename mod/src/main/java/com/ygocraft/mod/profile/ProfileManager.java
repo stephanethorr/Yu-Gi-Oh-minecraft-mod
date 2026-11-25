@@ -58,6 +58,7 @@ public final class ProfileManager {
     private void onStarted(MinecraftServer server) {
         this.server = server;
         store = new FileProfileStore(server.getWorldPath(LevelResource.ROOT).resolve("ygocraft").resolve("players"));
+        EconomyService.setServer(server);
     }
 
     private void onJoin(ServerPlayer player) {
@@ -72,7 +73,15 @@ public final class ProfileManager {
                 p.markStarterGranted();
             }
             online.put(id, p);
+            boolean newcomer = !p.starterGranted();
             grantStarter(player, p);
+            if (newcomer && p.starterGranted()) {
+                // premier jour : le cadeau de bienvenue tient lieu de récompense quotidienne
+                p.lock().lock();
+                try { p.setLastDailyRewardDay(java.time.LocalDate.now().toEpochDay()); } finally { p.lock().unlock(); }
+            } else {
+                EconomyService.dailyLogin(player);
+            }
         }));
     }
 
@@ -95,6 +104,7 @@ public final class ProfileManager {
         player.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.DUEL_DISK));   // Duel Disk offert
         player.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.block.YgoBlocks.DUEL_TABLE_ITEM));   // Table de duel offerte
         YgoCraftMod.LOG.info("Welcome gift for {}: {} cards, {} currency", player.getName().getString(), cards.size(), p.wallet());
+        for (var c : cards) com.ygocraft.mod.api.YgoEvents.CARD_GRANTED.invoker().onGrant(player.getUUID(), c.cardId(), 1, "starter");
     }
 
     private void onLeave(ServerPlayer player) {

@@ -23,8 +23,16 @@ public final class DeckValidator {
     private final DeckRules rules;
     private final Banlist banlist;
     private final UnlockPolicy unlock;
+    private final java.util.function.BiConsumer<Deck, List<DeckProblem>> extraRules;
 
     public DeckValidator(CardCatalog catalog, DeckRules rules, Banlist banlist, UnlockPolicy unlock) {
+        this(catalog, rules, banlist, unlock, (d, p) -> {});
+    }
+
+    /** @param extraRules règles supplémentaires (formats perso, événement API {@code DECK_VALIDATE}) : ajoutent des problèmes */
+    public DeckValidator(CardCatalog catalog, DeckRules rules, Banlist banlist, UnlockPolicy unlock,
+                         java.util.function.BiConsumer<Deck, List<DeckProblem>> extraRules) {
+        this.extraRules = extraRules;
         this.catalog = catalog;
         this.rules = rules;
         this.banlist = banlist;
@@ -66,6 +74,7 @@ public final class DeckValidator {
             if (rules.requireUnlocked() && !unlock.isCardUnlocked(id, catalog))
                 problems.add(DeckProblem.card(Code.NOT_UNLOCKED, id, 0, copies));
         }
+        extraRules.accept(deck, problems);
         return problems;
     }
 }

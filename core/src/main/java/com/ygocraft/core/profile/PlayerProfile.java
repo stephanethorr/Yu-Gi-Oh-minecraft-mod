@@ -23,6 +23,7 @@ public final class PlayerProfile {
     private final Map<Long, Integer> collection = new HashMap<>();
     private final Map<String, Deck> decks = new LinkedHashMap<>();
     private long wallet;
+    private long lastDailyRewardDay = Long.MIN_VALUE;   // jour (epoch day) de la dernière récompense quotidienne
     private long revision;
     private boolean starterGranted;
     private String activeDeckId;
@@ -34,6 +35,9 @@ public final class PlayerProfile {
     public UUID uuid() { return uuid; }
     public ReentrantLock lock() { return lock; }
     public long wallet() { return wallet; }
+    public long lastDailyRewardDay() { return lastDailyRewardDay; }
+    /** À appeler sous {@link #lock()}. */
+    public void setLastDailyRewardDay(long epochDay) { lastDailyRewardDay = epochDay; touch(); }
     public long revision() { return revision; }
     public boolean isDirty() { return dirty; }
     public void clearDirty() { dirty = false; }
