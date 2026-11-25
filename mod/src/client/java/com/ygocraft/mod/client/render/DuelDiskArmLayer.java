@@ -35,13 +35,13 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
     private final ItemStackRenderState itemState = new ItemStackRenderState();
 
     /**
-     * Repère du bras → repère du modèle d'objet : la lame (x du modèle) pointe vers l'avant, le dessus du plateau
-     * (y) vers l'extérieur du bras, la longueur du bracelet (z) le long de l'avant-bras.
+     * Repère du modèle d'objet → repère du bras : la lame (x du modèle) sort vers l'extérieur du bras, le dessus du
+     * plateau (y, emplacements de cartes) regarde vers l'avant, la longueur du bracelet (z) suit l'avant-bras.
      */
     private static final Matrix4f ARM_FRAME = new Matrix4f(
-            0, 0, -1, 0,
             1, 0, 0, 0,
-            0, -1, 0, 0,
+            0, 0, -1, 0,
+            0, 1, 0, 0,
             0, 0, 0, 1);
 
     public DuelDiskArmLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) { super(parent); }
@@ -80,9 +80,9 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
         if (itemState.isEmpty()) return;
         pose.pushPose();
         getParentModel().translateToHand(state, HumanoidArm.LEFT, pose);
-        pose.translate(0.09f, 0.5f, 0.0f);                 // milieu de l'avant-bras, sur sa face extérieure
+        pose.translate(0.0625f, 0.5f, 0.0f);               // milieu de l'avant-bras (centre du bras gauche)
         pose.mulPose(ARM_FRAME);
-        pose.scale(0.9f, 0.9f, 0.9f);
+        pose.scale(1.0f, 1.0f, 1.0f);
         itemState.submit(pose, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
         pose.popPose();
     }
