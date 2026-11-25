@@ -90,7 +90,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20c : effets d'ignition / rapides des monstres (Catapult Turtle, Cannon Soldier, Time Wizard, Barrel Dragon,
               Thunder Dragon, Kuriboh, Sanga / Kazejin / Suijin…) et Contre-Pièges avec négation (Solemn Judgment, Magic
               Jammer, Seven Tools of the Bandit, Horn of Heaven).
-        - [ ] 20d : stats variables (Swamp / Lava Battleguard, Shadow Ghoul, Muka Muka, Insect Soldiers of the Sky),
+        - [x] 20d : stats variables (Swamp / Lava Battleguard, Shadow Ghoul, Muka Muka, Insect Soldiers of the Sky),
               Équipements à effet continu (Stim-Pack, Germ Infection, Paralyzing Potion, Sword of Deep-Seated),
               Tribute to the Doomed, The Cheerful Coffin, Share the Pain, Jirai Gumo, Dragon Piper, Big Eye.
         - [ ] 20e : le reste (Blast Juggler — activation en Standby Phase, Change of Heart, Invocations spéciales sous
