@@ -599,23 +599,13 @@ public final class BinderScreen extends Screen {
         List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
         Message.DeckSummary sel = decks == null ? null : decks.selected().orElse(null);
         int n = list.size(), idx = sel == null ? -1 : list.indexOf(sel);
-        if (n > 1 && idx >= 0) {
-            buttons.add(new UiButton("deck:prev", new Rect(left, p.y() + 4, 14, 14), Component.literal("<"), false,
-                    () -> deckEdit(Message.DeckOp.OPEN, list.get((idx - 1 + n) % n).id(), "", 0, null)));
-            buttons.add(new UiButton("deck:next", new Rect(right - 14, p.y() + 4, 14, 14), Component.literal(">"), false,
-                    () -> deckEdit(Message.DeckOp.OPEN, list.get((idx + 1) % n).id(), "", 0, null)));
-        }
+        // « < » : retour à la galerie de decks (la case « + Nouveau deck » y est aussi)
+        buttons.add(new UiButton("deck:back", new Rect(left, p.y() + 4, 14, 14), Component.literal("<"), false,
+                () -> { gallery = true; coverPick = false; }));
         int y = p.y() + 22;
-        if (n > 0 && idx >= 0) {
-            g.centeredText(font, Component.translatable("ygocraft.deck.ui.deck_n", idx + 1, n), p.x() + p.w() / 2, y, DIM);
-            y += 11;
-        }
 
         // actions (mise en page en flux)
         List<UiButton> acts = new ArrayList<>();
-        acts.add(chip("deck:back", Component.translatable("ygocraft.deck.ui.back_to_list"), false, () -> { gallery = true; coverPick = false; }));
-        acts.add(chip("deck:new", Component.translatable("ygocraft.deck.ui.new"), false,
-                () -> deckEdit(Message.DeckOp.CREATE, "", "", 0, null)));
         if (sel != null) {
             String id = sel.id();
             acts.add(chip("deck:rename", Component.translatable("ygocraft.deck.ui.rename"), false,
