@@ -201,6 +201,9 @@ public final class SettingsScreen extends Screen {
 
     /** Pour les tests : bouton « Terminé ». */
     public void testDone() { onClose(); }
+
+    /** Pour les tests : fait défiler jusqu'en bas. */
+    public void testScrollToBottom() { scroll = maxScroll; }
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         for (Hit h : List.copyOf(hits)) if (h.rect().contains(event.x(), event.y())) { h.onClick().run(); return true; }

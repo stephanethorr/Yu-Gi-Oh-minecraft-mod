@@ -84,6 +84,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             String backStatus = com.ygocraft.mod.client.image.ClientImages.cardBackStatus();
             if (!"url".equals(backStatus)) throw new AssertionError("Image de dos par URL : " + backStatus);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testScrollToBottom());
+            ctx.waitTicks(3);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testScrollToBottom());
+            ctx.waitTicks(5);
             ctx.takeScreenshot("00c2_reglages_image_perso");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testUseUrl(""));
             ctx.takeScreenshot("00c_reglages");
