@@ -90,6 +90,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             ctx.takeScreenshot("00c2_reglages_image_perso");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testUseUrl(""));
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testScrollToTop());
+            ctx.waitTicks(3);
             ctx.takeScreenshot("00c_reglages");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(1));
             ctx.waitTicks(10);

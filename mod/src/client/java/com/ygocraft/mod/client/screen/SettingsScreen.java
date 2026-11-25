@@ -204,6 +204,8 @@ public final class SettingsScreen extends Screen {
 
     /** Pour les tests : fait défiler jusqu'en bas. */
     public void testScrollToBottom() { scroll = maxScroll; }
+
+    public void testScrollToTop() { scroll = 0; }
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         for (Hit h : List.copyOf(hits)) if (h.rect().contains(event.x(), event.y())) { h.onClick().run(); return true; }
