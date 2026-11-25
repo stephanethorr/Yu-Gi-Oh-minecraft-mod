@@ -279,8 +279,8 @@ public final class BinderScreen extends Screen {
             else if (hovered >= 0 && info(page.entries().get(hovered).cardId()) != null)
                 g.text(font, font.plainSubstrByWidth(info(page.entries().get(hovered).cardId()).name(), bw), bx, py + 5, GOLD, false);
         } else {
-            drawDetail(g, sidePanel(), hovered >= 0 ? page.entries().get(hovered).cardId() : focusCard);
-            drawSellBar(g, gridX + 250, gridX + gridW, py);
+            Rect detailRect = drawSellBar(g, sidePanel(), py);
+            drawDetail(g, detailRect, hovered >= 0 ? page.entries().get(hovered).cardId() : focusCard);
         }
         drawButtons(g, buttons, mouseX, mouseY);
         if (deckMode && !filtersOpen) {                  // éditeur de deck : bulle de détail de la carte survolée
@@ -299,13 +299,13 @@ public final class BinderScreen extends Screen {
     }
 
     /**
-     * Bas de l'onglet Collection : « Vendre le surplus » (toutes les cartes, avec confirmation) sous le panneau de
-     * détail ; « Vendre 1 » pour la carte cliquée (plus de 3 exemplaires) et le résultat de la dernière vente à droite
-     * des pages ({@code left}..{@code right}), sans jamais recouvrir la navigation.
+     * Vente des exemplaires en trop (onglet Collection), entièrement dans la colonne de droite pour ne jamais recouvrir
+     * la grille ni la pagination : bande en bas du panneau de détail (« Vendre 1 » pour la carte cliquée si elle a
+     * plus de 3 exemplaires + résultat de la dernière vente), et « Vendre surplus » sous le panneau.
+     * @return la zone qui reste pour le panneau de détail
      */
-    private void drawSellBar(GuiGraphicsExtractor g, int left, int right, int py) {
+    private Rect drawSellBar(GuiGraphicsExtractor g, Rect side, int py) {
         if (page.surplusCards() > 0) {
-            Rect side = sidePanel();
             int n = page.surplusCards();
             Component label = confirmSellAll
                     ? Component.translatable("ygocraft.binder.sell.confirm_all", n, WalletHud.format(n))
@@ -315,22 +315,24 @@ public final class BinderScreen extends Screen {
             buttons.add(new UiButton("sell:all", new Rect(side.x() + side.w() - w, py, w, 18), label, confirming,
                     () -> { if (confirming) sell(0, true); else confirmSellAll = true; }));
         }
-        int x = right;
         int owned = focusCard == 0 ? 0 : ownedOnPage(focusCard);
-        if (owned > 3) {
-            Component label = Component.translatable("ygocraft.binder.sell.one");
-            int w = font.width(label) + 10;
-            if (x - w >= left) {
-                long id = focusCard;
-                buttons.add(new UiButton("sell:one", new Rect(x - w, py, w, 18), label, false, () -> sell(id, false)));
-                x -= w + 4;
-            }
-        }
         Component status = sellStatus != null && System.currentTimeMillis() < sellStatusUntil ? sellStatus
                 : page.surplusCards() > 0 && owned <= 3 ? Component.translatable("ygocraft.binder.sell.hint") : null;
-        if (status != null && x - left > 20)
-            g.text(font, font.plainSubstrByWidth(status.getString(), x - left - 4), left, py + 5,
+        if (owned <= 3 && status == null) return side;
+        int sy = side.y() + side.h() - 18;
+        g.fill(side.x(), sy - 2, side.x() + side.w(), side.y() + side.h(), PANEL);
+        int x = side.x() + side.w();
+        if (owned > 3) {
+            Component label = Component.translatable("ygocraft.binder.sell.one");
+            int w = Math.min(side.w(), font.width(label) + 10);
+            long id = focusCard;
+            buttons.add(new UiButton("sell:one", new Rect(x - w, sy, w, 18), label, false, () -> sell(id, false)));
+            x -= w + 4;
+        }
+        if (status != null && x - side.x() > 24)
+            g.text(font, font.plainSubstrByWidth(status.getString(), x - side.x() - 6), side.x() + 4, sy + 5,
                     sellStatus != null && status == sellStatus ? (sellStatusError ? RED : GREEN) : DIM, false);
+        return new Rect(side.x(), side.y(), side.w(), side.h() - 22);
     }
 
     /** Statistiques de la ligne de titre, version courte puis tronquée si la place manque (onglets à droite). */
