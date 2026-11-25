@@ -1,5 +1,6 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.select.summon_defense": "Select the card to Summon it in Defense Position, or confirm with nothing selected for Attack Position",
   "key.category.ygocraft.main": "YGOCraft",
   "key.ygocraft.challenge": "Challenge (Duel Disk)",
   "ygocraft.challenge.aim_player": "Look at a player to challenge them.",

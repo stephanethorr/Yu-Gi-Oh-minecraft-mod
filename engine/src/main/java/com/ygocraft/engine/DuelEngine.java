@@ -1605,10 +1605,24 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean canBeSpecialSummoned(CardInstance c) {
+            // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
+            boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
+                    || summonProcedureOf(c.data) != null));
+            return c.data.isMonster() && (!needsProcedure || c.properlySummoned());
+        }
+
+        @Override public boolean specialSummonProperly(CardInstance c, int ctrl, BattlePosition pos) {
+            c.markProperlySummoned();
+            return specialSummon(c, ctrl, pos);
+        }
+
+        @Override public void summonedInPosition(CardInstance c, BattlePosition pos) {
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.turnPlaced() == state.turnNumber()) c.setPosition(pos);
+        }
+
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
-            // un monstre de l'Extra Deck ou Rituel doit d'abord avoir été Invoqué correctement (règle de résurrection)
-            boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL);
-            if (needsProcedure && !c.properlySummoned()) return false;
+            if (!canBeSpecialSummoned(c)) return false;
             int zone = state.player(ctrl).freeMonsterZone();
             if (zone < 0) return false;
             moveCard(c, ZoneType.MONSTER_ZONE, zone, ctrl);

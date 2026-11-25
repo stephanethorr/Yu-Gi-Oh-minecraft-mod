@@ -110,7 +110,11 @@ class LobRemainingCardsTest {
         PendingDecision.SelectCards q2 = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision());
         assertEquals(2, q2.min());
         ok(e.submit(0, new Action.Select(List.of(fm.uid, masaki.uid))));
+        PendingDecision.SelectCards q3 = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision(), "position au choix");
+        assertEquals("ygocraft.select.summon_defense", q3.promptKey());
+        ok(e.submit(0, new Action.Select(List.of(swordsman.uid))));        // choisir la carte = Défense
         assertEquals(ZoneType.MONSTER_ZONE, swordsman.zone(), "Flame Swordsman Invoqué par Fusion");
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, swordsman.position(), "en position de Défense, comme choisi");
         assertEquals(ZoneType.GRAVEYARD, fm.zone());
         assertEquals(ZoneType.GRAVEYARD, masaki.zone());
         assertEquals(ZoneType.GRAVEYARD, poly.zone());

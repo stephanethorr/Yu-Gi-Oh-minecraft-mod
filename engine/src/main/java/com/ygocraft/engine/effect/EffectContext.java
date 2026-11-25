@@ -192,4 +192,28 @@ public interface EffectContext {
 
     /** Fake Trap : l'effet de ce maillon détruirait-il un Piège contrôlé par {@code player} ? */
     boolean threatensTrapsOf(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    // ---- interactions exactes (étape 22d-3) ----
+
+    /**
+     * Position d'Invocation Spéciale choisie par {@link #controller()} : la carte est proposée seule ; la choisir =
+     * Défense face recto, ne rien choisir = Attaque face recto (le bot choisit l'Attaque).
+     */
+    default com.ygocraft.engine.state.BattlePosition choosePosition(CardInstance c) {
+        if (c.data.isMonster() && c.data.monster().isLink()) return com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK;
+        return select(controller(), "ygocraft.select.summon_defense", List.of(c), 0, 1).isEmpty()
+                ? com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK : com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE;
+    }
+
+    /**
+     * Peut-il être Invoqué Spécialement par un effet (Monster Reborn…) ? Non pour un monstre de l'Extra Deck, Rituel ou
+     * « Cannot be Normal Summoned » qui n'a jamais été Invoqué correctement.
+     */
+    boolean canBeSpecialSummoned(CardInstance c);
+
+    /** Invocation Spéciale qui EST la procédure correcte du monstre (ex. Harpie Lady Sisters avec Elegant Egotist). */
+    boolean specialSummonProperly(CardInstance c, int controller, com.ygocraft.engine.state.BattlePosition position);
+
+    /** Position choisie pour un monstre qui vient d'être Invoqué par cet effet (Fusion, Rituel) : fait partie de l'Invocation. */
+    void summonedInPosition(CardInstance c, com.ygocraft.engine.state.BattlePosition position);
 }

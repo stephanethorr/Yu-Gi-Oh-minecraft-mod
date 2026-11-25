@@ -67,8 +67,7 @@ public final class MrdScripts {
             ctx.inflictDamage(ctx.controller(), 500);
         }));
         // Heavy Storm : Destroy all Spell and Trap Cards on the field.
-        add(r, SimpleScript.of(19613556L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .condition(ctx -> allSpellTraps(ctx).size() > 1)
+        add(r, SimpleScript.of(19613556L, EffectDefinition.builder("activate", CARD_ACTIVATION)   // activable même seule sur le Terrain
                 .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
                 .resolve(ctx -> allSpellTraps(ctx).forEach(ctx::destroy)).build()));
         // Block Attack : Target 1 face-up Attack Position monster your opponent controls ; change it to face-up Defense Position.
@@ -145,7 +144,7 @@ public final class MrdScripts {
         add(r, new SimpleScript(84926738L, List.of(
                 EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 3000)).build(),
                 EffectDefinition.builder("leave", EffectType.TRIGGER).when(MrdScripts::sentFromFieldToGraveyard)
-                        .resolve(ctx -> ctx.inflictDamage(ctx.controller(), 5000)).build())));
+                        .resolve(ctx -> ctx.payLifePoints(5000)).build())));          // « perdez » 5000 LP (pas des dommages)
 
         // Crass Clown : When this card is changed from Defense Position to Attack Position: return 1 monster your
         // opponent controls to the hand.
@@ -452,7 +451,8 @@ public final class MrdScripts {
                     List<CardInstance> harpies = harpies(ctx);
                     if (harpies.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
                     CardInstance h = ctx.select("ygocraft.select.special_summon", harpies, 1, 1).getFirst();
-                    ctx.specialSummon(h, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
+                    BattlePosition pos = ctx.choosePosition(h);
+                    ctx.specialSummonProperly(h, ctx.controller(), pos);           // c'est la procédure de Harpie Lady Sisters
                 }));
         // Cocoon of Evolution : target 1 "Petit Moth" you control; equip this card from your hand to that target. While
         // equipped, the original ATK/DEF of that "Petit Moth" become those of "Cocoon of Evolution".

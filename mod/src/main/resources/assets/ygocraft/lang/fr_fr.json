@@ -1,5 +1,6 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.select.summon_defense": "Sélectionnez la carte pour l'Invoquer en Défense, ou confirmez sans rien choisir pour l'Attaque",
   "key.category.ygocraft.main": "YGOCraft",
   "key.ygocraft.challenge": "Défier (Duel Disk)",
   "ygocraft.challenge.aim_player": "Visez un joueur pour le défier.",

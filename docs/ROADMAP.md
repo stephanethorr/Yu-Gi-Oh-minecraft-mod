@@ -135,15 +135,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               aussi un Duel Disk, ouvre un petit écran « Duel » / « Échange » ; l'autre reçoit un ÉCRAN de proposition
               (pas un message de chat) : qui le défie, quoi, [Accepter] / [Refuser], expiration après 30 s. La Table de duel
               et les échanges par commande restent disponibles.
-22d. [ ] **Interactions des cartes exactes — PRIORITÉ** (demandé le 2026-11-25 : « c'est le plus important ») :
+22d. [x] **Interactions des cartes exactes — PRIORITÉ** (demandé le 2026-11-25 : « c'est le plus important ») :
         corriger les approximations connues, puis relire carte par carte LOB + MRD (texte officiel ↔ script) et
         ajouter un test par interaction corrigée :
         - [x] 22d-1 : Blast Juggler = effet d'Ignition activable pendant VOTRE Standby Phase (pas un déclencheur) ;
               Dark Elf = coût de 1000 LP payé à la déclaration d'attaque (pas un effet en chaîne).
         - [x] 22d-2 : Electric Lizard / Steel Scorpion : effet appliqué après le combat (le monstre a été attaqué et le
               combat a eu lieu), pas dès la déclaration ; Fake Trap : seulement contre un effet qui détruirait un Piège.
-        - [ ] 22d-3 : audit complet LOB + MRD (texte ↔ script, timing, cibles, coûts, OPT) + corrections + tests ;
+        - [x] 22d-3 : audit complet LOB + MRD (texte ↔ script, timing, cibles, coûts, OPT) + corrections + tests ;
               bots en duel 50 parties sans erreur moteur ; liste des écarts restants (s'il y en a) documentée.
+              → fait : voir docs/CARD_FIDELITY.md.
 22e. [ ] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
         Duel Disk dans les 16 couleurs, boosters scellés, Table de duel, Table d'échange) ; recettes simples : Duel Disk
         (lingots de fer, barres de fer, cuir, redstone), recoloration (Duel Disk + colorant), Classeur (livre + cuir + or),

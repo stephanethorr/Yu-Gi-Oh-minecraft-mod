@@ -72,10 +72,12 @@ public final class LobScripts {
         // --- Magies : ciblage divers -------------------------------------------------------
         // Monster Reborn : Target 1 monster in either GY ; Special Summon it.
         r.register(spell(83764718L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
-                Targeting.exactly(1, Filters.monsterInGraveyard()),
+                Targeting.exactly(1, Filters.monsterInGraveyard().and((ctx, c) -> ctx.canBeSpecialSummoned(c))),
                 ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (ctx.isStillValidTarget(t)) ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
+                    if (!ctx.isStillValidTarget(t)) return;
+                    BattlePosition pos = ctx.choosePosition(t);                // Attaque ou Défense, au choix du joueur
+                    ctx.specialSummon(t, ctx.controller(), pos);
                 }));
         // Stop Defense : Target 1 Defense Position monster your opponent controls ; change it to Attack Position.
         r.register(spell(63102017L, Condition.ALWAYS,
@@ -194,7 +196,8 @@ public final class LobScripts {
                             .filter(c -> fusion.data.monster().namedMaterials().contains(c.data.id())).toList();
                     int n = fusion.data.monster().namedMaterials().size();
                     List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
-                    ctx.fusionSummon(fusion, mats);                      // revérifie tout (matériels exacts, zone)
+                    BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
+                    if (ctx.fusionSummon(fusion, mats)) ctx.summonedInPosition(fusion, pos);   // revérifie tout (matériels, zone)
                 })
                 .build()));
 

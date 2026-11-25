@@ -132,4 +132,31 @@ class CardFidelityTest {
         ok(e.submit(0, new Action.Activate(hole.uid, "activate", List.of())));
         assertFalse(canActivate(e, 1, fake), "Dark Hole ne détruit pas de Piège : Fake Trap ne peut pas répondre");
     }
+
+    @Test
+    void monsterRebornRespectsSummonConditionsAndLetsYouChooseThePosition() {
+        CardData reborn = CardData.spell(83764718L, "Monster Reborn", com.ygocraft.engine.card.SpellType.NORMAL, "");
+        CardScriptRegistry s = new CardScriptRegistry();
+        LobScripts.registerAll(s);
+        MrdScripts.registerAll(s);
+        DuelEngine e = new DuelEngine(mapRepo(reborn, MrdBatchFTest.GATE, BIG, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 9L);
+        e.start(deckOf(BEAVER_WARRIOR, 40), deckOf(BEAVER_WARRIOR, 40), 0);
+        CardInstance gate = e.state().createCard(MrdBatchFTest.GATE, 0, ZoneType.HAND);
+        e.state().moveCard(gate, ZoneType.GRAVEYARD, 0, -1);                     // défaussé : jamais Invoqué correctement
+        CardInstance big = put(e, BIG, 1, ZoneType.MONSTER_ZONE, 0);
+        e.state().moveCard(big, ZoneType.GRAVEYARD, 1, -1);
+        CardInstance card = e.state().createCard(reborn, 0, ZoneType.HAND);
+        assertFalse(e.submit(0, new Action.Activate(card.uid, "activate", List.of(gate.uid))).accepted(),
+                "Gate Guardian doit d'abord être Invoqué par sa procédure");
+        ok(e.submit(0, new Action.Activate(card.uid, "activate", List.of(big.uid))));
+        ok(e.submit(1, new Action.Pass()));
+        ok(e.submit(0, new Action.Pass()));
+        PendingDecision.SelectCards pos = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision());
+        assertEquals("ygocraft.select.summon_defense", pos.promptKey());
+        ok(e.submit(0, new Action.Select(List.of(big.uid))));
+        drain(e);
+        assertEquals(ZoneType.MONSTER_ZONE, big.zone());
+        assertEquals(0, big.controller(), "Invoqué de votre côté, depuis le Cimetière adverse");
+        assertEquals(com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE, big.position());
+    }
 }

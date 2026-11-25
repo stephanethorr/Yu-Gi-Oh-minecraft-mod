@@ -99,4 +99,49 @@ class LobDataAndBotTest {
             assertTrue(engine.state().isOver(), "duel terminé (seed " + seed + ", " + actions + " actions)");
         }
     }
+
+    /** LOB + MRD : catalogue complet des deux extensions (étape 22d-3). */
+    static InMemoryCardCatalog loadLobAndMrd() throws Exception {
+        InMemoryCardCatalog.Builder b = InMemoryCardCatalog.builder();
+        for (String set : new String[]{"lob", "mrd"}) {
+            try (Reader r = Files.newBufferedReader(DATA.resolve("sets/" + set + ".json"), StandardCharsets.UTF_8)) {
+                b.set(CardJsonParser.parseSet(r, "sets/" + set + ".json"));
+            }
+            try (Reader r = Files.newBufferedReader(DATA.resolve("cards/" + set + ".json"), StandardCharsets.UTF_8)) {
+                var parsed = CardJsonParser.parseCards(r, "cards/" + set + ".json");
+                parsed.cards().forEach(b::card);
+                parsed.printings().forEach(b::printing);
+            }
+        }
+        return b.build();
+    }
+
+    @Test
+    void fiftyBotDuelsWithLobAndMrdRunWithoutEngineErrors() throws Exception {
+        InMemoryCardCatalog catalog = loadLobAndMrd();
+        CardScriptRegistry scripts = new CardScriptRegistry();
+        LobScripts.registerAll(scripts);
+        com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
+        int finished = 0;
+        for (long seed = 101; seed <= 150; seed++) {
+            SplittableRandom rng = new SplittableRandom(seed);
+            DuelEngine engine = new DuelEngine(catalog, scripts, DuelConfig.STANDARD, seed);
+            engine.start(TestDecks.random(catalog, scripts, rng), TestDecks.random(catalog, scripts, rng), (int) (seed % 2));
+            int actions = 0;
+            try {
+                while (!engine.state().isOver() && actions < 6000) {
+                    int p = engine.pendingDecision().player();
+                    SubmitResult r = engine.submit(p, SimpleBot.choose(engine, p));
+                    if (!r.accepted()) r = engine.submit(p, new Action.NextPhase());
+                    if (!r.accepted()) r = engine.submit(p, new Action.Pass());
+                    assertTrue(r.accepted(), "le bot ne doit jamais rester bloqué (seed " + seed + ", " + engine.pendingDecision() + ")");
+                    actions++;
+                }
+            } catch (RuntimeException ex) {
+                throw new AssertionError("erreur moteur (seed " + seed + ", action " + actions + ")", ex);
+            }
+            if (engine.state().isOver()) finished++;
+        }
+        assertTrue(finished >= 48, "au moins 48 duels sur 50 vont jusqu'au bout : " + finished);
+    }
 }
