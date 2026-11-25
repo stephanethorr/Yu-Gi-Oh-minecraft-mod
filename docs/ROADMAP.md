@@ -99,6 +99,42 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20f : le reste (Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters + Elegant Egotist,
               Moths + Cocoon of Evolution ; Castle of Dark Illusions, Pumpking, Fake Trap) + test « toutes les cartes à
               effet de MRD ont un script ».
+
+## Phase 3 (demandée le 2026-11-25 : corrections, filtres, duellistes errants, puis toutes les extensions)
+
+21. [ ] **Image des boosters** : la boutique et l'ouverture montrent la vraie image du paquet (et non une carte qu'il
+        contient) — champ `image_url` des boosters/extensions (rempli par l'importeur depuis l'image d'extension de
+        YGOPRODeck, téléchargée à l'exécution comme les cartes), repli : un paquet dessiné (couleur de l'extension, nom,
+        code). + **Aperçu du contenu** : bouton « Contenu » dans la boutique → liste paginée des cartes du paquet avec
+        leur rareté (et le nombre déjà possédé), survol = détail de la carte. Capture de la boutique et de l'aperçu.
+22. [ ] **Filtres du Classeur et de l'éditeur de deck** : ATK min/max, DEF min/max, cadre (Normal, Effet, Fusion,
+        Rituel, Synchro, Xyz, Lien, Pendule, Jeton), capacités (Syntoniseur, Flip, Toon, Spirit, Union, Gémeau),
+        Note Lien, Échelle Pendule, extension, rareté, doublons (×2, ×3+). Tous présents même si aucune carte ne les
+        utilise encore. Tests de CollectionQuery + captures.
+23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
+        défi. Découpage :
+        - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
+              tenue au hasard parmi des personnages ORIGINAUX inspirés des archétypes de duellistes — pas de copie de
+              personnages existants), clic droit → duel contre le bot.
+        - [ ] 23b : niveaux de difficulté de l'IA (Débutant, Confirmé, Expert, Maître : choix des cibles, des
+              attaques, de l'ordre des effets, gestion des Pièges) — tests : l'Expert bat le Débutant la plupart du temps.
+        - [ ] 23c : decks de qualité variable (aléatoire faible → deck construit à thème), difficulté inconnue avant le
+              duel et révélée au début ; récompenses selon la difficulté (Points de duel, parfois un booster), anti-farm
+              commun avec l'économie.
+24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
+        déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
+        - [ ] 24a : Spell Ruler (MRL)
+        - [ ] 24b : Pharaoh's Servant (PSV)
+        - [ ] 24c : Labyrinth of Nightmare (LON)
+        - [ ] 24d : Legacy of Darkness (LOD)
+        - [ ] 24e : Pharaonic Guardian (PGD)
+        - [ ] 24f : Magician's Force (MFC)
+        - [ ] 24g : Dark Crisis (DCR)
+        - [ ] 24h : Invasion of Chaos (IOC)
+        - [ ] 24i : Ancient Sanctuary (AST)
+        - [ ] 24j : Soul of the Duelist (SOD)
+        Quand la liste est finie : ajouter ici les 10 extensions suivantes (ordre de sortie, liste YGOPRODeck) et continuer.
+        Une extension trop grosse pour une itération est découpée en sous-cases (données + lots de scripts).
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.
