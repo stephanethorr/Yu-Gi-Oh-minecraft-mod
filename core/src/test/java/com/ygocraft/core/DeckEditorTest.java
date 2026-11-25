@@ -119,6 +119,28 @@ class DeckEditorTest {
         assertEquals("ygocraft.deck.error.section_full", small.addCard(p, d, 7, Section.SIDE));
     }
 
+
+    @Test
+    void duelReadinessCoversEveryCase() {
+        PlayerProfile p = profileWith(3);
+        DeckValidator validator = new DeckValidator(CATALOG, RULES, Banlist.NONE, UnlockPolicy.everythingUnlocked());
+        assertEquals(com.ygocraft.core.duel.DuelReadiness.Status.LOANER,
+                com.ygocraft.core.duel.DuelReadiness.check(p, validator, true).status(), "sans deck actif : deck de prêt");
+        var refused = com.ygocraft.core.duel.DuelReadiness.check(p, validator, false);
+        assertEquals(com.ygocraft.core.duel.DuelReadiness.Status.NO_ACTIVE_DECK, refused.status());
+        assertFalse(refused.canDuel(), "decks de prêt interdits par le serveur");
+
+        String d = editor.create(p, "Main").deckId();
+        editor.setActive(p, d);
+        for (long id = 1; id <= 13; id++) for (int i = 0; i < 3; i++) assertNull(editor.addCard(p, d, id, Section.MAIN));
+        var invalid = com.ygocraft.core.duel.DuelReadiness.check(p, validator, true);
+        assertEquals(com.ygocraft.core.duel.DuelReadiness.Status.INVALID, invalid.status(), "deck actif invalide : jamais de deck de prêt à la place");
+        assertFalse(invalid.problems().isEmpty());
+        assertNull(editor.addCard(p, d, 14, Section.MAIN));
+        var ready = com.ygocraft.core.duel.DuelReadiness.check(p, validator, false);
+        assertEquals(com.ygocraft.core.duel.DuelReadiness.Status.READY, ready.status());
+        assertEquals(40, ready.deck().main().size());
+    }
     @Test
     void activeDeckForDuelIsRevalidated() {
         PlayerProfile p = profileWith(3);

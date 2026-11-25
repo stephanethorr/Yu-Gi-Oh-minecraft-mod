@@ -1,4 +1,6 @@
 {
+  "ygocraft.deck.error.no_active_deck": "No active deck: pick one in your Binder, \"Decks\" tab (\"★ Active deck\" button). This server does not allow loaner decks.",
+  "ygocraft.deck.warn_before_accept": "Warning: your active deck cannot be used in a duel right now. Fix it in your Binder before accepting.",
   "ygocraft.economy.reward": "+%s %s (%s) — balance: %s",
   "ygocraft.economy.cap_reached": "Maximum balance reached (%s %s): no extra reward.",
   "ygocraft.economy.reward.win": "victory",

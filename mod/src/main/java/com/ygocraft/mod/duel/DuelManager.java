@@ -77,9 +77,11 @@ public final class DuelManager {
     public String challenge(ServerPlayer from, ServerPlayer to) {
         if (from == to) return "ygocraft.command.error.self";
         if (isBusy(from.getUUID()) || isBusy(to.getUUID())) return "ygocraft.command.error.busy";
+        if (!readiness(from, true).canDuel()) return "ygocraft.deck.error.duel_refused";   // on prévient avant d'envoyer le défi
         long now = from.level().getServer().getTickCount();
         challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, false));
         to.sendSystemMessage(Component.translatable("ygocraft.command.challenge_received", from.getName()));
+        if (!readiness(to, false).canDuel()) to.sendSystemMessage(Component.translatable("ygocraft.deck.warn_before_accept"));
         return "ygocraft.command.challenge_sent";
     }
 
@@ -92,12 +94,14 @@ public final class DuelManager {
             return "ygocraft.disk.error.refused";
         }
         if (isBusy(from.getUUID()) || isBusy(to.getUUID())) return "ygocraft.command.error.busy";
+        if (!readiness(from, true).canDuel()) return "ygocraft.deck.error.duel_refused";   // on prévient avant d'envoyer le défi
         long now = from.level().getServer().getTickCount();
         challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, true));
         // message avec un bouton cliquable [Accepter]
         Component accept = Component.translatable("ygocraft.disk.accept_button").withStyle(s -> s.withColor(0x55FF55)
                 .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo accept")));
         to.sendSystemMessage(Component.translatable("ygocraft.disk.challenge_received", from.getName()).append(" ").append(accept));
+        if (!readiness(to, false).canDuel()) to.sendSystemMessage(Component.translatable("ygocraft.deck.warn_before_accept"));
         return "ygocraft.command.challenge_sent";
     }
 
@@ -206,24 +210,39 @@ public final class DuelManager {
     /**
      * Deck du joueur pour un duel : son deck actif s'il est valide ({@code DeckValidator} relancé à chaque duel :
      * la banlist ou les déblocages ont pu changer). Deck actif invalide → {@code null} et la liste détaillée des
-     * problèmes lui est envoyée. Aucun deck actif → deck de prêt aléatoire.
+     * problèmes lui est envoyée. Aucun deck actif → deck de prêt aléatoire (si {@code duel.allow_loaner_decks}).
      */
     private DuelDeck deckFor(ServerPlayer player, SplittableRandom rng) {
-        var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID());
-        if (profile.isPresent()) {
-            var choice = com.ygocraft.core.deck.DeckEditor.activeDeckForDuel(profile.get(),
-                    com.ygocraft.mod.collection.DeckService.validator(player.getUUID()));
-            if (choice.valid()) {
-                player.sendSystemMessage(Component.translatable("ygocraft.deck.using", choice.deck().name()));
-                return new DuelDeck(choice.deck().main(), choice.deck().extra());
-            }
-            if (choice.hasActiveDeck()) {
-                com.ygocraft.mod.collection.DeckService.describe(choice.deck(), choice.problems()).forEach(player::sendSystemMessage);
-                return null;
+        var r = readiness(player, true);
+        if (!r.canDuel()) return null;
+        if (r.status() == com.ygocraft.core.duel.DuelReadiness.Status.LOANER) {
+            player.sendSystemMessage(Component.translatable("ygocraft.deck.loaner"));
+            return randomDeck(rng);
+        }
+        player.sendSystemMessage(Component.translatable("ygocraft.deck.using", r.deck().name()));
+        return new DuelDeck(r.deck().main(), r.deck().extra());
+    }
+
+    /**
+     * Vérification unique avant tout duel (commande, Duel Disk, Table, bot) : deck actif valide, ou deck de prêt si le
+     * serveur l'autorise. En cas de refus, le joueur reçoit la liste détaillée des problèmes et où les corriger.
+     * @param tellPlayer envoyer les messages d'explication au joueur
+     */
+    public com.ygocraft.core.duel.DuelReadiness.Result readiness(ServerPlayer player, boolean tellPlayer) {
+        var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElse(null);
+        boolean loaner = com.ygocraft.mod.config.ServerConfigLoader.get().duel().allowLoanerDecks();
+        var r = com.ygocraft.core.duel.DuelReadiness.check(profile,
+                com.ygocraft.mod.collection.DeckService.validator(player.getUUID()), loaner);
+        if (tellPlayer) {
+            switch (r.status()) {
+                case INVALID -> {
+                    com.ygocraft.mod.collection.DeckService.describe(r.deck(), r.problems()).forEach(player::sendSystemMessage);
+                }
+                case NO_ACTIVE_DECK -> player.sendSystemMessage(Component.translatable("ygocraft.deck.error.no_active_deck"));
+                default -> { }
             }
         }
-        player.sendSystemMessage(Component.translatable("ygocraft.deck.loaner"));
-        return randomDeck(rng);
+        return r;
     }
 
     private boolean hasCards() { return CardDataReloader.catalog().size() > 0; }

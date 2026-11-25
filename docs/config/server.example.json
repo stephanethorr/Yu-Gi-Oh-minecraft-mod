@@ -60,7 +60,9 @@
     "leave_grace_seconds": 10,
     "spectator_range": 32,
     "_auto_pass": "true = si un joueur ne peut répondre à rien, le serveur passe pour lui immédiatement (plus fluide). false = il doit cliquer Passer (ne révèle pas qu'il n'avait rien).",
-    "auto_pass_no_response": true
+    "auto_pass_no_response": true,
+    "_comment_loaner": "allow_loaner_decks = un joueur sans deck actif reçoit un deck de prêt aléatoire ; false = il doit en choisir un dans le Classeur.",
+    "allow_loaner_decks": true
   },
 
   "images": {

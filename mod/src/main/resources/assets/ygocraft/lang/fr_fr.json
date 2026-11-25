@@ -1,4 +1,6 @@
 {
+  "ygocraft.deck.error.no_active_deck": "Aucun deck actif : choisissez-en un dans votre Classeur, onglet « Decks » (bouton « ★ Deck actif »). Ce serveur n'autorise pas les decks de prêt.",
+  "ygocraft.deck.warn_before_accept": "Attention : votre deck actif ne peut pas être utilisé en duel pour l'instant. Corrigez-le dans le Classeur avant d'accepter.",
   "ygocraft.economy.reward": "+%s %s (%s) — solde : %s",
   "ygocraft.economy.cap_reached": "Solde maximal atteint (%s %s) : aucune récompense supplémentaire.",
   "ygocraft.economy.reward.win": "victoire",

@@ -63,8 +63,8 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 13. [x] Importeur Java d'extensions (`tools/`) pour le set suivant. — fait : module `tools` (`gradle :tools:run --args="--set MRD"`), conversion testée hors ligne, essai réel sur Metal Raiders (144 cartes, 15 Fusions avec matériels) ; l'ajout de MRD au mod attendra ses scripts.
 14. [x] **Économie complète** : récompenses de victoire / défaite / connexion quotidienne (config `economy`), solde plafonné,
         affichage du solde ; événements API `YgoEvents` réellement déclenchés (duel, booster, carte obtenue, échange, deck). — fait : `EconomyRules` (plafond, débit tout-ou-rien, rien contre le bot, rien avant le tour 3, rien pour le perdant qui abandonne, quotidienne mémorisée dans le profil ; premier jour = cadeau de bienvenue), message avec le nouveau solde ; les 8 événements sont déclenchés ; `YgoApi` publiée au démarrage.
-15. [ ] **Validation avant duel partout** (commande, Table, Duel Disk) : banlist, déblocages, possession, taille ;
-        message clair listant chaque problème et quoi corriger ; deck actif choisi dans le Classeur.
+15. [x] **Validation avant duel partout** (commande, Table, Duel Disk) : banlist, déblocages, possession, taille ;
+        message clair listant chaque problème et quoi corriger ; deck actif choisi dans le Classeur. — fait : `DuelReadiness` (une seule décision, testée) appelée au défi (commande et Duel Disk : le défieur est prévenu avant l'envoi, le défié averti s'il devra corriger), à l'acceptation, à la Table et contre le bot ; problèmes détaillés ; option `duel.allow_loaner_decks`.
 16. [ ] **Spectateurs depuis la Table de duel** (rayon `spectator_range`) et liste des duels en cours.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
