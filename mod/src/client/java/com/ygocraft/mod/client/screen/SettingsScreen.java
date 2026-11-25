@@ -82,8 +82,9 @@ public final class SettingsScreen extends Screen {
             y += rh + 4;
         }
         y = drawSleeves(g, px, y, pw, mouseX, mouseY);
-        g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, false);
         Rect done = new Rect(width / 2 - 50, Math.min(height - 24, y + 16), 100, 18);
+        if (y + 12 <= done.y())                            // seulement s'il reste de la place au-dessus de « Terminé »
+            g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, false);
         g.fill(done.x(), done.y(), done.x() + done.w(), done.y() + done.h(), done.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
         g.outline(done.x(), done.y(), done.w(), done.h(), 0xFF6A7FA8);
         g.centeredText(font, Component.translatable("ygocraft.settings.done"), done.x() + done.w() / 2, done.y() + 5, TEXT);

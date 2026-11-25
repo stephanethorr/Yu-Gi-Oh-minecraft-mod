@@ -175,6 +175,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         est rare ; ex. 25–50 / 100–200 / 400–800, probabilités 20 % / 7 % / 2 % par coffre, réglables) ; clic droit =
         crédité ; échange de monnaie dans l'écran d'échange (existe déjà) vérifié et affiché avec le nouveau symbole ;
         tests + captures.
+22i. [ ] **Duel : Cimetières consultables, carte du dessus, cartes révélées** (demandé le 2026-11-25) : clic sur un
+        Cimetière (le sien ou celui de l'adversaire) → panneau avec toutes ses cartes (détail au survol) ; la carte du
+        dessus du Cimetière est affichée sur la zone (= la dernière carte envoyée) ; quand un effet ajoute une carte du
+        Deck (ou d'une autre zone cachée) à la main, elle est révélée à l'adversaire (panneau « Carte révélée ») comme
+        dans le vrai jeu ; tests moteur (révélation) + captures.
+22j. [ ] **PNJ Marchand de boosters** (demandé le 2026-11-25) : PNJ invincible (aucun dégât, ni feu, ni chute, ni
+        poussée), sans IA (immobile, ne disparaît pas), clic droit = même écran que la boutique ; seuls les OP le font
+        apparaître (œuf d'apparition réservé aux opérateurs / commande /ygo merchant), retiré par un OP accroupi ;
+        modèle humanoïde avec tenue de marchand originale ; captures.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
