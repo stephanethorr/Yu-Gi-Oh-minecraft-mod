@@ -230,16 +230,16 @@ public final class ShopScreen extends Screen {
             g.centeredText(font, line, width / 2, height - 46, rarityColor(hovered.rarity()));
         }
         int by = height - 30;
-        buttons.add(new UiButton(new Rect(12, by, 70, 20), Component.literal("<"), contentsPage > 0, () -> contentsPage--));
-        g.centeredText(font, Component.literal((contentsPage + 1) + " / " + pages), 12 + 70 + 30, by + 6, DIM);
-        buttons.add(new UiButton(new Rect(12 + 70 + 60, by, 70, 20), Component.literal(">"), contentsPage < pages - 1, () -> contentsPage++));
+        buttons.add(new UiButton(new Rect(12, by, 24, 20), Component.literal("<"), contentsPage > 0, () -> contentsPage--));
+        g.centeredText(font, Component.literal((contentsPage + 1) + " / " + pages), 12 + 24 + 22, by + 6, DIM);
+        buttons.add(new UiButton(new Rect(12 + 24 + 44, by, 24, 20), Component.literal(">"), contentsPage < pages - 1, () -> contentsPage++));
         if (item != null) {
             boolean affordable = state.wallet() >= item.price();
-            buttons.add(new UiButton(new Rect(width - 312, by, 150, 20),
+            buttons.add(new UiButton(new Rect(width - 218, by, 100, 20),
                     Component.translatable(affordable ? "ygocraft.shop.buy" : "ygocraft.shop.too_expensive"), affordable,
                     () -> { contents = null; buy(item.id()); }));
         }
-        buttons.add(new UiButton(new Rect(width - 152, by, 140, 20), Component.translatable("ygocraft.shop.back"), true,
+        buttons.add(new UiButton(new Rect(width - 112, by, 100, 20), Component.translatable("ygocraft.shop.back"), true,
                 () -> contents = null));
     }
     private void drawCard(GuiGraphicsExtractor g, long cardId, Rect r, boolean full) {
