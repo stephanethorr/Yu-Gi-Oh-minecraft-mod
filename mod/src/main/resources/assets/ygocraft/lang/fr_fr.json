@@ -3,7 +3,6 @@
   "ygocraft.shop.detail_hint": "Survolez ou cliquez une carte pour voir son détail.",
   "ygocraft.binder.owned": "Possédées : %s",
   "ygocraft.binder.in_deck": "Dans le deck : %s",
-  "ygocraft.binder.back_to_deck": "< Retour au deck",
   "item.ygocraft.sealed_booster": "Booster scellé",
   "item.ygocraft.sealed_booster.named": "Booster scellé : %s",
   "item.ygocraft.sealed_booster.random": "Booster aléatoire (toutes les extensions débloquées)",

@@ -113,8 +113,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         coffres (vanilla, autres mods, datapacks : toute table `chests/…`), 1 chance sur 2 d'y trouver un booster, tiré
         parmi les boosters dont l'extension est débloquée sur le serveur (jamais une extension future) — le choix se
         fait à l'ouverture du coffre côté serveur. Tests (tirage, déblocage, booster aléatoire) + capture.
-21c. [x] **Détail des cartes dans l'éditeur de deck et la boutique** : cliquer une carte (collection ou deck) l'ajoute/retire comme
-        aujourd'hui ET affiche son détail dans un panneau : grande image, nom, type/attribut/niveau, ATK/DEF, texte
+21c. [x] **Détail des cartes dans l'éditeur de deck et la boutique** : survoler une carte de la collection (le clic l'ajoute
+        toujours) affiche son détail dans une bulle, du côté opposé au curseur (le deck reste visible) : grande image, nom, type/attribut/niveau, ATK/DEF, texte
         d'effet complet (défilable), extension et rareté, nombre possédé / dans le deck. Capture vérifiée.
         Idem dans la boutique (ouverture et aperçu du contenu) : survol = détail, clic = détail épinglé.
 22. [ ] **Filtres du Classeur et de l'éditeur de deck** : ATK min/max, DEF min/max, cadre (Normal, Effet, Fusion,

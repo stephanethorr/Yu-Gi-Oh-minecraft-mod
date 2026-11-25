@@ -424,7 +424,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (focused == 0) throw new AssertionError("Aucune carte à afficher en détail");
         ctx.waitTicks(40);
         ctx.takeScreenshot("00h2_deck_detail_carte");
-        clickBinder(ctx, "detail:back");
+        ctx.runOnClient(mc -> binder(mc).testClearPopup());
         ctx.waitTicks(5);
 
         // retirer un exemplaire en cliquant sur une ligne du deck

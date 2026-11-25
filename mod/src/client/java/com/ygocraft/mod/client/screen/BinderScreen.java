@@ -64,7 +64,7 @@ public final class BinderScreen extends Screen {
     private int hovered = -1;
     private int detailScroll, detailMaxScroll;
     private long lastHoveredId;
-    private long focusedCard;                    // éditeur de deck : carte cliquée dont on affiche le détail (0 = aucune)
+    private long testPopupCard;                  // tests : détail affiché sans survol (0 = aucun)
 
     // ---- onglet Decks
     private final boolean deckMode;
@@ -226,14 +226,7 @@ public final class BinderScreen extends Screen {
                 () -> request(page.page() + 1)));
 
         if (deckMode) {
-            if (focusedCard != 0) {                                 // détail de la carte cliquée, avec retour au deck
-                Rect sp = sidePanel();
-                buttons.add(new UiButton("detail:back", new Rect(sp.x(), sp.y(), sp.w(), 16),
-                        Component.translatable("ygocraft.binder.back_to_deck"), false, () -> focusedCard = 0));
-                drawDetail(g, new Rect(sp.x(), sp.y() + 18, sp.w(), sp.h() - 18), focusedCard);
-            } else {
-                drawDeckPanel(g, sidePanel(), mouseX, mouseY);
-            }
+            drawDeckPanel(g, sidePanel(), mouseX, mouseY);
             // bas d'écran : refus de la dernière opération, sinon nom de la carte survolée
             int bx = gridX + 250, bw = Math.max(0, gridX + gridW - bx);
             if (shownError != null && System.currentTimeMillis() < errorUntil)
@@ -244,6 +237,17 @@ public final class BinderScreen extends Screen {
             drawDetail(g, sidePanel(), hovered >= 0 ? page.entries().get(hovered).cardId() : 0);
         }
         drawButtons(g, buttons, mouseX, mouseY);
+        if (deckMode && !filtersOpen) {                  // éditeur de deck : bulle de détail de la carte survolée
+            long pid = hovered >= 0 ? page.entries().get(hovered).cardId() : testPopupCard;
+            if (pid != 0) {
+                int pw = Math.min(sideWidth(), gridW / 2 + 20);
+                boolean onRight = hovered >= 0 && cellRects.get(hovered).x() + cellRects.get(hovered).w() / 2 > gridX + gridW / 2;
+                Rect pr = new Rect(onRight ? gridX : gridX + gridW - pw, gridY, pw, gridH);   // du côté opposé au curseur
+                g.nextStratum();
+                drawDetail(g, pr, pid);
+                g.outline(pr.x(), pr.y(), pr.w(), pr.h(), GOLD);
+            }
+        }
         if (filtersOpen) { g.nextStratum(); drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
         super.extractRenderState(g, mouseX, mouseY, partialTick);   // champ de recherche
     }
@@ -626,7 +630,6 @@ public final class BinderScreen extends Screen {
             }
             for (int i = 0; i < cellRects.size() && i < page.entries().size(); i++) {
                 if (cellRects.get(i).contains(event.x(), event.y())) {
-                    focusedCard = page.entries().get(i).cardId();      // détail de la carte cliquée
                     if (!selectedId().isEmpty()) {
                         deckEdit(Message.DeckOp.ADD_CARD, selectedId(), "", page.entries().get(i).cardId(),
                                 addToSide ? DeckEditor.Section.SIDE : DeckEditor.Section.MAIN);
@@ -645,7 +648,7 @@ public final class BinderScreen extends Screen {
             return true;
         }
         if (deckMode) {
-            if (focusedCard != 0 && mouseX > width - sideWidth() - 12) {        // détail de la carte cliquée
+            if (hovered >= 0 && detailMaxScroll > 0 && mouseX < width - sideWidth() - 24) {   // détail (bulle) de la carte survolée
                 detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
                 return true;
             }
@@ -667,7 +670,9 @@ public final class BinderScreen extends Screen {
     public void testSearch(String text) { search.setValue(text); }
 
     /** Pour les tests : affiche le détail de la première carte de la page (comme un clic dans l'éditeur de deck). */
-    public long testFocusFirstCard() { focusedCard = page.entries().isEmpty() ? 0 : page.entries().getFirst().cardId(); return focusedCard; }
+    public long testFocusFirstCard() { testPopupCard = page.entries().isEmpty() ? 0 : page.entries().getFirst().cardId(); return testPopupCard; }
+
+    public void testClearPopup() { testPopupCard = 0; }
 
     /** Tests client : clique sur le bouton ou la pastille {@code key} (ex. "sort", "filters", "attr:DARK"). */
     public boolean testClick(String key) {
