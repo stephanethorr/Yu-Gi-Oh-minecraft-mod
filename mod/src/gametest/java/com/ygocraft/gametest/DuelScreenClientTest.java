@@ -414,9 +414,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> binder(mc).testClick("sell:all"));      // 1er clic : demande de confirmation
             ctx.waitTicks(2);
             ctx.takeScreenshot("39_classeur_vendre_surplus");
+            var sellLayout = ctx.computeOnClient(mc -> binder(mc).testLayoutProblems());
+            if (!sellLayout.isEmpty()) throw new AssertionError("Classeur (vente) : " + sellLayout);
             if (!ctx.computeOnClient(mc -> binder(mc).testClick("sell:all"))) throw new AssertionError("Bouton « Vendre le surplus » absent");
             ctx.waitFor(mc -> binder(mc).testSurplus() == 0, 100);
             ctx.waitTicks(5);
+            if (!ctx.computeOnClient(mc -> binder(mc).testSellStatus()).contains("7"))
+                throw new AssertionError("Message de vente : " + ctx.computeOnClient(mc -> binder(mc).testSellStatus()));
             ctx.takeScreenshot("39b_classeur_surplus_vendu");
             int maxCopies = world.getServer().computeOnServer(server -> com.ygocraft.mod.profile.ProfileManager.get()
                     .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow()

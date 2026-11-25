@@ -299,29 +299,32 @@ public final class BinderScreen extends Screen {
     }
 
     /**
-     * Bas de l'onglet Collection (à droite des pages) : « Vendre 1 » pour la carte cliquée si elle a plus de 3
-     * exemplaires, « Vendre le surplus » (toutes les cartes, avec confirmation), et le résultat de la dernière vente.
+     * Bas de l'onglet Collection : « Vendre le surplus » (toutes les cartes, avec confirmation) sous le panneau de
+     * détail ; « Vendre 1 » pour la carte cliquée (plus de 3 exemplaires) et le résultat de la dernière vente à droite
+     * des pages ({@code left}..{@code right}), sans jamais recouvrir la navigation.
      */
     private void drawSellBar(GuiGraphicsExtractor g, int left, int right, int py) {
-        int x = right;
         if (page.surplusCards() > 0) {
+            Rect side = sidePanel();
             int n = page.surplusCards();
             Component label = confirmSellAll
                     ? Component.translatable("ygocraft.binder.sell.confirm_all", n, WalletHud.format(n))
                     : Component.translatable("ygocraft.binder.sell.all", n);
-            int w = font.width(label) + 10;
+            int w = Math.min(side.w(), font.width(label) + 10);
             boolean confirming = confirmSellAll;
-            buttons.add(new UiButton("sell:all", new Rect(x - w, py, w, 18), label, confirming,
+            buttons.add(new UiButton("sell:all", new Rect(side.x() + side.w() - w, py, w, 18), label, confirming,
                     () -> { if (confirming) sell(0, true); else confirmSellAll = true; }));
-            x -= w + 4;
         }
+        int x = right;
         int owned = focusCard == 0 ? 0 : ownedOnPage(focusCard);
         if (owned > 3) {
             Component label = Component.translatable("ygocraft.binder.sell.one");
             int w = font.width(label) + 10;
-            long id = focusCard;
-            buttons.add(new UiButton("sell:one", new Rect(x - w, py, w, 18), label, false, () -> sell(id, false)));
-            x -= w + 4;
+            if (x - w >= left) {
+                long id = focusCard;
+                buttons.add(new UiButton("sell:one", new Rect(x - w, py, w, 18), label, false, () -> sell(id, false)));
+                x -= w + 4;
+            }
         }
         Component status = sellStatus != null && System.currentTimeMillis() < sellStatusUntil ? sellStatus
                 : page.surplusCards() > 0 && owned <= 3 ? Component.translatable("ygocraft.binder.sell.hint") : null;
