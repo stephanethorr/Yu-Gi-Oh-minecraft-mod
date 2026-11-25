@@ -1,4 +1,9 @@
 {
+  "block.ygocraft.duel_table": "Table de duel",
+  "ygocraft.table.sat": "Vous vous asseyez à la Table de duel (place %s). En attente d'un adversaire… (Maj + clic droit : duel d'entraînement contre le bot)",
+  "ygocraft.table.stood": "Vous quittez la Table de duel.",
+  "ygocraft.table.busy": "Cette Table de duel est occupée.",
+  "ygocraft.table.too_far": "Trop loin pour observer ce duel (%s blocs max).",
   "item.ygocraft.duel_disk": "Duel Disk",
   "ygocraft.disk.hint": "Visez un joueur proche et faites clic droit avec le Duel Disk pour le défier.",
   "ygocraft.disk.challenge_received": "%s vous défie en duel avec son Duel Disk !",

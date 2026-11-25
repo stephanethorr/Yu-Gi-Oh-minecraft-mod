@@ -111,20 +111,51 @@ public final class DuelManager {
             player.sendSystemMessage(Component.translatable("ygocraft.disk.error.too_far", from.getName(), range));
             return "ygocraft.disk.error.refused";
         }
-        if (!hasCards()) return "ygocraft.command.error.no_cards";
+        String[] error = new String[1];
+        String id = startBetween(from, player, error);
+        if (id == null) return error[0];
+        if (c.disk()) rangeWatched.put(id, new RangeWatch(range, from.position().add(player.position()).scale(0.5)));
+        return null;
+    }
+
+    /**
+     * Lance un duel entre deux joueurs avec leurs decks actifs (validés à nouveau).
+     * @return l'identifiant du duel, ou {@code null} (la clé d'erreur est mise dans {@code error[0]})
+     */
+    public String startBetween(ServerPlayer from, ServerPlayer to, String[] error) {
+        if (isBusy(from.getUUID()) || isBusy(to.getUUID())) { error[0] = "ygocraft.command.error.busy"; return null; }
+        if (!hasCards()) { error[0] = "ygocraft.command.error.no_cards"; return null; }
         SplittableRandom rng = new SplittableRandom();
-        DuelDeck deckFrom = deckFor(from, rng), deckTo = deckFor(player, rng);
+        DuelDeck deckFrom = deckFor(from, rng), deckTo = deckFor(to, rng);
         if (deckFrom == null) {
-            player.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", from.getName()));
-            return "ygocraft.deck.error.duel_refused";
+            to.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", from.getName()));
+            error[0] = "ygocraft.deck.error.duel_refused";
+            return null;
         }
         if (deckTo == null) {
-            from.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", player.getName()));
-            return "ygocraft.deck.error.duel_refused";
+            from.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", to.getName()));
+            error[0] = "ygocraft.deck.error.duel_refused";
+            return null;
         }
-        String id = start(srv, from.getUUID(), from.getName().getString(), player.getUUID(), player.getName().getString(),
-                deckFrom, deckTo, false);
-        if (c.disk()) rangeWatched.put(id, new RangeWatch(range, from.position().add(player.position()).scale(0.5)));
+        return start(from.level().getServer(), from.getUUID(), from.getName().getString(), to.getUUID(),
+                to.getName().getString(), deckFrom, deckTo, false);
+    }
+
+    /** Identifiant du duel où joue (ou regarde) ce joueur, ou {@code null}. */
+    public String duelIdOf(UUID player) { return duelOf.get(player); }
+
+    public boolean isRunning(String duelId) {
+        DuelSession s = duelId == null ? null : duels.get(duelId);
+        return s != null && !s.isClosed();
+    }
+
+    /** Observer un duel précis (Table de duel). */
+    public String spectateDuel(ServerPlayer viewer, String duelId) {
+        DuelSession s = duels.get(duelId);
+        if (s == null || s.isClosed()) return "ygocraft.command.error.not_in_duel";
+        if (isBusy(viewer.getUUID())) return "ygocraft.command.error.busy";
+        duelOf.put(viewer.getUUID(), duelId);
+        dispatch(s.addSpectator(viewer.getUUID(), viewer.level().getServer().getTickCount()));
         return null;
     }
 

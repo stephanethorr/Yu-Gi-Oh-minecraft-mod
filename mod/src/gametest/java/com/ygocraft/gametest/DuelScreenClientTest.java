@@ -64,8 +64,24 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             java.util.Set<Long> deckIds = testDeckManager(ctx, world);
             ctx.setScreen(() -> null);
 
-            world.getServer().runOnServer(server ->
-                    DuelManager.get().startBotDuel(server.getPlayerList().getPlayers().getFirst()));
+            // Table de duel offerte, posée devant le joueur ; Maj + clic droit seul → duel d'entraînement contre le bot
+            boolean hasTable = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .getInventory().contains((java.util.function.Predicate<net.minecraft.world.item.ItemStack>)
+                            s -> s.getItem() == com.ygocraft.mod.block.YgoBlocks.DUEL_TABLE_ITEM));
+            if (!hasTable) throw new AssertionError("La Table de duel n'a pas été offerte à la bienvenue");
+            world.getServer().runOnServer(server -> {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                var pos = pl.blockPosition().relative(pl.getDirection(), 2);
+                pl.level().setBlockAndUpdate(pos, com.ygocraft.mod.block.YgoBlocks.DUEL_TABLE.defaultBlockState());
+            });
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("00c_table_de_duel");
+            world.getServer().runOnServer(server -> {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                var pos = pl.blockPosition().relative(pl.getDirection(), 2);
+                com.ygocraft.mod.duel.TableManager.onUse(pl, com.ygocraft.mod.block.DuelTableBlock.key(pl.level(), pos),
+                        net.minecraft.world.phys.Vec3.atCenterOf(pos), true);
+            });
             ctx.waitForScreen(DuelScreen.class);
             ctx.waitTicks(20);
             ctx.takeScreenshot("01_duel_ouvert");

@@ -93,6 +93,7 @@ public final class ProfileManager {
         com.ygocraft.mod.item.BinderItem.bind(binder, player);
         player.getInventory().add(binder);
         player.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.DUEL_DISK));   // Duel Disk offert
+        player.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.block.YgoBlocks.DUEL_TABLE_ITEM));   // Table de duel offerte
         YgoCraftMod.LOG.info("Welcome gift for {}: {} cards, {} currency", player.getName().getString(), cards.size(), p.wallet());
     }
 
