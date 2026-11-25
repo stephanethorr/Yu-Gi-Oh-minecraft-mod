@@ -119,6 +119,21 @@ public sealed interface Message {
         public BoosterOpened { cards = List.copyOf(cards); }
     }
 
+    // ===================================================================== fichiers de cartes (datapacks)
+
+    /** À la connexion : fichiers de cartes du serveur (identifiant + empreinte). Voir {@code core/sync/CardFileSync}. */
+    record CardFilesOffer(List<com.ygocraft.core.sync.CardFileSync.FileRef> files) implements S2C {
+        public CardFilesOffer { files = List.copyOf(files); }
+    }
+
+    /** Le client demande les fichiers qu'il n'a pas encore (ni dans le .jar ni dans son cache). */
+    record CardFilesRequest(List<String> fileIds) implements C2S {
+        public CardFilesRequest { fileIds = List.copyOf(fileIds); }
+    }
+
+    /** Morceau {@code index}/{@code count} d'un fichier de cartes compressé (gzip). */
+    record CardFileChunk(String fileId, String sha256, int index, int count, byte[] data) implements S2C {}
+
     // ===================================================================== échanges
     enum TradeOp { SET_CARD, SET_CURRENCY, READY, UNREADY, CONFIRM, CANCEL }
 

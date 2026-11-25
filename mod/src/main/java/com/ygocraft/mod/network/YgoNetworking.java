@@ -35,6 +35,7 @@ public final class YgoNetworking {
                 case Message.ShopRequest s -> com.ygocraft.mod.collection.ShopService.onRequest(player);
                 case Message.BuyBooster b -> com.ygocraft.mod.collection.ShopService.onBuy(player, b);
                 case Message.TradeAction t -> com.ygocraft.mod.trade.TradeManager.get().onAction(player, t);
+                case Message.CardFilesRequest q -> com.ygocraft.mod.data.CardSyncServer.onRequest(player, q);
             }
         });
     }

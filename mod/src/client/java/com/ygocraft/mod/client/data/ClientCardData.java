@@ -15,8 +15,8 @@ import java.util.stream.Stream;
 
 /**
  * Données de cartes pour l'affichage côté client (noms et textes traduits).
- * Étape actuelle : lues depuis les fichiers embarqués dans le .jar du mod (extensions officielles).
- * TODO : extensions venant de datapacks serveur → transfert par paquets fragmentés + cache disque par hash.
+ * Sources : fichiers embarqués dans le .jar du mod, puis fichiers envoyés par le serveur (extensions de datapacks),
+ * gardés dans un cache disque par empreinte (voir CardSyncClient).
  */
 public final class ClientCardData {
     private ClientCardData() {}
@@ -69,23 +69,46 @@ public final class ClientCardData {
         return v == null || v.isJsonNull() ? "?" : v.getAsString();
     }
 
+    /** Empreintes SHA-256 des fichiers de cartes déjà chargés (embarqués ou reçus du serveur). */
+    private static final java.util.Set<String> knownHashes = new java.util.HashSet<>();
+
     private static void load() {
         raw = new HashMap<>();
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {
                     try (Stream<Path> files = Files.list(dir)) {
-                        for (Path f : files.filter(p -> p.toString().endsWith(".json")).toList()) {
-                            try (Reader r = Files.newBufferedReader(f)) {
-                                for (JsonElement el : JsonParser.parseReader(r).getAsJsonObject().getAsJsonArray("cards")) {
-                                    JsonObject c = el.getAsJsonObject();
-                                    raw.put(c.get("id").getAsLong(), c);
-                                }
-                            }
-                        }
+                        for (Path f : files.filter(p -> p.toString().endsWith(".json")).toList()) mergeLocked(Files.readAllBytes(f));
                     } catch (Exception e) {
                         com.ygocraft.mod.YgoCraftMod.LOG.error("Could not read built-in card data", e);
                     }
                 });
+    }
+
+    /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */
+    public static synchronized java.util.Set<String> knownHashes() {
+        if (raw == null) load();
+        return java.util.Set.copyOf(knownHashes);
+    }
+
+    /** Ajoute (ou remplace) les cartes d'un fichier reçu du serveur ou lu dans le cache disque. */
+    public static synchronized void merge(byte[] file) {
+        if (raw == null) load();
+        mergeLocked(file);
+        cache.clear();
+    }
+
+    private static void mergeLocked(byte[] file) {
+        String hash = com.ygocraft.core.sync.CardFileSync.sha256(file);
+        if (!knownHashes.add(hash)) return;
+        try (Reader r = new java.io.StringReader(new String(file, java.nio.charset.StandardCharsets.UTF_8))) {
+            for (JsonElement el : JsonParser.parseReader(r).getAsJsonObject().getAsJsonArray("cards")) {
+                JsonObject c = el.getAsJsonObject();
+                raw.put(c.get("id").getAsLong(), c);
+            }
+        } catch (Exception e) {
+            knownHashes.remove(hash);
+            com.ygocraft.mod.YgoCraftMod.LOG.error("Invalid card data file ({}): {}", hash, e.toString());
+        }
     }
 }

@@ -44,6 +44,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (hello.protocol() != com.ygocraft.mod.network.ModInfo.protocol() || hello.protocol() <= 0)
                 throw new AssertionError("Protocole du handshake inattendu : " + hello.protocol());
             System.out.println("[YGOCraft test] handshake OK : protocole " + hello.protocol() + ", version " + hello.modVersion());
+            // fichiers de cartes : le serveur a annoncé ses fichiers ; ceux du .jar sont déjà connus → rien à télécharger
+            for (int i = 0; i < 100 && com.ygocraft.mod.client.data.CardSyncClient.lastRequested() < 0; i++) ctx.waitTick();
+            int requested = com.ygocraft.mod.client.data.CardSyncClient.lastRequested();
+            if (requested != 0) throw new AssertionError("Fichiers de cartes redemandés alors qu'ils sont embarqués : " + requested);
 
             // Classeur offert à la bienvenue → clic droit (simulé côté serveur) → écran de collection
             boolean hasBinder = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()

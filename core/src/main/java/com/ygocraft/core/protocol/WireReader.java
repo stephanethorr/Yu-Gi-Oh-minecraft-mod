@@ -13,6 +13,7 @@ import java.util.function.Function;
 public final class WireReader {
     public static final int MAX_LIST = 4096;
     public static final int MAX_STRING_BYTES = 32 * 1024;
+    public static final int MAX_BYTES = 512 * 1024;
 
     private final byte[] data;
     private int pos;
@@ -51,6 +52,15 @@ public final class WireReader {
     }
 
     public String nullableString() { return bool() ? string() : null; }
+
+    /** Octets bruts (au plus {@link #MAX_BYTES}). */
+    public byte[] bytes() {
+        int len = varInt();
+        if (len < 0 || len > MAX_BYTES || pos + len > data.length) throw new ProtocolException("bad byte array length " + len);
+        byte[] b = java.util.Arrays.copyOfRange(data, pos, pos + len);
+        pos += len;
+        return b;
+    }
 
     public <E extends Enum<E>> E enumOrNull(Class<E> type) {
         int o = varInt();

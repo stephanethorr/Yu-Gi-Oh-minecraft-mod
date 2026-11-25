@@ -76,6 +76,8 @@ public final class ClientDuelState {
             case Message.ShopState shop -> { return false; }         // écran de la boutique
             case Message.BoosterOpened opened -> { return false; }
             case Message.TradeState trade -> { return false; }       // écran d'échange
+            case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
+            case Message.CardFileChunk c -> { return false; }
             case DuelClosed c -> {
                 if (!c.duelId().equals(duelId)) return false;
                 closed = c;

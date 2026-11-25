@@ -72,8 +72,8 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 
 Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, datapacks, fluidité en serveur) :
 
-17. [ ] **Données de cartes des datapacks envoyées aux clients** (extensions ajoutées côté serveur : le client n'a
-        aujourd'hui que les cartes embarquées) + URLs d'images de la config serveur transmises au handshake.
+17. [x] **Données de cartes des datapacks envoyées aux clients** (extensions ajoutées côté serveur : le client n'a
+        aujourd'hui que les cartes embarquées) + URLs d'images de la config serveur transmises au handshake. — fait : annonce des fichiers (SHA-256) à la connexion, envoi gzip en morceaux de 256 Ko des seuls fichiers manquants, empreinte vérifiée, cache disque `config/ygocraft/cache/cards` ; URLs d'images du serveur (https + {id}) appliquées.
 18. [ ] **Reconnexion** : délai de grâce (60 s) avant l'abandon d'un joueur déconnecté pendant un duel ; il retrouve
         son duel en revenant.
 19. [ ] **Fidélité** : identité « nouvelle carte » complète pour les cibles (une carte qui a quitté puis retrouvé le

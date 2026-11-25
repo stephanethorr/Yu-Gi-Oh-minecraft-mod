@@ -24,6 +24,7 @@ public final class HandshakeClient {
         ClientConfigurationNetworking.registerGlobalReceiver(HandshakePayload.TYPE, (payload, context) -> {
             Handshake.ServerHello server = Handshake.decodeServer(payload.data());
             lastServerHello = server;
+            com.ygocraft.mod.client.image.ClientImages.useServerTemplates(server.imageUrlFull(), server.imageUrlSmall());
             String language = Minecraft.getInstance().getLanguageManager().getSelected();
             Handshake.ClientHello mine = new Handshake.ClientHello(ModInfo.protocol(), ModInfo.version(), language);
             if (mine.protocol() != server.protocol())

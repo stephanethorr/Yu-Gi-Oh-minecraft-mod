@@ -27,11 +27,14 @@ import java.util.Map;
  */
 public final class CardDataReloader extends SimpleReloadListener<CardDataReloader.GameData> {
 
-    /** Toutes les données de jeu issues des datapacks, publiées d'un bloc (cohérentes entre elles). */
+    /**
+     * Toutes les données de jeu issues des datapacks, publiées d'un bloc. {@code cardFiles} = contenu brut de chaque
+     * fichier de cartes (identifiant → octets), envoyé aux clients qui ne l'ont pas (voir CardSyncServer).
+     */
     public record GameData(InMemoryCardCatalog catalog, Map<String, RarityDefinition> rarities,
-                           Map<String, BoosterDefinition> boosters) {}
+                           Map<String, BoosterDefinition> boosters, Map<String, byte[]> cardFiles) {}
 
-    private static volatile GameData data = new GameData(InMemoryCardCatalog.builder().build(), Map.of(), Map.of());
+    private static volatile GameData data = new GameData(InMemoryCardCatalog.builder().build(), Map.of(), Map.of(), Map.of());
 
     public static GameData data() { return data; }
     public static InMemoryCardCatalog catalog() { return data.catalog(); }
@@ -54,11 +57,15 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
                 YgoCraftMod.LOG.error("Invalid set file {}: {}", e.getKey(), ex.getMessage());
             }
         }
+        Map<String, byte[]> cardFiles = new LinkedHashMap<>();
         for (Map.Entry<Identifier, Resource> e : list(rm, "ygocraft/cards").entrySet()) {
-            try (Reader r = e.getValue().openAsReader()) {
-                var parsed = CardJsonParser.parseCards(r, e.getKey().toString());
+            try (java.io.InputStream in = e.getValue().open()) {
+                byte[] raw = in.readAllBytes();                       // gardé tel quel : envoyé aux clients qui ne l'ont pas
+                var parsed = CardJsonParser.parseCards(new java.io.StringReader(new String(raw, java.nio.charset.StandardCharsets.UTF_8)),
+                        e.getKey().toString());
                 parsed.cards().forEach(b::card);
                 parsed.printings().forEach(b::printing);
+                cardFiles.put(e.getKey().toString(), raw);
                 files++;
             } catch (Exception ex) {
                 YgoCraftMod.LOG.error("Invalid card file {}: {}", e.getKey(), ex.getMessage());
@@ -86,7 +93,7 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
         InMemoryCardCatalog built = b.build();
         YgoCraftMod.LOG.info("YGOCraft: loaded {} cards in {} sets, {} rarities, {} boosters from {} files",
                 built.size(), built.sets().size(), rarities.size(), boosters.size(), files);
-        return new GameData(built, Map.copyOf(rarities), Map.copyOf(boosters));
+        return new GameData(built, Map.copyOf(rarities), Map.copyOf(boosters), Map.copyOf(cardFiles));
     }
 
     @Override

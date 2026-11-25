@@ -22,17 +22,31 @@ public final class ClientImages {
     /** Texture prête à dessiner. */
     public record CardTexture(Identifier id, int width, int height) {}
 
-    // TODO : URLs envoyées par le serveur au handshake (config images.full / images.small)
-    private static final String URL_SMALL = "https://images.ygoprodeck.com/images/cards_small/{id}.jpg";
-    private static final String URL_ART = "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg";
+    // modèles d'URL par défaut ; remplacés par ceux du serveur (config images.full / images.small, reçus au handshake)
+    private static volatile String urlSmall = "https://images.ygoprodeck.com/images/cards_small/{id}.jpg";
+    private static volatile String urlArt = "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg";
 
     private static CardImageCache<CardTexture> cache;
 
-    public static CardImageCache<CardTexture> get() {
+    /**
+     * Modèles d'URL du serveur (miroir d'images perso). Seuls des liens https contenant {@code {id}} sont acceptés ;
+     * s'ils changent, le cache mémoire est recréé (le cache disque, par ID de carte, reste valable).
+     */
+    public static synchronized void useServerTemplates(String full, String small) {
+        if (!valid(full) || !valid(small)) return;
+        if (full.equals(urlArt) && small.equals(urlSmall)) return;
+        urlArt = full;
+        urlSmall = small;
+        cache = null;
+    }
+
+    private static boolean valid(String url) { return url != null && url.startsWith("https://") && url.contains("{id}"); }
+
+    public static synchronized CardImageCache<CardTexture> get() {
         if (cache == null) {
             cache = CardImageCache.withDefaults(
                     FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("images"),
-                    URL_ART, URL_SMALL, new Uploader());
+                    urlArt, urlSmall, new Uploader());
         }
         return cache;
     }

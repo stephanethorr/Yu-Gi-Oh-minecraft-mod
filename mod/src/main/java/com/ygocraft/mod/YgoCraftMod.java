@@ -47,6 +47,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.item.BinderGuard.init();
         YgoNetworking.init();
         com.ygocraft.mod.network.HandshakeServer.init();
+        com.ygocraft.mod.data.CardSyncServer.init();
         DuelManager.init();
         com.ygocraft.mod.data.CardDataReloader.register();
         com.ygocraft.mod.config.ServerConfigLoader.init();

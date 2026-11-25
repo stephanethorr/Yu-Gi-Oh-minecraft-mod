@@ -46,5 +46,12 @@ public final class WireWriter {
 
     public WireWriter intList(List<Integer> items) { return list(items, WireWriter::varInt); }
 
+    /** Octets bruts préfixés par leur longueur. */
+    public WireWriter bytes(byte[] b) {
+        varInt(b.length);
+        out.write(b, 0, b.length);
+        return this;
+    }
+
     public byte[] toBytes() { return out.toByteArray(); }
 }

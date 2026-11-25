@@ -30,6 +30,14 @@ public final class YgoClientNetworking {
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
                 return;
             }
+            if (msg instanceof Message.CardFilesOffer offer) {         // fichiers de cartes des datapacks du serveur
+                com.ygocraft.mod.client.data.CardSyncClient.onOffer(offer);
+                return;
+            }
+            if (msg instanceof Message.CardFileChunk chunk) {
+                com.ygocraft.mod.client.data.CardSyncClient.onChunk(chunk);
+                return;
+            }
             if (msg instanceof Message.TradeState trade) {             // échange : ouvrir, mettre à jour ou fermer
                 Minecraft mc = context.client();
                 if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.TradeScreen t) {

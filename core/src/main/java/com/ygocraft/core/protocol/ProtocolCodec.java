@@ -40,8 +40,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -88,6 +88,11 @@ public final class ProtocolCodec {
             case Message.BoosterOpened o -> w.varInt(BOOSTER_OPENED).string(o.boosterId()).varLong(o.wallet())
                     .list(o.cards(), (ww, c) -> ww.varLong(c.cardId()).string(c.rarity()));
             case Message.TradeAction t -> w.varInt(TRADE_ACTION).enumOrNull(t.op()).varLong(t.cardId()).varLong(t.amount());
+            case Message.CardFilesOffer o -> w.varInt(CARD_FILES_OFFER)
+                    .list(o.files(), (ww, f) -> ww.string(f.fileId()).string(f.sha256()).varInt(f.size()));
+            case Message.CardFilesRequest q -> w.varInt(CARD_FILES_REQUEST).list(q.fileIds(), WireWriter::string);
+            case Message.CardFileChunk c -> w.varInt(CARD_FILE_CHUNK).string(c.fileId()).string(c.sha256())
+                    .varInt(c.index()).varInt(c.count()).bytes(c.data());
             case Message.TradeState t -> w.varInt(TRADE_STATE).bool(t.open()).string(t.partnerName()).varLong(t.wallet())
                     .list(t.myCollection(), ProtocolCodec::writeEntry).list(t.myOffer(), ProtocolCodec::writeEntry).varLong(t.myCurrency())
                     .list(t.theirOffer(), ProtocolCodec::writeEntry).varLong(t.theirCurrency())
@@ -132,6 +137,10 @@ public final class ProtocolCodec {
             case BOOSTER_OPENED -> new Message.BoosterOpened(r.string(), r.varLong(),
                     r.list(rr -> new Message.OpenedCard(rr.varLong(), rr.string())));
             case TRADE_ACTION -> new Message.TradeAction(r.enumValue(Message.TradeOp.class), r.varLong(), r.varLong());
+            case CARD_FILES_OFFER -> new Message.CardFilesOffer(r.list(rr ->
+                    new com.ygocraft.core.sync.CardFileSync.FileRef(rr.string(), rr.string(), rr.varInt())));
+            case CARD_FILES_REQUEST -> new Message.CardFilesRequest(r.list(WireReader::string));
+            case CARD_FILE_CHUNK -> new Message.CardFileChunk(r.string(), r.string(), r.varInt(), r.varInt(), r.bytes());
             case TRADE_STATE -> new Message.TradeState(r.bool(), r.string(), r.varLong(), r.list(ProtocolCodec::readEntry),
                     r.list(ProtocolCodec::readEntry), r.varLong(), r.list(ProtocolCodec::readEntry), r.varLong(),
                     r.varInt(), r.varInt(), r.varInt(), r.string());
