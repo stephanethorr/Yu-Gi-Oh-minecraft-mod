@@ -185,7 +185,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         deck trouve le nom d'une carte dans toutes les langues des fichiers de cartes (anglais, français…), sans tenir
         compte des majuscules, des accents ni des ligatures (« dragon a trois cornes » → Dragon à Trois Cornes) ;
         test JUnit.
-22i. [ ] **Duel : Cimetières consultables, carte du dessus, cartes révélées** (demandé le 2026-11-25) : clic sur un
+22i. [x] **Duel : Cimetières consultables, carte du dessus, cartes révélées** (demandé le 2026-11-25) : clic sur un
         Cimetière (le sien ou celui de l'adversaire) → panneau avec toutes ses cartes (détail au survol) ; la carte du
         dessus du Cimetière est affichée sur la zone (= la dernière carte envoyée) ; quand un effet ajoute une carte du
         Deck (ou d'une autre zone cachée) à la main, elle est révélée à l'adversaire (panneau « Carte révélée ») comme
