@@ -185,15 +185,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         deck trouve le nom d'une carte dans toutes les langues des fichiers de cartes (anglais, français…), sans tenir
         compte des majuscules, des accents ni des ligatures (« dragon a trois cornes » → Dragon à Trois Cornes) ;
         test JUnit.
-22h3. [ ] **Duel : compteurs et tours restants affichés sur les cartes** (demandé le 2026-11-25) : sur le Terrain,
-        un badge sur la carte montre ses compteurs (ex. compteurs de Magie) et le nombre de tours restants des effets
-        à durée (Swords of Revealing Light : « 3 tours », etc.) ; aussi dans le panneau de détail au survol ; données
-        envoyées par la vue filtrée (`viewFor`), jamais d'information cachée ; tests moteur + capture.
 22i. [ ] **Duel : Cimetières consultables, carte du dessus, cartes révélées** (demandé le 2026-11-25) : clic sur un
         Cimetière (le sien ou celui de l'adversaire) → panneau avec toutes ses cartes (détail au survol) ; la carte du
         dessus du Cimetière est affichée sur la zone (= la dernière carte envoyée) ; quand un effet ajoute une carte du
         Deck (ou d'une autre zone cachée) à la main, elle est révélée à l'adversaire (panneau « Carte révélée ») comme
         dans le vrai jeu ; tests moteur (révélation) + captures.
+22h3. [ ] **Duel : compteurs et tours restants affichés sur les cartes** (demandé le 2026-11-25) : sur le Terrain,
+        un badge sur la carte montre ses compteurs (ex. compteurs de Magie) et le nombre de tours restants des effets
+        à durée (Swords of Revealing Light : « 3 tours », etc.) ; aussi dans le panneau de détail au survol ; données
+        envoyées par la vue filtrée (`viewFor`), jamais d'information cachée ; tests moteur + capture.
 22j. [ ] **PNJ Marchand de boosters** (demandé le 2026-11-25) : PNJ invincible (aucun dégât, ni feu, ni chute, ni
         poussée), sans IA (immobile, ne disparaît pas), clic droit = même écran que la boutique ; seuls les OP le font
         apparaître (œuf d'apparition réservé aux opérateurs / commande /ygo merchant), retiré par un OP accroupi ;
