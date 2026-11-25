@@ -198,7 +198,7 @@ public final class MrdScripts {
         // Wrong: destroy as many monsters you control as possible, and take damage equal to half their total ATK.
         add(r, SimpleScript.of(71625222L, EffectDefinition.builder("wizard", EffectType.IGNITION).oncePerTurn()
                 .resolve(ctx -> {
-                    if (ctx.tossCoin()) {
+                    if (ctx.callCoin()) {                              // le joueur annonce Pile ou Face
                         ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy);
                     } else {
                         List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
@@ -344,7 +344,7 @@ public final class MrdScripts {
         // --- Monstres ------------------------------------------------------------------------------------------------
         // Jirai Gumo : When this card declares an attack: toss a coin and call it; if wrong, lose half your LP.
         add(r, trigger(94773007L, (ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.attackerUid() == ctx.source().uid,
-                ctx -> { if (!ctx.tossCoin()) ctx.payLifePoints(ctx.state().player(ctx.controller()).lifePoints() / 2); }));
+                ctx -> { if (!ctx.callCoin()) ctx.payLifePoints(ctx.state().player(ctx.controller()).lifePoints() / 2); }));
         // Dragon Piper — FLIP: Destroy all face-up "Dragon Capture Jar"(s). If you destroy any, change all face-up
         // Dragon-Type monsters on the field to Attack Position.
         add(r, SimpleScript.of(55763552L, EffectDefinition.builder("flip", EffectType.FLIP)

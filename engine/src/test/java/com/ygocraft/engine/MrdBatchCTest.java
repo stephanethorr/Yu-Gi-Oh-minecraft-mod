@@ -143,7 +143,10 @@ class MrdBatchCTest {
         CardInstance opp = put(e, BIG, 1, ZoneType.MONSTER_ZONE, 0);
         ok(e.submit(0, new Action.Activate(wizard.uid, "wizard", List.of())));
         ok(e.submit(1, new Action.Pass()));
-        SubmitResult r = e.submit(0, new Action.Pass());
+        ok(e.submit(0, new Action.Pass()));
+        PendingDecision.SelectCards call = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision(), "annonce Pile / Face");
+        assertEquals("ygocraft.select.coin_call", call.promptKey());
+        SubmitResult r = e.submit(0, new Action.Select(List.of(0)));        // annonce : Pile (heads)
         ok(r);
         DuelEvent.CoinTossed coin = r.events().stream().filter(ev -> ev instanceof DuelEvent.CoinTossed)
                 .map(ev -> (DuelEvent.CoinTossed) ev).findFirst().orElseThrow();

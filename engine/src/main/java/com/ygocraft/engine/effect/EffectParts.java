@@ -73,8 +73,17 @@ public final class EffectParts {
     }
 
     /** Ciblage (« Target 1 monster… ; »). Les cibles sont choisies à l'activation. */
-    public record Targeting(int min, int max, CardFilter filter) {
+    public record Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule) {
         public static final Targeting NONE = new Targeting(0, 0, (ctx, c) -> false);
+
+        public Targeting(int min, int max, CardFilter filter) { this(min, max, filter, null); }
+
+        /** Règle sur l'ensemble des cibles (ex. Two-Pronged Attack : 2 à vous + 1 adverse). */
+        public Targeting withSetRule(java.util.function.BiPredicate<EffectContext, List<CardInstance>> rule) {
+            return new Targeting(min, max, filter, rule);
+        }
+
+        public boolean setAllowed(EffectContext ctx, List<CardInstance> chosen) { return setRule == null || setRule.test(ctx, chosen); }
 
         public static Targeting exactly(int n, CardFilter f) { return new Targeting(n, n, f); }
         public static Targeting upTo(int n, CardFilter f) { return new Targeting(1, n, f); }

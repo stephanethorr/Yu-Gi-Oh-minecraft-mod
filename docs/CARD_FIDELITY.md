@@ -20,8 +20,10 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
-- **Invocations par procédure** (Gate Guardian, Larvae Moth, Great Moth, Synchro, Xyz) : toujours en position
-  d'Attaque — le choix de position n'est proposé que pour les Invocations Spéciales faites par un effet.
-- **Pile ou face « annoncé »** (Time Wizard, Jirai Gumo) : le résultat est tiré au hasard sans annonce du joueur ;
-  les probabilités sont identiques (1 chance sur 2).
-- **Two-Pronged Attack** suit le texte affiché par le mod (ancien texte « Select », sans ciblage).
+Aucun (étape 22f). Corrigés depuis l'audit :
+
+- **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
+  Spéciales — par effet (Monster Reborn, Polymerization, Elegant Egotist) et par procédure (Gate Guardian, Moths,
+  Synchro, Xyz ; Lien toujours en Attaque).
+- **Pile ou face annoncé** par le joueur (Time Wizard, Jirai Gumo) avant le lancer.
+- **Two-Pronged Attack** au texte actuel : cible 2 de vos monstres et 1 monstre adverse (ciblage vérifié).

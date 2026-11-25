@@ -499,6 +499,23 @@ public final class DuelScreen extends Screen {
             g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 4, box.y() + 4, box.w() - 8, DIM);
             return;
         }
+        // choix d'OPTION pendant la résolution (Attaque / Défense, Pile / Face…) : un bouton par option
+        if (prompt != null && prompt.kind() == PromptKind.SELECT && !prompt.activatable().isEmpty()
+                && prompt.activatable().getFirst().effectKey().startsWith("opt:")) {
+            if (prompt.seq() != answeredSeq) {
+                g.fill(box.x(), box.y(), box.x() + box.w(), box.y() + box.h(), PANEL);
+                g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
+                int oy = wrap(g, Component.translatable(prompt.trigger()), box.x() + 4, box.y() + 4, box.w() - 8, GOLD) + 6;
+                int seqNow = prompt.seq();
+                for (ActivatableEffect e : prompt.activatable()) {
+                    Rect r = new Rect(box.x() + 4, oy, box.w() - 8, 18);
+                    buttons.add(new UiButton(r, Component.translatable(e.effectKey().substring(4)),
+                            () -> { answeredSeq = seqNow; send(new Action.Select(List.of(e.uid()))); }));
+                    oy += 22;
+                }
+            }
+            return;
+        }
         // choix pendant la résolution d'un effet : panneau des cartes candidates (même hors du terrain)
         if (prompt != null && prompt.kind() == PromptKind.SELECT && mode == Mode.IDLE && !prompt.activatable().isEmpty()
                 && prompt.seq() != answeredSeq) {

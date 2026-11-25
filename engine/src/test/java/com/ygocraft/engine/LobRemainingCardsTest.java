@@ -111,8 +111,8 @@ class LobRemainingCardsTest {
         assertEquals(2, q2.min());
         ok(e.submit(0, new Action.Select(List.of(fm.uid, masaki.uid))));
         PendingDecision.SelectCards q3 = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision(), "position au choix");
-        assertEquals("ygocraft.select.summon_defense", q3.promptKey());
-        ok(e.submit(0, new Action.Select(List.of(swordsman.uid))));        // choisir la carte = Défense
+        assertEquals("ygocraft.select.position", q3.promptKey());
+        ok(e.submit(0, new Action.Select(List.of(1))));                    // option 1 = Défense
         assertEquals(ZoneType.MONSTER_ZONE, swordsman.zone(), "Flame Swordsman Invoqué par Fusion");
         assertEquals(BattlePosition.FACE_UP_DEFENSE, swordsman.position(), "en position de Défense, comme choisi");
         assertEquals(ZoneType.GRAVEYARD, fm.zone());
@@ -184,7 +184,7 @@ class LobRemainingCardsTest {
     }
 
     @Test
-    void twoProngedAttackDestroysTwoOfMineAndOneOfTheirs() {
+    void twoProngedAttackTargetsTwoOfMineAndOneOfTheirs() {
         DuelEngine e = new DuelEngineBuilder().p0(TWO_PRONGED, BEAVER_WARRIOR).p1(MYSTIC_HORSEMAN).build();
         CardInstance trap = hand(e, 0, TWO_PRONGED);
         CardInstance a = field(e, 0, BEAVER_WARRIOR, 0, BattlePosition.FACE_UP_ATTACK);
@@ -195,10 +195,11 @@ class LobRemainingCardsTest {
         // tour adverse : le piège est activable dès la Draw Phase (fenêtre de phase)
         PendingDecision.RespondWindow w = assertInstanceOf(PendingDecision.RespondWindow.class, e.pendingDecision());
         if (w.player() == 1) ok(e.submit(1, new Action.Pass()));
-        ok(e.submit(0, new Action.Activate(trap.uid, "activate", List.of())));
+        assertFalse(e.submit(0, new Action.Activate(trap.uid, "activate", List.of(a.uid, h.uid, b.uid == 0 ? a.uid : h.uid))).accepted(),
+                "ciblage invalide refusé");
+        assertFalse(e.submit(0, new Action.Activate(trap.uid, "activate", List.of(a.uid, h.uid))).accepted(), "il faut 3 cibles");
+        ok(e.submit(0, new Action.Activate(trap.uid, "activate", List.of(a.uid, b.uid, h.uid))));     // 2 à moi + 1 adverse
         resolve(e, 0);
-        ok(e.submit(0, new Action.Select(List.of(a.uid, b.uid))));
-        ok(e.submit(0, new Action.Select(List.of(h.uid))));
         assertEquals(ZoneType.GRAVEYARD, a.zone());
         assertEquals(ZoneType.GRAVEYARD, b.zone());
         assertEquals(ZoneType.GRAVEYARD, h.zone());

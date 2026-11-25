@@ -365,11 +365,19 @@ public final class DuelEngine {
             for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
             placeProcedureMonster(m, zone, player, type);
         }
-        openResponseWindow("summon:" + m.uid);
+        askProcedurePosition(player, m);
         return null;
     }
 
 
+
+    /** Après une Invocation par procédure : position Attaque / Défense au choix (Lien : toujours Attaque), puis fenêtre. */
+    private void askProcedurePosition(int player, CardInstance m) {
+        if (m.data.monster().isLink()) { openResponseWindow("summon:" + m.uid); return; }
+        pendingPositionUid = m.uid;
+        pendingSelect = PendingDecision.SelectCards.option(player, "ygocraft.select.position",
+                List.of("ygocraft.option.attack", "ygocraft.option.defense"));
+    }
     /** Procédure d'Invocation Spéciale d'un monstre « Cannot be Normal Summoned » depuis la main (ex. Gate Guardian). */
     private String handProcedure(int player, CardInstance m, List<Integer> materialUids) {
         EffectParts.SummonProcedure proc = summonProcedureOf(m.data);
@@ -386,7 +394,7 @@ public final class DuelEngine {
         int zone = state.player(player).freeMonsterZone();
         if (zone < 0) return E_NO_ZONE;
         placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
-        openResponseWindow("summon:" + m.uid);
+        askProcedurePosition(player, m);
         return null;
     }
 
@@ -534,6 +542,7 @@ public final class DuelEngine {
                 || new HashSet<>(a.targetUids()).size() != a.targetUids().size())
             return E_BAD_TARGETS;
         for (int t : a.targetUids()) if (candidates.stream().noneMatch(x -> x.uid == t)) return E_BAD_TARGETS;
+        if (!e.targeting().setAllowed(ctx, a.targetUids().stream().map(state::card).toList())) return E_BAD_TARGETS;
 
         // coût avec un choix : demandé AVANT toute modification du duel, puis l'activation est rejouée avec la réponse
         List<CardInstance> costChosen = List.of();
@@ -637,6 +646,7 @@ public final class DuelEngine {
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
     private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
     private PendingDecision.SelectCards pendingSelect;
+    private int pendingPositionUid = -1;                       // Invocation par procédure : position à choisir (puis fenêtre)
     private Object[] pendingActivation;                       // {joueur, Action.Activate} en attente du choix de son coût
     private List<Integer> pendingCostAnswer;
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
@@ -697,6 +707,13 @@ public final class DuelEngine {
                 || !s.candidates().containsAll(uids))
             return E_BAD_SELECTION;
         pendingSelect = null;
+        if (pendingPositionUid >= 0) {                        // position choisie après une Invocation par procédure
+            CardInstance m = state.card(pendingPositionUid);
+            pendingPositionUid = -1;
+            if (m != null && uids.getFirst() == 1 && m.zone() == ZoneType.MONSTER_ZONE) m.setPosition(BattlePosition.FACE_UP_DEFENSE);
+            if (m != null) openResponseWindow("summon:" + m.uid);
+            return null;
+        }
         if (pendingActivation != null) {                      // choix d'un coût : on rejoue l'activation avec la réponse
             Object[] pa = pendingActivation;
             pendingActivation = null;
@@ -1321,6 +1338,14 @@ public final class DuelEngine {
             throw new NeedSelection(new PendingDecision.SelectCards(player, promptKey, uids, shown, lo, hi));
         }
 
+
+        @Override public int chooseOption(int player, String promptKey, List<String> optionKeys) {
+            if (answerIndex < answers.size()) return answers.get(answerIndex++).getFirst();   // rejeu
+            if (optionKeys.size() <= 1) return 0;
+            if (events.size() > eventsAtStart || silentMutation)
+                throw new IllegalStateException("script " + source.data.id() + ": chooseOption() after modifying the duel");
+            throw new NeedSelection(PendingDecision.SelectCards.option(player, promptKey, optionKeys));
+        }
         @Override public DuelState state() { return state; }
         @Override public CardInstance source() { return source; }
         @Override public int controller() { return controller; }

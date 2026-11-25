@@ -1357,8 +1357,8 @@
       "kind": "trap",
       "trap_type": "normal",
       "text": {
-        "en": "Select and destroy 2 of your monsters and 1 of your opponent's monsters.",
-        "fr": "Sélectionnez et détruisez 2 de vos monstres et 1 des monstres de votre adversaire."
+        "en": "Target 2 monsters you control and 1 monster your opponent controls; destroy them.",
+        "fr": "Ciblez 2 monstres que vous contrôlez et 1 monstre contrôlé par votre adversaire ; détruisez-les."
       },
       "image": {
         "id": 83887306

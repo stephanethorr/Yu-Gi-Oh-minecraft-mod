@@ -277,7 +277,8 @@ public final class DuelSession {
                     new DuelPrompt(id, seq, PromptKind.SELECT, acting, x.promptKey(), false,
                             java.util.stream.IntStream.range(0, x.candidates().size())
                                     .mapToObj(i -> new PendingDecision.ActivatableEffect(x.candidates().get(i),
-                                            Long.toString(x.shownIds().get(i)), x.min(), x.max(), List.of())).toList(),
+                                            x.isOption() ? "opt:" + x.optionKeys().get(i)          // choix d'option : bouton
+                                                    : Long.toString(x.shownIds().get(i)), x.min(), x.max(), List.of())).toList(),
                             secondsLeft);
             case PendingDecision.DuelOver o -> throw new IllegalStateException();
         };

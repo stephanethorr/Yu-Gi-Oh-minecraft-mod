@@ -152,8 +152,8 @@ class CardFidelityTest {
         ok(e.submit(1, new Action.Pass()));
         ok(e.submit(0, new Action.Pass()));
         PendingDecision.SelectCards pos = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision());
-        assertEquals("ygocraft.select.summon_defense", pos.promptKey());
-        ok(e.submit(0, new Action.Select(List.of(big.uid))));
+        assertEquals("ygocraft.select.position", pos.promptKey());
+        ok(e.submit(0, new Action.Select(List.of(1))));                    // option 1 = Défense
         drain(e);
         assertEquals(ZoneType.MONSTER_ZONE, big.zone());
         assertEquals(0, big.controller(), "Invoqué de votre côté, depuis le Cimetière adverse");

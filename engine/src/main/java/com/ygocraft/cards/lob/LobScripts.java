@@ -145,20 +145,15 @@ public final class LobScripts {
                 .resolve(ctx -> destroyIfValid(ctx, ctx.target(0)))
                 .build()));
 
-        // Two-Pronged Attack : Select and destroy 2 of your monsters and 1 of your opponent's monsters.
-        // (ancien texte « Select » : choix à la résolution, pas de ciblage)
+        // Two-Pronged Attack (texte actuel) : Target 2 monsters you control and 1 monster your opponent controls;
+        // destroy them.
         r.register(SimpleScript.of(83887306L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> ctx.state().player(ctx.controller()).monsters().size() >= 2
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                .resolve(ctx -> {
-                    List<CardInstance> mine = ctx.select("ygocraft.select.two_pronged_mine",
-                            ctx.state().player(ctx.controller()).monsters(), 2, 2);
-                    List<CardInstance> theirs = ctx.select("ygocraft.select.two_pronged_theirs",
-                            ctx.state().player(ctx.opponent()).monsters(), 1, 1);
-                    if (mine.size() < 2 || theirs.isEmpty()) return;      // plus assez de monstres à la résolution
-                    mine.forEach(ctx::destroy);
-                    theirs.forEach(ctx::destroy);
-                })
+                .target(Targeting.exactly(3, Filters.monsterOnField()).withSetRule((ctx, chosen) ->
+                        chosen.stream().filter(c -> c.controller() == ctx.controller()).count() == 2
+                                && chosen.stream().filter(c -> c.controller() == ctx.opponent()).count() == 1))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::destroy))
                 .build()));
 
         // Dragon Capture Jar : Change all face-up Dragon-Type monsters on the field to Defense Position,

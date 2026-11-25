@@ -2,6 +2,7 @@ package com.ygocraft.engine;
 
 import com.ygocraft.cards.lob.LobScripts;
 import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.card.LinkArrow;
 import com.ygocraft.engine.card.MonsterAbility;
@@ -94,6 +95,10 @@ class ProcedureSummonTest {
                 "pas de Syntoniseur");
         SubmitResult r = e.submit(0, new Action.ProcedureSummon(s.uid, List.of(t.uid, a.uid), -1));
         ok(r);
+        PendingDecision.SelectCards pos = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision(), "position au choix");
+        assertEquals(List.of("ygocraft.option.attack", "ygocraft.option.defense"), pos.optionKeys());
+        ok(e.submit(0, new Action.Select(List.of(1))));
+        assertEquals(com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE, s.position(), "Synchro en Défense, comme choisi");
         assertEquals(ZoneType.MONSTER_ZONE, s.zone());
         assertTrue(r.events().stream().anyMatch(ev -> ev instanceof DuelEvent.Summoned su && su.uid() == s.uid && su.type() == SummonType.SYNCHRO));
         assertEquals(ZoneType.GRAVEYARD, t.zone());
@@ -110,6 +115,7 @@ class ProcedureSummonTest {
         assertEquals(DuelEngine.E_MATERIALS, e.submit(0, new Action.ProcedureSummon(x.uid, List.of(a.uid, c7.uid), -1)).errorKey(),
                 "Niveau 7 ≠ Rang 4");
         ok(e.submit(0, new Action.ProcedureSummon(x.uid, List.of(a.uid, b.uid), -1)));
+        ok(e.submit(0, new Action.Select(List.of(0))));                       // position : Attaque
         e.submit(1, new Action.Pass());
         assertEquals(ZoneType.MONSTER_ZONE, x.zone());
         assertEquals(2, x.overlayUnits().size());

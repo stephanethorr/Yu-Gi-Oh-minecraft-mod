@@ -34,9 +34,30 @@ public sealed interface PendingDecision {
      * {@code candidates} (uids). {@code shownIds[i]} = ID de la carte {@code candidates[i]} telle que le joueur la voit
      * (0 = carte cachée, montrée de dos). {@code promptKey} = clé de traduction de la question.
      */
-    record SelectCards(int player, String promptKey, List<Integer> candidates, List<Long> shownIds, int min, int max)
-            implements PendingDecision {
-        public SelectCards { candidates = List.copyOf(candidates); shownIds = List.copyOf(shownIds); }
+    record SelectCards(int player, String promptKey, List<Integer> candidates, List<Long> shownIds, int min, int max,
+                       List<String> optionKeys) implements PendingDecision {
+        public SelectCards {
+            candidates = List.copyOf(candidates);
+            shownIds = List.copyOf(shownIds);
+            optionKeys = optionKeys == null ? List.of() : List.copyOf(optionKeys);
+        }
+
+        public SelectCards(int player, String promptKey, List<Integer> candidates, List<Long> shownIds, int min, int max) {
+            this(player, promptKey, candidates, shownIds, min, max, List.of());
+        }
+
+        /**
+         * Choix d'OPTION (pas de cartes) : {@code candidates} = indices 0..n-1, {@code optionKeys[i]} = clé de
+         * traduction du bouton i ; on répond par {@code Select(List.of(i))}.
+         */
+        public static SelectCards option(int player, String promptKey, List<String> optionKeys) {
+            List<Integer> idx = new java.util.ArrayList<>();
+            List<Long> none = new java.util.ArrayList<>();
+            for (int i = 0; i < optionKeys.size(); i++) { idx.add(i); none.add(0L); }
+            return new SelectCards(player, promptKey, idx, none, 1, 1, optionKeys);
+        }
+
+        public boolean isOption() { return !optionKeys.isEmpty(); }
     }
 
     /** Effet activable + ses cibles légales (pour pré-surligner les cibles dans l'UI). */

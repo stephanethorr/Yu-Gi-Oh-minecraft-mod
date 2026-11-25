@@ -196,13 +196,26 @@ public interface EffectContext {
     // ---- interactions exactes (étape 22d-3) ----
 
     /**
-     * Position d'Invocation Spéciale choisie par {@link #controller()} : la carte est proposée seule ; la choisir =
-     * Défense face recto, ne rien choisir = Attaque face recto (le bot choisit l'Attaque).
+     * Position d'Invocation Spéciale choisie par {@link #controller()} (boutons Attaque / Défense face recto ; le bot
+     * choisit l'Attaque). Un monstre Lien est toujours en Attaque.
      */
     default com.ygocraft.engine.state.BattlePosition choosePosition(CardInstance c) {
         if (c.data.isMonster() && c.data.monster().isLink()) return com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK;
-        return select(controller(), "ygocraft.select.summon_defense", List.of(c), 0, 1).isEmpty()
-                ? com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK : com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE;
+        return chooseOption(controller(), "ygocraft.select.position", List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1
+                ? com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE : com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK;
+    }
+
+    /** Choix d'une option (boutons) par {@code player} : renvoie l'indice choisi (le bot choisit la 1re). */
+    int chooseOption(int player, String promptKey, List<String> optionKeys);
+
+    /**
+     * « Toss a coin and call it » : le contrôleur annonce Pile ou Face, puis la pièce est lancée.
+     * @return true si l'annonce était juste
+     */
+    default boolean callCoin() {
+        int call = chooseOption(controller(), "ygocraft.select.coin_call", List.of("ygocraft.option.heads", "ygocraft.option.tails"));
+        boolean heads = tossCoin();
+        return heads == (call == 0);
     }
 
     /**
