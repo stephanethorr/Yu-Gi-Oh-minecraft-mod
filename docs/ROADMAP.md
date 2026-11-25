@@ -67,6 +67,19 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
         message clair listant chaque problème et quoi corriger ; deck actif choisi dans le Classeur. — fait : `DuelReadiness` (une seule décision, testée) appelée au défi (commande et Duel Disk : le défieur est prévenu avant l'envoi, le défié averti s'il devra corriger), à l'acceptation, à la Table et contre le bot ; problèmes détaillés ; option `duel.allow_loaner_decks`.
 16. [x] **Spectateurs depuis la Table de duel** (rayon `spectator_range`) et liste des duels en cours. — fait : Table (7b) + rayon `spectator_range` appliqué partout (pour commencer ET pour continuer à observer : un spectateur qui s'éloigne cesse d'observer), `/ygo duels` avec bouton [Regarder].
 
+
+## Phase 2 (après la feuille de route initiale, toute cochée le 2026-11-25)
+
+Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, datapacks, fluidité en serveur) :
+
+17. [ ] **Données de cartes des datapacks envoyées aux clients** (extensions ajoutées côté serveur : le client n'a
+        aujourd'hui que les cartes embarquées) + URLs d'images de la config serveur transmises au handshake.
+18. [ ] **Reconnexion** : délai de grâce (60 s) avant l'abandon d'un joueur déconnecté pendant un duel ; il retrouve
+        son duel en revenant.
+19. [ ] **Fidélité** : identité « nouvelle carte » complète pour les cibles (une carte qui a quitté puis retrouvé le
+        terrain n'est plus la même cible) ; Fissure : choix du joueur en cas d'égalité d'ATK.
+20. [ ] **Metal Raiders (MRD)** : scripts des 93 cartes à effet (par lots), puis ajout des données importées par
+        `tools/` (débloquées par date comme le LOB).
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.
