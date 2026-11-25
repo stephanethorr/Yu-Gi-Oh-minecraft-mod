@@ -198,6 +198,7 @@ public final class ProtocolCodec {
             case Action.Pass p -> w.varInt(7);
             case Action.NextPhase n -> w.varInt(8);
             case Action.Surrender s -> w.varInt(9);
+            case Action.Discard dc -> w.varInt(10).intList(dc.handUids());
         }
     }
 
@@ -213,6 +214,7 @@ public final class ProtocolCodec {
             case 7 -> new Action.Pass();
             case 8 -> new Action.NextPhase();
             case 9 -> new Action.Surrender();
+            case 10 -> new Action.Discard(r.intList());
             default -> throw new ProtocolException("unknown action");
         };
     }
@@ -269,6 +271,8 @@ public final class ProtocolCodec {
             case DuelEvent.CardDestroyed d -> w.varInt(14).varInt(d.uid()).bool(d.byBattle());
             case DuelEvent.LifePointsChanged l -> w.varInt(15).varInt(l.player()).varInt(l.oldLp()).varInt(l.newLp());
             case DuelEvent.DuelEnded d -> w.varInt(16).varInt(d.winner()).nullableString(d.reason());
+            case DuelEvent.AttackReplay a -> w.varInt(17).varInt(a.attackerUid());
+            case DuelEvent.CardDiscarded d -> w.varInt(18).varInt(d.uid()).varInt(d.player());
         }
     }
 
@@ -291,6 +295,8 @@ public final class ProtocolCodec {
             case 14 -> new DuelEvent.CardDestroyed(r.varInt(), r.bool());
             case 15 -> new DuelEvent.LifePointsChanged(r.varInt(), r.varInt(), r.varInt());
             case 16 -> new DuelEvent.DuelEnded(r.varInt(), r.nullableString());
+            case 17 -> new DuelEvent.AttackReplay(r.varInt());
+            case 18 -> new DuelEvent.CardDiscarded(r.varInt(), r.varInt());
             default -> throw new ProtocolException("unknown event");
         };
     }

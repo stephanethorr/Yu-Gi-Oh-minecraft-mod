@@ -238,6 +238,16 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var p = YgoClientNetworking.DUEL.prompt();
             if (YgoClientNetworking.DUEL.closed() != null) return;
             if (p != null && p.kind() == PromptKind.OPEN) return;
+            if (p != null && p.kind() == PromptKind.DISCARD) {             // limite de main : on défausse les premières cartes
+                ctx.waitTicks(3);                                          // le choix s ouvre au rendu suivant
+                int n = p.activatable().getFirst().minTargets();
+                for (int k = 0; k < n; k++) {
+                    int uid = p.activatable().get(k).uid();
+                    ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(uid));
+                }
+                ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.prompt.confirm"));
+                ctx.waitTicks(5);
+            }
             if (p != null && (p.kind() == PromptKind.RESPOND || p.kind() == PromptKind.TRIGGER)) {
                 ctx.runOnClient(mc -> {
                     if (mc.gui.screen() instanceof DuelScreen s

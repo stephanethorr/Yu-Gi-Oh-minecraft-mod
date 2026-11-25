@@ -143,6 +143,8 @@ public final class DuelSession {
                     ? new Action.Pass()
                     : new Action.Activate(t.trigger().uid(), t.trigger().effectKey(),
                     t.trigger().targetCandidates().subList(0, Math.min(t.trigger().minTargets(), t.trigger().targetCandidates().size())));
+            case PendingDecision.DiscardExcess x ->                 // délai écoulé : on défausse les dernières cartes piochées
+                    new Action.Discard(x.handUids().subList(x.handUids().size() - x.count(), x.handUids().size()));
             case PendingDecision.DuelOver o -> new Action.Pass();
         };
     }
@@ -217,6 +219,10 @@ public final class DuelSession {
             case PendingDecision.PlaceTrigger t ->
                     new DuelPrompt(id, seq, PromptKind.TRIGGER, acting, "trigger:" + t.trigger().uid(), t.optional(),
                             List.of(t.trigger()), secondsLeft);
+            case PendingDecision.DiscardExcess x ->
+                    new DuelPrompt(id, seq, PromptKind.DISCARD, acting, "discard:" + x.count(), false,
+                            x.handUids().stream().map(u -> new PendingDecision.ActivatableEffect(u, "discard", x.count(), x.count(), List.of())).toList(),
+                            secondsLeft);
             case PendingDecision.DuelOver o -> throw new IllegalStateException();
         };
     }

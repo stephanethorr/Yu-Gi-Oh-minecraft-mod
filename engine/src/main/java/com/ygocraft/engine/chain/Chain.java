@@ -31,6 +31,12 @@ public final class Chain {
         stack.push(link);
     }
 
+
+    /**
+     * Déclencheurs simultanés (SEGOC) : ils forment une même chaîne quelle que soit leur vitesse
+     * (deux effets FLIP de vitesse 1 peuvent se suivre).
+     */
+    public void pushSimultaneous(ChainLink link) { stack.push(link); }
     public ChainLink pop() { return stack.pop(); }
 
     /** Maillons du premier (CL1) au dernier. */

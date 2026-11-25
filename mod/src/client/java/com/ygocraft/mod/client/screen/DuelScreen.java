@@ -51,7 +51,7 @@ public final class DuelScreen extends Screen {
             DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D, RED = 0xFFFF5A5A, GREEN = 0xFF6BE675, PANEL = 0xE0101420,
             BACK = 0xFF5A3A1E, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D;
 
-    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK }
+    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD }
 
     private record UiButton(Rect rect, Component label, Runnable onClick) {}
 
@@ -484,6 +484,13 @@ public final class DuelScreen extends Screen {
             g.textWithWordWrap(font, Component.translatable("ygocraft.ui.spectating"), box.x() + 4, box.y() + 4, box.w() - 8, DIM);
             return;
         }
+        // limite de main : le choix des cartes à défausser s'ouvre tout seul (pas d'annulation possible)
+        if (prompt != null && prompt.kind() == PromptKind.DISCARD && mode == Mode.IDLE && !prompt.activatable().isEmpty()) {
+            Set<Integer> hand = new HashSet<>();
+            for (ActivatableEffect e : prompt.activatable()) hand.add(e.uid());
+            int n = prompt.activatable().getFirst().minTargets();
+            beginPick(hand, n, n, chosen -> send(new Action.Discard(chosen)), Mode.DISCARD);
+        }
         if (mode != Mode.IDLE) { drawPickBar(g, box); return; }
         if (prompt == null) return;
         if (prompt.seq() != promptSeq) { promptSeq = prompt.seq(); promptReceivedAt = System.currentTimeMillis(); }
@@ -607,6 +614,7 @@ public final class DuelScreen extends Screen {
         String key = switch (mode) {
             case TRIBUTES -> "ygocraft.ui.pick.tributes";
             case ATTACK -> "ygocraft.ui.pick.attack";
+            case DISCARD -> "ygocraft.ui.pick.discard";
             default -> "ygocraft.ui.pick.targets";
         };
         g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
@@ -616,8 +624,9 @@ public final class DuelScreen extends Screen {
                     Component.translatable("ygocraft.prompt.confirm"), () -> {
                 if (picks.size() >= pickMin && picks.size() <= pickMax) { confirmPicks(); }
             }));
-        buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 18, box.w() - 8, 16),
-                Component.translatable("ygocraft.ui.cancel"), this::endPick));
+        if (mode != Mode.DISCARD)                                   // la défausse est obligatoire
+            buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 18, box.w() - 8, 16),
+                    Component.translatable("ygocraft.ui.cancel"), this::endPick));
     }
 
     /** Copie les choix AVANT de vider la sélection, puis les envoie. */
@@ -894,6 +903,11 @@ public final class DuelScreen extends Screen {
                     Rect panel = l.player() == me ? layout.myLp : layout.oppLp;
                     floating.add(new FloatingText((delta > 0 ? "+" : "") + delta, panel.x() + panel.w() - 50,
                             panel.y() + (l.player() == me ? -6 : panel.h() + 4), delta < 0 ? RED : GREEN, System.currentTimeMillis()));
+                }
+                case com.ygocraft.engine.event.DuelEvent.AttackReplay r -> {      // « Rejeu » au-dessus du terrain
+                    Rect panel = layout.myLp;
+                    floating.add(new FloatingText(Component.translatable("ygocraft.ui.replay").getString(),
+                            width / 2 - 30, panel.y() - 40, GOLD, System.currentTimeMillis()));
                 }
                 default -> { }
             }

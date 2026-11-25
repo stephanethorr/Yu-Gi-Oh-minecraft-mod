@@ -55,4 +55,9 @@ public sealed interface Action {
     record NextPhase() implements Action {}
 
     record Surrender() implements Action {}
+
+    /** Défausse pour la limite de main (6) en End Phase : exactement le nombre de cartes demandé. */
+    record Discard(List<Integer> handUids) implements Action {
+        public Discard { handUids = List.copyOf(handUids); }
+    }
 }

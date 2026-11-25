@@ -24,6 +24,11 @@ public sealed interface PendingDecision {
 
     record DuelOver(int player, int winner, String reason) implements PendingDecision {}
 
+    /** End Phase : le joueur du tour a plus de 6 cartes en main et doit en défausser {@code count}. */
+    record DiscardExcess(int player, int count, List<Integer> handUids) implements PendingDecision {
+        public DiscardExcess { handUids = List.copyOf(handUids); }
+    }
+
     /** Effet activable + ses cibles légales (pour pré-surligner les cibles dans l'UI). */
     record ActivatableEffect(int uid, String effectKey, int minTargets, int maxTargets,
                              List<Integer> targetCandidates) {}

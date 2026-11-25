@@ -78,7 +78,17 @@ public final class DuelEngine {
     private final List<DuelEvent> events = new ArrayList<>();
     private List<DuelEvent> recentEvents = List.of();
     private String responseWindow;            // null = pas de fenêtre ouverte
-    private int[] pendingAttack;              // {attackerUid, targetUid}
+    private int windowPassesNeeded = 1;       // 2 = fenêtre de phase : les DEUX joueurs doivent passer
+    private int[] pendingAttack;              // {attackerUid, targetUid, nombre de monstres adverses à la déclaration}
+    private int replayAttacker = -1;          // monstre autorisé à redéclarer son attaque (rejeu)
+    private int discardPending = -1;          // joueur qui doit défausser (limite de main), -1 = aucun
+
+    /** Où reprendre le déroulement du tour quand la fenêtre de réponse courante se ferme. */
+    private enum Flow { NONE, DRAW, STANDBY, BATTLE_START, ATTACK, DAMAGE_START, DAMAGE_CALC, BATTLE_END, END_PHASE }
+    private Flow flow = Flow.NONE;
+
+    public static final int HAND_LIMIT = 6;
+    public static final String E_DISCARD = "ygocraft.duel.error.discard";
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Set<String> softOptUsed = new HashSet<>();
@@ -123,6 +133,10 @@ public final class DuelEngine {
             EffectDefinition e = effect(c, t.key());
             return new PendingDecision.PlaceTrigger(t.player(), describe(c, e), e.optional());
         }
+        if (discardPending >= 0) {
+            List<Integer> hand = state.player(discardPending).hand().stream().map(c -> c.uid).toList();
+            return new PendingDecision.DiscardExcess(discardPending, hand.size() - HAND_LIMIT, hand);
+        }
         if (responseWindow != null || !state.chain().isEmpty()) {
             int p = state.priorityPlayer();
             return new PendingDecision.RespondWindow(p, responseWindow, activatable(p));
@@ -161,6 +175,7 @@ public final class DuelEngine {
             case Action.ChangePosition c -> changePosition(player, c.uid());
             case Action.SetSpellTrap s -> setSpellTrap(player, s.handUid(), s.zone());
             case Action.DeclareAttack d -> declareAttack(player, d.attackerUid(), d.targetUid());
+            case Action.Discard d -> discard(player, d.handUids());
         };
         if (error != null) {
             events.clear();
@@ -274,6 +289,7 @@ public final class DuelEngine {
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
 
+        if (discardPending >= 0) return false;
         boolean openState = state.chain().isEmpty() && responseWindow == null && pendingTriggers.isEmpty();
         boolean hasPriority = openState ? player == state.turnPlayer() : player == state.priorityPlayer();
         if (!hasPriority) return false;
@@ -345,7 +361,7 @@ public final class DuelEngine {
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         e.cost().pay(new Ctx(c, player, targets));
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids());
-        state.chain().push(link);
+        if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
 
         if (pendingTriggers.isEmpty()) {
@@ -372,7 +388,9 @@ public final class DuelEngine {
         state.setConsecutivePasses(state.consecutivePasses() + 1);
 
         if (state.chain().isEmpty()) {
-            closeResponseWindow();                                   // personne n'a répondu
+            // fenêtre de phase : le joueur du tour passe, puis l'adversaire peut encore répondre
+            if (windowPassesNeeded >= 2 && state.consecutivePasses() < 2) state.setPriority(DuelState.opponentOf(player));
+            else closeResponseWindow();                              // personne n'a répondu
         } else if (state.consecutivePasses() >= 2) {
             resolveChain();
         } else {
@@ -412,6 +430,15 @@ public final class DuelEngine {
         events.add(new DuelEvent.ChainResolved());
         recentEvents = List.copyOf(events);
         checkStateBased();
+        if (state.isOver()) { responseWindow = null; flow = Flow.NONE; return; }
+        // chaîne résolue pendant une fenêtre de phase / de Damage Step : on reste dans la même étape,
+        // le joueur du tour reprend la priorité (la fenêtre se rouvre si quelqu'un peut encore répondre)
+        if (flow != Flow.NONE && flow != Flow.ATTACK && responseWindow != null) {
+            Flow f = flow;
+            String w = responseWindow;
+            if (!openWindow(w, state.turnPlayer(), f)) continueFlow(f);
+            return;
+        }
         closeResponseWindow();
     }
 
@@ -423,18 +450,66 @@ public final class DuelEngine {
         return c.data.isTrap() && c.data.trapType().staysOnField();
     }
 
+    /** Fenêtre de réponse à une action (invocation, attaque) : l'adversaire répond, un seul « passer » suffit. */
     private void openResponseWindow(String trigger) {
         recentEvents = List.copyOf(events);
         responseWindow = trigger;
+        windowPassesNeeded = 1;
         state.setPriority(DuelState.opponentOf(state.turnPlayer()));
         state.setConsecutivePasses(0);
     }
 
+    /**
+     * Fenêtre de phase / de sous-étape (Draw, Standby, début et fin de Battle Phase, Damage Step, End Phase) :
+     * {@code first} a la priorité, puis l'autre joueur ; les deux doivent passer. Comme dans Master Duel, elle
+     * n'est ouverte QUE si au moins un joueur peut activer quelque chose (une fenêtre vide équivaut à deux « passer »).
+     * @return true si la fenêtre est ouverte (le déroulement reprendra à {@code next} quand elle se fermera)
+     */
+    private boolean openWindow(String name, int first, Flow next) {
+        recentEvents = List.copyOf(events);                 // « ce qui vient de se passer » = ce qui a mené à cette étape
+        responseWindow = name;
+        windowPassesNeeded = 2;
+        flow = next;
+        state.setConsecutivePasses(0);
+        int second = DuelState.opponentOf(first);
+        state.setPriority(second);
+        boolean secondCan = !activatable(second).isEmpty();
+        state.setPriority(first);
+        if (secondCan || !activatable(first).isEmpty()) {
+            recentEvents = List.copyOf(events);
+            return true;
+        }
+        responseWindow = null;
+        windowPassesNeeded = 1;
+        flow = Flow.NONE;
+        state.setPriority(state.turnPlayer());
+        return false;
+    }
+
     private void closeResponseWindow() {
         responseWindow = null;
+        windowPassesNeeded = 1;
         state.setPriority(state.turnPlayer());
         state.setConsecutivePasses(0);
-        if (pendingAttack != null && !state.isOver()) performDamageStep();
+        Flow f = flow;
+        flow = Flow.NONE;
+        if (!state.isOver()) continueFlow(f);
+    }
+
+    /** Reprend le déroulement du tour là où la fenêtre l'avait suspendu. */
+    private void continueFlow(Flow f) {
+        flow = Flow.NONE;
+        switch (f) {
+            case NONE -> {}
+            case DRAW -> enterStandbyPhase();
+            case STANDBY -> setPhase(Phase.MAIN1, null);
+            case BATTLE_START -> setPhase(Phase.BATTLE, BattleStep.BATTLE);
+            case ATTACK -> startDamageStep();
+            case DAMAGE_START -> beforeDamageCalculation();
+            case DAMAGE_CALC -> damageCalculation();
+            case BATTLE_END -> setPhase(Phase.MAIN2, null);
+            case END_PHASE -> finishEndPhase();
+        }
     }
 
     // ---------------------------------------------------------------- combat
@@ -444,8 +519,9 @@ public final class DuelEngine {
         if (state.phase() != Phase.BATTLE || state.battleStep() != BattleStep.BATTLE) return E_WRONG_PHASE;
         if (!state.chain().isEmpty() || responseWindow != null || pendingAttack != null) return E_CHAIN_OPEN;
         CardInstance atk = state.card(attackerUid);
+        boolean replay = atk != null && atk.uid == replayAttacker;      // rejeu : l'attaque est déjà comptée
         if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != player
-                || atk.position() != BattlePosition.FACE_UP_ATTACK || atk.attacksThisTurn() > 0)
+                || atk.position() != BattlePosition.FACE_UP_ATTACK || (atk.attacksThisTurn() > 0 && !replay))
             return E_CANNOT_ATTACK;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         if (targetUid == Action.DeclareAttack.DIRECT) {
@@ -453,33 +529,79 @@ public final class DuelEngine {
         } else if (oppMonsters.stream().noneMatch(m -> m.uid == targetUid)) {
             return E_CANNOT_ATTACK;
         }
-        atk.markAttacked();
+        if (!replay) atk.markAttacked();
+        replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
-        pendingAttack = new int[]{attackerUid, targetUid};
+        pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
+        flow = Flow.ATTACK;
         openResponseWindow("attack:" + attackerUid);
         return null;
     }
 
-    /**
-     * Damage Step complète. TODO(étape 2) : fenêtres de réponse à chaque sous-étape, rejeu
-     * (replay) si la cible disparaît, effets « during damage calculation ».
-     */
-    private void performDamageStep() {
-        int attackerUid = pendingAttack[0], targetUid = pendingAttack[1];
-        pendingAttack = null;
-        CardInstance atk = state.card(attackerUid);
-        if (atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != state.turnPlayer()) return;
-        CardInstance def = targetUid == Action.DeclareAttack.DIRECT ? null : state.card(targetUid);
-        if (def != null && def.zone() != ZoneType.MONSTER_ZONE) return;  // TODO replay
+    /** Monstre qui peut redéclarer son attaque après un rejeu (-1 = aucun) : pour l'UI et les tests. */
+    public int replayAttacker() { return replayAttacker; }
 
+    /** Retour à l'Étape de Combat (fin d'une attaque, avec ou sans calcul des dommages). */
+    private void backToBattleStep() {
+        pendingAttack = null;
+        state.setDamageTiming(null);
+        state.setBattleStep(BattleStep.BATTLE);
+        events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.BATTLE, null));
+        checkStateBased();
+    }
+
+    /**
+     * Fin de la fenêtre de réponse à l'attaque. Rejeu : si le nombre de monstres de l'adversaire a changé
+     * (cible détruite, monstre invoqué…), l'attaque n'a pas lieu et l'attaquant peut redéclarer une attaque
+     * (sur une autre cible, ou directe s'il n'y a plus de monstre) — ou ne pas attaquer.
+     */
+    private void startDamageStep() {
+        int attackerUid = pendingAttack[0], targetUid = pendingAttack[1], oppCount = pendingAttack[2];
+        CardInstance atk = state.card(attackerUid);
+        if (atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != state.turnPlayer() || !atk.position().isAttack()) {
+            backToBattleStep();                                          // l'attaquant n'est plus là : plus d'attaque
+            return;
+        }
+        int now = state.player(DuelState.opponentOf(atk.controller())).monsters().size();
+        CardInstance def = targetUid == Action.DeclareAttack.DIRECT ? null : state.card(targetUid);
+        boolean targetGone = def != null && (def.zone() != ZoneType.MONSTER_ZONE || def.controller() == atk.controller());
+        if (now != oppCount || targetGone) {
+            replayAttacker = attackerUid;
+            events.add(new DuelEvent.AttackReplay(attackerUid));
+            backToBattleStep();
+            return;
+        }
         state.setBattleStep(BattleStep.DAMAGE);
         setTiming(DamageStepTiming.START);
+        if (openWindow("damage_start", state.turnPlayer(), Flow.DAMAGE_START)) return;
+        beforeDamageCalculation();
+    }
+
+    /** Avant le calcul : un monstre Verso DEF attaqué est retourné, puis fenêtre « avant / pendant le calcul ». */
+    private void beforeDamageCalculation() {
+        CardInstance atk = state.card(pendingAttack[0]);
+        CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+        if (atk.zone() != ZoneType.MONSTER_ZONE || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) {
+            backToBattleStep();                                          // un monstre a quitté le terrain : pas de calcul
+            return;
+        }
         setTiming(DamageStepTiming.BEFORE_CALCULATION);
-        boolean flipped = false;
         if (def != null && def.position() == BattlePosition.FACE_DOWN_DEFENSE) {
             def.setPosition(BattlePosition.FACE_UP_DEFENSE);
             events.add(new DuelEvent.PositionChanged(def.uid, BattlePosition.FACE_UP_DEFENSE));
-            flipped = true;
+            pendingAttack = new int[]{pendingAttack[0], pendingAttack[1], pendingAttack[2], 1};   // 4e case : retourné
+        }
+        if (openWindow("damage_calc", state.turnPlayer(), Flow.DAMAGE_CALC)) return;
+        damageCalculation();
+    }
+
+    private void damageCalculation() {
+        CardInstance atk = state.card(pendingAttack[0]);
+        CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+        boolean flipped = pendingAttack.length > 3;
+        if (atk.zone() != ZoneType.MONSTER_ZONE || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) {
+            backToBattleStep();
+            return;
         }
         setTiming(DamageStepTiming.CALCULATION);
         List<CardInstance> destroyed = new ArrayList<>();
@@ -504,10 +626,7 @@ public final class DuelEngine {
             events.add(new DuelEvent.CardDestroyed(c.uid, true));
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
-        state.setDamageTiming(null);
-        state.setBattleStep(BattleStep.BATTLE);
-        events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.BATTLE, null));
-        checkStateBased();
+        backToBattleStep();
     }
 
     private void setTiming(DamageStepTiming t) {
@@ -528,25 +647,42 @@ public final class DuelEngine {
             if (e.targeting().isSatisfiable(ctx) && e.condition().test(ctx))
                 pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
         }
+        segoc();
+    }
+
+    /**
+     * SEGOC (déclencheurs simultanés) : effets obligatoires du joueur du tour, puis ses effets optionnels,
+     * puis obligatoires puis optionnels de l'adversaire — dans cet ordre sur la chaîne (le dernier se résout en premier).
+     * Le tri est stable : à catégorie égale, l'ordre d'apparition est conservé.
+     */
+    private void segoc() {
+        List<PendingTrigger> sorted = new ArrayList<>(pendingTriggers);
+        sorted.sort(java.util.Comparator
+                .comparingInt((PendingTrigger t) -> t.player() == state.turnPlayer() ? 0 : 1)
+                .thenComparingInt(t -> effect(state.card(t.uid()), t.key()).optional() ? 1 : 0));
+        pendingTriggers.clear();
+        pendingTriggers.addAll(sorted);
     }
 
     // ---------------------------------------------------------------- phases & tours
 
     private String nextPhase(int player) {
         if (player != state.turnPlayer()) return E_NOT_YOUR_TURN;
-        if (!state.chain().isEmpty() || responseWindow != null || pendingAttack != null || !pendingTriggers.isEmpty())
+        if (!state.chain().isEmpty() || responseWindow != null || pendingAttack != null || !pendingTriggers.isEmpty()
+                || discardPending >= 0)
             return E_CHAIN_OPEN;
         switch (state.phase()) {
             case MAIN1 -> {
                 if (state.turnNumber() == 1) endTurn();
                 else {
                     setPhase(Phase.BATTLE, BattleStep.START);
-                    setPhase(Phase.BATTLE, BattleStep.BATTLE);
+                    if (!openWindow("battle_start", state.turnPlayer(), Flow.BATTLE_START))
+                        setPhase(Phase.BATTLE, BattleStep.BATTLE);
                 }
             }
             case BATTLE -> {
                 setPhase(Phase.BATTLE, BattleStep.END);
-                setPhase(Phase.MAIN2, null);
+                if (!openWindow("battle_end", state.turnPlayer(), Flow.BATTLE_END)) setPhase(Phase.MAIN2, null);
             }
             case MAIN2 -> endTurn();
             default -> { return E_WRONG_PHASE; }
@@ -557,6 +693,7 @@ public final class DuelEngine {
     private void setPhase(Phase p, BattleStep step) {
         state.setPhase(p);
         state.setBattleStep(step);
+        if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
         events.add(new DuelEvent.PhaseChanged(p, step, null));
     }
 
@@ -564,19 +701,54 @@ public final class DuelEngine {
         state.startNewTurn(player);
         softOptUsed.clear();
         hardOptUsed.clear();
+        replayAttacker = -1;
         events.add(new DuelEvent.TurnStarted(state.turnNumber(), player));
         setPhase(Phase.DRAW, null);
         boolean skipDraw = state.turnNumber() == 1 && !config.firstPlayerDraws();
         if (!skipDraw && !draw(player)) return;
-        // TODO(étape 2) : fenêtres de réponse en Draw/Standby Phase, effets « during your Standby Phase ».
+        if (openWindow("draw_phase", player, Flow.DRAW)) return;
+        enterStandbyPhase();
+    }
+
+    private void enterStandbyPhase() {
         setPhase(Phase.STANDBY, null);
+        if (openWindow("standby_phase", state.turnPlayer(), Flow.STANDBY)) return;
         setPhase(Phase.MAIN1, null);
     }
 
     private void endTurn() {
         setPhase(Phase.END, null);
-        // TODO(étape 2) : effets de End Phase, limite de main (6) avec choix de défausse.
-        startTurn(DuelState.opponentOf(state.turnPlayer()));
+        if (openWindow("end_phase", state.turnPlayer(), Flow.END_PHASE)) return;
+        finishEndPhase();
+    }
+
+    /** Fin de la End Phase : limite de main (le joueur choisit quoi défausser), puis tour suivant. */
+    private void finishEndPhase() {
+        int tp = state.turnPlayer();
+        if (state.player(tp).hand().size() > HAND_LIMIT) {
+            discardPending = tp;
+            return;
+        }
+        startTurn(DuelState.opponentOf(tp));
+    }
+
+    private String discard(int player, List<Integer> uids) {
+        if (discardPending < 0) return E_WRONG_PHASE;
+        if (player != discardPending) return E_NOT_YOUR_TURN;
+        int excess = state.player(player).hand().size() - HAND_LIMIT;
+        if (uids.size() != excess || new HashSet<>(uids).size() != excess) return E_DISCARD;
+        for (int uid : uids) {
+            CardInstance c = state.card(uid);
+            if (c == null || c.zone() != ZoneType.HAND || c.owner != player) return E_DISCARD;
+        }
+        for (int uid : uids) {
+            CardInstance c = state.card(uid);
+            events.add(new DuelEvent.CardDiscarded(uid, player));
+            moveCard(c, ZoneType.GRAVEYARD, -1);
+        }
+        discardPending = -1;
+        startTurn(DuelState.opponentOf(player));
+        return null;
     }
 
     // ---------------------------------------------------------------- primitives
@@ -738,8 +910,10 @@ public final class DuelEngine {
 
         @Override public void changePosition(CardInstance c, BattlePosition pos) {
             if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos) return;
+            boolean flipped = !c.position().isFaceUp() && pos.isFaceUp();
             c.setPosition(pos);
             events.add(new DuelEvent.PositionChanged(c.uid, pos));
+            if (flipped) queueFlipTriggers(c);          // retourné face recto par un effet : son effet FLIP se déclenche
         }
 
         @Override public void modifyStats(CardInstance c, int atk, int def) { c.addStatModifier(atk, def); }

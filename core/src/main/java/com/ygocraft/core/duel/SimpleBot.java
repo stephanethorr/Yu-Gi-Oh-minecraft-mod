@@ -34,6 +34,8 @@ public final class SimpleBot {
             case PendingDecision.PlaceTrigger t -> new Action.Activate(t.trigger().uid(), t.trigger().effectKey(),
                     pickTargets(s, seat, t.trigger()));
             case PendingDecision.OpenGameState o -> openState(engine, s, seat, o.activatable());
+            case PendingDecision.DiscardExcess x ->                 // le bot garde ses premières cartes
+                    new Action.Discard(x.handUids().subList(x.handUids().size() - x.count(), x.handUids().size()));
             case PendingDecision.DuelOver o -> new Action.Pass();
         };
     }

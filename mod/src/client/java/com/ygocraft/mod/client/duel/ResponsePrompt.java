@@ -61,6 +61,7 @@ public final class ResponsePrompt {
             }
             case WAIT -> new PromptUi("ygocraft.prompt.wait", null, false, List.of(), Set.of(), p.deadlineSeconds(), 0);
             case OVER -> PromptUi.NONE;
+            case DISCARD -> new PromptUi("ygocraft.prompt.discard", null, true, List.of(), highlight, p.deadlineSeconds(), 0);
         };
     }
 

@@ -29,4 +29,8 @@ public sealed interface DuelEvent {
     record CardDestroyed(int uid, boolean byBattle) implements DuelEvent {}
     record LifePointsChanged(int player, int oldLp, int newLp) implements DuelEvent {}
     record DuelEnded(int winner, String reason) implements DuelEvent {}
+    /** L'attaque n'a pas lieu (le nombre de monstres adverses a changé) : l'attaquant peut redéclarer. */
+    record AttackReplay(int attackerUid) implements DuelEvent {}
+    /** Carte défaussée pour la limite de main (End Phase). */
+    record CardDiscarded(int uid, int player) implements DuelEvent {}
 }
