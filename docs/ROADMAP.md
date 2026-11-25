@@ -190,10 +190,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         dessus du Cimetière est affichée sur la zone (= la dernière carte envoyée) ; quand un effet ajoute une carte du
         Deck (ou d'une autre zone cachée) à la main, elle est révélée à l'adversaire (panneau « Carte révélée ») comme
         dans le vrai jeu ; tests moteur (révélation) + captures.
-22h3. [ ] **Duel : compteurs et tours restants affichés sur les cartes** (demandé le 2026-11-25) : sur le Terrain,
+22h3. [x] **Duel : compteurs et tours restants affichés sur les cartes** (demandé le 2026-11-25) : sur le Terrain,
         un badge sur la carte montre ses compteurs (ex. compteurs de Magie) et le nombre de tours restants des effets
         à durée (Swords of Revealing Light : « 3 tours », etc.) ; aussi dans le panneau de détail au survol ; données
         envoyées par la vue filtrée (`viewFor`), jamais d'information cachée ; tests moteur + capture.
+22h4. [ ] **Extension Spell Ruler (MRL), avancée avant le Marchand et les bots** (demandé le 2026-11-25 : « une seule
+        autre extension avant les dresseurs ») : données via `tools/` (cartes + extension + booster, débloquée par
+        date), scripts par lots avec tests, test « toutes les cartes à effet ont un script », audit de fidélité carte
+        par carte, 50 duels de bots sans erreur moteur, docs/CARD_FIDELITY.md mis à jour. Le Marchand (22j) attend sur
+        la branche `wip/marchand`.
 22j. [ ] **PNJ Marchand de boosters** (demandé le 2026-11-25) : PNJ invincible (aucun dégât, ni feu, ni chute, ni
         poussée), sans IA (immobile, ne disparaît pas), clic droit = même écran que la boutique ; seuls les OP le font
         apparaître (œuf d'apparition réservé aux opérateurs / commande /ygo merchant), retiré par un OP accroupi ;
@@ -213,7 +218,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               commun avec l'économie.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24a : Spell Ruler (MRL)
+        - [ ] 24a : Spell Ruler (MRL) — fait à l'étape 22h4
         - [ ] 24b : Pharaoh's Servant (PSV)
         - [ ] 24c : Labyrinth of Nightmare (LON)
         - [ ] 24d : Legacy of Darkness (LOD)
