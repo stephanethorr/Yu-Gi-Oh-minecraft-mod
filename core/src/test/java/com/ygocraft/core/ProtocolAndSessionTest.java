@@ -173,6 +173,30 @@ class ProtocolAndSessionTest {
         assertEquals(1, p.activatable().size());
     }
 
+
+    @Test
+    void absentDuelistIsNotPlayedForAndGetsAFullResync() {
+        DuelSession s = newSession();
+        s.start(new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()),
+                new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()), 0, 0);
+        s.markAbsent(alice);                                              // Alice (joueur du tour) se déconnecte
+        assertTrue(s.isAbsent(alice));
+        long t = 0;
+        for (int i = 0; i < 10; i++) { t += 100_000; assertTrue(s.tick(t).isEmpty(), "personne ne joue à sa place"); }
+        assertFalse(s.isClosed());
+        int seqBefore = s.seq();
+
+        List<Outbound> back = overTheWire(s.resync(alice, t));
+        assertFalse(s.isAbsent(alice));
+        assertEquals(0, sentTo(back, alice, Message.DuelOpened.class).getFirst().seat());
+        DuelSnapshot snap = sentTo(back, alice, DuelSnapshot.class).getFirst();
+        assertEquals(seqBefore, snap.seq());
+        assertEquals(5, snap.view().cards().stream().filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND
+                && c.controller() == 0 && !c.hidden()).count(), "sa main lui est de nouveau visible");
+        assertEquals(PromptKind.OPEN, sentTo(back, alice, DuelPrompt.class).getFirst().kind());
+        assertTrue(s.resync(bob, t).size() == 3 && s.resync(watcher, t).isEmpty(), "seuls les duellistes peuvent se resynchroniser");
+        assertTrue(s.tick(t + 10).isEmpty(), "le délai repart de zéro à son retour");
+    }
     @Test
     void timeoutPassesAutomaticallyThenForfeitsAfterThreeStrikes() {
         DuelSession s = newSession();

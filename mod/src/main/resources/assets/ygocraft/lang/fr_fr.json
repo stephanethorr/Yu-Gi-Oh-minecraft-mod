@@ -1,4 +1,7 @@
 {
+  "ygocraft.duel.opponent_disconnected": "%s s'est déconnecté : le duel est en pause, il a %s s pour revenir (sinon il abandonne).",
+  "ygocraft.duel.opponent_reconnected": "%s est revenu : le duel reprend.",
+  "ygocraft.duel.rejoined": "Vous avez retrouvé votre duel.",
   "ygocraft.duel.list.title": "Duels en cours (%s) :",
   "ygocraft.duel.list.entry": "• %s contre %s — tour %s — LP %s / %s — %s spectateur(s)",
   "ygocraft.duel.list.watch": "[Regarder]",

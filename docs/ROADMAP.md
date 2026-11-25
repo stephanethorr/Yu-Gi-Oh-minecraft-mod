@@ -74,8 +74,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 
 17. [x] **Données de cartes des datapacks envoyées aux clients** (extensions ajoutées côté serveur : le client n'a
         aujourd'hui que les cartes embarquées) + URLs d'images de la config serveur transmises au handshake. — fait : annonce des fichiers (SHA-256) à la connexion, envoi gzip en morceaux de 256 Ko des seuls fichiers manquants, empreinte vérifiée, cache disque `config/ygocraft/cache/cards` ; URLs d'images du serveur (https + {id}) appliquées.
-18. [ ] **Reconnexion** : délai de grâce (60 s) avant l'abandon d'un joueur déconnecté pendant un duel ; il retrouve
-        son duel en revenant.
+18. [x] **Reconnexion** : délai de grâce (60 s) avant l'abandon d'un joueur déconnecté pendant un duel ; il retrouve
+        son duel en revenant. — fait : duel en pause (le moteur n'agit pas à sa place), `duel.reconnect_grace_seconds` (60 par défaut), resynchronisation complète au retour (écran, état filtré, invite), adversaire prévenu ; abandon à l'expiration.
 19. [ ] **Fidélité** : identité « nouvelle carte » complète pour les cibles (une carte qui a quitté puis retrouvé le
         terrain n'est plus la même cible) ; Fissure : choix du joueur en cas d'égalité d'ATK.
 20. [ ] **Metal Raiders (MRD)** : scripts des 93 cartes à effet (par lots), puis ajout des données importées par

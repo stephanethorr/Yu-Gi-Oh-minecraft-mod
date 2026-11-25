@@ -44,7 +44,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
 
     public record Duel(int startingLp, int startingHand, int turnTimeoutSeconds, int responseTimeoutSeconds,
                        int duelDiskMaxRange, int leaveGraceSeconds, int spectatorRange, boolean autoPassNoResponse,
-                       boolean allowLoanerDecks) {}
+                       boolean allowLoanerDecks, int reconnectGraceSeconds) {}
 
     public record Images(String full, String small, int maxRequestsPerSecond) {}
 }

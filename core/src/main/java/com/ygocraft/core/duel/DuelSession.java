@@ -107,6 +107,37 @@ public final class DuelSession {
 
     public void removeSpectator(UUID player) { spectators.remove(player); }
 
+    // ------------------------------------------------------------------ déconnexion / reconnexion
+
+    private final boolean[] absent = new boolean[2];
+
+    /** Duelliste déconnecté : le moteur n'agit plus à sa place à l'expiration des délais (le mod gère le délai de grâce). */
+    public void markAbsent(UUID player) {
+        int seat = seatOf(player);
+        if (seat >= 0) absent[seat] = true;
+    }
+
+    public boolean isAbsent(UUID player) {
+        int seat = seatOf(player);
+        return seat >= 0 && absent[seat];
+    }
+
+    /**
+     * Le duelliste revient : il reçoit l'ouverture de l'écran, l'état complet (filtré pour lui) et l'invite en cours ;
+     * le délai de la décision en attente repart de zéro.
+     */
+    public List<Outbound> resync(UUID player, long nowTick) {
+        int seat = seatOf(player);
+        if (seat < 0 || closed) return List.of();
+        absent[seat] = false;
+        PendingDecision d = engine.pendingDecision();
+        deadlineTick = nowTick + (d instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());
+        return List.of(
+                new Outbound(player, new DuelOpened(id, seat, names)),
+                new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(seat), List.of())),
+                new Outbound(player, prompt(seat, d, nowTick)));
+    }
+
     /** Abandon forcé (déconnexion prolongée, sortie de portée du Duel Disk…). */
     public List<Outbound> forfeit(UUID player, long nowTick) {
         int seat = seatOf(player);
@@ -134,6 +165,7 @@ public final class DuelSession {
         PendingDecision d = engine.pendingDecision();
         int p = d.player();
         if (p < 0) return List.of();
+        if (absent[p]) return List.of();                      // déconnecté : on attend son retour (ou l'abandon après le délai de grâce)
         SubmitResult r;
         if (++strikes[p] >= timeouts.maxStrikes()) {
             r = engine.submit(p, new Action.Surrender());

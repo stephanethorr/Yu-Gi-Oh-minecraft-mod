@@ -57,6 +57,7 @@ public final class DuelManager {
     private final Map<String, UUID> botOf = new HashMap<>();           // duelId → uuid du bot
     private final Map<String, UUID[]> seatsOf = new HashMap<>();       // duelId → {joueur 0, joueur 1}
     private final Map<UUID, net.minecraft.world.phys.Vec3> spectatorAnchor = new HashMap<>();   // spectateur → Table observée
+    private final Map<UUID, Long> reconnectDeadline = new HashMap<>();   // duelliste déconnecté → fin du délai de grâce (tick)
     private final Map<String, Long> botNextMove = new HashMap<>();
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
@@ -67,6 +68,7 @@ public final class DuelManager {
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(INSTANCE::tick);
         ServerPlayConnectionEvents.DISCONNECT.register((listener, server) -> INSTANCE.onDisconnect(listener.getPlayer()));
+        ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> INSTANCE.onJoin(listener.getPlayer()));
     }
 
     public void setCardRepository(CardRepository repository) { this.cards = repository; }
@@ -304,6 +306,7 @@ public final class DuelManager {
         this.server = server;
         long now = server.getTickCount();
         challenges.values().removeIf(c -> now > c.expiresAt());
+        if (now % 20 == 0) checkReconnects(now);
         Iterator<DuelSession> it = duels.values().iterator();
         while (it.hasNext()) {
             DuelSession s = it.next();
@@ -397,11 +400,48 @@ public final class DuelManager {
         DuelSession s = duels.get(id);
         if (s == null) return;
         if (s.seatOf(player.getUUID()) >= 0) {
-            // TODO : délai de grâce de 60 s pour se reconnecter avant l'abandon
+            // délai de grâce : le duel l'attend (personne ne joue à sa place) ; abandon s'il ne revient pas à temps
             duelOf.put(player.getUUID(), id);
-            dispatch(s.forfeit(player.getUUID(), server == null ? 0 : server.getTickCount()));
+            s.markAbsent(player.getUUID());
+            int grace = com.ygocraft.mod.config.ServerConfigLoader.get().duel().reconnectGraceSeconds();
+            long now = server == null ? 0 : server.getTickCount();
+            reconnectDeadline.put(player.getUUID(), now + grace * 20L);
+            tellOpponent(s, player.getUUID(), Component.translatable("ygocraft.duel.opponent_disconnected", player.getName(), grace));
         } else {
             s.removeSpectator(player.getUUID());
+        }
+    }
+
+    /** Un duelliste revient pendant son délai de grâce : il retrouve son duel tel quel. */
+    private void onJoin(ServerPlayer player) {
+        if (reconnectDeadline.remove(player.getUUID()) == null) return;
+        String id = duelOf.get(player.getUUID());
+        DuelSession s = id == null ? null : duels.get(id);
+        if (s == null || s.isClosed()) { duelOf.remove(player.getUUID()); return; }
+        dispatch(s.resync(player.getUUID(), player.level().getServer().getTickCount()));
+        player.sendSystemMessage(Component.translatable("ygocraft.duel.rejoined"));
+        tellOpponent(s, player.getUUID(), Component.translatable("ygocraft.duel.opponent_reconnected", player.getName()));
+    }
+
+    /** Délais de grâce expirés : abandon du joueur absent. */
+    private void checkReconnects(long now) {
+        for (var e : List.copyOf(reconnectDeadline.entrySet())) {
+            if (now < e.getValue()) continue;
+            reconnectDeadline.remove(e.getKey());
+            String id = duelOf.get(e.getKey());
+            DuelSession s = id == null ? null : duels.get(id);
+            if (s != null && !s.isClosed()) dispatch(s.forfeit(e.getKey(), now));
+            duelOf.remove(e.getKey());
+        }
+    }
+
+    private void tellOpponent(DuelSession s, UUID player, Component msg) {
+        UUID[] seats = seatsOf.get(s.id());
+        if (seats == null || server == null) return;
+        for (UUID u : seats) {
+            if (u.equals(player)) continue;
+            ServerPlayer o = server.getPlayerList().getPlayer(u);
+            if (o != null) o.sendSystemMessage(msg);
         }
     }
 
