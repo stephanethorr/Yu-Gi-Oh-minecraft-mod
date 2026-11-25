@@ -90,6 +90,8 @@ public final class DuelEngine {
     public static final int HAND_LIMIT = 6;
     public static final String E_DISCARD = "ygocraft.duel.error.discard";
     public static final String E_BAD_SELECTION = "ygocraft.duel.error.bad_selection";
+    public static final String E_MATERIALS = "ygocraft.duel.error.materials";
+    public static final String E_PENDULUM_SCALES = "ygocraft.duel.error.pendulum_scales";
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Set<String> softOptUsed = new HashSet<>();
@@ -183,6 +185,8 @@ public final class DuelEngine {
             case Action.Discard d -> discard(player, d.handUids());
             case Action.Select s -> select(player, s.uids());
             case Action.ActivatePendulumScale p -> activatePendulumScale(player, p.handUid(), p.zone());
+            case Action.ProcedureSummon p -> procedureSummon(player, p.extraUid(), p.materialUids(), p.zone());
+            case Action.PendulumSummon p -> pendulumSummon(player, p.uids());
         };
         if (error != null) {
             events.clear();
@@ -258,7 +262,8 @@ public final class DuelEngine {
         if (err != null) return err;
         CardInstance c = state.card(uid);
         if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.position().isFaceUp()
-                || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn())
+                || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn()
+                || c.data.monster().isLink())                                  // un monstre Lien est toujours en attaque
             return E_INVALID_CARD;
         BattlePosition np = c.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
         c.setPosition(np);
@@ -285,6 +290,122 @@ public final class DuelEngine {
         c.setFaceUp(false);
         c.setTurnPlaced(state.turnNumber());
         events.add(new DuelEvent.SpellTrapSet(c.uid, player));
+        return null;
+    }
+
+    /**
+     * Invocation Synchro / Xyz / Lien (mécanique déduite du cadre). Matériels : monstres face recto contrôlés, distincts,
+     * conformes à {@link com.ygocraft.engine.summon.MaterialRules}. Synchro et Lien : matériels au Cimetière ;
+     * Xyz : ils deviennent des unités de matériel. Zone : Master Rule 5 en comptant les zones libérées par les matériels.
+     */
+    private String procedureSummon(int player, int extraUid, List<Integer> materialUids, int wantedZone) {
+        String err = requireOpenMainPhase(player);
+        if (err != null) return err;
+        CardInstance m = state.card(extraUid);
+        if (m == null || m.zone() != ZoneType.EXTRA_DECK || m.owner != player || !m.data.isMonster()) return E_INVALID_CARD;
+        com.ygocraft.engine.card.MonsterFrame frame = m.data.monster().frame();
+        if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
+                && frame != com.ygocraft.engine.card.MonsterFrame.LINK) return E_INVALID_CARD;
+        if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
+        List<CardInstance> mats = new ArrayList<>();
+        for (int uid : materialUids) {
+            CardInstance c = state.card(uid);
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.isFaceUp()) return E_MATERIALS;
+            mats.add(c);
+        }
+        List<CardData> data = mats.stream().map(c -> c.data).toList();
+        boolean ok = switch (frame) {
+            case SYNCHRO -> com.ygocraft.engine.summon.MaterialRules.synchro(m.data, data);
+            case XYZ -> com.ygocraft.engine.summon.MaterialRules.xyz(m.data, data);
+            default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
+        };
+        if (!ok) return E_MATERIALS;
+        List<Integer> zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(materialUids));
+        if (zones.isEmpty()) return E_NO_ZONE;
+        int zone = zones.contains(wantedZone) ? wantedZone : zones.getFirst();
+
+        SummonType type = switch (frame) {
+            case SYNCHRO -> SummonType.SYNCHRO;
+            case XYZ -> SummonType.XYZ;
+            default -> SummonType.LINK;
+        };
+        if (type == SummonType.XYZ) {
+            // les matériels quittent le terrain AVANT l'arrivée du Xyz, puis lui sont attachés
+            for (CardInstance c : mats) {
+                for (CardInstance u : c.overlayUnits()) moveCard(u, ZoneType.GRAVEYARD, -1);   // matériels d'un Xyz utilisé
+                onLeaveField(c);
+            }
+            List<CardInstance> held = new ArrayList<>();
+            for (CardInstance c : mats) { state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1); held.add(c); }
+            placeProcedureMonster(m, zone, player, type);
+            for (CardInstance c : held) {
+                state.moveCard(c, ZoneType.OVERLAY, player, m.uid);
+                events.add(new DuelEvent.CardMoved(c.uid, ZoneType.MONSTER_ZONE, ZoneType.OVERLAY));
+            }
+        } else {
+            for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
+            placeProcedureMonster(m, zone, player, type);
+        }
+        openResponseWindow("summon:" + m.uid);
+        return null;
+    }
+
+    private void placeProcedureMonster(CardInstance m, int zone, int player, SummonType type) {
+        moveCard(m, ZoneType.MONSTER_ZONE, zone, player);
+        m.setPosition(BattlePosition.FACE_UP_ATTACK);
+        m.setTurnPlaced(state.turnNumber());
+        m.markSummonedThisTurn();
+        m.markProperlySummoned();
+        events.add(new DuelEvent.Summoned(m.uid, player, type));
+    }
+
+    /**
+     * Invocation Pendule : 2 Échelles en place, une fois par tour. Depuis la main : n'importe quel monstre dont le
+     * Niveau est strictement entre les Échelles (zones principales) ; depuis l'Extra Deck : monstres Pendule face recto
+     * (zones Monstre Extra ou pointées par un Lien). Tous arrivent en même temps, en position d'attaque.
+     */
+    private String pendulumSummon(int player, List<Integer> uids) {
+        String err = requireOpenMainPhase(player);
+        if (err != null) return err;
+        PlayerState ps = state.player(player);
+        if (ps.pendulumSummonUsed()) return E_ALREADY_SUMMONED;
+        List<CardInstance> scales = ps.pendulumScales();
+        if (scales.size() < 2) return E_PENDULUM_SCALES;
+        int s1 = scales.get(0).data.monster().pendulumScale(), s2 = scales.get(1).data.monster().pendulumScale();
+        if (uids.isEmpty() || new HashSet<>(uids).size() != uids.size()) return E_MATERIALS;
+        List<CardInstance> fromHand = new ArrayList<>(), fromExtra = new ArrayList<>();
+        for (int uid : uids) {
+            CardInstance c = state.card(uid);
+            if (c == null || c.owner != player || !c.data.isMonster()) return E_INVALID_CARD;
+            if (!com.ygocraft.engine.summon.MaterialRules.pendulumSummonable(c.data, s1, s2)) return E_PENDULUM_SCALES;
+            if (c.zone() == ZoneType.HAND) fromHand.add(c);
+            else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
+            else return E_INVALID_CARD;
+        }
+        // attribution des zones : main → zones principales libres ; Extra Deck → zones autorisées restantes
+        List<Integer> mainFree = new ArrayList<>();
+        for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) if (ps.monsterZone(i) == null) mainFree.add(i);
+        if (fromHand.size() > mainFree.size()) return E_NO_ZONE;
+        Map<CardInstance, Integer> placement = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < fromHand.size(); i++) placement.put(fromHand.get(i), mainFree.get(i));
+        Set<Integer> taken = new HashSet<>(placement.values());
+        boolean emzUsed = ps.usesExtraMonsterZone();
+        for (CardInstance c : fromExtra) {
+            Integer z = null;
+            for (int cand : com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, c.data, true)) {
+                if (taken.contains(cand) || (cand >= PlayerState.EMZ_LEFT && emzUsed)) continue;
+                z = cand;
+                break;
+            }
+            if (z == null) return E_NO_ZONE;
+            if (z >= PlayerState.EMZ_LEFT) emzUsed = true;
+            taken.add(z);
+            placement.put(c, z);
+        }
+        ps.setPendulumSummonUsed(true);
+        for (Map.Entry<CardInstance, Integer> en : placement.entrySet())
+            placeProcedureMonster(en.getKey(), en.getValue(), player, SummonType.PENDULUM);
+        openResponseWindow("summon:" + placement.keySet().iterator().next().uid);
         return null;
     }
 
@@ -860,6 +981,8 @@ public final class DuelEngine {
     }
 
     private void onLeaveField(CardInstance c) {
+        // un monstre Xyz qui quitte le terrain : ses unités de matériel vont au Cimetière
+        for (CardInstance u : c.overlayUnits()) moveCard(u, ZoneType.GRAVEYARD, -1);
         int[] eq = equipBonus.remove(c.uid);
         if (eq != null) {
             CardInstance m = state.card(eq[0]);
@@ -1002,6 +1125,15 @@ public final class DuelEngine {
         @Override public void inflictDamage(int player, int amount) { changeLp(player, -amount); }
         @Override public void gainLifePoints(int player, int amount) { changeLp(player, amount); }
 
+
+        @Override public int overlayCount(CardInstance xyz) { return xyz.overlayUnits().size(); }
+
+        @Override public boolean detachMaterials(CardInstance xyz, int count) {
+            List<CardInstance> units = xyz.overlayUnits();
+            if (xyz.zone() != ZoneType.MONSTER_ZONE || units.size() < count) return false;
+            for (int i = 0; i < count; i++) moveCard(units.get(i), ZoneType.GRAVEYARD, -1);
+            return true;
+        }
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller) return false;
             if (!materialsUsable(materials, true)) return false;
@@ -1072,6 +1204,7 @@ public final class DuelEngine {
 
         @Override public void changePosition(CardInstance c, BattlePosition pos) {
             if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos) return;
+            if (c.data.isMonster() && c.data.monster().isLink() && !pos.isAttack()) return;   // pas de position défense
             boolean flipped = !c.position().isFaceUp() && pos.isFaceUp();
             c.setPosition(pos);
             events.add(new DuelEvent.PositionChanged(c.uid, pos));

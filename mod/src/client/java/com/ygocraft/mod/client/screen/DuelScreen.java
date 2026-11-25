@@ -51,7 +51,7 @@ public final class DuelScreen extends Screen {
             DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D, RED = 0xFFFF5A5A, GREEN = 0xFF6BE675, PANEL = 0xE0101420,
             BACK = 0xFF5A3A1E, BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D;
 
-    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT }
+    private enum Mode { IDLE, TRIBUTES, TARGETS, ATTACK, DISCARD, SELECT, EXTRA_VIEW, MATERIALS, PENDULUM }
 
     private record UiButton(Rect rect, Component label, Runnable onClick) {}
 
@@ -120,7 +120,7 @@ public final class DuelScreen extends Screen {
         drawDetail(g);
         drawPromptAndActions(g, v, me);
         drawButtons(g, mouseX, mouseY);
-        if (mode == Mode.SELECT) { g.nextStratum(); drawSelectPanel(g, mouseX, mouseY); }
+        if (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW) { g.nextStratum(); drawSelectPanel(g, mouseX, mouseY); }
         if (duel.closed() != null) { g.nextStratum(); drawEnd(g, duel.closed(), me); }
         if (dragging) g.nextStratum();                  // la carte glissée passe au-dessus des textes
         drawDrag(g);
@@ -567,19 +567,22 @@ public final class DuelScreen extends Screen {
 
     /** Boutons contextuels pour la carte sélectionnée (le serveur reste seul juge). */
     private void drawCardActions(GuiGraphicsExtractor g, DuelView v, int me, DuelPrompt prompt) {
-        CardView c = selectedUid < 0 ? null : duel.card(selectedUid);
-        if (c == null || c.controller() != me) return;
         List<UiButton> acts = new ArrayList<>();
-        CardInfo info = c.hidden() ? null : info(c.cardId());
         boolean myOpenTurn = prompt.kind() == PromptKind.OPEN;
         String phase = v.phase();
+        // actions globales : Invocation Pendule (2 Échelles en place), Extra Deck
+        if (myOpenTurn && phase.startsWith("MAIN") && pendulumScales(v, me) == 2)
+            acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
+        CardView c = selectedUid < 0 ? null : duel.card(selectedUid);
+        if (c != null && c.controller() == me) {
+        CardInfo info = c.hidden() ? null : info(c.cardId());
 
         for (ActivatableEffect e : prompt.activatable()) {
             if (e.uid() == c.uid()) acts.add(action("ygocraft.ui.action.activate", () -> activate(e)));
         }
         if (myOpenTurn && info != null) {
             boolean main = phase.startsWith("MAIN");
-            if (c.zone() == ZoneType.HAND && main && info.isMonster() && !"fusion".equals(info.subtype())) {
+            if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure()) {
                 int tributes = SummonRules.tributesRequired(info.level());
                 acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), tributes, false)));
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
@@ -593,6 +596,7 @@ public final class DuelScreen extends Screen {
             }
             if (c.zone() == ZoneType.MONSTER_ZONE && phase.startsWith("BATTLE") && c.position() == BattlePosition.FACE_UP_ATTACK)
                 acts.add(action("ygocraft.ui.action.attack", () -> beginAttack(c.uid(), v, me)));
+        }
         }
         Rect a = layout.actionArea;
         int y = a.y();
@@ -646,6 +650,8 @@ public final class DuelScreen extends Screen {
             case ATTACK -> "ygocraft.ui.pick.attack";
             case DISCARD -> "ygocraft.ui.pick.discard";
             case SELECT -> "ygocraft.ui.pick.select";
+            case MATERIALS -> "ygocraft.ui.pick.materials";
+            case PENDULUM -> "ygocraft.ui.pick.pendulum";
             default -> "ygocraft.ui.pick.targets";
         };
         g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
@@ -713,6 +719,61 @@ public final class DuelScreen extends Screen {
         }
     }
 
+    // =========================================================================== Extra Deck, Synchro / Xyz / Lien, Pendule
+
+    /** Nombre d'Échelles Pendule posées par {@code me} (monstres Pendule face recto en zone Magie-Piège 1 / 5). */
+    private int pendulumScales(DuelView v, int me) {
+        int n = 0;
+        for (CardView c : v.cards()) {
+            if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.controller() != me || c.hidden() || (c.sequence() != 0 && c.sequence() != 4)) continue;
+            CardInfo info = info(c.cardId());
+            if (info != null && info.isPendulum()) n++;
+        }
+        return n;
+    }
+
+    /** Invocation Pendule : choisir les monstres de la main (le serveur vérifie les Niveaux et les zones). */
+    private void beginPendulum(DuelView v, int me) {
+        Set<Integer> hand = new HashSet<>();
+        for (CardView c : v.cards()) {
+            if (c.zone() != ZoneType.HAND || c.controller() != me || c.hidden()) continue;
+            CardInfo info = info(c.cardId());
+            if (info != null && info.isMonster() && !info.needsSpecialProcedure()) hand.add(c.uid());
+        }
+        beginPick(hand, 1, Math.min(5, hand.size()), chosen -> send(new Action.PendulumSummon(chosen)), Mode.PENDULUM);
+    }
+
+    /** Clic sur son Extra Deck : panneau de ses cartes ; choisir un Synchro / Xyz / Lien lance le choix des matériels. */
+    private void openExtraDeck() {
+        DuelView v = duel.view();
+        if (v == null || duel.isSpectator()) return;
+        int me = duel.bottomPlayer();
+        selectShown.clear();
+        for (CardView c : v.cards())
+            if (c.zone() == ZoneType.EXTRA_DECK && c.controller() == me) selectShown.put(c.uid(), c.cardId());
+        if (selectShown.isEmpty()) return;
+        selectTitle = "ygocraft.ui.extra_deck";
+        beginPick(new HashSet<>(selectShown.keySet()), 1, 1, chosen -> beginMaterials(chosen.getFirst()), Mode.EXTRA_VIEW);
+    }
+
+    private void beginMaterials(int extraUid) {
+        DuelPrompt p = duel.prompt();
+        DuelView v = duel.view();
+        CardView card = duel.card(extraUid);
+        CardInfo info = card == null || card.hidden() ? null : info(card.cardId());
+        boolean procedure = info != null && java.util.Set.of("synchro", "xyz", "link").contains(info.subtype());
+        if (!procedure || p == null || p.kind() != PromptKind.OPEN || !v.phase().startsWith("MAIN")) return;   // simple consultation
+        Set<Integer> mine = new HashSet<>();
+        for (CardView c : v.cards())
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer() && c.faceUp()) mine.add(c.uid());
+        if (mine.isEmpty()) return;
+        beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
+                Mode.MATERIALS);
+    }
+
+    /** Pour les tests : ouvre le panneau de l'Extra Deck. */
+    public void testOpenExtraDeck() { openExtraDeck(); }
+
     // =========================================================================== choix pendant la résolution
 
     private final Map<Integer, Long> selectShown = new java.util.LinkedHashMap<>();
@@ -758,6 +819,12 @@ public final class DuelScreen extends Screen {
         g.outline(ok.x(), ok.y(), ok.w(), ok.h(), ready ? 0xFF6A7FA8 : 0xFF3A3F4A);
         g.centeredText(font, Component.translatable("ygocraft.prompt.confirm"), ok.x() + ok.w() / 2, ok.y() + 5, ready ? TEXT : DIM);
         buttons.add(new UiButton(ok, Component.translatable("ygocraft.prompt.confirm"), () -> { if (ready) confirmPicks(); }));
+        if (mode == Mode.EXTRA_VIEW) {                                // simple consultation : bouton Fermer
+            Rect close = new Rect(px + pw - 22, py + 4, 18, 14);
+            g.fill(close.x(), close.y(), close.x() + close.w(), close.y() + close.h(), close.contains(mx, my) ? BUTTON_HOVER : BUTTON);
+            g.centeredText(font, "x", close.x() + close.w() / 2, close.y() + 3, TEXT);
+            buttons.add(new UiButton(close, Component.literal("x"), this::endPick));
+        }
     }
 
     /** Pour les tests : uids proposés dans le panneau de choix. */
@@ -779,7 +846,11 @@ public final class DuelScreen extends Screen {
         for (UiButton b : List.copyOf(buttons)) {
             if (b.rect().contains(x, y)) { b.onClick().run(); return true; }
         }
-        if (mode == Mode.SELECT) {                                   // panneau de choix : seules ses cartes réagissent
+        if (mode == Mode.IDLE) {                                      // clic sur son Extra Deck : voir / Invoquer
+            Rect extraPile = layout.slot(true, ZoneType.EXTRA_DECK, 0);
+            if (extraPile != null && extraPile.contains(x, y)) { openExtraDeck(); return true; }
+        }
+        if (mode == Mode.SELECT || mode == Mode.EXTRA_VIEW) {      // panneau de choix : seules ses cartes réagissent
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet()) {
                 if (!e.getValue().contains(x, y)) continue;
                 int uid = e.getKey();

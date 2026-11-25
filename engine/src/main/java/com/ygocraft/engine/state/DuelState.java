@@ -97,6 +97,13 @@ public final class DuelState {
                 requireFree(dest.monsterZones, sequence)[sequence] = c;
             }
             case SPELL_TRAP_ZONE -> requireFree(dest.spellTrapZones, sequence)[sequence] = c;
+            case OVERLAY -> {                                                  // unité de matériel : sequence = uid du Xyz
+                CardInstance holder = byUid.get(sequence);
+                if (holder == null || holder.zone() != ZoneType.MONSTER_ZONE) throw new IllegalStateException("no Xyz monster " + sequence);
+                holder.overlay.add(c);
+                c.place(to, holder.controller(), sequence);
+                return c;
+            }
             case FIELD_ZONE -> {
                 if (dest.fieldZone != null) throw new IllegalStateException("field zone occupied");
                 dest.fieldZone = c;
@@ -131,6 +138,7 @@ public final class DuelState {
             case MONSTER_ZONE -> p.monsterZones[c.sequence()] = null;
             case SPELL_TRAP_ZONE -> p.spellTrapZones[c.sequence()] = null;
             case FIELD_ZONE -> p.fieldZone = null;
+            case OVERLAY -> byUid.get(c.sequence()).overlay.remove(c);
             default -> players[c.owner].listFor(c.zone()).remove(c);
         }
     }
@@ -157,7 +165,7 @@ public final class DuelState {
         turnPlayer = player;
         priorityPlayer = player;
         consecutivePasses = 0;
-        for (PlayerState p : players) p.normalSummonUsed = false;
+        for (PlayerState p : players) { p.normalSummonUsed = false; p.pendulumSummonUsed = false; }
         for (CardInstance c : byUid.values()) c.resetTurnFlags();
     }
 
@@ -176,9 +184,11 @@ public final class DuelState {
     public DuelView viewFor(int viewer) {
         List<CardView> cards = new ArrayList<>();
         for (CardInstance c : byUid.values()) {
-            if (c.zone() == ZoneType.DECK || c.zone() == ZoneType.EXTRA_DECK) continue; // tailles seulement
+            if (c.zone() == ZoneType.DECK) continue;                                      // taille seulement
+            // Extra Deck : son propriétaire le voit ; les autres ne voient que les Pendules face recto
+            if (c.zone() == ZoneType.EXTRA_DECK && c.owner != viewer && !c.isFaceUp()) continue;
             boolean ownSecret = viewer == c.controller()
-                    && (c.zone() == ZoneType.HAND || c.zone().isOnField());
+                    && (c.zone() == ZoneType.HAND || c.zone().isOnField() || c.zone() == ZoneType.EXTRA_DECK);
             boolean visible = ownSecret || (c.isFaceUp() && c.zone() != ZoneType.HAND);
             boolean monster = c.zone() == ZoneType.MONSTER_ZONE;
             cards.add(new CardView(c.uid, visible ? c.data.id() : CardView.HIDDEN, c.controller(), c.zone(),

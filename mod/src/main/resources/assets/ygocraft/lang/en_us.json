@@ -1,4 +1,10 @@
 {
+  "ygocraft.ui.action.pendulum": "Pendulum Summon",
+  "ygocraft.ui.pick.materials": "Materials: %s / %s (at least 1)",
+  "ygocraft.ui.pick.pendulum": "Monsters to Pendulum Summon: %s / %s",
+  "ygocraft.ui.extra_deck": "Your Extra Deck (Synchro / Xyz / Link: pick one, then its materials)",
+  "ygocraft.duel.error.materials": "These materials do not fit this monster.",
+  "ygocraft.duel.error.pendulum_scales": "Pendulum Summon impossible: you need 2 Scales, and Levels strictly between them.",
   "ygocraft.ui.zone.emz": "Extra Zone",
   "ygocraft.ui.zone.pendulum": "Pendulum",
   "ygocraft.select.fusion_monster": "Choose the Fusion Monster to Summon",

@@ -33,25 +33,39 @@ public final class ExtraDeckZones {
      * @param faceUpPendulum le monstre est un Pendule face recto de l'Extra Deck (revenu là après avoir quitté le terrain)
      */
     public static List<Integer> allowed(DuelState state, int player, CardData monster, boolean faceUpPendulum) {
-        PlayerState ps = state.player(player);
+        return allowed(state, player, monster, faceUpPendulum, Set.of());
+    }
+
+    /**
+     * Comme {@link #allowed(DuelState, int, CardData, boolean)}, en considérant que les monstres {@code leaving}
+     * (uids : les matériels) ont déjà quitté le terrain — leurs zones sont libres et leurs flèches ne comptent plus.
+     */
+    public static List<Integer> allowed(DuelState state, int player, CardData monster, boolean faceUpPendulum, Set<Integer> leaving) {
+        PlayerState ps = state.player(player), opp = state.player(DuelState.opponentOf(player));
         boolean restricted = monster.monster().isLink() || (faceUpPendulum && monster.monster().isPendulum());
         Set<Integer> out = new LinkedHashSet<>();
-        Set<Integer> linked = linkedMainZones(state, player);
+        Set<Integer> linked = linkedMainZones(state, player, leaving);
         for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) {
-            if (ps.monsterZone(i) != null) continue;
+            if (occupied(ps.monsterZone(i), leaving)) continue;
             if (!restricted || linked.contains(i)) out.add(i);
         }
-        if (!ps.usesExtraMonsterZone()) {
-            for (int s : new int[]{PlayerState.EMZ_LEFT, PlayerState.EMZ_RIGHT})
-                if (state.emzFree(player, s)) out.add(s);
+        boolean usesEmz = occupied(ps.monsterZone(PlayerState.EMZ_LEFT), leaving) || occupied(ps.monsterZone(PlayerState.EMZ_RIGHT), leaving);
+        if (!usesEmz) {
+            if (!occupied(opp.monsterZone(PlayerState.EMZ_RIGHT), leaving)) out.add(PlayerState.EMZ_LEFT);
+            if (!occupied(opp.monsterZone(PlayerState.EMZ_LEFT), leaving)) out.add(PlayerState.EMZ_RIGHT);
         }
         return new ArrayList<>(out);
     }
 
+    private static boolean occupied(CardInstance c, Set<Integer> leaving) { return c != null && !leaving.contains(c.uid); }
+
     /** Zones principales de {@code player} pointées par une flèche Lien (de n'importe quel monstre Lien face recto). */
-    public static Set<Integer> linkedMainZones(DuelState state, int player) {
+    public static Set<Integer> linkedMainZones(DuelState state, int player) { return linkedMainZones(state, player, Set.of()); }
+
+    public static Set<Integer> linkedMainZones(DuelState state, int player, Set<Integer> leaving) {
         Set<Integer> out = new LinkedHashSet<>();
         for (CardInstance c : state.allCards()) {
+            if (leaving.contains(c.uid)) continue;
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || !c.data.isMonster() || !c.data.monster().isLink()) continue;
             int[] pos = position(player, c);
             boolean mine = c.controller() == player;

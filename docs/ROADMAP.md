@@ -30,7 +30,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 7b. [x] **Table de duel** (bloc à poser, deux places, lancement du duel à proximité, spectateurs dans le rayon `spectator_range`). — fait : clic droit = s’asseoir, 2 places = duel, clic pendant un duel = observer, Maj+clic seul = entraînement contre le bot ; offerte à la bienvenue.
 8. [x] **Échanges** entre joueurs (écran, verrou anti-arnaque, réconciliation des decks). — fait : `/ygo trade <joueur>` + [Accepter], écran d’échange (cartes + pièces), Prêt puis Confirmer avec verrou de 3 s, échange atomique, decks réconciliés.
 9. [x] Moteur : fenêtres de réponse dans toutes les (sous-)étapes, SEGOC, rejeu d'attaque, limite de main (6). — fait : fenêtres ouvertes seulement si quelqu’un peut répondre (comme Master Duel), rejeu, SEGOC (tour d’abord, obligatoires avant optionnels), défausse au choix en End Phase.
-9b. [ ] **Toutes les mécaniques d'invocation** (demande utilisateur : à prévoir dès maintenant dans le moteur, même si les
+9b. [x] **Toutes les mécaniques d'invocation** (demande utilisateur : à prévoir dès maintenant dans le moteur, même si les
         extensions qui les utilisent viendront plus tard) :
         - données de carte : Rang (Xyz), Note Lien + flèches (Lien), Échelle Pendule, matériels requis (texte → script) ;
         - zones : 2 zones Monstre Extra (règles Lien), zones Pendule (dans les zones Magie/Piège 1 et 5) ;
@@ -50,8 +50,12 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
         - [x] 9b-3 : zones Monstre Extra + zones Pendule (Master Rule 5), placement depuis l'Extra Deck.
               Fait : zones Extra partagées (une par joueur), `ExtraDeckZones` (révision 2020, flèches Lien des deux joueurs),
               Échelles Pendule (glisser sur la zone), Pendule détruit → Extra Deck, rangée centrale à l'écran.
-        - [ ] 9b-4 : procédures Synchro / Xyz (unités de matériel, détachement) / Lien (flèches, zones pointées) /
+        - [x] 9b-4 : procédures Synchro / Xyz (unités de matériel, détachement) / Lien (flèches, zones pointées) /
               Pendule (Échelles posées, Invocation Pendule une fois par tour) : actions + tests + UI.
+              Fait : `Action.ProcedureSummon` (Synchro / Xyz / Lien, mécanique selon le cadre, zones Master Rule 5 en
+              comptant les zones libérées), unités de matériel Xyz (zone OVERLAY, détachement, Cimetière avec le Xyz),
+              Lien toujours en attaque, `Action.PendulumSummon` (une fois par tour, main + Pendules face recto de l'Extra
+              Deck) ; écran : clic sur l'Extra Deck → panneau → matériels ; bouton « Invocation Pendule ».
 10. [ ] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
         Two-Pronged Attack, Exodia (victoire spéciale).
 11. [ ] Handshake de version client/serveur (message clair + lien de téléchargement).

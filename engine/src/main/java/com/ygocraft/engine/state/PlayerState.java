@@ -24,6 +24,7 @@ public final class PlayerState {
     final CardInstance[] spellTrapZones = new CardInstance[SPELL_TRAP_ZONES];
     CardInstance fieldZone;
     boolean normalSummonUsed;
+    boolean pendulumSummonUsed;
 
     PlayerState(int index, int lifePoints) {
         this.index = index;
@@ -41,6 +42,8 @@ public final class PlayerState {
     public CardInstance fieldZone() { return fieldZone; }
     public boolean normalSummonUsed() { return normalSummonUsed; }
     public void setNormalSummonUsed(boolean used) { normalSummonUsed = used; }
+    public boolean pendulumSummonUsed() { return pendulumSummonUsed; }
+    public void setPendulumSummonUsed(boolean used) { pendulumSummonUsed = used; }
 
     public List<CardInstance> monsters() {
         List<CardInstance> out = new ArrayList<>();

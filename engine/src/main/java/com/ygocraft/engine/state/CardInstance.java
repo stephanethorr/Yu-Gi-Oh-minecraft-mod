@@ -2,6 +2,9 @@ package com.ygocraft.engine.state;
 
 import com.ygocraft.engine.card.CardData;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Exemplaire physique d'une carte pendant un duel. {@code uid} est unique dans le duel et
  * n'est PAS l'ID de la carte : c'est ce que le réseau utilise pour désigner une carte, ce qui
@@ -28,6 +31,7 @@ public final class CardInstance {
     private int defModifier;
     private Integer equippedToUid;
     private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
+    final List<CardInstance> overlay = new ArrayList<>();   // unités de matériel Xyz attachées à cette carte
 
     CardInstance(int uid, CardData data, int owner, ZoneType zone) {
         this.uid = uid;
@@ -48,6 +52,8 @@ public final class CardInstance {
     public int attacksThisTurn() { return attacksThisTurn; }
     public Integer equippedToUid() { return equippedToUid; }
     public boolean properlySummoned() { return properlySummoned; }
+    /** Unités de matériel Xyz attachées (vide pour les autres cartes). */
+    public List<CardInstance> overlayUnits() { return List.copyOf(overlay); }
 
     public int currentAtk() {
         int base = data.monster().atk();
@@ -76,6 +82,9 @@ public final class CardInstance {
         this.controller = controller;
         this.sequence = sequence;
         if (leavingField) resetOnLeaveField();
+        if (zone == ZoneType.OVERLAY) { this.sequence = sequence; faceUp = true; }   // séquence = uid du monstre Xyz porteur
+        // dans l'Extra Deck, seuls les monstres Pendule revenus du terrain sont face recto
+        if (zone == ZoneType.EXTRA_DECK && !(leavingField && data.isMonster() && data.monster().isPendulum())) faceUp = false;
     }
 
     void resetTurnFlags() {

@@ -74,4 +74,10 @@ public interface EffectContext {
      * dont le total des Niveaux doit être au moins (ou exactement, si {@code exactLevels}) son Niveau.
      */
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
+
+    /** Nombre d'unités de matériel attachées à un monstre Xyz. */
+    int overlayCount(CardInstance xyz);
+
+    /** Détache {@code count} unités de matériel (vers le Cimetière), typiquement comme coût. @return false si impossible. */
+    boolean detachMaterials(CardInstance xyz, int count);
 }

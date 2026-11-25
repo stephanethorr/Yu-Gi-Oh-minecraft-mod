@@ -164,6 +164,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("07_attaque_animee");
             ctx.waitTicks(40);
             ctx.takeScreenshot("08_apres_attaque");
+            // panneau de l'Extra Deck : ne doit jamais planter, même vide (deck sans Extra Deck)
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testOpenExtraDeck());
+            ctx.waitTicks(3);
             var log = YgoClientNetworking.DUEL.eventLog();
             boolean attacked = log.subList(Math.min(logBefore, log.size()), log.size()).stream().anyMatch(ev ->
                     ev instanceof com.ygocraft.engine.event.DuelEvent.AttackDeclared a && a.attackerUid() == attacker);

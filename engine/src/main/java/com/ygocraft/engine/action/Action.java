@@ -71,4 +71,17 @@ public sealed interface Action {
      * ou de droite ({@code zone = 4}). Comme une Magie sans effet, cela ne crée pas de chaîne.
      */
     record ActivatePendulumScale(int handUid, int zone) implements Action {}
+
+    /**
+     * Invocation Synchro, Xyz ou Lien du monstre {@code extraUid} (Extra Deck) avec ces matériels (monstres face recto
+     * contrôlés). La mécanique est déduite du cadre de la carte. {@code zone} = case voulue ou {@link #ANY_ZONE}.
+     */
+    record ProcedureSummon(int extraUid, List<Integer> materialUids, int zone) implements Action {
+        public ProcedureSummon { materialUids = List.copyOf(materialUids); }
+    }
+
+    /** Invocation Pendule (une fois par tour) : monstres de la main et/ou Pendules face recto de l'Extra Deck. */
+    record PendulumSummon(List<Integer> uids) implements Action {
+        public PendulumSummon { uids = List.copyOf(uids); }
+    }
 }

@@ -1,4 +1,10 @@
 {
+  "ygocraft.ui.action.pendulum": "Invocation Pendule",
+  "ygocraft.ui.pick.materials": "Matériels : %s / %s (au moins 1)",
+  "ygocraft.ui.pick.pendulum": "Monstres à Invoquer par Pendule : %s / %s",
+  "ygocraft.ui.extra_deck": "Votre Extra Deck (Synchro / Xyz / Lien : choisissez-en un puis ses matériels)",
+  "ygocraft.duel.error.materials": "Ces matériels ne conviennent pas à ce monstre.",
+  "ygocraft.duel.error.pendulum_scales": "Invocation Pendule impossible : il faut 2 Échelles, et des Niveaux strictement entre elles.",
   "ygocraft.ui.zone.emz": "Zone Extra",
   "ygocraft.ui.zone.pendulum": "Pendule",
   "ygocraft.select.fusion_monster": "Choisissez le monstre Fusion à Invoquer",
