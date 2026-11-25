@@ -41,8 +41,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -69,7 +69,8 @@ public final class ProtocolCodec {
                 writeFilter(w, p.filter());
                 w.varLong(enumMask(p.availableAttributes())).varLong(enumMask(p.availableRaces())).varLong(levelMask(p.availableLevels()))
                         .list(p.entries(), (ww, e) -> ww.varLong(e.cardId()).varInt(e.count()))
-                        .list(List.copyOf(p.availableSets()), WireWriter::string).list(List.copyOf(p.availableRarities()), WireWriter::string);
+                        .list(List.copyOf(p.availableSets()), WireWriter::string).list(List.copyOf(p.availableRarities()), WireWriter::string)
+                        .varInt(p.surplusCards());
             }
             case Message.DeckEdit e -> w.varInt(DECK_EDIT).enumOrNull(e.op()).string(e.deckId()).string(e.name())
                     .varLong(e.cardId()).enumOrNull(e.section());
@@ -87,6 +88,8 @@ public final class ProtocolCodec {
             case Message.ChallengeRequest c -> w.varInt(CHALLENGE_REQUEST).string(c.targetUuid()).enumOrNull(c.kind());
             case Message.SetSleeve s -> w.varInt(SET_SLEEVE).string(s.sleeveId());
             case Message.WalletState s -> w.varInt(WALLET_STATE).varLong(s.balance());
+            case Message.SellSurplus s -> w.varInt(SELL_SURPLUS).varLong(s.cardId()).bool(s.wholeCard()).bool(s.all());
+            case Message.SurplusSold s -> w.varInt(SURPLUS_SOLD).varInt(s.sold()).varLong(s.credited()).string(s.errorKey());
             case Message.DuelSleeves s -> w.varInt(DUEL_SLEEVES).string(s.duelId()).string(s.sleeve0()).string(s.sleeve1());
             case Message.ChallengeAnswer a -> w.varInt(CHALLENGE_ANSWER).enumOrNull(a.kind()).bool(a.accept());
             case Message.ChallengeOffer o -> w.varInt(CHALLENGE_OFFER).string(o.fromName()).enumOrNull(o.kind()).varInt(o.seconds());
@@ -135,7 +138,7 @@ public final class ProtocolCodec {
             case COLLECTION_PAGE -> new Message.CollectionPage(r.bool(), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt(),
                     r.varLong(), readFilter(r), enumSet(r.varLong(), Attribute.class), enumSet(r.varLong(), MonsterRace.class),
                     levels(r.varLong()), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())),
-                    Set.copyOf(r.list(WireReader::string)), Set.copyOf(r.list(WireReader::string)));
+                    Set.copyOf(r.list(WireReader::string)), Set.copyOf(r.list(WireReader::string)), r.varInt());
             case DECK_EDIT -> new Message.DeckEdit(r.enumValue(Message.DeckOp.class), r.string(), r.string(), r.varLong(),
                     r.enumValue(com.ygocraft.core.deck.DeckEditor.Section.class));
             case DECK_STATE -> new Message.DeckState(
@@ -150,6 +153,8 @@ public final class ProtocolCodec {
             case CHALLENGE_REQUEST -> new Message.ChallengeRequest(r.string(), r.enumValue(Message.ChallengeKind.class));
             case SET_SLEEVE -> new Message.SetSleeve(r.string());
             case WALLET_STATE -> new Message.WalletState(r.varLong());
+            case SELL_SURPLUS -> new Message.SellSurplus(r.varLong(), r.bool(), r.bool());
+            case SURPLUS_SOLD -> new Message.SurplusSold(r.varInt(), r.varLong(), r.string());
             case DUEL_SLEEVES -> new Message.DuelSleeves(r.string(), r.string(), r.string());
             case CHALLENGE_ANSWER -> new Message.ChallengeAnswer(r.enumValue(Message.ChallengeKind.class), r.bool());
             case CHALLENGE_OFFER -> new Message.ChallengeOffer(r.string(), r.enumValue(Message.ChallengeKind.class), r.varInt());

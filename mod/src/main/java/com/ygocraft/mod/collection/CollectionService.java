@@ -47,6 +47,6 @@ public final class CollectionService {
         YgoNetworking.send(player, new Message.CollectionPage(open, p.page(), p.pageCount(), p.matching(), p.totalCards(),
                 p.uniqueCards(), wallet, filter, p.availableAttributes(), p.availableRaces(), p.availableLevels(),
                 p.entries().stream().map(e -> new Message.CollectionEntry(e.cardId(), e.count())).toList(),
-                p.availableSets(), p.availableRarities()));
+                p.availableSets(), p.availableRarities(), com.ygocraft.core.economy.SurplusSale.totalSurplus(snapshot)));
     }
 }

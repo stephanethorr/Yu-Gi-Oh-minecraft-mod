@@ -46,7 +46,7 @@ import java.util.Set;
 public final class BinderScreen extends Screen {
     private static final int BG = 0xFF0E1118, PANEL = 0xE0101420, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D,
             BUTTON = 0xFF2E3B55, BUTTON_HOVER = 0xFF41557D, BUTTON_ON = 0xFF8A6A1E, FILTER_BG = 0xFF141A28,
-            RED = 0xFFFF6B6B, GREEN = 0xFF7CE08A;
+            RED = 0xFFFF6B6B, GREEN = 0xFF7CE08A, SURPLUS = 0xFFFF9F40;
     private static final int TAB_Y = 6, TAB_H = 14, DECK_ROW_H = 10;
     private static final int COLS = 10, ROWS = 4, BAR_Y = 28, BAR_H = 16, CHIP_H = 11, ROW_STEP = 13;
     private static final CardKind[] KINDS = CardKind.values();
@@ -85,6 +85,13 @@ public final class BinderScreen extends Screen {
     private String shownError;
     private long errorUntil;
 
+    // ---- onglet Collection : vente des exemplaires en trop (au-delà de 3)
+    private long focusCard;                      // carte cliquée (détail + bouton « Vendre 1 »)
+    private boolean confirmSellAll;
+    private Component sellStatus;
+    private boolean sellStatusError;
+    private long sellStatusUntil;
+
     public BinderScreen(Message.CollectionPage first) {
         this(first, first.filter(), false, null);
     }
@@ -100,6 +107,25 @@ public final class BinderScreen extends Screen {
 
     /** Nouvelle page reçue du serveur. */
     public void update(Message.CollectionPage p) { this.page = p; }
+
+    /** Réponse du serveur à une vente d'exemplaires en trop : message en bas d'écran et page rafraîchie. */
+    public void sold(Message.SurplusSold s) {
+        confirmSellAll = false;
+        sellStatusError = !s.errorKey().isEmpty();
+        sellStatus = sellStatusError ? Component.translatable(s.errorKey())
+                : Component.translatable("ygocraft.binder.sell.done", s.sold(), WalletHud.format(s.credited()));
+        sellStatusUntil = System.currentTimeMillis() + 4000;
+        request(page.page());
+    }
+
+    private void sell(long cardId, boolean all) {
+        YgoClientNetworking.send(new Message.SellSurplus(cardId, false, all));
+    }
+
+    private int ownedOnPage(long id) {
+        for (Message.CollectionEntry e : page.entries()) if (e.cardId() == id) return e.count();
+        return 0;
+    }
 
     /** Nouvel état des decks reçu du serveur. */
     public void update(Message.DeckState d) {
@@ -253,7 +279,8 @@ public final class BinderScreen extends Screen {
             else if (hovered >= 0 && info(page.entries().get(hovered).cardId()) != null)
                 g.text(font, font.plainSubstrByWidth(info(page.entries().get(hovered).cardId()).name(), bw), bx, py + 5, GOLD, false);
         } else {
-            drawDetail(g, sidePanel(), hovered >= 0 ? page.entries().get(hovered).cardId() : 0);
+            drawDetail(g, sidePanel(), hovered >= 0 ? page.entries().get(hovered).cardId() : focusCard);
+            drawSellBar(g, gridX + 250, gridX + gridW, py);
         }
         drawButtons(g, buttons, mouseX, mouseY);
         if (deckMode && !filtersOpen) {                  // éditeur de deck : bulle de détail de la carte survolée
@@ -269,6 +296,38 @@ public final class BinderScreen extends Screen {
         }
         if (filtersOpen) { g.nextStratum(); drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
         super.extractRenderState(g, mouseX, mouseY, partialTick);   // champ de recherche
+    }
+
+    /**
+     * Bas de l'onglet Collection (à droite des pages) : « Vendre 1 » pour la carte cliquée si elle a plus de 3
+     * exemplaires, « Vendre le surplus » (toutes les cartes, avec confirmation), et le résultat de la dernière vente.
+     */
+    private void drawSellBar(GuiGraphicsExtractor g, int left, int right, int py) {
+        int x = right;
+        if (page.surplusCards() > 0) {
+            int n = page.surplusCards();
+            Component label = confirmSellAll
+                    ? Component.translatable("ygocraft.binder.sell.confirm_all", n, WalletHud.format(n))
+                    : Component.translatable("ygocraft.binder.sell.all", n);
+            int w = font.width(label) + 10;
+            boolean confirming = confirmSellAll;
+            buttons.add(new UiButton("sell:all", new Rect(x - w, py, w, 18), label, confirming,
+                    () -> { if (confirming) sell(0, true); else confirmSellAll = true; }));
+            x -= w + 4;
+        }
+        int owned = focusCard == 0 ? 0 : ownedOnPage(focusCard);
+        if (owned > 3) {
+            Component label = Component.translatable("ygocraft.binder.sell.one");
+            int w = font.width(label) + 10;
+            long id = focusCard;
+            buttons.add(new UiButton("sell:one", new Rect(x - w, py, w, 18), label, false, () -> sell(id, false)));
+            x -= w + 4;
+        }
+        Component status = sellStatus != null && System.currentTimeMillis() < sellStatusUntil ? sellStatus
+                : page.surplusCards() > 0 && owned <= 3 ? Component.translatable("ygocraft.binder.sell.hint") : null;
+        if (status != null && x - left > 20)
+            g.text(font, font.plainSubstrByWidth(status.getString(), x - left - 4), left, py + 5,
+                    sellStatus != null && status == sellStatus ? (sellStatusError ? RED : GREEN) : DIM, false);
     }
 
     /** Statistiques de la ligne de titre, version courte puis tronquée si la place manque (onglets à droite). */
@@ -518,7 +577,8 @@ public final class BinderScreen extends Screen {
         String count = "x" + e.count();
         int bw = font.width(count) + 6;
         g.fill(r.x() + r.w() - bw - 1, r.y() + r.h() - 12, r.x() + r.w() - 1, r.y() + r.h() - 1, 0xD0000000);
-        g.text(font, count, r.x() + r.w() - bw + 2, r.y() + r.h() - 10, e.count() >= 3 ? GOLD : TEXT, false);
+        g.text(font, count, r.x() + r.w() - bw + 2, r.y() + r.h() - 10, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, false);
+        if (!deckMode && e.cardId() == focusCard) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, GOLD);   // carte cliquée
         int used = inDeck.getOrDefault(e.cardId(), 0);
         if (used > 0) {                                        // exemplaires déjà dans le deck édité
             String u = String.valueOf(used);
@@ -738,6 +798,7 @@ public final class BinderScreen extends Screen {
         if (deckMode && decks != null)
             for (List<Long> sec : List.of(decks.main(), decks.extra(), decks.side())) for (long c : sec) if (c == id) inDeck++;
         Component line = owned >= 0 ? Component.translatable("ygocraft.binder.owned", owned) : Component.empty();
+        if (owned > 3) line = line.copy().append(" · ").append(Component.translatable("ygocraft.binder.surplus", owned - 3));
         if (deckMode && decks != null && !selectedId().isEmpty())
             line = line.copy().append(owned >= 0 ? " · " : "").append(Component.translatable("ygocraft.binder.in_deck", inDeck));
         return line;
@@ -773,6 +834,16 @@ public final class BinderScreen extends Screen {
                                 addToSide ? DeckEditor.Section.SIDE : DeckEditor.Section.MAIN);
                         return true;
                     }
+                }
+            }
+        }
+        if (!deckMode) {                                   // Collection : clic = choisir la carte (détail, « Vendre 1 »)
+            for (int i = 0; i < cellRects.size() && i < page.entries().size(); i++) {
+                if (cellRects.get(i).contains(event.x(), event.y())) {
+                    long id = page.entries().get(i).cardId();
+                    focusCard = focusCard == id ? 0 : id;
+                    confirmSellAll = false;
+                    return true;
                 }
             }
         }
@@ -862,6 +933,13 @@ public final class BinderScreen extends Screen {
     public void testDeckName(String name) { if (nameBox != null) nameBox.setValue(name); }
 
     public boolean testIsGallery() { return deckMode && gallery; }
+
+    /** Tests client : exemplaires en trop dans toute la collection, et message de la dernière vente. */
+    public int testSurplus() { return page.surplusCards(); }
+
+    public String testSellStatus() { return sellStatus == null ? "" : sellStatus.getString(); }
+
+    public long testFocusedCard() { return focusCard; }
 
     public CollectionQuery.Filter testFilter() { return filter; }
 

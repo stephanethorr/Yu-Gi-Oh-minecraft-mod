@@ -73,6 +73,10 @@ public final class YgoClientNetworking {
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.contents(contents);
                 return;
             }
+            if (msg instanceof Message.SurplusSold sold) {             // vente des exemplaires en trop
+                if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.sold(sold);
+                return;
+            }
             if (msg instanceof Message.WalletState wallet) {           // solde affiché à droite de l'inventaire
                 com.ygocraft.mod.client.screen.WalletHud.set(wallet.balance());
                 return;

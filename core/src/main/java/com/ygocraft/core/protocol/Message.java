@@ -58,8 +58,10 @@ public sealed interface Message {
     record CollectionPage(boolean open, int page, int pageCount, int matching, int totalCards, int uniqueCards,
                           long wallet, CollectionQuery.Filter filter, Set<Attribute> availableAttributes,
                           Set<MonsterRace> availableRaces, Set<Integer> availableLevels,
-                          List<CollectionEntry> entries, Set<String> availableSets, Set<String> availableRarities) implements S2C {
+                          List<CollectionEntry> entries, Set<String> availableSets, Set<String> availableRarities,
+                          int surplusCards) implements S2C {
         public CollectionPage {
+            surplusCards = Math.max(0, surplusCards);
             entries = List.copyOf(entries);
             availableSets = availableSets == null ? Set.of() : Set.copyOf(availableSets);
             availableRarities = availableRarities == null ? Set.of() : Set.copyOf(availableRarities);
@@ -72,8 +74,13 @@ public sealed interface Message {
                               long wallet, CollectionQuery.Filter filter, Set<Attribute> availableAttributes,
                               Set<MonsterRace> availableRaces, Set<Integer> availableLevels, List<CollectionEntry> entries) {
             this(open, page, pageCount, matching, totalCards, uniqueCards, wallet, filter, availableAttributes, availableRaces,
-                    availableLevels, entries, Set.of(), Set.of());
+                    availableLevels, entries, Set.of(), Set.of(), 0);
         }
+    }
+
+    /** Résultat d'une vente d'exemplaires en trop ({@code errorKey} vide si réussie). */
+    record SurplusSold(int sold, long credited, String errorKey) implements S2C {
+        public SurplusSold { errorKey = errorKey == null ? "" : errorKey; }
     }
 
     /** Résumé d'un deck pour la liste du Classeur ({@code valid} = utilisable en duel tel quel). */
@@ -132,6 +139,12 @@ public sealed interface Message {
 
     /** Pochette choisie par le joueur (identifiant de {@code Sleeves} ; validée par le serveur). */
     record SetSleeve(String sleeveId) implements C2S {}
+
+    /**
+     * Vendre des exemplaires en trop (au-delà de 3) contre 1 point chacun : {@code all} = tout le surplus de la
+     * collection, sinon 1 exemplaire de {@code cardId} ({@code wholeCard} = tout le surplus de cette carte).
+     */
+    record SellSurplus(long cardId, boolean wholeCard, boolean all) implements C2S {}
 
     /** Pochettes des deux joueurs d'un duel (place 0, place 1), pour dessiner le dos de leurs cartes. */
     record DuelSleeves(String duelId, String sleeve0, String sleeve1) implements S2C {}

@@ -373,6 +373,57 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("38_inventaire_solde");
             ctx.setScreen(() -> null);
 
+            // ---------------------------------------------------------------- Classeur : vendre les exemplaires en trop
+            world.getServer().runOnServer(server ->
+                    com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);
+            long extraCard = ctx.computeOnClient(mc -> binder(mc).page().entries().getFirst().cardId());
+            long[] beforeSale = world.getServer().computeOnServer(server -> {
+                var profile = com.ygocraft.mod.profile.ProfileManager.get()
+                        .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow();
+                profile.lock().lock();
+                try {
+                    profile.addCards(extraCard, 6);
+                    return new long[]{profile.count(extraCard), profile.wallet()};
+                } finally {
+                    profile.lock().unlock();
+                }
+            });
+            world.getServer().runOnServer(server ->
+                    com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
+            ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b && b.testSurplus() >= 6, 100);
+            ctx.waitTicks(5);
+            boolean focused = ctx.computeOnClient(mc -> {
+                var entries = binder(mc).page().entries();
+                for (int i = 0; i < entries.size(); i++)
+                    if (entries.get(i).cardId() == extraCard) return binder(mc).testClickCell(i);
+                return false;
+            });
+            if (!focused) throw new AssertionError("Carte en trop introuvable sur la page du Classeur");
+            ctx.waitTicks(2);
+            if (!ctx.computeOnClient(mc -> binder(mc).testClick("sell:one"))) throw new AssertionError("Bouton « Vendre 1 » absent");
+            ctx.waitFor(mc -> !binder(mc).testSellStatus().isEmpty(), 100);
+            ctx.waitTicks(10);
+            long[] afterOne = world.getServer().computeOnServer(server -> {
+                var profile = com.ygocraft.mod.profile.ProfileManager.get()
+                        .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow();
+                return new long[]{profile.count(extraCard), profile.wallet()};
+            });
+            if (afterOne[0] != beforeSale[0] - 1 || afterOne[1] != beforeSale[1] + 1)
+                throw new AssertionError("Vendre 1 : " + java.util.Arrays.toString(beforeSale) + " -> " + java.util.Arrays.toString(afterOne));
+            ctx.runOnClient(mc -> binder(mc).testClick("sell:all"));      // 1er clic : demande de confirmation
+            ctx.waitTicks(2);
+            ctx.takeScreenshot("39_classeur_vendre_surplus");
+            if (!ctx.computeOnClient(mc -> binder(mc).testClick("sell:all"))) throw new AssertionError("Bouton « Vendre le surplus » absent");
+            ctx.waitFor(mc -> binder(mc).testSurplus() == 0, 100);
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("39b_classeur_surplus_vendu");
+            int maxCopies = world.getServer().computeOnServer(server -> com.ygocraft.mod.profile.ProfileManager.get()
+                    .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow()
+                    .collectionView().values().stream().mapToInt(Integer::intValue).max().orElse(0));
+            if (maxCopies > 3) throw new AssertionError("Après « Vendre le surplus », une carte a encore " + maxCopies + " exemplaires");
+            ctx.setScreen(() -> null);
+
             // ---------------------------------------------------------------- modèles 3D du Classeur et du Duel Disk
             ctx.setScreen(() -> null);
             world.getServer().runOnServer(server -> {
