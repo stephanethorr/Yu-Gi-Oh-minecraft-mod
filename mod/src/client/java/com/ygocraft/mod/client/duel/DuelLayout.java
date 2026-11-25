@@ -22,31 +22,39 @@ public final class DuelLayout {
 
     private final Map<Slot, Rect> slots = new LinkedHashMap<>();
     public final Rect detailPanel, actionArea, chainPanel, phaseBar, promptBox, myLp, oppLp, myHand, oppHand;
-    public final int cardW, cardH;
+    public final int cardW, cardH, gap;
+    /** Zones Monstre Extra : séquences 5 et 6 (vues par leur contrôleur ; la 5 de l'un est la 6 de l'autre). */
+    public static final int EMZ_LEFT = 5, EMZ_RIGHT = 6;
 
     public DuelLayout(int width, int height) {
         int sidePanel = Math.max(90, width / 5);
         int fieldX = sidePanel + 8;
         int fieldW = width - 2 * sidePanel - 16;
-        // Hauteur : main adverse (à moitié visible) + 4 rangées + barre de phase + NOTRE MAIN ENTIÈRE avec marge
-        int byHeight = (int) ((height - 60) / 5.8 / CARD_RATIO);
+        // Hauteur : main adverse (à moitié visible) + 4 rangées + rangée centrale (zones Monstre Extra + frise des phases)
+        // + NOTRE MAIN ENTIÈRE avec marge
+        int byHeight = (int) ((height - 60) / 6.4 / CARD_RATIO);
         int byWidth = (fieldW - 8 * 4) / 9;                                 // 5 zones + 2 colonnes de chaque côté (dont Bannies)
         cardW = Math.max(16, Math.min(byHeight, byWidth));
         cardH = (int) Math.round(cardW * CARD_RATIO);
-        int gap = Math.max(2, cardW / 12);
+        gap = Math.max(2, cardW / 12);
 
         int rowStep = cardH + gap;
-        int midY = height / 2;
         int gridW = 9 * cardW + 8 * gap;
         int left = fieldX + (fieldW - gridW) / 2;
 
         // placement de bas en haut : la main du joueur n'est jamais coupée
         int myHandY = height - cardH - 6;
         int mySt = myHandY - 10 - cardH, myMon = mySt - rowStep;
-        int phaseY = myMon - 20;
-        phaseBar = new Rect(left, phaseY, gridW, 16);
-        int oppMon = phaseY - 4 - cardH, oppSt = oppMon - rowStep;
+        int emzY = myMon - rowStep;                                         // rangée centrale partagée
+        phaseBar = new Rect(left, emzY, gridW, cardH);
+        int oppMon = emzY - rowStep, oppSt = oppMon - rowStep;
         int oppHandY = oppSt - gap - cardH;
+        // zones Monstre Extra : colonnes des zones Monstre 2 et 4 ; une même case physique pour les deux joueurs
+        int emzA = left + 3 * (cardW + gap), emzB = left + 5 * (cardW + gap);
+        put(true, ZoneType.MONSTER_ZONE, EMZ_LEFT, emzA, emzY);
+        put(true, ZoneType.MONSTER_ZONE, EMZ_RIGHT, emzB, emzY);
+        put(false, ZoneType.MONSTER_ZONE, EMZ_LEFT, emzB, emzY);           // vue en miroir
+        put(false, ZoneType.MONSTER_ZONE, EMZ_RIGHT, emzA, emzY);
 
         for (int i = 0; i < 5; i++) {
             int x = left + (i + 2) * (cardW + gap);

@@ -65,4 +65,10 @@ public sealed interface Action {
     record Select(List<Integer> uids) implements Action {
         public Select { uids = List.copyOf(uids); }
     }
+
+    /**
+     * Activer un monstre Pendule de la main comme Échelle Pendule, dans la zone Pendule de gauche ({@code zone = 0})
+     * ou de droite ({@code zone = 4}). Comme une Magie sans effet, cela ne crée pas de chaîne.
+     */
+    record ActivatePendulumScale(int handUid, int zone) implements Action {}
 }

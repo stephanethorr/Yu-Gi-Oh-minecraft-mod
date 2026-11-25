@@ -5,7 +5,12 @@ import java.util.List;
 
 /** Tout ce qui appartient à un joueur pendant un duel. */
 public final class PlayerState {
+    /** Zones Monstre principales (0-4). */
     public static final int MONSTER_ZONES = 5;
+    /** Zones Monstre Extra (partagées) : séquences 5 et 6 vues par ce joueur ; la 5 de l'un est la 6 de l'autre. */
+    public static final int EMZ_LEFT = 5, EMZ_RIGHT = 6;
+    /** Zones Pendule (Master Rule 5) : Magie-Piège tout à gauche et tout à droite. */
+    public static final int PENDULUM_LEFT = 0, PENDULUM_RIGHT = 4;
     public static final int SPELL_TRAP_ZONES = 5;
 
     public final int index;
@@ -15,7 +20,7 @@ public final class PlayerState {
     final List<CardInstance> extraDeck = new ArrayList<>();
     final List<CardInstance> graveyard = new ArrayList<>();  // dernier = dessus du cimetière
     final List<CardInstance> banished = new ArrayList<>();
-    final CardInstance[] monsterZones = new CardInstance[MONSTER_ZONES];
+    final CardInstance[] monsterZones = new CardInstance[MONSTER_ZONES + 2];   // 0-4 principales, 5-6 Extra
     final CardInstance[] spellTrapZones = new CardInstance[SPELL_TRAP_ZONES];
     CardInstance fieldZone;
     boolean normalSummonUsed;
@@ -50,7 +55,25 @@ public final class PlayerState {
         return out;
     }
 
-    public int freeMonsterZone() { return firstNull(monsterZones); }
+    /** Première zone Monstre PRINCIPALE libre (-1 si aucune). */
+    public int freeMonsterZone() {
+        for (int i = 0; i < MONSTER_ZONES; i++) if (monsterZones[i] == null) return i;
+        return -1;
+    }
+
+    /** Ce joueur occupe-t-il déjà une zone Monstre Extra ? */
+    public boolean usesExtraMonsterZone() { return monsterZones[EMZ_LEFT] != null || monsterZones[EMZ_RIGHT] != null; }
+
+    /** Monstres Pendule posés comme Échelles (face recto en zone Pendule). */
+    public List<CardInstance> pendulumScales() {
+        List<CardInstance> out = new ArrayList<>();
+        for (int i : new int[]{PENDULUM_LEFT, PENDULUM_RIGHT}) {
+            CardInstance c = spellTrapZones[i];
+            if (c != null && c.isFaceUp() && c.data.isMonster() && c.data.monster().isPendulum()) out.add(c);
+        }
+        return out;
+    }
+
     public int freeSpellTrapZone() { return firstNull(spellTrapZones); }
 
     private static int firstNull(CardInstance[] zones) {

@@ -91,7 +91,11 @@ public final class DuelState {
         }
         PlayerState dest = players[to.isOnField() ? controller : c.owner];  // hors terrain → chez le propriétaire
         switch (to) {
-            case MONSTER_ZONE -> requireFree(dest.monsterZones, sequence)[sequence] = c;
+            case MONSTER_ZONE -> {
+                if (sequence >= PlayerState.EMZ_LEFT && !emzFree(controller, sequence))
+                    throw new IllegalStateException("extra monster zone " + sequence + " not free");
+                requireFree(dest.monsterZones, sequence)[sequence] = c;
+            }
             case SPELL_TRAP_ZONE -> requireFree(dest.spellTrapZones, sequence)[sequence] = c;
             case FIELD_ZONE -> {
                 if (dest.fieldZone != null) throw new IllegalStateException("field zone occupied");
@@ -106,6 +110,15 @@ public final class DuelState {
         return c;
     }
 
+
+    /**
+     * Une zone Monstre Extra est partagée : la séquence 5 du joueur {@code p} est la même case que la 6 de son adversaire.
+     * Elle est libre si personne ne l'occupe.
+     */
+    public boolean emzFree(int p, int seq) {
+        int mirror = seq == PlayerState.EMZ_LEFT ? PlayerState.EMZ_RIGHT : PlayerState.EMZ_LEFT;
+        return players[p].monsterZones[seq] == null && players[opponentOf(p)].monsterZones[mirror] == null;
+    }
     private static CardInstance[] requireFree(CardInstance[] zones, int seq) {
         if (seq < 0 || seq >= zones.length || zones[seq] != null)
             throw new IllegalStateException("zone " + seq + " not free");

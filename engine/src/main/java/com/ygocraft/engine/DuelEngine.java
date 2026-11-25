@@ -182,6 +182,7 @@ public final class DuelEngine {
             case Action.DeclareAttack d -> declareAttack(player, d.attackerUid(), d.targetUid());
             case Action.Discard d -> discard(player, d.handUids());
             case Action.Select s -> select(player, s.uids());
+            case Action.ActivatePendulumScale p -> activatePendulumScale(player, p.handUid(), p.zone());
         };
         if (error != null) {
             events.clear();
@@ -284,6 +285,22 @@ public final class DuelEngine {
         c.setFaceUp(false);
         c.setTurnPlaced(state.turnNumber());
         events.add(new DuelEvent.SpellTrapSet(c.uid, player));
+        return null;
+    }
+
+    /** Échelle Pendule : monstre Pendule de la main → zone Pendule libre, face recto (pas de chaîne). */
+    private String activatePendulumScale(int player, int handUid, int zone) {
+        String err = requireOpenMainPhase(player);
+        if (err != null) return err;
+        CardInstance c = state.card(handUid);
+        if (c == null || c.zone() != ZoneType.HAND || c.owner != player || !c.data.isMonster() || !c.data.monster().isPendulum())
+            return E_INVALID_CARD;
+        if (zone != PlayerState.PENDULUM_LEFT && zone != PlayerState.PENDULUM_RIGHT) return E_NO_ZONE;
+        if (state.player(player).spellTrapZone(zone) != null) return E_NO_ZONE;
+        moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
+        c.setFaceUp(true);
+        c.setTurnPlaced(state.turnNumber());
+        events.add(new DuelEvent.PendulumScaleActivated(c.uid, player, zone));
         return null;
     }
 
@@ -835,6 +852,8 @@ public final class DuelEngine {
 
     private void moveCard(CardInstance c, ZoneType to, int sequence, int controller) {
         ZoneType from = c.zone();
+        // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
+        if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
@@ -1014,10 +1033,20 @@ public final class DuelEngine {
         /** Matériels au Cimetière, puis Invocation Spéciale « correcte » (zone libérée par les matériels si besoin). */
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type) {
             PlayerState ps = state.player(controller);
+            boolean fromExtra = monster.zone() == ZoneType.EXTRA_DECK;
             boolean freesZone = materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE);
-            if (ps.freeMonsterZone() < 0 && !freesZone) return false;
+            boolean roomNow = fromExtra
+                    ? !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, monster.data, false).isEmpty()
+                    : ps.freeMonsterZone() >= 0;
+            if (!roomNow && !freesZone) return false;
             for (CardInstance m : materials) moveCard(m, ZoneType.GRAVEYARD, -1);
-            int zone = ps.freeMonsterZone();
+            // depuis l'Extra Deck : zones de la Master Rule 5 (principale de préférence, sinon zone Monstre Extra)
+            int zone;
+            if (fromExtra) {
+                List<Integer> allowed = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, monster.data, false);
+                zone = allowed.isEmpty() ? -1 : allowed.getFirst();
+            } else zone = ps.freeMonsterZone();
+            if (zone < 0) return false;                     // impossible ici : vérifié plus haut (matériels libérant une zone)
             moveCard(monster, ZoneType.MONSTER_ZONE, zone, controller);
             monster.setPosition(BattlePosition.FACE_UP_ATTACK);
             monster.setTurnPlaced(state.turnNumber());

@@ -21,10 +21,15 @@ import java.util.stream.Stream;
 public final class ClientCardData {
     private ClientCardData() {}
 
-    /** Infos affichables d'une carte, dans la langue du joueur (repli sur l'anglais). */
+    /** Infos affichables d'une carte, dans la langue du joueur (repli sur l'anglais). {@code level} = Niveau, Rang ou Note Lien. */
     public record CardInfo(long id, String name, String text, String kind, String subtype, String attribute,
-                           String race, int level, int atk, int def, String rarity) {
+                           String race, int level, int atk, int def, String rarity, boolean pendulum) {
         public boolean isMonster() { return "monster".equals(kind); }
+        public boolean isPendulum() { return pendulum; }
+        /** Monstre qui ne peut pas être Invoqué Normalement (Extra Deck, Rituel). */
+        public boolean needsSpecialProcedure() {
+            return isMonster() && java.util.Set.of("fusion", "synchro", "xyz", "link", "ritual").contains(subtype);
+        }
     }
 
     private static Map<Long, JsonObject> raw;
@@ -46,10 +51,15 @@ public final class ClientCardData {
         boolean monster = "monster".equals(kind);
         String subtype = monster ? c.get("frame").getAsString()
                 : c.has("spell_type") ? c.get("spell_type").getAsString() : c.get("trap_type").getAsString();
+        int stars = !monster ? 0 : c.has("rank") ? c.get("rank").getAsInt() : c.has("link_rating") ? c.get("link_rating").getAsInt()
+                : c.has("level") ? c.get("level").getAsInt() : 0;
+        boolean pendulum = monster && ("pendulum".equals(subtype) || (c.has("abilities")
+                && c.getAsJsonArray("abilities").toString().toLowerCase(Locale.ROOT).contains("pendulum")));
         return new CardInfo(c.get("id").getAsLong(), localized(c, "name", lang), localized(c, "text", lang), kind, subtype,
                 monster ? c.get("attribute").getAsString() : "", monster ? c.get("race").getAsString() : "",
-                monster ? c.get("level").getAsInt() : 0, monster ? c.get("atk").getAsInt() : 0,
-                monster ? c.get("def").getAsInt() : 0, c.has("rarity") ? c.get("rarity").getAsString() : "common");
+                stars, monster ? c.get("atk").getAsInt() : 0,
+                monster && c.has("def") ? c.get("def").getAsInt() : 0, c.has("rarity") ? c.get("rarity").getAsString() : "common",
+                pendulum);
     }
 
     private static String localized(JsonObject c, String field, String lang) {

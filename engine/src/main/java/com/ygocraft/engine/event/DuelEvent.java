@@ -33,4 +33,6 @@ public sealed interface DuelEvent {
     record AttackReplay(int attackerUid) implements DuelEvent {}
     /** Carte défaussée pour la limite de main (End Phase). */
     record CardDiscarded(int uid, int player) implements DuelEvent {}
+    /** Monstre Pendule activé comme Échelle (zone Pendule 0 ou 4). */
+    record PendulumScaleActivated(int uid, int player, int zone) implements DuelEvent {}
 }

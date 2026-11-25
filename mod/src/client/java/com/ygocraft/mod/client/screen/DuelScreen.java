@@ -141,6 +141,9 @@ public final class DuelScreen extends Screen {
                 case BANISHED -> "ygocraft.ui.zone.banished";
                 case FIELD_ZONE -> "ygocraft.ui.zone.field";
                 case EXTRA_DECK -> "ygocraft.ui.zone.extra";
+                case MONSTER_ZONE -> e.getKey().index() >= DuelLayout.EMZ_LEFT ? "ygocraft.ui.zone.emz" : null;
+                // zones Pendule : Magie-Piège tout à gauche et tout à droite (Master Rule 5)
+                case SPELL_TRAP_ZONE -> e.getKey().index() == 0 || e.getKey().index() == 4 ? "ygocraft.ui.zone.pendulum" : null;
                 default -> null;
             };
             if (key != null) {
@@ -360,16 +363,26 @@ public final class DuelScreen extends Screen {
         String[] labels = {"DP", "SP", "M1", "BP", "M2", "EP"};
         String current = v.phase().split("/")[0].toLowerCase(java.util.Locale.ROOT);
         Rect bar = layout.phaseBar;
-        String turn = "T" + v.turnNumber();
-        int chipW = 22, gap = 4, n = labels.length + 1, total = n * chipW + (n - 1) * gap;
-        int x = bar.x() + (bar.w() - total) / 2;
-        g.fill(x, bar.y(), x + chipW, bar.y() + bar.h(), 0xFF2A2030); g.outline(x, bar.y(), chipW, bar.h(), 0xFF6A4FA0); g.centeredText(font, turn, x + chipW / 2, bar.y() + 4, 0xFFD8C8FF); x += chipW + gap;
-        for (int i = 0; i < labels.length; i++) {
-            boolean on = keys[i].equals(current);
-            g.fill(x, bar.y(), x + chipW, bar.y() + bar.h(), on ? 0xFF8A6A1E : 0xFF1E2433);
-            g.outline(x, bar.y(), chipW, bar.h(), on ? GOLD : 0xFF3A4560);
-            g.centeredText(font, labels[i], x + chipW / 2, bar.y() + 4, on ? 0xFFFFF2C0 : DIM);
-            x += chipW + gap;
+        // la rangée centrale porte les zones Monstre Extra (colonnes 3 et 5) : la frise est coupée en deux groupes,
+        // à gauche (tour, DP, SP, M1) et à droite (BP, M2, EP)
+        int col = layout.cardW + layout.gap, groupW = 3 * col - layout.gap;
+        int chipH = 16, y = bar.y() + (bar.h() - chipH) / 2;
+        String[] leftLabels = {"T" + v.turnNumber(), labels[0], labels[1], labels[2]};
+        drawChipGroup(g, bar.x(), y, groupW, chipH, leftLabels, new String[]{null, keys[0], keys[1], keys[2]}, current);
+        drawChipGroup(g, bar.x() + 6 * col, y, groupW, chipH, new String[]{labels[3], labels[4], labels[5]},
+                new String[]{keys[3], keys[4], keys[5]}, current);
+    }
+
+    private void drawChipGroup(GuiGraphicsExtractor g, int gx, int y, int groupW, int chipH, String[] labels, String[] keys, String current) {
+        int gapX = 3, n = labels.length;
+        int chipW = Math.max(12, Math.min(24, (groupW - (n - 1) * gapX) / n));
+        int x = gx + (groupW - (n * chipW + (n - 1) * gapX)) / 2;
+        for (int i = 0; i < n; i++) {
+            boolean turn = keys[i] == null, on = !turn && keys[i].equals(current);
+            g.fill(x, y, x + chipW, y + chipH, turn ? 0xFF2A2030 : on ? 0xFF8A6A1E : 0xFF1E2433);
+            g.outline(x, y, chipW, chipH, turn ? 0xFF6A4FA0 : on ? GOLD : 0xFF3A4560);
+            g.centeredText(font, labels[i], x + chipW / 2, y + 4, turn ? 0xFFD8C8FF : on ? 0xFFFFF2C0 : DIM);
+            x += chipW + gapX;
         }
     }
 
@@ -823,12 +836,20 @@ public final class DuelScreen extends Screen {
         int me = duel.bottomPlayer();
 
         if (c.zone() == ZoneType.HAND && info != null && open && main) {
-            if (info.isMonster() && !"fusion".equals(info.subtype())) {
+            if (info.isMonster() && !info.needsSpecialProcedure()) {
                 int tributes = SummonRules.tributesRequired(info.level());
                 for (int i = 0; i < 5; i++) {
                     int zone = i;
                     if (!occupied(ZoneType.MONSTER_ZONE, me, i) || tributes > 0)
                         out.add(new DropTarget(layout.slot(true, ZoneType.MONSTER_ZONE, i), shift -> summon(uid, tributes, shift, zone)));
+                }
+                // monstre Pendule : on peut aussi le poser comme Échelle dans une zone Pendule libre (Magie-Piège 1 et 5)
+                if (info.isPendulum()) {
+                    for (int pz : new int[]{0, 4}) {
+                        if (occupied(ZoneType.SPELL_TRAP_ZONE, me, pz)) continue;
+                        out.add(new DropTarget(layout.slot(true, ZoneType.SPELL_TRAP_ZONE, pz),
+                                shift -> send(new Action.ActivatePendulumScale(uid, pz))));
+                    }
                 }
             } else if (!info.isMonster()) {
                 ActivatableEffect act = prompt.activatable().stream().filter(e -> e.uid() == uid).findFirst().orElse(null);

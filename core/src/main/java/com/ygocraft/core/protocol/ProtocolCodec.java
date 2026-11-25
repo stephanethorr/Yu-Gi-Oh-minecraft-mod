@@ -200,6 +200,7 @@ public final class ProtocolCodec {
             case Action.Surrender s -> w.varInt(9);
             case Action.Discard dc -> w.varInt(10).intList(dc.handUids());
             case Action.Select se -> w.varInt(11).intList(se.uids());
+            case Action.ActivatePendulumScale ps -> w.varInt(12).varInt(ps.handUid()).varInt(ps.zone());
         }
     }
 
@@ -217,6 +218,7 @@ public final class ProtocolCodec {
             case 9 -> new Action.Surrender();
             case 10 -> new Action.Discard(r.intList());
             case 11 -> new Action.Select(r.intList());
+            case 12 -> new Action.ActivatePendulumScale(r.varInt(), r.varInt());
             default -> throw new ProtocolException("unknown action");
         };
     }
@@ -275,6 +277,7 @@ public final class ProtocolCodec {
             case DuelEvent.DuelEnded d -> w.varInt(16).varInt(d.winner()).nullableString(d.reason());
             case DuelEvent.AttackReplay a -> w.varInt(17).varInt(a.attackerUid());
             case DuelEvent.CardDiscarded d -> w.varInt(18).varInt(d.uid()).varInt(d.player());
+            case DuelEvent.PendulumScaleActivated p -> w.varInt(19).varInt(p.uid()).varInt(p.player()).varInt(p.zone());
         }
     }
 
@@ -299,6 +302,7 @@ public final class ProtocolCodec {
             case 16 -> new DuelEvent.DuelEnded(r.varInt(), r.nullableString());
             case 17 -> new DuelEvent.AttackReplay(r.varInt());
             case 18 -> new DuelEvent.CardDiscarded(r.varInt(), r.varInt());
+            case 19 -> new DuelEvent.PendulumScaleActivated(r.varInt(), r.varInt(), r.varInt());
             default -> throw new ProtocolException("unknown event");
         };
     }
