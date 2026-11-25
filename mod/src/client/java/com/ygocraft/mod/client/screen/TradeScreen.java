@@ -96,12 +96,12 @@ public final class TradeScreen extends Screen {
         int split = Math.max(200, width * 11 / 20);
         drawCollection(g, new Rect(8, 32, split - 14, height - 40), mouseX, mouseY);
         int rx = split, rw = width - split - 8;
-        int half = (height - 32 - 70) / 2;
+        int half = (height - 32 - 58) / 2;
         drawOffer(g, new Rect(rx, 32, rw, half), Component.translatable("ygocraft.trade.my_offer"),
                 state.myOffer(), state.myCurrency(), state.myStage(), true, mouseX, mouseY);
         drawOffer(g, new Rect(rx, 36 + half, rw, half), Component.translatable("ygocraft.trade.their_offer", state.partnerName()),
                 state.theirOffer(), state.theirCurrency(), state.theirStage(), false, mouseX, mouseY);
-        drawActions(g, new Rect(rx, height - 62, rw, 56));
+        drawActions(g, new Rect(rx, height - 50, rw, 46));
 
         for (UiButton b : buttons) {
             Rect r = b.rect();
@@ -148,11 +148,16 @@ public final class TradeScreen extends Screen {
         g.text(font, font.plainSubstrByWidth(title.getString(), p.w() - 80), p.x() + 6, p.y() + 5, GOLD, false);
         Component st = Component.translatable("ygocraft.trade.stage." + stage);
         g.text(font, st, p.x() + p.w() - font.width(st) - 6, p.y() + 5, stage == 2 ? GREEN : stage == 1 ? GOLD : DIM, false);
-        int cols = Math.max(1, (p.w() - 12) / (SMALL_W + 4));
+        // taille des miniatures adaptée à la hauteur du panneau (échelle d'interface élevée = petits panneaux)
+        int sh = Math.max(14, Math.min(SMALL_H, p.h() - 18 - 22 - 10)), sw = Math.max(10, sh * 59 / 86);
+        int cols = Math.max(1, (p.w() - 12) / (sw + 4));
         int i = 0;
         for (CollectionEntry e : cards) {
-            Rect r = new Rect(p.x() + 6 + (i % cols) * (SMALL_W + 4), p.y() + 18 + (i / cols) * (SMALL_H + 12), SMALL_W, SMALL_H);
-            if (r.y() + r.h() + 10 > p.y() + p.h() - 22) break;
+            Rect r = new Rect(p.x() + 6 + (i % cols) * (sw + 4), p.y() + 18 + (i / cols) * (sh + 12), sw, sh);
+            if (r.y() + r.h() + 10 > p.y() + p.h() - 20) {           // plus de place : « +N » pour le reste
+                g.text(font, Component.literal("+" + (cards.size() - i)), p.x() + p.w() - 24, p.y() + 5 + 10, DIM, false);
+                break;
+            }
             drawCard(g, e.cardId(), r);
             if (mine && r.contains(mx, my)) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, RED);
             g.centeredText(font, Component.literal("x" + e.count()), r.x() + r.w() / 2, r.y() + r.h() + 1, TEXT);
@@ -164,12 +169,12 @@ public final class TradeScreen extends Screen {
         g.text(font, Component.translatable("ygocraft.trade.currency", currency), p.x() + 6, cy + 4, GOLD, false);
         if (mine) {
             int[] deltas = {-100, -10, 10, 100};
-            int bx = p.x() + p.w() - 4 * 34 - 2;
+            int bx = p.x() + p.w() - 4 * 28 - 4;
             for (int d : deltas) {
                 long target = Math.max(0, Math.min(state.wallet(), currency + d));
-                buttons.add(new UiButton(new Rect(bx, cy, 32, 14), Component.literal((d > 0 ? "+" : "") + d), target != currency,
+                buttons.add(new UiButton(new Rect(bx, cy, 27, 14), Component.literal((d > 0 ? "+" : "") + d), target != currency,
                         () -> send(TradeOp.SET_CURRENCY, 0, target)));
-                bx += 34;
+                bx += 28;
             }
         }
     }
@@ -179,17 +184,17 @@ public final class TradeScreen extends Screen {
         boolean ready = state.myStage() >= 1;
         boolean bothReady = state.myStage() >= 1 && state.theirStage() >= 1;
         long lock = lockLeft();
-        buttons.add(new UiButton(new Rect(p.x(), p.y() + 20, bw, 20),
+        buttons.add(new UiButton(new Rect(p.x(), p.y() + 4, bw, 20),
                 Component.translatable(ready ? "ygocraft.trade.unready" : "ygocraft.trade.ready"), true,
                 () -> send(ready ? TradeOp.UNREADY : TradeOp.READY, 0, 0)));
         Component confirm = lock > 0 && bothReady
                 ? Component.translatable("ygocraft.trade.confirm_in", (lock + 999) / 1000)
                 : Component.translatable("ygocraft.trade.confirm");
-        buttons.add(new UiButton(new Rect(p.x() + bw + 4, p.y() + 20, bw, 20), confirm,
+        buttons.add(new UiButton(new Rect(p.x() + bw + 4, p.y() + 4, bw, 20), confirm,
                 bothReady && lock == 0 && state.myStage() < 2, () -> send(TradeOp.CONFIRM, 0, 0)));
-        buttons.add(new UiButton(new Rect(p.x() + 2 * (bw + 4), p.y() + 20, bw, 20), Component.translatable("ygocraft.trade.cancel"), true,
+        buttons.add(new UiButton(new Rect(p.x() + 2 * (bw + 4), p.y() + 4, bw, 20), Component.translatable("ygocraft.trade.cancel"), true,
                 this::onClose));
-        g.text(font, Component.translatable("ygocraft.trade.hint"), p.x(), p.y() + 46, DIM, false);
+        g.textWithWordWrap(font, Component.translatable("ygocraft.trade.hint"), p.x(), p.y() + 28, p.w(), DIM);
     }
 
     private void drawTooltip(GuiGraphicsExtractor g, int mx, int my) {
