@@ -7,7 +7,13 @@ import com.ygocraft.core.protocol.Message.DuelOpened;
 import com.ygocraft.core.protocol.Message.DuelPrompt;
 import com.ygocraft.core.protocol.Message.DuelSnapshot;
 import com.ygocraft.core.protocol.Message.PromptKind;
+import com.ygocraft.core.profile.CollectionQuery;
 import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.CardKind;
+import com.ygocraft.engine.card.MonsterRace;
+import com.ygocraft.engine.card.SpellType;
+import com.ygocraft.engine.card.TrapType;
 import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.phase.BattleStep;
@@ -18,6 +24,10 @@ import com.ygocraft.engine.state.CardView;
 import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
+
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Codec binaire de tous les {@link Message}. Format : varint type, puis champs dans l'ordre.
@@ -51,10 +61,14 @@ public final class ProtocolCodec {
                     .list(p.activatable(), ProtocolCodec::writeActivatable).varInt(p.deadlineSeconds());
             case ActionRejected r -> w.varInt(ACTION_REJECTED).string(r.duelId()).varInt(r.seq()).string(r.errorKey());
             case DuelClosed c -> w.varInt(DUEL_CLOSED).string(c.duelId()).varInt(c.winner()).string(c.reasonKey());
-            case Message.CollectionRequest q -> w.varInt(COLLECTION_REQUEST).varInt(q.page()).string(q.search()).string(q.kind());
-            case Message.CollectionPage p -> w.varInt(COLLECTION_PAGE).bool(p.open()).varInt(p.page()).varInt(p.pageCount())
-                    .varInt(p.matching()).varInt(p.totalCards()).varInt(p.uniqueCards()).varLong(p.wallet()).string(p.search())
-                    .string(p.kind()).list(p.entries(), (ww, e) -> ww.varLong(e.cardId()).varInt(e.count()));
+            case Message.CollectionRequest q -> { w.varInt(COLLECTION_REQUEST).varInt(q.page()); writeFilter(w, q.filter()); }
+            case Message.CollectionPage p -> {
+                w.varInt(COLLECTION_PAGE).bool(p.open()).varInt(p.page()).varInt(p.pageCount())
+                        .varInt(p.matching()).varInt(p.totalCards()).varInt(p.uniqueCards()).varLong(p.wallet());
+                writeFilter(w, p.filter());
+                w.varLong(enumMask(p.availableAttributes())).varLong(enumMask(p.availableRaces())).varLong(levelMask(p.availableLevels()))
+                        .list(p.entries(), (ww, e) -> ww.varLong(e.cardId()).varInt(e.count()));
+            }
         }
         return w.toBytes();
     }
@@ -76,13 +90,54 @@ public final class ProtocolCodec {
                     r.nullableString(), r.bool(), r.list(ProtocolCodec::readActivatable), r.varInt());
             case ACTION_REJECTED -> new ActionRejected(r.string(), r.varInt(), r.string());
             case DUEL_CLOSED -> new DuelClosed(r.string(), r.varInt(), r.string());
-            case COLLECTION_REQUEST -> new Message.CollectionRequest(r.varInt(), r.string(), r.string());
+            case COLLECTION_REQUEST -> new Message.CollectionRequest(r.varInt(), readFilter(r));
             case COLLECTION_PAGE -> new Message.CollectionPage(r.bool(), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt(),
-                    r.varLong(), r.string(), r.string(), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())));
+                    r.varLong(), readFilter(r), enumSet(r.varLong(), Attribute.class), enumSet(r.varLong(), MonsterRace.class),
+                    levels(r.varLong()), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())));
             default -> throw new ProtocolException("unknown message type");
         };
         r.expectEnd();
         return m;
+    }
+
+    // ===================================================================== filtre du Classeur
+
+    static void writeFilter(WireWriter w, CollectionQuery.Filter f) {
+        w.string(f.search()).varLong(enumMask(f.kinds())).varLong(enumMask(f.attributes())).varLong(levelMask(f.levels()))
+                .varLong(enumMask(f.races())).varLong(enumMask(f.spellTypes())).varLong(enumMask(f.trapTypes()))
+                .enumOrNull(f.sort()).bool(f.descending());
+    }
+
+    static CollectionQuery.Filter readFilter(WireReader r) {
+        return new CollectionQuery.Filter(r.string(), enumSet(r.varLong(), CardKind.class), enumSet(r.varLong(), Attribute.class),
+                levels(r.varLong()), enumSet(r.varLong(), MonsterRace.class), enumSet(r.varLong(), SpellType.class),
+                enumSet(r.varLong(), TrapType.class), r.enumValue(CollectionQuery.SortKey.class), r.bool());
+    }
+
+    /** Ensemble d'enum → masque de bits par ordinal (tous les enums concernés ont moins de 64 valeurs). */
+    static long enumMask(Set<? extends Enum<?>> set) {
+        long m = 0;
+        for (Enum<?> e : set) m |= 1L << e.ordinal();
+        return m;
+    }
+
+    /** Masque → ensemble ; les bits inconnus (client modifié) sont ignorés. */
+    public static <E extends Enum<E>> Set<E> enumSet(long mask, Class<E> type) {
+        EnumSet<E> s = EnumSet.noneOf(type);
+        for (E e : type.getEnumConstants()) if ((mask & (1L << e.ordinal())) != 0) s.add(e);
+        return s;
+    }
+
+    static long levelMask(Set<Integer> levels) {
+        long m = 0;
+        for (int l : levels) if (l >= 0 && l <= CollectionQuery.MAX_LEVEL) m |= 1L << l;
+        return m;
+    }
+
+    public static Set<Integer> levels(long mask) {
+        Set<Integer> s = new TreeSet<>();
+        for (int l = 0; l <= CollectionQuery.MAX_LEVEL; l++) if ((mask & (1L << l)) != 0) s.add(l);
+        return s;
     }
 
     // ===================================================================== actions

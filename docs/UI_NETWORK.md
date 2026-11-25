@@ -106,7 +106,12 @@ Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` dé
 à l'adversaire qu'on n'avait rien. Ces réglages ne changent jamais les règles côté serveur.
 
 ## 6. Autres écrans (mêmes principes)
-* `BinderScreen` (clic droit sur le Classeur) : grille paginée (le serveur envoie 60 cartes/page avec filtres),
+* `BinderScreen` (clic droit sur le Classeur) : grille paginée (le serveur envoie 40 cartes/page). Filtres cumulables
+  calculés par le serveur (`CollectionQuery.Filter`, transmis tel quel dans `CollectionRequest`, masques de bits) :
+  type de carte, attribut, niveau, type de monstre, sous-type de Magie/Piège + recherche par nom — OU à l'intérieur d'un
+  critère, ET entre critères. Tri par type / nom / niveau / ATK / DEF / nombre, croissant ou décroissant (Magies/Pièges
+  toujours en fin pour niveau/ATK/DEF). La page renvoie aussi les attributs / types / niveaux présents dans la collection
+  pour n'afficher que des pastilles utiles. Puis
   onglet Decks (liste, créer/renommer/dupliquer/supprimer, édition par glisser-déposer, barre d'erreurs
   issue de `DeckValidator`).
 * `TradeScreen` : deux colonnes d'offre, verrou de 3 s après toute modification, double confirmation.

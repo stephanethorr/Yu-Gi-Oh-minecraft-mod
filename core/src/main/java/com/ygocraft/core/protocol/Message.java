@@ -1,11 +1,15 @@
 package com.ygocraft.core.protocol;
 
+import com.ygocraft.core.profile.CollectionQuery;
 import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.state.DuelView;
 
 import java.util.List;
+import java.util.Set;
 
 /**
  * Tous les messages du canal {@code ygocraft:main}. Ajouter un message = ajouter un record ici,
@@ -19,8 +23,10 @@ public sealed interface Message {
     /** {@code expectedSeq} = dernier seq reçu ; protège contre les doubles clics et actions périmées. */
     record DuelActionMsg(String duelId, int expectedSeq, Action action) implements C2S {}
 
-    /** Classeur : demande une page de la collection (recherche + type : all/monster/spell/trap). */
-    record CollectionRequest(int page, String search, String kind) implements C2S {}
+    /** Classeur : demande une page de la collection (recherche, filtres cumulables et tri). */
+    record CollectionRequest(int page, CollectionQuery.Filter filter) implements C2S {
+        public CollectionRequest { filter = filter == null ? CollectionQuery.Filter.ALL : filter; }
+    }
 
     // ======================================================== serveur → client
     sealed interface S2C extends Message {}
@@ -33,8 +39,15 @@ public sealed interface Message {
      * sinon simple mise à jour de l'écran déjà ouvert.
      */
     record CollectionPage(boolean open, int page, int pageCount, int matching, int totalCards, int uniqueCards,
-                          long wallet, String search, String kind, List<CollectionEntry> entries) implements S2C {
-        public CollectionPage { entries = List.copyOf(entries); }
+                          long wallet, CollectionQuery.Filter filter, Set<Attribute> availableAttributes,
+                          Set<MonsterRace> availableRaces, Set<Integer> availableLevels,
+                          List<CollectionEntry> entries) implements S2C {
+        public CollectionPage {
+            entries = List.copyOf(entries);
+            availableAttributes = Set.copyOf(availableAttributes);
+            availableRaces = Set.copyOf(availableRaces);
+            availableLevels = Set.copyOf(availableLevels);
+        }
     }
 
     /** Ouvre l'écran de duel. {@code seat} = 0/1, ou -1 pour un spectateur. */

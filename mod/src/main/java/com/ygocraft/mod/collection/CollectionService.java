@@ -20,15 +20,14 @@ public final class CollectionService {
     private CollectionService() {}
 
     public static void openFor(ServerPlayer player) {
-        send(player, true, 0, "", "all");
+        send(player, true, 0, CollectionQuery.Filter.ALL);
     }
 
     public static void onRequest(ServerPlayer player, Message.CollectionRequest req) {
-        String search = req.search() == null ? "" : req.search().substring(0, Math.min(64, req.search().length()));
-        send(player, false, req.page(), search, req.kind());
+        send(player, false, req.page(), req.filter());   // le Filter borne déjà la recherche (64 caractères)
     }
 
-    private static void send(ServerPlayer player, boolean open, int page, String search, String kind) {
+    private static void send(ServerPlayer player, boolean open, int page, CollectionQuery.Filter filter) {
         PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
         if (profile == null) {
             player.sendSystemMessage(Component.translatable("ygocraft.command.error.profile_loading"));
@@ -44,9 +43,9 @@ public final class CollectionService {
             profile.lock().unlock();
         }
         CollectionQuery.Page p = CollectionQuery.query(snapshot, CardDataReloader.catalog(),
-                new CollectionQuery.Filter(search, kind), page);
+                filter, page);
         YgoNetworking.send(player, new Message.CollectionPage(open, p.page(), p.pageCount(), p.matching(), p.totalCards(),
-                p.uniqueCards(), wallet, search, kind,
+                p.uniqueCards(), wallet, filter, p.availableAttributes(), p.availableRaces(), p.availableLevels(),
                 p.entries().stream().map(e -> new Message.CollectionEntry(e.cardId(), e.count())).toList()));
     }
 }

@@ -56,6 +56,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch(""));
             ctx.waitTicks(10);
+            testBinderSortAndFilters(ctx);
             ctx.setScreen(() -> null);
 
             world.getServer().runOnServer(server ->
@@ -180,5 +181,92 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTick();
         }
         throw new AssertionError("Notre tour n'est jamais arrivé");
+    }
+
+    // ============================================================== Classeur : tri et filtres combinables
+
+    private static com.ygocraft.mod.client.screen.BinderScreen binder(net.minecraft.client.Minecraft mc) {
+        return (com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen();
+    }
+
+    private static void clickBinder(ClientGameTestContext ctx, String key) {
+        boolean ok = ctx.computeOnClient(mc -> binder(mc).testClick(key));
+        if (!ok) throw new AssertionError("Bouton du Classeur introuvable : " + key);
+        ctx.waitTicks(8);                                   // aller-retour serveur
+    }
+
+    private static void assertBinderLayout(ClientGameTestContext ctx, String when) {
+        List<String> problems = ctx.computeOnClient(mc -> binder(mc).testLayoutProblems());
+        System.out.println("[YGOCraft test] mise en page du Classeur (" + when + ") : " + (problems.isEmpty() ? "OK" : problems));
+        if (!problems.isEmpty()) throw new AssertionError("Mise en page du Classeur (" + when + ") : " + problems);
+    }
+
+    private static com.ygocraft.mod.client.data.ClientCardData.CardInfo card(long id) {
+        return com.ygocraft.mod.client.data.ClientCardData.get(id, "en_us");
+    }
+
+    private static void testBinderSortAndFilters(ClientGameTestContext ctx) {
+        assertBinderLayout(ctx, "ouverture");
+        // tri : Type → Nom → Niveau → ATK, puis sens décroissant
+        for (int i = 0; i < 3; i++) clickBinder(ctx, "sort");
+        clickBinder(ctx, "dir");
+        var sorted = ctx.computeOnClient(mc -> binder(mc).page());
+        if (sorted.filter().sort() != com.ygocraft.core.profile.CollectionQuery.SortKey.ATK || !sorted.filter().descending())
+            throw new AssertionError("Tri attendu ATK décroissant, reçu " + sorted.filter().sort() + " desc=" + sorted.filter().descending());
+        boolean seenNonMonster = false;
+        int previous = Integer.MAX_VALUE;
+        for (var e : sorted.entries()) {
+            var info = card(e.cardId());
+            if (!info.isMonster()) { seenNonMonster = true; continue; }
+            if (seenNonMonster) throw new AssertionError("Monstre après une Magie/Piège dans le tri par ATK");
+            if (info.atk() > previous) throw new AssertionError("Tri ATK décroissant non respecté : " + previous + " puis " + info.atk());
+            previous = info.atk();
+        }
+        ctx.waitTicks(10);
+        assertBinderLayout(ctx, "tri ATK");
+        ctx.takeScreenshot("00c_classeur_tri_atk");
+
+        // panneau de filtres : attribut puis niveau (cumulés), avec le tri conservé
+        clickBinder(ctx, "filters");
+        assertBinderLayout(ctx, "panneau de filtres");
+        ctx.takeScreenshot("00d_classeur_filtres");
+        List<String> keys = ctx.computeOnClient(mc -> binder(mc).testButtonKeys());
+        String attrKey = keys.stream().filter(k -> k.startsWith("attr:")).findFirst()
+                .orElseThrow(() -> new AssertionError("Aucune pastille d'attribut : " + keys));
+        clickBinder(ctx, attrKey);
+        String attr = attrKey.substring(5);
+        var byAttr = ctx.computeOnClient(mc -> binder(mc).page());
+        if (byAttr.matching() == 0 || byAttr.filter().attributes().size() != 1)
+            throw new AssertionError("Filtre d'attribut " + attr + " sans résultat");
+        for (var e : byAttr.entries())
+            if (!attr.equalsIgnoreCase(card(e.cardId()).attribute()))
+                throw new AssertionError(card(e.cardId()).name() + " n'est pas " + attr);
+        int level = card(byAttr.entries().getFirst().cardId()).level();
+        clickBinder(ctx, "level:" + level);
+        var combined = ctx.computeOnClient(mc -> binder(mc).page());
+        if (combined.matching() == 0 || combined.matching() > byAttr.matching())
+            throw new AssertionError("Filtres attribut + niveau : " + combined.matching() + " résultats");
+        for (var e : combined.entries())
+            if (!attr.equalsIgnoreCase(card(e.cardId()).attribute()) || card(e.cardId()).level() != level)
+                throw new AssertionError(card(e.cardId()).name() + " ne respecte pas " + attr + " + Niv. " + level);
+        assertBinderLayout(ctx, "filtres actifs");
+        ctx.takeScreenshot("00e_classeur_filtres_actifs");
+
+        // fermer le panneau : les résultats filtrés restent, le bouton indique 2 critères
+        clickBinder(ctx, "filters");
+        ctx.takeScreenshot("00f_classeur_resultat_filtre");
+        // Magies + attribut = critères contradictoires → aucun résultat, puis réinitialisation
+        clickBinder(ctx, "kind:SPELL");
+        int none = ctx.computeOnClient(mc -> binder(mc).page().matching());
+        if (none != 0) throw new AssertionError("Magies + attribut devrait donner 0 carte, reçu " + none);
+        clickBinder(ctx, "kind:SPELL");
+        clickBinder(ctx, "filters");
+        clickBinder(ctx, "clear");
+        var reset = ctx.computeOnClient(mc -> binder(mc).page());
+        if (reset.matching() != reset.uniqueCards() || reset.filter().activeCriteria() != 0)
+            throw new AssertionError("Réinitialisation : " + reset.matching() + "/" + reset.uniqueCards() + " cartes");
+        if (reset.filter().sort() != com.ygocraft.core.profile.CollectionQuery.SortKey.ATK)
+            throw new AssertionError("La réinitialisation des filtres ne doit pas changer le tri");
+        clickBinder(ctx, "filters");
     }
 }
