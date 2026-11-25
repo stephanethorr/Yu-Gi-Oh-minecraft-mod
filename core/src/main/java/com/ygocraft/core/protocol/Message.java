@@ -1,5 +1,7 @@
 package com.ygocraft.core.protocol;
 
+import com.ygocraft.core.deck.DeckEditor;
+import com.ygocraft.core.deck.DeckProblem;
 import com.ygocraft.core.profile.CollectionQuery;
 import com.ygocraft.engine.action.Action;
 import com.ygocraft.engine.card.Attribute;
@@ -28,6 +30,21 @@ public sealed interface Message {
         public CollectionRequest { filter = filter == null ? CollectionQuery.Filter.ALL : filter; }
     }
 
+    enum DeckOp { OPEN, CREATE, RENAME, DUPLICATE, DELETE, SET_ACTIVE, ADD_CARD, REMOVE_CARD }
+
+    /**
+     * Gestionnaire de decks du Classeur. {@code deckId} = deck concerné (et deck affiché ensuite) ;
+     * {@code name} pour CREATE/RENAME ; {@code cardId}/{@code section} pour ADD_CARD/REMOVE_CARD.
+     * Le serveur répond toujours par un {@link DeckState}.
+     */
+    record DeckEdit(DeckOp op, String deckId, String name, long cardId, DeckEditor.Section section) implements C2S {
+        public DeckEdit {
+            deckId = deckId == null ? "" : deckId;
+            name = name == null ? "" : name;
+            section = section == null ? DeckEditor.Section.MAIN : section;
+        }
+    }
+
     // ======================================================== serveur → client
     sealed interface S2C extends Message {}
 
@@ -47,6 +64,30 @@ public sealed interface Message {
             availableAttributes = Set.copyOf(availableAttributes);
             availableRaces = Set.copyOf(availableRaces);
             availableLevels = Set.copyOf(availableLevels);
+        }
+    }
+
+    /** Résumé d'un deck pour la liste du Classeur ({@code valid} = utilisable en duel tel quel). */
+    record DeckSummary(String id, String name, int main, int extra, int side, boolean valid) {}
+
+    /**
+     * Decks du joueur + contenu et problèmes ({@code DeckValidator}) du deck affiché. {@code selectedDeckId} vide
+     * = aucun deck. {@code errorKey} = refus de la dernière opération (ou {@code null}).
+     */
+    record DeckState(List<DeckSummary> decks, String activeDeckId, String selectedDeckId, List<Long> main,
+                     List<Long> extra, List<Long> side, List<DeckProblem> problems, String errorKey) implements S2C {
+        public DeckState {
+            decks = List.copyOf(decks);
+            activeDeckId = activeDeckId == null ? "" : activeDeckId;
+            selectedDeckId = selectedDeckId == null ? "" : selectedDeckId;
+            main = List.copyOf(main);
+            extra = List.copyOf(extra);
+            side = List.copyOf(side);
+            problems = List.copyOf(problems);
+        }
+
+        public java.util.Optional<DeckSummary> selected() {
+            return decks.stream().filter(d -> d.id().equals(selectedDeckId)).findFirst();
         }
     }
 

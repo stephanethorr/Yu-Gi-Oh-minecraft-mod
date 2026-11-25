@@ -31,6 +31,7 @@ public final class YgoNetworking {
             switch (msg) {
                 case Message.DuelActionMsg a -> DuelManager.get().onDuelAction(player, a);
                 case Message.CollectionRequest r -> com.ygocraft.mod.collection.CollectionService.onRequest(player, r);
+                case Message.DeckEdit e -> com.ygocraft.mod.collection.DeckService.onEdit(player, e);
             }
         });
     }

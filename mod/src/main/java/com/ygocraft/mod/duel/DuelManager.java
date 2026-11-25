@@ -79,8 +79,17 @@ public final class DuelManager {
         if (from == null || isBusy(from.getUUID()) || isBusy(player.getUUID())) return "ygocraft.command.error.busy";
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
+        DuelDeck deckFrom = deckFor(from, rng), deckTo = deckFor(player, rng);
+        if (deckFrom == null) {
+            player.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", from.getName()));
+            return "ygocraft.deck.error.duel_refused";
+        }
+        if (deckTo == null) {
+            from.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", player.getName()));
+            return "ygocraft.deck.error.duel_refused";
+        }
         start(srv, from.getUUID(), from.getName().getString(), player.getUUID(), player.getName().getString(),
-                randomDeck(rng), randomDeck(rng), false);
+                deckFrom, deckTo, false);
         return null;
     }
 
@@ -88,8 +97,10 @@ public final class DuelManager {
         if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
+        DuelDeck deck = deckFor(player, rng);
+        if (deck == null) return "ygocraft.deck.error.duel_refused";
         start(player.level().getServer(), player.getUUID(), player.getName().getString(),
-                UUID.randomUUID(), "Bot", randomDeck(rng), randomDeck(rng), true);
+                UUID.randomUUID(), "Bot", deck, randomDeck(rng), true);
         return null;
     }
 
@@ -119,6 +130,29 @@ public final class DuelManager {
         int first = ThreadLocalRandom.current().nextInt(2);           // pile ou face
         dispatch(session.start(deckA, deckB, first, srv.getTickCount()));
         YgoCraftMod.LOG.info("Duel {} started: {} vs {} (seed {})", id, nameA, nameB, seed);
+    }
+
+    /**
+     * Deck du joueur pour un duel : son deck actif s'il est valide ({@code DeckValidator} relancé à chaque duel :
+     * la banlist ou les déblocages ont pu changer). Deck actif invalide → {@code null} et la liste détaillée des
+     * problèmes lui est envoyée. Aucun deck actif → deck de prêt aléatoire.
+     */
+    private DuelDeck deckFor(ServerPlayer player, SplittableRandom rng) {
+        var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID());
+        if (profile.isPresent()) {
+            var choice = com.ygocraft.core.deck.DeckEditor.activeDeckForDuel(profile.get(),
+                    com.ygocraft.mod.collection.DeckService.validator());
+            if (choice.valid()) {
+                player.sendSystemMessage(Component.translatable("ygocraft.deck.using", choice.deck().name()));
+                return new DuelDeck(choice.deck().main(), choice.deck().extra());
+            }
+            if (choice.hasActiveDeck()) {
+                com.ygocraft.mod.collection.DeckService.describe(choice.deck(), choice.problems()).forEach(player::sendSystemMessage);
+                return null;
+            }
+        }
+        player.sendSystemMessage(Component.translatable("ygocraft.deck.loaner"));
+        return randomDeck(rng);
     }
 
     private boolean hasCards() { return CardDataReloader.catalog().size() > 0; }

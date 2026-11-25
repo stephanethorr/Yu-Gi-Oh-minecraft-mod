@@ -16,7 +16,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur.</li>
  * </ul>
- * Les decks sont aléatoires (40 cartes jouables du catalogue) tant que le deck builder n'existe pas.
+ * Chaque joueur utilise son deck actif (choisi dans le Classeur, onglet Decks), revalidé avant le duel ;
+ * sans deck actif, un deck de prêt aléatoire (40 cartes jouables du catalogue). Le bot joue un deck aléatoire.
  */
 public final class YgoCommands {
     private YgoCommands() {}

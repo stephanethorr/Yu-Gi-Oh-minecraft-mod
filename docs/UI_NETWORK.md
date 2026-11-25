@@ -29,10 +29,14 @@ Garder le maximum hors de Minecraft rend le code testable et le rend résistant 
 | Message | Contenu | Règle |
 |---|---|---|
 | `DuelAction` | `duelId`, `expectedSeq`, `Action` | refusé si le joueur n'est pas duelliste, ou si `expectedSeq ≠ seq` (double clic, action périmée) |
+| `CollectionRequest` | `page`, `CollectionQuery.Filter` | page du Classeur calculée par le serveur |
+| `DeckEdit` | `op` (OPEN / CREATE / RENAME / DUPLICATE / DELETE / SET_ACTIVE / ADD_CARD / REMOVE_CARD), `deckId`, `name`, `cardId`, `section` | appliqué par `DeckEditor` sous le verrou du profil ; refus = clé `ygocraft.deck.error.…` |
 
 ### Serveur → Client
 | Message | Contenu |
 |---|---|
+| `CollectionPage` | page de la collection (entrées, filtre, attributs/types/niveaux présents) |
+| `DeckState` | résumés des decks (nom, tailles, valide ?), deck actif, deck affiché (Main/Extra/Side), `DeckProblem` du validateur, erreur éventuelle |
 | `DuelOpened` | `duelId`, `seat` (0, 1 ou -1 = spectateur), noms des duellistes → ouvre `DuelScreen` |
 | `DuelSnapshot` | `duelId`, `seq`, `DuelView` **filtrée pour ce destinataire**, `events` (pour animer) |
 | `DuelPrompt` | `duelId`, `seq`, `kind` (OPEN / RESPOND / TRIGGER / WAIT), `actingPlayer`, `trigger`, effets activables + cibles légales, `deadlineSeconds` |
@@ -111,8 +115,11 @@ Réglages client (`ClientSettings`) : `responsePrompts`, `highlightPlayable` dé
   type de carte, attribut, niveau, type de monstre, sous-type de Magie/Piège + recherche par nom — OU à l'intérieur d'un
   critère, ET entre critères. Tri par type / nom / niveau / ATK / DEF / nombre, croissant ou décroissant (Magies/Pièges
   toujours en fin pour niveau/ATK/DEF). La page renvoie aussi les attributs / types / niveaux présents dans la collection
-  pour n'afficher que des pastilles utiles. Puis
-  onglet Decks (liste, créer/renommer/dupliquer/supprimer, édition par glisser-déposer, barre d'erreurs
-  issue de `DeckValidator`).
+  pour n'afficher que des pastilles utiles.
+  Onglet **Decks** (même écran) : le panneau de droite devient le gestionnaire (◀ nom modifiable ▶, Nouveau / Renommer /
+  Dupliquer / Supprimer avec confirmation / Utiliser en duel, Ajout au Main ou au Side), compteurs, problèmes du
+  `DeckValidator`, liste des cartes (clic = retirer un exemplaire). Clic sur une carte de la collection = l'ajouter
+  (refus immédiat si plus d'exemplaires que possédés, > 3 copies ou section pleine). `/ygo duel` utilise le deck actif,
+  revalidé à chaque duel (refus détaillé dans le chat s'il est invalide) ; sans deck actif → deck de prêt aléatoire.
 * `TradeScreen` : deux colonnes d'offre, verrou de 3 s après toute modification, double confirmation.
 * `ShopScreen` : boosters `classic` débloqués, prix, probabilités affichées (`BoosterOpener.slotOdds`), ouverture animée.

@@ -30,6 +30,10 @@ public final class YgoClientNetworking {
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
                 return;
             }
+            if (msg instanceof Message.DeckState deckState) {         // onglet Decks du Classeur
+                if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(deckState);
+                return;
+            }
             if (msg instanceof Message.S2C s2c) {
                 DUEL.apply(s2c);
                 // Ouvre l'écran au début du duel, et le rouvre si le joueur l'a fermé (Échap) mais doit agir.

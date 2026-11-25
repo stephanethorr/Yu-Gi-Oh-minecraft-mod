@@ -57,6 +57,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).testSearch(""));
             ctx.waitTicks(10);
             testBinderSortAndFilters(ctx);
+            java.util.Set<Long> deckIds = testDeckManager(ctx, world);
             ctx.setScreen(() -> null);
 
             world.getServer().runOnServer(server ->
@@ -64,6 +65,14 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitForScreen(DuelScreen.class);
             ctx.waitTicks(20);
             ctx.takeScreenshot("01_duel_ouvert");
+            // le duel utilise le deck actif validé, pas un deck aléatoire
+            int seatMe = YgoClientNetworking.DUEL.bottomPlayer();
+            var myHand = YgoClientNetworking.DUEL.view().cards().stream()
+                    .filter(c -> c.zone() == ZoneType.HAND && c.controller() == seatMe).toList();
+            if (myHand.isEmpty()) throw new AssertionError("Main de départ vide");
+            for (CardView c : myHand)
+                if (!deckIds.contains(c.cardId()))
+                    throw new AssertionError("Carte " + c.cardId() + " en main mais absente du deck actif " + deckIds);
 
             // attendre notre tour (le bot joue peut-être en premier) en cliquant « Passer » à chaque invite de réponse
             waitForOurTurn(ctx);
@@ -181,6 +190,109 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTick();
         }
         throw new AssertionError("Notre tour n'est jamais arrivé");
+    }
+
+    // ============================================================== Classeur : gestionnaire de decks
+
+    private static com.ygocraft.core.protocol.Message.DeckState deckState(ClientGameTestContext ctx) {
+        return ctx.computeOnClient(mc -> binder(mc).deckState());
+    }
+
+    /** Onglet Decks : créer, remplir, renommer, activer, retirer ; refus du duel avec un deck invalide ; deck valide. */
+    private static java.util.Set<Long> testDeckManager(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        clickBinder(ctx, "tab:decks");
+        ctx.waitTicks(5);
+        if (!ctx.computeOnClient(mc -> binder(mc).deckMode())) throw new AssertionError("L'onglet Decks ne s'est pas ouvert");
+        var empty = deckState(ctx);
+        if (empty == null || !empty.decks().isEmpty()) throw new AssertionError("Aucun deck attendu au départ : " + empty);
+        assertBinderLayout(ctx, "decks vide");
+        ctx.takeScreenshot("00g_decks_vide");
+
+        clickBinder(ctx, "deck:new");
+        var created = deckState(ctx);
+        if (created.decks().size() != 1 || created.selectedDeckId().isEmpty())
+            throw new AssertionError("Création de deck : " + created);
+        // ajouter des cartes de la collection : chaque carte de la première page, puis la 1re encore 4 fois (limite)
+        int cells = ctx.computeOnClient(mc -> binder(mc).page().entries().size());
+        for (int i = 0; i < Math.min(cells, 16); i++) {
+            int cell = i;
+            ctx.runOnClient(mc -> binder(mc).testClickCell(cell));
+            ctx.waitTicks(3);
+        }
+        for (int i = 0; i < 4; i++) {
+            ctx.runOnClient(mc -> binder(mc).testClickCell(0));
+            ctx.waitTicks(3);
+        }
+        ctx.waitTicks(5);
+        var filled = deckState(ctx);
+        int size = filled.main().size() + filled.extra().size() + filled.side().size();
+        if (size < Math.min(cells, 16)) throw new AssertionError("Cartes ajoutées : " + size + " / " + Math.min(cells, 16));
+        long firstId = ctx.computeOnClient(mc -> binder(mc).page().entries().getFirst().cardId());
+        long copies = filled.main().stream().filter(id -> id == firstId).count();
+        if (copies > 3) throw new AssertionError("Plus de 3 exemplaires dans le deck : " + copies);
+        if (filled.problems().stream().noneMatch(pr -> pr.code() == com.ygocraft.core.deck.DeckProblem.Code.MAIN_TOO_SMALL))
+            throw new AssertionError("Le deck de " + size + " cartes devrait signaler un Main Deck trop petit : " + filled.problems());
+
+        ctx.runOnClient(mc -> binder(mc).testDeckName("Mon premier deck"));
+        clickBinder(ctx, "deck:rename");
+        clickBinder(ctx, "deck:active");
+        var named = deckState(ctx);
+        if (!"Mon premier deck".equals(named.selected().orElseThrow().name()))
+            throw new AssertionError("Renommage : " + named.selected());
+        if (!named.activeDeckId().equals(named.selectedDeckId())) throw new AssertionError("Deck actif non enregistré");
+        ctx.waitTicks(40);
+        assertBinderLayout(ctx, "deck en cours d'édition");
+        ctx.takeScreenshot("00h_deck_edition");
+
+        // retirer un exemplaire en cliquant sur une ligne du deck
+        List<String> rows = ctx.computeOnClient(mc -> binder(mc).testButtonKeys()).stream().filter(k -> k.startsWith("row:")).toList();
+        if (rows.isEmpty()) throw new AssertionError("Aucune ligne dans la liste du deck");
+        clickBinder(ctx, rows.getFirst());
+        int after = deckState(ctx).main().size() + deckState(ctx).extra().size() + deckState(ctx).side().size();
+        if (after != size - 1) throw new AssertionError("Retrait d'une carte : " + size + " → " + after);
+
+        // deck actif invalide → duel refusé avec la liste des problèmes
+        String refused = world.getServer().computeOnServer(server ->
+                DuelManager.get().startBotDuel(server.getPlayerList().getPlayers().getFirst()));
+        if (!"ygocraft.deck.error.duel_refused".equals(refused))
+            throw new AssertionError("Un deck invalide doit être refusé, reçu : " + refused);
+
+        // dupliquer puis supprimer (avec confirmation)
+        clickBinder(ctx, "deck:duplicate");
+        if (deckState(ctx).decks().size() != 2) throw new AssertionError("Duplication : " + deckState(ctx).decks());
+        clickBinder(ctx, "deck:delete");
+        if (deckState(ctx).decks().size() != 2) throw new AssertionError("Supprimer doit demander confirmation");
+        clickBinder(ctx, "deck:delete");
+        if (deckState(ctx).decks().size() != 1) throw new AssertionError("Suppression : " + deckState(ctx).decks());
+
+        // deck valide de 40 cartes (on donne au joueur 3 exemplaires de 14 Monstres Normaux de Niveau <= 4)
+        java.util.Set<Long> ids = world.getServer().computeOnServer(server -> {
+            var player = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
+            var catalog = com.ygocraft.mod.data.CardDataReloader.catalog();
+            List<Long> pool = catalog.sets().stream().flatMap(set -> catalog.printingsInSet(set.code()).stream())
+                    .map(com.ygocraft.core.catalog.CardPrinting::cardId).distinct()
+                    .filter(id -> catalog.get(id).isNormalMonster() && catalog.get(id).monster().level() <= 4).limit(14).toList();
+            profile.lock().lock();
+            try { pool.forEach(id -> profile.addCards(id, 3)); } finally { profile.lock().unlock(); }
+            var editor = new com.ygocraft.core.deck.DeckEditor(catalog, com.ygocraft.mod.config.ServerConfigLoader.get().deckRules());
+            String id = editor.create(profile, "Normaux").deckId();
+            int added = 0;
+            for (long card : pool) for (int k = 0; k < 3 && added < 40; k++) if (editor.addCard(profile, id, card, null) == null) added++;
+            editor.setActive(profile, id);
+            return new java.util.HashSet<>(pool);
+        });
+        ctx.runOnClient(mc -> YgoClientNetworking.send(new com.ygocraft.core.protocol.Message.DeckEdit(
+                com.ygocraft.core.protocol.Message.DeckOp.OPEN, "", "", 0, null)));
+        ctx.waitTicks(40);
+        var valid = deckState(ctx);
+        if (!valid.problems().isEmpty() || !valid.selected().orElseThrow().valid() || valid.main().size() != 40)
+            throw new AssertionError("Deck de 40 cartes attendu valide : " + valid.main().size() + " cartes, " + valid.problems());
+        assertBinderLayout(ctx, "deck valide");
+        ctx.takeScreenshot("00i_deck_valide");
+        clickBinder(ctx, "tab:collection");
+        if (ctx.computeOnClient(mc -> binder(mc).deckMode())) throw new AssertionError("Retour à l'onglet Collection impossible");
+        return ids;
     }
 
     // ============================================================== Classeur : tri et filtres combinables
