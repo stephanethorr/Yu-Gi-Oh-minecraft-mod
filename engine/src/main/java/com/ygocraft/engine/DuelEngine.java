@@ -1182,9 +1182,11 @@ public final class DuelEngine {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             for (EffectDefinition e : scripts.effectsOf(src.data.id())) {
-                if (e.aura() == null) continue;
-                if (e.aura().affected().test(new Ctx(src, src.controller(), List.of()), target))
+                Ctx actx = new Ctx(src, src.controller(), List.of());
+                if (e.aura() != null && e.aura().affected().test(actx, target))
                     sum += atk ? e.aura().atk() : e.aura().def();
+                if (e.scalingAura() != null && e.scalingAura().affected().test(actx, target))
+                    sum += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
             }
         }
         return sum;
@@ -1373,6 +1375,29 @@ public final class DuelEngine {
         @Override public void markUsedWhileFaceUp(String key) {
             silentMutation = true;
             usedWhileFaceUp.add(source.uid + ":" + source.incarnation() + ":" + key);
+        }
+
+        @Override public void adjustEquipBonus(CardInstance equipCard, int atk, int def) {
+            int[] eq = equipBonus.get(equipCard.uid);
+            if (eq == null) return;
+            CardInstance m = state.card(eq[0]);
+            if (m == null || m.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            m.addStatModifier(atk, def);
+            eq[1] += atk;
+            eq[2] += def;
+        }
+
+        @Override public CardInstance equippedMonster(CardInstance equipCard) {
+            int[] eq = equipBonus.get(equipCard.uid);
+            return eq == null ? null : state.card(eq[0]);
+        }
+
+        @Override public void sendToDeckTop(CardInstance c) {
+            ZoneType from = c.zone();
+            if (from.isOnField()) onLeaveField(c);
+            CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck
+            events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }

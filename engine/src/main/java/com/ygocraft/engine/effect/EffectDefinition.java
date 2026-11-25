@@ -26,7 +26,7 @@ import java.util.Objects;
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
                                Resolution resolution, StatAura aura, Restriction restriction, WinCondition winCondition,
-                               EffectParts.TriggerWhen triggerWhen, boolean activateFromHand,
+                               EffectParts.TriggerWhen triggerWhen, boolean activateFromHand, EffectParts.ScalingAura scalingAura,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
                                boolean canMissTiming, boolean allowedInDamageStep) {
 
@@ -61,6 +61,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private WinCondition winCondition;
         private EffectParts.TriggerWhen triggerWhen;
         private boolean fromHand;
+        private EffectParts.ScalingAura scalingAura;
         private boolean opt, hopt, optional, missTiming, damageStep;
 
         private Builder(String key, EffectType type) { this.key = key; this.type = type; }
@@ -77,6 +78,11 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder when(EffectParts.TriggerWhen w) { this.triggerWhen = w; return this; }
         /** Effet de monstre activé depuis la main (« Vous pouvez défausser cette carte ; … »). */
         public Builder fromHand() { this.fromHand = true; return this; }
+        public Builder scalingAura(EffectParts.CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
+                                   java.util.function.ToIntFunction<EffectContext> def) {
+            this.scalingAura = new EffectParts.ScalingAura(affected, atk, def);
+            return this;
+        }
         public Builder oncePerTurn() { this.opt = true; return this; }
         public Builder hardOncePerTurn() { this.hopt = true; return this; }
         public Builder optional() { this.optional = true; return this; }
@@ -85,7 +91,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
 
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
-                    triggerWhen, fromHand,
+                    triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep);
         }
     }

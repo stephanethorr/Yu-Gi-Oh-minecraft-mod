@@ -1,5 +1,8 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.select.discard": "Choisissez jusqu'à 3 monstres à envoyer au Cimetière",
+  "ygocraft.select.tribute_forced": "Choisissez 1 de vos monstres à sacrifier",
+  "ygocraft.select.big_eye": "Choisissez l'ordre des cartes du dessus de votre Deck (1re = dessus)",
   "ygocraft.select.discard_cost": "Coût : choisissez la carte à défausser",
   "ygocraft.select.return_to_hand": "Choisissez le monstre à renvoyer dans la main",
   "ygocraft.select.destroy": "Choisissez le monstre à détruire",

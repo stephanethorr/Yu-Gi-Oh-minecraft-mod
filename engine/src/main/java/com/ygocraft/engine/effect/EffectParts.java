@@ -100,6 +100,10 @@ public final class EffectParts {
     /** Effet continu modifiant ATK/DEF (Magies de Terrain, auras). */
     public record StatAura(CardFilter affected, int atk, int def) {}
 
+    /** Aura dont le montant dépend de l'état du duel (ex. +500 par « Lava Battleguard » contrôlé). */
+    public record ScalingAura(CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
+                              java.util.function.ToIntFunction<EffectContext> def) {}
+
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
         /** les monstres concernés ne peuvent pas déclarer d'attaque (ex. Swords of Revealing Light) */

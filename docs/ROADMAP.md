@@ -90,9 +90,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20c : effets d'ignition / rapides des monstres (Catapult Turtle, Cannon Soldier, Time Wizard, Barrel Dragon,
               Thunder Dragon, Kuriboh, Sanga / Kazejin / Suijin…) et Contre-Pièges avec négation (Solemn Judgment, Magic
               Jammer, Seven Tools of the Bandit, Horn of Heaven).
-        - [ ] 20d : le reste (Blast Juggler — activation en Standby Phase, Change of Heart, Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters,
-              Moths ; Équipements à effet continu ; Shield & Sword ; stats variables…) + test « toutes les cartes à effet
-              de MRD ont un script ».
+        - [ ] 20d : stats variables (Swamp / Lava Battleguard, Shadow Ghoul, Muka Muka, Insect Soldiers of the Sky),
+              Équipements à effet continu (Stim-Pack, Germ Infection, Paralyzing Potion, Sword of Deep-Seated),
+              Tribute to the Doomed, The Cheerful Coffin, Share the Pain, Jirai Gumo, Dragon Piper, Big Eye.
+        - [ ] 20e : le reste (Blast Juggler — activation en Standby Phase, Change of Heart, Invocations spéciales sous
+              condition : Gate Guardian, Harpie Lady Sisters + Elegant Egotist, Moths + Cocoon of Evolution ; Castle of
+              Dark Illusions, Pumpking, Mushroom Man #2, Dark Elf, Ring of Magnetism, Electric Lizard, Steel Scorpion,
+              Shield & Sword, Fake Trap) + test « toutes les cartes à effet de MRD ont un script ».
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.

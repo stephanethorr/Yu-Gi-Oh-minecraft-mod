@@ -38,6 +38,7 @@ public final class MrdScripts {
         registerBatchA(r);
         registerBatchB(r);
         registerBatchC(r);
+        registerBatchD(r);
     }
 
     /** Lot A. */
@@ -270,7 +271,122 @@ public final class MrdScripts {
                 .resolve(ctx -> ctx.beingSummoned().forEach(ctx::negateSummon)).build()));
     }
 
+    /** Lot D : stats variables, Équipements à effet continu, sorts divers, Jirai Gumo, Dragon Piper, Big Eye. */
+    public static void registerBatchD(CardScriptRegistry r) {
+        // Swamp Battleguard / Lava Battleguard : gains 500 ATK for each "Lava / Swamp Battleguard" you control.
+        add(r, selfScaling(40453765L, ctx -> 500 * controlled(ctx, 20394040L), ctx -> 0));
+        add(r, selfScaling(20394040L, ctx -> 500 * controlled(ctx, 40453765L), ctx -> 0));
+        // Shadow Ghoul : gains 100 ATK for each monster in your Graveyard.
+        add(r, selfScaling(30778711L, ctx -> 100 * (int) ctx.state().player(ctx.controller()).graveyard().stream()
+                .filter(c -> c.data.isMonster()).count(), ctx -> 0));
+        // Muka Muka : gains 300 ATK and DEF for each card in your hand.
+        add(r, selfScaling(46657337L, ctx -> 300 * ctx.state().player(ctx.controller()).hand().size(),
+                ctx -> 300 * ctx.state().player(ctx.controller()).hand().size()));
+        // Insect Soldiers of the Sky : If this card attacks a WIND monster, it gains 1000 ATK during the Damage Step only.
+        add(r, selfScaling(7019529L, ctx -> ctx.attacker() == ctx.source() && ctx.attackTarget() != null
+                && ctx.attackTarget().data.monster().attribute() == Attribute.WIND
+                && ctx.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE ? 1000 : 0, ctx -> 0));
+
+        // --- Équipements ---------------------------------------------------------------------------------------------
+        // Paralyzing Potion : A non Machine-Type monster equipped with this card cannot attack.
+        add(r, new SimpleScript(50152549L, List.of(
+                equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.monster().race() != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
+                EffectDefinition.builder("paralyze", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+        // Stim-Pack : The equipped monster gains 700 ATK. During each of your Standby Phases, it loses 200 ATK.
+        add(r, new SimpleScript(83225447L, List.of(
+                equipActivation(Filters.faceUpMonster(), 700, 0),
+                EffectDefinition.builder("decay", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.equippedMonster(ctx.source()) != null)
+                        .resolve(ctx -> ctx.adjustEquipBonus(ctx.source(), -200, 0)).build())));
+        // Germ Infection : equip only to a non Machine-Type monster ; its ATK decreases by 300 at each of its Standby Phases.
+        add(r, new SimpleScript(24668830L, List.of(
+                equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.monster().race() != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
+                EffectDefinition.builder("germ", EffectType.TRIGGER)
+                        .when((ctx, e) -> {
+                            CardInstance m = ctx.equippedMonster(ctx.source());
+                            return m != null && standbyOf(ctx, e, m.controller());
+                        })
+                        .resolve(ctx -> ctx.adjustEquipBonus(ctx.source(), -300, 0)).build())));
+        // Sword of Deep-Seated : The equipped monster gains 500 ATK/DEF. If this card is sent to your GY: place it on top of your Deck.
+        add(r, new SimpleScript(98495314L, List.of(
+                equipActivation(Filters.faceUpMonster(), 500, 500),
+                EffectDefinition.builder("return", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.to() == ZoneType.GRAVEYARD
+                                && ctx.source().owner == ctx.controller())
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.sendToDeckTop(ctx.source()); }).build())));
+
+        // --- Magies ----------------------------------------------------------------------------------------------------
+        // Tribute to the Doomed : Discard 1 card, then target 1 monster on the field; destroy it.
+        add(r, SimpleScript.of(79759861L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
+                        ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .target(Targeting.exactly(1, Filters.monsterOnField()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+        // The Cheerful Coffin : Discard up to 3 Monster Cards from your hand to the Graveyard.
+        add(r, spell(41142615L, ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c.data.isMonster()), Targeting.NONE,
+                ctx -> {
+                    List<CardInstance> monsters = ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster()).toList();
+                    ctx.select("ygocraft.select.discard", monsters, 1, Math.min(3, monsters.size())).forEach(ctx::sendToGraveyard);
+                }));
+        // Share the Pain : Tribute 1 monster; make your opponent Tribute 1 monster.
+        add(r, SimpleScript.of(56830749L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
+                .cost(tribute(1, (ctx, m) -> {}))
+                .resolve(ctx -> ctx.select(ctx.opponent(), "ygocraft.select.tribute_forced", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
+                        .forEach(ctx::sendToGraveyard)).build()));
+
+        // --- Monstres ------------------------------------------------------------------------------------------------
+        // Jirai Gumo : When this card declares an attack: toss a coin and call it; if wrong, lose half your LP.
+        add(r, trigger(94773007L, (ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.attackerUid() == ctx.source().uid,
+                ctx -> { if (!ctx.tossCoin()) ctx.payLifePoints(ctx.state().player(ctx.controller()).lifePoints() / 2); }));
+        // Dragon Piper — FLIP: Destroy all face-up "Dragon Capture Jar"(s). If you destroy any, change all face-up
+        // Dragon-Type monsters on the field to Attack Position.
+        add(r, flip(55763552L, Targeting.NONE, ctx -> {
+            boolean any = false;
+            for (CardInstance jar : allSpellTraps(ctx))
+                if (jar.data.id() == 50045299L && jar.isFaceUp() && ctx.destroy(jar)) any = true;
+            if (!any) return;
+            for (CardInstance m : ctx.state().monstersOnField())
+                if (m.isFaceUp() && m.data.monster().race() == com.ygocraft.engine.card.MonsterRace.DRAGON)
+                    ctx.changePosition(m, BattlePosition.FACE_UP_ATTACK);
+        }));
+        // Big Eye — FLIP: Look at up to 5 cards from the top of your Deck, then place them on top in any order.
+        add(r, flip(16768387L, Targeting.NONE, ctx -> {
+            List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
+            List<CardInstance> top = deck.subList(0, Math.min(5, deck.size()));
+            List<CardInstance> order = ctx.select("ygocraft.select.big_eye", top, top.size(), top.size());
+            for (int i = order.size() - 1; i >= 0; i--) ctx.sendToDeckTop(order.get(i));    // le 1er choisi finit au-dessus
+        }));
+    }
+
     // =========================================================================== helpers
+
+    private static SimpleScript selfScaling(long id, java.util.function.ToIntFunction<EffectContext> atk,
+                                            java.util.function.ToIntFunction<EffectContext> def) {
+        return SimpleScript.of(id, EffectDefinition.builder("scaling", EffectType.CONTINUOUS)
+                .scalingAura(Filters.self(), atk, def).build());
+    }
+
+    private static int controlled(EffectContext ctx, long cardId) {
+        return (int) ctx.state().player(ctx.controller()).monsters().stream().filter(c -> c.data.id() == cardId).count();
+    }
+
+    /** Activation d'une Magie d'Équipement : cible 1 monstre, s'équipe et donne le bonus. */
+    private static EffectDefinition equipActivation(EffectParts.CardFilter target, int atk, int def) {
+        return EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, target))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, atk, def);
+                }).build();
+    }
+
+    /** Début de la Standby Phase du joueur {@code player}, cette carte étant face recto sur le Terrain. */
+    private static boolean standbyOf(EffectContext ctx, DuelEvent e, int player) {
+        return e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY
+                && ctx.state().turnPlayer() == player && ctx.source().zone().isOnField() && ctx.source().isFaceUp();
+    }
 
     /** Coût « Sacrifiez N monstre(s) que vous contrôlez » ; {@code each} est appelé avant l'envoi au Cimetière. */
     private static EffectParts.Cost tribute(int n, java.util.function.BiConsumer<EffectContext, CardInstance> each) {

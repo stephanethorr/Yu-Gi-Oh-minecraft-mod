@@ -146,4 +146,15 @@ public interface EffectContext {
     /** « Une seule fois tant que cette carte est face recto » : déjà utilisé ? / le marquer. */
     boolean usedWhileFaceUp(String key);
     void markUsedWhileFaceUp(String key);
+
+    // ---- actions ajoutées pour Metal Raiders (lot D) ----
+
+    /** Change le bonus d'un Équipement en place (le changement disparaît avec l'Équipement), ex. Stim-Pack -200 ATK. */
+    void adjustEquipBonus(CardInstance equipCard, int atk, int def);
+
+    /** Monstre équipé par cette carte d'Équipement, ou null. */
+    CardInstance equippedMonster(CardInstance equipCard);
+
+    /** Place une carte sur le dessus du deck de son propriétaire. */
+    void sendToDeckTop(CardInstance c);
 }
