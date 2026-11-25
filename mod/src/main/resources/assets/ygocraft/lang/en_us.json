@@ -1,4 +1,5 @@
 {
+  "ygocraft.binder.stats_short": "%s cards · %s",
   "ygocraft.shop.title": "Booster Shop",
   "ygocraft.shop.wallet": "Balance: %s",
   "ygocraft.shop.empty": "No booster on sale right now.",

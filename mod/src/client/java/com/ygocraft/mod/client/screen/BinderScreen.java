@@ -189,8 +189,7 @@ public final class BinderScreen extends Screen {
         String player = Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName();
         Component heading = Component.translatable("ygocraft.binder.heading", player);
         g.text(font, heading, 12, 10, GOLD, true);
-        g.text(font, Component.translatable("ygocraft.binder.stats", page.totalCards(), page.uniqueCards(), page.wallet()),
-                12 + font.width(heading) + 20, 10, DIM, true);
+        g.text(font, statsText(heading), 12 + font.width(heading) + 20, 10, DIM, true);
 
         layoutTabs();
         layoutTopBar();
@@ -239,6 +238,15 @@ public final class BinderScreen extends Screen {
         drawButtons(g, buttons, mouseX, mouseY);
         if (filtersOpen) { g.nextStratum(); drawFilterPanel(g, mouseX, mouseY); }   // nouvelle couche : recouvre aussi le texte
         super.extractRenderState(g, mouseX, mouseY, partialTick);   // champ de recherche
+    }
+
+    /** Statistiques de la ligne de titre, version courte puis tronquée si la place manque (onglets à droite). */
+    private String statsText(Component heading) {
+        int room = tabsLeft() - 4 - (12 + font.width(heading) + 20);
+        String full = Component.translatable("ygocraft.binder.stats", page.totalCards(), page.uniqueCards(), page.wallet()).getString();
+        if (font.width(full) <= room) return full;
+        String shortText = Component.translatable("ygocraft.binder.stats_short", page.totalCards(), page.wallet()).getString();
+        return font.width(shortText) <= room ? shortText : font.plainSubstrByWidth(shortText, Math.max(0, room));
     }
 
     /** Onglets Collection / Decks, à droite de la ligne de titre. */
@@ -704,7 +712,8 @@ public final class BinderScreen extends Screen {
         }
         int statsRight = 12 + font.width(Component.translatable("ygocraft.binder.heading",
                 Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName())) + 20
-                + font.width(Component.translatable("ygocraft.binder.stats", page.totalCards(), page.uniqueCards(), page.wallet()));
+                + font.width(statsText(Component.translatable("ygocraft.binder.heading",
+                        Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName())));
         if (statsRight > tabsLeft() - 4) problems.add("ligne de titre trop longue (" + statsRight + " > " + (tabsLeft() - 4) + ")");
         if (deckMode && deckList != null && deckList.h() < 3 * DECK_ROW_H)
             problems.add("liste du deck trop petite (" + deckList.h() + " px)");
