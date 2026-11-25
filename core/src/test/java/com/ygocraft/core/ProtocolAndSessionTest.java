@@ -59,6 +59,23 @@ class ProtocolAndSessionTest {
         return out.stream().map(o -> new Outbound(o.to(), (Message.S2C) ProtocolCodec.decode(ProtocolCodec.encode(o.message())))).toList();
     }
 
+
+    @Test
+    void summaryIsPublicAndTracksSpectators() {
+        DuelSession s = newSession();
+        s.start(new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()),
+                new DuelDeck(Collections.nCopies(40, TRAP_HOLE.id()), List.of()), 0, 0);
+        DuelSession.Summary sum = s.summary();
+        assertEquals(List.of("Alice", "Bob"), sum.names());
+        assertEquals(1, sum.turn());
+        assertEquals(8000, sum.lifePoints0());
+        assertEquals(0, sum.spectators());
+        s.addSpectator(watcher, 0);
+        assertEquals(1, s.summary().spectators());
+        s.removeSpectator(watcher);
+        assertEquals(0, s.summary().spectators());
+        assertFalse(s.summary().closed());
+    }
     @Test
     void everyMessageSurvivesTheCodec() {
         DuelSession s = newSession();

@@ -14,7 +14,8 @@ import net.minecraft.server.level.ServerPlayer;
  * <ul>
  *   <li>{@code /ygo duel bot} : duel contre le bot de test, en solo ;</li>
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
- *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur.</li>
+ *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
+ *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder].</li>
  * </ul>
  * Chaque joueur utilise son deck actif (choisi dans le Classeur, onglet Decks), revalidé avant le duel ;
  * sans deck actif, un deck de prêt aléatoire (40 cartes jouables du catalogue). Le bot joue un deck aléatoire.
@@ -73,6 +74,20 @@ public final class YgoCommands {
                 }))
                 .then(Commands.literal("accept").executes(ctx ->
                         reply(ctx.getSource(), DuelManager.get().accept(ctx.getSource().getPlayerOrException()))))
+                .then(Commands.literal("duels").executes(ctx -> {        // duels en cours, avec un bouton [Regarder]
+                    var list = DuelManager.get().running();
+                    CommandSourceStack src = ctx.getSource();
+                    if (list.isEmpty()) return reply(src, "ygocraft.duel.list.empty");
+                    src.sendSuccess(() -> Component.translatable("ygocraft.duel.list.title", list.size()), false);
+                    for (var d : list) {
+                        String target = d.names().getFirst();
+                        Component watch = Component.translatable("ygocraft.duel.list.watch").withStyle(st -> st.withColor(0x55FF55)
+                                .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo spectate " + target)));
+                        src.sendSuccess(() -> Component.translatable("ygocraft.duel.list.entry", d.names().get(0), d.names().get(1),
+                                d.turn(), d.lifePoints0(), d.lifePoints1(), d.spectators()).append(" ").append(watch), false);
+                    }
+                    return list.size();
+                }))
                 .then(Commands.literal("spectate")
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
                                 DuelManager.get().spectatePlayer(ctx.getSource().getPlayerOrException(),

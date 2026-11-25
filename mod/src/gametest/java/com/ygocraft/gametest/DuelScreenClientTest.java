@@ -132,6 +132,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             ctx.takeScreenshot("01_duel_ouvert");
             if (duelsStarted.get() < 1) throw new AssertionError("Événement DUEL_STARTED non déclenché");
+            // liste des duels en cours (/ygo duels) : notre duel contre le bot y figure
+            var running = world.getServer().computeOnServer(server -> DuelManager.get().running());
+            if (running.size() != 1 || !running.getFirst().names().contains("Bot"))
+                throw new AssertionError("Liste des duels en cours inattendue : " + running);
             // le duel utilise le deck actif validé, pas un deck aléatoire
             int seatMe = YgoClientNetworking.DUEL.bottomPlayer();
             var myHand = YgoClientNetworking.DUEL.view().cards().stream()

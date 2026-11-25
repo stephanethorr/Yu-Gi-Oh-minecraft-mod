@@ -56,6 +56,7 @@ public final class DuelManager {
     private final Map<UUID, String> duelOf = new HashMap<>();          // duellistes ET spectateurs
     private final Map<String, UUID> botOf = new HashMap<>();           // duelId → uuid du bot
     private final Map<String, UUID[]> seatsOf = new HashMap<>();       // duelId → {joueur 0, joueur 1}
+    private final Map<UUID, net.minecraft.world.phys.Vec3> spectatorAnchor = new HashMap<>();   // spectateur → Table observée
     private final Map<String, Long> botNextMove = new HashMap<>();
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
@@ -155,13 +156,52 @@ public final class DuelManager {
     }
 
     /** Observer un duel précis (Table de duel). */
-    public String spectateDuel(ServerPlayer viewer, String duelId) {
+    public String spectateDuel(ServerPlayer viewer, String duelId) { return spectateDuel(viewer, duelId, null); }
+
+    /**
+     * Observer un duel précis. {@code anchor} = position de la Table de duel (le spectateur doit rester à moins de
+     * {@code duel.spectator_range} blocs) ; {@code null} = rester près des duellistes.
+     */
+    public String spectateDuel(ServerPlayer viewer, String duelId, net.minecraft.world.phys.Vec3 anchor) {
         DuelSession s = duels.get(duelId);
         if (s == null || s.isClosed()) return "ygocraft.command.error.not_in_duel";
         if (isBusy(viewer.getUUID())) return "ygocraft.command.error.busy";
+        if (!inSpectatorRange(viewer, s, anchor)) return "ygocraft.duel.spectate.too_far";
         duelOf.put(viewer.getUUID(), duelId);
+        if (anchor != null) spectatorAnchor.put(viewer.getUUID(), anchor);
         dispatch(s.addSpectator(viewer.getUUID(), viewer.level().getServer().getTickCount()));
         return null;
+    }
+
+    /** Duels en cours (résumés publics) pour {@code /ygo duels}. */
+    public List<DuelSession.Summary> running() {
+        return duels.values().stream().filter(s -> !s.isClosed()).map(DuelSession::summary).toList();
+    }
+
+    /** Le spectateur est-il assez près (de la Table, sinon d'un des duellistes humains) ? */
+    private boolean inSpectatorRange(ServerPlayer viewer, DuelSession s, net.minecraft.world.phys.Vec3 anchor) {
+        int range = com.ygocraft.mod.config.ServerConfigLoader.get().duel().spectatorRange();
+        if (anchor != null) return viewer.position().distanceTo(anchor) <= range;
+        UUID[] seats = seatsOf.get(s.id());
+        if (seats == null || server == null) return true;
+        for (UUID u : seats) {
+            ServerPlayer d = server.getPlayerList().getPlayer(u);
+            if (d != null && d.level() == viewer.level() && d.distanceTo(viewer) <= range) return true;
+        }
+        return false;
+    }
+
+    /** 1x/s : un spectateur qui s'éloigne au-delà de {@code spectator_range} cesse d'observer. */
+    private void checkSpectators(DuelSession s) {
+        for (UUID u : s.spectators()) {
+            ServerPlayer v = server.getPlayerList().getPlayer(u);
+            if (v == null || inSpectatorRange(v, s, spectatorAnchor.get(u))) continue;
+            s.removeSpectator(u);
+            duelOf.remove(u);
+            spectatorAnchor.remove(u);
+            YgoNetworking.send(v, new Message.DuelClosed(s.id(), -1, "ygocraft.duel.spectate.left_range"));
+            v.sendSystemMessage(Component.translatable("ygocraft.duel.spectate.left_range"));
+        }
     }
 
     public String startBotDuel(ServerPlayer player) {
@@ -179,6 +219,7 @@ public final class DuelManager {
         String id = duelOf.get(duelist.getUUID());
         DuelSession s = id == null ? null : duels.get(id);
         if (s == null || s.seatOf(duelist.getUUID()) < 0) return "ygocraft.command.error.not_in_duel";
+        if (!inSpectatorRange(viewer, s, null)) return "ygocraft.duel.spectate.too_far";
         if (isBusy(viewer.getUUID())) return "ygocraft.command.error.busy";
         duelOf.put(viewer.getUUID(), id);
         dispatch(s.addSpectator(viewer.getUUID(), viewer.level().getServer().getTickCount()));
@@ -268,9 +309,11 @@ public final class DuelManager {
             DuelSession s = it.next();
             playBot(s, now);
             if (now % 20 == 0) checkRange(s, now);            // Duel Disk : proximité vérifiée 1x/s
+            if (now % 20 == 0) checkSpectators(s);             // spectateurs : rayon spectator_range
             dispatch(s.tick(now));
             if (s.isClosed()) {
                 finishDuel(s);
+                s.spectators().forEach(spectatorAnchor::remove);
                 duelOf.values().removeIf(id -> id.equals(s.id()));
                 botOf.remove(s.id());
                 botNextMove.remove(s.id());
@@ -347,6 +390,7 @@ public final class DuelManager {
     }
 
     private void onDisconnect(ServerPlayer player) {
+        spectatorAnchor.remove(player.getUUID());
         challenges.remove(player.getUUID());
         String id = duelOf.remove(player.getUUID());
         if (id == null) return;

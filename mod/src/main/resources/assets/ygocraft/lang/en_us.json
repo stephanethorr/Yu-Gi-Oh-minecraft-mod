@@ -1,4 +1,10 @@
 {
+  "ygocraft.duel.list.title": "Duels in progress (%s):",
+  "ygocraft.duel.list.entry": "• %s vs %s — turn %s — LP %s / %s — %s spectator(s)",
+  "ygocraft.duel.list.watch": "[Watch]",
+  "ygocraft.duel.list.empty": "No duel in progress.",
+  "ygocraft.duel.spectate.too_far": "Too far to watch this duel: get closer to the Duel Table or to the duelists.",
+  "ygocraft.duel.spectate.left_range": "You moved too far away: you are no longer watching this duel.",
   "ygocraft.deck.error.no_active_deck": "No active deck: pick one in your Binder, \"Decks\" tab (\"★ Active deck\" button). This server does not allow loaner decks.",
   "ygocraft.deck.warn_before_accept": "Warning: your active deck cannot be used in a duel right now. Fix it in your Binder before accepting.",
   "ygocraft.economy.reward": "+%s %s (%s) — balance: %s",

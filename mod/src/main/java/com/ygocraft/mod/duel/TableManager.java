@@ -59,7 +59,7 @@ public final class TableManager {
                     player.sendSystemMessage(Component.translatable("ygocraft.table.too_far", range));
                     return;
                 }
-                String err = dm.spectateDuel(player, t.duelId());
+                String err = dm.spectateDuel(player, t.duelId(), table);   // rester près de la Table
                 if (err != null) player.sendSystemMessage(Component.translatable(err));
             }
         }

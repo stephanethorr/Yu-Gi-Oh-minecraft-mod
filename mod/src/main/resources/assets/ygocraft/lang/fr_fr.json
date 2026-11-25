@@ -1,4 +1,10 @@
 {
+  "ygocraft.duel.list.title": "Duels en cours (%s) :",
+  "ygocraft.duel.list.entry": "• %s contre %s — tour %s — LP %s / %s — %s spectateur(s)",
+  "ygocraft.duel.list.watch": "[Regarder]",
+  "ygocraft.duel.list.empty": "Aucun duel en cours.",
+  "ygocraft.duel.spectate.too_far": "Trop loin pour observer ce duel : rapprochez-vous de la Table de duel ou des duellistes.",
+  "ygocraft.duel.spectate.left_range": "Vous vous êtes trop éloigné : vous n'observez plus ce duel.",
   "ygocraft.deck.error.no_active_deck": "Aucun deck actif : choisissez-en un dans votre Classeur, onglet « Decks » (bouton « ★ Deck actif »). Ce serveur n'autorise pas les decks de prêt.",
   "ygocraft.deck.warn_before_accept": "Attention : votre deck actif ne peut pas être utilisé en duel pour l'instant. Corrigez-le dans le Classeur avant d'accepter.",
   "ygocraft.economy.reward": "+%s %s (%s) — solde : %s",

@@ -65,7 +65,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
         affichage du solde ; événements API `YgoEvents` réellement déclenchés (duel, booster, carte obtenue, échange, deck). — fait : `EconomyRules` (plafond, débit tout-ou-rien, rien contre le bot, rien avant le tour 3, rien pour le perdant qui abandonne, quotidienne mémorisée dans le profil ; premier jour = cadeau de bienvenue), message avec le nouveau solde ; les 8 événements sont déclenchés ; `YgoApi` publiée au démarrage.
 15. [x] **Validation avant duel partout** (commande, Table, Duel Disk) : banlist, déblocages, possession, taille ;
         message clair listant chaque problème et quoi corriger ; deck actif choisi dans le Classeur. — fait : `DuelReadiness` (une seule décision, testée) appelée au défi (commande et Duel Disk : le défieur est prévenu avant l'envoi, le défié averti s'il devra corriger), à l'acceptation, à la Table et contre le bot ; problèmes détaillés ; option `duel.allow_loaner_decks`.
-16. [ ] **Spectateurs depuis la Table de duel** (rayon `spectator_range`) et liste des duels en cours.
+16. [x] **Spectateurs depuis la Table de duel** (rayon `spectator_range`) et liste des duels en cours. — fait : Table (7b) + rayon `spectator_range` appliqué partout (pour commencer ET pour continuer à observer : un spectateur qui s'éloigne cesse d'observer), `/ygo duels` avec bouton [Regarder].
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

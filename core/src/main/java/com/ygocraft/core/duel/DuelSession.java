@@ -69,6 +69,17 @@ public final class DuelSession {
     public DuelEngine engine() { return engine; }
     public Set<UUID> spectators() { return Set.copyOf(spectators); }
 
+    /** Résumé public d'un duel en cours (liste des duels, sans aucune information cachée). */
+    public record Summary(String id, List<String> names, int turn, int lifePoints0, int lifePoints1, int spectators, boolean closed) {}
+
+    public Summary summary() {
+        var st = engine.state();
+        return new Summary(id, names, st.turnNumber(), st.player(0).lifePoints(), st.player(1).lifePoints(),
+                spectators.size(), closed);
+    }
+
+    public List<String> names() { return names; }
+
     /** 0/1 pour un duelliste, -1 sinon. */
     public int seatOf(UUID player) {
         if (seats[0].equals(player)) return 0;
