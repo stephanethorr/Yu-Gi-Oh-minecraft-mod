@@ -477,16 +477,16 @@ public final class MrdScripts {
         // Phases, they gain 200 more. These effects last as long as this card is face-up on the field.
         add(r, new SimpleScript(CASTLE, List.of(
                 EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()) ctx.setCardCounter(ctx.source(), "level", 1);
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()) ctx.setCardCounter(ctx.source(), "shown_castle", 1);
                 }).build(),
                 EffectDefinition.builder("zombies", EffectType.CONTINUOUS)
                         .scalingAura(Filters.faceUpMonster().and(Filters.race(MonsterRace.ZOMBIE)),
-                                ctx -> 200 * ctx.cardCounter(ctx.source(), "level"), ctx -> 200 * ctx.cardCounter(ctx.source(), "level")).build(),
+                                ctx -> 200 * ctx.cardCounter(ctx.source(), "shown_castle"), ctx -> 200 * ctx.cardCounter(ctx.source(), "shown_castle")).build(),
                 EffectDefinition.builder("grow", EffectType.TRIGGER)
-                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && between(ctx.cardCounter(ctx.source(), "level"), 1, 4))
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && between(ctx.cardCounter(ctx.source(), "shown_castle"), 1, 4))
                         .resolve(ctx -> {
-                            int level = ctx.cardCounter(ctx.source(), "level");
-                            if (ctx.source().isFaceUp() && between(level, 1, 4)) ctx.setCardCounter(ctx.source(), "level", level + 1);
+                            int level = ctx.cardCounter(ctx.source(), "shown_castle");
+                            if (ctx.source().isFaceUp() && between(level, 1, 4)) ctx.setCardCounter(ctx.source(), "shown_castle", level + 1);
                         }).build())));
         // Pumpking the King of Ghosts : gains 100 ATK/DEF while "Castle of Dark Illusions" is on the field ; during your
         // Standby Phase, if it is on the field: gains 100 ATK/DEF (for four of your Standby Phases).
@@ -494,12 +494,12 @@ public final class MrdScripts {
                 EffectDefinition.builder("castle", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> castleOnField(ctx) ? 100 : 0, ctx -> castleOnField(ctx) ? 100 : 0).build(),
                 EffectDefinition.builder("grow", EffectType.TRIGGER)
-                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && castleOnField(ctx) && ctx.cardCounter(ctx.source(), "grown") < 4)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && castleOnField(ctx) && ctx.cardCounter(ctx.source(), "shown_pumpking") < 4)
                         .resolve(ctx -> {
-                            int grown = ctx.cardCounter(ctx.source(), "grown");
+                            int grown = ctx.cardCounter(ctx.source(), "shown_pumpking");
                             if (!castleOnField(ctx) || grown >= 4 || ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
                             ctx.modifyStats(ctx.source(), 100, 100);
-                            ctx.setCardCounter(ctx.source(), "grown", grown + 1);
+                            ctx.setCardCounter(ctx.source(), "shown_pumpking", grown + 1);
                         }).build())));
 
         // Fake Trap : when your opponent activates a card or effect that would destroy a Trap you control: destroy this

@@ -279,12 +279,14 @@ public final class ProtocolCodec {
     static void writeView(WireWriter w, DuelView v) {
         w.varInt(v.viewer()).varInt(v.turnNumber()).varInt(v.turnPlayer()).string(v.phase())
                 .intList(v.lifePoints()).intList(v.handSizes()).intList(v.deckSizes()).intList(v.extraSizes())
-                .list(v.cards(), ProtocolCodec::writeCard).list(v.chain(), WireWriter::string);
+                .list(v.cards(), ProtocolCodec::writeCard).list(v.chain(), WireWriter::string)
+                .list(v.markers(), (ww, m) -> ww.varInt(m.uid()).string(m.key()).varInt(m.value()));
     }
 
     static DuelView readView(WireReader r) {
         return new DuelView(r.varInt(), r.varInt(), r.varInt(), r.string(), r.intList(), r.intList(), r.intList(),
-                r.intList(), r.list(ProtocolCodec::readCard), r.list(WireReader::string));
+                r.intList(), r.list(ProtocolCodec::readCard), r.list(WireReader::string),
+                r.list(rr -> new DuelView.Marker(rr.varInt(), rr.string(), rr.varInt())));
     }
 
     static void writeCard(WireWriter w, CardView c) {

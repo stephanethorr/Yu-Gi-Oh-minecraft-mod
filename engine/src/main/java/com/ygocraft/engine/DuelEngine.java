@@ -1298,7 +1298,35 @@ public final class DuelEngine {
                     v.faceUp(), effectiveAtk(c), effectiveDef(c));
         }).toList();
         return new DuelView(raw.viewer(), raw.turnNumber(), raw.turnPlayer(), raw.phase(), raw.lifePoints(),
-                raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain());
+                raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers());
+    }
+
+    /** Compteurs de script montrés aux joueurs : préfixe {@value #SHOWN_COUNTER} (les autres restent internes). */
+    public static final String SHOWN_COUNTER = "shown_";
+
+    /**
+     * Informations publiques des cartes face recto du Terrain : tours restants (Swords of Revealing Light…),
+     * interdiction d'attaquer et destruction différée (effets résolus devant les deux joueurs), compteurs visibles.
+     */
+    private List<DuelView.Marker> publicMarkers() {
+        List<DuelView.Marker> out = new ArrayList<>();
+        int turn = state.turnNumber();
+        for (CardInstance c : state.allCards()) {
+            if (!c.zone().isOnField() || !c.isFaceUp()) continue;
+            Integer left = lingering.get(c.uid);
+            if (left != null) out.add(new DuelView.Marker(c.uid, DuelView.Marker.TURNS_LEFT, left));
+            int[] ban = attackBans.get(c.uid);
+            if (ban != null && ban[0] == c.incarnation() && turn <= ban[1])
+                out.add(new DuelView.Marker(c.uid, DuelView.Marker.NO_ATTACK_UNTIL, ban[1]));
+            for (Object[] d : delayedDestroy)
+                if (d[0] == c && (int) d[1] == c.incarnation()) out.add(new DuelView.Marker(c.uid, DuelView.Marker.DESTROYED_ON, (int) d[2]));
+            String prefix = c.uid + ":" + SHOWN_COUNTER;
+            for (Map.Entry<String, int[]> e : cardCounters.entrySet())
+                if (e.getKey().startsWith(prefix) && e.getValue()[0] == c.incarnation() && e.getValue()[1] != 0)
+                    out.add(new DuelView.Marker(c.uid, e.getKey().substring(prefix.length() - SHOWN_COUNTER.length()), e.getValue()[1]));
+        }
+        out.sort(java.util.Comparator.comparingInt(DuelView.Marker::uid).thenComparing(DuelView.Marker::key));
+        return out;
     }
 
     // =====================================================================================

@@ -242,6 +242,7 @@ public final class DuelScreen extends Screen {
                 g.centeredText(font, set, r.x() + r.w() / 2, ly + 2, 0xFFFFB050);
             }
         }
+        if (c.zone().isOnField() && c.faceUp()) drawMarkers(g, c, r);
         boolean highlight = highlighted().contains(c.uid());
         boolean picked = picks.contains(c.uid());
         if (picked) g.outline(r.x() - 2, r.y() - 2, r.w() + 4, r.h() + 4, GREEN);
@@ -257,6 +258,64 @@ public final class DuelScreen extends Screen {
         }
     }
 
+
+    // =========================================================================== marqueurs (tours restants, compteurs)
+
+    /**
+     * Pastilles en haut de la carte (informations publiques du serveur) : « 3T » = tours restants, « ⚔T5 » = ne peut
+     * pas attaquer jusqu'au tour 5, « ✝T6 » = détruite à la fin du tour 6, « ×2 » = compteur. Le texte complet est
+     * dans le panneau de détail.
+     */
+    private void drawMarkers(GuiGraphicsExtractor g, CardView c, Rect r) {
+        DuelView v = duel.view();
+        if (v == null) return;
+        int y = r.y() + 1;
+        for (DuelView.Marker m : v.markersOf(c.uid())) {
+            String s = shortMarker(m);
+            float scale = Math.min(1f, (r.w() - 4) / (float) (font.width(s) + 6));
+            int w = Math.round((font.width(s) + 6) * scale), h = Math.round(11 * scale);
+            int x = r.x() + r.w() - w - 1;
+            g.fill(x, y, x + w, y + h, 0xE0101018);
+            g.outline(x, y, w, h, markerColor(m));
+            g.pose().pushMatrix();
+            g.pose().translate(x + 3 * scale, y + 2 * scale);
+            g.pose().scale(scale, scale);
+            g.text(font, s, 0, 0, markerColor(m), false);
+            g.pose().popMatrix();
+            y += h + 1;
+        }
+    }
+
+    private static String shortMarker(DuelView.Marker m) {
+        return switch (m.key()) {
+            case DuelView.Marker.TURNS_LEFT -> m.value() + "T";
+            case DuelView.Marker.NO_ATTACK_UNTIL -> "\u2694T" + m.value();
+            case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
+            default -> "\u00D7" + m.value();
+        };
+    }
+
+    private static int markerColor(DuelView.Marker m) {
+        return switch (m.key()) {
+            case DuelView.Marker.TURNS_LEFT -> 0xFFFFC83D;
+            case DuelView.Marker.NO_ATTACK_UNTIL -> 0xFF8AB4FF;
+            case DuelView.Marker.DESTROYED_ON -> 0xFFFF6B6B;
+            default -> 0xFF7CE08A;
+        };
+    }
+
+    /** Lignes complètes pour le panneau de détail (« 2 tour(s) adverse(s) restant(s) »…). */
+    private List<Component> markerLines(int uid) {
+        DuelView v = duel.view();
+        if (v == null) return List.of();
+        return v.markersOf(uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), m.value())).toList();
+    }
+
+    /** Pour les tests : marqueurs affichés sur une carte. */
+    public List<String> testMarkers(int uid) {
+        DuelView v = duel.view();
+        return v == null ? List.of() : v.markersOf(uid).stream().map(DuelScreen::shortMarker).toList();
+    }
     private void drawPiles(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
         for (int p : new int[]{me, opp}) {
             boolean mine = p == me;
@@ -471,6 +530,7 @@ public final class DuelScreen extends Screen {
                         + info.race() + " [" + info.subtype() + "]")
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");
         y = wrap(g, type, p.x() + 4, y, textW, DIM) + 2;
+        for (Component line : markerLines(uid)) y = wrap(g, line, p.x() + 4, y, textW, GOLD) + 1;   // tours restants, compteurs…
         y = wrap(g, Component.literal(info.text()), p.x() + 4, y, textW, TEXT) + 4;
         g.disableScissor();
 
@@ -990,6 +1050,13 @@ public final class DuelScreen extends Screen {
     }
 
     public void testClosePile() { if (mode == Mode.PILE_VIEW) endPick(); }
+
+    /** Pour les tests : ferme panneaux et cartes révélées, et considère l'invite en cours comme traitée. */
+    public void testClearOverlays() {
+        reveals.clear();
+        endPick();
+        if (duel.prompt() != null) answeredSeq = duel.prompt().seq();
+    }
 
     /** Pour les tests : cartes révélées en attente d'affichage (identifiants). */
     public List<Long> testReveals() { return reveals.stream().map(Reveal::cardId).toList(); }

@@ -136,6 +136,8 @@ class LobRemainingCardsTest {
         resolve(e, 0);
         assertTrue(horseman.isFaceUp(), "les monstres adverses sont retournés face recto");
         assertEquals(ZoneType.SPELL_TRAP_ZONE, swords.zone(), "la carte reste sur le Terrain");
+        assertEquals(List.of(new com.ygocraft.engine.state.DuelView.Marker(swords.uid, com.ygocraft.engine.state.DuelView.Marker.TURNS_LEFT, 3)),
+                e.viewFor(1).markersOf(swords.uid), "l'adversaire voit « 3 tours » sur Swords");
         horseman.setPosition(BattlePosition.FACE_UP_ATTACK);
         for (int opponentTurn = 1; opponentTurn <= 3; opponentTurn++) {
             ok(e.submit(0, new Action.NextPhase()));                   // fin de notre tour (tour 1 : Main 1 → fin)
@@ -153,11 +155,13 @@ class LobRemainingCardsTest {
             settle(e);
             if (opponentTurn < 3) {
                 assertEquals(ZoneType.SPELL_TRAP_ZONE, swords.zone(), "toujours là après " + opponentTurn + " tour(s) adverse(s)");
+                assertEquals(3 - opponentTurn, e.viewFor(0).markersOf(swords.uid).getFirst().value(), "décompte des tours restants");
                 ok(e.submit(0, new Action.NextPhase()));               // notre Main 1 → Battle
                 ok(e.submit(0, new Action.NextPhase()));               // → Main 2
             }
         }
         assertEquals(ZoneType.GRAVEYARD, swords.zone(), "détruite à la fin du 3e tour adverse");
+        assertTrue(e.viewFor(1).markersOf(swords.uid).isEmpty(), "plus de marqueur une fois au Cimetière");
     }
 
     @Test

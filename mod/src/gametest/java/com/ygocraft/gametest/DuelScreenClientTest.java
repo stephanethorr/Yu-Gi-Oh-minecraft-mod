@@ -297,6 +297,30 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(20);
             ctx.takeScreenshot("11_carte_revelee");
 
+            // ---------------------------------------------------------------- marqueurs (tours restants, compteurs) sur les cartes
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClearOverlays());
+            var markView = YgoClientNetworking.DUEL.view();
+            var onField = markView.cards().stream().filter(c -> c.zone().isOnField() && c.faceUp() && !c.hidden()).findFirst();
+            if (onField.isPresent()) {
+                int markUid = onField.get().uid();
+                var withMarkers = new com.ygocraft.engine.state.DuelView(markView.viewer(), markView.turnNumber(), markView.turnPlayer(),
+                        markView.phase(), markView.lifePoints(), markView.handSizes(), markView.deckSizes(), markView.extraSizes(),
+                        markView.cards(), markView.chain(), java.util.List.of(
+                        new com.ygocraft.engine.state.DuelView.Marker(markUid, com.ygocraft.engine.state.DuelView.Marker.TURNS_LEFT, 3),
+                        new com.ygocraft.engine.state.DuelView.Marker(markUid, com.ygocraft.engine.state.DuelView.Marker.NO_ATTACK_UNTIL, 5)));
+                ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(
+                        YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(), withMarkers, java.util.List.of())));
+                ctx.waitTicks(5);
+                var shownMarkers = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testMarkers(markUid));
+                if (shownMarkers.size() != 2 || !shownMarkers.getFirst().equals("3T"))
+                    throw new AssertionError("Marqueurs affichés : " + shownMarkers);
+                ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(markUid));   // détail : texte complet
+                ctx.waitTicks(10);
+                ctx.takeScreenshot("12_marqueurs_tours");
+            } else {
+                System.out.println("[YGOCraft test] aucune carte face recto sur le Terrain : marqueurs non capturés");
+            }
+
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
             ctx.waitTicks(5);

@@ -74,6 +74,15 @@ class SurplusSaleTest {
     }
 
     @Test
+    void duelMarkersAndRevealsSurviveTheCodec() {
+        var view = new com.ygocraft.engine.state.DuelView(0, 3, 1, "MAIN1", List.of(8000, 7000), List.of(5, 4), List.of(30, 31),
+                List.of(0, 0), List.of(), List.of(), List.of(new com.ygocraft.engine.state.DuelView.Marker(12,
+                com.ygocraft.engine.state.DuelView.Marker.TURNS_LEFT, 2)));
+        var snap = new Message.DuelSnapshot("d", 4, view, List.of(new com.ygocraft.engine.event.DuelEvent.CardRevealed(1, 7, BLUE_EYES)));
+        assertEquals(snap, ProtocolCodec.decode(ProtocolCodec.encode(snap)));
+    }
+
+    @Test
     void saleMessagesSurviveTheCodec() {
         var req = new Message.SellSurplus(BLUE_EYES, true, false);
         assertEquals(req, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(req)));
