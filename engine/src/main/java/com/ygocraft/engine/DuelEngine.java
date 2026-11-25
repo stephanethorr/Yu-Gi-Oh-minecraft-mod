@@ -486,7 +486,11 @@ public final class DuelEngine {
 
         SpellSpeed speed = e.speedFor(c.data);
         if (!state.chain().accepts(speed)) return false;
-        if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
+        if (e.ignitionPhase() != null) {
+            // Ignition limitée à une phase de VOTRE tour (ex. Blast Juggler en Standby Phase) : chaîne vide, à vous de jouer
+            if (state.phase() != e.ignitionPhase() || player != state.turnPlayer() || !state.chain().isEmpty()
+                    || !pendingTriggers.isEmpty()) return false;
+        } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
         if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()) return false;
 
         switch (e.type()) {
@@ -824,12 +828,20 @@ public final class DuelEngine {
             return E_CANNOT_ATTACK;
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
+        for (EffectDefinition ef : scripts.effectsOf(atk.data.id())) {          // coût d'attaque (ex. Dark Elf : 1000 LP)
+            if (ef.attackCost() == null) continue;
+            if (!ef.attackCost().canPay().test(new Ctx(atk, player, List.of()))) return E_CANNOT_ATTACK;
+        }
         int[] ban = attackBans.get(atk.uid);
         if (ban != null && ban[0] == atk.incarnation() && state.turnNumber() <= ban[1]) return E_CANNOT_ATTACK;
         List<CardInstance> mustTarget = oppMonsters.stream()
                 .filter(m -> restricted(m, EffectParts.RestrictionKind.MUST_BE_ATTACKED)).toList();
         if (!mustTarget.isEmpty() && mustTarget.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
-        if (!replay) atk.markAttacked();
+        if (!replay) {
+            atk.markAttacked();
+            for (EffectDefinition ef : scripts.effectsOf(atk.data.id()))
+                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()));
+        }
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};

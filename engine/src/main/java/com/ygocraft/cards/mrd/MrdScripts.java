@@ -366,11 +366,11 @@ public final class MrdScripts {
 
     /** Lot E : contrôle, effets en Standby Phase, coût d'attaque, effets différés sur l'attaquant, Shield &amp; Sword. */
     public static void registerBatchE(CardScriptRegistry r) {
-        // Blast Juggler : only during your Standby Phase. Tribute this face-up card to select and destroy 2 face-up
-        // monsters with 1000 or less ATK. (effet déclenché optionnel au début de votre Standby Phase)
-        add(r, SimpleScript.of(70138455L, EffectDefinition.builder("juggle", EffectType.TRIGGER).optional()
-                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.source().zone() == ZoneType.MONSTER_ZONE
-                        && !weakFaceUp(ctx).isEmpty())
+        // Blast Juggler : only during your Standby Phase (effet d'Ignition). Tribute this face-up card to select and destroy 2 face-up
+        // monsters with 1000 or less ATK.
+        add(r, SimpleScript.of(70138455L, EffectDefinition.builder("juggle", EffectType.IGNITION)
+                .ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
+                .condition(ctx -> !weakFaceUp(ctx).isEmpty())
                 .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
                         ctx -> ctx.sendToGraveyard(ctx.source())))
                 .resolve(ctx -> {
@@ -397,12 +397,9 @@ public final class MrdScripts {
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.giveControl(ctx.source(), ctx.opponent()); }).build())));
         // Dark Elf : This card requires a cost of 1000 of your own Life Points to attack.
         add(r, new SimpleScript(21417692L, List.of(
-                EffectDefinition.builder("no_lp", EffectType.CONTINUOUS)
-                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK,
-                                (ctx, c) -> c == ctx.source() && ctx.state().player(ctx.controller()).lifePoints() < 1000).build(),
-                EffectDefinition.builder("attack_cost", EffectType.TRIGGER)
-                        .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.attackerUid() == ctx.source().uid)
-                        .resolve(ctx -> ctx.payLifePoints(1000)).build())));
+                EffectDefinition.builder("attack_cost", EffectType.CONTINUOUS)
+                        .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() >= 1000, ctx -> ctx.payLifePoints(1000))
+                        .build())));
         // Ring of Magnetism : equip only to a monster you control ; it loses 500 ATK/DEF ; your opponent's monsters
         // can only attack the equipped monster, if they attack.
         add(r, new SimpleScript(20436034L, List.of(

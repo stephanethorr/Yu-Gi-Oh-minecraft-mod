@@ -130,6 +130,9 @@ public final class EffectParts {
      */
     public interface TriggerWhen { boolean test(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e); }
 
+    /** Coût d'attaque d'une carte (« This card requires a cost of … to attack ») : payé à la déclaration, sans chaîne. */
+    public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
+
     /**
      * Monstre « Cannot be Normal Summoned/Set » : il ne peut pas être Invoqué Normalement ni Posé. Si {@code materials}
      * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui

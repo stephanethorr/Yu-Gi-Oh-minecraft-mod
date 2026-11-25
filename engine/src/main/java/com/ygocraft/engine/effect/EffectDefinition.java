@@ -28,7 +28,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                Resolution resolution, StatAura aura, Restriction restriction, WinCondition winCondition,
                                EffectParts.TriggerWhen triggerWhen, boolean activateFromHand, EffectParts.ScalingAura scalingAura,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
-                               boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure) {
+                               boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure,
+                               com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -64,6 +65,16 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private EffectParts.ScalingAura scalingAura;
         private boolean opt, hopt, optional, missTiming, damageStep;
         private EffectParts.SummonProcedure summonProcedure;
+        private com.ygocraft.engine.phase.Phase ignitionPhase;
+        private EffectParts.AttackCost attackCost;
+
+        /** Effet d'Ignition activable seulement pendant cette phase de VOTRE tour (ex. Blast Juggler : Standby Phase). */
+        public Builder ignitionDuring(com.ygocraft.engine.phase.Phase phase) { this.ignitionPhase = phase; return this; }
+
+        /** Coût à payer pour que CETTE carte déclare une attaque (ex. Dark Elf : 1000 LP), payé à la déclaration. */
+        public Builder attackCost(EffectParts.Condition canPay, java.util.function.Consumer<EffectContext> pay) {
+            this.attackCost = new EffectParts.AttackCost(canPay, pay); return this;
+        }
 
         /** « Cannot be Normal Summoned/Set » ; Invocation Spéciale depuis la main par sacrifice si {@code materials} != null. */
         public Builder summonProcedure(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
@@ -101,7 +112,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
-                    opt, hopt, optional, missTiming, damageStep, summonProcedure);
+                    opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost);
         }
     }
 }
