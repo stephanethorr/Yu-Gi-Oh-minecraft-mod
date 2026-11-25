@@ -46,6 +46,14 @@ public final class YgoCommands {
                             com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(src.getServer(), key -> reply(src, key));
                             return 1;
                         }))
+                .then(Commands.literal("merchant")                         // Marchand de boosters (opérateurs)
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            var m = com.ygocraft.mod.entity.YgoEntities.spawnMerchant(p.level(), p.blockPosition(),
+                                    p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+                            return reply(ctx.getSource(), m == null ? "ygocraft.merchant.failed" : "ygocraft.merchant.spawned");
+                        }))
                 .then(Commands.literal("binder").executes(ctx -> {        // obtenir un (nouveau) Classeur
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);

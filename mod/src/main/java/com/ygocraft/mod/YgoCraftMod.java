@@ -42,6 +42,7 @@ public final class YgoCraftMod implements ModInitializer {
                 LOG.error("Card scripts from mod '{}' failed to register", container.getProvider().getMetadata().getId(), e);
             }
         }
+        com.ygocraft.mod.entity.YgoEntities.init();
         com.ygocraft.mod.item.YgoItems.init();
         com.ygocraft.mod.block.YgoBlocks.init();
         com.ygocraft.mod.item.YgoCreativeTab.init();

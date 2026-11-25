@@ -34,6 +34,7 @@ public final class YgoCreativeTab {
                         out.accept(YgoItems.MONEY_BAG_SMALL);
                         out.accept(YgoItems.MONEY_BAG_MEDIUM);
                         out.accept(YgoItems.MONEY_BAG_LARGE);
+                        out.accept(YgoItems.MERCHANT_SUMMONER);
                         out.accept(YgoBlocks.DUEL_TABLE_ITEM);
                         out.accept(YgoBlocks.TRADE_TABLE_ITEM);
                         out.accept(SealedBoosterItem.create(SealedBoosters.RANDOM_ID, Component.translatable("item.ygocraft.sealed_booster.random")));
