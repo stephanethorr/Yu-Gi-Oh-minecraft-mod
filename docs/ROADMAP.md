@@ -29,7 +29,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 7. [x] **Duel Disk** (item offert, défi au clic droit sur un joueur à 10-20 blocs, bouton [Accepter], avertissement puis abandon si on s'éloigne).
 7b. [x] **Table de duel** (bloc à poser, deux places, lancement du duel à proximité, spectateurs dans le rayon `spectator_range`). — fait : clic droit = s’asseoir, 2 places = duel, clic pendant un duel = observer, Maj+clic seul = entraînement contre le bot ; offerte à la bienvenue.
 8. [x] **Échanges** entre joueurs (écran, verrou anti-arnaque, réconciliation des decks). — fait : `/ygo trade <joueur>` + [Accepter], écran d’échange (cartes + pièces), Prêt puis Confirmer avec verrou de 3 s, échange atomique, decks réconciliés.
-9. [ ] Moteur : fenêtres de réponse dans toutes les (sous-)étapes, SEGOC, rejeu d'attaque, limite de main (6).
+9. [x] Moteur : fenêtres de réponse dans toutes les (sous-)étapes, SEGOC, rejeu d'attaque, limite de main (6). — fait : fenêtres ouvertes seulement si quelqu’un peut répondre (comme Master Duel), rejeu, SEGOC (tour d’abord, obligatoires avant optionnels), défausse au choix en End Phase.
 9b. [ ] **Toutes les mécaniques d'invocation** (demande utilisateur : à prévoir dès maintenant dans le moteur, même si les
         extensions qui les utilisent viendront plus tard) :
         - données de carte : Rang (Xyz), Note Lien + flèches (Lien), Échelle Pendule, matériels requis (texte → script) ;
