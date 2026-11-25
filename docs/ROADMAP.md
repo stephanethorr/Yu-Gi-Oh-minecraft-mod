@@ -181,6 +181,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         bouton « vendre tout le surplus » (toutes les cartes, ne garde que 3 de chaque) avec confirmation ; impossible
         sous 4 exemplaires ; revalidé côté serveur sous le verrou du profil (cartes proposées dans un échange
         exclues) ; tests + captures.
+22h3. [ ] **Duel : compteurs et tours restants affichés sur les cartes** (demandé le 2026-11-25) : sur le Terrain,
+        un badge sur la carte montre ses compteurs (ex. compteurs de Magie) et le nombre de tours restants des effets
+        à durée (Swords of Revealing Light : « 3 tours », etc.) ; aussi dans le panneau de détail au survol ; données
+        envoyées par la vue filtrée (`viewFor`), jamais d'information cachée ; tests moteur + capture.
 22i. [ ] **Duel : Cimetières consultables, carte du dessus, cartes révélées** (demandé le 2026-11-25) : clic sur un
         Cimetière (le sien ou celui de l'adversaire) → panneau avec toutes ses cartes (détail au survol) ; la carte du
         dessus du Cimetière est affichée sur la zone (= la dernière carte envoyée) ; quand un effet ajoute une carte du
