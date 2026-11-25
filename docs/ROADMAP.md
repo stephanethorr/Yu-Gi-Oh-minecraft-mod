@@ -27,7 +27,7 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
 6. [x] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
 7. [x] **Duel Disk** (item offert, défi au clic droit sur un joueur à 10-20 blocs, bouton [Accepter], avertissement puis abandon si on s'éloigne).
-7b. [ ] **Table de duel** (bloc à poser, deux places, lancement du duel à proximité, spectateurs dans le rayon `spectator_range`).
+7b. [x] **Table de duel** (bloc à poser, deux places, lancement du duel à proximité, spectateurs dans le rayon `spectator_range`). — fait : clic droit = s’asseoir, 2 places = duel, clic pendant un duel = observer, Maj+clic seul = entraînement contre le bot ; offerte à la bienvenue.
 8. [ ] **Échanges** entre joueurs (écran, verrou anti-arnaque, réconciliation des decks).
 9. [ ] Moteur : fenêtres de réponse dans toutes les (sous-)étapes, SEGOC, rejeu d'attaque, limite de main (6).
 9b. [ ] **Toutes les mécaniques d'invocation** (demande utilisateur : à prévoir dès maintenant dans le moteur, même si les
