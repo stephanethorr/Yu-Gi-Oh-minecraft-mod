@@ -20,8 +20,15 @@ public final class TestDecks {
     private TestDecks() {}
 
     public static DuelDeck random(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng) {
+        return random(catalog, scripts, rng, set -> true);
+    }
+
+    /** @param setFilter extensions autorisées (ex. seulement celles débloquées sur le serveur) */
+    public static DuelDeck random(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
+                                  java.util.function.Predicate<com.ygocraft.core.catalog.CardSetInfo> setFilter) {
         List<Long> pool = new ArrayList<>();
         for (var set : catalog.sets()) {
+            if (!setFilter.test(set)) continue;
             for (CardPrinting p : catalog.printingsInSet(set.code())) {
                 CardData c = catalog.get(p.cardId());
                 if (!c.isExtraDeck() && (c.isNormalMonster() || scripts.has(c.id())) && !pool.contains(c.id())) pool.add(c.id());

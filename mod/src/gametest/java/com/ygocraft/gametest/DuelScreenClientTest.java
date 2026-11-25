@@ -405,7 +405,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var player = server.getPlayerList().getPlayers().getFirst();
             var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
             var catalog = com.ygocraft.mod.data.CardDataReloader.catalog();
-            List<Long> pool = catalog.sets().stream().flatMap(set -> catalog.printingsInSet(set.code()).stream())
+            var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
+            List<Long> pool = catalog.sets().stream().filter(unlock::isSetUnlocked)          // extensions débloquées seulement
+                    .flatMap(set -> catalog.printingsInSet(set.code()).stream())
                     .map(com.ygocraft.core.catalog.CardPrinting::cardId).distinct()
                     .filter(id -> catalog.get(id).isNormalMonster() && catalog.get(id).monster().level() <= 4).limit(14).toList();
             profile.lock().lock();

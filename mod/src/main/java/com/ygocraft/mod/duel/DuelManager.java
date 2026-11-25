@@ -291,7 +291,9 @@ public final class DuelManager {
     private boolean hasCards() { return CardDataReloader.catalog().size() > 0; }
 
     private DuelDeck randomDeck(SplittableRandom rng) {
-        return TestDecks.random(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng);
+        // deck de prêt / du bot : seulement des cartes des extensions débloquées sur ce serveur
+        var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
+        return TestDecks.random(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng, unlock::isSetUnlocked);
     }
 
     // ------------------------------------------------------------------ messages & ticks
