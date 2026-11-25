@@ -2,7 +2,6 @@ package com.ygocraft.mod.network;
 
 import com.ygocraft.core.config.ServerConfig;
 import com.ygocraft.core.protocol.Handshake;
-import com.ygocraft.core.protocol.ProtocolException;
 import com.ygocraft.mod.YgoCraftMod;
 import com.ygocraft.mod.config.ServerConfigLoader;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -53,7 +52,7 @@ public final class HandshakeServer {
             Handshake.ClientHello client;
             try {
                 client = Handshake.decodeClient(payload.data());
-            } catch (ProtocolException | RuntimeException e) {
+            } catch (RuntimeException e) {                                  // ProtocolException comprise
                 refuse(listener, Handshake.check(hello, null).orElseThrow(), "?");
                 return;
             }
