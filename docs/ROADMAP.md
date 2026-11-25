@@ -126,6 +126,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         Classeur = livre-classeur épais avec couverture en cuir, coins et fermoir métalliques, tranche de pages, œil
         doré gravé ; Duel Disk = bracelet + plateau en éventail à 5 emplacements de cartes, compteur de LP, deck
         inséré. Positions d'affichage soignées (main droite/gauche, 1re/3e personne, GUI, sol, cadre). Captures.
+22c. [ ] **Duel Disk : 16 couleurs, porté au bras, touche de défi** (demandé le 2026-11-25) :
+        - [ ] 22c-1 : le Duel Disk existe dans les 16 couleurs de teinture de Minecraft (même modèle, seules les couleurs
+              du plateau changent ; couleur de base = actuelle) ; teinture par recette (Duel Disk + colorant) ; captures.
+        - [ ] 22c-2 : un joueur qui a un Duel Disk dans son inventaire le porte visiblement à l'avant-bras gauche (couche
+              de rendu du joueur, visible par les autres), avec la couleur de son disque ; capture 3e personne.
+        - [ ] 22c-3 : touche « Défier » (R par défaut, modifiable dans les Contrôles) : en visant un joueur proche qui a
+              aussi un Duel Disk, propose « Duel » ou « Échange » ; l'autre reçoit une notification cliquable
+              ([Accepter] / [Refuser]). La Table de duel et les échanges par commande restent disponibles.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et

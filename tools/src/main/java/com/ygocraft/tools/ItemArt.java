@@ -167,8 +167,8 @@ public final class ItemArt {
                 {
                     "thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, 1.5, 0.5], "scale": [0.55, 0.55, 0.55]},
                     "thirdperson_lefthand": {"rotation": [0, 90, 0], "translation": [0, 1.5, 0.5], "scale": [0.55, 0.55, 0.55]},
-                    "firstperson_righthand": {"rotation": [0, -25, 0], "translation": [1.5, 2.5, -1], "scale": [0.6, 0.6, 0.6]},
-                    "firstperson_lefthand": {"rotation": [0, 25, 0], "translation": [1.5, 2.5, -1], "scale": [0.6, 0.6, 0.6]},
+                    "firstperson_righthand": {"rotation": [0, -20, 5], "translation": [3, 1, -3], "scale": [0.4, 0.4, 0.4]},
+                    "firstperson_lefthand": {"rotation": [0, 20, -5], "translation": [3, 1, -3], "scale": [0.4, 0.4, 0.4]},
                     "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
                     "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 1], "scale": [0.9, 0.9, 0.9]},
                     "head": {"translation": [0, 13, 0], "scale": [0.8, 0.8, 0.8]},
@@ -240,8 +240,8 @@ public final class ItemArt {
                 {
                     "thirdperson_righthand": {"rotation": [0, 180, 0], "translation": [0, 0, 1], "scale": [0.6, 0.6, 0.6]},
                     "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 0, 1], "scale": [0.6, 0.6, 0.6]},
-                    "firstperson_righthand": {"rotation": [10, 160, 0], "translation": [2, 1, 0], "scale": [0.6, 0.6, 0.6]},
-                    "firstperson_lefthand": {"rotation": [10, 20, 0], "translation": [2, 1, 0], "scale": [0.6, 0.6, 0.6]},
+                    "firstperson_righthand": {"rotation": [20, 160, 0], "translation": [3, 2, -3], "scale": [0.4, 0.4, 0.4]},
+                    "firstperson_lefthand": {"rotation": [20, 20, 0], "translation": [3, 2, -3], "scale": [0.4, 0.4, 0.4]},
                     "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
                     "fixed": {"rotation": [90, 0, 0], "translation": [0, 0, -2], "scale": [0.9, 0.9, 0.9]},
                     "head": {"translation": [0, 13, 0], "scale": [0.8, 0.8, 0.8]},
