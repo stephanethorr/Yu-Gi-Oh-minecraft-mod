@@ -9,5 +9,6 @@ public final class BuiltinCardScripts implements CardScriptProvider {
     @Override
     public void registerScripts(CardScriptRegistry registry) {
         LobScripts.registerAll(registry);
+        com.ygocraft.cards.mrd.MrdScripts.registerAll(registry);
     }
 }

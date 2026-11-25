@@ -73,7 +73,9 @@ public final class EffectParts {
         /** les monstres concernés ne peuvent pas déclarer d'attaque (ex. Swords of Revealing Light) */
         CANNOT_ATTACK,
         /** les monstres concernés passent en position de défense et ne peuvent pas changer de position (ex. Dragon Capture Jar) */
-        FORCED_DEFENSE
+        FORCED_DEFENSE,
+        /** capacité (et non interdiction) : le monstre concerné peut attaquer directement même si l'adversaire a des monstres */
+        CAN_ATTACK_DIRECTLY
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

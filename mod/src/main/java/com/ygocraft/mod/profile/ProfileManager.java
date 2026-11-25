@@ -88,13 +88,19 @@ public final class ProfileManager {
     private void grantStarter(ServerPlayer player, PlayerProfile p) {
         if (p.starterGranted()) return;
         var data = CardDataReloader.data();
-        BoosterDefinition welcome = data.boosters().values().stream().filter(BoosterDefinition::isClassic).findFirst().orElse(null);
-        if (welcome == null || data.rarities().isEmpty()) {
-            YgoCraftMod.LOG.warn("No classic booster loaded: welcome gift postponed for {}", player.getName().getString());
-            return;
-        }
         var config = com.ygocraft.mod.config.ServerConfigLoader.get();
         BoosterOpener opener = new BoosterOpener(data.catalog(), config.unlock().policy(java.time.LocalDate.now()), data.rarities());
+        // booster de bienvenue : le premier booster classique dont l'extension est DÉBLOQUÉE (pool non vide),
+        // la plus ancienne en premier (les extensions futures, encore verrouillées, sont ignorées)
+        BoosterDefinition welcome = data.boosters().values().stream().filter(BoosterDefinition::isClassic)
+                .filter(def -> !opener.pool(def).isEmpty())
+                .min(java.util.Comparator.comparing(def -> data.catalog().set(def.sets().getFirst())
+                        .map(s -> s.releaseDate()).orElse(java.time.LocalDate.MAX)))
+                .orElse(null);
+        if (welcome == null || data.rarities().isEmpty()) {
+            YgoCraftMod.LOG.warn("No unlocked classic booster: welcome gift postponed for {}", player.getName().getString());
+            return;
+        }
         var cards = StarterKit.grantIfNeeded(p, config.economy().starter(), opener, welcome, new SplittableRandom());
         store.save(p);
         player.sendSystemMessage(Component.translatable("ygocraft.profile.welcome", cards.size(), p.wallet()));

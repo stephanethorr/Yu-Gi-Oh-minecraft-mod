@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MRD",
+  "name": {
+    "en": "Metal Raiders"
+  },
+  "release_date": "2002-06-26",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 144,
+  "cards": "ygocraft:cards/mrd.json",
+  "boosters": [
+    "ygocraft:mrd_classic"
+  ],
+  "cover_card": 25833572
+}

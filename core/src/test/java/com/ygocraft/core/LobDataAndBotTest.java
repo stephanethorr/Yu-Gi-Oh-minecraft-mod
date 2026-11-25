@@ -26,6 +26,29 @@ import static org.junit.jupiter.api.Assertions.*;
 class LobDataAndBotTest {
     static final Path DATA = Path.of("..", "mod", "src", "main", "resources", "data", "ygocraft", "ygocraft");
 
+    @Test
+    void metalRaidersDataIsValidAndLockedUntilItsReleaseDate() throws Exception {
+        InMemoryCardCatalog.Builder b = InMemoryCardCatalog.builder();
+        try (Reader r = Files.newBufferedReader(DATA.resolve("sets/mrd.json"), StandardCharsets.UTF_8)) {
+            b.set(CardJsonParser.parseSet(r, "sets/mrd.json"));
+        }
+        long fusionsWithMaterials;
+        try (Reader r = Files.newBufferedReader(DATA.resolve("cards/mrd.json"), StandardCharsets.UTF_8)) {
+            var parsed = CardJsonParser.parseCards(r, "cards/mrd.json");
+            assertEquals(144, parsed.cards().size());
+            fusionsWithMaterials = parsed.cards().stream()
+                    .filter(c -> c.isExtraDeck() && c.monster().namedMaterials().size() >= 2).count();
+            parsed.cards().forEach(b::card);
+            parsed.printings().forEach(b::printing);
+        }
+        assertEquals(15, fusionsWithMaterials, "les 15 Fusions ont leurs matériels");
+        CardSetInfo mrd = b.build().set("MRD").orElseThrow();
+        assertEquals(java.time.LocalDate.of(2002, 6, 26), mrd.releaseDate());
+        // date du serveur par défaut (2002-03-08) : MRD n'est pas encore sortie
+        var unlock = new com.ygocraft.core.rules.UnlockPolicy(java.time.LocalDate.of(2002, 3, 8), java.util.Set.of(), java.util.Set.of());
+        assertFalse(unlock.isSetUnlocked(mrd));
+    }
+
     static InMemoryCardCatalog loadLob() throws Exception {
         InMemoryCardCatalog.Builder b = InMemoryCardCatalog.builder();
         try (Reader r = Files.newBufferedReader(DATA.resolve("sets/lob.json"), StandardCharsets.UTF_8)) {

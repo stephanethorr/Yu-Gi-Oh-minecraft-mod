@@ -736,7 +736,7 @@ public final class DuelEngine {
             return E_CANNOT_ATTACK;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         if (targetUid == Action.DeclareAttack.DIRECT) {
-            if (!oppMonsters.isEmpty()) return E_CANNOT_ATTACK;
+            if (!oppMonsters.isEmpty() && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         } else if (oppMonsters.stream().noneMatch(m -> m.uid == targetUid)) {
             return E_CANNOT_ATTACK;
         }

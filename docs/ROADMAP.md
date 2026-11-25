@@ -80,6 +80,19 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         terrain n'est plus la même cible) ; Fissure : choix du joueur en cas d'égalité d'ATK. — fait : « incarnation » de chaque carte (change à chaque changement de zone ou remise face verso), relevée à l'activation et vérifiée à la résolution ; Fissure demande au joueur en cas d'égalité.
 20. [ ] **Metal Raiders (MRD)** : scripts des 93 cartes à effet (par lots), puis ajout des données importées par
         `tools/` (débloquées par date comme le LOB).
+        Découpage (78 cartes à scripter, les 15 Fusions n'en ont pas besoin) :
+        - [x] 20a : données MRD dans le mod (verrouillées par date : sortie 2002-06-26) + lot A (20 cartes : attaquants
+              directs, auras d'Attribut, Tremendous Fire, Heavy Storm, Block Attack, Soul Release, Magician of Faith,
+              Mask of Darkness, Princess of Tsurugi, Mirror Force) ; capacité moteur « peut attaquer directement ».
+        - [ ] 20b : déclencheurs génériques (dommages de combat infligés, envoyé au Cimetière, changement de position…) +
+              les cartes qui en dépendent (White Magical Hat, Masked Sorcerer, Sangan, Witch of the Black Forest, Crass / Dream
+              Clown, The Unhappy Maiden, Robbin' Goblin, The Bistro Butcher, The Immortal of Thunder…).
+        - [ ] 20c : effets d'ignition / rapides des monstres (Catapult Turtle, Cannon Soldier, Time Wizard, Barrel Dragon,
+              Thunder Dragon, Kuriboh, Sanga / Kazejin / Suijin…) et Contre-Pièges avec négation (Solemn Judgment, Magic
+              Jammer, Seven Tools of the Bandit, Horn of Heaven).
+        - [ ] 20d : le reste (Change of Heart, Invocations spéciales sous condition : Gate Guardian, Harpie Lady Sisters,
+              Moths ; Équipements à effet continu ; Shield & Sword ; stats variables…) + test « toutes les cartes à effet
+              de MRD ont un script ».
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.

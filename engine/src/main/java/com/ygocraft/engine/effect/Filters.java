@@ -44,11 +44,21 @@ public final class Filters {
     public static CardFilter controlledByOpponent() { return (ctx, c) -> c.controller() == ctx.opponent(); }
     public static CardFilter controlledByYou() { return (ctx, c) -> c.controller() == ctx.controller(); }
     public static CardFilter ownedByOpponent() { return (ctx, c) -> c.owner == ctx.opponent(); }
+    public static CardFilter ownedByYou() { return (ctx, c) -> c.owner == ctx.controller(); }
     public static CardFilter notSelf() { return (ctx, c) -> c != ctx.source(); }
 
     public static CardFilter defensePosition() {
         return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.position().isDefense();
     }
+
+    public static CardFilter attribute(com.ygocraft.engine.card.Attribute a) {
+        return (ctx, c) -> c.data.isMonster() && c.data.monster().attribute() == a;
+    }
+
+    /** La carte source elle-même (capacités du type « ce monstre peut attaquer directement »). */
+    public static CardFilter self() { return (ctx, c) -> c == ctx.source(); }
+
+    public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }
 
     public static CardFilter race(MonsterRace first, MonsterRace... more) {
         Set<MonsterRace> set = EnumSet.of(first, more);
