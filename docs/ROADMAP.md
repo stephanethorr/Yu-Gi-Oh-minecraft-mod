@@ -145,7 +145,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 22d-3 : audit complet LOB + MRD (texte ↔ script, timing, cibles, coûts, OPT) + corrections + tests ;
               bots en duel 50 parties sans erreur moteur ; liste des écarts restants (s'il y en a) documentée.
               → fait : voir docs/CARD_FIDELITY.md.
-22e. [ ] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
+22e. [x] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
         Duel Disk dans les 16 couleurs, boosters scellés, Table de duel, Table d'échange) ; recettes simples : Duel Disk
         (lingots de fer, barres de fer, cuir, redstone), recoloration (Duel Disk + colorant), Classeur (livre + cuir + or),
         Table de duel (planches + laine verte + lingot d'or) ; nouvelle **Table d'échange** (bloc : deux joueurs s'y

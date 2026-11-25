@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "minecraft:red_wool",
+    "P": "#minecraft:planks",
+    "E": "minecraft:emerald"
+  },
+  "pattern": [
+    "WWW",
+    "PEP",
+    "P P"
+  ],
+  "result": {
+    "id": "ygocraft:trade_table"
+  }
+}

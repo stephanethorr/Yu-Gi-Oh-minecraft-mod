@@ -69,6 +69,21 @@ public final class TradeManager {
         return "ygocraft.trade.invite_sent";
     }
 
+    /** Ouvre directement un échange entre deux joueurs (Table d'échange). @return null si ouvert, sinon une clé d'erreur */
+    public String startBetween(ServerPlayer a, ServerPlayer b) {
+        if (a.getUUID().equals(b.getUUID())) return TradeService.E_SAME_PLAYER;
+        if (isTrading(a.getUUID()) || isTrading(b.getUUID())) return E_BUSY;
+        if (ProfileManager.get().online(a.getUUID()).isEmpty() || ProfileManager.get().online(b.getUUID()).isEmpty())
+            return "ygocraft.command.error.profile_loading";
+        invites.remove(a.getUUID());
+        invites.remove(b.getUUID());
+        TradeSession s = new TradeSession(a.getUUID(), b.getUUID(), System.currentTimeMillis());
+        sessions.put(a.getUUID(), s);
+        sessions.put(b.getUUID(), s);
+        sendBoth(a.level().getServer(), s, null, null);
+        return null;
+    }
+
     /** Refuse l'invitation reçue. @return l'UUID de celui qui invitait, ou null */
     public UUID decline(ServerPlayer player) {
         Invite inv = invites.remove(player.getUUID());

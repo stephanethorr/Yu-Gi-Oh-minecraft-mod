@@ -25,6 +25,15 @@ public final class YgoBlocks {
             new BlockItem(DUEL_TABLE, new Item.Properties().useBlockDescriptionPrefix()
                     .setId(ResourceKey.create(Registries.ITEM, id("duel_table")))));
 
+    public static final Block TRADE_TABLE = register("trade_table",
+            new TradeTableBlock(BlockBehaviour.Properties.of()
+                    .setId(ResourceKey.create(Registries.BLOCK, id("trade_table")))
+                    .strength(2.0f).sound(SoundType.WOOD).noOcclusion()));
+
+    public static final Item TRADE_TABLE_ITEM = Registry.register(BuiltInRegistries.ITEM, id("trade_table"),
+            new BlockItem(TRADE_TABLE, new Item.Properties().useBlockDescriptionPrefix()
+                    .setId(ResourceKey.create(Registries.ITEM, id("trade_table")))));
+
     private static Identifier id(String name) { return Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, name); }
 
     private static Block register(String name, Block block) {

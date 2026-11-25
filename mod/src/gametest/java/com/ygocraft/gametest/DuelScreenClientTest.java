@@ -123,6 +123,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 var pl = server.getPlayerList().getPlayers().getFirst();
                 var pos = pl.blockPosition().relative(pl.getDirection(), 2);
                 pl.level().setBlockAndUpdate(pos, com.ygocraft.mod.block.YgoBlocks.DUEL_TABLE.defaultBlockState());
+                pl.level().setBlockAndUpdate(pos.relative(pl.getDirection().getClockWise(), 2),
+                        com.ygocraft.mod.block.YgoBlocks.TRADE_TABLE.defaultBlockState());
             });
             ctx.waitTicks(20);
             ctx.takeScreenshot("00c_table_de_duel");
@@ -378,6 +380,18 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             ctx.takeScreenshot("37_defi_propose");
             ctx.setScreen(() -> null);
+            // ---------------------------------------------------------------- onglet créatif, recettes, Table d'échange
+            int recipes = world.getServer().computeOnServer(server -> {
+                int n = 0;
+                for (String r : new String[]{"duel_disk", "binder", "duel_table", "trade_table"})
+                    if (server.getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                            net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", r))).isPresent()) n++;
+                return n;
+            });
+            if (recipes != 4) throw new AssertionError("Recettes YGOCraft chargées : " + recipes + "/4");
+            if (!net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(
+                    net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "main")))
+                throw new AssertionError("Onglet créatif YGOCraft absent");
         }
     }
 

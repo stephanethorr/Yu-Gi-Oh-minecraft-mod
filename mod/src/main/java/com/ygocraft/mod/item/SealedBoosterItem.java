@@ -33,6 +33,14 @@ public final class SealedBoosterItem extends Item {
         return stack;
     }
 
+    /** Booster scellé à partir d'un id et d'un nom (onglet créatif). */
+    public static ItemStack create(String boosterId, Component name) {
+        ItemStack stack = new ItemStack(YgoItems.SEALED_BOOSTER);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.putString(BOOSTER_KEY, boosterId));
+        stack.set(DataComponents.ITEM_NAME, name);
+        return stack;
+    }
+
     public static String boosterId(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(BOOSTER_KEY, "");
     }

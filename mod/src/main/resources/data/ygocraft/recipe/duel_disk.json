@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:iron_bars",
+    "R": "minecraft:redstone",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "IBI",
+    "LRL",
+    " I "
+  ],
+  "result": {
+    "id": "ygocraft:duel_disk"
+  }
+}

@@ -44,6 +44,7 @@ public final class YgoCraftMod implements ModInitializer {
         }
         com.ygocraft.mod.item.YgoItems.init();
         com.ygocraft.mod.block.YgoBlocks.init();
+        com.ygocraft.mod.item.YgoCreativeTab.init();
         com.ygocraft.mod.item.BinderGuard.init();
         com.ygocraft.mod.item.ChestBoosters.init();
         com.ygocraft.mod.item.DiskWearTracker.init();

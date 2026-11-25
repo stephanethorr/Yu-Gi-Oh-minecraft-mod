@@ -26,6 +26,8 @@ public final class ItemArt {
         writeBinder(assets);
         writeDuelDisk(assets);
         writeDyeRecipes(assets.getParent().getParent().resolve("data/ygocraft"));
+        BlockArt.writeDuelTable(assets);
+        BlockArt.writeTradeTable(assets);
         System.out.println("Item art written to " + assets.toAbsolutePath().normalize());
     }
 

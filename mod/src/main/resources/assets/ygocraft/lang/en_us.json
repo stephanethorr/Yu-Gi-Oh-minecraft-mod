@@ -1,5 +1,9 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "block.ygocraft.trade_table": "Trade Table",
+  "itemGroup.ygocraft": "YGOCraft",
+  "ygocraft.trade_table.waiting": "You sit at the Trade Table. Waiting for a partner (right-click again to leave).",
+  "ygocraft.trade_table.left": "You leave the Trade Table.",
   "ygocraft.select.summon_defense": "Select the card to Summon it in Defense Position, or confirm with nothing selected for Attack Position",
   "key.category.ygocraft.main": "YGOCraft",
   "key.ygocraft.challenge": "Challenge (Duel Disk)",
