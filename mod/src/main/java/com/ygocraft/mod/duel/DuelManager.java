@@ -35,7 +35,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class DuelManager {
     private static final DuelManager INSTANCE = new DuelManager();
     private static final int BOT_DELAY_TICKS = 15;          // le bot « réfléchit » 0,75 s : lisible à l'écran
-    private static final int CHALLENGE_TTL_TICKS = 60 * 20;
+    private static final int CHALLENGE_TTL_TICKS = 30 * 20;      // 30 s pour accepter
 
     public static DuelManager get() { return INSTANCE; }
 
@@ -89,7 +89,10 @@ public final class DuelManager {
     }
 
     /** Défi au Duel Disk : seulement à courte portée (config {@code duel.duel_disk_max_range}, 10 à 20 blocs). */
-    public String challengeWithDisk(ServerPlayer from, ServerPlayer to) {
+    public String challengeWithDisk(ServerPlayer from, ServerPlayer to) { return challengeWithDisk(from, to, false); }
+
+    /** @param viaScreen true = la cible reçoit un écran de proposition (touche « Défier ») au lieu d'un message de chat */
+    public String challengeWithDisk(ServerPlayer from, ServerPlayer to, boolean viaScreen) {
         int range = com.ygocraft.mod.config.ServerConfigLoader.get().duel().duelDiskMaxRange();
         if (from == to) return "ygocraft.command.error.self";
         if (from.level() != to.level() || from.distanceTo(to) > range) {
@@ -100,12 +103,24 @@ public final class DuelManager {
         if (!readiness(from, true).canDuel()) return "ygocraft.deck.error.duel_refused";   // on prévient avant d'envoyer le défi
         long now = from.level().getServer().getTickCount();
         challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, true));
+        if (viaScreen) {
+            com.ygocraft.mod.network.YgoNetworking.send(to, new com.ygocraft.core.protocol.Message.ChallengeOffer(
+                    from.getName().getString(), com.ygocraft.core.protocol.Message.ChallengeKind.DUEL, CHALLENGE_TTL_TICKS / 20));
+            if (!readiness(to, false).canDuel()) to.sendSystemMessage(Component.translatable("ygocraft.deck.warn_before_accept"));
+            return "ygocraft.command.challenge_sent";
+        }
         // message avec un bouton cliquable [Accepter]
         Component accept = Component.translatable("ygocraft.disk.accept_button").withStyle(s -> s.withColor(0x55FF55)
                 .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo accept")));
         to.sendSystemMessage(Component.translatable("ygocraft.disk.challenge_received", from.getName()).append(" ").append(accept));
         if (!readiness(to, false).canDuel()) to.sendSystemMessage(Component.translatable("ygocraft.deck.warn_before_accept"));
         return "ygocraft.command.challenge_sent";
+    }
+
+    /** Refuse le défi reçu. @return l'UUID de celui qui défiait, ou null s'il n'y en avait pas */
+    public UUID decline(ServerPlayer player) {
+        Challenge c = challenges.remove(player.getUUID());
+        return c == null ? null : c.from();
     }
 
     public String accept(ServerPlayer player) {

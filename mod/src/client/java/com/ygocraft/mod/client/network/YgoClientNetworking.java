@@ -55,6 +55,13 @@ public final class YgoClientNetworking {
                 if (context.client().gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s) s.opened(opened);
                 return;
             }
+            if (msg instanceof Message.ChallengeOffer offer) {          // défi / échange proposé : un écran, pas le chat
+                var mc = context.client();
+                var current = mc.gui.screen();
+                mc.gui.setScreen(new com.ygocraft.mod.client.challenge.ChallengeOfferScreen(offer,
+                        current instanceof com.ygocraft.mod.client.challenge.ChallengeOfferScreen ? null : current));
+                return;
+            }
             if (msg instanceof Message.DiskWearers wearers) {          // Duel Disks portés au bras gauche
                 com.ygocraft.mod.client.render.DuelDiskArmLayer.update(wearers);
                 return;

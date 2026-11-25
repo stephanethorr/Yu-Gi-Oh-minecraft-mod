@@ -58,6 +58,9 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
         wearers = Map.copyOf(m);
     }
 
+    /** Ce joueur porte-t-il un Duel Disk (d'après la dernière liste du serveur) ? */
+    public static boolean isWearing(java.util.UUID player) { return wearers.containsKey(player.toString()); }
+
     /** Pour les tests : nombre de porteurs connus du client. */
     public static int knownWearers() { return wearers.size(); }
 

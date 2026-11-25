@@ -124,6 +124,18 @@ public sealed interface Message {
         }
     }
 
+    /** Défi au Duel Disk (touche « Défier ») : duel ou échange. */
+    enum ChallengeKind { DUEL, TRADE }
+
+    /** Le joueur visé ({@code targetUuid}) est défié ; le serveur vérifie Duel Disks, portée et disponibilité. */
+    record ChallengeRequest(String targetUuid, ChallengeKind kind) implements C2S {}
+
+    /** Proposition reçue : ouvre un écran (pas un message de chat) avec [Accepter] / [Refuser]. */
+    record ChallengeOffer(String fromName, ChallengeKind kind, int seconds) implements S2C {}
+
+    /** Réponse à la proposition reçue du type {@code kind}. */
+    record ChallengeAnswer(ChallengeKind kind, boolean accept) implements C2S {}
+
     /** Un joueur qui porte un Duel Disk (dans son inventaire) : UUID et couleur RGB du disque. */
     record DiskWearer(String playerUuid, int rgb) {}
 

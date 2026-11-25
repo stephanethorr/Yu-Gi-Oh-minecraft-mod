@@ -18,6 +18,7 @@ public final class YgoCraftClient implements ClientModInitializer {
         com.ygocraft.mod.client.network.YgoClientNetworking.init();
         com.ygocraft.mod.client.network.HandshakeClient.init();
         com.ygocraft.mod.client.render.DuelDiskArmLayer.init();
+        com.ygocraft.mod.client.challenge.ChallengeKeys.init();
         com.ygocraft.mod.client.ClientConfig.load();                 // config/ygocraft/client.json
     }
 }

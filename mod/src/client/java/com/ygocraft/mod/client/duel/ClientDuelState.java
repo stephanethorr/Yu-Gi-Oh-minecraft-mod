@@ -77,6 +77,7 @@ public final class ClientDuelState {
             case Message.BoosterOpened opened -> { return false; }
             case Message.BoosterContents contents -> { return false; }      // aperçu du contenu (boutique)
             case Message.DiskWearers wearers -> { return false; }           // Duel Disks portés au bras
+            case Message.ChallengeOffer offer -> { return false; }          // proposition de duel / d'échange (écran)
             case Message.TradeState trade -> { return false; }       // écran d'échange
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }

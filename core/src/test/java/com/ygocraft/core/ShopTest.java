@@ -92,6 +92,12 @@ class ShopTest {
         assertEquals(contents, ProtocolCodec.decode(ProtocolCodec.encode(contents)));
         var wearers = new Message.DiskWearers(List.of(new Message.DiskWearer("0b1e4c2e-1234-4567-89ab-0123456789ab", 0x7A5CE0)));
         assertEquals(wearers, ProtocolCodec.decode(ProtocolCodec.encode(wearers)));
+        var req = new Message.ChallengeRequest("0b1e4c2e-1234-4567-89ab-0123456789ab", Message.ChallengeKind.TRADE);
+        assertEquals(req, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(req)));
+        var ans = new Message.ChallengeAnswer(Message.ChallengeKind.DUEL, true);
+        assertEquals(ans, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(ans)));
+        var offer = new Message.ChallengeOffer("Yugo", Message.ChallengeKind.DUEL, 30);
+        assertEquals(offer, ProtocolCodec.decode(ProtocolCodec.encode(offer)));
     }
 
     @Test

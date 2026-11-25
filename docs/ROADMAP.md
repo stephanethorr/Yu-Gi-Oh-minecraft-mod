@@ -126,16 +126,25 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         Classeur = livre-classeur épais avec couverture en cuir, coins et fermoir métalliques, tranche de pages, œil
         doré gravé ; Duel Disk = bracelet + plateau en éventail à 5 emplacements de cartes, compteur de LP, deck
         inséré. Positions d'affichage soignées (main droite/gauche, 1re/3e personne, GUI, sol, cadre). Captures.
-22c. [ ] **Duel Disk : 16 couleurs, porté au bras, touche de défi** (demandé le 2026-11-25) :
+22c. [x] **Duel Disk : 16 couleurs, porté au bras, touche de défi** (demandé le 2026-11-25) :
         - [x] 22c-1 : le Duel Disk existe dans les 16 couleurs de teinture de Minecraft (même modèle, seules les couleurs
               du plateau changent ; couleur de base = actuelle) ; teinture par recette (Duel Disk + colorant) ; captures.
         - [x] 22c-2 : un joueur qui a un Duel Disk dans son inventaire le porte visiblement à l'avant-bras gauche (couche
               de rendu du joueur, visible par les autres), avec la couleur de son disque ; capture 3e personne.
-        - [ ] 22c-3 : touche « Défier » (R par défaut, modifiable dans les Contrôles) : en visant un joueur proche qui a
+        - [x] 22c-3 : touche « Défier » (R par défaut, modifiable dans les Contrôles) : en visant un joueur proche qui a
               aussi un Duel Disk, ouvre un petit écran « Duel » / « Échange » ; l'autre reçoit un ÉCRAN de proposition
               (pas un message de chat) : qui le défie, quoi, [Accepter] / [Refuser], expiration après 30 s. La Table de duel
               et les échanges par commande restent disponibles.
-22d. [ ] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
+22d. [ ] **Interactions des cartes exactes — PRIORITÉ** (demandé le 2026-11-25 : « c'est le plus important ») :
+        corriger les approximations connues, puis relire carte par carte LOB + MRD (texte officiel ↔ script) et
+        ajouter un test par interaction corrigée :
+        - [ ] 22d-1 : Blast Juggler = effet d'Ignition activable pendant VOTRE Standby Phase (pas un déclencheur) ;
+              Dark Elf = coût de 1000 LP payé à la déclaration d'attaque (pas un effet en chaîne).
+        - [ ] 22d-2 : Electric Lizard / Steel Scorpion : effet appliqué après le combat (le monstre a été attaqué et le
+              combat a eu lieu), pas dès la déclaration ; Fake Trap : seulement contre un effet qui détruirait un Piège.
+        - [ ] 22d-3 : audit complet LOB + MRD (texte ↔ script, timing, cibles, coûts, OPT) + corrections + tests ;
+              bots en duel 50 parties sans erreur moteur ; liste des écarts restants (s'il y en a) documentée.
+22e. [ ] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
         Duel Disk dans les 16 couleurs, boosters scellés, Table de duel, Table d'échange) ; recettes simples : Duel Disk
         (lingots de fer, barres de fer, cuir, redstone), recoloration (Duel Disk + colorant), Classeur (livre + cuir + or),
         Table de duel (planches + laine verte + lingot d'or) ; nouvelle **Table d'échange** (bloc : deux joueurs s'y

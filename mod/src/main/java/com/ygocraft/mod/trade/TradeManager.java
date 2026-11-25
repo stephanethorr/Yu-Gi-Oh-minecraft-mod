@@ -30,7 +30,7 @@ public final class TradeManager {
     private static final TradeManager INSTANCE = new TradeManager();
     public static TradeManager get() { return INSTANCE; }
 
-    private static final int INVITE_TTL_TICKS = 20 * 60;
+    private static final int INVITE_TTL_TICKS = 20 * 30;          // 30 s pour accepter
 
     public static final String E_BUSY = "ygocraft.trade.error.busy";
     public static final String E_NO_INVITE = "ygocraft.trade.error.no_invite";
@@ -48,17 +48,31 @@ public final class TradeManager {
     public boolean isTrading(UUID p) { return sessions.containsKey(p); }
 
     /** @return clé de message pour celui qui invite. */
-    public String invite(ServerPlayer from, ServerPlayer to) {
+    public String invite(ServerPlayer from, ServerPlayer to) { return invite(from, to, false); }
+
+    /** @param viaScreen true = la cible reçoit un écran de proposition au lieu d'un message de chat */
+    public String invite(ServerPlayer from, ServerPlayer to, boolean viaScreen) {
         if (from.getUUID().equals(to.getUUID())) return TradeService.E_SAME_PLAYER;
         if (isTrading(from.getUUID()) || isTrading(to.getUUID())) return E_BUSY;
         // invitation croisée : l'autre m'avait déjà invité → on ouvre directement
         Invite mine = invites.get(from.getUUID());
         if (mine != null && mine.from().equals(to.getUUID())) return accept(from);
         invites.put(to.getUUID(), new Invite(from.getUUID(), from.level().getServer().getTickCount() + INVITE_TTL_TICKS));
+        if (viaScreen) {
+            com.ygocraft.mod.network.YgoNetworking.send(to, new Message.ChallengeOffer(from.getName().getString(),
+                    Message.ChallengeKind.TRADE, INVITE_TTL_TICKS / 20));
+            return "ygocraft.trade.invite_sent";
+        }
         Component accept = Component.translatable("ygocraft.trade.accept_button").withStyle(s -> s.withColor(0x55FF55)
                 .withUnderlined(true).withClickEvent(new ClickEvent.RunCommand("ygo trade accept")));
         to.sendSystemMessage(Component.translatable("ygocraft.trade.invite_received", from.getName()).append(" ").append(accept));
         return "ygocraft.trade.invite_sent";
+    }
+
+    /** Refuse l'invitation reçue. @return l'UUID de celui qui invitait, ou null */
+    public UUID decline(ServerPlayer player) {
+        Invite inv = invites.remove(player.getUUID());
+        return inv == null ? null : inv.from();
     }
 
     /** @return {@code null} si l'échange s'ouvre, sinon une clé d'erreur. */

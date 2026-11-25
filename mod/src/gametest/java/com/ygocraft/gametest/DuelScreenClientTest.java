@@ -366,6 +366,18 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             ctx.takeScreenshot("35_duel_disk_au_bras_dos");
             ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+            // ---------------------------------------------------------------- touche « Défier » : choix puis proposition en écran
+            boolean keyBound = ctx.computeOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.challenge != null
+                    && com.ygocraft.mod.client.challenge.ChallengeKeys.challenge.getName().equals("key.ygocraft.challenge"));
+            if (!keyBound) throw new AssertionError("Touche « Défier » non enregistrée");
+            ctx.runOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.testChallenge("Kaito", "00000000-0000-0000-0000-000000000001"));
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("36_defi_choix");
+            ctx.setScreen(() -> new com.ygocraft.mod.client.challenge.ChallengeOfferScreen(
+                    new com.ygocraft.core.protocol.Message.ChallengeOffer("Kaito", com.ygocraft.core.protocol.Message.ChallengeKind.DUEL, 30), null));
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("37_defi_propose");
+            ctx.setScreen(() -> null);
         }
     }
 
