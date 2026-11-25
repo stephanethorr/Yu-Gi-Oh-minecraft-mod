@@ -16,6 +16,9 @@ public final class YgoItems {
     public static final Item BINDER = register("binder",
             new BinderItem(props("binder").stacksTo(1).rarity(Rarity.UNCOMMON)));
 
+    public static final Item DUEL_DISK = register("duel_disk",
+            new DuelDiskItem(props("duel_disk").stacksTo(1).rarity(Rarity.RARE)));
+
     private static Item.Properties props(String name) {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, name)));
     }

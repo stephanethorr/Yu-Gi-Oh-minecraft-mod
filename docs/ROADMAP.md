@@ -26,7 +26,8 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
 5. [x] **Gestionnaire de decks** dans le Classeur : créer / renommer / supprimer / éditer, erreurs de `DeckValidator` affichées ;
        `/ygo duel` utilise le deck actif validé au lieu d'un deck aléatoire.
 6. [x] **Boutique de boosters classiques** (écran, probabilités affichées, ouverture animée).
-7. [ ] **Duel Disk** (item, défi à 10-20 blocs, abandon si on s'éloigne) et **Table de duel** (bloc, places, spectateurs).
+7. [x] **Duel Disk** (item offert, défi au clic droit sur un joueur à 10-20 blocs, bouton [Accepter], avertissement puis abandon si on s'éloigne).
+7b. [ ] **Table de duel** (bloc à poser, deux places, lancement du duel à proximité, spectateurs dans le rayon `spectator_range`).
 8. [ ] **Échanges** entre joueurs (écran, verrou anti-arnaque, réconciliation des decks).
 9. [ ] Moteur : fenêtres de réponse dans toutes les (sous-)étapes, SEGOC, rejeu d'attaque, limite de main (6).
 9b. [ ] **Toutes les mécaniques d'invocation** (demande utilisateur : à prévoir dès maintenant dans le moteur, même si les

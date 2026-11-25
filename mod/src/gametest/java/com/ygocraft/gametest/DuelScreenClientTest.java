@@ -44,6 +44,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     .getInventory().contains((java.util.function.Predicate<net.minecraft.world.item.ItemStack>)
                             s -> s.getItem() == com.ygocraft.mod.item.YgoItems.BINDER));
             if (!hasBinder) throw new AssertionError("Le Classeur n'a pas été offert à la bienvenue");
+            boolean hasDisk = world.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .getInventory().contains((java.util.function.Predicate<net.minecraft.world.item.ItemStack>)
+                            s -> s.getItem() == com.ygocraft.mod.item.YgoItems.DUEL_DISK));
+            if (!hasDisk) throw new AssertionError("Le Duel Disk n'a pas été offert à la bienvenue");
             world.getServer().runOnServer(server ->
                     com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
             ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);

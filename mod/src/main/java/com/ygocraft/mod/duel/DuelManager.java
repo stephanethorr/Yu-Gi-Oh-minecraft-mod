@@ -39,7 +39,18 @@ public final class DuelManager {
 
     public static DuelManager get() { return INSTANCE; }
 
-    private record Challenge(UUID from, long expiresAt) {}
+    /** {@code disk} = défi lancé au Duel Disk : la règle de proximité s'applique pendant tout le duel. */
+    private record Challenge(UUID from, long expiresAt, boolean disk) {}
+
+    /** Duel au Duel Disk en cours : portée, point de départ, et depuis quand ils sont hors de portée. */
+    private static final class RangeWatch {
+        final int range;
+        final net.minecraft.world.phys.Vec3 start;
+        long outSince = -1;
+        RangeWatch(int range, net.minecraft.world.phys.Vec3 start) { this.range = range; this.start = start; }
+    }
+
+    private final Map<String, RangeWatch> rangeWatched = new HashMap<>();
 
     private final Map<String, DuelSession> duels = new HashMap<>();
     private final Map<UUID, String> duelOf = new HashMap<>();          // duellistes ET spectateurs
@@ -66,8 +77,26 @@ public final class DuelManager {
         if (from == to) return "ygocraft.command.error.self";
         if (isBusy(from.getUUID()) || isBusy(to.getUUID())) return "ygocraft.command.error.busy";
         long now = from.level().getServer().getTickCount();
-        challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS));
+        challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, false));
         to.sendSystemMessage(Component.translatable("ygocraft.command.challenge_received", from.getName()));
+        return "ygocraft.command.challenge_sent";
+    }
+
+    /** Défi au Duel Disk : seulement à courte portée (config {@code duel.duel_disk_max_range}, 10 à 20 blocs). */
+    public String challengeWithDisk(ServerPlayer from, ServerPlayer to) {
+        int range = com.ygocraft.mod.config.ServerConfigLoader.get().duel().duelDiskMaxRange();
+        if (from == to) return "ygocraft.command.error.self";
+        if (from.level() != to.level() || from.distanceTo(to) > range) {
+            from.sendSystemMessage(Component.translatable("ygocraft.disk.error.too_far", to.getName(), range));
+            return "ygocraft.disk.error.refused";
+        }
+        if (isBusy(from.getUUID()) || isBusy(to.getUUID())) return "ygocraft.command.error.busy";
+        long now = from.level().getServer().getTickCount();
+        challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, true));
+        // message avec un bouton cliquable [Accepter]
+        Component accept = Component.translatable("ygocraft.disk.accept_button").withStyle(s -> s.withColor(0x55FF55)
+                .withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("ygo accept")));
+        to.sendSystemMessage(Component.translatable("ygocraft.disk.challenge_received", from.getName()).append(" ").append(accept));
         return "ygocraft.command.challenge_sent";
     }
 
@@ -77,6 +106,11 @@ public final class DuelManager {
         if (c == null || srv.getTickCount() > c.expiresAt()) return "ygocraft.command.error.no_challenge";
         ServerPlayer from = srv.getPlayerList().getPlayer(c.from());
         if (from == null || isBusy(from.getUUID()) || isBusy(player.getUUID())) return "ygocraft.command.error.busy";
+        int range = com.ygocraft.mod.config.ServerConfigLoader.get().duel().duelDiskMaxRange();
+        if (c.disk() && (from.level() != player.level() || from.distanceTo(player) > range)) {
+            player.sendSystemMessage(Component.translatable("ygocraft.disk.error.too_far", from.getName(), range));
+            return "ygocraft.disk.error.refused";
+        }
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
         DuelDeck deckFrom = deckFor(from, rng), deckTo = deckFor(player, rng);
@@ -88,8 +122,9 @@ public final class DuelManager {
             from.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", player.getName()));
             return "ygocraft.deck.error.duel_refused";
         }
-        start(srv, from.getUUID(), from.getName().getString(), player.getUUID(), player.getName().getString(),
+        String id = start(srv, from.getUUID(), from.getName().getString(), player.getUUID(), player.getName().getString(),
                 deckFrom, deckTo, false);
+        if (c.disk()) rangeWatched.put(id, new RangeWatch(range, from.position().add(player.position()).scale(0.5)));
         return null;
     }
 
@@ -115,7 +150,7 @@ public final class DuelManager {
     }
 
     /** Les decks DOIVENT avoir été validés ({@code DeckValidator}) avant l'appel (sauf decks de test). */
-    private void start(MinecraftServer srv, UUID a, String nameA, UUID b, String nameB, DuelDeck deckA, DuelDeck deckB, boolean bot) {
+    private String start(MinecraftServer srv, UUID a, String nameA, UUID b, String nameB, DuelDeck deckA, DuelDeck deckB, boolean bot) {
         server = srv;
         String id = UUID.randomUUID().toString();
         long seed = ThreadLocalRandom.current().nextLong();
@@ -130,6 +165,7 @@ public final class DuelManager {
         int first = ThreadLocalRandom.current().nextInt(2);           // pile ou face
         dispatch(session.start(deckA, deckB, first, srv.getTickCount()));
         YgoCraftMod.LOG.info("Duel {} started: {} vs {} (seed {})", id, nameA, nameB, seed);
+        return id;
     }
 
     /**
@@ -177,12 +213,46 @@ public final class DuelManager {
         while (it.hasNext()) {
             DuelSession s = it.next();
             playBot(s, now);
+            if (now % 20 == 0) checkRange(s, now);            // Duel Disk : proximité vérifiée 1x/s
             dispatch(s.tick(now));
             if (s.isClosed()) {
                 duelOf.values().removeIf(id -> id.equals(s.id()));
                 botOf.remove(s.id());
                 botNextMove.remove(s.id());
+                rangeWatched.remove(s.id());
                 it.remove();
+            }
+        }
+    }
+
+    /** Duel Disk : les deux duellistes doivent rester proches ; sinon avertissement puis abandon du plus éloigné. */
+    private void checkRange(DuelSession s, long now) {
+        RangeWatch w = rangeWatched.get(s.id());
+        if (w == null || s.isClosed()) return;
+        ServerPlayer[] seat = new ServerPlayer[2];
+        for (var e : duelOf.entrySet()) {
+            if (!e.getValue().equals(s.id())) continue;
+            int i = s.seatOf(e.getKey());
+            if (i >= 0) seat[i] = server.getPlayerList().getPlayer(e.getKey());
+        }
+        if (seat[0] == null || seat[1] == null) return;                 // déconnexion : gérée ailleurs
+        double distance = seat[0].level() == seat[1].level() ? seat[0].distanceTo(seat[1]) : Double.POSITIVE_INFINITY;
+        int grace = com.ygocraft.mod.config.ServerConfigLoader.get().duel().leaveGraceSeconds() * 20;
+        var verdict = com.ygocraft.core.duel.RangeRule.evaluate(distance, w.range, w.outSince, now, grace);
+        switch (verdict) {
+            case OK -> w.outSince = -1;
+            case WARN -> {
+                if (w.outSince < 0) w.outSince = now;
+                Component msg = Component.translatable("ygocraft.disk.warn_range", w.range,
+                        com.ygocraft.core.duel.RangeRule.secondsLeft(w.outSince, now, grace)).withStyle(st -> st.withColor(0xFF5555));
+                for (ServerPlayer p : seat) p.sendSystemMessage(msg, true);   // barre d'action
+            }
+            case FORFEIT -> {
+                int leaver = com.ygocraft.core.duel.RangeRule.whoLeaves(seat[0].position().distanceTo(w.start),
+                        seat[1].position().distanceTo(w.start));
+                Component msg = Component.translatable("ygocraft.disk.forfeit", seat[leaver].getName());
+                for (ServerPlayer p : seat) p.sendSystemMessage(msg);
+                dispatch(s.forfeit(seat[leaver].getUUID(), now));
             }
         }
     }

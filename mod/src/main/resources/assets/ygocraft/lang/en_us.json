@@ -1,4 +1,12 @@
 {
+  "item.ygocraft.duel_disk": "Duel Disk",
+  "ygocraft.disk.hint": "Aim at a nearby player and right-click with the Duel Disk to challenge them.",
+  "ygocraft.disk.challenge_received": "%s challenges you with their Duel Disk!",
+  "ygocraft.disk.accept_button": "[Accept]",
+  "ygocraft.disk.error.too_far": "%s is too far: the Duel Disk works up to %s blocks.",
+  "ygocraft.disk.error.refused": "Challenge not possible.",
+  "ygocraft.disk.warn_range": "Too far from your opponent! Come back within %s blocks (%s s)",
+  "ygocraft.disk.forfeit": "%s went too far from the duel: forfeit.",
   "ygocraft.binder.stats_short": "%s cards · %s",
   "ygocraft.shop.title": "Booster Shop",
   "ygocraft.shop.wallet": "Balance: %s",
