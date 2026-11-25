@@ -85,4 +85,10 @@ public final class EffectParts {
      * {@code ctx.source()} = la carte, {@code ctx.controller()} = son propriétaire (qui gagnerait).
      */
     public interface WinCondition { boolean test(EffectContext ctx); }
+
+    /**
+     * Événement qui déclenche un effet de type TRIGGER (« Quand… », « Si… ») : {@code ctx.source()} = la carte qui porte
+     * l'effet (là où elle est : Terrain, Cimetière…), {@code e} = un événement qui vient de se produire.
+     */
+    public interface TriggerWhen { boolean test(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e); }
 }

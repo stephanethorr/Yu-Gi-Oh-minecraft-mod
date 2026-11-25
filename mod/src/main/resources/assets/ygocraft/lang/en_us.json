@@ -1,4 +1,8 @@
 {
+  "ygocraft.select.return_to_hand": "Choose the monster to return to the hand",
+  "ygocraft.select.destroy": "Choose the monster to destroy",
+  "ygocraft.select.deck_bottom": "Choose the cards to place at the bottom of your Deck (in this order)",
+  "ygocraft.select.search_deck": "Choose the card to add from your Deck",
   "ygocraft.select.fissure": "ATK tie: choose the opponent's monster to destroy",
   "ygocraft.duel.opponent_disconnected": "%s disconnected: the duel is paused, they have %s s to come back (otherwise they forfeit).",
   "ygocraft.duel.opponent_reconnected": "%s is back: the duel resumes.",

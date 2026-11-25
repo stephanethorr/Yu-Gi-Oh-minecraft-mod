@@ -26,6 +26,7 @@ import java.util.Objects;
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
                                Resolution resolution, StatAura aura, Restriction restriction, WinCondition winCondition,
+                               EffectParts.TriggerWhen triggerWhen,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
                                boolean canMissTiming, boolean allowedInDamageStep) {
 
@@ -58,6 +59,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private StatAura aura;
         private Restriction restriction;
         private WinCondition winCondition;
+        private EffectParts.TriggerWhen triggerWhen;
         private boolean opt, hopt, optional, missTiming, damageStep;
 
         private Builder(String key, EffectType type) { this.key = key; this.type = type; }
@@ -70,6 +72,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder aura(StatAura a) { this.aura = a; return this; }
         public Builder restriction(EffectParts.RestrictionKind k, EffectParts.CardFilter affected) { this.restriction = new Restriction(k, affected); return this; }
         public Builder winCondition(WinCondition w) { this.winCondition = w; return this; }
+        /** Pour un effet TRIGGER : l'événement qui le déclenche. */
+        public Builder when(EffectParts.TriggerWhen w) { this.triggerWhen = w; return this; }
         public Builder oncePerTurn() { this.opt = true; return this; }
         public Builder hardOncePerTurn() { this.hopt = true; return this; }
         public Builder optional() { this.optional = true; return this; }
@@ -78,6 +82,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
 
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                    triggerWhen,
                     opt, hopt, optional, missTiming, damageStep);
         }
     }

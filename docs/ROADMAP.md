@@ -84,7 +84,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 20a : données MRD dans le mod (verrouillées par date : sortie 2002-06-26) + lot A (20 cartes : attaquants
               directs, auras d'Attribut, Tremendous Fire, Heavy Storm, Block Attack, Soul Release, Magician of Faith,
               Mask of Darkness, Princess of Tsurugi, Mirror Force) ; capacité moteur « peut attaquer directement ».
-        - [ ] 20b : déclencheurs génériques (dommages de combat infligés, envoyé au Cimetière, changement de position…) +
+        - [x] 20b : déclencheurs génériques (dommages de combat infligés, envoyé au Cimetière, changement de position…) +
               les cartes qui en dépendent (White Magical Hat, Masked Sorcerer, Sangan, Witch of the Black Forest, Crass / Dream
               Clown, The Unhappy Maiden, Robbin' Goblin, The Bistro Butcher, The Immortal of Thunder…).
         - [ ] 20c : effets d'ignition / rapides des monstres (Catapult Turtle, Cannon Soldier, Time Wizard, Barrel Dragon,

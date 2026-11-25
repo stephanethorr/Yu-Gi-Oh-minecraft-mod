@@ -86,4 +86,21 @@ public interface EffectContext {
      * Revealing Light) et est envoyée au Cimetière à la fin du {@code opponentTurns}-ième tour adverse.
      */
     void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns);
+
+    // ---- actions ajoutées pour Metal Raiders (lot B) ----
+
+    /** Le joueur défausse {@code count} carte(s) au hasard de sa main. */
+    void discardRandom(int player, int count);
+
+    /** Mélange le deck du joueur. */
+    void shuffleDeck(int player);
+
+    /** Place une carte en dessous du deck de son propriétaire. */
+    void sendToDeckBottom(CardInstance c);
+
+    /** Met fin à la Battle Phase en cours (le joueur du tour passe en Main Phase 2). */
+    void endBattlePhase();
+
+    /** « Vous ne pouvez plus activer de cartes ni d'effets de ce nom pour le reste du tour. » */
+    void lockCardName(int player, String cardName);
 }

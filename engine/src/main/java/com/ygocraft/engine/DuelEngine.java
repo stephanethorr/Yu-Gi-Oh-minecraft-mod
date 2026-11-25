@@ -97,6 +97,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
+    private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
@@ -197,6 +198,7 @@ public final class DuelEngine {
             return SubmitResult.rejected(error, pendingDecision());
         }
         checkStateBased();
+        if (!state.isOver()) collectTriggers();             // effets « Quand… / Si… » déclenchés par ces événements
         if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
         return new SubmitResult(true, null, flush(), pendingDecision());
     }
@@ -254,7 +256,7 @@ public final class DuelEngine {
             return E_INVALID_CARD;
         c.setPosition(BattlePosition.FACE_UP_ATTACK);
         c.markPositionChanged();
-        events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK));
+        events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_DOWN_DEFENSE));
         events.add(new DuelEvent.Summoned(uid, player, SummonType.FLIP));
         queueFlipTriggers(c);
         if (pendingTriggers.isEmpty()) openResponseWindow("summon:" + uid);
@@ -271,9 +273,10 @@ public final class DuelEngine {
                 || restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE))  // ex. Dragon Capture Jar
             return E_INVALID_CARD;
         BattlePosition np = c.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
+        BattlePosition old = c.position();
         c.setPosition(np);
         c.markPositionChanged();
-        events.add(new DuelEvent.PositionChanged(uid, np));
+        events.add(new DuelEvent.PositionChanged(uid, np, old));
         return null;
     }
 
@@ -436,6 +439,7 @@ public final class DuelEngine {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
         if (c.controller() != player) return false;
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
+        if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
 
         if (discardPending >= 0) return false;
@@ -800,7 +804,7 @@ public final class DuelEngine {
         setTiming(DamageStepTiming.BEFORE_CALCULATION);
         if (def != null && def.position() == BattlePosition.FACE_DOWN_DEFENSE) {
             def.setPosition(BattlePosition.FACE_UP_DEFENSE);
-            events.add(new DuelEvent.PositionChanged(def.uid, BattlePosition.FACE_UP_DEFENSE));
+            events.add(new DuelEvent.PositionChanged(def.uid, BattlePosition.FACE_UP_DEFENSE, BattlePosition.FACE_DOWN_DEFENSE));
             pendingAttack = new int[]{pendingAttack[0], pendingAttack[1], pendingAttack[2], 1};   // 4e case : retourné
         }
         if (openWindow("damage_calc", state.turnPlayer(), Flow.DAMAGE_CALC)) return;
@@ -820,16 +824,16 @@ public final class DuelEngine {
         int attacker = atk.controller(), defender = DuelState.opponentOf(attacker);
         int a = effectiveAtk(atk);
         if (def == null) {
-            battleDamage(defender, a);
+            battleDamage(defender, a, atk.uid);
         } else if (def.position().isAttack()) {
             int d = effectiveAtk(def);
-            if (a > d) { destroyed.add(def); battleDamage(defender, a - d); }
-            else if (a < d) { destroyed.add(atk); battleDamage(attacker, d - a); }
+            if (a > d) { destroyed.add(def); battleDamage(defender, a - d, atk.uid); }
+            else if (a < d) { destroyed.add(atk); battleDamage(attacker, d - a, def.uid); }
             else if (a > 0) { destroyed.add(atk); destroyed.add(def); }
         } else {
             int d = effectiveDef(def);
             if (a > d) destroyed.add(def);
-            else if (a < d) battleDamage(attacker, d - a);
+            else if (a < d) battleDamage(attacker, d - a, def.uid);
         }
         setTiming(DamageStepTiming.AFTER_CALCULATION);
         if (flipped) queueFlipTriggers(def);
@@ -846,9 +850,9 @@ public final class DuelEngine {
         events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.DAMAGE, t));
     }
 
-    private void battleDamage(int player, int amount) {
+    private void battleDamage(int player, int amount, int sourceUid) {
         if (amount <= 0) return;
-        events.add(new DuelEvent.BattleDamage(player, amount));
+        events.add(new DuelEvent.BattleDamage(player, amount, sourceUid));
         changeLp(player, -amount);
     }
 
@@ -860,6 +864,37 @@ public final class DuelEngine {
                 pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
         }
         segoc();
+    }
+
+    /**
+     * Effets TRIGGER (« Quand… », « Si… ») : pour chaque événement de l'action qui vient d'être traitée, chaque carte
+     * (Terrain, Cimetière, bannie…) dont un effet réagit à cet événement le met en attente ; les déclencheurs
+     * simultanés sont ensuite ordonnés par SEGOC. Un même effet d'une même carte n'est déclenché qu'une fois par action.
+     */
+    private void collectTriggers() {
+        if (events.isEmpty()) return;
+        List<DuelEvent> happened = List.copyOf(events);
+        Set<String> queued = new HashSet<>();
+        for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
+        boolean added = false;
+        for (CardInstance c : state.allCards()) {
+            if (c.zone() == ZoneType.DECK) continue;
+            for (EffectDefinition e : scripts.effectsOf(c.data.id())) {
+                if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
+                if (queued.contains(c.uid + ":" + e.key())) continue;
+                Ctx ctx = new Ctx(c, c.controller(), List.of());
+                boolean fired = false;
+                for (DuelEvent ev : happened) if (e.triggerWhen().test(ctx, ev)) { fired = true; break; }
+                if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx)) continue;
+                pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
+                queued.add(c.uid + ":" + e.key());
+                added = true;
+            }
+        }
+        if (added) {
+            recentEvents = happened;
+            segoc();
+        }
     }
 
     /**
@@ -913,6 +948,7 @@ public final class DuelEngine {
         state.startNewTurn(player);
         softOptUsed.clear();
         hardOptUsed.clear();
+        lockedNames.clear();
         replayAttacker = -1;
         events.add(new DuelEvent.TurnStarted(state.turnNumber(), player));
         setPhase(Phase.DRAW, null);
@@ -1051,7 +1087,7 @@ public final class DuelEngine {
             if (m.isFaceUp() && m.position().isAttack() && !m.data.monster().isLink()
                     && restricted(m, EffectParts.RestrictionKind.FORCED_DEFENSE)) {
                 m.setPosition(BattlePosition.FACE_UP_DEFENSE);
-                events.add(new DuelEvent.PositionChanged(m.uid, BattlePosition.FACE_UP_DEFENSE));
+                events.add(new DuelEvent.PositionChanged(m.uid, BattlePosition.FACE_UP_DEFENSE, BattlePosition.FACE_UP_ATTACK));
             }
         }
         for (Map.Entry<Integer, int[]> en : List.copyOf(equipBonus.entrySet())) {
@@ -1197,6 +1233,35 @@ public final class DuelEngine {
 
 
 
+        @Override public void discardRandom(int player, int count) {
+            for (int i = 0; i < count; i++) {
+                List<CardInstance> hand = state.player(player).hand();
+                if (hand.isEmpty()) return;
+                CardInstance c = hand.get(rng.nextInt(hand.size()));
+                events.add(new DuelEvent.CardDiscarded(c.uid, player));
+                moveCard(c, ZoneType.GRAVEYARD, -1);
+            }
+        }
+
+        @Override public void shuffleDeck(int player) { silentMutation = true; state.shuffleDeck(player, rng); }
+
+        @Override public void sendToDeckBottom(CardInstance c) {
+            ZoneType from = c.zone();
+            if (from.isOnField()) onLeaveField(c);
+            CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
+            events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
+        }
+
+        @Override public void endBattlePhase() {
+            if (state.phase() != Phase.BATTLE) return;
+            pendingAttack = null;
+            replayAttacker = -1;
+            setPhase(Phase.BATTLE, BattleStep.END);
+            setPhase(Phase.MAIN2, null);
+        }
+
+        @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
+
         @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {
             if (card.zone().isOnField()) lingering.put(card.uid, opponentTurns);
         }
@@ -1279,9 +1344,10 @@ public final class DuelEngine {
         @Override public void changePosition(CardInstance c, BattlePosition pos) {
             if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos) return;
             if (c.data.isMonster() && c.data.monster().isLink() && !pos.isAttack()) return;   // pas de position défense
-            boolean flipped = !c.position().isFaceUp() && pos.isFaceUp();
+            BattlePosition old = c.position();
+            boolean flipped = !old.isFaceUp() && pos.isFaceUp();
             c.setPosition(pos);
-            events.add(new DuelEvent.PositionChanged(c.uid, pos));
+            events.add(new DuelEvent.PositionChanged(c.uid, pos, old));
             if (flipped) queueFlipTriggers(c);          // retourné face recto par un effet : son effet FLIP se déclenche
         }
 

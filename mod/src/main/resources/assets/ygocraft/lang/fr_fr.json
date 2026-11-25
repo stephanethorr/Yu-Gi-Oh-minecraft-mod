@@ -1,4 +1,8 @@
 {
+  "ygocraft.select.return_to_hand": "Choisissez le monstre à renvoyer dans la main",
+  "ygocraft.select.destroy": "Choisissez le monstre à détruire",
+  "ygocraft.select.deck_bottom": "Choisissez les cartes à placer en dessous de votre deck (dans cet ordre)",
+  "ygocraft.select.search_deck": "Choisissez la carte à ajouter depuis votre deck",
   "ygocraft.select.fissure": "Égalité d'ATK : choisissez le monstre adverse à détruire",
   "ygocraft.duel.opponent_disconnected": "%s s'est déconnecté : le duel est en pause, il a %s s pour revenir (sinon il abandonne).",
   "ygocraft.duel.opponent_reconnected": "%s est revenu : le duel reprend.",

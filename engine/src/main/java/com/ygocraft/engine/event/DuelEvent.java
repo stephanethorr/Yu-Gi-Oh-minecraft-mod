@@ -19,13 +19,19 @@ public sealed interface DuelEvent {
     record Summoned(int uid, int player, SummonType type) implements DuelEvent {}
     record MonsterSet(int uid, int player) implements DuelEvent {}
     record SpellTrapSet(int uid, int player) implements DuelEvent {}
-    record PositionChanged(int uid, BattlePosition position) implements DuelEvent {}
+    /** Changement de position ; {@code from} = position précédente (null si inconnue). */
+    record PositionChanged(int uid, BattlePosition position, BattlePosition from) implements DuelEvent {
+        public PositionChanged(int uid, BattlePosition position) { this(uid, position, null); }
+    }
     record ChainLinkAdded(int number, int uid, String effectKey, int player) implements DuelEvent {}
     record ChainLinkResolved(int number, int uid, boolean fizzled) implements DuelEvent {}
     record ChainResolved() implements DuelEvent {}
     record PriorityPassed(int player) implements DuelEvent {}
     record AttackDeclared(int attackerUid, int targetUid) implements DuelEvent {}
-    record BattleDamage(int player, int amount) implements DuelEvent {}
+    /** Dommages de combat subis par {@code player}, infligés par le monstre {@code sourceUid} (-1 si inconnu). */
+    record BattleDamage(int player, int amount, int sourceUid) implements DuelEvent {
+        public BattleDamage(int player, int amount) { this(player, amount, -1); }
+    }
     record CardDestroyed(int uid, boolean byBattle) implements DuelEvent {}
     record LifePointsChanged(int player, int oldLp, int newLp) implements DuelEvent {}
     record DuelEnded(int winner, String reason) implements DuelEvent {}
