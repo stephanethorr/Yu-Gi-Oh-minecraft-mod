@@ -47,7 +47,9 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
               10 Fusions du LOB.
         - [x] 9b-2 : choix pendant la résolution (décision moteur « choisir des cartes » + écran) — requis par Polymerization.
               Fait : `EffectContext.select` (résolution suspendue puis rejouée), cartes cachées montrées de dos, panneau de choix.
-        - [ ] 9b-3 : zones Monstre Extra + zones Pendule (Master Rule 5), placement depuis l'Extra Deck.
+        - [x] 9b-3 : zones Monstre Extra + zones Pendule (Master Rule 5), placement depuis l'Extra Deck.
+              Fait : zones Extra partagées (une par joueur), `ExtraDeckZones` (révision 2020, flèches Lien des deux joueurs),
+              Échelles Pendule (glisser sur la zone), Pendule détruit → Extra Deck, rangée centrale à l'écran.
         - [ ] 9b-4 : procédures Synchro / Xyz (unités de matériel, détachement) / Lien (flèches, zones pointées) /
               Pendule (Échelles posées, Invocation Pendule une fois par tour) : actions + tests + UI.
 10. [ ] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
