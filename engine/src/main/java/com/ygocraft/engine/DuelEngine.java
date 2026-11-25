@@ -934,6 +934,10 @@ public final class DuelEngine {
             if (a > d) destroyed.add(def);
             else if (a < d) battleDamage(attacker, d - a, def.uid);
         }
+        if (def != null)                                    // « un monstre qui attaque cette carte… » (Electric Lizard, Steel Scorpion)
+            for (EffectDefinition e : scripts.effectsOf(def.data.id()))
+                if (e.afterBeingAttacked() != null && def.isFaceUp())
+                    e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), atk);
         setTiming(DamageStepTiming.AFTER_CALCULATION);
         if (flipped) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
@@ -1527,6 +1531,12 @@ public final class DuelEngine {
         @Override public void protectTrapsDuring(com.ygocraft.engine.chain.ChainLink link) {
             silentMutation = true;
             trapShields.put(link.number(), controller);
+        }
+
+        @Override public boolean threatensTrapsOf(ChainLink link, int player) {
+            if (link == null || link.effect().trapThreat() == null) return false;
+            List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
+            return link.effect().trapThreat().test(new Ctx(link.source(), link.controller(), targets), player);
         }
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
 

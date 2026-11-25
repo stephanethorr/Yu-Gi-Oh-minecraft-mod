@@ -140,7 +140,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         ajouter un test par interaction corrigée :
         - [x] 22d-1 : Blast Juggler = effet d'Ignition activable pendant VOTRE Standby Phase (pas un déclencheur) ;
               Dark Elf = coût de 1000 LP payé à la déclaration d'attaque (pas un effet en chaîne).
-        - [ ] 22d-2 : Electric Lizard / Steel Scorpion : effet appliqué après le combat (le monstre a été attaqué et le
+        - [x] 22d-2 : Electric Lizard / Steel Scorpion : effet appliqué après le combat (le monstre a été attaqué et le
               combat a eu lieu), pas dès la déclaration ; Fake Trap : seulement contre un effet qui détruirait un Piège.
         - [ ] 22d-3 : audit complet LOB + MRD (texte ↔ script, timing, cibles, coûts, OPT) + corrections + tests ;
               bots en duel 50 parties sans erreur moteur ; liste des écarts restants (s'il y en a) documentée.

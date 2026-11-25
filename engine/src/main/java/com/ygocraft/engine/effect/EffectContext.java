@@ -189,4 +189,7 @@ public interface EffectContext {
      * détruits.
      */
     void protectTrapsDuring(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Fake Trap : l'effet de ce maillon détruirait-il un Piège contrôlé par {@code player} ? */
+    boolean threatensTrapsOf(com.ygocraft.engine.chain.ChainLink link, int player);
 }

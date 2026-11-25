@@ -29,7 +29,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                EffectParts.TriggerWhen triggerWhen, boolean activateFromHand, EffectParts.ScalingAura scalingAura,
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
                                boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure,
-                               com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost) {
+                               com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost,
+                               EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -67,6 +68,14 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private EffectParts.SummonProcedure summonProcedure;
         private com.ygocraft.engine.phase.Phase ignitionPhase;
         private EffectParts.AttackCost attackCost;
+        private EffectParts.TrapThreat trapThreat;
+        private EffectParts.AfterBeingAttacked afterBeingAttacked;
+
+        /** Cet effet détruirait-il un Piège contrôlé par ce joueur ? (pour Fake Trap) — évalué avec les cibles du maillon. */
+        public Builder threatensTraps(EffectParts.TrapThreat t) { this.trapThreat = t; return this; }
+
+        /** Appliqué juste après le calcul des dommages quand CETTE carte a été attaquée (pas de chaîne), même détruite. */
+        public Builder afterBeingAttacked(EffectParts.AfterBeingAttacked a) { this.afterBeingAttacked = a; return this; }
 
         /** Effet d'Ignition activable seulement pendant cette phase de VOTRE tour (ex. Blast Juggler : Standby Phase). */
         public Builder ignitionDuring(com.ygocraft.engine.phase.Phase phase) { this.ignitionPhase = phase; return this; }
@@ -112,7 +121,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
-                    opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost);
+                    opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked);
         }
     }
 }

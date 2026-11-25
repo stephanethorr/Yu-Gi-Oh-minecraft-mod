@@ -133,6 +133,12 @@ public final class EffectParts {
     /** Coût d'attaque d'une carte (« This card requires a cost of … to attack ») : payé à la déclaration, sans chaîne. */
     public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
 
+    /** {@code ctx} = contexte du maillon (source, contrôleur, cibles) ; vrai si l'effet détruirait un Piège de {@code player}. */
+    public interface TrapThreat { boolean test(EffectContext ctx, int player); }
+
+    /** Effet appliqué après un combat où cette carte ({@code ctx.source()}) a été attaquée par {@code attacker}. */
+    public interface AfterBeingAttacked { void apply(EffectContext ctx, CardInstance attacker); }
+
     /**
      * Monstre « Cannot be Normal Summoned/Set » : il ne peut pas être Invoqué Normalement ni Posé. Si {@code materials}
      * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui

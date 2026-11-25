@@ -31,6 +31,12 @@ class CardFidelityTest {
 
     static final CardData JUGGLER = eff(70138455L, "Blast Juggler", MonsterRace.MACHINE, 800, 900);
     static final CardData DARK_ELF = eff(21417692L, "Dark Elf", MonsterRace.SPELLCASTER, 2000, 800);
+    static final CardData LIZARD = eff(55875323L, "Electric Lizard", MonsterRace.THUNDER, 850, 800);
+    static final CardData FAKE_TRAP = CardData.trap(3027001L, "Fake Trap", com.ygocraft.engine.card.TrapType.NORMAL, "");
+    static final CardData OTHER_TRAP = CardData.trap(9L, "Some Trap", com.ygocraft.engine.card.TrapType.NORMAL, "");
+    static final CardData DARK_HOLE = CardData.spell(53129443L, "Dark Hole", com.ygocraft.engine.card.SpellType.NORMAL, "");
+    static final CardData BIG = CardData.monster(32L, "Big", new MonsterData(MonsterFrame.NORMAL, Set.of(), Attribute.LIGHT,
+            MonsterRace.DRAGON, 4, 1900, 1000), "");
     static final CardData WEAK = CardData.monster(31L, "Weak", new MonsterData(MonsterFrame.NORMAL, Set.of(), Attribute.EARTH,
             MonsterRace.BEAST, 2, 700, 500), "");
 
@@ -38,7 +44,7 @@ class CardFidelityTest {
         CardScriptRegistry s = new CardScriptRegistry();
         LobScripts.registerAll(s);
         MrdScripts.registerAll(s);
-        DuelEngine e = new DuelEngine(mapRepo(JUGGLER, DARK_ELF, WEAK, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 9L);
+        DuelEngine e = new DuelEngine(mapRepo(JUGGLER, DARK_ELF, WEAK, LIZARD, FAKE_TRAP, OTHER_TRAP, DARK_HOLE, BIG, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 9L);
         e.start(deckOf(BEAVER_WARRIOR, 40), deckOf(BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -95,5 +101,35 @@ class CardFidelityTest {
         assertFalse(f.submit(0, new Action.DeclareAttack(elf2.uid, Action.DeclareAttack.DIRECT)).accepted(),
                 "moins de 1000 LP : impossible d'attaquer");
         assertEquals(900, f.state().player(0).lifePoints());
+    }
+
+    @Test
+    void electricLizardAppliesAfterTheBattleEvenWhenDestroyed() {
+        DuelEngine e = engine();
+        CardInstance lizard = put(e, LIZARD, 1, ZoneType.MONSTER_ZONE, 0);
+        lizard.setPosition(com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance big = put(e, BIG, 0, ZoneType.MONSTER_ZONE, 0);
+        toBattle(e);
+        ok(e.submit(0, new Action.DeclareAttack(big.uid, lizard.uid)));
+        drain(e);
+        assertEquals(ZoneType.GRAVEYARD, lizard.zone(), "retourné puis détruit au combat");
+        MrdBatchDTest.advanceTo(e, 5);
+        ok(e.submit(0, new Action.NextPhase()));
+        settle(e);
+        assertFalse(e.submit(0, new Action.DeclareAttack(big.uid, Action.DeclareAttack.DIRECT)).accepted(),
+                "l'effet s'applique même si Electric Lizard a été détruit par ce combat");
+    }
+
+    @Test
+    void fakeTrapOnlyAnswersAnEffectThatWouldDestroyATrap() {
+        DuelEngine e = engine();
+        CardInstance fake = put(e, FAKE_TRAP, 1, ZoneType.SPELL_TRAP_ZONE, 0);
+        fake.setFaceUp(false);
+        fake.setTurnPlaced(-1);
+        put(e, OTHER_TRAP, 1, ZoneType.SPELL_TRAP_ZONE, 1).setFaceUp(false);
+        put(e, BEAVER_WARRIOR, 1, ZoneType.MONSTER_ZONE, 0);
+        CardInstance hole = e.state().createCard(DARK_HOLE, 0, ZoneType.HAND);
+        ok(e.submit(0, new Action.Activate(hole.uid, "activate", List.of())));
+        assertFalse(canActivate(e, 1, fake), "Dark Hole ne détruit pas de Piège : Fake Trap ne peut pas répondre");
     }
 }

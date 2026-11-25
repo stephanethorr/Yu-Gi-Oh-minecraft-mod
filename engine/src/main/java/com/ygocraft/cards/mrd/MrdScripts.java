@@ -67,8 +67,10 @@ public final class MrdScripts {
             ctx.inflictDamage(ctx.controller(), 500);
         }));
         // Heavy Storm : Destroy all Spell and Trap Cards on the field.
-        add(r, spell(19613556L, ctx -> allSpellTraps(ctx).size() > 1, Targeting.NONE,
-                ctx -> allSpellTraps(ctx).forEach(ctx::destroy)));
+        add(r, SimpleScript.of(19613556L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> allSpellTraps(ctx).size() > 1)
+                .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .resolve(ctx -> allSpellTraps(ctx).forEach(ctx::destroy)).build()));
         // Block Attack : Target 1 face-up Attack Position monster your opponent controls ; change it to face-up Defense Position.
         add(r, spell(25880422L, Condition.ALWAYS,
                 Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())
@@ -346,15 +348,17 @@ public final class MrdScripts {
                 ctx -> { if (!ctx.tossCoin()) ctx.payLifePoints(ctx.state().player(ctx.controller()).lifePoints() / 2); }));
         // Dragon Piper — FLIP: Destroy all face-up "Dragon Capture Jar"(s). If you destroy any, change all face-up
         // Dragon-Type monsters on the field to Attack Position.
-        add(r, flip(55763552L, Targeting.NONE, ctx -> {
-            boolean any = false;
-            for (CardInstance jar : allSpellTraps(ctx))
-                if (jar.data.id() == 50045299L && jar.isFaceUp() && ctx.destroy(jar)) any = true;
-            if (!any) return;
-            for (CardInstance m : ctx.state().monstersOnField())
-                if (m.isFaceUp() && m.data.monster().race() == com.ygocraft.engine.card.MonsterRace.DRAGON)
-                    ctx.changePosition(m, BattlePosition.FACE_UP_ATTACK);
-        }));
+        add(r, SimpleScript.of(55763552L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.data.id() == 50045299L && c.isFaceUp() && c.controller() == p))
+                .resolve(ctx -> {
+                    boolean any = false;
+                    for (CardInstance jar : allSpellTraps(ctx))
+                        if (jar.data.id() == 50045299L && jar.isFaceUp() && ctx.destroy(jar)) any = true;
+                    if (!any) return;
+                    for (CardInstance m : ctx.state().monstersOnField())
+                        if (m.isFaceUp() && m.data.monster().race() == com.ygocraft.engine.card.MonsterRace.DRAGON)
+                            ctx.changePosition(m, BattlePosition.FACE_UP_ATTACK);
+                }).build()));
         // Big Eye — FLIP: Look at up to 5 cards from the top of your Deck, then place them on top in any order.
         add(r, flip(16768387L, Targeting.NONE, ctx -> {
             List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
@@ -407,20 +411,16 @@ public final class MrdScripts {
                 EffectDefinition.builder("magnet", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.MUST_BE_ATTACKED, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
         // Electric Lizard : A non Zombie-Type monster attacking this card cannot attack on its following turn.
-        add(r, trigger(55875323L, (ctx, e) -> attackedBy(ctx, e, MonsterRace.ZOMBIE) != null,
-                ctx -> {
-                    CardInstance atk = ctx.attacker();
-                    if (atk != null && atk.data.monster().race() != MonsterRace.ZOMBIE)
-                        ctx.forbidAttackUntilTurn(atk, ctx.state().turnNumber() + 2);
-                }));
+        add(r, SimpleScript.of(55875323L, EffectDefinition.builder("shock", EffectType.CONTINUOUS)
+                .afterBeingAttacked((ctx, atk) -> {
+                    if (atk.data.monster().race() != MonsterRace.ZOMBIE) ctx.forbidAttackUntilTurn(atk, ctx.state().turnNumber() + 2);
+                }).build()));
         // Steel Scorpion : A non Machine-Type monster attacking this card is destroyed at the End Phase of your
         // opponent's 2nd turn after the attack.
-        add(r, trigger(13599884L, (ctx, e) -> attackedBy(ctx, e, MonsterRace.MACHINE) != null,
-                ctx -> {
-                    CardInstance atk = ctx.attacker();
-                    if (atk != null && atk.data.monster().race() != MonsterRace.MACHINE)
-                        ctx.destroyAtEndPhaseOfTurn(atk, ctx.state().turnNumber() + 4);
-                }));
+        add(r, SimpleScript.of(13599884L, EffectDefinition.builder("venom", EffectType.CONTINUOUS)
+                .afterBeingAttacked((ctx, atk) -> {
+                    if (atk.data.monster().race() != MonsterRace.MACHINE) ctx.destroyAtEndPhaseOfTurn(atk, ctx.state().turnNumber() + 4);
+                }).build()));
         // Shield & Sword : Switch the original ATK and DEF of all face-up monsters currently on the field, until the end of this turn.
         add(r, spell(52097679L, ctx -> ctx.state().monstersOnField().stream().anyMatch(CardInstance::isFaceUp), Targeting.NONE,
                 ctx -> {
@@ -506,7 +506,7 @@ public final class MrdScripts {
         // card instead. (Pièges de son contrôleur protégés pendant la résolution du maillon auquel elle répond.)
         add(r, SimpleScript.of(3027001L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> ctx.respondingTo() != null && ctx.respondingTo().controller() == ctx.opponent()
-                        && allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source() && c.controller() == ctx.controller() && c.data.isTrap()))
+                        && ctx.threatensTrapsOf(ctx.respondingTo(), ctx.controller()))
                 .resolve(ctx -> {
                     if (ctx.respondingTo() != null) ctx.protectTrapsDuring(ctx.respondingTo());
                     if (ctx.source().zone().isOnField()) ctx.destroy(ctx.source());
@@ -545,13 +545,6 @@ public final class MrdScripts {
     private static List<CardInstance> weakFaceUp(EffectContext ctx) {
         return ctx.state().monstersOnField().stream()
                 .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.effectiveAtk(m) <= 1000).toList();
-    }
-
-    /** L'attaquant qui vient de déclarer une attaque contre cette carte (s'il n'est pas du Type {@code immune}), sinon null. */
-    private static CardInstance attackedBy(EffectContext ctx, DuelEvent e, MonsterRace immune) {
-        if (!(e instanceof DuelEvent.AttackDeclared a) || a.targetUid() != ctx.source().uid) return null;
-        CardInstance atk = ctx.state().card(a.attackerUid());
-        return atk != null && atk.data.monster().race() != immune ? atk : null;
     }
 
     private static SimpleScript selfScaling(long id, java.util.function.ToIntFunction<EffectContext> atk,

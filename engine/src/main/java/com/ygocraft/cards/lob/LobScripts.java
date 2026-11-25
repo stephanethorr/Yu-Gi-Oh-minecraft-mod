@@ -65,8 +65,9 @@ public final class LobScripts {
                     ctx.destroy(victim);
                 }));
         // Remove Trap : Target 1 face-up Trap on the field ; destroy it.
-        r.register(spell(51482758L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpTrap()),
-                ctx -> destroyIfValid(ctx, ctx.target(0))));
+        r.register(SimpleScript.of(51482758L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.faceUpTrap())).threatensTraps(LobScripts::targetsTrapOf)
+                .resolve(ctx -> destroyIfValid(ctx, ctx.target(0))).build()));
 
         // --- Magies : ciblage divers -------------------------------------------------------
         // Monster Reborn : Target 1 monster in either GY ; Special Summon it.
@@ -126,10 +127,12 @@ public final class LobScripts {
             if (ctx.isStillValidTarget(t) && t.data.isSpell()) ctx.destroy(t);
         }));
         // Reaper of the Cards — FLIP: Target 1 Trap on the field ; destroy it (même logique de révélation).
-        r.register(flip(33066139L, Targeting.exactly(1, Filters.setOrFaceUpTrap()), ctx -> {
-            CardInstance t = ctx.target(0);
-            if (ctx.isStillValidTarget(t) && t.data.isTrap()) ctx.destroy(t);
-        }));
+        r.register(SimpleScript.of(33066139L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.setOrFaceUpTrap())).threatensTraps(LobScripts::targetsTrapOf)
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.data.isTrap()) ctx.destroy(t);
+                }).build()));
 
         // --- Pièges -------------------------------------------------------------------------
         // Trap Hole : When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK:
@@ -267,6 +270,11 @@ public final class LobScripts {
         for (int i = 0; i < auras.length; i++)
             effects.add(EffectDefinition.builder("aura" + i, EffectType.CONTINUOUS).aura(auras[i]).build());
         return new SimpleScript(id, effects);
+    }
+
+    /** Pour Fake Trap : une des cibles est un Piège contrôlé par {@code player}. */
+    public static boolean targetsTrapOf(com.ygocraft.engine.effect.EffectContext ctx, int player) {
+        return ctx.targets().stream().anyMatch(t -> t != null && t.controller() == player && t.data.isTrap());
     }
 
     private static SimpleScript flip(long id, Targeting targeting, com.ygocraft.engine.effect.EffectParts.Resolution res) {
