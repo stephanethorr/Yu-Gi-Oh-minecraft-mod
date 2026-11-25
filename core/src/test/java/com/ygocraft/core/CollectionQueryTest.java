@@ -9,6 +9,8 @@ import org.junit.jupiter.api.Test;
 import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.card.CardKind;
+import com.ygocraft.engine.card.MonsterAbility;
+import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.card.SpellType;
 import com.ygocraft.engine.card.TrapType;
@@ -48,6 +50,51 @@ class CollectionQueryTest {
         assertEquals(3, traps.matching(), "LOB contient 3 Pièges");
     }
 
+
+    @Test
+    void advancedCriteriaAtkDefFrameAbilitySetRarityAndDuplicates() throws Exception {
+        InMemoryCardCatalog lob = LobDataAndBotTest.loadLob();
+        Map<Long, Integer> all = new HashMap<>();
+        lob.printingsInSet("LOB").forEach(p -> all.put(p.cardId(), 1));
+        all.put(89631139L, 3);                                        // Blue-Eyes White Dragon ×3
+        CollectionQuery.Filter none = CollectionQuery.Filter.ALL;
+        CollectionQuery.More m = CollectionQuery.More.NONE;
+
+        List<CardData> strong = cards(all, lob, none.withMore(m.withAtk(2500, -1)));
+        assertFalse(strong.isEmpty());
+        assertTrue(strong.stream().allMatch(c -> c.isMonster() && c.monster().atk() >= 2500), "ATK min exclut aussi Magies/Pièges");
+        List<CardData> band = cards(all, lob, none.withMore(m.withAtk(1000, 1500).withDef(-1, 1000)));
+        assertTrue(band.stream().allMatch(c -> c.monster().atk() >= 1000 && c.monster().atk() <= 1500 && c.monster().def() <= 1000));
+        assertTrue(cards(all, lob, none.withMore(m.withAtk(5000, 4000))).isEmpty(), "bornes incohérentes : rien");
+
+        int normal = count(all, lob, none.withMore(m.withFrames(Set.of(MonsterFrame.NORMAL))));
+        int effect = count(all, lob, none.withMore(m.withFrames(Set.of(MonsterFrame.EFFECT))));
+        int fusion = count(all, lob, none.withMore(m.withFrames(Set.of(MonsterFrame.FUSION))));
+        assertTrue(normal > 0 && effect > 0 && fusion > 0);
+        assertEquals(normal + effect, count(all, lob, none.withMore(m.withFrames(Set.of(MonsterFrame.NORMAL, MonsterFrame.EFFECT)))));
+        assertEquals(0, count(all, lob, none.withMore(m.withFrames(Set.of(MonsterFrame.SYNCHRO)))), "proposé même sans carte");
+        assertEquals(0, count(all, lob, none.withMore(m.withLinkRatings(Set.of(2)))));
+        assertEquals(0, count(all, lob, none.withMore(m.withScales(Set.of(4)))));
+        assertTrue(count(all, lob, none.withMore(m.withAbilities(Set.of(MonsterAbility.FLIP)))) >= 0);
+
+        assertEquals(126, count(all, lob, none.withMore(m.withSets(Set.of("LOB")))));
+        assertEquals(0, count(all, lob, none.withMore(m.withSets(Set.of("MRD")))));
+        int ultra = count(all, lob, none.withMore(m.withRarities(Set.of("ultra_rare"))));
+        assertTrue(ultra > 0 && ultra < 126);
+        assertEquals(List.of(89631139L), cards(all, lob, none.withMore(m.withMinCopies(3))).stream().map(CardData::id).toList());
+
+        CollectionQuery.Page p = CollectionQuery.query(all, lob, none, 0);
+        assertEquals(Set.of("LOB"), p.availableSets());
+        assertTrue(p.availableRarities().contains("ultra_rare"));
+
+        // le filtre complet survit au protocole
+        CollectionQuery.Filter full = none.withSearch("x").withMore(new CollectionQuery.More(100, 2000, 0, 3000,
+                Set.of(MonsterFrame.EFFECT, MonsterFrame.LINK), Set.of(MonsterAbility.TUNER), Set.of(1, 8), Set.of(0, 13),
+                Set.of("LOB"), Set.of("rare"), 2));
+        var req = new Message.CollectionRequest(1, full);
+        assertEquals(req, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(req)));
+        assertEquals(1, none.withMore(m.withAtk(100, -1)).activeCriteria());
+    }
     @Test
     void criteriaCombineWithOrInsideAndAndAcross() throws Exception {
         InMemoryCardCatalog lob = LobDataAndBotTest.loadLob();

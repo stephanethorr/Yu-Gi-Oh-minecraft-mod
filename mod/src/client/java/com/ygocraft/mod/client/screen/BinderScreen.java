@@ -11,6 +11,8 @@ import com.ygocraft.mod.client.image.ClientImages;
 import com.ygocraft.mod.client.network.YgoClientNetworking;
 import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.card.CardKind;
+import com.ygocraft.engine.card.MonsterAbility;
+import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.card.SpellType;
 import com.ygocraft.engine.card.TrapType;
@@ -368,6 +370,61 @@ public final class BinderScreen extends Screen {
                     filter.trapTypes().contains(t), () -> apply(filter.withTrapTypes(toggle(filter.trapTypes(), t)))));
         sections.add(new Section("ygocraft.binder.filter.trap", traps));
 
+        // ---- critères avancés (proposés même si aucune carte ne les utilise encore)
+        CollectionQuery.More more = filter.more();
+        int[] stats = {0, 500, 1000, 1500, 2000, 2500, 3000};
+        sections.add(new Section("ygocraft.binder.filter.atk_min", boundChips("atkmin", stats, more.atkMin(),
+                v -> apply(filter.withMore(more.withAtk(v, more.atkMax()))))));
+        sections.add(new Section("ygocraft.binder.filter.atk_max", boundChips("atkmax", stats, more.atkMax(),
+                v -> apply(filter.withMore(more.withAtk(more.atkMin(), v))))));
+        sections.add(new Section("ygocraft.binder.filter.def_min", boundChips("defmin", stats, more.defMin(),
+                v -> apply(filter.withMore(more.withDef(v, more.defMax()))))));
+        sections.add(new Section("ygocraft.binder.filter.def_max", boundChips("defmax", stats, more.defMax(),
+                v -> apply(filter.withMore(more.withDef(more.defMin(), v))))));
+        List<UiButton> frames = new ArrayList<>();
+        for (MonsterFrame fr : MonsterFrame.values())
+            frames.add(chip("frame:" + fr.name(), Component.translatable("ygocraft.frame." + fr.name().toLowerCase(Locale.ROOT)),
+                    more.frames().contains(fr), () -> apply(filter.withMore(more.withFrames(toggle(more.frames(), fr))))));
+        sections.add(new Section("ygocraft.binder.filter.frame", frames));
+        List<UiButton> abilities = new ArrayList<>();
+        for (MonsterAbility ab : MonsterAbility.values())
+            abilities.add(chip("ability:" + ab.name(), Component.translatable("ygocraft.ability." + ab.name().toLowerCase(Locale.ROOT)),
+                    more.abilities().contains(ab), () -> apply(filter.withMore(more.withAbilities(toggle(more.abilities(), ab))))));
+        sections.add(new Section("ygocraft.binder.filter.ability", abilities));
+        List<UiButton> links = new ArrayList<>();
+        for (int l = 1; l <= 8; l++) {
+            int lv = l;
+            links.add(chip("link:" + l, Component.literal(String.valueOf(l)), more.linkRatings().contains(l),
+                    () -> apply(filter.withMore(more.withLinkRatings(toggle(more.linkRatings(), lv))))));
+        }
+        sections.add(new Section("ygocraft.binder.filter.link", links));
+        List<UiButton> scales = new ArrayList<>();
+        for (int s = 0; s <= 13; s++) {
+            int sv = s;
+            scales.add(chip("scale:" + s, Component.literal(String.valueOf(s)), more.scales().contains(s),
+                    () -> apply(filter.withMore(more.withScales(toggle(more.scales(), sv))))));
+        }
+        sections.add(new Section("ygocraft.binder.filter.scale", scales));
+        List<UiButton> setChips = new ArrayList<>();
+        java.util.TreeSet<String> setCodes = new java.util.TreeSet<>(page.availableSets());
+        setCodes.addAll(more.sets());
+        for (String code : setCodes)
+            setChips.add(chip("set:" + code, Component.literal(code), more.sets().contains(code),
+                    () -> apply(filter.withMore(more.withSets(toggle(more.sets(), code))))));
+        sections.add(new Section("ygocraft.binder.filter.set", setChips));
+        List<UiButton> rarityChips = new ArrayList<>();
+        java.util.TreeSet<String> rarities = new java.util.TreeSet<>(page.availableRarities());
+        rarities.addAll(more.rarities());
+        for (String r : rarities)
+            rarityChips.add(chip("rarity:" + r, Component.translatable("ygocraft.rarity." + r), more.rarities().contains(r),
+                    () -> apply(filter.withMore(more.withRarities(toggle(more.rarities(), r))))));
+        sections.add(new Section("ygocraft.binder.filter.rarity", rarityChips));
+        List<UiButton> copies = new ArrayList<>();
+        for (int n : new int[]{2, 3})
+            copies.add(chip("copies:" + n, Component.translatable("ygocraft.binder.filter.copies_n", n), more.minCopies() == n,
+                    () -> apply(filter.withMore(more.withMinCopies(more.minCopies() == n ? 0 : n)))));
+        sections.add(new Section("ygocraft.binder.filter.copies", copies));
+
         // mise en page en flux : titre de section à gauche (colonne fixe), pastilles à la suite, retour à la ligne
         int labelW = 0;
         for (Section s : sections) labelW = Math.max(labelW, font.width(Component.translatable(s.title())));
@@ -408,6 +465,14 @@ public final class BinderScreen extends Screen {
         buttons.addAll(visible);
     }
 
+
+    /** Pastilles d'une borne (ATK/DEF min ou max) : « — » = sans borne, sinon une valeur ; un seul choix à la fois. */
+    private List<UiButton> boundChips(String key, int[] values, int current, java.util.function.IntConsumer set) {
+        List<UiButton> out = new ArrayList<>();
+        out.add(chip(key + ":any", Component.literal("—"), current < 0, () -> set.accept(-1)));
+        for (int v : values) out.add(chip(key + ":" + v, Component.literal(String.valueOf(v)), current == v, () -> set.accept(v)));
+        return out;
+    }
     private UiButton chip(String key, Component label, boolean active, Runnable onClick) {
         return new UiButton(key, new Rect(0, 0, font.width(label) + 8, CHIP_H), label, active, onClick);
     }
@@ -673,6 +738,9 @@ public final class BinderScreen extends Screen {
     public long testFocusFirstCard() { testPopupCard = page.entries().isEmpty() ? 0 : page.entries().getFirst().cardId(); return testPopupCard; }
 
     public void testClearPopup() { testPopupCard = 0; }
+
+    /** Pour les tests : fait défiler le panneau des filtres (borné au maximum utile). */
+    public void testScrollFilters(int px) { filterScroll = Math.max(0, Math.min(Math.max(filterMaxScroll, 0), px)); }
 
     /** Tests client : clique sur le bouton ou la pastille {@code key} (ex. "sort", "filters", "attr:DARK"). */
     public boolean testClick(String key) {

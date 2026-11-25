@@ -58,12 +58,21 @@ public sealed interface Message {
     record CollectionPage(boolean open, int page, int pageCount, int matching, int totalCards, int uniqueCards,
                           long wallet, CollectionQuery.Filter filter, Set<Attribute> availableAttributes,
                           Set<MonsterRace> availableRaces, Set<Integer> availableLevels,
-                          List<CollectionEntry> entries) implements S2C {
+                          List<CollectionEntry> entries, Set<String> availableSets, Set<String> availableRarities) implements S2C {
         public CollectionPage {
             entries = List.copyOf(entries);
+            availableSets = availableSets == null ? Set.of() : Set.copyOf(availableSets);
+            availableRarities = availableRarities == null ? Set.of() : Set.copyOf(availableRarities);
             availableAttributes = Set.copyOf(availableAttributes);
             availableRaces = Set.copyOf(availableRaces);
             availableLevels = Set.copyOf(availableLevels);
+        }
+
+        public CollectionPage(boolean open, int page, int pageCount, int matching, int totalCards, int uniqueCards,
+                              long wallet, CollectionQuery.Filter filter, Set<Attribute> availableAttributes,
+                              Set<MonsterRace> availableRaces, Set<Integer> availableLevels, List<CollectionEntry> entries) {
+            this(open, page, pageCount, matching, totalCards, uniqueCards, wallet, filter, availableAttributes, availableRaces,
+                    availableLevels, entries, Set.of(), Set.of());
         }
     }
 

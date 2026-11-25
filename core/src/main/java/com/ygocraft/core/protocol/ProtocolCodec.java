@@ -26,6 +26,7 @@ import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
 
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -67,7 +68,8 @@ public final class ProtocolCodec {
                         .varInt(p.matching()).varInt(p.totalCards()).varInt(p.uniqueCards()).varLong(p.wallet());
                 writeFilter(w, p.filter());
                 w.varLong(enumMask(p.availableAttributes())).varLong(enumMask(p.availableRaces())).varLong(levelMask(p.availableLevels()))
-                        .list(p.entries(), (ww, e) -> ww.varLong(e.cardId()).varInt(e.count()));
+                        .list(p.entries(), (ww, e) -> ww.varLong(e.cardId()).varInt(e.count()))
+                        .list(List.copyOf(p.availableSets()), WireWriter::string).list(List.copyOf(p.availableRarities()), WireWriter::string);
             }
             case Message.DeckEdit e -> w.varInt(DECK_EDIT).enumOrNull(e.op()).string(e.deckId()).string(e.name())
                     .varLong(e.cardId()).enumOrNull(e.section());
@@ -125,7 +127,8 @@ public final class ProtocolCodec {
             case COLLECTION_REQUEST -> new Message.CollectionRequest(r.varInt(), readFilter(r));
             case COLLECTION_PAGE -> new Message.CollectionPage(r.bool(), r.varInt(), r.varInt(), r.varInt(), r.varInt(), r.varInt(),
                     r.varLong(), readFilter(r), enumSet(r.varLong(), Attribute.class), enumSet(r.varLong(), MonsterRace.class),
-                    levels(r.varLong()), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())));
+                    levels(r.varLong()), r.list(rr -> new Message.CollectionEntry(rr.varLong(), rr.varInt())),
+                    Set.copyOf(r.list(WireReader::string)), Set.copyOf(r.list(WireReader::string)));
             case DECK_EDIT -> new Message.DeckEdit(r.enumValue(Message.DeckOp.class), r.string(), r.string(), r.varLong(),
                     r.enumValue(com.ygocraft.core.deck.DeckEditor.Section.class));
             case DECK_STATE -> new Message.DeckState(
@@ -166,12 +169,21 @@ public final class ProtocolCodec {
         w.string(f.search()).varLong(enumMask(f.kinds())).varLong(enumMask(f.attributes())).varLong(levelMask(f.levels()))
                 .varLong(enumMask(f.races())).varLong(enumMask(f.spellTypes())).varLong(enumMask(f.trapTypes()))
                 .enumOrNull(f.sort()).bool(f.descending());
+        CollectionQuery.More m = f.more();
+        w.varInt(m.atkMin() + 1).varInt(m.atkMax() + 1).varInt(m.defMin() + 1).varInt(m.defMax() + 1)
+                .varLong(enumMask(m.frames())).varLong(enumMask(m.abilities())).varLong(levelMask(m.linkRatings()))
+                .varLong(levelMask(m.scales())).list(List.copyOf(m.sets()), WireWriter::string)
+                .list(List.copyOf(m.rarities()), WireWriter::string).varInt(m.minCopies());
     }
 
     static CollectionQuery.Filter readFilter(WireReader r) {
         return new CollectionQuery.Filter(r.string(), enumSet(r.varLong(), CardKind.class), enumSet(r.varLong(), Attribute.class),
                 levels(r.varLong()), enumSet(r.varLong(), MonsterRace.class), enumSet(r.varLong(), SpellType.class),
-                enumSet(r.varLong(), TrapType.class), r.enumValue(CollectionQuery.SortKey.class), r.bool());
+                enumSet(r.varLong(), TrapType.class), r.enumValue(CollectionQuery.SortKey.class), r.bool(),
+                new CollectionQuery.More(r.varInt() - 1, r.varInt() - 1, r.varInt() - 1, r.varInt() - 1,
+                        enumSet(r.varLong(), com.ygocraft.engine.card.MonsterFrame.class),
+                        enumSet(r.varLong(), com.ygocraft.engine.card.MonsterAbility.class), levels(r.varLong()), levels(r.varLong()),
+                        Set.copyOf(r.list(WireReader::string)), Set.copyOf(r.list(WireReader::string)), r.varInt()));
     }
 
     /** Ensemble d'enum → masque de bits par ordinal (tous les enums concernés ont moins de 64 valeurs). */

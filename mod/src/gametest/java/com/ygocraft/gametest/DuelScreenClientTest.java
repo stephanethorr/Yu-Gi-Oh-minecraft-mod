@@ -564,6 +564,22 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             throw new AssertionError("Réinitialisation : " + reset.matching() + "/" + reset.uniqueCards() + " cartes");
         if (reset.filter().sort() != com.ygocraft.core.profile.CollectionQuery.SortKey.ATK)
             throw new AssertionError("La réinitialisation des filtres ne doit pas changer le tri");
+        // critères avancés (bas du panneau) : ATK min 1500 puis cadre Normal
+        ctx.runOnClient(mc -> binder(mc).testScrollFilters(10_000));
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("00g2_filtres_avances");
+        clickBinder(ctx, "atkmin:1500");
+        int strong = ctx.computeOnClient(mc -> binder(mc).page().matching());
+        if (strong <= 0 || strong >= reset.matching()) throw new AssertionError("ATK min 1500 : " + strong + " / " + reset.matching());
+        ctx.runOnClient(mc -> binder(mc).testScrollFilters(10_000));
+        ctx.waitTicks(3);
+        clickBinder(ctx, "frame:NORMAL");
+        int strongNormal = ctx.computeOnClient(mc -> binder(mc).page().matching());
+        if (strongNormal > strong) throw new AssertionError("ATK min + cadre Normal : " + strongNormal + " > " + strong);
+        ctx.takeScreenshot("00g3_filtres_avances_actifs");
+        ctx.runOnClient(mc -> binder(mc).testScrollFilters(10_000));
+        ctx.waitTicks(3);
+        clickBinder(ctx, "clear");
         clickBinder(ctx, "filters");
     }
 }

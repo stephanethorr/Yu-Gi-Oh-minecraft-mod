@@ -117,10 +117,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         toujours) affiche son détail dans une bulle, du côté opposé au curseur (le deck reste visible) : grande image, nom, type/attribut/niveau, ATK/DEF, texte
         d'effet complet (défilable), extension et rareté, nombre possédé / dans le deck. Capture vérifiée.
         Idem dans la boutique (ouverture et aperçu du contenu) : survol = détail, clic = détail épinglé.
-22. [ ] **Filtres du Classeur et de l'éditeur de deck** : ATK min/max, DEF min/max, cadre (Normal, Effet, Fusion,
+22. [x] **Filtres du Classeur et de l'éditeur de deck** : ATK min/max, DEF min/max, cadre (Normal, Effet, Fusion,
         Rituel, Synchro, Xyz, Lien, Pendule, Jeton), capacités (Syntoniseur, Flip, Toon, Spirit, Union, Gémeau),
         Note Lien, Échelle Pendule, extension, rareté, doublons (×2, ×3+). Tous présents même si aucune carte ne les
         utilise encore. Tests de CollectionQuery + captures.
+22b. [ ] **Modèles 3D du Classeur et du Duel Disk** (demandés le 2026-11-25) : modèles d'objets en 3D détaillés mais
+        dans le style Minecraft (cubes alignés sur la grille 16×16, textures pixel 16 px/bloc, pas de lissage) :
+        Classeur = livre-classeur épais avec couverture en cuir, coins et fermoir métalliques, tranche de pages, œil
+        doré gravé ; Duel Disk = bracelet + plateau en éventail à 5 emplacements de cartes, compteur de LP, deck
+        inséré. Positions d'affichage soignées (main droite/gauche, 1re/3e personne, GUI, sol, cadre). Captures.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et

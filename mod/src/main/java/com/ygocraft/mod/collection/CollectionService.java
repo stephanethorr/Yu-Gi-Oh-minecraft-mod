@@ -46,6 +46,7 @@ public final class CollectionService {
                 filter, page);
         YgoNetworking.send(player, new Message.CollectionPage(open, p.page(), p.pageCount(), p.matching(), p.totalCards(),
                 p.uniqueCards(), wallet, filter, p.availableAttributes(), p.availableRaces(), p.availableLevels(),
-                p.entries().stream().map(e -> new Message.CollectionEntry(e.cardId(), e.count())).toList()));
+                p.entries().stream().map(e -> new Message.CollectionEntry(e.cardId(), e.count())).toList(),
+                p.availableSets(), p.availableRarities()));
     }
 }
