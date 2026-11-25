@@ -129,7 +129,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 22c. [ ] **Duel Disk : 16 couleurs, porté au bras, touche de défi** (demandé le 2026-11-25) :
         - [x] 22c-1 : le Duel Disk existe dans les 16 couleurs de teinture de Minecraft (même modèle, seules les couleurs
               du plateau changent ; couleur de base = actuelle) ; teinture par recette (Duel Disk + colorant) ; captures.
-        - [ ] 22c-2 : un joueur qui a un Duel Disk dans son inventaire le porte visiblement à l'avant-bras gauche (couche
+        - [x] 22c-2 : un joueur qui a un Duel Disk dans son inventaire le porte visiblement à l'avant-bras gauche (couche
               de rendu du joueur, visible par les autres), avec la couleur de son disque ; capture 3e personne.
         - [ ] 22c-3 : touche « Défier » (R par défaut, modifiable dans les Contrôles) : en visant un joueur proche qui a
               aussi un Duel Disk, propose « Duel » ou « Échange » ; l'autre reçoit une notification cliquable
