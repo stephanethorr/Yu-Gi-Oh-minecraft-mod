@@ -49,6 +49,10 @@ class LobDataAndBotTest {
         assertEquals("Blue-Eyes White Dragon", bewd.name());
         assertEquals(3000, bewd.monster().atk());
         assertEquals("ultra_rare", catalog.printings(89631139L).getFirst().rarity());
+        // Fusions : matériels nommés lus depuis le JSON (Flame Swordsman = Flame Manipulator + Masaki)
+        assertEquals(java.util.List.of(34460851L, 44287299L), catalog.get(45231177L).monster().namedMaterials());
+        assertEquals(10, catalog.printingsInSet("LOB").stream().map(p -> catalog.get(p.cardId())).distinct()
+                .filter(c -> c.isExtraDeck() && !c.monster().namedMaterials().isEmpty()).count());
     }
 
     @Test

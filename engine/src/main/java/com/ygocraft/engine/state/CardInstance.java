@@ -27,6 +27,7 @@ public final class CardInstance {
     private int atkModifier;
     private int defModifier;
     private Integer equippedToUid;
+    private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
 
     CardInstance(int uid, CardData data, int owner, ZoneType zone) {
         this.uid = uid;
@@ -46,6 +47,7 @@ public final class CardInstance {
     public boolean positionChangedThisTurn() { return positionChangedThisTurn; }
     public int attacksThisTurn() { return attacksThisTurn; }
     public Integer equippedToUid() { return equippedToUid; }
+    public boolean properlySummoned() { return properlySummoned; }
 
     public int currentAtk() {
         int base = data.monster().atk();
@@ -66,6 +68,7 @@ public final class CardInstance {
     public void markAttacked() { this.attacksThisTurn++; }
     public void addStatModifier(int atk, int def) { atkModifier += atk; defModifier += def; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
+    public void markProperlySummoned() { this.properlySummoned = true; }
 
     void place(ZoneType zone, int controller, int sequence) {
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();

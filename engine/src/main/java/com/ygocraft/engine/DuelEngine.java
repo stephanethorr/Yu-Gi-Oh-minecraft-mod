@@ -897,7 +897,54 @@ public final class DuelEngine {
         @Override public void inflictDamage(int player, int amount) { changeLp(player, -amount); }
         @Override public void gainLifePoints(int player, int amount) { changeLp(player, amount); }
 
+        @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller) return false;
+            if (!materialsUsable(materials, true)) return false;
+            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(m -> m.data).toList()))
+                return false;
+            return procedureSummon(fusion, materials, SummonType.FUSION);
+        }
+
+        @Override public boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels) {
+            if (ritual.zone() != ZoneType.HAND || ritual.owner != controller || tributes.contains(ritual)) return false;
+            if (!materialsUsable(tributes, true)) return false;
+            if (!com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels))
+                return false;
+            return procedureSummon(ritual, tributes, SummonType.RITUAL);
+        }
+
+        /** Matériels distincts, monstres, dans la main ou sur le terrain (zone Monstre) du contrôleur. */
+        private boolean materialsUsable(List<CardInstance> materials, boolean handAllowed) {
+            if (materials.isEmpty() || new HashSet<>(materials).size() != materials.size()) return false;
+            for (CardInstance m : materials) {
+                if (!m.data.isMonster()) return false;
+                boolean onField = m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller;
+                boolean inHand = handAllowed && m.zone() == ZoneType.HAND && m.owner == controller;
+                if (!onField && !inHand) return false;
+            }
+            return true;
+        }
+
+        /** Matériels au Cimetière, puis Invocation Spéciale « correcte » (zone libérée par les matériels si besoin). */
+        private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type) {
+            PlayerState ps = state.player(controller);
+            boolean freesZone = materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE);
+            if (ps.freeMonsterZone() < 0 && !freesZone) return false;
+            for (CardInstance m : materials) moveCard(m, ZoneType.GRAVEYARD, -1);
+            int zone = ps.freeMonsterZone();
+            moveCard(monster, ZoneType.MONSTER_ZONE, zone, controller);
+            monster.setPosition(BattlePosition.FACE_UP_ATTACK);
+            monster.setTurnPlaced(state.turnNumber());
+            monster.markSummonedThisTurn();
+            monster.markProperlySummoned();
+            events.add(new DuelEvent.Summoned(monster.uid, controller, type));
+            return true;
+        }
+
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
+            // un monstre de l'Extra Deck ou Rituel doit d'abord avoir été Invoqué correctement (règle de résurrection)
+            boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL);
+            if (needsProcedure && !c.properlySummoned()) return false;
             int zone = state.player(ctrl).freeMonsterZone();
             if (zone < 0) return false;
             moveCard(c, ZoneType.MONSTER_ZONE, zone, ctrl);

@@ -1,0 +1,109 @@
+package com.ygocraft.engine.summon;
+
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.card.MonsterData;
+import com.ygocraft.engine.card.MonsterFrame;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Règles de matériels des invocations « procédurales », indépendantes de l'état du duel (Java pur, testable).
+ * Les restrictions propres à une carte (« 1 monstre Dragon + … », « 2+ monstres à effet ») sont vérifiées
+ * EN PLUS par son script ; ici ne figurent que les règles générales de chaque mécanique.
+ */
+public final class MaterialRules {
+    private MaterialRules() {}
+
+    /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
+    public static boolean fusion(CardData fusion, List<CardData> materials) {
+        if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
+        List<Long> named = fusion.monster().namedMaterials();
+        if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
+        return multiset(named).equals(multiset(materials.stream().map(CardData::id).toList()));
+    }
+
+    /**
+     * Rituel : total des Niveaux des monstres sacrifiés ≥ Niveau du monstre Rituel (ou = si {@code exact}),
+     * et aucun sacrifice superflu (on ne peut pas sacrifier un monstre dont on n'a pas besoin pour atteindre le total).
+     */
+    public static boolean ritual(CardData ritual, List<CardData> tributes, boolean exact) {
+        if (!isFrame(ritual, MonsterFrame.RITUAL) || tributes.isEmpty() || !allMonsters(tributes)) return false;
+        if (tributes.stream().anyMatch(t -> !t.monster().hasLevel())) return false;
+        int need = ritual.monster().level();
+        int sum = tributes.stream().mapToInt(t -> t.monster().level()).sum();
+        if (exact ? sum != need : sum < need) return false;
+        for (CardData t : tributes) if (sum - t.monster().level() >= need) return false;   // superflu
+        return true;
+    }
+
+    /** Synchro : exactement 1 Syntoniseur + au moins 1 non-Syntoniseur, somme des Niveaux = Niveau du Synchro. */
+    public static boolean synchro(CardData synchro, List<CardData> materials) {
+        if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
+        if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
+        long tuners = materials.stream().filter(m -> m.monster().isTuner()).count();
+        if (tuners != 1) return false;
+        return materials.stream().mapToInt(m -> m.monster().level()).sum() == synchro.monster().level();
+    }
+
+    /** Xyz : N monstres (2 par défaut) dont le Niveau = Rang du monstre Xyz (les Xyz/Lien, sans Niveau, sont exclus). */
+    public static boolean xyz(CardData xyz, List<CardData> materials) {
+        if (!isFrame(xyz, MonsterFrame.XYZ) || !allMonsters(materials)) return false;
+        int count = xyz.monster().materialCount() > 0 ? xyz.monster().materialCount() : 2;
+        if (materials.size() != count) return false;
+        int rank = xyz.monster().rank();
+        return materials.stream().allMatch(m -> m.monster().hasLevel() && m.monster().level() == rank);
+    }
+
+    /**
+     * Lien : la somme des valeurs des matériels = Note Lien, chaque matériel comptant pour 1, ou pour sa Note Lien
+     * s'il s'agit d'un monstre Lien ; au moins {@code materialCount} matériels (1 par défaut).
+     */
+    public static boolean link(CardData link, List<CardData> materials) {
+        if (!isFrame(link, MonsterFrame.LINK) || materials.isEmpty() || !allMonsters(materials)) return false;
+        int min = Math.max(1, link.monster().materialCount());
+        int rating = link.monster().linkRating();
+        if (materials.size() < min || materials.size() > rating) return false;
+        // chaque monstre Lien peut valoir 1 ou sa Note : on cherche une combinaison qui donne exactement la Note
+        List<Integer> options = new ArrayList<>();
+        int base = 0;
+        for (CardData m : materials) {
+            base += 1;
+            if (m.monster().isLink() && m.monster().linkRating() > 1) options.add(m.monster().linkRating() - 1);
+        }
+        return reachable(base, options, 0, rating);
+    }
+
+    /** Pendule : un monstre est Invocable par Pendule si son Niveau est strictement entre les deux Échelles. */
+    public static boolean pendulumSummonable(CardData monster, int leftScale, int rightScale) {
+        if (!monster.isMonster() || !monster.monster().hasLevel()) return false;
+        int low = Math.min(leftScale, rightScale), high = Math.max(leftScale, rightScale);
+        int level = monster.monster().level();
+        return level > low && level < high;
+    }
+
+    // ------------------------------------------------------------------ utilitaires
+
+    private static boolean reachable(int sum, List<Integer> extras, int i, int target) {
+        if (sum == target) return true;
+        if (sum > target || i == extras.size()) return false;
+        return reachable(sum + extras.get(i), extras, i + 1, target) || reachable(sum, extras, i + 1, target);
+    }
+
+    private static boolean isFrame(CardData c, MonsterFrame f) { return c.isMonster() && c.monster().frame() == f; }
+
+    private static boolean allMonsters(List<CardData> cards) { return cards.stream().allMatch(CardData::isMonster); }
+
+    private static Map<Long, Integer> multiset(List<Long> ids) {
+        Map<Long, Integer> m = new HashMap<>();
+        for (long id : ids) m.merge(id, 1, Integer::sum);
+        return m;
+    }
+
+    /** Niveau ou Rang (pour l'affichage) ; Note Lien pour un monstre Lien. */
+    public static int stars(MonsterData m) {
+        return m.isXyz() ? m.rank() : m.isLink() ? m.linkRating() : m.level();
+    }
+}

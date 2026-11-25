@@ -53,6 +53,11 @@ public final class CardJsonParser {
         return new ParsedCards(set, cards, printings);
     }
 
+
+    private static int intOr(JsonObject o, String key, int fallback) {
+        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsInt() : fallback;
+    }
+
     public static CardData parseCard(JsonObject c) {
         long id = c.get("id").getAsLong();
         String name = c.getAsJsonObject("name").get("en").getAsString();
@@ -62,9 +67,16 @@ public final class CardJsonParser {
                 Set<MonsterAbility> abilities = EnumSet.noneOf(MonsterAbility.class);
                 JsonArray abs = c.has("abilities") ? c.getAsJsonArray("abilities") : new JsonArray();
                 for (JsonElement a : abs) abilities.add(MonsterAbility.valueOf(upper(a.getAsString())));
+                Set<com.ygocraft.engine.card.LinkArrow> arrows = EnumSet.noneOf(com.ygocraft.engine.card.LinkArrow.class);
+                if (c.has("link_arrows"))
+                    for (JsonElement a : c.getAsJsonArray("link_arrows")) arrows.add(com.ygocraft.engine.card.LinkArrow.valueOf(upper(a.getAsString())));
+                java.util.List<Long> materials = new java.util.ArrayList<>();
+                if (c.has("materials")) for (JsonElement a : c.getAsJsonArray("materials")) materials.add(a.getAsLong());
                 MonsterData m = new MonsterData(MonsterFrame.valueOf(upper(c.get("frame").getAsString())), abilities,
                         Attribute.valueOf(upper(c.get("attribute").getAsString())), MonsterRace.parse(c.get("race").getAsString()),
-                        c.get("level").getAsInt(), c.get("atk").getAsInt(), c.get("def").getAsInt());
+                        intOr(c, "level", 0), c.get("atk").getAsInt(), intOr(c, "def", 0),
+                        intOr(c, "rank", 0), intOr(c, "link_rating", 0), arrows, intOr(c, "scale", 0),
+                        materials, intOr(c, "material_count", 0));
                 yield CardData.monster(id, name, m, text);
             }
             case "spell" -> CardData.spell(id, name, SpellType.valueOf(upper(c.get("spell_type").getAsString())), text);

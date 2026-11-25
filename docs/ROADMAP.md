@@ -40,6 +40,15 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
           échelles, Invocation Pendule depuis la main / l'Extra Deck face recto), **Lien** (matériels = Note Lien, flèches,
           zones pointées, pas de DEF ni de position défense) ;
         - actions + décisions moteur pour chaque procédure, tests JUnit par mécanique, et UI (choix des matériels dans l'écran de duel).
+        Découpage (une sous-étape par itération) :
+        - [x] 9b-1 : données (Rang, Note Lien + flèches, Échelle, matériels nommés, nombre de matériels ; JSON + FORMATS),
+              règles pures de matériels pour les 6 mécaniques (`MaterialRules`), procédures moteur **Fusion** et **Rituel**
+              (`EffectContext.fusionSummon/ritualSummon`), règle « Invoqué correctement » avant résurrection, matériels des
+              10 Fusions du LOB.
+        - [ ] 9b-2 : choix pendant la résolution (décision moteur « choisir des cartes » + écran) — requis par Polymerization.
+        - [ ] 9b-3 : zones Monstre Extra + zones Pendule (Master Rule 5), placement depuis l'Extra Deck.
+        - [ ] 9b-4 : procédures Synchro / Xyz (unités de matériel, détachement) / Lien (flèches, zones pointées) /
+              Pendule (Échelles posées, Invocation Pendule une fois par tour) : actions + tests + UI.
 10. [ ] Scripts restants du LOB : Polymerization (+ Fusion), Swords of Revealing Light, Dragon Capture Jar,
         Two-Pronged Attack, Exodia (victoire spéciale).
 11. [ ] Handshake de version client/serveur (message clair + lien de téléchargement).

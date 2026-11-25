@@ -44,4 +44,19 @@ public interface EffectContext {
     void changePosition(CardInstance c, BattlePosition position);
     void modifyStats(CardInstance c, int atk, int def);
     void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus);
+
+    // ---- invocations « procédurales » (règles générales : summon.MaterialRules ; restrictions de la carte : le script) ----
+
+    /**
+     * Invocation Fusion de {@code fusion} (dans l'Extra Deck du contrôleur) avec {@code materials} (main ou terrain
+     * du contrôleur), qui sont envoyés au Cimetière. Rien n'est modifié si c'est illégal.
+     * @return true si le monstre a été Invoqué
+     */
+    boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
+
+    /**
+     * Invocation Rituelle de {@code ritual} (dans la main du contrôleur) en sacrifiant {@code tributes} (main ou terrain),
+     * dont le total des Niveaux doit être au moins (ou exactement, si {@code exactLevels}) son Niveau.
+     */
+    boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
 }
