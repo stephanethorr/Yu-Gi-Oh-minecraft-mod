@@ -20,23 +20,31 @@ import java.util.Locale;
  * @param cardLanguage      langue des noms / textes des cartes : {@code auto} (= langue du jeu) ou un code ("fr", "en"…)
  * @param imageCacheMb      quota disque du cache d'illustrations
  * @param sleeve            pochette (dos des cartes) prédéfinie, visible par l'adversaire (voir {@link Sleeves})
+ * @param customBack        utiliser son image de dos perso (fichier config/ygocraft/card_back.png ou URL), visible par soi seul
+ * @param customBackUrl     URL https de l'image perso (vide = le fichier local)
  */
 public record ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone,
-                             String cardLanguage, int imageCacheMb, String sleeve) {
+                             String cardLanguage, int imageCacheMb, String sleeve, boolean customBack, String customBackUrl) {
 
     public static final String AUTO = "auto";
     /** Langues proposées dans l'écran de réglages (les données de carte retombent sur l'anglais si besoin). */
     public static final List<String> LANGUAGES = List.of(AUTO, "fr", "en", "de", "it", "es", "pt");
-    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC);
+    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC, true, "");
+
+    public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb,
+                          String sleeve) {
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, true, "");
+    }
 
     public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb) {
-        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC);
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC, true, "");
     }
 
     public ClientSettings {
         cardLanguage = cardLanguage == null || cardLanguage.isBlank() ? AUTO : cardLanguage.toLowerCase(Locale.ROOT);
         imageCacheMb = Math.max(64, Math.min(16384, imageCacheMb));
         sleeve = Sleeves.clean(sleeve);
+        customBackUrl = cleanUrl(customBackUrl);
     }
 
     /** Langue à utiliser pour les cartes, d'après la langue du jeu ("fr_fr" → "fr"). */
@@ -47,11 +55,20 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         return sep > 0 ? g.substring(0, sep) : g;
     }
 
-    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve); }
-    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve); }
-    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve); }
-    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve); }
-    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v); }
+    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl); }
+    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl); }
+    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl); }
+    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve, customBack, customBackUrl); }
+    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v, customBack, customBackUrl); }
+    public ClientSettings withCustomBack(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, v, customBackUrl); }
+    public ClientSettings withCustomBackUrl(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, v); }
+
+    /** URL d'image acceptée : https uniquement, 512 caractères au plus, sans espaces ; sinon vide. */
+    public static String cleanUrl(String url) {
+        if (url == null) return "";
+        String u = url.trim();
+        return u.startsWith("https://") && u.length() <= 512 && !u.contains(" ") ? u : "";
+    }
 
     /** Langue suivante dans {@link #LANGUAGES} (bouton qui fait défiler les choix). */
     public ClientSettings nextCardLanguage() {
@@ -78,7 +95,9 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
                 bool(o, "auto_pass_when_none", DEFAULT.autoPassWhenNone),
                 str(o, "card_language", DEFAULT.cardLanguage),
                 integer(o, "image_cache_mb", DEFAULT.imageCacheMb),
-                str(o, "sleeve", DEFAULT.sleeve));
+                str(o, "sleeve", DEFAULT.sleeve),
+                bool(o, "custom_back", DEFAULT.customBack),
+                str(o, "custom_back_url", DEFAULT.customBackUrl));
     }
 
     public String toJson() {
@@ -89,6 +108,8 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         o.addProperty("card_language", cardLanguage);
         o.addProperty("image_cache_mb", imageCacheMb);
         o.addProperty("sleeve", sleeve);
+        o.addProperty("custom_back", customBack);
+        o.addProperty("custom_back_url", customBackUrl);
         return GSON.toJson(o);
     }
 

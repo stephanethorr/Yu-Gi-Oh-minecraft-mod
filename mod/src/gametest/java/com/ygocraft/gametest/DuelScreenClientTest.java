@@ -73,6 +73,19 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testChooseSleeve("classic_purple"));
             ctx.waitTicks(5);
             if (!"classic_purple".equals(com.ygocraft.mod.client.ClientConfig.current().sleeve())) throw new AssertionError("Pochette non enregistrée");
+            // image de dos perso depuis une URL https (visible par soi seul), puis retour aux pochettes
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen())
+                    .testUseUrl("https://images.ygoprodeck.com/images/cards_small/89631139.jpg"));
+            ctx.runOnClient(mc -> com.ygocraft.mod.client.image.ClientImages.cardBack());      // déclenche le chargement
+            for (int i = 0; i < 40 && "loading".equals(com.ygocraft.mod.client.image.ClientImages.cardBackStatus()); i++) {
+                ctx.runOnClient(mc -> com.ygocraft.mod.client.image.ClientImages.cardBack());
+                ctx.waitTicks(10);
+            }
+            ctx.waitTicks(10);
+            String backStatus = com.ygocraft.mod.client.image.ClientImages.cardBackStatus();
+            if (!"url".equals(backStatus)) throw new AssertionError("Image de dos par URL : " + backStatus);
+            ctx.takeScreenshot("00c2_reglages_image_perso");
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testUseUrl(""));
             ctx.takeScreenshot("00c_reglages");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(1));
             ctx.waitTicks(10);

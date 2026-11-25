@@ -49,6 +49,10 @@ public final class SettingsScreen extends Screen {
                 : Component.literal(s.cardLanguage().toUpperCase(java.util.Locale.ROOT));
         rows.add(new Row("ygocraft.settings.card_language", "ygocraft.settings.card_language.hint", lang, BUTTON,
                 () -> update(ClientSettings::nextCardLanguage)));
+        rows.add(toggle("ygocraft.settings.custom_back", s.customBack(), () -> {
+            update(c -> c.withCustomBack(!c.customBack()));
+            com.ygocraft.mod.client.image.ClientImages.reloadCardBack();
+        }));
         return rows;
     }
 
@@ -64,7 +68,9 @@ public final class SettingsScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         hits.clear();
-        int pw = Math.min(360, width - 24), px = (width - pw) / 2, y = 14;
+        int pw = Math.min(360, width - 24), px = (width - pw) / 2, y = 14 - scroll;
+        int clipBottom = height - 30;                       // « Terminé » reste fixé en bas ; le reste défile
+        g.enableScissor(0, 0, width, clipBottom);
         g.centeredText(font, Component.translatable("ygocraft.settings.title"), width / 2, y, GOLD);
         y += 16;
         for (Row r : rows()) {
@@ -82,9 +88,13 @@ public final class SettingsScreen extends Screen {
             y += rh + 4;
         }
         y = drawSleeves(g, px, y, pw, mouseX, mouseY);
-        Rect done = new Rect(width / 2 - 50, Math.min(height - 24, y + 16), 100, 18);
-        if (y + 12 <= done.y())                            // seulement s'il reste de la place au-dessus de « Terminé »
-            g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, false);
+        y = drawCustomBack(g, px, y, pw, mouseX, mouseY);
+        g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, false);
+        g.disableScissor();
+        maxScroll = Math.max(0, y + 14 + scroll - clipBottom);
+        hits.removeIf(h -> h.rect().y() + h.rect().h() > clipBottom || h.rect().y() < 0);   // hors de la zone visible
+        urlBox.visible = urlBox.getY() >= 0 && urlBox.getY() + 16 <= clipBottom;
+        Rect done = new Rect(width / 2 - 50, height - 24, 100, 18);
         g.fill(done.x(), done.y(), done.x() + done.w(), done.y() + done.h(), done.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
         g.outline(done.x(), done.y(), done.w(), done.h(), 0xFF6A7FA8);
         g.centeredText(font, Component.translatable("ygocraft.settings.done"), done.x() + done.w() / 2, done.y() + 5, TEXT);
@@ -93,6 +103,75 @@ public final class SettingsScreen extends Screen {
     }
 
 
+
+    private net.minecraft.client.gui.components.EditBox urlBox;
+    private int scroll, maxScroll;
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        scroll = (int) Math.max(0, Math.min(maxScroll, scroll - scrollY * 14));
+        return true;
+    }
+
+    @Override
+    protected void init() {
+        urlBox = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 200, 16, Component.translatable("ygocraft.settings.custom_back.url"));
+        urlBox.setMaxLength(512);
+        urlBox.setHint(Component.translatable("ygocraft.settings.custom_back.url"));
+        urlBox.setValue(ClientConfig.current().customBackUrl());
+        addRenderableWidget(urlBox);
+    }
+
+    /**
+     * Image de dos perso (visible par soi seul) : état, « Ouvrir le dossier » (où mettre card_back.png), « Recharger »,
+     * et une URL https (« Utiliser » ; vide = le fichier du dossier).
+     */
+    private int drawCustomBack(GuiGraphicsExtractor g, int px, int y, int pw, int mouseX, int mouseY) {
+        int h = 64;
+        g.fill(px, y, px + pw, y + h, PANEL);
+        g.text(font, Component.translatable("ygocraft.settings.custom_back.title"), px + 6, y + 4, TEXT, false);
+        var preview = com.ygocraft.mod.client.image.ClientImages.cardBack();     // aperçu (et déclenche le chargement)
+        if (preview != null)
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, preview.id(), px + pw - 24, y + 3, 0f, 0f, 16, 22,
+                    preview.width(), preview.height(), preview.width(), preview.height());
+        String status = com.ygocraft.mod.client.image.ClientImages.cardBackStatus();
+        g.text(font, Component.translatable("ygocraft.settings.custom_back.status." + status), px + 6, y + 15,
+                "failed".equals(status) ? 0xFFFF6B6B : DIM, false);
+        int bw = (pw - 18) / 2;
+        button(g, new Rect(px + 6, y + 26, bw, 14), Component.translatable("ygocraft.settings.custom_back.open_folder"), mouseX, mouseY,
+                SettingsScreen::openFolder);
+        button(g, new Rect(px + 12 + bw, y + 26, bw, 14), Component.translatable("ygocraft.settings.custom_back.reload"), mouseX, mouseY,
+                com.ygocraft.mod.client.image.ClientImages::reloadCardBack);
+        int ux = px + 6, uw = pw - 12 - 70;
+        urlBox.setX(ux);
+        urlBox.setY(y + 44);
+        urlBox.setWidth(uw);
+        button(g, new Rect(ux + uw + 4, y + 44, 66, 16), Component.translatable("ygocraft.settings.custom_back.use_url"), mouseX, mouseY,
+                () -> useUrl(urlBox.getValue()));
+        return y + h + 4;
+    }
+
+    private void button(GuiGraphicsExtractor g, Rect b, Component label, int mouseX, int mouseY, Runnable click) {
+        g.fill(b.x(), b.y(), b.x() + b.w(), b.y() + b.h(), b.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
+        g.outline(b.x(), b.y(), b.w(), b.h(), 0xFF6A7FA8);
+        g.centeredText(font, label, b.x() + b.w() / 2, b.y() + (b.h() - 8) / 2, TEXT);
+        hits.add(new Hit(b, click));
+    }
+
+    /** Ouvre le dossier config/ygocraft (pour y déposer card_back.png). */
+    private static void openFolder() {
+        java.nio.file.Path dir = ClientConfig.file().getParent();
+        try { java.nio.file.Files.createDirectories(dir); } catch (java.io.IOException ignored) {}
+        com.mojang.blaze3d.Blaze3D.openPath(dir);
+    }
+
+    private static void useUrl(String url) {
+        update(c -> c.withCustomBackUrl(url).withCustomBack(true));
+        com.ygocraft.mod.client.image.ClientImages.reloadCardBack();
+    }
+
+    /** Pour les tests : utilise cette URL (vide = fichier local). */
+    public void testUseUrl(String url) { useUrl(url); }
     /** Pochettes : aperçu de chacune, la choisie encadrée en or ; clic = la choisir (envoyée au serveur). */
     private int drawSleeves(GuiGraphicsExtractor g, int px, int y, int pw, int mouseX, int mouseY) {
         var all = com.ygocraft.core.settings.Sleeves.ALL;

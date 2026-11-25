@@ -158,14 +158,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               Lien toujours en Attaque) ; pile ou face annoncé par le joueur (Time Wizard, Jirai Gumo).
         - [x] 22f-3 : Two-Pronged Attack au texte actuel (« Target 2 monsters you control and 1 monster your opponent
               controls; destroy them. ») + mise à jour de CARD_FIDELITY.md (plus aucun écart connu).
-22g. [ ] **Decks en cases + pochettes (sleeves)** (demandé le 2026-11-25, avant les extensions) :
+22g. [x] **Decks en cases + pochettes (sleeves)** (demandé le 2026-11-25, avant les extensions) :
         - [x] 22g-1 : onglet Decks en GRILLE de cases (pas une liste) : une case par deck avec sa carte de couverture
               (au choix du joueur, sinon une carte du deck au hasard), son nom, Main/Extra/Side et sa validité ; une case
               « + Nouveau deck » ; clic = ouvrir le deck dans l'éditeur ; bouton « Choisir la couverture » dans l'éditeur.
         - [x] 22g-2 : pochettes (dos des cartes) au choix dans les Réglages : dos de base, dos de base décliné en
               plusieurs couleurs, dos unis de couleur ; aperçu ; la pochette choisie est synchronisée par le serveur et
               visible par l'adversaire pendant le duel.
-        - [ ] 22g-3 : pochette personnalisée : image du fichier (config/ygocraft/card_back.png) avec un bouton « Ouvrir le
+        - [x] 22g-3 : pochette personnalisée : image du fichier (config/ygocraft/card_back.png) avec un bouton « Ouvrir le
               dossier », ou image depuis une URL https (téléchargée, mise en cache) ; visible par soi (les autres voient
               la pochette prédéfinie choisie).
 22h. [ ] **Monnaie : symbole, affichage dans l'inventaire, sacs d'argent** (demandé le 2026-11-25) : la monnaie est

@@ -72,7 +72,22 @@ public final class ClientImages {
      * Dos de carte personnalisé ({@code config/ygocraft/card_back.png} ou {@code .jpg}), ou {@code null}
      * pour utiliser le dos dessiné par le mod. Lu une fois, hors du thread de rendu.
      */
-    public static CardTexture cardBack() {
+    /** État de l'image perso pour l'écran des Réglages : none, loading, file, url, failed. */
+    private static volatile String backStatus = "none";
+    public static String cardBackStatus() { return backStatus; }
+
+    /** Oublie l'image perso chargée (réglages modifiés) : elle sera relue au prochain affichage. */
+    public static synchronized void reloadCardBack() {
+        if (back != null) UPLOADER.release(back);
+        back = null;
+        backPending = null;
+        backRequested = false;
+        backStatus = "none";
+    }
+
+    public static synchronized CardTexture cardBack() {
+        var settings = com.ygocraft.mod.client.ClientConfig.current();
+        if (!settings.customBack()) return null;
         if (back != null) return back;
         DecodedImage pending = backPending;
         if (pending != null) {
@@ -82,19 +97,18 @@ public final class ClientImages {
         }
         if (!backRequested) {
             backRequested = true;
+            String url = settings.customBackUrl();
+            backStatus = "loading";
             java.util.concurrent.CompletableFuture.runAsync(() -> {
-                for (String ext : new String[]{"png", "jpg", "jpeg"}) {
-                    java.nio.file.Path f = cardBackFile(ext);
-                    if (!java.nio.file.Files.isRegularFile(f)) continue;
-                    try {
-                        java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(f.toFile());
-                        if (img == null) continue;
-                        int w = img.getWidth(), h = img.getHeight();
-                        backPending = new DecodedImage(-1, Size.FULL, w, h, img.getRGB(0, 0, w, h, null, 0, w));
-                        return;
-                    } catch (Exception e) {
-                        com.ygocraft.mod.YgoCraftMod.LOG.warn("Unreadable custom card back {}: {}", f, e.getMessage());
-                    }
+                try {
+                    java.awt.image.BufferedImage img = url.isEmpty() ? readLocalBack() : downloadBack(url);
+                    if (img == null) { backStatus = url.isEmpty() ? "none" : "failed"; return; }
+                    int w = img.getWidth(), h = img.getHeight();
+                    backPending = new DecodedImage(-1, Size.FULL, w, h, img.getRGB(0, 0, w, h, null, 0, w));
+                    backStatus = url.isEmpty() ? "file" : "url";
+                } catch (Exception e) {
+                    backStatus = "failed";
+                    com.ygocraft.mod.YgoCraftMod.LOG.warn("Custom card back not loaded: {}", e.getMessage());
                 }
             });
         }
@@ -133,6 +147,45 @@ public final class ClientImages {
 
     /** À appeler à chaque image : envoie au GPU les images de paquets téléchargées. */
     public static synchronized void tickPacks() { if (packs != null) packs.tickRenderThread(); }
+
+    private static java.awt.image.BufferedImage readLocalBack() throws java.io.IOException {
+        for (String ext : new String[]{"png", "jpg", "jpeg"}) {
+            java.nio.file.Path f = cardBackFile(ext);
+            if (java.nio.file.Files.isRegularFile(f)) return checked(javax.imageio.ImageIO.read(f.toFile()));
+        }
+        return null;
+    }
+
+    /**
+     * Image perso depuis une URL https : 4 Mo au plus, 4096 px de côté au plus ; mise en cache sur le disque
+     * ({@code config/ygocraft/card_back_url.img}) tant que l'URL ne change pas.
+     */
+    private static java.awt.image.BufferedImage downloadBack(String url) throws Exception {
+        java.nio.file.Path dir = FabricLoader.getInstance().getConfigDir().resolve("ygocraft");
+        java.nio.file.Path cache = dir.resolve("card_back_url.img"), cacheUrl = dir.resolve("card_back_url.txt");
+        if (java.nio.file.Files.isRegularFile(cache) && java.nio.file.Files.isRegularFile(cacheUrl)
+                && url.equals(java.nio.file.Files.readString(cacheUrl).trim()))
+            return checked(javax.imageio.ImageIO.read(cache.toFile()));
+        var http = java.net.http.HttpClient.newBuilder().connectTimeout(java.time.Duration.ofSeconds(10))
+                .followRedirects(java.net.http.HttpClient.Redirect.NORMAL).build();
+        var resp = http.send(java.net.http.HttpRequest.newBuilder(java.net.URI.create(url)).timeout(java.time.Duration.ofSeconds(15))
+                .header("User-Agent", "YGOCraft-Minecraft-Mod").GET().build(), java.net.http.HttpResponse.BodyHandlers.ofInputStream());
+        if (resp.statusCode() != 200) throw new java.io.IOException("HTTP " + resp.statusCode());
+        byte[] data;
+        try (var in = resp.body()) { data = in.readNBytes(4 * 1024 * 1024 + 1); }
+        if (data.length > 4 * 1024 * 1024) throw new java.io.IOException("image too large");
+        java.awt.image.BufferedImage img = checked(javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(data)));
+        if (img == null) throw new java.io.IOException("not an image");
+        java.nio.file.Files.createDirectories(dir);
+        java.nio.file.Files.write(cache, data);
+        java.nio.file.Files.writeString(cacheUrl, url);
+        return img;
+    }
+
+    private static java.awt.image.BufferedImage checked(java.awt.image.BufferedImage img) throws java.io.IOException {
+        if (img != null && (img.getWidth() > 4096 || img.getHeight() > 4096)) throw new java.io.IOException("image too big");
+        return img;
+    }
     private static final class Uploader implements CardImageCache.TextureUploader<CardTexture> {
         private final String prefix;
         Uploader() { this("card"); }
