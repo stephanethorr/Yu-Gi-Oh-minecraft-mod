@@ -568,6 +568,7 @@ public final class DuelScreen extends Screen {
             int seqNow = prompt.seq();
             beginPick(hand, n, n, chosen -> { answeredSeq = seqNow; send(new Action.Discard(chosen)); }, Mode.DISCARD);
         }
+        if (mode == Mode.PILE_VIEW) return;                         // simple consultation : aucune barre de choix
         if (mode != Mode.IDLE) { drawPickBar(g, box); return; }
         if (prompt == null) return;
         if (prompt.seq() != promptSeq) { promptSeq = prompt.seq(); promptReceivedAt = System.currentTimeMillis(); }
