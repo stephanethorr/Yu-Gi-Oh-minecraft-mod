@@ -211,7 +211,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var log = YgoClientNetworking.DUEL.eventLog();
             boolean attacked = log.subList(Math.min(logBefore, log.size()), log.size()).stream().anyMatch(ev ->
                     ev instanceof com.ygocraft.engine.event.DuelEvent.AttackDeclared a && a.attackerUid() == attacker);
-            if (!attacked) throw new AssertionError("L'attaque par glisser-déposer n'a pas été déclarée (erreur : "
+            boolean swords = YgoClientNetworking.DUEL.view().cards().stream().anyMatch(c -> c.cardId() == 72302403L   // Swords of Revealing Light
+                    && c.controller() != me && c.faceUp() && c.zone() == ZoneType.SPELL_TRAP_ZONE);
+            if (!attacked && swords && "ygocraft.duel.error.cannot_attack".equals(YgoClientNetworking.DUEL.lastErrorKey()))
+                System.out.println("[YGOCraft test] attaque refusée à bon droit : Swords of Revealing Light adverse");
+            else if (!attacked) throw new AssertionError("L'attaque par glisser-déposer n'a pas été déclarée (erreur : "
                     + YgoClientNetworking.DUEL.lastErrorKey() + ")");
 
             if (YgoClientNetworking.DUEL.lastErrorKey() != null)

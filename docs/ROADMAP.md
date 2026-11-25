@@ -134,6 +134,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 22c-3 : touche « Défier » (R par défaut, modifiable dans les Contrôles) : en visant un joueur proche qui a
               aussi un Duel Disk, propose « Duel » ou « Échange » ; l'autre reçoit une notification cliquable
               ([Accepter] / [Refuser]). La Table de duel et les échanges par commande restent disponibles.
+22d. [ ] **Onglet créatif + recettes simples** (demandé le 2026-11-25) : onglet « YGOCraft » avec tous les objets (Classeur,
+        Duel Disk dans les 16 couleurs, boosters scellés, Table de duel, Table d'échange) ; recettes simples : Duel Disk
+        (lingots de fer, barres de fer, cuir, redstone), recoloration (Duel Disk + colorant), Classeur (livre + cuir + or),
+        Table de duel (planches + laine verte + lingot d'or) ; nouvelle **Table d'échange** (bloc : deux joueurs s'y
+        installent → écran d'échange, alternative au Duel Disk et à /ygo trade) ; tests des recettes + captures.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
