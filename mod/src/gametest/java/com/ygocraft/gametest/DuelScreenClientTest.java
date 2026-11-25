@@ -488,6 +488,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
 
     private static void clickBinder(ClientGameTestContext ctx, String key) {
         boolean ok = ctx.computeOnClient(mc -> binder(mc).testClick(key));
+        if (!ok && ctx.computeOnClient(mc -> binder(mc).testRevealFilter(key))) {   // pastille de filtre hors écran : défiler
+            ctx.waitTicks(3);
+            ok = ctx.computeOnClient(mc -> binder(mc).testClick(key));
+        }
         if (!ok) throw new AssertionError("Bouton du Classeur introuvable : " + key);
         ctx.waitTicks(8);                                   // aller-retour serveur
     }

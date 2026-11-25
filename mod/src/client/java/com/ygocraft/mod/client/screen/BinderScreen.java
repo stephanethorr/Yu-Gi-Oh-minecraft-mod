@@ -61,6 +61,7 @@ public final class BinderScreen extends Screen {
     private boolean filtersOpen;
     private Rect filterPanel;
     private int filterScroll, filterMaxScroll;
+    private List<UiButton> lastPlacedChips = List.of();     // toutes les pastilles du panneau (même hors écran), pour les tests
     private final List<UiButton> buttons = new ArrayList<>();
     private final List<Rect> cellRects = new ArrayList<>();
     private int hovered = -1;
@@ -456,6 +457,7 @@ public final class BinderScreen extends Screen {
         if (sections.get(2).chips().isEmpty())
             g.text(font, Component.translatable("ygocraft.binder.filter.none"), chipsX, titles.get(2)[1] + 2, DIM, false);
         // seules les pastilles visibles sont cliquables
+        lastPlacedChips = List.copyOf(placed);
         List<UiButton> visible = placed.stream()
                 .filter(b -> b.rect().y() >= p.y() + bar && b.rect().y() + b.rect().h() <= p.y() + p.h()).toList();
         drawButtons(g, visible, mouseX, mouseY);
@@ -746,6 +748,17 @@ public final class BinderScreen extends Screen {
 
     /** Pour les tests : fait défiler le panneau des filtres (borné au maximum utile). */
     public void testScrollFilters(int px) { filterScroll = Math.max(0, Math.min(Math.max(filterMaxScroll, 0), px)); }
+
+    /** Pour les tests : fait défiler le panneau des filtres jusqu'à la pastille {@code key}. @return false si inconnue */
+    public boolean testRevealFilter(String key) {
+        for (UiButton b : lastPlacedChips) {
+            if (!b.key().equals(key) || filterPanel == null) continue;
+            int delta = b.rect().y() - (filterPanel.y() + filterPanel.h() / 2);
+            filterScroll = Math.max(0, Math.min(filterMaxScroll, filterScroll + delta));
+            return true;
+        }
+        return false;
+    }
 
     /** Tests client : clique sur le bouton ou la pastille {@code key} (ex. "sort", "filters", "attr:DARK"). */
     public boolean testClick(String key) {
