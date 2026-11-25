@@ -41,8 +41,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -85,6 +85,8 @@ public final class ProtocolCodec {
             case Message.BuyBooster b -> w.varInt(BUY_BOOSTER).string(b.boosterId());
             case Message.BoosterContentsRequest q -> w.varInt(BOOSTER_CONTENTS_REQUEST).string(q.boosterId());
             case Message.ChallengeRequest c -> w.varInt(CHALLENGE_REQUEST).string(c.targetUuid()).enumOrNull(c.kind());
+            case Message.SetSleeve s -> w.varInt(SET_SLEEVE).string(s.sleeveId());
+            case Message.DuelSleeves s -> w.varInt(DUEL_SLEEVES).string(s.duelId()).string(s.sleeve0()).string(s.sleeve1());
             case Message.ChallengeAnswer a -> w.varInt(CHALLENGE_ANSWER).enumOrNull(a.kind()).bool(a.accept());
             case Message.ChallengeOffer o -> w.varInt(CHALLENGE_OFFER).string(o.fromName()).enumOrNull(o.kind()).varInt(o.seconds());
             case Message.DiskWearers d -> w.varInt(DISK_WEARERS).list(d.wearers(), (ww, x) -> ww.string(x.playerUuid()).varInt(x.rgb() & 0xFFFFFF));
@@ -145,6 +147,8 @@ public final class ProtocolCodec {
             case BUY_BOOSTER -> new Message.BuyBooster(r.string());
             case BOOSTER_CONTENTS_REQUEST -> new Message.BoosterContentsRequest(r.string());
             case CHALLENGE_REQUEST -> new Message.ChallengeRequest(r.string(), r.enumValue(Message.ChallengeKind.class));
+            case SET_SLEEVE -> new Message.SetSleeve(r.string());
+            case DUEL_SLEEVES -> new Message.DuelSleeves(r.string(), r.string(), r.string());
             case CHALLENGE_ANSWER -> new Message.ChallengeAnswer(r.enumValue(Message.ChallengeKind.class), r.bool());
             case CHALLENGE_OFFER -> new Message.ChallengeOffer(r.string(), r.enumValue(Message.ChallengeKind.class), r.varInt());
             case DISK_WEARERS -> new Message.DiskWearers(r.list(rr -> new Message.DiskWearer(rr.string(), rr.varInt())));

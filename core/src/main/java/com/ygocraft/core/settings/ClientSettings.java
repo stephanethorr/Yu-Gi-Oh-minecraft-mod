@@ -19,18 +19,24 @@ import java.util.Locale;
  *                          révéler à l'adversaire qu'on n'a rien)
  * @param cardLanguage      langue des noms / textes des cartes : {@code auto} (= langue du jeu) ou un code ("fr", "en"…)
  * @param imageCacheMb      quota disque du cache d'illustrations
+ * @param sleeve            pochette (dos des cartes) prédéfinie, visible par l'adversaire (voir {@link Sleeves})
  */
 public record ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone,
-                             String cardLanguage, int imageCacheMb) {
+                             String cardLanguage, int imageCacheMb, String sleeve) {
 
     public static final String AUTO = "auto";
     /** Langues proposées dans l'écran de réglages (les données de carte retombent sur l'anglais si besoin). */
     public static final List<String> LANGUAGES = List.of(AUTO, "fr", "en", "de", "it", "es", "pt");
-    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024);
+    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC);
+
+    public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb) {
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC);
+    }
 
     public ClientSettings {
         cardLanguage = cardLanguage == null || cardLanguage.isBlank() ? AUTO : cardLanguage.toLowerCase(Locale.ROOT);
         imageCacheMb = Math.max(64, Math.min(16384, imageCacheMb));
+        sleeve = Sleeves.clean(sleeve);
     }
 
     /** Langue à utiliser pour les cartes, d'après la langue du jeu ("fr_fr" → "fr"). */
@@ -41,10 +47,11 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         return sep > 0 ? g.substring(0, sep) : g;
     }
 
-    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb); }
-    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb); }
-    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb); }
-    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb); }
+    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve); }
+    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve); }
+    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve); }
+    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve); }
+    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v); }
 
     /** Langue suivante dans {@link #LANGUAGES} (bouton qui fait défiler les choix). */
     public ClientSettings nextCardLanguage() {
@@ -70,7 +77,8 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
                 bool(o, "highlight_playable", DEFAULT.highlightPlayable),
                 bool(o, "auto_pass_when_none", DEFAULT.autoPassWhenNone),
                 str(o, "card_language", DEFAULT.cardLanguage),
-                integer(o, "image_cache_mb", DEFAULT.imageCacheMb));
+                integer(o, "image_cache_mb", DEFAULT.imageCacheMb),
+                str(o, "sleeve", DEFAULT.sleeve));
     }
 
     public String toJson() {
@@ -80,6 +88,7 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         o.addProperty("auto_pass_when_none", autoPassWhenNone);
         o.addProperty("card_language", cardLanguage);
         o.addProperty("image_cache_mb", imageCacheMb);
+        o.addProperty("sleeve", sleeve);
         return GSON.toJson(o);
     }
 

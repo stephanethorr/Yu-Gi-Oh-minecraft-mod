@@ -78,6 +78,7 @@ public final class ClientDuelState {
             case Message.BoosterContents contents -> { return false; }      // aperçu du contenu (boutique)
             case Message.DiskWearers wearers -> { return false; }           // Duel Disks portés au bras
             case Message.ChallengeOffer offer -> { return false; }          // proposition de duel / d'échange (écran)
+            case Message.DuelSleeves sl -> { sleeves = new String[]{sl.sleeve0(), sl.sleeve1()}; return false; }   // dos des cartes
             case Message.TradeState trade -> { return false; }       // écran d'échange
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }
@@ -93,6 +94,11 @@ public final class ClientDuelState {
     public int seat() { return seat; }
     public boolean isSpectator() { return seat == DuelView.SPECTATOR; }
     public List<String> playerNames() { return playerNames; }
+
+    private volatile String[] sleeves = {com.ygocraft.core.settings.Sleeves.CLASSIC, com.ygocraft.core.settings.Sleeves.CLASSIC};
+
+    /** Pochette (dos des cartes) du joueur à cette place (0 ou 1) ; dos de base si inconnue. */
+    public String sleeveOf(int seat) { return seat == 0 || seat == 1 ? sleeves[seat] : com.ygocraft.core.settings.Sleeves.CLASSIC; }
     public int seq() { return seq; }
     public DuelView view() { return view; }
     public DuelPrompt prompt() { return prompt; }

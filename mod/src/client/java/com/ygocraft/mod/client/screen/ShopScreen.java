@@ -309,19 +309,7 @@ public final class ShopScreen extends Screen {
             g.blit(RenderPipelines.GUI_TEXTURED, custom.id(), r.x(), r.y(), 0f, 0f, r.w(), r.h(), custom.width(), custom.height(), custom.width(), custom.height());
             return;
         }
-        g.fillGradient(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xFF7A4A22, 0xFF3E200C);
-        g.outline(r.x(), r.y(), r.w(), r.h(), 0xFF1E0F05);
-        int cx = r.x() + r.w() / 2, cy = r.y() + r.h() / 2;
-        int[] colors = {0xFFC08040, 0xFF2A1406, 0xFFE8842A, 0xFF140804};
-        float[] scale = {0.8f, 0.66f, 0.5f, 0.3f};
-        for (int i = 0; i < colors.length; i++) {
-            int a = Math.round(r.w() / 2f * scale[i]), b = Math.round(r.h() / 2f * scale[i]);
-            for (int dy = -b; dy < b; dy += 2) {
-                double tt = (dy + 1.0) / Math.max(1, b);
-                int half = (int) Math.round(a * Math.sqrt(Math.max(0, 1 - tt * tt)));
-                if (half > 0) g.fill(cx - half, cy + dy, cx + half, cy + dy + 2, colors[i]);
-            }
-        }
+        SleeveRenderer.draw(g, r, com.ygocraft.mod.client.ClientConfig.current().sleeve());   // pochette choisie
     }
 
     private static int rarityColor(String rarity) {

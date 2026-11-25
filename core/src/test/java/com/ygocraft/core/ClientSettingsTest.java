@@ -27,4 +27,18 @@ class ClientSettingsTest {
         for (int i = 0; i < ClientSettings.LANGUAGES.size(); i++) s = s.nextCardLanguage();
         assertEquals(ClientSettings.AUTO, s.cardLanguage(), "le bouton fait le tour des langues");
     }
+
+    @Test
+    void sleeveIsSavedAndUnknownSleevesFallBackToTheClassicBack() {
+        var s = ClientSettings.DEFAULT.withSleeve("plain_blue");
+        assertEquals("plain_blue", ClientSettings.parse(s.toJson()).sleeve());
+        assertEquals(com.ygocraft.core.settings.Sleeves.CLASSIC, ClientSettings.DEFAULT.withSleeve("../../evil").sleeve());
+        assertEquals(1 + 2 * com.ygocraft.core.settings.Sleeves.COLORS.size(), com.ygocraft.core.settings.Sleeves.ALL.size(),
+                "dos de base + dos de base en couleurs + dos unis");
+        assertTrue(com.ygocraft.core.settings.Sleeves.isValid("classic_red"));
+        var msg = new com.ygocraft.core.protocol.Message.DuelSleeves("d", "classic", "plain_gold");
+        assertEquals(msg, com.ygocraft.core.protocol.ProtocolCodec.decode(com.ygocraft.core.protocol.ProtocolCodec.encode(msg)));
+        var set = new com.ygocraft.core.protocol.Message.SetSleeve("plain_red");
+        assertEquals(set, com.ygocraft.core.protocol.ProtocolCodec.decodeFromClient(com.ygocraft.core.protocol.ProtocolCodec.encode(set)));
+    }
 }

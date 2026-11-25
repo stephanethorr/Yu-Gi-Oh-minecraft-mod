@@ -127,6 +127,12 @@ public sealed interface Message {
         }
     }
 
+    /** Pochette choisie par le joueur (identifiant de {@code Sleeves} ; validée par le serveur). */
+    record SetSleeve(String sleeveId) implements C2S {}
+
+    /** Pochettes des deux joueurs d'un duel (place 0, place 1), pour dessiner le dos de leurs cartes. */
+    record DuelSleeves(String duelId, String sleeve0, String sleeve1) implements S2C {}
+
     /** Défi au Duel Disk (touche « Défier ») : duel ou échange. */
     enum ChallengeKind { DUEL, TRADE }
 

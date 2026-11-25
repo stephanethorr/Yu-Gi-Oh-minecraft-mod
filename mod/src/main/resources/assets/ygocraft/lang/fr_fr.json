@@ -1,5 +1,6 @@
 {
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.settings.sleeve": "Pochette des cartes (visible par l'adversaire)",
   "ygocraft.deck.error.cover_not_in_deck": "La carte de couverture doit faire partie du deck.",
   "ygocraft.deck.ui.new_tile": "+ Nouveau deck",
   "ygocraft.deck.ui.back_to_list": "< Mes decks",

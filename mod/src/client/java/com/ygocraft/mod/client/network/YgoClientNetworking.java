@@ -17,6 +17,9 @@ public final class YgoClientNetworking {
     public static final ClientDuelState DUEL = new ClientDuelState();
 
     public static void init() {
+        // pochette choisie : envoyée au serveur à chaque connexion (il la montre à l'adversaire pendant les duels)
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
+                send(new Message.SetSleeve(com.ygocraft.mod.client.ClientConfig.current().sleeve())));
         ClientPlayNetworking.registerGlobalReceiver(YgoPayload.TYPE, (payload, context) -> {
             Message msg;
             try {

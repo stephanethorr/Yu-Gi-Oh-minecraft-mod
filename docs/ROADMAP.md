@@ -162,7 +162,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 22g-1 : onglet Decks en GRILLE de cases (pas une liste) : une case par deck avec sa carte de couverture
               (au choix du joueur, sinon une carte du deck au hasard), son nom, Main/Extra/Side et sa validité ; une case
               « + Nouveau deck » ; clic = ouvrir le deck dans l'éditeur ; bouton « Choisir la couverture » dans l'éditeur.
-        - [ ] 22g-2 : pochettes (dos des cartes) au choix dans les Réglages : dos de base, dos de base décliné en
+        - [x] 22g-2 : pochettes (dos des cartes) au choix dans les Réglages : dos de base, dos de base décliné en
               plusieurs couleurs, dos unis de couleur ; aperçu ; la pochette choisie est synchronisée par le serveur et
               visible par l'adversaire pendant le duel.
         - [ ] 22g-3 : pochette personnalisée : image du fichier (config/ygocraft/card_back.png) avec un bouton « Ouvrir le
@@ -173,7 +173,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         officiel) partout (boutique, Classeur, échanges, récompenses) ; solde affiché à droite de l'inventaire (symbole +
         quantité) ; sacs d'argent NON craftables trouvés dans les coffres (petit / moyen / gros : plus il rapporte, plus il
         est rare ; ex. 25–50 / 100–200 / 400–800, probabilités 20 % / 7 % / 2 % par coffre, réglables) ; clic droit =
-        crédité ; tests + captures.
+        crédité ; échange de monnaie dans l'écran d'échange (existe déjà) vérifié et affiché avec le nouveau symbole ;
+        tests + captures.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et

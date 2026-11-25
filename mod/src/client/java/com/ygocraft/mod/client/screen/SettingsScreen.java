@@ -81,6 +81,7 @@ public final class SettingsScreen extends Screen {
             hits.add(new Hit(b, r.onClick()));
             y += rh + 4;
         }
+        y = drawSleeves(g, px, y, pw, mouseX, mouseY);
         g.text(font, Component.translatable("ygocraft.settings.file", ClientConfig.file().getFileName().toString()), px, y + 2, DIM, false);
         Rect done = new Rect(width / 2 - 50, Math.min(height - 24, y + 16), 100, 18);
         g.fill(done.x(), done.y(), done.x() + done.w(), done.y() + done.h(), done.contains(mouseX, mouseY) ? BUTTON_HOVER : BUTTON);
@@ -90,6 +91,33 @@ public final class SettingsScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
+
+    /** Pochettes : aperçu de chacune, la choisie encadrée en or ; clic = la choisir (envoyée au serveur). */
+    private int drawSleeves(GuiGraphicsExtractor g, int px, int y, int pw, int mouseX, int mouseY) {
+        var all = com.ygocraft.core.settings.Sleeves.ALL;
+        int cw = 16, ch = 23, gap = 4, perRow = Math.max(1, (pw - 12 + gap) / (cw + gap));
+        int rows = (all.size() + perRow - 1) / perRow, h = 16 + rows * (ch + gap) + 4;
+        g.fill(px, y, px + pw, y + h, PANEL);
+        g.text(font, Component.translatable("ygocraft.settings.sleeve"), px + 6, y + 4, TEXT, false);
+        String current = ClientConfig.current().sleeve();
+        for (int i = 0; i < all.size(); i++) {
+            String id = all.get(i).id();
+            Rect r = new Rect(px + 6 + (i % perRow) * (cw + gap), y + 16 + (i / perRow) * (ch + gap), cw, ch);
+            SleeveRenderer.draw(g, new com.ygocraft.mod.client.duel.DuelLayout.Rect(r.x(), r.y(), r.w(), r.h()), id);
+            if (id.equals(current)) g.outline(r.x() - 2, r.y() - 2, r.w() + 4, r.h() + 4, GOLD);
+            else if (r.contains(mouseX, mouseY)) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, 0xFFB0B8C8);
+            hits.add(new Hit(r, () -> chooseSleeve(id)));
+        }
+        return y + h + 4;
+    }
+
+    private static void chooseSleeve(String id) {
+        update(c -> c.withSleeve(id));
+        com.ygocraft.mod.client.network.YgoClientNetworking.send(new com.ygocraft.core.protocol.Message.SetSleeve(id));
+    }
+
+    /** Pour les tests : choisit une pochette. */
+    public void testChooseSleeve(String id) { chooseSleeve(id); }
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         for (Hit h : List.copyOf(hits)) if (h.rect().contains(event.x(), event.y())) { h.onClick().run(); return true; }

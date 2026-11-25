@@ -1,5 +1,6 @@
 {
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
+  "ygocraft.settings.sleeve": "Card sleeve (visible to your opponent)",
   "ygocraft.deck.error.cover_not_in_deck": "The cover card must be in this deck.",
   "ygocraft.deck.ui.new_tile": "+ New deck",
   "ygocraft.deck.ui.back_to_list": "< My decks",

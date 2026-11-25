@@ -70,6 +70,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             clickBinder(ctx, "tab:settings");
             ctx.waitForScreen(com.ygocraft.mod.client.screen.SettingsScreen.class);
             ctx.waitTicks(5);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testChooseSleeve("classic_purple"));
+            ctx.waitTicks(5);
+            if (!"classic_purple".equals(com.ygocraft.mod.client.ClientConfig.current().sleeve())) throw new AssertionError("Pochette non enregistrée");
             ctx.takeScreenshot("00c_reglages");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.SettingsScreen) mc.gui.screen()).testClickRow(1));
             ctx.waitTicks(10);

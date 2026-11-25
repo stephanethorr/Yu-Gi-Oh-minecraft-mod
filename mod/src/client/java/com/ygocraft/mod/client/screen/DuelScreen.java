@@ -197,7 +197,7 @@ public final class DuelScreen extends Screen {
         if (sideways) r = new Rect(r.x() + (r.w() - r.h()) / 2, r.y() + (r.h() - r.w()) / 2, r.h(), r.w());
         boolean showFace = !c.hidden();
         if (!showFace) {
-            drawCardBack(g, r);
+            drawCardBack(g, r, c.controller());
         } else {
             CardInfo info = info(c.cardId());
             ClientImages.CardTexture tex = ClientImages.small(c.cardId());
@@ -258,8 +258,8 @@ public final class DuelScreen extends Screen {
     private void drawPiles(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
         for (int p : new int[]{me, opp}) {
             boolean mine = p == me;
-            pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), true);
-            pile(g, layout.slot(mine, ZoneType.EXTRA_DECK, 0), v.extraSizes().get(p), true);
+            pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), true, p);
+            pile(g, layout.slot(mine, ZoneType.EXTRA_DECK, 0), v.extraSizes().get(p), true, p);
             int player = p;
             for (ZoneType pileZone : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {   // compteur en pastille
                 long n = v.cards().stream().filter(c -> c.zone() == pileZone && c.controller() == player).count();
@@ -269,12 +269,12 @@ public final class DuelScreen extends Screen {
         }
     }
 
-    private void pile(GuiGraphicsExtractor g, Rect r, int count, boolean faceDown) {
+    private void pile(GuiGraphicsExtractor g, Rect r, int count, boolean faceDown, int seat) {
         if (r == null) return;
         if (count > 0 && faceDown) {
             // effet de pile : deux dos décalés
-            if (count > 1) drawCardBack(g, new Rect(r.x() + 2, r.y() + 2, r.w(), r.h()));
-            drawCardBack(g, r);
+            if (count > 1) drawCardBack(g, new Rect(r.x() + 2, r.y() + 2, r.w(), r.h()), seat);
+            drawCardBack(g, r, seat);
         }
         if (count <= 0) return;                                          // zone vide : seul le libellé reste
         String n = String.valueOf(count);
@@ -288,18 +288,11 @@ public final class DuelScreen extends Screen {
      * sinon un dos dessiné dans l'esprit des cartes à jouer de duel (cadre brun, vortex ovale) —
      * volontairement pas une copie du dos officiel, qui est une illustration protégée.
      */
-    private void drawCardBack(GuiGraphicsExtractor g, Rect r) {
-        ClientImages.CardTexture custom = ClientImages.cardBack();
+    private void drawCardBack(GuiGraphicsExtractor g, Rect r, int seat) {
+        boolean mine = !duel.isSpectator() && (seat < 0 || seat == duel.bottomPlayer());
+        ClientImages.CardTexture custom = mine ? ClientImages.cardBack() : null;     // image perso : visible par soi seul
         if (custom != null) { blitScaled(g, custom, r.x(), r.y(), r.w(), r.h()); return; }
-        g.fillGradient(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xFF7A4A22, 0xFF3E200C);
-        g.outline(r.x(), r.y(), r.w(), r.h(), 0xFF1E0F05);
-        g.outline(r.x() + 2, r.y() + 2, r.w() - 4, r.h() - 4, 0xFFB07A3A);
-        int cx = r.x() + r.w() / 2, cy = r.y() + r.h() / 2;
-        int a = Math.max(4, r.w() / 2 - 5), b = Math.max(6, r.h() / 2 - 8);
-        // anneaux concentriques : bronze → sombre → orange incandescent → cœur noir
-        int[] colors = {0xFFC08040, 0xFF2A1406, 0xFFE8842A, 0xFF7A2A08, 0xFF140804};
-        float[] scale = {1f, 0.86f, 0.7f, 0.5f, 0.32f};
-        for (int i = 0; i < colors.length; i++) ellipse(g, cx, cy, Math.round(a * scale[i]), Math.round(b * scale[i]), colors[i]);
+        SleeveRenderer.draw(g, r, seat < 0 ? com.ygocraft.mod.client.ClientConfig.current().sleeve() : duel.sleeveOf(seat));
     }
 
     /** Ellipse pleine dessinée par bandes horizontales (2 px). */
@@ -837,7 +830,7 @@ public final class DuelScreen extends Screen {
             selectRects.put(e.getKey(), r);
             ClientImages.CardTexture tex = e.getValue() == 0 ? null : ClientImages.small(e.getValue());
             if (tex != null) blitScaled(g, tex, r.x(), r.y(), r.w(), r.h());
-            else if (e.getValue() == 0) drawCardBack(g, r);
+            else if (e.getValue() == 0) drawCardBack(g, r, -1);
             else g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), BACK);
             boolean picked = picks.contains(e.getKey());
             if (picked) g.outline(r.x() - 2, r.y() - 2, r.w() + 4, r.h() + 4, GOLD);

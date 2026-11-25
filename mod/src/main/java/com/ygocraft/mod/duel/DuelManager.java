@@ -187,6 +187,7 @@ public final class DuelManager {
         duelOf.put(viewer.getUUID(), duelId);
         if (anchor != null) spectatorAnchor.put(viewer.getUUID(), anchor);
         dispatch(s.addSpectator(viewer.getUUID(), viewer.level().getServer().getTickCount()));
+        sendSleeves(s.id(), viewer.getUUID());
         return null;
     }
 
@@ -240,6 +241,7 @@ public final class DuelManager {
         if (isBusy(viewer.getUUID())) return "ygocraft.command.error.busy";
         duelOf.put(viewer.getUUID(), id);
         dispatch(s.addSpectator(viewer.getUUID(), viewer.level().getServer().getTickCount()));
+        sendSleeves(s.id(), viewer.getUUID());
         return null;
     }
 
@@ -260,6 +262,8 @@ public final class DuelManager {
         seatsOf.put(id, new UUID[]{a, b});
         int first = ThreadLocalRandom.current().nextInt(2);           // pile ou face
         dispatch(session.start(deckA, deckB, first, srv.getTickCount()));
+        sendSleeves(id, a);
+        if (!bot) sendSleeves(id, b);
         YgoCraftMod.LOG.info("Duel {} started: {} vs {} (seed {})", id, nameA, nameB, seed);
         com.ygocraft.mod.api.YgoEvents.DUEL_STARTED.invoker().onStart(id, a, b);
         return id;
@@ -436,6 +440,7 @@ public final class DuelManager {
         DuelSession s = id == null ? null : duels.get(id);
         if (s == null || s.isClosed()) { duelOf.remove(player.getUUID()); return; }
         dispatch(s.resync(player.getUUID(), player.level().getServer().getTickCount()));
+        sendSleeves(s.id(), player.getUUID());
         player.sendSystemMessage(Component.translatable("ygocraft.duel.rejoined"));
         tellOpponent(s, player.getUUID(), Component.translatable("ygocraft.duel.opponent_reconnected", player.getName()));
     }
@@ -462,6 +467,17 @@ public final class DuelManager {
         }
     }
 
+
+    /** Pochettes des deux places du duel, envoyées à {@code to} (joueur, spectateur ou reconnexion). */
+    private void sendSleeves(String duelId, UUID to) {
+        UUID[] seats = seatsOf.get(duelId);
+        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(to);
+        if (seats == null || p == null) return;
+        UUID bot = botOf.get(duelId);
+        String s0 = SleeveService.of(seats[0]);
+        String s1 = seats[1].equals(bot) ? SleeveService.BOT_SLEEVE : SleeveService.of(seats[1]);
+        YgoNetworking.send(p, new com.ygocraft.core.protocol.Message.DuelSleeves(duelId, s0, s1));
+    }
     private void dispatch(List<Outbound> out) {
         if (server == null) return;
         for (Outbound o : out) {

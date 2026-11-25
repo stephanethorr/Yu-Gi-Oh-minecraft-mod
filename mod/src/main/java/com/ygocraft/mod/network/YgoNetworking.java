@@ -37,6 +37,7 @@ public final class YgoNetworking {
                 case Message.BoosterContentsRequest q -> com.ygocraft.mod.collection.ShopService.onContents(player, q);
                 case Message.ChallengeRequest c -> com.ygocraft.mod.duel.ChallengeService.onRequest(player, c);
                 case Message.ChallengeAnswer a -> com.ygocraft.mod.duel.ChallengeService.onAnswer(player, a);
+                case Message.SetSleeve s -> com.ygocraft.mod.duel.SleeveService.onSet(player, s);
                 case Message.TradeAction t -> com.ygocraft.mod.trade.TradeManager.get().onAction(player, t);
                 case Message.CardFilesRequest q -> com.ygocraft.mod.data.CardSyncServer.onRequest(player, q);
             }
