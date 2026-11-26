@@ -46,6 +46,23 @@ class DuelistRulesTest {
     }
 
     @Test
+    void duelistDifficultyIsStableAndMostlyAccessible() {
+        SplittableRandom rng = new SplittableRandom(5);
+        Map<com.ygocraft.core.duel.BotDifficulty, Integer> count = new HashMap<>();
+        int n = 10_000;
+        for (int i = 0; i < n; i++) {
+            UUID u = new UUID(rng.nextLong(), rng.nextLong());
+            assertSame(DuelistRoster.difficultyFor(u), DuelistRoster.difficultyFor(u));
+            count.merge(DuelistRoster.difficultyFor(u), 1, Integer::sum);
+        }
+        int[] expected = {35, 30, 25, 10};
+        for (var d : com.ygocraft.core.duel.BotDifficulty.values()) {
+            double pct = 100.0 * count.getOrDefault(d, 0) / n;
+            assertEquals(expected[d.ordinal()], pct, 2.5, d + " : " + pct + " %");
+        }
+    }
+
+    @Test
     void uuidForGivesTheRequestedPersona() {
         SplittableRandom rng = new SplittableRandom(1);
         for (DuelistPersona p : DuelistRoster.ALL) assertSame(p, DuelistRoster.forUuid(DuelistRoster.uuidFor(p, rng)));

@@ -487,5 +487,10 @@
   "ygocraft.duelist.accepted": "%s accepts your challenge. Duel!",
   "ygocraft.duelist.error.busy": "This duelist is already in a duel.",
   "ygocraft.duelist.spawned": "A wandering duelist has arrived.",
-  "ygocraft.duelist.failed": "No duelist could appear here."
+  "ygocraft.duelist.failed": "No duelist could appear here.",
+  "ygocraft.bot.level_announce": "%s plays at level: %s",
+  "ygocraft.bot.difficulty.beginner": "Beginner",
+  "ygocraft.bot.difficulty.confirmed": "Skilled",
+  "ygocraft.bot.difficulty.expert": "Expert",
+  "ygocraft.bot.difficulty.master": "Master"
 }

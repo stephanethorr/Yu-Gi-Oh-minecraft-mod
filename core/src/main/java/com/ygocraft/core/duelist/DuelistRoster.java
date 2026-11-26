@@ -43,6 +43,18 @@ public final class DuelistRoster {
         }
     }
 
+    /**
+     * Niveau de jeu d'un duelliste, tiré de son UUID (stable, indépendant du personnage) : Débutant 35 %, Confirmé 30 %,
+     * Expert 25 %, Maître 10 %. Inconnu du joueur avant le duel (annoncé au début).
+     */
+    public static com.ygocraft.core.duel.BotDifficulty difficultyFor(UUID uuid) {
+        long h = uuid.getLeastSignificantBits() * 0xC2B2AE3D27D4EB4FL ^ uuid.getMostSignificantBits();
+        h ^= h >>> 29;
+        int roll = (int) Math.floorMod(h, 100L);
+        var d = com.ygocraft.core.duel.BotDifficulty.values();
+        return roll < 35 ? d[0] : roll < 65 ? d[1] : roll < 90 ? d[2] : d[3];
+    }
+
     /** Recherche par identifiant (null si inconnu). */
     public static DuelistPersona byId(String id) {
         for (DuelistPersona p : ALL) if (p.id().equals(id)) return p;

@@ -23,7 +23,13 @@ public final class InMemoryCardCatalog implements CardCatalog {
 
     private InMemoryCardCatalog(Builder b) {
         this.cards = Map.copyOf(b.cards);
-        this.sets = Map.copyOf(b.sets);
+        // ordre stable (date de sortie, puis code) : Map.copyOf change d'ordre à chaque lancement de la JVM, ce qui
+        // rendait les decks aléatoires (TestDecks) différents d'une exécution à l'autre pour une même graine
+        Map<String, CardSetInfo> ordered = new java.util.LinkedHashMap<>();
+        b.sets.values().stream().sorted(java.util.Comparator.comparing(CardSetInfo::releaseDate,
+                        java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())).thenComparing(CardSetInfo::code))
+                .forEach(si -> ordered.put(si.code(), si));
+        this.sets = java.util.Collections.unmodifiableMap(ordered);
         Map<Long, List<CardPrinting>> byCard = new HashMap<>();
         Map<String, List<CardPrinting>> bySet = new HashMap<>();
         for (CardPrinting p : b.printings) {

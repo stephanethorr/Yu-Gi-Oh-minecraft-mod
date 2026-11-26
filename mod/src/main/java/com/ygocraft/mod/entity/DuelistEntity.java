@@ -46,6 +46,9 @@ public class DuelistEntity extends PathfinderMob {
         setCustomNameVisible(true);
     }
 
+    /** Niveau de jeu (tiré de l'UUID, inconnu avant le duel : annoncé au début). */
+    public com.ygocraft.core.duel.BotDifficulty difficulty() { return DuelistRoster.difficultyFor(getUUID()); }
+
     public void setHome(BlockPos home) { this.home = home; }
     public BlockPos home() { return home; }
     public boolean isInDuel() { return opponent != null; }
@@ -68,7 +71,7 @@ public class DuelistEntity extends PathfinderMob {
     public String challenge(ServerPlayer sp) {
         String err;
         if (isInDuel() && !sp.getUUID().equals(opponent)) err = "ygocraft.duelist.error.busy";
-        else err = DuelManager.get().startBotDuel(sp, persona().name());
+        else err = DuelManager.get().startBotDuel(sp, persona().name(), difficulty());
         if (err != null) {
             sp.sendSystemMessage(Component.translatable(err));
             return err;

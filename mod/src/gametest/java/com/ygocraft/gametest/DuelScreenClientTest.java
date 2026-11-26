@@ -725,6 +725,15 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         var running = world.getServer().computeOnServer(server -> DuelManager.get().running());
         if (running.size() != 1 || !running.getFirst().names().contains(roster.get(2).name()))
             throw new AssertionError("Le bot doit porter le nom du duelliste : " + running);
+        // niveau de l'IA : celui du duelliste (tiré de son UUID), annoncé au début du duel
+        String levels = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var d = (com.ygocraft.mod.entity.DuelistEntity) pl.level().getEntity(duelistId);
+            return d.difficulty() + "/" + DuelManager.get().botLevel(DuelManager.get().duelIdOf(pl.getUUID()));
+        });
+        System.out.println("[YGOCraft test] niveau du duelliste / du bot : " + levels);
+        String[] lv = levels.split("/");
+        if (!lv[0].equals(lv[1])) throw new AssertionError("Le bot doit jouer au niveau du duelliste : " + levels);
         boolean inDuel = world.getServer().computeOnServer(server -> ((com.ygocraft.mod.entity.DuelistEntity)
                 server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId)).isInDuel());
         if (!inDuel) throw new AssertionError("Le duelliste doit être marqué en duel");

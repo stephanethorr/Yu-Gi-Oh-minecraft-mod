@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Commandes de test (en attendant la Table de duel et le Duel Disk) :
  * <ul>
- *   <li>{@code /ygo duel bot} : duel contre le bot de test, en solo ;</li>
+ *   <li>{@code /ygo duel bot [beginner|confirmed|expert|master]} : duel contre le bot, au niveau choisi ;</li>
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
  *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
@@ -31,10 +31,7 @@ public final class YgoCommands {
     private static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("ygo")
                 .then(Commands.literal("duel")
-                        .then(Commands.literal("bot").executes(ctx -> {
-                            ServerPlayer p = ctx.getSource().getPlayerOrException();
-                            return reply(ctx.getSource(), DuelManager.get().startBotDuel(p));
-                        }))
+                        .then(botCommand())
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
                             ServerPlayer target = EntityArgument.getPlayer(ctx, "player");
@@ -109,6 +106,16 @@ public final class YgoCommands {
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
                                 DuelManager.get().spectatePlayer(ctx.getSource().getPlayerOrException(),
                                         EntityArgument.getPlayer(ctx, "player")))))));
+    }
+
+    /** {@code /ygo duel bot [beginner|confirmed|expert|master]} : duel d'entraînement contre le bot (Confirmé par défaut). */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> botCommand() {
+        var bot = Commands.literal("bot").executes(ctx -> reply(ctx.getSource(),
+                DuelManager.get().startBotDuel(ctx.getSource().getPlayerOrException())));
+        for (var level : com.ygocraft.core.duel.BotDifficulty.values())
+            bot.then(Commands.literal(level.name().toLowerCase(java.util.Locale.ROOT)).executes(ctx -> reply(ctx.getSource(),
+                    DuelManager.get().startBotDuel(ctx.getSource().getPlayerOrException(), "Bot", level))));
+        return bot;
     }
 
     /** {@code key == null} = succès silencieux ; sinon message traduisible (succès ou erreur selon le préfixe). */

@@ -2,6 +2,8 @@ package com.ygocraft.mod.duel;
 
 import com.ygocraft.core.duel.DuelSession;
 import com.ygocraft.core.duel.DuelSession.Outbound;
+import com.ygocraft.core.duel.BotDifficulty;
+import com.ygocraft.core.duel.DuelBot;
 import com.ygocraft.core.duel.SimpleBot;
 import com.ygocraft.core.duel.TestDecks;
 import com.ygocraft.core.protocol.Message;
@@ -59,6 +61,7 @@ public final class DuelManager {
     private final Map<UUID, net.minecraft.world.phys.Vec3> spectatorAnchor = new HashMap<>();   // spectateur → Table observée
     private final Map<UUID, Long> reconnectDeadline = new HashMap<>();   // duelliste déconnecté → fin du délai de grâce (tick)
     private final Map<String, Long> botNextMove = new HashMap<>();
+    private final Map<String, DuelBot> botAi = new HashMap<>();         // duelId → IA du bot (niveau)
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
     private CardRepository cards = id -> Optional.empty();
@@ -222,18 +225,32 @@ public final class DuelManager {
         }
     }
 
-    public String startBotDuel(ServerPlayer player) { return startBotDuel(player, "Bot"); }
+    public String startBotDuel(ServerPlayer player) { return startBotDuel(player, "Bot", BotDifficulty.CONFIRMED); }
 
-    /** Duel contre le bot, qui porte le nom {@code botName} (duelliste errant). @return null si commencé, sinon clé d'erreur */
-    public String startBotDuel(ServerPlayer player, String botName) {
+    public String startBotDuel(ServerPlayer player, String botName) { return startBotDuel(player, botName, BotDifficulty.CONFIRMED); }
+
+    /**
+     * Duel contre le bot, qui porte le nom {@code botName} (duelliste errant) et joue au niveau {@code level} (annoncé
+     * au joueur au début du duel). @return null si commencé, sinon clé d'erreur
+     */
+    public String startBotDuel(ServerPlayer player, String botName, BotDifficulty level) {
         if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
         DuelDeck deck = deckFor(player, rng);
         if (deck == null) return "ygocraft.deck.error.duel_refused";
-        start(player.level().getServer(), player.getUUID(), player.getName().getString(),
+        String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(),
                 UUID.randomUUID(), botName, deck, randomDeck(rng), true);
+        botAi.put(id, new DuelBot(level, rng.nextLong()));
+        player.sendSystemMessage(Component.translatable("ygocraft.bot.level_announce", botName,
+                Component.translatable(level.translationKey())));
         return null;
+    }
+
+    /** Niveau de l'IA du bot de ce duel (null si duel entre joueurs). */
+    public BotDifficulty botLevel(String duelId) {
+        DuelBot ai = botAi.get(duelId);
+        return ai == null ? null : ai.level();
     }
 
     /** Abandon du duel en cours de ce joueur (s'il en a un). */
@@ -351,6 +368,7 @@ public final class DuelManager {
                 duelOf.values().removeIf(id -> id.equals(s.id()));
                 botOf.remove(s.id());
                 botNextMove.remove(s.id());
+                botAi.remove(s.id());
                 rangeWatched.remove(s.id());
                 it.remove();
             }
@@ -416,7 +434,9 @@ public final class DuelManager {
         long at = botNextMove.computeIfAbsent(s.id(), k -> now + BOT_DELAY_TICKS);
         if (now < at) return;
         botNextMove.remove(s.id());
-        for (Action a : List.of(SimpleBot.choose(s.engine(), seat), new Action.NextPhase(), new Action.Pass())) {
+        DuelBot ai = botAi.get(s.id());
+        Action choice = ai != null ? ai.choose(s.engine(), seat) : SimpleBot.choose(s.engine(), seat);
+        for (Action a : List.of(choice, new Action.NextPhase(), new Action.Pass())) {
             List<Outbound> out = s.handle(bot, new Message.DuelActionMsg(s.id(), s.seq(), a), now);
             boolean rejected = out.size() == 1 && out.getFirst().message() instanceof Message.ActionRejected;
             if (!rejected) { dispatch(out); return; }
