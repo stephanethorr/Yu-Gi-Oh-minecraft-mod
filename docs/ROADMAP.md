@@ -211,11 +211,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               Apparition (demandé le 2026-11-25) : chaque village de PNJ a TOUJOURS quelques duellistes (2 à 4, pas
               plus), et des duellistes apparaissent aussi au hasard un peu partout, dans TOUTES les dimensions (Overworld,
               Nether, End, dimensions de mods), en quantité raisonnable (plafond par zone, réglable dans server.json).
-        - [ ] 23b : niveaux de difficulté de l'IA (Débutant, Confirmé, Expert, Maître : choix des cibles, des
+        - [x] 23b : niveaux de difficulté de l'IA (Débutant, Confirmé, Expert, Maître : choix des cibles, des
               attaques, de l'ordre des effets, gestion des Pièges) — tests : l'Expert bat le Débutant la plupart du temps.
         - [ ] 23c : decks de qualité variable (aléatoire faible → deck construit à thème), difficulté inconnue avant le
               duel et révélée au début ; récompenses selon la difficulté (Points de duel, parfois un booster), anti-farm
               commun avec l'économie.
+        - [ ] 23d : duellistes dans un VRAI village, vérifiés en jeu (test client : village placé par commande, 2 à 4
+              duellistes y apparaissent et y restent, pas plus de 4 même après plusieurs passages) ; niveau du bot
+              affiché sur l'écran de duel (pas seulement dans le chat).
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [x] 24a : Spell Ruler (MRL) — fait à l'étape 22h4
