@@ -22,6 +22,10 @@ public final class YgoItems {
     public static final Item SEALED_BOOSTER = register("sealed_booster",
             new SealedBoosterItem(props("sealed_booster").stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    /** Œuf du Marchand de boosters (opérateurs seulement). */
+    public static final Item MERCHANT_SUMMONER = register("merchant_summoner",
+            new com.ygocraft.mod.entity.MerchantSummonerItem(props("merchant_summoner").stacksTo(16).rarity(Rarity.EPIC)));
+
     public static final Item MONEY_BAG_SMALL = register("money_bag_small",
             new MoneyBagItem("small", props("money_bag_small").stacksTo(16)));
     public static final Item MONEY_BAG_MEDIUM = register("money_bag_medium",
