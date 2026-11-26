@@ -890,8 +890,9 @@ public final class DuelScreen extends Screen {
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
             if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == me) mine.add(c.uid());
-        if (mine.isEmpty()) return;
-        beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
+        // sans monstre à Sacrifier (ex. Toon Mermaid) : demande directe, le serveur vérifie la procédure
+        if (mine.isEmpty()) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
+        beginPick(mine, 0, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
     }
     /** Pour les tests : ouvre le panneau de l'Extra Deck. */

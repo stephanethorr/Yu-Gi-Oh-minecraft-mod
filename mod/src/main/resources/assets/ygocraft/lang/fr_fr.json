@@ -26,6 +26,8 @@
   "ygocraft.option.defense": "Défense face recto",
   "ygocraft.option.heads": "Face",
   "ygocraft.option.tails": "Pile",
+  "ygocraft.select.ritual_monster": "Choisissez le Monstre Rituel à Invoquer",
+  "ygocraft.select.ritual_tributes": "Choisissez les monstres à Sacrifier (total des Niveaux suffisant, aucun superflu)",
   "ygocraft.select.discard_opponent": "Main de l'adversaire : choisissez la carte à défausser",
   "ygocraft.select.deck_return": "Main de l'adversaire : choisissez la carte à remettre dans son Deck",
   "ygocraft.select.upkeep": "Messenger of Peace : payer 100 LP ou détruire cette carte ?",

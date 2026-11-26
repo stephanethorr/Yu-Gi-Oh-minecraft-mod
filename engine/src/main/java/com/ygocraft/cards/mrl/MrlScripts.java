@@ -38,6 +38,105 @@ public final class MrlScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchB(r);
+        registerBatchC(r);
+        registerBatchD(r);
+    }
+
+    public static final long TOON_WORLD = 15259703L;
+
+    /** Lot D : Toon World et les monstres Toon (Toon Mermaid, Toon Summoned Skull, Manga Ryu-Ran, Blue-Eyes Toon Dragon). */
+    static void registerBatchD(CardScriptRegistry r) {
+        // Toon World : Activate this card by paying 1000 LP.
+        add(r, SimpleScript.of(TOON_WORLD, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(payLp(1000)).build()));
+        add(r, toon(65458948L, 0));   // Toon Mermaid
+        add(r, toon(91842653L, 1));   // Toon Summoned Skull
+        add(r, toon(38369349L, 2));   // Manga Ryu-Ran
+        add(r, toon(53183600L, 2));   // Blue-Eyes Toon Dragon
+    }
+
+    /**
+     * Monstre Toon : Invocation Spéciale depuis la main en Sacrifiant {@code tributes} monstres tant que vous contrôlez
+     * « Toon World » ; ne peut pas attaquer le tour de son Invocation ; 500 LP pour déclarer une attaque ; détruit si
+     * « Toon World » est détruit ; attaque directe sauf si l'adversaire contrôle un Toon (il doit alors l'attaquer).
+     */
+    private static SimpleScript toon(long id, int tributes) {
+        return new SimpleScript(id, List.of(
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                        .summonProcedure((ctx, mats) -> mats.size() == tributes && controlsToonWorld(ctx)).build(),
+                EffectDefinition.builder("toon", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.TOON, Filters.self()).build(),
+                EffectDefinition.builder("summoning_sickness", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK,
+                                (ctx, c) -> c == ctx.source() && c.turnPlaced() == ctx.state().turnNumber()).build(),
+                EffectDefinition.builder("attack_cost", EffectType.CONTINUOUS)
+                        .attackCost(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)).build(),
+                EffectDefinition.builder("world_gone", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                                && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.id() == TOON_WORLD)
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).build()));
+    }
+
+    private static boolean controlsToonWorld(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).spellTraps().stream().anyMatch(c -> c.isFaceUp() && c.data.id() == TOON_WORLD);
+    }
+
+    /**
+     * Lot C : Magies Rituelles (Black Illusion Ritual, Commencement Dance, Hamburger Recipe, Turtle Oath) et Monstres
+     * Rituels sans autre effet que leur procédure (Performance of Sword, Hungry Burger, Crab Turtle).
+     */
+    static void registerBatchC(CardScriptRegistry r) {
+        add(r, ritualSpell(41426869L, 64631466L));   // Black Illusion Ritual → Relinquished (Niveau 1 : 1 monstre de Niveau 1+)
+        add(r, ritualSpell(43417563L, 4849037L));    // Commencement Dance → Performance of Sword (Niveaux ≥ 6)
+        add(r, ritualSpell(80811661L, 30243636L));   // Hamburger Recipe → Hungry Burger (Niveaux ≥ 6)
+        add(r, ritualSpell(76806714L, 91782219L));   // Turtle Oath → Crab Turtle (Niveaux ≥ 8)
+        // « This monster can only be Ritual Summoned with … » : règle du moteur (Monstre Rituel = procédure obligatoire)
+        for (long id : new long[]{4849037L, 30243636L, 91782219L}) add(r, new SimpleScript(id, List.of()));
+    }
+
+    /**
+     * Magie Rituelle : Invoque par Rituel {@code ritualId} depuis la main en Sacrifiant, depuis la main ou le Terrain,
+     * des monstres dont le total des Niveaux est au moins égal au sien (sans Sacrifice superflu).
+     * Le choix est redemandé tant qu'il n'est pas valide (aucune modification du duel avant).
+     */
+    private static SimpleScript ritualSpell(long spellId, long ritualId) {
+        return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ritualMonsters(ctx, ritualId).stream().anyMatch(m -> canRitual(ctx, m)))
+                .resolve(ctx -> {
+                    List<CardInstance> rituals = ritualMonsters(ctx, ritualId).stream().filter(m -> canRitual(ctx, m)).toList();
+                    if (rituals.isEmpty()) return;
+                    CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", rituals, 1, 1).getFirst();
+                    List<CardInstance> pool = tributePool(ctx, ritual);
+                    List<CardInstance> tributes = List.of();
+                    for (int attempt = 0; attempt < 8; attempt++) {
+                        tributes = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
+                        if (com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), false)) break;
+                    }
+                    BattlePosition pos = ctx.choosePosition(ritual);
+                    if (ctx.ritualSummon(ritual, tributes, false)) ctx.summonedInPosition(ritual, pos);
+                }).build());
+    }
+
+    private static List<CardInstance> ritualMonsters(EffectContext ctx, long ritualId) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.id() == ritualId).toList();
+    }
+
+    /** Sacrifices possibles : monstres de la main (sauf le Rituel) et du Terrain du joueur, avec un Niveau. */
+    private static List<CardInstance> tributePool(EffectContext ctx, CardInstance ritual) {
+        List<CardInstance> pool = new ArrayList<>();
+        for (CardInstance c : ctx.state().player(ctx.controller()).hand())
+            if (c != ritual && c.data.isMonster() && c.data.monster().hasLevel()) pool.add(c);
+        for (CardInstance c : ctx.state().player(ctx.controller()).monsters())
+            if (c.data.monster().hasLevel()) pool.add(c);
+        return pool;
+    }
+
+    /** Le total des Niveaux disponibles suffit, et une zone Monstre sera libre (ou libérée par un Sacrifice du Terrain). */
+    private static boolean canRitual(EffectContext ctx, CardInstance ritual) {
+        List<CardInstance> pool = tributePool(ctx, ritual);
+        int sum = pool.stream().mapToInt(c -> c.data.monster().level()).sum();
+        boolean room = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
+                || pool.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE);
+        return sum >= ritual.data.monster().level() && room;
     }
 
     /**

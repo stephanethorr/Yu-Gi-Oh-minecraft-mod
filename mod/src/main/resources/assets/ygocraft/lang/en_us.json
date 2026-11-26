@@ -26,6 +26,8 @@
   "ygocraft.option.defense": "Face-up Defense Position",
   "ygocraft.option.heads": "Heads",
   "ygocraft.option.tails": "Tails",
+  "ygocraft.select.ritual_monster": "Choose the Ritual Monster to Summon",
+  "ygocraft.select.ritual_tributes": "Choose the monsters to Tribute (enough total Levels, none superfluous)",
   "ygocraft.select.discard_opponent": "Your opponent's hand: choose the card to discard",
   "ygocraft.select.deck_return": "Your opponent's hand: choose the card to return to their Deck",
   "ygocraft.select.upkeep": "Messenger of Peace: pay 100 LP or destroy this card?",

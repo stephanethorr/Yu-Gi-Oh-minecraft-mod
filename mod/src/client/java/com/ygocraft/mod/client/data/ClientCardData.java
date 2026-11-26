@@ -54,7 +54,8 @@ public final class ClientCardData {
 
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
     public static synchronized boolean tributeProcedure(long id) {
-        return cannotNormalSummon(id) && englishText(id).contains("by Tributing");
+        String en = englishText(id);                       // Toon Mermaid : « Special Summoned (from your hand) », sans Sacrifice
+        return cannotNormalSummon(id) && (en.contains("by Tributing") || en.contains("Special Summoned (from your hand)"));
     }
 
     private static String englishText(long id) {

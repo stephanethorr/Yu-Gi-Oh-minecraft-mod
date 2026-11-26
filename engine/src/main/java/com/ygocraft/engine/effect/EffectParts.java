@@ -122,7 +122,12 @@ public final class EffectParts {
         /** capacité (et non interdiction) : le monstre concerné peut attaquer directement même si l'adversaire a des monstres */
         CAN_ATTACK_DIRECTLY,
         /** si un monstre adverse attaque, il doit attaquer un des monstres concernés (ex. Ring of Magnetism) */
-        MUST_BE_ATTACKED
+        MUST_BE_ATTACKED,
+        /**
+         * monstre Toon : peut attaquer directement, sauf si l'adversaire contrôle un monstre Toon face recto — il doit
+         * alors attaquer un monstre Toon
+         */
+        TOON
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

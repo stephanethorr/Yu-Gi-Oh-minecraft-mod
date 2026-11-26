@@ -131,6 +131,44 @@ class MrlBatchBTest {
         assertEquals(ZoneType.GRAVEYARD, maha.zone(), "Eternal Rest détruit les monstres équipés");
     }
 
+    static final CardData HAMBURGER_RECIPE = CardData.spell(80811661L, "Hamburger Recipe", SpellType.RITUAL, "");
+    static final CardData HUNGRY_BURGER = CardData.monster(30243636L, "Hungry Burger", new MonsterData(MonsterFrame.RITUAL, Set.of(),
+            Attribute.DARK, MonsterRace.WARRIOR, 6, 2000, 1850), "");
+    static final CardData LV4 = CardData.monster(21L, "Level 4", new MonsterData(MonsterFrame.NORMAL, Set.of(), Attribute.EARTH,
+            MonsterRace.WARRIOR, 4, 1000, 1000), "");
+
+    @Test
+    void ritualSpellRequiresEnoughLevelsAndReasksAnInvalidTributeChoice() {
+        CardScriptRegistry s = new CardScriptRegistry();
+        LobScripts.registerAll(s);
+        MrdScripts.registerAll(s);
+        MrlScripts.registerAll(s);
+        DuelEngine e = new DuelEngine(mapRepo(HAMBURGER_RECIPE, HUNGRY_BURGER, LV4, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
+        e.start(deckOf(BEAVER_WARRIOR, 40), deckOf(BEAVER_WARRIOR, 40), 0);
+        CardInstance burger = inHand(e, HUNGRY_BURGER, 0);
+        CardInstance a = put(e, LV4, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance b = put(e, LV4, 0, ZoneType.MONSTER_ZONE, 1);
+        CardInstance recipe = inHand(e, HAMBURGER_RECIPE, 0);
+        ok(e.submit(0, new Action.Activate(recipe.uid, "activate", List.of())));
+        ok(e.submit(1, new Action.Pass()));
+        ok(e.submit(0, new Action.Pass()));
+        boolean reasked = false;
+        for (int i = 0; i < 20; i++) {
+            PendingDecision d = e.pendingDecision();
+            if (d instanceof PendingDecision.SelectCards x && x.promptKey().equals("ygocraft.select.ritual_tributes")) {
+                if (!reasked) { reasked = true; ok(e.submit(0, new Action.Select(List.of(a.uid)))); }   // 4 < 6 : refusé, redemandé
+                else ok(e.submit(0, new Action.Select(List.of(a.uid, b.uid))));
+            } else if (d instanceof PendingDecision.SelectCards x) ok(e.submit(x.player(), new Action.Select(x.candidates().subList(0, Math.max(1, x.min())))));
+            else if (d instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
+            else break;
+        }
+        assertTrue(reasked);
+        assertEquals(ZoneType.MONSTER_ZONE, burger.zone(), "Hungry Burger Invoqué par Rituel");
+        assertEquals(ZoneType.GRAVEYARD, a.zone());
+        assertEquals(ZoneType.GRAVEYARD, b.zone());
+        assertTrue(burger.properlySummoned(), "Invoqué correctement (Monster Reborn pourra le ressusciter)");
+    }
+
     @Test
     void boarSoldierDiesWhenNormalSummonedAndSenjuSearchesARitualMonster() {
         DuelEngine e = engine(List.of(RITUAL_MON));

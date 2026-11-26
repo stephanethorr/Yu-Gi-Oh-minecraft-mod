@@ -839,8 +839,14 @@ public final class DuelEngine {
                 || atk.position() != BattlePosition.FACE_UP_ATTACK || (atk.attacksThisTurn() > 0 && !replay))
             return E_CANNOT_ATTACK;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
+        if (restricted(atk, EffectParts.RestrictionKind.TOON)) {              // règles d'attaque des Toons
+            List<CardInstance> oppToons = oppMonsters.stream()
+                    .filter(m -> m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.TOON)).toList();
+            if (!oppToons.isEmpty() && oppToons.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
+        }
         if (targetUid == Action.DeclareAttack.DIRECT) {
-            if (!oppMonsters.isEmpty() && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
+            boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
+            if (!oppMonsters.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         } else if (oppMonsters.stream().noneMatch(m -> m.uid == targetUid)) {
             return E_CANNOT_ATTACK;
         }
