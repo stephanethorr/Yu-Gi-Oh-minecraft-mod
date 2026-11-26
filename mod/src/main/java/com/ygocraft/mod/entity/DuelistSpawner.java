@@ -90,12 +90,13 @@ public final class DuelistSpawner {
      */
     public static DuelistEntity spawnWildNear(ServerPlayer p, double roll, DuelistSpawnRules.Settings s) {
         ServerLevel level = p.level();
+        // la « zone » est centrée sur le joueur : jamais plus de wild_cap_per_zone duellistes errants autour de lui
+        if (!DuelistSpawnRules.wildShouldSpawn(wildAround(level, p.blockPosition(), s.zoneRadius()), roll, s)) return null;
         for (int attempt = 0; attempt < 8; attempt++) {
             double angle = RNG.nextDouble() * Math.PI * 2, dist = 24 + RNG.nextDouble() * 24;
             int x = (int) Math.floor(p.getX() + Math.cos(angle) * dist), z = (int) Math.floor(p.getZ() + Math.sin(angle) * dist);
             BlockPos pos = ground(level, x, p.getBlockY(), z);
             if (pos == null) continue;
-            if (!DuelistSpawnRules.wildShouldSpawn(wildAround(level, pos, s.zoneRadius()), roll, s)) return null;
             return YgoEntities.spawnDuelist(level, pos, RNG.nextFloat() * 360f, EntitySpawnReason.NATURAL, null, null);
         }
         return null;

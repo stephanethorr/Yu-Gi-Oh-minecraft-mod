@@ -700,11 +700,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var s = com.ygocraft.mod.config.ServerConfigLoader.get().duelists();
             int spawned = 0;
             for (int i = 0; i < 12; i++) if (com.ygocraft.mod.entity.DuelistSpawner.spawnWildNear(pl, 0.0, s) != null) spawned++;
-            int around = com.ygocraft.mod.entity.DuelistSpawner.wildAround(pl.level(), pl.blockPosition(), s.zoneRadius() + 48);
+            int around = com.ygocraft.mod.entity.DuelistSpawner.wildAround(pl.level(), pl.blockPosition(), s.zoneRadius());
             return new int[]{spawned, around, s.wildCapPerZone()};
         });
         System.out.println("[YGOCraft test] duellistes sauvages : apparus=" + wild[0] + ", présents=" + wild[1] + ", plafond=" + wild[2]);
-        if (wild[0] < 1 || wild[0] > wild[2]) throw new AssertionError("Apparition sauvage : " + wild[0] + " (plafond " + wild[2] + ")");
+        if (wild[0] < 1 || wild[0] > wild[2] || wild[1] > wild[2]) throw new AssertionError("Apparition sauvage : " + wild[0] + " (plafond " + wild[2] + ")");
         world.getServer().runOnServer(server -> clearDuelists(server.getPlayerList().getPlayers().getFirst()));
 
         // clic droit = duel contre le bot, qui porte le nom du duelliste
