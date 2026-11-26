@@ -205,7 +205,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         modèle humanoïde avec tenue de marchand originale ; captures.
 23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
-        - [ ] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
+        - [x] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
               tenue au hasard parmi des personnages ORIGINAUX inspirés des archétypes de duellistes — pas de copie de
               personnages existants), clic droit → duel contre le bot.
               Apparition (demandé le 2026-11-25) : chaque village de PNJ a TOUJOURS quelques duellistes (2 à 4, pas
