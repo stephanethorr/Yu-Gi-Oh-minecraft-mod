@@ -23,7 +23,6 @@ public class MerchantEntity extends PathfinderMob {
     public MerchantEntity(EntityType<? extends MerchantEntity> type, Level level) {
         super(type, level);
         setNoAi(true);
-        setInvulnerable(true);
         setPersistenceRequired();
         setSilent(true);
         setCustomName(Component.translatable("entity.ygocraft.merchant"));
