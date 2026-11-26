@@ -199,7 +199,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         date), scripts par lots avec tests, test « toutes les cartes à effet ont un script », audit de fidélité carte
         par carte, 50 duels de bots sans erreur moteur, docs/CARD_FIDELITY.md mis à jour. Le Marchand (22j) attend sur
         la branche `wip/marchand`.
-22j. [ ] **PNJ Marchand de boosters** (demandé le 2026-11-25) : PNJ invincible (aucun dégât, ni feu, ni chute, ni
+22j. [x] **PNJ Marchand de boosters** (demandé le 2026-11-25) : PNJ invincible (aucun dégât, ni feu, ni chute, ni
         poussée), sans IA (immobile, ne disparaît pas), clic droit = même écran que la boutique ; seuls les OP le font
         apparaître (œuf d'apparition réservé aux opérateurs / commande /ygo merchant), retiré par un OP accroupi ;
         modèle humanoïde avec tenue de marchand originale ; captures.
