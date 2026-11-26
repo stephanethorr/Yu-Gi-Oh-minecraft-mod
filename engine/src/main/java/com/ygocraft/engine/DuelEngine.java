@@ -847,7 +847,7 @@ public final class DuelEngine {
         CardInstance atk = state.card(attackerUid);
         boolean replay = atk != null && atk.uid == replayAttacker;      // rejeu : l'attaque est déjà comptée
         if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != player
-                || atk.position() != BattlePosition.FACE_UP_ATTACK || (atk.attacksThisTurn() > 0 && !replay))
+                || atk.position() != BattlePosition.FACE_UP_ATTACK || (atk.attacksThisTurn() >= attacksAllowed(atk) && !replay))
             return E_CANNOT_ATTACK;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         if (restricted(atk, EffectParts.RestrictionKind.TOON)) {              // règles d'attaque des Toons
@@ -969,7 +969,10 @@ public final class DuelEngine {
             else if (a > 0) { destroyed.add(atk); destroyed.add(def); }
         } else {
             int d = effectiveDef(def);
-            if (a > d) destroyed.add(def);
+            if (a > d) {
+                destroyed.add(def);
+                if (restricted(atk, EffectParts.RestrictionKind.PIERCING)) battleDamage(defender, a - d, atk.uid);   // perce-défense
+            }
             else if (a < d) battleDamage(attacker, d - a, def.uid);
         }
         if (def != null)                                    // « un monstre qui attaque cette carte… » (Electric Lizard, Steel Scorpion)
@@ -990,6 +993,11 @@ public final class DuelEngine {
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
         backToBattleStep();
+    }
+
+    /** Nombre d'attaques permises à ce monstre pendant chaque Battle Phase (2 s'il peut « attaquer deux fois »). */
+    private int attacksAllowed(CardInstance atk) {
+        return restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) ? 2 : 1;
     }
 
     private void setTiming(DamageStepTiming t) {
@@ -1282,7 +1290,7 @@ public final class DuelEngine {
 
     private boolean positionLocked(CardInstance c) {
         int[] l = positionLocks.get(c.uid);
-        return l != null && l[0] == c.incarnation() && l[1] == state.turnNumber();
+        return l != null && l[0] == c.incarnation() && state.turnNumber() <= l[1];
     }
 
     /** Taxes d'attaque (carte source, taxe) des cartes face recto du Terrain qui concernent cet attaquant. */
@@ -1739,9 +1747,11 @@ public final class DuelEngine {
             return true;
         }
 
-        @Override public void lockPositionThisTurn(CardInstance c) {
+        @Override public void lockPositionThisTurn(CardInstance c) { lockPositionUntilTurn(c, state.turnNumber()); }
+
+        @Override public void lockPositionUntilTurn(CardInstance c, int turnNumber) {
             silentMutation = true;
-            positionLocks.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+            positionLocks.put(c.uid, new int[]{c.incarnation(), turnNumber});
         }
 
         @Override public void forbidAttackUntilTurn(CardInstance c, int turnNumber) {

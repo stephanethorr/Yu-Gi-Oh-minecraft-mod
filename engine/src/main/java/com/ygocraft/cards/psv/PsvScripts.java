@@ -25,6 +25,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  *
  * <p>Lot A : Rain of Mercy, Gift of The Mystical Elf, Buster Blader, Gravity Bind, Insect Barrier, 4-Starred Ladybug of
  * Doom, Bite Shoes, Backup Soldier, Limiter Removal, Bubonic Vermin, Insect Imitation.</p>
+ * <p>Lot B (combat) : Mad Sword Beast, Fairy Meteor Crush (dommages perçants), Hayabusa Knight (seconde attaque),
+ * Goblin Attack Force, Enchanted Javelin, Drill Bug.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -34,6 +36,7 @@ public final class PsvScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
+        registerBatchB(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -116,7 +119,68 @@ public final class PsvScripts {
                 }).build()));
     }
 
+    static final long PARASITE_PARACIDE = 27911549L;
+
+    /** Lot B : capacités de combat (perce-défense, seconde attaque) et cartes jouées pendant les attaques. */
+    static void registerBatchB(CardScriptRegistry r) {
+        // Mad Sword Beast — If this card attacks a Defense Position monster, inflict piercing battle damage.
+        add(r, SimpleScript.of(79870141L, EffectDefinition.builder("piercing", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.PIERCING, Filters.self()).build()));
+        // Fairy Meteor Crush — If the equipped monster attacks a Defense Position monster, inflict piercing battle damage
+        // to your opponent. (Magie d'Équipement, sur n'importe quel monstre face recto)
+        add(r, new SimpleScript(97687912L, List.of(equipActivation(Filters.faceUpMonster(), 0, 0),
+                EffectDefinition.builder("piercing", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.PIERCING, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+        // Hayabusa Knight — This card can make a second attack during each Battle Phase.
+        add(r, SimpleScript.of(21015833L, EffectDefinition.builder("second_attack", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.SECOND_ATTACK, Filters.self()).build()));
+        // Goblin Attack Force — If this card attacks, it is changed to Defense Position at the end of the Battle Phase,
+        // and its battle position cannot be changed until the End Phase of your next turn.
+        add(r, SimpleScript.of(78658564L, EffectDefinition.builder("rest", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
+                        && p.phase() == com.ygocraft.engine.phase.Phase.BATTLE && p.step() == com.ygocraft.engine.phase.BattleStep.END
+                        && ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && ctx.source().attacksThisTurn() > 0)
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (me.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) return;
+                    if (me.isFaceUp()) ctx.changePosition(me, BattlePosition.FACE_UP_DEFENSE);
+                    ctx.lockPositionUntilTurn(me, ctx.state().turnNumber() + 2);     // jusqu'à la End Phase de votre prochain tour
+                }).build()));
+        // Enchanted Javelin — Select 1 attacking monster. Gain Life Points equal to its ATK. (pendant une attaque adverse)
+        add(r, spell(96355986L, ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent(), Targeting.NONE, ctx -> {
+            CardInstance a = ctx.attacker();
+            if (a != null && a.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE)
+                ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(a));
+        }));
+        // Drill Bug — When this card inflicts Battle Damage to your opponent's Life Points, you can select 1 "Parasite
+        // Paracide" card from your Deck, shuffle the Deck, and place "Parasite Paracide" on top of the Deck.
+        add(r, SimpleScript.of(88733579L, EffectDefinition.builder("paracide", EffectType.TRIGGER).optional()
+                .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.BattleDamage d
+                        && d.sourceUid() == ctx.source().uid && d.player() == ctx.opponent())
+                .condition(ctx -> !paracidesInDeck(ctx).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> found = paracidesInDeck(ctx);
+                    if (found.isEmpty()) return;
+                    CardInstance chosen = ctx.select("ygocraft.select.search_deck", found, 1, 1).getFirst();
+                    ctx.shuffleDeck(ctx.controller());
+                    ctx.sendToDeckTop(chosen);
+                }).build()));
+    }
+
     // =============================================================================================== aides
+
+    private static List<CardInstance> paracidesInDeck(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == PARASITE_PARACIDE).toList();
+    }
+
+    /** Activation d'une Magie d'Équipement : cible 1 monstre, s'équipe et donne le bonus. */
+    private static EffectDefinition equipActivation(EffectParts.CardFilter target, int atk, int def) {
+        return EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, target))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, atk, def);
+                }).build();
+    }
 
     private static int levelOf(CardInstance c) {
         return c.data.isMonster() ? c.data.monster().level() : -1;

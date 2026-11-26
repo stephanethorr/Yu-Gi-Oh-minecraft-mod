@@ -190,6 +190,9 @@ public interface EffectContext {
     /** La position de ce monstre ne peut plus être changée par son contrôleur ce tour-ci (les effets le peuvent). */
     void lockPositionThisTurn(CardInstance c);
 
+    /** Même chose jusqu'à la fin du tour {@code turnNumber} inclus (ex. Goblin Attack Force : jusqu'à votre prochain tour). */
+    void lockPositionUntilTurn(CardInstance c, int turnNumber);
+
     /** Weather Report : {@code player} effectue deux Battle Phases ce tour-ci (son prochain tour si ce n'est pas le sien). */
     void grantSecondBattlePhase(int player);
 

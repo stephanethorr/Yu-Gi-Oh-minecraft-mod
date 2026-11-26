@@ -133,7 +133,11 @@ public final class EffectParts {
         /** toute carte concernée qui irait au Cimetière est bannie à la place (ex. Banisher of the Light) */
         BANISH_INSTEAD,
         /** les mains des deux joueurs sont révélées (ex. Ceremonial Bell) ; le filtre n'est pas utilisé */
-        HANDS_REVEALED
+        HANDS_REVEALED,
+        /** capacité : le monstre concerné inflige des dommages perçants quand il attaque un monstre en Défense */
+        PIERCING,
+        /** capacité : le monstre concerné peut attaquer deux fois pendant chaque Battle Phase (ex. Hayabusa Knight) */
+        SECOND_ATTACK
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
