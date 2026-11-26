@@ -787,8 +787,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             int present = pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class,
                     new net.minecraft.world.phys.AABB(bb.minX() - 16, bb.minY() - 16, bb.minZ() - 16,
                             bb.maxX() + 17, bb.maxY() + 17, bb.maxZ() + 17), d -> d.home() != null).size();   // hors errants
-            int withHome = (int) pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class,
-                    pl.getBoundingBox().inflate(128), d -> d.home() != null).count();
+            int withHome = pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class,
+                    pl.getBoundingBox().inflate(128), d -> d.home() != null).size();
             return new int[]{target, present, withHome};
         });
         System.out.println("[YGOCraft test] village : visés=" + counts[0] + ", présents=" + counts[1] + ", rattachés=" + counts[2]);
