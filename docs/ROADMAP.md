@@ -213,7 +213,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               Nether, End, dimensions de mods), en quantité raisonnable (plafond par zone, réglable dans server.json).
         - [x] 23b : niveaux de difficulté de l'IA (Débutant, Confirmé, Expert, Maître : choix des cibles, des
               attaques, de l'ordre des effets, gestion des Pièges) — tests : l'Expert bat le Débutant la plupart du temps.
-        - [ ] 23c : decks de qualité variable (aléatoire faible → deck construit à thème), difficulté inconnue avant le
+        - [x] 23c : decks de qualité variable (aléatoire faible → deck construit à thème), difficulté inconnue avant le
               duel et révélée au début ; récompenses selon la difficulté (Points de duel, parfois un booster), anti-farm
               commun avec l'économie.
         - [ ] 23d : duellistes dans un VRAI village, vérifiés en jeu (test client : village placé par commande, 2 à 4
@@ -231,6 +231,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 24h : Invasion of Chaos (IOC)
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
+        Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
+        lots) avec les scripts existants les plus proches (`fichier:ligne`) ; il ne génère aucune logique de carte.
         Quand la liste est finie : ajouter ici les 10 extensions suivantes (ordre de sortie, liste YGOPRODeck) et continuer.
         Une extension trop grosse pour une itération est découpée en sous-cases (données + lots de scripts).
         Pour CHAQUE extension : audit de fidélité carte par carte (texte affiché ↔ script : timing, cibles, coûts, OPT,
