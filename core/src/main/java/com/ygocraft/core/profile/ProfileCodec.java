@@ -38,6 +38,10 @@ public final class ProfileCodec {
             root.addProperty("wallet", p.wallet());
             root.addProperty("starter_granted", p.starterGranted());
             if (p.lastDailyRewardDay() != Long.MIN_VALUE) root.addProperty("last_daily_reward_day", p.lastDailyRewardDay());
+            if (p.botRewardDay() != Long.MIN_VALUE) {
+                root.addProperty("bot_reward_day", p.botRewardDay());
+                root.addProperty("bot_rewards_today", p.botRewardsToday());
+            }
             if (p.activeDeckId() != null) root.addProperty("active_deck", p.activeDeckId());
             JsonObject coll = new JsonObject();
             p.collectionView().entrySet().stream().sorted(Map.Entry.comparingByKey())
@@ -69,6 +73,8 @@ public final class ProfileCodec {
         p.setWallet(root.get("wallet").getAsLong());
         if (root.has("starter_granted") && root.get("starter_granted").getAsBoolean()) p.markStarterGranted();
         if (root.has("last_daily_reward_day")) p.setLastDailyRewardDay(root.get("last_daily_reward_day").getAsLong());
+        if (root.has("bot_reward_day")) p.setBotRewards(root.get("bot_reward_day").getAsLong(),
+                root.has("bot_rewards_today") ? root.get("bot_rewards_today").getAsInt() : 0);
         for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("collection").entrySet()) {
             int n = e.getValue().getAsInt();
             if (n > 0) p.addCards(Long.parseLong(e.getKey()), n);

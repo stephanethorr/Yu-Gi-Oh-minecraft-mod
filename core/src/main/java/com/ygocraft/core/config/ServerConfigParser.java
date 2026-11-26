@@ -102,7 +102,7 @@ public final class ServerConfigParser {
         var s = new com.ygocraft.core.duelist.DuelistSpawnRules.Settings(bool(o, "enabled", d.enabled()), min, max,
                 nonNegative(o, "wild_cap_per_zone", d.wildCapPerZone(), w), positive(o, "zone_radius", d.zoneRadius(), w),
                 positive(o, "wild_interval_seconds", d.wildIntervalSeconds(), w), chance(o, "wild_chance", d.wildChance(), w),
-                positive(o, "despawn_distance", d.despawnDistance(), w));
+                positive(o, "despawn_distance", d.despawnDistance(), w), nonNegative(o, "reward_daily_cap", d.rewardDailyCap(), w));
         return s;
     }
 

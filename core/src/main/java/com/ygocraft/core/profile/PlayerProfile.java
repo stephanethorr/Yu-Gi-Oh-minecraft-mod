@@ -24,6 +24,8 @@ public final class PlayerProfile {
     private final Map<String, Deck> decks = new LinkedHashMap<>();
     private long wallet;
     private long lastDailyRewardDay = Long.MIN_VALUE;   // jour (epoch day) de la dernière récompense quotidienne
+    private long botRewardDay = Long.MIN_VALUE;         // jour (epoch day) des victoires récompensées contre des duellistes
+    private int botRewardsToday;
     private long revision;
     private boolean starterGranted;
     private String activeDeckId;
@@ -38,6 +40,10 @@ public final class PlayerProfile {
     public long lastDailyRewardDay() { return lastDailyRewardDay; }
     /** À appeler sous {@link #lock()}. */
     public void setLastDailyRewardDay(long epochDay) { lastDailyRewardDay = epochDay; touch(); }
+    public long botRewardDay() { return botRewardDay; }
+    public int botRewardsToday() { return botRewardsToday; }
+    /** À appeler sous {@link #lock()}. */
+    public void setBotRewards(long epochDay, int count) { botRewardDay = epochDay; botRewardsToday = count; touch(); }
     public long revision() { return revision; }
     public boolean isDirty() { return dirty; }
     public void clearDirty() { dirty = false; }

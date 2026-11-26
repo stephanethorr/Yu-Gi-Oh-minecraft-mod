@@ -19,10 +19,17 @@ public final class DuelistSpawnRules {
      * @param wildIntervalSeconds intervalle entre deux tentatives d'apparition par joueur
      * @param wildChance        probabilité d'apparition à chaque tentative (0 à 1)
      * @param despawnDistance   un duelliste sans joueur à moins de cette distance repart (disparaît)
+     * @param rewardDailyCap    victoires contre des duellistes récompensées par joueur et par jour (anti-farm)
      */
     public record Settings(boolean enabled, int villageMin, int villageMax, int wildCapPerZone, int zoneRadius,
-                           int wildIntervalSeconds, double wildChance, int despawnDistance) {
-        public static final Settings DEFAULTS = new Settings(true, 2, 4, 2, 64, 30, 0.25, 96);
+                           int wildIntervalSeconds, double wildChance, int despawnDistance, int rewardDailyCap) {
+        public static final Settings DEFAULTS = new Settings(true, 2, 4, 2, 64, 30, 0.25, 96, 10);
+
+        public Settings(boolean enabled, int villageMin, int villageMax, int wildCapPerZone, int zoneRadius,
+                        int wildIntervalSeconds, double wildChance, int despawnDistance) {
+            this(enabled, villageMin, villageMax, wildCapPerZone, zoneRadius, wildIntervalSeconds, wildChance, despawnDistance,
+                    DEFAULTS.rewardDailyCap());
+        }
 
         public Settings {
             villageMin = Math.clamp(villageMin, 0, 4);
@@ -32,6 +39,7 @@ public final class DuelistSpawnRules {
             wildIntervalSeconds = Math.max(1, wildIntervalSeconds);
             wildChance = Double.isNaN(wildChance) ? 0 : Math.clamp(wildChance, 0, 1);
             despawnDistance = Math.clamp(despawnDistance, 32, 512);
+            rewardDailyCap = Math.max(0, rewardDailyCap);
         }
     }
 

@@ -492,5 +492,8 @@
   "ygocraft.bot.difficulty.beginner": "Débutant",
   "ygocraft.bot.difficulty.confirmed": "Confirmé",
   "ygocraft.bot.difficulty.expert": "Expert",
-  "ygocraft.bot.difficulty.master": "Maître"
+  "ygocraft.bot.difficulty.master": "Maître",
+  "ygocraft.economy.reward.duelist": "victoire contre un duelliste errant",
+  "ygocraft.duelist.reward.booster": "Le duelliste vous remet un booster scellé !",
+  "ygocraft.duelist.reward.daily_cap": "Vous avez déjà été récompensé pour %s victoires contre des duellistes aujourd'hui : plus de récompense avant demain."
 }

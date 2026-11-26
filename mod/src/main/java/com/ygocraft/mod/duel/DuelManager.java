@@ -62,6 +62,7 @@ public final class DuelManager {
     private final Map<UUID, Long> reconnectDeadline = new HashMap<>();   // duelliste déconnecté → fin du délai de grâce (tick)
     private final Map<String, Long> botNextMove = new HashMap<>();
     private final Map<String, DuelBot> botAi = new HashMap<>();         // duelId → IA du bot (niveau)
+    private final java.util.Set<String> wanderingDuels = new java.util.HashSet<>();   // duels contre un duelliste errant
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
     private CardRepository cards = id -> Optional.empty();
@@ -234,14 +235,24 @@ public final class DuelManager {
      * au joueur au début du duel). @return null si commencé, sinon clé d'erreur
      */
     public String startBotDuel(ServerPlayer player, String botName, BotDifficulty level) {
+        return startBotDuel(player, botName, level, false);
+    }
+
+    /**
+     * @param wandering duel contre un duelliste errant : deck selon son niveau ({@link com.ygocraft.core.duel.BotDecks})
+     *                  et récompenses à la victoire ({@link com.ygocraft.core.economy.BotRewards}) ; sinon bot
+     *                  d'entraînement (deck aléatoire, aucune récompense)
+     */
+    public String startBotDuel(ServerPlayer player, String botName, BotDifficulty level, boolean wandering) {
         if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
         DuelDeck deck = deckFor(player, rng);
         if (deck == null) return "ygocraft.deck.error.duel_refused";
         String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(),
-                UUID.randomUUID(), botName, deck, randomDeck(rng), true);
+                UUID.randomUUID(), botName, deck, wandering ? botDeck(rng, level) : randomDeck(rng), true);
         botAi.put(id, new DuelBot(level, rng.nextLong()));
+        if (wandering) wanderingDuels.add(id);
         player.sendSystemMessage(Component.translatable("ygocraft.bot.level_announce", botName,
                 Component.translatable(level.translationKey())));
         return null;
@@ -336,6 +347,13 @@ public final class DuelManager {
 
     private boolean hasCards() { return CardDataReloader.catalog().size() > 0; }
 
+    /** Deck d'un duelliste errant : qualité selon son niveau, cartes des extensions débloquées seulement. */
+    private DuelDeck botDeck(SplittableRandom rng, BotDifficulty level) {
+        var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
+        return com.ygocraft.core.duel.BotDecks.build(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng,
+                unlock::isSetUnlocked, level).deck();
+    }
+
     private DuelDeck randomDeck(SplittableRandom rng) {
         // deck de prêt / du bot : seulement des cartes des extensions débloquées sur ce serveur
         var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
@@ -369,6 +387,7 @@ public final class DuelManager {
                 botOf.remove(s.id());
                 botNextMove.remove(s.id());
                 botAi.remove(s.id());
+                wanderingDuels.remove(s.id());
                 rangeWatched.remove(s.id());
                 it.remove();
             }
@@ -385,6 +404,10 @@ public final class DuelManager {
         boolean vsBot = botOf.containsKey(s.id()), draw = winner == 2;
         boolean surrendered = "surrender".equals(st.endReason());
         var eco = com.ygocraft.mod.config.ServerConfigLoader.get().economy();
+        if (wanderingDuels.contains(s.id())) {                       // victoire contre un duelliste errant
+            int human = seats[0].equals(botOf.get(s.id())) ? 1 : 0;
+            rewardWanderingWin(seats[human], botLevel(s.id()), winner == human, st.turnNumber(), surrendered);
+        }
         for (int seat = 0; seat < 2; seat++) {
             if (vsBot && seats[seat].equals(botOf.get(s.id()))) continue;
             long reward = com.ygocraft.core.economy.EconomyRules.duelReward(eco, winner == seat, draw, vsBot, st.turnNumber(), surrendered);
@@ -394,6 +417,28 @@ public final class DuelManager {
         UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
         com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(s.id(), winnerId, st.endReason());
     }
+    /** Points (et parfois un booster scellé) selon le niveau du duelliste battu, dans la limite quotidienne. */
+    private void rewardWanderingWin(UUID player, BotDifficulty level, boolean won, int turns, boolean surrendered) {
+        if (level == null) return;
+        var cfg = com.ygocraft.mod.config.ServerConfigLoader.get();
+        var r = com.ygocraft.core.economy.BotRewards.forDuel(cfg.economy(), level, won, turns, surrendered,
+                ThreadLocalRandom.current().nextDouble());
+        ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(player);
+        var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player).orElse(null);
+        if (r.isNone() || profile == null) return;
+        if (!com.ygocraft.core.economy.BotRewards.claim(profile, java.time.LocalDate.now(), cfg.duelists().rewardDailyCap())) {
+            if (p != null) p.sendSystemMessage(Component.translatable("ygocraft.duelist.reward.daily_cap", cfg.duelists().rewardDailyCap()));
+            return;
+        }
+        if (r.points() > 0) com.ygocraft.mod.profile.EconomyService.reward(player, r.points(), "ygocraft.economy.reward.duelist");
+        if (r.booster() && p != null) {
+            var stack = com.ygocraft.mod.item.SealedBoosterItem.create(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID,
+                    Component.translatable("item.ygocraft.sealed_booster.random"));
+            if (!p.getInventory().add(stack)) p.drop(stack, false);
+            p.sendSystemMessage(Component.translatable("ygocraft.duelist.reward.booster").withStyle(st -> st.withColor(0xFFD54F)));
+        }
+    }
+
     /** Duel Disk : les deux duellistes doivent rester proches ; sinon avertissement puis abandon du plus éloigné. */
     private void checkRange(DuelSession s, long now) {
         RangeWatch w = rangeWatched.get(s.id());

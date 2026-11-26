@@ -492,5 +492,8 @@
   "ygocraft.bot.difficulty.beginner": "Beginner",
   "ygocraft.bot.difficulty.confirmed": "Skilled",
   "ygocraft.bot.difficulty.expert": "Expert",
-  "ygocraft.bot.difficulty.master": "Master"
+  "ygocraft.bot.difficulty.master": "Master",
+  "ygocraft.economy.reward.duelist": "victory against a wandering duelist",
+  "ygocraft.duelist.reward.booster": "The duelist hands you a sealed booster!",
+  "ygocraft.duelist.reward.daily_cap": "You have already been rewarded for %s duelist victories today: no more rewards until tomorrow."
 }

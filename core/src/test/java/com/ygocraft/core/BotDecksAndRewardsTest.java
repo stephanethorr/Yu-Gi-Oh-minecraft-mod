@@ -1,0 +1,126 @@
+package com.ygocraft.core;
+
+import com.ygocraft.cards.lob.LobScripts;
+import com.ygocraft.core.catalog.InMemoryCardCatalog;
+import com.ygocraft.core.config.ServerConfig;
+import com.ygocraft.core.duel.BotDecks;
+import com.ygocraft.core.duel.BotDifficulty;
+import com.ygocraft.core.economy.BotRewards;
+import com.ygocraft.core.economy.EconomyRules;
+import com.ygocraft.core.profile.PlayerProfile;
+import com.ygocraft.core.profile.ProfileCodec;
+import com.ygocraft.engine.DuelDeck;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.SplittableRandom;
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Étape 23c : decks de qualité croissante selon le niveau, récompenses contre les duellistes errants. */
+class BotDecksAndRewardsTest {
+    static InMemoryCardCatalog catalog;
+    static CardScriptRegistry scripts;
+
+    @BeforeAll
+    static void load() throws Exception {
+        catalog = LobDataAndBotTest.loadSets("lob", "mrd", "mrl");
+        scripts = new CardScriptRegistry();
+        LobScripts.registerAll(scripts);
+        com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
+        com.ygocraft.cards.mrl.MrlScripts.registerAll(scripts);
+    }
+
+    static DuelDeck deck(BotDifficulty l, long seed) {
+        return BotDecks.build(catalog, scripts, new SplittableRandom(seed), s -> true, l).deck();
+    }
+
+    @Test
+    void everyDeckIsLegalAndPlayable() {
+        for (BotDifficulty l : BotDifficulty.values())
+            for (long seed = 1; seed <= 20; seed++) {
+                DuelDeck d = deck(l, seed);
+                assertEquals(40, d.main().size(), l + " seed " + seed);
+                Map<Long, Integer> n = new HashMap<>();
+                for (long id : d.main()) {
+                    CardData c = catalog.get(id);
+                    assertFalse(c.isExtraDeck(), l + " : carte d'Extra Deck dans le Main " + c.name());
+                    assertTrue(c.isNormalMonster() || scripts.has(id), l + " : carte sans script " + c.name());
+                    assertTrue(n.merge(id, 1, Integer::sum) <= 3, l + " : plus de 3 " + c.name());
+                }
+            }
+    }
+
+    @Test
+    void qualityGrowsWithTheLevel() {
+        double[] avg = new double[4];
+        for (BotDifficulty l : BotDifficulty.values()) {
+            double sum = 0;
+            for (long seed = 1; seed <= 30; seed++) sum += BotDecks.averageMonsterAtk(deck(l, seed), catalog::get);
+            avg[l.ordinal()] = sum / 30;
+        }
+        System.out.println("ATK moyenne des monstres : " + java.util.Arrays.toString(avg));
+        assertTrue(avg[0] < avg[1], "Débutant < Confirmé");
+        assertTrue(avg[1] < avg[2], "Confirmé < Expert");
+        assertTrue(avg[2] <= avg[3] + 50, "Expert ≲ Maître");
+    }
+
+    @Test
+    void expertAndMasterDecksHaveATheme() {
+        for (BotDifficulty l : new BotDifficulty[]{BotDifficulty.EXPERT, BotDifficulty.MASTER})
+            for (long seed = 1; seed <= 15; seed++) {
+                var built = BotDecks.build(catalog, scripts, new SplittableRandom(seed), s -> true, l);
+                assertNotNull(built.theme(), l + " : pas de thème");
+                String[] t = built.theme().split(":");
+                long monsters = built.deck().main().stream().map(catalog::get).filter(CardData::isMonster).count();
+                long themed = built.deck().main().stream().map(catalog::get).filter(CardData::isMonster)
+                        .filter(c -> (t[0].equals("race") ? c.monster().race().name() : c.monster().attribute().name()).equals(t[1])).count();
+                assertTrue(themed >= monsters * 0.6, l + " " + built.theme() + " : " + themed + "/" + monsters + " monstres du thème");
+            }
+    }
+
+    @Test
+    void masterUsesAvailableStaplesButOnlyUnlockedSets() {
+        var d = deck(BotDifficulty.MASTER, 7);
+        assertTrue(d.main().contains(12580477L) && d.main().contains(83764718L), "Raigeki et Monster Reborn");
+        // seulement LOB débloquée : aucune carte de MRD / MRL (Mirror Force est de MRD)
+        var lobOnly = BotDecks.build(catalog, scripts, new SplittableRandom(7), s -> s.code().equals("LOB"), BotDifficulty.MASTER).deck();
+        var lobIds = catalog.printingsInSet("LOB").stream().map(p -> p.cardId()).collect(java.util.stream.Collectors.toSet());
+        assertTrue(lobIds.containsAll(lobOnly.main()));
+        assertFalse(lobOnly.main().contains(44095762L));
+    }
+
+    @Test
+    void rewardsDependOnTheLevelAndAntiFarm() {
+        ServerConfig.Economy eco = new ServerConfig.Economy("PD", "DP", 500, 3, 100, 30, 50, 1_000_000);
+        assertEquals(25, BotRewards.forDuel(eco, BotDifficulty.BEGINNER, true, 5, false, 0.99).points());
+        assertEquals(50, BotRewards.forDuel(eco, BotDifficulty.CONFIRMED, true, 5, false, 0.99).points());
+        assertEquals(100, BotRewards.forDuel(eco, BotDifficulty.EXPERT, true, 5, false, 0.99).points());
+        assertEquals(150, BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 5, false, 0.99).points());
+        assertFalse(BotRewards.forDuel(eco, BotDifficulty.BEGINNER, true, 5, false, 0.0).booster(), "jamais de booster contre un Débutant");
+        assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 5, false, 0.2).booster());
+        assertFalse(BotRewards.forDuel(eco, BotDifficulty.EXPERT, true, 5, false, 0.2).booster());
+        assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, false, 9, false, 0).isNone(), "défaite : rien");
+        assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, EconomyRules.MIN_TURNS_FOR_REWARD - 1, false, 0).isNone(), "trop court");
+        assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 9, true, 0).isNone(), "abandon");
+        assertTrue(BotRewards.boosterChance(BotDifficulty.MASTER) > BotRewards.boosterChance(BotDifficulty.EXPERT));
+    }
+
+    @Test
+    void dailyCapIsPerDayAndSurvivesASave() {
+        PlayerProfile p = new PlayerProfile(UUID.randomUUID());
+        LocalDate day = LocalDate.of(2026, 11, 26);
+        for (int i = 0; i < 3; i++) assertTrue(BotRewards.claim(p, day, 3));
+        assertFalse(BotRewards.claim(p, day, 3), "plafond atteint");
+        PlayerProfile reloaded = ProfileCodec.decode(ProfileCodec.encode(p));
+        assertFalse(BotRewards.claim(reloaded, day, 3), "le plafond survit à la sauvegarde");
+        assertTrue(BotRewards.claim(reloaded, day.plusDays(1), 3), "nouveau jour : remis à zéro");
+        assertEquals(1, reloaded.botRewardsToday());
+    }
+}
