@@ -434,7 +434,8 @@ public final class DuelManager {
         if (r.booster() && p != null) {
             var stack = com.ygocraft.mod.item.SealedBoosterItem.create(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID,
                     Component.translatable("item.ygocraft.sealed_booster.random"));
-            if (!p.getInventory().add(stack)) p.drop(stack, false);
+            if (!p.getInventory().add(stack))                        // inventaire plein : au sol, à ses pieds
+                p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY(), p.getZ(), stack));
             p.sendSystemMessage(Component.translatable("ygocraft.duelist.reward.booster").withStyle(st -> st.withColor(0xFFD54F)));
         }
     }
