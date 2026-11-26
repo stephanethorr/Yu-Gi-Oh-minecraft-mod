@@ -27,6 +27,7 @@
   "ygocraft.option.heads": "Face",
   "ygocraft.option.tails": "Pile",
   "ygocraft.duel.error.hand_tax": "Chain Energy : pas assez de LP pour jouer une carte depuis la main.",
+  "ygocraft.duel.error.not_your_priority": "",
   "ygocraft.option.defense_set": "Défense face verso",
   "ygocraft.select.cyber_jar_position": "Cyber Jar : position de ce monstre révélé ?",
   "ygocraft.select.tailor_equip": "Tailor of the Fickle : Carte d'Équipement à déplacer",

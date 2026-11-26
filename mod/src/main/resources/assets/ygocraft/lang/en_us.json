@@ -27,6 +27,7 @@
   "ygocraft.option.heads": "Heads",
   "ygocraft.option.tails": "Tails",
   "ygocraft.duel.error.hand_tax": "Chain Energy: not enough LP to play a card from your hand.",
+  "ygocraft.duel.error.not_your_priority": "It is not your turn to act: wait for your opponent's response.",
   "ygocraft.option.defense_set": "Face-down Defense",
   "ygocraft.select.cyber_jar_position": "Cyber Jar: position for this revealed monster?",
   "ygocraft.select.tailor_equip": "Tailor of the Fickle: Equip Card to move",
