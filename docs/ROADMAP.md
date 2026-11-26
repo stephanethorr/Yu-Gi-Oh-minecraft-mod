@@ -194,7 +194,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         un badge sur la carte montre ses compteurs (ex. compteurs de Magie) et le nombre de tours restants des effets
         à durée (Swords of Revealing Light : « 3 tours », etc.) ; aussi dans le panneau de détail au survol ; données
         envoyées par la vue filtrée (`viewFor`), jamais d'information cachée ; tests moteur + capture.
-22h4. [ ] **Extension Spell Ruler (MRL), avancée avant le Marchand et les bots** (demandé le 2026-11-25 : « une seule
+22h4. [x] **Extension Spell Ruler (MRL), avancée avant le Marchand et les bots** (demandé le 2026-11-25 : « une seule
         autre extension avant les dresseurs ») : données via `tools/` (cartes + extension + booster, débloquée par
         date), scripts par lots avec tests, test « toutes les cartes à effet ont un script », audit de fidélité carte
         par carte, 50 duels de bots sans erreur moteur, docs/CARD_FIDELITY.md mis à jour. Le Marchand (22j) attend sur
@@ -218,7 +218,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               commun avec l'économie.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24a : Spell Ruler (MRL) — fait à l'étape 22h4
+        - [x] 24a : Spell Ruler (MRL) — fait à l'étape 22h4
         - [ ] 24b : Pharaoh's Servant (PSV)
         - [ ] 24c : Labyrinth of Nightmare (LON)
         - [ ] 24d : Legacy of Darkness (LOD)
