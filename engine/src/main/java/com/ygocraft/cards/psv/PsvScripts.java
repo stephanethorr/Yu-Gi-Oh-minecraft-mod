@@ -27,6 +27,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Doom, Bite Shoes, Backup Soldier, Limiter Removal, Bubonic Vermin, Insect Imitation.</p>
  * <p>Lot B (combat) : Mad Sword Beast, Fairy Meteor Crush (dommages perçants), Hayabusa Knight (seconde attaque),
  * Goblin Attack Force, Enchanted Javelin, Drill Bug.</p>
+ * <p>Lot C (dommages, LP, déclencheurs de Pièges) : Numinous Healer, Attack and Receive, Minor Goblin Official, Burning
+ * Land, Solemn Wishes, Skull Invitation, Chain Destruction, Michizure, Shadow of Eyes, Ceasefire.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -37,6 +39,7 @@ public final class PsvScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchB(r);
+        registerBatchC(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -167,7 +170,154 @@ public final class PsvScripts {
                 }).build()));
     }
 
+    static final long NUMINOUS_HEALER = 2130625L, ATTACK_AND_RECEIVE = 63689843L;
+
+    /** Lot C : dommages et LP (nouvel événement EffectDamage), Pièges « Quand… », retournement sans effet FLIP. */
+    static void registerBatchC(CardScriptRegistry r) {
+        // Numinous Healer — You can only activate this card when you take damage to your Life Points. Increase your Life
+        // Points by 1000 points. Also, increase your Life Points by 500 points for each "Numinous Healer" card in your
+        // Graveyard.
+        add(r, spell(NUMINOUS_HEALER, PsvScripts::justTookDamage, Targeting.NONE, ctx ->
+                ctx.gainLifePoints(ctx.controller(), 1000 + 500 * copiesInGraveyard(ctx, NUMINOUS_HEALER))));
+        // Attack and Receive — You can only activate this card when you take damage to your Life Points. Inflict 700 points
+        // of damage to your opponent's Life Points. Also, inflict 300 points of damage to your opponent's Life Points for
+        // each "Attack and Receive" card in your Graveyard.
+        add(r, spell(ATTACK_AND_RECEIVE, PsvScripts::justTookDamage, Targeting.NONE, ctx ->
+                ctx.inflictDamage(ctx.opponent(), 700 + 300 * copiesInGraveyard(ctx, ATTACK_AND_RECEIVE))));
+        // Minor Goblin Official — You can only activate this card when your opponent's Life Points are 3000 or less.
+        // Inflict 500 points of damage to your opponent's Life Points during each of his/her Standby Phases.
+        add(r, new SimpleScript(1918087L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .condition(ctx -> ctx.state().player(ctx.opponent()).lifePoints() <= 3000).build(),
+                EffectDefinition.builder("standby", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent()))
+                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build())));
+        // Burning Land — When this card is activated: If there are any Field Spell Cards on the field, destroy them.
+        // During each player's Standby Phase: The turn player takes 500 damage.
+        add(r, new SimpleScript(24294108L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                    for (int p = 0; p < 2; p++) {
+                        CardInstance field = ctx.state().player(p).fieldZone();
+                        if (field != null && field.isFaceUp()) ctx.destroy(field);
+                    }
+                }).build(),
+                EffectDefinition.builder("standby", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.state().turnPlayer()))
+                        .resolve(ctx -> ctx.inflictDamage(ctx.state().turnPlayer(), 500)).build())));
+        // Solemn Wishes — Increase your Life Points by 500 points each time you draw a card (or cards).
+        // (une seule fois par pioche, même de plusieurs cartes : les événements simultanés déclenchent une fois)
+        add(r, new SimpleScript(35346968L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("draw", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.CardDrawn d
+                                && d.player() == ctx.controller())
+                        .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 500)).build())));
+        // Skull Invitation — Each time a card(s) is sent to the Graveyard, inflict 300 damage to its owner for each card sent.
+        add(r, new SimpleScript(98139712L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("invitation", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && sentToGraveyard(ctx, e) != null)
+                        .resolve(ctx -> {
+                            int[] perOwner = new int[2];
+                            for (var e : ctx.recentEvents()) {
+                                CardInstance c = sentToGraveyard(ctx, e);
+                                if (c != null) perOwner[c.owner]++;
+                            }
+                            for (int p = 0; p < 2; p++) if (perOwner[p] > 0) ctx.inflictDamage(p, 300 * perOwner[p]);
+                        }).build())));
+        // Chain Destruction — When a monster(s) with 2000 or less ATK is Summoned: Target 1 of them; destroy all cards with
+        // that name in its controller's hand and Main Deck. (cartes de la main / du Deck envoyées au Cimetière)
+        add(r, SimpleScript.of(1248895L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !justSummonedWeak(ctx).isEmpty())
+                .target(Targeting.exactly(1, (ctx, c) -> justSummonedWeak(ctx).contains(c)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    var owner = ctx.state().player(t.controller());
+                    List<CardInstance> victims = new ArrayList<>();
+                    for (CardInstance c : owner.hand()) if (c.data.name().equals(t.data.name())) victims.add(c);
+                    for (CardInstance c : owner.deck()) if (c.data.name().equals(t.data.name())) victims.add(c);
+                    victims.forEach(ctx::sendToGraveyard);
+                }).build()));
+        // Michizure — When a monster is sent from the field to your GY, even during the Damage Step: Target 1 monster on
+        // the field; destroy it.
+        add(r, SimpleScript.of(37580756L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m
+                        && m.from() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && m.to() == com.ygocraft.engine.state.ZoneType.GRAVEYARD
+                        && ctx.state().card(m.uid()) != null && ctx.state().card(m.uid()).owner == ctx.controller()))
+                .target(Targeting.exactly(1, Filters.monsterOnField()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+        // Shadow of Eyes — When a monster(s) is Set on your opponent's field: Target 1 of those Set monsters; change that
+        // Set monster to face-up Attack Position. (Flip Effects are not activated.)
+        add(r, SimpleScript.of(58621589L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !justSetByOpponent(ctx).isEmpty())
+                .target(Targeting.exactly(1, (ctx, c) -> justSetByOpponent(ctx).contains(c)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && !t.isFaceUp()) ctx.flipWithoutEffect(t, BattlePosition.FACE_UP_ATTACK);
+                }).build()));
+        // Ceasefire — If a face-down Defense Position monster or an Effect Monster is on the field: Change all face-down
+        // Defense Position monsters on the field to face-up Defense Position (Flip monsters' effects are not activated at
+        // this time), also inflict 500 damage to your opponent for each Effect Monster on the field.
+        add(r, spell(36468556L, ctx -> ctx.state().monstersOnField().stream()
+                .anyMatch(m -> m.position() == BattlePosition.FACE_DOWN_DEFENSE || (m.isFaceUp() && ctx.isEffectMonster(m))), Targeting.NONE, ctx -> {
+            for (CardInstance m : ctx.state().monstersOnField())
+                if (m.position() == BattlePosition.FACE_DOWN_DEFENSE) ctx.flipWithoutEffect(m, BattlePosition.FACE_UP_DEFENSE);
+            long effects = ctx.state().monstersOnField().stream().filter(ctx::isEffectMonster).count();
+            if (effects > 0) ctx.inflictDamage(ctx.opponent(), (int) (500 * effects));
+        }));
+    }
+
     // =============================================================================================== aides
+
+    private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
+
+    /** « When you take damage to your Life Points » : dommages de combat ou d'effet (pas un paiement de LP). */
+    private static boolean justTookDamage(EffectContext ctx) {
+        for (var e : ctx.recentEvents()) {
+            if (e instanceof com.ygocraft.engine.event.DuelEvent.BattleDamage d && d.player() == ctx.controller() && d.amount() > 0) return true;
+            if (e instanceof com.ygocraft.engine.event.DuelEvent.EffectDamage d && d.player() == ctx.controller() && d.amount() > 0) return true;
+        }
+        return false;
+    }
+
+    private static int copiesInGraveyard(EffectContext ctx, long id) {
+        return (int) ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.id() == id).count();
+    }
+
+    /** Début de la Standby Phase de {@code player}, cette carte face recto sur le Terrain. */
+    private static boolean standbyOf(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e, int player) {
+        return faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
+                && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY && ctx.state().turnPlayer() == player;
+    }
+
+    /** Carte qui vient d'arriver au Cimetière (depuis n'importe où), sinon null. */
+    private static CardInstance sentToGraveyard(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) {
+        if (!(e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m) || m.to() != com.ygocraft.engine.state.ZoneType.GRAVEYARD) return null;
+        CardInstance c = ctx.state().card(m.uid());
+        return c != null && c.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD ? c : null;
+    }
+
+    /** Monstres face recto de 2000 ATK ou moins qui viennent d'être Invoqués (n'importe quelle Invocation). */
+    private static List<CardInstance> justSummonedWeak(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (var e : ctx.recentEvents())
+            if (e instanceof com.ygocraft.engine.event.DuelEvent.Summoned s) {
+                CardInstance c = ctx.state().card(s.uid());
+                if (c != null && c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && c.isFaceUp() && ctx.effectiveAtk(c) <= 2000) out.add(c);
+            }
+        return out;
+    }
+
+    /** Monstres que l'adversaire vient de Poser (toujours face verso sur le Terrain). */
+    private static List<CardInstance> justSetByOpponent(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (var e : ctx.recentEvents())
+            if (e instanceof com.ygocraft.engine.event.DuelEvent.MonsterSet ms && ms.player() == ctx.opponent()) {
+                CardInstance c = ctx.state().card(ms.uid());
+                if (c != null && c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && !c.isFaceUp()) out.add(c);
+            }
+        return out;
+    }
 
     private static List<CardInstance> paracidesInDeck(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == PARASITE_PARACIDE).toList();

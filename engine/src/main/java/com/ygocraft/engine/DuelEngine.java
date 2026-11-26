@@ -251,6 +251,13 @@ public final class DuelEngine {
         ps.setNormalSummonUsed(true);
         if (set) {
             events.add(new DuelEvent.MonsterSet(c.uid, player));
+            // l'adversaire peut répondre à la Pose (ex. Shadow of Eyes) : fenêtre ouverte seulement s'il a de quoi répondre
+            openResponseWindow("set:" + c.uid);
+            if (activatable(DuelState.opponentOf(player)).isEmpty()) {
+                responseWindow = null;
+                windowPassesNeeded = 1;
+                state.setPriority(state.turnPlayer());
+            }
         } else {
             SummonType type = required > 0 ? SummonType.TRIBUTE : SummonType.NORMAL;
             events.add(new DuelEvent.Summoned(c.uid, player, type));
@@ -993,6 +1000,9 @@ public final class DuelEngine {
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
         backToBattleStep();
+        // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
+        // activer quelque chose (ex. Numinous Healer, Michizure)
+        if (!state.isOver()) openWindow("after_battle", state.turnPlayer(), Flow.NONE);
     }
 
     /** Nombre d'attaques permises à ce monstre pendant chaque Battle Phase (2 s'il peut « attaquer deux fois »). */
@@ -1551,7 +1561,11 @@ public final class DuelEngine {
             for (int i = 0; i < count; i++) if (!DuelEngine.this.draw(player)) return;
         }
 
-        @Override public void inflictDamage(int player, int amount) { changeLp(player, -amount); }
+        @Override public void inflictDamage(int player, int amount) {
+            if (amount <= 0) return;
+            events.add(new DuelEvent.EffectDamage(player, amount, source == null ? -1 : source.uid));
+            changeLp(player, -amount);
+        }
         @Override public void gainLifePoints(int player, int amount) { changeLp(player, amount); }
 
 
@@ -1906,6 +1920,13 @@ public final class DuelEngine {
             c.markSummonedThisTurn();
             events.add(new DuelEvent.Summoned(c.uid, ctrl, SummonType.SPECIAL));
             return true;
+        }
+
+        @Override public void flipWithoutEffect(CardInstance c, BattlePosition pos) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos) return;
+            BattlePosition old = c.position();
+            c.setPosition(pos);
+            events.add(new DuelEvent.PositionChanged(c.uid, pos, old));   // pas de queueFlipTriggers : l'effet FLIP ne s'active pas
         }
 
         @Override public void changePosition(CardInstance c, BattlePosition pos) {

@@ -66,6 +66,9 @@ public interface EffectContext {
     void gainLifePoints(int player, int amount);
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
     void changePosition(CardInstance c, BattlePosition position);
+
+    /** Change la position SANS activer l'effet FLIP d'un monstre retourné (« Flip Effects are not activated »). */
+    void flipWithoutEffect(CardInstance c, BattlePosition position);
     void modifyStats(CardInstance c, int atk, int def);
     void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus);
 
