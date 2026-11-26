@@ -1354,6 +1354,14 @@ public final class DuelEngine {
         }
 
         @Override public List<CardInstance> select(int player, String promptKey, List<CardInstance> candidates, int min, int max) {
+            return doSelect(player, promptKey, candidates, min, max, false);
+        }
+
+        @Override public List<CardInstance> selectRevealed(String promptKey, List<CardInstance> candidates, int min, int max) {
+            return doSelect(controller, promptKey, candidates, min, max, true);
+        }
+
+        private List<CardInstance> doSelect(int player, String promptKey, List<CardInstance> candidates, int min, int max, boolean revealed) {
             if (answerIndex < answers.size()) {                    // rejeu : réponse déjà donnée
                 return answers.get(answerIndex++).stream().map(state::card).toList();
             }
@@ -1362,7 +1370,7 @@ public final class DuelEngine {
                 throw new IllegalStateException("script " + source.data.id() + ": select() after modifying the duel");
             int lo = Math.min(min, candidates.size()), hi = Math.min(max, candidates.size());
             List<Integer> uids = candidates.stream().map(c -> c.uid).toList();
-            List<Long> shown = candidates.stream().map(c -> visibleTo(player, c) ? c.data.id() : 0L).toList();
+            List<Long> shown = candidates.stream().map(c -> revealed || visibleTo(player, c) ? c.data.id() : 0L).toList();
             throw new NeedSelection(new PendingDecision.SelectCards(player, promptKey, uids, shown, lo, hi));
         }
 
@@ -1463,6 +1471,13 @@ public final class DuelEngine {
         @Override public int costValue() { return costValue; }
 
         @Override public void payLifePoints(int amount) { changeLp(controller, -amount); }
+
+        @Override public int randomIndex(int bound) {
+            if (answerIndex < answers.size()) return answers.get(answerIndex++).getFirst();   // rejeu : même tirage
+            int r = rng.nextInt(Math.max(1, bound));
+            try { answers.add(List.of(r)); answerIndex++; } catch (UnsupportedOperationException ignored) {}   // hors chaîne : pas de rejeu
+            return r;
+        }
 
         @Override public boolean tossCoin() {
             boolean heads = rng.nextBoolean();

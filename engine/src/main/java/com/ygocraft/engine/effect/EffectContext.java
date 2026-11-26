@@ -47,6 +47,9 @@ public interface EffectContext {
     default List<CardInstance> select(String promptKey, List<CardInstance> candidates, int min, int max) {
         return select(controller(), promptKey, candidates, min, max);
     }
+
+    /** Choix par le contrôleur parmi des cartes qu'il a le droit de VOIR (« Look at your opponent's hand… ») : montrées face recto. */
+    List<CardInstance> selectRevealed(String promptKey, List<CardInstance> candidates, int min, int max);
     // ---- actions ----
     boolean destroy(CardInstance c);
     void sendToGraveyard(CardInstance c);
@@ -111,6 +114,12 @@ public interface EffectContext {
 
     /** Lancer une pièce : true = Face. */
     boolean tossCoin();
+
+    /**
+     * Tirage aléatoire dans [0, bound) qui ne modifie pas le duel et reste identique quand la résolution est rejouée
+     * (ex. Delinquent Duo : la carte défaussée au hasard est tirée AVANT le choix de l'adversaire).
+     */
+    int randomIndex(int bound);
 
     /** Monstre qui attaque actuellement (Battle Phase), sinon null. */
     CardInstance attacker();
