@@ -500,5 +500,9 @@
   "ygocraft.shop.again_bulk": "Again ×%s (%s)",
   "ygocraft.shop.bulk_summary": "%s boosters opened: %s cards, %s different",
   "ygocraft.shop.error.bulk_limit": "You can open at most 50 boosters at once.",
-  "ygocraft.select.change_position": "Choose the face-up monster whose battle position changes"
+  "ygocraft.select.change_position": "Choose the face-up monster whose battle position changes",
+  "ygocraft.select.seven_completed": "7 Completed: which stat does the Machine gain (+700)?",
+  "ygocraft.option.atk": "ATK",
+  "ygocraft.option.def": "DEF",
+  "ygocraft.select.set_from_hand": "You can Set 1 Spell/Trap from your hand"
 }

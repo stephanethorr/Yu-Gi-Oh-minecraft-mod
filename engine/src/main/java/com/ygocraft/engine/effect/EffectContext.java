@@ -67,6 +67,15 @@ public interface EffectContext {
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
     void changePosition(CardInstance c, BattlePosition position);
 
+    /** Le joueur saute sa prochaine {@code phase} (DRAW : Time Seal ; STANDBY : Solomon's Lawbook). */
+    void skipNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
+
+    /** Le joueur saute son prochain tour (Gamble) : l'adversaire joue deux tours de suite. */
+    void skipNextTurn(int player);
+
+    /** Pose face verso une Magie/un Piège de la main (ex. Dust Tornado). @return false si aucune zone libre */
+    boolean setFromHand(CardInstance c);
+
     /** Change la position SANS activer l'effet FLIP d'un monstre retourné (« Flip Effects are not activated »). */
     void flipWithoutEffect(CardInstance c, BattlePosition position);
     void modifyStats(CardInstance c, int atk, int def);

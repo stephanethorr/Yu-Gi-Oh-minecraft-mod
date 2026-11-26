@@ -29,6 +29,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Goblin Attack Force, Enchanted Javelin, Drill Bug.</p>
  * <p>Lot C (dommages, LP, déclencheurs de Pièges) : Numinous Healer, Attack and Receive, Minor Goblin Official, Burning
  * Land, Solemn Wishes, Skull Invitation, Chain Destruction, Michizure, Shadow of Eyes, Ceasefire.</p>
+ * <p>Lot D (phases sautées, Équipements, résurrections) : Time Seal, Solomon's Lawbook, Gamble, 7 Completed, Invitation
+ * to a Dark Sleep, Gearfried the Iron Knight, Type Zero Magic Crusher, Dust Tornado, Premature Burial, Call of the
+ * Haunted, Monster Recovery.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -40,6 +43,7 @@ public final class PsvScripts {
         registerBatchA(r);
         registerBatchB(r);
         registerBatchC(r);
+        registerBatchD(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -267,7 +271,156 @@ public final class PsvScripts {
         }));
     }
 
+    /** Lot D : phases / tours sautés, Équipements particuliers, résurrections liées à une carte. */
+    static void registerBatchD(CardScriptRegistry r) {
+        // Time Seal — Skip the Draw Phase of your opponent's next turn.
+        add(r, spell(35316708L, Condition.ALWAYS, Targeting.NONE,
+                ctx -> ctx.skipNextPhase(ctx.opponent(), com.ygocraft.engine.phase.Phase.DRAW)));
+        // Solomon's Lawbook — Skip your next Standby Phase.
+        add(r, spell(23471572L, Condition.ALWAYS, Targeting.NONE,
+                ctx -> ctx.skipNextPhase(ctx.controller(), com.ygocraft.engine.phase.Phase.STANDBY)));
+        // Gamble — You can only activate this card when your opponent's hand is 6 or more cards and your hand is 2 or less.
+        // Toss a coin and call heads or tails. If you call it right, draw until your hand has 5 cards. If you call it wrong,
+        // skip your next turn.
+        add(r, spell(37313786L, ctx -> ctx.state().player(ctx.opponent()).hand().size() >= 6
+                && ctx.state().player(ctx.controller()).hand().size() <= 2, Targeting.NONE, ctx -> {
+            if (ctx.callCoin()) {
+                int missing = 5 - ctx.state().player(ctx.controller()).hand().size();
+                if (missing > 0) ctx.draw(ctx.controller(), missing);
+            } else {
+                ctx.skipNextTurn(ctx.controller());
+            }
+        }));
+        // 7 Completed — Activate this card by choosing ATK or DEF; equip only to a Machine monster. It gains 700 ATK or
+        // DEF, depending on the choice.
+        add(r, SimpleScript.of(86198326L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(MonsterRace.MACHINE))))
+                .resolve(ctx -> {
+                    int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.seven_completed",
+                            List.of("ygocraft.option.atk", "ygocraft.option.def"));
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp())
+                        ctx.equip(ctx.source(), t, choice == 0 ? 700 : 0, choice == 0 ? 0 : 700);
+                }).build()));
+        // Invitation to a Dark Sleep — When this monster is summoned (excluding Special Summon), select 1 of your
+        // opponent's monsters. As long as this card remains face-up on the field, the selected monster cannot attack.
+        add(r, new SimpleScript(52675689L, List.of(
+                EffectDefinition.builder("sleep", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.Summoned sm && sm.uid() == ctx.source().uid
+                                && sm.type() != com.ygocraft.engine.summon.SummonType.SPECIAL)
+                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.isStillValidTarget(t) && faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "sleep", t.uid + 1);
+                        }).build(),
+                EffectDefinition.builder("lock", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK,
+                                (ctx, c) -> ctx.cardCounter(ctx.source(), "sleep") == c.uid + 1).build())));
+        // Gearfried the Iron Knight — If either player equips an Equip Card(s) to this card: Destroy that Equip Card(s).
+        add(r, SimpleScript.of(423705L, EffectDefinition.builder("unequip", EffectType.TRIGGER)
+                // un Équipement arrive à la résolution d'un maillon (Magie d'Équipement), par un déplacement de carte
+                // (monstre devenu Équipement) ou un transfert d'Équipement — pas à chaque événement (sinon boucle)
+                .when((ctx, e) -> faceUpOnField(ctx.source()) && (e instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved
+                        || e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved || e instanceof com.ygocraft.engine.event.DuelEvent.EquipMoved)
+                        && !equipsOn(ctx, ctx.source()).isEmpty())
+                .resolve(ctx -> equipsOn(ctx, ctx.source()).forEach(ctx::destroy)).build()));
+        // Type Zero Magic Crusher — Discard 1 Spell Card from your hand to inflict 500 points of damage to your opponent's
+        // Life Points. (Piège Continu : effet activable tant qu'il est face recto)
+        add(r, new SimpleScript(21237481L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("crush", EffectType.QUICK)
+                        .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
+                                ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isSpell()).toList(), 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build())));
+        // Dust Tornado — Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap
+        // from your hand.
+        add(r, SimpleScript.of(60082869L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.controlledByOpponent())))
+                .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .resolve(ctx -> {
+                    List<CardInstance> settable = ctx.state().player(ctx.controller()).hand().stream()
+                            .filter(c -> !c.data.isMonster()).toList();
+                    List<CardInstance> toSet = settable.isEmpty() ? List.of()
+                            : ctx.select("ygocraft.select.set_from_hand", settable, 0, 1);   // « you can » : 0 ou 1
+                    if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
+                    toSet.forEach(ctx::setFromHand);
+                }).build()));
+        // Premature Burial — Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon
+        // that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped
+        // monster.
+        add(r, new SimpleScript(70828912L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).cost(payLp(800))
+                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> ctx.canBeSpecialSummoned(c))))
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK)) return;
+                            ctx.equip(ctx.source(), t, 0, 0);
+                            ctx.setCardCounter(ctx.source(), "linked", t.uid + 1);
+                        }).build(),
+                EffectDefinition.builder("destroyed", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid)
+                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).build())));
+        // Call of the Haunted — Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack
+        // Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.
+        add(r, new SimpleScript(97077563L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> ctx.canBeSpecialSummoned(c))))
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.isStillValidTarget(t) && faceUpOnField(ctx.source())
+                                    && ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK))
+                                ctx.setCardCounter(ctx.source(), "linked", t.uid + 1);
+                        }).build(),
+                EffectDefinition.builder("left", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.uid() == ctx.source().uid
+                                && m.from().isOnField() && !m.to().isOnField())
+                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).build(),
+                EffectDefinition.builder("monster_destroyed", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed d
+                                && ctx.cardCounter(ctx.source(), "linked") == d.uid() + 1)
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.destroy(ctx.source()); }).build())));
+        // Monster Recovery — Target 1 monster you control that is owned by you; if that monster is still on the field,
+        // shuffle it and your entire hand into the Deck, also, after that, draw cards equal to the number of cards you
+        // shuffled from your hand into the Deck by this effect. (You cannot activate this card if you have a card in your
+        // hand that is owned by your opponent.)
+        add(r, SimpleScript.of(93108433L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().player(ctx.controller()).hand().stream().allMatch(c -> c.owner == ctx.controller()))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByYou()).and(Filters.ownedByYou())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t)) return;
+                    List<CardInstance> hand = ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList();
+                    ctx.sendToDeckTop(t);
+                    hand.forEach(ctx::sendToDeckTop);
+                    ctx.shuffleDeck(ctx.controller());
+                    if (!hand.isEmpty()) ctx.draw(ctx.controller(), hand.size());
+                }).build()));
+    }
+
     // =============================================================================================== aides
+
+    /** Monstre lié par un compteur « uid + 1 » (0 = aucun) : détruit s'il est encore sur le Terrain. */
+    private static void destroyLinked(EffectContext ctx, int linked) {
+        if (linked <= 0) return;
+        CardInstance m = ctx.state().card(linked - 1);
+        if (m != null && m.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) ctx.destroy(m);
+    }
+
+    /** Cartes d'Équipement face recto (Magies, monstres équipés comme Relinquished) équipées à {@code monster}. */
+    private static List<CardInstance> equipsOn(EffectContext ctx, CardInstance monster) {
+        List<CardInstance> out = new ArrayList<>();
+        for (int p = 0; p < 2; p++)
+            for (CardInstance c : ctx.state().player(p).spellTraps())
+                if (c.isFaceUp() && ctx.equippedMonster(c) == monster) out.add(c);
+        return out;
+    }
+
+    private static EffectParts.Cost payLp(int amount) {
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+    }
 
     private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
 

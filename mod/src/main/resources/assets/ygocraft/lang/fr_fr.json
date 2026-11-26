@@ -500,5 +500,9 @@
   "ygocraft.shop.again_bulk": "Encore ×%s (%s)",
   "ygocraft.shop.bulk_summary": "%s boosters ouverts : %s cartes, %s différentes",
   "ygocraft.shop.error.bulk_limit": "Vous pouvez ouvrir au plus 50 boosters d'un coup.",
-  "ygocraft.select.change_position": "Choisissez le monstre face recto qui change de position de combat"
+  "ygocraft.select.change_position": "Choisissez le monstre face recto qui change de position de combat",
+  "ygocraft.select.seven_completed": "7 Completed : quelle valeur la Machine gagne-t-elle (+700) ?",
+  "ygocraft.option.atk": "ATK",
+  "ygocraft.option.def": "DEF",
+  "ygocraft.select.set_from_hand": "Vous pouvez Poser 1 Magie/Piège de votre main"
 }

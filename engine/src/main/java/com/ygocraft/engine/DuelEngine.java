@@ -533,7 +533,7 @@ public final class DuelEngine {
             }
             case IGNITION, QUICK -> {
                 if (e.activateFromHand()) { if (c.zone() != ZoneType.HAND) return false; }   // « défaussez cette carte ; … »
-                else if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return false;
+                else if (!c.zone().isOnField() || !c.isFaceUp()) return false;   // monstre, ou Magie/Piège Continu face recto
             }
             default -> { return false; }
         }
@@ -1135,7 +1135,15 @@ public final class DuelEngine {
         events.add(new DuelEvent.PhaseChanged(p, step, null));
     }
 
+    /** Phases à sauter (« joueur:PHASE », ex. Time Seal) et tours à sauter (joueur, ex. Gamble), consommés une fois. */
+    private final Set<String> skippedPhases = new HashSet<>();
+    private final Set<Integer> skippedTurns = new HashSet<>();
+
     private void startTurn(int player) {
+        if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
+            events.add(new DuelEvent.TurnSkipped(player));
+            player = DuelState.opponentOf(player);
+        }
         revertTempMods(EffectContext.Until.END_OF_TURN);
         state.startNewTurn(player);
         softOptUsed.clear();
@@ -1143,6 +1151,10 @@ public final class DuelEngine {
         lockedNames.clear();
         replayAttacker = -1;
         events.add(new DuelEvent.TurnStarted(state.turnNumber(), player));
+        if (skippedPhases.remove(player + ":" + Phase.DRAW)) {      // « Skip the Draw Phase » : ni pioche ni fenêtre
+            enterStandbyPhase();
+            return;
+        }
         setPhase(Phase.DRAW, null);
         boolean skipDraw = state.turnNumber() == 1 && !config.firstPlayerDraws();
         if (!skipDraw && !draw(player)) return;
@@ -1152,6 +1164,7 @@ public final class DuelEngine {
     }
 
     private void enterStandbyPhase() {
+        if (skippedPhases.remove(state.turnPlayer() + ":" + Phase.STANDBY)) { setPhase(Phase.MAIN1, null); return; }
         setPhase(Phase.STANDBY, null);
         if (openWindow("standby_phase", state.turnPlayer(), Flow.STANDBY)) return;
         setPhase(Phase.MAIN1, null);
@@ -1919,6 +1932,27 @@ public final class DuelEngine {
             c.setTurnPlaced(state.turnNumber());
             c.markSummonedThisTurn();
             events.add(new DuelEvent.Summoned(c.uid, ctrl, SummonType.SPECIAL));
+            return true;
+        }
+
+        @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
+
+        @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
+
+        @Override public boolean setFromHand(CardInstance c) {
+            if (c.zone() != ZoneType.HAND || c.data.isMonster()) return false;
+            PlayerState ps = state.player(c.controller());
+            int player = c.controller();
+            if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
+                if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
+                moveCard(c, ZoneType.FIELD_ZONE, 0, player);
+            } else {
+                if (ps.freeSpellTrapZone() < 0) return false;
+                moveCard(c, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), player);
+            }
+            c.setFaceUp(false);
+            c.setTurnPlaced(state.turnNumber());                // pas activable ce tour-ci (règle des cartes Posées)
+            events.add(new DuelEvent.SpellTrapSet(c.uid, player));
             return true;
         }
 

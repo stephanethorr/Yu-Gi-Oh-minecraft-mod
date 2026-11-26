@@ -61,4 +61,6 @@ public sealed interface DuelEvent {
     record EquipMoved(int equipUid, int fromUid, int toUid) implements DuelEvent {}
     /** Dommages d'EFFET (pas de combat, pas un paiement de LP) infligés à {@code player} par la carte {@code sourceUid}. */
     record EffectDamage(int player, int amount, int sourceUid) implements DuelEvent {}
+    /** Le tour de {@code player} est sauté (ex. Gamble) : l'adversaire rejoue. */
+    record TurnSkipped(int player) implements DuelEvent {}
 }
