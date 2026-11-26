@@ -147,6 +147,12 @@ public final class EffectParts {
     /** Coût d'attaque d'une carte (« This card requires a cost of … to attack ») : payé à la déclaration, sans chaîne. */
     public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
 
+    /**
+     * Taxe d'attaque d'une carte face recto sur le Terrain : {@code affected} est testé avec le contrôleur de cette carte ;
+     * {@code canPay} / {@code pay} avec le joueur qui attaque comme « contrôleur » (c'est lui qui paie).
+     */
+    public record AttackTax(CardFilter affected, Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
+
     /** {@code ctx} = contexte du maillon (source, contrôleur, cibles) ; vrai si l'effet détruirait un Piège de {@code player}. */
     public interface TrapThreat { boolean test(EffectContext ctx, int player); }
 

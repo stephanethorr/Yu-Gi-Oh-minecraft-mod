@@ -860,10 +860,14 @@ public final class DuelEngine {
         List<CardInstance> mustTarget = oppMonsters.stream()
                 .filter(m -> restricted(m, EffectParts.RestrictionKind.MUST_BE_ATTACKED)).toList();
         if (!mustTarget.isEmpty() && mustTarget.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
+        List<Object[]> taxes = attackTaxes(atk);                             // Toll, Gravekeeper's Servant…
+        for (Object[] t : taxes)
+            if (!((EffectParts.AttackTax) t[1]).canPay().test(new Ctx((CardInstance) t[0], player, List.of()))) return E_CANNOT_ATTACK;
         if (!replay) {
             atk.markAttacked();
             for (EffectDefinition ef : scripts.effectsOf(atk.data.id()))
                 if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()));
+            for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()));
         }
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
@@ -1208,6 +1212,18 @@ public final class DuelEngine {
 
     /** Vérifications d'état permanentes (LP à 0, Équipements orphelins…). */
     /** Une restriction continue (carte source face recto sur le Terrain) s'applique-t-elle à ce monstre ? */
+    /** Taxes d'attaque (carte source, taxe) des cartes face recto du Terrain qui concernent cet attaquant. */
+    private List<Object[]> attackTaxes(CardInstance attacker) {
+        List<Object[]> out = new ArrayList<>();
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            for (EffectDefinition e : scripts.effectsOf(src.data.id()))
+                if (e.attackTax() != null && e.attackTax().affected().test(new Ctx(src, src.controller(), List.of()), attacker))
+                    out.add(new Object[]{src, e.attackTax()});
+        }
+        return out;
+    }
+
     private boolean restricted(CardInstance target, EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
@@ -1367,6 +1383,10 @@ public final class DuelEngine {
             return doSelect(controller, promptKey, candidates, min, max, true);
         }
 
+        @Override public List<CardInstance> selectRevealed(int player, String promptKey, List<CardInstance> candidates, int min, int max) {
+            return doSelect(player, promptKey, candidates, min, max, true);
+        }
+
         private List<CardInstance> doSelect(int player, String promptKey, List<CardInstance> candidates, int min, int max, boolean revealed) {
             if (answerIndex < answers.size()) {                    // rejeu : réponse déjà donnée
                 return answers.get(answerIndex++).stream().map(state::card).toList();
@@ -1477,6 +1497,8 @@ public final class DuelEngine {
         @Override public int costValue() { return costValue; }
 
         @Override public void payLifePoints(int amount) { changeLp(controller, -amount); }
+
+        @Override public void reveal(CardInstance c) { events.add(new DuelEvent.CardRevealed(c.controller(), c.uid, c.data.id())); }
 
         @Override public int randomIndex(int bound) {
             if (answerIndex < answers.size()) return answers.get(answerIndex++).getFirst();   // rejeu : même tirage

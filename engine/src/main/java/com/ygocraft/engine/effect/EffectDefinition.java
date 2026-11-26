@@ -30,7 +30,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                boolean oncePerTurn, boolean hardOncePerTurn, boolean optional,
                                boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure,
                                com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost,
-                               EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked) {
+                               EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked,
+                               EffectParts.AttackTax attackTax) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -68,6 +69,12 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private EffectParts.SummonProcedure summonProcedure;
         private com.ygocraft.engine.phase.Phase ignitionPhase;
         private EffectParts.AttackCost attackCost;
+        private EffectParts.AttackTax attackTax;
+
+        /** Carte continue : tout monstre {@code affected} doit payer pour déclarer une attaque (ex. Toll, Gravekeeper's Servant). */
+        public Builder attackTax(EffectParts.CardFilter affected, EffectParts.Condition canPay, java.util.function.Consumer<EffectContext> pay) {
+            this.attackTax = new EffectParts.AttackTax(affected, canPay, pay); return this;
+        }
         private EffectParts.TrapThreat trapThreat;
         private EffectParts.AfterBeingAttacked afterBeingAttacked;
 
@@ -121,7 +128,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
-                    opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked);
+                    opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
+                    attackTax);
         }
     }
 }

@@ -50,11 +50,17 @@ public interface EffectContext {
 
     /** Choix par le contrôleur parmi des cartes qu'il a le droit de VOIR (« Look at your opponent's hand… ») : montrées face recto. */
     List<CardInstance> selectRevealed(String promptKey, List<CardInstance> candidates, int min, int max);
+
+    /** Même chose pour le joueur {@code player} (ex. Painful Choice : l'adversaire choisit parmi 5 cartes montrées). */
+    List<CardInstance> selectRevealed(int player, String promptKey, List<CardInstance> candidates, int min, int max);
     // ---- actions ----
     boolean destroy(CardInstance c);
     void sendToGraveyard(CardInstance c);
     void banish(CardInstance c);
     void returnToHand(CardInstance c);
+
+    /** Montre une carte aux deux joueurs (information publique : événement {@code CardRevealed}). */
+    void reveal(CardInstance c);
     void draw(int player, int count);
     void inflictDamage(int player, int amount);
     void gainLifePoints(int player, int amount);

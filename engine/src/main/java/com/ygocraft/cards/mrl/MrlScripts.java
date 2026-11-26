@@ -40,6 +40,155 @@ public final class MrlScripts {
         registerBatchB(r);
         registerBatchC(r);
         registerBatchD(r);
+        registerBatchE(r);
+    }
+
+    static final long LABYRINTH_WALL = 67284908L, WALL_SHADOW = 63162310L, GIANT_GERM = 95178994L, NIMBLE_MOMONGA = 22567609L;
+
+    /**
+     * Lot E : Eatgaboon, House of Adhesive Tape, Giant Germ, Nimble Momonga, Karate Man, Megamorph, Hiro's Shadow Scout,
+     * Invader of the Throne, Wall Shadow, Magical Labyrinth, Painful Choice, Toll, Gravekeeper's Servant.
+     */
+    static void registerBatchE(CardScriptRegistry r) {
+        // Eatgaboon / House of Adhesive Tape : monstre Invoqué Normalement / par Flip par l'adversaire avec 500 ATK / DEF ou
+        // moins : détruit.
+        add(r, summonTrap(42578427L, true));
+        add(r, summonTrap(15083728L, false));
+        // Giant Germ : détruit au combat et envoyé au Cimetière : 500 de dommages, puis vous pouvez Invoquer Spécialement
+        // autant de « Giant Germ » de votre Deck que voulu, en Attaque face recto.
+        add(r, swarm(GIANT_GERM, ctx -> ctx.inflictDamage(ctx.opponent(), 500), BattlePosition.FACE_UP_ATTACK));
+        // Nimble Momonga : … gagnez 1000 LP, puis autant de « Nimble Momonga » que voulu, en Défense face verso.
+        add(r, swarm(NIMBLE_MOMONGA, ctx -> ctx.gainLifePoints(ctx.controller(), 1000), BattlePosition.FACE_DOWN_DEFENSE));
+        // Karate Man : You can double the original ATK of this card once per turn. If you used this effect, destroy this
+        // card during the End Phase.
+        add(r, SimpleScript.of(23289281L, EffectDefinition.builder("double", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                .resolve(ctx -> {
+                    if (ctx.source().zone() != ZoneType.MONSTER_ZONE || !ctx.source().isFaceUp()) return;
+                    ctx.modifyStats(ctx.source(), ctx.source().data.monster().atk(), 0);
+                    ctx.destroyAtEndPhaseOfTurn(ctx.source(), ctx.state().turnNumber());
+                }).build()));
+        // Megamorph : LP inférieurs à l'adversaire : ATK du monstre équipé = 2× son ATK d'origine ; supérieurs : la moitié.
+        add(r, new SimpleScript(22046459L, List.of(equipActivation(Filters.faceUpMonster(), 0, 0),
+                EffectDefinition.builder("morph", EffectType.CONTINUOUS)
+                        .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), MrlScripts::megamorphDelta, ctx -> 0).build())));
+        // Hiro's Shadow Scout — FLIP: Your opponent draws 3 cards. Both players look at the cards. If there are any Spell
+        // Cards among them, discard all those Spell Card(s) to the Graveyard.
+        add(r, SimpleScript.of(81863068L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            java.util.Set<CardInstance> before = new java.util.HashSet<>(opponentHand(ctx));
+            ctx.draw(ctx.opponent(), 3);
+            for (CardInstance c : opponentHand(ctx)) {
+                if (before.contains(c)) continue;
+                ctx.reveal(c);
+                if (c.data.isSpell()) ctx.sendToGraveyard(c);
+            }
+        }).build()));
+        // Invader of the Throne — FLIP: Select 1 monster on your opponent's side of the field and switch control of it
+        // with this card. This effect cannot be activated during the Battle Phase.
+        add(r, SimpleScript.of(3056267L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .condition(ctx -> ctx.state().phase() != com.ygocraft.engine.phase.Phase.BATTLE)
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
+                    int me = ctx.controller();
+                    ctx.giveControl(t, me);
+                    ctx.giveControl(ctx.source(), 1 - me);
+                }).build()));
+        // Wall Shadow : Cannot be Normal Summoned/Set. Must first be Special Summoned with "Magical Labyrinth".
+        add(r, SimpleScript.of(WALL_SHADOW, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
+        // Magical Labyrinth : Equip only to "Labyrinth Wall". You can Tribute the equipped monster; Special Summon
+        // "Wall Shadow" from your Deck.
+        add(r, new SimpleScript(64389297L, List.of(
+                equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.id() == LABYRINTH_WALL), 0, 0),
+                EffectDefinition.builder("shadow", EffectType.IGNITION)
+                        .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && !wallShadows(ctx).isEmpty())
+                        .cost(EffectParts.Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null
+                                && ctx.equippedMonster(ctx.source()).controller() == ctx.controller(),
+                                ctx -> ctx.sendToGraveyard(ctx.equippedMonster(ctx.source()))))
+                        .resolve(ctx -> {
+                            List<CardInstance> shadows = wallShadows(ctx);
+                            if (shadows.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                            CardInstance s = ctx.select("ygocraft.select.special_summon", shadows, 1, 1).getFirst();
+                            BattlePosition pos = ctx.choosePosition(s);
+                            ctx.specialSummonProperly(s, ctx.controller(), pos);
+                            ctx.shuffleDeck(ctx.controller());
+                        }).build())));
+        // Painful Choice : Select 5 cards from your Deck and show them to your opponent. Your opponent selects 1 card among
+        // them. Add that card to your hand and discard the remaining cards to the Graveyard.
+        add(r, spell(74191942L, ctx -> ctx.state().player(ctx.controller()).deck().size() >= 5, Targeting.NONE, ctx -> {
+            List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
+            if (deck.size() < 5) return;
+            List<CardInstance> five = ctx.select("ygocraft.select.painful_choice", deck, 5, 5);
+            CardInstance kept = ctx.selectRevealed(ctx.opponent(), "ygocraft.select.painful_choice_opponent", five, 1, 1).getFirst();
+            five.stream().filter(c -> c != kept).forEach(c -> { ctx.reveal(c); ctx.sendToGraveyard(c); });
+            ctx.returnToHand(kept);                                  // montrée à l'adversaire (recherche dans le Deck)
+            ctx.shuffleDeck(ctx.controller());
+        }));
+        // Toll : Each player must pay 500 Life Points to declare an attack.
+        add(r, new SimpleScript(82003859L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("toll", EffectType.CONTINUOUS)
+                        .attackTax((ctx, c) -> true, ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500,
+                                ctx -> ctx.payLifePoints(500)).build())));
+        // Gravekeeper's Servant : Your opponent must send 1 card from the top of their Deck to the Graveyard to declare an attack.
+        add(r, new SimpleScript(16762927L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("servant", EffectType.CONTINUOUS)
+                        .attackTax(Filters.controlledByOpponent(), ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(),
+                                ctx -> ctx.sendToGraveyard(ctx.state().player(ctx.controller()).deck().getFirst())).build())));
+    }
+
+    private static int megamorphDelta(EffectContext ctx) {
+        CardInstance m = ctx.equippedMonster(ctx.source());
+        if (m == null) return 0;
+        int orig = m.data.monster().atk(), mine = ctx.state().player(ctx.controller()).lifePoints(),
+                theirs = ctx.state().player(ctx.opponent()).lifePoints();
+        if (mine < theirs) return orig;                 // ×2
+        if (mine > theirs) return orig / 2 - orig;       // moitié
+        return 0;
+    }
+
+    private static List<CardInstance> wallShadows(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == WALL_SHADOW).toList();
+    }
+
+    /** Piège « monstre Invoqué Normalement ou par Flip par l'adversaire avec 500 ATK (ou DEF) ou moins : détruit ». */
+    private static SimpleScript summonTrap(long id, boolean byAtk) {
+        return SimpleScript.of(id, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> lowSummon(ctx, byAtk) != null)
+                .target(Targeting.exactly(1, (ctx, c) -> c == lowSummon(ctx, byAtk)))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build());
+    }
+
+    private static CardInstance lowSummon(EffectContext ctx, boolean byAtk) {
+        for (DuelEvent e : ctx.recentEvents()) {
+            if (e instanceof DuelEvent.Summoned s && s.player() == ctx.opponent()
+                    && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE
+                    || s.type() == com.ygocraft.engine.summon.SummonType.FLIP)) {
+                CardInstance c = ctx.state().card(s.uid());
+                if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                        && (byAtk ? ctx.effectiveAtk(c) : ctx.effectiveDef(c)) <= 500) return c;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Giant Germ / Nimble Momonga : détruit au combat et envoyé au Cimetière : effet {@code first}, puis Invocation
+     * Spéciale facultative d'autant d'exemplaires du Deck que voulu (choisis avant toute modification).
+     */
+    private static SimpleScript swarm(long id, EffectParts.Resolution first, BattlePosition position) {
+        return SimpleScript.of(id, EffectDefinition.builder("swarm", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
+                .resolve(ctx -> {
+                    List<CardInstance> copies = ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == id).toList();
+                    int room = 5 - (int) ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.sequence() < 5).count();
+                    List<CardInstance> chosen = copies.isEmpty() || room <= 0 ? List.of()
+                            : ctx.select("ygocraft.select.special_summon_any", copies, 0, Math.min(room, copies.size()));
+                    first.resolve(ctx);
+                    for (CardInstance c : chosen) ctx.specialSummon(c, ctx.controller(), position);
+                    if (!chosen.isEmpty()) ctx.shuffleDeck(ctx.controller());
+                }).build());
     }
 
     public static final long TOON_WORLD = 15259703L;
