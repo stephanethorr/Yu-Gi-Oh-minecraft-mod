@@ -16,7 +16,11 @@ import java.util.Set;
  */
 public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlistInDuels, DeckRules deckRules,
                            Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl,
-                           boolean requireClientMod) {
+                           boolean requireClientMod, com.ygocraft.core.duelist.DuelistSpawnRules.Settings duelists) {
+
+    public ServerConfig {
+        if (duelists == null) duelists = com.ygocraft.core.duelist.DuelistSpawnRules.Settings.DEFAULTS;
+    }
 
     /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */
     public record Unlock(String mode, LocalDate currentDate, LocalDate startRealDate, LocalDate startFormatDate,

@@ -89,7 +89,21 @@ public final class ServerConfigParser {
                 "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
 
         return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), rules, economy,
-                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true)), List.copyOf(w));
+                boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w)),
+                List.copyOf(w));
+    }
+
+    /** {@code duelists} : duellistes errants (villages : 2 à 4, partout : plafond par zone). */
+    private static com.ygocraft.core.duelist.DuelistSpawnRules.Settings duelists(JsonObject o, List<String> w) {
+        var d = com.ygocraft.core.duelist.DuelistSpawnRules.Settings.DEFAULTS;
+        int min = nonNegative(o, "village_min", d.villageMin(), w), max = nonNegative(o, "village_max", d.villageMax(), w);
+        if (min > 4 || max > 4) w.add("duelists : 4 duellistes au plus par village (valeur ramenée à 4)");
+        if (min > max) w.add("duelists.village_min > village_max : village_max = village_min");
+        var s = new com.ygocraft.core.duelist.DuelistSpawnRules.Settings(bool(o, "enabled", d.enabled()), min, max,
+                nonNegative(o, "wild_cap_per_zone", d.wildCapPerZone(), w), positive(o, "zone_radius", d.zoneRadius(), w),
+                positive(o, "wild_interval_seconds", d.wildIntervalSeconds(), w), chance(o, "wild_chance", d.wildChance(), w),
+                positive(o, "despawn_distance", d.despawnDistance(), w));
+        return s;
     }
 
     // ------------------------------------------------------------------ lecture tolérante

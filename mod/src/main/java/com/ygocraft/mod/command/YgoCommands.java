@@ -15,7 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code /ygo duel bot} : duel contre le bot de test, en solo ;</li>
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
- *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder].</li>
+ *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
+ *   <li>{@code /ygo duelist} (opérateurs) : fait venir un duelliste errant.</li>
  * </ul>
  * Chaque joueur utilise son deck actif (choisi dans le Classeur, onglet Decks), revalidé avant le duel ;
  * sans deck actif, un deck de prêt aléatoire (40 cartes jouables du catalogue). Le bot joue un deck aléatoire.
@@ -53,6 +54,14 @@ public final class YgoCommands {
                             var m = com.ygocraft.mod.entity.YgoEntities.spawnMerchant(p.level(), p.blockPosition(),
                                     p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
                             return reply(ctx.getSource(), m == null ? "ygocraft.merchant.failed" : "ygocraft.merchant.spawned");
+                        }))
+                .then(Commands.literal("duelist")                          // duelliste errant (opérateurs)
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(ctx -> {
+                            ServerPlayer p = ctx.getSource().getPlayerOrException();
+                            var d = com.ygocraft.mod.entity.YgoEntities.spawnDuelist(p.level(), p.blockPosition(),
+                                    p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND, null, null);
+                            return reply(ctx.getSource(), d == null ? "ygocraft.duelist.failed" : "ygocraft.duelist.spawned");
                         }))
                 .then(Commands.literal("binder").executes(ctx -> {        // obtenir un (nouveau) Classeur
                     ServerPlayer p = ctx.getSource().getPlayerOrException();

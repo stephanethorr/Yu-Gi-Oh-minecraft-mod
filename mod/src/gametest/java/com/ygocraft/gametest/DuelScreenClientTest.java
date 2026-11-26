@@ -552,6 +552,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.setScreen(() -> null);
             // ---------------------------------------------------------------- PNJ Marchand de boosters
             merchantSection(ctx, world);
+            // ---------------------------------------------------------------- Duellistes errants (bots)
+            duelistSection(ctx, world);
             // ---------------------------------------------------------------- onglet créatif, recettes, Table d'échange
             int recipes = world.getServer().computeOnServer(server -> {
                 int n = 0;
@@ -637,6 +639,107 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 server.getPlayerList().getPlayers().getFirst().level().getEntity(merchantId).discard());
         world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
                 .setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY));
+    }
+
+    /** Duellistes errants : personnages variés, nom affiché, apparition plafonnée, clic droit = duel contre le bot. */
+    private static void duelistSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> DuelManager.get().forfeit(server.getPlayerList().getPlayers().getFirst()));
+        ctx.waitTicks(10);
+        var roster = com.ygocraft.core.duelist.DuelistRoster.ALL;
+        int[] ids = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            clearDuelists(pl);                                       // ceux apparus naturellement pendant le test
+            var dir = pl.getDirection();
+            var side = dir.getClockWise();
+            int[] out = new int[3];
+            for (int i = 0; i < 3; i++) {
+                var pos = pl.blockPosition().relative(dir, 4).relative(side, (i - 1) * 2);
+                var d = com.ygocraft.mod.entity.YgoEntities.spawnDuelist(pl.level(), pos, pl.getYRot() + 180f,
+                        net.minecraft.world.entity.EntitySpawnReason.COMMAND, roster.get(new int[]{0, 1, 3}[i]), null);
+                out[i] = d == null ? -1 : d.getId();
+                if (d != null) d.setNoAi(true);                          // immobiles pour la capture
+            }
+            return out;
+        });
+        for (int id : ids) if (id < 0) throw new AssertionError("Un duelliste errant n'a pas pu apparaître");
+        ctx.waitFor(mc -> mc.level != null && java.util.Arrays.stream(ids).allMatch(id ->
+                mc.level.getEntity(id) instanceof com.ygocraft.mod.entity.DuelistEntity), 100);
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("42_duellistes_errants");
+        // personnages distincts (côté client aussi : même UUID → même personnage), nom affiché, pas blessable par un joueur
+        String flaws = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var level = pl.level();
+            StringBuilder sb = new StringBuilder();
+            java.util.Set<String> personas = new java.util.HashSet<>();
+            for (int id : ids) {
+                var d = (com.ygocraft.mod.entity.DuelistEntity) level.getEntity(id);
+                personas.add(d.persona().id());
+                if (d.getCustomName() == null || !d.getCustomName().getString().contains(d.persona().name())) sb.append(" nom absent;");
+                if (d.hurtServer(level, level.damageSources().playerAttack(pl), 50f)) sb.append(" blessé par un joueur;");
+                if (d.removeWhenFarAway(1000)) sb.append(" disparition vanilla;");
+            }
+            if (personas.size() != 3) sb.append(" personnages identiques ").append(personas).append(';');
+            return sb.toString();
+        });
+        if (!flaws.isEmpty()) throw new AssertionError("Duellistes errants :" + flaws);
+        String clientPersonas = ctx.computeOnClient(mc -> java.util.Arrays.stream(ids).mapToObj(id ->
+                ((com.ygocraft.mod.entity.DuelistEntity) mc.level.getEntity(id)).persona().id()).toList().toString());
+        String serverPersonas = world.getServer().computeOnServer(server -> java.util.Arrays.stream(ids).mapToObj(id ->
+                ((com.ygocraft.mod.entity.DuelistEntity) server.getPlayerList().getPlayers().getFirst().level().getEntity(id))
+                        .persona().id()).toList().toString());
+        if (!clientPersonas.equals(serverPersonas))
+            throw new AssertionError("Personnages client " + clientPersonas + " ≠ serveur " + serverPersonas);
+        world.getServer().runOnServer(server -> { for (int id : ids) server.getPlayerList().getPlayers().getFirst().level().getEntity(id).discard(); });
+
+        // apparition « sauvage » autour du joueur : jamais plus que le plafond de la zone
+        int[] wild = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            clearDuelists(pl);
+            var s = com.ygocraft.mod.config.ServerConfigLoader.get().duelists();
+            int spawned = 0;
+            for (int i = 0; i < 12; i++) if (com.ygocraft.mod.entity.DuelistSpawner.spawnWildNear(pl, 0.0, s) != null) spawned++;
+            int around = com.ygocraft.mod.entity.DuelistSpawner.wildAround(pl.level(), pl.blockPosition(), s.zoneRadius() + 48);
+            return new int[]{spawned, around, s.wildCapPerZone()};
+        });
+        System.out.println("[YGOCraft test] duellistes sauvages : apparus=" + wild[0] + ", présents=" + wild[1] + ", plafond=" + wild[2]);
+        if (wild[0] < 1 || wild[0] > wild[2]) throw new AssertionError("Apparition sauvage : " + wild[0] + " (plafond " + wild[2] + ")");
+        world.getServer().runOnServer(server -> clearDuelists(server.getPlayerList().getPlayers().getFirst()));
+
+        // clic droit = duel contre le bot, qui porte le nom du duelliste
+        int duelistId = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var d = com.ygocraft.mod.entity.YgoEntities.spawnDuelist(pl.level(), pl.blockPosition().relative(pl.getDirection(), 3),
+                    pl.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND, roster.get(2), null);
+            return d.getId();
+        });
+        String err = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            return ((com.ygocraft.mod.entity.DuelistEntity) pl.level().getEntity(duelistId)).challenge(pl);
+        });
+        if (err != null) throw new AssertionError("Défi du duelliste refusé : " + err);
+        ctx.waitForScreen(DuelScreen.class);
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("43_duel_contre_duelliste");
+        var running = world.getServer().computeOnServer(server -> DuelManager.get().running());
+        if (running.size() != 1 || !running.getFirst().names().contains(roster.get(2).name()))
+            throw new AssertionError("Le bot doit porter le nom du duelliste : " + running);
+        boolean inDuel = world.getServer().computeOnServer(server -> ((com.ygocraft.mod.entity.DuelistEntity)
+                server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId)).isInDuel());
+        if (!inDuel) throw new AssertionError("Le duelliste doit être marqué en duel");
+        world.getServer().runOnServer(server -> DuelManager.get().forfeit(server.getPlayerList().getPlayers().getFirst()));
+        ctx.waitTicks(40);
+        boolean free = world.getServer().computeOnServer(server -> !((com.ygocraft.mod.entity.DuelistEntity)
+                server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId)).isInDuel());
+        if (!free) throw new AssertionError("Le duelliste reste bloqué en duel après l'abandon");
+        ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId).discard());
+    }
+
+    private static void clearDuelists(net.minecraft.server.level.ServerPlayer pl) {
+        pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class, pl.getBoundingBox().inflate(256))
+                .forEach(net.minecraft.world.entity.Entity::discard);
     }
 
     /** Fait avancer les phases (et les tours) jusqu'à notre Battle Phase avec au moins un monstre en ATK. */

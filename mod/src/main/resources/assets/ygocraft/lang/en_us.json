@@ -473,5 +473,19 @@
   "ygocraft.merchant.spawned": "A Booster Merchant has arrived.",
   "ygocraft.merchant.failed": "The Booster Merchant could not appear here.",
   "ygocraft.merchant.removed": "The Booster Merchant has left.",
-  "ygocraft.merchant.op_only": "Only server operators can summon a Booster Merchant."
+  "ygocraft.merchant.op_only": "Only server operators can summon a Booster Merchant.",
+  "entity.ygocraft.duelist": "Wandering Duelist",
+  "entity.ygocraft.duelist.named": "%s, %s",
+  "ygocraft.duelist.archetype.dragon": "Dragon Tamer",
+  "ygocraft.duelist.archetype.spellcaster": "Moon Sorceress",
+  "ygocraft.duelist.archetype.warrior": "Iron Warrior",
+  "ygocraft.duelist.archetype.fiend": "Shadow Warlock",
+  "ygocraft.duelist.archetype.aqua": "Tide Sailor",
+  "ygocraft.duelist.archetype.machine": "Scrap Mechanic",
+  "ygocraft.duelist.archetype.plant": "Forest Druid",
+  "ygocraft.duelist.archetype.pyro": "Flame Juggler",
+  "ygocraft.duelist.accepted": "%s accepts your challenge. Duel!",
+  "ygocraft.duelist.error.busy": "This duelist is already in a duel.",
+  "ygocraft.duelist.spawned": "A wandering duelist has arrived.",
+  "ygocraft.duelist.failed": "No duelist could appear here."
 }

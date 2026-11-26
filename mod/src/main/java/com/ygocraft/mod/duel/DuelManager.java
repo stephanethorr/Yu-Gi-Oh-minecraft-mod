@@ -222,15 +222,25 @@ public final class DuelManager {
         }
     }
 
-    public String startBotDuel(ServerPlayer player) {
+    public String startBotDuel(ServerPlayer player) { return startBotDuel(player, "Bot"); }
+
+    /** Duel contre le bot, qui porte le nom {@code botName} (duelliste errant). @return null si commencé, sinon clé d'erreur */
+    public String startBotDuel(ServerPlayer player, String botName) {
         if (isBusy(player.getUUID())) return "ygocraft.command.error.busy";
         if (!hasCards()) return "ygocraft.command.error.no_cards";
         SplittableRandom rng = new SplittableRandom();
         DuelDeck deck = deckFor(player, rng);
         if (deck == null) return "ygocraft.deck.error.duel_refused";
         start(player.level().getServer(), player.getUUID(), player.getName().getString(),
-                UUID.randomUUID(), "Bot", deck, randomDeck(rng), true);
+                UUID.randomUUID(), botName, deck, randomDeck(rng), true);
         return null;
+    }
+
+    /** Abandon du duel en cours de ce joueur (s'il en a un). */
+    public void forfeit(ServerPlayer player) {
+        String id = duelOf.get(player.getUUID());
+        DuelSession s = id == null ? null : duels.get(id);
+        if (s != null) dispatch(s.forfeit(player.getUUID(), player.level().getServer().getTickCount()));
     }
 
     public String spectatePlayer(ServerPlayer viewer, ServerPlayer duelist) {

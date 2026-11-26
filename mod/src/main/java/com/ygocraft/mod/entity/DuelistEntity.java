@@ -1,0 +1,114 @@
+package com.ygocraft.mod.entity;
+
+import com.ygocraft.core.duelist.DuelistPersona;
+import com.ygocraft.core.duelist.DuelistRoster;
+import com.ygocraft.core.duelist.DuelistSpawnRules;
+import com.ygocraft.mod.duel.DuelManager;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+import java.util.UUID;
+
+/**
+ * Duelliste errant : PNJ humanoïde qui se promène (villages et partout ailleurs, toutes dimensions). Son personnage
+ * (nom, archétype, tenue) est tiré de son UUID ({@link DuelistRoster}). Clic droit = duel contre le bot ; pendant le
+ * duel il s'arrête et regarde son adversaire, et refuse les autres défis. Un joueur ne peut pas le blesser (les
+ * autres dangers — lave, vide… — oui). Il repart quand plus aucun joueur n'est proche ({@code duelists.despawn_distance}).
+ */
+public class DuelistEntity extends PathfinderMob {
+    /** Village d'attache (null = errant) : il y revient s'il s'en éloigne trop. Non sauvegardé (recalculé). */
+    private BlockPos home;
+    private UUID opponent;
+
+    public DuelistEntity(EntityType<? extends DuelistEntity> type, Level level) {
+        super(type, level);
+    }
+
+    public DuelistPersona persona() { return DuelistRoster.forUuid(getUUID()); }
+
+    /** Nom affiché : « Kael Ravel, Dompteur de dragons » (nom propre + archétype traduit). */
+    public void applyName() {
+        DuelistPersona p = persona();
+        setCustomName(Component.translatable("entity.ygocraft.duelist.named", p.name(), Component.translatable(p.archetypeKey())));
+        setCustomNameVisible(true);
+    }
+
+    public void setHome(BlockPos home) { this.home = home; }
+    public BlockPos home() { return home; }
+    public boolean isInDuel() { return opponent != null; }
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
+        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8f));
+        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
+        if (player instanceof ServerPlayer sp && hand == InteractionHand.MAIN_HAND) challenge(sp);
+        return InteractionResult.SUCCESS_SERVER;
+    }
+
+    /** Clic droit d'un joueur (côté serveur) : duel contre le bot. @return null si le duel a commencé, sinon la clé d'erreur */
+    public String challenge(ServerPlayer sp) {
+        String err;
+        if (isInDuel() && !sp.getUUID().equals(opponent)) err = "ygocraft.duelist.error.busy";
+        else err = DuelManager.get().startBotDuel(sp, persona().name());
+        if (err != null) {
+            sp.sendSystemMessage(Component.translatable(err));
+            return err;
+        }
+        opponent = sp.getUUID();
+        getNavigation().stop();
+        sp.sendSystemMessage(Component.translatable("ygocraft.duelist.accepted", persona().name()));
+        return null;
+    }
+
+    // ------------------------------------------------------------------ comportement
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(level() instanceof ServerLevel level)) return;
+        if (opponent != null) {
+            ServerPlayer p = level.getServer().getPlayerList().getPlayer(opponent);
+            if (p == null || !DuelManager.get().isBusy(opponent)) {
+                opponent = null;                                             // duel terminé
+            } else {
+                getNavigation().stop();                                      // immobile pendant le duel
+                getLookControl().setLookAt(p, 30f, 30f);
+            }
+        }
+        if (tickCount % 100 == 0) {
+            var s = com.ygocraft.mod.config.ServerConfigLoader.get().duelists();
+            Player near = level.getNearestPlayer(this, s.despawnDistance());
+            if (near == null && DuelistSpawnRules.shouldDespawn(Double.MAX_VALUE, isInDuel(), s)) { discard(); return; }
+            if (home != null && opponent == null && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 40 * 40)
+                getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.6);   // rentre au village
+        }
+    }
+
+    /** Les joueurs ne peuvent pas le blesser (un duelliste ne se bat qu'aux cartes). */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        if (source.getEntity() instanceof Player) return false;
+        return super.hurtServer(level, source, amount);
+    }
+
+    @Override public boolean removeWhenFarAway(double distance) { return false; }   // géré dans aiStep (réglable)
+}

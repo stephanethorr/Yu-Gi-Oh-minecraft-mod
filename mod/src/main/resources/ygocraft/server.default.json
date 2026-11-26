@@ -82,6 +82,18 @@
     "max_requests_per_second": 10
   },
 
+  "duelists": {
+    "_comment": "Duellistes errants (PNJ, clic droit = duel contre le bot). Chaque village en a toujours entre village_min et village_max (4 au plus) ; ailleurs, dans toutes les dimensions, un duelliste apparaît parfois près d'un joueur (wild_chance toutes les wild_interval_seconds), sans dépasser wild_cap_per_zone duellistes errants dans un rayon de zone_radius blocs. Ils repartent quand aucun joueur n'est à moins de despawn_distance blocs.",
+    "enabled": true,
+    "village_min": 2,
+    "village_max": 4,
+    "wild_cap_per_zone": 2,
+    "zone_radius": 64,
+    "wild_interval_seconds": 30,
+    "wild_chance": 0.25,
+    "despawn_distance": 96
+  },
+
   "client_requirement": {
     "_comment": "required = un joueur sans le mod (ou avec un protocole différent) est refusé à la connexion, avec ce lien.",
     "required": true,

@@ -473,5 +473,19 @@
   "ygocraft.merchant.spawned": "Un Marchand de boosters est arrivé.",
   "ygocraft.merchant.failed": "Le Marchand de boosters ne peut pas apparaître ici.",
   "ygocraft.merchant.removed": "Le Marchand de boosters est parti.",
-  "ygocraft.merchant.op_only": "Seuls les opérateurs du serveur peuvent faire venir un Marchand de boosters."
+  "ygocraft.merchant.op_only": "Seuls les opérateurs du serveur peuvent faire venir un Marchand de boosters.",
+  "entity.ygocraft.duelist": "Duelliste errant",
+  "entity.ygocraft.duelist.named": "%s, %s",
+  "ygocraft.duelist.archetype.dragon": "Dompteur de dragons",
+  "ygocraft.duelist.archetype.spellcaster": "Sorcière de la lune",
+  "ygocraft.duelist.archetype.warrior": "Guerrier de fer",
+  "ygocraft.duelist.archetype.fiend": "Démoniste des ombres",
+  "ygocraft.duelist.archetype.aqua": "Marin des marées",
+  "ygocraft.duelist.archetype.machine": "Mécano de la ferraille",
+  "ygocraft.duelist.archetype.plant": "Druide des forêts",
+  "ygocraft.duelist.archetype.pyro": "Jongleur de flammes",
+  "ygocraft.duelist.accepted": "%s relève votre défi. Duel !",
+  "ygocraft.duelist.error.busy": "Ce duelliste est déjà en duel.",
+  "ygocraft.duelist.spawned": "Un duelliste errant est arrivé.",
+  "ygocraft.duelist.failed": "Aucun duelliste ne peut apparaître ici."
 }

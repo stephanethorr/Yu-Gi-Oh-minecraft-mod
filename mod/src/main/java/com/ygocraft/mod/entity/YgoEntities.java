@@ -14,7 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 
-/** Entités du mod : le marchand de boosters (et, plus tard, les duellistes errants). */
+/** Entités du mod : le marchand de boosters et les duellistes errants. */
 public final class YgoEntities {
     private YgoEntities() {}
 
@@ -25,8 +25,38 @@ public final class YgoEntities {
             EntityType.Builder.<MerchantEntity>of(MerchantEntity::new, MobCategory.MISC)
                     .sized(0.6f, 1.95f).fireImmune().clientTrackingRange(10).build(MERCHANT_KEY));
 
+    private static final ResourceKey<EntityType<?>> DUELIST_KEY =
+            ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, "duelist"));
+
+    /** Duelliste errant (PNJ, clic droit = duel contre le bot). */
+    public static final EntityType<DuelistEntity> DUELIST = Registry.register(BuiltInRegistries.ENTITY_TYPE, DUELIST_KEY,
+            EntityType.Builder.<DuelistEntity>of(DuelistEntity::new, MobCategory.MISC)
+                    .sized(0.6f, 1.95f).clientTrackingRange(10).build(DUELIST_KEY));
+
     public static void init() {
         FabricDefaultAttributeRegistry.register(MERCHANT, Mob.createMobAttributes());
+        FabricDefaultAttributeRegistry.register(DUELIST, Mob.createMobAttributes()
+                .add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.3));
+        DuelistSpawner.init();
+    }
+
+    /**
+     * Fait apparaître un duelliste. @param persona personnage voulu (null = au hasard, selon l'UUID)
+     * @param home village d'attache (null = errant) @return le duelliste, ou null si impossible
+     */
+    public static DuelistEntity spawnDuelist(ServerLevel level, BlockPos pos, float yaw, EntitySpawnReason reason,
+                                             com.ygocraft.core.duelist.DuelistPersona persona, BlockPos home) {
+        DuelistEntity d = DUELIST.create(level, reason);
+        if (d == null) return null;
+        if (persona != null) d.setUUID(com.ygocraft.core.duelist.DuelistRoster.uuidFor(persona,
+                new java.util.SplittableRandom(level.getRandom().nextLong())));
+        d.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, 0f);
+        d.setYHeadRot(yaw);
+        d.setYBodyRot(yaw);
+        d.setHome(home);
+        d.applyName();
+        level.addFreshEntity(d);
+        return d;
     }
 
     /** Fait apparaître un marchand, tourné vers {@code yaw}. @return le marchand, ou null si impossible */

@@ -102,6 +102,102 @@ public final class EntityArt {
         return s.img;
     }
 
+    /**
+     * Duelliste errant (personnage ORIGINAL, {@link com.ygocraft.core.duelist.DuelistRoster}) : tenue aux couleurs de son
+     * personnage + un accessoire propre à son archétype (écharpe, chapeau pointu, casque, capuche, bandana, lunettes,
+     * couronne de feuilles, mèches de feu) et un petit Duel Disk au bras gauche.
+     */
+    static BufferedImage duelist(com.ygocraft.core.duelist.DuelistPersona p) {
+        Skin s = new Skin();
+        int skin = p.skin(), hair = p.hair(), coat = p.coat(), accent = p.accent(), pants = p.pants(), boots = p.boots(),
+                white = 0xF2F2F2, eye = 0x2A2A40;
+        s.box(0, 0, 8, 8, 8, skin, 6);
+        s.rect(8, 0, 8, 8, hair, 8);
+        s.rect(24, 8, 8, 8, hair, 8);
+        s.rect(0, 8, 8, 4, hair, 8);
+        s.rect(16, 8, 8, 4, hair, 8);
+        s.rect(8, 8, 8, 2, hair, 8);
+        s.px(9, 12, white); s.px(10, 12, eye); s.px(13, 12, eye); s.px(14, 12, white);
+        s.rect(9, 11, 2, 1, shade(hair, -10), 0); s.rect(13, 11, 2, 1, shade(hair, -10), 0);
+        s.rect(11, 13, 2, 1, shade(skin, -25), 0);
+        s.rect(10, 14, 4, 1, shade(skin, -60), 0);
+        // corps : veste, bordure centrale, ceinture à boucle (porte-deck), bas de veste
+        s.box(16, 16, 8, 12, 4, coat, 8);
+        s.rect(23, 20, 2, 12, accent, 8);
+        s.band(16, 16, 8, 12, 4, 0, 0, shade(coat, -30), 4);           // col
+        s.band(16, 16, 8, 12, 4, 7, 8, 0x2A2420, 6);                   // ceinture
+        s.rect(26, 27, 2, 2, accent, 0);                               // porte-deck
+        s.band(16, 16, 8, 12, 4, 10, 11, shade(coat, -25), 6);
+        for (int[] a : new int[][]{{40, 16}, {32, 48}}) {
+            s.box(a[0], a[1], 4, 12, 4, coat, 8);
+            s.band(a[0], a[1], 4, 12, 4, 7, 7, accent, 6);
+            s.band(a[0], a[1], 4, 12, 4, 9, 11, skin, 6);
+            s.rect(a[0] + 8, a[1], 4, 4, skin, 6);
+        }
+        // Duel Disk au bras gauche (avant-bras) : plateau gris et pastille de la couleur d'accent
+        s.band(32, 48, 4, 12, 4, 5, 6, 0x9AA0A8, 6);
+        s.rect(36, 57, 2, 1, accent, 0);
+        for (int[] l : new int[][]{{0, 16}, {16, 48}}) {
+            s.box(l[0], l[1], 4, 12, 4, pants, 8);
+            s.band(l[0], l[1], 4, 12, 4, 8, 11, boots, 8);
+            s.rect(l[0] + 8, l[1], 4, 4, shade(boots, -20), 4);
+        }
+        // accessoire d'archétype (couche « chapeau » de la tête ou détail du corps)
+        switch (p.archetype()) {
+            case "dragon" -> {                                         // écharpe à écailles + griffe sur la poitrine
+                s.band(16, 16, 8, 12, 4, 0, 1, accent, 10);
+                s.px(20, 22, white); s.px(21, 23, white); s.px(19, 23, white);
+                s.band(32, 0, 8, 8, 8, 1, 1, accent, 6);               // bandeau
+            }
+            case "spellcaster" -> {                                    // chapeau pointu étoilé
+                s.rect(40, 0, 8, 8, coat, 6);
+                s.band(32, 0, 8, 8, 8, 0, 2, coat, 6);
+                s.band(32, 0, 8, 8, 8, 3, 3, accent, 6);
+                s.px(42, 2, accent); s.px(45, 5, accent); s.px(21, 21, accent); s.px(18, 25, accent);
+            }
+            case "warrior" -> {                                        // casque de fer, épaulettes
+                s.rect(40, 0, 8, 8, 0x9CA3AB, 10);
+                s.band(32, 0, 8, 8, 8, 0, 2, 0x9CA3AB, 10);
+                s.rect(43, 8, 2, 4, 0x9CA3AB, 6);                      // nasal (devant)
+                s.band(40, 16, 4, 12, 4, 0, 1, 0xB8BEC6, 8);
+                s.band(32, 48, 4, 12, 4, 0, 1, 0xB8BEC6, 8);
+            }
+            case "fiend" -> {                                          // capuche sombre, yeux rouges
+                s.rect(40, 0, 8, 8, coat, 6);
+                s.band(32, 0, 8, 8, 8, 0, 7, coat, 6);
+                s.rect(40, 8, 8, 2, coat, 6);
+                s.rect(40, 8, 1, 8, coat, 6); s.rect(47, 8, 1, 8, coat, 6);
+                for (int y = 10; y < 16; y++) for (int x = 41; x < 47; x++) s.img.setRGB(x, y, 0);
+                s.px(10, 12, accent); s.px(13, 12, accent);
+            }
+            case "aqua" -> {                                           // bandana rayé
+                s.band(32, 0, 8, 8, 8, 0, 1, accent, 4);
+                s.rect(40, 0, 8, 8, accent, 4);
+                s.band(16, 16, 8, 12, 4, 3, 3, 0xF2F2F2, 2);
+                s.band(16, 16, 8, 12, 4, 5, 5, 0xF2F2F2, 2);
+            }
+            case "machine" -> {                                        // lunettes de mécano sur le front, salopette
+                s.band(32, 0, 8, 8, 8, 2, 2, 0x3A2A1A, 2);
+                s.rect(41, 9, 2, 2, accent, 0); s.rect(45, 9, 2, 2, accent, 0);
+                s.rect(19, 21, 2, 6, pants, 6); s.rect(25, 21, 2, 6, pants, 6);
+            }
+            case "plant" -> {                                          // couronne de feuilles
+                s.band(32, 0, 8, 8, 8, 0, 0, 0x4E8A2C, 12);
+                for (int x = 40; x < 48; x += 2) s.px(x, 8, 0x6BB03A);
+                s.px(43, 7, accent); s.px(44, 7, accent);
+                s.band(16, 16, 8, 12, 4, 2, 2, 0x6BB03A, 10);
+            }
+            case "pyro" -> {                                           // mèches de feu, flammes brodées
+                s.rect(40, 0, 8, 8, hair, 14);
+                s.band(32, 0, 8, 8, 8, 0, 0, accent, 14);
+                for (int x = 40; x < 48; x += 3) s.px(x, 8, accent);
+                s.px(19, 26, accent); s.px(20, 25, accent); s.px(27, 26, accent); s.px(26, 25, accent);
+            }
+            default -> { }
+        }
+        return s.img;
+    }
+
     /** Œuf du marchand (16×16) : œuf violet du manteau, taches dorées, petite pièce « œil » au centre. */
     static BufferedImage merchantEgg() {
         BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
@@ -126,6 +222,8 @@ public final class EntityArt {
         Path f = assets.resolve("textures/entity/merchant.png");
         Files.createDirectories(f.getParent());
         ImageIO.write(merchant(), "png", f.toFile());
+        for (var p : com.ygocraft.core.duelist.DuelistRoster.ALL)
+            ImageIO.write(duelist(p), "png", assets.resolve(p.texturePath()).toFile());
         Path egg = assets.resolve("textures/item/merchant_summoner.png");
         ImageIO.write(merchantEgg(), "png", egg.toFile());
         Files.writeString(assets.resolve("models/item/merchant_summoner.json"),
