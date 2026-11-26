@@ -451,5 +451,9 @@
   "ygocraft.deck.error.duel_refused": "Duel refused: fix your active deck in the Binder (Decks tab), or clear it to use a loaner deck.",
   "ygocraft.deck.error.opponent_invalid": "%s's active deck is not valid: duel cancelled.",
   "ygocraft.deck.using": "Using deck \"%s\".",
-  "ygocraft.deck.loaner": "No active deck: random loaner deck. Build your deck in the Binder (Decks tab)."
+  "ygocraft.deck.loaner": "No active deck: random loaner deck. Build your deck in the Binder (Decks tab).",
+  "ygocraft.select.special_summon_any": "Choose the monsters to Special Summon (any number)",
+  "ygocraft.select.messenger_upkeep": "Messenger of Peace: pay 100 LP or destroy this card?",
+  "ygocraft.option.pay_100_lp": "Pay 100 LP",
+  "ygocraft.option.destroy_this": "Destroy the card"
 }

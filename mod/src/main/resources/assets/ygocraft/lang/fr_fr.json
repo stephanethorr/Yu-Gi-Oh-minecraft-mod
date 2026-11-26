@@ -451,5 +451,9 @@
   "ygocraft.deck.error.duel_refused": "Duel refusé : corrigez votre deck actif dans le Classeur (onglet Decks), ou retirez-le pour utiliser un deck de prêt.",
   "ygocraft.deck.error.opponent_invalid": "Le deck actif de %s n'est pas valide : duel annulé.",
   "ygocraft.deck.using": "Deck utilisé : « %s ».",
-  "ygocraft.deck.loaner": "Aucun deck actif : deck de prêt aléatoire. Construisez votre deck dans le Classeur (onglet Decks)."
+  "ygocraft.deck.loaner": "Aucun deck actif : deck de prêt aléatoire. Construisez votre deck dans le Classeur (onglet Decks).",
+  "ygocraft.select.special_summon_any": "Choisissez les monstres à Invoquer Spécialement (autant que vous voulez)",
+  "ygocraft.select.messenger_upkeep": "Messenger of Peace : payer 100 LP ou détruire cette carte ?",
+  "ygocraft.option.pay_100_lp": "Payer 100 LP",
+  "ygocraft.option.destroy_this": "Détruire la carte"
 }

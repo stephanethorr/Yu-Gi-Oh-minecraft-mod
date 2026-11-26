@@ -27,3 +27,16 @@ Aucun (étape 22f). Corrigés depuis l'audit :
   Synchro, Xyz ; Lien toujours en Attaque).
 - **Pile ou face annoncé** par le joueur (Time Wizard, Jirai Gumo) avant le lancer.
 - **Two-Pronged Attack** au texte actuel : cible 2 de vos monstres et 1 monstre adverse (ciblage vérifié).
+
+## Spell Ruler (MRL) — en cours (étape 22h4)
+
+Lots A et B scriptés (`MrlScripts`, tests `MrlBatchATest` / `MrlBatchBTest`). Choix d'implémentation à revoir lors
+de l'audit final de l'extension :
+
+- **Karate Man** : « l'ATK d'origine devient le double » est appliqué comme un bonus égal à l'ATK d'origine jusqu'à la
+  fin du tour (même résultat, sauf avec un effet qui lirait l'ATK d'origine, ex. Megamorph sur ce monstre).
+- **Megamorph** : « l'ATK devient le double / la moitié de l'ATK d'origine » est appliqué comme un modificateur
+  continu (écart avec l'ATK d'origine) ; les autres bonus s'y ajoutent.
+- **Messenger of Peace** : l'entretien (payer 100 LP ou détruire la carte) passe par un déclencheur en Standby Phase.
+- **Giant Germ / Nimble Momonga** : les exemplaires à Invoquer sont choisis juste avant les dommages / le gain de LP
+  (le résultat est le même, l'ordre d'application suit le texte).
