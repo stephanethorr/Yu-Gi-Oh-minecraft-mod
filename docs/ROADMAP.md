@@ -203,7 +203,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         poussée), sans IA (immobile, ne disparaît pas), clic droit = même écran que la boutique ; seuls les OP le font
         apparaître (œuf d'apparition réservé aux opérateurs / commande /ygo merchant), retiré par un OP accroupi ;
         modèle humanoïde avec tenue de marchand originale ; captures.
-23. [ ] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
+23. [x] **Duellistes errants (bots)** : des PNJ duellistes apparaissent dans le monde et se promènent ; clic droit =
         défi. Découpage :
         - [x] 23a : entité « Duelliste » (modèle humanoïde, apparition naturelle réglable dans server.json, nom et
               tenue au hasard parmi des personnages ORIGINAUX inspirés des archétypes de duellistes — pas de copie de
@@ -219,7 +219,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [x] 23d : duellistes dans un VRAI village, vérifiés en jeu (test client : village placé par commande, 2 à 4
               duellistes y apparaissent et y restent, pas plus de 4 même après plusieurs passages) ; niveau du bot
               affiché sur l'écran de duel (pas seulement dans le chat).
-        - [ ] 23e : **boutique — achat groupé** (demandé le 2026-11-26) : boutons x1, x5, x10 et x Max (autant que le
+        - [x] 23e : **boutique — achat groupé** (demandé le 2026-11-26) : boutons x1, x5, x10 et x Max (autant que le
               solde le permet, 50 au plus) ; boutons grisés si l'argent manque ; tout le lot revérifié par le serveur
               (tout ou rien) ; ouverture groupée lisible (cartes identiques regroupées « ×N », les plus rares d'abord) ;
               booster scellé en main : clic droit = en ouvrir 1, Maj + clic droit = ouvrir toute la pile ; tests + captures.
