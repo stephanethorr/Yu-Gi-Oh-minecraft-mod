@@ -58,6 +58,12 @@ public final class ClientCardData {
         return cannotNormalSummon(id) && (en.contains("by Tributing") || en.contains("Special Summoned (from your hand)"));
     }
 
+    /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */
+    public static synchronized boolean selfSpecialFromHand(long id) {
+        String en = englishText(id);
+        return !cannotNormalSummon(id) && en.contains("Special Summon this card (from your hand)");
+    }
+
     private static String englishText(long id) {
         if (raw == null) load();
         JsonObject c = raw.get(id);

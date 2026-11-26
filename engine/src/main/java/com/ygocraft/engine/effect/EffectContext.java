@@ -67,6 +67,9 @@ public interface EffectContext {
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
     void changePosition(CardInstance c, BattlePosition position);
 
+    /** Monstres que {@code killer} a détruits au combat ce tour-ci et qui sont (encore) au Cimetière (Vampire Baby, Sword Hunter). */
+    List<CardInstance> destroyedByBattleThisTurn(CardInstance killer);
+
     /** Le joueur saute sa prochaine {@code phase} (DRAW : Time Seal ; STANDBY : Solomon's Lawbook). */
     void skipNextPhase(int player, com.ygocraft.engine.phase.Phase phase);
 

@@ -712,7 +712,8 @@ public final class DuelScreen extends Screen {
         if (myOpenTurn && info != null) {
             boolean main = phase.startsWith("MAIN");
             boolean nomi = ClientCardData.cannotNormalSummon(c.cardId());
-            if (c.zone() == ZoneType.HAND && main && info.isMonster() && nomi && ClientCardData.tributeProcedure(c.cardId()))
+            if (c.zone() == ZoneType.HAND && main && info.isMonster()
+                    && ((nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = SummonRules.tributesRequired(info.level());

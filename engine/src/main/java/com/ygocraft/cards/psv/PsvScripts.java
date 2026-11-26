@@ -32,6 +32,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Lot D (phases sautées, Équipements, résurrections) : Time Seal, Solomon's Lawbook, Gamble, 7 Completed, Invitation
  * to a Dark Sleep, Gearfried the Iron Knight, Type Zero Magic Crusher, Dust Tornado, Premature Burial, Call of the
  * Haunted, Monster Recovery.</p>
+ * <p>Lot E (procédures et combat) : The Fiend Megacyber, Deepsea Warrior, The Legendary Fisherman, Bombardment Beetle,
+ * Vampire Baby, Sword Hunter, Morphing Jar #2.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -44,6 +46,7 @@ public final class PsvScripts {
         registerBatchB(r);
         registerBatchC(r);
         registerBatchD(r);
+        registerBatchE(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -400,7 +403,108 @@ public final class PsvScripts {
                 }).build()));
     }
 
+    static final long UMI = 22702055L;
+
+    /** Lot E : Invocation Spéciale intrinsèque, immunités liées à Umi, monstres détruits au combat, excavation. */
+    static void registerBatchE(CardScriptRegistry r) {
+        // The Fiend Megacyber — If your opponent controls at least 2 more monsters than you do, you can Special Summon this
+        // card (from your hand). (Invocation Spéciale intrinsèque : sans chaîne)
+        add(r, SimpleScript.of(66362965L, EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                .handSpecialSummon((ctx, mats) -> mats.isEmpty()
+                        && ctx.state().player(1 - ctx.controller()).monsters().size() >= ctx.state().player(ctx.controller()).monsters().size() + 2)
+                .build()));
+        // Deepsea Warrior — As long as "Umi" is face-up on the field, this card is unaffected by any Spell Cards.
+        add(r, SimpleScript.of(24128274L, EffectDefinition.builder("umi", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS, (ctx, c) -> c == ctx.source() && umiOnField(ctx)).build()));
+        // The Legendary Fisherman — While "Umi" is on the field, this card is unaffected by Spell effects and cannot be
+        // targeted for attacks, but does not prevent your opponent from attacking you directly.
+        add(r, new SimpleScript(3643300L, List.of(
+                EffectDefinition.builder("umi", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS, (ctx, c) -> c == ctx.source() && umiOnField(ctx)).build(),
+                EffectDefinition.builder("hidden", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_BE_ATTACKED, (ctx, c) -> c == ctx.source() && umiOnField(ctx)).build())));
+        // Bombardment Beetle — FLIP: Pick up and see 1 face-down Defense Position Monster Card on your opponent's side of
+        // the field. If it is an Effect Monster, destroy it (its Flip Effect is not activated), and if the card is not,
+        // return it to its original position. (la carte est montrée ; son propriétaire la connaît déjà)
+        add(r, SimpleScript.of(57409948L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            List<CardInstance> hidden = ctx.state().player(ctx.opponent()).monsters().stream()
+                    .filter(m -> m.position() == BattlePosition.FACE_DOWN_DEFENSE).toList();
+            if (hidden.isEmpty()) return;
+            CardInstance seen = ctx.select("ygocraft.select.look_face_down", hidden, 1, 1).getFirst();
+            ctx.reveal(seen);
+            if (ctx.isEffectMonster(seen)) ctx.destroy(seen);
+        }).build()));
+        // Vampire Baby — At the end of the Battle Phase, if this card destroyed a monster by battle and sent it to the
+        // Graveyard this turn: You can Special Summon that monster to your side of the field.
+        add(r, SimpleScript.of(56387350L, EffectDefinition.builder("revive", EffectType.TRIGGER).optional()
+                .when((ctx, e) -> endOfBattlePhase(e) && faceUpOnField(ctx.source()))
+                .condition(ctx -> !vampireVictims(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .resolve(ctx -> {
+                    List<CardInstance> victims = vampireVictims(ctx);
+                    if (victims.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance v = victims.size() == 1 ? victims.getFirst()
+                            : ctx.select("ygocraft.select.special_summon", victims, 1, 1).getFirst();
+                    ctx.specialSummon(v, ctx.controller(), ctx.choosePosition(v));
+                }).build()));
+        // Sword Hunter — At the end of the Battle Phase, if this card destroyed a monster(s) by battle and sent it to the
+        // Graveyard this Battle Phase: Equip all those monsters from the Graveyard to this card as an Equip Spell Card(s)
+        // with this effect. ● The equipped monster gains 200 ATK.
+        add(r, SimpleScript.of(51345461L, EffectDefinition.builder("trophies", EffectType.TRIGGER)
+                .when((ctx, e) -> endOfBattlePhase(e) && faceUpOnField(ctx.source()) && !ctx.destroyedByBattleThisTurn(ctx.source()).isEmpty())
+                .resolve(ctx -> {
+                    for (CardInstance v : ctx.destroyedByBattleThisTurn(ctx.source())) {
+                        if (!faceUpOnField(ctx.source()) || ctx.state().player(ctx.controller()).freeSpellTrapZone() < 0) break;
+                        if (ctx.equipMonster(v, ctx.source())) ctx.adjustEquipBonus(v, 200, 0);
+                    }
+                }).build()));
+        // Morphing Jar #2 — FLIP: Shuffle all monsters on the field into the Deck. Then, each player excavates cards from
+        // the top of their Deck, until they excavate the same number of monsters they shuffled into their Main Deck. Special
+        // Summon all excavated Level 4 or lower monsters in face-down Defense Position, also send the remaining cards to the
+        // Graveyard.
+        add(r, SimpleScript.of(79106360L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            int[] shuffled = new int[2];
+            for (CardInstance m : ctx.state().monstersOnField()) {
+                if (!m.data.isExtraDeck()) shuffled[m.owner]++;              // Fusions : Extra Deck, pas le Main Deck
+                ctx.sendToDeckTop(m);
+            }
+            for (int p = 0; p < 2; p++) ctx.shuffleDeck(p);
+            for (int p = 0; p < 2; p++) {
+                List<CardInstance> deck = ctx.state().player(p).deck();
+                List<CardInstance> excavated = new ArrayList<>();
+                int monsters = 0;
+                for (CardInstance c : deck) {
+                    if (monsters >= shuffled[p]) break;
+                    excavated.add(c);
+                    if (c.data.isMonster()) monsters++;
+                }
+                for (CardInstance c : excavated) ctx.reveal(c);
+                for (CardInstance c : excavated) {
+                    boolean summon = c.data.isMonster() && c.data.monster().level() <= 4 && !c.data.isExtraDeck()
+                            && ctx.canBeSpecialSummoned(c) && ctx.state().player(p).freeMonsterZone() >= 0;
+                    if (!summon || !ctx.specialSummon(c, p, BattlePosition.FACE_DOWN_DEFENSE)) ctx.sendToGraveyard(c);
+                }
+            }
+        }).build()));
+    }
+
     // =============================================================================================== aides
+
+    private static boolean umiOnField(EffectContext ctx) {
+        for (int p = 0; p < 2; p++) {
+            CardInstance f = ctx.state().player(p).fieldZone();
+            if (f != null && f.isFaceUp() && f.data.id() == UMI) return true;
+        }
+        return false;
+    }
+
+    private static boolean endOfBattlePhase(com.ygocraft.engine.event.DuelEvent e) {
+        return e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
+                && p.phase() == com.ygocraft.engine.phase.Phase.BATTLE && p.step() == com.ygocraft.engine.phase.BattleStep.END;
+    }
+
+    private static List<CardInstance> vampireVictims(EffectContext ctx) {
+        return ctx.destroyedByBattleThisTurn(ctx.source()).stream().filter(ctx::canBeSpecialSummoned).toList();
+    }
 
     /** Monstre lié par un compteur « uid + 1 » (0 = aucun) : détruit s'il est encore sur le Terrain. */
     private static void destroyLinked(EffectContext ctx, int linked) {

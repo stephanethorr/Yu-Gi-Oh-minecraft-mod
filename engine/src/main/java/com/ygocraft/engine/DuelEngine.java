@@ -228,7 +228,7 @@ public final class DuelEngine {
         if (err != null) return err;
         CardInstance c = state.card(handUid);
         if (c == null || c.zone() != ZoneType.HAND || c.owner != player || !SummonRules.canBeNormalSummoned(c.data)
-                || summonProcedureOf(c.data) != null)
+                || cannotNormalSummon(c.data))
             return E_INVALID_CARD;
         PlayerState ps = state.player(player);
         if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
@@ -414,6 +414,12 @@ public final class DuelEngine {
     }
 
     /** Procédure d'Invocation (« Cannot be Normal Summoned ») déclarée par le script de cette carte, sinon null. */
+    /** « Cannot be Normal Summoned/Set » (une procédure d'Invocation depuis la main qui n'est pas « en plus »). */
+    private boolean cannotNormalSummon(CardData data) {
+        EffectParts.SummonProcedure p = summonProcedureOf(data);
+        return p != null && !p.alsoNormalSummonable();
+    }
+
     private EffectParts.SummonProcedure summonProcedureOf(CardData data) {
         for (EffectDefinition e : scripts.effectsOf(data.id())) if (e.summonProcedure() != null) return e.summonProcedure();
         return null;
@@ -862,10 +868,14 @@ public final class DuelEngine {
                     .filter(m -> m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.TOON)).toList();
             if (!oppToons.isEmpty() && oppToons.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
         }
+        // monstres qui ne peuvent pas être choisis comme cible d'une attaque (ex. The Legendary Fisherman avec Umi) : si
+        // ce sont les seuls, l'attaque directe reste possible
+        List<CardInstance> attackable = oppMonsters.stream()
+                .filter(m -> !restricted(m, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED)).toList();
         if (targetUid == Action.DeclareAttack.DIRECT) {
             boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
-            if (!oppMonsters.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
-        } else if (oppMonsters.stream().noneMatch(m -> m.uid == targetUid)) {
+            if (!attackable.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
+        } else if (attackable.stream().noneMatch(m -> m.uid == targetUid)) {
             return E_CANNOT_ATTACK;
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
@@ -998,6 +1008,8 @@ public final class DuelEngine {
             }
             events.add(new DuelEvent.CardDestroyed(c.uid, true));
             moveCard(c, ZoneType.GRAVEYARD, -1);
+            CardInstance killer = c == atk ? def : atk;                // monstre détruit au combat PAR l'autre
+            if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
         }
         backToBattleStep();
         // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
@@ -1139,7 +1151,11 @@ public final class DuelEngine {
     private final Set<String> skippedPhases = new HashSet<>();
     private final Set<Integer> skippedTurns = new HashSet<>();
 
+    /** Monstres détruits au combat ce tour-ci, par monstre vainqueur (uid → uids des victimes). */
+    private final Map<Integer, List<Integer>> battleKills = new HashMap<>();
+
     private void startTurn(int player) {
+        battleKills.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
             player = DuelState.opponentOf(player);
@@ -1403,6 +1419,7 @@ public final class DuelEngine {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            if (src.data.isSpell() && src != target && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)) continue;
             for (EffectDefinition e : scripts.effectsOf(src.data.id())) {
                 Ctx actx = new Ctx(src, src.controller(), List.of());
                 if (e.aura() != null && e.aura().affected().test(actx, target))
@@ -1546,8 +1563,14 @@ public final class DuelEngine {
             return targetZones.get(t.uid) == t.zone();
         }
 
+        /** La cible ignore cet effet (ex. Deepsea Warrior : « unaffected by Spell effects » tant qu'Umi est sur le Terrain). */
+        private boolean shielded(CardInstance target) {
+            return source != null && source != target && source.data.isSpell() && target.zone() == ZoneType.MONSTER_ZONE
+                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS);
+        }
+
         @Override public boolean destroy(CardInstance c) {
-            if (!c.zone().isOnField()) return false;
+            if (!c.zone().isOnField() || shielded(c)) return false;
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
@@ -1556,12 +1579,14 @@ public final class DuelEngine {
         }
 
         @Override public void sendToGraveyard(CardInstance c) {
+            if (shielded(c)) return;
             ZoneType from = c.zone();
             moveCard(c, ZoneType.GRAVEYARD, -1);
             if (from == ZoneType.HAND || from == ZoneType.DECK) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
         }
-        @Override public void banish(CardInstance c) { moveCard(c, ZoneType.BANISHED, -1); }
+        @Override public void banish(CardInstance c) { if (!shielded(c)) moveCard(c, ZoneType.BANISHED, -1); }
         @Override public void returnToHand(CardInstance c) {
+            if (shielded(c)) return;
             ZoneType from = c.zone();
             boolean hidden = from == ZoneType.DECK || (from == ZoneType.EXTRA_DECK && !c.isFaceUp());
             moveCard(c, ZoneType.HAND, -1);
@@ -1664,7 +1689,7 @@ public final class DuelEngine {
         }
 
         @Override public void modifyStatsUntil(CardInstance c, int atk, int def, Until until) {
-            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c)) return;
             silentMutation = true;
             c.addStatModifier(atk, def);
             tempMods.add(new Object[]{c, c.incarnation(), atk, def, until});
@@ -1706,6 +1731,7 @@ public final class DuelEngine {
 
 
         @Override public boolean takeControl(CardInstance c, Until until) {
+            if (shielded(c)) return false;
             int from = c.controller();
             if (!state.switchControl(c, controller)) return false;
             if (from != controller) events.add(new DuelEvent.ControlChanged(c.uid, from, controller));
@@ -1764,7 +1790,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean equipMonster(CardInstance monster, CardInstance holder) {
-            if (monster.zone() != ZoneType.MONSTER_ZONE || holder.zone() != ZoneType.MONSTER_ZONE) return false;
+            // depuis le Terrain (Relinquished) ou le Cimetière (Sword Hunter)
+            if ((monster.zone() != ZoneType.MONSTER_ZONE && monster.zone() != ZoneType.GRAVEYARD) || holder.zone() != ZoneType.MONSTER_ZONE) return false;
             int zone = state.player(holder.controller()).freeSpellTrapZone();
             if (zone < 0) return false;
             moveCard(monster, ZoneType.SPELL_TRAP_ZONE, zone, holder.controller());
@@ -1909,7 +1936,7 @@ public final class DuelEngine {
         @Override public boolean canBeSpecialSummoned(CardInstance c) {
             // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
-                    || summonProcedureOf(c.data) != null));
+                    || cannotNormalSummon(c.data)));
             return c.data.isMonster() && (!needsProcedure || c.properlySummoned());
         }
 
@@ -1933,6 +1960,15 @@ public final class DuelEngine {
             c.markSummonedThisTurn();
             events.add(new DuelEvent.Summoned(c.uid, ctrl, SummonType.SPECIAL));
             return true;
+        }
+
+        @Override public List<CardInstance> destroyedByBattleThisTurn(CardInstance killer) {
+            List<CardInstance> out = new ArrayList<>();
+            for (int uid : battleKills.getOrDefault(killer.uid, List.of())) {
+                CardInstance v = state.card(uid);
+                if (v != null && v.zone() == ZoneType.GRAVEYARD) out.add(v);
+            }
+            return out;
         }
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
@@ -1964,7 +2000,7 @@ public final class DuelEngine {
         }
 
         @Override public void changePosition(CardInstance c, BattlePosition pos) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || shielded(c)) return;
             if (c.data.isMonster() && c.data.monster().isLink() && !pos.isAttack()) return;   // pas de position défense
             BattlePosition old = c.position();
             boolean flipped = !old.isFaceUp() && pos.isFaceUp();
@@ -1973,7 +2009,11 @@ public final class DuelEngine {
             if (flipped) queueFlipTriggers(c);          // retourné face recto par un effet : son effet FLIP se déclenche
         }
 
-        @Override public void modifyStats(CardInstance c, int atk, int def) { silentMutation = true; c.addStatModifier(atk, def); }
+        @Override public void modifyStats(CardInstance c, int atk, int def) {
+            if (shielded(c)) return;
+            silentMutation = true;
+            c.addStatModifier(atk, def);
+        }
 
         @Override public void equip(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus) {
             silentMutation = true;

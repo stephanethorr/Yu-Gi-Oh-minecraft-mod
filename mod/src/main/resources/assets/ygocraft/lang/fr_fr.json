@@ -504,5 +504,6 @@
   "ygocraft.select.seven_completed": "7 Completed : quelle valeur la Machine gagne-t-elle (+700) ?",
   "ygocraft.option.atk": "ATK",
   "ygocraft.option.def": "DEF",
-  "ygocraft.select.set_from_hand": "Vous pouvez Poser 1 Magie/Piège de votre main"
+  "ygocraft.select.set_from_hand": "Vous pouvez Poser 1 Magie/Piège de votre main",
+  "ygocraft.select.look_face_down": "Choisissez le monstre face verso en Défense à regarder"
 }

@@ -105,6 +105,14 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = new EffectParts.SummonProcedure(materials); return this;
         }
 
+        /**
+         * « You can Special Summon this card (from your hand) » si {@code materials} est satisfait (souvent sans matériel,
+         * ex. The Fiend Megacyber) : Invocation Spéciale intrinsèque (sans chaîne), le monstre reste Invocable Normalement.
+         */
+        public Builder handSpecialSummon(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
+            this.summonProcedure = new EffectParts.SummonProcedure(materials, true); return this;
+        }
+
         /** « Cannot be Normal Summoned/Set », Invocable seulement par un effet (ex. Harpie Lady Sisters). */
         public Builder cannotNormalSummon() { this.summonProcedure = EffectParts.SummonProcedure.NONE; return this; }
 

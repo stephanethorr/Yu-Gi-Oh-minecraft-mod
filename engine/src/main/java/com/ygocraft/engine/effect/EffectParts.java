@@ -137,7 +137,11 @@ public final class EffectParts {
         /** capacité : le monstre concerné inflige des dommages perçants quand il attaque un monstre en Défense */
         PIERCING,
         /** capacité : le monstre concerné peut attaquer deux fois pendant chaque Battle Phase (ex. Hayabusa Knight) */
-        SECOND_ATTACK
+        SECOND_ATTACK,
+        /** le monstre concerné n'est pas affecté par les effets de Magie (ex. Deepsea Warrior avec Umi) */
+        UNAFFECTED_BY_SPELLS,
+        /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */
+        CANNOT_BE_ATTACKED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -177,7 +181,9 @@ public final class EffectParts {
      * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
-    public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) {
+    public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable) {
         public static final SummonProcedure NONE = new SummonProcedure(null);
+
+        public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) { this(materials, false); }
     }
 }
