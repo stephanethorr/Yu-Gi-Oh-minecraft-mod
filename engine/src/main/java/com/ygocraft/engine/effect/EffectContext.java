@@ -187,6 +187,9 @@ public interface EffectContext {
     /** Ce monstre ne peut pas attaquer jusqu'à la fin du tour {@code turnNumber} inclus (s'il reste la même carte). */
     void forbidAttackUntilTurn(CardInstance c, int turnNumber);
 
+    /** La position de ce monstre ne peut plus être changée par son contrôleur ce tour-ci (les effets le peuvent). */
+    void lockPositionThisTurn(CardInstance c);
+
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
 

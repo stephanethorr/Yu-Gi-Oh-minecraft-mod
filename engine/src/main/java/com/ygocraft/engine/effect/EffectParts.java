@@ -127,7 +127,13 @@ public final class EffectParts {
          * monstre Toon : peut attaquer directement, sauf si l'adversaire contrôle un monstre Toon face recto — il doit
          * alors attaquer un monstre Toon
          */
-        TOON
+        TOON,
+        /** les monstres concernés ne peuvent pas changer de position (par le joueur ; les effets le peuvent) */
+        CANNOT_CHANGE_POSITION,
+        /** toute carte concernée qui irait au Cimetière est bannie à la place (ex. Banisher of the Light) */
+        BANISH_INSTEAD,
+        /** les mains des deux joueurs sont révélées (ex. Ceremonial Bell) ; le filtre n'est pas utilisé */
+        HANDS_REVEALED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

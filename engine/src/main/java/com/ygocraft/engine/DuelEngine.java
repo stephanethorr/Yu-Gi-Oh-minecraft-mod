@@ -104,6 +104,7 @@ public final class DuelEngine {
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
     private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
     private final List<Object[]> delayedDestroy = new ArrayList<>();    // {carte, incarnation, n° de tour} : End Phase
+    private final Map<Integer, int[]> positionLocks = new HashMap<>();  // uid → {incarnation, tour} : position figée ce tour
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
@@ -280,7 +281,9 @@ public final class DuelEngine {
         if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.position().isFaceUp()
                 || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn()
                 || c.data.monster().isLink()                                   // un monstre Lien est toujours en attaque
-                || restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE))  // ex. Dragon Capture Jar
+                || restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE)   // ex. Dragon Capture Jar
+                || restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)   // ex. Spellbinding Circle
+                || positionLocked(c))                                          // ex. Curse of Fiend, Dark Zebra
             return E_INVALID_CARD;
         BattlePosition np = c.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
         BattlePosition old = c.position();
@@ -1122,7 +1125,9 @@ public final class DuelEngine {
         for (Object[] r : List.copyOf(controlReturns)) {
             CardInstance c = (CardInstance) r[0];
             controlReturns.remove(r);
-            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.MONSTER_ZONE) state.switchControl(c, (int) r[2]);
+            int was = c.controller();
+            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.MONSTER_ZONE && state.switchControl(c, (int) r[2]) && was != (int) r[2])
+                events.add(new DuelEvent.ControlChanged(c.uid, was, (int) r[2]));
         }
         for (Object[] d : List.copyOf(delayedDestroy)) {
             if ((int) d[2] > state.turnNumber()) continue;
@@ -1188,6 +1193,7 @@ public final class DuelEngine {
         ZoneType from = c.zone();
         // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
         if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
+        if (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD)) to = ZoneType.BANISHED;   // Banisher of the Light
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
@@ -1212,6 +1218,11 @@ public final class DuelEngine {
 
     /** Vérifications d'état permanentes (LP à 0, Équipements orphelins…). */
     /** Une restriction continue (carte source face recto sur le Terrain) s'applique-t-elle à ce monstre ? */
+    private boolean positionLocked(CardInstance c) {
+        int[] l = positionLocks.get(c.uid);
+        return l != null && l[0] == c.incarnation() && l[1] == state.turnNumber();
+    }
+
     /** Taxes d'attaque (carte source, taxe) des cartes face recto du Terrain qui concernent cet attaquant. */
     private List<Object[]> attackTaxes(CardInstance attacker) {
         List<Object[]> out = new ArrayList<>();
@@ -1313,7 +1324,14 @@ public final class DuelEngine {
     /** Vue filtrée avec les stats effectives (auras incluses). */
     public DuelView viewFor(int viewer) {
         DuelView raw = state.viewFor(viewer);
+        boolean handsRevealed = state.allCards().stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                && scripts.effectsOf(c.data.id()).stream().anyMatch(e -> e.restriction() != null
+                && e.restriction().kind() == EffectParts.RestrictionKind.HANDS_REVEALED));      // Ceremonial Bell
         List<CardView> cards = raw.cards().stream().map(v -> {
+            if (handsRevealed && v.hidden() && v.zone() == ZoneType.HAND) {
+                CardInstance h = state.card(v.uid());
+                return new CardView(v.uid(), h.data.id(), v.controller(), v.zone(), v.sequence(), v.position(), v.faceUp(), 0, 0);
+            }
             if (v.hidden() || v.zone() != ZoneType.MONSTER_ZONE) return v;
             CardInstance c = state.card(v.uid());
             return new CardView(v.uid(), v.cardId(), v.controller(), v.zone(), v.sequence(), v.position(),
@@ -1444,7 +1462,11 @@ public final class DuelEngine {
             return true;
         }
 
-        @Override public void sendToGraveyard(CardInstance c) { moveCard(c, ZoneType.GRAVEYARD, -1); }
+        @Override public void sendToGraveyard(CardInstance c) {
+            ZoneType from = c.zone();
+            moveCard(c, ZoneType.GRAVEYARD, -1);
+            if (from == ZoneType.HAND || from == ZoneType.DECK) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
+        }
         @Override public void banish(CardInstance c) { moveCard(c, ZoneType.BANISHED, -1); }
         @Override public void returnToHand(CardInstance c) {
             ZoneType from = c.zone();
@@ -1471,6 +1493,7 @@ public final class DuelEngine {
                 CardInstance c = hand.get(rng.nextInt(hand.size()));
                 events.add(new DuelEvent.CardDiscarded(c.uid, player));
                 moveCard(c, ZoneType.GRAVEYARD, -1);
+                events.add(new DuelEvent.SentByEffect(c.uid, ZoneType.HAND, controller));
             }
         }
 
@@ -1588,15 +1611,21 @@ public final class DuelEngine {
         @Override public boolean takeControl(CardInstance c, Until until) {
             int from = c.controller();
             if (!state.switchControl(c, controller)) return false;
-            silentMutation = true;
+            if (from != controller) events.add(new DuelEvent.ControlChanged(c.uid, from, controller));
             if (until == Until.END_OF_TURN) controlReturns.add(new Object[]{c, c.incarnation(), from});
             return true;
         }
 
         @Override public boolean giveControl(CardInstance c, int player) {
+            int from = c.controller();
             if (!state.switchControl(c, player)) return false;
-            silentMutation = true;
+            if (from != player) events.add(new DuelEvent.ControlChanged(c.uid, from, player));
             return true;
+        }
+
+        @Override public void lockPositionThisTurn(CardInstance c) {
+            silentMutation = true;
+            positionLocks.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
         }
 
         @Override public void forbidAttackUntilTurn(CardInstance c, int turnNumber) {

@@ -41,6 +41,139 @@ public final class MrlScripts {
         registerBatchC(r);
         registerBatchD(r);
         registerBatchE(r);
+        registerBatchF(r);
+    }
+
+    /**
+     * Lot F : Electric Snake, Minar, Penguin Knight, Ameba, Griggle, Snatch Steal, Spellbinding Circle, Curse of Fiend,
+     * Dark Zebra, Banisher of the Light, Ceremonial Bell, Jigen Bakudan.
+     */
+    static void registerBatchF(CardScriptRegistry r) {
+        // Electric Snake : discarded from your hand to the GY by an effect of a card controlled by your opponent: draw 2.
+        add(r, SimpleScript.of(11324436L, EffectDefinition.builder("snake", EffectType.TRIGGER)
+                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.draw(ctx.controller(), 2)).build()));
+        // Minar : … : inflict 1000 damage to your opponent.
+        add(r, SimpleScript.of(32539892L, EffectDefinition.builder("minar", EffectType.TRIGGER)
+                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));
+        // Penguin Knight : sent directly from your Deck to the GY by an effect of your opponent: shuffle your GY into your
+        // Deck to form a new Deck.
+        add(r, SimpleScript.of(36039163L, EffectDefinition.builder("penguin", EffectType.TRIGGER)
+                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.DECK)).resolve(ctx -> {
+                    ctx.state().player(ctx.controller()).graveyard().forEach(ctx::sendToDeckTop);
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+        // Ameba : when control of this face-up card shifts to your opponent, inflict 2000 damage to them (once while face-up).
+        add(r, controlShift(95174353L, "ameba", ctx -> ctx.inflictDamage(ctx.controller(), 2000)));
+        // Griggle : … increase your Life Points by 3000 (once while face-up).
+        add(r, controlShift(95744531L, "griggle", ctx -> ctx.gainLifePoints(ctx.source().owner, 3000)));
+        // Snatch Steal : Equip only to a monster your opponent controls. Take control of the equipped monster. During each
+        // of your opponent's Standby Phases: They gain 1000 Life Points.
+        add(r, new SimpleScript(45986603L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                            ctx.equip(ctx.source(), t, 0, 0);
+                            ctx.setCardCounter(t, "snatched_by", ctx.source().uid);
+                            ctx.giveControl(t, ctx.controller());
+                        }).build(),
+                EffectDefinition.builder("give_back", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField())
+                        .resolve(ctx -> {
+                            for (CardInstance m : ctx.state().monstersOnField())
+                                if (ctx.cardCounter(m, "snatched_by") == ctx.source().uid) {
+                                    ctx.setCardCounter(m, "snatched_by", 0);
+                                    ctx.giveControl(m, m.owner);
+                                }
+                        }).build(),
+                EffectDefinition.builder("tribute_lp", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY
+                                && ctx.state().turnPlayer() == ctx.opponent() && ctx.source().zone().isOnField() && ctx.source().isFaceUp())
+                        .resolve(ctx -> ctx.gainLifePoints(ctx.opponent(), 1000)).build())));
+        // Spellbinding Circle : Activate by targeting 1 monster your opponent controls; it cannot attack or change its
+        // battle position. When that monster is destroyed, destroy this card.
+        add(r, new SimpleScript(18807108L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> {
+                            if (!ctx.isStillValidTarget(ctx.target(0))) return;
+                            ctx.setCardCounter(ctx.source(), "bound", ctx.target(0).uid);
+                            ctx.setCardCounter(ctx.source(), "bound_inc", ctx.target(0).incarnation() + 1);
+                        }).build(),
+                EffectDefinition.builder("no_attack", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, MrlScripts::boundByCircle).build(),
+                EffectDefinition.builder("no_position", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION, MrlScripts::boundByCircle).build(),
+                EffectDefinition.builder("collapse", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone().isOnField()
+                                && d.uid() == ctx.cardCounter(ctx.source(), "bound") && d.uid() != 0)
+                        .resolve(ctx -> { if (ctx.source().zone().isOnField()) ctx.destroy(ctx.source()); }).build())));
+        // Curse of Fiend : only during your Standby Phase: Attack Position monsters ↔ Defense Position ; their positions
+        // cannot be changed this turn (except by card effects).
+        add(r, SimpleScript.of(12470447L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
+                .condition(ctx -> !ctx.state().monstersOnField().isEmpty())
+                .resolve(ctx -> {
+                    for (CardInstance m : ctx.state().monstersOnField()) {
+                        if (m.data.isMonster() && m.data.monster().isLink()) continue;
+                        ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                        ctx.lockPositionThisTurn(m);
+                    }
+                }).build()));
+        // Dark Zebra : If this is the only monster you control during your Standby Phase, it is changed to Defense
+        // Position. You cannot change the position of this card during the same turn.
+        add(r, SimpleScript.of(59784896L, EffectDefinition.builder("zebra", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY
+                        && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                        && ctx.source().isFaceUp() && ctx.state().player(ctx.controller()).monsters().size() == 1)
+                .resolve(ctx -> {
+                    if (ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
+                    if (ctx.source().position().isAttack()) ctx.changePosition(ctx.source(), BattlePosition.FACE_UP_DEFENSE);
+                    ctx.lockPositionThisTurn(ctx.source());
+                }).build()));
+        // Banisher of the Light : Any card sent to the Graveyard is banished instead.
+        add(r, SimpleScript.of(61528025L, EffectDefinition.builder("banish", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.BANISH_INSTEAD, Filters.notSelf()).build()));
+        // Ceremonial Bell : Both players must keep their hands revealed.
+        add(r, SimpleScript.of(20228463L, EffectDefinition.builder("bell", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> true).build()));
+        // Jigen Bakudan — FLIP: After this card is flipped, Tribute it during your Standby Phase to destroy all monsters
+        // you control and inflict damage equal to half of the total ATK of the destroyed cards (excluding this monster).
+        add(r, new SimpleScript(90020065L, List.of(
+                EffectDefinition.builder("flip", EffectType.FLIP)
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "armed", 1); }).build(),
+                EffectDefinition.builder("blast", EffectType.IGNITION).ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
+                        .condition(ctx -> ctx.cardCounter(ctx.source(), "armed") == 1)
+                        .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                                ctx -> { ctx.setCostValue(0); ctx.sendToGraveyard(ctx.source()); }))
+                        .resolve(ctx -> {
+                            List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
+                            int total = mine.stream().mapToInt(ctx::effectiveAtk).sum();
+                            mine.forEach(ctx::destroy);
+                            ctx.inflictDamage(ctx.opponent(), total / 2);
+                        }).build())));
+    }
+
+    /** Carte envoyée de la main / du Deck au Cimetière par un effet de l'adversaire de son propriétaire. */
+    private static boolean sentByOpponent(EffectContext ctx, DuelEvent e, ZoneType from) {
+        return e instanceof DuelEvent.SentByEffect s && s.uid() == ctx.source().uid && s.from() == from
+                && s.byPlayer() != ctx.source().owner && ctx.source().zone() == ZoneType.GRAVEYARD;
+    }
+
+    /** Effet quand le contrôle de cette carte face recto passe à l'adversaire (une fois tant qu'elle reste face recto). */
+    private static SimpleScript controlShift(long id, String key, EffectParts.Resolution res) {
+        return SimpleScript.of(id, EffectDefinition.builder(key, EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.ControlChanged c && c.uid() == ctx.source().uid && c.from() == ctx.source().owner
+                        && ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp() && !ctx.usedWhileFaceUp(key))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.markUsedWhileFaceUp(key)))
+                .resolve(res).build());
+    }
+
+    /** Monstre ciblé par ce Spellbinding Circle (même exemplaire). */
+    private static boolean boundByCircle(EffectContext ctx, CardInstance c) {
+        int uid = ctx.cardCounter(ctx.source(), "bound");
+        return uid != 0 && c.uid == uid && c.incarnation() + 1 == ctx.cardCounter(ctx.source(), "bound_inc");
     }
 
     static final long LABYRINTH_WALL = 67284908L, WALL_SHADOW = 63162310L, GIANT_GERM = 95178994L, NIMBLE_MOMONGA = 22567609L;

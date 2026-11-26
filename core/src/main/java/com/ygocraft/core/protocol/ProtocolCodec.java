@@ -335,6 +335,8 @@ public final class ProtocolCodec {
             case DuelEvent.ActivationNegated n -> w.varInt(21).varInt(n.chainLink()).varInt(n.uid());
             case DuelEvent.SummonNegated n -> w.varInt(22).varInt(n.uid());
             case DuelEvent.CardRevealed c -> w.varInt(23).varInt(c.player()).varInt(c.uid()).varLong(c.cardId());
+            case DuelEvent.SentByEffect s -> w.varInt(24).varInt(s.uid()).enumOrNull(s.from()).varInt(s.byPlayer());
+            case DuelEvent.ControlChanged c -> w.varInt(25).varInt(c.uid()).varInt(c.from()).varInt(c.to());
         }
     }
 
@@ -364,6 +366,8 @@ public final class ProtocolCodec {
             case 21 -> new DuelEvent.ActivationNegated(r.varInt(), r.varInt());
             case 22 -> new DuelEvent.SummonNegated(r.varInt());
             case 23 -> new DuelEvent.CardRevealed(r.varInt(), r.varInt(), r.varLong());
+            case 24 -> new DuelEvent.SentByEffect(r.varInt(), r.enumValue(ZoneType.class), r.varInt());
+            case 25 -> new DuelEvent.ControlChanged(r.varInt(), r.varInt(), r.varInt());
             default -> throw new ProtocolException("unknown event");
         };
     }
