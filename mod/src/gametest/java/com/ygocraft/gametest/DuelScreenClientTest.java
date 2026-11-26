@@ -734,6 +734,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         System.out.println("[YGOCraft test] niveau du duelliste / du bot : " + levels);
         String[] lv = levels.split("/");
         if (!lv[0].equals(lv[1])) throw new AssertionError("Le bot doit jouer au niveau du duelliste : " + levels);
+        // niveau affiché sur l'écran de duel, à côté du nom du bot
+        String shownTag = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testSeatTag(1 - YgoClientNetworking.DUEL.bottomPlayer()));
+        String expectedTag = ctx.computeOnClient(mc -> net.minecraft.network.chat.Component.translatable(
+                com.ygocraft.core.duel.BotDifficulty.valueOf(lv[0]).translationKey()).getString());
+        if (!shownTag.equals(expectedTag)) throw new AssertionError("Niveau affiché « " + shownTag + " », attendu « " + expectedTag + " »");
         boolean inDuel = world.getServer().computeOnServer(server -> ((com.ygocraft.mod.entity.DuelistEntity)
                 server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId)).isInDuel());
         if (!inDuel) throw new AssertionError("Le duelliste doit être marqué en duel");
@@ -744,6 +749,55 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (!free) throw new AssertionError("Le duelliste reste bloqué en duel après l'abandon");
         ctx.setScreen(() -> null);
         world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst().level().getEntity(duelistId).discard());
+        villageSection(ctx, world);
+    }
+
+    /** Un VRAI village (placé par /place structure) : 2 à 4 duellistes y apparaissent, jamais plus de 4. */
+    private static void villageSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        int placed = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            clearDuelists(pl);
+            var src = server.createCommandSourceStack().withLevel(pl.level()).withPosition(pl.position()).withSuppressedOutput();
+            server.getCommands().performPrefixedCommand(src, "place structure minecraft:village_plains ~40 ~ ~");
+            return 1;
+        });
+        ctx.waitTicks(40);
+        // le joueur va au centre du village (là où est sa cloche, ou au bord de la structure)
+        String where = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var level = pl.level();
+            var bell = level.getPoiManager().findClosest(h -> h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.MEETING),
+                    pl.blockPosition().offset(40, 0, 0), 96, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+            if (bell.isEmpty()) return "pas de cloche";
+            var b = bell.get();
+            pl.teleportTo(b.getX() + 2.5, b.getY() + 1, b.getZ() + 2.5);
+            return b.toShortString();
+        });
+        System.out.println("[YGOCraft test] village placé (" + placed + "), cloche : " + where);
+        if (where.equals("pas de cloche")) throw new AssertionError("Le village placé n'a pas de cloche");
+        ctx.waitTicks(40);
+        int[] counts = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var bb = com.ygocraft.mod.entity.DuelistSpawner.villageAt(pl);
+            if (bb == null) return new int[]{-1, 0, 0};
+            var s = com.ygocraft.mod.config.ServerConfigLoader.get().duelists();
+            int target = com.ygocraft.core.duelist.DuelistSpawnRules.villageTarget(
+                    com.ygocraft.core.duelist.DuelistSpawnRules.villageKey(bb.minX(), bb.minZ()), s);
+            for (int i = 0; i < 12; i++) com.ygocraft.mod.entity.DuelistSpawner.fillVillage(pl, bb, s);   // plusieurs passages
+            int present = pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class,
+                    new net.minecraft.world.phys.AABB(bb.minX() - 16, bb.minY() - 16, bb.minZ() - 16,
+                            bb.maxX() + 17, bb.maxY() + 17, bb.maxZ() + 17), d -> d.home() != null).size();   // hors errants
+            int withHome = (int) pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class,
+                    pl.getBoundingBox().inflate(128), d -> d.home() != null).count();
+            return new int[]{target, present, withHome};
+        });
+        System.out.println("[YGOCraft test] village : visés=" + counts[0] + ", présents=" + counts[1] + ", rattachés=" + counts[2]);
+        if (counts[0] < 0) throw new AssertionError("Village non détecté autour du joueur");
+        if (counts[1] != counts[0] || counts[1] < 2 || counts[1] > 4)
+            throw new AssertionError("Duellistes du village : " + counts[1] + " (visés " + counts[0] + ")");
+        ctx.waitTicks(60);
+        ctx.takeScreenshot("44_duellistes_du_village");
+        world.getServer().runOnServer(server -> clearDuelists(server.getPlayerList().getPlayers().getFirst()));
     }
 
     private static void clearDuelists(net.minecraft.server.level.ServerPlayer pl) {

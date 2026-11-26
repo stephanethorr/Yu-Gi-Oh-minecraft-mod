@@ -227,8 +227,17 @@ public sealed interface Message {
     }
 
     /** Ouvre l'écran de duel. {@code seat} = 0/1, ou -1 pour un spectateur. */
-    record DuelOpened(String duelId, int seat, List<String> playerNames) implements S2C {
-        public DuelOpened { playerNames = List.copyOf(playerNames); }
+    /**
+     * @param seatTags par place, clé de traduction affichée à côté du nom (niveau d'un bot : {@code ygocraft.bot.difficulty.…})
+     *                 ou chaîne vide
+     */
+    record DuelOpened(String duelId, int seat, List<String> playerNames, List<String> seatTags) implements S2C {
+        public DuelOpened {
+            playerNames = List.copyOf(playerNames);
+            seatTags = seatTags == null || seatTags.isEmpty() ? List.of("", "") : List.copyOf(seatTags);
+        }
+
+        public DuelOpened(String duelId, int seat, List<String> playerNames) { this(duelId, seat, playerNames, List.of()); }
     }
 
     /** Instantané filtré pour le destinataire + événements à animer depuis le précédent. */

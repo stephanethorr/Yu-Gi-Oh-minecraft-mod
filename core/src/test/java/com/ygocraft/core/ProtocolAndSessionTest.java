@@ -87,6 +87,15 @@ class ProtocolAndSessionTest {
         var trade = new Message.TradeState(true, "Bob", 500, List.of(new Message.CollectionEntry(89631139L, 2)),
                 List.of(new Message.CollectionEntry(89631139L, 1)), 10, List.of(), 0, 1, 0, 2500, null);
         assertEquals(trade, ProtocolCodec.decode(ProtocolCodec.encode(trade)));
+        var opened = new Message.DuelOpened("d1", 0, List.of("Alice", "Kael Ravel"), List.of("", "ygocraft.bot.difficulty.expert"));
+        assertEquals(opened, ProtocolCodec.decode(ProtocolCodec.encode(opened)));
+        assertEquals(List.of("", ""), new Message.DuelOpened("d1", 0, List.of("A", "B")).seatTags(), "sans étiquette");
+        var tagged = newSession();
+        tagged.setSeatTag(1, "ygocraft.bot.difficulty.master");
+        var openedMsg = tagged.start(new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()),
+                new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()), 0, 0).stream()
+                .map(Outbound::message).filter(m -> m instanceof Message.DuelOpened).map(m -> (Message.DuelOpened) m).findFirst().orElseThrow();
+        assertEquals("ygocraft.bot.difficulty.master", openedMsg.seatTags().get(1), "le niveau du bot part avec l'ouverture du duel");
         var ta = new Message.TradeAction(Message.TradeOp.SET_CARD, 89631139L, 1);
         assertEquals(ta, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(ta)));
     }

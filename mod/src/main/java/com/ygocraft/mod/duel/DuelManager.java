@@ -250,7 +250,7 @@ public final class DuelManager {
         DuelDeck deck = deckFor(player, rng);
         if (deck == null) return "ygocraft.deck.error.duel_refused";
         String id = start(player.level().getServer(), player.getUUID(), player.getName().getString(),
-                UUID.randomUUID(), botName, deck, wandering ? botDeck(rng, level) : randomDeck(rng), true);
+                UUID.randomUUID(), botName, deck, wandering ? botDeck(rng, level) : randomDeck(rng), true, level);
         botAi.put(id, new DuelBot(level, rng.nextLong()));
         if (wandering) wanderingDuels.add(id);
         player.sendSystemMessage(Component.translatable("ygocraft.bot.level_announce", botName,
@@ -285,6 +285,12 @@ public final class DuelManager {
 
     /** Les decks DOIVENT avoir été validés ({@code DeckValidator}) avant l'appel (sauf decks de test). */
     private String start(MinecraftServer srv, UUID a, String nameA, UUID b, String nameB, DuelDeck deckA, DuelDeck deckB, boolean bot) {
+        return start(srv, a, nameA, b, nameB, deckA, deckB, bot, null);
+    }
+
+    /** @param botLevel niveau du bot (place 1), affiché à côté de son nom sur l'écran de duel ; null entre joueurs */
+    private String start(MinecraftServer srv, UUID a, String nameA, UUID b, String nameB, DuelDeck deckA, DuelDeck deckB, boolean bot,
+                         BotDifficulty botLevel) {
         server = srv;
         String id = UUID.randomUUID().toString();
         long seed = ThreadLocalRandom.current().nextLong();
@@ -299,6 +305,7 @@ public final class DuelManager {
         if (bot) botOf.put(id, b); else duelOf.put(b, id);
         seatsOf.put(id, new UUID[]{a, b});
         int first = ThreadLocalRandom.current().nextInt(2);           // pile ou face
+        if (botLevel != null) session.setSeatTag(1, botLevel.translationKey());
         dispatch(session.start(deckA, deckB, first, srv.getTickCount()));
         sendSleeves(id, a);
         if (!bot) sendSleeves(id, b);

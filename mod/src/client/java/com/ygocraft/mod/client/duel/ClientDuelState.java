@@ -26,6 +26,7 @@ public final class ClientDuelState {
     private String duelId;
     private int seat = DuelView.SPECTATOR;
     private List<String> playerNames = List.of();
+    private List<String> seatTags = List.of("", "");
     private int seq = -1;
     private DuelView view;
     private DuelPrompt prompt;
@@ -42,6 +43,7 @@ public final class ClientDuelState {
                 duelId = o.duelId();
                 seat = o.seat();
                 playerNames = o.playerNames();
+                seatTags = o.seatTags();
                 seq = -1;
                 view = null;
                 prompt = null;
@@ -96,6 +98,8 @@ public final class ClientDuelState {
     public int seat() { return seat; }
     public boolean isSpectator() { return seat == DuelView.SPECTATOR; }
     public List<String> playerNames() { return playerNames; }
+    /** Étiquette (clé de traduction, ex. niveau du bot) de chaque place, ou chaîne vide. */
+    public List<String> seatTags() { return seatTags; }
 
     private volatile String[] sleeves = {com.ygocraft.core.settings.Sleeves.CLASSIC, com.ygocraft.core.settings.Sleeves.CLASSIC};
 

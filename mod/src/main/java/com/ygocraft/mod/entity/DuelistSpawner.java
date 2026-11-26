@@ -52,10 +52,23 @@ public final class DuelistSpawner {
         if (now % 1200 == 0) lastVillage.keySet().removeIf(u -> server.getPlayerList().getPlayer(u) == null);
     }
 
-    /** Village où se trouve le joueur, ou null. */
+    /** Rayon (blocs) d'un village repéré par sa cloche, quand la structure elle-même n'est pas référencée. */
+    static final int BELL_VILLAGE_RADIUS = 48;
+
+    /**
+     * Village où se trouve le joueur, ou null : la structure « village » (villages générés), sinon le point de
+     * rassemblement (cloche) le plus proche à moins de {@link #BELL_VILLAGE_RADIUS} blocs (villages placés, de mods…).
+     */
     public static BoundingBox villageAt(ServerPlayer p) {
-        StructureStart start = p.level().structureManager().getStructureWithPieceAt(p.blockPosition(), StructureTags.VILLAGE);
-        return start != null && start.isValid() ? start.getBoundingBox() : null;
+        ServerLevel level = p.level();
+        StructureStart start = level.structureManager().getStructureWithPieceAt(p.blockPosition(), StructureTags.VILLAGE);
+        if (start != null && start.isValid()) return start.getBoundingBox();
+        var bell = level.getPoiManager().findClosest(h -> h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.MEETING),
+                p.blockPosition(), BELL_VILLAGE_RADIUS, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+        if (bell.isEmpty()) return null;
+        BlockPos b = bell.get();
+        return new BoundingBox(b.getX() - BELL_VILLAGE_RADIUS, b.getY() - 16, b.getZ() - BELL_VILLAGE_RADIUS,
+                b.getX() + BELL_VILLAGE_RADIUS, b.getY() + 16, b.getZ() + BELL_VILLAGE_RADIUS);
     }
 
     /** Un joueur dans un village : on y fait venir un duelliste s'il en manque (2 à 4 par village). */

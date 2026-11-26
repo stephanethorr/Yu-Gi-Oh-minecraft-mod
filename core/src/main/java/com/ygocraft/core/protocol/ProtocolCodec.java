@@ -51,7 +51,8 @@ public final class ProtocolCodec {
         WireWriter w = new WireWriter();
         switch (m) {
             case DuelActionMsg a -> { w.varInt(DUEL_ACTION).string(a.duelId()).varInt(a.expectedSeq()); writeAction(w, a.action()); }
-            case DuelOpened o -> w.varInt(DUEL_OPENED).string(o.duelId()).varInt(o.seat()).list(o.playerNames(), WireWriter::string);
+            case DuelOpened o -> w.varInt(DUEL_OPENED).string(o.duelId()).varInt(o.seat()).list(o.playerNames(), WireWriter::string)
+                    .list(o.seatTags(), WireWriter::string);
             case DuelSnapshot s -> {
                 w.varInt(DUEL_SNAPSHOT).string(s.duelId()).varInt(s.seq());
                 writeView(w, s.view());
@@ -128,7 +129,7 @@ public final class ProtocolCodec {
         WireReader r = new WireReader(data);
         Message m = switch (r.varInt()) {
             case DUEL_ACTION -> new DuelActionMsg(r.string(), r.varInt(), readAction(r));
-            case DUEL_OPENED -> new DuelOpened(r.string(), r.varInt(), r.list(WireReader::string));
+            case DUEL_OPENED -> new DuelOpened(r.string(), r.varInt(), r.list(WireReader::string), r.list(WireReader::string));
             case DUEL_SNAPSHOT -> new DuelSnapshot(r.string(), r.varInt(), readView(r), r.list(ProtocolCodec::readEvent));
             case DUEL_PROMPT -> new DuelPrompt(r.string(), r.varInt(), r.enumValue(PromptKind.class), r.varInt(),
                     r.nullableString(), r.bool(), r.list(ProtocolCodec::readActivatable), r.varInt());

@@ -47,6 +47,7 @@ public final class DuelSession {
     private final String id;
     private final UUID[] seats;
     private final List<String> names;
+    private final String[] seatTags = {"", ""};
     private final DuelEngine engine;
     private final Timeouts timeouts;
     private final Set<UUID> spectators = new LinkedHashSet<>();
@@ -70,6 +71,9 @@ public final class DuelSession {
     public Set<UUID> spectators() { return Set.copyOf(spectators); }
 
     /** Résumé public d'un duel en cours (liste des duels, sans aucune information cachée). */
+    /** Étiquette affichée à côté du nom d'une place (clé de traduction, ex. niveau du bot) ; à poser avant {@link #start}. */
+    public void setSeatTag(int seat, String translationKey) { seatTags[seat] = translationKey == null ? "" : translationKey; }
+
     public record Summary(String id, List<String> names, int turn, int lifePoints0, int lifePoints1, int spectators, boolean closed) {}
 
     public Summary summary() {
@@ -92,7 +96,7 @@ public final class DuelSession {
     public List<Outbound> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer, long nowTick) {
         List<DuelEvent> events = engine.start(deck0, deck1, firstPlayer);
         List<Outbound> out = new ArrayList<>();
-        for (int s = 0; s < 2; s++) out.add(new Outbound(seats[s], new DuelOpened(id, s, names)));
+        for (int s = 0; s < 2; s++) out.add(new Outbound(seats[s], new DuelOpened(id, s, names, List.of(seatTags))));
         out.addAll(broadcast(events, nowTick));
         return out;
     }
@@ -100,7 +104,7 @@ public final class DuelSession {
     public List<Outbound> addSpectator(UUID player, long nowTick) {
         if (seatOf(player) >= 0 || !spectators.add(player)) return List.of();
         return List.of(
-                new Outbound(player, new DuelOpened(id, DuelView.SPECTATOR, names)),
+                new Outbound(player, new DuelOpened(id, DuelView.SPECTATOR, names, List.of(seatTags))),
                 new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(DuelView.SPECTATOR), List.of())),
                 new Outbound(player, prompt(DuelView.SPECTATOR, engine.pendingDecision(), nowTick)));
     }
@@ -133,7 +137,7 @@ public final class DuelSession {
         PendingDecision d = engine.pendingDecision();
         deadlineTick = nowTick + (d instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());
         return List.of(
-                new Outbound(player, new DuelOpened(id, seat, names)),
+                new Outbound(player, new DuelOpened(id, seat, names, List.of(seatTags))),
                 new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(seat), List.of())),
                 new Outbound(player, prompt(seat, d, nowTick)));
     }

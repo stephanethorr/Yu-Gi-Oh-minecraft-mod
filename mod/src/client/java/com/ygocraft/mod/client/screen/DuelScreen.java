@@ -377,6 +377,16 @@ public final class DuelScreen extends Screen {
                 () -> { if (confirmSurrender) send(new Action.Surrender()); confirmSurrender = !confirmSurrender; }));
     }
 
+    /** Étiquette traduite d'une place (niveau du bot : « Expert »), ou chaîne vide. */
+    private String seatTag(int seat) {
+        List<String> tags = duel.seatTags();
+        String tag = seat >= 0 && seat < tags.size() ? tags.get(seat) : "";
+        return tag.isEmpty() ? "" : Component.translatable(tag).getString();
+    }
+
+    /** Étiquette affichée dans le panneau de LP d'une place (tests). */
+    public String testSeatTag(int seat) { return seatTag(seat); }
+
     /**
      * Panneau de LP « style duel » : cadre doré pour le joueur du tour, nom, grand compteur animé
      * (les LP défilent vers leur nouvelle valeur) et barre de vie qui passe du vert au rouge.
@@ -393,6 +403,11 @@ public final class DuelScreen extends Screen {
         g.fillGradient(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xF0202838, 0xF0101420);
         g.outline(r.x(), r.y(), r.w(), r.h(), active ? GOLD : 0xFF3A4560);
         if (active) g.outline(r.x() + 1, r.y() + 1, r.w() - 2, r.h() - 2, 0x80FFC83D);
+        // niveau du bot : pastille à droite de la ligne des LP si elle tient, sinon à la suite du nom
+        String tag = seatTag(player);
+        int chipX = r.x() + r.w() - 6 - font.width(tag);
+        boolean chip = !tag.isEmpty() && chipX >= r.x() + 76;
+        if (!tag.isEmpty() && !chip) name = name + " · " + tag;
         g.text(font, font.plainSubstrByWidth(name, r.w() - 40), r.x() + 5, r.y() + 4, active ? GOLD : DIM, true);
         if (active) g.text(font, "▶", r.x() + r.w() - 12, r.y() + 4, GOLD, true);
 
@@ -403,6 +418,12 @@ public final class DuelScreen extends Screen {
         g.pose().scale(2f, 2f);
         g.text(font, String.valueOf(Math.round(shown)), 0, 0, dropping ? RED : TEXT, true);
         g.pose().popMatrix();
+
+        if (chip) {
+            g.fill(chipX - 3, r.y() + 17, r.x() + r.w() - 3, r.y() + 28, 0xFF3A2A58);
+            g.outline(chipX - 3, r.y() + 17, r.x() + r.w() - chipX, 11, 0xFFB08CFF);
+            g.text(font, tag, chipX, r.y() + 19, 0xFFE6D8FF, true);
+        }
 
         // barre de vie (proportion des LP de départ)
         int barY = r.y() + r.h() - 5, barW = r.w() - 10;
