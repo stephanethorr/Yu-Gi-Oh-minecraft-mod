@@ -499,5 +499,6 @@
   "ygocraft.shop.buy_max": "Max ×%s",
   "ygocraft.shop.again_bulk": "Encore ×%s (%s)",
   "ygocraft.shop.bulk_summary": "%s boosters ouverts : %s cartes, %s différentes",
-  "ygocraft.shop.error.bulk_limit": "Vous pouvez ouvrir au plus 50 boosters d'un coup."
+  "ygocraft.shop.error.bulk_limit": "Vous pouvez ouvrir au plus 50 boosters d'un coup.",
+  "ygocraft.select.change_position": "Choisissez le monstre face recto qui change de position de combat"
 }

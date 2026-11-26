@@ -263,6 +263,9 @@ public interface EffectContext {
      */
     boolean canBeSpecialSummoned(CardInstance c);
 
+    /** Monstre à Effet ? (Monstre Normal : non ; Fusion/Rituel : seulement s'ils ont un effet, comme Relinquished). */
+    boolean isEffectMonster(CardInstance c);
+
     /** Invocation Spéciale qui EST la procédure correcte du monstre (ex. Harpie Lady Sisters avec Elegant Egotist). */
     boolean specialSummonProperly(CardInstance c, int controller, com.ygocraft.engine.state.BattlePosition position);
 

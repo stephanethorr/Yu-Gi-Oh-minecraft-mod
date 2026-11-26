@@ -1221,6 +1221,8 @@ public final class DuelEngine {
         // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
         if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
         if (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD)) to = ZoneType.BANISHED;   // Banisher of the Light
+        // une carte de l'Extra Deck (Fusion…) qui serait renvoyée dans la main ou le Deck retourne dans l'Extra Deck
+        if ((to == ZoneType.HAND || to == ZoneType.DECK) && c.data.isExtraDeck()) to = ZoneType.EXTRA_DECK;
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
@@ -1856,6 +1858,15 @@ public final class DuelEngine {
             monster.markProperlySummoned();
             events.add(new DuelEvent.Summoned(monster.uid, controller, type));
             return true;
+        }
+
+        @Override public boolean isEffectMonster(CardInstance c) {
+            if (!c.data.isMonster()) return false;
+            return switch (c.data.monster().frame()) {
+                case NORMAL -> false;
+                case FUSION, RITUAL -> scripts.has(c.data.id());        // Fusion/Rituel : à effet seulement s'ils en ont un
+                default -> true;
+            };
         }
 
         @Override public boolean canBeSpecialSummoned(CardInstance c) {
