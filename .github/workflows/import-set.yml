@@ -1,0 +1,65 @@
+name: Import d'extension
+
+# Lancé à la main (onglet Actions, ou API workflow_dispatch) : exécute l'importeur Java (tools/SetImporter, API
+# publique YGOPRODeck) pour une extension, produit la liste de travail des scripts (tools/ScriptWorklist), et pousse
+# le résultat sur une NOUVELLE branche import/<set>-<n° de run>. Rien n'arrive sur main sans relecture.
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "Code de l'extension (ex. PSV)"
+        required: true
+      langs:
+        description: "Langues des noms/textes en plus de l'anglais"
+        required: false
+        default: "fr"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+
+      - name: Import (API YGOPRODeck → datapack)
+        env:
+          SET: ${{ inputs.set }}
+          LANGS: ${{ inputs.langs }}
+        run: |
+          case "$SET" in (*[!A-Za-z0-9]*|"") echo "code d'extension invalide"; exit 1;; esac
+          case "$LANGS" in (*[!a-z,]*) echo "langues invalides"; exit 1;; esac
+          gradle :tools:run --args="--set $SET --langs $LANGS" --console=plain
+
+      - name: Liste de travail des scripts
+        env:
+          SET: ${{ inputs.set }}
+        run: |
+          gradle :tools:worklist --args="--set $SET" --console=plain
+          mkdir -p docs/worklists
+          set_lc=$(echo "$SET" | tr 'A-Z' 'a-z')
+          cp "build/worklist-$set_lc.md" "docs/worklists/$set_lc.md"
+
+      - name: Branche import/<set>-<run>
+        env:
+          SET: ${{ inputs.set }}
+        run: |
+          set_lc=$(echo "$SET" | tr 'A-Z' 'a-z')
+          branch="import/$set_lc-${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add mod/src/main/resources/data docs/worklists
+          git commit -m "Import de l'extension $SET (SetImporter, API YGOPRODeck) + liste de travail des scripts"
+          git push origin "$branch"
+          echo "Branche poussée : $branch" >> "$GITHUB_STEP_SUMMARY"
