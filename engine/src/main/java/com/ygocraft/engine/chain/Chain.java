@@ -15,6 +15,16 @@ public final class Chain {
     private final Deque<ChainLink> stack = new ArrayDeque<>();
 
     public boolean isEmpty() { return stack.isEmpty(); }
+
+    /** Remplace un maillon (même position dans la chaîne), ex. Fairy's Hand Mirror qui change sa cible. */
+    public void replace(ChainLink old, ChainLink replacement) {
+        java.util.List<ChainLink> all = new java.util.ArrayList<>(stack);       // du dessus vers le bas
+        int i = all.indexOf(old);
+        if (i < 0) return;
+        all.set(i, replacement);
+        stack.clear();
+        for (int k = all.size() - 1; k >= 0; k--) stack.push(all.get(k));
+    }
     public int size() { return stack.size(); }
     public ChainLink top() { return stack.peek(); }
     public int nextNumber() { return stack.size() + 1; }

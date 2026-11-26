@@ -81,6 +81,9 @@ public final class CardInstance {
     public void markSummonedThisTurn() { this.summonedThisTurn = true; }
     public void markPositionChanged() { this.positionChangedThisTurn = true; }
     public void markAttacked() { this.attacksThisTurn++; }
+
+    /** Seconde Battle Phase (Weather Report) : chaque monstre peut de nouveau attaquer. */
+    public void resetAttacks() { this.attacksThisTurn = 0; }
     public void addStatModifier(int atk, int def) { atkModifier += atk; defModifier += def; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
     public void markProperlySummoned() { this.properlySummoned = true; }

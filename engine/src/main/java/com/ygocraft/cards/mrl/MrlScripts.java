@@ -42,6 +42,191 @@ public final class MrlScripts {
         registerBatchD(r);
         registerBatchE(r);
         registerBatchF(r);
+        registerBatchG(r);
+    }
+
+    static final long SWORDS_OF_REVEALING_LIGHT = 72302403L, RELINQUISHED = 64631466L;
+
+    /**
+     * Lot G : Cyber Jar, Spear Cretin, Kotodama, Weather Report, Tailor of the Fickle, Fairy's Hand Mirror, Chain Energy,
+     * Relinquished.
+     */
+    static void registerBatchG(CardScriptRegistry r) {
+        // Cyber Jar — FLIP: Destroy all monsters on the field, then both players reveal the top 5 cards of their Decks, then
+        // Special Summon all revealed Level 4 or lower monsters in face-up Attack or face-down Defense Position, also add
+        // any remaining cards to their hand. (moins de 5 cartes : autant que possible)
+        add(r, SimpleScript.of(34124316L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            // tous les choix (positions) d'abord, avant de modifier le duel
+            List<List<CardInstance>> tops = new ArrayList<>();
+            java.util.Map<CardInstance, BattlePosition> positions = new java.util.HashMap<>();
+            for (int p = 0; p < 2; p++) {
+                List<CardInstance> deck = ctx.state().player(p).deck();
+                List<CardInstance> top = List.copyOf(deck.subList(0, Math.min(5, deck.size())));
+                tops.add(top);
+                for (CardInstance c : top)
+                    if (jarSummonable(ctx, c)) {
+                        int o = ctx.chooseOption(p, "ygocraft.select.cyber_jar_position",
+                                List.of("ygocraft.option.attack", "ygocraft.option.defense_set"));
+                        positions.put(c, o == 0 ? BattlePosition.FACE_UP_ATTACK : BattlePosition.FACE_DOWN_DEFENSE);
+                    }
+            }
+            ctx.state().monstersOnField().forEach(ctx::destroy);
+            for (int p = 0; p < 2; p++) {
+                for (CardInstance c : tops.get(p)) ctx.reveal(c);
+                for (CardInstance c : tops.get(p)) {
+                    BattlePosition pos = positions.get(c);
+                    if (pos == null || !ctx.specialSummon(c, p, pos)) ctx.returnToHand(c);
+                }
+            }
+        }).build()));
+        // Spear Cretin — FLIP: When this card is sent to the GY after being flipped, each player selects 1 monster from
+        // their GY, and Special Summons it in face-up Attack Position or face-down Defense Position.
+        add(r, new SimpleScript(58551308L, List.of(
+                EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "flipped", 1);
+                    else if (ctx.source().zone() == ZoneType.GRAVEYARD) cretinRevival(ctx);   // retourné par une attaque puis détruit
+                }).build(),
+                EffectDefinition.builder("revive", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
+                                && m.to() == ZoneType.GRAVEYARD && ctx.previousCardCounter(ctx.source(), "flipped") == 1)
+                        .resolve(MrlScripts::cretinRevival).build())));
+        // Kotodama : face-up monsters with the same name on the field are destroyed (the newly face-up ones; all of
+        // them if they arrived at the same time).
+        add(r, SimpleScript.of(19406822L, EffectDefinition.builder("same_name", EffectType.TRIGGER)
+                .when((ctx, e) -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()
+                        && !kotodamaVictims(ctx, List.of(e)).isEmpty())
+                .resolve(ctx -> kotodamaVictims(ctx, ctx.recentEvents()).forEach(ctx::destroy)).build()));
+        // Weather Report — FLIP: Destroys all of your opponent's face-up "Swords of Revealing Light". If one is destroyed,
+        // you can perform your Battle Phase twice this turn (or your next turn, if activated during your opponent's turn).
+        add(r, SimpleScript.of(72053645L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            boolean destroyed = false;
+            for (CardInstance c : ctx.state().player(ctx.opponent()).spellTraps())
+                if (c.isFaceUp() && c.data.id() == SWORDS_OF_REVEALING_LIGHT && ctx.destroy(c)) destroyed = true;
+            if (destroyed) ctx.grantSecondBattlePhase(ctx.controller());
+        }).build()));
+        // Tailor of the Fickle : Switch 1 Equip Card equipped to a monster to another correct target.
+        add(r, spell(43641473L, ctx -> !tailorPairs(ctx).isEmpty(), Targeting.NONE, ctx -> {
+            List<CardInstance> equips = tailorPairs(ctx).stream().map(p -> p[0]).distinct().toList();
+            if (equips.isEmpty()) return;
+            CardInstance equip = ctx.select("ygocraft.select.tailor_equip", equips, 1, 1).getFirst();
+            List<CardInstance> targets = ctx.state().monstersOnField().stream()
+                    .filter(m -> m != ctx.equippedMonster(equip) && ctx.canEquipTo(equip, m)).toList();
+            if (targets.isEmpty()) return;
+            CardInstance to = ctx.select("ygocraft.select.tailor_target", targets, 1, 1).getFirst();
+            ctx.moveEquip(equip, to);
+        }));
+        // Fairy's Hand Mirror : When your opponent activates a Spell Card that targets exactly 1 monster (and no other
+        // cards) on the field: Target another card that would be an appropriate target; that Spell now targets it.
+        add(r, SimpleScript.of(17653779L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> mirrorable(ctx, ctx.respondingTo()))
+                .target(Targeting.exactly(1, (ctx, c) -> ctx.respondingTo() != null && ctx.isAppropriateTarget(ctx.respondingTo(), c)))
+                .resolve(ctx -> {
+                    var link = ctx.respondingTo();
+                    if (link != null && ctx.isStillValidTarget(ctx.target(0))) ctx.retarget(link, ctx.target(0));
+                }).build()));
+        // Chain Energy : Each player must pay 500 LP per card to Normal Summon, Special Summon, Set or activate cards from
+        // their hand.
+        add(r, new SimpleScript(79323590L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("energy", EffectType.CONTINUOUS).handTax(500).build())));
+        // Relinquished : Once per turn: target 1 monster your opponent controls; equip it to this card (max. 1). This
+        // card's ATK/DEF become equal to that equipped monster's. If this card would be destroyed by battle, destroy that
+        // equipped monster instead. While equipped with it, battle damage you take from battles involving this card
+        // inflicts equal effect damage to your opponent.
+        add(r, new SimpleScript(RELINQUISHED, List.of(
+                EffectDefinition.builder("absorb", EffectType.IGNITION).oncePerTurn()
+                        .condition(ctx -> relinquishedEquip(ctx) == null)
+                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> {
+                            if (relinquishedEquip(ctx) != null || !ctx.isStillValidTarget(ctx.target(0))) return;
+                            if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                                ctx.equipMonster(ctx.target(0), ctx.source());
+                        }).build(),
+                EffectDefinition.builder("copy", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(),
+                                ctx -> relinquishedEquip(ctx) == null ? 0 : relinquishedEquip(ctx).data.monster().atk() - ctx.source().data.monster().atk(),
+                                ctx -> relinquishedEquip(ctx) == null ? 0 : relinquishedEquip(ctx).data.monster().def() - ctx.source().data.monster().def())
+                        .battleSubstitute(MrlScripts::relinquishedEquip).build(),
+                EffectDefinition.builder("mirror", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.player() == ctx.controller()
+                                && b.victimUid() == ctx.source().uid && relinquishedEquip(ctx) != null)
+                        .resolve(ctx -> {
+                            for (DuelEvent e : ctx.recentEvents())
+                                if (e instanceof DuelEvent.BattleDamage b && b.player() == ctx.controller() && b.victimUid() == ctx.source().uid)
+                                    ctx.inflictDamage(ctx.opponent(), b.amount());
+                        }).build())));
+    }
+
+    /** Spear Cretin : chaque joueur choisit 1 monstre de son Cimetière (tous les choix d'abord), puis les Invocations. */
+    private static void cretinRevival(EffectContext ctx) {
+        CardInstance[] picks = new CardInstance[2];
+        BattlePosition[] pos = new BattlePosition[2];
+        for (int p = 0; p < 2; p++) {
+            List<CardInstance> gy = ctx.state().player(p).graveyard().stream()
+                    .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+            if (gy.isEmpty() || ctx.state().player(p).freeMonsterZone() < 0) continue;
+            picks[p] = ctx.select(p, "ygocraft.select.special_summon", gy, 1, 1).getFirst();
+            pos[p] = ctx.chooseOption(p, "ygocraft.select.position", List.of("ygocraft.option.attack",
+                    "ygocraft.option.defense_set")) == 0 ? BattlePosition.FACE_UP_ATTACK : BattlePosition.FACE_DOWN_DEFENSE;
+        }
+        for (int p = 0; p < 2; p++) if (picks[p] != null) ctx.specialSummon(picks[p], p, pos[p]);
+    }
+
+    /** Monstre adverse équipé à ce Relinquished (Carte d'Équipement), ou null. */
+    private static CardInstance relinquishedEquip(EffectContext ctx) {
+        for (CardInstance c : ctx.state().player(ctx.controller()).spellTraps())
+            if (c.data.isMonster() && c.equippedToUid() != null && c.equippedToUid() == ctx.source().uid) return c;
+        return null;
+    }
+
+    private static boolean jarSummonable(EffectContext ctx, CardInstance c) {
+        return c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+    }
+
+    /** Paires (Carte d'Équipement, nouveau monstre possible) pour Tailor of the Fickle. */
+    private static List<CardInstance[]> tailorPairs(EffectContext ctx) {
+        List<CardInstance[]> out = new ArrayList<>();
+        for (CardInstance eq : allSpellTraps(ctx)) {
+            if (!eq.isFaceUp() || ctx.equippedMonster(eq) == null) continue;
+            for (CardInstance m : ctx.state().monstersOnField())
+                if (m != ctx.equippedMonster(eq) && ctx.canEquipTo(eq, m)) out.add(new CardInstance[]{eq, m});
+        }
+        return out;
+    }
+
+    /** Magie adverse qui cible exactement 1 monstre sur le Terrain, et une autre cible possible existe. */
+    private static boolean mirrorable(EffectContext ctx, com.ygocraft.engine.chain.ChainLink link) {
+        if (link == null || link.controller() != ctx.opponent() || !link.source().data.isSpell()
+                || link.effect().type() != CARD_ACTIVATION || link.targetUids().size() != 1) return false;
+        CardInstance t = ctx.state().card(link.targetUids().getFirst());
+        if (t == null || t.zone() != ZoneType.MONSTER_ZONE) return false;
+        List<CardInstance> field = new ArrayList<>(ctx.state().monstersOnField());
+        field.addAll(allSpellTraps(ctx));
+        return field.stream().anyMatch(c -> ctx.isAppropriateTarget(link, c));
+    }
+
+    /**
+     * Monstres à détruire par Kotodama d'après ces événements : pour chaque nom porté par plusieurs monstres face recto,
+     * les nouveaux arrivés (Invoqués / retournés face recto) ; tous s'ils arrivent ensemble ou si Kotodama vient d'arriver.
+     */
+    private static List<CardInstance> kotodamaVictims(EffectContext ctx, List<DuelEvent> events) {
+        java.util.Set<Integer> fresh = new java.util.HashSet<>();
+        for (DuelEvent e : events) {
+            if (e instanceof DuelEvent.Summoned s) fresh.add(s.uid());
+            if (e instanceof DuelEvent.PositionChanged p && p.position().isFaceUp() && p.from() != null && !p.from().isFaceUp()) fresh.add(p.uid());
+        }
+        if (fresh.isEmpty()) return List.of();
+        boolean kotodamaArrived = fresh.contains(ctx.source().uid);
+        List<CardInstance> faceUp = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
+        java.util.Map<String, List<CardInstance>> byName = new java.util.HashMap<>();
+        for (CardInstance m : faceUp) byName.computeIfAbsent(m.data.name(), k -> new ArrayList<>()).add(m);
+        List<CardInstance> out = new ArrayList<>();
+        for (List<CardInstance> group : byName.values()) {
+            if (group.size() < 2) continue;
+            List<CardInstance> newcomers = group.stream().filter(m -> fresh.contains(m.uid)).toList();
+            if (kotodamaArrived || newcomers.size() == group.size()) out.addAll(group);
+            else out.addAll(newcomers);
+        }
+        return out;
     }
 
     /**
@@ -86,6 +271,21 @@ public final class MrlScripts {
                                     ctx.setCardCounter(m, "snatched_by", 0);
                                     ctx.giveControl(m, m.owner);
                                 }
+                        }).build(),
+                // Tailor of the Fickle déplace Snatch Steal : l'ancien monstre revient à son propriétaire, le nouveau est pris
+                EffectDefinition.builder("follow", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.EquipMoved m && m.equipUid() == ctx.source().uid)
+                        .resolve(ctx -> {
+                            CardInstance now = ctx.equippedMonster(ctx.source());
+                            for (CardInstance m : ctx.state().monstersOnField())
+                                if (m != now && ctx.cardCounter(m, "snatched_by") == ctx.source().uid) {
+                                    ctx.setCardCounter(m, "snatched_by", 0);
+                                    ctx.giveControl(m, m.owner);
+                                }
+                            if (now != null && now.zone() == ZoneType.MONSTER_ZONE) {
+                                ctx.setCardCounter(now, "snatched_by", ctx.source().uid);
+                                ctx.giveControl(now, ctx.controller());
+                            }
                         }).build(),
                 EffectDefinition.builder("tribute_lp", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY

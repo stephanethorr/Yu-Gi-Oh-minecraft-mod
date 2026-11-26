@@ -31,7 +31,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure,
                                com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost,
                                EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked,
-                               EffectParts.AttackTax attackTax) {
+                               EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -70,6 +70,14 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private com.ygocraft.engine.phase.Phase ignitionPhase;
         private EffectParts.AttackCost attackCost;
         private EffectParts.AttackTax attackTax;
+        private EffectParts.BattleSubstitute battleSubstitute;
+        private int handTax;
+
+        /** Détruit au combat : une autre carte est détruite à la place (ex. Relinquished et le monstre qu'il équipe). */
+        public Builder battleSubstitute(EffectParts.BattleSubstitute s) { this.battleSubstitute = s; return this; }
+
+        /** Carte face recto : chaque joueur paie {@code lp} LP par carte qu'il Invoque, Pose ou active depuis sa main (Chain Energy). */
+        public Builder handTax(int lp) { this.handTax = lp; return this; }
 
         /** Carte continue : tout monstre {@code affected} doit payer pour déclarer une attaque (ex. Toll, Gravekeeper's Servant). */
         public Builder attackTax(EffectParts.CardFilter affected, EffectParts.Condition canPay, java.util.function.Consumer<EffectContext> pay) {
@@ -129,7 +137,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
-                    attackTax);
+                    attackTax, battleSubstitute, handTax);
         }
     }
 }

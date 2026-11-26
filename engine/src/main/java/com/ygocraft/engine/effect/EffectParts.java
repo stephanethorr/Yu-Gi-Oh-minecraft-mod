@@ -159,6 +159,9 @@ public final class EffectParts {
      */
     public record AttackTax(CardFilter affected, Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
 
+    /** « If this card would be destroyed by battle, destroy &lt;cette carte&gt; instead » : la carte à détruire à la place (null = aucune). */
+    public interface BattleSubstitute { com.ygocraft.engine.state.CardInstance pick(EffectContext ctx); }
+
     /** {@code ctx} = contexte du maillon (source, contrôleur, cibles) ; vrai si l'effet détruirait un Piège de {@code player}. */
     public interface TrapThreat { boolean test(EffectContext ctx, int player); }
 

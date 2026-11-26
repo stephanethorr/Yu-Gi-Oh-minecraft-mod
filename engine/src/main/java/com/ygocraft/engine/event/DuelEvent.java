@@ -29,8 +29,9 @@ public sealed interface DuelEvent {
     record PriorityPassed(int player) implements DuelEvent {}
     record AttackDeclared(int attackerUid, int targetUid) implements DuelEvent {}
     /** Dommages de combat subis par {@code player}, infligés par le monstre {@code sourceUid} (-1 si inconnu). */
-    record BattleDamage(int player, int amount, int sourceUid) implements DuelEvent {
-        public BattleDamage(int player, int amount) { this(player, amount, -1); }
+    record BattleDamage(int player, int amount, int sourceUid, int victimUid) implements DuelEvent {
+        public BattleDamage(int player, int amount) { this(player, amount, -1, -1); }
+        public BattleDamage(int player, int amount, int sourceUid) { this(player, amount, sourceUid, -1); }
     }
     record CardDestroyed(int uid, boolean byBattle) implements DuelEvent {}
     record LifePointsChanged(int player, int oldLp, int newLp) implements DuelEvent {}
@@ -56,4 +57,6 @@ public sealed interface DuelEvent {
     record SentByEffect(int uid, ZoneType from, int byPlayer) implements DuelEvent {}
     /** Le contrôle du monstre {@code uid} passe de {@code from} à {@code to}. */
     record ControlChanged(int uid, int from, int to) implements DuelEvent {}
+    /** La Carte d'Équipement {@code equipUid} passe du monstre {@code fromUid} au monstre {@code toUid} (Tailor of the Fickle). */
+    record EquipMoved(int equipUid, int fromUid, int toUid) implements DuelEvent {}
 }

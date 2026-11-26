@@ -190,6 +190,24 @@ public interface EffectContext {
     /** La position de ce monstre ne peut plus être changée par son contrôleur ce tour-ci (les effets le peuvent). */
     void lockPositionThisTurn(CardInstance c);
 
+    /** Weather Report : {@code player} effectue deux Battle Phases ce tour-ci (son prochain tour si ce n'est pas le sien). */
+    void grantSecondBattlePhase(int player);
+
+    /** Tailor of the Fickle : la Carte d'Équipement passe à {@code monster} si c'est une cible correcte. @return true si fait */
+    boolean moveEquip(CardInstance equipCard, CardInstance monster);
+
+    /** Cible correcte pour cette Carte d'Équipement (filtre de son activation) ? */
+    boolean canEquipTo(CardInstance equipCard, CardInstance monster);
+
+    /** Fairy's Hand Mirror : le maillon {@code link} (1 seule cible) cible désormais {@code newTarget} s'il est une cible correcte. */
+    boolean retarget(com.ygocraft.engine.chain.ChainLink link, CardInstance newTarget);
+
+    /** Le maillon {@code link} accepterait-il {@code candidate} comme cible ? */
+    boolean isAppropriateTarget(com.ygocraft.engine.chain.ChainLink link, CardInstance candidate);
+
+    /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */
+    boolean equipMonster(CardInstance monster, CardInstance holder);
+
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
 
@@ -197,6 +215,9 @@ public interface EffectContext {
 
     /** Compteur attaché à une carte (remis à 0 quand elle change de zone / redevient face verso). */
     int cardCounter(CardInstance c, String key);
+
+    /** Compteur que cette carte avait AVANT son dernier changement de zone (ex. Spear Cretin : « après avoir été retournée »). */
+    int previousCardCounter(CardInstance c, String key);
     void setCardCounter(CardInstance c, String key, int value);
 
     /** Équipe une carte depuis la main (ex. Cocoon of Evolution) : elle va dans une zone Magie/Piège libre, face recto. */

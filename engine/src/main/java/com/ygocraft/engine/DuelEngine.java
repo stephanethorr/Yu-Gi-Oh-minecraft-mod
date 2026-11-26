@@ -60,6 +60,7 @@ public final class DuelEngine {
     public static final String E_WRONG_PHASE = "ygocraft.duel.error.wrong_phase";
     public static final String E_CHAIN_OPEN = "ygocraft.duel.error.chain_open";
     public static final String E_INVALID_CARD = "ygocraft.duel.error.invalid_card";
+    public static final String E_HAND_TAX = "ygocraft.duel.error.hand_tax";
     public static final String E_ALREADY_SUMMONED = "ygocraft.duel.error.already_normal_summoned";
     public static final String E_TRIBUTES = "ygocraft.duel.error.wrong_tributes";
     public static final String E_NO_ZONE = "ygocraft.duel.error.no_free_zone";
@@ -238,6 +239,7 @@ public final class DuelEngine {
             if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player) return E_TRIBUTES;
         }
         if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
+        if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
 
         for (int t : tributeUids) moveCard(state.card(t), ZoneType.GRAVEYARD, -1);
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
@@ -299,6 +301,8 @@ public final class DuelEngine {
         CardInstance c = state.card(handUid);
         if (c == null || c.zone() != ZoneType.HAND || c.owner != player || c.data.isMonster()) return E_INVALID_CARD;
         PlayerState ps = state.player(player);
+        if (!(c.data.isSpell() && c.data.spellType() == SpellType.FIELD) && ps.freeSpellTrapZone() < 0) return E_NO_ZONE;
+        if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
         if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
             if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
             moveCard(c, ZoneType.FIELD_ZONE, 0, player);
@@ -393,6 +397,7 @@ public final class DuelEngine {
             mats.add(c);
         }
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
+        if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
         for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
         int zone = state.player(player).freeMonsterZone();
         if (zone < 0) return E_NO_ZONE;
@@ -525,6 +530,7 @@ public final class DuelEngine {
             }
             default -> { return false; }
         }
+        if (c.zone() == ZoneType.HAND && !canPayHandTax(player)) return false;          // Chain Energy
         Ctx ctx = new Ctx(c, player, List.of());
         return e.condition().test(ctx) && e.cost().canPay(ctx) && e.targeting().isSatisfiable(ctx);
     }
@@ -567,6 +573,8 @@ public final class DuelEngine {
 
         if (isTrigger) pendingTriggers.poll();
 
+        // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
+        if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player);
         // 1) la carte va sur le terrain / se retourne (activation d'une Magie/Piège)
         if (e.type() == EffectType.CARD_ACTIVATION) {
             PlayerState ps = state.player(player);
@@ -825,7 +833,7 @@ public final class DuelEngine {
             case ATTACK -> startDamageStep();
             case DAMAGE_START -> beforeDamageCalculation();
             case DAMAGE_CALC -> damageCalculation();
-            case BATTLE_END -> setPhase(Phase.MAIN2, null);
+            case BATTLE_END -> leaveBattlePhase();
             case END_PHASE -> finishEndPhase();
         }
     }
@@ -972,6 +980,12 @@ public final class DuelEngine {
         if (flipped) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
         for (CardInstance c : destroyed) {
+            CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
+            if (sub != null) {
+                events.add(new DuelEvent.CardDestroyed(sub.uid, false));
+                moveCard(sub, ZoneType.GRAVEYARD, -1);
+                continue;
+            }
             events.add(new DuelEvent.CardDestroyed(c.uid, true));
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
@@ -983,9 +997,22 @@ public final class DuelEngine {
         events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.DAMAGE, t));
     }
 
+    private CardInstance battleSubstitute(CardInstance c) {
+        if (!c.isFaceUp()) return null;
+        for (EffectDefinition e : scripts.effectsOf(c.data.id())) {
+            if (e.battleSubstitute() == null) continue;
+            CardInstance sub = e.battleSubstitute().pick(new Ctx(c, c.controller(), List.of()));
+            if (sub != null && sub.zone().isOnField()) return sub;
+        }
+        return null;
+    }
+
     private void battleDamage(int player, int amount, int sourceUid) {
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
-        events.add(new DuelEvent.BattleDamage(player, amount, sourceUid));
+        int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
+        if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
+        if (victim == Action.DeclareAttack.DIRECT) victim = -1;
+        events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
         changeLp(player, -amount);
     }
 
@@ -1031,7 +1058,7 @@ public final class DuelEngine {
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 boolean fired = false;
                 for (DuelEvent ev : happened) if (e.triggerWhen().test(ctx, ev)) { fired = true; break; }
-                if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx)) continue;
+                if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !e.cost().canPay(ctx)) continue;   // coût impayable : pas d'activation
                 pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
                 queued.add(c.uid + ":" + e.key());
                 added = true;
@@ -1075,7 +1102,7 @@ public final class DuelEngine {
             }
             case BATTLE -> {
                 setPhase(Phase.BATTLE, BattleStep.END);
-                if (!openWindow("battle_end", state.turnPlayer(), Flow.BATTLE_END)) setPhase(Phase.MAIN2, null);
+                if (!openWindow("battle_end", state.turnPlayer(), Flow.BATTLE_END)) leaveBattlePhase();
             }
             case MAIN2 -> endTurn();
             default -> { return E_WRONG_PHASE; }
@@ -1218,6 +1245,39 @@ public final class DuelEngine {
 
     /** Vérifications d'état permanentes (LP à 0, Équipements orphelins…). */
     /** Une restriction continue (carte source face recto sur le Terrain) s'applique-t-elle à ce monstre ? */
+    /** Chain Energy : LP à payer par carte jouée depuis la main (somme des cartes face recto qui l'imposent). */
+    private int handTax() {
+        int tax = 0;
+        for (CardInstance src : state.allCards())
+            if (src.zone().isOnField() && src.isFaceUp())
+                for (EffectDefinition e : scripts.effectsOf(src.data.id())) tax += e.handTax();
+        return tax;
+    }
+
+    private boolean canPayHandTax(int player) { int t = handTax(); return t == 0 || state.player(player).lifePoints() > t; }
+
+    /** Paie la taxe si possible. @return false (rien payé) si le joueur ne peut pas la payer */
+    private boolean payHandTax(int player) {
+        int t = handTax();
+        if (t == 0) return true;
+        if (state.player(player).lifePoints() <= t) return false;
+        changeLp(player, -t);
+        return true;
+    }
+
+    /** Fin de la Battle Phase : seconde Battle Phase si elle a été accordée (Weather Report), sinon Main Phase 2. */
+    private void leaveBattlePhase() {
+        if (secondBattleTurn == state.turnNumber() && secondBattlePlayer == state.turnPlayer()) {
+            secondBattleTurn = -1;
+            for (CardInstance m : state.player(state.turnPlayer()).monsters()) m.resetAttacks();
+            setPhase(Phase.BATTLE, BattleStep.BATTLE);
+            return;
+        }
+        setPhase(Phase.MAIN2, null);
+    }
+
+    private int secondBattleTurn = -1, secondBattlePlayer = -1;
+
     private boolean positionLocked(CardInstance c) {
         int[] l = positionLocks.get(c.uid);
         return l != null && l[0] == c.incarnation() && l[1] == state.turnNumber();
@@ -1623,6 +1683,60 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public void grantSecondBattlePhase(int player) {
+            silentMutation = true;
+            secondBattlePlayer = player;
+            secondBattleTurn = state.turnPlayer() == player ? state.turnNumber() : state.turnNumber() + 1;
+        }
+
+        @Override public boolean canEquipTo(CardInstance equipCard, CardInstance monster) {
+            if (monster == null || monster.zone() != ZoneType.MONSTER_ZONE || !monster.isFaceUp()) return false;
+            EffectDefinition act = effect(equipCard, "activate");
+            if (act == null || act.targeting().max() != 1) return false;
+            return act.targeting().filter().test(new Ctx(equipCard, equipCard.controller(), List.of()), monster);
+        }
+
+        @Override public boolean moveEquip(CardInstance equipCard, CardInstance monster) {
+            int[] eq = equipBonus.get(equipCard.uid);
+            if (eq == null || eq[0] == monster.uid || !canEquipTo(equipCard, monster)) return false;
+            CardInstance old = state.card(eq[0]);
+            if (old != null && old.zone() == ZoneType.MONSTER_ZONE) old.addStatModifier(-eq[1], -eq[2]);
+            monster.addStatModifier(eq[1], eq[2]);
+            equipCard.setEquippedTo(monster.uid);
+            equipBonus.put(equipCard.uid, new int[]{monster.uid, eq[1], eq[2]});
+            events.add(new DuelEvent.EquipMoved(equipCard.uid, eq[0], monster.uid));
+            return true;
+        }
+
+        @Override public boolean isAppropriateTarget(ChainLink link, CardInstance candidate) {
+            if (candidate == null || link.targetUids().contains(candidate.uid)) return false;
+            var t = link.effect().targeting();
+            if (t.max() != 1) return false;
+            Ctx lctx = new Ctx(link.source(), link.controller(), List.of());
+            if (!t.filter().test(lctx, candidate)) return false;
+            return t.setRule() == null || t.setRule().test(lctx, List.of(candidate));
+        }
+
+        @Override public boolean retarget(ChainLink link, CardInstance newTarget) {
+            if (link.targetUids().size() != 1 || !isAppropriateTarget(link, newTarget)) return false;
+            ChainLink moved = new ChainLink(link.number(), link.source(), link.effect(), link.controller(), link.speed(),
+                    List.of(newTarget.uid), List.of(newTarget.incarnation()));
+            state.chain().replace(link, moved);
+            silentMutation = true;
+            return true;
+        }
+
+        @Override public boolean equipMonster(CardInstance monster, CardInstance holder) {
+            if (monster.zone() != ZoneType.MONSTER_ZONE || holder.zone() != ZoneType.MONSTER_ZONE) return false;
+            int zone = state.player(holder.controller()).freeSpellTrapZone();
+            if (zone < 0) return false;
+            moveCard(monster, ZoneType.SPELL_TRAP_ZONE, zone, holder.controller());
+            monster.setFaceUp(true);
+            monster.setEquippedTo(holder.uid);
+            equipBonus.put(monster.uid, new int[]{holder.uid, 0, 0});
+            return true;
+        }
+
         @Override public void lockPositionThisTurn(CardInstance c) {
             silentMutation = true;
             positionLocks.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
@@ -1641,6 +1755,11 @@ public final class DuelEngine {
         @Override public int cardCounter(CardInstance c, String key) {
             int[] v = cardCounters.get(c.uid + ":" + key);
             return v == null || v[0] != c.incarnation() ? 0 : v[1];
+        }
+
+        @Override public int previousCardCounter(CardInstance c, String key) {
+            int[] v = cardCounters.get(c.uid + ":" + key);
+            return v == null || v[0] != c.incarnation() - 1 ? 0 : v[1];
         }
 
         @Override public void setCardCounter(CardInstance c, String key, int value) {
@@ -1713,6 +1832,8 @@ public final class DuelEngine {
 
         /** Matériels au Cimetière, puis Invocation Spéciale « correcte » (zone libérée par les matériels si besoin). */
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type) {
+            if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller)) return false;  // Chain Energy (Rituel depuis la main)
+            if (monster.zone() == ZoneType.HAND) payHandTax(controller);
             PlayerState ps = state.player(controller);
             boolean fromExtra = monster.zone() == ZoneType.EXTRA_DECK;
             boolean freesZone = materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE);
@@ -1755,6 +1876,7 @@ public final class DuelEngine {
 
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
             if (!canBeSpecialSummoned(c)) return false;
+            if (c.zone() == ZoneType.HAND && !payHandTax(c.owner)) return false;            // Chain Energy
             int zone = state.player(ctrl).freeMonsterZone();
             if (zone < 0) return false;
             moveCard(c, ZoneType.MONSTER_ZONE, zone, ctrl);
