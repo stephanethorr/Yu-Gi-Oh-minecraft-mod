@@ -59,9 +59,9 @@ public final class YgoCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(ctx -> {
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
-                            var d = com.ygocraft.mod.entity.YgoEntities.spawnDuelist(p.level(), p.blockPosition(),
+                            var duelist = com.ygocraft.mod.entity.YgoEntities.spawnDuelist(p.level(), p.blockPosition(),
                                     p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND, null, null);
-                            return reply(ctx.getSource(), d == null ? "ygocraft.duelist.failed" : "ygocraft.duelist.spawned");
+                            return reply(ctx.getSource(), duelist == null ? "ygocraft.duelist.failed" : "ygocraft.duelist.spawned");
                         }))
                 .then(Commands.literal("binder").executes(ctx -> {        // obtenir un (nouveau) Classeur
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
