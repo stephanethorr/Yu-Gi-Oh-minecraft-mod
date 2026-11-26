@@ -16,7 +16,8 @@ import net.minecraft.world.level.Level;
 
 /**
  * Booster scellé (trouvé dans les coffres) : l'objet porte l'id du booster ({@link SealedBoosters#RANDOM_ID} pour le
- * Booster aléatoire). Clic droit → ouverture animée (même écran que la boutique), cartes ajoutées à la collection.
+ * Booster aléatoire). Clic droit → ouverture animée d'UN booster (même écran que la boutique) ; Maj + clic droit →
+ * toute la pile tenue en main est ouverte d'un coup (ouverture groupée). Cartes ajoutées à la collection.
  */
 public final class SealedBoosterItem extends Item {
     static final String BOOSTER_KEY = "ygocraft_booster";
@@ -45,17 +46,23 @@ public final class SealedBoosterItem extends Item {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(BOOSTER_KEY, "");
     }
 
+    /** Clic droit : 1 ; Maj + clic droit : toute la pile (au plus {@code BoosterShop.MAX_BULK}). */
+    public static int countToOpen(boolean sneaking, int stackSize) {
+        return sneaking ? Math.clamp(stackSize, 1, com.ygocraft.core.booster.BoosterShop.MAX_BULK) : 1;
+    }
+
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer sp)) return InteractionResult.PASS;
         ItemStack stack = player.getItemInHand(hand);
-        String key = ShopService.openSealed(sp, boosterId(stack));
+        int count = countToOpen(sp.isShiftKeyDown(), stack.getCount());
+        String key = ShopService.openSealed(sp, boosterId(stack), count);
         if (key != null) {
             sp.sendSystemMessage(Component.translatable(key));
             return InteractionResult.FAIL;
         }
-        if (!sp.getAbilities().instabuild) stack.shrink(1);
+        if (!sp.getAbilities().instabuild) stack.shrink(count);
         return InteractionResult.SUCCESS_SERVER;
     }
 }

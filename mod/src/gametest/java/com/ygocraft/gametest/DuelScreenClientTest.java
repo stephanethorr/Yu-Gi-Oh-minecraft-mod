@@ -390,6 +390,32 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(100);
             ctx.takeScreenshot("23_booster_aleatoire_ouvert");
 
+            // ---------------------------------------------------------------- booster scellé en main : clic droit = 1, Maj + clic droit = toute la pile
+            int[] sealed = world.getServer().computeOnServer(server -> {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                var stack = com.ygocraft.mod.item.SealedBoosterItem.create(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID,
+                        net.minecraft.network.chat.Component.translatable("item.ygocraft.sealed_booster.random"));
+                stack.setCount(4);
+                pl.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, stack);
+                boolean creative = pl.getAbilities().instabuild;
+                pl.getAbilities().instabuild = false;                     // les boosters doivent être consommés
+                var item = pl.getMainHandItem().getItem();
+                item.use(pl.level(), pl, net.minecraft.world.InteractionHand.MAIN_HAND);
+                int afterOne = pl.getMainHandItem().getCount();
+                pl.setShiftKeyDown(true);
+                item.use(pl.level(), pl, net.minecraft.world.InteractionHand.MAIN_HAND);
+                pl.setShiftKeyDown(false);
+                int afterAll = pl.getMainHandItem().isEmpty() ? 0 : pl.getMainHandItem().getCount();
+                pl.getAbilities().instabuild = creative;
+                return new int[]{afterOne, afterAll};
+            });
+            if (sealed[0] != 3 || sealed[1] != 0)
+                throw new AssertionError("Boosters scellés : après clic droit " + sealed[0] + " (attendu 3), après Maj + clic droit " + sealed[1] + " (attendu 0)");
+            ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() != null
+                    && s.opening().packs() == 3, 200);
+            ctx.waitTicks(60);
+            ctx.takeScreenshot("23b_trois_boosters_scelles_ouverts");
+
             // ---------------------------------------------------------------- monnaie : sacs d'argent et solde dans l'inventaire
             int[] bags = world.getServer().computeOnServer(server -> {
                 var table = server.reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
