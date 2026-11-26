@@ -84,7 +84,7 @@ public final class ProtocolCodec {
                         .nullableString(d.errorKey());
             }
             case Message.ShopRequest s -> w.varInt(SHOP_REQUEST);
-            case Message.BuyBooster b -> w.varInt(BUY_BOOSTER).string(b.boosterId());
+            case Message.BuyBooster b -> w.varInt(BUY_BOOSTER).string(b.boosterId()).varInt(b.count());
             case Message.BoosterContentsRequest q -> w.varInt(BOOSTER_CONTENTS_REQUEST).string(q.boosterId());
             case Message.ChallengeRequest c -> w.varInt(CHALLENGE_REQUEST).string(c.targetUuid()).enumOrNull(c.kind());
             case Message.SetSleeve s -> w.varInt(SET_SLEEVE).string(s.sleeveId());
@@ -103,7 +103,7 @@ public final class ProtocolCodec {
                             .string(it.imageUrl()).string(it.setCode()))
                     .string(s.errorKey());
             case Message.BoosterOpened o -> w.varInt(BOOSTER_OPENED).string(o.boosterId()).varLong(o.wallet())
-                    .list(o.cards(), (ww, c) -> ww.varLong(c.cardId()).string(c.rarity()));
+                    .list(o.cards(), (ww, c) -> ww.varLong(c.cardId()).string(c.rarity())).varInt(o.packs());
             case Message.TradeAction t -> w.varInt(TRADE_ACTION).enumOrNull(t.op()).varLong(t.cardId()).varLong(t.amount());
             case Message.CardFilesOffer o -> w.varInt(CARD_FILES_OFFER)
                     .list(o.files(), (ww, f) -> ww.string(f.fileId()).string(f.sha256()).varInt(f.size()));
@@ -149,7 +149,7 @@ public final class ProtocolCodec {
                             rr.varLong(), rr.varInt(), rr.varInt())),
                     r.nullableString());
             case SHOP_REQUEST -> new Message.ShopRequest();
-            case BUY_BOOSTER -> new Message.BuyBooster(r.string());
+            case BUY_BOOSTER -> new Message.BuyBooster(r.string(), r.varInt());
             case BOOSTER_CONTENTS_REQUEST -> new Message.BoosterContentsRequest(r.string());
             case CHALLENGE_REQUEST -> new Message.ChallengeRequest(r.string(), r.enumValue(Message.ChallengeKind.class));
             case SET_SLEEVE -> new Message.SetSleeve(r.string());
@@ -165,7 +165,7 @@ public final class ProtocolCodec {
                     rr.varLong(), rr.varLong(), rr.varInt(), rr.list(r3 -> new Message.RarityOdds(r3.string(), r3.varInt())),
                     rr.string(), rr.string())), r.string());
             case BOOSTER_OPENED -> new Message.BoosterOpened(r.string(), r.varLong(),
-                    r.list(rr -> new Message.OpenedCard(rr.varLong(), rr.string())));
+                    r.list(rr -> new Message.OpenedCard(rr.varLong(), rr.string())), r.varInt());
             case TRADE_ACTION -> new Message.TradeAction(r.enumValue(Message.TradeOp.class), r.varLong(), r.varLong());
             case CARD_FILES_OFFER -> new Message.CardFilesOffer(r.list(rr ->
                     new com.ygocraft.core.sync.CardFileSync.FileRef(rr.string(), rr.string(), rr.varInt())));

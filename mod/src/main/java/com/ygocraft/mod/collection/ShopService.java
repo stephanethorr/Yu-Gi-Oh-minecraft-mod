@@ -49,15 +49,19 @@ public final class ShopService {
         }
         BoosterOpener opener = opener();
         if (opener.pool(def).isEmpty()) { send(player, false, E_DISABLED); return; }
+        // x1 / x5 / x10 / x Max : tout le lot est revalidé ici (solde, plafond), tout ou rien
         BoosterShop.Purchase result = new BoosterShop(opener, new HashSet<>(cfg.allowedCategories()))
-                .buy(profile, def, new SplittableRandom());
+                .buy(profile, def, buy.count(), new SplittableRandom());
         if (!result.success()) { send(player, false, result.errorKey()); return; }
-        YgoCraftMod.LOG.info("{} opened {} ({} cards)", player.getName().getString(), def.id(), result.cards().size());
-        com.ygocraft.mod.api.YgoEvents.BOOSTER_OPENED.invoker().onOpen(player.getUUID(), def.id(), result.cards());
+        YgoCraftMod.LOG.info("{} opened {} x{} ({} cards)", player.getName().getString(), def.id(), result.packs(), result.cards().size());
+        int perPack = Math.max(1, result.cards().size() / result.packs());
+        for (int i = 0; i < result.packs(); i++)                      // un événement par paquet (API)
+            com.ygocraft.mod.api.YgoEvents.BOOSTER_OPENED.invoker().onOpen(player.getUUID(), def.id(),
+                    result.cards().subList(i * perPack, Math.min(result.cards().size(), (i + 1) * perPack)));
         for (var c : result.cards())
             com.ygocraft.mod.api.YgoEvents.CARD_GRANTED.invoker().onGrant(player.getUUID(), c.cardId(), 1, "booster:" + def.id());
         YgoNetworking.send(player, new Message.BoosterOpened(def.id(), profile.wallet(),
-                result.cards().stream().map(c -> new Message.OpenedCard(c.cardId(), c.rarity())).toList()));
+                result.cards().stream().map(c -> new Message.OpenedCard(c.cardId(), c.rarity())).toList(), result.packs()));
     }
 
 

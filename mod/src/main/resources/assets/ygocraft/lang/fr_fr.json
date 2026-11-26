@@ -495,5 +495,9 @@
   "ygocraft.bot.difficulty.master": "Maître",
   "ygocraft.economy.reward.duelist": "victoire contre un duelliste errant",
   "ygocraft.duelist.reward.booster": "Le duelliste vous remet un booster scellé !",
-  "ygocraft.duelist.reward.daily_cap": "Vous avez déjà été récompensé pour %s victoires contre des duellistes aujourd'hui : plus de récompense avant demain."
+  "ygocraft.duelist.reward.daily_cap": "Vous avez déjà été récompensé pour %s victoires contre des duellistes aujourd'hui : plus de récompense avant demain.",
+  "ygocraft.shop.buy_max": "Max ×%s",
+  "ygocraft.shop.again_bulk": "Encore ×%s (%s)",
+  "ygocraft.shop.bulk_summary": "%s boosters ouverts : %s cartes, %s différentes",
+  "ygocraft.shop.error.bulk_limit": "Vous pouvez ouvrir au plus 50 boosters d'un coup."
 }

@@ -355,6 +355,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (opened.wallet() != walletBefore - booster.price())
                 throw new AssertionError("Solde après achat : " + opened.wallet() + " (attendu " + (walletBefore - booster.price()) + ")");
 
+            // ---------------------------------------------------------------- achat groupé : x1, x5, x10, x Max
+            shopBulkSection(ctx, world, booster);
+
             // ---------------------------------------------------------------- boosters scellés dans les coffres
             int[] chest = world.getServer().computeOnServer(server -> {
                 var table = server.reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
@@ -803,6 +806,66 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
     private static void clearDuelists(net.minecraft.server.level.ServerPlayer pl) {
         pl.level().getEntitiesOfClass(com.ygocraft.mod.entity.DuelistEntity.class, pl.getBoundingBox().inflate(256))
                 .forEach(net.minecraft.world.entity.Entity::discard);
+    }
+
+    private static void setWallet(TestSingleplayerContext world, long amount) {
+        world.getServer().runOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(pl.getUUID()).orElseThrow();
+            profile.lock().lock();
+            try { profile.setWallet(amount); } finally { profile.lock().unlock(); }
+            com.ygocraft.mod.collection.ShopService.openFor(pl);
+        });
+    }
+
+    private static long serverWallet(TestSingleplayerContext world) {
+        return world.getServer().computeOnServer(server -> com.ygocraft.mod.profile.ProfileManager.get()
+                .online(server.getPlayerList().getPlayers().getFirst().getUUID()).orElseThrow().wallet());
+    }
+
+    /** Boutique : boutons x1 / x5 / x10 / x Max selon le solde, achat groupé tout-ou-rien revérifié par le serveur. */
+    private static void shopBulkSection(ClientGameTestContext ctx, TestSingleplayerContext world, com.ygocraft.core.protocol.Message.ShopItem booster) {
+        java.util.function.Function<net.minecraft.client.Minecraft, com.ygocraft.mod.client.screen.ShopScreen> shop =
+                mc -> (com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen();
+        long price = booster.price(), original = serverWallet(world);
+        ctx.setScreen(() -> null);                                       // boutique rouverte à neuf (pas en mode ouverture)
+        ctx.waitTicks(2);
+        // 7 boosters payables : x1 et x5 actifs, x10 grisé, Max ×7
+        setWallet(world, price * 7 + price / 2);
+        ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() == null
+                && s.state().wallet() == price * 7 + price / 2, 200);
+        ctx.waitTicks(20);
+        List<String> labels = ctx.computeOnClient(mc -> shop.apply(mc).testButtonLabels());
+        System.out.println("[YGOCraft test] boutons de la boutique : " + labels);
+        if (!labels.contains("x1") || !labels.contains("x5") || !labels.contains("x10 (off)") || labels.stream().noneMatch(l -> l.contains("7") && !l.endsWith("(off)")))
+            throw new AssertionError("Boutons d'achat inattendus : " + labels);
+        ctx.takeScreenshot("22b_boutique_achat_groupe");
+        // x10 refusé par le serveur même si le client l'envoie : rien n'est débité
+        long before = serverWallet(world);
+        ctx.runOnClient(mc -> shop.apply(mc).testBuy(booster.id(), 10));
+        ctx.waitTicks(20);
+        if (serverWallet(world) != before) throw new AssertionError("x10 sans assez d'argent : le solde a changé");
+        if (ctx.computeOnClient(mc -> shop.apply(mc).opening()) != null) throw new AssertionError("x10 refusé ne doit rien ouvrir");
+        // x10 avec assez d'argent : 10 paquets, cartes regroupées
+        setWallet(world, price * 12);
+        ctx.waitFor(mc -> shop.apply(mc).state().wallet() == price * 12, 200);
+        ctx.runOnClient(mc -> shop.apply(mc).testBuy(booster.id(), 10));
+        ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() != null
+                && s.opening().packs() == 10, 200);
+        ctx.waitTicks(100);
+        ctx.takeScreenshot("22c_dix_boosters_ouverts");
+        var ten = ctx.computeOnClient(mc -> shop.apply(mc).opening());
+        int distinct = ctx.computeOnClient(mc -> shop.apply(mc).testBulkEntries());
+        if (ten.cards().size() != 10 * booster.cardsPerPack() || ten.wallet() != price * 2 || serverWallet(world) != price * 2)
+            throw new AssertionError("x10 : " + ten.cards().size() + " cartes, solde " + ten.wallet());
+        if (distinct < 1 || distinct > ten.cards().size()) throw new AssertionError("Regroupement : " + distinct);
+        // x Max : 2 paquets avec le reste du solde
+        ctx.runOnClient(mc -> shop.apply(mc).testBuy(booster.id(), com.ygocraft.core.protocol.Message.BuyBooster.MAX));
+        ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() != null
+                && s.opening().packs() == 2, 200);
+        if (serverWallet(world) != 0) throw new AssertionError("x Max : solde restant " + serverWallet(world));
+        setWallet(world, original);                                      // la suite du test garde son solde
+        ctx.waitTicks(10);
     }
 
     /** Fait avancer les phases (et les tours) jusqu'à notre Battle Phase avec au moins un monstre en ATK. */

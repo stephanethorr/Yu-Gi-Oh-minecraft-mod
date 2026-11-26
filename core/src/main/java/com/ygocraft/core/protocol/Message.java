@@ -115,8 +115,15 @@ public sealed interface Message {
     /** Ouvrir / rafraîchir la boutique. */
     record ShopRequest() implements C2S {}
 
-    /** Acheter et ouvrir un booster (le serveur vérifie catégorie, déblocage et solde). */
-    record BuyBooster(String boosterId) implements C2S {}
+    /**
+     * Acheter et ouvrir {@code count} boosters d'un coup (le serveur vérifie catégorie, déblocage et solde pour TOUT le
+     * lot). {@code count} = {@link #MAX} : autant que le solde le permet (au plus {@code BoosterShop.MAX_BULK}).
+     */
+    record BuyBooster(String boosterId, int count) implements C2S {
+        public static final int MAX = 0;
+
+        public BuyBooster(String boosterId) { this(boosterId, 1); }
+    }
 
     /** Probabilité d'une rareté dans le slot « rare » du booster (en pour mille). */
     record RarityOdds(String rarity, int permille) {}
@@ -187,9 +194,11 @@ public sealed interface Message {
 
     record OpenedCard(long cardId, String rarity) {}
 
-    /** Résultat d'un achat : les cartes tirées (déjà ajoutées à la collection) et le nouveau solde. */
-    record BoosterOpened(String boosterId, long wallet, List<OpenedCard> cards) implements S2C {
-        public BoosterOpened { cards = List.copyOf(cards); }
+    /** Résultat d'un achat : les cartes tirées (déjà ajoutées à la collection), le nouveau solde et le nombre de paquets. */
+    record BoosterOpened(String boosterId, long wallet, List<OpenedCard> cards, int packs) implements S2C {
+        public BoosterOpened { cards = List.copyOf(cards); packs = Math.max(1, packs); }
+
+        public BoosterOpened(String boosterId, long wallet, List<OpenedCard> cards) { this(boosterId, wallet, cards, 1); }
     }
 
     // ===================================================================== fichiers de cartes (datapacks)

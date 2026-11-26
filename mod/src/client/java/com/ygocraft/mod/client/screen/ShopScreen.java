@@ -60,7 +60,31 @@ public final class ShopScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
 
-    private void buy(String id) { YgoClientNetworking.send(new Message.BuyBooster(id)); }
+    /** Nombre demandé au dernier achat (pour « Encore ») ; {@link Message.BuyBooster#MAX} = x Max. */
+    private int lastCount = 1;
+
+    private void buy(String id) { buy(id, 1); }
+
+    /** x1 / x5 / x10 / x Max ({@code count} = 0) : le serveur revérifie le solde pour tout le lot. */
+    private void buy(String id, int count) {
+        lastCount = count;
+        YgoClientNetworking.send(new Message.BuyBooster(id, count));
+    }
+
+    /** Boutons d'achat x1, x5, x10, x Max, alignés à droite de {@code right}, sur la ligne {@code y}. */
+    private void buyButtons(Message.ShopItem item, int right, int y, int h) {
+        int max = com.ygocraft.core.booster.BoosterShop.maxAffordable(state.wallet(), item.price());
+        int[][] specs = {{1, 30}, {5, 30}, {10, 36}};
+        Component maxLabel = Component.translatable("ygocraft.shop.buy_max", max);
+        int maxW = Math.max(52, font.width(maxLabel) + 8);
+        int x = right - maxW;
+        buttons.add(new UiButton(new Rect(x, y, maxW, h), maxLabel, max >= 1, () -> buy(item.id(), Message.BuyBooster.MAX)));
+        for (int i = specs.length - 1; i >= 0; i--) {
+            int n = specs[i][0], w = specs[i][1];
+            x -= w + 4;
+            buttons.add(new UiButton(new Rect(x, y, w, h), Component.literal("x" + n), max >= n, () -> buy(item.id(), n)));
+        }
+    }
 
     // =========================================================================== rendu
 
@@ -101,7 +125,7 @@ public final class ShopScreen extends Screen {
             g.centeredText(font, Component.translatable("ygocraft.shop.empty"), width / 2, height / 2, DIM);
             return;
         }
-        int tileW = Math.min(300, width - 24), tileH = 120, x = 12, y = 42;
+        int tileW = Math.min(300, width - 24), tileH = 128, x = 12, y = 42;
         for (Message.ShopItem item : state.items()) {
             if (x + tileW > width - 12) { x = 12; y += tileH + 10; }
             Rect t = new Rect(x, y, tileW, tileH);
@@ -113,24 +137,29 @@ public final class ShopScreen extends Screen {
             ty = wrap(g, Component.literal(item.name()), tx, ty, tw, GOLD) + 2;
             g.text(font, Component.translatable("ygocraft.shop.price", item.price(), item.cardsPerPack()), tx, ty, TEXT, false);
             ty += 12;
-            for (Message.RarityOdds o : item.odds()) {
-                g.text(font, Component.translatable("ygocraft.rarity." + o.rarity()).append(" : " + (o.permille() / 10.0) + " %"),
-                        tx, ty, rarityColor(o.rarity()), false);
-                ty += 10;
+            // probabilités sur deux colonnes (place pour les deux rangées de boutons en bas)
+            int colW = tw / 2, oddsBottom = t.y() + t.h() - 48;
+            for (int i = 0; i < item.odds().size(); i++) {
+                Message.RarityOdds o = item.odds().get(i);
+                int oy = ty + (i / 2) * 10;
+                if (oy + 8 > oddsBottom) break;
+                Component line = Component.translatable("ygocraft.rarity." + o.rarity()).append(" : " + (o.permille() / 10.0) + " %");
+                g.text(font, font.plainSubstrByWidth(line.getString(), colW - 4), tx + (i % 2) * colW, oy, rarityColor(o.rarity()), false);
             }
-            boolean affordable = state.wallet() >= item.price();
-            buttons.add(new UiButton(new Rect(t.x() + t.w() - 96, t.y() + t.h() - 24, 90, 18),
-                    Component.translatable(affordable ? "ygocraft.shop.buy" : "ygocraft.shop.too_expensive"), affordable,
-                    () -> buy(item.id())));
-            buttons.add(new UiButton(new Rect(t.x() + t.w() - 192, t.y() + t.h() - 24, 90, 18),
+            int right = t.x() + t.w() - 6;
+            buttons.add(new UiButton(new Rect(right - 90, t.y() + t.h() - 46, 90, 18),
                     Component.translatable("ygocraft.shop.contents"), true,
                     () -> YgoClientNetworking.send(new Message.BoosterContentsRequest(item.id()))));
+            if (state.wallet() < item.price())
+                g.text(font, Component.translatable("ygocraft.shop.too_expensive"), tx, t.y() + t.h() - 41, RED, false);
+            buyButtons(item, right, t.y() + t.h() - 24, 18);
             x += tileW + 10;
         }
     }
 
     /** Révélation progressive : chaque carte se retourne (aplatissement puis réapparition) toutes les 320 ms. */
     private void drawOpening(GuiGraphicsExtractor g) {
+        if (opening.packs() > 1) { drawBulkOpening(g); return; }
         List<Message.OpenedCard> cards = opening.cards();
         long elapsed = System.currentTimeMillis() - openingStart;
         int cols = Math.min(cards.size(), 9);
@@ -167,20 +196,94 @@ public final class ShopScreen extends Screen {
             g.pose().popMatrix();
         }
         boolean done = elapsed > (cards.size() + 1) * REVEAL_MS + FLIP_MS;
-        if (done) {
-            int cx = (width - panelW() - 8) / 2;
-            Message.ShopItem item = state.items().stream().filter(it -> it.id().equals(opening.boosterId())).findFirst().orElse(null);
-            int by = height - 30;
-            if (item != null) {
-                boolean affordable = state.wallet() >= item.price();
-                buttons.add(new UiButton(new Rect(cx - 134, by, 130, 20),
-                        Component.translatable("ygocraft.shop.again", item.price()), affordable, () -> buy(item.id())));
-            }
-            buttons.add(new UiButton(new Rect(item != null ? cx + 4 : cx - 65, by, 130, 20), Component.translatable("ygocraft.shop.back"), true,
-                    () -> { opening = null; YgoClientNetworking.send(new Message.ShopRequest()); }));
-        } else {
+        openingFooter(g, done);
+    }
+
+    /** Fin d'ouverture : « Encore » (même quantité, si le solde le permet) et « Retour » ; sinon l'aide « cliquer pour tout révéler ». */
+    private void openingFooter(GuiGraphicsExtractor g, boolean done) {
+        if (!done) {
             g.centeredText(font, Component.translatable("ygocraft.shop.skip"), (width - panelW() - 8) / 2, height - 24, DIM);
+            return;
         }
+        int cx = (width - panelW() - 8) / 2;
+        Message.ShopItem item = state.items().stream().filter(it -> it.id().equals(opening.boosterId())).findFirst().orElse(null);
+        int by = height - 30;
+        if (item != null) {
+            int max = com.ygocraft.core.booster.BoosterShop.maxAffordable(state.wallet(), item.price());
+            int n = lastCount == Message.BuyBooster.MAX ? max : lastCount;
+            Component label = lastCount == 1 ? Component.translatable("ygocraft.shop.again", item.price())
+                    : Component.translatable("ygocraft.shop.again_bulk", n, item.price() * n);
+            int w = Math.max(130, font.width(label) + 10);
+            buttons.add(new UiButton(new Rect(cx - 4 - w, by, w, 20), label, n >= 1 && max >= n,
+                    () -> buy(item.id(), lastCount)));
+        }
+        buttons.add(new UiButton(new Rect(item != null ? cx + 4 : cx - 65, by, 130, 20), Component.translatable("ygocraft.shop.back"), true,
+                () -> { opening = null; YgoClientNetworking.send(new Message.ShopRequest()); }));
+    }
+
+    /** Carte obtenue lors d'une ouverture groupée : sa meilleure rareté et le nombre d'exemplaires. */
+    record BulkEntry(long cardId, String rarity, int count) {}
+
+    private static int rarityRank(String r) {
+        int i = List.of("secret_rare", "ultra_rare", "super_rare", "rare").indexOf(r);
+        return i < 0 ? 9 : i;
+    }
+
+    /** Cartes identiques regroupées (×N), les plus rares d'abord. */
+    static List<BulkEntry> aggregate(List<Message.OpenedCard> cards) {
+        java.util.Map<Long, BulkEntry> m = new java.util.LinkedHashMap<>();
+        for (Message.OpenedCard c : cards)
+            m.merge(c.cardId(), new BulkEntry(c.cardId(), c.rarity(), 1), (a, b) -> new BulkEntry(a.cardId(),
+                    rarityRank(b.rarity()) < rarityRank(a.rarity()) ? b.rarity() : a.rarity(), a.count() + b.count()));
+        List<BulkEntry> out = new ArrayList<>(m.values());
+        out.sort(java.util.Comparator.comparingInt((BulkEntry e) -> rarityRank(e.rarity())).thenComparing(e -> -e.count()));
+        return out;
+    }
+
+    private static final long BULK_REVEAL_MS = 45;
+
+    /**
+     * Ouverture de plusieurs boosters : une grille compacte (taille calculée pour tout faire tenir) des cartes
+     * obtenues, regroupées avec leur nombre d'exemplaires, révélées rapidement l'une après l'autre.
+     */
+    private void drawBulkOpening(GuiGraphicsExtractor g) {
+        List<BulkEntry> entries = aggregate(opening.cards());
+        long elapsed = System.currentTimeMillis() - openingStart;
+        g.text(font, Component.translatable("ygocraft.shop.bulk_summary", opening.packs(), opening.cards().size(), entries.size()),
+                12, 26, TEXT, true);
+        int areaW = width - panelW() - 8 - 24, areaH = height - 44 - 40, gap = 4, n = entries.size();
+        int bestW = 8, bestCols = Math.max(1, n);
+        for (int cols = 1; cols <= n; cols++) {
+            int cw = Math.min(64, (areaW - (cols - 1) * gap) / cols);
+            if (cw < 8) break;
+            int ch = (int) Math.round(cw * 86.0 / 59.0), rows = (n + cols - 1) / cols;
+            if (rows * (ch + gap) - gap <= areaH && cw > bestW) { bestW = cw; bestCols = cols; }
+        }
+        int cw = bestW, ch = (int) Math.round(cw * 86.0 / 59.0), cols = bestCols;
+        int gridW = cols * (cw + gap) - gap, left = 12 + Math.max(0, (areaW - gridW) / 2), top = 44;
+        List<Rect> badges = new ArrayList<>();
+        List<BulkEntry> badgeOf = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            BulkEntry e = entries.get(i);
+            Rect r = new Rect(left + (i % cols) * (cw + gap), top + (i / cols) * (ch + gap), cw, ch);
+            if (elapsed < (i + 1) * BULK_REVEAL_MS) { drawBack(g, r); continue; }
+            cardHits.add(new CardHit(r, e.cardId()));
+            if (rarityRank(e.rarity()) < 9) {                          // halo des raretés
+                int glow = rarityColor(e.rarity());
+                g.fill(r.x() - 2, r.y() - 2, r.x() + r.w() + 2, r.y() + r.h() + 2, 0xA0000000 | (glow & 0xFFFFFF));
+            }
+            drawCard(g, e.cardId(), r, false);
+            if (e.count() > 1) { badges.add(r); badgeOf.add(e); }
+        }
+        g.nextStratum();                                               // les pastilles recouvrent vraiment les cartes
+        for (int i = 0; i < badges.size(); i++) {
+            Rect r = badges.get(i);
+            String t = "×" + badgeOf.get(i).count();
+            int bw = font.width(t) + 4;
+            g.fill(r.x() + r.w() - bw, r.y(), r.x() + r.w(), r.y() + 10, 0xE0101420);
+            g.text(font, t, r.x() + r.w() - bw + 2, r.y() + 1, GOLD, false);
+        }
+        openingFooter(g, elapsed > (n + 1) * BULK_REVEAL_MS);
     }
 
 
@@ -347,6 +450,14 @@ public final class ShopScreen extends Screen {
     public Message.BoosterOpened opening() { return opening; }
 
     public void testBuy(String boosterId) { buy(boosterId); }
+
+    public void testBuy(String boosterId, int count) { buy(boosterId, count); }
+
+    /** Nombre de cartes différentes affichées par l'ouverture groupée en cours. */
+    public int testBulkEntries() { return opening == null ? 0 : aggregate(opening.cards()).size(); }
+
+    /** Libellés des boutons affichés (tests). */
+    public List<String> testButtonLabels() { return buttons.stream().map(b -> b.label().getString() + (b.enabled() ? "" : " (off)")).toList(); }
 
     public void testFocusCard(long cardId) { focusedCard = cardId; }
 

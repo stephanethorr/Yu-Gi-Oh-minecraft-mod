@@ -219,6 +219,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 23d : duellistes dans un VRAI village, vérifiés en jeu (test client : village placé par commande, 2 à 4
               duellistes y apparaissent et y restent, pas plus de 4 même après plusieurs passages) ; niveau du bot
               affiché sur l'écran de duel (pas seulement dans le chat).
+        - [ ] 23e : **boutique — achat groupé** (demandé le 2026-11-26) : boutons x1, x5, x10 et x Max (autant que le
+              solde le permet, 50 au plus) ; boutons grisés si l'argent manque ; tout le lot revérifié par le serveur
+              (tout ou rien) ; ouverture groupée lisible (cartes identiques regroupées « ×N », les plus rares d'abord) ;
+              tests + captures.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [x] 24a : Spell Ruler (MRL) — fait à l'étape 22h4

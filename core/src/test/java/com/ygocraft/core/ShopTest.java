@@ -78,7 +78,44 @@ class ShopTest {
     }
 
     @Test
+    void bulkBuyingIsAllOrNothingAndMaxUsesTheWallet() throws Exception {
+        InMemoryCardCatalog catalog = LobDataAndBotTest.loadLob();
+        BoosterShop shop = new BoosterShop(new BoosterOpener(catalog, UnlockPolicy.everythingUnlocked(), rarities()), Set.of("classic"));
+        PlayerProfile p = new PlayerProfile(UUID.randomUUID());
+        p.setWallet(730);                                               // 7 boosters à 100 (+ 30 de reste)
+        assertEquals(7, BoosterShop.maxAffordable(p.wallet(), lob().price()));
+        // x10 : pas assez pour TOUT le lot → refusé, rien n'est débité ni ajouté
+        BoosterShop.Purchase ten = shop.buy(p, lob(), 10, new SplittableRandom(3));
+        assertFalse(ten.success());
+        assertEquals(BoosterShop.E_FUNDS, ten.errorKey());
+        assertEquals(730, p.wallet());
+        assertEquals(0, p.totalCards());
+        // x5 : 5 paquets de 9 cartes
+        BoosterShop.Purchase five = shop.buy(p, lob(), 5, new SplittableRandom(4));
+        assertTrue(five.success());
+        assertEquals(5, five.packs());
+        assertEquals(45, five.cards().size());
+        assertEquals(230, p.wallet());
+        assertEquals(45, p.totalCards());
+        // x Max : 2 paquets (230 / 100), le reste du solde est gardé
+        BoosterShop.Purchase max = shop.buy(p, lob(), 0, new SplittableRandom(5));
+        assertTrue(max.success());
+        assertEquals(2, max.packs());
+        assertEquals(30, p.wallet());
+        assertFalse(shop.buy(p, lob(), 0, new SplittableRandom(6)).success(), "x Max sans assez pour un seul booster");
+        assertEquals(BoosterShop.E_BULK, shop.buy(p, lob(), BoosterShop.MAX_BULK + 1, new SplittableRandom(7)).errorKey());
+        assertEquals(BoosterShop.E_BULK, shop.buy(p, lob(), -1, new SplittableRandom(7)).errorKey());
+        assertEquals(BoosterShop.MAX_BULK, BoosterShop.maxAffordable(1_000_000, 100), "plafonné");
+        assertEquals(0, BoosterShop.maxAffordable(99, 100));
+    }
+
+    @Test
     void shopMessagesSurviveTheCodec() {
+        var bulk = new Message.BuyBooster("ygocraft:lob_classic", 10);
+        assertEquals(bulk, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(bulk)));
+        assertEquals(1, new Message.BuyBooster("x").count());
+        var bulkOpened = new Message.BoosterOpened("ygocraft:lob_classic", 30, List.of(new Message.OpenedCard(89631139L, "ultra_rare")), 5);
+        assertEquals(bulkOpened, ProtocolCodec.decode(ProtocolCodec.encode(bulkOpened)));
         var state = new Message.ShopState(true, 400, List.of(new Message.ShopItem("ygocraft:lob_classic", "LOB", 100, 89631139L, 9,
                 List.of(new Message.RarityOdds("rare", 722), new Message.RarityOdds("secret_rare", 28)),
                 "https://images.ygoprodeck.com/images/sets/LOB.jpg", "LOB")), "");

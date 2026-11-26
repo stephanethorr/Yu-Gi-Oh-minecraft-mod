@@ -495,5 +495,9 @@
   "ygocraft.bot.difficulty.master": "Master",
   "ygocraft.economy.reward.duelist": "victory against a wandering duelist",
   "ygocraft.duelist.reward.booster": "The duelist hands you a sealed booster!",
-  "ygocraft.duelist.reward.daily_cap": "You have already been rewarded for %s duelist victories today: no more rewards until tomorrow."
+  "ygocraft.duelist.reward.daily_cap": "You have already been rewarded for %s duelist victories today: no more rewards until tomorrow.",
+  "ygocraft.shop.buy_max": "Max ×%s",
+  "ygocraft.shop.again_bulk": "Again ×%s (%s)",
+  "ygocraft.shop.bulk_summary": "%s boosters opened: %s cards, %s different",
+  "ygocraft.shop.error.bulk_limit": "You can open at most 50 boosters at once."
 }
