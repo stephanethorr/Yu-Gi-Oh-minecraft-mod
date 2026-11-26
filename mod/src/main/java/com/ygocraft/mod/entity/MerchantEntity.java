@@ -23,6 +23,7 @@ public class MerchantEntity extends PathfinderMob {
     public MerchantEntity(EntityType<? extends MerchantEntity> type, Level level) {
         super(type, level);
         setNoAi(true);
+        setInvulnerable(true);
         setPersistenceRequired();
         setSilent(true);
         setCustomName(Component.translatable("entity.ygocraft.merchant"));
@@ -31,39 +32,39 @@ public class MerchantEntity extends PathfinderMob {
 
     /** Opérateur du serveur (niveau « maître du jeu »), le seul à pouvoir faire apparaître / retirer un marchand. */
     public static boolean isOperator(ServerPlayer p) {
-        return Commands.LEVEL_GAMEMASTERS.check(p.permissions());
+        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(p.createCommandSourceStack());
     }
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
-        if (sp.isShiftKeyDown() && isOperator(sp)) {                 // un OP accroupi le retire
-            discard();
-            sp.sendSystemMessage(Component.translatable("ygocraft.merchant.removed"));
-            return InteractionResult.SUCCESS_SERVER;
-        }
-        com.ygocraft.mod.collection.ShopService.openFor(sp);
+        if (player instanceof ServerPlayer sp) use(sp);
         return InteractionResult.SUCCESS_SERVER;
     }
 
+    /** Clic droit d'un joueur (côté serveur) : boutique ; un OP accroupi retire le marchand. @return true si retiré */
+    public boolean use(ServerPlayer sp) {
+        if (sp.isShiftKeyDown() && isOperator(sp)) {
+            discard();
+            sp.sendSystemMessage(Component.translatable("ygocraft.merchant.removed"));
+            return true;
+        }
+        com.ygocraft.mod.collection.ShopService.openFor(sp);
+        return false;
+    }
+
     // ------------------------------------------------------------------ invincible et immobile
+    // (les dégâts de chute, de feu, d'explosion et le recul passent tous par hurtServer : refusés)
 
     @Override public boolean hurtServer(ServerLevel level, DamageSource source, float amount) { return false; }
-    @Override public boolean isInvulnerable() { return true; }
     @Override public boolean isPushable() { return false; }
     @Override public boolean isPushedByFluid() { return false; }
     @Override public void push(Entity entity) {}
     @Override public void push(double x, double y, double z) {}
     @Override protected void doPush(Entity entity) {}
     @Override protected void pushEntities() {}
-    @Override public void knockback(double strength, double x, double z, DamageSource source, float f) {}
-    @Override public void knockback(double strength, double x, double z, DamageSource source, float f, boolean b) {}
-    @Override public boolean causeFallDamage(double distance, float multiplier, DamageSource source) { return false; }
     @Override public boolean ignoreExplosion(Explosion explosion) { return true; }
     @Override public boolean displayFireAnimation() { return false; }
     @Override public boolean isAttackable() { return false; }
-    @Override public boolean canBeHitByProjectile() { return false; }
-    @Override public boolean isAffectedByPotions() { return false; }
     @Override public boolean removeWhenFarAway(double distance) { return false; }
     @Override public boolean requiresCustomPersistence() { return true; }
 

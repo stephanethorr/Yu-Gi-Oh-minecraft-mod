@@ -461,5 +461,11 @@
   "ygocraft.deck.error.duel_refused": "Duel refused: fix your active deck in the Binder (Decks tab), or clear it to use a loaner deck.",
   "ygocraft.deck.error.opponent_invalid": "%s's active deck is not valid: duel cancelled.",
   "ygocraft.deck.using": "Using deck \"%s\".",
-  "ygocraft.deck.loaner": "No active deck: random loaner deck. Build your deck in the Binder (Decks tab)."
+  "ygocraft.deck.loaner": "No active deck: random loaner deck. Build your deck in the Binder (Decks tab).",
+  "entity.ygocraft.merchant": "Booster Merchant",
+  "item.ygocraft.merchant_summoner": "Booster Merchant Egg (operators)",
+  "ygocraft.merchant.spawned": "A Booster Merchant has arrived.",
+  "ygocraft.merchant.failed": "The Booster Merchant could not appear here.",
+  "ygocraft.merchant.removed": "The Booster Merchant has left.",
+  "ygocraft.merchant.op_only": "Only server operators can summon a Booster Merchant."
 }

@@ -550,6 +550,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             ctx.takeScreenshot("37_defi_propose");
             ctx.setScreen(() -> null);
+            // ---------------------------------------------------------------- PNJ Marchand de boosters
+            merchantSection(ctx, world);
             // ---------------------------------------------------------------- onglet créatif, recettes, Table d'échange
             int recipes = world.getServer().computeOnServer(server -> {
                 int n = 0;
@@ -563,6 +565,78 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "main")))
                 throw new AssertionError("Onglet créatif YGOCraft absent");
         }
+    }
+
+    /** Marchand de boosters : apparition (OP), invincible et immobile, clic droit = boutique, retiré par un OP accroupi. */
+    private static void merchantSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        int merchantId = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            pl.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,
+                    new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.MERCHANT_SUMMONER));
+            pl.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
+            var pos = pl.blockPosition().relative(pl.getDirection(), 3);
+            var m = com.ygocraft.mod.entity.YgoEntities.spawnMerchant(pl.level(), pos, pl.getYRot() + 180f,
+                    net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            return m == null ? -1 : m.getId();
+        });
+        if (merchantId < 0) throw new AssertionError("Le Marchand de boosters n'a pas pu apparaître");
+        ctx.waitFor(mc -> mc.level != null && mc.level.getEntity(merchantId) instanceof com.ygocraft.mod.entity.MerchantEntity, 100);
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("40_marchand_de_boosters");
+        // invincible (coups, feu), immobile (poussée), ne disparaît pas, pas d'IA
+        String flaws = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var level = pl.level();
+            var m = (com.ygocraft.mod.entity.MerchantEntity) level.getEntity(merchantId);
+            StringBuilder sb = new StringBuilder();
+            float hp = m.getHealth();
+            var before = m.position();
+            if (m.hurtServer(level, level.damageSources().playerAttack(pl), 50f)) sb.append(" blessé;");
+            if (m.hurtServer(level, level.damageSources().inFire(), 50f)) sb.append(" brûlé;");
+            if (m.hurtServer(level, level.damageSources().fall(), 50f)) sb.append(" chute;");
+            m.push(3, 0, 3);
+            m.push(pl);
+            if (m.getHealth() != hp || !m.isAlive()) sb.append(" PV perdus;");
+            if (!m.position().equals(before)) sb.append(" poussé;");
+            if (m.isPushable()) sb.append(" poussable;");
+            if (!m.isNoAi()) sb.append(" IA active;");
+            if (m.removeWhenFarAway(1000)) sb.append(" disparaît;");
+            if (com.ygocraft.mod.item.YgoItems.MERCHANT_SUMMONER == null) sb.append(" pas d'œuf;");
+            m.setRemainingFireTicks(100);
+            return sb.toString();
+        });
+        if (!flaws.isEmpty()) throw new AssertionError("Marchand de boosters :" + flaws);
+        ctx.waitTicks(5);
+        boolean burning = world.getServer().computeOnServer(server ->
+                server.getPlayerList().getPlayers().getFirst().level().getEntity(merchantId).isOnFire());
+        if (burning) throw new AssertionError("Le Marchand de boosters reste en feu");
+        // clic droit = la boutique
+        world.getServer().runOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            ((com.ygocraft.mod.entity.MerchantEntity) pl.level().getEntity(merchantId)).use(pl);
+        });
+        ctx.waitForScreen(com.ygocraft.mod.client.screen.ShopScreen.class);
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("41_marchand_boutique");
+        ctx.setScreen(() -> null);
+        // retiré par un opérateur accroupi (en solo, le joueur est opérateur s'il a les commandes)
+        boolean[] removal = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var m = (com.ygocraft.mod.entity.MerchantEntity) pl.level().getEntity(merchantId);
+            boolean op = com.ygocraft.mod.entity.MerchantEntity.isOperator(pl);
+            pl.setShiftKeyDown(true);
+            boolean removed = m.use(pl);
+            pl.setShiftKeyDown(false);
+            return new boolean[]{op, removed, m.isRemoved()};
+        });
+        System.out.println("[YGOCraft test] marchand : opérateur=" + removal[0] + ", retiré=" + removal[1]);
+        if (removal[0] != removal[1] || removal[1] != removal[2])
+            throw new AssertionError("Retrait du marchand incohérent : op=" + removal[0] + " retiré=" + removal[1] + " supprimé=" + removal[2]);
+        if (!removal[1]) world.getServer().runOnServer(server ->
+                server.getPlayerList().getPlayers().getFirst().level().getEntity(merchantId).discard());
+        world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                .setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY));
     }
 
     /** Fait avancer les phases (et les tours) jusqu'à notre Battle Phase avec au moins un monstre en ATK. */

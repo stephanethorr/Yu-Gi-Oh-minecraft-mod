@@ -102,10 +102,36 @@ public final class EntityArt {
         return s.img;
     }
 
+    /** Œuf du marchand (16×16) : œuf violet du manteau, taches dorées, petite pièce « œil » au centre. */
+    static BufferedImage merchantEgg() {
+        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        int coat = 0x5B2A86, coatDark = 0x3E1C5E, coatLight = 0x7A44AE, gold = 0xE0B23A, goldDark = 0x9C7420;
+        for (int y = 1; y < 16; y++)
+            for (int x = 0; x < 16; x++) {
+                double dx = (x - 7.5) / 5.6, dy = (y - 9.0) / (y < 9 ? 7.6 : 6.4);
+                double d = dx * dx + dy * dy;
+                if (d > 1) continue;
+                int c = d > 0.78 ? coatDark : (dx + dy < -0.55 ? coatLight : coat);
+                img.setRGB(x, y, 0xFF000000 | c);
+            }
+        int[][] spots = {{5, 5}, {10, 4}, {4, 11}, {11, 12}, {9, 14}};
+        for (int[] p : spots) { img.setRGB(p[0], p[1], 0xFF000000 | gold); img.setRGB(p[0] + 1, p[1], 0xFF000000 | goldDark); }
+        for (int y = 8; y <= 10; y++) for (int x = 7; x <= 9; x++) img.setRGB(x, y, 0xFF000000 | gold);
+        img.setRGB(8, 9, 0xFF000000 | 0x2B4F7A);                     // l'œil de la pièce
+        img.setRGB(7, 8, 0xFF000000 | 0xF6D36A);
+        return img;
+    }
+
     public static void writeAll(Path assets) throws IOException {
         Path f = assets.resolve("textures/entity/merchant.png");
         Files.createDirectories(f.getParent());
         ImageIO.write(merchant(), "png", f.toFile());
+        Path egg = assets.resolve("textures/item/merchant_summoner.png");
+        ImageIO.write(merchantEgg(), "png", egg.toFile());
+        Files.writeString(assets.resolve("models/item/merchant_summoner.json"),
+                "{\n  \"parent\": \"minecraft:item/generated\",\n  \"textures\": {\n    \"layer0\": \"ygocraft:item/merchant_summoner\"\n  }\n}\n");
+        Files.writeString(assets.resolve("items/merchant_summoner.json"),
+                "{\n  \"model\": {\n    \"type\": \"minecraft:model\",\n    \"model\": \"ygocraft:item/merchant_summoner\"\n  }\n}\n");
     }
 
     public static void main(String[] args) throws IOException {

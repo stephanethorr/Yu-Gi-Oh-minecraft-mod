@@ -461,5 +461,11 @@
   "ygocraft.deck.error.duel_refused": "Duel refusé : corrigez votre deck actif dans le Classeur (onglet Decks), ou retirez-le pour utiliser un deck de prêt.",
   "ygocraft.deck.error.opponent_invalid": "Le deck actif de %s n'est pas valide : duel annulé.",
   "ygocraft.deck.using": "Deck utilisé : « %s ».",
-  "ygocraft.deck.loaner": "Aucun deck actif : deck de prêt aléatoire. Construisez votre deck dans le Classeur (onglet Decks)."
+  "ygocraft.deck.loaner": "Aucun deck actif : deck de prêt aléatoire. Construisez votre deck dans le Classeur (onglet Decks).",
+  "entity.ygocraft.merchant": "Marchand de boosters",
+  "item.ygocraft.merchant_summoner": "Œuf du Marchand de boosters (opérateurs)",
+  "ygocraft.merchant.spawned": "Un Marchand de boosters est arrivé.",
+  "ygocraft.merchant.failed": "Le Marchand de boosters ne peut pas apparaître ici.",
+  "ygocraft.merchant.removed": "Le Marchand de boosters est parti.",
+  "ygocraft.merchant.op_only": "Seuls les opérateurs du serveur peuvent faire venir un Marchand de boosters."
 }
