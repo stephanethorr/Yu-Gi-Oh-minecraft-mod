@@ -107,7 +107,8 @@ class BotDecksAndRewardsTest {
         assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 5, false, 0.2).booster());
         assertFalse(BotRewards.forDuel(eco, BotDifficulty.EXPERT, true, 5, false, 0.2).booster());
         assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, false, 9, false, 0).isNone(), "défaite : rien");
-        assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, EconomyRules.MIN_TURNS_FOR_REWARD - 1, false, 0).isNone(), "trop court");
+        assertEquals(150, BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 1, false, 0.99).points(),
+                "victoire très courte (avant le tour " + EconomyRules.MIN_TURNS_FOR_REWARD + ") : récompensée quand même");
         assertTrue(BotRewards.forDuel(eco, BotDifficulty.MASTER, true, 9, true, 0).isNone(), "abandon");
         assertTrue(BotRewards.boosterChance(BotDifficulty.MASTER) > BotRewards.boosterChance(BotDifficulty.EXPERT));
     }

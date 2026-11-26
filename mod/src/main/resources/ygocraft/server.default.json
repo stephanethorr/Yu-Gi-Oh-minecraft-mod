@@ -92,7 +92,7 @@
     "wild_interval_seconds": 30,
     "wild_chance": 0.25,
     "despawn_distance": 96,
-    "_comment_rewards": "Battre un duelliste errant rapporte des Points de duel selon son niveau (win_reward x 0,25 / 0,5 / 1 / 1,5) et parfois un booster scellé (Confirmé 5 %, Expert 15 %, Maître 35 %). Au plus reward_daily_cap victoires récompensées par joueur et par jour ; rien avant le 3e tour. Les bots d'entraînement (/ygo duel bot, Table de duel) ne rapportent rien.",
+    "_comment_rewards": "Battre un duelliste errant rapporte des Points de duel selon son niveau (win_reward x 0,25 / 0,5 / 1 / 1,5) et parfois un booster scellé (Confirmé 5 %, Expert 15 %, Maître 35 %). Toute victoire compte, même courte ; au plus reward_daily_cap victoires récompensées par joueur et par jour. Les bots d'entraînement (/ygo duel bot, Table de duel) ne rapportent rien.",
     "reward_daily_cap": 10
   },
 

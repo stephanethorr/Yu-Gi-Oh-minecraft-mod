@@ -8,8 +8,9 @@ import java.time.LocalDate;
 
 /**
  * Récompenses d'une victoire contre un DUELLISTE ERRANT (étape 23c) ; les bots d'entraînement ne rapportent rien.
- * Mêmes garde-fous anti-farm que les duels entre joueurs ({@link EconomyRules#MIN_TURNS_FOR_REWARD}, rien après un
- * abandon), plus un plafond de victoires récompensées par joueur et par jour, enregistré dans le profil.
+ * Toute victoire compte, même très courte (demandé le 2026-11-26) : le bot n'abandonne jamais, il n'y a donc pas de
+ * « victoire arrangée » à craindre ; l'anti-farm est le plafond de victoires récompensées par joueur et par jour,
+ * enregistré dans le profil. Une défaite ou un abandon du joueur ne rapporte rien.
  */
 public final class BotRewards {
     private BotRewards() {}
@@ -26,7 +27,7 @@ public final class BotRewards {
 
     /** Ce que rapporte le duel (sans tenir compte du plafond quotidien). @param roll tirage ∈ [0, 1) pour le booster */
     public static Reward forDuel(ServerConfig.Economy eco, BotDifficulty level, boolean won, int turns, boolean surrendered, double roll) {
-        if (!won || surrendered || turns < EconomyRules.MIN_TURNS_FOR_REWARD) return Reward.NONE;
+        if (!won || surrendered) return Reward.NONE;
         int i = level.ordinal();
         return new Reward(Math.round(eco.winReward() * POINTS[i]), roll < BOOSTER[i]);
     }
