@@ -34,6 +34,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Haunted, Monster Recovery.</p>
  * <p>Lot E (procédures et combat) : The Fiend Megacyber, Deepsea Warrior, The Legendary Fisherman, Bombardment Beetle,
  * Vampire Baby, Sword Hunter, Morphing Jar #2.</p>
+ * <p>Lot F (annulations) : Jinzo, Imperial Order, Mystic Probe, Metal Detector, World Suppression, Armored Glass,
+ * Magic Drain.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -47,6 +49,7 @@ public final class PsvScripts {
         registerBatchC(r);
         registerBatchD(r);
         registerBatchE(r);
+        registerBatchF(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -485,6 +488,68 @@ public final class PsvScripts {
                 }
             }
         }).build()));
+    }
+
+    /** Lot F : annulations (Jinzo, Imperial Order) et annulations « pendant ce tour » par catégorie. */
+    static void registerBatchF(CardScriptRegistry r) {
+        // Jinzo — Trap Cards, and their effects on the field, cannot be activated. Negate all Trap effects on the field.
+        add(r, SimpleScript.of(77585513L, EffectDefinition.builder("jammer", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.NEGATE_TRAPS, (ctx, c) -> false).build()));
+        // Imperial Order — Negate all Spell effects on the field. Once per turn, during the Standby Phase, you must pay
+        // 700 LP (this is not optional), or this card is destroyed.
+        add(r, new SimpleScript(61740673L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("order", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.NEGATE_SPELLS, (ctx, c) -> false).build(),
+                EffectDefinition.builder("upkeep", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.state().turnPlayer()))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            if (ctx.state().player(ctx.controller()).lifePoints() >= 700) ctx.payLifePoints(700);
+                            else ctx.destroy(ctx.source());
+                        }).build())));
+        // Mystic Probe — You can only activate this card when a Continuous Spell Card is activated. Negate all Continuous
+        // Spell Cards during the turn this card is activated.
+        add(r, categoryNegation(49251811L, c -> c.data.isSpell() && c.data.spellType() == com.ygocraft.engine.card.SpellType.CONTINUOUS,
+                EffectContext.NegatedCategory.CONTINUOUS_SPELLS));
+        // Metal Detector — You can only activate this card when a Continuous Trap Card is activated. Negate all Continuous
+        // Trap Cards during the turn this card is activated.
+        add(r, categoryNegation(75646520L, c -> c.data.isTrap() && c.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS,
+                EffectContext.NegatedCategory.CONTINUOUS_TRAPS));
+        // World Suppression — You can only activate this card when a Field Spell Card is activated. Negate the Field Spell
+        // Card during the turn this card is activated.
+        add(r, categoryNegation(12253117L, c -> c.data.isSpell() && c.data.spellType() == com.ygocraft.engine.card.SpellType.FIELD,
+                EffectContext.NegatedCategory.FIELD_SPELLS));
+        // Armored Glass — You can only activate this card when a monster is equipped with an Equip Card. Negate the effects
+        // of all Equip Cards on the field during the turn this card is activated.
+        add(r, spell(36868108L, ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> !equipsOn(ctx, m).isEmpty()),
+                Targeting.NONE, ctx -> ctx.negateThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS)));
+        // Magic Drain — When your opponent activates a Spell Card: They can discard 1 Spell Card to negate this card's
+        // effect, otherwise negate the activation of their Spell Card, and if you do, destroy it. (Contre-Piège)
+        add(r, SimpleScript.of(59344077L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> {
+                    var link = ctx.respondingTo();
+                    return link != null && link.controller() == ctx.opponent() && link.source().data.isSpell()
+                            && link.effect().type() == CARD_ACTIVATION;
+                })
+                .resolve(ctx -> {
+                    var link = ctx.respondingTo();
+                    if (link == null) return;
+                    List<CardInstance> spells = ctx.state().player(ctx.opponent()).hand().stream().filter(c -> c.data.isSpell()).toList();
+                    List<CardInstance> paid = spells.isEmpty() ? List.of()
+                            : ctx.select(ctx.opponent(), "ygocraft.select.magic_drain", spells, 0, 1);
+                    if (!paid.isEmpty()) { ctx.sendToGraveyard(paid.getFirst()); return; }   // Magic Drain est annulé
+                    ctx.negateActivation(link);
+                }).build()));
+    }
+
+    /** « You can only activate this card when a <catégorie> is activated. Negate … during the turn. » */
+    private static SimpleScript categoryNegation(long id, java.util.function.Predicate<CardInstance> activated,
+                                                 EffectContext.NegatedCategory category) {
+        return spell(id, ctx -> {
+            var link = ctx.respondingTo();
+            return link != null && link.effect().type() == CARD_ACTIVATION && activated.test(link.source());
+        }, Targeting.NONE, ctx -> ctx.negateThisTurn(category));
     }
 
     // =============================================================================================== aides

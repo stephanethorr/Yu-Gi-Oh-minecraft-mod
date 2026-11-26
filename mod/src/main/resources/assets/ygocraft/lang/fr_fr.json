@@ -505,5 +505,6 @@
   "ygocraft.option.atk": "ATK",
   "ygocraft.option.def": "DEF",
   "ygocraft.select.set_from_hand": "Vous pouvez Poser 1 Magie/Piège de votre main",
-  "ygocraft.select.look_face_down": "Choisissez le monstre face verso en Défense à regarder"
+  "ygocraft.select.look_face_down": "Choisissez le monstre face verso en Défense à regarder",
+  "ygocraft.select.magic_drain": "Magic Drain : défausser 1 Magie pour l'annuler ? (sinon votre Magie est annulée)"
 }

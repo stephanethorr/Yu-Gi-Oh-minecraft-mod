@@ -141,7 +141,11 @@ public final class EffectParts {
         /** le monstre concerné n'est pas affecté par les effets de Magie (ex. Deepsea Warrior avec Umi) */
         UNAFFECTED_BY_SPELLS,
         /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */
-        CANNOT_BE_ATTACKED
+        CANNOT_BE_ATTACKED,
+        /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
+        NEGATE_TRAPS,
+        /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */
+        NEGATE_SPELLS
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

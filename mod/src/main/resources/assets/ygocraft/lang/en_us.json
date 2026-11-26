@@ -505,5 +505,6 @@
   "ygocraft.option.atk": "ATK",
   "ygocraft.option.def": "DEF",
   "ygocraft.select.set_from_hand": "You can Set 1 Spell/Trap from your hand",
-  "ygocraft.select.look_face_down": "Choose the face-down Defense Position monster to look at"
+  "ygocraft.select.look_face_down": "Choose the face-down Defense Position monster to look at",
+  "ygocraft.select.magic_drain": "Magic Drain: discard 1 Spell Card to negate it? (otherwise your Spell Card is negated)"
 }

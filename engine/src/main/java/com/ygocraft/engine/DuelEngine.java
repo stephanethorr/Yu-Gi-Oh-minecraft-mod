@@ -504,6 +504,8 @@ public final class DuelEngine {
     private boolean canActivate(int player, CardInstance c, EffectDefinition e) {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
         if (c.controller() != player) return false;
+        if (c.data.isTrap() && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return false;   // Jinzo
+        if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c)) return false;   // effet d'une carte annulée
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
@@ -705,7 +707,9 @@ public final class DuelEngine {
         // une Magie/Piège détruite en chaîne avant sa résolution ne se résout pas
         boolean fizzled = negatedLinks.contains(link.number())                 // activation annulée (Contre-Piège)
                 || (isCardActivation && !(src.zone().isOnField() && src.isFaceUp()));
-        if (!fizzled) {
+        // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
+        boolean effectNegated = !fizzled && !src.data.isMonster() && effectsNegated(src);
+        if (!fizzled && !effectNegated) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
                 Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
@@ -1084,6 +1088,7 @@ public final class DuelEngine {
             for (EffectDefinition e : scripts.effectsOf(c.data.id())) {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (queued.contains(c.uid + ":" + e.key())) continue;
+                if (effectsNegated(c)) continue;                  // ex. Piège Continu sous Jinzo
                 if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 boolean fired = false;
@@ -1299,7 +1304,7 @@ public final class DuelEngine {
         int tax = 0;
         for (CardInstance src : state.allCards())
             if (src.zone().isOnField() && src.isFaceUp())
-                for (EffectDefinition e : scripts.effectsOf(src.data.id())) tax += e.handTax();
+                if (!effectsNegated(src)) for (EffectDefinition e : scripts.effectsOf(src.data.id())) tax += e.handTax();
         return tax;
     }
 
@@ -1337,6 +1342,7 @@ public final class DuelEngine {
         List<Object[]> out = new ArrayList<>();
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            if (effectsNegated(src)) continue;
             for (EffectDefinition e : scripts.effectsOf(src.data.id()))
                 if (e.attackTax() != null && e.attackTax().affected().test(new Ctx(src, src.controller(), List.of()), attacker))
                     out.add(new Object[]{src, e.attackTax()});
@@ -1346,7 +1352,7 @@ public final class DuelEngine {
 
     private boolean restricted(CardInstance target, EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             for (EffectDefinition e : scripts.effectsOf(src.data.id())) {
                 if (e.restriction() == null || e.restriction().kind() != kind) continue;
                 if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)) return true;
@@ -1412,14 +1418,81 @@ public final class DuelEngine {
 
     // ---------------------------------------------------------------- stats continues
 
-    public int effectiveAtk(CardInstance c) { return Math.max(0, c.currentAtk() + auraBonus(c, true)); }
-    public int effectiveDef(CardInstance c) { return Math.max(0, c.currentDef() + auraBonus(c, false)); }
+    public int effectiveAtk(CardInstance c) { return Math.max(0, c.currentAtk() + auraBonus(c, true) - negatedEquipBonus(c, true)); }
+    public int effectiveDef(CardInstance c) { return Math.max(0, c.currentDef() + auraBonus(c, false) - negatedEquipBonus(c, false)); }
+
+    /** Bonus d'Équipements dont les effets sont annulés (Imperial Order, Armored Glass…) : retirés des stats affichées. */
+    private int negatedEquipBonus(CardInstance monster, boolean atk) {
+        int sum = 0;
+        for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
+            if (en.getValue()[0] != monster.uid) continue;
+            CardInstance eq = state.card(en.getKey());
+            if (eq != null && eq.zone().isOnField() && effectsNegated(eq)) sum += atk ? en.getValue()[1] : en.getValue()[2];
+        }
+        return sum;
+    }
+
+    // ---------------------------------------------------------------- annulations (Jinzo, Imperial Order, Mystic Probe…)
+
+    /** Annulations temporaires « pendant ce tour » : {catégorie, tour}. */
+    private final List<Object[]> turnNegations = new ArrayList<>();
+
+    /** Les effets de cette carte (face recto sur le Terrain) sont-ils annulés ? */
+    private boolean effectsNegated(CardInstance c) {
+        if (!c.zone().isOnField() || !c.isFaceUp()) return false;
+        if (c.data.isTrap()) return trapsNegated(c);
+        if (c.data.isSpell()) return spellNegatedThisTurn(c) || spellsNegatedByCards();
+        if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
+            return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS);
+        return false;
+    }
+
+    private boolean trapsNegated(CardInstance trap) {
+        if (cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return true;      // Jinzo
+        return trap.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS
+                && negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_TRAPS);     // Metal Detector
+    }
+
+    private boolean spellNegatedThisTurn(CardInstance spell) {
+        return switch (spell.data.spellType()) {
+            case CONTINUOUS -> negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_SPELLS);
+            case FIELD -> negatedCategoryThisTurn(EffectContext.NegatedCategory.FIELD_SPELLS);
+            case EQUIP -> negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS);
+            default -> false;
+        };
+    }
+
+    /** Imperial Order face recto, et lui-même non annulé (Jinzo, Metal Detector). */
+    private boolean spellsNegatedByCards() {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap() || trapsNegated(src)) continue;
+            for (EffectDefinition e : scripts.effectsOf(src.data.id()))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_SPELLS) return true;
+        }
+        return false;
+    }
+
+    /** Une carte face recto (non Piège annulé) porte cette restriction globale (ex. Jinzo, monstre). */
+    private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
+            for (EffectDefinition e : scripts.effectsOf(src.data.id()))
+                if (e.restriction() != null && e.restriction().kind() == kind) return true;
+        }
+        return false;
+    }
+
+    private boolean negatedCategoryThisTurn(EffectContext.NegatedCategory cat) {
+        for (Object[] n : turnNegations) if (n[0] == cat && (int) n[1] == state.turnNumber()) return true;
+        return false;
+    }
 
     private int auraBonus(CardInstance target, boolean atk) {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             if (src.data.isSpell() && src != target && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)) continue;
+            if (effectsNegated(src)) continue;                    // ex. Magie de Terrain sous Imperial Order
             for (EffectDefinition e : scripts.effectsOf(src.data.id())) {
                 Ctx actx = new Ctx(src, src.controller(), List.of());
                 if (e.aura() != null && e.aura().affected().test(actx, target))
@@ -1969,6 +2042,11 @@ public final class DuelEngine {
                 if (v != null && v.zone() == ZoneType.GRAVEYARD) out.add(v);
             }
             return out;
+        }
+
+        @Override public void negateThisTurn(NegatedCategory category) {
+            silentMutation = true;
+            turnNegations.add(new Object[]{category, state.turnNumber()});
         }
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }

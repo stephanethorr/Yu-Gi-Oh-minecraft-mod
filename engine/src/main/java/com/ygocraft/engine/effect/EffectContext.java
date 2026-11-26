@@ -67,6 +67,12 @@ public interface EffectContext {
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
     void changePosition(CardInstance c, BattlePosition position);
 
+    /** Catégories de cartes dont les effets peuvent être annulés « pendant ce tour ». */
+    enum NegatedCategory { CONTINUOUS_SPELLS, CONTINUOUS_TRAPS, FIELD_SPELLS, EQUIP_CARDS }
+
+    /** Annule les effets de toutes les cartes de cette catégorie sur le Terrain pendant ce tour (Mystic Probe, Metal Detector…). */
+    void negateThisTurn(NegatedCategory category);
+
     /** Monstres que {@code killer} a détruits au combat ce tour-ci et qui sont (encore) au Cimetière (Vampire Baby, Sword Hunter). */
     List<CardInstance> destroyedByBattleThisTurn(CardInstance killer);
 
