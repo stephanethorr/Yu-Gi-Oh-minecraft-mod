@@ -295,6 +295,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.NO_ATTACK_UNTIL -> "\u2694T" + m.value();
             case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
+            case "shown_type" -> "Type";
             default -> "\u00D7" + m.value();
         };
     }
@@ -312,7 +313,14 @@ public final class DuelScreen extends Screen {
     private List<Component> markerLines(int uid) {
         DuelView v = duel.view();
         if (v == null) return List.of();
-        return v.markersOf(uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), m.value())).toList();
+        return v.markersOf(uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
+    }
+
+    /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
+    private static Object markerValue(DuelView.Marker m) {
+        var races = com.ygocraft.engine.card.MonsterRace.values();
+        if (!m.key().equals("shown_type") || m.value() < 1 || m.value() > races.length) return m.value();
+        return Component.translatable("ygocraft.race." + races[m.value() - 1].name().toLowerCase(java.util.Locale.ROOT));
     }
 
     /** Pour les tests : marqueurs affichés sur une carte. */

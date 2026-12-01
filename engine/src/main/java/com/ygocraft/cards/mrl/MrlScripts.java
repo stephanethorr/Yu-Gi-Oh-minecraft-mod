@@ -149,11 +149,15 @@ public final class MrlScripts {
                 EffectDefinition.builder("mirror", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.player() == ctx.controller()
                                 && b.victimUid() == ctx.source().uid && relinquishedEquip(ctx) != null)
-                        .resolve(ctx -> {
+                        // montant retenu à l'activation : « ce qui vient de se passer » change pendant la chaîne
+                        .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> {
+                            int amount = 0;
                             for (DuelEvent e : ctx.recentEvents())
                                 if (e instanceof DuelEvent.BattleDamage b && b.player() == ctx.controller() && b.victimUid() == ctx.source().uid)
-                                    ctx.inflictDamage(ctx.opponent(), b.amount());
-                        }).build())));
+                                    amount += b.amount();
+                            ctx.setCostValue(amount);
+                        }))
+                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build())));
     }
 
     /** Spear Cretin : chaque joueur choisit 1 monstre de son Cimetière (tous les choix d'abord), puis les Invocations. */

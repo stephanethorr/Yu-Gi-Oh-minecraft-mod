@@ -65,6 +65,22 @@ public interface EffectContext {
     /** Cette carte peut-elle être CIBLÉE par cet effet ? (un effet qui ne cible pas n'est jamais arrêté par cette règle) */
     boolean canBeTargeted(CardInstance c);
     void banish(CardInstance c);
+    /** Bannit face verso (personne ne voit la carte). */
+    void banishFaceDown(CardInstance c);
+    /** La carte (là où elle est maintenant) revient dans la main de son propriétaire à la {@code n}-ième Standby Phase de {@code player}. */
+    void returnToHandAtStandby(CardInstance c, int player, int n);
+    /** Cette pioche vient d'un effet (pas de la pioche normale de la Draw Phase). */
+    boolean drawnByEffect(DuelEvent.CardDrawn e);
+    /** Ce monstre a été Invoqué Normalement (Sacrifice compris) ou par Flip ce tour-ci. */
+    boolean normalOrFlipSummonedThisTurn(CardInstance c);
+    /** Début de la Main Phase 1 : aucune action n'y a encore été faite. */
+    boolean atStartOfMainPhase1();
+    /** Aucun joueur ne peut activer (jouer) ni Poser de Magie/Piège jusqu'au prochain tour de {@code player}. */
+    void lockSpellTrapsUntilNextTurnOf(int player);
+    /** L'attaque en cours peut-elle viser {@code newTarget} à la place ? */
+    boolean canRetargetAttack(CardInstance newTarget);
+    /** L'attaque en cours vise désormais {@code newTarget}. @return false si ce n'est pas une cible correcte */
+    boolean retargetAttack(CardInstance newTarget);
     void returnToHand(CardInstance c);
 
     /** Montre une carte aux deux joueurs (information publique : événement {@code CardRevealed}). */

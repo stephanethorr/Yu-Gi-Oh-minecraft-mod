@@ -38,6 +38,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Magic Drain.</p>
  * <p>Lot G (bannissements, mains révélées, destructions par l'adversaire) : Nobleman of Crossout, Nobleman of
  * Extermination, The Shallow Grave, Earthshaker, Respect Play, The Eye of Truth, Inspection, Gust, Driving Snow.</p>
+ * <p>Lot H : Lightforce Sword, Appropriate, Forced Requisition, The Regulation of Tribe, Cold Wave, Shift, Infinite
+ * Dismissal.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -53,6 +55,7 @@ public final class PsvScripts {
         registerBatchE(r);
         registerBatchF(r);
         registerBatchG(r);
+        registerBatchH(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -628,6 +631,114 @@ public final class PsvScripts {
         // Driving Snow — You can only activate this card when 1 or more of your Trap Cards are destroyed and sent from the
         // field to the Graveyard by a card effect your opponent controls. Destroy 1 Spell or Trap Card on the field.
         add(r, destroyedByOpponentAnswer(473469L, c -> c.data.isTrap()));
+    }
+
+    /** Lot H : pioches et défausses suivies, verrous, attaques / cibles détournées. */
+    static void registerBatchH(CardScriptRegistry r) {
+        // Lightforce Sword — Banish 1 random card from your opponent's hand, face-down. During your opponent's 4th Standby
+        // Phase after this card's activation, return that card to their hand.
+        add(r, spell(49587034L, ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty(), Targeting.NONE, ctx -> {
+            List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
+            if (hand.isEmpty()) return;
+            CardInstance c = hand.get(ctx.randomIndex(hand.size()));
+            ctx.banishFaceDown(c);
+            ctx.returnToHandAtStandby(c, ctx.opponent(), 4);
+        }));
+        // Appropriate — Activate only when your opponent draws a card(s) outside of either Draw Phase. After that, each
+        // time your opponent draws a card(s) outside of either Draw Phase, immediately draw 2 cards. (Piège Continu)
+        add(r, new SimpleScript(48539234L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> opponentEffectDraw(ctx, e))).build(),
+                EffectDefinition.builder("draw", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && opponentEffectDraw(ctx, e))
+                        .resolve(ctx -> ctx.draw(ctx.controller(), 2)).build())));
+        // Forced Requisition — You can activate this card when you discard from your hand. After that, each time you
+        // discard from your hand, your opponent must also discard the same number of cards. (Piège Continu)
+        add(r, new SimpleScript(74923978L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).condition(ctx -> myDiscards(ctx) > 0).build(),
+                EffectDefinition.builder("requisition", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source())
+                                && e instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded d && d.player() == ctx.controller())
+                        .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.setCostValue(myDiscards(ctx))))
+                        .resolve(ctx -> {
+                            List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
+                            int n = Math.min(ctx.costValue(), hand.size());
+                            if (n > 0) ctx.select(ctx.opponent(), "ygocraft.select.discard", hand, n, n).forEach(ctx::discard);
+                        }).build())));
+        // The Regulation of Tribe — Declare 1 Type of monster. Monsters of the declared Type cannot attack. Tribute 1
+        // monster from your side of the field during each of your Standby Phases. If you do not, this card is destroyed.
+        add(r, new SimpleScript(296499L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
+                    if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "shown_type", race + 1);
+                }).build(),
+                EffectDefinition.builder("regulation", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
+                                && c.isFaceUp() && c.data.monster().race().ordinal() + 1 == ctx.cardCounter(ctx.source(), "shown_type")).build(),
+                EffectDefinition.builder("upkeep", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
+                            List<CardInstance> tribute = mine.isEmpty() ? List.of() : ctx.select("ygocraft.select.upkeep_tribute", mine, 0, 1);
+                            if (tribute.isEmpty()) ctx.destroy(ctx.source()); else ctx.tribute(tribute.getFirst());
+                        }).build())));
+        // Cold Wave — This card can only be activated at the start of Main Phase 1. Until your next turn, you and your
+        // opponent cannot play or Set any Spell or Trap Cards.
+        add(r, spell(60682203L, EffectContext::atStartOfMainPhase1, Targeting.NONE, ctx -> ctx.lockSpellTrapsUntilNextTurnOf(ctx.controller())));
+        // Shift — When your opponent targets exactly 1 monster you control (and no other cards) for an attack, or with a
+        // Spell/Trap effect: Target another monster you control that would be an appropriate target; that
+        // attack/Spell/Trap now targets the new target.
+        add(r, SimpleScript.of(59560625L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, PsvScripts::canShiftTo))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t)) return;
+                    if (ctx.respondingTo() != null) ctx.retarget(ctx.respondingTo(), t);
+                    else ctx.retargetAttack(t);
+                }).build()));
+        // Infinite Dismissal — Level 3 or lower monsters are destroyed during the End Phase of the turn that they are
+        // Normal Summoned or Flip Summoned. (Piège Continu)
+        add(r, new SimpleScript(54109233L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("dismiss", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
+                                && p.phase() == com.ygocraft.engine.phase.Phase.END && !dismissed(ctx).isEmpty())
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) dismissed(ctx).forEach(ctx::destroy); }).build())));
+    }
+
+    private static boolean opponentEffectDraw(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) {
+        return e instanceof com.ygocraft.engine.event.DuelEvent.CardDrawn d && d.player() == ctx.opponent() && ctx.drawnByEffect(d);
+    }
+
+    /** Nombre de cartes que le contrôleur vient de défausser (coûts, effets et limite de main). */
+    private static int myDiscards(EffectContext ctx) {
+        return (int) ctx.recentEvents().stream().filter(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded d
+                && d.player() == ctx.controller()).count();
+    }
+
+    private static List<String> raceKeys() {
+        return java.util.Arrays.stream(MonsterRace.values()).map(x -> "ygocraft.race." + x.name().toLowerCase(java.util.Locale.ROOT)).toList();
+    }
+
+    /** Shift : autre monstre que vous contrôlez vers lequel l'attaque ou la Magie / le Piège adverse peut être détourné. */
+    private static boolean canShiftTo(EffectContext ctx, CardInstance c) {
+        if (c.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE || c.controller() != ctx.controller()) return false;
+        var link = ctx.respondingTo();
+        if (link != null) {
+            if (link.controller() != ctx.opponent() || link.source().data.isMonster() || link.targetUids().size() != 1) return false;
+            CardInstance t = ctx.state().card(link.targetUids().getFirst());
+            return t != null && t != c && t.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && t.controller() == ctx.controller()
+                    && ctx.isAppropriateTarget(link, c);
+        }
+        CardInstance attacked = ctx.attackTarget();
+        return ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent() && attacked != null && attacked != c
+                && attacked.controller() == ctx.controller() && ctx.canRetargetAttack(c);
+    }
+
+    private static List<CardInstance> dismissed(EffectContext ctx) {
+        return ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel() && m.data.monster().level() <= 3
+                && ctx.normalOrFlipSummonedThisTurn(m)).toList();
     }
 
     /** Gust / Driving Snow : répond à la destruction de vos cartes par un effet adverse en détruisant 1 Magie/Piège. */

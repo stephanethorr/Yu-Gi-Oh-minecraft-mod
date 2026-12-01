@@ -60,6 +60,7 @@ public final class DuelEngine {
     public static final String E_WRONG_PHASE = "ygocraft.duel.error.wrong_phase";
     public static final String E_CHAIN_OPEN = "ygocraft.duel.error.chain_open";
     public static final String E_INVALID_CARD = "ygocraft.duel.error.invalid_card";
+    public static final String E_SPELL_TRAPS_LOCKED = "ygocraft.duel.error.spell_traps_locked";
     public static final String E_HAND_TAX = "ygocraft.duel.error.hand_tax";
     public static final String E_ALREADY_SUMMONED = "ygocraft.duel.error.already_normal_summoned";
     public static final String E_TRIBUTES = "ygocraft.duel.error.wrong_tributes";
@@ -186,6 +187,8 @@ public final class DuelEngine {
             return SubmitResult.rejected(E_CHAIN_OPEN, pendingDecision());
         events.clear();
         triggerScan = 0;
+        boolean inMain1 = state.phase() == Phase.MAIN1;
+        boolean startOfMain1 = mainPhase1Untouched;
         String error = switch (action) {
             case Action.Surrender s -> { state.endDuel(DuelState.opponentOf(player), "surrender"); yield null; }
             case Action.Pass p -> pass(player);
@@ -208,6 +211,7 @@ public final class DuelEngine {
             triggerScan = 0;
             return SubmitResult.rejected(error, pendingDecision());
         }
+        if (inMain1 && startOfMain1) mainPhase1Untouched = false;     // une action acceptée pendant la Main Phase 1
         checkStateBased();
         if (!state.isOver()) collectTriggers();             // effets « Quand… / Si… » déclenchés par ces événements
         if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
@@ -309,6 +313,7 @@ public final class DuelEngine {
         if (c == null || c.zone() != ZoneType.HAND || c.owner != player || c.data.isMonster()) return E_INVALID_CARD;
         PlayerState ps = state.player(player);
         if (!(c.data.isSpell() && c.data.spellType() == SpellType.FIELD) && ps.freeSpellTrapZone() < 0) return E_NO_ZONE;
+        if (spellTrapsLocked()) return E_SPELL_TRAPS_LOCKED;                 // Cold Wave
         if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
         if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
             if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
@@ -527,6 +532,7 @@ public final class DuelEngine {
         switch (e.type()) {
             case CARD_ACTIVATION -> {
                 if (c.zone().isOnField() && c.isFaceUp()) return false;          // déjà activée
+                if (spellTrapsLocked()) return false;                            // Cold Wave
                 if (c.data.isTrap()) {
                     if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.turnPlaced() >= state.turnNumber()) return false;
                 } else if (c.data.isSpell()) {
@@ -779,7 +785,25 @@ public final class DuelEngine {
             if (!openWindow(w, state.turnPlayer(), f)) continueFlow(f);
             return;
         }
+        boolean open = flow == Flow.NONE && pendingAttack == null
+                && (state.phase().isMain() || (state.phase() == Phase.BATTLE && state.battleStep() == BattleStep.BATTLE));
         closeResponseWindow();
+        if (open && responseWindow == null && !state.isOver()) openAfterChainWindow();
+    }
+
+    /**
+     * Après une chaîne, l'adversaire du joueur du tour peut répondre à ce qui vient de se passer (Invocation par un
+     * effet, pioche, défausse…) avant que le joueur du tour ne refasse une action. Le joueur du tour, lui, peut déjà
+     * activer ses cartes : il a la main. Fenêtre ouverte seulement si l'adversaire a de quoi répondre.
+     */
+    private void openAfterChainWindow() {
+        responseWindow = "after_chain";
+        windowPassesNeeded = 1;
+        state.setPriority(DuelState.opponentOf(state.turnPlayer()));
+        state.setConsecutivePasses(0);
+        if (!activatable(DuelState.opponentOf(state.turnPlayer())).isEmpty()) return;
+        responseWindow = null;
+        state.setPriority(state.turnPlayer());
     }
 
     private boolean staysOnField(CardInstance c) {
@@ -1099,6 +1123,9 @@ public final class DuelEngine {
         if (triggerScan >= events.size()) return;
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
+        for (DuelEvent ev : happened)
+            if (ev instanceof DuelEvent.Summoned s && (s.type().usesNormalSummon() || s.type() == SummonType.FLIP))
+                turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber()});
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
         boolean added = false;
@@ -1180,7 +1207,30 @@ public final class DuelEngine {
         return null;
     }
 
+    private boolean mainPhase1Untouched = true;                  // Cold Wave : « at the start of Main Phase 1 »
+    private int spellTrapLockPlayer = -1, spellTrapLockTurn = -1; // Cold Wave : jusqu'au prochain tour de ce joueur
+    private final List<Object[]> standbyReturns = new ArrayList<>(); // {carte, incarnation, joueur, Standby restantes}
+    private final Map<Integer, int[]> turnSummons = new HashMap<>(); // uid → {incarnation, tour} : Invocation Normale / Flip
+    private final Set<DuelEvent> effectDraws = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+    private boolean spellTrapsLocked() {
+        return spellTrapLockPlayer >= 0 && !(state.turnPlayer() == spellTrapLockPlayer && state.turnNumber() > spellTrapLockTurn);
+    }
+
+    /** Lightforce Sword : cartes qui reviennent dans la main à la n-ième Standby Phase d'un joueur. */
+    private void returnCardsAtStandby() {
+        for (Object[] r : List.copyOf(standbyReturns)) {
+            if ((int) r[2] != state.turnPlayer()) continue;
+            r[3] = (int) r[3] - 1;
+            if ((int) r[3] > 0) continue;
+            standbyReturns.remove(r);
+            CardInstance c = (CardInstance) r[0];
+            if (c.incarnation() == (int) r[1]) moveCard(c, ZoneType.HAND, -1);
+        }
+    }
+
     private void setPhase(Phase p, BattleStep step) {
+        if (p == Phase.MAIN1) mainPhase1Untouched = true;
         state.setPhase(p);
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
@@ -1222,6 +1272,7 @@ public final class DuelEngine {
     private void enterStandbyPhase() {
         if (skippedPhases.remove(state.turnPlayer() + ":" + Phase.STANDBY)) { setPhase(Phase.MAIN1, null); return; }
         setPhase(Phase.STANDBY, null);
+        returnCardsAtStandby();
         if (openWindow("standby_phase", state.turnPlayer(), Flow.STANDBY)) return;
         setPhase(Phase.MAIN1, null);
     }
@@ -1724,6 +1775,46 @@ public final class DuelEngine {
             if (!paying) events.add(new DuelEvent.SentByEffect(c.uid, ZoneType.HAND, controller));
         }
 
+        @Override public void banishFaceDown(CardInstance c) {
+            if (shielded(c)) return;
+            moveCard(c, ZoneType.BANISHED, -1);
+            if (c.zone() == ZoneType.BANISHED) c.setFaceUp(false);
+        }
+
+        @Override public void returnToHandAtStandby(CardInstance c, int player, int n) {
+            silentMutation = true;
+            standbyReturns.add(new Object[]{c, c.incarnation(), player, n});
+        }
+
+        @Override public boolean drawnByEffect(DuelEvent.CardDrawn e) { return effectDraws.contains(e); }
+
+        @Override public boolean normalOrFlipSummonedThisTurn(CardInstance c) {
+            int[] s = turnSummons.get(c.uid);
+            return s != null && s[0] == c.incarnation() && s[1] == state.turnNumber();
+        }
+
+        @Override public boolean atStartOfMainPhase1() { return state.phase() == Phase.MAIN1 && mainPhase1Untouched; }
+
+        @Override public void lockSpellTrapsUntilNextTurnOf(int player) {
+            silentMutation = true;
+            spellTrapLockPlayer = player;
+            spellTrapLockTurn = state.turnNumber();
+        }
+
+        @Override public boolean canRetargetAttack(CardInstance newTarget) {
+            if (pendingAttack == null || newTarget == null || newTarget.zone() != ZoneType.MONSTER_ZONE || newTarget.uid == pendingAttack[1]) return false;
+            CardInstance atk = state.card(pendingAttack[0]);
+            return newTarget.controller() != atk.controller()
+                    && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED);
+        }
+
+        @Override public boolean retargetAttack(CardInstance newTarget) {
+            if (!canRetargetAttack(newTarget)) return false;
+            silentMutation = true;
+            pendingAttack[1] = newTarget.uid;
+            return true;
+        }
+
         @Override public void tribute(CardInstance c) { moveCard(c, ZoneType.GRAVEYARD, -1); }
 
         @Override public void sendToGraveyard(CardInstance c) {
@@ -1745,7 +1836,12 @@ public final class DuelEngine {
         }
 
         @Override public void draw(int player, int count) {
-            for (int i = 0; i < count; i++) if (!DuelEngine.this.draw(player)) return;
+            for (int i = 0; i < count; i++) {
+                int from = events.size();
+                boolean drawn = DuelEngine.this.draw(player);
+                for (DuelEvent ev : events.subList(Math.min(from, events.size()), events.size())) if (ev instanceof DuelEvent.CardDrawn) effectDraws.add(ev);
+                if (!drawn) return;
+            }
         }
 
         @Override public void inflictDamage(int player, int amount) {
@@ -2130,7 +2226,7 @@ public final class DuelEngine {
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
         @Override public boolean setFromHand(CardInstance c) {
-            if (c.zone() != ZoneType.HAND || c.data.isMonster()) return false;
+            if (c.zone() != ZoneType.HAND || c.data.isMonster() || spellTrapsLocked()) return false;
             PlayerState ps = state.player(c.controller());
             int player = c.controller();
             if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
