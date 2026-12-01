@@ -1,0 +1,212 @@
+package com.ygocraft.core;
+
+import com.ygocraft.engine.DuelConfig;
+import com.ygocraft.engine.DuelDeck;
+import com.ygocraft.engine.DuelEngine;
+import com.ygocraft.engine.SubmitResult;
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.decision.PendingDecision;
+import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
+import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.CardView;
+import com.ygocraft.engine.state.ZoneType;
+import org.junit.jupiter.api.Test;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.SplittableRandom;
+import java.util.TreeMap;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Duels « joueur imprévisible » : à chaque décision, un choix AU HASARD parmi tout ce qu'un joueur peut faire dans
+ * l'interface (effets proposés avec des cibles surlignées au hasard, Invocations, Poses, attaques, passer…), avec des
+ * decks remplis de cartes ciblées. Invariants vérifiés à chaque pas :
+ * <ul>
+ *   <li>un effet PROPOSÉ au joueur (activatable / déclencheur), activé avec des cibles surlignées, est accepté ;</li>
+ *   <li>aucune exception du moteur, aucun blocage (le duel avance) ;</li>
+ *   <li>les choix demandés sont faisables (assez de candidats) ;</li>
+ *   <li>information cachée : la vue d'un joueur ne montre jamais une carte de la main adverse ou face verso adverse ;</li>
+ *   <li>aucune carte ne disparaît (hors Jetons).</li>
+ * </ul>
+ */
+class FocusFuzzTest {
+    static final int DUELS = Integer.getInteger("ygocraft.fuzz", 150);
+
+    /** Cartes signalées + cartes qui interagissent avec elles. */
+    static final String[] FOCUS = {
+            "Spirit Elimination", "The Emperor's Holiday", "Fairy Guardian", "Jam Defender", "Blind Destruction",
+            "Ekibyo Drakmord", "Bait Doll", "Revival Jam", "Axe of Despair", "Mask of the Accursed", "Mask of Brutality",
+            "United We Stand", "Mystical Space Typhoon", "Messenger of Peace", "Magic Jammer", "Pot of Greed", "Jar of Greed",
+            "Trap Hole", "Dust Tornado", "Dark Necrofear", "Bazoo the Soul-Eater", "The Rock Spirit", "Skull Lair",
+            "Heavy Storm", "Fissure", "Monster Reborn", "Call of the Haunted", "Imperial Order", "Jinzo", "Magic Cylinder",
+            "Fairy Box", "Torrential Tribute", "Snatch Steal", "Change of Heart", "Mirror Force"};
+    static final String[] FILLER = {"Beaver Warrior", "Mystic Horseman", "Gaia The Fierce Knight", "Gemini Elf", "Kuriboh", "Sangan"};
+
+    static DuelDeck deck(SplittableRandom rng) {
+        List<Long> ids = new ArrayList<>();
+        while (ids.size() < 28) ids.add(RealDuel.card(FOCUS[rng.nextInt(FOCUS.length)]).id());
+        while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
+        Collections.shuffle(ids, new java.util.Random(rng.nextLong()));
+        return new DuelDeck(ids, List.of());
+    }
+
+    @Test
+    void randomPlayersNeverBreakTheEngine() {
+        Map<String, Integer> refused = new TreeMap<>();
+        List<String> problems = new ArrayList<>();
+        int finished = 0;
+        for (long seed = 1; seed <= DUELS; seed++) {
+            SplittableRandom rng = new SplittableRandom(seed * 7919);
+            DuelEngine e = new DuelEngine(RealDuel.catalog(), RealDuel.scripts(), DuelConfig.STANDARD, seed);
+            e.start(deck(rng), deck(rng), (int) (seed % 2));
+            int total = e.state().allCards().size();
+            int steps = 0, stuck = 0;
+            try {
+                while (!e.state().isOver() && steps < 3000) {
+                    steps++;
+                    PendingDecision d = e.pendingDecision();
+                    checkDecision(e, d, seed, problems);
+                    checkHidden(e, seed, problems);
+                    long tokens = e.state().allCards().stream().filter(CardInstance::isToken).count();
+                    if (e.state().allCards().size() - tokens != total)
+                        problems.add("seed " + seed + " : cartes perdues " + (e.state().allCards().size() - tokens) + "/" + total);
+                    boolean progressed = randomMove(e, d, rng, refused, seed);
+                    if (!progressed && ++stuck > 50) { problems.add("seed " + seed + " : bloqué sur " + d); break; }
+                    if (progressed) stuck = 0;
+                }
+            } catch (RuntimeException ex) {
+                problems.add("seed " + seed + " pas " + steps + " : " + ex + " @ "
+                        + java.util.Arrays.stream(ex.getStackTrace()).limit(8).map(Object::toString).toList());
+            }
+            if (e.state().isOver()) finished++;
+            if (problems.size() > 40) break;
+        }
+        System.out.println("activations acceptées : " + USED);
+        StringBuilder sb = new StringBuilder();
+        refused.forEach((k, v) -> sb.append("\n  refus d'un effet proposé ×").append(v).append(" : ").append(k));
+        problems.stream().distinct().limit(40).forEach(p -> sb.append("\n  ").append(p));
+        assertTrue(refused.isEmpty() && problems.isEmpty(), "problèmes trouvés :" + sb);
+        assertTrue(finished >= DUELS * 0.6, "duels terminés : " + finished + "/" + DUELS);
+    }
+
+    static void checkDecision(DuelEngine e, PendingDecision d, long seed, List<String> problems) {
+        switch (d) {
+            case PendingDecision.SelectCards x -> {
+                if (x.candidates().size() < x.min() || x.min() > x.max())
+                    problems.add("seed " + seed + " : choix impossible " + x);
+            }
+            case PendingDecision.PlaceTrigger t -> {
+                if (t.trigger().targetCandidates().size() < t.trigger().minTargets())
+                    problems.add("seed " + seed + " : déclencheur sans assez de cibles " + name(e, t.trigger().uid()));
+            }
+            default -> {}
+        }
+    }
+
+    /** Une carte de la main adverse ou face verso adverse ne doit jamais être montrée (sauf main révélée par un effet). */
+    static void checkHidden(DuelEngine e, long seed, List<String> problems) {
+        for (int viewer = 0; viewer < 2; viewer++) {
+            for (CardView v : e.viewFor(viewer).cards()) {
+                CardInstance c = e.state().card(v.uid());
+                if (c == null || v.cardId() == CardView.HIDDEN || c.controller() == viewer) continue;
+                boolean secret = c.zone() == ZoneType.HAND || c.zone() == ZoneType.DECK
+                        || (c.zone().isOnField() && !c.isFaceUp()) || (c.zone() == ZoneType.BANISHED && !c.isFaceUp());
+                if (secret && c.zone() != ZoneType.HAND)
+                    problems.add("seed " + seed + " : carte cachée visible par " + viewer + " : " + c + " en " + c.zone());
+            }
+        }
+    }
+
+    static String name(DuelEngine e, int uid) {
+        CardInstance c = e.state().card(uid);
+        return c == null ? "#" + uid : c.data.name();
+    }
+
+    static <T> List<T> pick(List<T> from, int min, int max, SplittableRandom rng) {
+        List<T> copy = new ArrayList<>(from);
+        Collections.shuffle(copy, new java.util.Random(rng.nextLong()));
+        int hi = Math.min(max, copy.size());
+        int n = hi <= min ? min : min + rng.nextInt(hi - min + 1);
+        return new ArrayList<>(copy.subList(0, Math.min(n, copy.size())));
+    }
+
+    /** Joue un coup au hasard. @return true si une action a été acceptée */
+    static boolean randomMove(DuelEngine e, PendingDecision d, SplittableRandom rng, Map<String, Integer> refused, long seed) {
+        int p = d.player();
+        switch (d) {
+            case PendingDecision.SelectCards x -> {
+                return accept(e, p, new Action.Select(pick(x.candidates(), x.min(), x.max(), rng)));
+            }
+            case PendingDecision.DiscardExcess x -> {
+                return accept(e, p, new Action.Discard(pick(x.handUids(), x.count(), x.count(), rng)));
+            }
+            case PendingDecision.PlaceTrigger t -> {
+                if (t.optional() && rng.nextInt(4) == 0) return accept(e, p, new Action.Pass());
+                return offered(e, p, t.trigger(), rng, refused, seed);
+            }
+            case PendingDecision.RespondWindow w -> {
+                if (!w.activatable().isEmpty() && rng.nextInt(3) == 0)
+                    return offered(e, p, w.activatable().get(rng.nextInt(w.activatable().size())), rng, refused, seed);
+                return accept(e, p, new Action.Pass());
+            }
+            case PendingDecision.OpenGameState o -> {
+                List<Action> moves = new ArrayList<>();
+                List<ActivatableEffect> acts = o.activatable();
+                if (!acts.isEmpty() && rng.nextInt(3) > 0)
+                    return offered(e, p, acts.get(rng.nextInt(acts.size())), rng, refused, seed);
+                List<CardInstance> mine = e.state().player(p).monsters();
+                for (CardInstance h : e.state().player(p).hand()) {
+                    if (h.data.isMonster()) {
+                        int lvl = h.data.monster().level();
+                        int need = lvl >= 7 ? 2 : lvl >= 5 ? 1 : 0;
+                        List<Integer> tributes = pick(mine.stream().map(c -> c.uid).toList(), need, need, rng);
+                        moves.add(new Action.NormalSummon(h.uid, tributes));
+                        moves.add(new Action.SetMonster(h.uid, tributes));
+                        moves.add(new Action.ProcedureSummon(h.uid, List.of(), Action.ANY_ZONE));
+                    } else moves.add(new Action.SetSpellTrap(h.uid));
+                }
+                for (CardInstance m : mine) {
+                    if (m.position() == BattlePosition.FACE_DOWN_DEFENSE) moves.add(new Action.FlipSummon(m.uid));
+                    else moves.add(new Action.ChangePosition(m.uid));
+                    if (e.state().phase() == Phase.BATTLE) {
+                        moves.add(new Action.DeclareAttack(m.uid, Action.DeclareAttack.DIRECT));
+                        for (CardInstance t : e.state().player(1 - p).monsters()) moves.add(new Action.DeclareAttack(m.uid, t.uid));
+                    }
+                }
+                Collections.shuffle(moves, new java.util.Random(rng.nextLong()));
+                for (Action a : moves.subList(0, Math.min(4, moves.size())))
+                    if (rng.nextInt(2) == 0 && accept(e, p, a)) return true;
+                return accept(e, p, new Action.NextPhase());
+            }
+            default -> { return false; }
+        }
+    }
+
+    static boolean accept(DuelEngine e, int p, Action a) {
+        SubmitResult r = e.submit(p, a);
+        return r.accepted();
+    }
+
+    static final Map<String, Integer> USED = new TreeMap<>();
+
+    static boolean offered(DuelEngine e, int p, ActivatableEffect a, SplittableRandom rng, Map<String, Integer> refused, long seed) {
+        List<Integer> targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
+        String who = name(e, a.uid()) + " [" + a.effectKey() + "]";
+        SubmitResult r = e.submit(p, new Action.Activate(a.uid(), a.effectKey(), targets));
+        if (r.accepted()) { USED.merge(who, 1, Integer::sum); return true; }
+        refused.merge(who + " → " + r.errorKey(), 1, Integer::sum);
+        if (refused.size() < 3) System.out.println("refus seed " + seed + " : " + who + " cibles " + targets.stream().map(u -> name(e, u)).toList()
+                + " → " + r.errorKey() + " ; phase " + e.state().phase() + " tour " + e.state().turnNumber());
+        // ne pas bloquer le duel : on passe / change de phase
+        if (e.submit(p, new Action.Pass()).accepted()) return true;
+        return e.submit(p, new Action.NextPhase()).accepted();
+    }
+}

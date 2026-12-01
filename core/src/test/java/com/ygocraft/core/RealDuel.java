@@ -1,0 +1,227 @@
+package com.ygocraft.core;
+
+import com.ygocraft.cards.lob.LobScripts;
+import com.ygocraft.core.catalog.InMemoryCardCatalog;
+import com.ygocraft.engine.DuelConfig;
+import com.ygocraft.engine.DuelDeck;
+import com.ygocraft.engine.DuelEngine;
+import com.ygocraft.engine.SubmitResult;
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.decision.PendingDecision;
+import com.ygocraft.engine.decision.PendingDecision.ActivatableEffect;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
+import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.ZoneType;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Duel de test avec les VRAIES données (fichiers JSON des extensions) et les VRAIS scripts, joué comme dans le jeu :
+ * les activations passent par ce que le moteur propose au client ({@link DuelEngine#activatable}, cibles surlignées),
+ * chaque action est vérifiée et tous les événements sont gardés.
+ */
+final class RealDuel {
+    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon"};
+    private static InMemoryCardCatalog catalog;
+    private static CardScriptRegistry scripts;
+
+    static synchronized InMemoryCardCatalog catalog() {
+        if (catalog == null) {
+            try {
+                catalog = LobDataAndBotTest.loadSets(SETS);
+            } catch (Exception ex) {
+                throw new IllegalStateException(ex);
+            }
+        }
+        return catalog;
+    }
+
+    static synchronized CardScriptRegistry scripts() {
+        if (scripts == null) {
+            scripts = new CardScriptRegistry();
+            LobScripts.registerAll(scripts);
+            com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
+            com.ygocraft.cards.mrl.MrlScripts.registerAll(scripts);
+            com.ygocraft.cards.psv.PsvScripts.registerAll(scripts);
+            com.ygocraft.cards.lon.LonScripts.registerAll(scripts);
+        }
+        return scripts;
+    }
+
+    /** Carte des données réelles, par son nom anglais exact. */
+    static CardData card(String name) {
+        return catalog().all().stream().filter(c -> c.name().equals(name)).findFirst()
+                .orElseThrow(() -> new AssertionError("carte absente des données : " + name));
+    }
+
+    final DuelEngine e;
+    final List<DuelEvent> log = new ArrayList<>();
+
+    RealDuel(long seed) {
+        CardData filler = card("Beaver Warrior");
+        e = new DuelEngine(catalog(), scripts(), DuelConfig.STANDARD, seed);
+        List<Long> deck = Collections.nCopies(40, filler.id());
+        log.addAll(e.start(new DuelDeck(deck, List.of()), new DuelDeck(deck, List.of()), 0));
+    }
+
+    RealDuel() { this(7L); }
+
+    // ------------------------------------------------------------------ mise en place
+
+    CardInstance hand(String name, int p) { return e.state().createCard(card(name), p, ZoneType.HAND); }
+
+    CardInstance grave(String name, int p) {
+        CardInstance c = hand(name, p);
+        e.state().moveCard(c, ZoneType.GRAVEYARD, p, -1);
+        return c;
+    }
+
+    /** Monstre face recto en Attaque, posé lors d'un tour précédent. */
+    CardInstance monster(String name, int p) { return monster(name, p, BattlePosition.FACE_UP_ATTACK); }
+
+    CardInstance monster(String name, int p, BattlePosition pos) {
+        CardInstance c = hand(name, p);
+        int seq = e.state().player(p).freeMonsterZone();
+        assertTrue(seq >= 0, "zone Monstre libre");
+        e.state().moveCard(c, ZoneType.MONSTER_ZONE, p, seq);
+        c.setPosition(pos);
+        c.setTurnPlaced(0);
+        return c;
+    }
+
+    /** Magie/Piège Posé(e) face verso lors d'un tour précédent (donc activable maintenant). */
+    CardInstance setCard(String name, int p) {
+        CardInstance c = hand(name, p);
+        e.state().moveCard(c, ZoneType.SPELL_TRAP_ZONE, p, e.state().player(p).freeSpellTrapZone());
+        c.setFaceUp(false);
+        c.setTurnPlaced(0);
+        return c;
+    }
+
+    // ------------------------------------------------------------------ actions
+
+    SubmitResult submit(int p, Action a) {
+        SubmitResult r = e.submit(p, a);
+        if (r.accepted()) log.addAll(r.events());
+        return r;
+    }
+
+    void ok(int p, Action a) {
+        SubmitResult r = submit(p, a);
+        assertTrue(r.accepted(), () -> "refusé : " + a + " → " + r.errorKey() + " ; décision : " + e.pendingDecision());
+    }
+
+    /** Ce que le client propose pour cette carte (le joueur ne peut cliquer que là-dessus). */
+    Optional<ActivatableEffect> offer(int p, CardInstance c) { return offer(p, c, null); }
+
+    Optional<ActivatableEffect> offer(int p, CardInstance c, String key) {
+        return e.activatable(p).stream().filter(a -> a.uid() == c.uid && (key == null || a.effectKey().equals(key))).findFirst();
+    }
+
+    boolean canUse(int p, CardInstance c) { return offer(p, c).isPresent(); }
+
+    /** Active comme le client : l'effet doit être proposé, et chaque cible doit faire partie des cibles surlignées. */
+    void activate(int p, CardInstance c, CardInstance... targets) { activate(p, c, null, targets); }
+
+    void activate(int p, CardInstance c, String key, CardInstance... targets) {
+        ActivatableEffect a = offer(p, c, key).orElseThrow(() -> new AssertionError("non proposé au joueur " + p + " : " + c
+                + " ; décision : " + e.pendingDecision()));
+        List<Integer> uids = java.util.Arrays.stream(targets).map(t -> t.uid).toList();
+        for (int u : uids) assertTrue(a.targetCandidates().contains(u), "cible non surlignée par le client : " + e.state().card(u));
+        assertTrue(uids.size() >= a.minTargets() && uids.size() <= a.maxTargets(), "nombre de cibles");
+        ok(p, new Action.Activate(c.uid, a.effectKey(), uids));
+    }
+
+    /** Les deux joueurs passent jusqu'à ce que la chaîne/fenêtre soit finie (déclencheurs : voir {@link #triggers}). */
+    void passAll() {
+        for (int i = 0; i < 100; i++) {
+            if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(w.player(), new Action.Pass());
+            else return;
+        }
+        fail("fenêtres de réponse sans fin");
+    }
+
+    /** Fait tout ce qui est automatique : passe, place les déclencheurs obligatoires (1res cibles), refuse les optionnels. */
+    void settle() {
+        for (int i = 0; i < 200; i++) {
+            PendingDecision d = e.pendingDecision();
+            switch (d) {
+                case PendingDecision.RespondWindow w -> ok(w.player(), new Action.Pass());
+                case PendingDecision.PlaceTrigger t -> {
+                    if (t.optional()) ok(t.player(), new Action.Pass());
+                    else ok(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(),
+                            t.trigger().targetCandidates().subList(0, t.trigger().minTargets())));
+                }
+                case PendingDecision.SelectCards x -> ok(x.player(), new Action.Select(x.candidates().subList(0, x.min())));
+                case PendingDecision.DiscardExcess x -> ok(x.player(), new Action.Discard(x.handUids().subList(0, x.count())));
+                default -> { return; }
+            }
+        }
+        fail("le duel ne se stabilise pas : " + e.pendingDecision());
+    }
+
+    /** Avance (en passant tout, sans attaquer) jusqu'à cette phase de ce tour. */
+    void advanceTo(int turn, Phase phase) {
+        for (int i = 0; i < 400; i++) {
+            PendingDecision d = e.pendingDecision();
+            boolean there = e.state().turnNumber() == turn && e.state().phase() == phase;
+            if (there && (d instanceof PendingDecision.OpenGameState
+                    || (d instanceof PendingDecision.RespondWindow w && w.player() == e.state().turnPlayer()))) return;
+            if (d instanceof PendingDecision.OpenGameState) ok(e.state().turnPlayer(), new Action.NextPhase());
+            else if (d instanceof PendingDecision.DuelOver) fail("duel terminé avant le tour " + turn);
+            else {
+                int before = log.size();
+                settleOne();
+                assertTrue(log.size() >= before);
+            }
+        }
+        fail("phase " + phase + " du tour " + turn + " jamais atteinte (tour " + e.state().turnNumber() + " " + e.state().phase() + ")");
+    }
+
+    private void settleOne() {
+        PendingDecision d = e.pendingDecision();
+        switch (d) {
+            case PendingDecision.RespondWindow w -> ok(w.player(), new Action.Pass());
+            case PendingDecision.PlaceTrigger t -> {
+                if (t.optional()) ok(t.player(), new Action.Pass());
+                else ok(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(),
+                        t.trigger().targetCandidates().subList(0, t.trigger().minTargets())));
+            }
+            case PendingDecision.SelectCards x -> ok(x.player(), new Action.Select(x.candidates().subList(0, x.min())));
+            case PendingDecision.DiscardExcess x -> ok(x.player(), new Action.Discard(x.handUids().subList(0, x.count())));
+            default -> fail("rien à régler : " + d);
+        }
+    }
+
+    /** Va jusqu'au Battle Step de ce tour (fenêtres passées). */
+    void toBattle(int turn) {
+        advanceTo(turn, Phase.MAIN1);
+        ok(e.state().turnPlayer(), new Action.NextPhase());
+        for (int i = 0; i < 20 && !(e.pendingDecision() instanceof PendingDecision.OpenGameState); i++) settleOne();
+        assertEquals(Phase.BATTLE, e.state().phase());
+    }
+
+    // ------------------------------------------------------------------ lecture
+
+    int lp(int p) { return e.state().player(p).lifePoints(); }
+
+    PendingDecision decision() { return e.pendingDecision(); }
+
+    <T extends DuelEvent> List<T> events(Class<T> type) {
+        return log.stream().filter(type::isInstance).map(type::cast).toList();
+    }
+
+    List<CardInstance> where(int p, ZoneType z, Predicate<CardInstance> f) {
+        return e.state().allCards().stream().filter(c -> c.owner == p && c.zone() == z && f.test(c)).toList();
+    }
+}

@@ -1540,6 +1540,7 @@ public final class DuelEngine {
     // ---------------------------------------------------------------- zones bloquées, Types, attaques passées
 
     private final Map<Integer, int[]> sentByEffect = new HashMap<>();  // uid → {incarnation, tour, joueur de l'effet}
+    private final Map<Integer, int[]> sentFromFieldByEffect = new HashMap<>(); // envoi (sans destruction) : même format
     private final Map<Integer, ZoneType> arrivedFrom = new HashMap<>(); // monstre du Terrain → zone d'où il vient
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
@@ -2198,9 +2199,10 @@ public final class DuelEngine {
         }
 
         @Override public boolean sentToGraveyardByOpponentThisTurn(CardInstance c) {
-            int[] s = sentByEffect.get(c.uid);
-            return s != null && c.zone() == ZoneType.GRAVEYARD && c.owner == controller && s[0] == c.incarnation()
-                    && s[1] == state.turnNumber() && s[2] == 1 - controller;
+            if (c.zone() != ZoneType.GRAVEYARD || c.owner != controller) return false;
+            for (int[] s : new int[][]{sentByEffect.get(c.uid), sentFromFieldByEffect.get(c.uid)})
+                if (s != null && s[0] == c.incarnation() && s[1] == state.turnNumber() && s[2] == 1 - controller) return true;
+            return false;
         }
 
         @Override public void returnToHandAtEndOfTurn(CardInstance c) {
@@ -2391,8 +2393,11 @@ public final class DuelEngine {
         }
 
         @Override public List<CardInstance> banishableGraveyardMonsters(EffectParts.CardFilter filter) {
+            // Spirit Elimination : les monstres du Terrain remplacent ceux du Cimetière, avec la même exigence (ex. Démons pour
+            // Dark Necrofear) ; un monstre face verso n'a pas de propriété connue, il ne convient que sans exigence
             if (substituteTurn[controller] == state.turnNumber())
-                return state.player(controller).monsters().stream().filter(m -> m != source).toList();
+                return state.player(controller).monsters().stream().filter(m -> m != source
+                        && (filter == EffectParts.CardFilter.ANY || (m.isFaceUp() && filter.test(this, m)))).toList();
             if (!canBanishFromGraveyard()) return List.of();
             return state.player(controller).graveyard().stream().filter(c -> c.data.isMonster() && filter.test(this, c)).toList();
         }
@@ -2481,6 +2486,9 @@ public final class DuelEngine {
             if (shielded(c)) return;
             ZoneType from = c.zone();
             moveCard(c, ZoneType.GRAVEYARD, -1);
+            // envoyée du Terrain au Cimetière (sans destruction) par cet effet : compte pour Fairy Guardian
+            if (from.isOnField() && !paying && c.zone() == ZoneType.GRAVEYARD)
+                sentFromFieldByEffect.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), controller});
             // (depuis la main : seule une DÉFAUSSE compte pour Electric Snake, Minar… → discard)
             if (from == ZoneType.DECK && !paying) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
         }

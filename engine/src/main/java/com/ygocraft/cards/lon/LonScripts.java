@@ -216,8 +216,13 @@ public final class LonScripts {
         add(r, tributeSelf(84080938L, EffectContext::myMonstersDestroyedByBattleThisTurn, EffectContext::returnToHand));
         // Fairy Guardian — Tribute this face-up card to return 1 Spell Card sent to your Graveyard by your opponent's card
         // effect during this turn to the bottom of your Deck.
-        add(r, tributeSelf(22419772L, ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
-                .filter(c -> c.data.isSpell() && ctx.sentToGraveyardByOpponentThisTurn(c)).toList(), EffectContext::sendToDeckBottom));
+        // (référence EDOPro : effet d'Ignition qui CIBLE la Magie de votre Cimetière, choisie à l'activation)
+        add(r, SimpleScript.of(22419772L, EffectDefinition.builder("recall", EffectType.IGNITION)
+                .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                        ctx -> ctx.tribute(ctx.source()))))
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isSpell()
+                        && ctx.sentToGraveyardByOpponentThisTurn(c)))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckBottom(ctx.target(0)); }).build()));
         // Fairy Box — When your opponent's monster declares an attack: toss a coin and call it. If you call it right, its
         // ATK becomes 0 until the end of the Battle Phase. Each of your Standby Phases: pay 500 LP or destroy this card.
         add(r, new SimpleScript(21598948L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -383,7 +388,7 @@ public final class LonScripts {
         // ATK for each, until the end of your opponent's turn.
         add(r, SimpleScript.of(40133511L, EffectDefinition.builder("souls", EffectType.IGNITION).oncePerTurn()
                 .cost(EffectParts.Cost.chooseUpTo("ygocraft.select.banish_graveyard",
-                        ctx -> ctx.banishableGraveyardMonsters((x, c) -> true), 3, (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::banish); }))
+                        ctx -> ctx.banishableGraveyardMonsters(EffectParts.CardFilter.ANY), 3, (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::banish); }))
                 .resolve(ctx -> {
                     if (faceUpOnField(ctx.source()))
                         ctx.modifyStatsUntil(ctx.source(), 300 * ctx.costValue(), 0, EffectContext.Until.END_OF_NEXT_TURN);
@@ -562,12 +567,15 @@ public final class LonScripts {
                         }).build())));
         // Ekibyo Drakmord — The equipped monster cannot attack. Destroy it at the end of its controller's 2nd turn after
         // this card is activated. At that time, this card is returned to the owner's hand.
+        // Les tours comptés sont ceux du contrôleur du monstre équipé, en comptant le tour de l'activation s'il est le sien
+        // (référence EDOPro : compteur +1 à chaque End Phase de ce joueur, destruction quand il atteint 2). La carte ne
+        // revient dans la main que si le monstre a bien été détruit.
         add(r, new SimpleScript(69954399L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                            int wait = t.controller() == ctx.state().turnPlayer() ? 4 : 3;       // le tour en cours ne compte pas
+                            int wait = t.controller() == ctx.state().turnPlayer() ? 2 : 3;       // le tour en cours compte s'il est le sien
                             ctx.equip(ctx.source(), t, 0, 0);
                             ctx.setCardCounter(ctx.source(), "shown_due_turn", ctx.state().turnNumber() + wait);
                         }).build(),
@@ -576,12 +584,12 @@ public final class LonScripts {
                 EffectDefinition.builder("plague", EffectType.TRIGGER)
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
                                 && ctx.equippedMonster(ctx.source()) != null
+                                && ctx.equippedMonster(ctx.source()).controller() == ctx.state().turnPlayer()
                                 && ctx.state().turnNumber() >= ctx.cardCounter(ctx.source(), "shown_due_turn"))
                         .resolve(ctx -> {
                             CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
                             if (m == null) return;
-                            ctx.destroy(m);
-                            ctx.returnToHand(ctx.source());              // avant que l'Équipement ne soit détruit faute de monstre
+                            if (ctx.destroy(m)) ctx.returnToHand(ctx.source());   // avant que l'Équipement ne soit détruit faute de monstre
                         }).build())));
         // Destiny Board — When this card and all 4 "Spirit Message" cards are on your field, you win the Duel. During your
         // opponent's End Phase: place the next message (I, N, A, L) from your hand or Deck face-up. When any of these cards
@@ -687,7 +695,7 @@ public final class LonScripts {
     }
 
     private static List<CardInstance> myDeadMonsters(EffectContext ctx) {
-        return ctx.banishableGraveyardMonsters((x, c) -> true);
+        return ctx.banishableGraveyardMonsters(EffectParts.CardFilter.ANY);
     }
 
     /** Skull Lair : bannir autant de monstres de son Cimetière que le Niveau de la cible. */

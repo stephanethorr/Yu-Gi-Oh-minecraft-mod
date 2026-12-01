@@ -98,6 +98,9 @@ public final class EffectParts {
     /** Filtre de carte (cibles, effets de zone, auras). */
     @FunctionalInterface
     public interface CardFilter {
+        /** Aucune condition sur la carte (ex. « bannissez des monstres de votre Cimetière » sans autre précision). */
+        CardFilter ANY = (ctx, c) -> true;
+
         boolean test(EffectContext ctx, CardInstance c);
         default CardFilter and(CardFilter o) { return (ctx, c) -> test(ctx, c) && o.test(ctx, c); }
         default CardFilter or(CardFilter o) { return (ctx, c) -> test(ctx, c) || o.test(ctx, c); }

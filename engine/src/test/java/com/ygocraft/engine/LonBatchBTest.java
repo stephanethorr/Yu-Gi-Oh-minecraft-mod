@@ -121,11 +121,10 @@ class LonBatchBTest {
         use(e, 1, theirMst, "activate", set);
         drain(e);
         assertEquals(ZoneType.GRAVEYARD, set.zone());
-        use(e, 0, guardian, "recall");
-        for (int i = 0; i < 6 && e.pendingDecision() instanceof PendingDecision.RespondWindow w; i++) ok(e.submit(w.player(), new Action.Pass()));
-        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, e.pendingDecision());
-        assertEquals(List.of(set.uid), q.candidates(), "pas Pot of Greed jouée normalement");
-        ok(e.submit(0, new Action.Select(List.of(set.uid))));
+        PendingDecision.ActivatableEffect recall = e.activatable(0).stream().filter(a -> a.uid() == guardian.uid).findFirst().orElseThrow();
+        assertEquals(List.of(set.uid), recall.targetCandidates(), "cible : pas Pot of Greed jouée normalement");
+        use(e, 0, guardian, "recall", set);
+        assertEquals(ZoneType.GRAVEYARD, guardian.zone(), "Sacrifiée (coût)");
         drain(e);
         assertEquals(POT.id(), e.state().player(0).deck().getLast().data.id());
     }
