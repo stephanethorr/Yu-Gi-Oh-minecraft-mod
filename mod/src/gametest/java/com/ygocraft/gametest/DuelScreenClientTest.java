@@ -1283,7 +1283,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         int typesShown = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testShownOptions()).size();
         if (typesShown != types) throw new AssertionError("Types proposés : " + typesShown + " au lieu de " + types);
         ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(1002, "ygocraft.select.declare_name",
-                java.util.List.of(reborn, pot, blueEyes, darkMagician, beaver, ooguchi, 54652250L, 4206964L).stream().map(id -> "card:" + id).toList())));
+                java.util.List.of(reborn, pot, blueEyes, 36996508L, beaver, ooguchi, 54652250L, 4206964L).stream().map(id -> "card:" + id).toList())));
         ctx.waitTicks(5);
         ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testOptionSearch("magicien"));   // nom français, interface en anglais
         ctx.waitTicks(10);
