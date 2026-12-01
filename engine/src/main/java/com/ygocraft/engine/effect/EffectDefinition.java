@@ -113,6 +113,11 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = new EffectParts.SummonProcedure(materials, true); return this;
         }
 
+        /** « Cannot be Normal Summoned/Set. Must be Special Summoned by banishing N … from your GY » (sans chaîne). */
+        public Builder banishingProcedure(int count, EffectParts.CardFilter filter) {
+            this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
+        }
+
         /** « Cannot be Normal Summoned/Set », Invocable seulement par un effet (ex. Harpie Lady Sisters). */
         public Builder cannotNormalSummon() { this.summonProcedure = EffectParts.SummonProcedure.NONE; return this; }
 

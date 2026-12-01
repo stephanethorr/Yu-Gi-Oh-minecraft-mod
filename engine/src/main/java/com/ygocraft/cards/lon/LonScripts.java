@@ -2,6 +2,7 @@ package com.ygocraft.cards.lon;
 
 import com.ygocraft.cards.mrl.MrlScripts;
 import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
@@ -33,6 +34,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * FLIP, Torrential Tribute, Magic Cylinder, verrous simples (The Dark Door, Royal Command, The Emperor's Holiday…).</p>
  * <p>Lot B : monstres récupérés après un combat, Revival Jam, Jam Defender, Card of Safe Return, Zombyra, Maryokutai,
  * Riryoku Field, Deal of Phantom, Fairy Box, Dragonic Attack, Cyclon Laser, Spiritualism.</p>
+ * <p>Lot C : Invocations en bannissant des cartes du Cimetière (les esprits, Dark Necrofear), Gilasaurus, Bazoo, Kycoo,
+ * Jowgen, The Last Warrior, Summoner of Illusions, Supply, De-Fusion.</p>
  */
 public final class LonScripts {
     private LonScripts() {}
@@ -43,6 +46,7 @@ public final class LonScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchB(r);
+        registerBatchC(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -304,7 +308,167 @@ public final class LonScripts {
                         .restriction(RestrictionKind.CANNOT_BE_NEGATED, (ctx, c) -> false).build())));
     }
 
+    static void registerBatchC(CardScriptRegistry r) {
+        // Soul of Purity and Light — procédure : 2 LIGHT. Monsters your opponent controls lose 300 ATK during THEIR Battle Phase.
+        add(r, new SimpleScript(77527210L, List.of(banishing(2, inGraveyard(Attribute.LIGHT)),
+                EffectDefinition.builder("purity", EffectType.CONTINUOUS).aura(new EffectParts.StatAura(Filters.faceUpMonster()
+                        .and(Filters.controlledByOpponent()).and((ctx, c) -> battlePhaseOf(ctx, ctx.opponent())), -300, 0)).build())));
+        // Spirit of Flames — procédure : 1 FIRE. +300 ATK during your Battle Phase only.
+        add(r, new SimpleScript(13522325L, List.of(banishing(1, inGraveyard(Attribute.FIRE)),
+                EffectDefinition.builder("flames", EffectType.CONTINUOUS).aura(new EffectParts.StatAura(Filters.self()
+                        .and((ctx, c) -> battlePhaseOf(ctx, ctx.controller())), 300, 0)).build())));
+        // The Rock Spirit — procédure : 1 EARTH. +300 ATK during your opponent's Battle Phase.
+        add(r, new SimpleScript(76305638L, List.of(banishing(1, inGraveyard(Attribute.EARTH)),
+                EffectDefinition.builder("rock", EffectType.CONTINUOUS).aura(new EffectParts.StatAura(Filters.self()
+                        .and((ctx, c) -> battlePhaseOf(ctx, ctx.opponent())), 300, 0)).build())));
+        // Aqua Spirit — procédure : 1 WATER. During each of your opponent's Standby Phases, you can change the battle
+        // position of 1 of their face-up monsters; it must remain in this position for the rest of the turn. (ne cible pas)
+        add(r, new SimpleScript(40916023L, List.of(banishing(1, inGraveyard(Attribute.WATER)),
+                EffectDefinition.builder("tide", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent())).condition(ctx -> !turnable(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> options = turnable(ctx);
+                            if (options.isEmpty()) return;
+                            CardInstance m = ctx.select("ygocraft.select.change_position", options, 1, 1).getFirst();
+                            turn(ctx, m);
+                            ctx.lockPositionThisTurn(m);
+                        }).build())));
+        // Garuda the Wind Spirit — procédure : 1 WIND. During your opponent's End Phase, you can select 1 face-up monster
+        // your opponent controls, and change its battle position.
+        add(r, new SimpleScript(12800777L, List.of(banishing(1, inGraveyard(Attribute.WIND)),
+                EffectDefinition.builder("gust", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
+                                && ctx.state().turnPlayer() == ctx.opponent())
+                        .target(Targeting.exactly(1, (ctx, c) -> turnable(ctx).contains(c)))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) turn(ctx, ctx.target(0)); }).build())));
+        // Dark Necrofear — procédure : 3 Fiend. During the End Phase, if this card is in your GY because it was destroyed in
+        // your Monster Zone by an opponent's card this turn: target 1 face-up monster your opponent controls; equip this
+        // card to it and take control of it while equipped.
+        add(r, new SimpleScript(31829185L, List.of(
+                banishing(3, (ctx, c) -> c.data.isMonster() && c.data.monster().race() == MonsterRace.FIEND),
+                EffectDefinition.builder("possession", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
+                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldByOpponentThisTurn(ctx.source()))
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.source().zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(t) && ctx.equipSelfTo(t))
+                                ctx.takeControlWhileOnField(t);
+                        }).build())));
+        // Gilasaurus — You can Special Summon this card (from your hand). If Summoned this way: your opponent can Special
+        // Summon 1 monster from their GY.
+        add(r, new SimpleScript(45894482L, List.of(
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()).build(),
+                EffectDefinition.builder("gift", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
+                        .resolve(ctx -> {
+                            int opp = ctx.opponent();
+                            List<CardInstance> options = ctx.state().player(opp).graveyard().stream()
+                                    .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+                            if (options.isEmpty() || ctx.state().player(opp).freeMonsterZone() < 0) return;
+                            List<CardInstance> chosen = ctx.select(opp, "ygocraft.select.special_summon_graveyard", options, 0, 1);
+                            if (chosen.isEmpty()) return;
+                            boolean defense = ctx.chooseOption(opp, "ygocraft.select.position",
+                                    List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1;
+                            ctx.specialSummon(chosen.getFirst(), opp, defense ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                        }).build())));
+        // Bazoo the Soul-Eater — Once per turn: You can banish up to 3 monsters from your Graveyard; this card gains 300
+        // ATK for each, until the end of your opponent's turn.
+        add(r, SimpleScript.of(40133511L, EffectDefinition.builder("souls", EffectType.IGNITION).oncePerTurn()
+                .cost(EffectParts.Cost.chooseUpTo("ygocraft.select.banish_graveyard", ctx -> ctx.canBanishFromGraveyard()
+                                ? ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster()).toList() : List.of(),
+                        3, (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::banish); }))
+                .resolve(ctx -> {
+                    if (faceUpOnField(ctx.source()))
+                        ctx.modifyStatsUntil(ctx.source(), 300 * ctx.costValue(), 0, EffectContext.Until.END_OF_NEXT_TURN);
+                }).build()));
+        // Kycoo the Ghost Destroyer — When this card inflicts battle damage to your opponent: You can target up to 2
+        // monsters in their Graveyard; banish those targets. Your opponent cannot banish cards from either Graveyard.
+        add(r, new SimpleScript(88240808L, List.of(
+                EffectDefinition.builder("exorcism", EffectType.TRIGGER).optional().canMissTiming()
+                        .when((ctx, e) -> e instanceof DuelEvent.BattleDamage d && d.sourceUid() == ctx.source().uid && d.player() == ctx.opponent())
+                        .condition(EffectContext::canBanishFromGraveyard)
+                        .target(Targeting.upTo(2, Filters.monsterInGraveyard().and(Filters.ownedByOpponent())))
+                        .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).forEach(ctx::banish)).build(),
+                EffectDefinition.builder("seal", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.OPPONENT_CANNOT_BANISH_FROM_GRAVEYARD, (ctx, c) -> false).build())));
+        // Jowgen the Spiritualist — You can discard 1 random card; destroy all Special Summoned monsters on the field.
+        // Neither player can Special Summon monsters.
+        add(r, new SimpleScript(41855169L, List.of(
+                EffectDefinition.builder("purge", EffectType.IGNITION)
+                        .cost(EffectParts.Cost.of(ctx -> !ctx.state().player(ctx.controller()).hand().isEmpty(),
+                                ctx -> ctx.discardRandom(ctx.controller(), 1)))
+                        .resolve(ctx -> ctx.state().monstersOnField().stream().filter(ctx::wasSpecialSummoned).toList().forEach(ctx::destroy)).build(),
+                EffectDefinition.builder("seal", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NO_SPECIAL_SUMMONS, (ctx, c) -> false).build())));
+        // The Last Warrior from Another Planet — If this card is Special Summoned: Destroy all other monsters you control.
+        // Neither player can Summon monsters. (la Pose reste possible)
+        add(r, new SimpleScript(86099788L, List.of(
+                EffectDefinition.builder("alone", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
+                        .resolve(ctx -> myMonsters(ctx).stream().filter(m -> m != ctx.source()).forEach(ctx::destroy)).build(),
+                EffectDefinition.builder("last", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NO_SUMMONS, (ctx, c) -> false).build())));
+        // Summoner of Illusions — FLIP: Tribute 1 other monster, and if you do, Special Summon 1 Fusion Monster from your
+        // Extra Deck, but destroy it during the End Phase of this turn.
+        add(r, SimpleScript.of(14644902L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source()).toList();
+            List<CardInstance> extra = ctx.state().player(ctx.controller()).extraDeck().stream()
+                    .filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION).toList();
+            if (others.isEmpty() || extra.isEmpty() || !ctx.tributesAllowed()) return;
+            CardInstance tribute = ctx.select("ygocraft.select.tribute", others, 1, 1).getFirst();
+            CardInstance fusion = ctx.select("ygocraft.select.fusion_extra", extra, 1, 1).getFirst();
+            BattlePosition position = ctx.choosePosition(fusion);
+            ctx.tribute(tribute);
+            if (ctx.specialSummonFromExtra(fusion, position)) ctx.destroyAtEndPhaseOfTurn(fusion, ctx.state().turnNumber());
+        }).build()));
+        // Supply — FLIP: Return 2 Fusion-Material monsters that were sent to the GY as a result of a Fusion Summon to your hand.
+        add(r, SimpleScript.of(44072894L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            List<CardInstance> materials = ctx.fusionMaterialsInGraveyard();
+            if (materials.size() >= 2) ctx.select("ygocraft.select.return_hand", materials, 2, 2).forEach(ctx::returnToHand);
+        }).build()));
+        // De-Fusion — Target 1 Fusion Monster on the field; return it to the Extra Deck, then, if all the Fusion Materials
+        // used for its Fusion Summon are in your GY, you can Special Summon all of them.
+        add(r, SimpleScript.of(95286165L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c.data.monster().frame() == MonsterFrame.FUSION)))
+                .resolve(ctx -> {
+                    CardInstance fusion = ctx.target(0);
+                    if (!ctx.isStillValidTarget(fusion)) return;
+                    List<CardInstance> materials = ctx.fusionMaterialsOf(fusion);
+                    long room = ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count()
+                            + (fusion.controller() == ctx.controller() && fusion.sequence() < 5 ? 1 : 0);
+                    boolean revive = !materials.isEmpty() && materials.size() <= room && materials.stream().allMatch(m -> ctx.canBeSpecialSummonedWithout(m, fusion))
+                            && ctx.chooseOption(ctx.controller(), "ygocraft.select.defusion", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0;
+                    List<BattlePosition> positions = new ArrayList<>();
+                    if (revive) for (CardInstance m : materials) positions.add(ctx.choosePosition(m));
+                    ctx.returnToHand(fusion);                              // un Monstre Fusion retourne dans l'Extra Deck
+                    if (!revive || fusion.zone() != ZoneType.EXTRA_DECK) return;
+                    for (int i = 0; i < materials.size(); i++) ctx.specialSummon(materials.get(i), ctx.controller(), positions.get(i));
+                }).build()));
+    }
+
     // ---------------------------------------------------------------- aides
+
+    private static EffectDefinition banishing(int count, EffectParts.CardFilter filter) {
+        return EffectDefinition.builder("procedure", EffectType.CONTINUOUS).banishingProcedure(count, filter).build();
+    }
+
+    private static EffectParts.CardFilter inGraveyard(Attribute attribute) {
+        return (ctx, c) -> c.data.isMonster() && c.data.monster().attribute() == attribute;
+    }
+
+    private static boolean battlePhaseOf(EffectContext ctx, int player) {
+        return ctx.state().phase() == Phase.BATTLE && ctx.state().turnPlayer() == player;
+    }
+
+    /** Monstres face recto de l'adversaire qui peuvent changer de position (pas les monstres Lien). */
+    private static List<CardInstance> turnable(EffectContext ctx) {
+        return ctx.state().player(ctx.opponent()).monsters().stream().filter(m -> m.isFaceUp() && !m.data.monster().isLink()).toList();
+    }
+
+    private static void turn(EffectContext ctx, CardInstance m) {
+        ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+    }
 
     private static EffectParts.Cost payLp(int amount) {
         return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));

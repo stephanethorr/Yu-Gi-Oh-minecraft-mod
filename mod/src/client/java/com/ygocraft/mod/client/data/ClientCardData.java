@@ -55,7 +55,14 @@ public final class ClientCardData {
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
     public static synchronized boolean tributeProcedure(long id) {
         String en = englishText(id);                       // Toon Mermaid : « Special Summoned (from your hand) », sans Sacrifice
-        return cannotNormalSummon(id) && (en.contains("by Tributing") || en.contains("Special Summoned (from your hand)"));
+        return cannotNormalSummon(id) && (en.contains("by Tributing") || en.contains("Special Summoned (from your hand)"))
+                || banishingProcedure(id);
+    }
+
+    /** … ou en bannissant des cartes de son Cimetière (esprits de LON, Dark Necrofear) : le serveur demande lesquelles. */
+    public static synchronized boolean banishingProcedure(long id) {
+        String en = englishText(id);
+        return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play"));
     }
 
     /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */

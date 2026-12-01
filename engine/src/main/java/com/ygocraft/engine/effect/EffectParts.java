@@ -67,6 +67,23 @@ public final class EffectParts {
             };
         }
 
+        /** Comme {@link #choose}, avec un nombre de cartes variable ; {@code max} est limité aux cartes disponibles. */
+        static Cost chooseUpTo(String promptKey,
+                               java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
+                               int max, java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            Cost one = choose(promptKey, candidates, 1, payWith);
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return one.canPay(ctx); }
+                public void pay(EffectContext ctx) { one.pay(ctx); }
+                public boolean tributes() { return one.tributes(); }
+                public CostChoice choice(EffectContext ctx) {
+                    var cards = candidates.apply(ctx);
+                    return new CostChoice(promptKey, cards, 1, Math.min(max, cards.size()));
+                }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
+            };
+        }
+
         /** Coût simple (sans choix). */
         static Cost of(Condition canPay, java.util.function.Consumer<EffectContext> pay) {
             return new Cost() {
@@ -176,6 +193,12 @@ public final class EffectParts {
         CANNOT_ATTACK_DIRECTLY,
         /** l'activation et l'effet de la carte elle-même ne peuvent pas être annulés (Spiritualism) ; filtre non utilisé */
         CANNOT_BE_NEGATED,
+        /** aucune Invocation Spéciale (Jowgen the Spiritualist) ; filtre non utilisé */
+        NO_SPECIAL_SUMMONS,
+        /** aucune Invocation du tout, la Pose reste possible (The Last Warrior) ; filtre non utilisé */
+        NO_SUMMONS,
+        /** l'adversaire du contrôleur ne peut bannir de cartes d'aucun Cimetière (Kycoo) ; filtre non utilisé */
+        OPPONENT_CANNOT_BANISH_FROM_GRAVEYARD,
         /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
         NO_HAND_LIMIT,
         /** aucun joueur ne peut Sacrifier (Mask of Restrict) ; filtre non utilisé */
@@ -227,7 +250,17 @@ public final class EffectParts {
      * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
-    public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable) {
+    public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
+                                  int banishCount, CardFilter banishFilter) {
+        public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable) {
+            this(materials, alsoNormalSummonable, 0, null);
+        }
+
+        /** « Must be Special Summoned (from your hand) by banishing N … from your GY » : les cartes sont demandées ensuite. */
+        public static SummonProcedure banishing(int count, CardFilter filter) {
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, count, filter);
+        }
+
         public static final SummonProcedure NONE = new SummonProcedure(null);
 
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) { this(materials, false); }

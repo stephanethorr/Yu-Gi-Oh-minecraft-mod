@@ -94,6 +94,24 @@ public interface EffectContext {
     void specialSummonAtNextStandby(CardInstance c, int player, BattlePosition position);
     /** D'où vient ce monstre quand il est arrivé sur le Terrain (null si inconnu). */
     com.ygocraft.engine.state.ZoneType arrivedFrom(CardInstance c);
+    /** Le contrôleur de cet effet peut-il bannir des cartes des Cimetières (pas de Kycoo adverse) ? */
+    boolean canBanishFromGraveyard();
+    /** {@link #canBeSpecialSummoned}, comme si {@code gone} avait déjà quitté le Terrain (De-Fusion). */
+    boolean canBeSpecialSummonedWithout(CardInstance c, CardInstance gone);
+    /** Ce monstre du Terrain y est-il arrivé par Invocation Spéciale ? */
+    boolean wasSpecialSummoned(CardInstance c);
+    /** Ce monstre a-t-il été Invoqué par sa propre procédure depuis la main (Gilasaurus) ? */
+    boolean summonedByOwnProcedure(CardInstance c);
+    /** Votre carte a-t-elle été détruite dans la zone Monstre par une carte de l'adversaire ce tour-ci (et est-elle au Cimetière) ? */
+    boolean destroyedOnFieldByOpponentThisTurn(CardInstance c);
+    /** Invoque une carte de votre Extra Deck en ignorant sa procédure (elle n'est pas « correctement Invoquée »). */
+    boolean specialSummonFromExtra(CardInstance c, BattlePosition position);
+    /** Cartes de votre Cimetière envoyées là comme Matériels d'une Invocation Fusion. */
+    List<CardInstance> fusionMaterialsInGraveyard();
+    /** Matériels de l'Invocation Fusion de ce monstre, si TOUS sont dans votre Cimetière (sinon liste vide). */
+    List<CardInstance> fusionMaterialsOf(CardInstance fusion);
+    /** Prend le contrôle de {@code monster} tant que la carte source est sur le Terrain. */
+    boolean takeControlWhileOnField(CardInstance monster);
     /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */
     boolean tributesAllowed();
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
@@ -243,7 +261,7 @@ public interface EffectContext {
     List<CardInstance> beingSummoned();
 
     /** Jusqu'à quand dure une modification temporaire. */
-    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN }
+    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN }
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
     void modifyStatsUntil(CardInstance c, int atk, int def, Until until);
