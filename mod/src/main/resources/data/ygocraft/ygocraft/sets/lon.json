@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LON",
+  "name": {
+    "en": "Labyrinth of Nightmare"
+  },
+  "release_date": "2003-03-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 105,
+  "cards": "ygocraft:cards/lon.json",
+  "boosters": [
+    "ygocraft:lon_classic"
+  ],
+  "cover_card": 69140098
+}
