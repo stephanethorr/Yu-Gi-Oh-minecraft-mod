@@ -124,7 +124,7 @@ public final class PsvScripts {
         add(r, SimpleScript.of(96965364L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", PsvScripts::imitationTributes, 1, (ctx, chosen) -> {
                     ctx.setCostValue(levelOf(chosen.getFirst()));
-                    ctx.sendToGraveyard(chosen.getFirst());
+                    ctx.tribute(chosen.getFirst());
                 }))
                 .resolve(ctx -> {
                     List<CardInstance> insects = insectsOfLevel(ctx, ctx.costValue() + 1);
@@ -170,7 +170,7 @@ public final class PsvScripts {
         }));
         // Drill Bug — When this card inflicts Battle Damage to your opponent's Life Points, you can select 1 "Parasite
         // Paracide" card from your Deck, shuffle the Deck, and place "Parasite Paracide" on top of the Deck.
-        add(r, SimpleScript.of(88733579L, EffectDefinition.builder("paracide", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(88733579L, EffectDefinition.builder("paracide", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.BattleDamage d
                         && d.sourceUid() == ctx.source().uid && d.player() == ctx.opponent())
                 .condition(ctx -> !paracidesInDeck(ctx).isEmpty())
@@ -249,7 +249,7 @@ public final class PsvScripts {
                     List<CardInstance> victims = new ArrayList<>();
                     for (CardInstance c : owner.hand()) if (c.data.name().equals(t.data.name())) victims.add(c);
                     for (CardInstance c : owner.deck()) if (c.data.name().equals(t.data.name())) victims.add(c);
-                    victims.forEach(ctx::sendToGraveyard);
+                    victims.forEach(ctx::destroyAnywhere);
                 }).build()));
         // Michizure — When a monster is sent from the field to your GY, even during the Damage Step: Target 1 monster on
         // the field; destroy it.
@@ -340,7 +340,7 @@ public final class PsvScripts {
                 EffectDefinition.builder("crush", EffectType.QUICK)
                         .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
                                 ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isSpell()).toList(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::discard)))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build())));
         // Dust Tornado — Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap
         // from your hand.
@@ -541,7 +541,7 @@ public final class PsvScripts {
                     List<CardInstance> spells = ctx.state().player(ctx.opponent()).hand().stream().filter(c -> c.data.isSpell()).toList();
                     List<CardInstance> paid = spells.isEmpty() ? List.of()
                             : ctx.select(ctx.opponent(), "ygocraft.select.magic_drain", spells, 0, 1);
-                    if (!paid.isEmpty()) { ctx.sendToGraveyard(paid.getFirst()); return; }   // Magic Drain est annulé
+                    if (!paid.isEmpty()) { ctx.discard(paid.getFirst()); return; }   // Magic Drain est annulé
                     ctx.negateActivation(link);
                 }).build()));
     }
@@ -698,7 +698,8 @@ public final class PsvScripts {
     private static void destroyLinked(EffectContext ctx, int linked) {
         if (linked <= 0) return;
         CardInstance m = ctx.state().card(linked - 1);
-        if (m != null && m.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) ctx.destroy(m);
+        // retourné face verso : le lien est rompu, il n'est pas détruit
+        if (m != null && m.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && m.isFaceUp()) ctx.destroy(m);
     }
 
     /** Cartes d'Équipement face recto (Magies, monstres équipés comme Relinquished) équipées à {@code monster}. */

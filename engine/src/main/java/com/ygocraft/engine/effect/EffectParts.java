@@ -91,7 +91,7 @@ public final class EffectParts {
         public boolean required() { return max > 0; }
 
         public List<CardInstance> candidates(EffectContext ctx) {
-            return ctx.state().allCards().stream().filter(c -> filter.test(ctx, c)).toList();
+            return ctx.state().allCards().stream().filter(c -> filter.test(ctx, c) && ctx.canBeTargeted(c)).toList();
         }
 
         public boolean isSatisfiable(EffectContext ctx) {
@@ -142,6 +142,14 @@ public final class EffectParts {
         UNAFFECTED_BY_SPELLS,
         /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */
         CANNOT_BE_ATTACKED,
+        /** les cartes concernées ne peuvent pas être CIBLÉES par des effets (un effet qui ne cible pas les touche quand même) */
+        CANNOT_BE_TARGETED,
+        /** … ne peuvent pas être ciblées par les effets de l'adversaire de leur contrôleur */
+        CANNOT_BE_TARGETED_BY_OPPONENT,
+        /** … ne peuvent pas être DÉTRUITES par des effets (les envoyer au Cimetière, sacrifier ou bannir reste possible) */
+        CANNOT_BE_DESTROYED_BY_EFFECT,
+        /** … ne peuvent pas être DÉTRUITES au combat (les dommages de combat sont quand même infligés) */
+        CANNOT_BE_DESTROYED_BY_BATTLE,
         /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
         NEGATE_TRAPS,
         /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */

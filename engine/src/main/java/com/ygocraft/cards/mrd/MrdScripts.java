@@ -166,7 +166,7 @@ public final class MrdScripts {
         add(r, trigger(28725004L, (ctx, e) -> positionChanged(ctx, e, true, false), ctx -> ctx.shuffleDeck(ctx.controller())));
         // Yado Karu : When this card is changed from Attack Position to Defense Position, you can place any number of
         // cards from your hand at the bottom of your Deck in any order.
-        add(r, SimpleScript.of(29380133L, EffectDefinition.builder("yado", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(29380133L, EffectDefinition.builder("yado", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> positionChanged(ctx, e, true, false))
                 .resolve(ctx -> {
                     var hand = ctx.state().player(ctx.controller()).hand();
@@ -189,7 +189,7 @@ public final class MrdScripts {
         add(r, SimpleScript.of(25109950L, EffectDefinition.builder("aile", EffectType.IGNITION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m != ctx.source()).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                 .resolve(ctx -> {
                     if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
                         ctx.modifyStatsUntil(ctx.source(), 700, 0, EffectContext.Until.END_OF_TURN);
@@ -219,7 +219,7 @@ public final class MrdScripts {
         // Thunder Dragon : You can discard this card; add up to 2 "Thunder Dragon" from your Deck to your hand.
         add(r, SimpleScript.of(31786629L, EffectDefinition.builder("search", EffectType.IGNITION).fromHand()
                 .condition(ctx -> !namedInDeck(ctx, 31786629L).isEmpty())
-                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.discard(ctx.source())))
                 .resolve(ctx -> {
                     List<CardInstance> found = namedInDeck(ctx, 31786629L);
                     ctx.select("ygocraft.select.search_deck", found, 1, Math.min(2, found.size())).forEach(ctx::returnToHand);
@@ -229,7 +229,7 @@ public final class MrdScripts {
         // you take no battle damage from that battle.
         add(r, SimpleScript.of(40640057L, EffectDefinition.builder("kuriboh", EffectType.QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> duringDamageCalculation(ctx) && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
-                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.discard(ctx.source())))
                 .resolve(ctx -> ctx.preventBattleDamage(ctx.controller())).build()));
         // Sanga of the Thunder / Kazejin / Suijin : During damage calculation in your opponent's turn, if this card is
         // being attacked: target the attacking monster; its ATK becomes 0 during damage calculation only.
@@ -261,7 +261,7 @@ public final class MrdScripts {
         add(r, SimpleScript.of(77414722L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> cardActivationBelow(ctx, true, false))
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
         // Seven Tools of the Bandit : When a Trap Card is activated: Pay 1000 LP; negate the activation, and if you do, destroy it.
         add(r, SimpleScript.of(3819470L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -325,21 +325,21 @@ public final class MrdScripts {
         add(r, SimpleScript.of(79759861L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .target(Targeting.exactly(1, Filters.monsterOnField()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
         // The Cheerful Coffin : Discard up to 3 Monster Cards from your hand to the Graveyard.
         add(r, spell(41142615L, ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c.data.isMonster()), Targeting.NONE,
                 ctx -> {
                     List<CardInstance> monsters = ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster()).toList();
-                    ctx.select("ygocraft.select.discard", monsters, 1, Math.min(3, monsters.size())).forEach(ctx::sendToGraveyard);
+                    ctx.select("ygocraft.select.discard", monsters, 1, Math.min(3, monsters.size())).forEach(ctx::discard);
                 }));
         // Share the Pain : Tribute 1 monster; make your opponent Tribute 1 monster.
         add(r, SimpleScript.of(56830749L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
                 .cost(tribute(1, (ctx, m) -> {}))
                 .resolve(ctx -> ctx.select(ctx.opponent(), "ygocraft.select.tribute_forced", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
-                        .forEach(ctx::sendToGraveyard)).build()));
+                        .forEach(ctx::tribute)).build()));
 
         // --- Monstres ------------------------------------------------------------------------------------------------
         // Jirai Gumo : When this card declares an attack: toss a coin and call it; if wrong, lose half your LP.
@@ -375,7 +375,7 @@ public final class MrdScripts {
                 .ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
                 .condition(ctx -> !weakFaceUp(ctx).isEmpty())
                 .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
-                        ctx -> ctx.sendToGraveyard(ctx.source())))
+                        ctx -> ctx.tribute(ctx.source())))
                 .resolve(ctx -> {
                     List<CardInstance> weak = weakFaceUp(ctx);
                     if (weak.isEmpty()) return;
@@ -575,7 +575,7 @@ public final class MrdScripts {
     /** Coût « Sacrifiez N monstre(s) que vous contrôlez » ; {@code each} est appelé avant l'envoi au Cimetière. */
     private static EffectParts.Cost tribute(int n, java.util.function.BiConsumer<EffectContext, CardInstance> each) {
         return EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters(), n,
-                (ctx, chosen) -> chosen.forEach(m -> { each.accept(ctx, m); ctx.sendToGraveyard(m); }));
+                (ctx, chosen) -> chosen.forEach(m -> { each.accept(ctx, m); ctx.tribute(m); }));
     }
 
     private static List<CardInstance> namedInDeck(EffectContext ctx, long cardId) {

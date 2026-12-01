@@ -56,6 +56,14 @@ public interface EffectContext {
     // ---- actions ----
     boolean destroy(CardInstance c);
     void sendToGraveyard(CardInstance c);
+    /** Détruit une carte de la main ou du Deck (ex. Chain Destruction) ; sur le Terrain, comme {@link #destroy}. */
+    boolean destroyAnywhere(CardInstance c);
+    /** DÉFAUSSE une carte de la main (≠ « envoyer de la main au Cimetière » : {@link #sendToGraveyard}). */
+    void discard(CardInstance c);
+    /** SACRIFIE une carte : ni une destruction, ni un effet qui l'affecte (les immunités ne s'appliquent pas). */
+    void tribute(CardInstance c);
+    /** Cette carte peut-elle être CIBLÉE par cet effet ? (un effet qui ne cible pas n'est jamais arrêté par cette règle) */
+    boolean canBeTargeted(CardInstance c);
     void banish(CardInstance c);
     void returnToHand(CardInstance c);
 

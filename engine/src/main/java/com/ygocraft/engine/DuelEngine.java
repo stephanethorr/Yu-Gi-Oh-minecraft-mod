@@ -608,7 +608,7 @@ public final class DuelEngine {
         if (e.hardOncePerTurn()) hardOptUsed.add(player + ":" + c.data.id() + ":" + e.key());
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
-        Ctx payCtx = new Ctx(c, player, targets);
+        Ctx payCtx = new Ctx(c, player, targets).paying();
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids(), incarnations);
         costValues.put(link.number(), payCtx.costValue);
@@ -873,8 +873,8 @@ public final class DuelEngine {
         if (!replay) {
             atk.markAttacked();
             for (EffectDefinition ef : scripts.effectsOf(atk.data.id()))
-                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()));
-            for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()));
+                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()).paying());
+            for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()).paying());
         }
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
@@ -1021,6 +1021,7 @@ public final class DuelEngine {
         setTiming(DamageStepTiming.AFTER_CALCULATION);
         if (flipped) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
+        destroyed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE));
         for (CardInstance c : destroyed) {
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
             if (sub != null) {
@@ -1110,7 +1111,8 @@ public final class DuelEngine {
                 if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 boolean fired = false;
-                for (DuelEvent ev : happened) if (e.triggerWhen().test(ctx, ev)) { fired = true; break; }
+                for (int i = 0; i < happened.size() && !fired; i++)
+                    fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i));
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !e.cost().canPay(ctx)) continue;   // coût impayable : pas d'activation
                 pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
                 queued.add(c.uid + ":" + e.key());
@@ -1121,6 +1123,21 @@ public final class DuelEngine {
             recentEvents = happened;
             segoc();
         }
+    }
+
+    /**
+     * « Quand …, vous pouvez … » : l'événement doit être la DERNIÈRE chose qui vient de se passer. Moment manqué si,
+     * ensuite, un effet a été activé (l'événement était un coût), un monstre a été Invoqué (Sacrifice pour une
+     * Invocation) ou un autre maillon de la même chaîne s'est résolu. « Si … » ne manque jamais son moment.
+     */
+    private static boolean missedTiming(List<DuelEvent> happened, int index) {
+        int resolvedAfter = 0;
+        for (DuelEvent ev : happened.subList(index + 1, happened.size())) {
+            if (ev instanceof DuelEvent.ChainLinkAdded || ev instanceof DuelEvent.Summoned) return true;
+            // le 1er « maillon résolu » est celui de l'effet qui a causé l'événement ; un 2e = autre chose s'est passé après
+            if (ev instanceof DuelEvent.ChainLinkResolved r && !r.fizzled() && ++resolvedAfter > 1) return true;
+        }
+        return false;
     }
 
     /**
@@ -1241,7 +1258,11 @@ public final class DuelEngine {
             if (c == null || c.controller() == tp) continue;
             int left = en.getValue() - 1;
             if (left > 0) lingering.put(en.getKey(), left);
-            else { lingering.remove(en.getKey()); moveCard(c, ZoneType.GRAVEYARD, -1); }
+            else {                                               // « you must destroy it » : détruite, pas seulement envoyée
+                lingering.remove(en.getKey());
+                events.add(new DuelEvent.CardDestroyed(c.uid, false));
+                moveCard(c, ZoneType.GRAVEYARD, -1);
+            }
         }
         if (state.player(tp).hand().size() > HAND_LIMIT) {
             discardPending = tp;
@@ -1407,7 +1428,10 @@ public final class DuelEngine {
         }
         for (Map.Entry<Integer, int[]> en : List.copyOf(equipBonus.entrySet())) {
             CardInstance m = state.card(en.getValue()[0]);
-            if (m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp()) moveCard(state.card(en.getKey()), ZoneType.GRAVEYARD, -1);
+            if (m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp()) {   // détruit par la règle du jeu (pas par un effet)
+                events.add(new DuelEvent.CardDestroyed(en.getKey(), false));
+                moveCard(state.card(en.getKey()), ZoneType.GRAVEYARD, -1);
+            }
         }
         boolean l0 = state.player(0).lifePoints() <= 0, l1 = state.player(1).lifePoints() <= 0;
         if (l0 && l1) state.endDuel(2, "both_lp_zero");
@@ -1655,12 +1679,13 @@ public final class DuelEngine {
 
         /** La cible ignore cet effet (ex. Deepsea Warrior : « unaffected by Spell effects » tant qu'Umi est sur le Terrain). */
         private boolean shielded(CardInstance target) {
-            return source != null && source != target && source.data.isSpell() && target.zone() == ZoneType.MONSTER_ZONE
+            return !paying && source != null && source != target && source.data.isSpell() && target.zone() == ZoneType.MONSTER_ZONE
                     && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS);
         }
 
         @Override public boolean destroy(CardInstance c) {
             if (!c.zone().isOnField() || shielded(c)) return false;
+            if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
@@ -1671,11 +1696,42 @@ public final class DuelEngine {
             return true;
         }
 
+        private boolean paying;                                 // paiement d'un coût : ce n'est PAS un effet
+
+        Ctx paying() { paying = true; return this; }
+
+        @Override public boolean canBeTargeted(CardInstance c) {
+            if (!c.zone().isOnField()) return true;
+            return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
+                    && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT));
+        }
+
+        @Override public boolean destroyAnywhere(CardInstance c) {
+            if (c.zone().isOnField()) return destroy(c);
+            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK) return false;
+            ZoneType from = c.zone();
+            events.add(new DuelEvent.CardDestroyed(c.uid, false));
+            moveCard(c, ZoneType.GRAVEYARD, -1);
+            events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
+            return true;
+        }
+
+        @Override public void discard(CardInstance c) {
+            if (c.zone() != ZoneType.HAND) return;
+            int owner = c.owner;
+            events.add(new DuelEvent.CardDiscarded(c.uid, owner));
+            moveCard(c, ZoneType.GRAVEYARD, -1);
+            if (!paying) events.add(new DuelEvent.SentByEffect(c.uid, ZoneType.HAND, controller));
+        }
+
+        @Override public void tribute(CardInstance c) { moveCard(c, ZoneType.GRAVEYARD, -1); }
+
         @Override public void sendToGraveyard(CardInstance c) {
             if (shielded(c)) return;
             ZoneType from = c.zone();
             moveCard(c, ZoneType.GRAVEYARD, -1);
-            if (from == ZoneType.HAND || from == ZoneType.DECK) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
+            // (depuis la main : seule une DÉFAUSSE compte pour Electric Snake, Minar… → discard)
+            if (from == ZoneType.DECK && !paying) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
         }
         @Override public void banish(CardInstance c) { if (!shielded(c)) moveCard(c, ZoneType.BANISHED, -1); }
         @Override public void returnToHand(CardInstance c) {
@@ -1869,7 +1925,7 @@ public final class DuelEngine {
             var t = link.effect().targeting();
             if (t.max() != 1) return false;
             Ctx lctx = new Ctx(link.source(), link.controller(), List.of());
-            if (!t.filter().test(lctx, candidate)) return false;
+            if (!t.filter().test(lctx, candidate) || !lctx.canBeTargeted(candidate)) return false;
             return t.setRule() == null || t.setRule().test(lctx, List.of(candidate));
         }
 

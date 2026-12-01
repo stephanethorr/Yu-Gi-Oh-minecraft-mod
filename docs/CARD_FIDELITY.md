@@ -61,3 +61,29 @@ n'est plus proposé.
 
 - **Kotodama** : la destruction passe par un effet déclenché (l'adversaire pourrait y répondre), alors que la carte agit
   sans chaîne. Le résultat (quels monstres sont détruits) est le bon.
+
+# Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)
+
+254 scripts (LOB, MRD, MRL, PSV) comparés au texte de leur carte : aucun effet « Target » ne s'applique sans cibler.
+Les anciens textes « Select 1… » ciblent (règles officielles). Distinctions appliquées par le moteur et testées dans
+`WordingRulesTest` (à utiliser dans TOUS les nouveaux scripts) :
+
+| Texte | Script |
+|---|---|
+| destroy (Terrain) / destroy (main, Deck) | `destroy` / `destroyAnywhere` |
+| send to the GY | `sendToGraveyard` (jamais une destruction, jamais une défausse) |
+| Tribute | `tribute` (ni destruction ni effet : les immunités ne s'appliquent pas) |
+| discard | `discard` (seule façon de déclencher « if discarded ») |
+| banish | `banish` |
+| cannot be targeted | `CANNOT_BE_TARGETED` / `…_BY_OPPONENT` : n'arrête QUE les effets qui ciblent |
+| cannot be destroyed (by card effects / by battle) | `CANNOT_BE_DESTROYED_BY_EFFECT` / `…_BY_BATTLE` (l'envoi, le Sacrifice, le bannissement et les dommages de combat restent possibles) |
+| unaffected by … | `UNAFFECTED_BY_SPELLS` (un coût n'est pas un effet) |
+| When … : You can | `optional().canMissTiming()` (manque son moment si autre chose se passe après) |
+| If … : You can | `optional()` (ne manque jamais son moment) |
+
+Corrigé : coûts comptés comme des effets ; défausse confondue avec l'envoi depuis la main ; Chain Destruction, fin de
+Swords of Revealing Light et Équipements sans monstre (détruits, plus seulement envoyés) ; « When … you can » appliqué
+(recruteurs, Senju, Sonic Bird, Axe of Despair, Malevolent Nuzzler, Yado Karu, Drill Bug).
+
+Écart connu : à l'intérieur d'UN même effet, le moteur ne distingue pas « A, then B » (B peut faire manquer le moment
+de A) de « A, and B » (simultanés) ; il les traite comme simultanés. Même limite si la chaîne s'arrête pour un choix.

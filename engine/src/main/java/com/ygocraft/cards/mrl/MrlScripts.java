@@ -346,7 +346,7 @@ public final class MrlScripts {
                 EffectDefinition.builder("blast", EffectType.IGNITION).ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
                         .condition(ctx -> ctx.cardCounter(ctx.source(), "armed") == 1)
                         .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
-                                ctx -> { ctx.setCostValue(0); ctx.sendToGraveyard(ctx.source()); }))
+                                ctx -> { ctx.setCostValue(0); ctx.tribute(ctx.source()); }))
                         .resolve(ctx -> {
                             List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
                             int total = mine.stream().mapToInt(ctx::effectiveAtk).sum();
@@ -413,7 +413,7 @@ public final class MrlScripts {
             for (CardInstance c : opponentHand(ctx)) {
                 if (before.contains(c)) continue;
                 ctx.reveal(c);
-                if (c.data.isSpell()) ctx.sendToGraveyard(c);
+                if (c.data.isSpell()) ctx.discard(c);
             }
         }).build()));
         // Invader of the Throne — FLIP: Select 1 monster on your opponent's side of the field and switch control of it
@@ -438,7 +438,7 @@ public final class MrlScripts {
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && !wallShadows(ctx).isEmpty())
                         .cost(EffectParts.Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null
                                 && ctx.equippedMonster(ctx.source()).controller() == ctx.controller(),
-                                ctx -> ctx.sendToGraveyard(ctx.equippedMonster(ctx.source()))))
+                                ctx -> ctx.tribute(ctx.equippedMonster(ctx.source()))))
                         .resolve(ctx -> {
                             List<CardInstance> shadows = wallShadows(ctx);
                             if (shadows.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
@@ -638,7 +638,7 @@ public final class MrlScripts {
                         .resolve(MrlScripts::backOnTop).build())));
         // Malevolent Nuzzler : +700 ATK. When sent from the field to the GY: You can pay 500 LP; place this card on top of your Deck.
         add(r, new SimpleScript(99597615L, List.of(equipActivation(Filters.faceUpMonster(), 700, 0),
-                EffectDefinition.builder("return", EffectType.TRIGGER).optional().when(MrlScripts::sentFromFieldToGraveyard)
+                EffectDefinition.builder("return", EffectType.TRIGGER).optional().canMissTiming().when(MrlScripts::sentFromFieldToGraveyard)
                         .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(MrlScripts::backOnTop).build())));
         // Horn of Light : +800 DEF. When sent from the field to the GY, if you pay 500 LP, this card returns to the top of your Deck.
@@ -648,9 +648,9 @@ public final class MrlScripts {
                         .resolve(MrlScripts::backOnTop).build())));
         // Axe of Despair : +1000 ATK. When sent from the field to the GY: You can Tribute 1 monster; place this card on top of your Deck.
         add(r, new SimpleScript(40619825L, List.of(equipActivation(Filters.faceUpMonster(), 1000, 0),
-                EffectDefinition.builder("return", EffectType.TRIGGER).optional().when(MrlScripts::sentFromFieldToGraveyard)
+                EffectDefinition.builder("return", EffectType.TRIGGER).optional().canMissTiming().when(MrlScripts::sentFromFieldToGraveyard)
                         .cost(EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters(), 1,
-                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                                (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                         .resolve(MrlScripts::backOnTop).build())));
         // UFO Turtle : recruteur FIRE.
         add(r, recruiter(60806437L, Attribute.FIRE));
@@ -676,7 +676,7 @@ public final class MrlScripts {
                 .resolve(ctx -> {
                     List<CardInstance> hand = opponentHand(ctx);
                     if (hand.isEmpty()) return;
-                    ctx.selectRevealed("ygocraft.select.discard_opponent", hand, 1, 1).forEach(ctx::sendToGraveyard);
+                    ctx.selectRevealed("ygocraft.select.discard_opponent", hand, 1, 1).forEach(ctx::discard);
                 }).build()));
         // Delinquent Duo : Pay 1000 LP; your opponent discards 1 random card, and if they have any other cards, discard 1 more of their choice.
         add(r, SimpleScript.of(44763025L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -690,8 +690,8 @@ public final class MrlScripts {
                     List<CardInstance> rest = hand.stream().filter(c -> c != random).toList();
                     List<CardInstance> chosen = rest.isEmpty() ? List.of()
                             : ctx.select(ctx.opponent(), "ygocraft.select.discard", rest, 1, 1);
-                    ctx.sendToGraveyard(random);
-                    chosen.forEach(ctx::sendToGraveyard);
+                    ctx.discard(random);
+                    chosen.forEach(ctx::discard);
                 }).build()));
         // The Forceful Sentry : Look at your opponent's hand. Select 1 card among them and return it to the Deck. Shuffle.
         add(r, spell(42829885L, ctx -> !opponentHand(ctx).isEmpty(), Targeting.NONE, ctx -> {
@@ -703,7 +703,7 @@ public final class MrlScripts {
         // Darkness Approaches : Discard 2 cards. Select 1 face-up monster and change it to face-down Defense Position.
         add(r, SimpleScript.of(80168720L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", MrlScripts::otherCardsInHand, 2,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .target(Targeting.exactly(1, Filters.faceUpMonster()))
                 .resolve(ctx -> {
                     if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp())
@@ -781,7 +781,7 @@ public final class MrlScripts {
         // Final Destiny : Discard 5 cards from your hand. Destroy all cards on the field.
         add(r, SimpleScript.of(18591904L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", MrlScripts::otherCardsInHand, 5,
-                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
                 .resolve(ctx -> {
                     List<CardInstance> all = new ArrayList<>(ctx.state().monstersOnField());
@@ -809,7 +809,7 @@ public final class MrlScripts {
 
     /** Recruteur : déclencheur optionnel quand il est détruit au combat et envoyé au Cimetière. */
     static SimpleScript recruiter(long id, Attribute attribute) {
-        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).optional()
+        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !recruits(ctx, attribute).isEmpty()   // « and sent to the GY »
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
@@ -868,7 +868,7 @@ public final class MrlScripts {
 
     /** « When this card is Normal or Flip Summoned: You can add 1 <carte> from your Deck to your hand. » */
     private static SimpleScript searcherOnSummon(long id, java.util.function.Predicate<CardInstance> wanted) {
-        return SimpleScript.of(id, EffectDefinition.builder("search", EffectType.TRIGGER).optional()
+        return SimpleScript.of(id, EffectDefinition.builder("search", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE
                         || s.type() == com.ygocraft.engine.summon.SummonType.FLIP))
