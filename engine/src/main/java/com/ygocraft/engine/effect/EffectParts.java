@@ -172,6 +172,10 @@ public final class EffectParts {
         PROHIBITED,
         /** les monstres face recto concernés ont le Type déclaré par la carte source (DNA Surgery, voir declareType) */
         BECOMES_DECLARED_TYPE,
+        /** les monstres concernés ne peuvent pas attaquer directement (Zombyra the Dark) */
+        CANNOT_ATTACK_DIRECTLY,
+        /** l'activation et l'effet de la carte elle-même ne peuvent pas être annulés (Spiritualism) ; filtre non utilisé */
+        CANNOT_BE_NEGATED,
         /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
         NO_HAND_LIMIT,
         /** aucun joueur ne peut Sacrifier (Mask of Restrict) ; filtre non utilisé */

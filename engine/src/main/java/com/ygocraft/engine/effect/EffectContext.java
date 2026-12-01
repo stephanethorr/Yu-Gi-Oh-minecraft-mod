@@ -84,6 +84,16 @@ public interface EffectContext {
     boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck);
     /** Des monstres peuvent-ils être mis face verso en ce moment (pas de Light of Intervention) ? */
     boolean faceDownAllowed();
+    /** Vos monstres détruits au combat ce tour-ci et toujours dans votre Cimetière. */
+    List<CardInstance> myMonstersDestroyedByBattleThisTurn();
+    /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
+    boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
+    /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */
+    void returnToHandAtEndOfTurn(CardInstance c);
+    /** La carte (si elle est toujours au Cimetière) est Invoquée Spécialement à la Standby Phase du prochain tour de {@code player}. */
+    void specialSummonAtNextStandby(CardInstance c, int player, BattlePosition position);
+    /** D'où vient ce monstre quand il est arrivé sur le Terrain (null si inconnu). */
+    com.ygocraft.engine.state.ZoneType arrivedFrom(CardInstance c);
     /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */
     boolean tributesAllowed();
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
@@ -233,7 +243,7 @@ public interface EffectContext {
     List<CardInstance> beingSummoned();
 
     /** Jusqu'à quand dure une modification temporaire. */
-    enum Until { END_OF_DAMAGE_STEP, END_OF_TURN }
+    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN }
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
     void modifyStatsUntil(CardInstance c, int atk, int def, Until until);

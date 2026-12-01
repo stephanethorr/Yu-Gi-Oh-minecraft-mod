@@ -389,6 +389,7 @@
   "ygocraft.option.pay_1000": "Pay 1000 LP",
   "ygocraft.select.return_hand": "Choose the cards to return to the hand",
   "ygocraft.select.return_graveyard": "Choose the cards to return to the Graveyard",
+  "ygocraft.select.recall": "Choose the card to return",
   "ygocraft.ui.action.attack": "Attack",
   "ygocraft.ui.pick.tributes": "Choose Tributes (%s/%s)",
   "ygocraft.ui.pick.targets": "Choose targets (%s/%s)",

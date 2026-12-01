@@ -389,6 +389,7 @@
   "ygocraft.option.pay_1000": "Payer 1000 LP",
   "ygocraft.select.return_hand": "Choisissez les cartes à renvoyer à la main",
   "ygocraft.select.return_graveyard": "Choisissez les cartes à renvoyer au Cimetière",
+  "ygocraft.select.recall": "Choisissez la carte à récupérer",
   "ygocraft.ui.action.attack": "Attaquer",
   "ygocraft.ui.pick.tributes": "Choisissez les sacrifices (%s/%s)",
   "ygocraft.ui.pick.targets": "Choisissez les cibles (%s/%s)",

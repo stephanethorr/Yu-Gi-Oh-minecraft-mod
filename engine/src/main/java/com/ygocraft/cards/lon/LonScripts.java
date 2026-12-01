@@ -15,6 +15,7 @@ import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
@@ -30,6 +31,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  *
  * <p>Lot A : The Masked Beast et son Rituel, masques d'Équipement, Équipements à bonus variable, gains de LP, effets
  * FLIP, Torrential Tribute, Magic Cylinder, verrous simples (The Dark Door, Royal Command, The Emperor's Holiday…).</p>
+ * <p>Lot B : monstres récupérés après un combat, Revival Jam, Jam Defender, Card of Safe Return, Zombyra, Maryokutai,
+ * Riryoku Field, Deal of Phantom, Fairy Box, Dragonic Attack, Cyclon Laser, Spiritualism.</p>
  */
 public final class LonScripts {
     private LonScripts() {}
@@ -39,6 +42,7 @@ public final class LonScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
+        registerBatchB(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -181,7 +185,149 @@ public final class LonScripts {
         }));
     }
 
+    static final long REVIVAL_JAM = 31709826L, GRADIUS = 10992251L;
+
+    static void registerBatchB(CardScriptRegistry r) {
+        // Return of the Doomed — Discard 1 Monster Card; return 1 of your monsters destroyed by battle this turn to your
+        // hand at the end of this turn.
+        add(r, SimpleScript.of(19827717L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !ctx.myMonstersDestroyedByBattleThisTurn().isEmpty())
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                        .filter(c -> c.data.isMonster()).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                .resolve(ctx -> {
+                    List<CardInstance> fallen = ctx.myMonstersDestroyedByBattleThisTurn();
+                    if (!fallen.isEmpty()) ctx.returnToHandAtEndOfTurn(ctx.select("ygocraft.select.return_hand", fallen, 1, 1).getFirst());
+                }).build()));
+        // Lady Panther (dessus du Deck), Crimson Sentry (dessous), The Forgiving Maiden (main) — Tribute this face-up card
+        // to return 1 of your monsters destroyed as a result of battle during this turn.
+        add(r, tributeSelf(38480590L, EffectContext::myMonstersDestroyedByBattleThisTurn, EffectContext::sendToDeckTop));
+        add(r, tributeSelf(28358902L, EffectContext::myMonstersDestroyedByBattleThisTurn, EffectContext::sendToDeckBottom));
+        add(r, tributeSelf(84080938L, EffectContext::myMonstersDestroyedByBattleThisTurn, EffectContext::returnToHand));
+        // Fairy Guardian — Tribute this face-up card to return 1 Spell Card sent to your Graveyard by your opponent's card
+        // effect during this turn to the bottom of your Deck.
+        add(r, tributeSelf(22419772L, ctx -> ctx.state().player(ctx.controller()).graveyard().stream()
+                .filter(c -> c.data.isSpell() && ctx.sentToGraveyardByOpponentThisTurn(c)).toList(), EffectContext::sendToDeckBottom));
+        // Fairy Box — When your opponent's monster declares an attack: toss a coin and call it. If you call it right, its
+        // ATK becomes 0 until the end of the Battle Phase. Each of your Standby Phases: pay 500 LP or destroy this card.
+        add(r, new SimpleScript(21598948L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("box", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.AttackDeclared
+                                && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
+                        .resolve(ctx -> {
+                            CardInstance a = ctx.attacker();
+                            if (ctx.callCoin() && a != null && a.zone() == ZoneType.MONSTER_ZONE)
+                                ctx.modifyStatsUntil(a, -ctx.effectiveAtk(a), 0, EffectContext.Until.END_OF_BATTLE_PHASE);
+                        }).build(), upkeep(500))));
+        // Revival Jam — When this card is destroyed by battle and sent to the GY: You can pay 1000 LP; Special Summon it in
+        // face-up Defense Position during your next turn's Standby Phase.
+        add(r, SimpleScript.of(REVIVAL_JAM, EffectDefinition.builder("revive", EffectType.TRIGGER).optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
+                        && ctx.source().zone() == ZoneType.GRAVEYARD)
+                .cost(payLp(1000))
+                .resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.GRAVEYARD)
+                        ctx.specialSummonAtNextStandby(ctx.source(), ctx.controller(), BattlePosition.FACE_UP_DEFENSE);
+                }).build()));
+        // Jam Defender — When an opponent's monster declares an attack on a monster you control: You can target 1 "Revival
+        // Jam" you control; switch the attack target to that target.
+        add(r, new SimpleScript(21558682L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("defend", EffectType.TRIGGER).optional().canMissTiming()
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.AttackDeclared
+                                && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent() && ctx.attackTarget() != null)
+                        .target(Targeting.exactly(1, (ctx, c) -> c.data.id() == REVIVAL_JAM && c.zone() == ZoneType.MONSTER_ZONE
+                                && c.isFaceUp() && c.controller() == ctx.controller() && ctx.canRetargetAttack(c)))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.retargetAttack(ctx.target(0)); }).build())));
+        // Card of Safe Return — When a monster is Special Summoned from your Graveyard, you can draw 1 card.
+        add(r, new SimpleScript(57953380L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("draw", EffectType.TRIGGER).optional().canMissTiming()
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.Summoned s && s.type().isSpecial()
+                                && ctx.state().card(s.uid()).owner == ctx.controller()
+                                && ctx.arrivedFrom(ctx.state().card(s.uid())) == ZoneType.GRAVEYARD)
+                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+        // Zombyra the Dark — Cannot attack your opponent directly. If this card destroys a monster by battle: it loses 200 ATK.
+        add(r, new SimpleScript(88472456L, List.of(
+                EffectDefinition.builder("indirect", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK_DIRECTLY, Filters.self()).build(),
+                EffectDefinition.builder("tired", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && d.byBattle()
+                                && ctx.destroyedByBattleThisTurn(ctx.source()).contains(ctx.state().card(d.uid())))
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.modifyStats(ctx.source(), -200, 0); }).build())));
+        // Maryokutai — During your opponent's turn, when your opponent activates a Spell Card (Quick Effect): You can
+        // Tribute this card; negate the activation, and if you do, destroy it.
+        add(r, SimpleScript.of(71466592L, EffectDefinition.builder("absorb", EffectType.QUICK).allowedInDamageStep()
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.opponent() && spellActivation(ctx)
+                        && ctx.respondingTo().controller() == ctx.opponent())
+                .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE,
+                        ctx -> ctx.tribute(ctx.source()))))
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
+        // Riryoku Field — When a Spell Card that targets exactly 1 monster on the field (and no other cards) is activated:
+        // Negate the activation, and if you do, destroy it. (Contre-Piège)
+        add(r, spell(70344351L, ctx -> {
+            if (!spellActivation(ctx) || ctx.respondingTo().targetUids().size() != 1) return false;
+            CardInstance t = ctx.state().card(ctx.respondingTo().targetUids().getFirst());
+            return t != null && t.zone() == ZoneType.MONSTER_ZONE;
+        }, Targeting.NONE, ctx -> ctx.negateActivation(ctx.respondingTo())));
+        // Deal of Phantom — Select 1 face-up monster; +100 ATK for each monster in your GY this turn (compté à l'activation).
+        add(r, SimpleScript.of(69122763L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster()))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.setCostValue((int) ctx.state().player(ctx.controller()).graveyard()
+                        .stream().filter(c -> c.data.isMonster()).count())))
+                .resolve(ctx -> {
+                    if (ctx.isStillValidTarget(ctx.target(0)))
+                        ctx.modifyStatsUntil(ctx.target(0), 100 * ctx.costValue(), 0, EffectContext.Until.END_OF_TURN);
+                }).build()));
+        // Dragonic Attack — Warrior only. The equipped monster is treated as Dragon-Type and gains 500 ATK and DEF.
+        add(r, new SimpleScript(32437102L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(MonsterRace.WARRIOR))))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                            ctx.equip(ctx.source(), t, 500, 500);
+                            if (ctx.equippedMonster(ctx.source()) == t) ctx.declareType(MonsterRace.DRAGON);
+                        }).build(),
+                EffectDefinition.builder("dragon", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+        // Cyclon Laser — Equip only to "Gradius". +300 ATK, and it inflicts piercing battle damage.
+        add(r, new SimpleScript(5494820L, List.of(equip(Filters.faceUpMonster().and((ctx, c) -> c.data.id() == GRADIUS), 300, 0),
+                EffectDefinition.builder("piercing", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.PIERCING, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+        // Spiritualism — Return 1 Spell/Trap your opponent controls to the hand (ne cible pas). Cannot be negated.
+        add(r, new SimpleScript(15866454L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).spellTraps().isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> cards = ctx.state().player(ctx.opponent()).spellTraps();
+                            if (!cards.isEmpty()) ctx.returnToHand(ctx.select("ygocraft.select.return_hand", cards, 1, 1).getFirst());
+                        }).build(),
+                EffectDefinition.builder("certain", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_NEGATED, (ctx, c) -> false).build())));
+    }
+
     // ---------------------------------------------------------------- aides
+
+    private static EffectParts.Cost payLp(int amount) {
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+    }
+
+    /** On répond directement à l'ACTIVATION d'une carte Magie (pas à un effet d'une Magie déjà face recto). */
+    private static boolean spellActivation(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        return link != null && link.source().data.isSpell() && link.effect().type() == CARD_ACTIVATION;
+    }
+
+    /** « Tribute this face-up card to return 1 … » : la carte rendue est choisie à la résolution. */
+    private static SimpleScript tributeSelf(long id, java.util.function.Function<EffectContext, List<CardInstance>> options,
+                                            java.util.function.BiConsumer<EffectContext, CardInstance> giveBack) {
+        return SimpleScript.of(id, EffectDefinition.builder("recall", EffectType.IGNITION)
+                .condition(ctx -> !options.apply(ctx).isEmpty())
+                .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                        ctx -> ctx.tribute(ctx.source()))))
+                .resolve(ctx -> {
+                    List<CardInstance> cards = options.apply(ctx);
+                    if (!cards.isEmpty()) giveBack.accept(ctx, ctx.select("ygocraft.select.recall", cards, 1, 1).getFirst());
+                }).build());
+    }
 
     private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
 

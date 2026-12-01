@@ -756,7 +756,7 @@ public final class DuelEngine {
         boolean fizzled = negatedLinks.contains(link.number())                 // activation annulée (Contre-Piège)
                 || (isCardActivation && !(src.zone().isOnField() && src.isFaceUp()));
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
-        boolean effectNegated = !fizzled && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src)));
+        boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src)));
         if (!fizzled && !effectNegated) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
@@ -775,6 +775,13 @@ public final class DuelEngine {
         Integer useDamage = linkDamage.remove(link.number());
         if (useDamage != null) borrowDamage(src, link.controller(), useDamage);
         return true;
+    }
+
+    /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
+    private boolean cannotBeNegated(CardInstance c) {
+        for (EffectDefinition e : effectsOf(c))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.CANNOT_BE_NEGATED) return true;
+        return false;
     }
 
     private String select(int player, List<Integer> uids) {
@@ -972,6 +979,7 @@ public final class DuelEngine {
             return E_CANNOT_ATTACK;
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
+        if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         for (EffectDefinition ef : effectsOf(atk)) {          // coût d'attaque (ex. Dark Elf : 1000 LP)
             if (ef.attackCost() == null) continue;
             if (!ef.attackCost().canPay().test(new Ctx(atk, player, List.of()))) return E_CANNOT_ATTACK;
@@ -1175,7 +1183,9 @@ public final class DuelEngine {
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
         for (DuelEvent ev : happened)
-            if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null)
+            if (ev instanceof DuelEvent.SentByEffect s && state.card(s.uid()) != null)
+                sentByEffect.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.byPlayer()});
+            else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null)
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
@@ -1284,6 +1294,7 @@ public final class DuelEngine {
     private void setPhase(Phase p, BattleStep step) {
         if (p == Phase.MAIN1) mainPhase1Untouched = true;
         if (p != Phase.BATTLE || step == BattleStep.START) battleAttackers.clear();
+        if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
         state.setPhase(p);
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
@@ -1351,6 +1362,11 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.HAND && c.incarnation() == (int) b[1]) moveCard(c, ZoneType.GRAVEYARD, -1);
         }
         borrowed.clear();
+        for (Object[] r : endOfTurnReturns) {                   // Return of the Doomed
+            CardInstance c = (CardInstance) r[0];
+            if (c.incarnation() == (int) r[1]) moveCard(c, ZoneType.HAND, -1);
+        }
+        endOfTurnReturns.clear();
         // « jusqu'à la End Phase » : le contrôle revient ; destructions différées prévues pour ce tour
         for (Object[] r : List.copyOf(controlReturns)) {
             CardInstance c = (CardInstance) r[0];
@@ -1433,11 +1449,16 @@ public final class DuelEngine {
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
+        if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, from);
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();
     }
 
     // ---------------------------------------------------------------- zones bloquées, Types, attaques passées
 
+    private final Map<Integer, int[]> sentByEffect = new HashMap<>();  // uid → {incarnation, tour, joueur de l'effet}
+    private final Map<Integer, ZoneType> arrivedFrom = new HashMap<>(); // monstre du Terrain → zone d'où il vient
+    private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
+    private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
     private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 10 bits}
     private final List<Object[]> fieldReturns = new ArrayList<>();     // {carte, incarnation, joueur, zone, position, contrôleur, tour}
     private final Map<Integer, int[]> typeStamps = new HashMap<>();    // uid → {incarnation, ordre de déclaration}
@@ -1458,6 +1479,13 @@ public final class DuelEngine {
 
     /** Dimensionhole : le monstre revient dans sa zone, dans la même position. */
     private void returnMonstersAtStandby() {
+        for (Object[] r : List.copyOf(standbySummons)) {                 // Revival Jam
+            if ((int) r[2] != state.turnPlayer() || (int) r[4] >= state.turnNumber()) continue;
+            standbySummons.remove(r);
+            CardInstance c = (CardInstance) r[0];
+            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.GRAVEYARD)
+                new Ctx(c, (int) r[2], List.of()).specialSummon(c, (int) r[2], (BattlePosition) r[3]);
+        }
         for (Object[] r : List.copyOf(fieldReturns)) {
             if ((int) r[2] != state.turnPlayer() || (int) r[6] >= state.turnNumber()) continue;
             fieldReturns.remove(r);
@@ -1561,6 +1589,7 @@ public final class DuelEngine {
         if (secondBattleTurn == state.turnNumber() && secondBattlePlayer == state.turnPlayer()) {
             secondBattleTurn = -1;
             battleAttackers.clear();
+            revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
             for (CardInstance m : state.player(state.turnPlayer()).monsters()) m.resetAttacks();
             setPhase(Phase.BATTLE, BattleStep.BATTLE);
             return;
@@ -2022,6 +2051,29 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public List<CardInstance> myMonstersDestroyedByBattleThisTurn() {
+            return battleKills.values().stream().flatMap(List::stream).distinct().map(state::card)
+                    .filter(c -> c != null && c.owner == controller && c.zone() == ZoneType.GRAVEYARD).toList();
+        }
+
+        @Override public boolean sentToGraveyardByOpponentThisTurn(CardInstance c) {
+            int[] s = sentByEffect.get(c.uid);
+            return s != null && c.zone() == ZoneType.GRAVEYARD && c.owner == controller && s[0] == c.incarnation()
+                    && s[1] == state.turnNumber() && s[2] == 1 - controller;
+        }
+
+        @Override public void returnToHandAtEndOfTurn(CardInstance c) {
+            silentMutation = true;
+            endOfTurnReturns.add(new Object[]{c, c.incarnation()});
+        }
+
+        @Override public void specialSummonAtNextStandby(CardInstance c, int player, BattlePosition position) {
+            silentMutation = true;
+            standbySummons.add(new Object[]{c, c.incarnation(), player, position, state.turnNumber()});
+        }
+
+        @Override public ZoneType arrivedFrom(CardInstance c) { return arrivedFrom.get(c.uid); }
+
         @Override public boolean tributesAllowed() { return !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES); }
 
         @Override public boolean negateAttack() {
@@ -2225,7 +2277,7 @@ public final class DuelEngine {
         @Override public ChainLink respondingTo() { return state.chain().top(); }
 
         @Override public void negateActivation(ChainLink link) {
-            if (link == null) return;
+            if (link == null || cannotBeNegated(link.source())) return;
             negatedLinks.add(link.number());
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
             if (link.source().zone().isOnField()) destroy(link.source());
