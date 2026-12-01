@@ -95,6 +95,9 @@ public final class CardInstance {
         this.controller = controller;
         this.sequence = sequence;
         if (leavingField) resetOnLeaveField();
+        // Cimetière et bannies : face recto, d'où que vienne la carte (main, Deck…) ; un effet qui bannit face verso
+        // appelle setFaceUp(false) ensuite
+        if (zone == ZoneType.GRAVEYARD || zone == ZoneType.BANISHED) faceUp = true;
         if (zone == ZoneType.OVERLAY) { this.sequence = sequence; faceUp = true; }   // séquence = uid du monstre Xyz porteur
         // dans l'Extra Deck, seuls les monstres Pendule revenus du terrain sont face recto
         if (zone == ZoneType.EXTRA_DECK && !(leavingField && data.isMonster() && data.monster().isPendulum())) faceUp = false;

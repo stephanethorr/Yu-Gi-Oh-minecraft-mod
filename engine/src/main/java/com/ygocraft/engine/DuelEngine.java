@@ -866,6 +866,26 @@ public final class DuelEngine {
         if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != player
                 || atk.position() != BattlePosition.FACE_UP_ATTACK || (atk.attacksThisTurn() >= attacksAllowed(atk) && !replay))
             return E_CANNOT_ATTACK;
+        String illegal = attackError(player, atk, targetUid);
+        if (illegal != null) return illegal;
+        List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
+        List<Object[]> taxes = attackTaxes(atk);                             // Toll, Gravekeeper's Servant…
+        if (!replay) {
+            atk.markAttacked();
+            for (EffectDefinition ef : scripts.effectsOf(atk.data.id()))
+                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()));
+            for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()));
+        }
+        replayAttacker = -1;
+        events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
+        pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
+        flow = Flow.ATTACK;
+        openResponseWindow("attack:" + attackerUid);
+        return null;
+    }
+
+    /** Cet attaquant (en état d'attaquer) peut-il viser cette cible ? Ne modifie rien. @return l'erreur, ou null si légal */
+    private String attackError(int player, CardInstance atk, int targetUid) {
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         if (restricted(atk, EffectParts.RestrictionKind.TOON)) {              // règles d'attaque des Toons
             List<CardInstance> oppToons = oppMonsters.stream()
@@ -892,21 +912,19 @@ public final class DuelEngine {
         List<CardInstance> mustTarget = oppMonsters.stream()
                 .filter(m -> restricted(m, EffectParts.RestrictionKind.MUST_BE_ATTACKED)).toList();
         if (!mustTarget.isEmpty() && mustTarget.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
-        List<Object[]> taxes = attackTaxes(atk);                             // Toll, Gravekeeper's Servant…
-        for (Object[] t : taxes)
+        for (Object[] t : attackTaxes(atk))
             if (!((EffectParts.AttackTax) t[1]).canPay().test(new Ctx((CardInstance) t[0], player, List.of()))) return E_CANNOT_ATTACK;
-        if (!replay) {
-            atk.markAttacked();
-            for (EffectDefinition ef : scripts.effectsOf(atk.data.id()))
-                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()));
-            for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()));
-        }
-        replayAttacker = -1;
-        events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
-        pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
-        flow = Flow.ATTACK;
-        openResponseWindow("attack:" + attackerUid);
         return null;
+    }
+
+    /** L'adversaire a des monstres, mais ce monstre peut quand même attaquer directement maintenant (bouton de l'UI). */
+    private boolean canDeclareDirectAttack(CardInstance c) {
+        int player = state.turnPlayer();
+        return state.phase() == Phase.BATTLE && state.battleStep() == BattleStep.BATTLE && pendingAttack == null
+                && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player && c.position() == BattlePosition.FACE_UP_ATTACK
+                && (c.attacksThisTurn() < attacksAllowed(c) || c.uid == replayAttacker)
+                && !state.player(DuelState.opponentOf(player)).monsters().isEmpty()
+                && attackError(player, c, Action.DeclareAttack.DIRECT) == null;
     }
 
     /** Monstre qui peut redéclarer son attaque après un rejeu (-1 = aucun) : pour l'UI et les tests. */
@@ -1534,6 +1552,7 @@ public final class DuelEngine {
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
+            if (canDeclareDirectAttack(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.DIRECT_ATTACK, 1));
             Integer left = lingering.get(c.uid);
             if (left != null) out.add(new DuelView.Marker(c.uid, DuelView.Marker.TURNS_LEFT, left));
             int[] ban = attackBans.get(c.uid);

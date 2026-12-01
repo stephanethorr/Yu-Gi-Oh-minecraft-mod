@@ -32,6 +32,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String NO_ATTACK_UNTIL = "no_attack_until";
         /** Steel Scorpion… : détruit à la fin du tour {@code value}. */
         public static final String DESTROYED_ON = "destroyed_on";
+        /** Battle Phase : ce monstre peut attaquer directement MAINTENANT alors que l'adversaire contrôle des monstres. */
+        public static final String DIRECT_ATTACK = "direct_attack";
     }
 
     /** Marqueurs d'une carte (vide si aucun). */

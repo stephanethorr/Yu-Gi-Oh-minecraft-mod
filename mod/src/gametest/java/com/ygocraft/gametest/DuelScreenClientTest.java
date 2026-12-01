@@ -321,6 +321,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 System.out.println("[YGOCraft test] aucune carte face recto sur le Terrain : marqueurs non capturés");
             }
 
+            graveyardTargetsAndDirectAttack(ctx);
+
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
             ctx.waitTicks(5);
@@ -1189,5 +1191,81 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.takeScreenshot("00g3_filtres_avances_actifs");
         clickBinder(ctx, "clear");
         clickBinder(ctx, "filters");
+    }
+
+    private static com.ygocraft.engine.state.CardView fakeCard(int uid, long id, int player, com.ygocraft.engine.state.ZoneType zone, int seq) {
+        boolean field = zone == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE;
+        return new com.ygocraft.engine.state.CardView(uid, id, player, zone, seq,
+                field ? com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK : null, true, field ? 1200 : 0, field ? 1000 : 0);
+    }
+
+    private static com.ygocraft.core.protocol.Message.DuelPrompt fakePrompt(
+            java.util.List<com.ygocraft.engine.decision.PendingDecision.ActivatableEffect> activatable) {
+        return new com.ygocraft.core.protocol.Message.DuelPrompt(YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(),
+                PromptKind.OPEN, YgoClientNetworking.DUEL.bottomPlayer(), null, false, activatable, 60);
+    }
+
+    /**
+     * Bugs signalés le 2026-12-01, sur une scène fixe : cibles sous la carte du dessus d'un Cimetière (le sien et celui
+     * de l'adversaire) choisies en cliquant la pile, et bouton d'attaque directe malgré un monstre adverse.
+     */
+    private static void graveyardTargetsAndDirectAttack(ClientGameTestContext ctx) {
+        var gy = com.ygocraft.engine.state.ZoneType.GRAVEYARD;
+        var mz = com.ygocraft.engine.state.ZoneType.MONSTER_ZONE;
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        long reborn = 83764718L, pot = 55144522L, blueEyes = 89631139L, darkMagician = 46986414L, beaver = 32452818L, ooguchi = 58861941L;
+        var cards = java.util.List.of(
+                fakeCard(9001, blueEyes, me, gy, 0), fakeCard(9002, beaver, me, gy, 1), fakeCard(9003, pot, me, gy, 2),
+                fakeCard(9011, darkMagician, opp, gy, 0), fakeCard(9012, pot, opp, gy, 1),
+                fakeCard(9021, reborn, me, com.ygocraft.engine.state.ZoneType.HAND, -1),
+                fakeCard(9031, ooguchi, me, mz, 2), fakeCard(9032, beaver, opp, mz, 2));
+        var base = YgoClientNetworking.DUEL.view();
+        java.util.function.BiFunction<String, java.util.List<com.ygocraft.engine.state.DuelView.Marker>, com.ygocraft.core.protocol.Message.DuelSnapshot> scene =
+                (phase, markers) -> new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(),
+                        new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, phase, java.util.List.of(8000, 8000), java.util.List.of(1, 1),
+                                java.util.List.of(30, 30), java.util.List.of(0, 0), cards, java.util.List.of(), markers), java.util.List.of());
+        var effect = new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(9021, "activate", 1, 1, java.util.List.of(9001, 9002, 9011));
+        ctx.runOnClient(mc -> {
+            YgoClientNetworking.DUEL.apply(scene.apply("MAIN1", java.util.List.of()));
+            YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of(effect)));
+            ((DuelScreen) mc.gui.screen()).testClearOverlays();
+            ((DuelScreen) mc.gui.screen()).testActivate(effect);
+        });
+        ctx.waitTicks(15);
+        ctx.takeScreenshot("13_cible_dans_un_cimetiere");
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickPileWhileChoosing(true, gy)))
+            throw new AssertionError("Notre Cimetière ne s'ouvre pas pendant le choix d'une cible");
+        ctx.waitTicks(15);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(9003));       // Magie : pas une cible
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testPicks()).isEmpty())
+            throw new AssertionError("Une carte qui n'est pas une cible a pu être choisie");
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(9001));       // tout en dessous de la pile
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testPicks()).equals(java.util.List.of(9001)))
+            throw new AssertionError("Impossible de choisir une carte sous le dessus de la pile");
+        ctx.waitTicks(15);
+        ctx.takeScreenshot("14_choix_dans_notre_cimetiere");
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClosePile());
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickPileWhileChoosing(false, gy)))
+            throw new AssertionError("Le Cimetière adverse ne s'ouvre pas pendant le choix d'une cible");
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(9011));       // remplace le choix précédent
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testPicks()).equals(java.util.List.of(9011)))
+            throw new AssertionError("Impossible de choisir dans le Cimetière adverse");
+        ctx.waitTicks(15);
+        ctx.takeScreenshot("15_choix_dans_le_cimetiere_adverse");
+
+        // attaque directe : le serveur l'autorise pour Ooguchi malgré le monstre adverse
+        ctx.runOnClient(mc -> {
+            ((DuelScreen) mc.gui.screen()).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(scene.apply("BATTLE/BATTLE", java.util.List.of(new com.ygocraft.engine.state.DuelView.Marker(
+                    9031, com.ygocraft.engine.state.DuelView.Marker.DIRECT_ATTACK, 1))));
+            YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of()));
+        });
+        ctx.waitTicks(10);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9031));
+        ctx.waitTicks(10);
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys()).contains("ygocraft.ui.action.attack_direct"))
+            throw new AssertionError("Bouton « Attaque directe » absent");
+        ctx.takeScreenshot("16_attaque_directe");
     }
 }
