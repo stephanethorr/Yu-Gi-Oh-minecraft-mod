@@ -506,5 +506,9 @@
   "ygocraft.option.def": "DEF",
   "ygocraft.select.set_from_hand": "You can Set 1 Spell/Trap from your hand",
   "ygocraft.select.look_face_down": "Choose the face-down Defense Position monster to look at",
-  "ygocraft.select.magic_drain": "Magic Drain: discard 1 Spell Card to negate it? (otherwise your Spell Card is negated)"
+  "ygocraft.select.magic_drain": "Magic Drain: discard 1 Spell Card to negate it? (otherwise your Spell Card is negated)",
+  "ygocraft.select.earthshaker": "Earthshaker: choose an Attribute",
+  "ygocraft.select.earthshaker_opponent": "Earthshaker: choose the Attribute whose face-up monsters are destroyed",
+  "ygocraft.select.shallow_grave": "The Shallow Grave: choose 1 monster in your Graveyard to Special Summon face-down",
+  "ygocraft.select.inspection": "Inspection: card looked at in your opponent's hand"
 }

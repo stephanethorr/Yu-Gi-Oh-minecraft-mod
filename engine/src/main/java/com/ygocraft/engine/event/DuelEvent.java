@@ -53,7 +53,10 @@ public sealed interface DuelEvent {
      * comme dans le vrai jeu. Seul événement qui porte un identifiant de carte : c'est une information publique.
      */
     record CardRevealed(int player, int uid, long cardId) implements DuelEvent {}
-    /** Carte envoyée de la main (défausse) ou du Deck au Cimetière par un effet contrôlé par {@code byPlayer}. */
+    /**
+     * Carte envoyée de la main (défausse) ou du Deck au Cimetière par un effet contrôlé par {@code byPlayer}, ou détruite
+     * sur le Terrain ({@code from} = sa zone) et envoyée au Cimetière par un tel effet.
+     */
     record SentByEffect(int uid, ZoneType from, int byPlayer) implements DuelEvent {}
     /** Le contrôle du monstre {@code uid} passe de {@code from} à {@code to}. */
     record ControlChanged(int uid, int from, int to) implements DuelEvent {}

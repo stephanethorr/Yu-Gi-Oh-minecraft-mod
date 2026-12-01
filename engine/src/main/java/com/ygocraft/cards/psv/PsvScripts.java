@@ -36,6 +36,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Vampire Baby, Sword Hunter, Morphing Jar #2.</p>
  * <p>Lot F (annulations) : Jinzo, Imperial Order, Mystic Probe, Metal Detector, World Suppression, Armored Glass,
  * Magic Drain.</p>
+ * <p>Lot G (bannissements, mains révélées, destructions par l'adversaire) : Nobleman of Crossout, Nobleman of
+ * Extermination, The Shallow Grave, Earthshaker, Respect Play, The Eye of Truth, Inspection, Gust, Driving Snow.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -50,6 +52,7 @@ public final class PsvScripts {
         registerBatchD(r);
         registerBatchE(r);
         registerBatchF(r);
+        registerBatchG(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -541,6 +544,126 @@ public final class PsvScripts {
                     if (!paid.isEmpty()) { ctx.sendToGraveyard(paid.getFirst()); return; }   // Magic Drain est annulé
                     ctx.negateActivation(link);
                 }).build()));
+    }
+
+    /** Lot G : bannissements de toutes les copies, mains révélées, Pièges qui répondent à une destruction par l'adversaire. */
+    static void registerBatchG(CardScriptRegistry r) {
+        // Nobleman of Crossout — Target 1 face-down monster on the field; destroy that target, and if you do, banish it,
+        // then, if it was a Flip monster, each player reveals their Main Deck, then banishes all cards from it with that
+        // monster's name. (le filtre de cible ne regarde pas l'identité de la carte face verso)
+        add(r, spell(71044499L, Condition.ALWAYS, Targeting.exactly(1, Filters.monsterOnField().and((ctx, c) -> !c.isFaceUp())), ctx -> {
+            CardInstance t = ctx.target(0);
+            if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;
+            if (t.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD) ctx.banish(t);
+            if (t.data.isMonster() && t.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)) banishFromDecks(ctx, t.data.name());
+        }));
+        // Nobleman of Extermination — Target 1 Set Spell/Trap on the field; destroy that target, and if you do, banish it,
+        // then, if it was a Trap, each player reveals their Main Deck, then banishes all cards from it with that name.
+        add(r, SimpleScript.of(17449108L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.spellTrapOnField().and((ctx, c) -> !c.isFaceUp())))
+                .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;
+                    if (t.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD) ctx.banish(t);
+                    if (t.data.isTrap()) banishFromDecks(ctx, t.data.name());
+                }).build()));
+        // The Shallow Grave — Each player targets 1 monster in their own GY; each player Special Summons the target from
+        // their GY in face-down Defense Position. (choix faits à la résolution, d'abord vous puis l'adversaire)
+        add(r, spell(43434803L, ctx -> !shallowGraveChoices(ctx, ctx.controller()).isEmpty()
+                || !shallowGraveChoices(ctx, ctx.opponent()).isEmpty(), Targeting.NONE, ctx -> {
+            CardInstance[] chosen = new CardInstance[2];
+            for (int p : new int[]{ctx.controller(), ctx.opponent()}) {
+                List<CardInstance> choices = shallowGraveChoices(ctx, p);
+                if (!choices.isEmpty()) chosen[p] = ctx.select(p, "ygocraft.select.shallow_grave", choices, 1, 1).getFirst();
+            }
+            for (int p : new int[]{ctx.controller(), ctx.opponent()})
+                if (chosen[p] != null && ctx.state().player(p).freeMonsterZone() >= 0)
+                    ctx.specialSummon(chosen[p], p, BattlePosition.FACE_DOWN_DEFENSE);
+        }));
+        // Earthshaker — Select 2 Monster Card Attributes. Your opponent then selects 1 of the 2 Attributes and destroys all
+        // face-up monsters with that Attribute on the field.
+        add(r, spell(60866277L, Condition.ALWAYS, Targeting.NONE, ctx -> {
+            List<com.ygocraft.engine.card.Attribute> all = List.of(com.ygocraft.engine.card.Attribute.values());
+            var first = all.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.earthshaker", attributeKeys(all)));
+            List<com.ygocraft.engine.card.Attribute> rest = all.stream().filter(a -> a != first).toList();
+            var second = rest.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.earthshaker", attributeKeys(rest)));
+            List<com.ygocraft.engine.card.Attribute> pair = List.of(first, second);
+            var doomed = pair.get(ctx.chooseOption(ctx.opponent(), "ygocraft.select.earthshaker_opponent", attributeKeys(pair)));
+            ctx.state().monstersOnField().stream()
+                    .filter(m -> m.isFaceUp() && m.data.monster().attribute() == doomed).toList().forEach(ctx::destroy);
+        }));
+        // Respect Play — During their respective turns, each player must show their opponent their hand. (Piège Continu)
+        add(r, new SimpleScript(8951260L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("respect", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> c.owner == ctx.state().turnPlayer()).build())));
+        // The Eye of Truth — Your opponent must keep their hand revealed. Once per turn, during your opponent's Standby
+        // Phase, if they have a Spell(s) in their hand: They gain 1000 LP if they have a Spell(s) in their hand at
+        // resolution. (Piège Continu)
+        add(r, new SimpleScript(34694160L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("eye", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> c.owner == ctx.opponent()).build(),
+                EffectDefinition.builder("standby", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent()) && opponentHoldsSpell(ctx))
+                        .resolve(ctx -> { if (opponentHoldsSpell(ctx)) ctx.gainLifePoints(ctx.opponent(), 1000); }).build())));
+        // Inspection — During your opponent's Standby Phase, you can pay 500 Life Points to randomly select 1 card in your
+        // opponent's hand and look at it. (Magie Continue ; la carte n'est montrée qu'à vous)
+        add(r, new SimpleScript(16227556L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("inspect", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent()))
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                        .cost(payLp(500))
+                        .resolve(ctx -> {
+                            List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
+                            if (hand.isEmpty()) return;
+                            CardInstance seen = hand.get(ctx.randomIndex(hand.size()));
+                            ctx.selectRevealed("ygocraft.select.inspection", List.of(seen), 1, 1);
+                        }).build())));
+        // Gust — You can activate this card when 1 or more of your Spell Cards are destroyed and sent from the field to the
+        // Graveyard by a card effect your opponent controls. Destroy 1 Spell or Trap Card on the field.
+        add(r, destroyedByOpponentAnswer(73079365L, c -> c.data.isSpell()));
+        // Driving Snow — You can only activate this card when 1 or more of your Trap Cards are destroyed and sent from the
+        // field to the Graveyard by a card effect your opponent controls. Destroy 1 Spell or Trap Card on the field.
+        add(r, destroyedByOpponentAnswer(473469L, c -> c.data.isTrap()));
+    }
+
+    /** Gust / Driving Snow : répond à la destruction de vos cartes par un effet adverse en détruisant 1 Magie/Piège. */
+    private static SimpleScript destroyedByOpponentAnswer(long id, java.util.function.Predicate<CardInstance> kind) {
+        return SimpleScript.of(id, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof com.ygocraft.engine.event.DuelEvent.SentByEffect s
+                        && (s.from() == com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE || s.from() == com.ygocraft.engine.state.ZoneType.FIELD_ZONE)
+                        && s.byPlayer() == ctx.opponent() && ctx.state().card(s.uid()) != null
+                        && ctx.state().card(s.uid()).zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD
+                        && ctx.state().card(s.uid()).owner == ctx.controller() && kind.test(ctx.state().card(s.uid()))))
+                .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.notSelf())))
+                .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build());
+    }
+
+    /** Chaque joueur montre son Main Deck et bannit toutes les cartes de ce nom (Nobleman of Crossout / Extermination). */
+    private static void banishFromDecks(EffectContext ctx, String name) {
+        for (int p = 0; p < 2; p++) {
+            List<CardInstance> copies = ctx.state().player(p).deck().stream().filter(c -> c.data.name().equals(name)).toList();
+            for (CardInstance c : copies) { ctx.reveal(c); ctx.banish(c); }
+        }
+    }
+
+    /** Monstres du Cimetière de {@code player} qu'il pourrait Invoquer face verso avec The Shallow Grave. */
+    private static List<CardInstance> shallowGraveChoices(EffectContext ctx, int player) {
+        if (ctx.state().player(player).freeMonsterZone() < 0) return List.of();
+        return ctx.state().player(player).graveyard().stream()
+                .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    private static List<String> attributeKeys(List<com.ygocraft.engine.card.Attribute> attributes) {
+        return attributes.stream().map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList();
+    }
+
+    private static boolean opponentHoldsSpell(EffectContext ctx) {
+        return ctx.state().player(ctx.opponent()).hand().stream().anyMatch(c -> c.data.isSpell());
     }
 
     /** « You can only activate this card when a <catégorie> is activated. Negate … during the turn. » */

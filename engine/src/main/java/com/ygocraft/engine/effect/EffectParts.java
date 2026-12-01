@@ -132,7 +132,7 @@ public final class EffectParts {
         CANNOT_CHANGE_POSITION,
         /** toute carte concernée qui irait au Cimetière est bannie à la place (ex. Banisher of the Light) */
         BANISH_INSTEAD,
-        /** les mains des deux joueurs sont révélées (ex. Ceremonial Bell) ; le filtre n'est pas utilisé */
+        /** la main des joueurs dont une carte passe le filtre est révélée (Ceremonial Bell : les deux, Respect Play, The Eye of Truth) */
         HANDS_REVEALED,
         /** capacité : le monstre concerné inflige des dommages perçants quand il attaque un monstre en Défense */
         PIERCING,

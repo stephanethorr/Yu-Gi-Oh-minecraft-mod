@@ -1507,11 +1507,9 @@ public final class DuelEngine {
     /** Vue filtrée avec les stats effectives (auras incluses). */
     public DuelView viewFor(int viewer) {
         DuelView raw = state.viewFor(viewer);
-        boolean handsRevealed = state.allCards().stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
-                && scripts.effectsOf(c.data.id()).stream().anyMatch(e -> e.restriction() != null
-                && e.restriction().kind() == EffectParts.RestrictionKind.HANDS_REVEALED));      // Ceremonial Bell
         List<CardView> cards = raw.cards().stream().map(v -> {
-            if (handsRevealed && v.hidden() && v.zone() == ZoneType.HAND) {
+            // mains révélées (Ceremonial Bell : les deux ; Respect Play : celle du joueur du tour ; The Eye of Truth : l'adverse)
+            if (v.hidden() && v.zone() == ZoneType.HAND && restricted(state.card(v.uid()), EffectParts.RestrictionKind.HANDS_REVEALED)) {
                 CardInstance h = state.card(v.uid());
                 return new CardView(v.uid(), h.data.id(), v.controller(), v.zone(), v.sequence(), v.position(), v.faceUp(), 0, 0);
             }
@@ -1647,7 +1645,10 @@ public final class DuelEngine {
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
+            ZoneType from = c.zone();
             moveCard(c, ZoneType.GRAVEYARD, -1);
+            // « détruite et envoyée du Terrain au Cimetière par un effet de carte contrôlé par … » (Gust, Driving Snow)
+            if (c.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
         }
 
