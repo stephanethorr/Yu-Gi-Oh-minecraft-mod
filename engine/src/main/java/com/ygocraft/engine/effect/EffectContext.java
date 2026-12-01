@@ -84,6 +84,14 @@ public interface EffectContext {
     boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck);
     /** Des monstres peuvent-ils être mis face verso en ce moment (pas de Light of Intervention) ? */
     boolean faceDownAllowed();
+    /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */
+    boolean tributesAllowed();
+    /** Annule l'attaque en cours. @return false s'il n'y en a plus */
+    boolean negateAttack();
+    /** Un AUTRE monstre a-t-il déjà attaqué pendant cette Battle Phase ? */
+    boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
+    /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */
+    boolean summonedThisTurn(CardInstance c);
     /** Type actuel du monstre (effets comme DNA Surgery compris). */
     com.ygocraft.engine.card.MonsterRace race(CardInstance c);
     /** La carte source retient ce Type, visible par les deux joueurs ; avec BECOMES_DECLARED_TYPE, le dernier déclaré l'emporte. */

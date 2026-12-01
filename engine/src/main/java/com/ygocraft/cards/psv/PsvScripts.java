@@ -684,7 +684,7 @@ public final class PsvScripts {
                         .resolve(ctx -> {
                             if (!faceUpOnField(ctx.source())) return;
                             List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
-                            List<CardInstance> tribute = mine.isEmpty() ? List.of() : ctx.select("ygocraft.select.upkeep_tribute", mine, 0, 1);
+                            List<CardInstance> tribute = mine.isEmpty() || !ctx.tributesAllowed() ? List.of() : ctx.select("ygocraft.select.upkeep_tribute", mine, 0, 1);
                             if (tribute.isEmpty()) ctx.destroy(ctx.source()); else ctx.tribute(tribute.getFirst());
                         }).build())));
         // Cold Wave — This card can only be activated at the start of Main Phase 1. Until your next turn, you and your

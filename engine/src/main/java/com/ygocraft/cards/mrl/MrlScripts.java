@@ -349,8 +349,8 @@ public final class MrlScripts {
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "armed", 1); }).build(),
                 EffectDefinition.builder("blast", EffectType.IGNITION).ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
                         .condition(ctx -> ctx.cardCounter(ctx.source(), "armed") == 1)
-                        .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
-                                ctx -> { ctx.setCostValue(0); ctx.tribute(ctx.source()); }))
+                        .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                                ctx -> { ctx.setCostValue(0); ctx.tribute(ctx.source()); })))
                         .resolve(ctx -> {
                             List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
                             int total = mine.stream().mapToInt(ctx::effectiveAtk).sum();
@@ -440,9 +440,9 @@ public final class MrlScripts {
                 equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.id() == LABYRINTH_WALL), 0, 0),
                 EffectDefinition.builder("shadow", EffectType.IGNITION)
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && !wallShadows(ctx).isEmpty())
-                        .cost(EffectParts.Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null
+                        .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null
                                 && ctx.equippedMonster(ctx.source()).controller() == ctx.controller(),
-                                ctx -> ctx.tribute(ctx.equippedMonster(ctx.source()))))
+                                ctx -> ctx.tribute(ctx.equippedMonster(ctx.source())))))
                         .resolve(ctx -> {
                             List<CardInstance> shadows = wallShadows(ctx);
                             if (shadows.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
@@ -584,12 +584,12 @@ public final class MrlScripts {
      * des monstres dont le total des Niveaux est au moins égal au sien (sans Sacrifice superflu).
      * Le choix est redemandé tant qu'il n'est pas valide (aucune modification du duel avant).
      */
-    private static SimpleScript ritualSpell(long spellId, long ritualId) {
+    public static SimpleScript ritualSpell(long spellId, long ritualId) {
         return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .condition(ctx -> ritualMonsters(ctx, ritualId).stream().anyMatch(m -> canRitual(ctx, m)))
+                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, ritualId).stream().anyMatch(m -> canRitual(ctx, m)))
                 .resolve(ctx -> {
                     List<CardInstance> rituals = ritualMonsters(ctx, ritualId).stream().filter(m -> canRitual(ctx, m)).toList();
-                    if (rituals.isEmpty()) return;
+                    if (rituals.isEmpty() || !ctx.tributesAllowed()) return;
                     CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", rituals, 1, 1).getFirst();
                     List<CardInstance> pool = tributePool(ctx, ritual);
                     List<CardInstance> tributes = List.of();

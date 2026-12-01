@@ -31,6 +31,18 @@ public final class EffectParts {
         boolean canPay(EffectContext ctx);
         void pay(EffectContext ctx);
 
+        /** Ce coût Sacrifie une carte (impayable sous Mask of Restrict). */
+        default boolean tributes() { return false; }
+
+        /** Coût sans choix qui Sacrifie une carte (« Tribute this card »). */
+        static Cost tributing(Cost inner) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public boolean tributes() { return true; }
+            };
+        }
+
         /** Coût avec un choix (« Sacrifiez 1 monstre », « Défaussez 1 carte ») : demandé AVANT toute modification du duel. */
         default CostChoice choice(EffectContext ctx) { return null; }
 
@@ -48,6 +60,8 @@ public final class EffectParts {
             return new Cost() {
                 public boolean canPay(EffectContext ctx) { return candidates.apply(ctx).size() >= count; }
                 public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
+                /** Par convention, tous les choix de Sacrifice utilisent cette clé. */
+                public boolean tributes() { return promptKey.startsWith("ygocraft.select.tribute"); }
                 public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, candidates.apply(ctx), count, count); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
             };
@@ -158,6 +172,14 @@ public final class EffectParts {
         PROHIBITED,
         /** les monstres face recto concernés ont le Type déclaré par la carte source (DNA Surgery, voir declareType) */
         BECOMES_DECLARED_TYPE,
+        /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
+        NO_HAND_LIMIT,
+        /** aucun joueur ne peut Sacrifier (Mask of Restrict) ; filtre non utilisé */
+        NO_TRIBUTES,
+        /** Piège : effets des monstres FLIP annulés et non activables (Royal Command) ; filtre non utilisé */
+        NEGATE_FLIP_MONSTERS,
+        /** Piège : effets des Cartes d'Équipement annulés (The Emperor's Holiday) ; filtre non utilisé */
+        NEGATE_EQUIPS,
         /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
         NEGATE_TRAPS,
         /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */

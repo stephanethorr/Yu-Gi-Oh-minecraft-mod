@@ -235,7 +235,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               au Cimetière ≠ Sacrifier ≠ défausser ≠ bannir, « ne peut pas être ciblé » n'arrête pas un effet qui ne
               cible pas, etc. ; tests + captures.
         - [ ] 24c : Labyrinth of Nightmare (LON) — en cours dans la session locale (2026-12-01) : la routine ne la reprend
-              que si le dernier commit a plus de 3 heures
+              que si le dernier commit a plus d'1 heure (scripts restants : ceux de docs/worklists/lon.md absents de LonScripts)
         **⛔ ARRÊT après 24c (demandé le 2026-12-01)** : le propriétaire donnera d'autres consignes. Tant que cette ligne
         est là, NE PAS commencer 24d ni la suite : s'il ne reste que des cases après cette ligne, ne rien faire.
         - [ ] 24d : Legacy of Darkness (LOD)

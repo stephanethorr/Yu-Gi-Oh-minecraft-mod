@@ -1,0 +1,266 @@
+package com.ygocraft.cards.lon;
+
+import com.ygocraft.cards.mrl.MrlScripts;
+import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.MonsterRace;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import com.ygocraft.engine.effect.EffectContext;
+import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
+import com.ygocraft.engine.effect.EffectParts.Condition;
+import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
+import com.ygocraft.engine.effect.EffectParts.Targeting;
+import com.ygocraft.engine.effect.EffectType;
+import com.ygocraft.engine.effect.Filters;
+import com.ygocraft.engine.effect.SimpleScript;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.ZoneType;
+import com.ygocraft.engine.summon.SummonType;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
+
+/**
+ * Scripts de Labyrinth of Nightmare (LON). Mêmes règles que PSV : une carte n'est scriptée que si TOUT son texte est
+ * géré, avec le vocabulaire de {@code docs/CARD_FIDELITY.md}. Liste de travail : {@code docs/worklists/lon.md}.
+ *
+ * <p>Lot A : The Masked Beast et son Rituel, masques d'Équipement, Équipements à bonus variable, gains de LP, effets
+ * FLIP, Torrential Tribute, Magic Cylinder, verrous simples (The Dark Door, Royal Command, The Emperor's Holiday…).</p>
+ */
+public final class LonScripts {
+    private LonScripts() {}
+
+    /** IDs des cartes à effet de LON déjà scriptées (suivi des lots, tests). */
+    public static final java.util.Set<Long> SCRIPTED = new java.util.LinkedHashSet<>();
+
+    public static void registerAll(CardScriptRegistry r) {
+        registerBatchA(r);
+    }
+
+    static void registerBatchA(CardScriptRegistry r) {
+        // Curse of the Masked Beast → The Masked Beast (Niveaux ≥ 8). « Must be Ritual Summoned » : règle du moteur.
+        add(r, MrlScripts.ritualSpell(94377247L, 49064413L));
+        add(r, new SimpleScript(49064413L, List.of()));
+        // Nuvia the Wicked — If this monster is Normal Summoned, destroy this card. Loses 200 ATK for each monster on your
+        // opponent's side of the field.
+        add(r, new SimpleScript(12953226L, List.of(
+                EffectDefinition.builder("self_destruct", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).build(),
+                EffectDefinition.builder("weak", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> -200 * ctx.state().player(ctx.opponent()).monsters().size(), ctx -> 0).build())));
+        // Mask of Weakness — Target 1 attacking monster; that target loses 700 ATK until the end of this turn.
+        add(r, SimpleScript.of(57882509L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
+                .resolve(ctx -> {
+                    if (ctx.isStillValidTarget(ctx.target(0)))
+                        ctx.modifyStatsUntil(ctx.target(0), -700, 0, EffectContext.Until.END_OF_TURN);
+                }).build()));
+        // Mask of the Accursed — The equipped monster cannot attack. Once per turn, during your Standby Phase: inflict 500
+        // damage to the controller of the equipped monster.
+        add(r, new SimpleScript(56948373L, List.of(equip(Filters.faceUpMonster(), 0, 0),
+                EffectDefinition.builder("bound", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build(),
+                EffectDefinition.builder("curse", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
+                            if (m != null) ctx.inflictDamage(m.controller(), 500);
+                        }).build())));
+        // Mask of Brutality — +1000 ATK, -1000 DEF. During each of your Standby Phases, pay 1000 LP or destroy this card.
+        add(r, new SimpleScript(82432018L, List.of(equip(Filters.faceUpMonster(), 1000, -1000), upkeep(1000))));
+        // Lightning Blade — Warrior only, +800 ATK. All WATER monsters lose 500 ATK.
+        add(r, new SimpleScript(55226821L, List.of(equip(Filters.faceUpMonster().and(Filters.race(MonsterRace.WARRIOR)), 800, 0),
+                EffectDefinition.builder("storm", EffectType.CONTINUOUS)
+                        .aura(new EffectParts.StatAura(Filters.faceUpMonster().and(Filters.attribute(Attribute.WATER)), -500, 0)).build())));
+        // United We Stand — The equipped monster gains 800 ATK/DEF for each face-up monster you control.
+        add(r, scalingEquip(56747793L, ctx -> 800 * (int) ctx.state().player(ctx.controller()).monsters().stream()
+                .filter(CardInstance::isFaceUp).count()));
+        // Mage Power — The equipped monster gains 500 ATK and DEF for each Spell/Trap Card you control (celle-ci comprise).
+        add(r, scalingEquip(83746708L, ctx -> 500 * ctx.state().player(ctx.controller()).spellTraps().size()));
+        // Torrential Tribute — When a monster(s) is Summoned: Destroy all monsters on the field.
+        add(r, spell(53582587L, ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.Summoned), Targeting.NONE,
+                ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)));
+        // Magic Cylinder — When an opponent's monster declares an attack: Target the attacking monster; negate the attack,
+        // and if you do, inflict damage to your opponent equal to its ATK.
+        add(r, SimpleScript.of(62279055L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(LonScripts::opponentDeclaredAttack)
+                .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
+                .resolve(ctx -> {
+                    CardInstance a = ctx.target(0);
+                    if (ctx.isStillValidTarget(a) && ctx.negateAttack()) ctx.inflictDamage(ctx.opponent(), ctx.effectiveAtk(a));
+                }).build()));
+        // Mask of Restrict — Neither player can Tribute cards. (Invocations, Rituels, coûts et effets)
+        add(r, continuous(29549364L, RestrictionKind.NO_TRIBUTES, (ctx, c) -> false));
+        // Infinite Cards — There is no limit to the number of cards in players' hands.
+        add(r, continuous(94163677L, RestrictionKind.NO_HAND_LIMIT, (ctx, c) -> false));
+        // The Dark Door — Only 1 monster can attack during each Battle Phase.
+        add(r, continuous(30606547L, RestrictionKind.CANNOT_ATTACK, EffectContext::anotherMonsterAttackedThisBattlePhase));
+        // Vengeful Bog Spirit — Monsters cannot attack the turn they are Summoned.
+        add(r, continuous(95220856L, RestrictionKind.CANNOT_ATTACK, EffectContext::summonedThisTurn));
+        // Royal Command — Flip monsters' effects cannot be activated, also their effects are negated.
+        add(r, continuous(33950246L, RestrictionKind.NEGATE_FLIP_MONSTERS, (ctx, c) -> false));
+        // The Emperor's Holiday — Negate all Equip Card effects on the field.
+        add(r, continuous(68400115L, RestrictionKind.NEGATE_EQUIPS, (ctx, c) -> false));
+        // The Unfriendly Amazon — Tribute 1 of your other monsters during each of your Standby Phases, or destroy this card.
+        add(r, SimpleScript.of(65475294L, EffectDefinition.builder("upkeep", EffectType.TRIGGER)
+                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                .resolve(ctx -> {
+                    if (!faceUpOnField(ctx.source())) return;
+                    List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source()).toList();
+                    List<CardInstance> t = others.isEmpty() || !ctx.tributesAllowed() ? List.of()
+                            : ctx.select("ygocraft.select.upkeep_tribute", others, 0, 1);
+                    if (t.isEmpty()) ctx.destroy(ctx.source()); else ctx.tribute(t.getFirst());
+                }).build()));
+        // Amazoness Archer — You can Tribute 2 monsters; inflict 1200 damage to your opponent.
+        add(r, SimpleScript.of(91869203L, EffectDefinition.builder("arrows", EffectType.IGNITION).cost(tribute(2))
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1200)).build()));
+        // Hysteric Fairy — Tribute 2 monsters on your side of the field to increase your Life Points by 1000 points.
+        add(r, SimpleScript.of(21297224L, EffectDefinition.builder("prayer", EffectType.IGNITION).cost(tribute(2))
+                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 1000)).build()));
+        // Fire Princess — Each time you gain Life Points, inflict 500 damage to your opponent.
+        add(r, SimpleScript.of(64752646L, EffectDefinition.builder("flames", EffectType.TRIGGER)
+                .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.LifePointsChanged l
+                        && l.player() == ctx.controller() && l.newLp() > l.oldLp())
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+        // Lady Assailant of Flames — FLIP: Banish the top 3 cards of your Deck; inflict 800 damage to your opponent.
+        add(r, SimpleScript.of(90147755L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
+            if (deck.size() < 3) return;
+            deck.subList(0, 3).forEach(ctx::banish);
+            ctx.inflictDamage(ctx.opponent(), 800);
+        }).build()));
+        // Fire Sorcerer — FLIP: Randomly select 2 cards from your hand and remove them from play to inflict 800 damage.
+        add(r, SimpleScript.of(27132350L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            List<CardInstance> hand = new ArrayList<>(ctx.state().player(ctx.controller()).hand());
+            if (hand.size() < 2) return;
+            CardInstance first = hand.remove(ctx.randomIndex(hand.size())), second = hand.remove(ctx.randomIndex(hand.size()));
+            ctx.banish(first);
+            ctx.banish(second);
+            ctx.inflictDamage(ctx.opponent(), 800);
+        }).build()));
+        // Spirit of the Breeze (Attaque) / Dancing Fairy (Défense) : +1000 LP, Cure Mermaid : +800 LP — vos Standby Phases,
+        // tant que la carte est face recto (dans la bonne position).
+        add(r, standbyLife(53530069L, 1000, c -> c.position().isAttack()));
+        add(r, standbyLife(90925163L, 1000, c -> c.position().isDefense()));
+        add(r, standbyLife(85802526L, 800, c -> true));
+        // Darklord Marie — Once per turn, during your Standby Phase: You gain 200 LP. This card must be in the Graveyard
+        // to activate and to resolve this effect.
+        add(r, SimpleScript.of(57579381L, EffectDefinition.builder("mourning", EffectType.TRIGGER)
+                .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && isStandby(ctx, e, ctx.controller()))
+                .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.gainLifePoints(ctx.controller(), 200); }).build()));
+        // Jar of Greed — Draw 1 card.
+        add(r, spell(83968380L, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 1)));
+        // Offerings to the Doomed — Target 1 face-up monster on the field; destroy that target, also skip your next Draw
+        // Phase. (« also » : la Draw Phase est sautée même si la cible n'est plus là)
+        add(r, spell(19230407L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
+            if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
+            ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
+        }));
+        // Tornado Bird — FLIP: Return 2 Spell or Trap Cards on the field to their owners' hands. (ne cible pas)
+        add(r, SimpleScript.of(71283180L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            List<CardInstance> cards = new ArrayList<>();
+            for (int p = 0; p < 2; p++) cards.addAll(ctx.state().player(p).spellTraps());
+            if (cards.size() >= 2) ctx.select("ygocraft.select.return_hand", cards, 2, 2).forEach(ctx::returnToHand);
+        }).build()));
+        // Graverobber's Retribution — During each of your Standby Phases, inflict 100 damage to your opponent for each of
+        // their monsters that have been removed from play.
+        add(r, new SimpleScript(33737664L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("retribution", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            if (faceUpOnField(ctx.source())) ctx.inflictDamage(ctx.opponent(), 100 * banishedMonsters(ctx, ctx.opponent()).size());
+                        }).build())));
+        // Miracle Dig — If 5 or more of your monsters are currently removed from play, return 3 of them to the Graveyard.
+        add(r, spell(6343408L, ctx -> banishedMonsters(ctx, ctx.controller()).size() >= 5, Targeting.NONE, ctx -> {
+            List<CardInstance> banished = banishedMonsters(ctx, ctx.controller());
+            if (banished.size() >= 5) ctx.select("ygocraft.select.return_graveyard", banished, 3, 3).forEach(ctx::sendToGraveyard);
+        }));
+    }
+
+    // ---------------------------------------------------------------- aides
+
+    private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
+
+    private static boolean isStandby(EffectContext ctx, DuelEvent e, int player) {
+        return e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY && ctx.state().turnPlayer() == player;
+    }
+
+    /** Début de la Standby Phase de {@code player}, cette carte face recto sur le Terrain. */
+    private static boolean standbyOf(EffectContext ctx, DuelEvent e, int player) {
+        return faceUpOnField(ctx.source()) && isStandby(ctx, e, player);
+    }
+
+    /** « When an opponent's monster declares an attack » : seulement juste après la déclaration. */
+    private static boolean opponentDeclaredAttack(EffectContext ctx) {
+        return ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent()
+                && ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.AttackDeclared);
+    }
+
+    private static List<CardInstance> myMonsters(EffectContext ctx) { return ctx.state().player(ctx.controller()).monsters(); }
+
+    /** Monstres bannis face recto (une carte bannie face verso n'a pas de nature connue). */
+    private static List<CardInstance> banishedMonsters(EffectContext ctx, int player) {
+        return ctx.state().player(player).banished().stream().filter(c -> c.isFaceUp() && c.data.isMonster()).toList();
+    }
+
+    private static EffectParts.Cost tribute(int count) {
+        return EffectParts.Cost.choose("ygocraft.select.tribute", LonScripts::myMonsters, count,
+                (ctx, chosen) -> chosen.forEach(ctx::tribute));
+    }
+
+    /** « During each of your Standby Phases, pay N LP or destroy this card. » */
+    private static EffectDefinition upkeep(int lp) {
+        return EffectDefinition.builder("upkeep", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                .resolve(ctx -> {
+                    if (!faceUpOnField(ctx.source())) return;
+                    boolean canPay = ctx.state().player(ctx.controller()).lifePoints() > lp;
+                    int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                            List.of("ygocraft.option.pay_" + lp, "ygocraft.option.destroy_card")) : 1;
+                    if (choice == 0) ctx.payLifePoints(lp); else ctx.destroy(ctx.source());
+                }).build();
+    }
+
+    private static SimpleScript standbyLife(long id, int lp, java.util.function.Predicate<CardInstance> position) {
+        return SimpleScript.of(id, EffectDefinition.builder("life", EffectType.TRIGGER)
+                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && position.test(ctx.source()))
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (me.zone() == ZoneType.MONSTER_ZONE && me.isFaceUp() && position.test(me)) ctx.gainLifePoints(ctx.controller(), lp);
+                }).build());
+    }
+
+    /** Magie ou Piège Continu avec une seule restriction permanente. */
+    private static SimpleScript continuous(long id, RestrictionKind kind, EffectParts.CardFilter affected) {
+        return new SimpleScript(id, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("rule", EffectType.CONTINUOUS).restriction(kind, affected).build()));
+    }
+
+    /** Équipement dont le bonus ATK = DEF change avec le Terrain. */
+    private static SimpleScript scalingEquip(long id, java.util.function.ToIntFunction<EffectContext> bonus) {
+        return new SimpleScript(id, List.of(equip(Filters.faceUpMonster(), 0, 0),
+                EffectDefinition.builder("bonus", EffectType.CONTINUOUS)
+                        .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), bonus, bonus).build()));
+    }
+
+    private static EffectDefinition equip(EffectParts.CardFilter target, int atk, int def) {
+        return EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, target))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, atk, def);
+                }).build();
+    }
+
+    private static void add(CardScriptRegistry r, SimpleScript s) {
+        r.register(s);
+        SCRIPTED.add(s.cardId());
+    }
+
+    private static SimpleScript spell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {
+        return SimpleScript.of(id, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(cond).target(targeting).resolve(res).build());
+    }
+}

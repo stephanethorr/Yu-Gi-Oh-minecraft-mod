@@ -374,8 +374,8 @@ public final class MrdScripts {
         add(r, SimpleScript.of(70138455L, EffectDefinition.builder("juggle", EffectType.IGNITION)
                 .ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
                 .condition(ctx -> !weakFaceUp(ctx).isEmpty())
-                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
-                        ctx -> ctx.tribute(ctx.source())))
+                .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                        ctx -> ctx.tribute(ctx.source()))))
                 .resolve(ctx -> {
                     List<CardInstance> weak = weakFaceUp(ctx);
                     if (weak.isEmpty()) return;
