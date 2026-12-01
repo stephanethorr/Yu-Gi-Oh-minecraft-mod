@@ -87,3 +87,38 @@ Swords of Revealing Light et Équipements sans monstre (détruits, plus seulemen
 
 Écart connu : à l'intérieur d'UN même effet, le moteur ne distingue pas « A, then B » (B peut faire manquer le moment
 de A) de « A, and B » (simultanés) ; il les traite comme simultanés. Même limite si la chaîne s'arrête pour un choix.
+
+# Pharaoh's Servant (PSV) — audit du 2026-12-01 (étape 24b)
+
+Toutes les cartes à effet ont un script (`PsvScriptCoverageTest`) et des tests (`PsvBatchATest` à `PsvBatchJTest`).
+50 duels de bots avec LOB + MRD + MRL + PSV passent sans erreur moteur (essai plus long : 1500 duels,
+`-Dygocraft.duels=1500`).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| L'adversaire peut répondre juste après la résolution d'une chaîne (Main Phase, Battle Step) | Appropriate |
+| Pioche par effet ≠ pioche normale ; « After that » ne compte pas l'événement d'activation | Appropriate |
+| Bannir face verso, retour à la 4e Standby Phase adverse | Lightforce Sword |
+| Début de la Main Phase 1 seulement ; verrou sur l'activation et la Pose des Magies/Pièges | Cold Wave |
+| Attaque ou Magie détournée, seulement vers une cible correcte | Shift |
+| ATK divisée seulement si l'attaque a eu lieu (ou a lieu) quand la carte était face recto | Mirror Wall |
+| Type modifié pour les autres effets ; le dernier déclaré l'emporte | DNA Surgery, Parasite Paracide |
+| Monstre Posé → Invoqué Normalement en Défense face recto | Light of Intervention |
+| Nom déclaré parmi toutes les cartes du jeu ; cartes déjà sur le Terrain non concernées | Prohibition |
+| Zones Monstre inutilisables, visibles par les deux joueurs | Ground Collapse, Dimensionhole |
+| Carte dans la main ou le Deck d'un joueur qui n'en est pas propriétaire | Graverobber, Parasite Paracide |
+| Monstre devenu Carte d'Équipement dans la zone de son contrôleur, sans calcul de dommages | Kiseitai |
+| Magies/Pièges déguisés en Monstres Normaux et mélangés : nouveaux identifiants, l'adversaire ne peut pas suivre les cartes | Magical Hats |
+
+Corrigé en chemin : Relinquished retient le montant des dommages à l'activation ; un Équipement dont le monstre
+retourne dans le Deck ne fait plus planter le duel.
+
+Écarts connus de PSV :
+
+- **Magical Hats** : les cartes cachées n'ont ni Type, ni Attribut, ni Niveau officiels ; le moteur leur donne
+  DARK / Magicien / Niveau 1. Leur Invocation n'ouvre pas de réponse à une Invocation.
+- **Graverobber** : Poser la Magie empruntée compte comme l'utiliser (2000 dommages tout de suite). Les dommages sont
+  infligés même si l'activation est annulée.
+- **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck. Son Invocation passe par un effet
+  déclenché, auquel on peut répondre.
+- **Prohibition** : un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer d'effet portant ce nom.

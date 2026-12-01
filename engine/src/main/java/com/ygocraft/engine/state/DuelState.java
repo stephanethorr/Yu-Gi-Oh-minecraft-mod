@@ -21,6 +21,7 @@ import java.util.Map;
 public final class DuelState {
     private final PlayerState[] players = new PlayerState[2];
     private final Map<Integer, CardInstance> byUid = new LinkedHashMap<>();
+    private final Map<Integer, CardInstance> renamed = new java.util.HashMap<>();   // anciens uid (moteur seulement, jamais envoyés)
     private final Chain chain = new Chain();
     private int nextUid = 1;
 
@@ -42,7 +43,10 @@ public final class DuelState {
     // ------------------------------------------------------------------ lecture
     public PlayerState player(int i) { return players[i]; }
     public static int opponentOf(int p) { return 1 - p; }
-    public CardInstance card(int uid) { return byUid.get(uid); }
+    public CardInstance card(int uid) {
+        CardInstance c = byUid.get(uid);
+        return c != null ? c : renamed.get(uid);
+    }
     public Chain chain() { return chain; }
     public int turnNumber() { return turnNumber; }
     public int turnPlayer() { return turnPlayer; }
@@ -83,13 +87,45 @@ public final class DuelState {
      * @return l'instance déplacée (nouvelle instance si destination = Deck)
      */
     public CardInstance moveCard(CardInstance c, ZoneType to, int controller, int sequence) {
+        // une carte prêtée (main / Deck de l'autre joueur) y reste quand elle passe du Deck à la main ou l'inverse
+        boolean lent = c.controller() != c.owner && isPrivateList(c.zone()) && isPrivateList(to);
+        return move(c, to, controller, sequence, lent ? c.controller() : c.owner);
+    }
+
+    private static boolean isPrivateList(ZoneType z) { return z == ZoneType.HAND || z == ZoneType.DECK; }
+
+    /** Met la carte dans la main ou le Deck de {@code holder}, même s'il n'en est pas propriétaire (Graverobber, Parasite Paracide). */
+    public CardInstance lend(CardInstance c, ZoneType to, int holder) {
+        if (!isPrivateList(to)) throw new IllegalArgumentException("lend to " + to);
+        return move(c, to, holder, -1, holder);
+    }
+
+    /**
+     * Mélange des monstres face verso d'un joueur : {@code cards.get(i)} va dans la zone {@code sequences.get(i)}. Chaque
+     * carte reçoit un nouvel uid, dans l'ordre des zones : rien ne permet à l'adversaire de suivre une carte.
+     */
+    public void shuffleFaceDown(List<CardInstance> cards, List<Integer> sequences) {
+        Map<Integer, CardInstance> byZone = new java.util.TreeMap<>();
+        for (int i = 0; i < cards.size(); i++) byZone.put(sequences.get(i), cards.get(i));
+        for (CardInstance c : cards) players[c.controller()].monsterZones[c.sequence()] = null;
+        byZone.forEach((seq, c) -> {
+            requireFree(players[c.controller()].monsterZones, seq)[seq] = c;
+            c.place(ZoneType.MONSTER_ZONE, c.controller(), seq);
+            byUid.remove(c.uid);
+            renamed.put(c.uid, c);
+            c.uid = nextUid++;
+            byUid.put(c.uid, c);
+        });
+    }
+
+    private CardInstance move(CardInstance c, ZoneType to, int controller, int sequence, int home) {
         detach(c);
         if (to == ZoneType.DECK) {
             byUid.remove(c.uid);
-            c = new CardInstance(nextUid++, c.data, c.owner, ZoneType.DECK);
+            c = new CardInstance(nextUid++, c.printed(), c.owner, ZoneType.DECK);
             byUid.put(c.uid, c);
         }
-        PlayerState dest = players[to.isOnField() ? controller : c.owner];  // hors terrain → chez le propriétaire
+        PlayerState dest = players[to.isOnField() ? controller : home];      // hors terrain → chez le propriétaire (sauf prêt)
         switch (to) {
             case MONSTER_ZONE -> {
                 if (sequence >= PlayerState.EMZ_LEFT && !emzFree(controller, sequence))
@@ -113,7 +149,7 @@ public final class DuelState {
                 else dest.listFor(to).add(c);
             }
         }
-        c.place(to, to.isOnField() ? controller : c.owner, to.isOnField() ? sequence : -1);
+        c.place(to, to.isOnField() ? controller : home, to.isOnField() ? sequence : -1);
         return c;
     }
 
@@ -154,7 +190,7 @@ public final class DuelState {
             case SPELL_TRAP_ZONE -> p.spellTrapZones[c.sequence()] = null;
             case FIELD_ZONE -> p.fieldZone = null;
             case OVERLAY -> byUid.get(c.sequence()).overlay.remove(c);
-            default -> players[c.owner].listFor(c.zone()).remove(c);
+            default -> players[c.controller()].listFor(c.zone()).remove(c);   // = propriétaire, sauf carte prêtée
         }
     }
 

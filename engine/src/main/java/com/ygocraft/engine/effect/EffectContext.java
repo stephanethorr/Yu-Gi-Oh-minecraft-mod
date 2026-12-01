@@ -69,6 +69,21 @@ public interface EffectContext {
     void banishFaceDown(CardInstance c);
     /** La carte (là où elle est maintenant) revient dans la main de son propriétaire à la {@code n}-ième Standby Phase de {@code player}. */
     void returnToHandAtStandby(CardInstance c, int player, int n);
+    /** Ce déplacement : un de vos monstres renvoyé du Terrain à la main par un effet de l'adversaire ? */
+    boolean myMonsterReturnedByOpponent(DuelEvent.CardMoved e);
+    /** Votre main reçoit cette carte jusqu'à la fin du tour ; si vous la jouez, vous subissez {@code damage} dommages. */
+    void borrowToHand(CardInstance c, int damage);
+    /** Met la carte dans le Deck de {@code player} (même s'il n'en est pas propriétaire), puis le mélange. */
+    void shuffleIntoDeckOf(CardInstance c, int player);
+    /** La carte source (un monstre) devient une Carte d'Équipement, dans VOTRE zone Magie/Piège, équipée à {@code holder}. */
+    boolean equipSelfTo(CardInstance holder);
+    /**
+     * Magical Hats : les cartes du Deck deviennent des Monstres Normaux 0/0 face verso, {@code monster} est remis face
+     * verso, et tous sont mélangés sur le Terrain. Les cartes du Deck sont détruites à la fin de la Battle Phase.
+     */
+    boolean hideAmong(CardInstance monster, List<CardInstance> fromDeck);
+    /** Des monstres peuvent-ils être mis face verso en ce moment (pas de Light of Intervention) ? */
+    boolean faceDownAllowed();
     /** Type actuel du monstre (effets comme DNA Surgery compris). */
     com.ygocraft.engine.card.MonsterRace race(CardInstance c);
     /** La carte source retient ce Type, visible par les deux joueurs ; avec BECOMES_DECLARED_TYPE, le dernier déclaré l'emporte. */

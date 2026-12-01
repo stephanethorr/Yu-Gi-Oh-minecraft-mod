@@ -40,6 +40,7 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Extermination, The Shallow Grave, Earthshaker, Respect Play, The Eye of Truth, Inspection, Gust, Driving Snow.</p>
  * <p>Lot H : Lightforce Sword, Appropriate, Forced Requisition, The Regulation of Tribe, Cold Wave, Shift, Infinite
  * Dismissal.</p>
+ * <p>Lot J : Graverobber, Kiseitai, Major Riot, Magical Hats, Parasite Paracide (PSV complète).</p>
  * <p>Lot I : Mirror Wall, DNA Surgery, Light of Intervention, Prohibition, Dimensionhole, Ground Collapse.</p>
  */
 public final class PsvScripts {
@@ -58,6 +59,7 @@ public final class PsvScripts {
         registerBatchG(r);
         registerBatchH(r);
         registerBatchI(r);
+        registerBatchJ(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -602,14 +604,14 @@ public final class PsvScripts {
         add(r, new SimpleScript(8951260L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("respect", EffectType.CONTINUOUS)
-                        .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> c.owner == ctx.state().turnPlayer()).build())));
+                        .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> c.controller() == ctx.state().turnPlayer()).build())));
         // The Eye of Truth — Your opponent must keep their hand revealed. Once per turn, during your opponent's Standby
         // Phase, if they have a Spell(s) in their hand: They gain 1000 LP if they have a Spell(s) in their hand at
         // resolution. (Piège Continu)
         add(r, new SimpleScript(34694160L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("eye", EffectType.CONTINUOUS)
-                        .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> c.owner == ctx.opponent()).build(),
+                        .restriction(EffectParts.RestrictionKind.HANDS_REVEALED, (ctx, c) -> c.controller() == ctx.opponent()).build(),
                 EffectDefinition.builder("standby", EffectType.TRIGGER)
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent()) && opponentHoldsSpell(ctx))
                         .resolve(ctx -> { if (opponentHoldsSpell(ctx)) ctx.gainLifePoints(ctx.opponent(), 1000); }).build())));
@@ -774,6 +776,95 @@ public final class PsvScripts {
                                 free.stream().map(z -> "ygocraft.option.zone." + (z / 5 == ctx.controller() ? "mine" : "theirs") + "." + (z % 5 + 1)).toList())));
                     if (faceUpOnField(ctx.source())) ctx.blockMonsterZones(ctx.source(), chosen);
                 }).build()));
+    }
+
+    /** Lot J : cartes prêtées, monstre devenu Équipement, monstres renvoyés puis Invoqués, cartes déguisées. */
+    static void registerBatchJ(CardScriptRegistry r) {
+        // Graverobber — Select 1 Spell Card from your opponent's Graveyard. You can use it as your hand until the end of
+        // the turn. If you use it, you take 2000 points of damage.
+        add(r, SimpleScript.of(61705417L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD
+                        && c.owner == ctx.opponent() && c.data.isSpell()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.borrowToHand(ctx.target(0), 2000); }).build()));
+        // Kiseitai — When your opponent's monster attacks this card in face-down Defense Position, this card becomes an
+        // Equip Spell Card equipped to the attacking monster (no damage calculation). During each of your opponent's
+        // Standby Phases, increase your LP by half of the ATK of the equipped monster.
+        add(r, new SimpleScript(4266839L, List.of(
+                EffectDefinition.builder("parasite", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.PositionChanged p && p.uid() == ctx.source().uid
+                                && p.from() == BattlePosition.FACE_DOWN_DEFENSE && ctx.attackTarget() == ctx.source()
+                                && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent()
+                                && ctx.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE)
+                        .resolve(ctx -> ctx.equipSelfTo(ctx.attacker())).build(),
+                EffectDefinition.builder("drain", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent())
+                                && ctx.source().zone() == com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE)
+                        .resolve(ctx -> {
+                            CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
+                            if (m != null) ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(m) / 2);
+                        }).build())));
+        // Major Riot — You can activate this card when 1 or more of your monsters are returned from the field to your hand
+        // by your opponent's effect. Return all Monster Cards on the field to their respective hands. Both players then
+        // Special Summon from their hand the same number of Monster Cards in face-down Defense Position.
+        add(r, spell(9074847L, ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m
+                && ctx.myMonsterReturnedByOpponent(m)), Targeting.NONE, ctx -> {
+            List<CardInstance> field = ctx.state().monstersOnField();
+            List<List<CardInstance>> chosen = new java.util.ArrayList<>(List.of(List.of(), List.of()));
+            for (int p : new int[]{ctx.controller(), ctx.opponent()}) {            // choix AVANT de renvoyer les monstres
+                List<CardInstance> back = field.stream().filter(m -> m.owner == p && !m.data.isExtraDeck()).toList();
+                List<CardInstance> options = new java.util.ArrayList<>(ctx.state().player(p).hand().stream()
+                        .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList());
+                back.stream().filter(ctx::canBeSpecialSummoned).forEach(options::add);
+                int n = Math.min(back.size(), options.size());
+                if (n > 0 && ctx.faceDownAllowed()) chosen.set(p, ctx.select(p, "ygocraft.select.special_summon_hand", options, n, n));
+            }
+            field.forEach(ctx::returnToHand);
+            for (int p : new int[]{ctx.controller(), ctx.opponent()})
+                for (CardInstance c : chosen.get(p))
+                    if (c.zone() == com.ygocraft.engine.state.ZoneType.HAND) ctx.specialSummon(c, p, BattlePosition.FACE_DOWN_DEFENSE);
+        }));
+        // Magical Hats — During your opponent's Battle Phase: choose 2 Spells/Traps from your Deck and 1 monster in your
+        // Main Monster Zone. Special Summon them as Normal Monsters (ATK 0/DEF 0) in face-down Defense Position, Set the
+        // chosen monster if it is face-up, and shuffle them. The 2 cards are destroyed at the end of the Battle Phase.
+        add(r, spell(81210420L, ctx -> ctx.state().phase() == com.ygocraft.engine.phase.Phase.BATTLE
+                && ctx.state().turnPlayer() == ctx.opponent() && hatsPossible(ctx), Targeting.NONE, ctx -> {
+            if (!hatsPossible(ctx)) return;
+            CardInstance monster = ctx.select("ygocraft.select.hats_monster", mainZoneMonsters(ctx), 1, 1).getFirst();
+            List<CardInstance> hats = ctx.select("ygocraft.select.hats_cards", spellTrapsInDeck(ctx), 2, 2);
+            ctx.hideAmong(monster, hats);
+        }));
+        // Parasite Paracide — FLIP: Put this card face-up in your opponent's Deck and shuffle it. When your opponent draws
+        // this card, it is Special Summoned to their side of the field in face-up Defense Position, and inflicts 1000
+        // damage to them. Then, while face-up, all monsters your opponent controls become Insect-Type.
+        add(r, new SimpleScript(PARASITE_PARACIDE, List.of(
+                EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+                    if (ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) ctx.shuffleIntoDeckOf(ctx.source(), ctx.opponent());
+                }).build(),
+                EffectDefinition.builder("drawn", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDrawn d && d.uid() == ctx.source().uid
+                                && ctx.source().owner != d.player())                     // arrivée dans ce Deck par son effet FLIP
+                        .resolve(ctx -> {
+                            if (ctx.source().zone() != com.ygocraft.engine.state.ZoneType.HAND
+                                    || !ctx.specialSummon(ctx.source(), ctx.controller(), BattlePosition.FACE_UP_DEFENSE)) return;
+                            ctx.declareType(MonsterRace.INSECT);
+                            ctx.inflictDamage(ctx.controller(), 1000);
+                        }).build(),
+                EffectDefinition.builder("infest", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> c.controller() != ctx.source().owner).build())));
+    }
+
+    private static List<CardInstance> mainZoneMonsters(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).monsters().stream()
+                .filter(m -> m.sequence() < com.ygocraft.engine.state.PlayerState.MONSTER_ZONES && !m.isDisguised()).toList();
+    }
+
+    private static List<CardInstance> spellTrapsInDeck(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> !c.data.isMonster()).toList();
+    }
+
+    private static boolean hatsPossible(EffectContext ctx) {
+        return ctx.faceDownAllowed() && !mainZoneMonsters(ctx).isEmpty() && spellTrapsInDeck(ctx).size() >= 2
+                && ctx.freeMonsterZoneCodes().stream().filter(z -> z / 5 == ctx.controller()).count() >= 2;
     }
 
     private static boolean opponentEffectDraw(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) {

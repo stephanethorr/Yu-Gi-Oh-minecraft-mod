@@ -193,4 +193,40 @@ class LobDataAndBotTest {
         }
         assertTrue(finished >= 48, "au moins 48 duels sur 50 vont jusqu'au bout : " + finished);
     }
+
+    /** 50 par défaut ; -Dygocraft.duels=500 pour un essai plus long. */
+    private static final int DUELS = Integer.getInteger("ygocraft.duels", 50);
+
+    /** Pharaoh's Servant (PSV) ajoutée : 50 duels entre bots avec LOB + MRD + MRL + PSV, sans erreur moteur (étape 24b). */
+    @Test
+    void fiftyBotDuelsWithPsvRunWithoutEngineErrors() throws Exception {
+        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv");
+        CardScriptRegistry scripts = new CardScriptRegistry();
+        LobScripts.registerAll(scripts);
+        com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
+        com.ygocraft.cards.mrl.MrlScripts.registerAll(scripts);
+        com.ygocraft.cards.psv.PsvScripts.registerAll(scripts);
+        int finished = 0;
+        for (long seed = 301; seed <= 300 + DUELS; seed++) {
+            SplittableRandom rng = new SplittableRandom(seed);
+            DuelEngine engine = new DuelEngine(catalog, scripts, DuelConfig.STANDARD, seed);
+            engine.start(TestDecks.random(catalog, scripts, rng), TestDecks.random(catalog, scripts, rng), (int) (seed % 2));
+            int actions = 0;
+            try {
+                while (!engine.state().isOver() && actions < 6000) {
+                    int p = engine.pendingDecision().player();
+                    SubmitResult r = engine.submit(p, SimpleBot.choose(engine, p));
+                    if (!r.accepted()) r = engine.submit(p, new Action.NextPhase());
+                    if (!r.accepted()) r = engine.submit(p, new Action.Pass());
+                    assertTrue(r.accepted(), "le bot ne doit jamais rester bloqué (seed " + seed + ", " + engine.pendingDecision() + ")");
+                    actions++;
+                }
+            } catch (RuntimeException ex) {
+                throw new AssertionError("erreur moteur (seed " + seed + ", action " + actions + ") : " + ex + " @ "
+                        + java.util.Arrays.stream(ex.getStackTrace()).limit(6).map(Object::toString).toList(), ex);
+            }
+            if (engine.state().isOver()) finished++;
+        }
+        assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
+    }
 }

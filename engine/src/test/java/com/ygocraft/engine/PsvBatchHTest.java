@@ -40,6 +40,7 @@ class PsvBatchHTest {
     static final CardData SHIFT = CardData.trap(59560625L, "Shift", TrapType.NORMAL, "");
     static final CardData DISMISSAL = CardData.trap(54109233L, "Infinite Dismissal", TrapType.CONTINUOUS, "");
     static final CardData POT = CardData.spell(55144522L, "Pot of Greed", SpellType.NORMAL, "");
+    static final CardData SWORD = CardData.spell(61854111L, "Legendary Sword", SpellType.EQUIP, "");
     static final CardData LV3 = monster(971L, "Level 3", MonsterFrame.NORMAL, Attribute.EARTH, MonsterRace.WARRIOR, 3, 1000, 1000);
     static final CardData LV4 = monster(972L, "Level 4", MonsterFrame.NORMAL, Attribute.EARTH, MonsterRace.FIEND, 4, 1500, 1000);
     static final CardData BIG = monster(973L, "Big", MonsterFrame.NORMAL, Attribute.EARTH, MonsterRace.WARRIOR, 4, 1900, 1000);
@@ -51,7 +52,7 @@ class PsvBatchHTest {
         MrlScripts.registerAll(s);
         PsvScripts.registerAll(s);
         DuelEngine e = new DuelEngine(mapRepo(LIGHTFORCE, APPROPRIATE, REQUISITION, REGULATION, COLD_WAVE, SHIFT, DISMISSAL, POT,
-                LV3, LV4, BIG, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 31L);
+                LV3, LV4, BIG, SWORD, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 31L);
         e.start(deckOf(BEAVER_WARRIOR, 40), deckOf(BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -217,6 +218,24 @@ class PsvBatchHTest {
         assertEquals(ZoneType.MONSTER_ZONE, weak.zone());
         assertEquals(ZoneType.GRAVEYARD, attacker.zone(), "1500 contre 1900");
         assertEquals(8000 - 400, e.state().player(1).lifePoints());
+    }
+
+    @Test
+    void shiftMovesAnOpponentsSpellOnlyToAnAppropriateTarget() {
+        DuelEngine e = engine();
+        CardInstance shift = setTrap(e, SHIFT, 0, 0);
+        CardInstance warrior = put(e, LV3, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance other = put(e, BIG, 0, ZoneType.MONSTER_ZONE, 1);
+        CardInstance fiend = put(e, LV4, 0, ZoneType.MONSTER_ZONE, 2);
+        advanceTo(e, 2, Phase.MAIN1);
+        ok(e.submit(1, new Action.Activate(inHand(e, SWORD, 1).uid, "activate", List.of(warrior.uid))));
+        PendingDecision.ActivatableEffect a = e.activatable(0).stream().filter(x -> x.uid() == shift.uid).findFirst().orElseThrow();
+        assertEquals(List.of(other.uid), a.targetCandidates(), "ni la cible actuelle, ni le Démon (Legendary Sword : Guerrier)");
+        ok(e.submit(0, new Action.Activate(shift.uid, "activate", List.of(other.uid))));
+        drain(e);
+        assertEquals(1000, e.effectiveAtk(warrior));
+        assertEquals(1900 + 300, e.effectiveAtk(other), "la Magie s'applique à la nouvelle cible");
+        assertEquals(1500, e.effectiveAtk(fiend));
     }
 
     @Test

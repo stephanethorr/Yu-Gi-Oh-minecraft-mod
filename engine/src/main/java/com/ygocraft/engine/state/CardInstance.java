@@ -14,8 +14,11 @@ import java.util.List;
  * cartes ne reçoivent jamais d'accès direct : ils passent par {@code EffectContext}.</p>
  */
 public final class CardInstance {
-    public final int uid;
-    public final CardData data;
+    /** Constant, sauf quand des cartes face verso sont mélangées sur le Terrain (Magical Hats) : il change alors. */
+    public int uid;
+    /** Carte actuelle : celle imprimée, ou son déguisement de monstre (Magical Hats) tant qu'elle est en zone Monstre. */
+    public CardData data;
+    private final CardData printed;
     public final int owner;
 
     private int controller;
@@ -37,11 +40,16 @@ public final class CardInstance {
     CardInstance(int uid, CardData data, int owner, ZoneType zone) {
         this.uid = uid;
         this.data = data;
+        this.printed = data;
         this.owner = owner;
         this.controller = owner;
         this.zone = zone;
     }
 
+    /** Magie/Piège traité comme un Monstre Normal : ses propres effets n'existent plus. */
+    public boolean isDisguised() { return data != printed; }
+    CardData printed() { return printed; }
+    /** Hors du Terrain : joueur dont la main / le Deck contient la carte (le propriétaire, sauf carte prêtée). */
     public int controller() { return controller; }
     public ZoneType zone() { return zone; }
     public int sequence() { return sequence; }
@@ -77,6 +85,8 @@ public final class CardInstance {
         if (position != null && position.isFaceUp() && p != null && !p.isFaceUp()) incarnation++;   // remise face verso : nouvelle carte
         this.position = p;
     }
+    /** Déguise la carte en monstre ; elle reprend sa vraie nature dès qu'elle quitte la zone Monstre. */
+    public void disguise(CardData as) { this.data = as; }
     public void setFaceUp(boolean faceUp) { this.faceUp = faceUp; }
     public void setTurnPlaced(int turn) { this.turnPlaced = turn; }
     public void markSummonedThisTurn() { this.summonedThisTurn = true; }
@@ -90,6 +100,7 @@ public final class CardInstance {
     public void markProperlySummoned() { this.properlySummoned = true; }
 
     void place(ZoneType zone, int controller, int sequence) {
+        if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) data = printed;
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
         if (this.zone != zone) incarnation++;                 // changer de zone = devenir une « nouvelle » carte
         this.zone = zone;

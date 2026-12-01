@@ -226,7 +226,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [x] 24a : Spell Ruler (MRL) — fait à l'étape 22h4
-        - [ ] 24b : Pharaoh's Servant (PSV)
+        - [x] 24b : Pharaoh's Servant (PSV)
         - [x] 24b-bis : **Corrections prioritaires du duel** (demandé le 2026-12-01, juste après PSV et avant LON ;
               en cours dans la session locale) : (1) cibles dans un Cimetière / parmi les bannies (Monster Reborn,
               Magician of Faith…) : on clique la pile (la sienne ou celle de l'adversaire, quand elle contient une cible)
