@@ -504,7 +504,7 @@ public final class DuelScreen extends Screen {
         for (Map.Entry<Integer, Rect> e : selectRects.entrySet()) if (e.getValue().contains(mx, my)) uid = e.getKey();
         if (uid < 0) uid = panelFocusUid;
         Long id = uid < 0 ? null : selectShown.get(uid);
-        if (id == null || id == 0) return;
+        if (id == null || id == 0 || info(id) == null) return;      // carte inconnue : pas de cadre vide
         Rect p = layout.detailPanel;
         if (pilePanel != null && overlapsPanel(p)) return;          // jamais par-dessus les cartes à choisir
         g.nextStratum();
