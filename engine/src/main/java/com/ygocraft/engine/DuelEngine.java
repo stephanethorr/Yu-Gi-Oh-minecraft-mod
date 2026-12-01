@@ -325,6 +325,7 @@ public final class DuelEngine {
         CardInstance c = state.card(handUid);
         if (c == null || c.zone() != ZoneType.HAND || c.controller() != player || c.data.isMonster()) return E_INVALID_CARD;
         if (prohibited(c)) return E_PROHIBITED;
+        if (hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return E_INVALID_CARD;
         PlayerState ps = state.player(player);
         if (!(c.data.isSpell() && c.data.spellType() == SpellType.FIELD) && ps.freeSpellTrapZone() < 0) return E_NO_ZONE;
         if (spellTrapsLocked()) return E_SPELL_TRAPS_LOCKED;                 // Cold Wave
@@ -643,7 +644,8 @@ public final class DuelEngine {
 
         // coût avec un choix : demandé AVANT toute modification du duel, puis l'activation est rejouée avec la réponse
         List<CardInstance> costChosen = List.of();
-        EffectParts.CostChoice choice = e.cost().choice(ctx);
+        // (le coût peut dépendre des cibles : Skull Lair bannit autant de monstres que le Niveau de la cible)
+        EffectParts.CostChoice choice = e.cost().choice(new Ctx(c, player, a.targetUids().stream().map(state::card).toList()));
         if (choice != null) {
             if (pendingCostAnswer == null) {
                 pendingActivation = new Object[]{player, a};
@@ -806,9 +808,11 @@ public final class DuelEngine {
     }
 
     /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
-    private boolean cannotBeNegated(CardInstance c) {
-        for (EffectDefinition e : effectsOf(c))
-            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.CANNOT_BE_NEGATED) return true;
+    private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED); }
+
+    /** La carte elle-même porte cette règle, où qu'elle soit. */
+    private boolean hasOwnRule(CardInstance c, EffectParts.RestrictionKind kind) {
+        for (EffectDefinition e : effectsOf(c)) if (e.restriction() != null && e.restriction().kind() == kind) return true;
         return false;
     }
 
@@ -1052,6 +1056,7 @@ public final class DuelEngine {
         noBattleDamage[1] = false;
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         pendingAttack = null;
+        punch = null;
         state.setDamageTiming(null);
         state.setBattleStep(BattleStep.BATTLE);
         events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.BATTLE, null));
@@ -1116,6 +1121,7 @@ public final class DuelEngine {
             return;
         }
         setTiming(DamageStepTiming.CALCULATION);
+        boolean weaker = def != null && def.position().isDefense() && effectiveAtk(atk) < effectiveDef(def);   // Destruction Punch
         List<CardInstance> destroyed = new ArrayList<>();
         int attacker = atk.controller(), defender = DuelState.opponentOf(attacker);
         int a = effectiveAtk(atk);
@@ -1154,6 +1160,7 @@ public final class DuelEngine {
             CardInstance killer = c == atk ? def : atk;                // monstre détruit au combat PAR l'autre
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
         }
+        if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         backToBattleStep();
         // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
         // activer quelque chose (ex. Numinous Healer, Michizure)
@@ -1182,6 +1189,8 @@ public final class DuelEngine {
 
     private void battleDamage(int player, int amount, int sourceUid) {
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
+        if (pendingAttack != null && sourceUid == pendingAttack[0]
+                && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
@@ -1561,6 +1570,48 @@ public final class DuelEngine {
         return out;
     }
 
+    private com.ygocraft.engine.card.Attribute attributeOf(CardInstance c) {
+        com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
+        if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
+        int best = -1;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            int[] stamp = attributeStamps.get(src.uid);
+            if (stamp == null || stamp[0] != src.incarnation() || stamp[1] <= best) continue;
+            for (EffectDefinition e : effectsOf(src)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.BECOMES_DECLARED_ATTRIBUTE
+                        || !e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), c)) continue;
+                best = stamp[1];
+                out = com.ygocraft.engine.card.Attribute.values()[stamp[2]];
+            }
+        }
+        return out;
+    }
+
+    private final Map<Integer, int[]> attributeStamps = new HashMap<>(); // uid → {incarnation, ordre, Attribut}
+    private CardInstance punch;                                          // Destruction Punch actif pour le combat en cours
+    private int punchController;
+
+    /** Cartes qui ne restent sur le Terrain que sous une condition ; répété tant que quelque chose change. */
+    private void removeUnsupportedCards() {
+        for (boolean changed = true; changed; ) {
+            changed = false;
+            for (CardInstance src : state.allCards()) {
+                if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+                for (EffectDefinition e : effectsOf(src)) {
+                    if (e.restriction() == null) continue;
+                    boolean destroyed = e.restriction().kind() == EffectParts.RestrictionKind.DESTROYED_UNLESS;
+                    if (!destroyed && e.restriction().kind() != EffectParts.RestrictionKind.SENT_TO_GRAVEYARD_UNLESS) continue;
+                    if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) continue;
+                    if (destroyed) events.add(new DuelEvent.CardDestroyed(src.uid, false));
+                    moveCard(src, ZoneType.GRAVEYARD, -1);
+                    changed = true;
+                    break;
+                }
+            }
+        }
+    }
+
     private void recordAttackEnd() {
         if (pendingAttack == null) return;
         CardInstance atk = state.card(pendingAttack[0]);
@@ -1718,6 +1769,7 @@ public final class DuelEngine {
                 moveCard(state.card(en.getKey()), ZoneType.GRAVEYARD, -1);
             }
         }
+        removeUnsupportedCards();
         boolean l0 = state.player(0).lifePoints() <= 0, l1 = state.player(1).lifePoints() <= 0;
         if (l0 && l1) state.endDuel(2, "both_lp_zero");
         else if (l0) state.endDuel(1, "lp_zero");
@@ -2215,6 +2267,47 @@ public final class DuelEngine {
         @Override public boolean summonedThisTurn(CardInstance c) {
             int[] s = turnSummons.get(c.uid);
             return s != null && s[0] == c.incarnation() && s[1] == state.turnNumber();
+        }
+
+        @Override public com.ygocraft.engine.card.Attribute attribute(CardInstance c) { return attributeOf(c); }
+
+        @Override public void declareAttribute(com.ygocraft.engine.card.Attribute attribute) {
+            setCardCounter(source, "shown_attribute", attribute.ordinal() + 1);
+            attributeStamps.put(source.uid, new int[]{source.incarnation(), ++clock, attribute.ordinal()});
+        }
+
+        @Override public int rollDie() {
+            int value = 1 + rng.nextInt(6);
+            events.add(new DuelEvent.DiceRolled(controller, value));
+            return value;
+        }
+
+        @Override public boolean placeFaceUp(CardInstance c) {
+            int zone = state.player(controller).freeSpellTrapZone();
+            if ((c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK) || c.data.isMonster() || zone < 0) return false;
+            moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, controller);
+            c.setFaceUp(true);
+            c.setTurnPlaced(state.turnNumber());
+            return true;
+        }
+
+        @Override public boolean replaceAttacker(CardInstance c) {
+            if (pendingAttack == null || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
+                    || c.controller() != state.card(pendingAttack[0]).controller()) return false;
+            silentMutation = true;
+            if (!c.position().isAttack()) changePosition(c, BattlePosition.FACE_UP_ATTACK);
+            if (!c.position().isAttack()) return false;
+            recordAttackEnd();
+            c.markAttacked();
+            battleAttackers.add(c.uid);
+            pendingAttack[0] = c.uid;
+            return true;
+        }
+
+        @Override public void destroyWeakerAttackerAfterBattle() {
+            silentMutation = true;
+            punch = source;
+            punchController = controller;
         }
 
         @Override public MonsterRace race(CardInstance c) { return raceOf(c); }
@@ -2723,7 +2816,8 @@ public final class DuelEngine {
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
         @Override public boolean setFromHand(CardInstance c) {
-            if (c.zone() != ZoneType.HAND || c.data.isMonster() || spellTrapsLocked() || prohibited(c)) return false;
+            if (c.zone() != ZoneType.HAND || c.data.isMonster() || spellTrapsLocked() || prohibited(c)
+                    || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
             PlayerState ps = state.player(c.controller());
             int player = c.controller();
             if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {

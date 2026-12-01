@@ -598,7 +598,7 @@ public final class PsvScripts {
             List<com.ygocraft.engine.card.Attribute> pair = List.of(first, second);
             var doomed = pair.get(ctx.chooseOption(ctx.opponent(), "ygocraft.select.earthshaker_opponent", attributeKeys(pair)));
             ctx.state().monstersOnField().stream()
-                    .filter(m -> m.isFaceUp() && m.data.monster().attribute() == doomed).toList().forEach(ctx::destroy);
+                    .filter(m -> m.isFaceUp() && ctx.attribute(m) == doomed).toList().forEach(ctx::destroy);
         }));
         // Respect Play — During their respective turns, each player must show their opponent their hand. (Piège Continu)
         add(r, new SimpleScript(8951260L, List.of(

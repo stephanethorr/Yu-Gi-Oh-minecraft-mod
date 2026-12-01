@@ -328,6 +328,8 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
             case "shown_type" -> "Type";
+            case "shown_attribute" -> "Att.";
+            case "shown_due_turn" -> "\u2620T" + m.value();
             case "shown_name" -> "\u2718";
             case DuelView.BLOCKED_ZONES -> "\u2716";
             default -> "\u00D7" + m.value();
@@ -352,6 +354,8 @@ public final class DuelScreen extends Screen {
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
     private static Object markerValue(DuelView.Marker m) {
+        if (m.key().equals("shown_attribute"))
+            return Component.translatable("ygocraft.attribute." + com.ygocraft.engine.card.Attribute.values()[m.value() - 1].name().toLowerCase(java.util.Locale.ROOT));
         if (m.key().equals("shown_name")) return optionLabel("card:" + m.value());
         if (m.key().equals(DuelView.BLOCKED_ZONES)) return Integer.bitCount(m.value());
         var races = com.ygocraft.engine.card.MonsterRace.values();
@@ -1592,6 +1596,12 @@ public final class DuelScreen extends Screen {
                     floating.add(new FloatingText(Component.translatable("ygocraft.ui.replay").getString(),
                             width / 2 - 30, panel.y() - 40, GOLD, System.currentTimeMillis()));
                 }
+                case com.ygocraft.engine.event.DuelEvent.DiceRolled d ->
+                        floating.add(new FloatingText(Component.translatable("ygocraft.ui.dice", d.value()).getString(),
+                                width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
+                case com.ygocraft.engine.event.DuelEvent.CoinTossed c ->
+                        floating.add(new FloatingText(Component.translatable(c.heads() ? "ygocraft.option.heads" : "ygocraft.option.tails").getString(),
+                                width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
                 default -> { }
             }
         }
@@ -1602,7 +1612,7 @@ public final class DuelScreen extends Screen {
         long now = System.currentTimeMillis();
         floating.removeIf(f -> now - f.start() > 1400);
         for (FloatingText f : floating) {
-            float t = (now - f.start()) / 1400f;
+            float t = Math.max(0, now - f.start()) / 1400f;          // un départ dans le futur = reste affiché plus longtemps
             int alpha = (int) (255 * (1 - t * t));
             g.pose().pushMatrix();
             g.pose().translate(f.x(), f.y() - 18 * t);

@@ -120,6 +120,18 @@ public interface EffectContext {
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */
     boolean summonedThisTurn(CardInstance c);
+    /** Attribut actuel du monstre (Scroll of Bewitchment compris). */
+    com.ygocraft.engine.card.Attribute attribute(CardInstance c);
+    /** La carte source retient cet Attribut, visible par les deux joueurs (voir BECOMES_DECLARED_ATTRIBUTE). */
+    void declareAttribute(com.ygocraft.engine.card.Attribute attribute);
+    /** Lance un dé à 6 faces (résultat montré aux deux joueurs). Aucun choix ne doit suivre. */
+    int rollDie();
+    /** Place une Magie/un Piège de la main ou du Deck, face recto, dans votre zone Magie/Piège (ce n'est pas une activation). */
+    boolean placeFaceUp(CardInstance c);
+    /** Ce monstre attaque à la place de l'attaquant actuel (mis en Attaque si besoin). */
+    boolean replaceAttacker(CardInstance c);
+    /** À la fin de ce combat : l'attaquant est détruit si son ATK est inférieure à la DEF du monstre attaqué en Défense. */
+    void destroyWeakerAttackerAfterBattle();
     /** Type actuel du monstre (effets comme DNA Surgery compris). */
     com.ygocraft.engine.card.MonsterRace race(CardInstance c);
     /** La carte source retient ce Type, visible par les deux joueurs ; avec BECOMES_DECLARED_TYPE, le dernier déclaré l'emporte. */

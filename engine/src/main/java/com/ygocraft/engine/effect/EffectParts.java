@@ -193,6 +193,16 @@ public final class EffectParts {
         CANNOT_ATTACK_DIRECTLY,
         /** l'activation et l'effet de la carte elle-même ne peuvent pas être annulés (Spiritualism) ; filtre non utilisé */
         CANNOT_BE_NEGATED,
+        /** la carte source est détruite dès que son filtre (testé sur elle-même) devient faux (Tornado Wall, Mask of Dispel) */
+        DESTROYED_UNLESS,
+        /** … est envoyée au Cimetière, sans être détruite (Destiny Board et ses messages) */
+        SENT_TO_GRAVEYARD_UNLESS,
+        /** ne peut être ni activée ni Posée : seul un effet la place sur le Terrain (Spirit Message) ; filtre non utilisé */
+        PLACED_ONLY_BY_EFFECT,
+        /** les attaquants concernés n'infligent pas de dommages de combat à l'adversaire de leur contrôleur (Tornado Wall) */
+        NO_BATTLE_DAMAGE_FROM,
+        /** les monstres face recto concernés ont l'Attribut déclaré par la carte source (Scroll of Bewitchment) */
+        BECOMES_DECLARED_ATTRIBUTE,
         /** aucune Invocation Spéciale (Jowgen the Spiritualist) ; filtre non utilisé */
         NO_SPECIAL_SUMMONS,
         /** aucune Invocation du tout, la Pose reste possible (The Last Warrior) ; filtre non utilisé */

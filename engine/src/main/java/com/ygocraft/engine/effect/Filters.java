@@ -52,7 +52,7 @@ public final class Filters {
     }
 
     public static CardFilter attribute(com.ygocraft.engine.card.Attribute a) {
-        return (ctx, c) -> c.data.isMonster() && c.data.monster().attribute() == a;
+        return (ctx, c) -> c.data.isMonster() && ctx.attribute(c) == a;
     }
 
     /** La carte source elle-même (capacités du type « ce monstre peut attaquer directement »). */

@@ -36,6 +36,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Riryoku Field, Deal of Phantom, Fairy Box, Dragonic Attack, Cyclon Laser, Spiritualism.</p>
  * <p>Lot C : Invocations en bannissant des cartes du Cimetière (les esprits, Dark Necrofear), Gilasaurus, Bazoo, Kycoo,
  * Jowgen, The Last Warrior, Summoner of Illusions, Supply, De-Fusion.</p>
+ * <p>Lot D : Chosen One, Mask of Dispel, Tornado Wall, Scroll of Bewitchment, Dreamsprite, Collected Power, Dark Spirit of
+ * the Silent, Skull Lair, Destruction Punch, Blind Destruction, Ekibyo Drakmord, Destiny Board et ses 4 messages.</p>
  */
 public final class LonScripts {
     private LonScripts() {}
@@ -47,6 +49,7 @@ public final class LonScripts {
         registerBatchA(r);
         registerBatchB(r);
         registerBatchC(r);
+        registerBatchD(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -447,7 +450,238 @@ public final class LonScripts {
                 }).build()));
     }
 
+    static final long UMI = 22702055L, DESTINY_BOARD = 94212438L;
+    /** Spirit Message « I », « N », « A », « L », dans l'ordre où Destiny Board les place. */
+    static final List<Long> MESSAGES = List.of(31893528L, 67287533L, 94772232L, 30170981L);
+
+    static void registerBatchD(CardScriptRegistry r) {
+        // Chosen One — Select 1 Monster and 2 non-Monster Cards from your hand. Your opponent randomly selects 1. If it is a
+        // Monster, it is Special Summoned and the other 2 are sent to the GY. If not, send all the cards to the GY.
+        add(r, spell(21888494L, ctx -> !chosenMonsters(ctx).isEmpty() && chosenOthers(ctx).size() >= 2
+                && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0, Targeting.NONE, ctx -> {
+            List<CardInstance> monsters = chosenMonsters(ctx), others = chosenOthers(ctx);
+            if (monsters.isEmpty() || others.size() < 2) return;
+            CardInstance monster = ctx.select("ygocraft.select.chosen_monster", monsters, 1, 1).getFirst();
+            List<CardInstance> rest = ctx.select("ygocraft.select.chosen_others", others, 2, 2);
+            BattlePosition position = ctx.choosePosition(monster);            // choisie avant le tirage (aucun choix après)
+            if (ctx.randomIndex(3) == 0) ctx.specialSummon(monster, ctx.controller(), position);
+            else ctx.sendToGraveyard(monster);
+            rest.forEach(ctx::sendToGraveyard);
+        }));
+        // Mask of Dispel — Select 1 face-up Spell on the field. Its controller takes 500 damage during each of your Standby
+        // Phases. When the selected card is removed from the field, destroy this card.
+        add(r, new SimpleScript(20765952L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.data.isSpell() && c != ctx.source()))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            boolean valid = ctx.isStillValidTarget(ctx.target(0)) && faceUpOnField(ctx.target(0));
+                            ctx.setCardCounter(ctx.source(), "link", valid ? ctx.target(0).uid : -1);
+                            if (valid) ctx.setCardCounter(ctx.source(), "link_inc", ctx.target(0).incarnation());
+                        }).build(),
+                EffectDefinition.builder("bond", EffectType.CONTINUOUS).restriction(RestrictionKind.DESTROYED_UNLESS,
+                        (ctx, c) -> ctx.cardCounter(c, "link") == 0 || dispelled(ctx) != null).build(),
+                EffectDefinition.builder("burn", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && dispelled(ctx) != null)
+                        .resolve(ctx -> {
+                            CardInstance s = faceUpOnField(ctx.source()) ? dispelled(ctx) : null;
+                            if (s != null) ctx.inflictDamage(s.controller(), 500);
+                        }).build())));
+        // Tornado Wall — Activate only while "Umi" is on the field. While it is face-up, you take no Battle Damage from
+        // attacking monsters. Destroy this card when "Umi" leaves the field.
+        add(r, new SimpleScript(18605135L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().condition(LonScripts::umiOnField).build(),
+                EffectDefinition.builder("wall", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_BATTLE_DAMAGE_FROM,
+                        (ctx, c) -> c.controller() == ctx.opponent() && umiOnField(ctx)).build(),
+                EffectDefinition.builder("bond", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> umiOnField(ctx)).build())));
+        // Scroll of Bewitchment — Select 1 Attribute. Change the Attribute of the equipped monster to the one you select.
+        add(r, new SimpleScript(10352095L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                            List<Attribute> options = java.util.Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
+                            int chosen = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_attribute", options.stream()
+                                    .map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList());
+                            ctx.equip(ctx.source(), t, 0, 0);
+                            if (ctx.equippedMonster(ctx.source()) == t) ctx.declareAttribute(options.get(chosen));
+                        }).build(),
+                EffectDefinition.builder("attribute", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.BECOMES_DECLARED_ATTRIBUTE, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+        // Dreamsprite — When attacked by your opponent's monster, select another 1 of your monsters and designate it as the
+        // attack's target, then calculate damage.
+        add(r, SimpleScript.of(8687195L, EffectDefinition.builder("redirect", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared && faceUpOnField(ctx.source()) && ctx.attackTarget() == ctx.source()
+                        && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
+                .condition(ctx -> myMonsters(ctx).stream().anyMatch(ctx::canRetargetAttack))
+                .resolve(ctx -> {
+                    List<CardInstance> options = myMonsters(ctx).stream().filter(ctx::canRetargetAttack).toList();
+                    if (!options.isEmpty()) ctx.retargetAttack(ctx.select("ygocraft.select.redirect_attack", options, 1, 1).getFirst());
+                }).build()));
+        // Collected Power — Target 1 face-up monster; equip it with all Equip Cards on the field. Destroy those that are now
+        // equipped to an incorrect target.
+        add(r, spell(7565547L, ctx -> !equipCards(ctx).isEmpty(), Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
+            CardInstance t = ctx.target(0);
+            if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+            for (CardInstance equip : equipCards(ctx))
+                if (ctx.equippedMonster(equip) != t && !ctx.moveEquip(equip, t)) ctx.destroy(equip);
+        }));
+        // Dark Spirit of the Silent — When an opponent's monster declares an attack: negate that attack, and select another
+        // face-up monster your opponent controls. That monster attacks instead (changed to Attack Position if needed).
+        add(r, SimpleScript.of(93599951L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(LonScripts::opponentDeclaredAttack)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> c != ctx.attacker())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.replaceAttacker(ctx.target(0)); }).build()));
+        // Skull Lair — Remove from play any number of monsters in your GY to destroy 1 face-up monster on the field whose
+        // Level is equal to the number of removed cards. (Piège Continu, réutilisable)
+        add(r, new SimpleScript(6733059L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("feast", EffectType.QUICK)
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c.data.monster().hasLevel()
+                                && c.data.monster().level() >= 1 && c.data.monster().level() <= myDeadMonsters(ctx).size())))
+                        .cost(skullLairCost())
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.destroy(ctx.target(0)); })
+                        .build())));
+        // Destruction Punch — If the ATK of an attacking opponent's monster is lower than the DEF of the attacked Defense
+        // Position monster you control, destroy the attacker at the end of the Damage Step.
+        add(r, SimpleScript.of(5616412L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent() && ctx.attackTarget() != null
+                        && ctx.attackTarget().position().isDefense() && ctx.effectiveAtk(ctx.attacker()) < ctx.effectiveDef(ctx.attackTarget()))
+                .resolve(EffectContext::destroyWeakerAttackerAfterBattle).build()));
+        // Blind Destruction — Once per turn, during your Standby Phase: roll a die. 1-5: destroy all monsters with that
+        // Level; 6: destroy all Level 6 or higher monsters. (monstres face recto : un Niveau face verso n'est pas connu)
+        add(r, new SimpleScript(32015116L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("roll", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            int die = ctx.rollDie();
+                            ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel()
+                                    && (die == 6 ? m.data.monster().level() >= 6 : m.data.monster().level() == die)).toList().forEach(ctx::destroy);
+                        }).build())));
+        // Ekibyo Drakmord — The equipped monster cannot attack. Destroy it at the end of its controller's 2nd turn after
+        // this card is activated. At that time, this card is returned to the owner's hand.
+        add(r, new SimpleScript(69954399L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                            int wait = t.controller() == ctx.state().turnPlayer() ? 4 : 3;       // le tour en cours ne compte pas
+                            ctx.equip(ctx.source(), t, 0, 0);
+                            ctx.setCardCounter(ctx.source(), "shown_due_turn", ctx.state().turnNumber() + wait);
+                        }).build(),
+                EffectDefinition.builder("bound", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build(),
+                EffectDefinition.builder("plague", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
+                                && ctx.equippedMonster(ctx.source()) != null
+                                && ctx.state().turnNumber() >= ctx.cardCounter(ctx.source(), "shown_due_turn"))
+                        .resolve(ctx -> {
+                            CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
+                            if (m == null) return;
+                            ctx.destroy(m);
+                            ctx.returnToHand(ctx.source());              // avant que l'Équipement ne soit détruit faute de monstre
+                        }).build())));
+        // Destiny Board — When this card and all 4 "Spirit Message" cards are on your field, you win the Duel. During your
+        // opponent's End Phase: place the next message (I, N, A, L) from your hand or Deck face-up. When any of these cards
+        // leaves the field, send all the others to the GY.
+        add(r, new SimpleScript(DESTINY_BOARD, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("message", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
+                                && ctx.state().turnPlayer() == ctx.opponent() && !nextMessages(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> options = nextMessages(ctx);
+                            if (!faceUpOnField(ctx.source()) || options.isEmpty()) return;
+                            CardInstance message = ctx.select("ygocraft.select.spirit_message", options, 1, 1).getFirst();
+                            boolean fromDeck = message.zone() == ZoneType.DECK;
+                            if (!ctx.placeFaceUp(message)) return;
+                            ctx.setCardCounter(ctx.source(), "shown_messages", ctx.cardCounter(ctx.source(), "shown_messages") + 1);
+                            if (fromDeck) ctx.shuffleDeck(ctx.controller());
+                        }).build(),
+                EffectDefinition.builder("final", EffectType.CONTINUOUS)
+                        .winCondition(ctx -> faceUpOnField(ctx.source()) && messagesOnField(ctx) == MESSAGES.size()).build(),
+                EffectDefinition.builder("bond", EffectType.CONTINUOUS).restriction(RestrictionKind.SENT_TO_GRAVEYARD_UNLESS,
+                        (ctx, c) -> messagesOnField(ctx) >= ctx.cardCounter(c, "shown_messages")).build())));
+        // Spirit Message "I" / "N" / "A" / "L" — can only be placed on the field by the effect of "Destiny Board".
+        for (long id : MESSAGES)
+            add(r, new SimpleScript(id, List.of(
+                    EffectDefinition.builder("placed", EffectType.CONTINUOUS)
+                            .restriction(RestrictionKind.PLACED_ONLY_BY_EFFECT, (ctx, c) -> false).build(),
+                    EffectDefinition.builder("bond", EffectType.CONTINUOUS).restriction(RestrictionKind.SENT_TO_GRAVEYARD_UNLESS,
+                            (ctx, c) -> ctx.state().player(c.controller()).spellTraps().stream()
+                                    .anyMatch(b -> b.data.id() == DESTINY_BOARD && b.isFaceUp())).build())));
+    }
+
     // ---------------------------------------------------------------- aides
+
+    private static List<CardInstance> chosenMonsters(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    private static List<CardInstance> chosenOthers(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> !c.data.isMonster() && c != ctx.source()).toList();
+    }
+
+    /** Magie choisie par ce Mask of Dispel, si c'est toujours le même exemplaire sur le Terrain. */
+    private static CardInstance dispelled(EffectContext ctx) {
+        int uid = ctx.cardCounter(ctx.source(), "link");
+        CardInstance s = uid > 0 ? ctx.state().card(uid) : null;
+        return s != null && s.zone().isOnField() && s.incarnation() == ctx.cardCounter(ctx.source(), "link_inc") ? s : null;
+    }
+
+    private static boolean umiOnField(EffectContext ctx) {
+        for (int p = 0; p < 2; p++) {
+            CardInstance f = ctx.state().player(p).fieldZone();
+            if (f != null && f.isFaceUp() && f.data.id() == UMI) return true;
+        }
+        return false;
+    }
+
+    /** Cartes d'Équipement attachées à un monstre (des deux côtés du Terrain). */
+    private static List<CardInstance> equipCards(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (int p = 0; p < 2; p++)
+            ctx.state().player(p).spellTraps().stream().filter(c -> c.isFaceUp() && ctx.equippedMonster(c) != null).forEach(out::add);
+        return out;
+    }
+
+    private static List<CardInstance> myDeadMonsters(EffectContext ctx) {
+        return ctx.canBanishFromGraveyard() ? ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster()).toList()
+                : List.of();
+    }
+
+    /** Skull Lair : bannir autant de monstres de son Cimetière que le Niveau de la cible. */
+    private static EffectParts.Cost skullLairCost() {
+        return new EffectParts.Cost() {
+            public boolean canPay(EffectContext ctx) { return !myDeadMonsters(ctx).isEmpty(); }
+            public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
+            public EffectParts.CostChoice choice(EffectContext ctx) {
+                int level = ctx.target(0).data.monster().level();
+                return new EffectParts.CostChoice("ygocraft.select.banish_graveyard", myDeadMonsters(ctx), level, level);
+            }
+            public void pay(EffectContext ctx, List<CardInstance> chosen) { chosen.forEach(ctx::banish); }
+        };
+    }
+
+    /** Messages en place, dans l'ordre (I, puis N, puis A, puis L). */
+    private static int messagesOnField(EffectContext ctx) {
+        List<CardInstance> field = ctx.state().player(ctx.source().controller()).spellTraps();
+        int n = 0;
+        while (n < MESSAGES.size() && holds(field, MESSAGES.get(n))) n++;
+        return n;
+    }
+
+    private static boolean holds(List<CardInstance> field, long id) {
+        return field.stream().anyMatch(c -> c.isFaceUp() && c.data.id() == id);
+    }
+
+    /** Exemplaires (main puis Deck) du prochain message que Destiny Board peut placer. */
+    private static List<CardInstance> nextMessages(EffectContext ctx) {
+        int n = messagesOnField(ctx);
+        if (n >= MESSAGES.size() || ctx.state().player(ctx.controller()).freeSpellTrapZone() < 0) return List.of();
+        List<CardInstance> all = new ArrayList<>(ctx.state().player(ctx.controller()).hand());
+        all.addAll(ctx.state().player(ctx.controller()).deck());
+        return all.stream().filter(c -> c.data.id() == MESSAGES.get(n)).toList();
+    }
 
     private static EffectDefinition banishing(int count, EffectParts.CardFilter filter) {
         return EffectDefinition.builder("procedure", EffectType.CONTINUOUS).banishingProcedure(count, filter).build();

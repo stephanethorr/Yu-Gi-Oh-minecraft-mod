@@ -87,14 +87,16 @@ class LonBatchATest {
             BREEZE, DANCING, MERMAID, MARIE, JAR, OFFERINGS, RETRIBUTION, DIG, CURSE, BEAST, REBORN, WARRIOR, WATER, BIG5, BEAVER_WARRIOR);
 
     /** Duel avec toutes les extensions jusqu'à LON ; {@code cards} = les cartes connues du test. */
-    static DuelEngine engine(List<CardData> cards) {
+    static DuelEngine engine(List<CardData> cards) { return engine(cards, 43L); }
+
+    static DuelEngine engine(List<CardData> cards, long seed) {
         CardScriptRegistry s = new CardScriptRegistry();
         LobScripts.registerAll(s);
         MrdScripts.registerAll(s);
         MrlScripts.registerAll(s);
         PsvScripts.registerAll(s);
         LonScripts.registerAll(s);
-        DuelEngine e = new DuelEngine(mapRepo(cards.toArray(CardData[]::new)), s, DuelConfig.STANDARD, 43L);
+        DuelEngine e = new DuelEngine(mapRepo(cards.toArray(CardData[]::new)), s, DuelConfig.STANDARD, seed);
         e.start(deckOf(BEAVER_WARRIOR, 40), deckOf(BEAVER_WARRIOR, 40), 0);
         return e;
     }

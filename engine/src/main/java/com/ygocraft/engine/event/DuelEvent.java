@@ -66,4 +66,6 @@ public sealed interface DuelEvent {
     record EffectDamage(int player, int amount, int sourceUid) implements DuelEvent {}
     /** Le tour de {@code player} est sauté (ex. Gamble) : l'adversaire rejoue. */
     record TurnSkipped(int player) implements DuelEvent {}
+    /** Dé à 6 faces lancé par un effet de {@code player}. */
+    record DiceRolled(int player, int value) implements DuelEvent {}
 }
