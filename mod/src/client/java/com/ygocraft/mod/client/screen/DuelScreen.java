@@ -79,7 +79,16 @@ public final class DuelScreen extends Screen {
 
     public DuelScreen() { super(Component.translatable("ygocraft.ui.duel.title")); }
 
-    @Override protected void init() { layout = new DuelLayout(width, height); }
+    @Override
+    protected void init() {
+        layout = new DuelLayout(width, height);
+        // recherche des longues listes d'options (Type, nom de carte…) : dessinée à la main, au-dessus du panneau
+        optionSearch = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 160, 14, Component.translatable("ygocraft.binder.search"));
+        optionSearch.setHint(Component.translatable("ygocraft.binder.search"));
+        optionSearch.setResponder(text -> optionScroll = 0);
+        optionSearch.visible = false;
+        addWidget(optionSearch);
+    }
     @Override public boolean isPauseScreen() { return false; }          // le serveur intégré doit continuer (bot, délais)
     @Override public boolean shouldCloseOnEsc() { return true; }         // rouvert automatiquement quand on doit agir
 
@@ -96,6 +105,7 @@ public final class DuelScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
         ClientImages.get().tickRenderThread();          // uploads GPU bornés (quelques images par image)
         buttons.clear();
+        optionPrompt = null;
         cardRects.clear();
         DuelView v = duel.view();
         if (v == null || layout == null) {
@@ -107,6 +117,7 @@ public final class DuelScreen extends Screen {
                 layout.myHand.y() + layout.cardH, FIELD);
 
         drawSlots(g);
+        drawBlockedZones(g, v, me);
         layoutCards(v, me);
         consumeEvents();
         hoveredUid = -1;
@@ -125,6 +136,13 @@ public final class DuelScreen extends Screen {
             g.nextStratum();
             drawSelectPanel(g, mouseX, mouseY);
             drawPanelDetail(g, mouseX, mouseY);          // effet, ATK…
+        }
+        if (optionPrompt != null) {
+            g.nextStratum();
+            drawOptionPanel(g, mouseX, mouseY, partialTick);
+        } else if (optionSearch.visible) {
+            optionSearch.visible = false;
+            optionSearch.setFocused(false);
         }
         drawReveal(g, mouseX, mouseY);
         if (duel.closed() != null) { g.nextStratum(); drawEnd(g, duel.closed(), me); }
@@ -161,6 +179,20 @@ public final class DuelScreen extends Screen {
                 g.pose().scale(s, s);
                 g.centeredText(font, label, 0, 0, ban ? 0xFF8A72C0 : 0xFF4A5570);
                 g.pose().popMatrix();
+            }
+        }
+    }
+
+    /** Zones Monstre inutilisables (Ground Collapse, Dimensionhole) : fond rouge et croix. */
+    private void drawBlockedZones(GuiGraphicsExtractor g, DuelView v, int me) {
+        for (DuelView.Marker m : v.markers()) {
+            if (!m.key().equals(DuelView.BLOCKED_ZONES)) continue;
+            for (int bit = 0; bit < 10; bit++) {
+                if ((m.value() >> bit & 1) == 0) continue;
+                Rect r = layout.slot(bit / 5 == me, ZoneType.MONSTER_ZONE, bit % 5);
+                g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x60A01818);
+                g.outline(r.x(), r.y(), r.w(), r.h(), RED);
+                g.centeredText(font, "\u2716", r.x() + r.w() / 2, r.y() + r.h() / 2 - 4, RED);
             }
         }
     }
@@ -296,6 +328,8 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
             case "shown_type" -> "Type";
+            case "shown_name" -> "\u2718";
+            case DuelView.BLOCKED_ZONES -> "\u2716";
             default -> "\u00D7" + m.value();
         };
     }
@@ -318,6 +352,8 @@ public final class DuelScreen extends Screen {
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
     private static Object markerValue(DuelView.Marker m) {
+        if (m.key().equals("shown_name")) return optionLabel("card:" + m.value());
+        if (m.key().equals(DuelView.BLOCKED_ZONES)) return Integer.bitCount(m.value());
         var races = com.ygocraft.engine.card.MonsterRace.values();
         if (!m.key().equals("shown_type") || m.value() < 1 || m.value() > races.length) return m.value();
         return Component.translatable("ygocraft.race." + races[m.value() - 1].name().toLowerCase(java.util.Locale.ROOT));
@@ -587,6 +623,10 @@ public final class DuelScreen extends Screen {
     /** Molette sur le panneau de détail : fait défiler le texte de la carte. */
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (optionPrompt != null) {
+            optionScroll = (int) Math.max(0, Math.min(optionMaxScroll, optionScroll - Math.signum(scrollY) * 2));
+            return true;
+        }
         if (layout != null && layout.detailPanel.contains(mouseX, mouseY) && detailMaxScroll > 0) {
             detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
             return true;
@@ -631,7 +671,8 @@ public final class DuelScreen extends Screen {
         // choix d'OPTION pendant la résolution (Attaque / Défense, Pile / Face…) : un bouton par option
         if (prompt != null && prompt.kind() == PromptKind.SELECT && !prompt.activatable().isEmpty()
                 && prompt.activatable().getFirst().effectKey().startsWith("opt:")) {
-            if (prompt.seq() != answeredSeq) {
+            if (prompt.seq() != answeredSeq && prompt.activatable().size() > SHORT_OPTIONS) optionPrompt = prompt;   // panneau au centre
+            else if (prompt.seq() != answeredSeq) {
                 g.fill(box.x(), box.y(), box.x() + box.w(), box.y() + box.h(), PANEL);
                 g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
                 int oy = wrap(g, Component.translatable(prompt.trigger()), box.x() + 4, box.y() + 4, box.w() - 8, GOLD) + 6;
@@ -700,6 +741,97 @@ public final class DuelScreen extends Screen {
             autoPassAt = System.currentTimeMillis() + ui.autoPassDelayMs();
         }
         drawCardActions(g, v, me, prompt);
+    }
+
+    /** Au-delà, les boutons ne tiennent pas dans la colonne de droite : panneau central avec recherche et défilement. */
+    private static final int SHORT_OPTIONS = 6;
+    private net.minecraft.client.gui.components.EditBox optionSearch;
+    private DuelPrompt optionPrompt;              // longue liste d'options affichée en ce moment (null = aucune)
+    private int optionScroll, optionMaxScroll, optionSeq = -1;
+
+    /** Texte d'une option : « card:ID » = nom de la carte dans la langue choisie, sinon une clé de traduction. */
+    private static Component optionLabel(String key) {
+        if (!key.startsWith("card:")) return Component.translatable(key);
+        CardInfo info = info(Long.parseLong(key.substring(5)));
+        return Component.literal(info == null ? "#" + key.substring(5) : info.name());
+    }
+
+    /** La recherche marche en français et en anglais pour les noms de cartes. */
+    private static boolean optionMatches(String key, String query) {
+        if (query.isEmpty() || optionLabel(key).getString().toLowerCase(java.util.Locale.ROOT).contains(query)) return true;
+        if (!key.startsWith("card:")) return false;
+        long id = Long.parseLong(key.substring(5));
+        for (String lang : List.of("fr", "en")) {
+            CardInfo info = ClientCardData.get(id, lang);
+            if (info != null && info.name().toLowerCase(java.util.Locale.ROOT).contains(query)) return true;
+        }
+        return false;
+    }
+
+    private List<ActivatableEffect> optionCache = List.of();
+    private String optionCacheKey = "";
+
+    /** Options filtrées et triées par nom (recalculées seulement quand la recherche ou l'invite change). */
+    private List<ActivatableEffect> shownOptions() {
+        String query = optionSearch.getValue().strip().toLowerCase(java.util.Locale.ROOT);
+        String key = optionPrompt.seq() + ":" + query;
+        if (!key.equals(optionCacheKey)) {
+            optionCacheKey = key;
+            optionCache = optionPrompt.activatable().stream().filter(e -> optionMatches(e.effectKey().substring(4), query))
+                    .sorted(Comparator.comparing(e -> optionLabel(e.effectKey().substring(4)).getString(), String.CASE_INSENSITIVE_ORDER)).toList();
+        }
+        return optionCache;
+    }
+
+    private void drawOptionPanel(GuiGraphicsExtractor g, int mx, int my, float partialTick) {
+        buttons.clear();                                         // rien n'est cliquable sous le panneau
+        if (optionSeq != optionPrompt.seq()) {
+            optionSeq = optionPrompt.seq();
+            optionScroll = 0;
+            optionSearch.setValue("");
+        }
+        int pw = Math.min(width - 16, 420), ph = Math.min(height - 16, 230), px = (width - pw) / 2, py = (height - ph) / 2;
+        g.fill(0, 0, width, height, 0x90000000);
+        g.fill(px, py, px + pw, py + ph, 0xF0101420);
+        g.outline(px, py, pw, ph, GOLD);
+        g.centeredText(font, Component.translatable(optionPrompt.trigger()), width / 2, py + 6, GOLD);
+        optionSearch.visible = true;
+        optionSearch.setX(px + 10);
+        optionSearch.setY(py + 20);
+        optionSearch.setWidth(pw - 20);
+        optionSearch.extractRenderState(g, mx, my, partialTick);
+        List<ActivatableEffect> shown = shownOptions();
+        int top = py + 40, rowH = 18, cols = Math.max(1, (pw - 20) / 130), colW = (pw - 20) / cols;
+        int rows = Math.max(1, (ph - 46) / rowH);
+        optionMaxScroll = Math.max(0, (shown.size() + cols - 1) / cols - rows);
+        optionScroll = Math.max(0, Math.min(optionScroll, optionMaxScroll));
+        int seqNow = optionPrompt.seq();
+        for (int i = optionScroll * cols; i < Math.min(shown.size(), (optionScroll + rows) * cols); i++) {
+            ActivatableEffect e = shown.get(i);
+            Rect r = new Rect(px + 10 + (i % cols) * colW, top + (i / cols - optionScroll) * rowH, colW - 4, rowH - 2);
+            String full = optionLabel(e.effectKey().substring(4)).getString();
+            String text = font.width(full) <= r.w() - 6 ? full : font.plainSubstrByWidth(full, r.w() - 12) + "\u2026";
+            buttons.add(new UiButton(r, Component.literal(text), () -> { answeredSeq = seqNow; send(new Action.Select(List.of(e.uid()))); }));
+        }
+        drawButtons(g, mx, my);
+        if (optionMaxScroll > 0) {                                // barre de défilement
+            int track = rows * rowH - 2, bar = Math.max(8, track * rows / (rows + optionMaxScroll));
+            int by = top + (track - bar) * optionScroll / optionMaxScroll;
+            g.fill(px + pw - 8, top, px + pw - 5, top + track, 0xFF262A33);
+            g.fill(px + pw - 8, by, px + pw - 5, by + bar, GOLD);
+        }
+    }
+
+    /** Pour les tests : textes des options affichées (page visible du panneau), et recherche. */
+    public List<String> testShownOptions() {
+        return optionPrompt == null ? List.of() : shownOptions().stream().map(e -> optionLabel(e.effectKey().substring(4)).getString()).toList();
+    }
+    public void testOptionSearch(String text) { optionSearch.setValue(text); }
+    /** Pour les tests : répond par le clic sur la première option affichée. */
+    public boolean testClickFirstOption() {
+        if (optionPrompt == null || buttons.isEmpty()) return false;
+        buttons.getFirst().onClick().run();
+        return true;
     }
 
     /**
@@ -1195,6 +1327,10 @@ public final class DuelScreen extends Screen {
         double x = event.x(), y = event.y();
         for (UiButton b : List.copyOf(buttons)) {
             if (b.rect().contains(x, y)) { b.onClick().run(); return true; }
+        }
+        if (optionPrompt != null) {                                  // longue liste d'options : seuls ses boutons et la recherche
+            super.mouseClicked(event, doubleClick);
+            return true;
         }
         if (revealRect != null && revealRect.contains(x, y)) { reveals.pollFirst(); return true; }   // carte révélée : fermer
         if (mode == Mode.PILE_VIEW) {                                 // consultation : un clic hors du panneau le ferme

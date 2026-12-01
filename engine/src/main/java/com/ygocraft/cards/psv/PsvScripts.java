@@ -40,6 +40,7 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Extermination, The Shallow Grave, Earthshaker, Respect Play, The Eye of Truth, Inspection, Gust, Driving Snow.</p>
  * <p>Lot H : Lightforce Sword, Appropriate, Forced Requisition, The Regulation of Tribe, Cold Wave, Shift, Infinite
  * Dismissal.</p>
+ * <p>Lot I : Mirror Wall, DNA Surgery, Light of Intervention, Prohibition, Dimensionhole, Ground Collapse.</p>
  */
 public final class PsvScripts {
     private PsvScripts() {}
@@ -56,6 +57,7 @@ public final class PsvScripts {
         registerBatchF(r);
         registerBatchG(r);
         registerBatchH(r);
+        registerBatchI(r);
     }
 
     static final long BUBONIC_VERMIN = 6104968L;
@@ -670,11 +672,11 @@ public final class PsvScripts {
         add(r, new SimpleScript(296499L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
                     int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
-                    if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "shown_type", race + 1);
+                    if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[race]);
                 }).build(),
                 EffectDefinition.builder("regulation", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
-                                && c.isFaceUp() && c.data.monster().race().ordinal() + 1 == ctx.cardCounter(ctx.source(), "shown_type")).build(),
+                                && c.isFaceUp() && ctx.race(c) == ctx.declaredType(ctx.source())).build(),
                 EffectDefinition.builder("upkeep", EffectType.TRIGGER)
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                         .resolve(ctx -> {
@@ -705,6 +707,73 @@ public final class PsvScripts {
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
                                 && p.phase() == com.ygocraft.engine.phase.Phase.END && !dismissed(ctx).isEmpty())
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) dismissed(ctx).forEach(ctx::destroy); }).build())));
+    }
+
+    /** Lot I : Types modifiés, zones bloquées, monstres face verso interdits, nom de carte déclaré. */
+    static void registerBatchI(CardScriptRegistry r) {
+        // Mirror Wall — Each of your opponent's monsters that conducted an attack while this card was face-up on the field
+        // has its ATK halved as long as this card remains on the field. During each of your Standby Phases, pay 2000 LP or
+        // destroy this card. (Piège Continu ; activable pendant une attaque : l'attaquant est concerné)
+        add(r, new SimpleScript(22359980L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().build(),
+                EffectDefinition.builder("wall", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.HALVE_ATK, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
+                                && c.controller() == ctx.opponent() && ctx.attackedWhileFaceUp(c, ctx.source())).build(),
+                EffectDefinition.builder("upkeep", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            boolean canPay = ctx.state().player(ctx.controller()).lifePoints() > 2000;
+                            int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                                    List.of("ygocraft.option.pay_2000", "ygocraft.option.destroy_card")) : 1;
+                            if (choice == 0) ctx.payLifePoints(2000); else ctx.destroy(ctx.source());
+                        }).build())));
+        // DNA Surgery — Activate this card by declaring 1 Monster Type. All face-up monsters on the field become that Type.
+        add(r, new SimpleScript(74701381L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
+                    if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[race]);
+                }).build(),
+                EffectDefinition.builder("surgery", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> true).build())));
+        // Light of Intervention — While this card is on the field, Monster Cards cannot be Set or flipped face-down. If a
+        // Monster Card would be Set, it must be Normal Summoned in face-up Defense Position.
+        add(r, new SimpleScript(62867251L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("light", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.NO_FACE_DOWN_MONSTERS, (ctx, c) -> false).build())));
+        // Prohibition — Activate by declaring 1 card name. Cards with that name, and their effects, cannot be used. Cards
+        // already on the field are not affected (including face-down cards).
+        add(r, new SimpleScript(43711255L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).condition(ctx -> !ctx.allCardNames().isEmpty()).resolve(ctx -> {
+                    List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
+                    int i = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name",
+                            all.stream().map(c -> "card:" + c.id()).toList());
+                    if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "shown_name", (int) all.get(i).id());
+                }).build(),
+                EffectDefinition.builder("prohibition", EffectType.CONTINUOUS)
+                        .restriction(EffectParts.RestrictionKind.PROHIBITED,
+                                (ctx, c) -> c.data.id() == ctx.cardCounter(ctx.source(), "shown_name")).build())));
+        // Dimensionhole — Select 1 monster on your side of the field and remove it from play until your next Standby
+        // Phase. While the monster is removed from play, its Monster Card Zone cannot be used.
+        add(r, SimpleScript.of(22959079L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
+                        && c.controller() == ctx.controller()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banishUntilNextStandby(ctx.target(0), ctx.controller()); })
+                .build()));
+        // Ground Collapse — Select 2 Main Monster Zones on the field. Neither player can use the selected zones. You
+        // cannot select a zone that is occupied by a Monster Card.
+        add(r, SimpleScript.of(90502999L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.freeMonsterZoneCodes().size() >= 2)
+                .resolve(ctx -> {
+                    List<Integer> free = new java.util.ArrayList<>(ctx.freeMonsterZoneCodes());
+                    if (free.size() < 2) return;
+                    List<Integer> chosen = new java.util.ArrayList<>();
+                    for (int n = 0; n < 2; n++)
+                        chosen.add(free.remove(ctx.chooseOption(ctx.controller(), "ygocraft.select.block_zone",
+                                free.stream().map(z -> "ygocraft.option.zone." + (z / 5 == ctx.controller() ? "mine" : "theirs") + "." + (z % 5 + 1)).toList())));
+                    if (faceUpOnField(ctx.source())) ctx.blockMonsterZones(ctx.source(), chosen);
+                }).build()));
     }
 
     private static boolean opponentEffectDraw(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) {
@@ -897,7 +966,7 @@ public final class PsvScripts {
         int dragons = 0;
         int opp = 1 - ctx.source().controller();
         for (CardInstance m : ctx.state().player(opp).monsters())
-            if (m.isFaceUp() && m.data.monster().race() == MonsterRace.DRAGON) dragons++;
+            if (m.isFaceUp() && ctx.race(m) == MonsterRace.DRAGON) dragons++;
         for (CardInstance c : ctx.state().player(opp).graveyard())
             if (c.data.isMonster() && c.data.monster().race() == MonsterRace.DRAGON) dragons++;
         return 500 * dragons;
@@ -905,7 +974,7 @@ public final class PsvScripts {
 
     private static List<CardInstance> myFaceUpMachines(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.isFaceUp() && m.data.monster().race() == MonsterRace.MACHINE).toList();
+                .filter(m -> m.isFaceUp() && ctx.race(m) == MonsterRace.MACHINE).toList();
     }
 
     /** Monstres que l'on peut sacrifier pour Insect Imitation : ceux dont le Niveau + 1 existe en Insecte dans le Deck. */

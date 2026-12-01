@@ -58,9 +58,17 @@ public final class PlayerState {
         return out;
     }
 
+    int blockedMonsterZones;                                 // bit i = zone Monstre principale i inutilisable
+
+    /** Zone Monstre principale rendue inutilisable par un effet (Ground Collapse, Dimensionhole). */
+    public boolean monsterZoneBlocked(int i) { return i < MONSTER_ZONES && (blockedMonsterZones >> i & 1) != 0; }
+
+    /** Zone Monstre libre ET utilisable. */
+    public boolean monsterZoneUsable(int i) { return monsterZones[i] == null && !monsterZoneBlocked(i); }
+
     /** Première zone Monstre PRINCIPALE libre (-1 si aucune). */
     public int freeMonsterZone() {
-        for (int i = 0; i < MONSTER_ZONES; i++) if (monsterZones[i] == null) return i;
+        for (int i = 0; i < MONSTER_ZONES; i++) if (monsterZoneUsable(i)) return i;
         return -1;
     }
 

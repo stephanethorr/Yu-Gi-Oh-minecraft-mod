@@ -284,6 +284,7 @@ public final class DuelBot {
     }
 
     private List<Integer> select(PendingDecision.SelectCards x) {
+        if (x.isOption() && x.candidates().size() > 6) return List.of(rng.nextInt(x.candidates().size()));   // Type, nom, zone déclarés
         if (level != BotDifficulty.BEGINNER) return x.candidates().subList(0, x.min());
         List<Integer> c = new ArrayList<>(x.candidates());
         java.util.Collections.shuffle(c, new java.util.Random(rng.nextLong()));

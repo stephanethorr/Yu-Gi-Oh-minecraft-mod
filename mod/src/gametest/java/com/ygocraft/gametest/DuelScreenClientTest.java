@@ -1267,5 +1267,38 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys()).contains("ygocraft.ui.action.attack_direct"))
             throw new AssertionError("Bouton « Attaque directe » absent");
         ctx.takeScreenshot("16_attaque_directe");
+
+        // longues listes (Type, nom de carte déclaré) : panneau avec recherche ; zones Monstre bloquées
+        ctx.runOnClient(mc -> {
+            ((DuelScreen) mc.gui.screen()).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(scene.apply("MAIN1", java.util.List.of(new com.ygocraft.engine.state.DuelView.Marker(
+                    9031, com.ygocraft.engine.state.DuelView.BLOCKED_ZONES, 1 << (5 * me) | 1 << (5 * opp + 4)))));
+            YgoClientNetworking.DUEL.apply(optionPrompt(1001, "ygocraft.select.declare_type", java.util.Arrays
+                    .stream(com.ygocraft.engine.card.MonsterRace.values())
+                    .map(r -> "ygocraft.race." + r.name().toLowerCase(java.util.Locale.ROOT)).toList()));
+        });
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("17_declarer_un_type");
+        int types = com.ygocraft.engine.card.MonsterRace.values().length;
+        int typesShown = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testShownOptions()).size();
+        if (typesShown != types) throw new AssertionError("Types proposés : " + typesShown + " au lieu de " + types);
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(1002, "ygocraft.select.declare_name",
+                java.util.List.of(reborn, pot, blueEyes, darkMagician, beaver, ooguchi, 54652250L, 4206964L).stream().map(id -> "card:" + id).toList())));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testOptionSearch("magicien"));   // nom français, interface en anglais
+        ctx.waitTicks(10);
+        var found = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testShownOptions());
+        if (!found.equals(java.util.List.of("Dark Magician"))) throw new AssertionError("Recherche « magicien » : " + found);
+        ctx.takeScreenshot("18_declarer_un_nom");
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of())));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("19_zones_bloquees");
+    }
+
+    private static com.ygocraft.core.protocol.Message.DuelPrompt optionPrompt(int seq, String title, java.util.List<String> keys) {
+        return new com.ygocraft.core.protocol.Message.DuelPrompt(YgoClientNetworking.DUEL.duelId(), seq, PromptKind.SELECT,
+                YgoClientNetworking.DUEL.bottomPlayer(), title, false, java.util.stream.IntStream.range(0, keys.size())
+                .mapToObj(i -> new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(i, "opt:" + keys.get(i), 1, 1, java.util.List.of()))
+                .toList(), 60);
     }
 }

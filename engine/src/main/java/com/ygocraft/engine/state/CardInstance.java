@@ -46,7 +46,8 @@ public final class CardInstance {
     public ZoneType zone() { return zone; }
     public int sequence() { return sequence; }
     public BattlePosition position() { return position; }
-    public boolean isFaceUp() { return zone == ZoneType.MONSTER_ZONE ? position.isFaceUp() : faceUp; }
+    /** Un monstre en cours de placement n'a pas encore de position : il compte comme face verso. */
+    public boolean isFaceUp() { return zone == ZoneType.MONSTER_ZONE ? position != null && position.isFaceUp() : faceUp; }
     public int turnPlaced() { return turnPlaced; }
     public boolean summonedThisTurn() { return summonedThisTurn; }
     public boolean positionChangedThisTurn() { return positionChangedThisTurn; }

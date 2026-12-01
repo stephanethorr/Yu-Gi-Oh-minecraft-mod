@@ -294,7 +294,7 @@ public final class MrdScripts {
         // --- Équipements ---------------------------------------------------------------------------------------------
         // Paralyzing Potion : A non Machine-Type monster equipped with this card cannot attack.
         add(r, new SimpleScript(50152549L, List.of(
-                equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.monster().race() != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
+                equipActivation(Filters.faceUpMonster().and((ctx, c) -> ctx.race(c) != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
                 EffectDefinition.builder("paralyze", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
         // Stim-Pack : The equipped monster gains 700 ATK. During each of your Standby Phases, it loses 200 ATK.
@@ -305,7 +305,7 @@ public final class MrdScripts {
                         .resolve(ctx -> ctx.adjustEquipBonus(ctx.source(), -200, 0)).build())));
         // Germ Infection : equip only to a non Machine-Type monster ; its ATK decreases by 300 at each of its Standby Phases.
         add(r, new SimpleScript(24668830L, List.of(
-                equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.monster().race() != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
+                equipActivation(Filters.faceUpMonster().and((ctx, c) -> ctx.race(c) != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
                 EffectDefinition.builder("germ", EffectType.TRIGGER)
                         .when((ctx, e) -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
@@ -355,7 +355,7 @@ public final class MrdScripts {
                         if (jar.data.id() == 50045299L && jar.isFaceUp() && ctx.destroy(jar)) any = true;
                     if (!any) return;
                     for (CardInstance m : ctx.state().monstersOnField())
-                        if (m.isFaceUp() && m.data.monster().race() == com.ygocraft.engine.card.MonsterRace.DRAGON)
+                        if (m.isFaceUp() && ctx.race(m) == com.ygocraft.engine.card.MonsterRace.DRAGON)
                             ctx.changePosition(m, BattlePosition.FACE_UP_ATTACK);
                 }).build()));
         // Big Eye — FLIP: Look at up to 5 cards from the top of your Deck, then place them on top in any order.
@@ -412,13 +412,13 @@ public final class MrdScripts {
         // Electric Lizard : A non Zombie-Type monster attacking this card cannot attack on its following turn.
         add(r, SimpleScript.of(55875323L, EffectDefinition.builder("shock", EffectType.CONTINUOUS)
                 .afterBeingAttacked((ctx, atk) -> {
-                    if (atk.data.monster().race() != MonsterRace.ZOMBIE) ctx.forbidAttackUntilTurn(atk, ctx.state().turnNumber() + 2);
+                    if (ctx.race(atk) != MonsterRace.ZOMBIE) ctx.forbidAttackUntilTurn(atk, ctx.state().turnNumber() + 2);
                 }).build()));
         // Steel Scorpion : A non Machine-Type monster attacking this card is destroyed at the End Phase of your
         // opponent's 2nd turn after the attack.
         add(r, SimpleScript.of(13599884L, EffectDefinition.builder("venom", EffectType.CONTINUOUS)
                 .afterBeingAttacked((ctx, atk) -> {
-                    if (atk.data.monster().race() != MonsterRace.MACHINE) ctx.destroyAtEndPhaseOfTurn(atk, ctx.state().turnNumber() + 4);
+                    if (ctx.race(atk) != MonsterRace.MACHINE) ctx.destroyAtEndPhaseOfTurn(atk, ctx.state().turnNumber() + 4);
                 }).build()));
         // Shield & Sword : Switch the original ATK and DEF of all face-up monsters currently on the field, until the end of this turn.
         add(r, spell(52097679L, ctx -> ctx.state().monstersOnField().stream().anyMatch(CardInstance::isFaceUp), Targeting.NONE,

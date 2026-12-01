@@ -150,6 +150,14 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_EFFECT,
         /** … ne peuvent pas être DÉTRUITES au combat (les dommages de combat sont quand même infligés) */
         CANNOT_BE_DESTROYED_BY_BATTLE,
+        /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */
+        HALVE_ATK,
+        /** les monstres ne peuvent être ni Posés ni retournés face verso (Light of Intervention) ; filtre non utilisé */
+        NO_FACE_DOWN_MONSTERS,
+        /** hors du Terrain, les cartes concernées et leurs effets ne peuvent pas être utilisés (Prohibition) */
+        PROHIBITED,
+        /** les monstres face recto concernés ont le Type déclaré par la carte source (DNA Surgery, voir declareType) */
+        BECOMES_DECLARED_TYPE,
         /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
         NEGATE_TRAPS,
         /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */

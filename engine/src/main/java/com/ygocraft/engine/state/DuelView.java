@@ -25,6 +25,9 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
      * Information publique attachée à une carte : {@code key} = type (clé de traduction {@code ygocraft.ui.marker.<key>}),
      * {@code value} = nombre affiché (tours restants, n° de tour, compteur).
      */
+    /** Zones Monstre bloquées par une carte : bits 0-4 = joueur 0, bits 5-9 = joueur 1 (valeur du marqueur). */
+    public static final String BLOCKED_ZONES = "blocked_zones";
+
     public record Marker(int uid, String key, int value) {
         /** Swords of Revealing Light… : tours adverses restants avant le Cimetière. */
         public static final String TURNS_LEFT = "turns_left";

@@ -21,6 +21,12 @@ public interface CardCatalog extends CardRepository {
     /** Toutes les impressions d'une extension (pour les boosters). */
     List<CardPrinting> printingsInSet(String setCode);
 
+    /** Chaque carte une seule fois, même imprimée dans plusieurs extensions (ordre stable : par ID). */
+    @Override default List<com.ygocraft.engine.card.CardData> all() {
+        return sets().stream().flatMap(s -> printingsInSet(s.code()).stream()).map(CardPrinting::cardId).distinct().sorted()
+                .map(this::find).flatMap(Optional::stream).toList();
+    }
+
     /** Noms de la carte dans toutes les langues connues (recherche du Classeur) ; par défaut le nom anglais. */
     default List<String> names(long cardId) { return find(cardId).map(c -> List.of(c.name())).orElse(List.of()); }
 }

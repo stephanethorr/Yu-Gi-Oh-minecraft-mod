@@ -46,7 +46,7 @@ public final class ExtraDeckZones {
         Set<Integer> out = new LinkedHashSet<>();
         Set<Integer> linked = linkedMainZones(state, player, leaving);
         for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) {
-            if (occupied(ps.monsterZone(i), leaving)) continue;
+            if (occupied(ps.monsterZone(i), leaving) || ps.monsterZoneBlocked(i)) continue;
             if (!restricted || linked.contains(i)) out.add(i);
         }
         boolean usesEmz = occupied(ps.monsterZone(PlayerState.EMZ_LEFT), leaving) || occupied(ps.monsterZone(PlayerState.EMZ_RIGHT), leaving);

@@ -69,6 +69,25 @@ public interface EffectContext {
     void banishFaceDown(CardInstance c);
     /** La carte (là où elle est maintenant) revient dans la main de son propriétaire à la {@code n}-ième Standby Phase de {@code player}. */
     void returnToHandAtStandby(CardInstance c, int player, int n);
+    /** Type actuel du monstre (effets comme DNA Surgery compris). */
+    com.ygocraft.engine.card.MonsterRace race(CardInstance c);
+    /** La carte source retient ce Type, visible par les deux joueurs ; avec BECOMES_DECLARED_TYPE, le dernier déclaré l'emporte. */
+    void declareType(com.ygocraft.engine.card.MonsterRace race);
+    /** Type déclaré par cette carte, ou null. */
+    com.ygocraft.engine.card.MonsterRace declaredType(CardInstance c);
+    /** Toutes les cartes dont le nom peut être déclaré. */
+    List<com.ygocraft.engine.card.CardData> allCardNames();
+    /** Ce monstre a-t-il attaqué (ou attaque-t-il) pendant que {@code card} était face recto ? */
+    boolean attackedWhileFaceUp(CardInstance monster, CardInstance card);
+    /** Zones Monstre principales libres et utilisables : 0-4 = joueur 0, 5-9 = joueur 1. */
+    List<Integer> freeMonsterZoneCodes();
+    /** Rend ces zones inutilisables tant que {@code card} reste là où elle est (face recto et non annulée sur le Terrain). */
+    void blockMonsterZones(CardInstance card, List<Integer> codes);
+    /**
+     * Bannit un monstre jusqu'à la prochaine Standby Phase de {@code player} : il revient dans SA zone, inutilisable
+     * en attendant, dans la même position (ce n'est pas une Invocation).
+     */
+    void banishUntilNextStandby(CardInstance c, int player);
     /** Cette pioche vient d'un effet (pas de la pioche normale de la Draw Phase). */
     boolean drawnByEffect(DuelEvent.CardDrawn e);
     /** Ce monstre a été Invoqué Normalement (Sacrifice compris) ou par Flip ce tour-ci. */

@@ -62,6 +62,6 @@ public final class Filters {
 
     public static CardFilter race(MonsterRace first, MonsterRace... more) {
         Set<MonsterRace> set = EnumSet.of(first, more);
-        return (ctx, c) -> c.data.isMonster() && set.contains(c.data.monster().race());
+        return (ctx, c) -> c.data.isMonster() && set.contains(ctx.race(c));
     }
 }
