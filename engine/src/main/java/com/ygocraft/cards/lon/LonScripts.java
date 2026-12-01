@@ -2,6 +2,8 @@ package com.ygocraft.cards.lon;
 
 import com.ygocraft.cards.mrl.MrlScripts;
 import com.ygocraft.engine.card.Attribute;
+import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.card.MonsterData;
 import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
@@ -38,6 +40,7 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Jowgen, The Last Warrior, Summoner of Illusions, Supply, De-Fusion.</p>
  * <p>Lot D : Chosen One, Mask of Dispel, Tornado Wall, Scroll of Bewitchment, Dreamsprite, Collected Power, Dark Spirit of
  * the Silent, Skull Lair, Destruction Punch, Blind Destruction, Ekibyo Drakmord, Destiny Board et ses 4 messages.</p>
+ * <p>Lot E : Jam Breeding Machine (Jetons), Fusion Gate, Bait Doll, Spirit Elimination (LON complète).</p>
  */
 public final class LonScripts {
     private LonScripts() {}
@@ -50,6 +53,7 @@ public final class LonScripts {
         registerBatchB(r);
         registerBatchC(r);
         registerBatchD(r);
+        registerBatchE(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -378,9 +382,8 @@ public final class LonScripts {
         // Bazoo the Soul-Eater — Once per turn: You can banish up to 3 monsters from your Graveyard; this card gains 300
         // ATK for each, until the end of your opponent's turn.
         add(r, SimpleScript.of(40133511L, EffectDefinition.builder("souls", EffectType.IGNITION).oncePerTurn()
-                .cost(EffectParts.Cost.chooseUpTo("ygocraft.select.banish_graveyard", ctx -> ctx.canBanishFromGraveyard()
-                                ? ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster()).toList() : List.of(),
-                        3, (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::banish); }))
+                .cost(EffectParts.Cost.chooseUpTo("ygocraft.select.banish_graveyard",
+                        ctx -> ctx.banishableGraveyardMonsters((x, c) -> true), 3, (ctx, chosen) -> { ctx.setCostValue(chosen.size()); chosen.forEach(ctx::banish); }))
                 .resolve(ctx -> {
                     if (faceUpOnField(ctx.source()))
                         ctx.modifyStatsUntil(ctx.source(), 300 * ctx.costValue(), 0, EffectContext.Until.END_OF_NEXT_TURN);
@@ -611,6 +614,45 @@ public final class LonScripts {
                                     .anyMatch(b -> b.data.id() == DESTINY_BOARD && b.isFaceUp())).build())));
     }
 
+    /** Jeton Slime (Aqua / EAU / Niveau 1 / 500 / 500). */
+    public static final CardData SLIME_TOKEN = CardData.monster(21770261L, "Slime Token", new MonsterData(MonsterFrame.NORMAL,
+            java.util.Set.of(), Attribute.WATER, MonsterRace.AQUA, 1, 500, 500), "");
+
+    static void registerBatchE(CardScriptRegistry r) {
+        // Jam Breeding Machine — During each of your Standby Phases: Special Summon 1 "Slime Token" in Attack Position. You
+        // cannot Summon any monsters, except "Slime Tokens" (but you can Set).
+        add(r, new SimpleScript(21770260L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("breed", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            if (faceUpOnField(ctx.source())) ctx.specialSummonToken(SLIME_TOKEN, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
+                        }).build(),
+                EffectDefinition.builder("only", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CONTROLLER_CANNOT_SUMMON, (ctx, c) -> false).build())));
+        // Fusion Gate — While this card is on the field: the turn player can Fusion Summon 1 Fusion Monster, by banishing
+        // Fusion Materials listed on it from their hand or field. (effet de Magie, utilisable par les deux joueurs)
+        add(r, new SimpleScript(33550694L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("gate", EffectType.IGNITION).eitherPlayer()
+                        .condition(com.ygocraft.cards.lob.LobScripts::canFuse)
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) com.ygocraft.cards.lob.LobScripts.fuse(ctx, true); }).build())));
+        // Bait Doll — Target 1 Set card in the Spell & Trap Zone; reveal it, force its activation if it is a Trap, then
+        // negate its effect if the activation timing is incorrect, and destroy it. (Otherwise return it face-down.) When
+        // this card resolves, shuffle it into the Deck.
+        add(r, spell(7165085L, Condition.ALWAYS, Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE && !c.isFaceUp()
+                && c != ctx.source()), ctx -> {
+            CardInstance t = ctx.target(0);
+            if (ctx.isStillValidTarget(t) && !t.isFaceUp()) {
+                ctx.reveal(t);
+                if (t.data.isTrap()) {
+                    if (ctx.timingIsCorrect(t)) ctx.forceActivation(t); else ctx.destroy(t);
+                }
+            }
+            ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner);
+        }));
+        // Spirit Elimination — When monsters in the GY are removed from play, remove monsters on your side of the field
+        // from play as substitutes, until the end of this turn.
+        add(r, spell(69832741L, Condition.ALWAYS, Targeting.NONE, EffectContext::substituteBanishedMonstersThisTurn));
+    }
+
     // ---------------------------------------------------------------- aides
 
     private static List<CardInstance> chosenMonsters(EffectContext ctx) {
@@ -645,8 +687,7 @@ public final class LonScripts {
     }
 
     private static List<CardInstance> myDeadMonsters(EffectContext ctx) {
-        return ctx.canBanishFromGraveyard() ? ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isMonster()).toList()
-                : List.of();
+        return ctx.banishableGraveyardMonsters((x, c) -> true);
     }
 
     /** Skull Lair : bannir autant de monstres de son Cimetière que le Niveau de la cible. */

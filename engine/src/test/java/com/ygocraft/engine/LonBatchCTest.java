@@ -162,6 +162,23 @@ class LonBatchCTest {
     }
 
     @Test
+    void darkNecrofearNeedsThreeFiendsInItsOwnGraveyard() {
+        DuelEngine e = engine();
+        CardInstance necro = inHand(e, NECROFEAR, 0);
+        put(e, FIEND, 0, ZoneType.GRAVEYARD, 0);
+        put(e, FIEND, 0, ZoneType.GRAVEYARD, 0);
+        put(e, LIGHT, 0, ZoneType.GRAVEYARD, 0);
+        put(e, FIEND, 1, ZoneType.GRAVEYARD, 0);
+        assertFalse(procedure(e, 0, necro).accepted(), "2 Démons seulement");
+        put(e, FIEND, 0, ZoneType.GRAVEYARD, 0);
+        ok(procedure(e, 0, necro));
+        drain(e);
+        assertEquals(ZoneType.MONSTER_ZONE, necro.zone());
+        assertTrue(necro.properlySummoned());
+        assertEquals(3, e.state().player(0).banished().size());
+    }
+
+    @Test
     void gilasaurusLetsTheOpponentSummonOnlyWhenItUsedItsProcedure() {
         DuelEngine e = engine();
         CardInstance theirs = put(e, EARTH, 1, ZoneType.GRAVEYARD, 0);

@@ -53,6 +53,7 @@ class LonBatchBTest {
     static final CardData GRADIUS = monster(10992251L, "Gradius", MonsterFrame.NORMAL, Attribute.LIGHT, MonsterRace.MACHINE, 4, 1200, 800);
     static final CardData SPIRITUALISM = CardData.spell(15866454L, "Spiritualism", SpellType.NORMAL, "");
     static final CardData IMPERIAL = CardData.trap(61740673L, "Imperial Order", TrapType.CONTINUOUS, "");
+    static final CardData JAMMER = CardData.trap(77414722L, "Magic Jammer", TrapType.COUNTER, "");
     static final CardData REBORN = CardData.spell(83764718L, "Monster Reborn", SpellType.NORMAL, "");
     static final CardData MST = CardData.spell(5318639L, "Mystical Space Typhoon", SpellType.QUICK_PLAY, "");
     static final CardData POT = CardData.spell(55144522L, "Pot of Greed", SpellType.NORMAL, "");
@@ -61,7 +62,7 @@ class LonBatchBTest {
 
     static DuelEngine engine() {
         return LonBatchATest.engine(List.of(DOOMED, PANTHER, SENTRY, MAIDEN, GUARDIAN, BOX, JAM, DEFENDER, SAFE_RETURN, ZOMBYRA, MARYOKUTAI,
-                RIRYOKU, PHANTOM, DRAGONIC, LASER, GRADIUS, SPIRITUALISM, IMPERIAL, REBORN, MST, POT, WARRIOR, STRONG, BEAVER_WARRIOR));
+                RIRYOKU, PHANTOM, DRAGONIC, LASER, GRADIUS, SPIRITUALISM, IMPERIAL, JAMMER, REBORN, MST, POT, WARRIOR, STRONG, BEAVER_WARRIOR));
     }
 
     /** Tour 3 (joueur 0) : son Guerrier attaque un monstre plus fort et est détruit ; on arrive en Main Phase 2. */
@@ -225,6 +226,23 @@ class LonBatchBTest {
         CardInstance order = faceUp(e, IMPERIAL, 1, 0);
         play(e, 0, inHand(e, SPIRITUALISM, 0));
         assertEquals(ZoneType.HAND, order.zone());
+    }
+
+    @Test
+    void spiritualismAlsoIgnoresACounterTrap() {
+        DuelEngine e = engine();
+        CardInstance jammer = setTrap(e, JAMMER, 1, 0);
+        CardInstance target = setTrap(e, PHANTOM, 1, 1);
+        use(e, 0, inHand(e, SPIRITUALISM, 0), "activate");
+        assertTrue(canActivate(e, 1, jammer));
+        use(e, 1, jammer, "activate");
+        for (int i = 0; i < 10; i++) {                                // coût de Magic Jammer, puis choix de Spiritualism
+            if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
+            else if (e.pendingDecision() instanceof PendingDecision.SelectCards q)
+                ok(e.submit(q.player(), new Action.Select(List.of(q.candidates().contains(target.uid) ? target.uid : q.candidates().getFirst()))));
+            else break;
+        }
+        assertEquals(ZoneType.HAND, target.zone(), "Spiritualism se résout quand même");
     }
 
     @Test

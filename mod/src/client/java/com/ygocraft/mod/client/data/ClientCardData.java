@@ -105,8 +105,15 @@ public final class ClientCardData {
     /** Empreintes SHA-256 des fichiers de cartes déjà chargés (embarqués ou reçus du serveur). */
     private static final java.util.Set<String> knownHashes = new java.util.HashSet<>();
 
+    /** Jetons : jamais dans une extension, mais affichés en duel. */
+    private static final String SLIME_TOKEN = """
+            {"id":21770261,"name":{"en":"Slime Token","fr":"Jeton Slime"},"kind":"monster","frame":"normal","attribute":"WATER",
+             "race":"aqua","level":1,"atk":500,"def":500,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Jam Breeding Machine\\".","fr":"Invoqué Spécialement par l'effet de la carte « Machine à Gelée »."}}""";
+
     private static void load() {
         raw = new HashMap<>();
+        raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {

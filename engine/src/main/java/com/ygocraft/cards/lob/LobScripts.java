@@ -182,18 +182,8 @@ public final class LobScripts {
         // Polymerization : Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand
         // or field as Fusion Material. (choix à la résolution : le monstre Fusion, puis ses matériels)
         r.register(SimpleScript.of(24094653L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .condition(ctx -> !fusionOptions(ctx).isEmpty())
-                .resolve(ctx -> {
-                    List<CardInstance> options = fusionOptions(ctx);
-                    if (options.isEmpty()) return;
-                    CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
-                    List<CardInstance> pool = materialPool(ctx).stream()
-                            .filter(c -> fusion.data.monster().namedMaterials().contains(c.data.id())).toList();
-                    int n = fusion.data.monster().namedMaterials().size();
-                    List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
-                    BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
-                    if (ctx.fusionSummon(fusion, mats)) ctx.summonedInPosition(fusion, pos);   // revérifie tout (matériels, zone)
-                })
+                .condition(LobScripts::canFuse)
+                .resolve(ctx -> fuse(ctx, false))
                 .build()));
 
         // Exodia the Forbidden One : If you have this card and the 4 other pieces in your hand, you win the Duel.
@@ -217,6 +207,23 @@ public final class LobScripts {
             if (c.data.isMonster() && c != ctx.source()) pool.add(c);
         pool.addAll(ctx.state().player(ctx.controller()).monsters());
         return pool;
+    }
+
+    /** Au moins une Invocation Fusion est possible avec la main et le Terrain. */
+    public static boolean canFuse(EffectContext ctx) { return !fusionOptions(ctx).isEmpty(); }
+
+    /** Invocation Fusion (Polymerization) ; {@code banish} : les Matériels sont bannis (Fusion Gate). */
+    public static void fuse(EffectContext ctx, boolean banish) {
+        List<CardInstance> options = fusionOptions(ctx);
+        if (options.isEmpty()) return;
+        CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
+        List<CardInstance> pool = materialPool(ctx).stream()
+                .filter(c -> fusion.data.monster().namedMaterials().contains(c.data.id())).toList();
+        int n = fusion.data.monster().namedMaterials().size();
+        List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
+        BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
+        // revérifie tout (matériels, zone)
+        if (banish ? ctx.fusionSummonBanishing(fusion, mats) : ctx.fusionSummon(fusion, mats)) ctx.summonedInPosition(fusion, pos);
     }
 
     /** Monstres Fusion de l'Extra Deck dont les matériels nommés sont tous disponibles (main + Terrain). */

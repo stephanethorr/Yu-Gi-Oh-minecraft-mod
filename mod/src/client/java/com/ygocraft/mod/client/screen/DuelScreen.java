@@ -83,8 +83,8 @@ public final class DuelScreen extends Screen {
     protected void init() {
         layout = new DuelLayout(width, height);
         // recherche des longues listes d'options (Type, nom de carte…) : dessinée à la main, au-dessus du panneau
-        optionSearch = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 160, 14, Component.translatable("ygocraft.binder.search"));
-        optionSearch.setHint(Component.translatable("ygocraft.binder.search"));
+        optionSearch = new net.minecraft.client.gui.components.EditBox(font, 0, 0, 160, 14, Component.translatable("ygocraft.ui.option_search"));
+        optionSearch.setHint(Component.translatable("ygocraft.ui.option_search"));
         optionSearch.setResponder(text -> optionScroll = 0);
         optionSearch.visible = false;
         addWidget(optionSearch);

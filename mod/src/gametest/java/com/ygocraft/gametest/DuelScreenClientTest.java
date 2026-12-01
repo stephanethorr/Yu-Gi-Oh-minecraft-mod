@@ -1293,6 +1293,37 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of())));
         ctx.waitTicks(10);
         ctx.takeScreenshot("19_zones_bloquees");
+
+        // LON : Jeton Slime affiché (nom, stats) et bouton d'Invocation des monstres qui bannissent des cartes du Cimetière
+        long spiritOfFlames = 13522325L;
+        for (long id : new long[]{77527210L, spiritOfFlames, 76305638L, 40916023L, 12800777L, 31829185L})
+            if (!com.ygocraft.mod.client.data.ClientCardData.tributeProcedure(id))
+                throw new AssertionError("Pas de bouton d'Invocation Spéciale pour la carte " + id);
+        var lonCards = java.util.List.of(
+                fakeCard(9101, spiritOfFlames, me, com.ygocraft.engine.state.ZoneType.HAND, -1),
+                fakeCard(9102, 21770261L, me, mz, 1), fakeCard(9103, 94212438L, me, com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE, 0),
+                fakeCard(9104, 31893528L, me, com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE, 1),
+                fakeCard(9105, 67287533L, me, com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE, 2));
+        ctx.runOnClient(mc -> {
+            ((DuelScreen) mc.gui.screen()).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    java.util.List.of(8000, 8000), java.util.List.of(1, 0), java.util.List.of(30, 30), java.util.List.of(0, 0), lonCards,
+                    java.util.List.of(), java.util.List.of(new com.ygocraft.engine.state.DuelView.Marker(9103, "shown_messages", 2))),
+                    java.util.List.of()));
+            YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of()));
+        });
+        ctx.waitTicks(60);                                                // téléchargement des images
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9101));
+        ctx.waitTicks(10);
+        if (!ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys()).contains("ygocraft.ui.action.special_summon"))
+            throw new AssertionError("Spirit of Flames : bouton d'Invocation Spéciale absent");
+        ctx.takeScreenshot("19b_lon_invocation_par_bannissement");
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9102));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("19c_lon_jeton_slime");
+        if (!"Slime Token".equals(com.ygocraft.mod.client.data.ClientCardData.get(21770261L, "en").name()))
+            throw new AssertionError("Nom du Jeton Slime introuvable");
     }
 
     private static com.ygocraft.core.protocol.Message.DuelPrompt optionPrompt(int seq, String title, java.util.List<String> keys) {

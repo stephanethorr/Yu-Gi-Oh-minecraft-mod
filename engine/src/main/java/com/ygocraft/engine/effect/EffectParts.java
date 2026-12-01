@@ -203,6 +203,8 @@ public final class EffectParts {
         NO_BATTLE_DAMAGE_FROM,
         /** les monstres face recto concernés ont l'Attribut déclaré par la carte source (Scroll of Bewitchment) */
         BECOMES_DECLARED_ATTRIBUTE,
+        /** le contrôleur de la carte ne peut Invoquer aucun monstre, sauf les Jetons qu'elle crée (Jam Breeding Machine) */
+        CONTROLLER_CANNOT_SUMMON,
         /** aucune Invocation Spéciale (Jowgen the Spiritualist) ; filtre non utilisé */
         NO_SPECIAL_SUMMONS,
         /** aucune Invocation du tout, la Pose reste possible (The Last Warrior) ; filtre non utilisé */

@@ -118,10 +118,27 @@ public final class DuelState {
         });
     }
 
+    /** Crée un Jeton dans une zone Monstre libre. */
+    public CardInstance createToken(CardData data, int player, int sequence) {
+        CardInstance c = new CardInstance(nextUid++, data, player, ZoneType.BANISHED);
+        c.markToken();
+        requireFree(players[player].monsterZones, sequence)[sequence] = c;
+        byUid.put(c.uid, c);
+        c.place(ZoneType.MONSTER_ZONE, player, sequence);
+        return c;
+    }
+
     private CardInstance move(CardInstance c, ZoneType to, int controller, int sequence, int home) {
         detach(c);
+        if (c.isToken() && to != ZoneType.MONSTER_ZONE) {     // un Jeton qui quitte le Terrain cesse d'exister
+            byUid.remove(c.uid);
+            renamed.put(c.uid, c);
+            c.place(ZoneType.BANISHED, c.owner, -1);
+            return c;
+        }
         if (to == ZoneType.DECK) {
             byUid.remove(c.uid);
+            c.place(ZoneType.DECK, home, -1);                 // l'ancien exemplaire n'est plus sur le Terrain
             c = new CardInstance(nextUid++, c.printed(), c.owner, ZoneType.DECK);
             byUid.put(c.uid, c);
         }

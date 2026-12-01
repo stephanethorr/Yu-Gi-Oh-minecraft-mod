@@ -31,7 +31,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                boolean canMissTiming, boolean allowedInDamageStep, EffectParts.SummonProcedure summonProcedure,
                                com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost,
                                EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked,
-                               EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax) {
+                               EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax,
+                               boolean eitherPlayer) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -61,6 +62,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private Resolution resolution = Resolution.NOTHING;
         private StatAura aura;
         private Restriction restriction;
+        private boolean eitherPlayer;
         private WinCondition winCondition;
         private EffectParts.TriggerWhen triggerWhen;
         private boolean fromHand;
@@ -140,6 +142,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.scalingAura = new EffectParts.ScalingAura(affected, atk, def);
             return this;
         }
+        /** « The turn player can … » : utilisable aussi par l'adversaire du contrôleur (Fusion Gate). */
+        public Builder eitherPlayer() { this.eitherPlayer = true; return this; }
         public Builder oncePerTurn() { this.opt = true; return this; }
         public Builder hardOncePerTurn() { this.hopt = true; return this; }
         public Builder optional() { this.optional = true; return this; }
@@ -150,7 +154,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
-                    attackTax, battleSubstitute, handTax);
+                    attackTax, battleSubstitute, handTax, eitherPlayer);
         }
     }
 }

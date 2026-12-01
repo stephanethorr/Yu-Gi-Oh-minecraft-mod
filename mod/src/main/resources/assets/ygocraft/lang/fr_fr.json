@@ -406,6 +406,7 @@
   "ygocraft.select.spirit_message": "Choisissez le Message Spirituel à placer",
   "ygocraft.select.redirect_attack": "Choisissez la nouvelle cible de l'attaque",
   "ygocraft.ui.marker.shown_messages": "Messages placés : %s / 4",
+  "ygocraft.ui.option_search": "Rechercher…",
   "ygocraft.ui.action.attack": "Attaquer",
   "ygocraft.ui.pick.tributes": "Choisissez les sacrifices (%s/%s)",
   "ygocraft.ui.pick.targets": "Choisissez les cibles (%s/%s)",

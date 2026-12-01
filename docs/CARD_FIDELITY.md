@@ -122,3 +122,45 @@ retourne dans le Deck ne fait plus planter le duel.
 - **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck. Son Invocation passe par un effet
   déclenché, auquel on peut répondre.
 - **Prohibition** : un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer d'effet portant ce nom.
+
+# Labyrinth of Nightmare (LON) — audit du 2026-12-01 (étape 24c)
+
+Toutes les cartes à effet ont un script (`LonScriptCoverageTest`) et des tests (`LonBatchATest` à `LonBatchETest`).
+50 duels de bots avec les 5 extensions passent sans erreur moteur (essai plus long : 3000 duels).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Réponse à une Invocation faite par un effet | Torrential Tribute |
+| Attaque annulée (elle reste utilisée) ; autre attaquant à la place | Magic Cylinder, Dark Spirit of the Silent |
+| Sacrifices interdits partout (Invocation, Rituel, coût, effet) | Mask of Restrict |
+| Effets des monstres FLIP / des Équipements annulés (l'Équipement reste attaché) | Royal Command, The Emperor's Holiday |
+| Invocation en bannissant des cartes de son Cimetière, choisies par le joueur | Soul of Purity and Light, The Rock Spirit, Dark Necrofear (Spirit of Flames, Aqua Spirit et Garuda : même code) |
+| Bonus seulement pendant une Battle Phase précise | Spirit of Flames, The Rock Spirit, Soul of Purity and Light |
+| Matériels d'une Invocation Fusion retenus | Supply, De-Fusion |
+| Interdictions d'Invoquer (la Pose reste possible) | The Last Warrior, Jowgen, Jam Breeding Machine |
+| Monstre devenu Équipement qui prend le contrôle, rendu quand l'Équipement part | Dark Necrofear |
+| Impossible à annuler | Spiritualism |
+| Cartes liées : détruites (ou envoyées, sans destruction) quand leur lien disparaît | Mask of Dispel, Tornado Wall, Destiny Board |
+| Victoire spéciale, messages placés dans l'ordre | Destiny Board et les 4 Spirit Messages |
+| Attribut / Type modifié pour les autres effets | Scroll of Bewitchment, Dragonic Attack |
+| Jetons : disparaissent en quittant le Terrain, jamais face verso | Jam Breeding Machine |
+| Effet d'une carte adverse utilisable par le joueur du tour | Fusion Gate |
+| Activation forcée d'un Piège, même Posé ce tour-ci | Bait Doll |
+
+Corrigé en chemin : un déclencheur obligatoire dont la seule cible a disparu avant d'être placé bloquait le duel ; une
+défausse au hasard payée comme coût ne compte plus comme un effet.
+
+Écarts connus de LON :
+
+- **Spirit Elimination** : le remplacement vaut pour les coûts et procédures du joueur qui l'a jouée (esprits, Bazoo,
+  Skull Lair), pas pour les effets qui bannissent des monstres d'un Cimetière (Kycoo, Soul Release…).
+- **The Emperor's Holiday** : une Carte d'Équipement activée pendant qu'elle est face recto va au Cimetière au lieu de
+  rester attachée sans effet.
+- **Cartes d'Équipement réservées à un Type** : elles ne sont pas détruites si le Type du monstre change ensuite.
+- **Fairy Guardian** : compte les Magies détruites, défaussées ou envoyées du Deck par l'adversaire, pas un simple envoi
+  depuis le Terrain.
+- **Jam Defender** : activée pendant une attaque, elle ne protège qu'à partir de l'attaque suivante.
+- **Blind Destruction** : seuls les monstres face recto sont concernés.
+- **Ekibyo Drakmord** : la fin du 2e tour est calculée à l'activation ; un tour sauté ensuite n'est pas pris en compte.
+- **Bait Doll** : « au bon moment » = le Piège pourrait s'activer quand Bait Doll se résout ; il s'active juste après la
+  chaîne.

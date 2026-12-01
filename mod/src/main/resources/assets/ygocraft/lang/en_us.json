@@ -406,6 +406,7 @@
   "ygocraft.select.spirit_message": "Choose the Spirit Message to place",
   "ygocraft.select.redirect_attack": "Choose the new attack target",
   "ygocraft.ui.marker.shown_messages": "Messages placed: %s / 4",
+  "ygocraft.ui.option_search": "Search...",
   "ygocraft.ui.action.attack": "Attack",
   "ygocraft.ui.pick.tributes": "Choose Tributes (%s/%s)",
   "ygocraft.ui.pick.targets": "Choose targets (%s/%s)",

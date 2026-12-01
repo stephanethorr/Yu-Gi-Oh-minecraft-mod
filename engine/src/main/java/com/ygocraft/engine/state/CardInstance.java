@@ -19,6 +19,7 @@ public final class CardInstance {
     /** Carte actuelle : celle imprimée, ou son déguisement de monstre (Magical Hats) tant qu'elle est en zone Monstre. */
     public CardData data;
     private final CardData printed;
+    private boolean token;
     public final int owner;
 
     private int controller;
@@ -46,6 +47,9 @@ public final class CardInstance {
         this.zone = zone;
     }
 
+    /** Jeton : n'existe que dans une zone Monstre, toujours face recto. */
+    public boolean isToken() { return token; }
+    void markToken() { this.token = true; }
     /** Magie/Piège traité comme un Monstre Normal : ses propres effets n'existent plus. */
     public boolean isDisguised() { return data != printed; }
     CardData printed() { return printed; }
