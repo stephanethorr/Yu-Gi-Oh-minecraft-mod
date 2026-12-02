@@ -523,4 +523,7 @@ public interface EffectContext {
 
     /** Necrovalley est face recto sur le Terrain (Cimetières intouchables par les effets). */
     boolean graveyardLocked();
+
+    /** Monstre qui peut être Invoqué Normalement / Posé (Reasoning) : ni Extra Deck, ni Rituel, ni « Cannot be Normal Summoned ». */
+    boolean canBeNormalSummonedOrSet(CardInstance c);
 }

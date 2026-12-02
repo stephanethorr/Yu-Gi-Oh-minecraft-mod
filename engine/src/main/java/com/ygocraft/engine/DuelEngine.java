@@ -2888,6 +2888,11 @@ public final class DuelEngine {
 
         @Override public boolean graveyardLocked() { return ruleActive(EffectParts.RestrictionKind.NECROVALLEY); }
 
+        @Override public boolean canBeNormalSummonedOrSet(CardInstance c) {
+            return c.data.isMonster() && !c.data.isExtraDeck() && c.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.RITUAL
+                    && !cannotNormalSummon(c.data);
+        }
+
         @Override public void sendTopOfDeckToGraveyard(int player, int count) {
             for (int i = 0; i < count && !state.player(player).deck().isEmpty(); i++) {
                 CardInstance top = state.player(player).deck().getFirst();

@@ -297,7 +297,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               Feu vert du propriétaire donné le 2026-12-02 (14 h 13) ; à la fin : bilan + liste de cartes interdites /
               limitées conseillée (`docs/banlists/`), puis on enchaîne sur 24f sans pause (demande du propriétaire, 14 h 50).
             - [x] 24e-1 : données importées (workflow « Import d'extension », branche `import/pgd-3`) ; serveur : 796 cartes
-            - [ ] 24e-2 : lot A — les 23 Magies (dont Necrovalley : règle « Cimetière intouchable ») + tests
+            - [x] 24e-2 : lot A — les 23 Magies (dont Necrovalley : règle « Cimetière intouchable ») + tests (`PgdBatchATest`, 27)
             - [ ] 24e-3 : lot B — les 25 Pièges + tests
             - [ ] 24e-4 : lot C — les 8 monstres FLIP et les 22 premiers monstres à effet + tests
             - [ ] 24e-5 : lot D — les 23 derniers monstres à effet + tests ; couverture complète, fuzz, 50 duels de bots,
@@ -421,6 +421,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Défis et échanges refusés par le serveur si l'un des deux est en duel (messages distincts). Tests :
   `RandomBoosterShopTest`, `DeckShareTest`, `DeckEditorTest`, `ClientSettingsTest` ; test du vrai client : accès à la
   boutique, Booster aléatoire, partage de decks, captures 04b (fond transparent) et 04c (retour à la réalité).
+- 2026-12-02 (15 h 30) : 24e-2 — PGD lot A, les 23 Magies (`PgdScripts`). Moteur : règle NECROVALLEY (pas de ciblage,
+  de déplacement ni de bannissement d'une carte du Cimetière par un effet), limite de main par joueur
+  (Hieroglyph Lithograph), échange de LP (Reversal Quiz), restrictions flottantes jusqu'à un tour donné (Timidity),
+  `canBeNormalSummonedOrSet` (Reasoning). Extension incomplète verrouillée (`SetCompleteness`) : PGD reste fermée tant
+  que toutes ses cartes ne sont pas scriptées. Écart connu : Question ne cache pas le Cimetière pendant la réponse.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
