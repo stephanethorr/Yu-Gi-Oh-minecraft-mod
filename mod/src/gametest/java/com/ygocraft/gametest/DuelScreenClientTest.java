@@ -1690,9 +1690,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
     }
 
     /** 24e-ui-1 : constructeur de deck — icônes sur la grille ET sur les lignes du deck ; le serveur refuse la carte interdite. */
-    private static void testDeckBanlistIcons(ClientGameTestContext ctx, TestSingleplayerContext world, long forbiddenId) {
+    private static void testDeckBanlistIcons(ClientGameTestContext ctx, TestSingleplayerContext world, long firstId) {
         var state = deckState(ctx);
-        long semiId = state.main().stream().filter(id -> id != forbiddenId).findFirst().orElse(0L);
+        // cartes des deux premières lignes affichées (la liste est triée par type, elle défile)
+        List<Long> shown = ctx.computeOnClient(mc -> binder(mc).testButtonKeys()).stream().filter(k -> k.startsWith("row:MAIN:"))
+                .map(k -> Long.parseLong(k.substring("row:MAIN:".length()))).toList();
+        long forbiddenId = shown.isEmpty() ? firstId : shown.getFirst();
+        long semiId = shown.size() > 1 ? shown.get(1) : 0L;
         var original = withServerBanlist(world, new com.ygocraft.core.rules.Banlist(java.util.Set.of(forbiddenId), java.util.Set.of(),
                 semiId == 0 ? java.util.Set.of() : java.util.Set.of(semiId)));
         ctx.waitFor(mc -> com.ygocraft.mod.client.data.ClientBanlist.limit(forbiddenId) == 0, 100);
@@ -1705,7 +1709,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         var icons = ctx.computeOnClient(mc -> binder(mc).testBanIcons());
         boolean row = icons.entrySet().stream().anyMatch(e -> e.getKey().startsWith("row:") && e.getKey().endsWith(":" + forbiddenId) && e.getValue() == 0);
         if (!row) throw new AssertionError("Pas d'icône « interdite » sur la ligne du deck : " + icons);
-        if (!Integer.valueOf(0).equals(icons.get("cell:" + forbiddenId))) throw new AssertionError("Pas d'icône sur la carte de la grille : " + icons);
+        boolean forbiddenCellShown = ctx.computeOnClient(mc -> binder(mc).page().entries().stream().anyMatch(en -> en.cardId() == forbiddenId));
+        if (forbiddenCellShown && !Integer.valueOf(0).equals(icons.get("cell:" + forbiddenId)))
+            throw new AssertionError("Pas d'icône sur la carte de la grille : " + icons);
         // semi-limitée : icône sur la grille, et sur sa ligne du deck si elle est à l'écran (liste défilante)
         boolean semiRowShown = ctx.computeOnClient(mc -> binder(mc).testButtonKeys()).contains("row:MAIN:" + semiId);
         if (semiId != 0 && semiRowShown && !Integer.valueOf(2).equals(icons.get("row:MAIN:" + semiId)))
