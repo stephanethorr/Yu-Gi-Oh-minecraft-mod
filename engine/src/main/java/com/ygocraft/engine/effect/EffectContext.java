@@ -384,6 +384,33 @@ public interface EffectContext {
 
     /** Effet différé, appliqué une fois au début de l'End Phase de CE tour. */
     void atEndPhase(EffectParts.Resolution r);
+
+    /**
+     * Restriction flottante jusqu'à la fin de CE tour, même si la carte source quitte le Terrain (A Feint Plan : « this
+     * turn »). Le filtre est évalué avec cette carte source et ce contrôleur.
+     */
+    void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected);
+
+    /** « Destroy that monster, and if you do, banish it » (Bottomless Trap Hole) : détruite puis bannie au lieu du Cimetière. */
+    boolean destroyAndBanish(CardInstance c);
+
+    /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
+    void sendTopOfDeckToGraveyard(int player, int count);
+
+    /**
+     * Dommages de combat que {@code player} subirait si le calcul des dommages de l'attaque en cours avait lieu maintenant
+     * (Nutrient Z) ; 0 hors d'une attaque.
+     */
+    int expectedBattleDamage(int player);
+
+    /** Life Absorbing Machine : total des LP payés par {@code player} pendant son dernier tour terminé. */
+    int lifePointsPaidDuringLastTurn(int player);
+
+    /**
+     * Monstres que {@code player} bannirait « de son Cimetière » par un effet de cette carte : ceux de son Cimetière, ou
+     * ses monstres du Terrain si Spirit Elimination s'applique à lui ce tour-ci ; aucun sous Kycoo.
+     */
+    List<CardInstance> banishableGraveyardMonstersOf(int player, EffectParts.CardFilter filter);
     void setCardCounter(CardInstance c, String key, int value);
 
     /** Équipe une carte depuis la main (ex. Cocoon of Evolution) : elle va dans une zone Magie/Piège libre, face recto. */

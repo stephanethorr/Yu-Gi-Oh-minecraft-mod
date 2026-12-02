@@ -247,7 +247,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24d-1 : données importées (workflow « Import d'extension », branche `import/lod-2`) ; serveur : 688 cartes
             - [x] 24d-2 : lot A — les 24 Magies (23 faites ; Spiritual Energy Settle Machine reportée aux Spirits, 24d-4/5) (Continues, Équipement, Terrain, Normales, Jeu-Rapide) : `LodScripts`
                   (enregistré comme les autres extensions) + tests JUnit (un par interaction) + scénarios `RealDuel`
-            - [ ] 24d-3 : lot B — les 21 Pièges (Continus, Normaux) + tests + scénarios `RealDuel`
+            - [x] 24d-3 : lot B — les 21 Pièges (18 faits : `LodBatchBTest`, 35 scénarios ; Spirit's Invitation reportée aux
+                  Spirits, 24d-4/5 ; Royal Oppression et Last Turn → 24d-3b) + tests + scénarios `RealDuel`
+            - [ ] 24d-3b : Royal Oppression (catégorie « effet qui Invoque Spécialement » sur les effets existants,
+                  vérifiée par un invariant du fuzz ; activable par les deux joueurs) et Last Turn (combat immédiat hors
+                  Battle Phase sans dommages, victoire / match nul à l'End Phase) + tests
             - [ ] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests ; règle des
                   monstres Spirit (retour en main à l'End Phase, pas d'Invocation Spéciale) et Spiritual Energy Settle
                   Machine (Magie reportée du lot A)
@@ -319,6 +323,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   protocole 27 (Niveau actuel dans CardView, dessus des Decks retournés). 450+ tests verts en local.
   Les captures du test client ne peuvent pas être téléchargées depuis les sessions Claude (hôte d'artefacts bloqué) :
   seules les assertions du test client sont vérifiées.
+- 2026-12-02 (7 h) : 24d-3 — 18 Pièges LOD. Moteur : restriction flottante « ce tour-ci » (A Feint Plan,
+  CANNOT_BE_ATTACK_TARGET qui bloque aussi l'attaque directe), gains de LP inversés (Simochi), monstre retourné face
+  verso (modificateurs perdus, Invocation Flip permise), « détruit puis banni », cartes du dessus du Deck au Cimetière,
+  dommages de combat prévus (Nutrient Z), LP payés pendant votre dernier tour, Piège Normal qui s'équipe reste sur le
+  Terrain, Spirit Elimination par joueur. Options « number:N » (montant) affichées par le client. Test : toute clé
+  `ygocraft.select/option` littérale du moteur est traduite. 493 tests verts. L'échec CI de 34481b0 (test client) ne
+  s'est pas reproduit ; la CI recopie désormais la cause d'un échec du test client dans le journal.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

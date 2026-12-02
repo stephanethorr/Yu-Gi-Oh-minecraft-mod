@@ -100,6 +100,8 @@ public final class CardInstance {
     /** Seconde Battle Phase (Weather Report) : chaque monstre peut de nouveau attaquer. */
     public void resetAttacks() { this.attacksThisTurn = 0; }
     public void addStatModifier(int atk, int def) { atkModifier += atk; defModifier += def; }
+    /** Retournée face verso par un effet : les modifications d'ATK/DEF qui s'appliquaient à elle sont perdues. */
+    public void clearStatModifiers() { atkModifier = 0; defModifier = 0; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
     public void markProperlySummoned() { this.properlySummoned = true; }
 

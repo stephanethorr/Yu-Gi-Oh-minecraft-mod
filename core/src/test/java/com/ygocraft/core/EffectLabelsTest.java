@@ -45,4 +45,29 @@ class EffectLabelsTest {
         }
         assertTrue(missing.isEmpty(), "libellés manquants :\n" + String.join("\n", missing));
     }
+
+    /**
+     * Chaque clé de question / d'option écrite en toutes lettres dans le moteur ou un script de carte
+     * ({@code "ygocraft.select.…"}, {@code "ygocraft.option.…"}) est traduite en anglais et en français. Les clés
+     * construites (ex. {@code "ygocraft.option.pay_" + lp}) ne sont pas vérifiées ici.
+     */
+    @Test
+    void everyLiteralPromptAndOptionKeyIsTranslated() throws IOException {
+        java.util.regex.Pattern literal = java.util.regex.Pattern.compile("\"(ygocraft\\.(?:select|option)\\.[a-z0-9_]+)\"(?!\\s*\\+)");
+        Set<String> used = new TreeSet<>();
+        try (var files = Files.walk(Path.of("../engine/src/main/java"))) {
+            for (Path f : files.filter(x -> x.toString().endsWith(".java")).toList()) {
+                var m = literal.matcher(Files.readString(f));
+                while (m.find()) used.add(m.group(1));
+            }
+        }
+        assertTrue(used.size() > 50, "les clés n'ont pas été trouvées : " + used.size());
+        Set<String> missing = new TreeSet<>();
+        for (String lang : List.of("en_us", "fr_fr")) {
+            JsonObject strings = JsonParser.parseString(Files.readString(
+                    Path.of("../mod/src/main/resources/assets/ygocraft/lang/" + lang + ".json"))).getAsJsonObject();
+            for (String key : used) if (!strings.has(key)) missing.add(lang + " : " + key);
+        }
+        assertTrue(missing.isEmpty(), "clés non traduites :\n" + String.join("\n", missing));
+    }
 }

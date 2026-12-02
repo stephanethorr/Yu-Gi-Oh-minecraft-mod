@@ -218,3 +218,34 @@ Machine est reportée aux monstres Spirit (24d-4/5).
 - **Super Rejuvenation** : activée pendant l'End Phase elle-même, elle ne fait plus piocher (le moment est passé).
 - **Spring of Rebirth** : détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant Dragon), elle ne
   se déclenche pas (elle n'est plus sur le Terrain).
+
+Lot B (24d-3, Pièges) : 18 Pièges scriptés et testés (`LodBatchBTest`, 35 scénarios ; `LodEngineRulesTest`). Reportés :
+Spirit's Invitation (monstres Spirit, 24d-4/5), Royal Oppression et Last Turn (24d-3b).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| 500 par monstre envoyé du Terrain au Cimetière, au propriétaire, un seul déclenchement par envoi simultané | Fatal Abacus |
+| LP payés pendant VOTRE dernier tour (pas pendant celui de l'adversaire), moitié arrondie au supérieur | Life Absorbing Machine |
+| Chaque joueur bannit un monstre de SON Cimetière (texte actuel / EDOPro), joueur du tour d'abord ; Démon face recto requis | Soul Demolition |
+| Répond à un Piège dont une cible est un Dragon face recto (pas une Magie) ; coût : défausse | The Dragon's Bead |
+| Perce-défense pour vos Dragons seulement | Dragon's Rage |
+| Tout gain de LP adverse devient des dommages (Snatch Steal, Nutrient Z compris), pas les vôtres | Bad Reaction to Simochi |
+| Carte aléatoire choisie, type annoncé, carte montrée aux deux joueurs ; seulement votre Standby Phase | Ominous Fortunetelling |
+| Montant payé choisi par centaines (au plus vos LP, la plus haute ATK/DEF de la cible, 5000) ; Damage Step seulement | Bark of Dark Ruler |
+| Retourné face verso : bonus perdus, Équipements détruits, attaque arrêtée, Invocation Flip possible ensuite | Ready for Intercepting |
+| « Ce tour-ci » : ni attaque sur un monstre face verso ni attaque directe à cause d'eux ; fini au tour suivant | A Feint Plan |
+| ATK du Dragon Sacrifié (face verso possible) contre la DEF des monstres face recto des deux camps | Burst Breath |
+| Piège qui s'équipe et reste ; détruit par un effet → détruit 1 carte ; détruit par la règle → rien | Blast with Chain |
+| Invocation Normale, Flip ou Spéciale adverse ; monstres retenus à l'activation, détruits puis bannis | Bottomless Trap Hole |
+| Dommages de combat prévus ≥ 2000 pendant le calcul des dommages | Nutrient Z |
+| Pioche normale de la Draw Phase seulement (pas une pioche d'effet) ; la carte piochée est défaussée | Drop Off |
+| Les deux issues du lancer ; tout le Cimetière adverse (monstres ou non) ; Spirit Elimination adverse respectée | Fiend Comedian |
+| Bubble Crash compte pour son contrôleur mais ne peut pas être choisie ; vous choisissez d'abord | Bubble Crash |
+
+Écarts connus (LOD, lot B) :
+
+- **Fatal Abacus** : effet déclenché (chaîne) au lieu d'un effet continu sans chaîne, comme Skull Invitation.
+- **Ominous Fortunetelling** : proposée au début de votre Standby Phase (déclencheur optionnel), pas à tout moment de
+  celle-ci.
+- **The Dragon's Bead** : « annule l'effet » est traité comme « annule l'activation » (le Piège est détruit dans les
+  deux cas).

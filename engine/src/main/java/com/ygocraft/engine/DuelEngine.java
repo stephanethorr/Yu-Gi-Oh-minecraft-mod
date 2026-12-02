@@ -949,7 +949,8 @@ public final class DuelEngine {
             if (c.data.spellType() == SpellType.EQUIP) return equipBonus.containsKey(c.uid);
             return c.data.spellType().staysOnField();
         }
-        return c.data.isTrap() && c.data.trapType().staysOnField();
+        // un Piège qui s'est équipé à un monstre (Blast with Chain) reste sur le Terrain
+        return c.data.isTrap() && (c.data.trapType().staysOnField() || equipBonus.containsKey(c.uid));
     }
 
     /** Fenêtre de réponse à une action (invocation, attaque) : l'adversaire répond, un seul « passer » suffit. */
@@ -1061,7 +1062,8 @@ public final class DuelEngine {
         if (targetUid == Action.DeclareAttack.DIRECT) {
             boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
             if (!attackable.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
-        } else if (attackable.stream().noneMatch(m -> m.uid == targetUid)) {
+        } else if (attackable.stream().noneMatch(m -> m.uid == targetUid)
+                || restricted(state.card(targetUid), EffectParts.RestrictionKind.CANNOT_BE_ATTACK_TARGET)) {   // A Feint Plan
             return E_CANNOT_ATTACK;
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
@@ -1421,6 +1423,9 @@ public final class DuelEngine {
         }
         revertTempMods(EffectContext.Until.END_OF_TURN);
         revertTempMods(EffectContext.Until.END_OF_NEXT_TURN);
+        if (state.turnNumber() > 0) lpPaidLastOwnTurn[state.turnPlayer()] = lpPaidThisTurn[state.turnPlayer()];
+        lpPaidThisTurn[0] = lpPaidThisTurn[1] = 0;
+        floatingRestrictions.removeIf(f -> (int) f[0] < state.turnNumber() + 1);
         state.startNewTurn(player);
         softOptUsed.clear();
         hardOptUsed.clear();
@@ -1692,6 +1697,9 @@ public final class DuelEngine {
     /** Prohibition : cette carte (hors du Terrain) ne peut pas être utilisée. */
     private boolean prohibited(CardInstance c) { return !c.zone().isOnField() && restricted(c, EffectParts.RestrictionKind.PROHIBITED); }
 
+    private final List<Object[]> floatingRestrictions = new ArrayList<>();   // {tour, type, filtre, source, contrôleur}
+    private final int[] lpPaidThisTurn = new int[2];                  // Life Absorbing Machine : LP payés pendant ce tour
+    private final int[] lpPaidLastOwnTurn = new int[2];               // … et pendant le dernier tour de chaque joueur
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
     private CardInstance consideredGone;                               // carte ignorée le temps d'une vérification (De-Fusion)
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
@@ -1796,6 +1804,9 @@ public final class DuelEngine {
     /** Nombre de cartes face recto (non annulées) dont cette restriction concerne {@code target}. */
     private int restrictions(CardInstance target, EffectParts.RestrictionKind kind) {
         int n = 0;
+        for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
+            if ((int) f[0] == state.turnNumber() && f[1] == kind
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)) n++;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src)) {
@@ -1804,6 +1815,50 @@ public final class DuelEngine {
             }
         }
         return n;
+    }
+
+    /**
+     * Monstre face recto retourné face verso par un effet : ce qui s'appliquait à lui est perdu (modifications d'ATK/DEF,
+     * y compris temporaires) ; ses Cartes d'Équipement seront détruites par la règle (vérification d'état), sans retirer
+     * un bonus déjà effacé.
+     */
+    private void turnFaceDown(CardInstance c) {
+        tempMods.removeIf(m -> m[0] == c);
+        for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
+        c.clearStatModifiers();
+    }
+
+    /** Bad Reaction to Simochi : l'adversaire de {@code player} contrôle une carte face recto qui inverse ses gains de LP. */
+    private boolean recoveryReversedFor(int player) {
+        for (CardInstance src : state.allCards()) {
+            if (src.controller() == player || !src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.REVERSE_RECOVERY) return true;
+        }
+        return false;
+    }
+
+    /** Dommages de combat {joueur 0, joueur 1} que le calcul des dommages de l'attaque en cours infligerait maintenant. */
+    private int[] predictedBattleDamage() {
+        int[] out = new int[2];
+        if (pendingAttack == null) return out;
+        CardInstance atk = state.card(pendingAttack[0]);
+        CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+        if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) return out;
+        int attacker = atk.controller(), defender = DuelState.opponentOf(attacker);
+        int a = effectiveAtk(atk);
+        if (def == null) out[defender] = a;
+        else if (def.position().isAttack()) {
+            int d = effectiveAtk(def);
+            if (a > d) out[defender] = a - d; else if (a < d) out[attacker] = d - a;
+        } else {
+            int d = effectiveDef(def);
+            if (a > d && restricted(atk, EffectParts.RestrictionKind.PIERCING)) out[defender] = a - d;
+            else if (a < d) out[attacker] = d - a;
+        }
+        for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
+        if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
+        return out;
     }
 
     /** Conditions de victoire spéciales (ex. Exodia : les 5 pièces en main). Les deux à la fois = match nul. */
@@ -2147,7 +2202,11 @@ public final class DuelEngine {
                     && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS);
         }
 
-        @Override public boolean destroy(CardInstance c) {
+        @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
+
+        @Override public boolean destroyAndBanish(CardInstance c) { return destroyTo(c, ZoneType.BANISHED); }
+
+        private boolean destroyTo(CardInstance c, ZoneType destination) {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
@@ -2159,7 +2218,7 @@ public final class DuelEngine {
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
-            moveCard(c, ZoneType.GRAVEYARD, -1);
+            moveCard(c, destination, -1);
             // « détruite et envoyée du Terrain au Cimetière par un effet de carte contrôlé par … » (Gust, Driving Snow)
             if (c.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
@@ -2502,14 +2561,35 @@ public final class DuelEngine {
         }
 
         @Override public List<CardInstance> banishableGraveyardMonsters(EffectParts.CardFilter filter) {
+            return banishableGraveyardMonstersOf(controller, filter);
+        }
+
+        @Override public List<CardInstance> banishableGraveyardMonstersOf(int player, EffectParts.CardFilter filter) {
             // Spirit Elimination : les monstres du Terrain remplacent ceux du Cimetière, avec la même exigence (ex. Démons pour
             // Dark Necrofear) ; un monstre face verso n'a pas de propriété connue, il ne convient que sans exigence
-            if (substituteTurn[controller] == state.turnNumber())
-                return state.player(controller).monsters().stream().filter(m -> m != source
+            if (substituteTurn[player] == state.turnNumber())
+                return state.player(player).monsters().stream().filter(m -> m != source
                         && (filter == EffectParts.CardFilter.ANY || (m.isFaceUp() && filter.test(this, m)))).toList();
             if (!canBanishFromGraveyard()) return List.of();
-            return state.player(controller).graveyard().stream().filter(c -> c.data.isMonster() && filter.test(this, c)).toList();
+            return state.player(player).graveyard().stream().filter(c -> c.data.isMonster() && filter.test(this, c)).toList();
         }
+
+        @Override public void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected) {
+            silentMutation = true;
+            floatingRestrictions.add(new Object[]{state.turnNumber(), kind, affected, source, controller});
+        }
+
+        @Override public void sendTopOfDeckToGraveyard(int player, int count) {
+            for (int i = 0; i < count && !state.player(player).deck().isEmpty(); i++) {
+                CardInstance top = state.player(player).deck().getFirst();
+                moveCard(top, ZoneType.GRAVEYARD, -1);
+                if (top.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(top.uid, ZoneType.DECK, controller));
+            }
+        }
+
+        @Override public int expectedBattleDamage(int player) { return predictedBattleDamage()[player]; }
+
+        @Override public int lifePointsPaidDuringLastTurn(int player) { return lpPaidLastOwnTurn[player]; }
 
         @Override public MonsterRace race(CardInstance c) { return raceOf(c); }
 
@@ -2577,7 +2657,8 @@ public final class DuelEngine {
             if (pendingAttack == null || newTarget == null || newTarget.zone() != ZoneType.MONSTER_ZONE || newTarget.uid == pendingAttack[1]) return false;
             CardInstance atk = state.card(pendingAttack[0]);
             return newTarget.controller() != atk.controller()
-                    && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED);
+                    && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED)
+                    && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACK_TARGET);
         }
 
         @Override public boolean retargetAttack(CardInstance newTarget) {
@@ -2639,7 +2720,11 @@ public final class DuelEngine {
             events.add(new DuelEvent.EffectDamage(player, amount, source == null ? -1 : source.uid));
             changeLp(player, -amount);
         }
-        @Override public void gainLifePoints(int player, int amount) { changeLp(player, amount); }
+        @Override public void gainLifePoints(int player, int amount) {
+            if (amount <= 0) return;
+            if (recoveryReversedFor(player)) inflictDamage(player, amount);       // Bad Reaction to Simochi
+            else changeLp(player, amount);
+        }
 
 
 
@@ -2677,7 +2762,10 @@ public final class DuelEngine {
         @Override public void setCostValue(int value) { costValue = value; }
         @Override public int costValue() { return costValue; }
 
-        @Override public void payLifePoints(int amount) { changeLp(controller, -amount); }
+        @Override public void payLifePoints(int amount) {
+            if (amount > 0) lpPaidThisTurn[controller] += amount;
+            changeLp(controller, -amount);
+        }
 
         @Override public void reveal(CardInstance c) { events.add(new DuelEvent.CardRevealed(c.controller(), c.uid, c.data.id())); }
 
@@ -3083,6 +3171,7 @@ public final class DuelEngine {
             if (c.data.isMonster() && c.data.monster().isLink() && !pos.isAttack()) return;   // pas de position défense
             BattlePosition old = c.position();
             boolean flipped = !old.isFaceUp() && pos.isFaceUp();
+            if (old.isFaceUp() && !pos.isFaceUp()) turnFaceDown(c);   // Ready for Intercepting : effets qui s'appliquaient perdus
             c.setPosition(pos);
             events.add(new DuelEvent.PositionChanged(c.uid, pos, old));
             if (flipped) queueFlipTriggers(c);          // retourné face recto par un effet : son effet FLIP se déclenche

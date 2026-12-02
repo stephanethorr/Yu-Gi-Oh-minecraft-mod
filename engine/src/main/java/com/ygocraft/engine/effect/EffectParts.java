@@ -233,7 +233,14 @@ public final class EffectParts {
         /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
         NEGATE_TRAPS,
         /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */
-        NEGATE_SPELLS
+        NEGATE_SPELLS,
+        /**
+         * les monstres concernés ne peuvent pas être choisis comme cible d'une attaque (A Feint Plan) ; contrairement à
+         * {@link #CANNOT_BE_ATTACKED}, ils empêchent quand même l'attaque directe
+         */
+        CANNOT_BE_ATTACK_TARGET,
+        /** tout gain de LP de l'ADVERSAIRE du contrôleur devient des dommages du même montant (Bad Reaction to Simochi) ; filtre non utilisé */
+        REVERSE_RECOVERY
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -33,6 +33,10 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * After the Struggle, Super Rejuvenation.</p>
  * <p>Lot A (Magies), 3e partie : Second Coin Toss, A Legendary Ocean, Convulsion of Nature. Spiritual Energy Settle
  * Machine dépend des monstres Spirit : avec eux (24d-4/5).</p>
+ * <p>Lot B (Pièges) : Fatal Abacus, Life Absorbing Machine, Soul Demolition, The Dragon's Bead, Dragon's Rage, Bad
+ * Reaction to Simochi, Ominous Fortunetelling, Bark of Dark Ruler, Ready for Intercepting, A Feint Plan, Burst Breath,
+ * Blast with Chain, Disappear, Bubble Crash, Bottomless Trap Hole, Nutrient Z, Drop Off, Fiend Comedian. Spirit's
+ * Invitation dépend des monstres Spirit (24d-4/5) ; Royal Oppression et Last Turn : 24d-3b.</p>
  */
 public final class LodScripts {
     private LodScripts() {}
@@ -44,6 +48,7 @@ public final class LodScripts {
         registerBatchA(r);
         registerBatchA2(r);
         registerBatchA3(r);
+        registerBatchB(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -302,6 +307,213 @@ public final class LodScripts {
         })));
     }
 
+    static void registerBatchB(CardScriptRegistry r) {
+        // Fatal Abacus — Each time 1 monster is sent from the field to the Graveyard, inflict 500 points of damage per card
+        // to the respective card owner's Life Points. (un seul déclenchement par envoi simultané, 500 par monstre)
+        add(r, new SimpleScript(77910045L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("abacus", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && monsterSentFromField(ctx, e) != null)
+                        .resolve(ctx -> {
+                            int[] perOwner = new int[2];
+                            for (DuelEvent e : ctx.recentEvents()) {
+                                CardInstance c = monsterSentFromField(ctx, e);
+                                if (c != null) perOwner[c.owner]++;
+                            }
+                            for (int p = 0; p < 2; p++) if (perOwner[p] > 0) ctx.inflictDamage(p, 500 * perOwner[p]);
+                        }).build())));
+
+        // Life Absorbing Machine — During your Standby Phase, gain Life Points equal to half of the total Life Points you
+        // paid during your last turn. (moitié arrondie au supérieur ; rien payé : pas d'effet)
+        add(r, new SimpleScript(14318794L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("absorb", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.lifePointsPaidDuringLastTurn(ctx.controller()) > 0)
+                        .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), (ctx.lifePointsPaidDuringLastTurn(ctx.controller()) + 1) / 2))
+                        .build())));
+
+        // Soul Demolition — You can only activate this card's effect when you have a Fiend-Type monster on your side of the
+        // field. Pay 500 Life Points to use this effect. Both players select 1 Monster Card from their opponent's Graveyard.
+        // Remove the selected cards from play. (Texte actuel / EDOPro : chaque joueur bannit 1 monstre de SON Cimetière, le
+        // joueur du tour choisit en premier ; effet rapide réutilisable ; Spirit Elimination remplace par le Terrain.)
+        add(r, new SimpleScript(76297408L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("demolish", EffectType.QUICK)
+                        .condition(ctx -> controlsFaceUp(ctx, MonsterRace.FIEND)
+                                && (!ctx.banishableGraveyardMonstersOf(0, EffectParts.CardFilter.ANY).isEmpty()
+                                || !ctx.banishableGraveyardMonstersOf(1, EffectParts.CardFilter.ANY).isEmpty()))
+                        .cost(EffectParts.Cost.of(ctx -> lifePoints(ctx) >= 500, ctx -> ctx.payLifePoints(500)))
+                        .resolve(ctx -> {
+                            int first = ctx.state().turnPlayer();
+                            List<CardInstance> chosen = new ArrayList<>();
+                            for (int p : new int[]{first, 1 - first}) {
+                                List<CardInstance> own = ctx.banishableGraveyardMonstersOf(p, EffectParts.CardFilter.ANY);
+                                if (!own.isEmpty()) chosen.addAll(ctx.select(p, "ygocraft.select.soul_demolition", own, 1, 1));
+                            }
+                            chosen.forEach(ctx::banish);
+                        }).build())));
+
+        // The Dragon's Bead — Discard 1 card from your hand. Negate the effect of a Trap Card that targets 1 face-up
+        // Dragon-Type monster and destroy the Trap Card. (effet rapide du Piège Continu face recto, en réponse)
+        add(r, new SimpleScript(92408984L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("bead", EffectType.QUICK)
+                        .condition(LodScripts::trapTargetsDragon)
+                        .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
+                                ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                        .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build())));
+
+        // Dragon's Rage — Dragon-Type monsters you control inflict piercing Battle Damage when they attack a Defense
+        // Position monster.
+        add(r, new SimpleScript(54178050L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("rage", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.PIERCING, (ctx, c) -> mine(ctx, c) && ctx.race(c) == MonsterRace.DRAGON).build())));
+
+        // Bad Reaction to Simochi — As long as this card remains face-up on the field, any effect of increasing your
+        // opponent's Life Points is changed to inflict the same amount of points in damage to your opponent's Life Points.
+        add(r, new SimpleScript(40633297L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("simochi", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.REVERSE_RECOVERY, EffectParts.CardFilter.ANY).build())));
+
+        // Ominous Fortunetelling — During your Standby Phase, select 1 random card from your opponent's hand. Call the type
+        // of card (Monster, Spell, or Trap). If you call it right, inflict 700 points of damage to your opponent's Life
+        // Points. You can use this effect only once per turn. (la carte est montrée aux deux joueurs)
+        add(r, new SimpleScript(56995655L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("fortune", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
+                            if (hand.isEmpty()) return;
+                            CardInstance picked = hand.get(ctx.randomIndex(hand.size()));
+                            int call = ctx.chooseOption(ctx.controller(), "ygocraft.select.call_card_type",
+                                    List.of("ygocraft.option.card_monster", "ygocraft.option.card_spell", "ygocraft.option.card_trap"));
+                            ctx.reveal(picked);
+                            int actual = picked.data.isMonster() ? 0 : picked.data.isSpell() ? 1 : 2;
+                            if (call == actual) ctx.inflictDamage(ctx.opponent(), 700);
+                        }).build())));
+
+        // Bark of Dark Ruler — If a Fiend-Type monster you control battles, during the Damage Step: Pay LP (in multiples of
+        // 100 points), then target the opponent's battling monster; that opponent's monster loses that much ATK and DEF,
+        // until the end of this turn. (EDOPro : montant au plus vos LP, la plus haute des ATK/DEF de la cible et 5000)
+        add(r, SimpleScript.of(41925941L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> barkTarget(ctx) != null && barkMax(ctx, barkTarget(ctx)) >= 100)
+                .target(Targeting.exactly(1, (ctx, c) -> c == barkTarget(ctx)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.zone() != ZoneType.MONSTER_ZONE) return;
+                    int max = barkMax(ctx, t);
+                    if (max < 100) return;
+                    List<String> amounts = new ArrayList<>();
+                    for (int v = 100; v <= max; v += 100) amounts.add("number:" + v);
+                    int paid = 100 * (ctx.chooseOption(ctx.controller(), "ygocraft.select.bark_amount", amounts) + 1);
+                    ctx.payLifePoints(paid);
+                    ctx.modifyStatsUntil(t, -paid, -paid, EffectContext.Until.END_OF_TURN);
+                }).build()));
+
+        // Ready for Intercepting — Target 1 Warrior or Spellcaster monster on the field; change that target to face-down
+        // Defense Position. (seul un monstre face recto a un Type connu ; pas un Jeton)
+        add(r, spell(31785398L, EffectParts.Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()
+                .and((ctx, c) -> (ctx.race(c) == MonsterRace.WARRIOR || ctx.race(c) == MonsterRace.SPELLCASTER)
+                        && !c.isToken() && ctx.faceDownAllowed())), ctx -> {
+            CardInstance t = ctx.target(0);
+            if (ctx.isStillValidTarget(t) && t.isFaceUp())
+                ctx.changePosition(t, com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE);
+        }));
+
+        // A Feint Plan — A player cannot attack face-down monsters during this turn. (les deux joueurs ; l'attaque directe
+        // reste interdite si l'adversaire n'a que des monstres face verso)
+        add(r, spell(68170903L, EffectParts.Condition.ALWAYS, Targeting.NONE, ctx -> ctx.restrictThisTurn(
+                RestrictionKind.CANNOT_BE_ATTACK_TARGET, (c2, m) -> m.zone() == ZoneType.MONSTER_ZONE && !m.isFaceUp())));
+
+        // Burst Breath — Tribute 1 Dragon-Type monster; destroy all face-up monsters on the field whose DEF is less than or
+        // equal to the ATK the Tributed monster had on the field.
+        add(r, SimpleScript.of(80163754L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .cost(EffectParts.Cost.choose("ygocraft.select.tribute", LodScripts::burstDragons, 1, (ctx, chosen) -> {
+                    ctx.setCostValue(ctx.effectiveAtk(chosen.getFirst()));
+                    ctx.tribute(chosen.getFirst());
+                }))
+                .resolve(ctx -> faceUpMonsters(ctx).stream().filter(m -> ctx.effectiveDef(m) <= ctx.costValue()).toList()
+                        .forEach(ctx::destroy)).build()));
+
+        // Blast with Chain — Target 1 face-up monster you control; equip this card to that target. It gains 500 ATK. If this
+        // card is destroyed by a card effect while equipped: Target 1 card on the field; destroy that target.
+        add(r, new SimpleScript(98239899L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.controller() != ctx.controller()) return;
+                            ctx.equip(ctx.source(), t, 500, 0);
+                            ctx.setCardCounter(ctx.source(), "equipped", 1);
+                        }).build(),
+                EffectDefinition.builder("own_only", EffectType.CONTINUOUS)        // équipée seulement à un de vos monstres
+                        .restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> {
+                            CardInstance m = ctx.equippedMonster(ctx.source());
+                            return m == null || m.controller() == ctx.controller();
+                        }).build(),
+                EffectDefinition.builder("blast", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.SentByEffect s && s.uid() == ctx.source().uid
+                                && s.from() == ZoneType.SPELL_TRAP_ZONE && ctx.source().zone() == ZoneType.GRAVEYARD
+                                && ctx.previousCardCounter(ctx.source(), "equipped") == 1)
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+
+        // Disappear — Remove from play 1 card from your opponent's Graveyard. (EDOPro : cible)
+        add(r, spell(24623598L, EffectParts.Condition.ALWAYS,
+                Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByOpponent())),
+                ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banish(ctx.target(0)); }));
+
+        // Bubble Crash — This card can only be activated when any player has 6 or more cards on the field and/or in their
+        // hand. The player(s) then select and send cards to their respective Graveyards until the amount remaining on the
+        // field and in their hand is 5. (EDOPro : Bubble Crash compte pour son contrôleur mais ne peut pas être choisie ;
+        // vous choisissez d'abord, puis l'adversaire ; tout est envoyé ensemble)
+        add(r, spell(61622107L, ctx -> handAndField(ctx, 0).size() >= 6 || handAndField(ctx, 1).size() >= 6, Targeting.NONE, ctx -> {
+            List<CardInstance> sent = new ArrayList<>();
+            for (int p : new int[]{ctx.controller(), ctx.opponent()}) {
+                List<CardInstance> all = handAndField(ctx, p);
+                if (all.size() < 6) continue;
+                List<CardInstance> choosable = all.stream().filter(c -> c != ctx.source()).toList();
+                int excess = all.size() - 5;
+                sent.addAll(ctx.select(p, "ygocraft.select.bubble_crash", choosable, excess, excess));
+            }
+            sent.forEach(ctx::sendToGraveyard);
+        }));
+
+        // Bottomless Trap Hole — When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with
+        // 1500 or more ATK, and if you do, banish it. (Invocation Normale, Flip ou Spéciale ; ne cible pas : les monstres
+        // concernés sont marqués à l'activation)
+        add(r, SimpleScript.of(29401950L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !bottomlessVictims(ctx).isEmpty())
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> bottomlessVictims(ctx)
+                        .forEach(m -> ctx.setCardCounter(m, "bottomless_" + ctx.source().uid, 1))))
+                .resolve(ctx -> faceUpMonsters(ctx).stream()
+                        .filter(m -> ctx.cardCounter(m, "bottomless_" + ctx.source().uid) == 1 && ctx.effectiveAtk(m) >= 1500)
+                        .toList().forEach(ctx::destroyAndBanish)).build()));
+
+        // Nutrient Z — During damage calculation, when you are about to take 2000 or more battle damage: Gain 4000 LP first.
+        add(r, SimpleScript.of(29389368L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> ctx.state().damageTiming() == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION
+                        && ctx.expectedBattleDamage(ctx.controller()) >= 2000)
+                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 4000)).build()));
+
+        // Drop Off — When your opponent draws for their normal draw in their Draw Phase: Your opponent discards 1 card they
+        // just drew. (la carte piochée est retenue à l'activation)
+        add(r, SimpleScript.of(55773067L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> normalDraw(ctx) != null)
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.setCostValue(normalDraw(ctx).uid + 1)))
+                .resolve(ctx -> {
+                    CardInstance drawn = ctx.state().card(ctx.costValue() - 1);
+                    if (drawn != null && drawn.zone() == ZoneType.HAND && drawn.controller() == ctx.opponent()) ctx.discard(drawn);
+                }).build()));
+
+        // Fiend Comedian — Toss a coin and call it. If you call it right, all your opponent's cards in the Graveyard are
+        // removed from play immediately. If you call it wrong, send a number of cards equal to the cards in your opponent's
+        // Graveyard from your Deck to your Graveyard. (EDOPro : il faut au moins autant de cartes dans votre Deck)
+        add(r, spell(81172176L, ctx -> !comedianVictims(ctx).isEmpty()
+                && ctx.state().player(ctx.controller()).deck().size() >= ctx.state().player(ctx.opponent()).graveyard().size(),
+                Targeting.NONE, ctx -> {
+                    if (ctx.callCoin()) comedianVictims(ctx).forEach(ctx::banish);
+                    else ctx.sendTopOfDeckToGraveyard(ctx.controller(), ctx.state().player(ctx.opponent()).graveyard().size());
+                }));
+    }
+
     static void registerBatchA3(CardScriptRegistry r) {
         // Second Coin Toss — When a coin toss is performed, you can choose to redo the coin toss. (If the toss involved
         // multiple coin flips, redo all of them.) You can only use the effect of "Second Coin Toss" once per turn.
@@ -337,6 +549,102 @@ public final class LodScripts {
     }
 
     // ------------------------------------------------------------------------------------------------ outils
+
+    private static boolean standbyOf(EffectContext ctx, DuelEvent e, int player) {
+        return faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p
+                && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY && ctx.state().turnPlayer() == player;
+    }
+
+    /** Monstre envoyé du Terrain (zone Monstre) au Cimetière par cet événement, sinon null. */
+    private static CardInstance monsterSentFromField(EffectContext ctx, DuelEvent e) {
+        if (!(e instanceof DuelEvent.CardMoved m) || m.from() != ZoneType.MONSTER_ZONE || m.to() != ZoneType.GRAVEYARD) return null;
+        CardInstance c = ctx.state().card(m.uid());
+        return c != null && c.data.isMonster() ? c : null;
+    }
+
+    private static int lifePoints(EffectContext ctx) { return ctx.state().player(ctx.controller()).lifePoints(); }
+
+    private static boolean controlsFaceUp(EffectContext ctx, MonsterRace race) {
+        return ctx.state().player(ctx.controller()).monsters().stream().anyMatch(m -> m.isFaceUp() && ctx.race(m) == race);
+    }
+
+    /** The Dragon's Bead : le maillon auquel on répond est l'activation d'un Piège qui cible un Dragon face recto. */
+    private static boolean trapTargetsDragon(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        if (link == null || link.effect().type() != CARD_ACTIVATION || !link.source().data.isTrap()) return false;
+        for (int uid : link.targetUids()) {
+            CardInstance t = ctx.state().card(uid);
+            if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp() && ctx.race(t) == MonsterRace.DRAGON) return true;
+        }
+        return false;
+    }
+
+    /** Bark of Dark Ruler : monstre adverse face recto qui combat un de vos Démons face recto, pendant le Damage Step. */
+    private static CardInstance barkTarget(EffectContext ctx) {
+        var timing = ctx.state().damageTiming();
+        if (ctx.state().battleStep() != com.ygocraft.engine.phase.BattleStep.DAMAGE || (timing != com.ygocraft.engine.phase.DamageStepTiming.START
+                && timing != com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION)) return null;
+        CardInstance a = ctx.attacker(), d = ctx.attackTarget();
+        if (a == null || d == null || !a.isFaceUp() || !d.isFaceUp()) return null;
+        if (mine(ctx, a) && ctx.race(a) == MonsterRace.FIEND && d.controller() == ctx.opponent()) return d;
+        if (mine(ctx, d) && ctx.race(d) == MonsterRace.FIEND && a.controller() == ctx.opponent()) return a;
+        return null;
+    }
+
+    /** Montant maximal (multiple de 100) : vos LP, la plus haute des ATK/DEF de la cible (arrondie à la centaine) et 5000. */
+    private static int barkMax(EffectContext ctx, CardInstance t) {
+        int stat = Math.max(ctx.effectiveAtk(t), ctx.effectiveDef(t));
+        int cap = Math.min(Math.min(lifePoints(ctx), 5000), (stat + 99) / 100 * 100);
+        return cap / 100 * 100;
+    }
+
+    private static List<CardInstance> faceUpMonsters(EffectContext ctx) {
+        return ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
+    }
+
+    /** Burst Breath : vos Dragons dont l'ATK détruirait au moins un AUTRE monstre face recto. */
+    private static List<CardInstance> burstDragons(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).monsters().stream()
+                .filter(d -> ctx.race(d) == MonsterRace.DRAGON && faceUpMonsters(ctx).stream()
+                        .anyMatch(m -> m != d && ctx.effectiveDef(m) <= ctx.effectiveAtk(d))).toList();
+    }
+
+    /** Cartes en main et sur le Terrain contrôlées par ce joueur (Bubble Crash). */
+    private static List<CardInstance> handAndField(EffectContext ctx, int player) {
+        return ctx.state().allCards().stream().filter(c -> c.controller() == player
+                && (c.zone() == ZoneType.HAND || c.zone().isOnField())).toList();
+    }
+
+    /** Bottomless Trap Hole : monstres que l'adversaire vient d'Invoquer, face recto avec 1500 ATK ou plus. */
+    private static List<CardInstance> bottomlessVictims(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (DuelEvent e : ctx.recentEvents()) {
+            if (!(e instanceof DuelEvent.Summoned s) || s.player() != ctx.opponent()) continue;
+            CardInstance c = ctx.state().card(s.uid());
+            if (c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && ctx.effectiveAtk(c) >= 1500 && !out.contains(c)) out.add(c);
+        }
+        return out;
+    }
+
+    /** Drop Off : carte que l'adversaire vient de piocher normalement pendant sa Draw Phase (toujours dans sa main). */
+    private static CardInstance normalDraw(EffectContext ctx) {
+        if (ctx.state().phase() != com.ygocraft.engine.phase.Phase.DRAW || ctx.state().turnPlayer() != ctx.opponent()) return null;
+        for (DuelEvent e : ctx.recentEvents()) {
+            if (!(e instanceof DuelEvent.CardDrawn d) || d.player() != ctx.opponent() || ctx.drawnByEffect(d)) continue;
+            CardInstance c = ctx.state().card(d.uid());
+            if (c != null && c.zone() == ZoneType.HAND) return c;
+        }
+        return null;
+    }
+
+    /** Fiend Comedian : cartes du Cimetière adverse à bannir (Spirit Elimination adverse : ses monstres du Terrain à la place). */
+    private static List<CardInstance> comedianVictims(EffectContext ctx) {
+        if (!ctx.canBanishFromGraveyard()) return List.of();
+        List<CardInstance> out = new ArrayList<>(ctx.state().player(ctx.opponent()).graveyard().stream()
+                .filter(c -> !c.data.isMonster()).toList());
+        out.addAll(ctx.banishableGraveyardMonstersOf(ctx.opponent(), EffectParts.CardFilter.ANY));
+        return out;
+    }
 
     private static boolean mine(EffectContext ctx, CardInstance c) {
         return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() == ctx.controller();

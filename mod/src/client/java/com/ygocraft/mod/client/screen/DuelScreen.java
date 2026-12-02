@@ -757,8 +757,12 @@ public final class DuelScreen extends Screen {
     private DuelPrompt optionPrompt;              // longue liste d'options affichée en ce moment (null = aucune)
     private int optionScroll, optionMaxScroll, optionSeq = -1;
 
-    /** Texte d'une option : « card:ID » = nom de la carte dans la langue choisie, sinon une clé de traduction. */
+    /**
+     * Texte d'une option : « card:ID » = nom de la carte dans la langue choisie, « number:N » = le nombre N (montant de LP
+     * à payer…), sinon une clé de traduction.
+     */
     private static Component optionLabel(String key) {
+        if (key.startsWith("number:")) return Component.literal(key.substring(7));
         if (!key.startsWith("card:")) return Component.translatable(key);
         CardInfo info = info(Long.parseLong(key.substring(5)));
         return Component.literal(info == null ? "#" + key.substring(5) : info.name());

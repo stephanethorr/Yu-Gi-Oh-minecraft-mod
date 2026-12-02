@@ -5,6 +5,9 @@ import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.card.SpellType;
+import com.ygocraft.engine.card.TrapType;
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
@@ -21,6 +24,8 @@ import static com.ygocraft.engine.MrdBatchATest.put;
 import static com.ygocraft.engine.TestCards.deckOf;
 import static com.ygocraft.engine.TestCards.mapRepo;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Règles du moteur ajoutées pour LOD (les cartes elles-mêmes sont testées avec les vraies données dans core). */
 class LodEngineRulesTest {
@@ -38,6 +43,18 @@ class LodEngineRulesTest {
     static final CardData OCEAN = CardData.spell(295517L, "A Legendary Ocean", SpellType.FIELD, "");
     static final CardData CONVULSION = CardData.spell(62966332L, "Convulsion of Nature", SpellType.CONTINUOUS, "");
     static final CardData SEADRA = effect(4L, "Water 5", Attribute.WATER, MonsterRace.SEA_SERPENT, 5, 1600, 1300);
+    static final CardData WARRIOR = effect(5L, "Test Warrior", Attribute.EARTH, MonsterRace.WARRIOR, 4, 1400, 1200);
+    static final CardData BLUE = effect(6L, "Big Dragon", Attribute.LIGHT, MonsterRace.DRAGON, 8, 3000, 2500);
+    static final CardData SIMOCHI = CardData.trap(40633297L, "Bad Reaction to Simochi", TrapType.CONTINUOUS, "");
+    static final CardData RED_MEDICINE = CardData.spell(38199696L, "Red Medicine", SpellType.NORMAL, "");
+    static final CardData READY = CardData.trap(31785398L, "Ready for Intercepting", TrapType.NORMAL, "");
+    static final CardData SWORD = CardData.spell(61854111L, "Legendary Sword", SpellType.EQUIP, "");
+    static final CardData FEINT = CardData.trap(68170903L, "A Feint Plan", TrapType.NORMAL, "");
+    static final CardData MACHINE = CardData.trap(14318794L, "Life Absorbing Machine", TrapType.CONTINUOUS, "");
+    static final CardData DEMOLITION = CardData.trap(76297408L, "Soul Demolition", TrapType.CONTINUOUS, "");
+    static final CardData BLAST = CardData.trap(98239899L, "Blast with Chain", TrapType.NORMAL, "");
+    static final CardData BOTTOMLESS = CardData.trap(29401950L, "Bottomless Trap Hole", TrapType.NORMAL, "");
+    static final CardData NUTRIENT = CardData.trap(29389368L, "Nutrient Z", TrapType.NORMAL, "");
 
     static DuelEngine engine() {
         CardScriptRegistry s = new CardScriptRegistry();
@@ -45,7 +62,8 @@ class LodEngineRulesTest {
         com.ygocraft.cards.mrl.MrlScripts.registerAll(s);
         LodScripts.registerAll(s);
         DuelEngine e = new DuelEngine(mapRepo(HEART, GUNFIRE, FISSURE, DRAGON, WEAK, BIG, SPRING, REFLECTOR, MST, STRUGGLE,
-                REJUVENATION, OCEAN, CONVULSION, SEADRA, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
+                REJUVENATION, OCEAN, CONVULSION, SEADRA, WARRIOR, BLUE, SIMOCHI, RED_MEDICINE, READY, SWORD, FEINT, MACHINE,
+                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
         e.start(deckOf(TestCards.BEAVER_WARRIOR, 40), deckOf(TestCards.BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -133,5 +151,113 @@ class LodEngineRulesTest {
         assertEquals(bottom.data.id(), e.viewFor(0).cards().stream().filter(v -> v.uid() == bottom.uid).findFirst().orElseThrow().cardId());
         play(e, 0, inHand(e, MST, 0), convulsion);
         assertEquals(bottom, e.state().player(1).deck().getLast());
+    }
+
+    /** Piège Posé face verso lors d'un tour précédent. */
+    static CardInstance setTrap(DuelEngine e, CardData d, int p, int seq) {
+        CardInstance c = put(e, d, p, ZoneType.SPELL_TRAP_ZONE, seq);
+        c.setFaceUp(false);
+        return c;
+    }
+
+    /** REVERSE_RECOVERY : les gains de LP de l'adversaire deviennent des dommages, pas les vôtres. */
+    @Test
+    void reversedRecoveryOnlyForTheOpponent() {
+        DuelEngine e = engine();
+        play(e, 0, setTrap(e, SIMOCHI, 0, 0));
+        play(e, 0, inHand(e, RED_MEDICINE, 0));
+        assertEquals(8500, e.state().player(0).lifePoints());
+        advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN1);
+        play(e, 1, inHand(e, RED_MEDICINE, 1));
+        assertEquals(7500, e.state().player(1).lifePoints());
+    }
+
+    /** Retourné face verso par un effet : modificateurs perdus, Équipement détruit par la règle ; Invocation Flip permise. */
+    @Test
+    void turnedFaceDownLosesWhatAppliedToIt() {
+        DuelEngine e = engine();
+        CardInstance w = put(e, WARRIOR, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance sword = inHand(e, SWORD, 0);
+        play(e, 0, sword, w);
+        assertEquals(1700, e.effectiveAtk(w));
+        play(e, 0, setTrap(e, READY, 0, 1), w);
+        assertEquals(BattlePosition.FACE_DOWN_DEFENSE, w.position());
+        assertEquals(ZoneType.GRAVEYARD, sword.zone());
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.FlipSummon(w.uid)));
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        assertEquals(1400, e.effectiveAtk(w));
+        assertEquals(1200, e.effectiveDef(w));
+    }
+
+    /** Restriction flottante « ce tour-ci » : ni attaque sur un monstre face verso, ni attaque directe ; finie au tour suivant. */
+    @Test
+    void floatingAttackTargetRestrictionLastsThisTurn() {
+        DuelEngine e = engine();
+        CardInstance blue = put(e, BLUE, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance hidden = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 0);
+        hidden.setPosition(BattlePosition.FACE_DOWN_DEFENSE);
+        advanceTo(e, 3, com.ygocraft.engine.phase.Phase.MAIN1);
+        play(e, 0, setTrap(e, FEINT, 0, 0));
+        toBattleStep(e, 3);
+        assertFalse(e.submit(0, new Action.DeclareAttack(blue.uid, hidden.uid)).accepted());
+        assertFalse(e.submit(0, new Action.DeclareAttack(blue.uid, Action.DeclareAttack.DIRECT)).accepted());
+        CardInstance mine = put(e, WEAK, 0, ZoneType.MONSTER_ZONE, 1);
+        mine.setPosition(BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance attacker = put(e, BIG, 1, ZoneType.MONSTER_ZONE, 1);
+        toBattleStep(e, 4);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(1, new Action.DeclareAttack(attacker.uid, mine.uid)));
+    }
+
+    /** LP payés pendant votre dernier tour (pas pendant celui de l'adversaire) ; Life Absorbing Machine en rend la moitié. */
+    @Test
+    void lifePointsPaidDuringYourLastTurnAreRemembered() {
+        DuelEngine e = engine();
+        play(e, 0, setTrap(e, MACHINE, 0, 0));
+        CardInstance demolition = setTrap(e, DEMOLITION, 0, 1);
+        play(e, 0, demolition);
+        put(e, BIG, 0, ZoneType.MONSTER_ZONE, 0);                          // Démon
+        for (int i = 0; i < 3; i++) put(e, WEAK, 1, ZoneType.GRAVEYARD, -1);
+        com.ygocraft.engine.LonBatchATest.use(e, 0, demolition, "demolish");
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        com.ygocraft.engine.LonBatchATest.use(e, 0, demolition, "demolish");
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        assertEquals(7000, e.state().player(0).lifePoints());
+        advanceTo(e, 3, com.ygocraft.engine.phase.Phase.MAIN1);
+        assertEquals(7500, e.state().player(0).lifePoints(), "moitié de 1000");
+    }
+
+    /** Un Piège Normal qui s'est équipé reste sur le Terrain ; « détruit puis banni ». */
+    @Test
+    void selfEquippedTrapStaysAndDestroyThenBanish() {
+        DuelEngine e = engine();
+        CardInstance w = put(e, WARRIOR, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance blast = setTrap(e, BLAST, 0, 0);
+        play(e, 0, blast, w);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, blast.zone());
+        assertEquals(1900, e.effectiveAtk(w));
+        CardInstance hole = setTrap(e, BOTTOMLESS, 0, 1);
+        advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN1);
+        CardInstance big = inHand(e, BLUE, 1);
+        CardInstance tribute1 = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 0), tribute2 = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 1);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(1, new Action.NormalSummon(big.uid, List.of(tribute1.uid, tribute2.uid))));
+        assertTrue(e.activatable(0).stream().anyMatch(a -> a.uid() == hole.uid));
+        play(e, 0, hole);
+        assertEquals(ZoneType.BANISHED, big.zone());
+    }
+
+    /** Dommages de combat prévus avant le calcul (Nutrient Z : 4000 LP gagnés d'abord). */
+    @Test
+    void expectedBattleDamageBeforeCalculation() {
+        DuelEngine e = engine();
+        CardInstance z = setTrap(e, NUTRIENT, 0, 0);
+        CardInstance blue = put(e, BLUE, 1, ZoneType.MONSTER_ZONE, 0);
+        CardInstance wall = put(e, WEAK, 0, ZoneType.MONSTER_ZONE, 0);      // 300 ATK en attaque : 2700 dommages
+        toBattleStep(e, 2);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(1, new Action.DeclareAttack(blue.uid, wall.uid)));
+        for (int i = 0; i < 10 && e.activatable(0).stream().noneMatch(a -> a.uid() == z.uid); i++)
+            com.ygocraft.engine.MrdBatchATest.ok(e.submit(e.pendingDecision().player(), new Action.Pass()));
+        assertEquals(com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION, e.state().damageTiming());
+        play(e, 0, z);
+        assertEquals(8000 + 4000 - 2700, e.state().player(0).lifePoints());
     }
 }

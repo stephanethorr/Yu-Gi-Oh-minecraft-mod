@@ -87,7 +87,7 @@ final class RealDuel {
 
     CardInstance hand(String name, int p) { return e.state().createCard(card(name), p, ZoneType.HAND); }
 
-    /** Carte placée sur le dessus du Deck. */
+    /** Carte ajoutée au FOND du Deck (on pioche par le dessus : la première de la liste). */
     CardInstance deck(String name, int p) { return e.state().createCard(card(name), p, ZoneType.DECK); }
 
     CardInstance grave(String name, int p) {
