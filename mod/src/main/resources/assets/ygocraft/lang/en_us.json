@@ -42,6 +42,7 @@
   "ygocraft.option.coin_keep_heads": "Keep: Heads",
   "ygocraft.option.coin_keep_tails": "Keep: Tails",
   "ygocraft.option.coin_redo": "Redo the toss",
+  "ygocraft.deck.ui.make_active": "Set as active deck",
   "ygocraft.ui.end.exodia_win": "EXODIA! VICTORY!",
   "ygocraft.ui.end.exodia_lose": "EXODIA… Defeat",
   "ygocraft.ui.end.exodia_over": "EXODIA!",

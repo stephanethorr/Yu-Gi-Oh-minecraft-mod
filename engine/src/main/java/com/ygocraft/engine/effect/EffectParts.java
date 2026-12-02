@@ -224,6 +224,8 @@ public final class EffectParts {
         OPPONENT_CANNOT_BANISH_FROM_GRAVEYARD,
         /** pas de limite de main (Infinite Cards) ; filtre non utilisé */
         NO_HAND_LIMIT,
+        /** Necrovalley : les effets ne peuvent ni cibler, ni déplacer, ni bannir une carte du Cimetière (règle globale). */
+        NECROVALLEY,
         /** aucun joueur ne peut Sacrifier (Mask of Restrict) ; filtre non utilisé */
         NO_TRIBUTES,
         /** Piège : effets des monstres FLIP annulés et non activables (Royal Command) ; filtre non utilisé */

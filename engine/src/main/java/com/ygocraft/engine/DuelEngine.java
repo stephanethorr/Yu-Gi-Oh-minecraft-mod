@@ -201,7 +201,7 @@ public final class DuelEngine {
         }
         if (discardPending >= 0) {
             List<Integer> hand = state.player(discardPending).hand().stream().map(c -> c.uid).toList();
-            return new PendingDecision.DiscardExcess(discardPending, hand.size() - HAND_LIMIT, hand);
+            return new PendingDecision.DiscardExcess(discardPending, hand.size() - handLimit[discardPending], hand);
         }
         if (responseWindow != null || !state.chain().isEmpty()) {
             int p = state.priorityPlayer();
@@ -1656,7 +1656,7 @@ public final class DuelEngine {
                 moveCard(c, ZoneType.GRAVEYARD, -1);
             }
         }
-        if (state.player(tp).hand().size() > HAND_LIMIT && !ruleActive(EffectParts.RestrictionKind.NO_HAND_LIMIT)) {
+        if (state.player(tp).hand().size() > handLimit[tp] && !ruleActive(EffectParts.RestrictionKind.NO_HAND_LIMIT)) {
             discardPending = tp;
             return;
         }
@@ -1666,7 +1666,7 @@ public final class DuelEngine {
     private String discard(int player, List<Integer> uids) {
         if (discardPending < 0) return E_WRONG_PHASE;
         if (player != discardPending) return E_NOT_YOUR_TURN;
-        int excess = state.player(player).hand().size() - HAND_LIMIT;
+        int excess = state.player(player).hand().size() - handLimit[player];
         if (uids.size() != excess || new HashSet<>(uids).size() != excess) return E_DISCARD;
         for (int uid : uids) {
             CardInstance c = state.card(uid);
@@ -1852,7 +1852,9 @@ public final class DuelEngine {
     /** Prohibition : cette carte (hors du Terrain) ne peut pas être utilisée. */
     private boolean prohibited(CardInstance c) { return !c.zone().isOnField() && restricted(c, EffectParts.RestrictionKind.PROHIBITED); }
 
-    private final List<Object[]> floatingRestrictions = new ArrayList<>();   // {tour, type, filtre, source, contrôleur}
+    private final List<Object[]> floatingRestrictions = new ArrayList<>();   // {dernier tour, type, filtre, source, contrôleur}
+    /** Limite de main de chaque joueur (Hieroglyph Lithograph : 7 pour le reste du Duel). */
+    private final int[] handLimit = {HAND_LIMIT, HAND_LIMIT};
     private final int[] lpPaidThisTurn = new int[2];                  // Life Absorbing Machine : LP payés pendant ce tour
     private final int[] lpPaidLastOwnTurn = new int[2];               // … et pendant le dernier tour de chaque joueur
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
@@ -1961,7 +1963,7 @@ public final class DuelEngine {
     private int restrictions(CardInstance target, EffectParts.RestrictionKind kind) {
         int n = 0;
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
-            if ((int) f[0] == state.turnNumber() && f[1] == kind
+            if ((int) f[0] >= state.turnNumber() && f[1] == kind
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)) n++;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
@@ -2465,6 +2467,7 @@ public final class DuelEngine {
         Ctx paying() { paying = true; return this; }
 
         @Override public boolean canBeTargeted(CardInstance c) {
+            if (c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT));
@@ -2488,7 +2491,7 @@ public final class DuelEngine {
         }
 
         @Override public void banishFaceDown(CardInstance c) {
-            if (shielded(c)) return;
+            if (shielded(c) || necroLocked(c) || c.zone() == ZoneType.GRAVEYARD && !canBanishFromGraveyard()) return;
             moveCard(c, ZoneType.BANISHED, -1);
             if (c.zone() == ZoneType.BANISHED) c.setFaceUp(false);
         }
@@ -2511,6 +2514,7 @@ public final class DuelEngine {
         }
 
         @Override public void shuffleIntoDeckOf(CardInstance c, int player) {
+            if (necroLocked(c)) return;
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
@@ -2587,6 +2591,7 @@ public final class DuelEngine {
         @Override public ZoneType arrivedFrom(CardInstance c) { return arrivedFrom.get(c.uid); }
 
         @Override public boolean canBanishFromGraveyard() {
+            if (ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
             for (CardInstance src : state.allCards()) {
                 if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == controller || effectsNegated(src)) continue;
                 for (EffectDefinition e : effectsOf(src))
@@ -2852,9 +2857,36 @@ public final class DuelEngine {
         }
 
         @Override public void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected) {
-            silentMutation = true;
-            floatingRestrictions.add(new Object[]{state.turnNumber(), kind, affected, source, controller});
+            restrictUntilEndOfTurn(kind, affected, state.turnNumber());
         }
+
+        @Override public void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn) {
+            silentMutation = true;
+            floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, affected, source, controller});
+        }
+
+        @Override public void setHandLimit(int player, int limit) {
+            silentMutation = true;
+            handLimit[player] = limit;
+        }
+
+        @Override public void exchangeLifePoints() {
+            int a = state.player(0).lifePoints(), b = state.player(1).lifePoints();
+            state.setLifePoints(0, b);
+            state.setLifePoints(1, a);
+            events.add(new DuelEvent.LifePointsChanged(0, a, b));
+            events.add(new DuelEvent.LifePointsChanged(1, b, a));
+        }
+
+        /**
+         * Necrovalley : un effet ne peut pas déplacer une carte du Cimetière (ni la bannir, ni la cibler). Les coûts ne
+         * sont pas des effets, sauf le bannissement (une carte du Cimetière ne peut pas être bannie du tout).
+         */
+        private boolean necroLocked(CardInstance c) {
+            return !paying && c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY);
+        }
+
+        @Override public boolean graveyardLocked() { return ruleActive(EffectParts.RestrictionKind.NECROVALLEY); }
 
         @Override public void sendTopOfDeckToGraveyard(int player, int count) {
             for (int i = 0; i < count && !state.player(player).deck().isEmpty(); i++) {
@@ -2966,7 +2998,7 @@ public final class DuelEngine {
             if (!shielded(c)) moveCard(c, ZoneType.BANISHED, -1);
         }
         @Override public void returnToHand(CardInstance c) {
-            if (shielded(c)) return;
+            if (shielded(c) || necroLocked(c)) return;
             ZoneType from = c.zone();
             int holder = c.controller();
             boolean monster = c.data.isMonster() && from == ZoneType.MONSTER_ZONE;
@@ -3019,6 +3051,7 @@ public final class DuelEngine {
         @Override public void shuffleDeck(int player) { silentMutation = true; state.shuffleDeck(player, rng); }
 
         @Override public void sendToDeckBottom(CardInstance c) {
+            if (necroLocked(c)) return;
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
@@ -3151,6 +3184,7 @@ public final class DuelEngine {
         }
 
         @Override public void sendToDeckTop(CardInstance c) {
+            if (necroLocked(c)) return;
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck
@@ -3401,7 +3435,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
-            if (!canBeSpecialSummoned(c)) return false;
+            if (!canBeSpecialSummoned(c) || necroLocked(c)) return false;
             if (c.zone() == ZoneType.GRAVEYARD && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) {
                 List<CardInstance> dragons = dragonsToTribute(ctrl);              // Tyrant Dragon : 1 Dragon Sacrifié d'abord
                 if (dragons.isEmpty()) return false;

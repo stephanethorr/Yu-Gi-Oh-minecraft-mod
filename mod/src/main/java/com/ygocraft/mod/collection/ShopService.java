@@ -33,7 +33,7 @@ public final class ShopService {
 
     public static BoosterOpener opener() {
         var data = CardDataReloader.data();
-        return new BoosterOpener(data.catalog(), ServerConfigLoader.get().unlock().policy(LocalDate.now()), data.rarities());
+        return new BoosterOpener(data.catalog(), com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(), data.rarities());
     }
 
     /** Refusé : la boutique ne s'ouvre que par un PNJ marchand ou la Boutique portable. */

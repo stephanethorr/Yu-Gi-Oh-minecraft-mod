@@ -36,7 +36,7 @@ public final class DeckService {
     public static DeckValidator validator(java.util.UUID player) {
         ServerConfig cfg = ServerConfigLoader.get();
         Banlist banlist = cfg.enforceBanlistInDuels() ? cfg.banlist() : Banlist.NONE;
-        return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, cfg.unlock().policy(LocalDate.now()),
+        return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(),
                 (deck, problems) -> com.ygocraft.mod.api.YgoEvents.DECK_VALIDATE.invoker().validate(player, deck, problems));
     }
 

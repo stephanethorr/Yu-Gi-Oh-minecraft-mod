@@ -511,4 +511,16 @@ public interface EffectContext {
 
     /** Position choisie pour un monstre qui vient d'être Invoqué par cet effet (Fusion, Rituel) : fait partie de l'Invocation. */
     void summonedInPosition(CardInstance c, com.ygocraft.engine.state.BattlePosition position);
+
+    /** Restriction flottante jusqu'à la fin du tour {@code lastTurn} (Timidity : jusqu'à la prochaine End Phase adverse). */
+    void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn);
+
+    /** Limite de main de {@code player} pour le reste du Duel (Hieroglyph Lithograph : 7). */
+    void setHandLimit(int player, int limit);
+
+    /** Les deux joueurs échangent leurs LP (Reversal Quiz) : ni dommage ni gain. */
+    void exchangeLifePoints();
+
+    /** Necrovalley est face recto sur le Terrain (Cimetières intouchables par les effets). */
+    boolean graveyardLocked();
 }

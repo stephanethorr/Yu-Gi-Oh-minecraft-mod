@@ -90,7 +90,7 @@ public final class ProfileManager {
         if (p.starterGranted()) return;
         var data = CardDataReloader.data();
         var config = com.ygocraft.mod.config.ServerConfigLoader.get();
-        BoosterOpener opener = new BoosterOpener(data.catalog(), config.unlock().policy(java.time.LocalDate.now()), data.rarities());
+        BoosterOpener opener = new BoosterOpener(data.catalog(), com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(), data.rarities());
         // booster de bienvenue : le premier booster classique dont l'extension est DÉBLOQUÉE (pool non vide),
         // la plus ancienne en premier (les extensions futures, encore verrouillées, sont ignorées)
         BoosterDefinition welcome = data.boosters().values().stream().filter(BoosterDefinition::isClassic)

@@ -7,6 +7,7 @@ import com.ygocraft.engine.state.DuelView;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.mod.client.image.ClientImages;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -28,6 +29,15 @@ public final class DuelAwayHud {
 
     public static void init() {
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("ygocraft", "duel_away"), DuelAwayHud::render);
+        // écran de duel ouvert (surtout avec le fond transparent) : la barre d'objets, les cœurs, la nourriture,
+        // l'expérience et le chat de Minecraft ne passent plus par-dessus la main et le terrain
+        for (Identifier id : new Identifier[]{VanillaHudElements.HOTBAR, VanillaHudElements.HEALTH_BAR, VanillaHudElements.ARMOR_BAR,
+                VanillaHudElements.FOOD_BAR, VanillaHudElements.AIR_BAR, VanillaHudElements.MOUNT_HEALTH, VanillaHudElements.INFO_BAR,
+                VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.HELD_ITEM_TOOLTIP, VanillaHudElements.MOB_EFFECTS,
+                VanillaHudElements.CHAT, VanillaHudElements.OVERLAY_MESSAGE, VanillaHudElements.BOSS_BAR, VanillaHudElements.SCOREBOARD})
+            HudElementRegistry.replaceElement(id, original -> (g, dt) -> {
+                if (!(Minecraft.getInstance().gui.screen() instanceof DuelScreen)) original.extractRenderState(g, dt);
+            });
     }
 
     /** Un duel (joueur ou spectateur) est en cours côté client. */

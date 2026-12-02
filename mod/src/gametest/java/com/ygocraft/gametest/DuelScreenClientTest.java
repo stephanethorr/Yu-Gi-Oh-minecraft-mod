@@ -1394,6 +1394,19 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (!ctx.computeOnClient(mc -> binder(mc).testIsGallery())) throw new AssertionError("Retour à la galerie de decks");
         ctx.waitTicks(30);
         ctx.takeScreenshot("00h3_galerie_decks");
+        // bouton « deck actif » directement sur la case, sans ouvrir le deck
+        String previousActive = deckState(ctx).activeDeckId();
+        String tileDeck = withCover.selectedDeckId();
+        if (!tileDeck.equals(previousActive)) {
+            clickBinder(ctx, "deckactive:" + tileDeck);
+            ctx.waitTicks(10);
+            if (!deckState(ctx).activeDeckId().equals(tileDeck)) throw new AssertionError("Le bouton « deck actif » de la galerie n'a pas marché");
+            if (!ctx.computeOnClient(mc -> binder(mc).testIsGallery())) throw new AssertionError("Le bouton « deck actif » a ouvert le deck");
+            ctx.takeScreenshot("00h4_galerie_deck_actif");
+            com.ygocraft.mod.client.network.YgoClientNetworking.send(new com.ygocraft.core.protocol.Message.DeckEdit(
+                    com.ygocraft.core.protocol.Message.DeckOp.SET_ACTIVE, previousActive, "", 0, null));   // on remet comme avant
+            ctx.waitTicks(10);
+        }
         clickBinder(ctx, "decktile:" + withCover.selectedDeckId());
         ctx.waitTicks(5);
 
@@ -1423,7 +1436,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var player = server.getPlayerList().getPlayers().getFirst();
             var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
             var catalog = com.ygocraft.mod.data.CardDataReloader.catalog();
-            var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
+            var unlock = com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy();
             List<Long> pool = catalog.sets().stream().filter(unlock::isSetUnlocked)          // extensions débloquées seulement
                     .flatMap(set -> catalog.printingsInSet(set.code()).stream())
                     .map(com.ygocraft.core.catalog.CardPrinting::cardId).distinct()

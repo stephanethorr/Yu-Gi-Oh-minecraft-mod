@@ -295,7 +295,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               (Feu vert pour 24e donné par le propriétaire le 2026-12-02 à 14 h 13.)
         - [ ] 24e : Pharaonic Guardian (PGD) — 105 cartes, 101 à scripter (liste : `docs/worklists/pgd.md`), découpée.
               Feu vert du propriétaire donné le 2026-12-02 (14 h 13) ; à la fin : bilan + liste de cartes interdites /
-              limitées conseillée (`docs/banlists/`), puis pause avant 24f.
+              limitées conseillée (`docs/banlists/`), puis on enchaîne sur 24f sans pause (demande du propriétaire, 14 h 50).
             - [x] 24e-1 : données importées (workflow « Import d'extension », branche `import/pgd-3`) ; serveur : 796 cartes
             - [ ] 24e-2 : lot A — les 23 Magies (dont Necrovalley : règle « Cimetière intouchable ») + tests
             - [ ] 24e-3 : lot B — les 25 Pièges + tests

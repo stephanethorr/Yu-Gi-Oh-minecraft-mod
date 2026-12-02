@@ -37,6 +37,11 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
     private static volatile GameData data = new GameData(InMemoryCardCatalog.builder().build(), Map.of(), Map.of(), Map.of());
 
     public static GameData data() { return data; }
+
+    /** Extensions dont une carte à effet n'a pas encore de script : verrouillées quelle que soit la date (version de test). */
+    private static volatile java.util.Set<String> incompleteSets = java.util.Set.of();
+
+    public static java.util.Set<String> incompleteSets() { return incompleteSets; }
     public static InMemoryCardCatalog catalog() { return data.catalog(); }
 
     public static void register() {
@@ -94,6 +99,9 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
         InMemoryCardCatalog built = b.build();
         YgoCraftMod.LOG.info("YGOCraft: loaded {} cards in {} sets, {} rarities, {} boosters from {} files",
                 built.size(), built.sets().size(), rarities.size(), boosters.size(), files);
+        var missing = com.ygocraft.core.rules.SetCompleteness.missingScripts(built, YgoCraftMod.SCRIPTS::has);
+        missing.forEach((set, n) -> YgoCraftMod.LOG.warn("YGOCraft: set {} is not finished ({} effect cards without script): locked", set, n));
+        incompleteSets = java.util.Set.copyOf(missing.keySet());
         return new GameData(built, Map.copyOf(rarities), Map.copyOf(boosters), Map.copyOf(cardFiles));
     }
 

@@ -677,7 +677,16 @@ public final class BinderScreen extends Screen {
             if (tex != null) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex.id(), card.x(), card.y(), 0f, 0f,
                     card.w(), card.h(), tex.width(), tex.height(), tex.width(), tex.height());
             else g.fillGradient(card.x(), card.y(), card.x() + card.w(), card.y() + card.h(), 0xFF7A4A22, 0xFF3E200C);
-            if (active) g.text(font, Component.literal("★"), t.x() + 3, t.y() + 3, GOLD, true);
+            // bouton « deck actif » en haut à droite de la case : un clic suffit, sans ouvrir le deck
+            Rect star = new Rect(t.x() + t.w() - 15, t.y() + 2, 13, 13);
+            boolean starHover = star.contains(mouseX, mouseY) && mouseY >= ay && mouseY <= ay + ah;
+            g.fill(star.x(), star.y(), star.x() + star.w(), star.y() + star.h(), active ? 0xC0403010 : starHover ? 0xF0304060 : 0xA0101420);
+            g.outline(star.x(), star.y(), star.w(), star.h(), active || starHover ? GOLD : 0xFF6A7FA8);
+            g.text(font, Component.literal(active ? "★" : "☆"), star.x() + 3, star.y() + 3, active || starHover ? GOLD : DIM, false);
+            if (starHover && !active)
+                g.text(font, Component.translatable("ygocraft.deck.ui.make_active"), t.x() + 3, t.y() - 10, GOLD, true);
+            if (!active) deckRows.add(new UiButton("deckactive:" + d.id(), star, Component.empty(), false,
+                    () -> deckEdit(Message.DeckOp.SET_ACTIVE, d.id(), "", 0, null)));
             int ty = card.y() + cardH + 3;
             g.centeredText(font, Component.literal(font.plainSubstrByWidth(d.name(), tileW - 6)), t.x() + tileW / 2, ty, TEXT);
             g.centeredText(font, Component.translatable("ygocraft.deck.ui.tile_counts", d.main(), d.extra(), d.side()), t.x() + tileW / 2, ty + 10, DIM);

@@ -1098,7 +1098,8 @@ public final class DuelScreen extends Screen {
         }
         boolean fx = ClientFx.on();
         long t = fx ? now - endShownAt : 60_000;
-        g.fill(0, 0, width, height, (int) (0xB0 * Math.min(1f, t / 400f)) << 24);
+        boolean exodiaEnd = closed.reasonKey().endsWith(".exodia");
+        g.fill(0, 0, width, height, (int) ((exodiaEnd ? 0xE0 : 0xB0) * Math.min(1f, t / 400f)) << 24);
         float cy = height / 2f - 30;
         if (lose) {                                                 // voile rouge qui pulse sur les bords
             int a = fx ? (int) (70 + 40 * Math.sin(t / 350.0)) : 80;
@@ -1126,10 +1127,12 @@ public final class DuelScreen extends Screen {
         g.pose().scale(scale, scale);
         g.centeredText(font, title, 0, -4, color);
         g.pose().popMatrix();
+        Component reason = Component.translatable(closed.reasonKey());
+        float rs = Math.min(1.5f, (width - 24f) / Math.max(1, font.width(reason)));   // jamais plus large que l'écran
         g.pose().pushMatrix();                                      // raison, un peu plus grande qu'avant
         g.pose().translate(width / 2f, exodia ? height - 46 : cy + 26);
-        g.pose().scale(1.5f, 1.5f);
-        g.centeredText(font, Component.translatable(closed.reasonKey()), 0, 0, win ? 0xFFFFE9A8 : lose ? 0xFFFFB0B0 : DIM);
+        g.pose().scale(rs, rs);
+        g.centeredText(font, reason, 0, 0, win ? 0xFFFFE9A8 : lose ? 0xFFFFB0B0 : DIM);
         g.pose().popMatrix();
         if (win && fx) ClientFx.confetti(g, width, height, t, 90, (int) (endShownAt & 0xFFFF));
         buttons.clear();
@@ -1138,14 +1141,15 @@ public final class DuelScreen extends Screen {
         drawButtons(g, -1, -1);
     }
 
-    /** Les 5 pièces d'Exodia : tête au centre, bras droit en haut à droite, bras gauche en haut à gauche, jambes en bas. */
+    /** Les 5 pièces d'Exodia comme son corps face à nous : tête au centre, bras en haut, jambes en bas (droite ↔ gauche de l'écran inversées). */
     private static final long EXODIA_HEAD = 33396948L, RIGHT_ARM = 70903634L, LEFT_ARM = 7902349L, RIGHT_LEG = 8124921L, LEFT_LEG = 44519536L;
     private static final long EXODIA_FLY = 300, EXODIA_STEP = 170, EXODIA_LAND = 650, EXODIA_WAVE = 1700, EXODIA_TITLE = 2100;
 
     /**
      * Victoire par Exodia : les 5 cartes sortent de la main du gagnant et volent jusqu'à leur place autour du centre
-     * (la tête au milieu, chaque membre à sa place : bras droit en haut à droite, bras gauche en haut à gauche, jambe
-     * droite en bas à droite, jambe gauche en bas à gauche), puis une onde jaune et un éclair partent de la tête.
+     * (la tête au milieu ; Exodia nous fait face, donc son bras droit est en haut à GAUCHE de l'écran, son bras gauche
+     * en haut à droite, sa jambe droite en bas à gauche, sa jambe gauche en bas à droite), puis une onde jaune et un
+     * éclair partent de la tête.
      * @param fromBottom les cartes viennent du bas de l'écran (la main du joueur) plutôt que du haut (l'adversaire)
      * @return le temps écoulé depuis l'apparition du titre, ou -1 tant qu'il ne doit pas encore apparaître
      */
@@ -1156,7 +1160,8 @@ public final class DuelScreen extends Screen {
         int ch = Math.max(40, (int) (height * 0.26f)), cw = (int) Math.round(ch * 59.0 / 86.0);
         float dx = cw * 1.25f, dy = ch * 0.62f;
         long[] ids = {RIGHT_LEG, LEFT_LEG, RIGHT_ARM, LEFT_ARM, EXODIA_HEAD};          // la tête arrive en dernier
-        float[][] spots = {{cx + dx, cyy + dy}, {cx - dx, cyy + dy}, {cx + dx, cyy - dy}, {cx - dx, cyy - dy}, {cx, cyy}};
+        // Exodia nous fait face : son bras / sa jambe DROITS sont à gauche de l'écran, les GAUCHES à droite
+        float[][] spots = {{cx - dx, cyy + dy}, {cx + dx, cyy + dy}, {cx - dx, cyy - dy}, {cx + dx, cyy - dy}, {cx, cyy}};
         if (t >= EXODIA_WAVE)                                         // rayons dorés derrière la tête
             ClientFx.rays(g, cx, cyy, Math.max(width, height) * 0.7f, 20, t / 2400f, 0x30FFE066);
         for (int i = 0; i < 5; i++) {

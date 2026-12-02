@@ -29,6 +29,15 @@ public final class ServerConfigLoader {
 
     public static ServerConfig get() { return current; }
 
+    /**
+     * Règle de déblocage du jour : celle de la config, plus les extensions pas encore finies (une carte à effet sans
+     * script) toujours verrouillées, même si la date ou {@code force_unlock} les débloqueraient.
+     */
+    public static com.ygocraft.core.rules.UnlockPolicy unlockPolicy() {
+        return com.ygocraft.core.rules.SetCompleteness.lockIncomplete(current.unlock().policy(java.time.LocalDate.now()),
+                com.ygocraft.mod.data.CardDataReloader.incompleteSets());
+    }
+
     public static Path path() { return FabricLoader.getInstance().getConfigDir().resolve("ygocraft").resolve("server.json"); }
 
     public static void init() {

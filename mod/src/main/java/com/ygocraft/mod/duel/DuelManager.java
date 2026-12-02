@@ -414,14 +414,14 @@ public final class DuelManager {
 
     /** Deck d'un duelliste errant : qualité selon son niveau, cartes des extensions débloquées seulement. */
     private DuelDeck botDeck(SplittableRandom rng, BotDifficulty level) {
-        var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
+        var unlock = com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy();
         return com.ygocraft.core.duel.BotDecks.build(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng,
                 unlock::isSetUnlocked, level).deck();
     }
 
     private DuelDeck randomDeck(SplittableRandom rng) {
         // deck de prêt / du bot : seulement des cartes des extensions débloquées sur ce serveur
-        var unlock = com.ygocraft.mod.config.ServerConfigLoader.get().unlock().policy(java.time.LocalDate.now());
+        var unlock = com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy();
         return TestDecks.random(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng, unlock::isSetUnlocked);
     }
 

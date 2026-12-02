@@ -42,6 +42,7 @@
   "ygocraft.option.coin_keep_heads": "Garder : Face",
   "ygocraft.option.coin_keep_tails": "Garder : Pile",
   "ygocraft.option.coin_redo": "Relancer",
+  "ygocraft.deck.ui.make_active": "Définir comme deck actif",
   "ygocraft.ui.end.exodia_win": "EXODIA ! VICTOIRE !",
   "ygocraft.ui.end.exodia_lose": "EXODIA… Défaite",
   "ygocraft.ui.end.exodia_over": "EXODIA !",
