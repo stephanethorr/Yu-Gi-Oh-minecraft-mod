@@ -47,8 +47,31 @@ public final class ClientImages {
             cache = CardImageCache.withDefaults(
                     FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("images"),
                     urlArt, urlSmall, new Uploader());
+            pixelArt = com.ygocraft.mod.client.ClientConfig.current().pixelArt();
+            if (pixelArt) cache.withTransform(ClientImages::pixelate);
         }
         return cache;
+    }
+
+    private static boolean pixelArt;
+
+    /**
+     * Réglage « cartes pixellisées » changé : les illustrations déjà affichées sont libérées et rechargées
+     * (depuis le cache disque, sans retéléchargement) avec le nouveau rendu. Thread de rendu.
+     */
+    public static synchronized void applyPixelArtSetting() {
+        if (cache != null && pixelArt != com.ygocraft.mod.client.ClientConfig.current().pixelArt()) {
+            cache.close();
+            cache = null;
+        }
+    }
+
+    /** Pixellisation « style Minecraft » (hors du thread de rendu) : scan 64 px de large, illustration 96 px. */
+    static DecodedImage pixelate(DecodedImage img) {
+        int target = img.size() == Size.SMALL ? com.ygocraft.core.image.PixelArt.CARD_WIDTH : com.ygocraft.core.image.PixelArt.ART_WIDTH;
+        var px = com.ygocraft.core.image.PixelArt.pixelate(new com.ygocraft.core.image.PixelArt.Image(img.width(), img.height(), img.argb()),
+                target, com.ygocraft.core.image.PixelArt.LEVELS);
+        return new DecodedImage(img.cardId(), img.size(), px.width(), px.height(), px.argb());
     }
 
     /** @return la texture, ou null si pas encore prête (l'appelant dessine le cadre de repli). */

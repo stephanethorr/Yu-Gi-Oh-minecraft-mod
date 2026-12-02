@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "joined"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ygocraft:binder",
+      "ygocraft:duel_disk",
+      "ygocraft:duel_disk_black",
+      "ygocraft:duel_disk_blue",
+      "ygocraft:duel_disk_brown",
+      "ygocraft:duel_disk_cyan",
+      "ygocraft:duel_disk_gray",
+      "ygocraft:duel_disk_green",
+      "ygocraft:duel_disk_light_blue",
+      "ygocraft:duel_disk_light_gray",
+      "ygocraft:duel_disk_lime",
+      "ygocraft:duel_disk_magenta",
+      "ygocraft:duel_disk_orange",
+      "ygocraft:duel_disk_pink",
+      "ygocraft:duel_disk_purple",
+      "ygocraft:duel_disk_red",
+      "ygocraft:duel_disk_white",
+      "ygocraft:duel_disk_yellow",
+      "ygocraft:duel_table",
+      "ygocraft:trade_table"
+    ]
+  }
+}

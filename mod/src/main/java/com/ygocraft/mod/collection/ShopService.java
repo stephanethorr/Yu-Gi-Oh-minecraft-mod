@@ -48,7 +48,7 @@ public final class ShopService {
             return;
         }
         BoosterOpener opener = opener();
-        if (opener.pool(def).isEmpty()) { send(player, false, E_DISABLED); return; }
+        if (opener.pool(def).isEmpty()) { send(player, false, BoosterShop.E_LOCKED); return; }   // cadenas
         // x1 / x5 / x10 / x Max : tout le lot est revalidé ici (solde, plafond), tout ou rien
         BoosterShop.Purchase result = new BoosterShop(opener, new HashSet<>(cfg.allowedCategories()))
                 .buy(profile, def, buy.count(), new SplittableRandom());

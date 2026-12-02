@@ -58,11 +58,20 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     .getInventory().contains((java.util.function.Predicate<net.minecraft.world.item.ItemStack>)
                             s -> s.getItem() == com.ygocraft.mod.item.YgoItems.DUEL_DISK));
             if (!hasDisk) throw new AssertionError("Le Duel Disk n'a pas été offert à la bienvenue");
+            // livre de recettes : toutes les recettes YGOCraft débloquées dès l'arrivée (advancement recipes/all_ygocraft_recipes)
+            world.getServer().waitFor(server -> {
+                var book = server.getPlayerList().getPlayers().getFirst().getRecipeBook();
+                for (String r : new String[]{"binder", "duel_disk", "duel_disk_red", "duel_table", "trade_table"})
+                    if (!book.contains(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                            net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", r)))) return false;
+                return true;
+            }, 20 * 10);
             world.getServer().runOnServer(server ->
                     com.ygocraft.mod.collection.CollectionService.openFor(server.getPlayerList().getPlayers().getFirst()));
             ctx.waitForScreen(com.ygocraft.mod.client.screen.BinderScreen.class);
             ctx.waitTicks(80);                                   // téléchargement des miniatures
             ctx.takeScreenshot("00b_classeur");
+            pixelArtSection(ctx);
             int collected = ctx.computeOnClient(mc ->
                     ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).page().totalCards());
             if (collected != 27) throw new AssertionError("Le Classeur affiche " + collected + " cartes au lieu de 27");
@@ -376,6 +385,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("20_boutique");
             var shopState = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).state());
             if (shopState.items().isEmpty()) throw new AssertionError("La boutique ne propose aucun booster");
+            if (shopState.items().getFirst().locked()) throw new AssertionError("Le premier booster de la boutique est verrouillé");
+            lockedBoosterSection(ctx, shopState);
             var booster = shopState.items().getFirst();
             if (booster.imageUrl().isEmpty()) throw new AssertionError("Le booster n'a pas d'image de paquet");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testShowContents(booster.id()));
@@ -641,7 +652,161 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (!net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(
                     net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "main")))
                 throw new AssertionError("Onglet créatif YGOCraft absent");
+            // ---------------------------------------------------------------- villageois Marchand de boosters
+            boosterVillagerSection(ctx, world);
+            // ---------------------------------------------------------------- commandes d'administration (en dernier : remplit la collection)
+            adminCommandsSection(world);
         }
+    }
+
+    /** Réglage « cartes pixellisées » : activé par défaut (scan de 64 px de large), désactivable, puis réactivé. */
+    private static void pixelArtSection(ClientGameTestContext ctx) {
+        if (!com.ygocraft.mod.client.ClientConfig.current().pixelArt())
+            throw new AssertionError("La pixellisation des cartes doit être activée par défaut");
+        long card = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).page().entries().getFirst().cardId());
+        int[] widths = new int[2];
+        for (int pass = 0; pass < 2; pass++) {
+            int p = pass;
+            int w = 0;
+            for (int i = 0; i < 200 && w == 0; i++) {
+                ctx.waitTick();
+                w = ctx.computeOnClient(mc -> {
+                    var tex = com.ygocraft.mod.client.image.ClientImages.small(card);
+                    return tex == null ? 0 : tex.width();
+                });
+            }
+            widths[p] = w;
+            if (pass == 0) {
+                ctx.takeScreenshot("00b2_classeur_pixellise");
+                ctx.runOnClient(mc -> {
+                    com.ygocraft.mod.client.ClientConfig.save(com.ygocraft.mod.client.ClientConfig.current().withPixelArt(false));
+                    com.ygocraft.mod.client.image.ClientImages.applyPixelArtSetting();
+                });
+            }
+        }
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("00b3_classeur_images_nettes");
+        ctx.runOnClient(mc -> {
+            com.ygocraft.mod.client.ClientConfig.save(com.ygocraft.mod.client.ClientConfig.current().withPixelArt(true));
+            com.ygocraft.mod.client.image.ClientImages.applyPixelArtSetting();
+        });
+        System.out.println("[YGOCraft test] miniature : " + widths[0] + " px pixellisée, " + widths[1] + " px nette");
+        if (widths[0] == 0 && widths[1] == 0) { System.out.println("[YGOCraft test] images indisponibles : pixellisation non vérifiée"); return; }
+        if (widths[0] != com.ygocraft.core.image.PixelArt.CARD_WIDTH)
+            throw new AssertionError("Miniature pixellisée : " + widths[0] + " px de large au lieu de " + com.ygocraft.core.image.PixelArt.CARD_WIDTH);
+        if (widths[1] <= widths[0]) throw new AssertionError("Sans pixellisation, l'image d'origine doit revenir (" + widths[1] + " px)");
+    }
+
+    /** Booster verrouillé (extension pas encore sortie) : affiché grisé avec un cadenas, sans bouton d'achat. */
+    private static void lockedBoosterSection(ClientGameTestContext ctx, com.ygocraft.core.protocol.Message.ShopState real) {
+        var first = real.items().getFirst();
+        var locked = new com.ygocraft.core.protocol.Message.ShopItem("ygocraft:test_locked", "Booster verrouillé (test)", first.price(),
+                first.coverCard(), first.cardsPerPack(), first.odds(), first.imageUrl(), first.setCode(), true);
+        var items = new java.util.ArrayList<>(real.items());
+        items.add(1, locked);
+        ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen())
+                .update(new com.ygocraft.core.protocol.Message.ShopState(true, real.wallet(), items, "")));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("20a_booster_verrouille");
+        ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).update(real));
+        ctx.waitTicks(2);
+    }
+
+    /**
+     * Villageois Marchand de boosters : métier lié à la Table d'échange, clic droit = boutique (pas de troc),
+     * mortel comme un villageois ordinaire (contrairement au Marchand des opérateurs).
+     */
+    private static void boosterVillagerSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        int villagerId = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var level = pl.level();
+            var poi = net.minecraft.world.entity.ai.village.poi.PoiTypes.forState(
+                    com.ygocraft.mod.block.YgoBlocks.TRADE_TABLE.defaultBlockState());
+            if (poi.isEmpty() || !poi.get().is(com.ygocraft.mod.entity.BoosterVillagers.POI))
+                throw new AssertionError("La Table d'échange n'est pas le bloc de métier du Marchand de boosters : " + poi);
+            var profession = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.VILLAGER_PROFESSION)
+                    .getOrThrow(com.ygocraft.mod.entity.BoosterVillagers.PROFESSION);
+            if (!profession.value().acquirableJobSite().test(poi.get()))
+                throw new AssertionError("Le métier ne s'obtient pas avec la Table d'échange");
+            var pos = pl.blockPosition().relative(pl.getDirection(), 3);
+            var v = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            v.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, pl.getYRot() + 180f, 0f);
+            v.setVillagerData(v.getVillagerData().withProfession(profession));
+            v.setNoAi(true);                                              // reste face à la caméra pour la capture
+            level.addFreshEntity(v);
+            level.setBlockAndUpdate(pos.relative(pl.getDirection().getClockWise()), com.ygocraft.mod.block.YgoBlocks.TRADE_TABLE.defaultBlockState());
+            return v.getId();
+        });
+        ctx.waitFor(mc -> mc.level != null && mc.level.getEntity(villagerId) instanceof net.minecraft.world.entity.npc.villager.Villager v
+                && com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(v), 100);
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("42_villageois_marchand_de_boosters");
+        // clic droit (côté serveur) = la boutique, pas l'écran de troc
+        world.getServer().runOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var v = pl.level().getEntity(villagerId);
+            var r = net.fabricmc.fabric.api.event.player.UseEntityCallback.EVENT.invoker()
+                    .interact(pl, pl.level(), net.minecraft.world.InteractionHand.MAIN_HAND, v, null);
+            if (!r.consumesAction()) throw new AssertionError("Clic droit sur le Marchand de boosters non intercepté : " + r);
+        });
+        ctx.waitForScreen(com.ygocraft.mod.client.screen.ShopScreen.class);
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("43_villageois_boutique");
+        ctx.setScreen(() -> null);
+        String flaws = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var level = pl.level();
+            var v = (net.minecraft.world.entity.npc.villager.Villager) level.getEntity(villagerId);
+            StringBuilder sb = new StringBuilder();
+            if (pl.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu) sb.append(" écran de troc ouvert;");
+            float hp = v.getHealth();
+            v.hurtServer(level, level.damageSources().playerAttack(pl), 2f);
+            if (v.getHealth() >= hp) sb.append(" invincible;");
+            var baby = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            baby.setVillagerData(v.getVillagerData());
+            baby.setAge(-24000);
+            if (com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(baby)) sb.append(" enfant marchand;");
+            var plain = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            if (com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(plain)) sb.append(" villageois sans métier pris pour un marchand;");
+            v.discard();
+            return sb.toString();
+        });
+        if (!flaws.isEmpty()) throw new AssertionError("Villageois Marchand de boosters :" + flaws);
+    }
+
+    /** {@code /ygo admin points|cards} (opérateurs), avec auto-complétion des extensions. */
+    private static void adminCommandsSection(TestSingleplayerContext world) {
+        String result = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(pl.getUUID()).orElseThrow();
+            var src = server.createCommandSourceStack();
+            var dispatcher = server.getCommands().getDispatcher();
+            StringBuilder sb = new StringBuilder();
+            var suggestions = dispatcher.getCompletionSuggestions(dispatcher.parse("ygo admin cards @a ", src)).join().getList()
+                    .stream().map(com.mojang.brigadier.suggestion.Suggestion::getText).toList();
+            if (!suggestions.contains("LOB") || !suggestions.contains("LOD")) sb.append(" auto-complétion des extensions : ").append(suggestions).append(';');
+            var sub = dispatcher.getCompletionSuggestions(dispatcher.parse("ygo admin ", src)).join().getList()
+                    .stream().map(com.mojang.brigadier.suggestion.Suggestion::getText).toList();
+            if (!sub.containsAll(java.util.List.of("cards", "points"))) sb.append(" sous-commandes : ").append(sub).append(';');
+            if (!dispatcher.getRoot().getChild("ygo").getChild("admin").canUse(src)) sb.append(" refusé à la console;");
+            long before = profile.wallet();
+            server.getCommands().performPrefixedCommand(src, "ygo admin points @a 250");
+            if (profile.wallet() != Math.min(before + 250, com.ygocraft.mod.config.ServerConfigLoader.get().economy().maxBalance()))
+                sb.append(" points : ").append(before).append(" → ").append(profile.wallet()).append(';');
+            server.getCommands().performPrefixedCommand(src, "ygo admin cards @a lob");
+            var lob = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), "LOB");
+            long missing = lob.stream().filter(id -> profile.count(id) < 3).count();
+            if (lob.isEmpty() || missing > 0) sb.append(" cartes LOB sous 3 exemplaires : ").append(missing).append(';');
+            int total = profile.totalCards();
+            server.getCommands().performPrefixedCommand(src, "ygo admin cards @a");
+            var all = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), null);
+            if (all.stream().anyMatch(id -> profile.count(id) < 3)) sb.append(" toutes les cartes pas à 3;");
+            if (profile.totalCards() <= total) sb.append(" rien ajouté par la commande générale;");
+            System.out.println("[YGOCraft test] /ygo admin : " + all.size() + " cartes, collection " + profile.totalCards());
+            return sb.toString();
+        });
+        if (!result.isEmpty()) throw new AssertionError("Commandes d'administration :" + result);
     }
 
     /** Marchand de boosters : apparition (OP), invincible et immobile, clic droit = boutique, retiré par un OP accroupi. */

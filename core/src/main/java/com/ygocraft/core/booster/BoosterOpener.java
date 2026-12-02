@@ -32,12 +32,20 @@ public final class BoosterOpener {
     }
 
     /** Pool éligible, groupé par rareté de slot (triée de la plus commune à la plus rare). */
-    public TreeMap<Integer, List<CardPrinting>> pool(BoosterDefinition def) {
+    public TreeMap<Integer, List<CardPrinting>> pool(BoosterDefinition def) { return pool(def, true); }
+
+    /**
+     * Pool complet du booster, débloqué ou non : la boutique s'en sert pour montrer (grisé, avec un cadenas) un
+     * booster dont l'extension n'est pas encore sortie. Jamais utilisé pour un tirage.
+     */
+    public TreeMap<Integer, List<CardPrinting>> poolIgnoringUnlock(BoosterDefinition def) { return pool(def, false); }
+
+    private TreeMap<Integer, List<CardPrinting>> pool(BoosterDefinition def, boolean respectUnlock) {
         TreeMap<Integer, List<CardPrinting>> bySlot = new TreeMap<>();
         for (String setCode : def.sets()) {
-            if (!catalog.set(setCode).map(unlock::isSetUnlocked).orElse(false)) continue;
+            if (respectUnlock && !catalog.set(setCode).map(unlock::isSetUnlocked).orElse(false)) continue;
             for (CardPrinting p : catalog.printingsInSet(setCode)) {
-                if (!unlock.isCardUnlocked(p.cardId(), catalog)) continue;
+                if (respectUnlock && !unlock.isCardUnlocked(p.cardId(), catalog)) continue;
                 RarityDefinition slot = slotRarity(p.rarity());
                 bySlot.computeIfAbsent(slot.sortOrder(), k -> new ArrayList<>()).add(p);
             }

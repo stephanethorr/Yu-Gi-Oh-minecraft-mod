@@ -22,22 +22,24 @@ import java.util.Locale;
  * @param sleeve            pochette (dos des cartes) prédéfinie, visible par l'adversaire (voir {@link Sleeves})
  * @param customBack        utiliser son image de dos perso (fichier config/ygocraft/card_back.png ou URL), visible par soi seul
  * @param customBackUrl     URL https de l'image perso (vide = le fichier local)
+ * @param pixelArt          illustrations des cartes pixellisées « style Minecraft » (activé par défaut)
  */
 public record ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone,
-                             String cardLanguage, int imageCacheMb, String sleeve, boolean customBack, String customBackUrl) {
+                             String cardLanguage, int imageCacheMb, String sleeve, boolean customBack, String customBackUrl,
+                             boolean pixelArt) {
 
     public static final String AUTO = "auto";
     /** Langues proposées dans l'écran de réglages (les données de carte retombent sur l'anglais si besoin). */
     public static final List<String> LANGUAGES = List.of(AUTO, "fr", "en", "de", "it", "es", "pt");
-    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC, true, "");
+    public static final ClientSettings DEFAULT = new ClientSettings(true, true, true, AUTO, 1024, Sleeves.CLASSIC, true, "", true);
 
     public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb,
                           String sleeve) {
-        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, true, "");
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, true, "", true);
     }
 
     public ClientSettings(boolean responsePrompts, boolean highlightPlayable, boolean autoPassWhenNone, String cardLanguage, int imageCacheMb) {
-        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC, true, "");
+        this(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, Sleeves.CLASSIC, true, "", true);
     }
 
     public ClientSettings {
@@ -55,13 +57,15 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         return sep > 0 ? g.substring(0, sep) : g;
     }
 
-    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl); }
-    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl); }
-    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl); }
-    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve, customBack, customBackUrl); }
-    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v, customBack, customBackUrl); }
-    public ClientSettings withCustomBack(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, v, customBackUrl); }
-    public ClientSettings withCustomBackUrl(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, v); }
+    public ClientSettings withResponsePrompts(boolean v) { return new ClientSettings(v, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt); }
+    public ClientSettings withHighlightPlayable(boolean v) { return new ClientSettings(responsePrompts, v, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt); }
+    public ClientSettings withAutoPassWhenNone(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, v, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt); }
+    public ClientSettings withCardLanguage(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, v, imageCacheMb, sleeve, customBack, customBackUrl, pixelArt); }
+    public ClientSettings withSleeve(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, v, customBack, customBackUrl, pixelArt); }
+    public ClientSettings withCustomBack(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, v, customBackUrl, pixelArt); }
+    public ClientSettings withCustomBackUrl(String v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, v, pixelArt); }
+
+    public ClientSettings withPixelArt(boolean v) { return new ClientSettings(responsePrompts, highlightPlayable, autoPassWhenNone, cardLanguage, imageCacheMb, sleeve, customBack, customBackUrl, v); }
 
     /** URL d'image acceptée : https uniquement, 512 caractères au plus, sans espaces ; sinon vide. */
     public static String cleanUrl(String url) {
@@ -97,7 +101,8 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
                 integer(o, "image_cache_mb", DEFAULT.imageCacheMb),
                 str(o, "sleeve", DEFAULT.sleeve),
                 bool(o, "custom_back", DEFAULT.customBack),
-                str(o, "custom_back_url", DEFAULT.customBackUrl));
+                str(o, "custom_back_url", DEFAULT.customBackUrl),
+                bool(o, "pixel_art", DEFAULT.pixelArt));
     }
 
     public String toJson() {
@@ -110,6 +115,7 @@ public record ClientSettings(boolean responsePrompts, boolean highlightPlayable,
         o.addProperty("sleeve", sleeve);
         o.addProperty("custom_back", customBack);
         o.addProperty("custom_back_url", customBackUrl);
+        o.addProperty("pixel_art", pixelArt);
         return GSON.toJson(o);
     }
 

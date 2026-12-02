@@ -132,8 +132,14 @@ public sealed interface Message {
      * Un booster en vente : prix, image du paquet ({@code imageUrl}, https, vide = paquet dessiné par le client),
      * code de l'extension, carte de repli (la plus rare du pool), cartes par paquet, probabilités.
      */
+    /** Booster en vente ; {@code locked} = extension pas encore débloquée (affiché grisé avec un cadenas, pas achetable). */
     record ShopItem(String id, String name, long price, long coverCard, int cardsPerPack, List<RarityOdds> odds,
-                    String imageUrl, String setCode) {
+                    String imageUrl, String setCode, boolean locked) {
+        public ShopItem(String id, String name, long price, long coverCard, int cardsPerPack, List<RarityOdds> odds,
+                        String imageUrl, String setCode) {
+            this(id, name, price, coverCard, cardsPerPack, odds, imageUrl, setCode, false);
+        }
+
         public ShopItem {
             odds = List.copyOf(odds);
             imageUrl = imageUrl == null ? "" : imageUrl;

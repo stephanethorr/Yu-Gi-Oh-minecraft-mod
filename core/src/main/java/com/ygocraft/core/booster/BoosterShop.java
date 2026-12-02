@@ -16,6 +16,8 @@ public final class BoosterShop {
     public static final String E_NOT_FOR_SALE = "ygocraft.shop.error.not_for_sale";
     public static final String E_FUNDS = "ygocraft.shop.error.insufficient_funds";
     public static final String E_BULK = "ygocraft.shop.error.bulk_limit";
+    /** Extension pas encore débloquée : le booster est visible dans la boutique (cadenas) mais pas achetable. */
+    public static final String E_LOCKED = "ygocraft.shop.error.locked";
 
     /** Nombre maximal de boosters achetés en un seul lot (bouton « x Max »). */
     public static final int MAX_BULK = 50;
@@ -49,6 +51,7 @@ public final class BoosterShop {
     public Purchase buy(PlayerProfile profile, BoosterDefinition def, int count, RandomGenerator rng) {
         if (!allowedCategories.contains(def.category())) return new Purchase(false, E_NOT_FOR_SALE, List.of(), 0);
         if (count < 0 || count > MAX_BULK) return new Purchase(false, E_BULK, List.of(), 0);
+        if (opener.pool(def).isEmpty()) return new Purchase(false, E_LOCKED, List.of(), 0);
         profile.lock().lock();
         try {
             int n = count == 0 ? maxAffordable(profile.wallet(), def.price()) : count;

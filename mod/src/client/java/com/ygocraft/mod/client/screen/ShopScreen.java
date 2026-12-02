@@ -147,6 +147,11 @@ public final class ShopScreen extends Screen {
                 g.text(font, font.plainSubstrByWidth(line.getString(), colW - 4), tx + (i % 2) * colW, oy, rarityColor(o.rarity()), false);
             }
             int right = t.x() + t.w() - 6;
+            if (item.locked()) {                               // extension pas encore débloquée : grisé + cadenas
+                drawLocked(g, t, new Rect(t.x() + 6, t.y() + 6, coverW, coverH), tx);
+                x += tileW + 10;
+                continue;
+            }
             buttons.add(new UiButton(new Rect(right - 90, t.y() + t.h() - 46, 90, 18),
                     Component.translatable("ygocraft.shop.contents"), true,
                     () -> YgoClientNetworking.send(new Message.BoosterContentsRequest(item.id()))));
@@ -155,6 +160,40 @@ public final class ShopScreen extends Screen {
             buyButtons(item, right, t.y() + t.h() - 24, 18);
             x += tileW + 10;
         }
+    }
+
+    /**
+     * Booster verrouillé : toute la tuile est voilée de gris (textes compris — d'où la nouvelle strate), avec un
+     * cadenas dessiné par-dessus la couverture et la mention « Verrouillé ». Aucun bouton d'achat ni d'aperçu.
+     */
+    private void drawLocked(GuiGraphicsExtractor g, Rect tile, Rect cover, int textX) {
+        g.nextStratum();
+        g.fill(tile.x(), tile.y(), tile.x() + tile.w(), tile.y() + tile.h(), 0xB0181A20);
+        int unit = Math.max(2, Math.min(cover.w(), cover.h()) / 14);     // taille d'un « pixel » du cadenas
+        drawPadlock(g, cover.x() + cover.w() / 2, cover.y() + cover.h() / 2, unit);
+        g.text(font, Component.translatable("ygocraft.shop.locked"), textX, tile.y() + tile.h() - 36, 0xFFE0E0E0, true);
+        g.text(font, font.plainSubstrByWidth(Component.translatable("ygocraft.shop.locked.hint").getString(),
+                tile.x() + tile.w() - 8 - textX), textX, tile.y() + tile.h() - 24, DIM, false);
+    }
+
+    /** Cadenas en pixel art (anse + corps doré + serrure), centré sur ({@code cx}, {@code cy}). */
+    private static void drawPadlock(GuiGraphicsExtractor g, int cx, int cy, int u) {
+        int bodyW = 8 * u, bodyH = 6 * u, left = cx - bodyW / 2, top = cy - u;
+        int dark = 0xFF3A2A08, gold = 0xFFE0B030, light = 0xFFFFE08A, steel = 0xFFB8BEC8, steelDark = 0xFF5E646E;
+        // anse (arc d'acier) : deux montants et le haut
+        g.fill(left + u, top - 4 * u, left + 2 * u + u, top, steelDark);
+        g.fill(left + bodyW - 3 * u, top - 4 * u, left + bodyW - u, top, steelDark);
+        g.fill(left + u, top - 5 * u, left + bodyW - u, top - 3 * u, steelDark);
+        g.fill(left + 2 * u, top - 4 * u, left + 3 * u, top, steel);
+        g.fill(left + bodyW - 3 * u, top - 4 * u, left + bodyW - 2 * u, top, steel);
+        g.fill(left + 2 * u, top - 5 * u, left + bodyW - 2 * u, top - 4 * u, steel);
+        // corps
+        g.fill(left - u / 2, top - u / 2, left + bodyW + u / 2, top + bodyH + u / 2, dark);
+        g.fill(left, top, left + bodyW, top + bodyH, gold);
+        g.fill(left, top, left + bodyW, top + u, light);
+        // serrure
+        g.fill(cx - u, top + 2 * u, cx + u, top + 3 * u + u / 2, dark);
+        g.fill(cx - u / 2, top + 3 * u, cx + u / 2, top + 5 * u, dark);
     }
 
     /** Révélation progressive : chaque carte se retourne (aplatissement puis réapparition) toutes les 320 ms. */

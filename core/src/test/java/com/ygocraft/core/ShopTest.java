@@ -52,9 +52,34 @@ class ShopTest {
         assertEquals("rare", item.odds().getFirst().rarity(), "la rareté la plus probable du slot rare d'abord");
         assertEquals(1000, item.odds().stream().mapToInt(Message.RarityOdds::permille).sum(), 2);
 
-        // pas débloqué (date avant la sortie du LOB), désactivé, ou catégorie non autorisée → absent
+        assertFalse(item.locked());
+
+        // pas débloqué (date avant la sortie du LOB) → montré grisé avec un cadenas, mais pas achetable
         BoosterOpener locked = new BoosterOpener(catalog, new UnlockPolicy(LocalDate.of(2001, 1, 1), Set.of(), Set.of()), rarities());
-        assertTrue(ShopListing.items(List.of(lob), locked, Set.of("classic"), Set.of()).isEmpty());
+        List<Message.ShopItem> lockedItems = ShopListing.items(List.of(lob), locked, Set.of("classic"), Set.of());
+        assertEquals(1, lockedItems.size(), "un booster verrouillé reste visible");
+        assertTrue(lockedItems.getFirst().locked());
+        assertEquals(item.coverCard(), lockedItems.getFirst().coverCard(), "même couverture que débloqué");
+        assertEquals(item.price(), lockedItems.getFirst().price());
+        PlayerProfile rich = new PlayerProfile(UUID.randomUUID());
+        rich.setWallet(10_000);
+        BoosterShop.Purchase refused = new BoosterShop(locked, Set.of("classic")).buy(rich, lob, 1, new SplittableRandom(3));
+        assertFalse(refused.success(), "le serveur refuse l'achat d'un booster verrouillé");
+        assertEquals(BoosterShop.E_LOCKED, refused.errorKey());
+        assertEquals(10_000, rich.wallet(), "rien n'est débité");
+        assertEquals(0, rich.totalCards());
+        assertTrue(ShopListing.contents(lob, locked, Map.of()).isEmpty(), "aucun aperçu du contenu tant que c'est verrouillé");
+        // forcé verrouillé par la config (force_lock) : pareil
+        BoosterOpener forced = new BoosterOpener(catalog, new UnlockPolicy(LocalDate.MAX, Set.of(), Set.of("LOB")), rarities());
+        assertTrue(ShopListing.items(List.of(lob), forced, Set.of("classic"), Set.of()).getFirst().locked());
+        // les achetables passent devant, puis par nom
+        BoosterDefinition other = new BoosterDefinition("ygocraft:aaa", "AAA", "classic", 100, List.of("LOB"), lob.slots(), "");
+        BoosterDefinition ghost = new BoosterDefinition("ygocraft:zzz", "ZZZ", "classic", 100, List.of("NOPE"), lob.slots(), "");
+        List<Message.ShopItem> mixed = ShopListing.items(List.of(lob, other, ghost),
+                new BoosterOpener(catalog, new UnlockPolicy(LocalDate.MAX, Set.of(), Set.of()), rarities()), Set.of("classic"), Set.of());
+        assertEquals(List.of("AAA", lob.name()), mixed.stream().map(Message.ShopItem::name).toList(),
+                "un booster sans aucune carte connue n'est pas montré");
+        // désactivé, ou catégorie non autorisée → absent
         assertTrue(ShopListing.items(List.of(lob), open, Set.of("classic"), Set.of("ygocraft:lob_classic")).isEmpty());
         assertTrue(ShopListing.items(List.of(lob), open, Set.of("event"), Set.of()).isEmpty());
     }
@@ -118,8 +143,10 @@ class ShopTest {
         assertEquals(bulkOpened, ProtocolCodec.decode(ProtocolCodec.encode(bulkOpened)));
         var state = new Message.ShopState(true, 400, List.of(new Message.ShopItem("ygocraft:lob_classic", "LOB", 100, 89631139L, 9,
                 List.of(new Message.RarityOdds("rare", 722), new Message.RarityOdds("secret_rare", 28)),
-                "https://images.ygoprodeck.com/images/sets/LOB.jpg", "LOB")), "");
+                "https://images.ygoprodeck.com/images/sets/LOB.jpg", "LOB"), new Message.ShopItem("ygocraft:lod_classic", "LOD", 100,
+                12345L, 9, List.of(), "", "LOD", true)), "");
         assertEquals(state, ProtocolCodec.decode(ProtocolCodec.encode(state)));
+        assertTrue(((Message.ShopState) ProtocolCodec.decode(ProtocolCodec.encode(state))).items().get(1).locked(), "cadenas transmis");
         var opened = new Message.BoosterOpened("ygocraft:lob_classic", 300, List.of(new Message.OpenedCard(89631139L, "ultra_rare")));
         assertEquals(opened, ProtocolCodec.decode(ProtocolCodec.encode(opened)));
         assertEquals(new Message.BuyBooster("x"), ProtocolCodec.decodeFromClient(ProtocolCodec.encode(new Message.BuyBooster("x"))));

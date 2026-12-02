@@ -70,6 +70,13 @@ public final class CardImageCache<T> implements AutoCloseable {
     private final AtomicLong nextRequestAt = new AtomicLong();
     private final AtomicLong seq = new AtomicLong();
     private volatile java.util.function.LongFunction<String> urlResolver;   // non nul : URL par clé (images de paquets)
+    private volatile java.util.function.UnaryOperator<DecodedImage> transform = java.util.function.UnaryOperator.identity();
+
+    /** Traitement appliqué à chaque image décodée, hors du thread de rendu (ex. pixellisation « style Minecraft »). */
+    public CardImageCache<T> withTransform(java.util.function.UnaryOperator<DecodedImage> t) {
+        this.transform = t;
+        return this;
+    }
 
     /** Utilise une URL propre à chaque clé au lieu des modèles {id} (ex. images de boosters). */
     public CardImageCache<T> withUrlResolver(java.util.function.LongFunction<String> resolver) {
@@ -158,7 +165,7 @@ public final class CardImageCache<T> implements AutoCloseable {
                 if (img == null) throw new IOException("undecodable image " + key);
                 int w = img.getWidth(), h = img.getHeight();
                 int[] argb = img.getRGB(0, 0, w, h, null, 0, w);
-                ready.add(new DecodedImage(key.cardId(), key.size(), w, h, argb));
+                ready.add(transform.apply(new DecodedImage(key.cardId(), key.size(), w, h, argb)));
                 failedUntil.remove(key);
             } catch (Exception e) {
                 failedUntil.put(key, System.currentTimeMillis() + 60_000);       // réessai dans 1 min

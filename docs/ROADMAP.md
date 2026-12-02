@@ -278,6 +278,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   du vrai client avec captures
             - [x] 24d-bis-6 : écran de duel en 2v2 (partenaire, deux adversaires, à qui est le tour) ; captures ;
                   pré-version ; bilan au propriétaire
+        - [x] 24d-ter : demandes du propriétaire avant les extensions (2026-12-02, session interactive) :
+              cartes pixellisées « style Minecraft » (réglage client, activé par défaut) ; boosters verrouillés visibles
+              dans la boutique, grisés avec un cadenas ; `/ygo admin cards <joueurs> [extension]` et
+              `/ygo admin points <joueurs> <montant>` (opérateurs, auto-complétion) ; toutes les recettes dans le livre de
+              recettes dès l'arrivée ; villageois « Marchand de boosters » (bloc de métier : Table d'échange, clic droit
+              = boutique, mortel). **Ne pas commencer 24e sans le feu vert du propriétaire.**
         - [ ] 24e : Pharaonic Guardian (PGD)
         - [ ] 24f : Magician's Force (MFC)
         - [ ] 24g : Dark Crisis (DCR)
@@ -377,6 +383,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   main du partenaire à part (lecture seule) et taille de celle du partenaire adverse, jamais mêlée à la main active
   (vue : `activeSeats`, `partnerHandSizes`, `CardView.PARTNER_HAND` ; `DuelOpened.memberNames` ; protocole 30).
   Test du vrai client : une vraie `DuelSession` 2v2 affichée (captures 17 / 17b). **24d-bis terminée.**
+- 2026-12-02 (11 h) : 24d-ter — demandes du propriétaire avant les extensions. Cartes pixellisées (`PixelArt` dans
+  core : réduction par moyenne de blocs, 64 px de large pour les scans, 96 px pour l'illustration, 24 niveaux par canal ;
+  réglage `pixel_art`, activé par défaut, appliqué hors du thread de rendu, bascule sans retéléchargement). Boutique :
+  `ShopItem.locked` (protocole 31), booster d'une extension pas encore sortie montré grisé avec un cadenas dessiné, sans
+  boutons ; le serveur refuse l'achat (`E_LOCKED`). `/ygo admin cards` complète chaque carte (tout le catalogue ou une
+  extension, débloquée ou non) à 3 exemplaires, `/ygo admin points` crédite la monnaie (solde plafonné) ; réservés aux
+  opérateurs. Advancement `recipes/all_ygocraft_recipes` (déclencheur `tick`) : recettes dans le livre dès l'arrivée.
+  Métier de villageois `ygocraft:booster_merchant` (POI = Table d'échange, aucun troc, clic droit = boutique via
+  `UseEntityCallback`, texture robe violette et or). Tests : `AdminGrantsTest`, `ShopTest`, `ClientSettingsTest` ;
+  test du vrai client : captures 00b2 / 00b3 (pixellisé / net), 20a (cadenas), 42 / 43 (villageois), commandes admin.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

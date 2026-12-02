@@ -16,7 +16,8 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
  *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
- *   <li>{@code /ygo duelist} (opérateurs) : fait venir un duelliste errant.</li>
+ *   <li>{@code /ygo duelist} (opérateurs) : fait venir un duelliste errant ;</li>
+ *   <li>{@code /ygo admin cards|points …} (opérateurs) : voir {@link #adminCommand()}.</li>
  * </ul>
  * Chaque joueur utilise son deck actif (choisi dans le Classeur, onglet Decks), revalidé avant le duel ;
  * sans deck actif, un deck de prêt aléatoire (40 cartes jouables du catalogue). Le bot joue un deck aléatoire.
@@ -44,6 +45,7 @@ public final class YgoCommands {
                             com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(src.getServer(), key -> reply(src, key));
                             return 1;
                         }))
+                .then(adminCommand())                                       // dons (opérateurs)
                 .then(Commands.literal("merchant")                         // Marchand de boosters (opérateurs)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(ctx -> {
@@ -106,6 +108,70 @@ public final class YgoCommands {
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
                                 DuelManager.get().spectatePlayer(ctx.getSource().getPlayerOrException(),
                                         EntityArgument.getPlayer(ctx, "player")))))));
+    }
+
+    /**
+     * Commandes d'administration, réservées aux opérateurs (niveau « maître du jeu »), avec auto-complétion :
+     * <ul>
+     *   <li>{@code /ygo admin cards <joueurs> [extension]} : chaque carte (de tout le catalogue, ou d'une extension,
+     *       débloquée ou non) complétée à 3 exemplaires ;</li>
+     *   <li>{@code /ygo admin points <joueurs> <montant>} : crédite la monnaie des boosters (solde plafonné par la config).</li>
+     * </ul>
+     */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> adminCommand() {
+        com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> sets = (ctx, builder) ->
+                net.minecraft.commands.SharedSuggestionProvider.suggest(com.ygocraft.core.profile.AdminGrants.setCodes(
+                        com.ygocraft.mod.data.CardDataReloader.catalog()), builder);
+        return Commands.literal("admin")
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.literal("cards")
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .executes(ctx -> giveCards(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"), null))
+                                .then(Commands.argument("set", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests(sets)
+                                        .executes(ctx -> giveCards(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
+                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "set"))))))
+                .then(Commands.literal("points")
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1,
+                                                com.ygocraft.core.profile.AdminGrants.MAX_POINTS))
+                                        .executes(ctx -> givePoints(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
+                                                com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "amount"))))));
+    }
+
+    private static int giveCards(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, String set) {
+        var ids = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), set);
+        if (ids.isEmpty()) return reply(src, "ygocraft.admin.error.unknown_set");
+        int done = 0;
+        for (ServerPlayer target : targets) {
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(target.getUUID()).orElse(null);
+            if (profile == null) {
+                src.sendFailure(Component.translatable("ygocraft.admin.error.profile_loading", target.getDisplayName()));
+                continue;
+            }
+            int added = com.ygocraft.core.profile.AdminGrants.topUp(profile, ids, com.ygocraft.core.profile.AdminGrants.COPIES);
+            com.ygocraft.mod.YgoCraftMod.LOG.info("Admin {}: cards x{} ({}) to {}: +{} copies", src.getTextName(),
+                    com.ygocraft.core.profile.AdminGrants.COPIES, set == null ? "all" : set, target.getName().getString(), added);
+            src.sendSuccess(() -> Component.translatable("ygocraft.admin.cards.done", target.getDisplayName(), ids.size(), added), true);
+            if (target != src.getPlayer())
+                target.sendSystemMessage(Component.translatable("ygocraft.admin.cards.received", ids.size(), added));
+            done++;
+        }
+        return done;
+    }
+
+    private static int givePoints(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, long amount) {
+        int done = 0;
+        for (ServerPlayer target : targets) {
+            if (com.ygocraft.mod.profile.ProfileManager.get().online(target.getUUID()).isEmpty()) {
+                src.sendFailure(Component.translatable("ygocraft.admin.error.profile_loading", target.getDisplayName()));
+                continue;
+            }
+            long added = com.ygocraft.mod.profile.EconomyService.reward(target.getUUID(), amount, "ygocraft.economy.reward.admin");
+            String currency = com.ygocraft.mod.profile.EconomyService.currencyName(src.getPlayer());
+            src.sendSuccess(() -> Component.translatable("ygocraft.admin.points.done", target.getDisplayName(), added, currency), true);
+            done++;
+        }
+        return done;
     }
 
     /** {@code /ygo duel bot [beginner|confirmed|expert|master]} : duel d'entraînement contre le bot (Confirmé par défaut). */

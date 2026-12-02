@@ -45,6 +45,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.entity.YgoEntities.init();
         com.ygocraft.mod.item.YgoItems.init();
         com.ygocraft.mod.block.YgoBlocks.init();
+        com.ygocraft.mod.entity.BoosterVillagers.init();          // métier de villageois (bloc : Table d'échange)
         com.ygocraft.mod.item.YgoCreativeTab.init();
         com.ygocraft.mod.item.BinderGuard.init();
         com.ygocraft.mod.item.ChestBoosters.init();

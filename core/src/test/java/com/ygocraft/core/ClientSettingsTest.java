@@ -41,4 +41,61 @@ class ClientSettingsTest {
         var set = new com.ygocraft.core.protocol.Message.SetSleeve("plain_red");
         assertEquals(set, com.ygocraft.core.protocol.ProtocolCodec.decodeFromClient(com.ygocraft.core.protocol.ProtocolCodec.encode(set)));
     }
+
+    @Test
+    void pixelArtIsOnByDefaultAndSaved() {
+        assertTrue(ClientSettings.DEFAULT.pixelArt(), "style Minecraft par défaut");
+        assertTrue(ClientSettings.parse("{}").pixelArt(), "ancien fichier sans le champ → activé");
+        ClientSettings off = ClientSettings.DEFAULT.withPixelArt(false);
+        assertFalse(ClientSettings.parse(off.toJson()).pixelArt());
+        assertEquals(off, ClientSettings.parse(off.toJson()));
+        assertFalse(off.withSleeve("plain_red").withCardLanguage("fr").withCustomBack(false).pixelArt(),
+                "les autres réglages ne réactivent pas la pixellisation");
+        assertTrue(ClientSettings.parse("{ \"pixel_art\": \"non\" }").pixelArt(), "mauvais type → défaut");
+    }
+
+    @Test
+    void pixelArtShrinksByAveragingBlocksAndFlattensColours() {
+        // 4×2 : moitié gauche rouge, moitié droite bleue → 2×1 : un pixel rouge, un pixel bleu
+        int R = 0xFFFF0000, B = 0xFF0000FF;
+        var img = new com.ygocraft.core.image.PixelArt.Image(4, 2, new int[]{R, R, B, B, R, R, B, B});
+        var px = com.ygocraft.core.image.PixelArt.pixelate(img, 2, 24);
+        assertEquals(2, px.width());
+        assertEquals(1, px.height());
+        assertArrayEquals(new int[]{R, B}, px.argb());
+        // moyenne d'un bloc noir / blanc : gris, ramené au niveau le plus proche
+        var bw = new com.ygocraft.core.image.PixelArt.Image(2, 1, new int[]{0xFF000000, 0xFFFFFFFF});
+        int grey = com.ygocraft.core.image.PixelArt.pixelate(bw, 1, 24).argb()[0];
+        assertEquals(0xFF, grey >>> 24);
+        int r = (grey >> 16) & 0xFF;
+        assertEquals(r, (grey >> 8) & 0xFF);
+        assertEquals(r, grey & 0xFF);
+        assertTrue(Math.abs(r - 128) <= 6, "gris moyen : " + r);
+        assertEquals(0, Math.round(r * 23 / 255.0) * 255.0 / 23 - r, 0.51, "sur un des 24 niveaux");
+    }
+
+    @Test
+    void pixelArtKeepsTheCardProportionsAndNeverEnlarges() {
+        int w = 168, h = 246;
+        int[] argb = new int[w * h];
+        for (int i = 0; i < argb.length; i++) argb[i] = 0xFF000000 | ((i * 7919) & 0xFFFFFF);
+        var scan = com.ygocraft.core.image.PixelArt.pixelate(new com.ygocraft.core.image.PixelArt.Image(w, h, argb),
+                com.ygocraft.core.image.PixelArt.CARD_WIDTH, com.ygocraft.core.image.PixelArt.LEVELS);
+        assertEquals(64, scan.width());
+        assertEquals(94, scan.height(), "proportions d'une carte conservées");
+        for (int p : scan.argb()) {
+            assertEquals(0xFF, p >>> 24, "opaque reste opaque");
+            for (int c : new int[]{(p >> 16) & 0xFF, (p >> 8) & 0xFF, p & 0xFF}) {
+                double level = c * 23 / 255.0;
+                assertEquals(Math.round(level), level, 0.06, "canal sur un niveau de la palette : " + c);
+            }
+        }
+        var tiny = com.ygocraft.core.image.PixelArt.pixelate(new com.ygocraft.core.image.PixelArt.Image(10, 5, new int[50]), 64, 24);
+        assertEquals(10, tiny.width(), "jamais agrandie");
+        assertEquals(5, tiny.height());
+        var transparent = com.ygocraft.core.image.PixelArt.pixelate(new com.ygocraft.core.image.PixelArt.Image(2, 2,
+                new int[]{0, 0, 0xFFFFFFFF, 0xFFFFFFFF}), 1, 24);
+        assertEquals(0x80, transparent.argb()[0] >>> 24, "transparence moyennée");
+        assertThrows(IllegalArgumentException.class, () -> new com.ygocraft.core.image.PixelArt.Image(2, 2, new int[3]));
+    }
 }

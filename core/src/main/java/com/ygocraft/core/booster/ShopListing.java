@@ -12,8 +12,9 @@ import java.util.Set;
 import java.util.TreeMap;
 
 /**
- * Ce que la boutique affiche : uniquement les boosters des catégories autorisées (par défaut « classic »),
- * non désactivés, et contenant au moins une carte débloquée. Calcul pur (testable sans Minecraft).
+ * Ce que la boutique affiche : les boosters des catégories autorisées (par défaut « classic ») et non désactivés.
+ * Ceux dont l'extension n'est pas encore débloquée sont listés avec {@code locked} (grisés, cadenas, pas achetables).
+ * Calcul pur (testable sans Minecraft).
  */
 public final class ShopListing {
     private ShopListing() {}
@@ -24,13 +25,15 @@ public final class ShopListing {
         for (BoosterDefinition def : boosters) {
             if (!allowedCategories.contains(def.category()) || disabled.contains(def.id())) continue;
             TreeMap<Integer, List<CardPrinting>> pool = opener.pool(def);
-            if (pool.isEmpty()) continue;                              // extension pas encore débloquée
+            boolean locked = pool.isEmpty();                            // extension pas encore débloquée : grisé + cadenas
+            if (locked) pool = opener.poolIgnoringUnlock(def);
+            if (pool.isEmpty()) continue;                              // aucune carte connue : rien à montrer
             long cover = pool.lastEntry().getValue().getFirst().cardId();   // une carte de la plus haute rareté
             int perPack = def.slots().stream().mapToInt(BoosterDefinition.Slot::count).sum();
             out.add(new Message.ShopItem(def.id(), def.name(), def.price(), cover, perPack, odds(def), def.imageUrl(),
-                    def.sets().isEmpty() ? "" : def.sets().getFirst()));
+                    def.sets().isEmpty() ? "" : def.sets().getFirst(), locked));
         }
-        out.sort(Comparator.comparing(Message.ShopItem::name));
+        out.sort(Comparator.comparing(Message.ShopItem::locked).thenComparing(Message.ShopItem::name));  // achetables d'abord
         return out;
     }
 

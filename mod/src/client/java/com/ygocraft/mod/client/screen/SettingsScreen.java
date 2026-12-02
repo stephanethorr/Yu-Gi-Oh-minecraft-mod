@@ -44,6 +44,10 @@ public final class SettingsScreen extends Screen {
         rows.add(toggle("ygocraft.settings.response_prompts", s.responsePrompts(), () -> update(c -> c.withResponsePrompts(!c.responsePrompts()))));
         rows.add(toggle("ygocraft.settings.highlight_playable", s.highlightPlayable(), () -> update(c -> c.withHighlightPlayable(!c.highlightPlayable()))));
         rows.add(toggle("ygocraft.settings.auto_pass", s.autoPassWhenNone(), () -> update(c -> c.withAutoPassWhenNone(!c.autoPassWhenNone()))));
+        rows.add(toggle("ygocraft.settings.pixel_art", s.pixelArt(), () -> {
+            update(c -> c.withPixelArt(!c.pixelArt()));
+            com.ygocraft.mod.client.image.ClientImages.applyPixelArtSetting();
+        }));
         Component lang = ClientSettings.AUTO.equals(s.cardLanguage())
                 ? Component.translatable("ygocraft.settings.language.auto", ClientConfig.cardLanguage().toUpperCase(java.util.Locale.ROOT))
                 : Component.literal(s.cardLanguage().toUpperCase(java.util.Locale.ROOT));
