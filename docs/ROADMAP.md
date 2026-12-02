@@ -284,6 +284,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               `/ygo admin points <joueurs> <montant>` (opérateurs, auto-complétion) ; toutes les recettes dans le livre de
               recettes dès l'arrivée ; villageois « Marchand de boosters » (bloc de métier : Table d'échange, clic droit
               = boutique, mortel). **Ne pas commencer 24e sans le feu vert du propriétaire.**
+        - [x] 24d-quater : 2e série de demandes du propriétaire (2026-12-02 après-midi, session interactive) :
+              fin de duel animée (titre plus gros et coloré, sons) ; ouverture de booster animée, sons selon la rareté
+              (Super / Ultra / Secret Rare seulement), effet visuel des très rares ; réglage « Sons et animations » ;
+              Booster aléatoire en boutique à moitié prix (seulement l'extension débloquée, suit la date du serveur) ;
+              tous les boosters dans l'onglet créatif ; boutique seulement via PNJ ou Boutique portable (émeraude
+              + 8 boosters) ; banlist rétroactive (joueur prévenu, duel refusé) ; partage de decks (code / .ydk,
+              cartes possédées vérifiées) ; fond du duel transparent (réglage) ; touche « retour à la réalité »
+              (bandeau + mini-terrain, le duel continue) ; aucun défi pendant un duel.
+              **Ne pas commencer 24e sans le feu vert du propriétaire.**
         - [ ] 24e : Pharaonic Guardian (PGD)
         - [ ] 24f : Magician's Force (MFC)
         - [ ] 24g : Dark Crisis (DCR)
@@ -393,6 +402,17 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Métier de villageois `ygocraft:booster_merchant` (POI = Table d'échange, aucun troc, clic droit = boutique via
   `UseEntityCallback`, texture robe violette et or). Tests : `AdminGrantsTest`, `ShopTest`, `ClientSettingsTest` ;
   test du vrai client : captures 00b2 / 00b3 (pixellisé / net), 20a (cadenas), 42 / 43 (villageois), commandes admin.
+- 2026-12-02 (après-midi) : 24d-quater. Boutique : `ShopAccess` (PNJ à 8 blocs ou Boutique portable dans
+  l'inventaire, revérifié à chaque requête ; plus de bouton dans le Classeur ni de `/ygo shop`), Booster aléatoire
+  en tête de la boutique à moitié prix (`ShopListing.randomBooster`, recalculé à chaque fois, tirage refiltré),
+  `SealedBoosters.BUNDLED` (onglet créatif, test qui compare aux fichiers de boosters). `BanlistNotice` (connexion,
+  `/ygo reloadconfig`) + `DuelReadiness.banlistProblems`. `DeckCode` (`YGOC1:` ou .ydk), `DeckEditor.importDeck`
+  (tout ou rien, cartes manquantes listées), `DeckOp.IMPORT`, `/ygo deck share|accept|import`, boutons Exporter /
+  Importer du Classeur. Client : `ClientFx` (sons d'interface, rayons, étincelles, confettis), fin de duel animée,
+  intro du paquet + `RevealTier`, réglages `effects` et `transparent_duel`, `DuelAwayHud` (élément HUD Fabric).
+  Défis et échanges refusés par le serveur si l'un des deux est en duel (messages distincts). Tests :
+  `RandomBoosterShopTest`, `DeckShareTest`, `DeckEditorTest`, `ClientSettingsTest` ; test du vrai client : accès à la
+  boutique, Booster aléatoire, partage de decks, captures 04b (fond transparent) et 04c (retour à la réalité).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

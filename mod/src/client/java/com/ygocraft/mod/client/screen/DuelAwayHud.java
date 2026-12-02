@@ -58,7 +58,7 @@ public final class DuelAwayHud {
 
     private static void render(GuiGraphicsExtractor g, DeltaTracker dt) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.options.hideGui || !duelActive() || mc.gui.screen() instanceof DuelScreen) return;
+        if (mc.player == null || !duelActive() || mc.gui.screen() instanceof DuelScreen) return;
         var duel = com.ygocraft.mod.client.network.YgoClientNetworking.DUEL;
         DuelView v = duel.view();
         int sw = mc.getWindow().getGuiScaledWidth();
