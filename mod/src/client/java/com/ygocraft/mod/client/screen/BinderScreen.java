@@ -773,8 +773,8 @@ public final class BinderScreen extends Screen {
             for (DeckProblem pr : problems) {
                 Component text = problemText(pr);
                 int lines = font.split(text, p.w() - 14).size();
-                if (y + lines * font.lineHeight > maxY) {
-                    g.text(font, "…", left + 4, y, RED, false);
+                if (y + lines * font.lineHeight > maxY) {           // plus de place : début du problème suivant + « … »
+                    g.text(font, font.plainSubstrByWidth(text.getString(), p.w() - 14 - font.width("…")) + "…", left + 4, y, 0xFFFFA0A0, false);
                     y += font.lineHeight;
                     break;
                 }
