@@ -321,7 +321,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   le comportement actuel si c'est ce que fait le Disk ; pendant un duel, R reste le « retour à la
                   réalité ». Test client.
             - [x] 24e-3 : lot B — les 25 Pièges + tests (`PgdBatchBTest`, 41)
-            - [ ] 24e-4 : lot C — les 8 monstres FLIP et 17 des 22 premiers monstres à effet + tests (redécoupé le
+            - [x] 24e-4 : lot C — les 8 monstres FLIP et 17 des 22 premiers monstres à effet + tests (redécoupé le
                   2026-12-02 : les 5 cartes qui demandent une mécanique nouvelle passent en 24e-4-bis)
             - [ ] 24e-4-bis : lot C' — Maiden of the Aqua (le Terrain compte comme « Umi »), Mucus Yolk (ATK qui monte à
                   chaque Standby après des dommages), Moisture Creature (Invocation par Sacrifice de 3 monstres, interface
@@ -479,6 +479,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Treasure). Tests : `PgdBatchBTest` (41) ; 590 tests moteur/core passés en local avec un petit lanceur JUnit (pas de
   Maven Central dans la session). CI : le test du vrai client échouait (SIGPIPE de « grep | head -80 » avec pipefail,
   sortie devenue trop longue) alors que ses tests passaient — corrigé (`awk 'NR <= 150'`). 24e-4 redécoupée (24e-4-bis).
+- 2026-12-02 (21 h 30) : 24e-4 — PGD lot C, 8 FLIP et 17 monstres à effet (`PgdScripts.registerBatchC`, commit 93b5a5c,
+  CI verte). Moteur : Main Phase 1 sautée (Timeater), effet « détruit au combat » posé sur une autre carte sans chaîne
+  (Cobra Jar), cible d'attaque face verso retenue (8-Claws Scorpion, Giant Axe Mummy), un dé par joueur (Dice Jar).
+  Tests : `PgdBatchCTest` (28). Case cochée par l'exécution suivante (23 h) qui a vérifié la CI.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

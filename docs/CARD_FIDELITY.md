@@ -365,6 +365,31 @@ Choix suivant la référence EDOPro (cas limites) :
   Lightforce Sword, Steel Scorpion) ; un compte qui arrive au bout s'applique tout de suite.
 - **D. Tribe** : les monstres face recto au moment de la résolution.
 
+Lot C (24e-4, les 8 monstres FLIP et 17 monstres à effet) : `PgdBatchCTest` (28 scénarios).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Contrôle jusqu'à la fin du tour + attaque directe du monstre pris | Jowls of Dark Demise |
+| Un dé par joueur, relancés en cas d'égalité ; 6000 si le gagnant a fait 6 | Dice Jar |
+| Carte du Deck mise au-dessus, ou ajoutée à la main sous Necrovalley | A Cat of Ill Omen, An Owl of Luck |
+| Effet « détruit au combat » posé sur un Jeton, sans chaîne | Cobra Jar |
+| Monstres de 1400 ATK ou moins Invoqués (Normale / Spéciale), retenus à l'activation ; Wanghu Invoqué en même temps ne les voit pas | King Tiger Wanghu |
+| Main Phase 1 sautée : Battle Phase directement (End Phase au 1er tour) | Timeater |
+| Comparaison ATK ≥ 1900 continue (bonus compris) | Gora Turtle |
+| Début du Damage Step contre un monstre face verso en défense | Sasuke Samurai |
+| Spirit (retour en main) + destruction des autres monstres face recto | Dark Dust Spirit |
+| Retourné face verso 1 fois par tour ; bonus de retournement après le calcul des dommages s'il est attaqué | Royal Keeper, Swarm of Scarabs, Swarm of Locusts, Guardian Sphinx, Giant Axe Mummy, 8-Claws Scorpion |
+| Effet « Invoqué par Flip » ≠ retourné par une attaque | Swarm of Scarabs |
+| Attaquant plus faible détruit seulement si la cible était face verso au moment de l'attaque | Giant Axe Mummy |
+| ATK = 2400 pendant le calcul des dommages contre un monstre face verso | 8-Claws Scorpion |
+| L'adversaire choisit la Magie de son Deck (montrée aux deux joueurs) | Dark Scorpion Burglars |
+
+Écarts connus (PGD, lot C) :
+
+- **Kryuel** : le monstre à détruire est choisi avant le lancer de pièce (le moteur ne sait pas faire suivre un choix
+  après un tirage au hasard dans le même effet) ; le résultat est le même.
+- **Cobra Jar** : les 500 dommages s'appliquent sans chaîne (comme la référence EDOPro).
+
 Écarts connus (PGD) :
 
 - **Question** (lot A) : l'adversaire n'est pas empêché de regarder les Cimetières pendant sa réponse.
