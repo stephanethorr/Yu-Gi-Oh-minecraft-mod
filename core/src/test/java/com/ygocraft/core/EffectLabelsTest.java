@@ -37,6 +37,9 @@ class EffectLabelsTest {
                 for (EffectDefinition e : mine) {
                     String key = "ygocraft.ui.action.activate." + e.key();
                     if (!strings.has(key)) missing.add(lang + " : " + key + " (" + c.name() + ")");
+                    // bouton de la colonne d'actions : ~90 px au minimum → libellé court
+                    else if (strings.get(key).getAsString().length() > 16)
+                        missing.add(lang + " : " + key + " trop long pour un bouton (" + strings.get(key).getAsString() + ")");
                 }
             }
         }
