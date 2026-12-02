@@ -264,7 +264,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               « Prêt », le duel part quand les 4 sont prêts. Duel Disk : il propose désormais la liste des joueurs qui
               ont un Duel Disk dans un périmètre autour de celui qui lance le duel (rayon réglable dans server.json) ;
               en 1v1 rien d'autre ne change ; en 2v2, même système d'équipes et de « Prêt » que la table. Découpage :
-            - [ ] 24d-bis-1 : règles du 2v2 = Tag Duel officiel (PV, terrain, Cimetière, ordre des tours, main du
+            - [x] 24d-bis-1 : règles du 2v2 = Tag Duel officiel (PV, terrain, Cimetière, ordre des tours, main du
                   partenaire, cartes qui ciblent « l'adversaire »…) vérifiées sur des sources fiables et écrites dans
                   docs/TAG_DUEL.md avec la conception (moteur, protocole, session, salon d'attente, Disk, Table) ;
                   découper ensuite les cases suivantes si besoin
@@ -351,6 +351,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   errants ne comptent plus dans le nombre d'habitants d'un village (échec intermittent du test client).
   Collision : la tâche planifiée a fait 24d-5 en parallèle (668d534, 77f1d9d, test client rouge) ; fusion qui garde la
   version de la session interactive (aucun historique réécrit).
+- 2026-12-02 (10 h) : 24d-bis-1 — docs/TAG_DUEL.md : règle OCG officielle retenue (Terrain, LP 8000, Cimetière par
+  équipe ; un joueur actif par équipe ; ordre A → C → B → D), comparée à la règle TCG, et conception (sièges dans
+  `PlayerState`, `DuelSession` à 4, salon d'attente, Table, Disk, écran).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
