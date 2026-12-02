@@ -253,6 +253,25 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [ ] 24d-6 : bilan LOD — `LodScriptCoverageTest` (toutes les cartes à effet ont un script), « lod » ajouté à
                   `RealDuel.SETS` et au test des 50 duels de bots, `FocusFuzzTest` vert, audit de fidélité carte par
                   carte (texte ↔ script) dans docs/CARD_FIDELITY.md, pré-version, résumé au propriétaire
+        - 24d-bis : **Duels en 2 contre 2** (demandé le 2026-12-02 : après LOD, AVANT de reprendre les extensions).
+              Table de duel : clic droit → écran qui propose 1v1 ou 2v2 ; en 2v2, chacun choisit son équipe, bouton
+              « Prêt », le duel part quand les 4 sont prêts. Duel Disk : il propose désormais la liste des joueurs qui
+              ont un Duel Disk dans un périmètre autour de celui qui lance le duel (rayon réglable dans server.json) ;
+              en 1v1 rien d'autre ne change ; en 2v2, même système d'équipes et de « Prêt » que la table. Découpage :
+            - [ ] 24d-bis-1 : règles du 2v2 = Tag Duel officiel (PV, terrain, Cimetière, ordre des tours, main du
+                  partenaire, cartes qui ciblent « l'adversaire »…) vérifiées sur des sources fiables et écrites dans
+                  docs/TAG_DUEL.md avec la conception (moteur, protocole, session, salon d'attente, Disk, Table) ;
+                  découper ensuite les cases suivantes si besoin
+            - [ ] 24d-bis-2 : moteur — duel à 4 joueurs en 2 équipes selon docs/TAG_DUEL.md, 1v1 inchangé ; tests JUnit
+                  (ordre des tours, PV, information cachée par joueur, fin du duel) + parties `RealDuel` en 2v2
+            - [ ] 24d-bis-3 : serveur — `DuelSession` à 4 sièges, vues filtrées par joueur (`viewFor`), salon d'attente
+                  (équipes, « Prêt », annulation, déconnexion), protocole ; tests JUnit
+            - [ ] 24d-bis-4 : Table de duel — écran de choix 1v1 / 2v2, choix d'équipe, bouton « Prêt » ; test du vrai
+                  client avec captures
+            - [ ] 24d-bis-5 : Duel Disk — liste des joueurs équipés d'un Duel Disk dans le périmètre, 1v1 et 2v2 ; test
+                  du vrai client avec captures
+            - [ ] 24d-bis-6 : écran de duel en 2v2 (partenaire, deux adversaires, à qui est le tour) ; captures ;
+                  pré-version ; bilan au propriétaire
         - [ ] 24e : Pharaonic Guardian (PGD)
         - [ ] 24f : Magician's Force (MFC)
         - [ ] 24g : Dark Crisis (DCR)
@@ -289,6 +308,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   importer en local.
 - 2026-12-02 (5 h) : corrections fusionnées sur `main` (PR #1), données LOD importées (24d-1), 24d découpée en 6 cases ;
   tâche planifiée horaire créée (prompt du propriétaire : une case par exécution, CI verte, captures vérifiées).
+  Ajout demandé : duels 2v2 (24d-bis) entre LOD et PGD. Les sessions Claude ne peuvent pas créer de tag (refusé) :
+  les pré-versions doivent être publiées par le propriétaire (tag `v0.1.0-alpha.N` poussé à la main) ; v0.1.0-alpha.53
+  (corrections des 7 cartes LON + données LOD, commit 80ae55b) est prête à taguer.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
