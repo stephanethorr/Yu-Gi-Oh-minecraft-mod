@@ -47,7 +47,7 @@ public final class BoosterVillagers {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
             if (!isBoosterMerchant(entity)) return InteractionResult.PASS;
             if (hand != InteractionHand.MAIN_HAND) return InteractionResult.SUCCESS;         // une seule ouverture par clic
-            if (player instanceof ServerPlayer sp) com.ygocraft.mod.collection.ShopService.openFor(sp);
+            if (player instanceof ServerPlayer sp) com.ygocraft.mod.collection.ShopService.openAt(sp, entity);
             return InteractionResult.SUCCESS;
         });
     }

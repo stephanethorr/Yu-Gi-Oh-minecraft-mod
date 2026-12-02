@@ -134,7 +134,9 @@ public final class ShopScreen extends Screen {
             int coverH = tileH - 12, coverW = (int) (coverH * 59.0 / 86.0);
             drawPack(g, item, new Rect(t.x() + 6, t.y() + 6, coverW, coverH));
             int tx = t.x() + coverW + 14, tw = t.w() - coverW - 20, ty = t.y() + 6;
-            ty = wrap(g, Component.literal(item.name()), tx, ty, tw, GOLD) + 2;
+            ty = wrap(g, displayName(item), tx, ty, tw, GOLD) + 2;
+            if (com.ygocraft.core.booster.SealedBoosters.RANDOM_ID.equals(item.id()))
+                ty = wrap(g, Component.translatable("ygocraft.shop.random.hint"), tx, ty, tw, DIM) + 2;
             g.text(font, Component.translatable("ygocraft.shop.price", item.price(), item.cardsPerPack()), tx, ty, TEXT, false);
             ty += 12;
             // probabilités sur deux colonnes (place pour les deux rangées de boutons en bas)
@@ -160,6 +162,12 @@ public final class ShopScreen extends Screen {
             buyButtons(item, right, t.y() + t.h() - 24, 18);
             x += tileW + 10;
         }
+    }
+
+    /** Nom affiché : le Booster aléatoire est traduit, les autres gardent le nom de leur extension. */
+    static Component displayName(Message.ShopItem item) {
+        return com.ygocraft.core.booster.SealedBoosters.RANDOM_ID.equals(item.id())
+                ? Component.translatable("item.ygocraft.sealed_booster.random") : Component.literal(item.name());
     }
 
     /**
@@ -354,7 +362,7 @@ public final class ShopScreen extends Screen {
     /** Aperçu du contenu : grille paginée des cartes possibles (rareté en couleur, nombre possédé), survol = nom. */
     private void drawContents(GuiGraphicsExtractor g) {
         Message.ShopItem item = state.items().stream().filter(it -> it.id().equals(contents.boosterId())).findFirst().orElse(null);
-        Component title = Component.translatable("ygocraft.shop.contents_title", item == null ? contents.boosterId() : item.name(),
+        Component title = Component.translatable("ygocraft.shop.contents_title", item == null ? contents.boosterId() : displayName(item).getString(),
                 contents.cards().size());
         g.text(font, title, 12, 26, GOLD, true);
         int gridW = width - 24 - panelW() - 8;

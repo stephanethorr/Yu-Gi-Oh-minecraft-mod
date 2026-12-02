@@ -5,6 +5,7 @@ import com.ygocraft.core.booster.BoosterJsonParser;
 import com.ygocraft.core.booster.BoosterOpener;
 import com.ygocraft.core.booster.BoosterShop;
 import com.ygocraft.core.booster.RarityDefinition;
+import com.ygocraft.core.booster.SealedBoosters;
 import com.ygocraft.core.booster.ShopListing;
 import com.ygocraft.core.catalog.InMemoryCardCatalog;
 import com.ygocraft.core.profile.PlayerProfile;
@@ -45,8 +46,9 @@ class ShopTest {
         BoosterDefinition lob = lob();
         BoosterOpener open = new BoosterOpener(catalog, UnlockPolicy.everythingUnlocked(), rarities());
         List<Message.ShopItem> items = ShopListing.items(List.of(lob), open, Set.of("classic"), Set.of());
-        assertEquals(1, items.size());
-        Message.ShopItem item = items.getFirst();
+        assertEquals(2, items.size(), "le booster + le Booster aléatoire en tête");
+        assertEquals(SealedBoosters.RANDOM_ID, items.getFirst().id());
+        Message.ShopItem item = items.get(1);
         assertEquals(100, item.price());
         assertEquals(9, item.cardsPerPack());
         assertEquals("rare", item.odds().getFirst().rarity(), "la rareté la plus probable du slot rare d'abord");
@@ -57,7 +59,7 @@ class ShopTest {
         // pas débloqué (date avant la sortie du LOB) → montré grisé avec un cadenas, mais pas achetable
         BoosterOpener locked = new BoosterOpener(catalog, new UnlockPolicy(LocalDate.of(2001, 1, 1), Set.of(), Set.of()), rarities());
         List<Message.ShopItem> lockedItems = ShopListing.items(List.of(lob), locked, Set.of("classic"), Set.of());
-        assertEquals(1, lockedItems.size(), "un booster verrouillé reste visible");
+        assertEquals(1, lockedItems.size(), "un booster verrouillé reste visible ; pas de Booster aléatoire sans rien de débloqué");
         assertTrue(lockedItems.getFirst().locked());
         assertEquals(item.coverCard(), lockedItems.getFirst().coverCard(), "même couverture que débloqué");
         assertEquals(item.price(), lockedItems.getFirst().price());
@@ -77,7 +79,7 @@ class ShopTest {
         BoosterDefinition ghost = new BoosterDefinition("ygocraft:zzz", "ZZZ", "classic", 100, List.of("NOPE"), lob.slots(), "");
         List<Message.ShopItem> mixed = ShopListing.items(List.of(lob, other, ghost),
                 new BoosterOpener(catalog, new UnlockPolicy(LocalDate.MAX, Set.of(), Set.of()), rarities()), Set.of("classic"), Set.of());
-        assertEquals(List.of("AAA", lob.name()), mixed.stream().map(Message.ShopItem::name).toList(),
+        assertEquals(List.of("Random Booster", "AAA", lob.name()), mixed.stream().map(Message.ShopItem::name).toList(),
                 "un booster sans aucune carte connue n'est pas montré");
         // désactivé, ou catégorie non autorisée → absent
         assertTrue(ShopListing.items(List.of(lob), open, Set.of("classic"), Set.of("ygocraft:lob_classic")).isEmpty());
@@ -170,7 +172,7 @@ class ShopTest {
         BoosterDefinition lob = lob();
         assertEquals("https://images.ygoprodeck.com/images/sets/LOB.jpg", lob.imageUrl(), "image du paquet, pas d'une carte");
         BoosterOpener open = new BoosterOpener(catalog, UnlockPolicy.everythingUnlocked(), rarities());
-        Message.ShopItem item = ShopListing.items(List.of(lob), open, Set.of("classic"), Set.of()).getFirst();
+        Message.ShopItem item = ShopListing.items(List.of(lob), open, Set.of("classic"), Set.of()).get(1);
         assertEquals(lob.imageUrl(), item.imageUrl());
         assertEquals("LOB", item.setCode());
 

@@ -1,0 +1,23 @@
+package com.ygocraft.mod.item;
+
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+
+/**
+ * Boutique portable : clic droit → la boutique de boosters, n'importe où (tant que l'objet reste dans l'inventaire).
+ * Fabrication : une émeraude entourée de 8 boosters scellés, de n'importe quels types (mélangés possibles).
+ */
+public final class PortableShopItem extends Item {
+    public PortableShopItem(Properties properties) { super(properties); }
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (player instanceof ServerPlayer sp) com.ygocraft.mod.collection.ShopService.openPortable(sp);
+        return InteractionResult.SUCCESS_SERVER;
+    }
+}

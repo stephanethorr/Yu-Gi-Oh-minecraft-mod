@@ -47,7 +47,7 @@ public class MerchantEntity extends PathfinderMob {
             sp.sendSystemMessage(Component.translatable("ygocraft.merchant.removed"));
             return true;
         }
-        com.ygocraft.mod.collection.ShopService.openFor(sp);
+        com.ygocraft.mod.collection.ShopService.openAt(sp, this);
         return false;
     }
 

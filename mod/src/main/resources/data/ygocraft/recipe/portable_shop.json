@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BEB",
+    "BBB"
+  ],
+  "key": {
+    "B": "ygocraft:sealed_booster",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "ygocraft:portable_shop"
+  }
+}

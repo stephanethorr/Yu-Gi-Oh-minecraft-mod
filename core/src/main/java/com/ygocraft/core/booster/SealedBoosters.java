@@ -19,6 +19,23 @@ public final class SealedBoosters {
 
     /** Identifiant du Booster aléatoire (pool = toutes les extensions débloquées). */
     public static final String RANDOM_ID = "ygocraft:random";
+    /** Catégorie du Booster aléatoire (toujours vendu par la boutique, à moitié prix). */
+    public static final String RANDOM_CATEGORY = "random";
+
+    /** Booster fourni avec le mod (onglet créatif), dans l'ordre de sortie des extensions. */
+    public record Bundled(String id, String setName) {}
+
+    /**
+     * Tous les boosters fournis avec le mod, dans l'ordre de sortie : l'onglet créatif en propose un de chaque (plus le
+     * Booster aléatoire). Une nouvelle extension ajoutée aux données doit être ajoutée ici (vérifié par un test).
+     */
+    public static final List<Bundled> BUNDLED = List.of(
+            new Bundled("ygocraft:lob_classic", "Legend of Blue Eyes White Dragon"),
+            new Bundled("ygocraft:mrd_classic", "Metal Raiders"),
+            new Bundled("ygocraft:mrl_classic", "Magic Ruler"),
+            new Bundled("ygocraft:psv_classic", "Pharaoh's Servant"),
+            new Bundled("ygocraft:lon_classic", "Labyrinth of Nightmare"),
+            new Bundled("ygocraft:lod_classic", "Legacy of Darkness"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
@@ -31,14 +48,16 @@ public final class SealedBoosters {
 
     /**
      * Booster aléatoire : même composition (slots, taux) que le premier booster classique disponible, mais son pool
-     * réunit les extensions de tous les boosters disponibles. Vide si aucun booster n'est disponible.
+     * réunit les extensions de tous les boosters disponibles, et il coûte la moitié de ce booster (arrondi au-dessus).
+     * Recalculé à chaque usage : une extension débloquée (ou reverrouillée) par la config entre ou sort toute seule,
+     * et le tirage filtre encore chaque carte par {@link BoosterOpener#pool}. Vide si aucun booster n'est disponible.
      */
     public static Optional<BoosterDefinition> randomBooster(List<BoosterDefinition> available) {
         if (available.isEmpty()) return Optional.empty();
         BoosterDefinition model = available.stream().filter(BoosterDefinition::isClassic).findFirst().orElse(available.getFirst());
         Set<String> sets = new LinkedHashSet<>();
         for (BoosterDefinition def : available) sets.addAll(def.sets());
-        return Optional.of(new BoosterDefinition(RANDOM_ID, "Random Booster", "random", model.price(),
+        return Optional.of(new BoosterDefinition(RANDOM_ID, "Random Booster", RANDOM_CATEGORY, Math.max(1, (model.price() + 1) / 2),
                 List.copyOf(sets), model.slots(), ""));
     }
 

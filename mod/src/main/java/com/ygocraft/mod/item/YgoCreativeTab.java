@@ -38,10 +38,9 @@ public final class YgoCreativeTab {
                         out.accept(YgoBlocks.DUEL_TABLE_ITEM);
                         out.accept(YgoBlocks.TRADE_TABLE_ITEM);
                         out.accept(SealedBoosterItem.create(SealedBoosters.RANDOM_ID, Component.translatable("item.ygocraft.sealed_booster.random")));
-                        out.accept(SealedBoosterItem.create("ygocraft:lob_classic", Component.translatable("item.ygocraft.sealed_booster.named",
-                                "Legend of Blue Eyes White Dragon")));
-                        out.accept(SealedBoosterItem.create("ygocraft:mrd_classic", Component.translatable("item.ygocraft.sealed_booster.named",
-                                "Metal Raiders")));
+                        for (SealedBoosters.Bundled b : SealedBoosters.BUNDLED)        // un booster de chaque extension
+                            out.accept(SealedBoosterItem.create(b.id(), Component.translatable("item.ygocraft.sealed_booster.named", b.setName())));
+                        out.accept(YgoItems.PORTABLE_SHOP);
                     })
                     .build());
 

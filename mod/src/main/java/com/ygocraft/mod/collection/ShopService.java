@@ -21,8 +21,10 @@ import java.util.List;
 import java.util.SplittableRandom;
 
 /**
- * Boutique de boosters classiques. Le client demande, le serveur décide : catégorie autorisée, booster non
- * désactivé, extension débloquée, solde suffisant. L'achat (débit + tirage + ajout) est atomique (BoosterShop).
+ * Boutique de boosters classiques (+ Booster aléatoire à moitié prix). Ouverte seulement par un PNJ marchand ou la
+ * Boutique portable ({@link ShopAccess}, revérifié à chaque requête). Le client demande, le serveur décide :
+ * catégorie autorisée, booster non désactivé, extension débloquée, solde suffisant. L'achat (débit + tirage + ajout)
+ * est atomique (BoosterShop).
  */
 public final class ShopService {
     private ShopService() {}
@@ -34,15 +36,43 @@ public final class ShopService {
         return new BoosterOpener(data.catalog(), ServerConfigLoader.get().unlock().policy(LocalDate.now()), data.rarities());
     }
 
-    public static void openFor(ServerPlayer player) { send(player, true, ""); }
+    /** Refusé : la boutique ne s'ouvre que par un PNJ marchand ou la Boutique portable. */
+    public static final String E_NO_ACCESS = "ygocraft.shop.error.no_access";
 
-    /** Depuis le Classeur ou le bouton « Retour » : ouvre (ou met à jour) l'écran de la boutique. */
-    public static void onRequest(ServerPlayer player) { send(player, true, ""); }
+    /** Clic droit sur un PNJ marchand (Marchand des opérateurs, villageois Marchand de boosters). */
+    public static void openAt(ServerPlayer player, net.minecraft.world.entity.Entity merchant) {
+        ShopAccess.grantEntity(player, merchant);
+        send(player, true, "");
+    }
+
+    /** Clic droit avec la Boutique portable. */
+    public static void openPortable(ServerPlayer player) {
+        ShopAccess.grantPortable(player);
+        send(player, true, "");
+    }
+
+    /** Met à jour l'écran (solde, liste) ; la liste n'est remplie que si la boutique est accessible. */
+    public static void refresh(ServerPlayer player) { send(player, true, ""); }
+
+    /** Bouton « Retour » de l'écran : remet le catalogue, seulement si la boutique est encore accessible. */
+    public static void onRequest(ServerPlayer player) {
+        send(player, true, ShopAccess.allowed(player) ? "" : E_NO_ACCESS);
+    }
+
+    /** Le Booster aléatoire (moitié prix) ou un booster en vente, d'après l'id demandé par le client. */
+    private static BoosterDefinition resolve(String id, BoosterOpener opener) {
+        ServerConfig.Boosters cfg = ServerConfigLoader.get().boosters();
+        if (com.ygocraft.core.booster.SealedBoosters.RANDOM_ID.equals(id))
+            return ShopListing.randomBooster(CardDataReloader.data().boosters().values(), opener,
+                    new HashSet<>(cfg.allowedCategories()), cfg.disabled()).orElse(null);
+        return CardDataReloader.data().boosters().get(id);
+    }
 
     public static void onBuy(ServerPlayer player, Message.BuyBooster buy) {
+        if (!ShopAccess.allowed(player)) { send(player, false, E_NO_ACCESS); return; }
         ServerConfig.Boosters cfg = ServerConfigLoader.get().boosters();
         PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
-        BoosterDefinition def = CardDataReloader.data().boosters().get(buy.boosterId());
+        BoosterDefinition def = resolve(buy.boosterId(), opener());
         if (profile == null || def == null || !cfg.shopEnabled() || cfg.disabled().contains(def.id())) {
             send(player, false, E_DISABLED);
             return;
@@ -102,8 +132,9 @@ public final class ShopService {
     }
     /** Aperçu du contenu d'un booster en vente (cartes débloquées du pool, nombre possédé). */
     public static void onContents(ServerPlayer player, Message.BoosterContentsRequest req) {
+        if (!ShopAccess.allowed(player)) return;
         PlayerProfile profile = ProfileManager.get().online(player.getUUID()).orElse(null);
-        BoosterDefinition def = CardDataReloader.data().boosters().get(req.boosterId());
+        BoosterDefinition def = resolve(req.boosterId(), opener());
         ServerConfig.Boosters cfg = ServerConfigLoader.get().boosters();
         if (profile == null || def == null || cfg.disabled().contains(def.id())) return;
         java.util.Map<Long, Integer> owned;
@@ -118,7 +149,7 @@ public final class ShopService {
             return;
         }
         ServerConfig.Boosters cfg = ServerConfigLoader.get().boosters();
-        List<Message.ShopItem> items = cfg.shopEnabled()
+        List<Message.ShopItem> items = cfg.shopEnabled() && ShopAccess.allowed(player)   // ouverture d'un booster scellé : rien à vendre
                 ? ShopListing.items(CardDataReloader.data().boosters().values(), opener(), new HashSet<>(cfg.allowedCategories()), cfg.disabled())
                 : List.of();
         YgoNetworking.send(player, new Message.ShopState(open, profile.wallet(), items, error));

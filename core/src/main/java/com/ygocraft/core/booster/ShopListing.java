@@ -14,6 +14,7 @@ import java.util.TreeMap;
 /**
  * Ce que la boutique affiche : les boosters des catégories autorisées (par défaut « classic ») et non désactivés.
  * Ceux dont l'extension n'est pas encore débloquée sont listés avec {@code locked} (grisés, cadenas, pas achetables).
+ * En tête : le Booster aléatoire (toutes les extensions débloquées mélangées), à moitié prix.
  * Calcul pur (testable sans Minecraft).
  */
 public final class ShopListing {
@@ -34,7 +35,30 @@ public final class ShopListing {
                     def.sets().isEmpty() ? "" : def.sets().getFirst(), locked));
         }
         out.sort(Comparator.comparing(Message.ShopItem::locked).thenComparing(Message.ShopItem::name));  // achetables d'abord
+        randomBooster(boosters, opener, allowedCategories, disabled).ifPresent(random -> {   // en tête, à moitié prix
+            TreeMap<Integer, List<CardPrinting>> pool = opener.pool(random);
+            if (pool.isEmpty()) return;
+            out.addFirst(new Message.ShopItem(random.id(), random.name(), random.price(), pool.lastEntry().getValue().getFirst().cardId(),
+                    random.slots().stream().mapToInt(BoosterDefinition.Slot::count).sum(), odds(random), "", "???", false));
+        });
         return out;
+    }
+
+    /**
+     * Boosters en vente et débloqués (catégorie autorisée, non désactivés, au moins une carte débloquée) : ce que
+     * mélange le Booster aléatoire de la boutique. Recalculé à chaque appel (suit la date de déblocage du serveur).
+     */
+    public static List<BoosterDefinition> forSale(Collection<BoosterDefinition> boosters, BoosterOpener opener,
+                                                  Set<String> allowedCategories, Set<String> disabled) {
+        return SealedBoosters.available(boosters.stream().filter(d -> allowedCategories.contains(d.category())).toList(),
+                opener, disabled);
+    }
+
+    /** Le Booster aléatoire vendu par la boutique (moitié prix), s'il y a au moins un booster débloqué en vente. */
+    public static java.util.Optional<BoosterDefinition> randomBooster(Collection<BoosterDefinition> boosters, BoosterOpener opener,
+                                                                     Set<String> allowedCategories, Set<String> disabled) {
+        if (disabled.contains(SealedBoosters.RANDOM_ID)) return java.util.Optional.empty();
+        return SealedBoosters.randomBooster(forSale(boosters, opener, allowedCategories, disabled));
     }
 
     /**

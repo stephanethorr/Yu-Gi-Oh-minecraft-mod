@@ -61,7 +61,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             // livre de recettes : toutes les recettes YGOCraft débloquées dès l'arrivée (advancement recipes/all_ygocraft_recipes)
             world.getServer().waitFor(server -> {
                 var book = server.getPlayerList().getPlayers().getFirst().getRecipeBook();
-                for (String r : new String[]{"binder", "duel_disk", "duel_disk_red", "duel_table", "trade_table"})
+                for (String r : new String[]{"binder", "duel_disk", "duel_disk_red", "duel_table", "trade_table", "portable_shop"})
                     if (!book.contains(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
                             net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", r)))) return false;
                 return true;
@@ -378,13 +378,26 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
             ctx.waitTicks(5);
-            world.getServer().runOnServer(server ->
-                    com.ygocraft.mod.collection.ShopService.openFor(server.getPlayerList().getPlayers().getFirst()));
+            String noAccess = world.getServer().computeOnServer(server -> {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                // sans PNJ ni Boutique portable : pas de boutique (le bouton du Classeur et /ygo shop n'existent plus)
+                if (com.ygocraft.mod.collection.ShopAccess.allowed(pl)) return "accès sans PNJ ni Boutique portable";
+                if (server.getCommands().getDispatcher().getRoot().getChild("ygo").getChild("shop") != null) return "/ygo shop existe encore";
+                pl.getInventory().add(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.PORTABLE_SHOP));
+                com.ygocraft.mod.item.YgoItems.PORTABLE_SHOP.use(pl.level(), pl, net.minecraft.world.InteractionHand.MAIN_HAND);
+                return "";
+            });
+            if (!noAccess.isEmpty()) throw new AssertionError("Boutique : " + noAccess);
             ctx.waitForScreen(com.ygocraft.mod.client.screen.ShopScreen.class);
             ctx.waitTicks(60);
             ctx.takeScreenshot("20_boutique");
             var shopState = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).state());
             if (shopState.items().isEmpty()) throw new AssertionError("La boutique ne propose aucun booster");
+            if (!com.ygocraft.core.booster.SealedBoosters.RANDOM_ID.equals(shopState.items().getFirst().id()))
+                throw new AssertionError("Le Booster aléatoire n'est pas en tête de la boutique : " + shopState.items().getFirst().id());
+            if (shopState.items().size() < 2 || shopState.items().getFirst().price() * 2 < shopState.items().get(1).price()
+                    || shopState.items().getFirst().price() >= shopState.items().get(1).price())
+                throw new AssertionError("Le Booster aléatoire doit coûter la moitié d'un booster : " + shopState.items());
             if (shopState.items().getFirst().locked()) throw new AssertionError("Le premier booster de la boutique est verrouillé");
             lockedBoosterSection(ctx, shopState);
             var booster = shopState.items().getFirst();
@@ -769,7 +782,20 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(baby)) sb.append(" enfant marchand;");
             var plain = net.minecraft.world.entity.EntityTypes.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             if (com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(plain)) sb.append(" villageois sans métier pris pour un marchand;");
+            if (!com.ygocraft.mod.collection.ShopAccess.allowed(pl)) sb.append(" pas d'accès à côté du marchand;");
             v.discard();
+            // (la Boutique portable est dans l'inventaire depuis la section boutique : on la retire pour vérifier
+            // que l'accès disparaît avec le PNJ)
+            var inv = pl.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++)
+                if (inv.getItem(i).is(com.ygocraft.mod.item.YgoItems.PORTABLE_SHOP)) inv.setItem(i, net.minecraft.world.item.ItemStack.EMPTY);
+            if (com.ygocraft.mod.collection.ShopAccess.allowed(pl)) sb.append(" accès conservé sans PNJ;");
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(pl.getUUID()).orElseThrow();
+            long wallet = profile.wallet();
+            int cards = profile.totalCards();
+            com.ygocraft.mod.collection.ShopService.onBuy(pl, new com.ygocraft.core.protocol.Message.BuyBooster(
+                    com.ygocraft.core.booster.SealedBoosters.RANDOM_ID, 1));
+            if (profile.wallet() != wallet || profile.totalCards() != cards) sb.append(" achat accepté sans accès;");
             return sb.toString();
         });
         if (!flaws.isEmpty()) throw new AssertionError("Villageois Marchand de boosters :" + flaws);
@@ -1101,7 +1127,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var profile = com.ygocraft.mod.profile.ProfileManager.get().online(pl.getUUID()).orElseThrow();
             profile.lock().lock();
             try { profile.setWallet(amount); } finally { profile.lock().unlock(); }
-            com.ygocraft.mod.collection.ShopService.openFor(pl);
+            com.ygocraft.mod.collection.ShopService.refresh(pl);
         });
     }
 

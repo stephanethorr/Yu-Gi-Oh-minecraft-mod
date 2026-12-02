@@ -22,6 +22,10 @@ public final class YgoItems {
     public static final Item SEALED_BOOSTER = register("sealed_booster",
             new SealedBoosterItem(props("sealed_booster").stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    /** Boutique portable (émeraude + 8 boosters scellés quelconques) : la boutique sans PNJ. */
+    public static final Item PORTABLE_SHOP = register("portable_shop",
+            new PortableShopItem(props("portable_shop").stacksTo(1).rarity(Rarity.RARE)));
+
     /** Œuf du Marchand de boosters (opérateurs seulement). */
     public static final Item MERCHANT_SUMMONER = register("merchant_summoner",
             new com.ygocraft.mod.entity.MerchantSummonerItem(props("merchant_summoner").stacksTo(16).rarity(Rarity.EPIC)));

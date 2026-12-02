@@ -357,20 +357,16 @@ public final class BinderScreen extends Screen {
         buttons.add(new UiButton("tab:decks", new Rect(x - wd, TAB_Y, wd, TAB_H), decksLabel, deckMode, () -> switchTab(true)));
         buttons.add(new UiButton("tab:collection", new Rect(x - wd - 3 - wc, TAB_Y, wc, TAB_H), collLabel, !deckMode,
                 () -> switchTab(false)));
-        Component shopLabel = Component.translatable("ygocraft.binder.shop");     // ouvre la boutique de boosters
-        int ws = font.width(shopLabel) + 12;
-        buttons.add(new UiButton("tab:shop", new Rect(x - wd - 3 - wc - 3 - ws, TAB_Y, ws, TAB_H), shopLabel, false,
-                () -> YgoClientNetworking.send(new Message.ShopRequest())));
+        // (pas de bouton Boutique : elle ne s'ouvre que par un PNJ marchand ou la Boutique portable)
         Component gear = Component.translatable("ygocraft.binder.settings");      // réglages du joueur
         int wg = font.width(gear) + 12;
-        buttons.add(new UiButton("tab:settings", new Rect(x - wd - 3 - wc - 3 - ws - 3 - wg, TAB_Y, wg, TAB_H), gear, false,
+        buttons.add(new UiButton("tab:settings", new Rect(x - wd - 3 - wc - 3 - wg, TAB_Y, wg, TAB_H), gear, false,
                 () -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new SettingsScreen(this))));
     }
 
     private int tabsLeft() {
         return width - 12 - (font.width(Component.translatable("ygocraft.binder.tab.decks")) + 12) - 3
                 - (font.width(Component.translatable("ygocraft.binder.tab.collection")) + 12)
-                - 3 - (font.width(Component.translatable("ygocraft.binder.shop")) + 12)
                 - 3 - (font.width(Component.translatable("ygocraft.binder.settings")) + 12);
     }
 

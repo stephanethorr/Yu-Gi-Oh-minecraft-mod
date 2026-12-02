@@ -75,10 +75,6 @@ public final class YgoCommands {
                         .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> reply(ctx.getSource(),
                                 com.ygocraft.mod.trade.TradeManager.get().invite(ctx.getSource().getPlayerOrException(),
                                         EntityArgument.getPlayer(ctx, "player"))))))
-                .then(Commands.literal("shop").executes(ctx -> {          // boutique de boosters classiques
-                    com.ygocraft.mod.collection.ShopService.openFor(ctx.getSource().getPlayerOrException());
-                    return 1;
-                }))
                 .then(Commands.literal("me").executes(ctx -> {
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var profile = com.ygocraft.mod.profile.ProfileManager.get().online(p.getUUID());
