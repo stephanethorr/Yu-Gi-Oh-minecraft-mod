@@ -327,7 +327,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   chaque Standby après des dommages), Moisture Creature (Invocation par Sacrifice de 3 monstres, interface
                   comprise), Wandering Mummy (monstres face verso mélangés), Great Dezard (victoires au combat comptées,
                   Fushioh Richie) + tests
-            - [ ] 24e-5 : lot D — 15 monstres à effet sans mécanique nouvelle (Don Zaloog, Des Lacooda, Dark Jeroid,
+            - [x] 24e-5 : lot D — 15 monstres à effet sans mécanique nouvelle (Don Zaloog, Des Lacooda, Dark Jeroid,
                   Newdoria, Helpoemer, Gravekeeper's Curse / Spear Soldier / Cannonholder / Assailant, Mystical Knight of
                   Jackal, Yomi Ship, Winged Sage Falcos, Charm of Shabti, Nightmare Horse, Byser Shock) + tests
                   (redécoupé le 2026-12-02 à 23 h : Fushioh Richie fait avec Great Dezard en 24e-4-bis, et les 7 cartes
@@ -501,6 +501,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Tests : `PgdBatchCBisTest` (15), test du vrai client. Les scripts de référence EDOPro n'ont pas pu être lus par cette
   exécution (accès à github.com pour la lecture web non approuvé dans une tâche planifiée) : choix faits d'après le
   texte et les règles connues. 24e-5 redécoupée (24e-5-bis, 24e-6).
+- 2026-12-02 (23 h 30) : 24e-5 — PGD lot D (commit b213d68, CI verte) : 15 monstres à effet (`PgdScripts.registerBatchD`).
+  Moteur : `battleDestructionPosition` (monstre au Cimetière à cause d'une destruction au combat, avec sa position pendant
+  ce combat : Helpoemer à chaque Battle Phase adverse, Winged Sage Falcos). Tests : `PgdBatchDTest` (16).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
