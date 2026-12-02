@@ -1022,6 +1022,21 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (!label3.equals("Partenaire & Moi") || kind != PromptKind.WAIT)
             throw new AssertionError("2v2 au tour 3 : libellé « " + label3 + " », invite " + kind);
         ctx.takeScreenshot("17b_duel_2v2_partenaire_actif");
+        // fin par Exodia (message du serveur simulé) : les 5 pièces en cercle, l'onde jaune, puis le titre
+        ctx.runOnClient(mc -> {
+            for (long id : new long[]{33396948L, 70903634L, 7902349L, 8124921L, 44519536L}) com.ygocraft.mod.client.image.ClientImages.small(id);
+        });
+        ctx.waitTicks(60);                                                   // images des 5 pièces
+        ctx.runOnClient(mc -> {
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelClosed("tag-test", 0, "ygocraft.duel.end.exodia"));
+            mc.gui.setScreen(new DuelScreen());
+        });
+        ctx.waitTicks(26);
+        ctx.takeScreenshot("17c_exodia_pieces_en_vol");
+        ctx.waitTicks(10);
+        ctx.takeScreenshot("17d_exodia_onde");
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("17e_exodia_victoire");
         ctx.setScreen(() -> null);
     }
 

@@ -2053,16 +2053,24 @@ public final class DuelEngine {
     /** Conditions de victoire spéciales (ex. Exodia : les 5 pièces en main). Les deux à la fois = match nul. */
     private void checkWinConditions() {
         boolean[] wins = new boolean[2];
+        boolean[] exodia = new boolean[2];
         for (CardInstance c : state.allCards()) {
             if (c.zone() != ZoneType.HAND && !c.zone().isOnField()) continue;
             for (EffectDefinition e : effectsOf(c)) {
-                if (e.winCondition() != null && e.winCondition().test(new Ctx(c, c.owner, List.of()))) wins[c.owner] = true;
+                if (e.winCondition() != null && e.winCondition().test(new Ctx(c, c.owner, List.of()))) {
+                    wins[c.owner] = true;
+                    if (EXODIA_WIN.equals(e.key())) exodia[c.owner] = true;
+                }
             }
         }
+        // « exodia » : le client joue l'animation des 5 pièces (même règle, seule la raison diffère)
         if (wins[0] && wins[1]) state.endDuel(2, "special_win_both");
-        else if (wins[0]) state.endDuel(0, "special_win");
-        else if (wins[1]) state.endDuel(1, "special_win");
+        else if (wins[0]) state.endDuel(0, exodia[0] ? "exodia" : "special_win");
+        else if (wins[1]) state.endDuel(1, exodia[1] ? "exodia" : "special_win");
     }
+
+    /** Clé de l'effet de victoire d'Exodia the Forbidden One (raison de fin « exodia »). */
+    public static final String EXODIA_WIN = "exodia";
 
     private void checkStateBased() {
         if (state.isOver()) return;

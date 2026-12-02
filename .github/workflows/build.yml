@@ -68,6 +68,25 @@ jobs:
             client.log
           if-no-files-found: warn
 
+      - name: Captures choisies recopiées dans le journal (base64)
+        # les sessions de développement ne peuvent pas télécharger les artefacts : les captures listées dans
+        # .github/ci-show-screenshots.txt (un début de nom par ligne) sont réduites en JPEG et écrites ici
+        if: always()
+        run: |
+          dir=mod/build/run/clientGameTest/screenshots
+          [ -f .github/ci-show-screenshots.txt ] && [ -d "$dir" ] || exit 0
+          while read -r prefix; do
+            [ -z "$prefix" ] && continue
+            for f in "$dir"/*"$prefix"*.png; do
+              [ -f "$f" ] || continue
+              out=/tmp/$(basename "$f" .png).jpg
+              if command -v convert >/dev/null; then convert "$f" -resize 960x -quality 80 "$out"; else cp "$f" "$out"; fi
+              echo "===SHOT-BEGIN $(basename "$out")==="
+              base64 -w 0 "$out"; echo
+              echo "===SHOT-END==="
+            done
+          done < .github/ci-show-screenshots.txt
+
       - name: Jar disponible en artefact
         uses: actions/upload-artifact@v4
         with:

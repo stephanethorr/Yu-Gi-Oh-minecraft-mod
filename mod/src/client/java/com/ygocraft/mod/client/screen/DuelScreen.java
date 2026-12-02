@@ -1105,8 +1105,15 @@ public final class DuelScreen extends Screen {
             g.fillGradient(0, 0, width, height / 3, (a << 24) | 0x7A0000, 0x007A0000);
             g.fillGradient(0, height - height / 3, width, height, 0x007A0000, (a << 24) | 0x7A0000);
         }
-        if (win && fx) ClientFx.rays(g, width / 2f, cy, Math.min(width, height) * 0.55f, 18, t / 2600f, 0x28FFD54F);
+        boolean exodia = closed.reasonKey().endsWith(".exodia");
+        if (exodia) {                                               // les 5 pièces en cercle, onde jaune, puis le titre
+            long shown = drawExodia(g, closed.winner() == duel.bottomPlayer() || spectator && closed.winner() == 0, t);
+            if (shown < 0) return;                                  // le titre n'apparaît qu'après l'onde
+            t = shown;
+            cy = height * 0.14f + 10;
+        } else if (win && fx) ClientFx.rays(g, width / 2f, cy, Math.min(width, height) * 0.55f, 18, t / 2600f, 0x28FFD54F);
         String key = draw ? "ygocraft.ui.end.draw" : spectator ? "ygocraft.ui.end.over" : win ? "ygocraft.ui.end.win" : "ygocraft.ui.end.lose";
+        if (exodia) key = "ygocraft.ui.end.exodia_" + (spectator ? "over" : win ? "win" : "lose");
         Component title = Component.translatable(key);
         int color = win ? (Math.sin(t / 180.0) > 0 ? 0xFFFFD54F : 0xFFFFF3A0)
                 : lose ? 0xFFFF5252 : draw ? 0xFF90CAF9 : 0xFFE8E8E8;
@@ -1120,15 +1127,77 @@ public final class DuelScreen extends Screen {
         g.centeredText(font, title, 0, -4, color);
         g.pose().popMatrix();
         g.pose().pushMatrix();                                      // raison, un peu plus grande qu'avant
-        g.pose().translate(width / 2f, cy + 26);
+        g.pose().translate(width / 2f, exodia ? height - 46 : cy + 26);
         g.pose().scale(1.5f, 1.5f);
         g.centeredText(font, Component.translatable(closed.reasonKey()), 0, 0, win ? 0xFFFFE9A8 : lose ? 0xFFFFB0B0 : DIM);
         g.pose().popMatrix();
         if (win && fx) ClientFx.confetti(g, width, height, t, 90, (int) (endShownAt & 0xFFFF));
         buttons.clear();
-        Rect r = new Rect(width / 2 - 50, height / 2 + 24, 100, 16);
+        Rect r = exodia ? new Rect(width / 2 - 50, height - 26, 100, 16) : new Rect(width / 2 - 50, height / 2 + 24, 100, 16);
         buttons.add(new UiButton(r, Component.translatable("ygocraft.ui.close"), this::onClose));
         drawButtons(g, -1, -1);
+    }
+
+    /** Les 5 pièces d'Exodia : tête au centre, bras droit en haut à droite, bras gauche en haut à gauche, jambes en bas. */
+    private static final long EXODIA_HEAD = 33396948L, RIGHT_ARM = 70903634L, LEFT_ARM = 7902349L, RIGHT_LEG = 8124921L, LEFT_LEG = 44519536L;
+    private static final long EXODIA_FLY = 300, EXODIA_STEP = 170, EXODIA_LAND = 650, EXODIA_WAVE = 1700, EXODIA_TITLE = 2100;
+
+    /**
+     * Victoire par Exodia : les 5 cartes sortent de la main du gagnant et volent jusqu'à leur place autour du centre
+     * (la tête au milieu, chaque membre à sa place : bras droit en haut à droite, bras gauche en haut à gauche, jambe
+     * droite en bas à droite, jambe gauche en bas à gauche), puis une onde jaune et un éclair partent de la tête.
+     * @param fromBottom les cartes viennent du bas de l'écran (la main du joueur) plutôt que du haut (l'adversaire)
+     * @return le temps écoulé depuis l'apparition du titre, ou -1 tant qu'il ne doit pas encore apparaître
+     */
+    private boolean exodiaWavePlayed;
+
+    private long drawExodia(GuiGraphicsExtractor g, boolean fromBottom, long t) {
+        float cx = width / 2f, cyy = height * 0.52f;
+        int ch = Math.max(40, (int) (height * 0.26f)), cw = (int) Math.round(ch * 59.0 / 86.0);
+        float dx = cw * 1.25f, dy = ch * 0.62f;
+        long[] ids = {RIGHT_LEG, LEFT_LEG, RIGHT_ARM, LEFT_ARM, EXODIA_HEAD};          // la tête arrive en dernier
+        float[][] spots = {{cx + dx, cyy + dy}, {cx - dx, cyy + dy}, {cx + dx, cyy - dy}, {cx - dx, cyy - dy}, {cx, cyy}};
+        if (t >= EXODIA_WAVE)                                         // rayons dorés derrière la tête
+            ClientFx.rays(g, cx, cyy, Math.max(width, height) * 0.7f, 20, t / 2400f, 0x30FFE066);
+        for (int i = 0; i < 5; i++) {
+            long lt = t - EXODIA_FLY - i * EXODIA_STEP;
+            if (lt < 0) continue;
+            float k = Math.min(1f, lt / (float) EXODIA_LAND);
+            float e = 1 - (1 - k) * (1 - k) * (1 - k);                  // départ rapide, arrivée douce
+            float sx = cx + (i - 2) * cw * 0.6f, sy = fromBottom ? height + ch : -ch;
+            float x = sx + (spots[i][0] - sx) * e, y = sy + (spots[i][1] - sy) * e;
+            float scale = i == 4 ? 1.15f : 1f;
+            int w = Math.round(cw * scale), h = Math.round(ch * scale);
+            int left = Math.round(x - w / 2f), top = Math.round(y - h / 2f);
+            g.fill(left - 3, top - 3, left + w + 3, top + h + 3, k >= 1 ? 0xC0FFD54F : 0x80FFD54F);   // liseré doré
+            ClientImages.CardTexture tex = ClientImages.small(ids[i]);
+            if (tex != null) g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, tex.id(), left, top, 0f, 0f, w, h,
+                    tex.width(), tex.height(), tex.width(), tex.height());
+            else g.fillGradient(left, top, left + w, top + h, 0xFF8A5A2A, 0xFF4A2A10);
+        }
+        if (t >= EXODIA_WAVE) {                                      // onde de choc jaune + éclair
+            long wt = t - EXODIA_WAVE;
+            if (!exodiaWavePlayed) { exodiaWavePlayed = true; if (t < EXODIA_WAVE + 1000) ClientFx.exodiaWave(); }
+            float maxR = (float) Math.hypot(width, height);
+            for (int ring = 0; ring < 2; ring++) {
+                float rk = (wt - ring * 180) / 900f;
+                if (rk <= 0 || rk >= 1) continue;
+                ring(g, cx, cyy, maxR * rk, Math.max(3, Math.round(10 * (1 - rk))), ((int) (0xE0 * (1 - rk)) << 24) | 0xFFE033);
+            }
+            if (wt < 500) g.fill(0, 0, width, height, ((int) (0xB0 * (1 - wt / 500f)) << 24) | 0xFFF59D);
+        }
+        return t < EXODIA_TITLE ? -1 : t - EXODIA_TITLE;
+    }
+
+    /** Anneau (onde de choc) de rayon {@code r} et d'épaisseur {@code th}, fait de petits segments. */
+    private void ring(GuiGraphicsExtractor g, float cx, float cy, float r, int th, int argb) {
+        int n = Math.max(24, Math.round(r / 3));
+        for (int i = 0; i < n; i++) {
+            double a = 2 * Math.PI * i / n;
+            int x = Math.round(cx + (float) Math.cos(a) * r), y = Math.round(cy + (float) Math.sin(a) * r);
+            if (x < -th || y < -th || x > width + th || y > height + th) continue;
+            g.fill(x - th / 2, y - th / 2, x + th / 2 + 1, y + th / 2 + 1, argb);
+        }
     }
 
     private void handleAutoPass() {

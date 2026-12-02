@@ -229,7 +229,7 @@ class LobRemainingCardsTest {
         // tour 3 : P0 pioche Exodia (dessus du deck) → victoire immédiate
         assertTrue(e.state().isOver());
         assertEquals(0, e.state().winner());
-        assertEquals("special_win", e.state().endReason());
+        assertEquals("exodia", e.state().endReason(), "raison propre à Exodia (animation côté client)");
         assertEquals(Phase.DRAW, e.state().phase());
     }
 

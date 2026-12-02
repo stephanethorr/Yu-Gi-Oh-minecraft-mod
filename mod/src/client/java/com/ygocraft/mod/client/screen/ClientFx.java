@@ -25,6 +25,8 @@ final class ClientFx {
 
     static void victory() { if (on()) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f)); }
 
+    static void exodiaWave() { if (on()) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.TOTEM_USE, 0.9f)); }
+
     static void defeat() { if (on()) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BEACON_DEACTIVATE, 0.7f)); }
 
     static void play(com.ygocraft.core.booster.RevealTier tier) {
