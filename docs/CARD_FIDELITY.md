@@ -255,3 +255,40 @@ Spirit's Invitation (monstres Spirit, 24d-4/5). Royal Oppression et Last Turn fa
   concerné ; la catégorie est vérifiée par le fuzz seulement pour les effets que les duels aléatoires utilisent.
 - **Last Turn** : le combat a lieu sans fenêtre de réponse (personne n'a plus de carte en main ni sur le Terrain,
   hormis les deux monstres) ; le monstre du Deck est choisi avant l'envoi au Cimetière (le Deck n'en dépend pas).
+
+
+Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scénarios), `LodEngineRulesTest`.
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Spirit : jamais Invoqué Spécialement ; retour en main à l'End Phase du tour d'Invocation Normale / Flip ou de retournement face recto ; un monstre Posé reste | Yata-Garasu |
+| Les Spirits restent ; défausse ou destruction à votre End Phase ; quand elle quitte le Terrain, les Spirits face recto retournent en main | Spiritual Energy Settle Machine |
+| Votre Spirit retourne en main → 1 monstre adverse en main ; 500 LP à chaque Standby Phase | Spirit's Invitation |
+| 2e cible seulement avec un Guerrier face recto ; 1re au-dessus du Deck, 2e en main | Mysterious Guard |
+| Contrôle d'un Dragon / Démon adverse jusqu'à l'End Phase | Dragon Manipulator, Shadow Tamer |
+| Mains, Terrains et Cimetières mélangés dans les Decks, 5 cartes piochées chacun | Fiber Jar |
+| Pas d'Invocation Spéciale depuis le Cimetière ; effets des monstres détruits au combat par vos Démons annulés (Sangan) | Dark Ruler Ha Des |
+| Monstres détruits au combat bannis | Lesser Fiend |
+| FLIP annulé d'un monstre retourné par l'attaque et détruit, seulement avec un autre Démon | Twin-Headed Wolf |
+| Contrôle pour de bon des monstres adverses face recto de Niveau 3 ou moins | Possessed Dark Soul |
+| +700 ATK/DEF à un Démon face recto (perdu s'il est retourné face verso) | Winged Minion |
+| Sacrifié pour l'Invocation Sacrifice d'un Démon → un autre exemplaire depuis le Deck | Skull Knight #2 |
+| Change la position d'un monstre face recto quand il est Invoqué | Ryu-Kishin Clown |
+| Magie qui le cible annulée et détruite ; recherche AU LIEU de la pioche normale (avant la pioche) | Freed the Matchless General |
+| Sacrifie un AUTRE Guerrier ; DEF ≤ son ATK | Throwstone Unit |
+| L'adversaire ne peut pas attaquer vos autres Guerriers ; Invocation Spéciale d'un Niveau 4 ou moins de la main | Marauding Captain |
+| Magie qui cible votre Guerrier annulée et détruite | Frontier Wiseman |
+| +1000 ATK contre le Type déclaré, seulement pendant le calcul des dommages | The Hunter with 7 Weapons |
+| 2e attaque si l'adversaire a encore un monstre ; Piège qui le cible annulé et détruit ; ressuscité contre 1 Dragon Sacrifié | Tyrant Dragon |
+| Perce-défense puis passe en défense à la fin du Damage Step | Spear Dragon |
+| Défausse d'un Dragon : +1000 ATK/DEF jusqu'à la fin de la Battle Phase | Spirit Ryu |
+| Pas d'Invocation (ni de Pose) Normale si vous contrôlez un monstre ; attaque seulement avec un autre Dragon | Cave Dragon |
+
+Écarts connus (LOD, lot C) :
+
+- **Lesser Fiend, Shadow Tamer** : « toujours traité comme une carte "Archfiend" » n'a aucun effet (aucune carte de ces
+  extensions ne s'y réfère).
+- **Spirit Ryu** : aussi utilisable au début du Damage Step, le joueur du tour n'ayant pas la priorité juste après sa
+  propre déclaration d'attaque dans ce moteur.
+- **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
+  (pas de question).

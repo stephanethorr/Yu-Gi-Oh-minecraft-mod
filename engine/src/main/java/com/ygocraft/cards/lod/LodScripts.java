@@ -38,6 +38,11 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Blast with Chain, Disappear, Bubble Crash, Bottomless Trap Hole, Nutrient Z, Drop Off, Fiend Comedian. Spirit's
  * Invitation dépend des monstres Spirit (24d-4/5).</p>
  * <p>Lot B, 2e partie (24d-3b) : Royal Oppression (catégorie « effet qui Invoque Spécialement »), Last Turn.</p>
+ * <p>Lot C (24d-4) : règle des monstres Spirit ({@link #spirit}), Spiritual Energy Settle Machine, Spirit's Invitation ;
+ * monstres FLIP Mysterious Guard, Dragon Manipulator, Fiber Jar ; Yata-Garasu, Dark Ruler Ha Des, Lesser Fiend,
+ * Possessed Dark Soul, Winged Minion, Skull Knight #2, Ryu-Kishin Clown, Twin-Headed Wolf, Freed the Matchless General,
+ * Throwstone Unit, Marauding Captain, Frontier Wiseman, Exiled Force, The Hunter with 7 Weapons, Shadow Tamer, Tyrant
+ * Dragon, Spear Dragon, Spirit Ryu, Cave Dragon.</p>
  */
 public final class LodScripts {
     private LodScripts() {}
@@ -51,6 +56,7 @@ public final class LodScripts {
         registerBatchA3(r);
         registerBatchB(r);
         registerBatchB2(r);
+        registerBatchC(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -560,6 +566,273 @@ public final class LodScripts {
                 }).build()));
     }
 
+    static void registerBatchC(CardScriptRegistry r) {
+        // Spiritual Energy Settle Machine — As long as this card remains face-up on the field, all Spirit monsters remain
+        // face-up on the field and do not return to their owners' hands during the End Phase even if they are Normal
+        // Summoned or flipped face-up. Discard 1 card from your hand during each of your End Phases. If you do not, destroy
+        // this card. When this card is removed from the field, all face-up Spirit monsters return to the owners' hands.
+        add(r, new SimpleScript(99173029L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .resolve(ctx -> ctx.setCardCounter(ctx.source(), "active", 1)).build(),
+                EffectDefinition.builder("settle", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.SPIRITS_STAY, EffectParts.CardFilter.ANY).build(),
+                EffectDefinition.builder("upkeep", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p
+                                && p.phase() == com.ygocraft.engine.phase.Phase.END && ctx.state().turnPlayer() == ctx.controller())
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            List<CardInstance> hand = ctx.state().player(ctx.controller()).hand();
+                            int choice = hand.isEmpty() ? 1 : ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                                    List.of("ygocraft.option.discard_one", "ygocraft.option.destroy_card"));
+                            if (choice == 0) ctx.select("ygocraft.select.settle_discard", hand, 1, 1).forEach(ctx::discard);
+                            else ctx.destroy(ctx.source());
+                        }).build(),
+                EffectDefinition.builder("release", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid
+                                && m.from() == ZoneType.SPELL_TRAP_ZONE && !ctx.source().zone().isOnField()
+                                && ctx.previousCardCounter(ctx.source(), "active") == 1)
+                        .resolve(ctx -> ctx.state().monstersOnField().stream()
+                                .filter(m -> m.isFaceUp() && m.data.monster().has(MonsterAbility.SPIRIT)).toList()
+                                .forEach(ctx::returnToHand)).build())));
+
+        // Spirit's Invitation — Each time your Spirit monster returns to your hand, select 1 monster on your opponent's side
+        // of the field and return it to its owner's hand. Pay 500 Life Points during each of your Standby Phases. If you do
+        // not, destroy this card.
+        add(r, new SimpleScript(92394653L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("invite", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardMoved m
+                                && m.from() == ZoneType.MONSTER_ZONE && m.to() == ZoneType.HAND && ctx.state().card(m.uid()) != null
+                                && ctx.state().card(m.uid()).owner == ctx.controller()
+                                && ctx.state().card(m.uid()).data.monster().has(MonsterAbility.SPIRIT))
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> theirs = ctx.state().player(ctx.opponent()).monsters();
+                            if (!theirs.isEmpty()) ctx.select("ygocraft.select.return_to_hand", theirs, 1, 1).forEach(ctx::returnToHand);
+                        }).build(),
+                upkeep(500))));
+
+        // Mysterious Guard — FLIP: Target 1 face-up monster on the field, and if you control a face-up Warrior-Type
+        // monster, you can target 1 additional face-up monster on the field; return the first target to the top of the
+        // Deck, then return the additional target (if any) to the hand if you still control a face-up Warrior-Type monster.
+        add(r, SimpleScript.of(1347977L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(new Targeting(1, 2, Filters.faceUpMonster()).withSetRule((ctx, chosen) -> chosen.size() == 1
+                        || controlsFaceUp(ctx, MonsterRace.WARRIOR)))
+                .resolve(ctx -> {
+                    CardInstance first = ctx.target(0);
+                    if (ctx.isStillValidTarget(first) && first.isFaceUp()) ctx.sendToDeckTop(first);
+                    if (ctx.targets().size() < 2) return;
+                    CardInstance second = ctx.target(1);
+                    if (ctx.isStillValidTarget(second) && second.isFaceUp() && controlsFaceUp(ctx, MonsterRace.WARRIOR))
+                        ctx.returnToHand(second);
+                }).build()));
+
+        // Dragon Manipulator — FLIP: Take control of 1 face-up Dragon-Type monster on your opponent's side of the field
+        // until the end of the End Phase.
+        add(r, SimpleScript.of(63018132L, takeControlFlip(MonsterRace.DRAGON)));
+        // Shadow Tamer — (This card is always treated as an "Archfiend" card.) FLIP: Target 1 Fiend-Type monster your
+        // opponent controls; take control of that target until the End Phase.
+        add(r, SimpleScript.of(37620434L, takeControlFlip(MonsterRace.FIEND)));
+
+        // Fiber Jar — FLIP: Each player shuffles all cards from their hand, field, and Graveyard into the Deck, then draws 5
+        // cards.
+        add(r, SimpleScript.of(78706415L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+            for (CardInstance c : List.copyOf(ctx.state().allCards())) {
+                if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.GRAVEYARD && !c.zone().isOnField()) continue;
+                if (c.isToken()) ctx.sendToGraveyard(c); else ctx.shuffleIntoDeckOf(c, c.owner);
+            }
+            ctx.shuffleDeck(0);
+            ctx.shuffleDeck(1);
+            ctx.draw(ctx.controller(), 5);
+            ctx.draw(ctx.opponent(), 5);
+        }).build()));
+
+        // Yata-Garasu — Spirit. When this card inflicts Battle Damage to your opponent, they skip their next Draw Phase.
+        add(r, new SimpleScript(3078576L, spirit(EffectDefinition.builder("crow", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
+                .resolve(ctx -> ctx.skipNextPhase(ctx.opponent(), com.ygocraft.engine.phase.Phase.DRAW)).build())));
+
+        // Dark Ruler Ha Des — Cannot be Special Summoned from the GY. Negate the effects of monsters destroyed by battle with
+        // Fiend monsters you control.
+        add(r, new SimpleScript(53982768L, List.of(
+                EffectDefinition.builder("no_revival", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD, Filters.self()).build(),
+                EffectDefinition.builder("ruler", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_BATTLE_VICTIMS, (ctx, c) -> mine(ctx, c) && ctx.race(c) == MonsterRace.FIEND).build())));
+
+        // Lesser Fiend — (This card is always treated as an "Archfiend" card.) Banish any monster destroyed by battle with
+        // this card.
+        add(r, SimpleScript.of(16475472L, EffectDefinition.builder("banish", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.BANISH_BATTLE_VICTIMS, Filters.self()).build()));
+
+        // Possessed Dark Soul — You can Tribute this face-up card; take control of all face-up Level 3 or lower monsters
+        // your opponent currently controls.
+        add(r, SimpleScript.of(52860176L, EffectDefinition.builder("possess", EffectType.IGNITION).cost(tributeSelf())
+                .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
+                        .filter(m -> m.isFaceUp() && ctx.level(m) > 0 && ctx.level(m) <= 3).toList()
+                        .forEach(m -> ctx.giveControl(m, ctx.controller()))).build()));
+
+        // Winged Minion — Tribute this face-up card. Select 1 face-up Fiend-Type monster on the field. Increase the ATK and
+        // DEF of the monster by 700 points as long as it remains face-up on the field.
+        add(r, SimpleScript.of(89258225L, EffectDefinition.builder("minion", EffectType.IGNITION).cost(tributeSelf())
+                .condition(ctx -> faceUpMonsters(ctx).stream().anyMatch(m -> m != ctx.source() && ctx.race(m) == MonsterRace.FIEND))
+                .resolve(ctx -> {
+                    List<CardInstance> fiends = faceUpMonsters(ctx).stream().filter(m -> ctx.race(m) == MonsterRace.FIEND).toList();
+                    if (!fiends.isEmpty()) ctx.select("ygocraft.select.boost", fiends, 1, 1).forEach(m -> ctx.modifyStats(m, 700, 700));
+                }).build()));
+
+        // Skull Knight #2 — If you Tribute Summon a Fiend-Type monster by Tributing this monster, Special Summon 1 "Skull
+        // Knight #2" from your Deck. Then shuffle your Deck.
+        add(r, SimpleScript.of(15653824L, EffectDefinition.builder("knight", EffectType.TRIGGER).specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE
+                        && s.player() == ctx.controller() && ctx.source().zone() == ZoneType.GRAVEYARD
+                        && ctx.state().card(s.uid()) != null && ctx.tributedForSummonOf(ctx.source(), ctx.state().card(s.uid()))
+                        && ctx.race(ctx.state().card(s.uid())) == MonsterRace.FIEND)
+                .condition(ctx -> !knights(ctx).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> copies = knights(ctx);
+                    if (copies.isEmpty()) return;
+                    CardInstance k = copies.getFirst();
+                    ctx.specialSummon(k, ctx.controller(), ctx.choosePosition(k));
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Ryu-Kishin Clown — When this card is Summoned (including Flip Summon and Special Summon), select 1 face-up monster
+        // on the field and change its battle position.
+        add(r, SimpleScript.of(42647539L, EffectDefinition.builder("clown", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
+                .resolve(ctx -> {
+                    List<CardInstance> up = faceUpMonsters(ctx).stream().filter(m -> !m.data.monster().isLink()).toList();
+                    if (up.isEmpty()) return;
+                    CardInstance m = ctx.select("ygocraft.select.change_position", up, 1, 1).getFirst();
+                    ctx.changePosition(m, m.position().isAttack() ? com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE
+                            : com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+                }).build()));
+
+        // Twin-Headed Wolf — While you control another Fiend monster, negate the effects of Flip monsters destroyed by battle
+        // with this card.
+        add(r, SimpleScript.of(88132637L, EffectDefinition.builder("wolf", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.NEGATE_FLIP_BATTLE_VICTIMS, (ctx, c) -> c == ctx.source()
+                        && ctx.state().player(ctx.controller()).monsters().stream()
+                        .anyMatch(m -> m != ctx.source() && m.isFaceUp() && ctx.race(m) == MonsterRace.FIEND)).build()));
+
+        // Freed the Matchless General — Negate any Spell effects that target this card, and if you do, destroy that Spell
+        // Card. During your Draw Phase, instead of conducting your normal draw: You can add 1 Level 4 or lower Warrior-Type
+        // monster from your Deck to your hand. This card must be face-up on the field to activate and to resolve this effect.
+        add(r, new SimpleScript(49681811L, List.of(
+                EffectDefinition.builder("matchless", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, Filters.self()).build(),
+                EffectDefinition.builder("recruit", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.DRAW
+                                && ctx.state().turnPlayer() == ctx.controller() && ctx.normalDrawPending()
+                                && ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                        .condition(ctx -> !armyRecruits(ctx).isEmpty())
+                        .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, EffectContext::skipNormalDraw))
+                        .resolve(ctx -> {
+                            if (ctx.source().zone() != ZoneType.MONSTER_ZONE || !ctx.source().isFaceUp()) return;
+                            List<CardInstance> found = armyRecruits(ctx);
+                            if (found.isEmpty()) return;
+                            ctx.select("ygocraft.select.search_deck", found, 1, 1).forEach(ctx::returnToHand);
+                            ctx.shuffleDeck(ctx.controller());
+                        }).build())));
+
+        // Throwstone Unit — Tribute 1 Warrior-Type monster on your side of the field to destroy 1 face-up monster on the field
+        // whose DEF is equal to or less than the ATK of this card. (pas lui-même, comme EDOPro)
+        add(r, SimpleScript.of(76075810L, EffectDefinition.builder("throw", EffectType.IGNITION)
+                .cost(EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
+                        .filter(m -> m != ctx.source() && (m.isFaceUp() ? ctx.race(m) : m.data.monster().race()) == MonsterRace.WARRIOR).toList(),
+                        1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> ctx.effectiveDef(c) <= ctx.effectiveAtk(ctx.source()))))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                            && ctx.effectiveDef(t) <= ctx.effectiveAtk(ctx.source())) ctx.destroy(t);
+                }).build()));
+
+        // Marauding Captain — Your opponent cannot target Warrior monsters for attacks, except this one. When this card is
+        // Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand.
+        add(r, new SimpleScript(2460565L, List.of(
+                EffectDefinition.builder("captain", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c != ctx.source() && mine(ctx, c)
+                                && ctx.race(c) == MonsterRace.WARRIOR).build(),
+                EffectDefinition.builder("call", EffectType.TRIGGER).optional().specialSummons()
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
+                        .condition(ctx -> !smallInHand(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> small = smallInHand(ctx);
+                            if (small.isEmpty()) return;
+                            CardInstance m = ctx.select("ygocraft.select.special_summon", small, 1, 1).getFirst();
+                            ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                        }).build())));
+
+        // Frontier Wiseman — Negate any Spell effects that target a Warrior-Type monster you control, and if you do, destroy
+        // that card.
+        add(r, SimpleScript.of(38742075L, EffectDefinition.builder("wiseman", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, (ctx, c) -> mine(ctx, c) && ctx.race(c) == MonsterRace.WARRIOR).build()));
+
+        // Exiled Force — You can Tribute this card to target 1 monster on the field; destroy that target.
+        add(r, SimpleScript.of(74131780L, EffectDefinition.builder("exile", EffectType.IGNITION).cost(tributeSelf())
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.notSelf())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+
+        // The Hunter with 7 Weapons — When this card is Normal Summoned, declare 1 Type of monster. When battling that Type
+        // of monster, increase the ATK of this card by 1000 points during Damage Calculation.
+        add(r, new SimpleScript(1525329L, List.of(
+                EffectDefinition.builder("declare", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
+                        .resolve(ctx -> {
+                            int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
+                            if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                                ctx.declareType(MonsterRace.values()[race]);
+                        }).build(),
+                EffectDefinition.builder("hunt", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> huntingTarget(ctx) ? 1000 : 0, ctx -> 0).build())));
+
+        // Tyrant Dragon — During your Battle Phase, if your opponent controls a monster after this card's first attack, this
+        // card can make a second attack. Negate any Trap effects that target this card on the field, and if you do, destroy
+        // that Trap. This card cannot be Special Summoned from the GY, unless you Tribute 1 Dragon monster.
+        add(r, new SimpleScript(94568601L, List.of(
+                EffectDefinition.builder("second", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.SECOND_ATTACK, (ctx, c) -> c == ctx.source()
+                                && !ctx.state().player(ctx.opponent()).monsters().isEmpty()).build(),
+                EffectDefinition.builder("tyrant", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_TARGETING_TRAPS, Filters.self()).build(),
+                EffectDefinition.builder("revival", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON, Filters.self()).build())));
+
+        // Spear Dragon — Piercing. If this card attacks, it is changed to Defense Position at the end of the Damage Step.
+        add(r, new SimpleScript(31553716L, List.of(
+                EffectDefinition.builder("spear", EffectType.CONTINUOUS).restriction(RestrictionKind.PIERCING, Filters.self()).build(),
+                EffectDefinition.builder("rest", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.DEFENSE_AFTER_ATTACKING, Filters.self()).build())));
+
+        // Spirit Ryu — During your Battle Step, if this card battles (Quick Effect): You can discard 1 Dragon monster to the
+        // GY; this card gains 1000 ATK/DEF until the end of the Battle Phase.
+        // (le joueur du tour n'a pas la priorité juste après sa déclaration d'attaque dans ce moteur : l'effet est aussi
+        // utilisable au début du Damage Step, avant le calcul des dommages)
+        add(r, SimpleScript.of(67957315L, EffectDefinition.builder("ryu", EffectType.QUICK).allowedInDamageStep()
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.controller() && ryuTiming(ctx)
+                        && (ctx.attacker() == ctx.source() || ctx.attackTarget() == ctx.source()))
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand().stream()
+                        .filter(c -> c.data.isMonster() && c.data.monster().race() == MonsterRace.DRAGON).toList(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                .resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                        ctx.modifyStatsUntil(ctx.source(), 1000, 1000, EffectContext.Until.END_OF_BATTLE_PHASE);
+                }).build()));
+
+        // Cave Dragon — Cannot be Normal Summoned while you control a monster. This card cannot declare an attack unless you
+        // control another Dragon-Type monster. (Pose Normale comprise)
+        add(r, new SimpleScript(93220472L, List.of(
+                EffectDefinition.builder("lonely", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS, Filters.self()).build(),
+                EffectDefinition.builder("pack", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source()
+                                && ctx.state().player(ctx.controller()).monsters().stream()
+                                .noneMatch(m -> m != ctx.source() && m.isFaceUp() && ctx.race(m) == MonsterRace.DRAGON)).build())));
+    }
+
     static void registerBatchA3(CardScriptRegistry r) {
         // Second Coin Toss — When a coin toss is performed, you can choose to redo the coin toss. (If the toss involved
         // multiple coin flips, redo all of them.) You can only use the effect of "Second Coin Toss" once per turn.
@@ -670,6 +943,86 @@ public final class LodScripts {
             if (c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && ctx.effectiveAtk(c) >= 1500 && !out.contains(c)) out.add(c);
         }
         return out;
+    }
+
+    /**
+     * Monstre Spirit : ne peut pas être Invoqué Spécialement ; retourne en main pendant l'End Phase du tour où il a été
+     * Invoqué Normalement ou retourné face recto (sauf sous Spiritual Energy Settle Machine). {@code more} : ses autres
+     * effets.
+     */
+    static List<EffectDefinition> spirit(EffectDefinition... more) {
+        List<EffectDefinition> out = new ArrayList<>(List.of(
+                EffectDefinition.builder("spirit_only", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()).build(),
+                EffectDefinition.builder("spirit_return", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.END
+                                && spiritMustReturn(ctx))
+                        .resolve(ctx -> { if (spiritMustReturn(ctx)) ctx.returnToHand(ctx.source()); }).build()));
+        out.addAll(List.of(more));
+        return out;
+    }
+
+    private static boolean ryuTiming(EffectContext ctx) {
+        var step = ctx.state().battleStep();
+        var t = ctx.state().damageTiming();
+        return step == com.ygocraft.engine.phase.BattleStep.BATTLE || (step == com.ygocraft.engine.phase.BattleStep.DAMAGE
+                && (t == com.ygocraft.engine.phase.DamageStepTiming.START || t == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION));
+    }
+
+    private static boolean spiritMustReturn(EffectContext ctx) {
+        CardInstance me = ctx.source();
+        return me.zone() == ZoneType.MONSTER_ZONE && me.isFaceUp() && ctx.normalSummonedOrFlippedThisTurn(me)
+                && !ctx.isRuleActive(RestrictionKind.SPIRITS_STAY);
+    }
+
+    /** « During each of your Standby Phases, pay N LP or destroy this card. » */
+    private static EffectDefinition upkeep(int lp) {
+        return EffectDefinition.builder("upkeep", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                .resolve(ctx -> {
+                    if (!faceUpOnField(ctx.source())) return;
+                    boolean canPay = lifePoints(ctx) > lp;
+                    int choice = canPay ? ctx.chooseOption(ctx.controller(), "ygocraft.select.upkeep",
+                            List.of("ygocraft.option.pay_" + lp, "ygocraft.option.destroy_card")) : 1;
+                    if (choice == 0) ctx.payLifePoints(lp); else ctx.destroy(ctx.source());
+                }).build();
+    }
+
+    /** FLIP : prenez le contrôle d'1 monstre face recto adverse de ce Type jusqu'à l'End Phase (cible). */
+    private static EffectDefinition takeControlFlip(MonsterRace race) {
+        return EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> ctx.race(c) == race)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.race(t) == race) ctx.takeControl(t, EffectContext.Until.END_OF_TURN);
+                }).build();
+    }
+
+    /** Coût « Sacrifiez cette carte (face recto) ». */
+    private static EffectParts.Cost tributeSelf() {
+        return EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                ctx -> ctx.tribute(ctx.source())));
+    }
+
+    private static List<CardInstance> knights(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == 15653824L && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    private static List<CardInstance> smallInHand(EffectContext ctx) {
+        if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return List.of();
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel()
+                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    /** The Hunter with 7 Weapons : en calcul des dommages contre un monstre du Type déclaré. */
+    private static boolean huntingTarget(EffectContext ctx) {
+        var timing = ctx.state().damageTiming();
+        if (timing != com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION && timing != com.ygocraft.engine.phase.DamageStepTiming.CALCULATION)
+            return false;
+        MonsterRace declared = ctx.declaredType(ctx.source());
+        if (declared == null) return false;
+        CardInstance a = ctx.attacker(), d = ctx.attackTarget();
+        CardInstance other = a == ctx.source() ? d : d == ctx.source() ? a : null;
+        return other != null && other.zone() == ZoneType.MONSTER_ZONE && other.isFaceUp() && ctx.race(other) == declared;
     }
 
     /** Royal Oppression : monstres dont l'Invocation SPÉCIALE est en attente de réponse (pas pendant une chaîne). */

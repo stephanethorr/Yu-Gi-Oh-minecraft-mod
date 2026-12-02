@@ -252,7 +252,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24d-3b : Royal Oppression (catégorie « effet qui Invoque Spécialement » sur les effets existants,
                   vérifiée par un invariant du fuzz ; activable par les deux joueurs) et Last Turn (combat immédiat hors
                   Battle Phase sans dommages, victoire / match nul à l'End Phase) + tests
-            - [ ] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests ; règle des
+            - [x] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests ; règle des
                   monstres Spirit (retour en main à l'End Phase, pas d'Invocation Spéciale) et Spiritual Energy Settle
                   Machine (Magie reportée du lot A)
             - [ ] 24d-5 : lot D — les 19 derniers monstres à effet + tests
@@ -335,6 +335,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Corrigé au passage : après une Invocation par procédure suivie du choix de la position, la fenêtre de réponse ne
   voyait plus l'Invocation (Solemn Judgment / Horn of Heaven / Royal Oppression ne pouvaient pas l'annuler). Combat
   immédiat sans dommages, effet à la prochaine End Phase, duel décidé par un effet (le tour s'arrête). 501 tests verts.
+- 2026-12-02 (8 h 30) : 24d-4 — règle des monstres Spirit, Spiritual Energy Settle Machine, Spirit's Invitation, 3 FLIP et
+  19 monstres à effet (`LodBatchCTest`, 35 scénarios). Moteur : moment « avant la pioche normale » (Freed ; servira à
+  Maharaghi / Hino-Kagu-Tsuchi), monstres retournés face recto ce tour-ci, Sacrifiés pour quelle Invocation, effets des
+  monstres détruits au combat annulés / bannis, Magies / Pièges qui ciblent une carte protégée annulés et détruits,
+  passage en défense après l'attaque, Invocation Spéciale interdite / depuis le Cimetière / contre 1 Dragon, Invocation
+  Normale seulement sans monstre. 539 tests verts.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

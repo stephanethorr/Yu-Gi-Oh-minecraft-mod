@@ -240,7 +240,29 @@ public final class EffectParts {
          */
         CANNOT_BE_ATTACK_TARGET,
         /** tout gain de LP de l'ADVERSAIRE du contrôleur devient des dommages du même montant (Bad Reaction to Simochi) ; filtre non utilisé */
-        REVERSE_RECOVERY
+        REVERSE_RECOVERY,
+        /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement (monstres Spirit) */
+        CANNOT_BE_SPECIAL_SUMMONED,
+        /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
+        CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD,
+        /** règle de la carte elle-même : Invoquée Spécialement depuis le Cimetière, il faut Sacrifier 1 Dragon (Tyrant Dragon) */
+        SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON,
+        /** règle de la carte elle-même : pas d'Invocation (ni de Pose) Normale si son joueur contrôle un monstre (Cave Dragon) */
+        NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS,
+        /** les monstres Spirit ne retournent pas en main à l'End Phase (Spiritual Energy Settle Machine) ; filtre non utilisé */
+        SPIRITS_STAY,
+        /** les effets des monstres détruits au combat PAR un monstre concerné sont annulés (Dark Ruler Ha Des) */
+        NEGATE_BATTLE_VICTIMS,
+        /** … seulement ceux des monstres FLIP (Twin-Headed Wolf) */
+        NEGATE_FLIP_BATTLE_VICTIMS,
+        /** les monstres détruits au combat par un monstre concerné sont bannis (Lesser Fiend) */
+        BANISH_BATTLE_VICTIMS,
+        /** l'effet d'une Magie qui cible une carte concernée est annulé et la Magie détruite (Freed, Frontier Wiseman) */
+        NEGATE_TARGETING_SPELLS,
+        /** l'effet d'un Piège qui cible une carte concernée est annulé et le Piège détruit (Tyrant Dragon) */
+        NEGATE_TARGETING_TRAPS,
+        /** un monstre concerné qui a attaqué passe en défense à la fin du Damage Step (Spear Dragon) */
+        DEFENSE_AFTER_ATTACKING
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -56,6 +56,11 @@ class LodEngineRulesTest {
     static final CardData BOTTOMLESS = CardData.trap(29401950L, "Bottomless Trap Hole", TrapType.NORMAL, "");
     static final CardData NUTRIENT = CardData.trap(29389368L, "Nutrient Z", TrapType.NORMAL, "");
     static final CardData LAST_TURN = CardData.trap(28566710L, "Last Turn", TrapType.NORMAL, "");
+    static final CardData REBORN = CardData.spell(83764718L, "Monster Reborn", SpellType.NORMAL, "");
+    static final CardData YATA = effect(3078576L, "Yata-Garasu", Attribute.WIND, MonsterRace.FIEND, 2, 200, 100);
+    static final CardData SPEAR = effect(31553716L, "Spear Dragon", Attribute.WIND, MonsterRace.DRAGON, 4, 1900, 0);
+    static final CardData LESSER = effect(16475472L, "Lesser Fiend", Attribute.DARK, MonsterRace.FIEND, 5, 2100, 1000);
+    static final CardData FREED = effect(49681811L, "Freed", Attribute.EARTH, MonsterRace.WARRIOR, 5, 2300, 1700);
 
     static DuelEngine engine() {
         CardScriptRegistry s = new CardScriptRegistry();
@@ -64,7 +69,7 @@ class LodEngineRulesTest {
         LodScripts.registerAll(s);
         DuelEngine e = new DuelEngine(mapRepo(HEART, GUNFIRE, FISSURE, DRAGON, WEAK, BIG, SPRING, REFLECTOR, MST, STRUGGLE,
                 REJUVENATION, OCEAN, CONVULSION, SEADRA, WARRIOR, BLUE, SIMOCHI, RED_MEDICINE, READY, SWORD, FEINT, MACHINE,
-                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, LAST_TURN, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
+                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, LAST_TURN, REBORN, YATA, SPEAR, LESSER, FREED, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
         e.start(deckOf(TestCards.BEAVER_WARRIOR, 40), deckOf(TestCards.BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -286,5 +291,52 @@ class LodEngineRulesTest {
         assertTrue(e.state().isOver());
         assertEquals(2, e.state().winner(), "un monstre de chaque côté : match nul");
         assertEquals(2, e.state().turnNumber());
+    }
+
+    /** Spirit : jamais Invoqué Spécialement ; retour en main à l'End Phase du tour de son Invocation Normale. */
+    @Test
+    void spiritRules() {
+        DuelEngine e = engine();
+        CardInstance yata = inHand(e, YATA, 0);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.NormalSummon(yata.uid, List.of())));
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN1);
+        assertEquals(ZoneType.HAND, yata.zone());
+        e.state().moveCard(yata, ZoneType.GRAVEYARD, 0, -1);
+        advanceTo(e, 3, com.ygocraft.engine.phase.Phase.MAIN1);
+        CardInstance reborn = inHand(e, REBORN, 0);
+        assertFalse(e.activatable(0).stream().anyMatch(a -> a.uid() == reborn.uid), "seule cible : un Spirit");
+    }
+
+    /** DEFENSE_AFTER_ATTACKING (fin du Damage Step) et BANISH_BATTLE_VICTIMS. */
+    @Test
+    void defenseAfterAttackingAndBanishedVictims() {
+        DuelEngine e = engine();
+        CardInstance spear = put(e, SPEAR, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance lesser = put(e, LESSER, 0, ZoneType.MONSTER_ZONE, 1);
+        CardInstance w1 = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 0), w2 = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 1);
+        toBattleStep(e, 3);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.DeclareAttack(spear.uid, w1.uid)));
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, spear.position());
+        assertEquals(ZoneType.GRAVEYARD, w1.zone());
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.DeclareAttack(lesser.uid, w2.uid)));
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        assertEquals(ZoneType.BANISHED, w2.zone());
+        assertEquals(BattlePosition.FACE_UP_ATTACK, lesser.position());
+    }
+
+    /** Avant la pioche normale : un effet peut la remplacer (Freed) ; sans lui, pioche normale. */
+    @Test
+    void normalDrawCanBeReplaced() {
+        DuelEngine e = engine();
+        put(e, FREED, 0, ZoneType.MONSTER_ZONE, 0);
+        e.state().createCard(WARRIOR, 0, ZoneType.DECK);
+        advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN1);
+        int hand = e.state().player(0).hand().size(), deck = e.state().player(0).deck().size();
+        advanceTo(e, 3, com.ygocraft.engine.phase.Phase.MAIN1);              // drain : le déclencheur optionnel est accepté
+        assertEquals(hand + 1, e.state().player(0).hand().size());
+        assertEquals(deck - 1, e.state().player(0).deck().size());
+        assertTrue(e.state().player(0).hand().stream().anyMatch(c -> c.data == WARRIOR), "Guerrier ajouté au lieu de piocher");
     }
 }

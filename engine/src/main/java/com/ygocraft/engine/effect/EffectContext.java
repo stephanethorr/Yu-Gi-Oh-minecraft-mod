@@ -403,6 +403,21 @@ public interface EffectContext {
     /** Fin du duel décidée par un effet : {@code winner} = 0 ou 1, 2 = match nul. */
     void decideDuel(int winner, String reason);
 
+    /** Une carte face recto (non annulée) applique cette règle (ex. SPIRITS_STAY). */
+    boolean isRuleActive(EffectParts.RestrictionKind kind);
+
+    /** Invoqué Normalement / par Retournement, ou retourné face recto, pendant CE tour (monstres Spirit). */
+    boolean normalSummonedOrFlippedThisTurn(CardInstance c);
+
+    /** {@code tributed} a été Sacrifié pour l'Invocation Sacrifice de {@code summoned} (Skull Knight #2). */
+    boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned);
+
+    /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
+    void skipNormalDraw();
+
+    /** La pioche normale de ce tour est encore à venir (Draw Phase, avant la pioche). */
+    boolean normalDrawPending();
+
     /** « Destroy that monster, and if you do, banish it » (Bottomless Trap Hole) : détruite puis bannie au lieu du Cimetière. */
     boolean destroyAndBanish(CardInstance c);
 
