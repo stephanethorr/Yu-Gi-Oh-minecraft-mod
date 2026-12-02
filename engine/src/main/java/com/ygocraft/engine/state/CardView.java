@@ -7,6 +7,8 @@ package com.ygocraft.engine.state;
 public record CardView(int uid, long cardId, int controller, ZoneType zone, int sequence,
                        BattlePosition position, boolean faceUp, int atk, int def, int level) {
     public static final long HIDDEN = 0L;
+    /** 2v2 : {@code sequence} d'une carte de la main du PARTENAIRE non actif (vue de son équipe seulement). */
+    public static final int PARTNER_HAND = -2;
 
     /** Sans Niveau effectif connu (0 : le client prend le Niveau imprimé). */
     public CardView(int uid, long cardId, int controller, ZoneType zone, int sequence, BattlePosition position, boolean faceUp,

@@ -26,6 +26,8 @@ public final class ClientDuelState {
     private String duelId;
     private int seat = DuelView.SPECTATOR;
     private List<String> playerNames = List.of();
+    private List<String> memberNames = List.of();                // 2v2 : les 4 Duellistes
+    private List<CardView> partnerHand = List.of();               // 2v2 : main du partenaire non actif (lecture seule)
     private List<String> seatTags = List.of("", "");
     private int seq = -1;
     private DuelView view;
@@ -43,6 +45,8 @@ public final class ClientDuelState {
                 duelId = o.duelId();
                 seat = o.seat();
                 playerNames = o.playerNames();
+                memberNames = o.memberNames();
+                partnerHand = List.of();
                 seatTags = o.seatTags();
                 seq = -1;
                 view = null;
@@ -55,7 +59,10 @@ public final class ClientDuelState {
             case DuelSnapshot s -> {
                 if (!s.duelId().equals(duelId) || s.seq() < seq) return false;   // message périmé
                 seq = s.seq();
-                view = s.view();
+                // 2v2 : la main du partenaire est montrée à part, jamais mêlée à celle du joueur actif
+                List<CardView> partner = s.view().cards().stream().filter(c -> c.sequence() == CardView.PARTNER_HAND).toList();
+                partnerHand = partner;
+                view = partner.isEmpty() ? s.view() : withoutPartnerHand(s.view());
                 byUid.clear();
                 for (CardView c : view.cards()) byUid.put(c.uid(), c);
                 pendingAnimations.addAll(s.events());
@@ -100,6 +107,28 @@ public final class ClientDuelState {
     public int seat() { return seat; }
     public boolean isSpectator() { return seat == DuelView.SPECTATOR; }
     public List<String> playerNames() { return playerNames; }
+
+    /** 2v2 : les 4 noms (camp 0 siège 0, camp 0 siège 1, camp 1 siège 0, camp 1 siège 1) ; vide en 1v1. */
+    public List<String> memberNames() { return memberNames; }
+
+    /** 2v2 : cartes de la main du partenaire non actif (votre équipe seulement). */
+    public List<CardView> partnerHand() { return partnerHand; }
+
+    /**
+     * Nom affiché pour un camp : en 2v2, le Duelliste actif puis son partenaire (« B & A ») ; sinon le nom du camp.
+     */
+    public String campLabel(int camp) {
+        if (memberNames.size() != 4 || view == null || !view.isTag()) return camp >= 0 && camp < playerNames.size() ? playerNames.get(camp) : "";
+        int active = view.activeSeats().get(camp);
+        return memberNames.get(camp * 2 + active) + " & " + memberNames.get(camp * 2 + 1 - active);
+    }
+
+    private static com.ygocraft.engine.state.DuelView withoutPartnerHand(com.ygocraft.engine.state.DuelView v) {
+        return new com.ygocraft.engine.state.DuelView(v.viewer(), v.turnNumber(), v.turnPlayer(), v.phase(), v.lifePoints(),
+                v.handSizes(), v.deckSizes(), v.extraSizes(),
+                v.cards().stream().filter(c -> c.sequence() != CardView.PARTNER_HAND).toList(), v.chain(), v.markers(),
+                v.activeSeats(), v.partnerHandSizes());
+    }
     /** Étiquette (clé de traduction, ex. niveau du bot) de chaque place, ou chaîne vide. */
     public List<String> seatTags() { return seatTags; }
 

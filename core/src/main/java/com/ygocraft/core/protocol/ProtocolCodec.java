@@ -52,7 +52,7 @@ public final class ProtocolCodec {
         switch (m) {
             case DuelActionMsg a -> { w.varInt(DUEL_ACTION).string(a.duelId()).varInt(a.expectedSeq()); writeAction(w, a.action()); }
             case DuelOpened o -> w.varInt(DUEL_OPENED).string(o.duelId()).varInt(o.seat()).list(o.playerNames(), WireWriter::string)
-                    .list(o.seatTags(), WireWriter::string);
+                    .list(o.seatTags(), WireWriter::string).list(o.memberNames(), WireWriter::string);
             case DuelSnapshot s -> {
                 w.varInt(DUEL_SNAPSHOT).string(s.duelId()).varInt(s.seq());
                 writeView(w, s.view());
@@ -135,7 +135,8 @@ public final class ProtocolCodec {
         WireReader r = new WireReader(data);
         Message m = switch (r.varInt()) {
             case DUEL_ACTION -> new DuelActionMsg(r.string(), r.varInt(), readAction(r));
-            case DUEL_OPENED -> new DuelOpened(r.string(), r.varInt(), r.list(WireReader::string), r.list(WireReader::string));
+            case DUEL_OPENED -> new DuelOpened(r.string(), r.varInt(), r.list(WireReader::string), r.list(WireReader::string),
+                    r.list(WireReader::string));
             case DUEL_SNAPSHOT -> new DuelSnapshot(r.string(), r.varInt(), readView(r), r.list(ProtocolCodec::readEvent));
             case DUEL_PROMPT -> new DuelPrompt(r.string(), r.varInt(), r.enumValue(PromptKind.class), r.varInt(),
                     r.nullableString(), r.bool(), r.list(ProtocolCodec::readActivatable), r.varInt());
@@ -292,13 +293,14 @@ public final class ProtocolCodec {
         w.varInt(v.viewer()).varInt(v.turnNumber()).varInt(v.turnPlayer()).string(v.phase())
                 .intList(v.lifePoints()).intList(v.handSizes()).intList(v.deckSizes()).intList(v.extraSizes())
                 .list(v.cards(), ProtocolCodec::writeCard).list(v.chain(), WireWriter::string)
-                .list(v.markers(), (ww, m) -> ww.varInt(m.uid()).string(m.key()).varInt(m.value()));
+                .list(v.markers(), (ww, m) -> ww.varInt(m.uid()).string(m.key()).varInt(m.value()))
+                .intList(v.activeSeats()).intList(v.partnerHandSizes());
     }
 
     static DuelView readView(WireReader r) {
         return new DuelView(r.varInt(), r.varInt(), r.varInt(), r.string(), r.intList(), r.intList(), r.intList(),
                 r.intList(), r.list(ProtocolCodec::readCard), r.list(WireReader::string),
-                r.list(rr -> new DuelView.Marker(rr.varInt(), rr.string(), rr.varInt())));
+                r.list(rr -> new DuelView.Marker(rr.varInt(), rr.string(), rr.varInt())), r.intList(), r.intList());
     }
 
     static void writeCard(WireWriter w, CardView c) {

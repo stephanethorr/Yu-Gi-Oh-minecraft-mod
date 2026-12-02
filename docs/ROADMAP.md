@@ -276,7 +276,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   bouton « Prêt », lancement d'une `DuelSession` 2v2 par le mod ; test du vrai client avec captures
             - [x] 24d-bis-5 : Duel Disk — liste des joueurs équipés d'un Duel Disk dans le périmètre, 1v1 et 2v2 ; test
                   du vrai client avec captures
-            - [ ] 24d-bis-6 : écran de duel en 2v2 (partenaire, deux adversaires, à qui est le tour) ; captures ;
+            - [x] 24d-bis-6 : écran de duel en 2v2 (partenaire, deux adversaires, à qui est le tour) ; captures ;
                   pré-version ; bilan au propriétaire
         - [ ] 24e : Pharaonic Guardian (PGD)
         - [ ] 24f : Magician's Force (MFC)
@@ -373,6 +373,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   duel, la règle de portée s'applique aux 4 (le plus éloigné fait perdre son équipe). Viser un joueur avec le Disk
   marche toujours comme avant. Test client : capture 00f. **Le propriétaire veut donner son feu vert avant de reprendre
   les extensions (24e…)** : ne pas commencer 24e sans ce feu vert.
+- 2026-12-02 (12 h 30) : 24d-bis-6 — écran de duel en 2v2 : nom « Duelliste actif & partenaire » pour chaque équipe,
+  main du partenaire à part (lecture seule) et taille de celle du partenaire adverse, jamais mêlée à la main active
+  (vue : `activeSeats`, `partnerHandSizes`, `CardView.PARTNER_HAND` ; `DuelOpened.memberNames` ; protocole 30).
+  Test du vrai client : une vraie `DuelSession` 2v2 affichée (captures 17 / 17b). **24d-bis terminée.**
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

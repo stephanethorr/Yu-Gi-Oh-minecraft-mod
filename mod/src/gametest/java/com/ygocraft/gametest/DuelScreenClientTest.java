@@ -627,6 +627,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             // ---------------------------------------------------------------- PNJ Marchand de boosters
             merchantSection(ctx, world);
             // ---------------------------------------------------------------- Duellistes errants (bots)
+            tagDuelScreenSection(ctx, world);
             duelistSection(ctx, world);
             // ---------------------------------------------------------------- onglet créatif, recettes, Table d'échange
             int recipes = world.getServer().computeOnServer(server -> {
@@ -713,6 +714,56 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 server.getPlayerList().getPlayers().getFirst().level().getEntity(merchantId).discard());
         world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
                 .setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY));
+    }
+
+    /**
+     * Écran de duel en 2v2 (docs/TAG_DUEL.md) : une vraie {@code DuelSession} 2v2 (moteur réel) dont les messages destinés
+     * au joueur A (nous) sont appliqués au client — noms « actif & partenaire », main du partenaire à part, puis le
+     * partenaire devient actif (tour 3) et nous n'avons plus la main.
+     */
+    private static void tagDuelScreenSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> DuelManager.get().forfeit(server.getPlayerList().getPlayers().getFirst()));
+        ctx.waitTicks(10);
+        java.util.UUID me = ctx.computeOnClient(mc -> mc.player.getUUID());
+        java.util.UUID b = java.util.UUID.randomUUID(), c = java.util.UUID.randomUUID(), d = java.util.UUID.randomUUID();
+        var beaver = com.ygocraft.engine.card.CardData.monster(32452818L, "Beaver Warrior",
+                new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                        com.ygocraft.engine.card.Attribute.EARTH, com.ygocraft.engine.card.MonsterRace.BEAST_WARRIOR, 4, 1200, 1500), "");
+        var engine = new com.ygocraft.engine.DuelEngine(id -> id == beaver.id() ? java.util.Optional.of(beaver) : java.util.Optional.empty(),
+                new com.ygocraft.engine.effect.CardScriptRegistry(), com.ygocraft.engine.DuelConfig.STANDARD, 3L);
+        var session = new com.ygocraft.core.duel.DuelSession("tag-test", List.of(me, b), List.of(c, d),
+                List.of("Moi", "Partenaire", "Rival 1", "Rival 2"), engine, com.ygocraft.core.duel.DuelSession.Timeouts.STANDARD);
+        var deck = new com.ygocraft.engine.DuelDeck(java.util.Collections.nCopies(40, beaver.id()), List.of());
+        var out = new java.util.ArrayList<>(session.startTag(List.of(deck, deck), List.of(deck, deck), 0, 0));
+        ctx.runOnClient(mc -> {
+            for (var o : out) if (o.to().equals(me)) YgoClientNetworking.DUEL.apply(o.message());
+            mc.gui.setScreen(new DuelScreen());
+        });
+        ctx.waitTicks(20);
+        String label = ctx.computeOnClient(mc -> YgoClientNetworking.DUEL.campLabel(0));
+        int partnerShown = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testPartnerHandShown());
+        long myHand = ctx.computeOnClient(mc -> YgoClientNetworking.DUEL.view().cards().stream()
+                .filter(x -> x.zone() == ZoneType.HAND && x.controller() == 0).count());
+        if (!label.equals("Moi & Partenaire") || partnerShown != 5 || myHand != 5)
+            throw new AssertionError("2v2 : libellé « " + label + " », main du partenaire " + partnerShown + ", ma main " + myHand);
+        ctx.takeScreenshot("17_duel_2v2");
+        // A finit son tour, C joue, puis c'est B (notre partenaire) : nous ne faisons plus que conseiller
+        for (int i = 0; i < 200 && engine.state().turnNumber() < 3; i++) {
+            var dec = engine.pendingDecision();
+            com.ygocraft.engine.action.Action act = dec instanceof com.ygocraft.engine.decision.PendingDecision.OpenGameState
+                    ? new com.ygocraft.engine.action.Action.NextPhase() : new com.ygocraft.engine.action.Action.Pass();
+            var res = session.handle(session.activeMember(dec.player()),
+                    new com.ygocraft.core.protocol.Message.DuelActionMsg("tag-test", session.seq(), act), 0);
+            ctx.runOnClient(mc -> { for (var o : res) if (o.to().equals(me)) YgoClientNetworking.DUEL.apply(o.message()); });
+        }
+        ctx.waitTicks(20);
+        String label3 = ctx.computeOnClient(mc -> YgoClientNetworking.DUEL.campLabel(0));
+        var kind = ctx.computeOnClient(mc -> YgoClientNetworking.DUEL.prompt().kind());
+        if (!label3.equals("Partenaire & Moi") || kind != PromptKind.WAIT)
+            throw new AssertionError("2v2 au tour 3 : libellé « " + label3 + " », invite " + kind);
+        ctx.takeScreenshot("17b_duel_2v2_partenaire_actif");
+        ctx.setScreen(() -> null);
     }
 
     /** Duellistes errants : personnages variés, nom affiché, apparition plafonnée, clic droit = duel contre le bot. */

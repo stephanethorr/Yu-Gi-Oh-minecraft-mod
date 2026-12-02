@@ -42,6 +42,8 @@
   "ygocraft.option.coin_keep_heads": "Keep: Heads",
   "ygocraft.option.coin_keep_tails": "Keep: Tails",
   "ygocraft.option.coin_redo": "Redo the toss",
+  "ygocraft.ui.partner_hand": "Partner's hand: %s",
+  "ygocraft.ui.partner_hand_opponent": "Their partner holds %s cards",
   "ygocraft.disk.screen_title": "Duel Disk — players in range",
   "ygocraft.disk.chosen": "✔ %s",
   "ygocraft.disk.not_chosen": "%s",

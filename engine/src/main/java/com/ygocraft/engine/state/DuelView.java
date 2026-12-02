@@ -9,12 +9,24 @@ import java.util.List;
  */
 public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
                        List<Integer> lifePoints, List<Integer> handSizes, List<Integer> deckSizes,
-                       List<Integer> extraSizes, List<CardView> cards, List<String> chain, List<Marker> markers) {
+                       List<Integer> extraSizes, List<CardView> cards, List<String> chain, List<Marker> markers,
+                       List<Integer> activeSeats, List<Integer> partnerHandSizes) {
     public static final int SPECTATOR = -1;
 
     public DuelView {
         markers = markers == null ? List.of() : List.copyOf(markers);
+        activeSeats = activeSeats == null ? List.of() : List.copyOf(activeSeats);
+        partnerHandSizes = partnerHandSizes == null ? List.of() : List.copyOf(partnerHandSizes);
     }
+
+    /** 1v1 : pas de sièges. */
+    public DuelView(int viewer, int turnNumber, int turnPlayer, String phase, List<Integer> lifePoints, List<Integer> handSizes,
+                    List<Integer> deckSizes, List<Integer> extraSizes, List<CardView> cards, List<String> chain, List<Marker> markers) {
+        this(viewer, turnNumber, turnPlayer, phase, lifePoints, handSizes, deckSizes, extraSizes, cards, chain, markers, List.of(), List.of());
+    }
+
+    /** 2v2 (docs/TAG_DUEL.md) : siège actif de chaque camp ({@code activeSeats} vide en 1v1). */
+    public boolean isTag() { return activeSeats.size() == 2; }
 
     public DuelView(int viewer, int turnNumber, int turnPlayer, String phase, List<Integer> lifePoints, List<Integer> handSizes,
                     List<Integer> deckSizes, List<Integer> extraSizes, List<CardView> cards, List<String> chain) {

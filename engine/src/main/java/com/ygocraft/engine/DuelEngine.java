@@ -2269,7 +2269,8 @@ public final class DuelEngine {
                     v.faceUp(), effectiveAtk(c), effectiveDef(c), effectiveLevel(c));
         }).toList();
         return new DuelView(raw.viewer(), raw.turnNumber(), raw.turnPlayer(), raw.phase(), raw.lifePoints(),
-                raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers());
+                raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers(), raw.activeSeats(),
+                raw.partnerHandSizes());
     }
 
     /** Compteurs de script montrés aux joueurs : préfixe {@value #SHOWN_COUNTER} (les autres restent internes). */

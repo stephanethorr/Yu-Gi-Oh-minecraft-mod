@@ -60,7 +60,7 @@ presque tous les scripts. Les extensions suivantes ne sont pas concernées.
   chaque camp.
 - 1v1 = un seul siège par camp : comportement identique (tous les tests existants doivent rester verts).
 
-### Serveur (`core/` + `mod/`, 24d-bis-3)
+### Serveur (`core/` + `mod/`, 24d-bis-3 — fait)
 
 - `DuelSession` reçoit une liste de **4 participants** (UUID → camp + siège). Les actions ne sont acceptées que du joueur
   actif de chaque camp ; les 4 reçoivent la vue de leur camp (`viewFor(camp)`), les spectateurs une vue sans mains.
@@ -69,14 +69,22 @@ presque tous les scripts. Les extensions suivantes ne sont pas concernées.
   comme en 1v1 (`DuelReadiness`).
 - Fin du duel : récompenses / statistiques par joueur, comme en 1v1 (à chacun des 4).
 
-### Table de duel et Duel Disk (24d-bis-4, 24d-bis-5)
+### Table de duel et Duel Disk (24d-bis-4, 24d-bis-5 — fait)
 
 - Table : clic droit → écran « 1v1 / 2v2 ». En 2v2 : deux colonnes (équipe 1, équipe 2), chaque joueur clique sur
   l'équipe qu'il rejoint, bouton « Prêt » ; le duel démarre quand les 4 sont prêts.
 - Duel Disk : la liste des joueurs à portée qui ont un Duel Disk (rayon `duel.duel_disk_max_range` de `server.json`, 10 à 20 blocs, déjà utilisé en 1v1). En 1v1, on
   choisit un adversaire (seul changement). En 2v2, on invite 3 joueurs de la liste ; même écran d'équipes et de « Prêt ».
 
-### Écran de duel (24d-bis-6)
+### Écran de duel (24d-bis-6 — fait)
 
 - Votre Terrain (partagé avec votre partenaire), la main du joueur actif de votre équipe (la vôtre ou celle de votre
   partenaire, visible), le nom des 4 joueurs, qui est actif dans chaque équipe et à qui est le tour.
+
+## 4. Limites connues
+
+- Une partie à 4 vrais joueurs n'est testée que par morceaux (moteur, session, salon, écran) : le test du vrai client
+  n'a qu'un joueur. À vérifier en jeu à 4.
+- Le partenaire conseiller voit la main de son partenaire mais ne peut pas lui suggérer un coup dans l'interface (chat).
+- Les effets « regardez la main de votre adversaire » ne voient que la main du joueur actif adverse (règle OCG : c'est
+  lui « l'adversaire »).

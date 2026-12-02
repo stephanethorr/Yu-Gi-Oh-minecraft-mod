@@ -37,7 +37,7 @@ class TagSessionAndLobbyTest {
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         DuelEngine engine = new DuelEngine(id -> Optional.ofNullable(CARDS.get(id)), scripts, DuelConfig.STANDARD, 7L);
-        return new DuelSession("t1", List.of(a, b), List.of(c, d), List.of("A & B", "C & D"), engine, DuelSession.Timeouts.STANDARD);
+        return new DuelSession("t1", List.of(a, b), List.of(c, d), List.of("A", "B", "C", "D"), engine, DuelSession.Timeouts.STANDARD);
     }
 
     static DuelDeck deck() { return new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()); }
@@ -66,6 +66,26 @@ class TagSessionAndLobbyTest {
             CardView seen = forB.view().cards().stream().filter(v -> v.uid() == h.uid).findFirst().orElseThrow();
             assertEquals(h.data.id(), seen.cardId(), "la main de l'équipe est visible par les deux partenaires");
         }
+    }
+
+    @Test
+    void theViewMarksThePartnersHandAndTheActiveSeats() {
+        DuelSession s = session();
+        List<Outbound> out = start(s);
+        Message.DuelOpened opened = sentTo(out, a, Message.DuelOpened.class).getFirst();
+        assertEquals(List.of("A", "B", "C", "D"), opened.memberNames());
+        assertEquals(List.of("A & B", "C & D"), opened.playerNames());
+        var forA = sentTo(out, a, DuelSnapshot.class).getLast().view();
+        assertTrue(forA.isTag());
+        assertEquals(List.of(0, 0), forA.activeSeats());
+        assertEquals(List.of(5, 5), forA.partnerHandSizes());
+        List<Integer> partnerUids = s.engine().state().player(0).handOf(1).stream().map(x -> x.uid).toList();
+        assertEquals(partnerUids.size(), forA.cards().stream().filter(v -> v.sequence() == CardView.PARTNER_HAND).count());
+        assertTrue(forA.cards().stream().filter(v -> partnerUids.contains(v.uid())).allMatch(v -> v.sequence() == CardView.PARTNER_HAND));
+        var forC = sentTo(out, c, DuelSnapshot.class).getLast().view();
+        assertTrue(forC.cards().stream().noneMatch(v -> partnerUids.contains(v.uid())), "l'adversaire ne reçoit pas la main du partenaire");
+        assertEquals(5, forC.cards().stream().filter(v -> v.zone() == com.ygocraft.engine.state.ZoneType.HAND && v.controller() == 0).count(),
+                "l'adversaire voit les 5 dos de la main active seulement");
     }
 
     @Test

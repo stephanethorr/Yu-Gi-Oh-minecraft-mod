@@ -271,10 +271,19 @@ public sealed interface Message {
      * @param seatTags par place, clé de traduction affichée à côté du nom (niveau d'un bot : {@code ygocraft.bot.difficulty.…})
      *                 ou chaîne vide
      */
-    record DuelOpened(String duelId, int seat, List<String> playerNames, List<String> seatTags) implements S2C {
+    /**
+     * {@code memberNames} : en 2v2, les 4 Duellistes (camp 0 siège 0, camp 0 siège 1, camp 1 siège 0, camp 1 siège 1) ;
+     * vide en 1v1. {@code playerNames} = un nom par camp (« A & B » en 2v2).
+     */
+    record DuelOpened(String duelId, int seat, List<String> playerNames, List<String> seatTags, List<String> memberNames) implements S2C {
         public DuelOpened {
             playerNames = List.copyOf(playerNames);
             seatTags = seatTags == null || seatTags.isEmpty() ? List.of("", "") : List.copyOf(seatTags);
+            memberNames = memberNames == null ? List.of() : List.copyOf(memberNames);
+        }
+
+        public DuelOpened(String duelId, int seat, List<String> playerNames, List<String> seatTags) {
+            this(duelId, seat, playerNames, seatTags, List.of());
         }
 
         public DuelOpened(String duelId, int seat, List<String> playerNames) { this(duelId, seat, playerNames, List.of()); }

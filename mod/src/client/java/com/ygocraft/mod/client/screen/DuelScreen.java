@@ -429,15 +429,42 @@ public final class DuelScreen extends Screen {
     }
 
     private void drawHeader(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
-        List<String> names = duel.playerNames();
-        drawLpPanel(g, layout.oppLp, names.get(opp), opp, v, true);
-        drawLpPanel(g, layout.myLp, names.get(me), me, v, false);
+        // 2v2 : « Duelliste actif & partenaire » pour chaque équipe
+        drawLpPanel(g, layout.oppLp, duel.campLabel(opp), opp, v, true);
+        drawLpPanel(g, layout.myLp, duel.campLabel(me), me, v, false);
+        if (v.isTag()) drawPartnerHand(g, v, me);
         drawPhaseChips(g, v);
         // abandon (deux clics)
         Rect sur = new Rect(width - 90, 4, 86, 14);
         buttons.add(new UiButton(sur, Component.translatable(confirmSurrender ? "ygocraft.ui.surrender_confirm" : "ygocraft.ui.surrender"),
                 () -> { if (confirmSurrender) send(new Action.Surrender()); confirmSurrender = !confirmSurrender; }));
     }
+
+    /**
+     * 2v2 : main du partenaire non actif (visible par son équipe, lecture seule) en petites cartes, et nombre de cartes
+     * de la main du partenaire adverse.
+     */
+    private void drawPartnerHand(GuiGraphicsExtractor g, DuelView v, int me) {
+        int opp = 1 - me;
+        List<CardView> partner = duel.partnerHand();
+        int x = 6, y = layout.actionArea.y() - 24;                       // au-dessus des boutons d'action
+        g.text(font, Component.translatable("ygocraft.ui.partner_hand", partner.size()).getString(), x, y - 10, 0xFFA0A8B8, false);
+        for (int i = 0; i < partner.size(); i++) {
+            int cx = x + i * 16;
+            g.fill(cx, y, cx + 14, y + 20, 0xFF2A3348);
+            g.outline(cx, y, 14, 20, 0xFF6A4FA0);
+        }
+        if (v.partnerHandSizes().size() == 2)
+            g.text(font, Component.translatable("ygocraft.ui.partner_hand_opponent", v.partnerHandSizes().get(opp)).getString(), x,
+                    layout.oppLp.y() + layout.oppLp.h() + 4, 0xFFA0A8B8, false);
+        partnerHandRects.clear();
+        for (int i = 0; i < partner.size(); i++) partnerHandRects.put(partner.get(i).uid(), new Rect(x + i * 16, y, 14, 20));
+    }
+
+    private final Map<Integer, Rect> partnerHandRects = new HashMap<>();
+
+    /** Pour les tests : nombre de cartes affichées dans la main du partenaire. */
+    public int testPartnerHandShown() { return partnerHandRects.size(); }
 
     /** Étiquette traduite d'une place (niveau du bot : « Expert »), ou chaîne vide. */
     private String seatTag(int seat) {

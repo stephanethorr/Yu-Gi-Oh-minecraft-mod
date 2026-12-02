@@ -42,6 +42,8 @@
   "ygocraft.option.coin_keep_heads": "Garder : Face",
   "ygocraft.option.coin_keep_tails": "Garder : Pile",
   "ygocraft.option.coin_redo": "Relancer",
+  "ygocraft.ui.partner_hand": "Main du partenaire : %s",
+  "ygocraft.ui.partner_hand_opponent": "Leur partenaire a %s cartes",
   "ygocraft.disk.screen_title": "Duel Disk — joueurs à portée",
   "ygocraft.disk.chosen": "✔ %s",
   "ygocraft.disk.not_chosen": "%s",

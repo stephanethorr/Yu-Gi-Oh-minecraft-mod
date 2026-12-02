@@ -207,7 +207,8 @@ public final class DuelManager {
         List<UUID> ids0 = team0.stream().map(ServerPlayer::getUUID).toList(), ids1 = team1.stream().map(ServerPlayer::getUUID).toList();
         String name0 = team0.get(0).getName().getString() + " & " + team0.get(1).getName().getString();
         String name1 = team1.get(0).getName().getString() + " & " + team1.get(1).getName().getString();
-        DuelSession session = new DuelSession(id, ids0, ids1, List.of(name0, name1), engine,
+        List<String> memberNames = all.stream().map(p -> p.getName().getString()).toList();
+        DuelSession session = new DuelSession(id, ids0, ids1, memberNames, engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
         session.setEventListener(ev -> com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev));

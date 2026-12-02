@@ -50,6 +50,7 @@ public final class DuelSession {
     private final UUID[] seats;                                  // camp → joueur (1v1) ; en 2v2 : siège 0 de chaque équipe
     private final UUID[][] members;                              // camp → Duellistes (1 en 1v1, 2 en 2v2, dans l'ordre de jeu)
     private final List<String> names;
+    private final List<String> memberNames;                      // 2v2 : les 4 noms ; vide en 1v1
     private final String[] seatTags = {"", ""};
     private final DuelEngine engine;
     private final Timeouts timeouts;
@@ -63,6 +64,7 @@ public final class DuelSession {
         this.id = id;
         this.seats = new UUID[]{player0, player1};
         this.members = new UUID[][]{{player0}, {player1}};
+        this.memberNames = List.of();
         this.names = List.copyOf(names);
         this.engine = engine;
         this.timeouts = timeouts;
@@ -70,14 +72,16 @@ public final class DuelSession {
 
     /**
      * Duel en 2 contre 2 (docs/TAG_DUEL.md) : {@code team0} / {@code team1} = 2 joueurs chacun, dans l'ordre de jeu
-     * (le premier joue le premier tour de son équipe). {@code names} = un libellé par équipe (« A & B »).
+     * (le premier joue le premier tour de son équipe). {@code memberNames} = les 4 noms dans le même ordre (équipe 0 puis
+     * équipe 1) ; le libellé de chaque équipe est « A & B ».
      */
-    public DuelSession(String id, List<UUID> team0, List<UUID> team1, List<String> names, DuelEngine engine, Timeouts timeouts) {
-        if (team0.size() != 2 || team1.size() != 2) throw new IllegalArgumentException("2 joueurs par équipe");
+    public DuelSession(String id, List<UUID> team0, List<UUID> team1, List<String> memberNames, DuelEngine engine, Timeouts timeouts) {
+        if (team0.size() != 2 || team1.size() != 2 || memberNames.size() != 4) throw new IllegalArgumentException("2 joueurs par équipe");
         this.id = id;
         this.seats = new UUID[]{team0.getFirst(), team1.getFirst()};
         this.members = new UUID[][]{team0.toArray(UUID[]::new), team1.toArray(UUID[]::new)};
-        this.names = List.copyOf(names);
+        this.memberNames = List.copyOf(memberNames);
+        this.names = List.of(memberNames.get(0) + " & " + memberNames.get(1), memberNames.get(2) + " & " + memberNames.get(3));
         this.engine = engine;
         this.timeouts = timeouts;
     }
@@ -139,7 +143,7 @@ public final class DuelSession {
     private List<Outbound> opened(List<DuelEvent> events, long nowTick) {
         List<Outbound> out = new ArrayList<>();
         for (int s = 0; s < 2; s++)
-            for (UUID u : members[s]) out.add(new Outbound(u, new DuelOpened(id, s, names, List.of(seatTags))));
+            for (UUID u : members[s]) out.add(new Outbound(u, new DuelOpened(id, s, names, List.of(seatTags), memberNames)));
         out.addAll(broadcast(events, nowTick));
         return out;
     }
@@ -147,7 +151,7 @@ public final class DuelSession {
     public List<Outbound> addSpectator(UUID player, long nowTick) {
         if (seatOf(player) >= 0 || !spectators.add(player)) return List.of();
         return List.of(
-                new Outbound(player, new DuelOpened(id, DuelView.SPECTATOR, names, List.of(seatTags))),
+                new Outbound(player, new DuelOpened(id, DuelView.SPECTATOR, names, List.of(seatTags), memberNames)),
                 new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(DuelView.SPECTATOR), List.of())),
                 new Outbound(player, prompt(DuelView.SPECTATOR, engine.pendingDecision(), nowTick)));
     }
@@ -176,7 +180,7 @@ public final class DuelSession {
         PendingDecision d = engine.pendingDecision();
         deadlineTick = nowTick + (d instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());
         return List.of(
-                new Outbound(player, new DuelOpened(id, seat, names, List.of(seatTags))),
+                new Outbound(player, new DuelOpened(id, seat, names, List.of(seatTags), memberNames)),
                 new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(seat), List.of())),
                 new Outbound(player, promptFor(player, seat, d, nowTick)));
     }
