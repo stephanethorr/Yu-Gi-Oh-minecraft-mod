@@ -28,11 +28,18 @@ class ServerConfigTest {
             assertEquals(8000, r.config().duel().startingLp());
             assertEquals(500, r.config().economy().startingBalance());
         }
-        ServerConfig example = parseFile(Path.of("..", "docs", "config", "server.example.json")).config();
-        assertEquals(1, example.banlist().maxCopies(55144522L, 3), "Pot of Greed limitée dans l'exemple (liste conseillée jusqu'à LOD)");
-        assertEquals(0, example.banlist().maxCopies(12580477L, 3), "Raigeki interdite");
-        assertEquals(2, example.banlist().maxCopies(71044499L, 3), "Nobleman of Crossout semi-limitée");
-        assertEquals(1, example.banlist().maxCopies(83764718L, 3), "Monster Reborn limitée dans l'exemple");
+        // liste conseillée jusqu'à PGD (docs/banlists/after-pgd.md), identique dans la config par défaut et l'exemple
+        for (Path p : new Path[]{Path.of("..", "mod", "src", "main", "resources", "ygocraft", "server.default.json"),
+                Path.of("..", "docs", "config", "server.example.json")}) {
+            ServerConfig c = parseFile(p).config();
+            assertEquals(1, c.banlist().maxCopies(55144522L, 3), p + " : Pot of Greed limitée");
+            assertEquals(0, c.banlist().maxCopies(12580477L, 3), "Raigeki interdite");
+            assertEquals(2, c.banlist().maxCopies(71044499L, 3), "Nobleman of Crossout semi-limitée");
+            assertEquals(1, c.banlist().maxCopies(83764718L, 3), "Monster Reborn limitée");
+            assertEquals(0, c.banlist().maxCopies(41482598L, 3), "Mirage of Nightmare interdite (PGD)");
+            assertEquals(1, c.banlist().maxCopies(83555666L, 3), "Ring of Destruction limitée (PGD)");
+            assertEquals(2, c.banlist().maxCopies(14087893L, 3), "Book of Moon semi-limitée (PGD)");
+        }
     }
 
     @Test

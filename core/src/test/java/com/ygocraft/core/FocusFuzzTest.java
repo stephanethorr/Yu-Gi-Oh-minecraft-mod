@@ -84,6 +84,20 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits des cartes de Pharaonic Guardian (Gravekeeper's, Necrovalley, FLIP, Pièges PGD) + remplissage. */
+    @Test
+    void randomPlayersWithPgdCardsNeverBreakTheEngine() {
+        RealDuel.scripts();                                                    // enregistre les scripts PGD
+        List<Long> pgd = List.copyOf(com.ygocraft.cards.pgd.PgdScripts.SCRIPTED);
+        assertTrue(pgd.size() >= 100, "cartes PGD : " + pgd.size());
+        run(Integer.getInteger("ygocraft.fuzz.pgd", 150), 400_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 32) ids.add(pgd.get(rng.nextInt(pgd.size())));
+            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {
@@ -315,8 +329,9 @@ class FocusFuzzTest {
         List<Integer> targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
         String who = name(e, a.uid()) + " [" + a.effectKey() + "]";
         SubmitResult r = sub(e, p, new Action.Activate(a.uid(), a.effectKey(), targets));
-        // ensemble de cibles avec une règle (Two-Pronged Attack : 2 à vous + 1 adverse) : un autre choix doit marcher
-        for (int i = 0; i < 40 && !r.accepted() && com.ygocraft.engine.DuelEngine.E_BAD_TARGETS.equals(r.errorKey()); i++) {
+        // ensemble de cibles avec une règle (Two-Pronged Attack : 2 à vous + 1 adverse ; Book of Life : 1 de chaque
+        // Cimetière) : un autre choix doit marcher (tirages au hasard : assez d'essais si un Cimetière est bien plus rempli)
+        for (int i = 0; i < 300 && !r.accepted() && com.ygocraft.engine.DuelEngine.E_BAD_TARGETS.equals(r.errorKey()); i++) {
             targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
             r = sub(e, p, new Action.Activate(a.uid(), a.effectKey(), targets));
         }

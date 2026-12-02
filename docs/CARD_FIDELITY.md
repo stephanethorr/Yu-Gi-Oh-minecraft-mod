@@ -326,9 +326,15 @@ Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngin
 Bilan LOD (24d-6) : toutes les cartes à effet ont un script (`LodScriptCoverageTest`) ; chaque script reprend le texte
 de la carte en commentaire, et les tableaux ci-dessus listent ce qui est vérifié par un scénario. 50 duels de bots avec
 les 6 extensions et 1 550 duels aléatoires (fuzz) sans anomalie.
-# Pharaonic Guardian (PGD) — en cours (étape 24e)
+# Pharaonic Guardian (PGD) — terminée (étape 24e)
 
-PGD reste verrouillée en jeu (`SetCompleteness`) tant que toutes ses cartes à effet n'ont pas de script.
+Bilan (24e-6) : les 101 cartes à effet de PGD ont un script (`PgdScriptCoverageTest`) ; PGD n'est donc plus verrouillée
+par `SetCompleteness` et se débloque à sa date comme les autres extensions. Chaque script reprend le texte de la carte
+en commentaire ; les tableaux ci-dessous listent ce qui est vérifié par un scénario `RealDuel` (`PgdBatchATest` à
+`PgdBatchDBisTest`, 140 scénarios). 50 duels de bots avec les 7 extensions et 1 200 duels aléatoires (fuzz : decks PGD
+et toutes cartes) se jouent sans anomalie ; le fuzz vérifie aussi les catégories déclarées (Invocation Spéciale,
+dommages, défausse). Liste de cartes interdites conseillée : `docs/banlists/after-pgd.md` (reprise dans la config par
+défaut du serveur).
 
 Lot A (24e-2, les 23 Magies) : `PgdBatchATest` (27 scénarios). Mécaniques ajoutées : règle Necrovalley (aucun effet ne
 cible, déplace ni bannit une carte du Cimetière), limite de main par joueur (Hieroglyph Lithograph), échange de LP
