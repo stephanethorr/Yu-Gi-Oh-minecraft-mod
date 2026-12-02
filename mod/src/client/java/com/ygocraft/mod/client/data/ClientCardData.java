@@ -55,8 +55,14 @@ public final class ClientCardData {
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
     public static synchronized boolean tributeProcedure(long id) {
         String en = englishText(id);                       // Toon Mermaid : « Special Summoned (from your hand) », sans Sacrifice
+        // Fushioh Richie (« … from your hand or your Deck by Tributing 1 "Great Dezard" ») : Invoqué par l'effet de Dezard
         return cannotNormalSummon(id) && (en.contains("by Tributing") || en.contains("Special Summoned (from your hand)"))
-                || banishingProcedure(id);
+                && !en.contains("your Deck by Tributing") || banishingProcedure(id);
+    }
+
+    /** Moisture Creature : peut être Invoqué par Sacrifice avec 3 monstres au lieu de 2 (le serveur le revérifie). */
+    public static synchronized boolean mayTributeThree(long id) {
+        return englishText(id).contains("by Tributing 3 monsters");
     }
 
     /** … ou en bannissant des cartes de son Cimetière (esprits de LON, Dark Necrofear) : le serveur demande lesquelles. */

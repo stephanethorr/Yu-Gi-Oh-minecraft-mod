@@ -295,6 +295,8 @@ public final class DuelEngine {
             return E_INVALID_CARD;                                                   // Cave Dragon
         if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
         int required = SummonRules.tributesRequired(effectiveLevel(c));
+        // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
+        if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
         if (tributeUids.size() != required || new HashSet<>(tributeUids).size() != required) return E_TRIBUTES;
         for (int t : tributeUids) {
@@ -322,6 +324,7 @@ public final class DuelEngine {
         c.setTurnPlaced(state.turnNumber());
         c.markSummonedThisTurn();
         ps.setNormalSummonUsed(true);
+        if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature
         if (set) {
             events.add(new DuelEvent.MonsterSet(c.uid, player));
             // l'adversaire peut répondre à la Pose (ex. Shadow of Eyes) : fenêtre ouverte seulement s'il a de quoi répondre
@@ -1439,6 +1442,15 @@ public final class DuelEngine {
                 CardInstance c = state.card(d.uid());                    // défausse : Type imprimé (référence EDOPro)
                 turnTributesAndDiscards.add(new int[]{state.turnNumber(), d.player(), c.data.isMonster() ? c.data.monster().race().ordinal() : -1, 0});
             }
+        // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées
+        for (CardInstance c : List.copyOf(state.allCards())) {
+            if (!c.zone().isOnField() || !c.isFaceUp() || effectsNegated(c)) continue;
+            for (EffectDefinition e : effectsOf(c)) {
+                if (e.listener() == null) continue;
+                Ctx ctx = new Ctx(c, c.controller(), List.of());
+                for (DuelEvent ev : happened) e.listener().on(ctx, ev);
+            }
+        }
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
         boolean added = false;
@@ -1953,6 +1965,11 @@ public final class DuelEngine {
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
     private CardInstance consideredGone;                               // carte ignorée le temps d'une vérification (De-Fusion)
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
+
+    /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
+    static final String TRIBUTES_KEY = "~tributes";
+    /** Fushioh Richie : carte en cours d'Invocation par sa procédure (la seule façon de l'Invoquer Spécialement). */
+    private CardInstance properSummonInProgress;
 
     private boolean faceDownForbidden() { return ruleActive(EffectParts.RestrictionKind.NO_FACE_DOWN_MONSTERS); }
 
@@ -3577,6 +3594,8 @@ public final class DuelEngine {
             // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data)));
+            if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
+                    && properSummonInProgress != c) return false;                                          // Fushioh Richie
             if (c.data.isMonster() && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED)       // Spirit
                     || (c.zone() == ZoneType.GRAVEYARD && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD)
                     || (hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)
@@ -3593,7 +3612,43 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonProperly(CardInstance c, int ctrl, BattlePosition pos) {
             c.markProperlySummoned();
-            return specialSummon(c, ctrl, pos);
+            properSummonInProgress = c;
+            try {
+                return specialSummon(c, ctrl, pos);
+            } finally {
+                properSummonInProgress = null;
+            }
+        }
+
+        @Override public boolean canBeSpecialSummonedProperly(CardInstance c) {
+            properSummonInProgress = c;
+            boolean marked = c.properlySummoned();
+            try {
+                if (!marked) c.markProperlySummoned();
+                return canBeSpecialSummoned(c);
+            } finally {
+                properSummonInProgress = null;
+                if (!marked) c.clearProperlySummoned();
+            }
+        }
+
+        @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
+
+        @Override public void shuffleFaceDownMonsters(int player) {
+            List<CardInstance> hidden = new ArrayList<>();
+            List<Integer> zones = new ArrayList<>();
+            for (CardInstance m : state.player(player).monsters())
+                if (m.sequence() < PlayerState.MONSTER_ZONES && m.position() == BattlePosition.FACE_DOWN_DEFENSE) {
+                    hidden.add(m);
+                    zones.add(m.sequence());
+                }
+            if (hidden.size() < 2) return;
+            silentMutation = true;
+            for (int i = zones.size() - 1; i > 0; i--) java.util.Collections.swap(zones, i, rng.nextInt(i + 1));
+            boolean attacked = pendingAttack != null && hidden.stream().anyMatch(m -> m.uid == pendingAttack[1]);
+            CardInstance target = attacked ? state.card(pendingAttack[1]) : null;
+            state.shuffleFaceDown(hidden, zones);              // nouveaux identifiants : l'adversaire ne peut pas suivre
+            if (target != null) pendingAttack[1] = target.uid;
         }
 
         @Override public void summonedInPosition(CardInstance c, BattlePosition pos) {

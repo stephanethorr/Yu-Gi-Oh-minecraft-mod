@@ -109,6 +109,8 @@ public final class CardInstance {
     public void clearStatModifiers() { atkModifier = 0; defModifier = 0; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
     public void markProperlySummoned() { this.properlySummoned = true; }
+    /** Annule une marque posée pour une simple vérification (voir {@code EffectContext.canBeSpecialSummonedProperly}). */
+    public void clearProperlySummoned() { this.properlySummoned = false; }
 
     void place(ZoneType zone, int controller, int sequence) {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) data = printed;

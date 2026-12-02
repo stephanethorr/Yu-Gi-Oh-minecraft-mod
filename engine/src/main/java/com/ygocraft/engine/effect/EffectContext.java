@@ -560,4 +560,31 @@ public interface EffectContext {
 
     /** Monstre qui peut être Invoqué Normalement / Posé (Reasoning) : ni Extra Deck, ni Rituel, ni « Cannot be Normal Summoned ». */
     boolean canBeNormalSummonedOrSet(CardInstance c);
+
+    /** Pourrait être Invoqué Spécialement par sa propre procédure (Fushioh Richie par Great Dezard), sans rien faire. */
+    boolean canBeSpecialSummonedProperly(CardInstance c);
+
+    /** Nombre de monstres Sacrifiés pour l'Invocation (ou la Pose) Normale de ce monstre, 0 sinon (Moisture Creature). */
+    int tributesForSummon(CardInstance c);
+
+    /**
+     * Wandering Mummy : les monstres face verso en Défense des zones Monstre principales de {@code player} sont mélangés
+     * entre leurs zones et reçoivent de nouveaux identifiants (l'adversaire ne peut plus les suivre).
+     */
+    void shuffleFaceDownMonsters(int player);
+
+    /**
+     * « Umi » est sur le Terrain : une carte face recto dont le nom est (toujours traité comme) « Umi », ou bien le
+     * Terrain traité comme « Umi » (Maiden of the Aqua) tant qu'aucune Magie de Terrain n'est face recto.
+     */
+    default boolean umiOnField() {
+        boolean activeField = false;
+        for (int p = 0; p < 2; p++) {
+            CardInstance f = state().player(p).fieldZone();
+            if (f == null || !f.isFaceUp()) continue;
+            if (Filters.isUmi(f)) return true;
+            activeField = true;
+        }
+        return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
+    }
 }

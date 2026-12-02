@@ -29,6 +29,8 @@ import java.util.Objects;
  * @param destroysTargets      effet qui détruit ses cibles (Curse of Royal : « l'effet de détruire 1 Magie/Piège »)
  * @param recoveryThreat       effet qui fait gagner des LP (à qui) : sous Bad Reaction to Simochi, il inflige des dommages
  *                             (Barrel Behind the Door, Trap of Board Eraser) ; vérifié par le fuzz
+ * @param listener             effet continu qui OBSERVE les événements sans chaîne (cette carte face recto sur le Terrain,
+ *                             non annulée) : compteurs de Great Dezard, de Mucus Yolk…
  */
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
@@ -40,7 +42,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked,
                                EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax,
                                boolean eitherPlayer, boolean specialSummons, EffectParts.DamageThreat damageThreat,
-                               boolean destroysTargets, EffectParts.DamageThreat recoveryThreat) {
+                               boolean destroysTargets, EffectParts.DamageThreat recoveryThreat,
+                               EffectParts.EventListener listener) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -65,7 +68,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat);
+                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat, listener);
     }
 
     /** Le même effet, déclaré comme « effet qui détruit ses cibles ». */
@@ -73,7 +76,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat);
+                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat, listener);
     }
 
     /** Le même effet, déclaré comme « effet qui fait gagner des LP » à {@code who}. */
@@ -81,7 +84,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, destroysTargets, who);
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, who, listener);
     }
 
     /** Le même effet, déclaré comme « effet qui Invoque Spécialement ». */
@@ -89,7 +92,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat);
+                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat, listener);
     }
 
     public static final class Builder {
@@ -205,12 +208,15 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder optional() { this.optional = true; return this; }
         public Builder canMissTiming() { this.missTiming = true; return this; }
         public Builder allowedInDamageStep() { this.damageStep = true; return this; }
+        private EffectParts.EventListener listener;
+        /** Observe chaque événement sans chaîne tant que la carte est face recto sur le Terrain (effet CONTINUOUS). */
+        public Builder onEvent(EffectParts.EventListener l) { this.listener = l; return this; }
 
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
-                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat);
+                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener);
         }
     }
 }

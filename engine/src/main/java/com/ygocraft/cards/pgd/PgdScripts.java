@@ -46,6 +46,11 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Arsenal Bug, Timeater, Servant of Catabolism, Gora Turtle, Sasuke Samurai, Dark Dust Spirit, Royal Keeper, Swarm of
  * Scarabs, Swarm of Locusts, Giant Axe Mummy, 8-Claws Scorpion, Guardian Sphinx, Pyramid Turtle, Dark Scorpion
  * Burglars.</p>
+ *
+ * <p>Lot C' (24e-4-bis) — les cartes qui demandaient une mécanique nouvelle : Maiden of the Aqua (Terrain traité comme
+ * « Umi »), Mucus Yolk (observateur sans chaîne), Moisture Creature (Invocation par 3 Sacrifices), Wandering Mummy
+ * (monstres face verso mélangés), Great Dezard et Fushioh Richie (victoires au combat comptées, « Must be Special
+ * Summoned by »).</p>
  */
 public final class PgdScripts {
     private PgdScripts() {}
@@ -59,6 +64,120 @@ public final class PgdScripts {
         registerBatchA(r);
         registerBatchB(r);
         registerBatchC(r);
+        registerBatchCBis(r);
+    }
+
+    public static final long GREAT_DEZARD = 88989706L, FUSHIOH_RICHIE = 39711336L;
+
+    static void registerBatchCBis(CardScriptRegistry r) {
+        // Maiden of the Aqua — As long as this card remains face-up on the field, the field is treated as "Umi" (however
+        // there is no increasing or decreasing of ATK/DEF due to "Umi"'s effect). If there is an active Field Spell Card on
+        // the field, this effect is not applied. (Lu par EffectContext.umiOnField : Deepsea Warrior, The Legendary
+        // Fisherman, Tornado Wall.)
+        add(r, SimpleScript.of(17214465L, EffectDefinition.builder("umi", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.FIELD_TREATED_AS_UMI, (ctx, c) -> false).build()));
+
+        // Mucus Yolk — This card can attack your opponent's Life Points directly. Each time this card inflicts Battle Damage
+        // to your opponent's Life Points, increase the ATK of this card by 1000 points during your next Standby Phase. The
+        // ATK increase lasts as long as this card remains face-up on the field. (Sans chaîne ; les compteurs suivent la
+        // carte tant qu'elle reste face recto sur le Terrain.)
+        add(r, new SimpleScript(70307656L, List.of(
+                EffectDefinition.builder("direct", EffectType.CONTINUOUS).restriction(RestrictionKind.CAN_ATTACK_DIRECTLY, Filters.self()).build(),
+                EffectDefinition.builder("yolk", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    CardInstance self = ctx.source();
+                    if (e instanceof DuelEvent.BattleDamage b && b.sourceUid() == self.uid && b.player() == ctx.opponent() && b.amount() > 0)
+                        ctx.setCardCounter(self, "yolk_pending", ctx.cardCounter(self, "yolk_pending") + 1);
+                    else if (e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller()
+                            && ctx.cardCounter(self, "yolk_pending") > 0) {
+                        ctx.setCardCounter(self, "yolk_atk", ctx.cardCounter(self, "yolk_atk") + 1000 * ctx.cardCounter(self, "yolk_pending"));
+                        ctx.setCardCounter(self, "yolk_pending", 0);
+                    }
+                }).build(),
+                EffectDefinition.builder("growth", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> ctx.cardCounter(ctx.source(), "yolk_atk"), ctx -> 0).build())));
+
+        // Moisture Creature — If you Tribute Summon this monster by Tributing 3 monsters on the field, destroy all Spell and
+        // Trap Cards on your opponent's side of the field. (3 Sacrifices permis à la place de 2 ; effet déclenché obligatoire.)
+        add(r, new SimpleScript(75285069L, List.of(
+                EffectDefinition.builder("three", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_TRIBUTE_THREE, (ctx, c) -> false).build(),
+                EffectDefinition.builder("moisture", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE && ctx.tributesForSummon(ctx.source()) == 3)
+                        .threatensTraps((ctx, p) -> p == ctx.opponent() && ctx.state().player(p).spellTraps().stream().anyMatch(c -> c.data.isTrap()))
+                        .resolve(ctx -> List.copyOf(ctx.state().player(ctx.opponent()).spellTraps()).forEach(ctx::destroy)).build())));
+
+        // Wandering Mummy — You can flip this card into face-down Defense Position once per turn during your Main Phase.
+        // After you use this effect, rearrange the face-down Defense Position monsters in your Main Monster Zones, then
+        // return them in face-down Defense Position. (Mélange au hasard, nouveaux identifiants : l'adversaire ne peut pas
+        // suivre les cartes.)
+        add(r, SimpleScript.of(42994702L, EffectDefinition.builder("set", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp() && ctx.faceDownAllowed())
+                .resolve(ctx -> {
+                    if (ctx.source().zone() != ZoneType.MONSTER_ZONE || !ctx.source().isFaceUp()) return;
+                    ctx.changePosition(ctx.source(), BattlePosition.FACE_DOWN_DEFENSE);
+                    ctx.shuffleFaceDownMonsters(ctx.controller());
+                }).build()));
+
+        // Great Dezard — When this monster destroys the following number of monsters as a result of battle, the following
+        // effects are activated in order: One: As long as this card remains face-up on the field, negate the activation and
+        // effects of all Spell and Trap Cards that target this card and destroy them. Two: You can Special Summon 1 "Fushioh
+        // Richie" from your hand or your Deck by Tributing this card during your Main Phase. (Monstres détruits au combat
+        // comptés sans chaîne tant qu'il reste face recto sur le Terrain.)
+        add(r, new SimpleScript(GREAT_DEZARD, List.of(
+                EffectDefinition.builder("count", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (e instanceof DuelEvent.CardDestroyed d && d.byBattle()
+                            && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()))
+                        ctx.setCardCounter(ctx.source(), "dezard", ctx.cardCounter(ctx.source(), "dezard") + 1);
+                }).build(),
+                EffectDefinition.builder("one_spells", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, (ctx, c) -> c == ctx.source() && dezardWins(ctx) >= 1).build(),
+                EffectDefinition.builder("one_traps", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_TARGETING_TRAPS, (ctx, c) -> c == ctx.source() && dezardWins(ctx) >= 1).build(),
+                EffectDefinition.builder("two", EffectType.IGNITION).specialSummons()
+                        .condition(ctx -> dezardWins(ctx) >= 2 && !richies(ctx).isEmpty())
+                        .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                                ctx -> ctx.tribute(ctx.source()))))
+                        .resolve(ctx -> {
+                            List<CardInstance> options = richies(ctx);
+                            if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                            CardInstance chosen = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
+                            boolean fromDeck = chosen.zone() == ZoneType.DECK;
+                            ctx.specialSummonProperly(chosen, ctx.controller(), ctx.choosePosition(chosen));
+                            if (fromDeck) ctx.shuffleDeck(ctx.controller());
+                        }).build())));
+
+        // Fushioh Richie — This card cannot be Normal Summoned or Set. This card can only be Special Summoned from your hand
+        // or your Deck by Tributing 1 "Great Dezard" that has fulfilled the condition. You can flip this card into face-down
+        // Defense Position once per turn during your Main Phase. As long as this monster remains face-up on the field,
+        // negate the activation and effects of all Spell and Trap Cards that target this card and destroy them. When this
+        // card is flipped face-up, you can Special Summon 1 Zombie-Type monster from your Graveyard.
+        // (Jamais Invoqué Spécialement autrement, même après ; le Zombie est ciblé, comme la référence EDOPro.)
+        add(r, new SimpleScript(FUSHIOH_RICHIE, List.of(
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build(),
+                EffectDefinition.builder("only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
+                turnSelfFaceDown(),
+                EffectDefinition.builder("richie_spells", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, Filters.self()).build(),
+                EffectDefinition.builder("richie_traps", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_TRAPS, Filters.self()).build(),
+                EffectDefinition.builder("rise", EffectType.FLIP).optional().specialSummons()
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
+                                .and((ctx, c) -> c.data.monster().race() == MonsterRace.ZOMBIE && ctx.canBeSpecialSummoned(c))))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                                ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
+                        }).build())));
+    }
+
+    /** Great Dezard : monstres qu'il a détruits au combat depuis qu'il est face recto sur le Terrain. */
+    private static int dezardWins(EffectContext ctx) { return ctx.cardCounter(ctx.source(), "dezard"); }
+
+    /** Fushioh Richie de votre main ou de votre Deck que Great Dezard peut Invoquer. */
+    private static List<CardInstance> richies(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (List<CardInstance> zone : List.of(ctx.state().player(ctx.controller()).hand(), ctx.state().player(ctx.controller()).deck()))
+            for (CardInstance c : zone) if (c.data.id() == FUSHIOH_RICHIE && ctx.canBeSpecialSummonedProperly(c)) out.add(c);
+        return out;
     }
 
     public static final com.ygocraft.engine.card.CardData SNAKE_TOKEN = com.ygocraft.engine.card.CardData.monster(86801872L,

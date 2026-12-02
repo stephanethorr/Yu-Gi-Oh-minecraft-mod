@@ -948,13 +948,8 @@ public final class PsvScripts {
 
     // =============================================================================================== aides
 
-    private static boolean umiOnField(EffectContext ctx) {
-        for (int p = 0; p < 2; p++) {
-            CardInstance f = ctx.state().player(p).fieldZone();
-            if (f != null && f.isFaceUp() && Filters.isUmi(f)) return true;   // A Legendary Ocean compte comme Umi
-        }
-        return false;
-    }
+    /** « Umi » sur le Terrain (A Legendary Ocean, ou le Terrain traité comme « Umi » par Maiden of the Aqua). */
+    private static boolean umiOnField(EffectContext ctx) { return ctx.umiOnField(); }
 
     private static boolean endOfBattlePhase(com.ygocraft.engine.event.DuelEvent e) {
         return e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p

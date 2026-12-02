@@ -678,13 +678,8 @@ public final class LonScripts {
         return s != null && s.zone().isOnField() && s.incarnation() == ctx.cardCounter(ctx.source(), "link_inc") ? s : null;
     }
 
-    private static boolean umiOnField(EffectContext ctx) {
-        for (int p = 0; p < 2; p++) {
-            CardInstance f = ctx.state().player(p).fieldZone();
-            if (f != null && f.isFaceUp() && Filters.isUmi(f)) return true;   // A Legendary Ocean compte comme Umi
-        }
-        return false;
-    }
+    /** « Umi » sur le Terrain (A Legendary Ocean, ou le Terrain traité comme « Umi » par Maiden of the Aqua). */
+    private static boolean umiOnField(EffectContext ctx) { return ctx.umiOnField(); }
 
     /** Cartes d'Équipement attachées à un monstre (des deux côtés du Terrain). */
     private static List<CardInstance> equipCards(EffectContext ctx) {

@@ -389,6 +389,22 @@ Lot C (24e-4, les 8 monstres FLIP et 17 monstres à effet) : `PgdBatchCTest` (28
 - **Kryuel** : le monstre à détruire est choisi avant le lancer de pièce (le moteur ne sait pas faire suivre un choix
   après un tirage au hasard dans le même effet) ; le résultat est le même.
 - **Cobra Jar** : les 500 dommages s'appliquent sans chaîne (comme la référence EDOPro).
+Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBatchCBisTest` (15 scénarios).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Terrain traité comme « Umi » tant qu'aucune Magie de Terrain n'est face recto, sans le bonus d'Umi (`EffectContext.umiOnField`, utilisé par toutes les cartes qui parlent d'« Umi ») | Maiden of the Aqua (Tornado Wall, Deepsea Warrior, The Legendary Fisherman) |
+| Observateur d'événements sans chaîne (`EffectDefinition.listener`), compteurs perdus si la carte quitte le Terrain ou est retournée face verso | Mucus Yolk, Great Dezard |
+| Invocation par Sacrifice avec 3 monstres au lieu de 2 ; nombre de Sacrifices retenu (interface : 2 ou 3 au choix) | Moisture Creature |
+| Monstres face verso mélangés entre leurs zones, nouveaux identifiants (l'adversaire ne peut pas les suivre) | Wandering Mummy |
+| « Must be Special Summoned by … » : jamais Invoqué Spécialement autrement, même après (pas de résurrection) | Fushioh Richie (par Great Dezard) |
+| Magies et Pièges qui le ciblent annulés et détruits dès 1 victoire au combat ; Fushioh Richie dès 2 | Great Dezard |
+
+Écarts connus (PGD, lot C') :
+
+- **Wandering Mummy** : les monstres sont mélangés au hasard (le joueur ne choisit pas leur nouvel ordre) ; pour
+  l'adversaire, c'est identique.
+- **Mucus Yolk** : la hausse d'ATK s'applique sans chaîne au début de votre Standby Phase.
 
 Écarts connus (PGD) :
 

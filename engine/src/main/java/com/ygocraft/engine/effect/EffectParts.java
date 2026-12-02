@@ -277,7 +277,13 @@ public final class EffectParts {
          * Narrow Pass : un joueur ne peut plus Invoquer Normalement les monstres concernés (filtre testé sur le monstre à
          * Invoquer, encore dans la main) ; la Pose reste possible
          */
-        NO_NORMAL_SUMMON
+        NO_NORMAL_SUMMON,
+        /** le Terrain est traité comme « Umi » tant qu'aucune Magie de Terrain n'est face recto (Maiden of the Aqua) ; filtre non utilisé */
+        FIELD_TREATED_AS_UMI,
+        /** règle de la carte elle-même : elle peut être Invoquée par Sacrifice en Sacrifiant 3 monstres (Moisture Creature) */
+        MAY_TRIBUTE_THREE,
+        /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
+        SPECIAL_SUMMONED_ONLY_PROPERLY
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -320,6 +326,12 @@ public final class EffectParts {
         DamageThreat BOTH = (ctx, p) -> true;
         boolean test(EffectContext ctx, int player);
     }
+
+    /**
+     * Observateur sans chaîne : appelé pour chaque événement pendant que {@code ctx.source()} est face recto sur le Terrain
+     * et que ses effets ne sont pas annulés (compteurs : Great Dezard, Mucus Yolk). Ne doit rien demander aux joueurs.
+     */
+    public interface EventListener { void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e); }
 
     /** Effet appliqué après un combat où cette carte ({@code ctx.source()}) a été attaquée par {@code attacker}. */
     public interface AfterBeingAttacked { void apply(EffectContext ctx, CardInstance attacker); }

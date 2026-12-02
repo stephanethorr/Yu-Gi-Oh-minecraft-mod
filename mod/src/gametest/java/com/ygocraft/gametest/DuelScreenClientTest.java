@@ -1916,6 +1916,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         deckTops.add(fakeCard(9042, darkMagician, opp, com.ygocraft.engine.state.ZoneType.DECK, 0));
         deckTops.add(new com.ygocraft.engine.state.CardView(9043, spikeSeadra, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
                 null, true, 0, 0, 4));
+        // PGD : Moisture Creature (2 ou 3 Sacrifices au choix) et Fushioh Richie (Invoqué seulement par Great Dezard)
+        deckTops.add(new com.ygocraft.engine.state.CardView(9044, 75285069L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
+                null, true, 0, 0, 0));
+        deckTops.add(new com.ygocraft.engine.state.CardView(9045, 39711336L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
+                null, true, 0, 0, 0));
         ctx.runOnClient(mc -> {
             ((DuelScreen) mc.gui.screen()).testClearOverlays();
             YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
@@ -1932,6 +1937,17 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             throw new AssertionError("Niveau 4 (réduit) : bouton d'Invocation attendu, boutons " + oceanButtons);
         int tributesNeeded = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testTributesNeeded(9043));
         if (tributesNeeded != 0) throw new AssertionError("Niveau réduit à 4 : " + tributesNeeded + " Sacrifice(s) demandé(s) au lieu de 0");
+        int[] moisture = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testTributeRange(9044));
+        if (moisture == null || moisture[0] != 2 || moisture[1] != 3)
+            throw new AssertionError("Moisture Creature : 2 à 3 Sacrifices attendus, reçu " + java.util.Arrays.toString(moisture));
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9045));
+        ctx.waitTicks(5);
+        var richieButtons = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
+        if (richieButtons.contains("ygocraft.ui.action.special_summon") || richieButtons.contains("ygocraft.ui.action.summon")
+                || richieButtons.contains("ygocraft.ui.action.set"))
+            throw new AssertionError("Fushioh Richie : aucune Invocation depuis la main, boutons " + richieButtons);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9043));
+        ctx.waitTicks(5);
         ctx.takeScreenshot("16c_decks_retournes_niveau_reduit");
 
         // longues listes (Type, nom de carte déclaré) : panneau avec recherche ; zones Monstre bloquées

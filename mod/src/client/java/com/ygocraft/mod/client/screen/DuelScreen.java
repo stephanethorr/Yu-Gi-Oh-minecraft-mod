@@ -976,6 +976,17 @@ public final class DuelScreen extends Screen {
         return info == null ? -1 : SummonRules.tributesRequired(currentLevel(c, info));
     }
 
+    /** Pour les tests : {min, max} des Sacrifices proposés pour Invoquer cette carte de la main (null : inconnue). */
+    public int[] testTributeRange(int uid) {
+        int min = testTributesNeeded(uid);
+        return min < 0 ? null : new int[]{min, maxTributes(duel.card(uid), min)};
+    }
+
+    /** Moisture Creature : 2 ou 3 Sacrifices au choix (le serveur le revérifie) ; sinon exactement {@code tributes}. */
+    private static int maxTributes(CardView card, int tributes) {
+        return tributes == 2 && card != null && !card.hidden() && ClientCardData.mayTributeThree(card.cardId()) ? 3 : tributes;
+    }
+
     /** Niveau actuel envoyé par le serveur (A Legendary Ocean le réduit), sinon le Niveau imprimé. */
     private static int currentLevel(CardView c, CardInfo info) { return c.level() > 0 ? c.level() : info.level(); }
 
@@ -989,7 +1000,7 @@ public final class DuelScreen extends Screen {
         Set<Integer> mine = new HashSet<>();
         for (CardView c : duel.view().cards())
             if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer()) mine.add(c.uid());
-        beginPick(mine, tributes, tributes, chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
+        beginPick(mine, tributes, maxTributes(duel.card(handUid), tributes), chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
                 : new Action.NormalSummon(handUid, chosen, zone)), Mode.TRIBUTES);
     }
 
