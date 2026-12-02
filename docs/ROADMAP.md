@@ -298,6 +298,26 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               limitées conseillée (`docs/banlists/`), puis on enchaîne sur 24f sans pause (demande du propriétaire, 14 h 50).
             - [x] 24e-1 : données importées (workflow « Import d'extension », branche `import/pgd-3`) ; serveur : 796 cartes
             - [x] 24e-2 : lot A — les 23 Magies (dont Necrovalley : règle « Cimetière intouchable ») + tests (`PgdBatchATest`, 27)
+            - [ ] 24e-ui-1 : (demande du propriétaire, 2026-12-02 18 h, À FAIRE AVANT la suite de PGD) icônes de la
+                  liste de cartes interdites / limitées comme dans le vrai jeu : petit logo en haut à droite de la
+                  carte (rond rouge barré = interdite, « 1 » = limitée, « 2 » = semi-limitée) partout où l'on voit des
+                  cartes du joueur — Classeur (collection) et constructeur de deck, avec la liste du serveur (à envoyer
+                  au client avec la collection / l'état du deck si elle n'y est pas déjà) ; test client + capture.
+            - [ ] 24e-ui-2 : écran du Duel Disk (« players in range » : 1 vs 1 / 2 vs 2, liste des joueurs, Challenge /
+                  Cancel) : le texte « Choose 1 opponent (within 15 blocks) » chevauche le bouton du joueur et les
+                  éléments débordent → refaire la mise en page proprement (rien ne se chevauche à toutes les tailles
+                  d'interface, liste des joueurs défilable) et l'embellir : style mi-Minecraft, mi-Yu-Gi-Oh (cadre
+                  façon Duel Disk, couleurs or / violet). Revoir de même l'écran du salon de la Table (LobbyScreen) et
+                  l'écran de proposition de défi. Test client + captures à plusieurs tailles d'interface.
+            - [ ] 24e-ui-3 : boutique — la liste des paquets doit défiler (molette + barre de défilement) : selon la
+                  taille de l'interface, des paquets sont inaccessibles ou débordent. Test client à petite taille
+                  d'interface (capture, vérifier que le dernier paquet est atteignable).
+            - [ ] 24e-ui-4 : constructeur de deck (panneau de droite) : afficher le nombre de Monstres, de Magies et de
+                  Pièges du Main Deck (en plus des totaux existants). Test client + capture.
+            - [ ] 24e-ui-5 : touche R (Défier) hors duel = exactement ce que fait le clic droit dans le vide avec le Duel
+                  Disk (liste des joueurs à portée, 1 vs 1 / 2 vs 2), même si on ne vise personne ; viser un joueur garde
+                  le comportement actuel si c'est ce que fait le Disk ; pendant un duel, R reste le « retour à la
+                  réalité ». Test client.
             - [ ] 24e-3 : lot B — les 25 Pièges + tests
             - [ ] 24e-4 : lot C — les 8 monstres FLIP et les 22 premiers monstres à effet + tests
             - [ ] 24e-5 : lot D — les 23 derniers monstres à effet + tests ; couverture complète, fuzz, 50 duels de bots,
