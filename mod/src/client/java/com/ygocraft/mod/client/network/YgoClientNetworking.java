@@ -59,6 +59,8 @@ public final class YgoClientNetworking {
                 return;
             }
             if (msg instanceof Message.ChallengeOffer offer) {          // défi / échange proposé : un écran, pas le chat
+                // jamais pendant un duel (le serveur le refuse déjà) : l'écran de duel ne doit pas être remplacé
+                if (com.ygocraft.mod.client.screen.DuelAwayHud.duelActive()) return;
                 var mc = context.client();
                 var current = mc.gui.screen();
                 mc.gui.setScreen(new com.ygocraft.mod.client.challenge.ChallengeOfferScreen(offer,
@@ -101,7 +103,10 @@ public final class YgoClientNetworking {
                 // Ouvre l'écran au début du duel, et le rouvre si le joueur l'a fermé (Échap) mais doit agir.
                 boolean mustAct = s2c instanceof Message.DuelPrompt p && p.kind() != Message.PromptKind.WAIT
                         && p.kind() != Message.PromptKind.OVER && !DUEL.isSpectator();
-                if (s2c instanceof Message.DuelOpened || mustAct) {
+                // « Retour à la réalité » (touche Défier) : pas de réouverture automatique, sauf pour le résultat.
+                boolean ended = s2c instanceof Message.DuelClosed c && c.duelId().equals(DUEL.duelId()) && !DUEL.isSpectator();
+                if (s2c instanceof Message.DuelOpened || ended) com.ygocraft.mod.client.screen.DuelAwayHud.reset();
+                if (s2c instanceof Message.DuelOpened || ended || (mustAct && com.ygocraft.mod.client.screen.DuelAwayHud.autoReopen())) {
                     Minecraft mc = context.client();
                     if (!(mc.gui.screen() instanceof DuelScreen)) mc.gui.setScreen(new DuelScreen());
                 }

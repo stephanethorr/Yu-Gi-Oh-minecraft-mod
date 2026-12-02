@@ -28,6 +28,9 @@ public final class ChallengeService {
         if (to == null || req.kind() == null) { feedback(from, Component.translatable("ygocraft.challenge.error.gone")); return; }
         if (!hasDisk(from)) { feedback(from, Component.translatable("ygocraft.challenge.error.no_disk")); return; }
         if (!hasDisk(to)) { feedback(from, Component.translatable("ygocraft.challenge.error.target_no_disk", to.getName())); return; }
+        // un duel en cours : ni proposition envoyée, ni proposition reçue (duel comme échange)
+        if (DuelManager.get().isBusy(from.getUUID())) { feedback(from, Component.translatable("ygocraft.challenge.error.you_in_duel")); return; }
+        if (DuelManager.get().isBusy(to.getUUID())) { feedback(from, Component.translatable("ygocraft.challenge.error.target_in_duel", to.getName())); return; }
         String key;
         if (req.kind() == Message.ChallengeKind.DUEL) {
             key = DuelManager.get().challengeWithDisk(from, to, true);

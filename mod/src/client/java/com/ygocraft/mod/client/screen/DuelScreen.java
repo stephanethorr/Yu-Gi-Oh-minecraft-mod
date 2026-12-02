@@ -96,7 +96,25 @@ public final class DuelScreen extends Screen {
 
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        g.fill(0, 0, width, height, BG);
+        // fond de base, ou « transparent » (réglage) : le monde reste visible derrière un léger voile
+        g.fill(0, 0, width, height, transparent() ? 0x38000000 : BG);
+    }
+
+    private boolean transparent() { return com.ygocraft.mod.client.ClientConfig.current().transparentDuel(); }
+
+    /**
+     * Touche « Défier » (R par défaut) : retour à la réalité — l'écran se ferme, le duel continue (ni arrêt ni pause) ;
+     * la même touche y ramène ({@link DuelAwayHud}).
+     */
+    @Override
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        boolean typing = optionSearch != null && optionSearch.isFocused();
+        if (!typing && duel.closed() == null && com.ygocraft.mod.client.challenge.ChallengeKeys.challenge != null
+                && com.ygocraft.mod.client.challenge.ChallengeKeys.challenge.matches(event)) {
+            DuelAwayHud.leave(net.minecraft.client.Minecraft.getInstance());
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     @Override
@@ -114,7 +132,7 @@ public final class DuelScreen extends Screen {
         }
         int me = duel.bottomPlayer(), opp = 1 - me;
         g.fill(layout.phaseBar.x() - 6, layout.oppHand.y(), layout.phaseBar.x() + layout.phaseBar.w() + 6,
-                layout.myHand.y() + layout.cardH, FIELD);
+                layout.myHand.y() + layout.cardH, transparent() ? 0x70161B26 : FIELD);
 
         drawSlots(g);
         drawBlockedZones(g, v, me);
@@ -1063,15 +1081,52 @@ public final class DuelScreen extends Screen {
         }
     }
 
+    private long endShownAt;
+
+    /**
+     * Fin du duel : titre très grand et coloré (or qui scintille pour la victoire, rouge pour la défaite, bleu pour
+     * le match nul) qui apparaît avec un petit rebond ; victoire = rayons dorés et confettis, défaite = voile rouge
+     * qui pulse. Un son distinct pour chaque issue. Animations et sons coupés par le réglage « Sons et animations ».
+     */
     private void drawEnd(GuiGraphicsExtractor g, DuelClosed closed, int me) {
-        g.fill(0, 0, width, height, 0xA0000000);
-        String key = closed.winner() == 2 ? "ygocraft.ui.end.draw"
-                : duel.isSpectator() ? "ygocraft.ui.end.over"
-                : closed.winner() == me ? "ygocraft.ui.end.win" : "ygocraft.ui.end.lose";
-        g.centeredText(font, Component.translatable(key), width / 2, height / 2 - 20, closed.winner() == me ? GOLD : TEXT);
-        g.centeredText(font, Component.translatable(closed.reasonKey()), width / 2, height / 2 - 6, DIM);
+        long now = System.currentTimeMillis();
+        boolean spectator = duel.isSpectator(), draw = closed.winner() == 2;
+        boolean win = !spectator && !draw && closed.winner() == me, lose = !spectator && !draw && !win;
+        if (endShownAt == 0) {
+            endShownAt = now;
+            if (win) ClientFx.victory(); else if (lose) ClientFx.defeat();
+        }
+        boolean fx = ClientFx.on();
+        long t = fx ? now - endShownAt : 60_000;
+        g.fill(0, 0, width, height, (int) (0xB0 * Math.min(1f, t / 400f)) << 24);
+        float cy = height / 2f - 30;
+        if (lose) {                                                 // voile rouge qui pulse sur les bords
+            int a = fx ? (int) (70 + 40 * Math.sin(t / 350.0)) : 80;
+            g.fillGradient(0, 0, width, height / 3, (a << 24) | 0x7A0000, 0x007A0000);
+            g.fillGradient(0, height - height / 3, width, height, 0x007A0000, (a << 24) | 0x7A0000);
+        }
+        if (win && fx) ClientFx.rays(g, width / 2f, cy, Math.min(width, height) * 0.55f, 18, t / 2600f, 0x28FFD54F);
+        String key = draw ? "ygocraft.ui.end.draw" : spectator ? "ygocraft.ui.end.over" : win ? "ygocraft.ui.end.win" : "ygocraft.ui.end.lose";
+        Component title = Component.translatable(key);
+        int color = win ? (Math.sin(t / 180.0) > 0 ? 0xFFFFD54F : 0xFFFFF3A0)
+                : lose ? 0xFFFF5252 : draw ? 0xFF90CAF9 : 0xFFE8E8E8;
+        float maxScale = Math.min(4f, (width - 40f) / Math.max(1, font.width(title)));
+        float k = fx ? ClientFx.pop(t / 750f) : 1f;
+        float scale = Math.max(0.01f, maxScale * k);
+        float dy = lose && fx ? (float) (-30 * Math.max(0, 1 - t / 500.0)) + (t < 900 ? (float) Math.sin(t / 25.0) * 2 * (1 - t / 900f) : 0) : 0;
+        g.pose().pushMatrix();
+        g.pose().translate(width / 2f, cy + dy);
+        g.pose().scale(scale, scale);
+        g.centeredText(font, title, 0, -4, color);
+        g.pose().popMatrix();
+        g.pose().pushMatrix();                                      // raison, un peu plus grande qu'avant
+        g.pose().translate(width / 2f, cy + 26);
+        g.pose().scale(1.5f, 1.5f);
+        g.centeredText(font, Component.translatable(closed.reasonKey()), 0, 0, win ? 0xFFFFE9A8 : lose ? 0xFFFFB0B0 : DIM);
+        g.pose().popMatrix();
+        if (win && fx) ClientFx.confetti(g, width, height, t, 90, (int) (endShownAt & 0xFFFF));
         buttons.clear();
-        Rect r = new Rect(width / 2 - 50, height / 2 + 10, 100, 16);
+        Rect r = new Rect(width / 2 - 50, height / 2 + 24, 100, 16);
         buttons.add(new UiButton(r, Component.translatable("ygocraft.ui.close"), this::onClose));
         drawButtons(g, -1, -1);
     }

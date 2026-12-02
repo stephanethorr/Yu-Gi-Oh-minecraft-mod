@@ -98,4 +98,38 @@ class ClientSettingsTest {
         assertEquals(0x80, transparent.argb()[0] >>> 24, "transparence moyennée");
         assertThrows(IllegalArgumentException.class, () -> new com.ygocraft.core.image.PixelArt.Image(2, 2, new int[3]));
     }
+
+    @Test
+    void soundsAndAnimationsAreOnByDefaultAndCanBeTurnedOff() {
+        assertTrue(ClientSettings.DEFAULT.effects());
+        assertTrue(ClientSettings.parse("{}").effects(), "ancien fichier → activé");
+        ClientSettings off = ClientSettings.DEFAULT.withEffects(false);
+        assertFalse(ClientSettings.parse(off.toJson()).effects());
+        assertFalse(off.withPixelArt(false).withSleeve("plain_red").effects(), "les autres réglages ne la réactivent pas");
+        assertTrue(off.withEffects(true).withPixelArt(false).pixelArt() == false);
+    }
+
+    @Test
+    void onlyTheRarestCardsGetARevealEffect() {
+        for (String none : new String[]{"common", "short_print", "super_short_print", "rare", "", null, "starfoil_common"})
+            assertEquals(com.ygocraft.core.booster.RevealTier.NONE, com.ygocraft.core.booster.RevealTier.of(none), String.valueOf(none));
+        assertEquals(com.ygocraft.core.booster.RevealTier.SUPER, com.ygocraft.core.booster.RevealTier.of("super_rare"));
+        assertEquals(com.ygocraft.core.booster.RevealTier.ULTRA, com.ygocraft.core.booster.RevealTier.of("ultra_rare"));
+        assertEquals(com.ygocraft.core.booster.RevealTier.SECRET, com.ygocraft.core.booster.RevealTier.of("secret_rare"));
+        assertEquals(com.ygocraft.core.booster.RevealTier.SECRET, com.ygocraft.core.booster.RevealTier.of("Ultimate_Rare"), "les plus hautes l'emportent");
+        assertEquals(com.ygocraft.core.booster.RevealTier.SECRET, com.ygocraft.core.booster.RevealTier.of("ghost_rare"));
+        assertFalse(com.ygocraft.core.booster.RevealTier.SUPER.veryRare());
+        assertTrue(com.ygocraft.core.booster.RevealTier.ULTRA.veryRare());
+        assertTrue(com.ygocraft.core.booster.RevealTier.SECRET.veryRare());
+    }
+
+    @Test
+    void duelBackgroundIsOpaqueByDefaultAndCanBeMadeTransparent() {
+        assertFalse(ClientSettings.DEFAULT.transparentDuel(), "fond de base par défaut");
+        assertFalse(ClientSettings.parse("{}").transparentDuel());
+        ClientSettings t = ClientSettings.DEFAULT.withTransparentDuel(true);
+        assertTrue(ClientSettings.parse(t.toJson()).transparentDuel());
+        assertTrue(t.withEffects(false).withPixelArt(false).withSleeve("plain_red").transparentDuel(), "conservé par les autres réglages");
+        assertEquals(t, ClientSettings.parse(t.toJson()));
+    }
 }

@@ -44,6 +44,8 @@ public final class SettingsScreen extends Screen {
         rows.add(toggle("ygocraft.settings.response_prompts", s.responsePrompts(), () -> update(c -> c.withResponsePrompts(!c.responsePrompts()))));
         rows.add(toggle("ygocraft.settings.highlight_playable", s.highlightPlayable(), () -> update(c -> c.withHighlightPlayable(!c.highlightPlayable()))));
         rows.add(toggle("ygocraft.settings.auto_pass", s.autoPassWhenNone(), () -> update(c -> c.withAutoPassWhenNone(!c.autoPassWhenNone()))));
+        rows.add(toggle("ygocraft.settings.effects", s.effects(), () -> update(c -> c.withEffects(!c.effects()))));
+        rows.add(toggle("ygocraft.settings.transparent_duel", s.transparentDuel(), () -> update(c -> c.withTransparentDuel(!c.transparentDuel()))));
         rows.add(toggle("ygocraft.settings.pixel_art", s.pixelArt(), () -> {
             update(c -> c.withPixelArt(!c.pixelArt()));
             com.ygocraft.mod.client.image.ClientImages.applyPixelArtSetting();

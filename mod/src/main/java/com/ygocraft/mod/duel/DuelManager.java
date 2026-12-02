@@ -91,7 +91,8 @@ public final class DuelManager {
 
     public String challenge(ServerPlayer from, ServerPlayer to) {
         if (from == to) return "ygocraft.command.error.self";
-        if (isBusy(from.getUUID()) || isBusy(to.getUUID())) return "ygocraft.command.error.busy";
+        if (isBusy(from.getUUID())) return "ygocraft.challenge.error.you_in_duel";
+        if (isBusy(to.getUUID())) return "ygocraft.command.error.busy";
         if (!readiness(from, true).canDuel()) return "ygocraft.deck.error.duel_refused";   // on prévient avant d'envoyer le défi
         long now = from.level().getServer().getTickCount();
         challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, false));
@@ -111,7 +112,9 @@ public final class DuelManager {
             from.sendSystemMessage(Component.translatable("ygocraft.disk.error.too_far", to.getName(), range));
             return "ygocraft.disk.error.refused";
         }
-        if (isBusy(from.getUUID()) || isBusy(to.getUUID())) return "ygocraft.command.error.busy";
+        // un duel à la fois : ni envoyer ni recevoir de défi pendant un duel (spectateurs compris)
+        if (isBusy(from.getUUID())) return "ygocraft.challenge.error.you_in_duel";
+        if (isBusy(to.getUUID())) return "ygocraft.challenge.error.target_in_duel";
         if (!readiness(from, true).canDuel()) return "ygocraft.deck.error.duel_refused";   // on prévient avant d'envoyer le défi
         long now = from.level().getServer().getTickCount();
         challenges.put(to.getUUID(), new Challenge(from.getUUID(), now + CHALLENGE_TTL_TICKS, true));

@@ -66,7 +66,8 @@ public final class DiskLobbyManager {
             if (key != null) host.sendSystemMessage(Component.translatable(key, chosen.getFirst().getName()), true);
             return;
         }
-        if (dm.isBusy(host.getUUID()) || hostOf.containsKey(host.getUUID())) { feedback(host, "ygocraft.command.error.busy"); return; }
+        if (dm.isBusy(host.getUUID())) { feedback(host, "ygocraft.challenge.error.you_in_duel"); return; }
+        if (hostOf.containsKey(host.getUUID())) { feedback(host, "ygocraft.command.error.busy"); return; }
         if (!dm.readiness(host, true).canDuel()) { feedback(host, "ygocraft.deck.error.duel_refused"); return; }
         DuelLobby lobby = new DuelLobby(DuelLobby.Mode.TAG);
         lobby.join(host.getUUID(), host.getName().getString());

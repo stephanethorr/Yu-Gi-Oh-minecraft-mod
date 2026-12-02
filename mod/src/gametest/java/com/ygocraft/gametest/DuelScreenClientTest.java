@@ -256,6 +256,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickButton("ygocraft.ui.cancel"));
             }
             ctx.takeScreenshot("04_apres_invocation");
+            realitySection(ctx, world);
             // main sans monstre de Niveau 4 ou moins (tirage aléatoire) : on invoquera à un tour suivant
             if (!summoned) System.out.println("[YGOCraft test] pas de monstre invocable dans la main de départ");
 
@@ -672,6 +673,32 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             // ---------------------------------------------------------------- commandes d'administration (en dernier : remplit la collection)
             adminCommandsSection(world);
         }
+    }
+
+    /**
+     * Fond transparent (réglage) et « retour à la réalité » : la touche Défier ferme l'écran de duel sans arrêter le
+     * duel (bandeau + petit terrain en haut de l'écran), puis la même touche y ramène.
+     */
+    private static void realitySection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.runOnClient(mc -> com.ygocraft.mod.client.ClientConfig.save(com.ygocraft.mod.client.ClientConfig.current().withTransparentDuel(true)));
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("04b_fond_transparent");
+        ctx.runOnClient(mc -> com.ygocraft.mod.client.ClientConfig.save(com.ygocraft.mod.client.ClientConfig.current().withTransparentDuel(false)));
+        String duelId = YgoClientNetworking.DUEL.duelId();
+        ctx.getInput().pressKey(com.ygocraft.mod.client.challenge.ChallengeKeys.challenge);
+        ctx.waitTicks(10);
+        if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof DuelScreen))
+            throw new AssertionError("La touche Défier n'a pas fermé l'écran de duel");
+        if (!com.ygocraft.mod.client.screen.DuelAwayHud.away()) throw new AssertionError("Pas en mode « retour à la réalité »");
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("04c_retour_a_la_realite");
+        boolean running = world.getServer().computeOnServer(server -> com.ygocraft.mod.duel.DuelManager.get().isRunning(duelId));
+        if (!running) throw new AssertionError("Le duel s'est arrêté en sortant de l'écran");
+        ctx.getInput().pressKey(com.ygocraft.mod.client.challenge.ChallengeKeys.challenge);
+        ctx.waitForScreen(DuelScreen.class);
+        if (com.ygocraft.mod.client.screen.DuelAwayHud.away()) throw new AssertionError("Toujours « dans la réalité » après être revenu");
+        if (!duelId.equals(YgoClientNetworking.DUEL.duelId())) throw new AssertionError("Revenu dans un autre duel");
+        ctx.waitTicks(5);
     }
 
     /** Réglage « cartes pixellisées » : activé par défaut (scan de 64 px de large), désactivable, puis réactivé. */

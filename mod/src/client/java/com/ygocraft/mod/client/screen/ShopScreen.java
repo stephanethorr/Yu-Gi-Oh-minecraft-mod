@@ -55,6 +55,8 @@ public final class ShopScreen extends Screen {
         this.contents = null;
         this.focusedCard = 0;
         this.openingStart = System.currentTimeMillis();
+        this.tearPlayed = false;
+        this.soundsPlayed.clear();
         this.state = new Message.ShopState(false, o.wallet(), state.items(), "");
     }
 
@@ -204,21 +206,40 @@ public final class ShopScreen extends Screen {
         g.fill(cx - u / 2, top + 3 * u, cx + u / 2, top + 5 * u, dark);
     }
 
-    /** Révélation progressive : chaque carte se retourne (aplatissement puis réapparition) toutes les 320 ms. */
+    /** Intro d'un paquet seul (effets activés) : il tremble, puis se déchire par le haut. */
+    private static final long INTRO_MS = 750, TEAR_AT = 480;
+    private boolean tearPlayed;
+    private final java.util.Set<Integer> soundsPlayed = new java.util.HashSet<>();
+
+    /**
+     * Révélation progressive : le paquet tremble et se déchire, puis chaque carte se retourne (aplatissement puis
+     * réapparition) toutes les 320 ms. Super Rare et au-dessus : un son propre à la rareté ; Ultra / Secret Rare :
+     * éclair blanc, rayons de lumière, rebond de la carte et étincelles. Sans le réglage « Sons et animations » :
+     * tout est montré d'un coup, sans son.
+     */
     private void drawOpening(GuiGraphicsExtractor g) {
         if (opening.packs() > 1) { drawBulkOpening(g); return; }
         List<Message.OpenedCard> cards = opening.cards();
-        long elapsed = System.currentTimeMillis() - openingStart;
+        boolean fx = ClientFx.on();
+        long now = System.currentTimeMillis();
+        long elapsed = fx ? now - openingStart : 3_600_000;
+        long intro = fx && openingStart != 0 ? INTRO_MS : 0;
+        if (elapsed < intro) { drawPackIntro(g, elapsed); return; }
+        elapsed -= intro;
         int cols = Math.min(cards.size(), 9);
         int rows = (cards.size() + cols - 1) / cols;
         int cardW = Math.min((width - 40 - panelW()) / cols - 8, (int) ((height - 110) / rows / (86.0 / 59.0)) - 4);
         int cardH = (int) Math.round(cardW * 86.0 / 59.0);
         int gridW = cols * (cardW + 8) - 8, left = (width - panelW() - 8 - gridW) / 2, top = 40;
+        com.ygocraft.core.booster.RevealTier loudest = com.ygocraft.core.booster.RevealTier.NONE;
+        float flash = 0;
         for (int i = 0; i < cards.size(); i++) {
             Message.OpenedCard c = cards.get(i);
             Rect r = new Rect(left + (i % cols) * (cardW + 8), top + (i / cols) * (cardH + 22), cardW, cardH);
             long t = elapsed - (i + 1) * REVEAL_MS;            // < 0 : pas encore retournée
             if (t < 0) { drawBack(g, r); continue; }
+            var tier = com.ygocraft.core.booster.RevealTier.of(c.rarity());
+            if (t >= FLIP_MS / 2 && soundsPlayed.add(i) && tier.ordinal() > loudest.ordinal()) loudest = tier;
             cardHits.add(new CardHit(r, c.cardId()));          // retournée : survol / clic = détail
             if (t < FLIP_MS) {                                 // retournement : la carte s'affine puis s'élargit
                 float k = Math.abs(1f - 2f * t / FLIP_MS);
@@ -228,12 +249,27 @@ public final class ShopScreen extends Screen {
                 continue;
             }
             int glow = rarityColor(c.rarity());
+            long since = t - FLIP_MS;                          // ms depuis que la carte est face visible
+            if (fx && tier.veryRare()) {                       // rayons de lumière derrière la carte
+                int a = since < 900 ? 0x70 : 0x30;
+                ClientFx.rays(g, r.x() + r.w() / 2f, r.y() + r.h() / 2f, r.h() * (since < 900 ? 1.1f : 0.85f),
+                        tier == com.ygocraft.core.booster.RevealTier.SECRET ? 16 : 12, now / 1400f + i, (a << 24) | (glow & 0xFFFFFF));
+                if (since < 450) flash = Math.max(flash, 1f - since / 450f);
+            }
             boolean shiny = !c.rarity().equals("common") && !c.rarity().contains("short_print");
             if (shiny) {
-                int pulse = (int) (120 + 100 * Math.sin((System.currentTimeMillis() + i * 90) / 160.0));
+                int pulse = (int) (120 + 100 * Math.sin((now + i * 90) / 160.0));
                 g.fill(r.x() - 4, r.y() - 4, r.x() + r.w() + 4, r.y() + r.h() + 4, (pulse << 24) | (glow & 0xFFFFFF));
             }
-            drawCard(g, c.cardId(), r, true);
+            Rect shown = r;
+            if (fx && tier.veryRare() && since < 500) {        // la carte « saute » vers le joueur
+                float s2 = 1f + 0.22f * (float) Math.sin(Math.PI * since / 500.0);
+                int w = Math.round(r.w() * s2), h = Math.round(r.h() * s2);
+                shown = new Rect(r.x() - (w - r.w()) / 2, r.y() - (h - r.h()) / 2, w, h);
+            }
+            drawCard(g, c.cardId(), shown, true);
+            if (fx && tier != com.ygocraft.core.booster.RevealTier.NONE)
+                ClientFx.sparkles(g, r.x(), r.y(), r.w(), r.h(), now, glow, tier.veryRare() ? 22 : 8, (int) c.cardId() + i);
             Component rar = Component.translatable("ygocraft.rarity." + c.rarity());
             float s = Math.min(1f, (r.w() + 6) / (float) Math.max(1, font.width(rar)));
             g.pose().pushMatrix();
@@ -242,8 +278,40 @@ public final class ShopScreen extends Screen {
             g.centeredText(font, rar, 0, 0, glow);
             g.pose().popMatrix();
         }
+        ClientFx.play(loudest);                                // un seul son par image (le plus rare), même si on saute
+        if (flash > 0) {                                       // éclair blanc d'une carte très rare
+            g.nextStratum();
+            g.fill(0, 0, width, height, ((int) (flash * 0xA0) << 24) | 0xFFFFFF);
+        }
         boolean done = elapsed > (cards.size() + 1) * REVEAL_MS + FLIP_MS;
         openingFooter(g, done);
+    }
+
+    /** Le paquet au centre : il tremble de plus en plus, puis le haut se déchire et s'envole. */
+    private void drawPackIntro(GuiGraphicsExtractor g, long t) {
+        Message.ShopItem item = state.items().stream().filter(it -> it.id().equals(opening.boosterId())).findFirst().orElse(null);
+        int ph = Math.min(height - 80, 200), pw = (int) Math.round(ph * 0.62);
+        int cx = (width - panelW() - 8) / 2, x = cx - pw / 2, y = (height - ph) / 2;
+        float shake = Math.min(1f, t / (float) TEAR_AT);
+        int dx = t < TEAR_AT ? Math.round((float) Math.sin(t / 18.0) * 4 * shake) : 0;
+        Rect pack = new Rect(x + dx, y, pw, ph);
+        if (t < TEAR_AT) {
+            if (item != null) drawPack(g, item, pack); else drawBack(g, pack);
+            return;
+        }
+        if (!tearPlayed) { tearPlayed = true; ClientFx.packTear(); }
+        float k = (t - TEAR_AT) / (float) (INTRO_MS - TEAR_AT);       // 0 → 1
+        int strip = Math.max(8, ph / 6), lift = Math.round(k * k * (ph * 0.9f));
+        g.enableScissor(pack.x(), pack.y() + strip, pack.x() + pack.w(), pack.y() + pack.h());   // bas du paquet
+        if (item != null) drawPack(g, item, pack); else drawBack(g, pack);
+        g.disableScissor();
+        Rect top = new Rect(pack.x() + Math.round(k * 30), pack.y() - lift, pack.w(), pack.h());   // le haut s'envole
+        g.enableScissor(top.x(), top.y(), top.x() + top.w(), top.y() + strip);
+        if (item != null) drawPack(g, item, top); else drawBack(g, top);
+        g.disableScissor();
+        int glowA = (int) (0xC0 * (1 - k));                    // lumière qui sort du paquet ouvert
+        g.fillGradient(pack.x() + 4, pack.y() + strip - 30, pack.x() + pack.w() - 4, pack.y() + strip + 6,
+                0x00FFF3C0, (glowA << 24) | 0xFFF3C0);
     }
 
     /** Fin d'ouverture : « Encore » (même quantité, si le solde le permet) et « Retour » ; sinon l'aide « cliquer pour tout révéler ». */
@@ -295,7 +363,7 @@ public final class ShopScreen extends Screen {
      */
     private void drawBulkOpening(GuiGraphicsExtractor g) {
         List<BulkEntry> entries = aggregate(opening.cards());
-        long elapsed = System.currentTimeMillis() - openingStart;
+        long elapsed = ClientFx.on() ? System.currentTimeMillis() - openingStart : 3_600_000;   // sans animations : tout d'un coup
         g.text(font, Component.translatable("ygocraft.shop.bulk_summary", opening.packs(), opening.cards().size(), entries.size()),
                 12, 26, TEXT, true);
         int areaW = width - panelW() - 8 - 24, areaH = height - 44 - 40, gap = 4, n = entries.size();
@@ -315,11 +383,18 @@ public final class ShopScreen extends Screen {
             Rect r = new Rect(left + (i % cols) * (cw + gap), top + (i / cols) * (ch + gap), cw, ch);
             if (elapsed < (i + 1) * BULK_REVEAL_MS) { drawBack(g, r); continue; }
             cardHits.add(new CardHit(r, e.cardId()));
+            var tier = com.ygocraft.core.booster.RevealTier.of(e.rarity());
+            if (i == 0 && soundsPlayed.add(0)) ClientFx.play(tier);     // les plus rares d'abord : un seul son, le meilleur
+            if (ClientFx.on() && tier.veryRare())
+                ClientFx.rays(g, r.x() + r.w() / 2f, r.y() + r.h() / 2f, r.h() * 0.8f, 10, System.currentTimeMillis() / 1400f + i,
+                        0x40000000 | (rarityColor(e.rarity()) & 0xFFFFFF));
             if (rarityRank(e.rarity()) < 9) {                          // halo des raretés
                 int glow = rarityColor(e.rarity());
                 g.fill(r.x() - 2, r.y() - 2, r.x() + r.w() + 2, r.y() + r.h() + 2, 0xA0000000 | (glow & 0xFFFFFF));
             }
             drawCard(g, e.cardId(), r, false);
+            if (ClientFx.on() && tier != com.ygocraft.core.booster.RevealTier.NONE)
+                ClientFx.sparkles(g, r.x(), r.y(), r.w(), r.h(), System.currentTimeMillis(), rarityColor(e.rarity()), tier.veryRare() ? 10 : 4, (int) e.cardId());
             if (e.count() > 1) { badges.add(r); badgeOf.add(e); }
         }
         g.nextStratum();                                               // les pastilles recouvrent vraiment les cartes

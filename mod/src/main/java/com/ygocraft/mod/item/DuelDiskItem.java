@@ -24,7 +24,7 @@ public final class DuelDiskItem extends Item {
         if (!(player instanceof ServerPlayer from) || !(target instanceof ServerPlayer to)) return InteractionResult.PASS;
         String key = DuelManager.get().challengeWithDisk(from, to);
         if (key != null) {
-            Component msg = Component.translatable(key);
+            Component msg = Component.translatable(key, to.getName());
             if (key.contains(".error.")) from.sendSystemMessage(msg.copy().withStyle(s -> s.withColor(0xFF5555)));
             else from.sendSystemMessage(msg);
         }

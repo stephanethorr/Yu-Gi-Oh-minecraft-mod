@@ -22,6 +22,7 @@ public final class YgoCraftClient implements ClientModInitializer {
         com.ygocraft.mod.client.render.DuelistRenderer.init();
         com.ygocraft.mod.client.challenge.ChallengeKeys.init();
         com.ygocraft.mod.client.screen.WalletHud.init();
+        com.ygocraft.mod.client.screen.DuelAwayHud.init();        // bandeau « duel en cours » hors de l'écran de duel
         com.ygocraft.mod.client.ClientConfig.load();                 // config/ygocraft/client.json
     }
 }
