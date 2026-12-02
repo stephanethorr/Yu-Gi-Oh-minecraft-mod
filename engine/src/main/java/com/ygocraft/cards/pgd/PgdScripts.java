@@ -34,6 +34,12 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Life, Book of Taiyou, Secret Pass to the Treasures, Timidity, Dark Designator, Reasoning, Different Dimension Capsule,
  * Hieroglyph Lithograph, Terraforming, Metamorphosis, Royal Tribute, Reversal Quiz, Question, Book of Moon, Pyramid
  * Energy.</p>
+ *
+ * <p>Lot B (24e-3) — les 25 Pièges : Ordeal of a Traveler, Bottomless Shifting Sand, Needle Wall, Coffin Seller, Narrow
+ * Pass, Nightmare Wheel (Continus) ; Tutan Mask, Curse of Royal, Barrel Behind the Door, Trap of Board Eraser
+ * (Contre-Pièges) ; Ring of Destruction, Needle Ceiling, Statue of the Wicked, Dark Coffin, Trap Dustshoot, Pyro Clock of
+ * Destiny, Reckless Greed, Pharaoh's Treasure, Curse of Aging, Raigeki Break, Disturbance Strategy, Rite of Spirit, Non
+ * Aggression Area, D. Tribe, Rope of Life (Normaux).</p>
  */
 public final class PgdScripts {
     private PgdScripts() {}
@@ -45,6 +51,330 @@ public final class PgdScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
+        registerBatchB(r);
+    }
+
+    public static final com.ygocraft.engine.card.CardData WICKED_TOKEN = com.ygocraft.engine.card.CardData.monster(65810490L,
+            "Wicked Token", new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                    com.ygocraft.engine.card.Attribute.DARK, MonsterRace.FIEND, 4, 1000, 1000), "");
+
+    static void registerBatchB(CardScriptRegistry r) {
+        // ---------------------------------------------------------------- Pièges Continus
+
+        // Ordeal of a Traveler — When an opponent's monster declares an attack: Your opponent chooses 1 random card in your
+        // hand and calls the type of the card (Monster, Spell, or Trap), and if they call it wrong, return the attacking
+        // monster to the hand. (L'adversaire annonce avant le tirage : il ne voit pas la carte avant, c'est équivalent.)
+        add(r, new SimpleScript(39537362L, List.of(activate(),
+                EffectDefinition.builder("ordeal", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.AttackDeclared a
+                                && ctx.state().card(a.attackerUid()) != null && ctx.state().card(a.attackerUid()).controller() == ctx.opponent())
+                        .condition(ctx -> handSize(ctx) > 0)
+                        .resolve(ctx -> {
+                            CardInstance attacker = ctx.attacker();
+                            List<CardInstance> hand = ctx.state().player(ctx.controller()).hand();
+                            if (!faceUpOnField(ctx.source()) || hand.isEmpty() || attacker == null
+                                    || attacker.zone() != ZoneType.MONSTER_ZONE) return;
+                            int call = ctx.chooseOption(ctx.opponent(), "ygocraft.select.call_card_type",
+                                    List.of("ygocraft.option.card_monster", "ygocraft.option.card_spell", "ygocraft.option.card_trap"));
+                            CardInstance shown = hand.get(ctx.randomIndex(hand.size()));
+                            ctx.reveal(shown);
+                            if (cardType(shown) != call) ctx.returnToHand(attacker);
+                        }).build())));
+
+        // Bottomless Shifting Sand — At the end of your opponent's turn, destroy the face-up monster(s) with the highest ATK
+        // on the field. During your own Standby Phase, if you have 4 or less cards in your hand, this card is destroyed.
+        add(r, new SimpleScript(76532077L, List.of(activate(),
+                EffectDefinition.builder("sand", EffectType.TRIGGER).oncePerTurn()
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
+                                && ctx.state().turnPlayer() == ctx.opponent())
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            List<CardInstance> up = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
+                            int best = up.stream().mapToInt(ctx::effectiveAtk).max().orElse(-1);
+                            up.stream().filter(m -> ctx.effectiveAtk(m) == best).toList().forEach(ctx::destroy);
+                        }).build(),
+                EffectDefinition.builder("sinking", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && handSize(ctx) <= 4)
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.destroy(ctx.source()); }).build())));
+
+        // Needle Wall — Once per turn, during your Standby Phase: Roll a six-sided die. Treat your opponent's Main Monster
+        // Zones as numbers 1-5, counting from your right, and destroy the monster that is in the same Main Monster Zone as
+        // the result. If the result is 6, roll again. (Zone n = n-ième zone de l'adversaire en partant de SA gauche.)
+        add(r, new SimpleScript(38299233L, List.of(activate(),
+                EffectDefinition.builder("needles", EffectType.TRIGGER).oncePerTurn().when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            int die = ctx.rollDie();
+                            while (die == 6) die = ctx.rollDie();
+                            int zone = die - 1;
+                            for (CardInstance m : List.copyOf(ctx.state().player(ctx.opponent()).monsters()))
+                                if (m.sequence() == zone) ctx.destroy(m);
+                        }).build())));
+
+        // Coffin Seller — Each time a monster(s) is sent to your opponent's GY: Inflict 300 damage to your opponent.
+        add(r, new SimpleScript(65830223L, List.of(activate(),
+                EffectDefinition.builder("coffin", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD
+                                && ctx.state().card(m.uid()) != null && ctx.state().card(m.uid()).data.isMonster()
+                                && ctx.state().card(m.uid()).owner == ctx.opponent() && ctx.state().card(m.uid()).zone() == ZoneType.GRAVEYARD)
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.inflictDamage(ctx.opponent(), 300); }).build())));
+
+        // Narrow Pass — This card can only be activated when both players have 2 monsters or less on their respective sides
+        // of the field. Both players can only Normal Summon up to 2 additional monsters on their sides of the field.
+        // (Compté depuis la résolution de l'activation : Invocations Normales et par Sacrifice ; les Poses ne comptent pas.)
+        add(r, new SimpleScript(40172183L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).monsters().size() <= 2
+                                && ctx.state().player(ctx.opponent()).monsters().size() <= 2)
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            for (int p = 0; p < 2; p++) ctx.setCardCounter(ctx.source(), "pass" + p, ctx.normalSummonCount(p) + 1);
+                        }).build(),
+                EffectDefinition.builder("pass", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_NORMAL_SUMMON, (ctx, c) -> {
+                    int base = ctx.cardCounter(ctx.source(), "pass" + c.controller());
+                    return base > 0 && ctx.normalSummonCount(c.controller()) - (base - 1) >= 2;
+                }).build())));
+
+        // Nightmare Wheel — Activate this card by targeting 1 monster your opponent controls; it cannot attack or change its
+        // battle position. When it leaves the field, destroy this card. Once per turn, during your Standby Phase: Inflict
+        // 500 damage to your opponent. That monster must be on the field to activate and to resolve this effect.
+        add(r, new SimpleScript(54704216L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !faceUpOnField(ctx.source())) return;
+                            ctx.setCardCounter(ctx.source(), "wheel", t.uid);
+                            ctx.setCardCounter(ctx.source(), "wheel_inc", t.incarnation() + 1);
+                        }).build(),
+                EffectDefinition.builder("no_attack", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_ATTACK, PgdScripts::boundByWheel).build(),
+                EffectDefinition.builder("no_position", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_CHANGE_POSITION, PgdScripts::boundByWheel).build(),
+                EffectDefinition.builder("broken", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
+                                && m.uid() != 0 && m.uid() == ctx.cardCounter(ctx.source(), "wheel"))
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.destroy(ctx.source()); }).build(),
+                EffectDefinition.builder("spin", EffectType.TRIGGER).oncePerTurn()
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && wheelMonster(ctx) != null)
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source()) && wheelMonster(ctx) != null) ctx.inflictDamage(ctx.opponent(), 500); })
+                        .build())));
+
+        // ---------------------------------------------------------------- Contre-Pièges
+
+        // Tutan Mask — When a Spell/Trap Card is activated that targets exactly 1 Zombie monster on the field (and no other
+        // cards): Negate the activation, and if you do, destroy it.
+        add(r, spell(3149764L, ctx -> {
+            CardInstance t = soleTarget(ctx);
+            return t != null && t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp() && ctx.race(t) == MonsterRace.ZOMBIE;
+        }, Targeting.NONE, ctx -> ctx.negateActivation(ctx.respondingTo())));
+
+        // Curse of Royal — Negate the activation and the effect of a Spell or Trap Card that includes the effect of
+        // destroying 1 Spell or Trap Card and destroy it. (Comme la référence EDOPro : une Magie / un Piège qui cible
+        // exactement 1 Magie / Piège sur le Terrain pour le détruire.)
+        add(r, spell(2926176L, ctx -> {
+            CardInstance t = soleTarget(ctx);
+            return t != null && ctx.respondingTo().effect().destroysTargets()
+                    && (t.zone() == ZoneType.SPELL_TRAP_ZONE || t.zone() == ZoneType.FIELD_ZONE) && !t.data.isMonster();
+        }, Targeting.NONE, ctx -> ctx.negateActivation(ctx.respondingTo())));
+
+        // Barrel Behind the Door — Activate only when a card's effect that would inflict damage to you is activated. Your
+        // opponent takes the damage instead. (Pas contre l'effet d'une Magie / d'un Piège déjà sur le Terrain qui n'est
+        // pas son activation, comme la référence EDOPro.)
+        add(r, SimpleScript.of(78783370L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> damageEffectAgainst(ctx, ctx.controller()))
+                .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.redirectDamage(ctx.respondingTo(), ctx.controller()); }).build()));
+
+        // Trap of Board Eraser — You can only activate this card when an effect that inflicts damage to your Life Points is
+        // activated (except Battle Damage). Negate the Effect Damage you receive and your opponent then selects 1 card from
+        // his/her hand and discards it.
+        add(r, SimpleScript.of(3055837L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> damageEffectAgainst(ctx, ctx.controller()) && !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
+                    List<CardInstance> chosen = hand.isEmpty() ? List.of()
+                            : ctx.select(ctx.opponent(), "ygocraft.select.board_eraser_discard", hand, 1, 1);
+                    if (ctx.respondingTo() != null) ctx.negateDamage(ctx.respondingTo(), ctx.controller());
+                    chosen.forEach(ctx::discard);
+                }).build()));
+
+        // ---------------------------------------------------------------- Pièges Normaux
+
+        // Ring of Destruction — During your opponent's turn: Target 1 face-up monster your opponent controls whose ATK is
+        // less than or equal to their LP; destroy that face-up monster, and if you do, take damage equal to its original
+        // ATK, then inflict damage to your opponent, equal to the damage you took. You can only activate 1 "Ring of
+        // Destruction" per turn.
+        add(r, SimpleScript.of(83555666L, EffectDefinition.builder("activate", CARD_ACTIVATION).hardOncePerTurn()
+                .inflictsDamage(EffectParts.DamageThreat.BOTH)
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.opponent())
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && c.controller() == ctx.opponent()
+                        && ctx.effectiveAtk(c) <= ctx.state().player(ctx.opponent()).lifePoints()))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                    int original = Math.max(0, t.data.monster().atk());
+                    if (!ctx.destroy(t)) return;
+                    var me = ctx.state().player(ctx.controller());
+                    int before = me.lifePoints();
+                    ctx.inflictDamage(ctx.controller(), original);
+                    int taken = before - me.lifePoints();
+                    if (taken > 0 && me.lifePoints() > 0) ctx.inflictDamage(ctx.opponent(), taken);
+                }).build()));
+
+        // Needle Ceiling — When there are 4 or more monsters on the field: Destroy all face-up monsters.
+        add(r, spell(38411870L, ctx -> ctx.state().monstersOnField().size() >= 4
+                        && ctx.state().monstersOnField().stream().anyMatch(CardInstance::isFaceUp), Targeting.NONE,
+                ctx -> ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList().forEach(ctx::destroy)));
+
+        // Statue of the Wicked — When this face-down card is destroyed and sent to the Graveyard, Special Summon 1 "Wicked
+        // Token" (Fiend-Type/DARK/Level 4/ATK 1000/DEF 1000) on your side of the field. (Pas d'effet à l'activation : la
+        // carte ne s'active pas.)
+        add(r, SimpleScript.of(65810489L, EffectDefinition.builder("wicked", EffectType.TRIGGER).specialSummons()
+                .when(PgdScripts::destroyedWhileSet)
+                .resolve(ctx -> {
+                    if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    BattlePosition pos = ctx.chooseOption(ctx.controller(), "ygocraft.select.position",
+                            List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
+                    ctx.specialSummonToken(WICKED_TOKEN, ctx.controller(), pos);
+                }).build()));
+
+        // Dark Coffin — When this face-down card is destroyed and sent to the Graveyard, your opponent selects and executes
+        // 1 of the following effects: ● Discard 1 random card in their hand. ● Select 1 monster on their side of the field
+        // and destroy it.
+        add(r, SimpleScript.of(1804528L, EffectDefinition.builder("coffin", EffectType.TRIGGER)
+                .when(PgdScripts::destroyedWhileSet)
+                .resolve(ctx -> {
+                    var them = ctx.state().player(ctx.opponent());
+                    boolean hand = !them.hand().isEmpty(), monsters = !them.monsters().isEmpty();
+                    if (!hand && !monsters) return;
+                    int choice = hand && monsters ? ctx.chooseOption(ctx.opponent(), "ygocraft.select.dark_coffin",
+                            List.of("ygocraft.option.coffin_discard", "ygocraft.option.coffin_destroy")) : hand ? 0 : 1;
+                    if (choice == 0) { ctx.discardRandom(ctx.opponent(), 1); return; }
+                    ctx.select(ctx.opponent(), "ygocraft.select.dark_coffin_destroy", them.monsters(), 1, 1).forEach(ctx::destroy);
+                }).build()));
+
+        // Trap Dustshoot — Activate only if your opponent has 4 or more cards in their hand. Look at your opponent's hand,
+        // select 1 Monster Card in it, and return that card to its owner's Deck. (Le reste de la main est montré ensuite.)
+        add(r, spell(64697231L, ctx -> ctx.state().player(ctx.opponent()).hand().size() >= 4, Targeting.NONE, ctx -> {
+            List<CardInstance> hand = List.copyOf(ctx.state().player(ctx.opponent()).hand());
+            if (hand.isEmpty()) return;
+            List<CardInstance> monsters = hand.stream().filter(c -> c.data.isMonster()).toList();
+            List<CardInstance> chosen = ctx.selectRevealed("ygocraft.select.dustshoot", monsters, 1, 1);
+            for (CardInstance c : hand) if (!c.data.isMonster()) ctx.reveal(c);
+            for (CardInstance c : chosen) {
+                ctx.sendToDeckTop(c);
+                ctx.shuffleDeck(c.owner);
+            }
+        }));
+
+        // Pyro Clock of Destiny — Move the turn count forward by 1 turn. The turn in which this card is activated continues
+        // as normal. (Il faut un compte de tours en cours — Swords of Revealing Light, Lightforce Sword, Steel Scorpion ;
+        // s'il y en a plusieurs, le joueur choisit lequel avancer, comme dans la référence EDOPro.)
+        add(r, spell(1082946L, ctx -> !ctx.turnCountHolders().isEmpty(), Targeting.NONE, ctx -> {
+            List<CardInstance> holders = ctx.turnCountHolders();
+            if (holders.isEmpty()) return;
+            int i = ctx.chooseOption(ctx.controller(), "ygocraft.select.pyro_clock", holders.stream().map(c -> "card:" + c.data.id()).toList());
+            ctx.advanceTurnCount(i);
+        }));
+
+        // Reckless Greed — Draw 2 cards and skip your next 2 Draw Phases.
+        add(r, spell(37576645L, ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2, Targeting.NONE, ctx -> {
+            ctx.draw(ctx.controller(), 2);
+            ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
+            ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
+        }));
+
+        // Pharaoh's Treasure — Shuffle this card face-up into your Deck. If you draw this face-up card that was added to the
+        // Deck by this effect: Send it to the GY, then target 1 card in your GY, except this card; add that target to your
+        // hand. (Effet obligatoire au moment de la pioche ; la cible est choisie à l'activation.)
+        add(r, new SimpleScript(63571750L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                    if (!ctx.source().zone().isOnField()) return;
+                    CardInstance inDeck = ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner);
+                    if (inDeck != null && inDeck.zone() == ZoneType.DECK) ctx.setCardCounter(inDeck, "treasure", 1);
+                }).build(),
+                EffectDefinition.builder("treasure", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardDrawn d && d.uid() == ctx.source().uid
+                                && ctx.source().zone() == ZoneType.HAND && ctx.previousCardCounter(ctx.source(), "treasure") == 1)
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c != ctx.source()))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.source().zone() != ZoneType.HAND || !ctx.isStillValidTarget(t)) return;
+                            ctx.sendToGraveyard(ctx.source());
+                            if (ctx.source().zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(t)) ctx.returnToHand(t);
+                        }).build())));
+
+        // Curse of Aging — Discard 1 card from your hand. Decrease the ATK and DEF of all monsters on your opponent's side of
+        // the field by 500 points until the end of the turn this card is activated. (Défausse = coût ; monstres face recto.)
+        add(r, SimpleScript.of(41398771L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> ctx.state().player(ctx.opponent()).monsters().stream().anyMatch(CardInstance::isFaceUp))
+                .cost(discardOne())
+                .resolve(ctx -> {
+                    for (CardInstance m : List.copyOf(ctx.state().player(ctx.opponent()).monsters()))
+                        if (m.isFaceUp()) ctx.modifyStatsUntil(m, -500, -500, EffectContext.Until.END_OF_TURN);
+                }).build()));
+
+        // Raigeki Break — Discard 1 card, then target 1 card on the field; destroy it.
+        add(r, SimpleScript.of(4178474L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysTargets()
+                .cost(discardOne())
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c != ctx.source()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+
+        // Disturbance Strategy — Your opponent shuffles their entire hand into the Deck, then draws the same number of cards.
+        add(r, spell(77561728L, ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty(), Targeting.NONE, ctx -> {
+            List<CardInstance> hand = List.copyOf(ctx.state().player(ctx.opponent()).hand());
+            if (hand.isEmpty()) return;
+            int returned = 0;
+            for (CardInstance c : hand) {
+                ctx.sendToDeckTop(c);
+                if (c.zone() == ZoneType.DECK) returned++;
+            }
+            ctx.shuffleDeck(ctx.opponent());
+            ctx.draw(ctx.opponent(), returned);
+        }));
+
+        // Rite of Spirit — Target 1 "Gravekeeper's" monster in your GY; Special Summon that target. This card's activation
+        // and effect are unaffected by "Necrovalley".
+        add(r, new SimpleScript(30450531L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
+                                && c.data.isMonster() && isGravekeeper(c) && ctx.canBeSpecialSummoned(c)))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t)) return;
+                            ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
+                        }).build(),
+                EffectDefinition.builder("valley_proof", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.UNAFFECTED_BY_NECROVALLEY, (ctx, c) -> false).build())));
+
+        // Non Aggression Area — You can only activate this card during your Standby Phase. Discard 1 card from your hand.
+        // Your opponent cannot Normal Summon, Set and/or Special Summon during his/her next turn. (Défausse = coût.)
+        add(r, SimpleScript.of(76848240L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().phase() == Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
+                .cost(discardOne())
+                .resolve(ctx -> ctx.forbidSummonsDuringNextTurnOf(ctx.opponent())).build()));
+
+        // D. Tribe — All monsters on your side of the field are treated as Dragon-Type until the End Phase of this turn.
+        // (Les monstres face recto au moment de la résolution, comme la référence EDOPro.)
+        add(r, spell(2833249L, ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(CardInstance::isFaceUp),
+                Targeting.NONE, ctx -> {
+                    for (CardInstance m : List.copyOf(ctx.state().player(ctx.controller()).monsters()))
+                        if (m.isFaceUp()) ctx.changeRaceUntilEndOfTurn(m, MonsterRace.DRAGON);
+                }));
+
+        // Rope of Life — When a monster(s) is destroyed by battle and sent to your GY: Discard your entire hand (min.1), then
+        // target 1 of those monsters; Special Summon it, and if you do, it gains 800 ATK.
+        add(r, SimpleScript.of(93382620L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c != ctx.source()),
+                        ctx -> List.copyOf(ctx.state().player(ctx.controller()).hand()).forEach(ctx::discard)))
+                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
+                        && ctx.canBeSpecialSummoned(c) && justDestroyedByBattle(ctx, c)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t)) return;
+                    if (ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t))) ctx.modifyStats(t, 800, 0);
+                }).build()));
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -333,6 +663,58 @@ public final class PgdScripts {
     }
 
     // =========================================================================== outils
+
+    /** 0 = Monstre, 1 = Magie, 2 = Piège (ordre des options « ygocraft.option.card_* »). */
+    private static int cardType(CardInstance c) { return c.data.isMonster() ? 0 : c.data.isSpell() ? 1 : 2; }
+
+    /** La seule cible de l'activation d'une Magie / d'un Piège à laquelle on répond (null sinon). */
+    private static CardInstance soleTarget(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        if (link == null || link.effect().type() != CARD_ACTIVATION || link.source().data.isMonster() || link.targetUids().size() != 1) return null;
+        CardInstance t = ctx.state().card(link.targetUids().getFirst());
+        return t != null && t.incarnation() == link.targetIncarnations().getFirst() ? t : null;
+    }
+
+    /**
+     * Le maillon auquel on répond est un effet qui infligerait des dommages à {@code player} : effet de monstre ou
+     * activation d'une Magie / d'un Piège (pas l'effet d'une Magie / d'un Piège déjà face recto, référence EDOPro).
+     */
+    private static boolean damageEffectAgainst(EffectContext ctx, int player) {
+        var link = ctx.respondingTo();
+        if (link == null) return false;
+        if (!link.source().data.isMonster() && link.effect().type() != CARD_ACTIVATION) return false;
+        return ctx.wouldInflictDamage(link, player);
+    }
+
+    /** « When this face-down card is destroyed and sent to the Graveyard » (depuis le Terrain). */
+    private static boolean destroyedWhileSet(EffectContext ctx, DuelEvent e) {
+        CardInstance self = ctx.source();
+        return e instanceof DuelEvent.CardMoved m && m.uid() == self.uid && m.to() == ZoneType.GRAVEYARD && m.from().isOnField()
+                && self.zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(self) && !ctx.wasFaceUpWhenItLeftTheField(self);
+    }
+
+    /** Ce monstre vient d'être détruit au combat (événements qui ont ouvert cette fenêtre). */
+    private static boolean justDestroyedByBattle(EffectContext ctx, CardInstance c) {
+        return ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == c.uid);
+    }
+
+    private static boolean boundByWheel(EffectContext ctx, CardInstance c) {
+        int uid = ctx.cardCounter(ctx.source(), "wheel");
+        return uid != 0 && c.uid == uid && c.incarnation() + 1 == ctx.cardCounter(ctx.source(), "wheel_inc");
+    }
+
+    /** Le monstre de Nightmare Wheel, s'il est encore sur le Terrain. */
+    private static CardInstance wheelMonster(EffectContext ctx) {
+        CardInstance m = ctx.state().card(ctx.cardCounter(ctx.source(), "wheel"));
+        return m != null && m.zone() == ZoneType.MONSTER_ZONE && boundByWheel(ctx, m) ? m : null;
+    }
+
+    /** Coût « Défaussez 1 carte » (une autre carte que celle-ci). */
+    private static EffectParts.Cost discardOne() {
+        return EffectParts.Cost.choose("ygocraft.select.discard_cost",
+                ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
+                (ctx, chosen) -> chosen.forEach(ctx::discard));
+    }
 
     private static int rancherBonus(EffectContext ctx) {
         CardInstance m = ctx.equippedMonster(ctx.source());

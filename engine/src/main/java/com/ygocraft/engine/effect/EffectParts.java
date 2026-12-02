@@ -270,7 +270,14 @@ public final class EffectParts {
         /** un monstre concerné peut attaquer chaque monstre adverse une fois (Asura Priest) */
         ATTACKS_ALL_MONSTERS,
         /** les dommages de combat infligés par un monstre concerné sont divisés par 2 (Susa Soldier) */
-        HALVE_BATTLE_DAMAGE_DEALT
+        HALVE_BATTLE_DAMAGE_DEALT,
+        /** règle de la carte elle-même : son activation et son effet ne sont pas affectés par Necrovalley (Rite of Spirit) */
+        UNAFFECTED_BY_NECROVALLEY,
+        /**
+         * Narrow Pass : un joueur ne peut plus Invoquer Normalement les monstres concernés (filtre testé sur le monstre à
+         * Invoquer, encore dans la main) ; la Pose reste possible
+         */
+        NO_NORMAL_SUMMON
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -301,6 +308,18 @@ public final class EffectParts {
 
     /** {@code ctx} = contexte du maillon (source, contrôleur, cibles) ; vrai si l'effet détruirait un Piège de {@code player}. */
     public interface TrapThreat { boolean test(EffectContext ctx, int player); }
+
+    /**
+     * « Effet qui inflige des dommages » (catégorie de l'effet, connue dès son activation) : {@code ctx} = contexte du
+     * maillon (source, contrôleur, cibles) ; vrai si la résolution infligerait des dommages à {@code player}. Sert à
+     * Barrel Behind the Door et Trap of Board Eraser ; vérifié par le fuzz (tout maillon qui inflige des dommages le déclare).
+     */
+    public interface DamageThreat {
+        DamageThreat OPPONENT = (ctx, p) -> p == ctx.opponent();
+        DamageThreat CONTROLLER = (ctx, p) -> p == ctx.controller();
+        DamageThreat BOTH = (ctx, p) -> true;
+        boolean test(EffectContext ctx, int player);
+    }
 
     /** Effet appliqué après un combat où cette carte ({@code ctx.source()}) a été attaquée par {@code attacker}. */
     public interface AfterBeingAttacked { void apply(EffectContext ctx, CardInstance attacker); }

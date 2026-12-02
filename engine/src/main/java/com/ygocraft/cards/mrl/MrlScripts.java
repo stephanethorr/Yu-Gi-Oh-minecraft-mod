@@ -157,7 +157,7 @@ public final class MrlScripts {
                                     amount += b.amount();
                             ctx.setCostValue(amount);
                         }))
-                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build())));
+                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build())).inflictsDamage("mirror", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
     }
 
     /** Spear Cretin : chaque joueur choisit 1 monstre de son Cimetière (tous les choix d'abord), puis les Invocations. */
@@ -243,7 +243,7 @@ public final class MrlScripts {
                 .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.draw(ctx.controller(), 2)).build()));
         // Minar : … : inflict 1000 damage to your opponent.
         add(r, SimpleScript.of(32539892L, EffectDefinition.builder("minar", EffectType.TRIGGER)
-                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));
+                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()).inflictsDamage("minar", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Penguin Knight : sent directly from your Deck to the GY by an effect of your opponent: shuffle your GY into your
         // Deck to form a new Deck.
         add(r, SimpleScript.of(36039163L, EffectDefinition.builder("penguin", EffectType.TRIGGER)
@@ -252,9 +252,9 @@ public final class MrlScripts {
                     ctx.shuffleDeck(ctx.controller());
                 }).build()));
         // Ameba : when control of this face-up card shifts to your opponent, inflict 2000 damage to them (once while face-up).
-        add(r, controlShift(95174353L, "ameba", ctx -> ctx.inflictDamage(ctx.controller(), 2000)));
+        add(r, controlShift(95174353L, "ameba", ctx -> ctx.inflictDamage(ctx.controller(), 2000)).inflictsDamage("ameba", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Griggle : … increase your Life Points by 3000 (once while face-up).
-        add(r, controlShift(95744531L, "griggle", ctx -> ctx.gainLifePoints(ctx.source().owner, 3000)));
+        add(r, controlShift(95744531L, "griggle", ctx -> ctx.gainLifePoints(ctx.source().owner, 3000)).recoversLp("griggle", (ctx, p) -> p == ctx.source().owner));
         // Snatch Steal : Equip only to a monster your opponent controls. Take control of the equipped monster. During each
         // of your opponent's Standby Phases: They gain 1000 Life Points.
         add(r, new SimpleScript(45986603L, List.of(
@@ -356,7 +356,7 @@ public final class MrlScripts {
                             int total = mine.stream().mapToInt(ctx::effectiveAtk).sum();
                             mine.forEach(ctx::destroy);
                             ctx.inflictDamage(ctx.opponent(), total / 2);
-                        }).build())));
+                        }).build())).inflictsDamage("blast", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
     }
 
     /** Carte envoyée de la main / du Deck au Cimetière par un effet de l'adversaire de son propriétaire. */
@@ -393,9 +393,9 @@ public final class MrlScripts {
         add(r, summonTrap(15083728L, false));
         // Giant Germ : détruit au combat et envoyé au Cimetière : 500 de dommages, puis vous pouvez Invoquer Spécialement
         // autant de « Giant Germ » de votre Deck que voulu, en Attaque face recto.
-        add(r, swarm(GIANT_GERM, ctx -> ctx.inflictDamage(ctx.opponent(), 500), BattlePosition.FACE_UP_ATTACK));
+        add(r, swarm(GIANT_GERM, ctx -> ctx.inflictDamage(ctx.opponent(), 500), BattlePosition.FACE_UP_ATTACK).inflictsDamage("swarm", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Nimble Momonga : … gagnez 1000 LP, puis autant de « Nimble Momonga » que voulu, en Défense face verso.
-        add(r, swarm(NIMBLE_MOMONGA, ctx -> ctx.gainLifePoints(ctx.controller(), 1000), BattlePosition.FACE_DOWN_DEFENSE));
+        add(r, swarm(NIMBLE_MOMONGA, ctx -> ctx.gainLifePoints(ctx.controller(), 1000), BattlePosition.FACE_DOWN_DEFENSE).recoversLp("swarm", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Karate Man : You can double the original ATK of this card once per turn. If you used this effect, destroy this
         // card during the End Phase.
         add(r, SimpleScript.of(23289281L, EffectDefinition.builder("double", EffectType.IGNITION).oncePerTurn()
@@ -768,17 +768,17 @@ public final class MrlScripts {
         add(r, attributeField(18161786L, Attribute.DARK));    // Mystic Plasma Zone
 
         // Ookazi : Inflict 800 damage to your opponent.
-        add(r, spell(19523799L, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.inflictDamage(ctx.opponent(), 800)));
+        add(r, spell(19523799L, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.inflictDamage(ctx.opponent(), 800)).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Upstart Goblin : Draw 1 card, then your opponent gains 1000 LP.
         add(r, spell(70368879L, ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(), Targeting.NONE, ctx -> {
             ctx.draw(ctx.controller(), 1);
             ctx.gainLifePoints(ctx.opponent(), 1000);
-        }));
+        }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Mystical Space Typhoon : Target 1 Spell/Trap on the field; destroy that target. (Magie Jeu-Rapide)
         add(r, SimpleScript.of(5318639L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.notSelf())))
                 .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()).destroysTargets("activate"));
         // Giant Trunade : Return all Spell and Trap Cards on the field to the hand. (pas elle-même : elle se résout)
         add(r, spell(42703248L, ctx -> allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source()), Targeting.NONE,
                 ctx -> allSpellTraps(ctx).stream().filter(c -> c != ctx.source()).forEach(ctx::returnToHand)));

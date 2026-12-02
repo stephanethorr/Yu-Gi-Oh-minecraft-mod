@@ -70,10 +70,10 @@ public final class PsvScripts {
         add(r, spell(66719324L, Condition.ALWAYS, Targeting.NONE, ctx -> {
             ctx.gainLifePoints(ctx.controller(), 1000);
             ctx.gainLifePoints(ctx.opponent(), 1000);
-        }));
+        }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.BOTH));
         // Gift of The Mystical Elf — Increase your Life Points by 300 points for each monster on the field.
         add(r, spell(98299011L, Condition.ALWAYS, Targeting.NONE,
-                ctx -> ctx.gainLifePoints(ctx.controller(), 300 * ctx.state().monstersOnField().size())));
+                ctx -> ctx.gainLifePoints(ctx.controller(), 300 * ctx.state().monstersOnField().size())).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Buster Blader — Gains 500 ATK for each Dragon monster your opponent controls or is in their GY.
         // (les monstres face verso adverses ne comptent pas : leur Type n'est pas connu)
         add(r, SimpleScript.of(78193831L, EffectDefinition.builder("dragons", EffectType.CONTINUOUS)
@@ -174,7 +174,7 @@ public final class PsvScripts {
             CardInstance a = ctx.attacker();
             if (a != null && a.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE)
                 ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(a));
-        }));
+        }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Drill Bug — When this card inflicts Battle Damage to your opponent's Life Points, you can select 1 "Parasite
         // Paracide" card from your Deck, shuffle the Deck, and place "Parasite Paracide" on top of the Deck.
         add(r, SimpleScript.of(88733579L, EffectDefinition.builder("paracide", EffectType.TRIGGER).optional().canMissTiming()
@@ -198,12 +198,12 @@ public final class PsvScripts {
         // Points by 1000 points. Also, increase your Life Points by 500 points for each "Numinous Healer" card in your
         // Graveyard.
         add(r, spell(NUMINOUS_HEALER, PsvScripts::justTookDamage, Targeting.NONE, ctx ->
-                ctx.gainLifePoints(ctx.controller(), 1000 + 500 * copiesInGraveyard(ctx, NUMINOUS_HEALER))));
+                ctx.gainLifePoints(ctx.controller(), 1000 + 500 * copiesInGraveyard(ctx, NUMINOUS_HEALER))).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Attack and Receive — You can only activate this card when you take damage to your Life Points. Inflict 700 points
         // of damage to your opponent's Life Points. Also, inflict 300 points of damage to your opponent's Life Points for
         // each "Attack and Receive" card in your Graveyard.
         add(r, spell(ATTACK_AND_RECEIVE, PsvScripts::justTookDamage, Targeting.NONE, ctx ->
-                ctx.inflictDamage(ctx.opponent(), 700 + 300 * copiesInGraveyard(ctx, ATTACK_AND_RECEIVE))));
+                ctx.inflictDamage(ctx.opponent(), 700 + 300 * copiesInGraveyard(ctx, ATTACK_AND_RECEIVE))).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Minor Goblin Official — You can only activate this card when your opponent's Life Points are 3000 or less.
         // Inflict 500 points of damage to your opponent's Life Points during each of his/her Standby Phases.
         add(r, new SimpleScript(1918087L, List.of(
@@ -284,7 +284,7 @@ public final class PsvScripts {
                 if (m.position() == BattlePosition.FACE_DOWN_DEFENSE) ctx.flipWithoutEffect(m, BattlePosition.FACE_UP_DEFENSE);
             long effects = ctx.state().monstersOnField().stream().filter(ctx::isEffectMonster).count();
             if (effects > 0) ctx.inflictDamage(ctx.opponent(), (int) (500 * effects));
-        }));
+        }).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
     }
 
     /** Lot D : phases / tours sautés, Équipements particuliers, résurrections liées à une carte. */
@@ -361,7 +361,7 @@ public final class PsvScripts {
                             : ctx.select("ygocraft.select.set_from_hand", settable, 0, 1);   // « you can » : 0 ou 1
                     if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
                     toSet.forEach(ctx::setFromHand);
-                }).build()));
+                }).build()).destroysTargets("activate"));
         // Premature Burial — Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon
         // that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped
         // monster.
@@ -574,7 +574,7 @@ public final class PsvScripts {
                     if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;
                     if (t.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD) ctx.banish(t);
                     if (t.data.isTrap()) banishFromDecks(ctx, t.data.name());
-                }).build()));
+                }).build()).destroysTargets("activate"));
         // The Shallow Grave — Each player targets 1 monster in their own GY; each player Special Summons the target from
         // their GY in face-down Defense Position. (choix faits à la résolution, d'abord vous puis l'adversaire)
         add(r, summoningSpell(43434803L, ctx -> !shallowGraveChoices(ctx, ctx.controller()).isEmpty()
@@ -631,10 +631,10 @@ public final class PsvScripts {
                         }).build())));
         // Gust — You can activate this card when 1 or more of your Spell Cards are destroyed and sent from the field to the
         // Graveyard by a card effect your opponent controls. Destroy 1 Spell or Trap Card on the field.
-        add(r, destroyedByOpponentAnswer(73079365L, c -> c.data.isSpell()));
+        add(r, destroyedByOpponentAnswer(73079365L, c -> c.data.isSpell()).destroysTargets("activate"));
         // Driving Snow — You can only activate this card when 1 or more of your Trap Cards are destroyed and sent from the
         // field to the Graveyard by a card effect your opponent controls. Destroy 1 Spell or Trap Card on the field.
-        add(r, destroyedByOpponentAnswer(473469L, c -> c.data.isTrap()));
+        add(r, destroyedByOpponentAnswer(473469L, c -> c.data.isTrap()).destroysTargets("activate"));
     }
 
     /** Lot H : pioches et défausses suivies, verrous, attaques / cibles détournées. */
@@ -802,7 +802,7 @@ public final class PsvScripts {
                         .resolve(ctx -> {
                             CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
                             if (m != null) ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(m) / 2);
-                        }).build())));
+                        }).build())).recoversLp("drain", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Major Riot — You can activate this card when 1 or more of your monsters are returned from the field to your hand
         // by your opponent's effect. Return all Monster Cards on the field to their respective hands. Both players then
         // Special Summon from their hand the same number of Monster Cards in face-down Defense Position.
@@ -850,7 +850,7 @@ public final class PsvScripts {
                             ctx.inflictDamage(ctx.controller(), 1000);
                         }).build(),
                 EffectDefinition.builder("infest", EffectType.CONTINUOUS)
-                        .restriction(EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> c.controller() != ctx.source().owner).build())));
+                        .restriction(EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> c.controller() != ctx.source().owner).build())).inflictsDamage("drawn", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
     }
 
     private static List<CardInstance> mainZoneMonsters(EffectContext ctx) {

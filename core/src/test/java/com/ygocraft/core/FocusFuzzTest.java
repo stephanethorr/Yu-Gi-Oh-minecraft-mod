@@ -131,7 +131,9 @@ class FocusFuzzTest {
         refused.forEach((k, v) -> sb.append("\n  refus d'un effet proposé ×").append(v).append(" : ").append(k));
         problems.stream().distinct().limit(40).forEach(p -> sb.append("\n  ").append(p));
         UNDECLARED_SPECIAL.forEach(x -> sb.append("\n  Invocation Spéciale non déclarée (specialSummons()) : ").append(x));
-        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty(), "problèmes trouvés :" + sb);
+        UNDECLARED_DAMAGE.forEach(x -> sb.append("\n  dommages non déclarés (inflictsDamage()) : ").append(x));
+        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty(),
+                "problèmes trouvés :" + sb);
         assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
     }
 
@@ -245,14 +247,26 @@ class FocusFuzzTest {
     private static final Map<Integer, Object[]> LINKS = new java.util.HashMap<>();   // n° de maillon → {uid, clé}
     private static boolean summonedDuringResolution;
 
+    /**
+     * Invariant de catégorie : un effet de monstre ou l'activation d'une Magie / d'un Piège qui inflige des dommages
+     * doit être déclaré {@code inflictsDamage(…)} (ou {@code recoversLp(…)} si c'est un gain de LP inversé par Bad Reaction
+     * to Simochi ; sinon Barrel Behind the Door / Trap of Board Eraser ne le verraient pas).
+     */
+    static final java.util.Set<String> UNDECLARED_DAMAGE = new java.util.TreeSet<>();
+    private static final java.util.Set<Integer> DAMAGE_SOURCES = new java.util.HashSet<>();   // uid des sources de dommages d'effet
+
     static SubmitResult sub(DuelEngine e, int p, Action a) {
-        if (e.state().chain().isEmpty()) summonedDuringResolution = false;
+        if (e.state().chain().isEmpty()) {                       // (aussi : uid d'un duel précédent terminé en pleine chaîne)
+            summonedDuringResolution = false;
+            DAMAGE_SOURCES.clear();
+        }
         SubmitResult r = e.submit(p, a);
         if (!r.accepted()) return r;
         for (var ev : r.events()) {
             switch (ev) {
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkAdded x -> LINKS.put(x.number(), new Object[]{x.uid(), x.effectKey()});
                 case com.ygocraft.engine.event.DuelEvent.Summoned x when x.type().isSpecial() -> summonedDuringResolution = true;
+                case com.ygocraft.engine.event.DuelEvent.EffectDamage x -> DAMAGE_SOURCES.add(x.sourceUid());
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x -> {
                     Object[] link = LINKS.get(x.number());
                     if (summonedDuringResolution && link != null && !x.fizzled()) {
@@ -261,6 +275,14 @@ class FocusFuzzTest {
                                 : RealDuel.scripts().get(card.data.id()).effect((String) link[1]);
                         if (def != null && !def.specialSummons()) UNDECLARED_SPECIAL.add(card.data.name() + " [" + link[1] + "]");
                     }
+                    if (link != null && !x.fizzled() && DAMAGE_SOURCES.contains((int) link[0])) {
+                        var card = e.state().card((int) link[0]);
+                        var script = card == null ? null : RealDuel.scripts().get(card.data.id());
+                        var def = script == null ? null : script.effect((String) link[1]);
+                        boolean counts = def != null && (card.data.isMonster() || def.type() == com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION);
+                        if (counts && def.damageThreat() == null && def.recoveryThreat() == null) UNDECLARED_DAMAGE.add(card.data.name() + " [" + link[1] + "]");
+                    }
+                    DAMAGE_SOURCES.clear();
                     summonedDuringResolution = false;
                 }
                 default -> { }

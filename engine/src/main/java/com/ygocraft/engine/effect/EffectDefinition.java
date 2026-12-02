@@ -24,6 +24,11 @@ import java.util.Objects;
  * @param allowedInDamageStep  activable pendant la Damage Step (modifie ATK/DEF, Contre-Piège…)
  * @param specialSummons       effet qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler) ; vérifié
  *                             par le fuzz (tout maillon qui Invoque Spécialement doit le déclarer)
+ * @param damageThreat         effet qui inflige des dommages (à qui) : Barrel Behind the Door, Trap of Board Eraser ;
+ *                             vérifié par le fuzz
+ * @param destroysTargets      effet qui détruit ses cibles (Curse of Royal : « l'effet de détruire 1 Magie/Piège »)
+ * @param recoveryThreat       effet qui fait gagner des LP (à qui) : sous Bad Reaction to Simochi, il inflige des dommages
+ *                             (Barrel Behind the Door, Trap of Board Eraser) ; vérifié par le fuzz
  */
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
@@ -34,7 +39,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost,
                                EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked,
                                EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax,
-                               boolean eitherPlayer, boolean specialSummons) {
+                               boolean eitherPlayer, boolean specialSummons, EffectParts.DamageThreat damageThreat,
+                               boolean destroysTargets, EffectParts.DamageThreat recoveryThreat) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -54,12 +60,36 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
 
     public static Builder builder(String key, EffectType type) { return new Builder(key, type); }
 
+    /** Le même effet, déclaré comme « effet qui inflige des dommages » à {@code who}. */
+    public EffectDefinition withDamageThreat(EffectParts.DamageThreat who) {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat);
+    }
+
+    /** Le même effet, déclaré comme « effet qui détruit ses cibles ». */
+    public EffectDefinition withDestroysTargets() {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat);
+    }
+
+    /** Le même effet, déclaré comme « effet qui fait gagner des LP » à {@code who}. */
+    public EffectDefinition withRecoveryThreat(EffectParts.DamageThreat who) {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, who);
+    }
+
     /** Le même effet, déclaré comme « effet qui Invoque Spécialement ». */
     public EffectDefinition withSpecialSummons() {
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, true);
+                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat);
     }
 
     public static final class Builder {
@@ -75,6 +105,15 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private boolean eitherPlayer, specialSummons;
         /** Effet qui Invoque Spécialement à sa résolution (voir {@link EffectDefinition#specialSummons()}). */
         public Builder specialSummons() { this.specialSummons = true; return this; }
+        private EffectParts.DamageThreat damageThreat;
+        private boolean destroysTargets;
+        private EffectParts.DamageThreat recoveryThreat;
+        /** Effet qui fait gagner des LP aux joueurs désignés (voir {@link EffectDefinition#recoveryThreat()}). */
+        public Builder recoversLp(EffectParts.DamageThreat who) { this.recoveryThreat = who; return this; }
+        /** Effet qui inflige des dommages aux joueurs désignés (voir {@link EffectDefinition#damageThreat()}). */
+        public Builder inflictsDamage(EffectParts.DamageThreat who) { this.damageThreat = who; return this; }
+        /** Effet qui détruit ses cibles (voir {@link EffectDefinition#destroysTargets()}). */
+        public Builder destroysTargets() { this.destroysTargets = true; return this; }
         private WinCondition winCondition;
         private EffectParts.TriggerWhen triggerWhen;
         private boolean fromHand;
@@ -171,7 +210,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
-                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons);
+                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat);
         }
     }
 }

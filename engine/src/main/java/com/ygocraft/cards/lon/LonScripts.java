@@ -108,7 +108,7 @@ public final class LonScripts {
                 .resolve(ctx -> {
                     CardInstance a = ctx.target(0);
                     if (ctx.isStillValidTarget(a) && ctx.negateAttack()) ctx.inflictDamage(ctx.opponent(), ctx.effectiveAtk(a));
-                }).build()));
+                }).build()).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Mask of Restrict — Neither player can Tribute cards. (Invocations, Rituels, coûts et effets)
         add(r, continuous(29549364L, RestrictionKind.NO_TRIBUTES, (ctx, c) -> false));
         // Infinite Cards — There is no limit to the number of cards in players' hands.
@@ -133,22 +133,22 @@ public final class LonScripts {
                 }).build()));
         // Amazoness Archer — You can Tribute 2 monsters; inflict 1200 damage to your opponent.
         add(r, SimpleScript.of(91869203L, EffectDefinition.builder("arrows", EffectType.IGNITION).cost(tribute(2))
-                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1200)).build()));
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1200)).build()).inflictsDamage("arrows", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Hysteric Fairy — Tribute 2 monsters on your side of the field to increase your Life Points by 1000 points.
         add(r, SimpleScript.of(21297224L, EffectDefinition.builder("prayer", EffectType.IGNITION).cost(tribute(2))
-                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 1000)).build()));
+                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 1000)).build()).recoversLp("prayer", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Fire Princess — Each time you gain Life Points, inflict 500 damage to your opponent.
         add(r, SimpleScript.of(64752646L, EffectDefinition.builder("flames", EffectType.TRIGGER)
                 .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.LifePointsChanged l
                         && l.player() == ctx.controller() && l.newLp() > l.oldLp())
-                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()).inflictsDamage("flames", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Lady Assailant of Flames — FLIP: Banish the top 3 cards of your Deck; inflict 800 damage to your opponent.
         add(r, SimpleScript.of(90147755L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
             List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
             if (deck.size() < 3) return;
             deck.subList(0, 3).forEach(ctx::banish);
             ctx.inflictDamage(ctx.opponent(), 800);
-        }).build()));
+        }).build()).inflictsDamage("flip", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Fire Sorcerer — FLIP: Randomly select 2 cards from your hand and remove them from play to inflict 800 damage.
         add(r, SimpleScript.of(27132350L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
             List<CardInstance> hand = new ArrayList<>(ctx.state().player(ctx.controller()).hand());
@@ -157,7 +157,7 @@ public final class LonScripts {
             ctx.banish(first);
             ctx.banish(second);
             ctx.inflictDamage(ctx.opponent(), 800);
-        }).build()));
+        }).build()).inflictsDamage("flip", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Spirit of the Breeze (Attaque) / Dancing Fairy (Défense) : +1000 LP, Cure Mermaid : +800 LP — vos Standby Phases,
         // tant que la carte est face recto (dans la bonne position).
         add(r, standbyLife(53530069L, 1000, c -> c.position().isAttack()));
@@ -167,7 +167,7 @@ public final class LonScripts {
         // to activate and to resolve this effect.
         add(r, SimpleScript.of(57579381L, EffectDefinition.builder("mourning", EffectType.TRIGGER)
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && isStandby(ctx, e, ctx.controller()))
-                .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.gainLifePoints(ctx.controller(), 200); }).build()));
+                .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.gainLifePoints(ctx.controller(), 200); }).build()).recoversLp("mourning", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Jar of Greed — Draw 1 card.
         add(r, spell(83968380L, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 1)));
         // Offerings to the Doomed — Target 1 face-up monster on the field; destroy that target, also skip your next Draw
@@ -655,7 +655,7 @@ public final class LonScripts {
                 }
             }
             ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner);
-        }));
+        }).destroysTargets("activate"));
         // Spirit Elimination — When monsters in the GY are removed from play, remove monsters on your side of the field
         // from play as substitutes, until the end of this turn.
         add(r, spell(69832741L, Condition.ALWAYS, Targeting.NONE, EffectContext::substituteBanishedMonstersThisTurn));
@@ -818,7 +818,7 @@ public final class LonScripts {
     }
 
     private static SimpleScript standbyLife(long id, int lp, java.util.function.Predicate<CardInstance> position) {
-        return SimpleScript.of(id, EffectDefinition.builder("life", EffectType.TRIGGER)
+        return SimpleScript.of(id, EffectDefinition.builder("life", EffectType.TRIGGER).recoversLp(com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER)
                 .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && position.test(ctx.source()))
                 .resolve(ctx -> {
                     CardInstance me = ctx.source();

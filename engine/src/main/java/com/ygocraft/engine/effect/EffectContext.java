@@ -74,7 +74,8 @@ public interface EffectContext {
     /** Votre main reçoit cette carte jusqu'à la fin du tour ; si vous la jouez, vous subissez {@code damage} dommages. */
     void borrowToHand(CardInstance c, int damage);
     /** Met la carte dans le Deck de {@code player} (même s'il n'en est pas propriétaire), puis le mélange. */
-    void shuffleIntoDeckOf(CardInstance c, int player);
+    /** @return la carte dans le Deck (une nouvelle instance : uid changé), ou null si elle n'y est pas allée */
+    CardInstance shuffleIntoDeckOf(CardInstance c, int player);
     /** La carte source (un monstre) devient une Carte d'Équipement, dans VOTRE zone Magie/Piège, équipée à {@code holder}. */
     boolean equipSelfTo(CardInstance holder);
     /**
@@ -471,6 +472,30 @@ public interface EffectContext {
 
     /** Fake Trap : l'effet de ce maillon détruirait-il un Piège contrôlé par {@code player} ? */
     boolean threatensTrapsOf(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Ce maillon (activé) est-il un effet qui infligerait des dommages à {@code player} ? (catégorie déclarée par son script) */
+    boolean wouldInflictDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Barrel Behind the Door : les dommages que ce maillon infligerait à {@code player} sont infligés à son adversaire. */
+    void redirectDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Trap of Board Eraser : {@code player} ne subit pas les dommages d'effet de ce maillon. */
+    void negateDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Non Aggression Area : pendant son prochain tour, ce joueur ne peut ni Invoquer Normalement, ni Poser, ni Invoquer Spécialement. */
+    void forbidSummonsDuringNextTurnOf(int player);
+
+    /** Nombre d'Invocations Normales (Sacrifices compris, pas les Poses) faites par ce joueur depuis le début du duel. */
+    int normalSummonCount(int player);
+
+    /** D. Tribe : ce monstre face recto a ce Type jusqu'à la fin du tour (perdu s'il quitte le Terrain ou est retourné face verso). */
+    void changeRaceUntilEndOfTurn(CardInstance c, com.ygocraft.engine.card.MonsterRace race);
+
+    /** Pyro Clock of Destiny : les cartes dont un compte de tours est en cours (une entrée par compte). */
+    List<CardInstance> turnCountHolders();
+
+    /** Avance d'un tour le compte n° {@code index} de {@link #turnCountHolders()} (appliqué tout de suite s'il arrive au bout). */
+    void advanceTurnCount(int index);
 
     // ---- interactions exactes (étape 22d-3) ----
 

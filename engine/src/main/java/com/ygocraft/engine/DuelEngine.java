@@ -108,6 +108,11 @@ public final class DuelEngine {
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
     private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
+    private final Map<Integer, Integer> damageRedirects = new HashMap<>(); // n° de maillon → joueur dont les dommages vont à l'adversaire (Barrel)
+    private final Map<Integer, Integer> damageNegations = new HashMap<>(); // n° de maillon → joueur qui ne subit pas ses dommages (Board Eraser)
+    private final List<int[]> summonLocks = new ArrayList<>();          // {joueur, tour d'activation, tour visé (-1 = pas commencé)}
+    private final int[] normalSummonCount = new int[2];                 // Invocations Normales depuis le début du duel (Narrow Pass)
+    private final Map<Integer, int[]> tempRaces = new HashMap<>();       // uid → {incarnation, Type, ordre, dernier tour} (D. Tribe)
     private final List<Object[]> delayedDestroy = new ArrayList<>();    // {carte, incarnation, n° de tour} : End Phase
     /** Sacrifices et défausses du tour : {n° de tour, joueur, Type (ordinal, -1 = pas un monstre), 1 = sacrifice / 0 = défausse}. */
     private final List<int[]> turnTributesAndDiscards = new ArrayList<>();
@@ -283,6 +288,8 @@ public final class DuelEngine {
             return E_INVALID_CARD;
         if (prohibited(c)) return E_PROHIBITED;
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
+        if (summonLocked(player)) return E_SUMMON_FORBIDDEN;                     // Non Aggression Area (Pose comprise)
+        if (!set && restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)) return E_SUMMON_FORBIDDEN;   // Narrow Pass
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
@@ -534,7 +541,14 @@ public final class DuelEngine {
         return null;
     }
 
+    /** Non Aggression Area : ce joueur ne peut ni Invoquer Normalement, ni Poser, ni Invoquer Spécialement pendant ce tour. */
+    private boolean summonLocked(int player) {
+        for (int[] l : summonLocks) if (l[0] == player && l[2] == state.turnNumber()) return true;
+        return false;
+    }
+
     private boolean summonForbidden(boolean special, int player) {
+        if (special && summonLocked(player)) return true;
         for (CardInstance src : state.allCards())
             if (src != consideredGone && src.controller() == player && src.zone().isOnField() && src.isFaceUp()
                     && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON) && !effectsNegated(src)) return true;
@@ -980,6 +994,8 @@ public final class DuelEngine {
         events.add(new DuelEvent.ChainResolved());
         negatedLinks.clear();
         trapShields.clear();
+        damageRedirects.clear();
+        damageNegations.clear();
         costValues.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
@@ -1402,8 +1418,10 @@ public final class DuelEngine {
             else if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null
                     && state.card(cd.uid()).zone() == ZoneType.GRAVEYARD)
                 turnDestroyed.put(cd.uid(), new int[]{state.card(cd.uid()).incarnation(), state.turnNumber()});
-            else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null)
+            else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null) {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
+                if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) normalSummonCount[s.player()]++;
+            }
             else if (ev instanceof DuelEvent.CardDiscarded d && state.card(d.uid()) != null) {
                 CardInstance c = state.card(d.uid());                    // défausse : Type imprimé (référence EDOPro)
                 turnTributesAndDiscards.add(new int[]{state.turnNumber(), d.player(), c.data.isMonster() ? c.data.monster().race().ordinal() : -1, 0});
@@ -1502,6 +1520,51 @@ public final class DuelEngine {
         return spellTrapLockPlayer >= 0 && !(state.turnPlayer() == spellTrapLockPlayer && state.turnNumber() > spellTrapLockTurn);
     }
 
+    /**
+     * Comptes de tours en cours (Pyro Clock of Destiny) : {carte qui compte (montrée au joueur), avance d'un tour}. Seules
+     * les cartes qui comptent des tours s'y trouvent (référence EDOPro) : Swords of Revealing Light, Lightforce Sword,
+     * Steel Scorpion. Avancer un compte jusqu'à son terme applique l'effet tout de suite.
+     */
+    private List<Object[]> turnCounts() {
+        List<Object[]> out = new ArrayList<>();
+        for (Map.Entry<Integer, Integer> en : lingering.entrySet()) {
+            CardInstance c = state.card(en.getKey());
+            if (c == null || !c.zone().isOnField() || en.getValue() >= 1_000) continue;     // 1000 = « tant qu'il le faut » (DDC)
+            int uid = en.getKey();
+            out.add(new Object[]{c, (Runnable) () -> {
+                int left = lingering.get(uid) - 1;
+                if (left > 0) { lingering.put(uid, left); return; }
+                lingering.remove(uid);
+                events.add(new DuelEvent.CardDestroyed(c.uid, false));
+                moveCard(c, ZoneType.GRAVEYARD, -1);
+            }});
+        }
+        for (Object[] r : standbyReturns) {
+            if (r.length < 5 || r[4] == null) continue;
+            out.add(new Object[]{r[4], (Runnable) () -> {
+                r[3] = (int) r[3] - 1;
+                if ((int) r[3] > 0) return;
+                standbyReturns.remove(r);
+                CardInstance c = (CardInstance) r[0];
+                if (c.incarnation() == (int) r[1]) moveCard(c, ZoneType.HAND, -1);
+            }});
+        }
+        for (Object[] d : delayedDestroy) {
+            if (d.length < 5 || !(boolean) d[4] || d[3] == null) continue;
+            out.add(new Object[]{d[3], (Runnable) () -> {
+                d[2] = (int) d[2] - 2;                               // un tour adverse de moins
+                if ((int) d[2] >= state.turnNumber()) return;
+                delayedDestroy.remove(d);
+                CardInstance c = (CardInstance) d[0];
+                if (c.incarnation() == (int) d[1] && c.zone().isOnField()) {
+                    events.add(new DuelEvent.CardDestroyed(c.uid, false));
+                    moveCard(c, ZoneType.GRAVEYARD, -1);
+                }
+            }});
+        }
+        return out;
+    }
+
     /** Lightforce Sword : cartes qui reviennent dans la main à la n-ième Standby Phase d'un joueur. */
     private void returnCardsAtStandby() {
         for (Object[] r : List.copyOf(standbyReturns)) {
@@ -1533,7 +1596,7 @@ public final class DuelEngine {
     }
 
     /** Phases à sauter (« joueur:PHASE », ex. Time Seal) et tours à sauter (joueur, ex. Gamble), consommés une fois. */
-    private final Set<String> skippedPhases = new HashSet<>();
+    private final List<String> skippedPhases = new ArrayList<>();      // une entrée par phase à sauter (Reckless Greed : 2 fois)
     private final Set<Integer> skippedTurns = new HashSet<>();
 
     /** Monstres détruits au combat ce tour-ci, par monstre vainqueur (uid → uids des victimes). */
@@ -1559,6 +1622,9 @@ public final class DuelEngine {
         lockedNames.clear();
         replayAttacker = -1;
         events.add(new DuelEvent.TurnStarted(state.turnNumber(), player));
+        for (int[] l : summonLocks)                                       // Non Aggression Area : « durant son prochain tour »
+            if (l[0] == player && l[2] < 0 && state.turnNumber() > l[1]) l[2] = state.turnNumber();
+        summonLocks.removeIf(l -> l[2] >= 0 && l[2] < state.turnNumber());
         if (skippedPhases.remove(player + ":" + Phase.DRAW)) {      // « Skip the Draw Phase » : ni pioche ni fenêtre
             enterStandbyPhase();
             return;
@@ -1785,6 +1851,11 @@ public final class DuelEngine {
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return printed;
         MonsterRace out = printed;
         int best = -1;
+        int[] temp = tempRaces.get(c.uid);                         // D. Tribe : jusqu'à la End Phase
+        if (temp != null && temp[0] == c.incarnation() && temp[3] >= state.turnNumber()) {
+            out = MonsterRace.values()[temp[1]];
+            best = temp[2];
+        }
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             int[] stamp = typeStamps.get(src.uid);
@@ -1982,6 +2053,7 @@ public final class DuelEngine {
      */
     private void turnFaceDown(CardInstance c) {
         tempMods.removeIf(m -> m[0] == c);
+        tempRaces.remove(c.uid);
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();
     }
@@ -2467,7 +2539,7 @@ public final class DuelEngine {
         Ctx paying() { paying = true; return this; }
 
         @Override public boolean canBeTargeted(CardInstance c) {
-            if (c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
+            if (c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY) && !necroImmune()) return false;
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT));
@@ -2498,7 +2570,7 @@ public final class DuelEngine {
 
         @Override public void returnToHandAtStandby(CardInstance c, int player, int n) {
             silentMutation = true;
-            standbyReturns.add(new Object[]{c, c.incarnation(), player, n});
+            standbyReturns.add(new Object[]{c, c.incarnation(), player, n, source});
         }
 
         @Override public boolean myMonsterReturnedByOpponent(DuelEvent.CardMoved e) {
@@ -2513,14 +2585,15 @@ public final class DuelEngine {
             borrowed.add(new Object[]{c, c.incarnation(), damage});
         }
 
-        @Override public void shuffleIntoDeckOf(CardInstance c, int player) {
-            if (necroLocked(c)) return;
+        @Override public CardInstance shuffleIntoDeckOf(CardInstance c, int player) {
+            if (necroLocked(c)) return null;
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
             if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));   // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
             state.shuffleDeck(player, rng);
+            return moved;
         }
 
         @Override public boolean equipSelfTo(CardInstance holder) {
@@ -2883,7 +2956,12 @@ public final class DuelEngine {
          * sont pas des effets, sauf le bannissement (une carte du Cimetière ne peut pas être bannie du tout).
          */
         private boolean necroLocked(CardInstance c) {
-            return !paying && c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY);
+            return !paying && c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY) && !necroImmune();
+        }
+
+        /** Rite of Spirit : l'activation et l'effet de la carte source ne sont pas affectés par Necrovalley. */
+        private boolean necroImmune() {
+            return source != null && hasOwnRule(source, EffectParts.RestrictionKind.UNAFFECTED_BY_NECROVALLEY);
         }
 
         @Override public boolean graveyardLocked() { return ruleActive(EffectParts.RestrictionKind.NECROVALLEY); }
@@ -3031,6 +3109,12 @@ public final class DuelEngine {
 
         @Override public void inflictDamage(int player, int amount) {
             if (amount <= 0) return;
+            if (resolving != null) {
+                Integer negated = damageNegations.get(resolving.number());           // Trap of Board Eraser
+                if (negated != null && negated == player) return;
+                Integer redirected = damageRedirects.get(resolving.number());        // Barrel Behind the Door
+                if (redirected != null && redirected == player) player = DuelState.opponentOf(player);
+            }
             events.add(new DuelEvent.EffectDamage(player, amount, source == null ? -1 : source.uid));
             changeLp(player, -amount);
         }
@@ -3283,7 +3367,8 @@ public final class DuelEngine {
 
         @Override public void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber) {
             silentMutation = true;
-            delayedDestroy.add(new Object[]{c, c.incarnation(), turnNumber});
+            // un délai en tours (Steel Scorpion : « 2e tour adverse ») est un compte de tours que Pyro Clock peut avancer
+            delayedDestroy.add(new Object[]{c, c.incarnation(), turnNumber, source, turnNumber > state.turnNumber()});
         }
 
         @Override public int cardCounter(CardInstance c, String key) {
@@ -3323,6 +3408,42 @@ public final class DuelEngine {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
             return link.effect().trapThreat().test(new Ctx(link.source(), link.controller(), targets), player);
         }
+        @Override public boolean wouldInflictDamage(ChainLink link, int player) {
+            if (link == null) return false;
+            EffectDefinition e = link.effect();
+            List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
+            Ctx linkCtx = new Ctx(link.source(), link.controller(), targets);
+            if (e.damageThreat() != null && e.damageThreat().test(linkCtx, player)) return true;
+            // un gain de LP devient des dommages sous Bad Reaction to Simochi
+            return e.recoveryThreat() != null && e.recoveryThreat().test(linkCtx, player) && recoveryReversedFor(player);
+        }
+
+        @Override public void redirectDamage(ChainLink link, int player) { silentMutation = true; damageRedirects.put(link.number(), player); }
+
+        @Override public void negateDamage(ChainLink link, int player) { silentMutation = true; damageNegations.put(link.number(), player); }
+
+        @Override public void forbidSummonsDuringNextTurnOf(int player) {
+            silentMutation = true;
+            summonLocks.add(new int[]{player, state.turnNumber(), -1});
+        }
+
+        @Override public int normalSummonCount(int player) { return normalSummonCount[player]; }
+
+        @Override public void changeRaceUntilEndOfTurn(CardInstance c, MonsterRace race) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
+            silentMutation = true;
+            tempRaces.put(c.uid, new int[]{c.incarnation(), race.ordinal(), ++clock, state.turnNumber()});
+        }
+
+        @Override public List<CardInstance> turnCountHolders() { return turnCounts().stream().map(t -> (CardInstance) t[0]).toList(); }
+
+        @Override public void advanceTurnCount(int index) {
+            List<Object[]> all = turnCounts();
+            if (index < 0 || index >= all.size()) return;
+            silentMutation = true;
+            ((Runnable) all.get(index)[1]).run();
+        }
+
         @Override public void lockCardName(int player, String cardName) { silentMutation = true; lockedNames.add(player + ":" + cardName); }
 
         @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {

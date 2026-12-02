@@ -65,7 +65,7 @@ public final class MrdScripts {
         add(r, spell(46918794L, Condition.ALWAYS, Targeting.NONE, ctx -> {
             ctx.inflictDamage(ctx.opponent(), 1000);
             ctx.inflictDamage(ctx.controller(), 500);
-        }));
+        }).inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.BOTH));
         // Heavy Storm : Destroy all Spell and Trap Cards on the field.
         add(r, SimpleScript.of(19613556L, EffectDefinition.builder("activate", CARD_ACTIVATION)   // activable même seule sur le Terrain
                 .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
@@ -96,7 +96,7 @@ public final class MrdScripts {
         }));
         // Princess of Tsurugi — FLIP: Inflict 500 damage to your opponent for each Spell and Trap on their field.
         add(r, flip(51371017L, Targeting.NONE,
-                ctx -> ctx.inflictDamage(ctx.opponent(), 500 * ctx.state().player(ctx.opponent()).spellTraps().size())));
+                ctx -> ctx.inflictDamage(ctx.opponent(), 500 * ctx.state().player(ctx.opponent()).spellTraps().size())).inflictsDamage("flip", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
 
         // --- Pièges -------------------------------------------------------------------------------------------------
         // Mirror Force : When an opponent's monster declares an attack: Destroy all your opponent's Attack Position monsters.
@@ -144,7 +144,7 @@ public final class MrdScripts {
         add(r, new SimpleScript(84926738L, List.of(
                 EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 3000)).build(),
                 EffectDefinition.builder("leave", EffectType.TRIGGER).when(MrdScripts::sentFromFieldToGraveyard)
-                        .resolve(ctx -> ctx.payLifePoints(5000)).build())));          // « perdez » 5000 LP (pas des dommages)
+                        .resolve(ctx -> ctx.payLifePoints(5000)).build())).recoversLp("flip", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));          // « perdez » 5000 LP (pas des dommages)
 
         // Crass Clown : When this card is changed from Defense Position to Attack Position: return 1 monster your
         // opponent controls to the hand.
@@ -180,11 +180,11 @@ public final class MrdScripts {
         // Catapult Turtle : Once per turn: You can Tribute 1 monster; inflict damage equal to half its ATK on the field.
         add(r, SimpleScript.of(95727991L, EffectDefinition.builder("catapult", EffectType.IGNITION).oncePerTurn()
                 .cost(tribute(1, (ctx, m) -> ctx.setCostValue(ctx.effectiveAtk(m) / 2)))
-                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build()));
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build()).inflictsDamage("catapult", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Cannon Soldier : You can Tribute 1 monster; inflict 500 damage to your opponent.
         add(r, SimpleScript.of(11384280L, EffectDefinition.builder("cannon", EffectType.IGNITION)
                 .cost(tribute(1, (ctx, m) -> {}))
-                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()).inflictsDamage("cannon", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // The Little Swordsman of Aile : Tribute 1 other monster you control; +700 ATK until the end of the turn.
         add(r, SimpleScript.of(25109950L, EffectDefinition.builder("aile", EffectType.IGNITION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute",
@@ -207,7 +207,7 @@ public final class MrdScripts {
                         mine.forEach(ctx::destroy);
                         ctx.inflictDamage(ctx.controller(), total / 2);
                     }
-                }).build()));
+                }).build()).inflictsDamage("wizard", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Barrel Dragon : Once per turn: target 1 monster your opponent controls; toss a coin 3 times, destroy it if 2+ heads.
         add(r, SimpleScript.of(81480460L, EffectDefinition.builder("barrel", EffectType.IGNITION).oncePerTurn()
                 .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))

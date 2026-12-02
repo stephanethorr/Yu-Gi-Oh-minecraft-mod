@@ -169,7 +169,7 @@ public final class LodScripts {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.effectiveDef(t) <= 800) ctx.destroy(t);
-                        }).build())));
+                        }).build())).inflictsDamage("burn", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
 
         // Stamping Destruction — If you control a Dragon monster: Target 1 Spell/Trap on the field; destroy that target,
         // and if you do, inflict 500 damage to its controller.
@@ -182,7 +182,7 @@ public final class LodScripts {
                     if (!ctx.isStillValidTarget(t)) return;
                     int controller = t.controller();
                     if (ctx.destroy(t)) ctx.inflictDamage(controller, 500);
-                }).build()));
+                }).build()).destroysTargets("activate").inflictsDamage("activate", (ctx, p) -> ctx.targets().stream().anyMatch(t -> t.controller() == p)));
 
         // Fengsheng Mirror — Look at your opponent's hand. Select and discard 1 Spirit monster to the Graveyard if Spirit
         // monsters exist in his/her hand.
@@ -223,7 +223,7 @@ public final class LodScripts {
                             }
                             ctx.setCostValue(sent);
                         }))
-                .resolve(ctx -> { if (ctx.costValue() > 0) ctx.gainLifePoints(ctx.controller(), 1000 * ctx.costValue()); }).build()));
+                .resolve(ctx -> { if (ctx.costValue() > 0) ctx.gainLifePoints(ctx.controller(), 1000 * ctx.costValue()); }).build()).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
 
         // The Puppet Magic of Dark Ruler — Select 1 Fiend-Type monster from your Graveyard. Remove from play monsters on
         // your side of the field whose total Levels exactly equal the Level of the selected Fiend-Type monster. Then
@@ -503,7 +503,7 @@ public final class LodScripts {
         add(r, SimpleScript.of(29389368L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> ctx.state().damageTiming() == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION
                         && ctx.expectedBattleDamage(ctx.controller()) >= 2000)
-                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 4000)).build()));
+                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 4000)).build()).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
 
         // Drop Off — When your opponent draws for their normal draw in their Draw Phase: Your opponent discards 1 card they
         // just drew. (la carte piochée est retenue à l'activation)
@@ -908,7 +908,7 @@ public final class LodScripts {
         add(r, SimpleScript.of(6979239L, EffectDefinition.builder("sprite", EffectType.IGNITION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.equip_to_send", LodScripts::equipsOnSource, 1,
                         (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
-                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()).inflictsDamage("sprite", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
 
         // Airknight Parshath — If this card attacks a Defense Position monster, inflict piercing battle damage. If this card
         // inflicts battle damage to your opponent: Draw 1 card.
@@ -1010,7 +1010,7 @@ public final class LodScripts {
                 .resolve(ctx -> ctx.recentEvents().stream().filter(e -> e instanceof DuelEvent.BattleDamage b
                                 && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
                         .mapToInt(e -> ((DuelEvent.BattleDamage) e).amount()).findFirst()
-                        .ifPresent(n -> ctx.gainLifePoints(ctx.controller(), n))).build())));
+                        .ifPresent(n -> ctx.gainLifePoints(ctx.controller(), n))).build())).recoversLp("rebirth", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
 
         // Great Long Nose — If this card inflicts Battle Damage to your opponent's Life Points, your opponent skips their
         // next Battle Phase.

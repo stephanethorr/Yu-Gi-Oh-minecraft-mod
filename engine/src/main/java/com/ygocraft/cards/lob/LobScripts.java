@@ -66,7 +66,7 @@ public final class LobScripts {
                 }));
         // Remove Trap : Target 1 face-up Trap on the field ; destroy it.
         r.register(SimpleScript.of(51482758L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .target(Targeting.exactly(1, Filters.faceUpTrap())).threatensTraps(LobScripts::targetsTrapOf)
+                .target(Targeting.exactly(1, Filters.faceUpTrap())).threatensTraps(LobScripts::targetsTrapOf).destroysTargets()
                 .resolve(ctx -> destroyIfValid(ctx, ctx.target(0))).build()));
 
         // --- Magies : ciblage divers -------------------------------------------------------
@@ -130,7 +130,7 @@ public final class LobScripts {
         }));
         // Reaper of the Cards — FLIP: Target 1 Trap on the field ; destroy it (même logique de révélation).
         r.register(SimpleScript.of(33066139L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .target(Targeting.exactly(1, Filters.setOrFaceUpTrap())).threatensTraps(LobScripts::targetsTrapOf)
+                .target(Targeting.exactly(1, Filters.setOrFaceUpTrap())).threatensTraps(LobScripts::targetsTrapOf).destroysTargets()
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.data.isTrap()) ctx.destroy(t);
@@ -254,11 +254,13 @@ public final class LobScripts {
     }
 
     private static SimpleScript burn(long id, int amount) {
-        return spell(id, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.inflictDamage(ctx.opponent(), amount));
+        return spell(id, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.inflictDamage(ctx.opponent(), amount))
+                .inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT);
     }
 
     private static SimpleScript heal(long id, int amount) {
-        return spell(id, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.gainLifePoints(ctx.controller(), amount));
+        return spell(id, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.gainLifePoints(ctx.controller(), amount))
+                .recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER);
     }
 
     /** Équipement : cible 1 monstre face recto du Type ; s'équipe et donne +300 ATK/DEF. */
