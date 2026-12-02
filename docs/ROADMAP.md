@@ -340,7 +340,24 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24e-6 : bilan PGD — `PgdScriptCoverageTest` (toutes les cartes à effet ont un script), « pgd » dans les
                   50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites conseillée (`docs/banlists/after-pgd.md`
                   + config serveur), pré-version
-        - [ ] 24f : Magician's Force (MFC)
+        - [ ] 24f : Magician's Force (MFC) — 108 cartes, 94 à scripter (liste : `docs/worklists/mfc.md`), découpée :
+            - [ ] 24f-1 : données importées (workflow « Import d'extension », branche `import/mfc-4`, fusion en avance
+                  rapide) ; booster dans `SealedBoosters.BUNDLED` ; MFC reste verrouillée (`SetCompleteness`)
+            - [ ] 24f-2 : lot A — les 27 Magies (Continues, Équipement, Normales, Jeu-Rapide, Rituelle White Dragon Ritual
+                  avec Paladin of White Dragon) + tests ; celles qui dépendent des Unions ou des compteurs de Magie passent
+                  avec leur mécanique (24f-4 / 24f-5)
+            - [ ] 24f-3 : lot B — les 20 Pièges + tests
+            - [ ] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
+                  substitution) + Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon,
+                  Union Rider, Zombie Tiger, Second Goblin, Des Dendle (et Vampiric Orchis), Koitsu, Frontline Base,
+                  Formation Union, Combination Attack + tests ; interface (bouton « S'équiper » / « Se libérer »)
+            - [ ] 24f-5 : compteurs de Magie (posés quand une Magie se résout, visibles sur la carte, retirés comme coût)
+                  + Skilled White / Dark Magician, Apprentice Magician, Breaker the Magical Warrior, Royal Magical Library,
+                  Magical Marionette, Magical Plant Mandragola, Armor Exe, Mega Ton Magical Cannon, Pitch-Black Power
+                  Stone, Anti-Spell, Exhausting Spell, Miracle Restoring + tests
+            - [ ] 24f-6 : lot E — les autres monstres à effet et FLIP + tests
+            - [ ] 24f-7 : bilan MFC — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
+                  conseillée (`docs/banlists/after-mfc.md` + config serveur), pré-version
         - [ ] 24g : Dark Crisis (DCR)
         - [ ] 24h : Invasion of Chaos (IOC)
         - [ ] 24i : Ancient Sanctuary (AST)
