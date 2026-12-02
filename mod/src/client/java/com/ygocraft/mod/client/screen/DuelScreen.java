@@ -1141,7 +1141,7 @@ public final class DuelScreen extends Screen {
         drawButtons(g, -1, -1);
     }
 
-    /** Les 5 pièces d'Exodia comme son corps face à nous : tête au centre, bras en haut, jambes en bas (droite ↔ gauche de l'écran inversées). */
+    /** Les 5 pièces d'Exodia comme son corps face à nous : la tête en haut, les bras de chaque côté, les jambes en bas (droite ↔ gauche de l'écran inversées). */
     private static final long EXODIA_HEAD = 33396948L, RIGHT_ARM = 70903634L, LEFT_ARM = 7902349L, RIGHT_LEG = 8124921L, LEFT_LEG = 44519536L;
     private static final long EXODIA_FLY = 300, EXODIA_STEP = 170, EXODIA_LAND = 650, EXODIA_WAVE = 1700, EXODIA_TITLE = 2100;
 
@@ -1157,13 +1157,15 @@ public final class DuelScreen extends Screen {
 
     private long drawExodia(GuiGraphicsExtractor g, boolean fromBottom, long t) {
         float cx = width / 2f, cyy = height * 0.52f;
-        int ch = Math.max(40, (int) (height * 0.26f)), cw = (int) Math.round(ch * 59.0 / 86.0);
-        float dx = cw * 1.25f, dy = ch * 0.62f;
+        int ch = Math.max(36, (int) (height * 0.22f)), cw = (int) Math.round(ch * 59.0 / 86.0);
+        float dx = cw * 1.2f;
         long[] ids = {RIGHT_LEG, LEFT_LEG, RIGHT_ARM, LEFT_ARM, EXODIA_HEAD};          // la tête arrive en dernier
         // Exodia nous fait face : son bras / sa jambe DROITS sont à gauche de l'écran, les GAUCHES à droite
-        float[][] spots = {{cx - dx, cyy + dy}, {cx + dx, cyy + dy}, {cx - dx, cyy - dy}, {cx + dx, cyy - dy}, {cx, cyy}};
+        // Silhouette : la tête en haut, au-dessus des bras, les jambes en dessous, côte à côte
+        float[][] spots = {{cx - cw * 0.58f, cyy + ch * 0.85f}, {cx + cw * 0.58f, cyy + ch * 0.85f},
+                {cx - dx, cyy}, {cx + dx, cyy}, {cx, cyy - ch * 0.55f}};
         if (t >= EXODIA_WAVE)                                         // rayons dorés derrière la tête
-            ClientFx.rays(g, cx, cyy, Math.max(width, height) * 0.7f, 20, t / 2400f, 0x30FFE066);
+            ClientFx.rays(g, cx, cyy - ch * 0.55f, Math.max(width, height) * 0.7f, 20, t / 2400f, 0x30FFE066);
         for (int i = 0; i < 5; i++) {
             long lt = t - EXODIA_FLY - i * EXODIA_STEP;
             if (lt < 0) continue;
@@ -1187,7 +1189,7 @@ public final class DuelScreen extends Screen {
             for (int ring = 0; ring < 2; ring++) {
                 float rk = (wt - ring * 180) / 900f;
                 if (rk <= 0 || rk >= 1) continue;
-                ring(g, cx, cyy, maxR * rk, Math.max(3, Math.round(10 * (1 - rk))), ((int) (0xE0 * (1 - rk)) << 24) | 0xFFE033);
+                ring(g, cx, cyy - ch * 0.55f, maxR * rk, Math.max(3, Math.round(10 * (1 - rk))), ((int) (0xE0 * (1 - rk)) << 24) | 0xFFE033);
             }
             if (wt < 500) g.fill(0, 0, width, height, ((int) (0xB0 * (1 - wt / 500f)) << 24) | 0xFFF59D);
         }

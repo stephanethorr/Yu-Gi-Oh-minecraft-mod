@@ -1,4 +1,2 @@
-04b_fond
-04c_retour
-00h4_galerie
 17e_exodia
+17d_exodia
