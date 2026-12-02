@@ -168,6 +168,52 @@ public final class DuelManager {
                 to.getName().getString(), deckFrom, deckTo, false);
     }
 
+    /**
+     * Duel en 2 contre 2 (Table de duel, Duel Disk ; docs/TAG_DUEL.md). Chaque liste = 2 joueurs dans l'ordre de jeu.
+     * Les 4 decks sont validés comme en 1v1.
+     * @return l'identifiant du duel, ou {@code null} (clé d'erreur dans {@code error[0]})
+     */
+    public String startTag(List<ServerPlayer> team0, List<ServerPlayer> team1, String[] error) {
+        List<ServerPlayer> all = new java.util.ArrayList<>(team0);
+        all.addAll(team1);
+        for (ServerPlayer p : all) if (isBusy(p.getUUID())) { error[0] = "ygocraft.command.error.busy"; return null; }
+        if (!hasCards()) { error[0] = "ygocraft.command.error.no_cards"; return null; }
+        SplittableRandom rng = new SplittableRandom();
+        List<DuelDeck> decks = new java.util.ArrayList<>();
+        for (ServerPlayer p : all) {
+            DuelDeck d = deckFor(p, rng);
+            if (d == null) {
+                for (ServerPlayer o : all)
+                    if (o != p) o.sendSystemMessage(Component.translatable("ygocraft.deck.error.opponent_invalid", p.getName()));
+                error[0] = "ygocraft.deck.error.duel_refused";
+                return null;
+            }
+            decks.add(d);
+        }
+        MinecraftServer srv = team0.getFirst().level().getServer();
+        server = srv;
+        String id = UUID.randomUUID().toString();
+        long seed = ThreadLocalRandom.current().nextLong();
+        var cfg = com.ygocraft.mod.config.ServerConfigLoader.get().duel();
+        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(cfg.startingLp(), cfg.startingHand(), false), seed);
+        List<UUID> ids0 = team0.stream().map(ServerPlayer::getUUID).toList(), ids1 = team1.stream().map(ServerPlayer::getUUID).toList();
+        String name0 = team0.get(0).getName().getString() + " & " + team0.get(1).getName().getString();
+        String name1 = team1.get(0).getName().getString() + " & " + team1.get(1).getName().getString();
+        DuelSession session = new DuelSession(id, ids0, ids1, List.of(name0, name1), engine,
+                new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
+        session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
+        session.setEventListener(ev -> com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev));
+        duels.put(id, session);
+        for (ServerPlayer p : all) duelOf.put(p.getUUID(), id);
+        seatsOf.put(id, new UUID[]{ids0.getFirst(), ids1.getFirst()});
+        int first = ThreadLocalRandom.current().nextInt(2);
+        dispatch(session.startTag(decks.subList(0, 2), decks.subList(2, 4), first, srv.getTickCount()));
+        for (ServerPlayer p : all) sendSleeves(id, p.getUUID());
+        YgoCraftMod.LOG.info("Tag duel {} started: {} vs {} (seed {})", id, name0, name1, seed);
+        com.ygocraft.mod.api.YgoEvents.DUEL_STARTED.invoker().onStart(id, ids0.getFirst(), ids1.getFirst());
+        return id;
+    }
+
     /** Identifiant du duel où joue (ou regarde) ce joueur, ou {@code null}. */
     public String duelIdOf(UUID player) { return duelOf.get(player); }
 
@@ -380,6 +426,8 @@ public final class DuelManager {
         long now = server.getTickCount();
         challenges.values().removeIf(c -> now > c.expiresAt());
         if (now % 20 == 0) checkReconnects(now);
+        TableManager.setServer(server);
+        if (now % 20 == 0) TableManager.tick(server);         // salons des Tables : joueurs partis ou trop loin
         Iterator<DuelSession> it = duels.values().iterator();
         while (it.hasNext()) {
             DuelSession s = it.next();
@@ -415,10 +463,11 @@ public final class DuelManager {
             int human = seats[0].equals(botOf.get(s.id())) ? 1 : 0;
             rewardWanderingWin(seats[human], botLevel(s.id()), winner == human, st.turnNumber(), surrendered);
         }
-        for (int seat = 0; seat < 2; seat++) {
-            if (vsBot && seats[seat].equals(botOf.get(s.id()))) continue;
+        for (UUID member : s.duelists()) {                           // 2v2 : chacun des 4 joueurs
+            int seat = s.seatOf(member);
+            if (vsBot && member.equals(botOf.get(s.id()))) continue;
             long reward = com.ygocraft.core.economy.EconomyRules.duelReward(eco, winner == seat, draw, vsBot, st.turnNumber(), surrendered);
-            if (reward > 0) com.ygocraft.mod.profile.EconomyService.reward(seats[seat], reward,
+            if (reward > 0) com.ygocraft.mod.profile.EconomyService.reward(member, reward,
                     winner == seat ? "ygocraft.economy.reward.win" : "ygocraft.economy.reward.loss");
         }
         UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
@@ -541,9 +590,8 @@ public final class DuelManager {
     }
 
     private void tellOpponent(DuelSession s, UUID player, Component msg) {
-        UUID[] seats = seatsOf.get(s.id());
-        if (seats == null || server == null) return;
-        for (UUID u : seats) {
+        if (server == null) return;
+        for (UUID u : s.duelists()) {
             if (u.equals(player)) continue;
             ServerPlayer o = server.getPlayerList().getPlayer(u);
             if (o != null) o.sendSystemMessage(msg);

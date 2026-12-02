@@ -150,6 +150,39 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             });
             ctx.waitTicks(20);
             ctx.takeScreenshot("00c_table_de_duel");
+            // ---------------------------------------------------------------- salon de la Table (1v1 / 2v2, équipes, Prêt)
+            world.getServer().runOnServer(server -> {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                var pos = pl.blockPosition().relative(pl.getDirection(), 2);
+                com.ygocraft.mod.duel.TableManager.onUse(pl, com.ygocraft.mod.block.DuelTableBlock.key(pl.level(), pos),
+                        net.minecraft.world.phys.Vec3.atCenterOf(pos), false);
+            });
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.LobbyScreen.class);
+            boolean lobby1v1 = ctx.computeOnClient(mc -> !((com.ygocraft.mod.client.screen.LobbyScreen) mc.gui.screen()).state().tag());
+            if (!lobby1v1) throw new AssertionError("Le salon de la Table doit s'ouvrir en 1v1");
+            ctx.takeScreenshot("00d_salon_1v1");
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.LobbyScreen) mc.gui.screen())
+                    .testAct(com.ygocraft.core.protocol.Message.LobbyOp.MODE, 1));
+            ctx.waitTicks(10);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.LobbyScreen) mc.gui.screen())
+                    .testAct(com.ygocraft.core.protocol.Message.LobbyOp.TEAM, 1));
+            ctx.waitTicks(10);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.LobbyScreen) mc.gui.screen())
+                    .testAct(com.ygocraft.core.protocol.Message.LobbyOp.READY, 1));
+            ctx.waitTicks(10);
+            var lobbyState = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.LobbyScreen) mc.gui.screen()).state());
+            if (!lobbyState.tag() || lobbyState.members().size() != 1 || lobbyState.members().getFirst().team() != 1
+                    || !lobbyState.members().getFirst().ready())
+                throw new AssertionError("Salon 2v2 inattendu : " + lobbyState);
+            ctx.takeScreenshot("00e_salon_2v2_equipe_pret");
+            ctx.runOnClient(mc -> mc.gui.screen().onClose());                     // Quitter : le salon se vide
+            ctx.waitTicks(10);
+            boolean stillIn = world.getServer().computeOnServer(server -> {
+                var pl = server.getPlayerList().getPlayers().getFirst();
+                var pos = pl.blockPosition().relative(pl.getDirection(), 2);
+                return com.ygocraft.mod.duel.TableManager.isSeated(com.ygocraft.mod.block.DuelTableBlock.key(pl.level(), pos), pl.getUUID());
+            });
+            if (stillIn) throw new AssertionError("Quitter l'écran doit quitter le salon");
             world.getServer().runOnServer(server -> {
                 var pl = server.getPlayerList().getPlayers().getFirst();
                 var pos = pl.blockPosition().relative(pl.getDirection(), 2);

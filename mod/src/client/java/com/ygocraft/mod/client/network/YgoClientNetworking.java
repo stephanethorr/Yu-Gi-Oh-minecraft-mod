@@ -65,6 +65,13 @@ public final class YgoClientNetworking {
                         current instanceof com.ygocraft.mod.client.challenge.ChallengeOfferScreen ? null : current));
                 return;
             }
+            if (msg instanceof Message.LobbyState lobby) {             // salon d'attente (Table de duel, Duel Disk)
+                Minecraft mc = context.client();
+                if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.LobbyScreen l) {
+                    if (lobby.open()) l.update(lobby); else l.closedByServer();
+                } else if (lobby.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.LobbyScreen(lobby));
+                return;
+            }
             if (msg instanceof Message.DiskWearers wearers) {          // Duel Disks portés au bras gauche
                 com.ygocraft.mod.client.render.DuelDiskArmLayer.update(wearers);
                 return;

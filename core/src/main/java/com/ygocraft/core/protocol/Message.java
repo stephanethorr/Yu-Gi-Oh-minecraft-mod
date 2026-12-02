@@ -172,6 +172,23 @@ public sealed interface Message {
     record DiskWearer(String playerUuid, int rgb) {}
 
     /** Liste complète des porteurs de Duel Disk (affichage au bras gauche), envoyée à chaque changement. */
+    /** Salon d'attente (Table de duel, Duel Disk) : action du joueur sur le salon où il se trouve. */
+    enum LobbyOp { MODE, TEAM, READY, LEAVE }
+
+    /** {@code MODE} : value 0 = 1v1, 1 = 2v2 ; {@code TEAM} : 0 ou 1 ; {@code READY} : 0 ou 1 ; {@code LEAVE} : ignorée. */
+    record LobbyAction(LobbyOp op, int value) implements C2S {}
+
+    /** Un participant du salon : {@code team} = 0, 1 ou -1 (pas encore choisie). */
+    record LobbyMember(String name, int team, boolean ready) {}
+
+    /**
+     * État du salon, envoyé à chaque participant à chaque changement. {@code open = false} : le salon se ferme pour lui
+     * ({@code reasonKey} = pourquoi, ou "" si le duel commence). {@code you} = son indice dans {@code members}.
+     */
+    record LobbyState(boolean open, boolean tag, List<LobbyMember> members, int you, String reasonKey) implements S2C {
+        public LobbyState { members = List.copyOf(members); }
+    }
+
     record DiskWearers(List<DiskWearer> wearers) implements S2C {
         public DiskWearers { wearers = List.copyOf(wearers); }
     }

@@ -157,4 +157,26 @@ class TagSessionAndLobbyTest {
         assertEquals(List.of(a), l.team(0));
         assertEquals(List.of(b), l.team(1));
     }
+
+    @Test
+    void switchingModeKeepsPlayersAndLobbyMessagesCrossTheWire() {
+        DuelLobby l = new DuelLobby(DuelLobby.Mode.ONE_VS_ONE);
+        l.join(a, "Alice");
+        l.join(b, "Bob");
+        l.setReady(a, true);
+        DuelLobby tagLobby = l.withMode(DuelLobby.Mode.TAG);
+        assertEquals(List.of(a, b), tagLobby.members().stream().map(DuelLobby.Member::id).toList());
+        assertTrue(tagLobby.members().stream().allMatch(m -> m.team() == -1 && !m.ready()), "équipes à rechoisir");
+        tagLobby.join(c, "C");
+        assertNull(tagLobby.withMode(DuelLobby.Mode.ONE_VS_ONE), "3 joueurs : pas de 1v1");
+        tagLobby.chooseTeam(b, 1);
+        Message.LobbyState forB = tagLobby.stateFor(b);
+        assertTrue(forB.open() && forB.tag());
+        assertEquals(2, forB.you(), "choisir une équipe place le joueur en fin d'ordre");
+        assertEquals(new Message.LobbyMember("Bob", 1, false), forB.members().get(2));
+        assertFalse(tagLobby.stateFor(d).open(), "pas dans le salon");
+        for (Message m : List.<Message>of(forB, new Message.LobbyAction(Message.LobbyOp.TEAM, 1),
+                new Message.LobbyState(false, false, List.of(), -1, "ygocraft.table.left_range")))
+            assertEquals(m, com.ygocraft.core.protocol.ProtocolCodec.decode(com.ygocraft.core.protocol.ProtocolCodec.encode(m)));
+    }
 }

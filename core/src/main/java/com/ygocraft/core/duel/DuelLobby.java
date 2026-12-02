@@ -38,6 +38,29 @@ public final class DuelLobby {
 
     public Mode mode() { return mode; }
 
+    /**
+     * Le même salon dans un autre mode (Table de duel : 1v1 ↔ 2v2) : mêmes joueurs dans le même ordre, équipes à
+     * rechoisir en 2v2, personne n'est prêt. Refusé (null) s'il y a trop de joueurs pour ce mode.
+     */
+    public DuelLobby withMode(Mode newMode) {
+        if (members.size() > newMode.places) return null;
+        DuelLobby l = new DuelLobby(newMode);
+        for (Member m : members.values()) l.join(m.id(), m.name());
+        return l;
+    }
+
+    /** Message envoyé à {@code viewer} (null = message de fermeture si le joueur n'est plus dans le salon). */
+    public com.ygocraft.core.protocol.Message.LobbyState stateFor(UUID viewer) {
+        List<com.ygocraft.core.protocol.Message.LobbyMember> list = new ArrayList<>();
+        int you = -1, i = 0;
+        for (Member m : members.values()) {
+            if (m.id().equals(viewer)) you = i;
+            list.add(new com.ygocraft.core.protocol.Message.LobbyMember(m.name(), m.team(), m.ready()));
+            i++;
+        }
+        return new com.ygocraft.core.protocol.Message.LobbyState(you >= 0, mode == Mode.TAG, list, you, "");
+    }
+
     public List<Member> members() { return List.copyOf(members.values()); }
 
     public boolean contains(UUID id) { return members.containsKey(id); }

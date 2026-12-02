@@ -362,6 +362,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-02 (11 h) : 24d-bis-3 — `DuelSession` à 4 Duellistes (seul le joueur actif de chaque équipe agit, le
   partenaire reçoit la vue de son camp et WAIT ; abandon d'un partenaire = défaite de l'équipe) et `DuelLobby` (1v1 /
   2v2, équipes, « Prêt », tout changement annule les « Prêt »). `TagSessionAndLobbyTest` (6 tests).
+- 2026-12-02 (11 h 30) : 24d-bis-4 — Table de duel : clic droit = salon (`LobbyScreen`, protocole 28 : `LobbyAction` /
+  `LobbyState`), 1v1 ↔ 2v2, équipes, « Prêt », départ automatique (1v1 : `startBetween`, 2v2 : `DuelManager.startTag`,
+  récompenses aux 4) ; quitter l'écran / s'éloigner / se déconnecter = quitter le salon. Maj + clic sur une table vide :
+  toujours le duel contre le bot. L'ancienne `DuelTable` (2 places) est remplacée par `DuelLobby`. Test du vrai client :
+  captures 00d / 00e.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

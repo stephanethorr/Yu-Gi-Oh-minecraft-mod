@@ -41,8 +41,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -90,6 +90,9 @@ public final class ProtocolCodec {
             case Message.SetSleeve s -> w.varInt(SET_SLEEVE).string(s.sleeveId());
             case Message.WalletState s -> w.varInt(WALLET_STATE).varLong(s.balance());
             case Message.SellSurplus s -> w.varInt(SELL_SURPLUS).varLong(s.cardId()).bool(s.wholeCard()).bool(s.all());
+            case Message.LobbyAction a -> w.varInt(LOBBY_ACTION).enumOrNull(a.op()).varInt(a.value());
+            case Message.LobbyState l -> w.varInt(LOBBY_STATE).bool(l.open()).bool(l.tag())
+                    .list(l.members(), (ww, x) -> ww.string(x.name()).varInt(x.team()).bool(x.ready())).varInt(l.you()).string(l.reasonKey());
             case Message.SurplusSold s -> w.varInt(SURPLUS_SOLD).varInt(s.sold()).varLong(s.credited()).string(s.errorKey());
             case Message.DuelSleeves s -> w.varInt(DUEL_SLEEVES).string(s.duelId()).string(s.sleeve0()).string(s.sleeve1());
             case Message.ChallengeAnswer a -> w.varInt(CHALLENGE_ANSWER).enumOrNull(a.kind()).bool(a.accept());
@@ -155,6 +158,9 @@ public final class ProtocolCodec {
             case SET_SLEEVE -> new Message.SetSleeve(r.string());
             case WALLET_STATE -> new Message.WalletState(r.varLong());
             case SELL_SURPLUS -> new Message.SellSurplus(r.varLong(), r.bool(), r.bool());
+            case LOBBY_ACTION -> new Message.LobbyAction(r.enumValue(Message.LobbyOp.class), r.varInt());
+            case LOBBY_STATE -> new Message.LobbyState(r.bool(), r.bool(),
+                    r.list(rr -> new Message.LobbyMember(rr.string(), rr.varInt(), rr.bool())), r.varInt(), r.string());
             case SURPLUS_SOLD -> new Message.SurplusSold(r.varInt(), r.varLong(), r.string());
             case DUEL_SLEEVES -> new Message.DuelSleeves(r.string(), r.string(), r.string());
             case CHALLENGE_ANSWER -> new Message.ChallengeAnswer(r.enumValue(Message.ChallengeKind.class), r.bool());
