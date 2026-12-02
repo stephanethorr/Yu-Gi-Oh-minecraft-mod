@@ -639,6 +639,12 @@ public final class ShopScreen extends Screen {
 
     public int testCatalogMaxScroll() { return catalogMaxScroll; }
 
+    /** Tests client : fait défiler la liste pour que la tuile du paquet soit en haut (boutons visibles, donc cliquables). */
+    public void testScrollToTile(String boosterId) {
+        Rect t = tileRects.get(boosterId);
+        if (t != null) catalogScroll = Math.max(0, Math.min(catalogMaxScroll, catalogScroll + t.y() - catalogArea.y() - 2));
+    }
+
     /** Tests client : la tuile du paquet est entièrement dans la zone visible de la liste. */
     public boolean testTileVisible(String boosterId) {
         Rect t = tileRects.get(boosterId);

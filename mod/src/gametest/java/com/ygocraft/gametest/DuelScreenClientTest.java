@@ -1242,6 +1242,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.opening() == null
                 && s.state().wallet() == price * 7 + price / 2, 200);
         ctx.waitTicks(20);
+        ctx.runOnClient(mc -> shop.apply(mc).testScrollToTile(booster.id()));   // la liste défile : paquet à l'écran
+        ctx.waitTicks(5);
         List<String> labels = ctx.computeOnClient(mc -> shop.apply(mc).testButtonLabels());
         System.out.println("[YGOCraft test] boutons de la boutique : " + labels);
         if (!labels.contains("x1") || !labels.contains("x5") || !labels.contains("x10 (off)") || labels.stream().noneMatch(l -> l.contains("7") && !l.endsWith("(off)")))
