@@ -283,7 +283,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               dans la boutique, grisés avec un cadenas ; `/ygo admin cards <joueurs> [extension]` et
               `/ygo admin points <joueurs> <montant>` (opérateurs, auto-complétion) ; toutes les recettes dans le livre de
               recettes dès l'arrivée ; villageois « Marchand de boosters » (bloc de métier : Table d'échange, clic droit
-              = boutique, mortel). **Ne pas commencer 24e sans le feu vert du propriétaire.**
+              = boutique, mortel). (Feu vert pour 24e donné le 2026-12-02 à 14 h 13.)
         - [x] 24d-quater : 2e série de demandes du propriétaire (2026-12-02 après-midi, session interactive) :
               fin de duel animée (titre plus gros et coloré, sons) ; ouverture de booster animée, sons selon la rareté
               (Super / Ultra / Secret Rare seulement), effet visuel des très rares ; réglage « Sons et animations » ;
@@ -292,8 +292,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               + 8 boosters) ; banlist rétroactive (joueur prévenu, duel refusé) ; partage de decks (code / .ydk,
               cartes possédées vérifiées) ; fond du duel transparent (réglage) ; touche « retour à la réalité »
               (bandeau + mini-terrain, le duel continue) ; aucun défi pendant un duel.
-              **Ne pas commencer 24e sans le feu vert du propriétaire.**
-        - [ ] 24e : Pharaonic Guardian (PGD)
+              (Feu vert pour 24e donné par le propriétaire le 2026-12-02 à 14 h 13.)
+        - [ ] 24e : Pharaonic Guardian (PGD) — 105 cartes, 101 à scripter (liste : `docs/worklists/pgd.md`), découpée.
+              Feu vert du propriétaire donné le 2026-12-02 (14 h 13) ; à la fin : bilan + liste de cartes interdites /
+              limitées conseillée (`docs/banlists/`), puis pause avant 24f.
+            - [x] 24e-1 : données importées (workflow « Import d'extension », branche `import/pgd-3`) ; serveur : 796 cartes
+            - [ ] 24e-2 : lot A — les 23 Magies (dont Necrovalley : règle « Cimetière intouchable ») + tests
+            - [ ] 24e-3 : lot B — les 25 Pièges + tests
+            - [ ] 24e-4 : lot C — les 8 monstres FLIP et les 22 premiers monstres à effet + tests
+            - [ ] 24e-5 : lot D — les 23 derniers monstres à effet + tests ; couverture complète, fuzz, 50 duels de bots,
+                  CARD_FIDELITY, liste de cartes interdites conseillée
         - [ ] 24f : Magician's Force (MFC)
         - [ ] 24g : Dark Crisis (DCR)
         - [ ] 24h : Invasion of Chaos (IOC)
