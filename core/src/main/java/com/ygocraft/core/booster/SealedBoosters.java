@@ -35,7 +35,8 @@ public final class SealedBoosters {
             new Bundled("ygocraft:mrl_classic", "Magic Ruler"),
             new Bundled("ygocraft:psv_classic", "Pharaoh's Servant"),
             new Bundled("ygocraft:lon_classic", "Labyrinth of Nightmare"),
-            new Bundled("ygocraft:lod_classic", "Legacy of Darkness"));
+            new Bundled("ygocraft:lod_classic", "Legacy of Darkness"),
+            new Bundled("ygocraft:pgd_classic", "Pharaonic Guardian"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

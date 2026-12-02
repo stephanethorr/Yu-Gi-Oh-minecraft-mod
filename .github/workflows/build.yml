@@ -80,9 +80,9 @@ jobs:
             for f in "$dir"/*"$prefix"*.png; do
               [ -f "$f" ] || continue
               out=/tmp/$(basename "$f" .png).jpg
-              if command -v convert >/dev/null; then convert "$f" -resize 960x -quality 80 "$out"; else cp "$f" "$out"; fi
+              java -Djava.awt.headless=true .github/scripts/ShotToJpeg.java "$f" "$out" || continue
               echo "===SHOT-BEGIN $(basename "$out")==="
-              base64 -w 0 "$out"; echo
+              base64 -w 120 "$out"
               echo "===SHOT-END==="
             done
           done < .github/ci-show-screenshots.txt
