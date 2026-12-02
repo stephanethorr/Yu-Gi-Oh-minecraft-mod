@@ -272,9 +272,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   (ordre des tours, PV, information cachée par joueur, fin du duel) + parties `RealDuel` en 2v2
             - [x] 24d-bis-3 : serveur — `DuelSession` à 4 sièges, vues filtrées par joueur (`viewFor`), salon d'attente
                   (équipes, « Prêt », annulation, déconnexion) ; tests JUnit (le protocole du salon va avec l'écran, 24d-bis-4)
-            - [ ] 24d-bis-4 : Table de duel — protocole du salon (`DuelLobby`), écran de choix 1v1 / 2v2, choix d'équipe,
+            - [x] 24d-bis-4 : Table de duel — protocole du salon (`DuelLobby`), écran de choix 1v1 / 2v2, choix d'équipe,
                   bouton « Prêt », lancement d'une `DuelSession` 2v2 par le mod ; test du vrai client avec captures
-            - [ ] 24d-bis-5 : Duel Disk — liste des joueurs équipés d'un Duel Disk dans le périmètre, 1v1 et 2v2 ; test
+            - [x] 24d-bis-5 : Duel Disk — liste des joueurs équipés d'un Duel Disk dans le périmètre, 1v1 et 2v2 ; test
                   du vrai client avec captures
             - [ ] 24d-bis-6 : écran de duel en 2v2 (partenaire, deux adversaires, à qui est le tour) ; captures ;
                   pré-version ; bilan au propriétaire
@@ -367,6 +367,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   récompenses aux 4) ; quitter l'écran / s'éloigner / se déconnecter = quitter le salon. Maj + clic sur une table vide :
   toujours le duel contre le bot. L'ancienne `DuelTable` (2 places) est remplacée par `DuelLobby`. Test du vrai client :
   captures 00d / 00e.
+- 2026-12-02 (12 h) : 24d-bis-5 — Duel Disk utilisé dans le vide : liste des joueurs à portée équipés d'un Duel Disk
+  (`DiskScreen`, protocole 29 : `DiskPlayers` / `DiskInvite`). 1v1 : un joueur → le défi habituel. 2v2 : 3 invités
+  (`ChallengeKind.TAG_DUEL`) → salon de l'hôte (même écran que la Table), tout le monde à portée de l'hôte ; pendant le
+  duel, la règle de portée s'applique aux 4 (le plus éloigné fait perdre son équipe). Viser un joueur avec le Disk
+  marche toujours comme avant. Test client : capture 00f. **Le propriétaire veut donner son feu vert avant de reprendre
+  les extensions (24e…)** : ne pas commencer 24e sans ce feu vert.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

@@ -85,6 +85,7 @@ public final class ClientDuelState {
             case Message.SurplusSold s -> { return false; }                 // vente du surplus (Classeur)
             case Message.TradeState trade -> { return false; }       // écran d'échange
             case Message.LobbyState lobby -> { return false; }       // salon d'attente (LobbyScreen)
+            case Message.DiskPlayers players -> { return false; }    // liste du Duel Disk (DiskScreen)
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }
             case DuelClosed c -> {

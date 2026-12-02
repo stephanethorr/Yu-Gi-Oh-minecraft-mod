@@ -24,6 +24,7 @@ public final class ChallengeService {
         } catch (IllegalArgumentException e) {
             to = null;
         }
+        if (req.kind() == Message.ChallengeKind.TAG_DUEL) return;                // 2v2 : via la liste du Duel Disk
         if (to == null || req.kind() == null) { feedback(from, Component.translatable("ygocraft.challenge.error.gone")); return; }
         if (!hasDisk(from)) { feedback(from, Component.translatable("ygocraft.challenge.error.no_disk")); return; }
         if (!hasDisk(to)) { feedback(from, Component.translatable("ygocraft.challenge.error.target_no_disk", to.getName())); return; }
@@ -43,6 +44,7 @@ public final class ChallengeService {
 
     public static void onAnswer(ServerPlayer player, Message.ChallengeAnswer ans) {
         if (ans.kind() == null) return;
+        if (ans.kind() == Message.ChallengeKind.TAG_DUEL) { DiskLobbyManager.onAnswer(player, ans.accept()); return; }
         boolean duel = ans.kind() == Message.ChallengeKind.DUEL;
         if (ans.accept()) {
             String key = duel ? DuelManager.get().accept(player) : TradeManager.get().accept(player);

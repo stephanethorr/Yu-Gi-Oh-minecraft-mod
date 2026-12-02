@@ -57,7 +57,7 @@ public final class TableManager {
             else player.sendSystemMessage(Component.translatable(err));
             return;
         }
-        if (dm.isBusy(player.getUUID()) || tableOf.containsKey(player.getUUID())) {
+        if (dm.isBusy(player.getUUID()) || tableOf.containsKey(player.getUUID()) || DiskLobbyManager.inLobby(player.getUUID())) {
             player.sendSystemMessage(Component.translatable("ygocraft.command.error.busy"));
             return;
         }
@@ -69,6 +69,7 @@ public final class TableManager {
 
     /** Action d'un joueur dans le salon de sa table (écran). */
     public static void onAction(ServerPlayer player, Message.LobbyAction a) {
+        if (!tableOf.containsKey(player.getUUID())) { DiskLobbyManager.onAction(player, a); return; }   // salon du Duel Disk
         String key = tableOf.get(player.getUUID());
         Table t = key == null ? null : tables.get(key);
         if (t == null || a.op() == null) return;

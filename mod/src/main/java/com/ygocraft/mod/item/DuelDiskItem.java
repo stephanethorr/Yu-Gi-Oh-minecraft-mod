@@ -31,10 +31,10 @@ public final class DuelDiskItem extends Item {
         return InteractionResult.SUCCESS_SERVER;
     }
 
-    /** Clic droit dans le vide : rappel du mode d'emploi. */
+    /** Clic droit dans le vide : liste des joueurs à portée qui ont un Duel Disk (1v1 ou 2v2). */
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!level.isClientSide()) player.sendSystemMessage(Component.translatable("ygocraft.disk.hint"));
+        if (!level.isClientSide() && player instanceof ServerPlayer sp) com.ygocraft.mod.duel.DiskLobbyManager.showPlayers(sp);
         return InteractionResult.SUCCESS;
     }
 }

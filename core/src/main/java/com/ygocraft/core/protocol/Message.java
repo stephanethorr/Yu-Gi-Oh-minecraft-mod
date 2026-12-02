@@ -157,7 +157,8 @@ public sealed interface Message {
     record DuelSleeves(String duelId, String sleeve0, String sleeve1) implements S2C {}
 
     /** Défi au Duel Disk (touche « Défier ») : duel ou échange. */
-    enum ChallengeKind { DUEL, TRADE }
+    /** {@code TAG_DUEL} : invitation dans le salon d'un duel 2v2 au Duel Disk (docs/TAG_DUEL.md). */
+    enum ChallengeKind { DUEL, TRADE, TAG_DUEL }
 
     /** Le joueur visé ({@code targetUuid}) est défié ; le serveur vérifie Duel Disks, portée et disponibilité. */
     record ChallengeRequest(String targetUuid, ChallengeKind kind) implements C2S {}
@@ -172,6 +173,19 @@ public sealed interface Message {
     record DiskWearer(String playerUuid, int rgb) {}
 
     /** Liste complète des porteurs de Duel Disk (affichage au bras gauche), envoyée à chaque changement. */
+    /** Duel Disk : un joueur à portée qui porte aussi un Duel Disk (liste proposée à celui qui lance le duel). */
+    record DiskPlayer(String playerUuid, String name) {}
+
+    /** Duel Disk utilisé dans le vide : la liste des joueurs à portée ({@code range} blocs) qui ont un Duel Disk. */
+    record DiskPlayers(int range, List<DiskPlayer> players) implements S2C {
+        public DiskPlayers { players = List.copyOf(players); }
+    }
+
+    /** Invitation au Duel Disk : 1 joueur en 1v1 (défi habituel), 3 joueurs en 2v2 (salon avec équipes et « Prêt »). */
+    record DiskInvite(boolean tag, List<String> playerUuids) implements C2S {
+        public DiskInvite { playerUuids = List.copyOf(playerUuids); }
+    }
+
     /** Salon d'attente (Table de duel, Duel Disk) : action du joueur sur le salon où il se trouve. */
     enum LobbyOp { MODE, TEAM, READY, LEAVE }
 

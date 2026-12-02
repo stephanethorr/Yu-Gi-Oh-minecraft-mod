@@ -183,6 +183,16 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 return com.ygocraft.mod.duel.TableManager.isSeated(com.ygocraft.mod.block.DuelTableBlock.key(pl.level(), pos), pl.getUUID());
             });
             if (stillIn) throw new AssertionError("Quitter l'écran doit quitter le salon");
+            // ---------------------------------------------------------------- Duel Disk dans le vide : joueurs à portée
+            world.getServer().runOnServer(server -> com.ygocraft.mod.duel.DiskLobbyManager.showPlayers(server.getPlayerList().getPlayers().getFirst()));
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.DiskScreen.class);
+            int listed = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).players().players().size());
+            if (listed != 0) throw new AssertionError("Duel Disk : personne d'autre n'est connecté, liste = " + listed);
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).testSetTag(true));
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("00f_duel_disk_liste_2v2");
+            ctx.runOnClient(mc -> mc.gui.screen().onClose());
+            ctx.waitTicks(5);
             world.getServer().runOnServer(server -> {
                 var pl = server.getPlayerList().getPlayers().getFirst();
                 var pos = pl.blockPosition().relative(pl.getDirection(), 2);

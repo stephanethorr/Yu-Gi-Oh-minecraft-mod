@@ -54,6 +54,14 @@ public final class DuelManager {
 
     private final Map<String, RangeWatch> rangeWatched = new HashMap<>();
 
+    /** Duel au Duel Disk (2v2) : les joueurs doivent rester à portée les uns des autres (point de départ = leur centre). */
+    public void watchRange(String duelId, List<ServerPlayer> players) {
+        int range = com.ygocraft.mod.config.ServerConfigLoader.get().duel().duelDiskMaxRange();
+        net.minecraft.world.phys.Vec3 center = net.minecraft.world.phys.Vec3.ZERO;
+        for (ServerPlayer p : players) center = center.add(p.position());
+        rangeWatched.put(duelId, new RangeWatch(range, center.scale(1.0 / players.size())));
+    }
+
     private final Map<String, DuelSession> duels = new HashMap<>();
     private final Map<UUID, String> duelOf = new HashMap<>();          // duellistes ET spectateurs
     private final Map<String, UUID> botOf = new HashMap<>();           // duelId → uuid du bot
@@ -428,6 +436,7 @@ public final class DuelManager {
         if (now % 20 == 0) checkReconnects(now);
         TableManager.setServer(server);
         if (now % 20 == 0) TableManager.tick(server);         // salons des Tables : joueurs partis ou trop loin
+        if (now % 20 == 0) DiskLobbyManager.tick(server);     // salons 2v2 du Duel Disk
         Iterator<DuelSession> it = duels.values().iterator();
         while (it.hasNext()) {
             DuelSession s = it.next();
@@ -500,14 +509,14 @@ public final class DuelManager {
     private void checkRange(DuelSession s, long now) {
         RangeWatch w = rangeWatched.get(s.id());
         if (w == null || s.isClosed()) return;
-        ServerPlayer[] seat = new ServerPlayer[2];
-        for (var e : duelOf.entrySet()) {
-            if (!e.getValue().equals(s.id())) continue;
-            int i = s.seatOf(e.getKey());
-            if (i >= 0) seat[i] = server.getPlayerList().getPlayer(e.getKey());
-        }
-        if (seat[0] == null || seat[1] == null) return;                 // déconnexion : gérée ailleurs
-        double distance = seat[0].level() == seat[1].level() ? seat[0].distanceTo(seat[1]) : Double.POSITIVE_INFINITY;
+        // tous les Duellistes (2 en 1v1, 4 en 2v2) ; distance retenue = la plus grande entre deux d'entre eux
+        List<ServerPlayer> players = new java.util.ArrayList<>();
+        for (UUID u : s.duelists()) players.add(server.getPlayerList().getPlayer(u));
+        if (players.contains(null)) return;                              // déconnexion : gérée ailleurs
+        ServerPlayer[] seat = players.toArray(ServerPlayer[]::new);
+        double distance = 0;
+        for (ServerPlayer x : seat)
+            for (ServerPlayer y : seat) distance = Math.max(distance, x.level() == y.level() ? x.distanceTo(y) : Double.POSITIVE_INFINITY);
         int grace = com.ygocraft.mod.config.ServerConfigLoader.get().duel().leaveGraceSeconds() * 20;
         var verdict = com.ygocraft.core.duel.RangeRule.evaluate(distance, w.range, w.outSince, now, grace);
         switch (verdict) {
@@ -519,8 +528,10 @@ public final class DuelManager {
                 for (ServerPlayer p : seat) p.sendSystemMessage(msg, true);   // barre d'action
             }
             case FORFEIT -> {
-                int leaver = com.ygocraft.core.duel.RangeRule.whoLeaves(seat[0].position().distanceTo(w.start),
-                        seat[1].position().distanceTo(w.start));
+                int leaver = 0;                                           // le plus éloigné du point de départ
+                for (int i = 1; i < seat.length; i++)
+                    if (com.ygocraft.core.duel.RangeRule.whoLeaves(seat[leaver].position().distanceTo(w.start),
+                            seat[i].position().distanceTo(w.start)) == 1) leaver = i;
                 Component msg = Component.translatable("ygocraft.disk.forfeit", seat[leaver].getName());
                 for (ServerPlayer p : seat) p.sendSystemMessage(msg);
                 dispatch(s.forfeit(seat[leaver].getUUID(), now));

@@ -159,6 +159,12 @@ class TagSessionAndLobbyTest {
     }
 
     @Test
+    void diskInvitesThreePlayersForTwoVersusTwo() {
+        assertEquals(1, DuelLobby.invitesNeeded(DuelLobby.Mode.ONE_VS_ONE));
+        assertEquals(3, DuelLobby.invitesNeeded(DuelLobby.Mode.TAG));
+    }
+
+    @Test
     void switchingModeKeepsPlayersAndLobbyMessagesCrossTheWire() {
         DuelLobby l = new DuelLobby(DuelLobby.Mode.ONE_VS_ONE);
         l.join(a, "Alice");
@@ -176,7 +182,10 @@ class TagSessionAndLobbyTest {
         assertEquals(new Message.LobbyMember("Bob", 1, false), forB.members().get(2));
         assertFalse(tagLobby.stateFor(d).open(), "pas dans le salon");
         for (Message m : List.<Message>of(forB, new Message.LobbyAction(Message.LobbyOp.TEAM, 1),
-                new Message.LobbyState(false, false, List.of(), -1, "ygocraft.table.left_range")))
+                new Message.LobbyState(false, false, List.of(), -1, "ygocraft.table.left_range"),
+                new Message.DiskPlayers(15, List.of(new Message.DiskPlayer(c.toString(), "C"))),
+                new Message.DiskInvite(true, List.of(b.toString(), c.toString(), d.toString())),
+                new Message.ChallengeOffer("A", Message.ChallengeKind.TAG_DUEL, 30)))
             assertEquals(m, com.ygocraft.core.protocol.ProtocolCodec.decode(com.ygocraft.core.protocol.ProtocolCodec.encode(m)));
     }
 }

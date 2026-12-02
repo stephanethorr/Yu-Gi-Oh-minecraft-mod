@@ -14,8 +14,11 @@ public final class ChallengeOfferScreen extends Screen {
     private boolean answered;
 
     public ChallengeOfferScreen(Message.ChallengeOffer offer, Screen previous) {
-        super(Component.translatable(offer.kind() == Message.ChallengeKind.DUEL ? "ygocraft.challenge.offer_duel" : "ygocraft.challenge.offer_trade",
-                offer.fromName()));
+        super(Component.translatable(switch (offer.kind()) {
+            case DUEL -> "ygocraft.challenge.offer_duel";
+            case TAG_DUEL -> "ygocraft.challenge.offer_tag_duel";
+            case TRADE -> "ygocraft.challenge.offer_trade";
+        }, offer.fromName()));
         this.offer = offer;
         this.previous = previous;
         this.expiresAt = System.currentTimeMillis() + offer.seconds() * 1000L;

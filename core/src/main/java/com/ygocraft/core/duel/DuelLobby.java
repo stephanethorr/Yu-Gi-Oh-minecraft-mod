@@ -38,6 +38,9 @@ public final class DuelLobby {
 
     public Mode mode() { return mode; }
 
+    /** Duel Disk : nombre de joueurs à inviter (en plus de celui qui lance le duel) pour ce mode. */
+    public static int invitesNeeded(Mode mode) { return mode.places - 1; }
+
     /**
      * Le même salon dans un autre mode (Table de duel : 1v1 ↔ 2v2) : mêmes joueurs dans le même ordre, équipes à
      * rechoisir en 2v2, personne n'est prêt. Refusé (null) s'il y a trop de joueurs pour ce mode.
