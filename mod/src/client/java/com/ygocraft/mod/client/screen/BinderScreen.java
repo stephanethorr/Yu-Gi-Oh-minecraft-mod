@@ -84,6 +84,7 @@ public final class BinderScreen extends Screen {
     private boolean coverPick;                   // éditeur : le prochain clic sur une carte du deck choisit la couverture
     private int galleryScroll, galleryMaxScroll;
     private final List<UiButton> deckRows = new ArrayList<>();
+    private final List<String> deckLines = new ArrayList<>();   // lignes de la liste du deck, dans l'ordre (tests)
     private Rect deckList;
     private int deckScroll, deckMaxScroll;
     private String shownError;
@@ -709,6 +710,7 @@ public final class BinderScreen extends Screen {
     private void drawDeckPanel(GuiGraphicsExtractor g, Rect p, int mouseX, int mouseY) {
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         deckRows.clear();
+        deckLines.clear();
         deckList = null;
         int left = p.x() + 4, right = p.x() + p.w() - 4;
         List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
@@ -803,33 +805,48 @@ public final class BinderScreen extends Screen {
                             int mouseX, int mouseY) {
         if (ids.isEmpty() && section != DeckEditor.Section.MAIN) return y;
         g.text(font, Component.translatable("ygocraft.deck.ui.header." + name, ids.size()), area.x() + 3, y, GOLD, false);
+        deckLines.add("header:" + section.name() + ":" + ids.size());
         y += DECK_ROW_H + 1;
-        Map<Long, Integer> grouped = new LinkedHashMap<>();
-        for (long id : ids) grouped.merge(id, 1, Integer::sum);
-        for (Map.Entry<Long, Integer> e : grouped.entrySet()) {
-            long id = e.getKey();
-            Rect r = new Rect(area.x() + 2, y, area.w() - 4, DECK_ROW_H);
-            boolean visible = r.y() >= area.y() && r.y() + r.h() <= area.y() + area.h();
-            if (visible) {
-                boolean hover = r.contains(mouseX, mouseY);
-                if (hover) { g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x40FFFFFF); hoveredDeckCard = id; }
-                CardInfo info = info(id);
-                String label = e.getValue() + "× " + (info == null ? Long.toString(id) : info.name());
-                int ban = ClientBanlist.limit(id);
-                int iconRoom = ban >= 0 ? DECK_ROW_H + 2 : 0;         // icône de la liste au bout de la ligne
-                g.text(font, font.plainSubstrByWidth(label, r.w() - 6 - iconRoom), r.x() + 3, r.y() + 1,
-                        hover ? GOLD : ban >= 0 && e.getValue() > ban ? RED : TEXT, false);
-                if (ban >= 0) {
-                    BanlistIcon.draw(g, font, r.x() + r.w() - DECK_ROW_H, r.y() + 1, DECK_ROW_H - 1, ban);
-                    banIcons.put("row:" + section.name() + ":" + id, ban);
-                }
-                deckRows.add(new UiButton("row:" + section.name() + ":" + id, r, Component.literal(label), false,
-                        () -> {
-                            if (coverPick) { coverPick = false; deckEdit(Message.DeckOp.SET_COVER, selectedId(), "", id, section); }
-                            else deckEdit(Message.DeckOp.REMOVE_CARD, selectedId(), "", id, section);
-                        }));
+        // triée par type : Monstres, Magies, Pièges (en-tête avec le nombre de cartes de chaque groupe dans le Main Deck)
+        var groups = com.ygocraft.core.deck.DeckListGroups.group(ids, cid -> {
+            CardInfo ci = info(cid);
+            return ci == null ? null : new com.ygocraft.core.deck.DeckListGroups.Card(
+                    com.ygocraft.core.deck.DeckListGroups.groupOf(ci.kind()), ci.level(), ci.name());
+        });
+        for (var grp : groups) {
+            if (section == DeckEditor.Section.MAIN) {
+                g.text(font, Component.translatable("ygocraft.deck.ui.group." + grp.group().name().toLowerCase(Locale.ROOT), grp.count()),
+                        area.x() + 6, y, 0xFFB8C4E0, false);
+                deckLines.add("group:" + grp.group().name() + ":" + grp.count());
+                y += DECK_ROW_H;
             }
-            y += DECK_ROW_H;
+            for (var row : grp.rows()) {
+                long id = row.cardId();
+                Map.Entry<Long, Integer> e = Map.entry(id, row.copies());
+                deckLines.add("row:" + section.name() + ":" + id);
+                Rect r = new Rect(area.x() + 2, y, area.w() - 4, DECK_ROW_H);
+                boolean visible = r.y() >= area.y() && r.y() + r.h() <= area.y() + area.h();
+                if (visible) {
+                    boolean hover = r.contains(mouseX, mouseY);
+                    if (hover) { g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x40FFFFFF); hoveredDeckCard = id; }
+                    CardInfo info = info(id);
+                    String label = e.getValue() + "× " + (info == null ? Long.toString(id) : info.name());
+                    int ban = ClientBanlist.limit(id);
+                    int iconRoom = ban >= 0 ? DECK_ROW_H + 2 : 0;         // icône de la liste au bout de la ligne
+                    g.text(font, font.plainSubstrByWidth(label, r.w() - 6 - iconRoom), r.x() + 3, r.y() + 1,
+                            hover ? GOLD : ban >= 0 && e.getValue() > ban ? RED : TEXT, false);
+                    if (ban >= 0) {
+                        BanlistIcon.draw(g, font, r.x() + r.w() - DECK_ROW_H, r.y() + 1, DECK_ROW_H - 1, ban);
+                        banIcons.put("row:" + section.name() + ":" + id, ban);
+                    }
+                    deckRows.add(new UiButton("row:" + section.name() + ":" + id, r, Component.literal(label), false,
+                            () -> {
+                                if (coverPick) { coverPick = false; deckEdit(Message.DeckOp.SET_COVER, selectedId(), "", id, section); }
+                                else deckEdit(Message.DeckOp.REMOVE_CARD, selectedId(), "", id, section);
+                            }));
+                }
+                y += DECK_ROW_H;
+            }
         }
         return y + 3;
     }
@@ -1016,6 +1033,9 @@ public final class BinderScreen extends Screen {
 
     /** Tests client : icônes de la liste dessinées à la dernière image (« cell:id » ou « row:MAIN:id » → 0 / 1 / 2). */
     public Map<String, Integer> testBanIcons() { return Map.copyOf(banIcons); }
+
+    /** Tests client : la liste du deck dans l'ordre (« header:MAIN:40 », « group:MONSTERS:18 », « row:MAIN:id »…). */
+    public List<String> testDeckLines() { return List.copyOf(deckLines); }
 
     /** Tests client : ligne « Possédées · Dans le deck · statut » du détail de la carte. */
     public String testCountsLine(long id) { return countsLine(id).getString(); }

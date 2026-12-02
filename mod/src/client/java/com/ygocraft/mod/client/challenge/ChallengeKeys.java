@@ -14,7 +14,8 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Touche « Défier » (R par défaut, modifiable dans Options → Contrôles → YGOCraft) : en visant un joueur, ouvre le
- * choix Duel / Échange. Le serveur revérifie tout (Duel Disks, portée, disponibilité). Pendant un duel, la même
+ * choix Duel / Échange ; sans viser personne, fait exactement comme le Duel Disk utilisé dans le vide (liste des
+ * joueurs à portée, 1 vs 1 / 2 vs 2). Le serveur revérifie tout (Duel Disks, portée, disponibilité). Pendant un duel, la même
  * touche sert au « retour à la réalité » : elle ferme l'écran de duel (le duel continue) puis y ramène.
  */
 public final class ChallengeKeys {
@@ -40,7 +41,9 @@ public final class ChallengeKeys {
             return;
         }
         if (!(mc.crosshairPickEntity instanceof Player target) || target == mc.player) {
-            mc.player.sendOverlayMessage(Component.translatable("ygocraft.challenge.aim_player"));
+            // personne en vue : comme le clic droit dans le vide avec le Duel Disk (le serveur revérifie le Disk)
+            if (!hasDisk(mc.player)) mc.player.sendOverlayMessage(Component.translatable("ygocraft.challenge.error.no_disk"));
+            else send(new Message.DiskPlayersRequest());
             return;
         }
         if (!hasDisk(mc.player)) {

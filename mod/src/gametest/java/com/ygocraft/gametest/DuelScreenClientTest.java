@@ -401,6 +401,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     || shopState.items().getFirst().price() >= shopState.items().get(1).price())
                 throw new AssertionError("Le Booster aléatoire doit coûter la moitié d'un booster : " + shopState.items());
             if (shopState.items().getFirst().locked()) throw new AssertionError("Le premier booster de la boutique est verrouillé");
+            shopScrollSection(ctx, shopState);
             lockedBoosterSection(ctx, shopState);
             var booster = shopState.items().get(1);                 // [0] = Booster aléatoire (sans image de paquet)
             if (booster.imageUrl().isEmpty()) throw new AssertionError("Le booster n'a pas d'image de paquet");
@@ -642,6 +643,14 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             boolean keyBound = ctx.computeOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.challenge != null
                     && com.ygocraft.mod.client.challenge.ChallengeKeys.challenge.getName().equals("key.ygocraft.challenge"));
             if (!keyBound) throw new AssertionError("Touche « Défier » non enregistrée");
+            // touche R sans viser de joueur = Duel Disk utilisé dans le vide : liste des joueurs à portée (24e-ui-5)
+            ctx.setScreen(() -> null);
+            ctx.waitTicks(2);
+            ctx.getInput().pressKey(com.ygocraft.mod.client.challenge.ChallengeKeys.challenge);
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.DiskScreen.class);
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("36a_touche_r_joueurs_a_portee");
+            ctx.setScreen(() -> null);
             ctx.runOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.testChallenge("Kaito", "00000000-0000-0000-0000-000000000001"));
             ctx.waitTicks(5);
             ctx.takeScreenshot("36_defi_choix");
@@ -1377,6 +1386,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         assertBinderLayout(ctx, "deck en cours d'édition");
         ctx.takeScreenshot("00h_deck_edition");
+        testDeckSortedByType(ctx);
         testDeckBanlistIcons(ctx, world, firstId);
         long focused = ctx.computeOnClient(mc -> binder(mc).testFocusFirstCard());
         if (focused == 0) throw new AssertionError("Aucune carte à afficher en détail");
@@ -1490,6 +1500,65 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         List<String> problems = ctx.computeOnClient(mc -> binder(mc).testLayoutProblems());
         System.out.println("[YGOCraft test] mise en page du Classeur (" + when + ") : " + (problems.isEmpty() ? "OK" : problems));
         if (!problems.isEmpty()) throw new AssertionError("Mise en page du Classeur (" + when + ") : " + problems);
+    }
+
+    // ============================================================== boutique : liste des paquets défilante (24e-ui-3)
+
+    /** Petite fenêtre : la liste des paquets défile (molette / barre) et le dernier paquet est atteignable. */
+    private static void shopScrollSection(ClientGameTestContext ctx, com.ygocraft.core.protocol.Message.ShopState shopState) {
+        ctx.getInput().resizeWindow(854, 480);
+        ctx.waitTicks(10);
+        String lastId = shopState.items().getLast().id();
+        int maxScroll = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testCatalogMaxScroll());
+        if (maxScroll <= 0) throw new AssertionError("À petite taille, la liste des " + shopState.items().size() + " paquets devrait défiler");
+        if (ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testTileVisible(lastId)))
+            throw new AssertionError("Le dernier paquet est déjà visible sans défiler : test inutile");
+        // molette (comme le joueur) jusqu'en bas
+        for (int i = 0; i < 60; i++) {
+            ctx.runOnClient(mc -> mc.gui.screen().mouseScrolled(100, 100, 0, -1));
+            ctx.waitTick();
+        }
+        ctx.waitTicks(5);
+        if (!ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testTileVisible(lastId)))
+            throw new AssertionError("Dernier paquet inatteignable en faisant défiler la boutique");
+        System.out.println("[YGOCraft test] boutique à petite taille : défilement " + maxScroll + " px, dernier paquet atteint");
+        ctx.takeScreenshot("20b_boutique_petite_defilee");
+        ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testScrollCatalog(0));
+        ctx.getInput().resizeWindow(1280, 720);
+        ctx.waitTicks(10);
+    }
+
+    /**
+     * 24e-ui-4 : la liste du deck est triée par type (Monstres, puis Magies, puis Pièges), chaque groupe avec son nombre
+     * de cartes, sous l'en-tête « Main Deck : n » qui donne le total.
+     */
+    private static void testDeckSortedByType(ClientGameTestContext ctx) {
+        List<String> lines = ctx.computeOnClient(mc -> binder(mc).testDeckLines());
+        var st = deckState(ctx);
+        if (lines.isEmpty() || !lines.getFirst().equals("header:MAIN:" + st.main().size()))
+            throw new AssertionError("En-tête du Main Deck (total) : " + lines);
+        int sum = 0, lastGroup = -1;
+        String current = null;
+        java.util.Set<String> kinds = new java.util.TreeSet<>();
+        for (String l : lines) {
+            String[] p = l.split(":");
+            if (p[0].equals("header") && !p[1].equals("MAIN")) break;          // Extra / Side : à part
+            if (p[0].equals("group")) {
+                int ord = com.ygocraft.core.deck.DeckListGroups.Group.valueOf(p[1]).ordinal();
+                if (ord <= lastGroup) throw new AssertionError("Groupes dans le désordre : " + lines);
+                lastGroup = ord;
+                current = p[1];
+                sum += Integer.parseInt(p[2]);
+                kinds.add(p[1]);
+            } else if (p[0].equals("row")) {
+                var info = card(Long.parseLong(p[2]));
+                String g = com.ygocraft.core.deck.DeckListGroups.groupOf(info == null ? null : info.kind()).name();
+                if (!g.equals(current)) throw new AssertionError("Carte " + p[2] + " (" + g + ") rangée dans " + current + " : " + lines);
+            }
+        }
+        if (sum != st.main().size()) throw new AssertionError("Somme des groupes " + sum + " ≠ Main Deck " + st.main().size() + " : " + lines);
+        System.out.println("[YGOCraft test] deck trié par type : groupes " + kinds + ", " + sum + " cartes");
+        ctx.takeScreenshot("00h0_deck_trie_par_type");
     }
 
     // ============================================================== icônes de la liste de cartes interdites / limitées

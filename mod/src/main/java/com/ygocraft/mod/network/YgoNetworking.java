@@ -41,6 +41,7 @@ public final class YgoNetworking {
                 case Message.SellSurplus s -> com.ygocraft.mod.collection.SurplusService.onSell(player, s);
                 case Message.TradeAction t -> com.ygocraft.mod.trade.TradeManager.get().onAction(player, t);
                 case Message.LobbyAction l -> com.ygocraft.mod.duel.TableManager.onAction(player, l);
+                case Message.DiskPlayersRequest d -> com.ygocraft.mod.duel.DiskLobbyManager.onKeyRequest(player);
                 case Message.DiskInvite d -> com.ygocraft.mod.duel.DiskLobbyManager.onInvite(player, d);
                 case Message.CardFilesRequest q -> com.ygocraft.mod.data.CardSyncServer.onRequest(player, q);
             }

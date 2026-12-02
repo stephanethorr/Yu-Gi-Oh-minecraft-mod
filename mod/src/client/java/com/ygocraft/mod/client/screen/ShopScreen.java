@@ -39,6 +39,10 @@ public final class ShopScreen extends Screen {
     private long focusedCard;                    // carte cliquée (détail affiché tant qu'aucune autre n'est survolée)
     private int detailScroll, detailMaxScroll;
     private long detailShown;
+    private int catalogScroll, catalogMaxScroll;            // liste des paquets : molette + barre de défilement
+    private Rect catalogArea = new Rect(0, 0, 0, 0);
+    private final java.util.Map<String, Rect> tileRects = new java.util.HashMap<>();   // tuiles (position à l'écran), tests
+    private boolean draggingBar;
 
     public ShopScreen(Message.ShopState state) {
         super(Component.translatable("ygocraft.shop.title"));
@@ -127,10 +131,22 @@ public final class ShopScreen extends Screen {
             g.centeredText(font, Component.translatable("ygocraft.shop.empty"), width / 2, height / 2, DIM);
             return;
         }
-        int tileW = Math.min(300, width - 24), tileH = 128, x = 12, y = 42;
-        for (Message.ShopItem item : state.items()) {
-            if (x + tileW > width - 12) { x = 12; y += tileH + 10; }
+        // zone défilante : toutes les tuiles restent atteignables quelle que soit la taille de l'interface
+        int barW = 6, areaTop = 40, areaBottom = height - 6;
+        int tileW = Math.min(300, width - 24 - barW - 4), tileH = 128;
+        int perRow = Math.max(1, (width - 24 - barW - 4 + 10) / (tileW + 10));
+        int rows = (state.items().size() + perRow - 1) / perRow;
+        catalogArea = new Rect(12, areaTop, width - 24, areaBottom - areaTop);
+        catalogMaxScroll = Math.max(0, rows * (tileH + 10) - 10 + 2 - catalogArea.h());
+        catalogScroll = Math.clamp(catalogScroll, 0, catalogMaxScroll);
+        tileRects.clear();
+        g.enableScissor(catalogArea.x(), catalogArea.y(), catalogArea.x() + catalogArea.w(), catalogArea.y() + catalogArea.h());
+        for (int idx = 0; idx < state.items().size(); idx++) {
+            Message.ShopItem item = state.items().get(idx);
+            int x = 12 + (idx % perRow) * (tileW + 10), y = areaTop + 2 + (idx / perRow) * (tileH + 10) - catalogScroll;
             Rect t = new Rect(x, y, tileW, tileH);
+            tileRects.put(item.id(), t);
+            if (y + tileH < areaTop || y > areaBottom) continue;           // hors de la zone visible
             g.fill(t.x(), t.y(), t.x() + t.w(), t.y() + t.h(), PANEL);
             g.outline(t.x(), t.y(), t.w(), t.h(), 0xFF6A4FA0);
             int coverH = tileH - 12, coverW = (int) (coverH * 59.0 / 86.0);
@@ -153,17 +169,41 @@ public final class ShopScreen extends Screen {
             int right = t.x() + t.w() - 6;
             if (item.locked()) {                               // extension pas encore débloquée : grisé + cadenas
                 drawLocked(g, t, new Rect(t.x() + 6, t.y() + 6, coverW, coverH), tx);
-                x += tileW + 10;
                 continue;
             }
+            if (state.wallet() < item.price())
+                g.text(font, Component.translatable("ygocraft.shop.too_expensive"), tx, t.y() + t.h() - 41, RED, false);
+            // boutons : seulement ceux entièrement visibles (ils sont dessinés hors de la zone découpée)
+            int before = buttons.size();
             buttons.add(new UiButton(new Rect(right - 90, t.y() + t.h() - 46, 90, 18),
                     Component.translatable("ygocraft.shop.contents"), true,
                     () -> YgoClientNetworking.send(new Message.BoosterContentsRequest(item.id()))));
-            if (state.wallet() < item.price())
-                g.text(font, Component.translatable("ygocraft.shop.too_expensive"), tx, t.y() + t.h() - 41, RED, false);
             buyButtons(item, right, t.y() + t.h() - 24, 18);
-            x += tileW + 10;
+            buttons.subList(before, buttons.size()).removeIf(b -> b.rect().y() < areaTop || b.rect().y() + b.rect().h() > areaBottom);
         }
+        g.disableScissor();
+        if (catalogMaxScroll > 0) {                            // barre de défilement (glissable)
+            Rect bar = scrollBar(), thumb = scrollThumb();
+            g.fill(bar.x(), bar.y(), bar.x() + bar.w(), bar.y() + bar.h(), 0xFF1B2233);
+            boolean hot = draggingBar || thumb.contains(mouseX, mouseY);
+            g.fill(thumb.x(), thumb.y(), thumb.x() + thumb.w(), thumb.y() + thumb.h(), hot ? GOLD : 0xFF6A7FA8);
+        }
+    }
+
+    private Rect scrollBar() { return new Rect(width - 12 - 6, catalogArea.y(), 6, catalogArea.h()); }
+
+    private Rect scrollThumb() {
+        Rect bar = scrollBar();
+        int total = catalogArea.h() + catalogMaxScroll;
+        int th = Math.max(16, bar.h() * catalogArea.h() / Math.max(1, total));
+        int ty = bar.y() + (catalogMaxScroll == 0 ? 0 : (bar.h() - th) * catalogScroll / catalogMaxScroll);
+        return new Rect(bar.x(), ty, bar.w(), th);
+    }
+
+    private void dragBarTo(double mouseY) {
+        Rect bar = scrollBar(), thumb = scrollThumb();
+        double f = (mouseY - bar.y() - thumb.h() / 2.0) / Math.max(1, bar.h() - thumb.h());
+        catalogScroll = (int) Math.round(Math.clamp(f, 0.0, 1.0) * catalogMaxScroll);
     }
 
     /** Nom affiché : le Booster aléatoire est traduit, les autres gardent le nom de leur extension. */
@@ -514,6 +554,10 @@ public final class ShopScreen extends Screen {
             detailScroll = (int) Math.max(0, Math.min(detailMaxScroll, detailScroll - scrollY * 12));
             return true;
         }
+        if (opening == null && contents == null && catalogMaxScroll > 0) {   // liste des paquets
+            catalogScroll = (int) Math.max(0, Math.min(catalogMaxScroll, catalogScroll - scrollY * 24));
+            return true;
+        }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
     private void drawCard(GuiGraphicsExtractor g, long cardId, Rect r, boolean full) {
@@ -556,6 +600,11 @@ public final class ShopScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (opening == null && contents == null && catalogMaxScroll > 0 && scrollBar().contains(event.x(), event.y())) {
+            draggingBar = true;
+            dragBarTo(event.y());
+            return true;
+        }
         for (UiButton b : List.copyOf(buttons)) {
             if (b.rect().contains(event.x(), event.y())) { if (b.enabled()) b.onClick().run(); return true; }
         }
@@ -565,6 +614,18 @@ public final class ShopScreen extends Screen {
         return super.mouseClicked(event, doubleClick);
     }
 
+    @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+        if (draggingBar) { dragBarTo(event.y()); return true; }
+        return super.mouseDragged(event, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (draggingBar) { draggingBar = false; return true; }
+        return super.mouseReleased(event);
+    }
+
     // =========================================================================== tests client
 
     public Message.ShopState state() { return state; }
@@ -572,6 +633,18 @@ public final class ShopScreen extends Screen {
     public Message.BoosterOpened opening() { return opening; }
 
     public void testBuy(String boosterId) { buy(boosterId); }
+
+    /** Tests client : fait défiler la liste des paquets (borné), {@code px} depuis le haut. */
+    public void testScrollCatalog(int px) { catalogScroll = Math.max(0, Math.min(catalogMaxScroll, px)); }
+
+    public int testCatalogMaxScroll() { return catalogMaxScroll; }
+
+    /** Tests client : la tuile du paquet est entièrement dans la zone visible de la liste. */
+    public boolean testTileVisible(String boosterId) {
+        Rect t = tileRects.get(boosterId);
+        return t != null && t.y() >= catalogArea.y() && t.y() + t.h() <= catalogArea.y() + catalogArea.h()
+                && t.x() + t.w() <= width;
+    }
 
     public void testBuy(String boosterId, int count) { buy(boosterId, count); }
 

@@ -41,7 +41,7 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15;
     static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
@@ -91,6 +91,7 @@ public final class ProtocolCodec {
             case Message.WalletState s -> w.varInt(WALLET_STATE).varLong(s.balance());
             case Message.SellSurplus s -> w.varInt(SELL_SURPLUS).varLong(s.cardId()).bool(s.wholeCard()).bool(s.all());
             case Message.LobbyAction a -> w.varInt(LOBBY_ACTION).enumOrNull(a.op()).varInt(a.value());
+            case Message.DiskPlayersRequest d -> w.varInt(DISK_PLAYERS_REQUEST);
             case Message.DiskInvite d -> w.varInt(DISK_INVITE).bool(d.tag()).list(d.playerUuids(), WireWriter::string);
             case Message.DiskPlayers d -> w.varInt(DISK_PLAYERS).varInt(d.range())
                     .list(d.players(), (ww, x) -> ww.string(x.playerUuid()).string(x.name()));
@@ -165,6 +166,7 @@ public final class ProtocolCodec {
             case WALLET_STATE -> new Message.WalletState(r.varLong());
             case SELL_SURPLUS -> new Message.SellSurplus(r.varLong(), r.bool(), r.bool());
             case LOBBY_ACTION -> new Message.LobbyAction(r.enumValue(Message.LobbyOp.class), r.varInt());
+            case DISK_PLAYERS_REQUEST -> new Message.DiskPlayersRequest();
             case DISK_INVITE -> new Message.DiskInvite(r.bool(), r.list(WireReader::string));
             case DISK_PLAYERS -> new Message.DiskPlayers(r.varInt(), r.list(rr -> new Message.DiskPlayer(rr.string(), rr.string())));
             case LOBBY_STATE -> new Message.LobbyState(r.bool(), r.bool(),

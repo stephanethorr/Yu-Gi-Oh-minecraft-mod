@@ -40,6 +40,15 @@ public final class DiskLobbyManager {
         YgoNetworking.send(player, new Message.DiskPlayers(range, list));
     }
 
+    /**
+     * Touche « Défier » sans viser personne : exactement le Duel Disk utilisé dans le vide, à condition d'avoir un Duel
+     * Disk dans l'inventaire (revérifié ici : le client n'est jamais cru).
+     */
+    public static void onKeyRequest(ServerPlayer player) {
+        if (!ChallengeService.hasDisk(player)) { feedback(player, "ygocraft.challenge.error.no_disk"); return; }
+        showPlayers(player);
+    }
+
     /** Joueurs (autres que lui) dans le même monde, à portée, avec un Duel Disk. */
     static List<ServerPlayer> nearbyWithDisk(ServerPlayer player, int range) {
         List<ServerPlayer> out = new ArrayList<>();

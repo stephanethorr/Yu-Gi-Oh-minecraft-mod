@@ -1,2 +1,5 @@
 00b4_classeur_banlist
+00h0_deck_trie
 00h1_deck_banlist
+20b_boutique_petite
+36a_touche_r

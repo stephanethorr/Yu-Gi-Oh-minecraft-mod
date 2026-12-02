@@ -196,6 +196,9 @@ public sealed interface Message {
         public DiskPlayers { players = List.copyOf(players); }
     }
 
+    /** Touche « Défier » sans viser personne : comme le Duel Disk utilisé dans le vide (réponse : {@link DiskPlayers}). */
+    record DiskPlayersRequest() implements C2S {}
+
     /** Invitation au Duel Disk : 1 joueur en 1v1 (défi habituel), 3 joueurs en 2v2 (salon avec équipes et « Prêt »). */
     record DiskInvite(boolean tag, List<String> playerUuids) implements C2S {
         public DiskInvite { playerUuids = List.copyOf(playerUuids); }

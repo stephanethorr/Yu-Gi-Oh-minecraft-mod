@@ -96,6 +96,7 @@ class ProtocolAndSessionTest {
                 new DuelDeck(Collections.nCopies(40, HORSEMAN.id()), List.of()), 0, 0).stream()
                 .map(Outbound::message).filter(m -> m instanceof Message.DuelOpened).map(m -> (Message.DuelOpened) m).findFirst().orElseThrow();
         assertEquals("ygocraft.bot.difficulty.master", openedMsg.seatTags().get(1), "le niveau du bot part avec l'ouverture du duel");
+        assertEquals(new Message.DiskPlayersRequest(), ProtocolCodec.decodeFromClient(ProtocolCodec.encode(new Message.DiskPlayersRequest())));
         var ta = new Message.TradeAction(Message.TradeOp.SET_CARD, 89631139L, 1);
         assertEquals(ta, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(ta)));
     }
