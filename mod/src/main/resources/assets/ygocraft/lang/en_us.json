@@ -601,5 +601,9 @@
   "ygocraft.select.earthshaker": "Earthshaker: choose an Attribute",
   "ygocraft.select.earthshaker_opponent": "Earthshaker: choose the Attribute whose face-up monsters are destroyed",
   "ygocraft.select.shallow_grave": "The Shallow Grave: choose 1 monster in your Graveyard to Special Summon face-down",
-  "ygocraft.select.inspection": "Inspection: card looked at in your opponent's hand"
+  "ygocraft.select.inspection": "Inspection: card looked at in your opponent's hand",
+  "ygocraft.select.attack_target": "Patrician of Darkness: choose which of your monsters is attacked",
+  "ygocraft.select.gradius": "Gradius' Option: choose the face-up \"Gradius\" to copy",
+  "ygocraft.select.send_equip": "Cost: choose the Equip Card to send to the Graveyard",
+  "ygocraft.select.maharaghi": "Maharaghi: top card of your Deck — select it to put it at the bottom, or confirm to leave it on top"
 }

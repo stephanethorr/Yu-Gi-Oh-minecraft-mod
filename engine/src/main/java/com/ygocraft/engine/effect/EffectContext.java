@@ -288,7 +288,8 @@ public interface EffectContext {
     List<CardInstance> beingSummoned();
 
     /** Jusqu'à quand dure une modification temporaire. */
-    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN }
+    /** END_OF_DAMAGE_CALCULATION : « during that damage calculation only » (Injection Fairy Lily). */
+    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN, END_OF_DAMAGE_CALCULATION }
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
     void modifyStatsUntil(CardInstance c, int atk, int def, Until until);
@@ -417,6 +418,25 @@ public interface EffectContext {
 
     /** La pioche normale de ce tour est encore à venir (Draw Phase, avant la pioche). */
     boolean normalDrawPending();
+
+    /**
+     * Effet différé, sans chaîne ni choix : appliqué au début de la PROCHAINE Draw Phase de {@code player} (d'un tour
+     * suivant), avant sa pioche normale (Hino-Kagu-Tsuchi).
+     */
+    void beforeNextDraw(int player, EffectParts.Resolution r);
+
+    /**
+     * Mémoire du duel, indépendante des déplacements des cartes (contrairement aux compteurs de carte) : « once per Duel »
+     * (Twin-Headed Behemoth), effet armé pour plus tard (Maharaghi). 0 si jamais écrite.
+     */
+    int duelFlag(String key);
+    void setDuelFlag(String key, int value);
+
+    /** Cette carte était face recto la dernière fois qu'elle a quitté le Terrain (Serpentine Princess). */
+    boolean leftFieldFaceUp(CardInstance c);
+
+    /** Cette carte est au Cimetière parce qu'elle a été DÉTRUITE sur le Terrain (combat ou effet) et envoyée là ce tour-ci. */
+    boolean destroyedOnFieldThisTurn(CardInstance c);
 
     /** « Destroy that monster, and if you do, banish it » (Bottomless Trap Hole) : détruite puis bannie au lieu du Cimetière. */
     boolean destroyAndBanish(CardInstance c);

@@ -43,6 +43,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Possessed Dark Soul, Winged Minion, Skull Knight #2, Ryu-Kishin Clown, Twin-Headed Wolf, Freed the Matchless General,
  * Throwstone Unit, Marauding Captain, Frontier Wiseman, Exiled Force, The Hunter with 7 Weapons, Shadow Tamer, Tyrant
  * Dragon, Spear Dragon, Spirit Ryu, Cave Dragon.</p>
+ * <p>Lot D (24d-5) : Gray Wing, Troop Dragon, Serpentine Princess, Patrician of Darkness, Thunder Nyan Nyan, Gradius'
+ * Option, Woodland Sprite, Airknight Parshath, Twin-Headed Behemoth, Injection Fairy Lily et les Spirits Maharaghi, Inaba
+ * White Rabbit, Susa Soldier, Yamata Dragon, Otohime, Hino-Kagu-Tsuchi, Asura Priest, Fushi No Tori, Great Long Nose.</p>
  */
 public final class LodScripts {
     private LodScripts() {}
@@ -57,6 +60,7 @@ public final class LodScripts {
         registerBatchB(r);
         registerBatchB2(r);
         registerBatchC(r);
+        registerBatchD(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -831,6 +835,263 @@ public final class LodScripts {
                         .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source()
                                 && ctx.state().player(ctx.controller()).monsters().stream()
                                 .noneMatch(m -> m != ctx.source() && m.isFaceUp() && ctx.race(m) == MonsterRace.DRAGON)).build())));
+    }
+
+    static void registerBatchD(CardScriptRegistry r) {
+        // Gray Wing — Discard 1 card from your hand during your Main Phase 1. This monster can attack twice during the
+        // Battle Phase of this turn. (pas si cet effet a déjà été appliqué ce tour-ci, comme EDOPro)
+        add(r, SimpleScript.of(29618570L, EffectDefinition.builder("wings", EffectType.IGNITION)
+                .condition(ctx -> mainPhase1(ctx) && ctx.state().turnNumber() > 1
+                        && ctx.cardCounter(ctx.source(), "double_attack") != ctx.state().turnNumber())
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (me.zone() != ZoneType.MONSTER_ZONE || !me.isFaceUp()) return;
+                    int incarnation = me.incarnation();
+                    ctx.setCardCounter(me, "double_attack", ctx.state().turnNumber());
+                    ctx.restrictThisTurn(RestrictionKind.SECOND_ATTACK, (c2, c) -> c == c2.source() && c.incarnation() == incarnation);
+                }).build()));
+
+        // Troop Dragon — If this card is destroyed by battle and sent to the GY: Special Summon 1 "Troop Dragon" from your
+        // Deck. (obligatoire)
+        add(r, SimpleScript.of(55013285L, EffectDefinition.builder("troop", EffectType.TRIGGER).specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !troops(ctx).isEmpty()
+                        && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .resolve(ctx -> {
+                    List<CardInstance> copies = troops(ctx);
+                    if (copies.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance t = copies.getFirst();
+                    ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Serpentine Princess — If this face-up card is returned from the field to your Deck, select and Special Summon 1
+        // Level 3 or lower monster from your Deck to your side of the field. Then shuffle your Deck.
+        add(r, SimpleScript.of(71829750L, EffectDefinition.builder("princess", EffectType.TRIGGER).specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
+                        && m.to() == ZoneType.DECK && ctx.source().zone() == ZoneType.DECK && ctx.leftFieldFaceUp(ctx.source()))
+                .resolve(ctx -> {
+                    List<CardInstance> small = ctx.state().player(ctx.controller()).freeMonsterZone() < 0 ? List.of()
+                            : ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
+                            && c.data.monster().hasLevel() && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c)).toList();
+                    if (!small.isEmpty()) {
+                        CardInstance m = ctx.select("ygocraft.select.special_summon", small, 1, 1).getFirst();
+                        ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                    }
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Patrician of Darkness — You choose the attack targets for your opponent's attacks. (le joueur adverse déclare
+        // l'attaque d'un monstre ; vous choisissez lequel de vos monstres il attaque, parmi ceux qu'il pourrait attaquer)
+        add(r, SimpleScript.of(19153634L, EffectDefinition.builder("patrician", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.OPPONENT_CHOOSES_ATTACK_TARGETS, (ctx, c) -> c.controller() == ctx.opponent()).build()));
+
+        // Thunder Nyan Nyan — If there is a non-LIGHT monster on your side of the field, destroy this face-up card.
+        // (monstres face recto, comme EDOPro)
+        add(r, SimpleScript.of(70797118L, EffectDefinition.builder("nyan", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> ctx.state().player(ctx.controller()).monsters().stream()
+                        .noneMatch(m -> m.isFaceUp() && ctx.attribute(m) != com.ygocraft.engine.card.Attribute.LIGHT)).build()));
+
+        // Gradius' Option — This card cannot be Normal Summoned or Set. This monster can only be Special Summoned by
+        // selecting 1 face-up "Gradius" on your side of the field. The ATK and DEF of this card becomes the same as the ATK
+        // and DEF of the selected "Gradius". If the selected "Gradius" is removed from the field, destroy this card.
+        add(r, new SimpleScript(14291024L, List.of(
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                        .summonProcedure((ctx, mats) -> mats.isEmpty() && !gradii(ctx).isEmpty()).build(),
+                EffectDefinition.builder("select", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
+                        .resolve(ctx -> {
+                            List<CardInstance> options = gradii(ctx);
+                            if (options.isEmpty() || ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
+                            CardInstance g = ctx.select("ygocraft.select.gradius", options, 1, 1).getFirst();
+                            ctx.setCardCounter(ctx.source(), "gradius", g.uid + 1);
+                            ctx.setCardCounter(ctx.source(), "gradius_incarnation", g.incarnation());
+                        }).build(),
+                EffectDefinition.builder("copy", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> linkedGradius(ctx) == null ? 0 : ctx.effectiveAtk(linkedGradius(ctx)),
+                                ctx -> linkedGradius(ctx) == null ? 0 : ctx.effectiveDef(linkedGradius(ctx))).build(),
+                // sélectionné : il doit rester ; pas encore sélectionné (déclencheur en attente) : il faut un Gradius face recto
+                EffectDefinition.builder("leave", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> ctx.cardCounter(c, "gradius") == 0
+                                ? !gradii(ctx).isEmpty() : linkedGradius(ctx) != null).build())));
+
+        // Woodland Sprite — Send 1 Equip Card equipped to this card to the Graveyard. Inflict 500 points of damage to your
+        // opponent's Life Points.
+        add(r, SimpleScript.of(6979239L, EffectDefinition.builder("sprite", EffectType.IGNITION)
+                .cost(EffectParts.Cost.choose("ygocraft.select.send_equip", LodScripts::equipsOnSelf, 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+
+        // Airknight Parshath — If this card attacks a Defense Position monster, inflict piercing battle damage. If this card
+        // inflicts battle damage to your opponent: Draw 1 card.
+        add(r, new SimpleScript(18036057L, List.of(
+                EffectDefinition.builder("pierce", EffectType.CONTINUOUS).restriction(RestrictionKind.PIERCING, Filters.self()).build(),
+                EffectDefinition.builder("draw", EffectType.TRIGGER).when(LodScripts::damagedOpponent)
+                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+
+        // Twin-Headed Behemoth — During the End Phase, if this card is in the GY because it was destroyed on the field and
+        // sent there this turn: You can Special Summon this card, but its ATK/DEF become 1000. You can only use this effect
+        // of "Twin-Headed Behemoth" once per Duel.
+        add(r, SimpleScript.of(43586926L, EffectDefinition.builder("behemoth", EffectType.TRIGGER).optional().specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.END
+                        && ctx.destroyedOnFieldThisTurn(ctx.source()) && ctx.duelFlag("behemoth:" + ctx.controller()) == 0)
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source()))
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.setDuelFlag("behemoth:" + ctx.controller(), 1)))
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (!ctx.destroyedOnFieldThisTurn(me)) return;
+                    var monster = me.data.monster();
+                    if (ctx.specialSummon(me, ctx.controller(), ctx.choosePosition(me)))
+                        ctx.modifyStats(me, 1000 - monster.atk(), 1000 - monster.def());
+                }).build()));
+
+        // Injection Fairy Lily — If this card attacks or is attacked, during damage calculation (in either player's turn):
+        // You can pay 2000 LP once per battle; this card gains 3000 ATK during that damage calculation only.
+        add(r, SimpleScript.of(79575620L, EffectDefinition.builder("injection", EffectType.QUICK).allowedInDamageStep()
+                .condition(ctx -> lilyBattle(ctx) != 0 && ctx.cardCounter(ctx.source(), "injection") != lilyBattle(ctx))
+                .cost(EffectParts.Cost.of(ctx -> lifePoints(ctx) >= 2000, ctx -> {
+                    ctx.setCardCounter(ctx.source(), "injection", lilyBattle(ctx));
+                    ctx.payLifePoints(2000);
+                }))
+                .resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                        ctx.modifyStatsUntil(ctx.source(), 3000, 0, EffectContext.Until.END_OF_DAMAGE_CALCULATION);
+                }).build()));
+
+        // ---- Spirits : « This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase
+        //      of the turn that this card is Normal Summoned or flipped face-up. » (voir spirit()) ----
+
+        // Maharaghi — If this card is Normal Summoned or flipped face-up, look at 1 card on the top of your Deck during your
+        // next Draw Phase (before you draw), and return the card to the top or the bottom of your Deck.
+        add(r, new SimpleScript(40695128L, spirit(
+                EffectDefinition.builder("arm", EffectType.TRIGGER).when(LodScripts::normalSummonedOrFlipped)
+                        .resolve(ctx -> {
+                            ctx.setDuelFlag("maharaghi:" + ctx.controller(), ctx.source().uid + 1);
+                            ctx.setDuelFlag("maharaghi_turn:" + ctx.controller(), ctx.state().turnNumber());
+                        }).build(),
+                EffectDefinition.builder("look", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.DRAW
+                                && ctx.normalDrawPending() && maharaghiArmed(ctx))
+                        .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS,
+                                ctx -> ctx.setDuelFlag("maharaghi:" + ctx.state().turnPlayer(), 0)))
+                        .resolve(ctx -> {
+                            int p = ctx.state().turnPlayer();
+                            List<CardInstance> deck = ctx.state().player(p).deck();
+                            if (deck.isEmpty()) return;
+                            ctx.select(p, "ygocraft.select.maharaghi", List.of(deck.getFirst()), 0, 1).forEach(ctx::sendToDeckBottom);
+                        }).build())));
+
+        // Inaba White Rabbit — This monster attacks your opponent's Life Points directly. (seulement directement, comme EDOPro)
+        add(r, new SimpleScript(77084837L, spirit(
+                EffectDefinition.builder("direct", EffectType.CONTINUOUS).restriction(RestrictionKind.CAN_ATTACK_DIRECTLY, Filters.self()).build(),
+                EffectDefinition.builder("only_direct", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK_MONSTERS, Filters.self()).build())));
+
+        // Susa Soldier — The Battle Damage this card inflicts to your opponent's Life Points is halved.
+        add(r, new SimpleScript(40473581L, spirit(EffectDefinition.builder("halve", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.HALVE_BATTLE_DAMAGE, Filters.self()).build())));
+
+        // Yamata Dragon — When this card inflicts Battle Damage to your opponent, draw cards until you have 5 cards in your hand.
+        add(r, new SimpleScript(76862289L, spirit(EffectDefinition.builder("hydra", EffectType.TRIGGER).when(LodScripts::damagedOpponent)
+                .resolve(ctx -> {
+                    int missing = 5 - ctx.state().player(ctx.controller()).hand().size();
+                    if (missing > 0) ctx.draw(ctx.controller(), missing);
+                }).build())));
+
+        // Otohime — When this card is Normal Summoned or flipped face-up: You can target 1 face-up monster your opponent
+        // controls; change that target's battle position.
+        add(r, new SimpleScript(39751093L, spirit(EffectDefinition.builder("tide", EffectType.TRIGGER).optional().canMissTiming()
+                .allowedInDamageStep().when(LodScripts::normalSummonedOrFlipped)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> !c.data.monster().isLink())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.controller() != ctx.opponent()) return;
+                    ctx.changePosition(t, t.position().isAttack() ? com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE
+                            : com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
+                }).build())));
+
+        // Hino-Kagu-Tsuchi — If this card inflicts Battle Damage to your opponent, they discard all cards in their hand
+        // during the next Draw Phase, before they draw.
+        add(r, new SimpleScript(75745607L, spirit(EffectDefinition.builder("blaze", EffectType.TRIGGER).when(LodScripts::damagedOpponent)
+                .resolve(ctx -> ctx.beforeNextDraw(ctx.opponent(), later ->
+                        List.copyOf(later.state().player(later.opponent()).hand()).forEach(later::discard))).build())));
+
+        // Asura Priest — This card can attack all monsters your opponent controls once each.
+        add(r, new SimpleScript(2134346L, spirit(EffectDefinition.builder("all", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.ATTACK_ALL, Filters.self()).build())));
+
+        // Fushi No Tori — When this card inflicts Battle Damage to your opponent's Life Points, increase your Life Points by
+        // an amount equal to the Battle Damage. (montant retenu au moment où l'effet se déclenche)
+        add(r, new SimpleScript(38538445L, spirit(EffectDefinition.builder("phoenix", EffectType.TRIGGER).when(LodScripts::damagedOpponent)
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.setCostValue(damageDealt(ctx))))
+                .resolve(ctx -> { if (ctx.costValue() > 0) ctx.gainLifePoints(ctx.controller(), ctx.costValue()); }).build())));
+
+        // Great Long Nose — If this card inflicts Battle Damage to your opponent's Life Points, your opponent skips their next
+        // Battle Phase.
+        add(r, new SimpleScript(2356994L, spirit(EffectDefinition.builder("nose", EffectType.TRIGGER).when(LodScripts::damagedOpponent)
+                .resolve(ctx -> ctx.skipNextPhase(ctx.opponent(), com.ygocraft.engine.phase.Phase.BATTLE)).build())));
+    }
+
+    private static List<CardInstance> troops(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == 55013285L && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    /** Gradius face recto que vous contrôlez (Gradius' Option). */
+    private static List<CardInstance> gradii(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && m.data.id() == 10992251L).toList();
+    }
+
+    /** Le Gradius sélectionné par cette Gradius' Option, s'il est toujours sur le Terrain (même carte). */
+    private static CardInstance linkedGradius(EffectContext ctx) {
+        int uid = ctx.cardCounter(ctx.source(), "gradius") - 1;
+        CardInstance g = uid < 0 ? null : ctx.state().card(uid);
+        return g != null && g.zone() == ZoneType.MONSTER_ZONE && g.incarnation() == ctx.cardCounter(ctx.source(), "gradius_incarnation") ? g : null;
+    }
+
+    /** Cartes d'Équipement équipées à cette carte (Woodland Sprite). */
+    private static List<CardInstance> equipsOnSelf(EffectContext ctx) {
+        return ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c != ctx.source()
+                && ctx.equippedMonster(c) == ctx.source()).toList();
+    }
+
+    /** « When/If this card inflicts Battle Damage to your opponent » */
+    private static boolean damagedOpponent(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent();
+    }
+
+    /** Dommages de combat que cette carte vient d'infliger à l'adversaire (Fushi No Tori). */
+    private static int damageDealt(EffectContext ctx) {
+        int amount = 0;
+        for (DuelEvent e : ctx.recentEvents())
+            if (damagedOpponent(ctx, e)) amount = ((DuelEvent.BattleDamage) e).amount();
+        return amount;
+    }
+
+    /** « If this card is Normal Summoned or flipped face-up » (Invocation Flip, retourné par une attaque ou un effet). */
+    private static boolean normalSummonedOrFlipped(EffectContext ctx, DuelEvent e) {
+        if (e instanceof DuelEvent.Summoned s) return s.uid() == ctx.source().uid
+                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE);
+        return e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid && p.from() != null && !p.from().isFaceUp()
+                && p.position().isFaceUp();
+    }
+
+    /** Maharaghi : c'est CETTE carte qui a armé l'effet pour la Draw Phase du joueur du tour, lors d'un tour précédent. */
+    private static boolean maharaghiArmed(EffectContext ctx) {
+        int p = ctx.state().turnPlayer();
+        return ctx.duelFlag("maharaghi:" + p) == ctx.source().uid + 1 && ctx.duelFlag("maharaghi_turn:" + p) < ctx.state().turnNumber();
+    }
+
+    /**
+     * Injection Fairy Lily : identifiant du combat en cours si cette carte y participe et que les dommages vont être
+     * calculés (fenêtre « pendant le calcul des dommages »), sinon 0.
+     */
+    private static int lilyBattle(EffectContext ctx) {
+        CardInstance a = ctx.attacker();
+        if (a == null || ctx.state().damageTiming() != com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION
+                || (a != ctx.source() && ctx.attackTarget() != ctx.source()) || !faceUpOnField(ctx.source())) return 0;
+        return ctx.state().turnNumber() * 1_000_000 + a.uid * 16 + a.attacksThisTurn();
     }
 
     static void registerBatchA3(CardScriptRegistry r) {

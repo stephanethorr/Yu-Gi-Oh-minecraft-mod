@@ -117,6 +117,11 @@ public final class DuelEngine {
     private final Map<Integer, int[]> turnBattlers = new HashMap<>();
     /** Effets différés de ce tour : {n° de tour, "battle_end" | "end_phase", carte source, contrôleur, Resolution}. */
     private final List<Object[]> phaseHooks = new ArrayList<>();
+    private final List<Object[]> preDrawHooks = new ArrayList<>();     // {tour d'inscription, joueur, source, contrôleur, effet}
+    private final Map<String, Integer> duelFlags = new HashMap<>();     // mémoire du duel (EffectContext.duelFlag)
+    private final Map<Integer, int[]> destroyedOnField = new HashMap<>();   // uid → {incarnation au Cimetière, tour}
+    private final Map<Integer, Set<Integer>> attackedTargets = new HashMap<>(); // ATTACK_ALL : attaquant → monstres déjà attaqués
+    private int[] patricianAttack;                                     // {attaquant, nb de monstres adverses} : cible à choisir
     private final Map<Integer, int[]> positionLocks = new HashMap<>();  // uid → {incarnation, tour} : position figée ce tour
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
@@ -880,7 +885,13 @@ public final class DuelEngine {
                 || !s.candidates().containsAll(uids))
             return E_BAD_SELECTION;
         pendingSelect = null;
-        if (pendingBanishProcedureUid >= 0) {                 // cartes bannies pour Invoquer ce monstre depuis la main
+        if (patricianAttack != null) {                        // Patrician of Darkness : cible choisie par l'adversaire
+            int[] pa = patricianAttack;
+            patricianAttack = null;
+            attackDeclared(pa[0], uids.getFirst(), pa[1]);
+            return null;
+        }
+        if (pendingBanishProcedureUid >= 0) {                // cartes bannies pour Invoquer ce monstre depuis la main
             CardInstance m = state.card(pendingBanishProcedureUid);
             pendingBanishProcedureUid = -1;
             payHandTax(player);
@@ -1058,6 +1069,10 @@ public final class DuelEngine {
         String illegal = attackError(player, atk, targetUid);
         if (illegal != null) return illegal;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
+        // Patrician of Darkness : l'adversaire choisit la cible parmi celles que cet attaquant pourrait attaquer
+        List<CardInstance> patricianChoices = targetUid == Action.DeclareAttack.DIRECT
+                || !restricted(atk, EffectParts.RestrictionKind.OPPONENT_CHOOSES_ATTACK_TARGETS) ? List.of()
+                : oppMonsters.stream().filter(m -> attackError(player, atk, m.uid) == null).toList();
         List<Object[]> taxes = attackTaxes(atk);                             // Toll, Gravekeeper's Servant…
         if (!replay) {
             atk.markAttacked();
@@ -1067,11 +1082,26 @@ public final class DuelEngine {
             for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()).paying());
         }
         replayAttacker = -1;
+        if (patricianChoices.size() > 1) {
+            int chooser = DuelState.opponentOf(player);
+            patricianAttack = new int[]{attackerUid, oppMonsters.size()};
+            pendingSelect = new PendingDecision.SelectCards(chooser, "ygocraft.select.attack_target",
+                    patricianChoices.stream().map(c -> c.uid).toList(),
+                    patricianChoices.stream().map(c -> visibleTo(chooser, c) ? c.data.id() : 0L).toList(), 1, 1);
+            return null;
+        }
+        attackDeclared(attackerUid, targetUid, oppMonsters.size());
+        return null;
+    }
+
+    /** L'attaque est déclarée sur cette cible : événement, puis fenêtre de réponse. */
+    private void attackDeclared(int attackerUid, int targetUid, int oppCount) {
+        if (targetUid != Action.DeclareAttack.DIRECT)                       // Asura Priest : chaque monstre une fois
+            attackedTargets.computeIfAbsent(attackerUid, k -> new HashSet<>()).add(targetUid);
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
-        pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
+        pendingAttack = new int[]{attackerUid, targetUid, oppCount};
         flow = Flow.ATTACK;
         openResponseWindow("attack:" + attackerUid);
-        return null;
     }
 
     /** Cet attaquant (en état d'attaquer) peut-il viser cette cible ? Ne modifie rien. @return l'erreur, ou null si légal */
@@ -1095,6 +1125,11 @@ public final class DuelEngine {
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
+        if (targetUid != Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_MONSTERS)) return E_CANNOT_ATTACK;
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACK_ALL)) {      // Asura Priest : chaque monstre une fois, direct si 1re attaque
+            if (targetUid == Action.DeclareAttack.DIRECT ? atk.attacksThisTurn() > (atk.uid == replayAttacker ? 1 : 0)
+                    : attackedTargets.getOrDefault(atk.uid, Set.of()).contains(targetUid)) return E_CANNOT_ATTACK;
+        }
         for (EffectDefinition ef : effectsOf(atk)) {          // coût d'attaque (ex. Dark Elf : 1000 LP)
             if (ef.attackCost() == null) continue;
             if (!ef.attackCost().canPay().test(new Ctx(atk, player, List.of()))) return E_CANNOT_ATTACK;
@@ -1135,6 +1170,7 @@ public final class DuelEngine {
         recordAttackEnd();
         noBattleDamage[0] = false;
         noBattleDamage[1] = false;
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         pendingAttack = null;
         punch = null;
@@ -1165,6 +1201,8 @@ public final class DuelEngine {
         boolean targetGone = def != null && (def.zone() != ZoneType.MONSTER_ZONE || def.controller() == atk.controller());
         if (now != oppCount || targetGone) {
             replayAttacker = attackerUid;
+            Set<Integer> done = attackedTargets.get(attackerUid);     // l'attaque n'a pas eu lieu : cible de nouveau possible
+            if (done != null) done.remove(targetUid);
             events.add(new DuelEvent.AttackReplay(attackerUid));
             backToBattleStep();
             return;
@@ -1227,6 +1265,7 @@ public final class DuelEngine {
             for (EffectDefinition e : effectsOf(def))
                 if (e.afterBeingAttacked() != null && def.isFaceUp())
                     e.afterBeingAttacked().apply(new Ctx(def, def.controller(), List.of()), atk);
+        revertTempMods(EffectContext.Until.END_OF_DAMAGE_CALCULATION);   // Injection Fairy Lily
         setTiming(DamageStepTiming.AFTER_CALCULATION);
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
@@ -1256,6 +1295,7 @@ public final class DuelEngine {
 
     /** Nombre d'attaques permises à ce monstre pendant chaque Battle Phase (2 s'il peut « attaquer deux fois »). */
     private int attacksAllowed(CardInstance atk) {
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACK_ALL)) return Integer.MAX_VALUE;   // limité par cible (attackError)
         return restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) ? 2 : 1;
     }
 
@@ -1278,7 +1318,8 @@ public final class DuelEngine {
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (pendingAttack != null && sourceUid == pendingAttack[0]
                 && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
-        int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
+        amount = halvedBattleDamage(player, amount, state.card(sourceUid));                                 // Susa Soldier
+        int victim = -1;                                   // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
         events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
@@ -1316,6 +1357,13 @@ public final class DuelEngine {
         if (triggerScan >= events.size()) return;
         List<DuelEvent> happened = List.copyOf(events.subList(triggerScan, events.size()));
         triggerScan = events.size();
+        Set<Integer> justDestroyed = new HashSet<>();                 // détruite puis envoyée du Terrain au Cimetière
+        for (DuelEvent ev : happened) {
+            if (ev instanceof DuelEvent.CardDestroyed d) justDestroyed.add(d.uid());
+            else if (ev instanceof DuelEvent.CardMoved m && justDestroyed.remove(m.uid()) && m.from().isOnField()
+                    && m.to() == ZoneType.GRAVEYARD && state.card(m.uid()) != null)
+                destroyedOnField.put(m.uid(), new int[]{state.card(m.uid()).incarnation(), state.turnNumber()});
+        }
         for (DuelEvent ev : happened)
             if (ev instanceof DuelEvent.SentByEffect s && state.card(s.uid()) != null)
                 sentByEffect.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.byPlayer(), s.from().ordinal()});
@@ -1331,8 +1379,10 @@ public final class DuelEngine {
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
         boolean added = false;
+        Set<Integer> intoDeck = new HashSet<>();                      // cartes qui viennent d'arriver dans le Deck (Serpentine Princess)
+        for (DuelEvent ev : happened) if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.DECK) intoDeck.add(m.uid());
         for (CardInstance c : state.allCards()) {
-            if (c.zone() == ZoneType.DECK) continue;
+            if (c.zone() == ZoneType.DECK && !intoDeck.contains(c.uid)) continue;
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (queued.contains(c.uid + ":" + e.key())) continue;
@@ -1392,7 +1442,8 @@ public final class DuelEngine {
             return E_CHAIN_OPEN;
         switch (state.phase()) {
             case MAIN1 -> {
-                if (state.turnNumber() == 1) endTurn();
+                // Battle Phase sautée (Great Long Nose) : pas de Main Phase 2 non plus
+                if (state.turnNumber() == 1 || skippedPhases.remove(player + ":" + Phase.BATTLE)) endTurn();
                 else {
                     setPhase(Phase.BATTLE, BattleStep.START);
                     if (!openWindow("battle_start", state.turnPlayer(), Flow.BATTLE_START))
@@ -1434,7 +1485,7 @@ public final class DuelEngine {
 
     private void setPhase(Phase p, BattleStep step) {
         if (p == Phase.MAIN1) mainPhase1Untouched = true;
-        if (p != Phase.BATTLE || step == BattleStep.START) battleAttackers.clear();
+        if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); attackedTargets.clear(); }
         if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
         state.setPhase(p);
         state.setBattleStep(step);
@@ -1480,6 +1531,12 @@ public final class DuelEngine {
         }
         setPhase(Phase.DRAW, null);
         normalDrawPending = !(state.turnNumber() == 1 && !config.firstPlayerDraws());
+        for (Object[] h : List.copyOf(preDrawHooks)) {                // effets différés « avant de piocher » (Hino-Kagu-Tsuchi)
+            if ((int) h[1] != player || (int) h[0] >= state.turnNumber()) continue;
+            preDrawHooks.remove(h);
+            ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of()));
+            if (state.isOver()) return;
+        }
         // avant la pioche : effets « au lieu de piocher » (Freed the Matchless General) ; une fenêtre seulement s'il y en a
         if (normalDrawPending) {
             recentEvents = List.copyOf(events);
@@ -1625,6 +1682,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> sentByEffect = new HashMap<>();  // uid → {incarnation, tour, joueur de l'effet}
     private final Map<Integer, int[]> sentFromFieldByEffect = new HashMap<>(); // envoi (sans destruction) : même format
     private final Map<Integer, ZoneType> arrivedFrom = new HashMap<>(); // monstre du Terrain → zone d'où il vient
+    private final Map<Integer, Boolean> leftFieldFaceUp = new HashMap<>(); // uid → face recto quand il a quitté le Terrain
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
     private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 10 bits}
@@ -1783,6 +1841,7 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> fusions = new HashMap<>();      // Fusion (uid) → {incarnation, uids des Matériels}
 
     private void onLeaveField(CardInstance c) {
+        leftFieldFaceUp.put(c.uid, c.isFaceUp());                           // Serpentine Princess : « this face-up card »
         Object[] link = controlLinks.remove(c.uid);                      // Dark Necrofear : le contrôle revient
         if (link != null) {
             CardInstance m = (CardInstance) link[0];
@@ -1941,7 +2000,16 @@ public final class DuelEngine {
         }
         for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
         if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
+        out[defender] = halvedBattleDamage(defender, out[defender], atk);
+        if (def != null) out[attacker] = halvedBattleDamage(attacker, out[attacker], def);
         return out;
+    }
+
+    /** Susa Soldier : dommages de combat infligés par {@code source} à l'adversaire de son contrôleur, divisés par 2. */
+    private int halvedBattleDamage(int player, int amount, CardInstance source) {
+        if (source == null || source.controller() == player || !restricted(source, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE))
+            return amount;
+        return amount / 2;
     }
 
     /** Conditions de victoire spéciales (ex. Exodia : les 5 pièces en main). Les deux à la fois = match nul. */
@@ -2399,6 +2467,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
+            if (from.isOnField()) leftFieldFaceUp.put(moved.uid, leftFieldFaceUp.getOrDefault(c.uid, false));   // nouvel exemplaire
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
             state.shuffleDeck(player, rng);
         }
@@ -2677,6 +2746,22 @@ public final class DuelEngine {
 
         @Override public boolean normalDrawPending() { return normalDrawPending; }
 
+        @Override public void beforeNextDraw(int player, EffectParts.Resolution r) {
+            silentMutation = true;
+            preDrawHooks.add(new Object[]{state.turnNumber(), player, source, controller, r});
+        }
+
+        @Override public boolean leftFieldFaceUp(CardInstance c) { return leftFieldFaceUp.getOrDefault(c.uid, false); }
+
+        @Override public int duelFlag(String key) { return duelFlags.getOrDefault(key, 0); }
+
+        @Override public void setDuelFlag(String key, int value) { silentMutation = true; duelFlags.put(key, value); }
+
+        @Override public boolean destroyedOnFieldThisTurn(CardInstance c) {
+            int[] d = destroyedOnField.get(c.uid);
+            return c.zone() == ZoneType.GRAVEYARD && d != null && d[0] == c.incarnation() && d[1] == state.turnNumber();
+        }
+
         @Override public void atNextEndPhase(EffectParts.Resolution r) {
             silentMutation = true;
             int turn = state.phase() == Phase.END ? state.turnNumber() + 1 : state.turnNumber();
@@ -2883,6 +2968,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
+            if (from.isOnField()) leftFieldFaceUp.put(moved.uid, leftFieldFaceUp.getOrDefault(c.uid, false));   // nouvel exemplaire
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 
@@ -3014,6 +3100,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck
+            if (from.isOnField()) leftFieldFaceUp.put(moved.uid, leftFieldFaceUp.getOrDefault(c.uid, false));   // nouvel exemplaire
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 

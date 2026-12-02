@@ -292,3 +292,37 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
   propre déclaration d'attaque dans ce moteur.
 - **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
   (pas de question).
+
+Lot D (24d-5, les 19 derniers monstres à effet) : `LodBatchDTest` (29 scénarios), `LodEngineRulesDTest` (7 règles).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Défausse en Main Phase 1 : deux attaques ce tour-ci (pas au 1er tour, pas deux fois le même tour) | Gray Wing |
+| Détruit au combat → un autre exemplaire depuis le Deck (obligatoire) ; détruit par un effet : rien | Troop Dragon |
+| Face recto renvoyé du Terrain au Deck → Invocation Spéciale d'un Niveau 3 ou moins du Deck, puis mélange ; face verso : rien | Serpentine Princess |
+| Le joueur qui le contrôle choisit la cible des attaques adverses (parmi les cibles possibles) ; pas pour ses propres attaques ni les attaques directes | Patrician of Darkness |
+| Détruit dès que vous contrôlez un monstre face recto non-LIGHT (face verso : il reste) | Thunder Nyan Nyan |
+| Invocation Spéciale depuis la main avec un Gradius face recto ; ATK/DEF = celles (actuelles) du Gradius choisi ; détruite quand il quitte le Terrain ; pas de résurrection sans Invocation correcte | Gradius' Option |
+| Coût : une Carte d'Équipement qui l'équipe → 500 dommages | Woodland Sprite |
+| Perce-défense ; dommages de combat à l'adversaire → pioche 1 | Airknight Parshath |
+| Détruit sur le Terrain ce tour-ci → à l'End Phase, revient avec 1000 ATK/DEF, une fois par Duel ; Sacrifié : rien | Twin-Headed Behemoth |
+| 2000 LP, une fois par combat : +3000 ATK pendant ce calcul des dommages seulement, aux deux tours | Injection Fairy Lily |
+| Spirit ; à votre prochaine Draw Phase, avant la pioche : la carte du dessus reste ou passe en dessous | Maharaghi |
+| Spirit ; attaque seulement directement | Inaba White Rabbit |
+| Spirit ; dommages de combat infligés à l'adversaire divisés par 2 (pas ceux qu'il subit) | Susa Soldier |
+| Spirit ; dommages à l'adversaire → pioche jusqu'à 5 cartes | Yamata Dragon |
+| Spirit ; Invoqué Normalement / retourné : change la position d'un monstre adverse face recto (cible) | Otohime |
+| Spirit ; dommages à l'adversaire → il défausse toute sa main à sa prochaine Draw Phase, avant de piocher | Hino-Kagu-Tsuchi |
+| Spirit ; attaque chaque monstre adverse une fois (directement seulement en 1re attaque) | Asura Priest |
+| Spirit ; gagne les dommages de combat infligés | Fushi No Tori |
+| Spirit ; dommages à l'adversaire → il saute sa prochaine Battle Phase (donc aussi la Main Phase 2) | Great Long Nose |
+
+Écarts connus (LOD, lot D) :
+
+- **Patrician of Darkness** : l'attaquant déclare une attaque sur un monstre, puis le contrôleur de Patrician choisit la
+  cible ; une attaque directe déclarée reste directe (comme dans EDOPro, rien à choisir s'il n'y a qu'une cible).
+- **Gradius' Option** : le Gradius est sélectionné par un déclencheur obligatoire juste après l'Invocation (EDOPro : sans
+  chaîne) ; ses ATK/DEF s'ajoutent comme une aura (un Équipement sur l'Option s'ajoute aussi, EDOPro le fixe).
+- **Maharaghi** : le regard sur la carte du dessus passe par un déclencheur (comme Freed) porté par la carte, où qu'elle
+  soit sauf dans le Deck ; Hino-Kagu-Tsuchi utilise un effet différé sans chaîne.
+- **Fushi No Tori** : le montant gagné est celui des dommages au moment où l'effet se déclenche.

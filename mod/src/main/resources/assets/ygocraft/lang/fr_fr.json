@@ -601,5 +601,9 @@
   "ygocraft.select.earthshaker": "Earthshaker : choisissez un Attribut",
   "ygocraft.select.earthshaker_opponent": "Earthshaker : choisissez l'Attribut dont les monstres face recto sont détruits",
   "ygocraft.select.shallow_grave": "The Shallow Grave : choisissez 1 monstre de votre Cimetière à Invoquer face verso",
-  "ygocraft.select.inspection": "Inspection : carte regardée dans la main adverse"
+  "ygocraft.select.inspection": "Inspection : carte regardée dans la main adverse",
+  "ygocraft.select.attack_target": "Patrician of Darkness : choisissez lequel de vos monstres est attaqué",
+  "ygocraft.select.gradius": "Gradius' Option : choisissez le « Gradius » face recto à copier",
+  "ygocraft.select.send_equip": "Coût : choisissez la Carte d'Équipement à envoyer au Cimetière",
+  "ygocraft.select.maharaghi": "Maharaghi : carte du dessus de votre Deck — sélectionnez-la pour la mettre en dessous, ou validez pour la laisser dessus"
 }

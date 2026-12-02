@@ -262,7 +262,21 @@ public final class EffectParts {
         /** l'effet d'un Piège qui cible une carte concernée est annulé et le Piège détruit (Tyrant Dragon) */
         NEGATE_TARGETING_TRAPS,
         /** un monstre concerné qui a attaqué passe en défense à la fin du Damage Step (Spear Dragon) */
-        DEFENSE_AFTER_ATTACKING
+        DEFENSE_AFTER_ATTACKING,
+        /**
+         * quand un monstre concerné (filtre testé avec le contrôleur de la carte source) attaque un monstre, c'est le
+         * contrôleur de la carte source qui choisit la cible parmi les cibles possibles (Patrician of Darkness)
+         */
+        OPPONENT_CHOOSES_ATTACK_TARGETS,
+        /** les monstres concernés ne peuvent pas attaquer un monstre : seulement directement (Inaba White Rabbit) */
+        CANNOT_ATTACK_MONSTERS,
+        /** les dommages de combat qu'un monstre concerné inflige à l'adversaire de son contrôleur sont divisés par 2 (Susa Soldier) */
+        HALVE_BATTLE_DAMAGE,
+        /**
+         * un monstre concerné peut attaquer chaque monstre adverse une fois pendant chaque Battle Phase (Asura Priest) ;
+         * il n'attaque directement que s'il n'a pas encore attaqué
+         */
+        ATTACK_ALL
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

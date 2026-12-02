@@ -341,6 +341,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   monstres détruits au combat annulés / bannis, Magies / Pièges qui ciblent une carte protégée annulés et détruits,
   passage en défense après l'attaque, Invocation Spéciale interdite / depuis le Cimetière / contre 1 Dragon, Invocation
   Normale seulement sans monstre. 539 tests verts.
+- 2026-12-02 (9 h) : 24d-5 — les 19 derniers monstres à effet LOD (`LodBatchDTest`, 29 scénarios ; `LodEngineRulesDTest`).
+  Moteur : cible d'attaque choisie par le défenseur (Patrician of Darkness, question `ygocraft.select.attack_target`),
+  attaques seulement directes, dommages de combat divisés, « attaque chaque monstre une fois », bonus « pendant ce calcul
+  des dommages », Battle Phase sautée (et donc la Main Phase 2), effet différé avant la prochaine pioche, mémoire du duel
+  (« once per Duel »), « détruit sur le Terrain ce tour-ci », déclencheurs d'une carte qui vient d'arriver dans le Deck
+  (Serpentine Princess : face recto quand elle a quitté le Terrain). 575 tests verts en local.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
