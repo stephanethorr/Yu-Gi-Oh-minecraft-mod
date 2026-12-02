@@ -644,14 +644,6 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             boolean keyBound = ctx.computeOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.challenge != null
                     && com.ygocraft.mod.client.challenge.ChallengeKeys.challenge.getName().equals("key.ygocraft.challenge"));
             if (!keyBound) throw new AssertionError("Touche « Défier » non enregistrée");
-            // touche R sans viser de joueur = Duel Disk utilisé dans le vide : liste des joueurs à portée (24e-ui-5)
-            ctx.setScreen(() -> null);
-            ctx.waitTicks(2);
-            ctx.getInput().pressKey(com.ygocraft.mod.client.challenge.ChallengeKeys.challenge);
-            ctx.waitForScreen(com.ygocraft.mod.client.screen.DiskScreen.class);
-            ctx.waitTicks(5);
-            ctx.takeScreenshot("36a_touche_r_joueurs_a_portee");
-            ctx.setScreen(() -> null);
             ctx.runOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.testChallenge("Kaito", "00000000-0000-0000-0000-000000000001"));
             ctx.waitTicks(5);
             ctx.takeScreenshot("36_defi_choix");
@@ -665,6 +657,16 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             // ---------------------------------------------------------------- Duellistes errants (bots)
             tagDuelScreenSection(ctx, world);
             duelistSection(ctx, world);
+            // touche R hors duel, sans viser de joueur = Duel Disk utilisé dans le vide : joueurs à portée (24e-ui-5)
+            // (avant : le duel principal était encore en cours, et R y ramène pendant un duel)
+            ctx.setScreen(() -> null);
+            ctx.waitFor(mc -> !com.ygocraft.mod.client.screen.DuelAwayHud.duelActive(), 200);
+            ctx.waitTicks(2);
+            ctx.getInput().pressKey(com.ygocraft.mod.client.challenge.ChallengeKeys.challenge);
+            ctx.waitForScreen(com.ygocraft.mod.client.screen.DiskScreen.class);
+            ctx.waitTicks(5);
+            ctx.takeScreenshot("36a_touche_r_joueurs_a_portee");
+            ctx.setScreen(() -> null);
             // ---------------------------------------------------------------- onglet créatif, recettes, Table d'échange
             int recipes = world.getServer().computeOnServer(server -> {
                 int n = 0;
