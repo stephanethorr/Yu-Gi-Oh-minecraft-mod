@@ -332,7 +332,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Jackal, Yomi Ship, Winged Sage Falcos, Charm of Shabti, Nightmare Horse, Byser Shock) + tests
                   (redécoupé le 2026-12-02 à 23 h : Fushioh Richie fait avec Great Dezard en 24e-4-bis, et les 7 cartes
                   qui demandent une mécanique nouvelle passent en 24e-5-bis)
-            - [ ] 24e-5-bis : lot D' — Gravekeeper's Vassal (dommages de combat traités comme des dommages d'effet),
+            - [x] 24e-5-bis : lot D' — Gravekeeper's Vassal (dommages de combat traités comme des dommages d'effet),
                   Gravekeeper's Watcher (catégorie « effet qui fait défausser »), Gravekeeper's Chief (1 seul face recto,
                   Cimetière insensible à Necrovalley), A Man with Wdjat et Cobraman Sakuzy (regarder des cartes Posées),
                   Spirit Reaper (détruit après un effet qui le cible), Lava Golem (Invoqué sur le Terrain adverse en
@@ -504,6 +504,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-02 (23 h 30) : 24e-5 — PGD lot D (commit b213d68, CI verte) : 15 monstres à effet (`PgdScripts.registerBatchD`).
   Moteur : `battleDestructionPosition` (monstre au Cimetière à cause d'une destruction au combat, avec sa position pendant
   ce combat : Helpoemer à chaque Battle Phase adverse, Winged Sage Falcos). Tests : `PgdBatchDTest` (16).
+- 2026-12-02 (23 h 30) : 24e-5-bis — PGD lot D' (commit ba95a20, CI verte) : Gravekeeper's Vassal (dommages de combat
+  traités comme des dommages d'effet), Gravekeeper's Watcher (catégorie `makesDiscard`, déclarée par les 21 cartes de LOB
+  à PGD qui font défausser, nouvel invariant du fuzz), Gravekeeper's Chief (un seul face recto, Cimetière insensible à
+  Necrovalley), A Man with Wdjat et Cobraman Sakuzy (cartes Posées regardées par leur seul joueur), Spirit Reaper
+  (détruit après un effet qui le ciblait), Lava Golem (procédure vers le Terrain adverse ; l'écran propose les monstres
+  adverses). Tests : `PgdBatchDBisTest` (13), test du vrai client.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
