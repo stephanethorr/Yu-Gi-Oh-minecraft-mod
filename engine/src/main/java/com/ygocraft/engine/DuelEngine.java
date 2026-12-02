@@ -109,6 +109,14 @@ public final class DuelEngine {
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
     private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
     private final List<Object[]> delayedDestroy = new ArrayList<>();    // {carte, incarnation, n° de tour} : End Phase
+    /** Sacrifices et défausses du tour : {n° de tour, joueur, Type (ordinal, -1 = pas un monstre), 1 = sacrifice / 0 = défausse}. */
+    private final List<int[]> turnTributesAndDiscards = new ArrayList<>();
+    /** Compteur « remplace une destruction par effet » (Magic Reflector), visible sur la carte. */
+    static final String DESTRUCTION_SHIELD = "shown_shield";
+    /** Monstres passés par un calcul des dommages : uid → {incarnation, n° de tour} (After the Struggle). */
+    private final Map<Integer, int[]> turnBattlers = new HashMap<>();
+    /** Effets différés de ce tour : {n° de tour, "battle_end" | "end_phase", carte source, contrôleur, Resolution}. */
+    private final List<Object[]> phaseHooks = new ArrayList<>();
     private final Map<Integer, int[]> positionLocks = new HashMap<>();  // uid → {incarnation, tour} : position figée ce tour
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
@@ -254,7 +262,7 @@ public final class DuelEngine {
                 .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
         if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
 
-        for (int t : tributeUids) moveCard(state.card(t), ZoneType.GRAVEYARD, -1);
+        for (int t : tributeUids) { recordTribute(state.card(t), player); moveCard(state.card(t), ZoneType.GRAVEYARD, -1); }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
         int zone = wantedZone >= 0 && wantedZone < PlayerState.MONSTER_ZONES && ps.monsterZoneUsable(wantedZone) ? wantedZone : ps.freeMonsterZone();
         moveCard(c, ZoneType.MONSTER_ZONE, zone, player);
@@ -1157,6 +1165,8 @@ public final class DuelEngine {
             return;
         }
         setTiming(DamageStepTiming.CALCULATION);
+        turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
+        if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
         boolean weaker = def != null && def.position().isDefense() && effectiveAtk(atk) < effectiveDef(def);   // Destruction Punch
         List<CardInstance> destroyed = new ArrayList<>();
         int attacker = atk.controller(), defender = DuelState.opponentOf(attacker);
@@ -1270,6 +1280,10 @@ public final class DuelEngine {
                 sentByEffect.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.byPlayer(), s.from().ordinal()});
             else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null)
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
+            else if (ev instanceof DuelEvent.CardDiscarded d && state.card(d.uid()) != null) {
+                CardInstance c = state.card(d.uid());                    // défausse : Type imprimé (référence EDOPro)
+                turnTributesAndDiscards.add(new int[]{state.turnNumber(), d.player(), c.data.isMonster() ? c.data.monster().race().ordinal() : -1, 0});
+            }
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
         boolean added = false;
@@ -1382,6 +1396,8 @@ public final class DuelEngine {
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
         events.add(new DuelEvent.PhaseChanged(p, step, null));
+        if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) runPhaseHooks("battle_end");
+        if (p == Phase.END) runPhaseHooks("end_phase");
         if (p != Phase.BATTLE || step == BattleStep.END)                       // Magical Hats : fin de la Battle Phase
             for (CardInstance hat : state.monstersOnField())
                 if (hat.isDisguised()) {
@@ -1586,6 +1602,23 @@ public final class DuelEngine {
 
     /** Type actuel d'un monstre, effets compris (DNA Surgery, Parasite Paracide). */
     public MonsterRace currentRace(CardInstance c) { return raceOf(c); }
+
+    /** Sacrifice : noté avec le Type du monstre à ce moment (Super Rejuvenation). */
+    private void recordTribute(CardInstance c, int player) {
+        if (c == null || !c.data.isMonster()) return;
+        MonsterRace race = c.zone() == ZoneType.MONSTER_ZONE ? raceOf(c) : c.data.monster().race();
+        turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), 1});
+    }
+
+    /** Effets différés de CE tour (After the Struggle, Super Rejuvenation) : appliqués une seule fois, sans chaîne. */
+    private void runPhaseHooks(String when) {
+        for (Object[] h : List.copyOf(phaseHooks)) {
+            if (!when.equals(h[1])) continue;
+            phaseHooks.remove(h);
+            if ((int) h[0] != state.turnNumber()) continue;
+            ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of()));
+        }
+    }
 
     private MonsterRace raceOf(CardInstance c) {
         MonsterRace printed = c.data.monster().race();
@@ -2083,6 +2116,10 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
+            if (cardCounter(c, DESTRUCTION_SHIELD) > 0) {                // Magic Reflector : le compteur est retiré à la place
+                setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
+                return false;
+            }
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
@@ -2091,6 +2128,40 @@ public final class DuelEngine {
             // « détruite et envoyée du Terrain au Cimetière par un effet de carte contrôlé par … » (Gust, Driving Snow)
             if (c.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
+        }
+
+        @Override public void addDestructionShield(CardInstance c) {
+            if (c.zone().isOnField()) setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) + 1);
+        }
+
+        @Override public boolean negatesTraps(CardInstance c) {
+            if (!c.zone().isOnField() || !c.isFaceUp()) return false;
+            return effectsOf(c).stream().anyMatch(e -> e.restriction() != null
+                    && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS);
+        }
+
+        @Override public List<CardInstance> involvedInDamageCalculationThisTurn() {
+            List<CardInstance> out = new ArrayList<>();
+            for (Map.Entry<Integer, int[]> en : turnBattlers.entrySet()) {
+                CardInstance c = state.card(en.getKey());
+                if (c != null && c.incarnation() == en.getValue()[0] && en.getValue()[1] == state.turnNumber()) out.add(c);
+            }
+            return out;
+        }
+
+        @Override public int tributedOrDiscardedThisTurn(int player, MonsterRace race) {
+            int n = 0;
+            for (int[] t : turnTributesAndDiscards)
+                if (t[0] == state.turnNumber() && t[1] == player && t[2] == race.ordinal()) n++;
+            return n;
+        }
+
+        @Override public void atEndOfBattlePhase(EffectParts.Resolution r) {
+            phaseHooks.add(new Object[]{state.turnNumber(), "battle_end", source, controller, r});
+        }
+
+        @Override public void atEndPhase(EffectParts.Resolution r) {
+            phaseHooks.add(new Object[]{state.turnNumber(), "end_phase", source, controller, r});
         }
 
         private boolean paying;                                 // paiement d'un coût : ce n'est PAS un effet
@@ -2480,7 +2551,9 @@ public final class DuelEngine {
         }
 
         @Override public void tribute(CardInstance c) {
-            if (tributesAllowed()) moveCard(c, ZoneType.GRAVEYARD, -1);
+            if (!tributesAllowed()) return;
+            recordTribute(c, controller);
+            moveCard(c, ZoneType.GRAVEYARD, -1);
         }
 
         @Override public void sendToGraveyard(CardInstance c) {
@@ -2838,6 +2911,7 @@ public final class DuelEngine {
                     ? !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, monster.data, false).isEmpty()
                     : ps.freeMonsterZone() >= 0;
             if (!roomNow && !freesZone) return false;
+            if (type == SummonType.RITUAL) for (CardInstance m : materials) recordTribute(m, controller);
             for (CardInstance m : materials) moveCard(m, materialsTo, -1);
             // depuis l'Extra Deck : zones de la Master Rule 5 (principale de préférence, sinon zone Monstre Extra)
             int zone;

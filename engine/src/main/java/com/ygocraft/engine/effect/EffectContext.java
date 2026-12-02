@@ -360,6 +360,24 @@ public interface EffectContext {
 
     /** Compteur que cette carte avait AVANT son dernier changement de zone (ex. Spear Cretin : « après avoir été retournée »). */
     int previousCardCounter(CardInstance c, String key);
+
+    /** Magic Reflector : la prochaine fois que cette carte devrait être détruite par un effet, un compteur est retiré à la place. */
+    void addDestructionShield(CardInstance c);
+
+    /** Double Snare : cette carte face recto a un effet qui annule les effets des Pièges (Jinzo…). */
+    boolean negatesTraps(CardInstance c);
+
+    /** After the Struggle : monstres encore sur le Terrain qui ont été l'attaquant ou la cible d'un calcul des dommages ce tour-ci. */
+    List<CardInstance> involvedInDamageCalculationThisTurn();
+
+    /** Super Rejuvenation : monstres de ce Type défaussés ou Sacrifiés par ce joueur ce tour-ci (Type au moment du Sacrifice). */
+    int tributedOrDiscardedThisTurn(int player, com.ygocraft.engine.card.MonsterRace race);
+
+    /** Effet différé, appliqué une fois à la fin de la Battle Phase de CE tour (ou au début de la Main Phase 2 / End Phase s'il n'y en a pas). */
+    void atEndOfBattlePhase(EffectParts.Resolution r);
+
+    /** Effet différé, appliqué une fois au début de l'End Phase de CE tour. */
+    void atEndPhase(EffectParts.Resolution r);
     void setCardCounter(CardInstance c, String key, int value);
 
     /** Équipe une carte depuis la main (ex. Cocoon of Evolution) : elle va dans une zone Magie/Piège libre, face recto. */

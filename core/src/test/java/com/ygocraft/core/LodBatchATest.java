@@ -405,4 +405,205 @@ class LodBatchATest {
         assertFalse(d.canUse(0, puppet));
         assertNotNull(fiend);
     }
+
+    // ================================================================== 2e partie (mécaniques ajoutées au moteur)
+
+    // ------------------------------------------------------------------ Double Snare
+
+    @Test
+    void doubleSnareDestroysOnlyACardThatNegatesTraps() {
+        RealDuel d = new RealDuel();
+        CardInstance snare = d.hand("Double Snare", 0);
+        CardInstance other = d.monster("Gaia The Fierce Knight", 1);
+        assertFalse(d.canUse(0, snare), "aucune carte qui annule les Pièges");
+        CardInstance jinzo = d.monster("Jinzo", 1);
+        assertEquals(List.of(jinzo.uid), d.offer(0, snare).orElseThrow().targetCandidates());
+        d.activate(0, snare, jinzo);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, jinzo.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, other.zone());
+    }
+
+    @Test
+    void doubleSnareIgnoresAFaceDownJinzo() {
+        RealDuel d = new RealDuel();
+        d.monster("Jinzo", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        assertFalse(d.canUse(0, d.hand("Double Snare", 0)), "face verso : son effet ne s'applique pas");
+    }
+
+    // ------------------------------------------------------------------ Magic Reflector
+
+    @Test
+    void magicReflectorSavesTheSpellOnceFromAnEffect() {
+        RealDuel d = new RealDuel();
+        CardInstance messenger = d.hand("Messenger of Peace", 0);
+        d.activate(0, messenger);
+        d.settle();
+        CardInstance reflector = d.hand("Magic Reflector", 0);
+        List<Integer> t = d.offer(0, reflector).orElseThrow().targetCandidates();
+        assertEquals(List.of(messenger.uid), t, "seulement une Magie face recto que vous contrôlez");
+        d.activate(0, reflector, messenger);
+        d.settle();
+        assertTrue(d.e.viewFor(1).markersOf(messenger.uid).stream().anyMatch(m -> m.key().equals("shown_shield") && m.value() == 1),
+                "le compteur est visible par l'adversaire");
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), messenger);
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, messenger.zone(), "compteur retiré à la place");
+        assertTrue(d.e.viewFor(1).markersOf(messenger.uid).isEmpty());
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), messenger);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, messenger.zone(), "plus de compteur");
+    }
+
+    @Test
+    void magicReflectorCannotTargetTheOpponentsSpellsOrNothing() {
+        RealDuel d = new RealDuel();
+        CardInstance reflector = d.hand("Magic Reflector", 0);
+        assertFalse(d.canUse(0, reflector));
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Messenger of Peace", 1));
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        assertFalse(d.canUse(0, reflector), "la Magie de l'adversaire ne compte pas");
+    }
+
+    // ------------------------------------------------------------------ Array of Revealing Light
+
+    @Test
+    void arrayOfRevealingLightStopsFreshlySummonedMonstersOfTheDeclaredType() {
+        RealDuel d = new RealDuel();
+        CardInstance old = d.monster("Gaia The Fierce Knight", 0);            // Guerrier déjà là
+        CardInstance fresh = d.hand("Celtic Guardian", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Array of Revealing Light", 0));
+        d.passAll();
+        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        int warrior = q.optionKeys().indexOf("ygocraft.race.warrior");
+        d.ok(0, new Action.Select(List.of(q.candidates().get(warrior))));
+        d.settle();
+        d.ok(0, new Action.NormalSummon(fresh.uid, List.of()));
+        d.settle();
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(fresh.uid, Action.DeclareAttack.DIRECT)).accepted(),
+                "Guerrier Invoqué ce tour-ci : pas d'attaque");
+        assertTrue(d.submit(0, new Action.DeclareAttack(old.uid, Action.DeclareAttack.DIRECT)).accepted(), "déjà sur le Terrain : attaque");
+        d.settle();
+        d.advanceTo(5, Phase.MAIN1);
+        d.toBattle(5);
+        assertTrue(d.submit(0, new Action.DeclareAttack(fresh.uid, Action.DeclareAttack.DIRECT)).accepted(), "tour suivant : attaque");
+    }
+
+    // ------------------------------------------------------------------ The Secret of the Bandit
+
+    @Test
+    void secretOfTheBanditDiscardsARandomCardForEachBattleDamage() {
+        RealDuel d = new RealDuel();
+        CardInstance gaia = d.monster("Gaia The Fierce Knight", 0);
+        d.hand("Pot of Greed", 1);
+        d.hand("Trap Hole", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance secret = d.hand("The Secret of the Bandit", 0);
+        d.activate(0, secret, gaia);
+        d.settle();
+        int hand = d.e.state().player(1).hand().size();
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(gaia.uid, Action.DeclareAttack.DIRECT));
+        d.settle();
+        assertEquals(8000 - 2300, d.lp(1));
+        assertEquals(hand - 1, d.e.state().player(1).hand().size(), "1 carte défaussée au hasard");
+    }
+
+    @Test
+    void secretOfTheBanditOnlyDuringMainPhase1AndOnlyThatTurn() {
+        RealDuel d = new RealDuel();
+        CardInstance gaia = d.monster("Gaia The Fierce Knight", 0);
+        d.advanceTo(3, Phase.MAIN2);
+        assertFalse(d.canUse(0, d.hand("The Secret of the Bandit", 0)), "Main Phase 2 : impossible");
+        RealDuel d2 = new RealDuel();
+        CardInstance g2 = d2.monster("Gaia The Fierce Knight", 0);
+        d2.advanceTo(3, Phase.MAIN1);
+        d2.activate(0, d2.hand("The Secret of the Bandit", 0), g2);
+        d2.settle();
+        d2.advanceTo(5, Phase.MAIN1);
+        int hand = d2.e.state().player(1).hand().size();
+        d2.toBattle(5);
+        d2.ok(0, new Action.DeclareAttack(g2.uid, Action.DeclareAttack.DIRECT));
+        d2.settle();
+        assertEquals(hand, d2.e.state().player(1).hand().size(), "tour suivant : plus d'effet");
+        assertNotNull(gaia);
+    }
+
+    // ------------------------------------------------------------------ After the Struggle
+
+    @Test
+    void afterTheStruggleDestroysEveryMonsterThatBattledAtTheEndOfTheBattlePhase() {
+        RealDuel d = new RealDuel();
+        CardInstance gaia = d.monster("Gaia The Fierce Knight", 0);
+        CardInstance idle = d.monster("Celtic Guardian", 0);
+        CardInstance wall = d.monster("Mystic Horseman", 1, BattlePosition.FACE_UP_DEFENSE);   // DEF 1550 : survit au combat
+        CardInstance far = d.monster("Beaver Warrior", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("After the Struggle", 0));
+        d.settle();
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(gaia.uid, wall.uid));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, wall.zone(), "détruit au combat (2300 > 1550)");
+        assertEquals(ZoneType.MONSTER_ZONE, gaia.zone(), "pas encore : à la fin de la Battle Phase");
+        d.advanceTo(3, Phase.MAIN2);
+        assertEquals(ZoneType.GRAVEYARD, gaia.zone(), "a combattu : détruit à la fin de la Battle Phase");
+        assertEquals(ZoneType.MONSTER_ZONE, idle.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, far.zone());
+    }
+
+    @Test
+    void afterTheStruggleOnlyDuringMainPhase1() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(3, Phase.MAIN2);
+        assertFalse(d.canUse(0, d.hand("After the Struggle", 0)));
+    }
+
+    // ------------------------------------------------------------------ Super Rejuvenation
+
+    @Test
+    void superRejuvenationDrawsForEachDragonTributedOrDiscardedThisTurn() {
+        RealDuel d = new RealDuel();
+        CardInstance petit = d.monster("Petit Dragon", 0);
+        CardInstance notDragon = d.monster("Celtic Guardian", 0);
+        CardInstance big = d.hand("Summoned Skull", 0);                     // Niv. 6 : 1 Sacrifice
+        CardInstance doomed = d.hand("Tribute to the Doomed", 0);
+        CardInstance discarded = d.hand("Tri-Horned Dragon", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.ok(0, new Action.NormalSummon(big.uid, List.of(petit.uid)));      // Dragon Sacrifié
+        d.settle();
+        d.ok(0, new Action.Activate(doomed.uid, "activate", List.of(foe.uid)));
+        PendingDecision.SelectCards cost = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        d.ok(0, new Action.Select(List.of(discarded.uid)));                 // Dragon défaussé (coût)
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, discarded.zone());
+        d.activate(0, d.hand("Super Rejuvenation", 0));
+        d.settle();
+        int hand = d.e.state().player(0).hand().size();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(hand + 2, d.e.state().player(0).hand().size(), "2 Dragons : 2 cartes piochées à l'End Phase");
+        assertEquals(ZoneType.MONSTER_ZONE, notDragon.zone());
+        assertNotNull(cost);
+    }
+
+    @Test
+    void superRejuvenationWithoutDragonsDrawsNothing() {
+        RealDuel d = new RealDuel();
+        CardInstance notDragon = d.monster("Celtic Guardian", 0);
+        CardInstance big = d.hand("Summoned Skull", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.ok(0, new Action.NormalSummon(big.uid, List.of(notDragon.uid)));
+        d.settle();
+        d.activate(0, d.hand("Super Rejuvenation", 0));
+        d.settle();
+        int hand = d.e.state().player(0).hand().size();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(hand, d.e.state().player(0).hand().size());
+    }
 }

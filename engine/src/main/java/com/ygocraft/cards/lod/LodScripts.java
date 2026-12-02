@@ -29,6 +29,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Smoke Grenade of the Thief, Reinforcement of the Army, The Warrior Returning Alive, A Wingbeat of Giant Dragon,
  * Dragon's Gunfire, Stamping Destruction, Fengsheng Mirror, Creature Swap, Emergency Provisions, The Puppet Magic of
  * Dark Ruler.</p>
+ * <p>Lot A (Magies), 2e partie : Double Snare, Magic Reflector, Array of Revealing Light, The Secret of the Bandit,
+ * After the Struggle, Super Rejuvenation.</p>
  */
 public final class LodScripts {
     private LodScripts() {}
@@ -38,6 +40,7 @@ public final class LodScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
+        registerBatchA2(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -232,6 +235,74 @@ public final class LodScripts {
                     if (chosen.stream().allMatch(m -> m.zone() == ZoneType.BANISHED))
                         ctx.specialSummon(fiend, ctx.controller(), position);
                 }));
+    }
+
+    static void registerBatchA2(CardScriptRegistry r) {
+        // Double Snare — Destroy 1 face-up card on the field that has an effect that negates Trap Cards' effects.
+        // (= une carte dont un effet annule les Pièges, comme Jinzo ; elle est ciblée)
+        add(r, spell(3682106L, EffectParts.Condition.ALWAYS, Targeting.exactly(1, (ctx, c) -> ctx.negatesTraps(c)),
+                ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.negatesTraps(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
+
+        // Magic Reflector — Target 1 face-up Spell Card you control; place 1 counter on it. If it would ever be
+        // destroyed, remove the counter instead. (Référence EDOPro : pas elle-même ; destruction par un effet.)
+        add(r, spell(61844784L, EffectParts.Condition.ALWAYS,
+                Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.controller() == ctx.controller() && c.isFaceUp()
+                        && c.data.isSpell() && (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE)),
+                ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.addDestructionShield(ctx.target(0)); }));
+
+        // Array of Revealing Light — Declare 1 Type of monster. Any monster of the declared Type cannot declare an attack
+        // during the turn it is Normal Summoned, Flip Summoned or Special Summoned. (Magie de Terrain ; Type actuel.)
+        add(r, new SimpleScript(69296555L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
+                    if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[race]);
+                }).build(),
+                EffectDefinition.builder("array", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                                && ctx.declaredType(ctx.source()) != null && ctx.race(c) == ctx.declaredType(ctx.source())
+                                && ctx.summonedThisTurn(c)).build())));
+
+        // The Secret of the Bandit — This card can only be activated during Main Phase 1. Select 1 face-up monster on the
+        // field. Each time the selected monster inflicts Battle Damage to your opponent's Life Points this turn, your
+        // opponent discards 1 random card. (Référence EDOPro : ciblé, l'un ou l'autre côté ; déclencheur obligatoire.)
+        add(r, new SimpleScript(99351431L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).condition(LodScripts::mainPhase1)
+                        .target(Targeting.exactly(1, Filters.faceUpMonster()))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                            ctx.setCardCounter(t, "bandit_turn", ctx.state().turnNumber());
+                            ctx.setCardCounter(t, "bandit_card", ctx.source().uid + 1);
+                        }).build(),
+                EffectDefinition.builder("steal", EffectType.TRIGGER)
+                        .when((ctx, e) -> {
+                            if (!(e instanceof DuelEvent.BattleDamage b) || b.player() != ctx.opponent()) return false;
+                            CardInstance m = ctx.state().card(b.sourceUid());
+                            return m != null && ctx.cardCounter(m, "bandit_turn") == ctx.state().turnNumber()
+                                    && ctx.cardCounter(m, "bandit_card") == ctx.source().uid + 1;
+                        })
+                        .resolve(ctx -> ctx.discardRandom(ctx.opponent(), 1)).build())));
+
+        // After the Struggle — This card can only be activated during Main Phase 1. All monsters on both sides of the
+        // field that have been involved in damage calculation are destroyed during the End Step of the turn.
+        // (Référence EDOPro : attaquants et cibles d'un calcul des dommages, détruits à la fin de la Battle Phase.)
+        add(r, spell(25345186L, LodScripts::mainPhase1, Targeting.NONE, ctx -> ctx.atEndOfBattlePhase(later -> {
+            for (CardInstance m : later.involvedInDamageCalculationThisTurn())
+                if (m.zone() == ZoneType.MONSTER_ZONE) later.destroy(m);
+        })));
+
+        // Super Rejuvenation — During the End Phase of the turn this card was activated, draw a number of cards equal to
+        // the combined number of Dragon monsters you discarded or Tributed from your hand or field this turn.
+        add(r, spell(27770341L, EffectParts.Condition.ALWAYS, Targeting.NONE, ctx -> ctx.atEndPhase(later -> {
+            int n = later.tributedOrDiscardedThisTurn(later.controller(), MonsterRace.DRAGON);
+            if (n > 0) later.draw(later.controller(), n);
+        })));
+    }
+
+    private static boolean mainPhase1(EffectContext ctx) { return ctx.state().phase() == com.ygocraft.engine.phase.Phase.MAIN1; }
+
+    private static List<String> raceKeys() {
+        return java.util.Arrays.stream(MonsterRace.values()).map(x -> "ygocraft.race." + x.name().toLowerCase(java.util.Locale.ROOT)).toList();
     }
 
     // ------------------------------------------------------------------------------------------------ outils
