@@ -323,12 +323,23 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24e-3 : lot B — les 25 Pièges + tests (`PgdBatchBTest`, 41)
             - [x] 24e-4 : lot C — les 8 monstres FLIP et 17 des 22 premiers monstres à effet + tests (redécoupé le
                   2026-12-02 : les 5 cartes qui demandent une mécanique nouvelle passent en 24e-4-bis)
-            - [ ] 24e-4-bis : lot C' — Maiden of the Aqua (le Terrain compte comme « Umi »), Mucus Yolk (ATK qui monte à
+            - [x] 24e-4-bis : lot C' — Maiden of the Aqua (le Terrain compte comme « Umi »), Mucus Yolk (ATK qui monte à
                   chaque Standby après des dommages), Moisture Creature (Invocation par Sacrifice de 3 monstres, interface
                   comprise), Wandering Mummy (monstres face verso mélangés), Great Dezard (victoires au combat comptées,
                   Fushioh Richie) + tests
-            - [ ] 24e-5 : lot D — les 23 derniers monstres à effet + tests ; couverture complète, fuzz, 50 duels de bots,
-                  CARD_FIDELITY, liste de cartes interdites conseillée
+            - [ ] 24e-5 : lot D — 15 monstres à effet sans mécanique nouvelle (Don Zaloog, Des Lacooda, Dark Jeroid,
+                  Newdoria, Helpoemer, Gravekeeper's Curse / Spear Soldier / Cannonholder / Assailant, Mystical Knight of
+                  Jackal, Yomi Ship, Winged Sage Falcos, Charm of Shabti, Nightmare Horse, Byser Shock) + tests
+                  (redécoupé le 2026-12-02 à 23 h : Fushioh Richie fait avec Great Dezard en 24e-4-bis, et les 7 cartes
+                  qui demandent une mécanique nouvelle passent en 24e-5-bis)
+            - [ ] 24e-5-bis : lot D' — Gravekeeper's Vassal (dommages de combat traités comme des dommages d'effet),
+                  Gravekeeper's Watcher (catégorie « effet qui fait défausser »), Gravekeeper's Chief (1 seul face recto,
+                  Cimetière insensible à Necrovalley), A Man with Wdjat et Cobraman Sakuzy (regarder des cartes Posées),
+                  Spirit Reaper (détruit après un effet qui le cible), Lava Golem (Invoqué sur le Terrain adverse en
+                  Sacrifiant 2 monstres adverses) + tests
+            - [ ] 24e-6 : bilan PGD — `PgdScriptCoverageTest` (toutes les cartes à effet ont un script), « pgd » dans les
+                  50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites conseillée (`docs/banlists/after-pgd.md`
+                  + config serveur), pré-version
         - [ ] 24f : Magician's Force (MFC)
         - [ ] 24g : Dark Crisis (DCR)
         - [ ] 24h : Invasion of Chaos (IOC)
@@ -483,6 +494,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   CI verte). Moteur : Main Phase 1 sautée (Timeater), effet « détruit au combat » posé sur une autre carte sans chaîne
   (Cobra Jar), cible d'attaque face verso retenue (8-Claws Scorpion, Giant Axe Mummy), un dé par joueur (Dice Jar).
   Tests : `PgdBatchCTest` (28). Case cochée par l'exécution suivante (23 h) qui a vérifié la CI.
+- 2026-12-02 (23 h) : 24e-4-bis — PGD lot C' (commit f8f78b4, CI verte) : Maiden of the Aqua (Terrain traité comme
+  « Umi », `EffectContext.umiOnField` pour toutes les cartes « Umi »), Mucus Yolk et Great Dezard (observateurs
+  d'événements sans chaîne : `EffectDefinition.listener`), Moisture Creature (3 Sacrifices, l'écran propose 2 ou 3),
+  Wandering Mummy (monstres face verso mélangés, nouveaux identifiants), Fushioh Richie (« Must be Special Summoned by »).
+  Tests : `PgdBatchCBisTest` (15), test du vrai client. Les scripts de référence EDOPro n'ont pas pu être lus par cette
+  exécution (accès à github.com pour la lecture web non approuvé dans une tâche planifiée) : choix faits d'après le
+  texte et les règles connues. 24e-5 redécoupée (24e-5-bis, 24e-6).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
