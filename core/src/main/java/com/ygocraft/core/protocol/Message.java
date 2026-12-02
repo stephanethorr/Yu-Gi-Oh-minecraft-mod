@@ -30,7 +30,8 @@ public sealed interface Message {
         public CollectionRequest { filter = filter == null ? CollectionQuery.Filter.ALL : filter; }
     }
 
-    enum DeckOp { OPEN, CREATE, RENAME, DUPLICATE, DELETE, SET_ACTIVE, ADD_CARD, REMOVE_CARD, SET_COVER }
+    /** {@code IMPORT} : {@code name} porte le code de partage ({@link com.ygocraft.core.deck.DeckCode}) ou un .ydk collé. */
+    enum DeckOp { OPEN, CREATE, RENAME, DUPLICATE, DELETE, SET_ACTIVE, ADD_CARD, REMOVE_CARD, SET_COVER, IMPORT }
 
     /**
      * Gestionnaire de decks du Classeur. {@code deckId} = deck concerné (et deck affiché ensuite) ;

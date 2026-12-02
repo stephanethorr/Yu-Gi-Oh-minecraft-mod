@@ -45,6 +45,18 @@ public final class YgoCommands {
                             com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(src.getServer(), key -> reply(src, key));
                             return 1;
                         }))
+                .then(Commands.literal("deck")                             // partage de decks
+                        .then(Commands.literal("share").then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.collection.DeckShareService.share(
+                                        ctx.getSource().getPlayerOrException(), EntityArgument.getPlayer(ctx, "player"))))))
+                        .then(Commands.literal("accept").then(Commands.argument("token", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.collection.DeckShareService.accept(
+                                        ctx.getSource().getPlayerOrException(),
+                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "token"))))))
+                        .then(Commands.literal("import").then(Commands.argument("code", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.collection.DeckShareService.importCode(
+                                        ctx.getSource().getPlayerOrException(),
+                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "code")))))))
                 .then(adminCommand())                                       // dons (opérateurs)
                 .then(Commands.literal("merchant")                         // Marchand de boosters (opérateurs)
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))

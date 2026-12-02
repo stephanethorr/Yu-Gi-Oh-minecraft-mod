@@ -400,7 +400,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 throw new AssertionError("Le Booster aléatoire doit coûter la moitié d'un booster : " + shopState.items());
             if (shopState.items().getFirst().locked()) throw new AssertionError("Le premier booster de la boutique est verrouillé");
             lockedBoosterSection(ctx, shopState);
-            var booster = shopState.items().getFirst();
+            var booster = shopState.items().get(1);                 // [0] = Booster aléatoire (sans image de paquet)
             if (booster.imageUrl().isEmpty()) throw new AssertionError("Le booster n'a pas d'image de paquet");
             ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testShowContents(booster.id()));
             ctx.waitFor(mc -> mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ShopScreen s && s.contentsShown() != null, 200);
@@ -667,6 +667,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 throw new AssertionError("Onglet créatif YGOCraft absent");
             // ---------------------------------------------------------------- villageois Marchand de boosters
             boosterVillagerSection(ctx, world);
+            // ---------------------------------------------------------------- partage de decks (avant les dons admin)
+            deckShareSection(world);
             // ---------------------------------------------------------------- commandes d'administration (en dernier : remplit la collection)
             adminCommandsSection(world);
         }
@@ -799,6 +801,45 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             return sb.toString();
         });
         if (!flaws.isEmpty()) throw new AssertionError("Villageois Marchand de boosters :" + flaws);
+    }
+
+    /**
+     * Partage de decks : un code exporté se réimporte (copie du deck), un code avec des cartes non possédées est
+     * refusé sans rien créer, la commande /ygo deck existe (share / accept / import).
+     */
+    private static void deckShareSection(TestSingleplayerContext world) {
+        String result = world.getServer().computeOnServer(server -> {
+            var pl = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(pl.getUUID()).orElseThrow();
+            StringBuilder sb = new StringBuilder();
+            var deckCmd = server.getCommands().getDispatcher().getRoot().getChild("ygo").getChild("deck");
+            if (deckCmd == null || deckCmd.getChild("share") == null || deckCmd.getChild("accept") == null || deckCmd.getChild("import") == null)
+                sb.append(" commande /ygo deck incomplète;");
+            com.ygocraft.core.deck.Deck any;
+            profile.lock().lock();
+            try { any = profile.decks().values().stream().filter(d -> !d.main().isEmpty()).findFirst().orElse(null); } finally { profile.lock().unlock(); }
+            if (any == null) {
+                // pas de deck : un petit deck avec 2 cartes possédées
+                long owned = profile.collectionView().keySet().iterator().next();
+                any = new com.ygocraft.core.deck.Deck("t", "Test partage", java.util.List.of(owned), java.util.List.of(), java.util.List.of());
+            }
+            int before = profile.decks().size();
+            String err = com.ygocraft.mod.collection.DeckShareService.importCode(pl, com.ygocraft.core.deck.DeckCode.encode(any));
+            if (err != null) sb.append(" import d'un deck possédé refusé : ").append(err).append(';');
+            if (profile.decks().size() != before + 1) sb.append(" pas de nouveau deck;");
+            long notOwned = com.ygocraft.mod.data.CardDataReloader.catalog().all().stream().mapToLong(c -> c.id())
+                    .filter(id -> profile.count(id) == 0).findFirst().orElse(0);
+            if (notOwned != 0) {
+                String refused = com.ygocraft.mod.collection.DeckShareService.importCode(pl, com.ygocraft.core.deck.DeckCode.encode(
+                        "Pas à moi", java.util.List.of(notOwned), java.util.List.of(), java.util.List.of()));
+                if (!"ygocraft.deck.error.import_missing".equals(refused)) sb.append(" carte non possédée acceptée : ").append(refused).append(';');
+                if (profile.decks().size() != before + 1) sb.append(" deck créé malgré le refus;");
+            }
+            if (!"ygocraft.deck.error.invalid_code".equals(com.ygocraft.mod.collection.DeckShareService.importCode(pl, "n'importe quoi")))
+                sb.append(" code invalide accepté;");
+            return sb.toString();
+        });
+        if (!result.isEmpty()) throw new AssertionError("Partage de decks :" + result);
     }
 
     /** {@code /ygo admin points|cards} (opérateurs), avec auto-complétion des extensions. */

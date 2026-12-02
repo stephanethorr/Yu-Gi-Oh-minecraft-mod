@@ -72,6 +72,63 @@ public final class DeckEditor {
         }
     }
 
+    /** Carte qu'il manque pour importer un deck : il en faut {@code needed}, le joueur en a {@code owned}. */
+    public record Missing(long cardId, int needed, int owned) {}
+
+    /** Résultat d'un import : le nouveau deck, ou une erreur (avec les cartes manquantes s'il en manque). */
+    public record ImportResult(String deckId, String errorKey, List<Missing> missing) {
+        public ImportResult {
+            missing = List.copyOf(missing);
+        }
+
+        public boolean ok() { return errorKey == null; }
+
+        static ImportResult error(String key) { return new ImportResult(null, key, List.of()); }
+    }
+
+    /**
+     * Importe un deck partagé ({@link DeckCode}) comme NOUVEAU deck (jamais actif d'office). Refusé en bloc si une
+     * carte est inconnue, s'il y a plus d'exemplaires d'une carte que la règle ne le permet, si une section déborde,
+     * ou si le joueur ne possède pas chaque carte en assez d'exemplaires (liste des manquantes renvoyée). Les cartes
+     * d'Extra Deck rangées en Main (et inversement) sont remises dans la bonne section. La banlist et les déblocages
+     * sont ensuite signalés comme pour tout deck ({@link DeckValidator}).
+     */
+    public ImportResult importDeck(PlayerProfile p, DeckCode.Parsed code) {
+        if (code.size() == 0) return ImportResult.error("ygocraft.deck.error.import_empty");
+        List<Long> main = new ArrayList<>(), extra = new ArrayList<>(), side = new ArrayList<>(code.side());
+        for (long id : concat(code.main(), code.extra())) {
+            Optional<CardData> card = catalog.find(id);
+            if (card.isEmpty()) return ImportResult.error("ygocraft.deck.error.import_unknown_card");
+            (card.get().isExtraDeck() ? extra : main).add(id);
+        }
+        for (long id : side) if (catalog.find(id).isEmpty()) return ImportResult.error("ygocraft.deck.error.import_unknown_card");
+        if (main.size() > rules.maxMain() || extra.size() > rules.maxExtra() || side.size() > rules.maxSide())
+            return ImportResult.error("ygocraft.deck.error.section_full");
+        java.util.Map<Long, Integer> copies = new java.util.TreeMap<>();
+        for (long id : concat(main, extra, side)) copies.merge(id, 1, Integer::sum);
+        if (copies.values().stream().anyMatch(c -> c > rules.maxCopies())) return ImportResult.error("ygocraft.deck.error.max_copies");
+        p.lock().lock();
+        try {
+            List<Missing> missing = new ArrayList<>();
+            copies.forEach((id, n) -> { if (p.count(id) < n) missing.add(new Missing(id, n, p.count(id))); });
+            if (!missing.isEmpty()) return new ImportResult(null, "ygocraft.deck.error.import_missing", missing);
+            if (p.decks().size() >= PlayerProfile.MAX_DECKS) return ImportResult.error("ygocraft.deck.error.too_many");
+            String clean = cleanName(code.name());
+            String id = newId(p);
+            p.putDeck(new Deck(id, uniqueName(p, clean == null ? "Imported deck" : clean, null), main, extra, side));
+            return new ImportResult(id, null, List.of());
+        } finally {
+            p.lock().unlock();
+        }
+    }
+
+    @SafeVarargs
+    private static List<Long> concat(List<Long>... lists) {
+        List<Long> all = new ArrayList<>();
+        for (List<Long> l : lists) all.addAll(l);
+        return all;
+    }
+
     /** Carte de couverture : une carte du deck (0 = revenir à la couverture automatique). */
     public String setCover(PlayerProfile p, String deckId, long cardId) {
         p.lock().lock();

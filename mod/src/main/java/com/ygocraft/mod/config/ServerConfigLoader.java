@@ -50,6 +50,8 @@ public final class ServerConfigLoader {
             } else {
                 current = cfg;
                 onDone.accept("ygocraft.config.reloaded");
+                // nouvelle liste de cartes interdites / limitées : prévenir les joueurs dont le deck actif ne passe plus
+                for (var player : server.getPlayerList().getPlayers()) com.ygocraft.mod.collection.BanlistNotice.check(player);
             }
         }));
     }

@@ -85,6 +85,7 @@ public final class BinderScreen extends Screen {
     private Rect deckList;
     private int deckScroll, deckMaxScroll;
     private String shownError;
+    private boolean shownOk;                                  // message vert (deck exporté) au lieu d'une erreur
     private long errorUntil;
 
     // ---- onglet Collection : vente des exemplaires en trop (au-delà de 3)
@@ -137,10 +138,28 @@ public final class BinderScreen extends Screen {
         String name = d.selected().map(Message.DeckSummary::name).orElse("");
         if (nameBox != null && (!d.selectedDeckId().equals(before) || !name.equals(beforeName))) nameBox.setValue(name);
         if (!d.selectedDeckId().equals(before)) deckScroll = 0;
-        if (d.errorKey() != null) {
-            shownError = d.errorKey();
-            errorUntil = System.currentTimeMillis() + 4000;
-        }
+        if (d.errorKey() != null) flash(d.errorKey(), false);
+    }
+
+    private void flash(String key, boolean ok) {
+        shownError = key;
+        shownOk = ok;
+        errorUntil = System.currentTimeMillis() + 4000;
+    }
+
+    /** Exporter : le code de partage du deck affiché va dans le presse-papiers (à coller à un autre joueur). */
+    private void exportDeck(Message.DeckSummary sel) {
+        String code = com.ygocraft.core.deck.DeckCode.encode(sel.name(), decks.main(), decks.extra(), decks.side());
+        net.minecraft.client.Minecraft.getInstance().keyboardHandler.setClipboard(code);
+        flash("ygocraft.deck.ui.exported", true);
+    }
+
+    /** Importer : le code (ou un .ydk) du presse-papiers ; le serveur vérifie que toutes les cartes sont possédées. */
+    private void importDeck() {
+        String clip = net.minecraft.client.Minecraft.getInstance().keyboardHandler.getClipboard();
+        if (com.ygocraft.core.deck.DeckCode.decode(clip).isEmpty()) { flash("ygocraft.deck.error.invalid_code", false); return; }
+        gallery = false;
+        deckEdit(Message.DeckOp.IMPORT, "", clip, 0, null);
     }
 
     public boolean deckMode() { return deckMode; }
@@ -278,7 +297,7 @@ public final class BinderScreen extends Screen {
             if (coverPick)                                     // mode « Choisir la couverture »
                 g.text(font, font.plainSubstrByWidth(Component.translatable("ygocraft.deck.ui.pick_cover").getString(), bw), bx, py + 5, GOLD, false);
             else if (shownError != null && System.currentTimeMillis() < errorUntil)
-                g.text(font, font.plainSubstrByWidth(Component.translatable(shownError).getString(), bw), bx, py + 5, RED, false);
+                g.text(font, font.plainSubstrByWidth(Component.translatable(shownError).getString(), bw), bx, py + 5, shownOk ? GREEN : RED, false);
             else if (hovered >= 0 && info(page.entries().get(hovered).cardId()) != null)
                 g.text(font, font.plainSubstrByWidth(info(page.entries().get(hovered).cardId()).name(), bw), bx, py + 5, GOLD, false);
         } else {
@@ -612,6 +631,19 @@ public final class BinderScreen extends Screen {
         deckRows.clear();
         int ax = 12, ay = 34, aw = width - 24, ah = height - ay - 10;
         g.text(font, Component.translatable("ygocraft.deck.ui.my_decks"), ax, ay, GOLD, false);
+        // « Importer » (presse-papiers) en haut à droite de la galerie, et le dernier message
+        Component imp = Component.translatable("ygocraft.deck.ui.import_clipboard");
+        Rect ib = new Rect(ax + aw - font.width(imp) - 12, ay - 3, font.width(imp) + 12, 13);
+        boolean ih = ib.contains(mouseX, mouseY);
+        g.fill(ib.x(), ib.y(), ib.x() + ib.w(), ib.y() + ib.h(), ih ? 0xF0304060 : PANEL);
+        g.outline(ib.x(), ib.y(), ib.w(), ib.h(), ih ? GOLD : 0xFF6A7FA8);
+        g.text(font, imp, ib.x() + 6, ib.y() + 3, TEXT, false);
+        deckRows.add(new UiButton("deck:import", ib, Component.empty(), false, this::importDeck));
+        if (shownError != null && System.currentTimeMillis() < errorUntil) {
+            Component msg = Component.translatable(shownError);
+            int mx = ax + font.width(Component.translatable("ygocraft.deck.ui.my_decks")) + 12;
+            g.text(font, font.plainSubstrByWidth(msg.getString(), Math.max(0, ib.x() - mx - 6)), mx, ay, shownOk ? GREEN : RED, false);
+        }
         ay += 12; ah -= 12;
         List<Message.DeckSummary> list = decks == null ? List.of() : decks.decks();
         int tileW = 92, cardW = 44, cardH = (int) Math.round(cardW * 86.0 / 59.0), tileH = cardH + 34, gap = 8;
@@ -689,10 +721,12 @@ public final class BinderScreen extends Screen {
             acts.add(chip("deck:active", Component.translatable(active ? "ygocraft.deck.ui.active" : "ygocraft.deck.ui.activate"),
                     active, () -> deckEdit(Message.DeckOp.SET_ACTIVE, active ? "" : id, "", 0, null)));
             acts.add(chip("deck:cover", Component.translatable("ygocraft.deck.ui.set_cover"), coverPick, () -> coverPick = !coverPick));
+            acts.add(chip("deck:export", Component.translatable("ygocraft.deck.ui.export"), false, () -> exportDeck(sel)));
             acts.add(chip("deck:section", Component.translatable("ygocraft.deck.ui.add_to",
                             Component.translatable(addToSide ? "ygocraft.deck.ui.section.side" : "ygocraft.deck.ui.section.main")),
                     addToSide, () -> addToSide = !addToSide));
         }
+        acts.add(chip("deck:import", Component.translatable("ygocraft.deck.ui.import"), false, this::importDeck));
         int x = left;
         for (UiButton c : acts) {
             int w = c.rect().w();

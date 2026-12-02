@@ -38,4 +38,15 @@ public final class DuelReadiness {
         if (choice.hasActiveDeck()) return new Result(Status.INVALID, choice.deck(), choice.problems());
         return new Result(allowLoaner ? Status.LOANER : Status.NO_ACTIVE_DECK, null, List.of());
     }
+
+    /**
+     * Ce que la liste des cartes interdites / limitées reproche au deck actif (cartes interdites, exemplaires en trop
+     * pour une carte limitée ou semi-limitée). Non vide → le joueur est prévenu à la connexion et quand le serveur
+     * change sa liste, et ne peut pas dueller tant que le deck n'est pas corrigé ({@link Status#INVALID}).
+     */
+    public static List<DeckProblem> banlistProblems(Result r) {
+        if (r.status() != Status.INVALID) return List.of();
+        return r.problems().stream().filter(p -> p.code() == DeckProblem.Code.FORBIDDEN
+                || p.code() == DeckProblem.Code.BANLIST_LIMIT_EXCEEDED).toList();
+    }
 }

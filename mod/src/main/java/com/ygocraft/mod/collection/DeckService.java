@@ -65,6 +65,10 @@ public final class DeckService {
             case SET_ACTIVE -> error = editor.setActive(profile, edit.deckId());
             case ADD_CARD -> error = editor.addCard(profile, edit.deckId(), edit.cardId(), edit.section());
             case REMOVE_CARD -> error = editor.removeCard(profile, edit.deckId(), edit.cardId(), edit.section());
+            case IMPORT -> {                                     // code collé depuis le presse-papiers
+                error = DeckShareService.importCode(player, edit.name());
+                if (error == null) selected = DeckShareService.lastImported.getOrDefault(player.getUUID(), selected);
+            }
         }
         YgoNetworking.send(player, state(profile, selected, error));
     }

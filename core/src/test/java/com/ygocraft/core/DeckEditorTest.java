@@ -140,6 +140,22 @@ class DeckEditorTest {
         var ready = com.ygocraft.core.duel.DuelReadiness.check(p, validator, false);
         assertEquals(com.ygocraft.core.duel.DuelReadiness.Status.READY, ready.status());
         assertEquals(40, ready.deck().main().size());
+        assertTrue(com.ygocraft.core.duel.DuelReadiness.banlistProblems(ready).isEmpty());
+        assertTrue(com.ygocraft.core.duel.DuelReadiness.banlistProblems(invalid).isEmpty(), "deck trop petit : pas un problème de liste");
+
+        // le serveur change sa liste APRÈS la construction du deck : signalé, et plus de duel (même pas de deck de prêt)
+        DeckValidator newList = new DeckValidator(CATALOG, RULES, new Banlist(Set.of(14L), Set.of(1L), Set.of(2L)),
+                UnlockPolicy.everythingUnlocked());
+        var banned = com.ygocraft.core.duel.DuelReadiness.check(p, newList, true);
+        assertEquals(com.ygocraft.core.duel.DuelReadiness.Status.INVALID, banned.status());
+        assertFalse(banned.canDuel());
+        var listed = com.ygocraft.core.duel.DuelReadiness.banlistProblems(banned);
+        assertEquals(3, listed.size(), "interdite (14), limitée en 3 (1), semi-limitée en 3 (2) : " + listed);
+        assertEquals(Set.of(1L, 2L, 14L), listed.stream().map(DeckProblem::cardId).collect(java.util.stream.Collectors.toSet()));
+        assertEquals(1, listed.stream().filter(x -> x.cardId() == 1L).findFirst().orElseThrow().expected(), "limitée : 1 exemplaire");
+        assertEquals(2, listed.stream().filter(x -> x.cardId() == 2L).findFirst().orElseThrow().expected(), "semi-limitée : 2");
+        // retour à l'ancienne liste : de nouveau prêt, plus rien à signaler
+        assertTrue(com.ygocraft.core.duel.DuelReadiness.check(p, validator, true).canDuel());
     }
     @Test
     void activeDeckForDuelIsRevalidated() {
