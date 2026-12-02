@@ -55,6 +55,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Lot D (24e-5) — 15 monstres à effet : Don Zaloog, Des Lacooda, Dark Jeroid, Newdoria, Helpoemer, Gravekeeper's Curse,
  * Gravekeeper's Spear Soldier, Gravekeeper's Cannonholder, Gravekeeper's Assailant, Mystical Knight of Jackal, Yomi Ship,
  * Winged Sage Falcos, Charm of Shabti, Nightmare Horse, Byser Shock.</p>
+ *
+ * <p>Lot D' (24e-5-bis) — Gravekeeper's Vassal, Gravekeeper's Watcher, Gravekeeper's Chief, A Man with Wdjat, Cobraman
+ * Sakuzy, Spirit Reaper, Lava Golem (mécaniques nouvelles : voir docs/CARD_FIDELITY.md).</p>
  */
 public final class PgdScripts {
     private PgdScripts() {}
@@ -70,13 +73,100 @@ public final class PgdScripts {
         registerBatchC(r);
         registerBatchCBis(r);
         registerBatchD(r);
+        registerBatchDBis(r);
+    }
+
+    static void registerBatchDBis(CardScriptRegistry r) {
+        // Gravekeeper's Vassal — Any battle damage this card inflicts to your opponent is treated as effect damage instead.
+        add(r, SimpleScript.of(99690140L, EffectDefinition.builder("vassal", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.BATTLE_DAMAGE_IS_EFFECT_DAMAGE, Filters.self()).build()));
+
+        // Gravekeeper's Watcher — During either player's turn, when your opponent activates a Spell/Trap Card or monster
+        // effect that could make them discard when it resolves: You can send this card from your hand to the Graveyard;
+        // negate the activation, and if you do, destroy it. (Effets déclarés « makesDiscard » : défausse de n'importe quel
+        // joueur ; l'effet d'une Magie / d'un Piège déjà face recto n'est pas une activation de carte.)
+        add(r, SimpleScript.of(26084285L, EffectDefinition.builder("watch", EffectType.QUICK).fromHand()
+                .condition(ctx -> {
+                    var link = ctx.respondingTo();
+                    return link != null && link.controller() == ctx.opponent() && link.effect().makesDiscard()
+                            && (link.source().data.isMonster() || link.effect().type() == CARD_ACTIVATION);
+                })
+                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
+
+        // Gravekeeper's Chief — You can only control 1 face-up "Gravekeeper's Chief". Your GY is unaffected by
+        // "Necrovalley". When this card is Tribute Summoned: You can target 1 "Gravekeeper's" monster in your GY; Special
+        // Summon that target.
+        add(r, new SimpleScript(62473983L, List.of(
+                EffectDefinition.builder("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false).build(),
+                EffectDefinition.builder("chief_grave", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.OWN_GRAVEYARD_UNAFFECTED_BY_NECROVALLEY, (ctx, c) -> false).build(),
+                EffectDefinition.builder("chief", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
+                                .and((ctx, c) -> isGravekeeper(c) && ctx.canBeSpecialSummoned(c))))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                                ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
+                        }).build())));
+
+        // A Man with Wdjat — When you Normal Summon this card, and during each of your Standby Phases, select 1 Set card on
+        // your opponent's side of the field. Pick it up and look at it, then return it to its original position.
+        // (« Select » = cible, comme les autres anciens textes ; la carte n'est montrée qu'à son joueur.)
+        EffectParts.Resolution wdjat = ctx -> {
+            CardInstance t = ctx.target(0);
+            if (ctx.isStillValidTarget(t) && !t.isFaceUp()) ctx.selectRevealed(ctx.controller(), "ygocraft.select.look_at", List.of(t), 0, 1);
+        };
+        EffectParts.CardFilter setCard = (ctx, c) -> c.zone().isOnField() && !c.isFaceUp() && c.controller() == ctx.opponent();
+        add(r, new SimpleScript(51351302L, List.of(
+                EffectDefinition.builder("wdjat", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && s.type() == com.ygocraft.engine.summon.SummonType.NORMAL)
+                        .target(Targeting.exactly(1, setCard)).resolve(wdjat).build(),
+                EffectDefinition.builder("wdjat_standby", EffectType.TRIGGER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .target(Targeting.exactly(1, setCard)).resolve(wdjat).build())));
+
+        // Cobraman Sakuzy — You can flip this card into face-down Defense Position once per turn during your Main Phase.
+        // When this card is flipped face-up, look at all Set Spell and Trap Cards on your opponent's side of the field and
+        // then return them to their original position. (Effet de retournement, comme Royal Keeper ; montrées à son joueur.)
+        add(r, new SimpleScript(75109441L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("look", EffectType.FLIP).resolve(ctx -> {
+                    List<CardInstance> set = ctx.state().player(ctx.opponent()).spellTraps().stream().filter(c -> !c.isFaceUp()).toList();
+                    if (!set.isEmpty()) ctx.selectRevealed(ctx.controller(), "ygocraft.select.look_at", set, 0, 1);
+                }).build())));
+
+        // Spirit Reaper — Cannot be destroyed by battle. After resolving a card effect that targets this face-up card,
+        // destroy this card. When this card inflicts battle damage to your opponent by a direct attack: Discard 1 random
+        // card from their hand.
+        add(r, new SimpleScript(23205979L, List.of(
+                EffectDefinition.builder("ghost", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, Filters.self()).build(),
+                EffectDefinition.builder("fragile", EffectType.CONTINUOUS).restriction(RestrictionKind.DESTROYED_AFTER_TARGETED, (ctx, c) -> false).build(),
+                EffectDefinition.builder("reap", EffectType.TRIGGER).makesDiscard()
+                        .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid
+                                && b.player() == ctx.opponent() && b.victimUid() < 0)
+                        .resolve(ctx -> ctx.discardRandom(ctx.opponent(), 1)).build())));
+
+        // Lava Golem — Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) to your opponent's
+        // field by Tributing 2 monsters they control. You cannot Normal Summon/Set the turn you Special Summon this card.
+        // Once per turn, during your Standby Phase: Take 1000 damage. (« your » = son contrôleur ; sans réponse possible à
+        // la procédure, comme toute Invocation Spéciale intrinsèque.)
+        add(r, new SimpleScript(102380L, List.of(
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS).opponentFieldProcedure((ctx, mats) -> mats.size() == 2).build(),
+                EffectDefinition.builder("lock", EffectType.CONTINUOUS).restriction(RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED, (ctx, c) -> false).build(),
+                EffectDefinition.builder("lava", EffectType.TRIGGER).oncePerTurn().inflictsDamage(EffectParts.DamageThreat.CONTROLLER)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.inflictDamage(ctx.controller(), 1000); }).build())));
     }
 
     static void registerBatchD(CardScriptRegistry r) {
         // Don Zaloog — When this card inflicts battle damage to your opponent: You can activate 1 of these effects;
         // ● Discard 1 random card from their hand. ● Send the top 2 cards of their Deck to the GY.
         // (L'effet est choisi à la résolution, parmi ceux qui peuvent faire quelque chose.)
-        add(r, SimpleScript.of(76922029L, EffectDefinition.builder("zaloog", EffectType.TRIGGER).optional().canMissTiming()
+        add(r, SimpleScript.of(76922029L, EffectDefinition.builder("zaloog", EffectType.TRIGGER).makesDiscard().optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
                 .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty() || !ctx.state().player(ctx.opponent()).deck().isEmpty())
                 .resolve(ctx -> {
@@ -116,7 +206,7 @@ public final class PgdScripts {
         add(r, new SimpleScript(76052811L, List.of(
                 EffectDefinition.builder("grave", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD, Filters.self()).build(),
-                EffectDefinition.builder("helpoemer", EffectType.TRIGGER)
+                EffectDefinition.builder("helpoemer", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE
                                 && p.step() == com.ygocraft.engine.phase.BattleStep.END && ctx.state().turnPlayer() == ctx.opponent()
                                 && ctx.battleDestructionPosition(ctx.source()) != null)
@@ -751,7 +841,7 @@ public final class PgdScripts {
         // Trap of Board Eraser — You can only activate this card when an effect that inflicts damage to your Life Points is
         // activated (except Battle Damage). Negate the Effect Damage you receive and your opponent then selects 1 card from
         // his/her hand and discards it.
-        add(r, SimpleScript.of(3055837L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(3055837L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
                 .condition(ctx -> damageEffectAgainst(ctx, ctx.controller()) && !ctx.state().player(ctx.opponent()).hand().isEmpty())
                 .resolve(ctx -> {
                     List<CardInstance> hand = ctx.state().player(ctx.opponent()).hand();
@@ -804,7 +894,7 @@ public final class PgdScripts {
         // Dark Coffin — When this face-down card is destroyed and sent to the Graveyard, your opponent selects and executes
         // 1 of the following effects: ● Discard 1 random card in their hand. ● Select 1 monster on their side of the field
         // and destroy it.
-        add(r, SimpleScript.of(1804528L, EffectDefinition.builder("coffin", EffectType.TRIGGER)
+        add(r, SimpleScript.of(1804528L, EffectDefinition.builder("coffin", EffectType.TRIGGER).makesDiscard()
                 .when(PgdScripts::destroyedWhileSet)
                 .resolve(ctx -> {
                     var them = ctx.state().player(ctx.opponent());
@@ -957,7 +1047,7 @@ public final class PgdScripts {
                             int drawn = handSize(ctx) - before;
                             if (drawn > 0) ctx.setCardCounter(ctx.source(), "mirage", ctx.cardCounter(ctx.source(), "mirage") + drawn);
                         }).build(),
-                EffectDefinition.builder("nightmare", EffectType.TRIGGER)
+                EffectDefinition.builder("nightmare", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.cardCounter(ctx.source(), "mirage") > 0)
                         .resolve(ctx -> {
                             int n = ctx.cardCounter(ctx.source(), "mirage");
@@ -1176,7 +1266,7 @@ public final class PgdScripts {
             if (!controlsNecrovalley(ctx)) return;
             for (int p : new int[]{ctx.controller(), ctx.opponent()})
                 for (CardInstance c : List.copyOf(ctx.state().player(p).hand())) if (c.data.isMonster()) ctx.discard(c);
-        }));
+        }).makesDiscard("activate"));
 
         // Reversal Quiz — Send all cards in your hand and on your side of the field to the GY. Call the type of card
         // (Spell, Trap, or Monster) on top of your Deck. If you call it right, exchange your current LP with your

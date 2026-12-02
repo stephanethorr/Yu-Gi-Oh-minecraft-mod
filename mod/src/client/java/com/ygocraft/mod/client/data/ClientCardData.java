@@ -60,6 +60,11 @@ public final class ClientCardData {
                 && !en.contains("your Deck by Tributing") || banishingProcedure(id);
     }
 
+    /** Lava Golem : Invoqué depuis la main sur le Terrain adverse en Sacrifiant des monstres de l'adversaire. */
+    public static synchronized boolean opponentFieldProcedure(long id) {
+        return englishText(id).contains("to your opponent's field by Tributing");
+    }
+
     /** Moisture Creature : peut être Invoqué par Sacrifice avec 3 monstres au lieu de 2 (le serveur le revérifie). */
     public static synchronized boolean mayTributeThree(long id) {
         return englishText(id).contains("by Tributing 3 monsters");

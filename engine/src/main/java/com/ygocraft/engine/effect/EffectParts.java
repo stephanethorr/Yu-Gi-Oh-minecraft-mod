@@ -283,7 +283,17 @@ public final class EffectParts {
         /** règle de la carte elle-même : elle peut être Invoquée par Sacrifice en Sacrifiant 3 monstres (Moisture Creature) */
         MAY_TRIBUTE_THREE,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
-        SPECIAL_SUMMONED_ONLY_PROPERLY
+        SPECIAL_SUMMONED_ONLY_PROPERLY,
+        /** les dommages de combat infligés par un monstre concerné sont traités comme des dommages d'effet (Gravekeeper's Vassal) */
+        BATTLE_DAMAGE_IS_EFFECT_DAMAGE,
+        /** règle de la carte elle-même : détruite après la résolution d'un effet qui la cible face recto (Spirit Reaper) */
+        DESTROYED_AFTER_TARGETED,
+        /** règle de la carte elle-même : son contrôleur ne peut contrôler qu'un seul exemplaire face recto (Gravekeeper's Chief) */
+        UNIQUE_FACE_UP,
+        /** le Cimetière du contrôleur de la carte n'est pas affecté par Necrovalley (Gravekeeper's Chief) ; filtre non utilisé */
+        OWN_GRAVEYARD_UNAFFECTED_BY_NECROVALLEY,
+        /** règle de la carte elle-même : pas d'Invocation (ni de Pose) Normale le tour où on l'Invoque Spécialement (Lava Golem) */
+        NO_NORMAL_SUMMON_THE_TURN_SUMMONED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -342,9 +352,19 @@ public final class EffectParts {
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
-                                  int banishCount, CardFilter banishFilter, boolean selectsMaterials) {
+                                  int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField) {
+        public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
+                               int banishCount, CardFilter banishFilter, boolean selectsMaterials) {
+            this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, false);
+        }
+
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable) {
             this(materials, alsoNormalSummonable, 0, null, false);
+        }
+
+        /** « Must be Special Summoned (from your hand) to your opponent's field by Tributing … they control » (Lava Golem). */
+        public static SummonProcedure toOpponentField(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) {
+            return new SummonProcedure(materials, false, 0, null, false, true);
         }
 
         /** « Special Summoned by selecting 1 face-up … » : le monstre choisi reste sur le Terrain (Gradius' Option). */

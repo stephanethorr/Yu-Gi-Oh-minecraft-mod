@@ -121,7 +121,7 @@ public final class LodScripts {
                             ctx.equip(ctx.source(), t, 0, 0);
                             ctx.setCardCounter(ctx.source(), "equipped", 1);   // Posée face verso puis détruite : pas d'effet
                         }).build(),
-                EffectDefinition.builder("smoke", EffectType.TRIGGER)
+                EffectDefinition.builder("smoke", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> e instanceof DuelEvent.SentByEffect s && s.uid() == ctx.source().uid
                                 && s.from() == ZoneType.SPELL_TRAP_ZONE && ctx.source().zone() == ZoneType.GRAVEYARD
                                 && ctx.previousCardCounter(ctx.source(), "equipped") == 1)
@@ -194,7 +194,7 @@ public final class LodScripts {
                     && c.data.monster().abilities().contains(MonsterAbility.SPIRIT)).toList();
             List<CardInstance> seen = ctx.selectRevealed("ygocraft.select.discard_spirit", hand, spirits.isEmpty() ? 0 : 1, 1);
             for (CardInstance c : seen) if (spirits.contains(c)) ctx.discard(c);
-        }));
+        }).makesDiscard("activate"));
 
         // Creature Swap — Each player chooses 1 monster they control and switches control of those monsters with each
         // other. Those monsters cannot change their battle positions for the rest of this turn.
@@ -294,7 +294,7 @@ public final class LodScripts {
                             ctx.setCardCounter(t, "bandit_turn", ctx.state().turnNumber());
                             ctx.setCardCounter(t, "bandit_card", ctx.source().uid + 1);
                         }).build(),
-                EffectDefinition.builder("steal", EffectType.TRIGGER)
+                EffectDefinition.builder("steal", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> {
                             if (!(e instanceof DuelEvent.BattleDamage b) || b.player() != ctx.opponent()) return false;
                             CardInstance m = ctx.state().card(b.sourceUid());
@@ -507,7 +507,7 @@ public final class LodScripts {
 
         // Drop Off — When your opponent draws for their normal draw in their Draw Phase: Your opponent discards 1 card they
         // just drew. (la carte piochée est retenue à l'activation)
-        add(r, SimpleScript.of(55773067L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(55773067L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
                 .condition(ctx -> normalDraw(ctx) != null)
                 .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> ctx.setCostValue(normalDraw(ctx).uid + 1)))
                 .resolve(ctx -> {
@@ -580,7 +580,7 @@ public final class LodScripts {
                         .resolve(ctx -> ctx.setCardCounter(ctx.source(), "active", 1)).build(),
                 EffectDefinition.builder("settle", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.SPIRITS_STAY, EffectParts.CardFilter.ANY).build(),
-                EffectDefinition.builder("upkeep", EffectType.TRIGGER)
+                EffectDefinition.builder("upkeep", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p
                                 && p.phase() == com.ygocraft.engine.phase.Phase.END && ctx.state().turnPlayer() == ctx.controller())
                         .resolve(ctx -> {
@@ -995,9 +995,9 @@ public final class LodScripts {
         // Hino-Kagu-Tsuchi — If this card inflicts Battle Damage to your opponent, they discard all cards in their hand during
         // the next Draw Phase, before they draw.
         add(r, new SimpleScript(75745607L, spirit(
-                EffectDefinition.builder("fire", EffectType.TRIGGER).when(LodScripts::inflictsBattleDamage)
+                EffectDefinition.builder("fire", EffectType.TRIGGER).makesDiscard().when(LodScripts::inflictsBattleDamage)
                         .resolve(ctx -> ctx.atNextDrawPhase(ctx.opponent(), "scorch")).build(),
-                EffectDefinition.builder("scorch", EffectType.TRIGGER).when((ctx, e) -> false)
+                EffectDefinition.builder("scorch", EffectType.TRIGGER).makesDiscard().when((ctx, e) -> false)
                         .resolve(ctx -> List.copyOf(ctx.state().player(ctx.opponent()).hand()).forEach(ctx::discard)).build())));
 
         // Asura Priest — This card can attack all monsters your opponent controls once each.

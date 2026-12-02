@@ -132,7 +132,8 @@ class FocusFuzzTest {
         problems.stream().distinct().limit(40).forEach(p -> sb.append("\n  ").append(p));
         UNDECLARED_SPECIAL.forEach(x -> sb.append("\n  Invocation Spéciale non déclarée (specialSummons()) : ").append(x));
         UNDECLARED_DAMAGE.forEach(x -> sb.append("\n  dommages non déclarés (inflictsDamage()) : ").append(x));
-        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty(),
+        UNDECLARED_DISCARD.forEach(x -> sb.append("\n  défausse non déclarée (makesDiscard()) : ").append(x));
+        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty(),
                 "problèmes trouvés :" + sb);
         assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
     }
@@ -255,6 +256,13 @@ class FocusFuzzTest {
     static final java.util.Set<String> UNDECLARED_DAMAGE = new java.util.TreeSet<>();
     private static final java.util.Set<Integer> DAMAGE_SOURCES = new java.util.HashSet<>();   // uid des sources de dommages d'effet
 
+    /**
+     * Invariant de catégorie : un maillon dont la résolution fait défausser une carte doit être déclaré
+     * {@code makesDiscard()} (sinon Gravekeeper's Watcher ne pourrait pas l'annuler). Une défausse payée comme coût n'arrive
+     * jamais dans la même action que la résolution d'un maillon.
+     */
+    static final java.util.Set<String> UNDECLARED_DISCARD = new java.util.TreeSet<>();
+
     static SubmitResult sub(DuelEngine e, int p, Action a) {
         if (e.state().chain().isEmpty()) {                       // (aussi : uid d'un duel précédent terminé en pleine chaîne)
             summonedDuringResolution = false;
@@ -262,7 +270,19 @@ class FocusFuzzTest {
         }
         SubmitResult r = e.submit(p, a);
         if (!r.accepted()) return r;
+        boolean discarded = false;                               // défausse pendant cette action, avant la fin d'un maillon
         for (var ev : r.events()) {
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded) discarded = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
+                Object[] link = LINKS.get(x.number());
+                if (discarded && link != null && !x.fizzled()) {
+                    var card = e.state().card((int) link[0]);
+                    var script = card == null ? null : RealDuel.scripts().get(card.data.id());
+                    var def = script == null ? null : script.effect((String) link[1]);
+                    if (def != null && !def.makesDiscard()) UNDECLARED_DISCARD.add(card.data.name() + " [" + link[1] + "]");
+                }
+                discarded = false;
+            }
             switch (ev) {
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkAdded x -> LINKS.put(x.number(), new Object[]{x.uid(), x.effectKey()});
                 case com.ygocraft.engine.event.DuelEvent.Summoned x when x.type().isSpecial() -> summonedDuringResolution = true;

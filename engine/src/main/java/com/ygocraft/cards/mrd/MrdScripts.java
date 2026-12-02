@@ -114,7 +114,7 @@ public final class MrdScripts {
      */
     public static void registerBatchB(CardScriptRegistry r) {
         // White Magical Hat : When this card inflicts Battle Damage to your opponent: they discard 1 random card.
-        add(r, trigger(15150365L, MrdScripts::inflictsBattleDamage, ctx -> ctx.discardRandom(ctx.opponent(), 1)));
+        add(r, trigger(15150365L, MrdScripts::inflictsBattleDamage, ctx -> ctx.discardRandom(ctx.opponent(), 1)).makesDiscard("trigger"));
         // Masked Sorcerer : When this card inflicts Battle Damage to your opponent: draw 1 card.
         add(r, trigger(10189126L, MrdScripts::inflictsBattleDamage, ctx -> ctx.draw(ctx.controller(), 1)));
         // The Bistro Butcher : When this card inflicts Battle Damage to your opponent: your opponent draws 2 cards.
@@ -123,7 +123,7 @@ public final class MrdScripts {
         // your opponent discards 1 random card.
         add(r, new SimpleScript(88279736L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("goblin", EffectType.TRIGGER)
+                EffectDefinition.builder("goblin", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> ctx.source().zone().isOnField() && ctx.source().isFaceUp()
                                 && e instanceof DuelEvent.BattleDamage b && b.player() == ctx.opponent() && b.sourceUid() >= 0
                                 && ctx.state().card(b.sourceUid()) != null && ctx.state().card(b.sourceUid()).controller() == ctx.controller())
@@ -332,7 +332,7 @@ public final class MrdScripts {
                 ctx -> {
                     List<CardInstance> monsters = ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster()).toList();
                     ctx.select("ygocraft.select.discard", monsters, 1, Math.min(3, monsters.size())).forEach(ctx::discard);
-                }));
+                }).makesDiscard("activate"));
         // Share the Pain : Tribute 1 monster; make your opponent Tribute 1 monster.
         add(r, SimpleScript.of(56830749L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())

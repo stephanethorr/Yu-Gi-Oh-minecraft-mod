@@ -294,6 +294,7 @@ public final class DuelEngine {
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
         if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
+        if (!set && uniqueCopyControlled(c, player)) return E_INVALID_CARD;       // Gravekeeper's Chief
         int required = SummonRules.tributesRequired(effectiveLevel(c));
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
@@ -351,6 +352,7 @@ public final class DuelEngine {
                 || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn())
             return E_INVALID_CARD;
         if (summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
+        if (uniqueCopyControlled(c, player)) return E_INVALID_CARD;               // Gravekeeper's Chief
         c.setPosition(BattlePosition.FACE_UP_ATTACK);
         c.markPositionChanged();
         events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_DOWN_DEFENSE));
@@ -506,10 +508,13 @@ public final class DuelEngine {
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
         if (proc.banishCount() > 0) return banishingProcedure(player, m, proc);
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
+        int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;   // Lava Golem : Terrain adverse
+        boolean nsLock = hasOwnRule(m, EffectParts.RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED);
+        if (nsLock && state.player(player).normalSummonUsed()) return E_ALREADY_SUMMONED;
         List<CardInstance> mats = new ArrayList<>();
         for (int uid : materialUids) {
             CardInstance c = state.card(uid);
-            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player) return E_MATERIALS;
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != side) return E_MATERIALS;
             mats.add(c);
         }
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
@@ -517,9 +522,10 @@ public final class DuelEngine {
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
         if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
         if (!proc.selectsMaterials()) for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
-        int zone = state.player(player).freeMonsterZone();
+        int zone = state.player(side).freeMonsterZone();
         if (zone < 0) return E_NO_ZONE;
-        placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
+        placeProcedureMonster(m, zone, side, SummonType.SPECIAL);
+        if (nsLock) state.player(player).setNormalSummonUsed(true);          // Lava Golem : plus d'Invocation Normale ce tour
         if (proc.selectsMaterials() && !mats.isEmpty())                       // Gradius' Option : lien vers le monstre choisi
             procedureLinks.put(m.uid, new int[]{mats.getFirst().uid, mats.getFirst().incarnation()});
         procedureSummons.put(m.uid, m.incarnation());
@@ -917,12 +923,38 @@ public final class DuelEngine {
                 return false;
             }
         }
+        if (!fizzled && !effectNegated) destroyFragileTargets(link);
         events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
         if (isCardActivation && src.zone().isOnField() && !staysOnField(src)) {
             moveCard(src, ZoneType.GRAVEYARD, -1);
         }
         Integer useDamage = linkDamage.remove(link.number());
         if (useDamage != null) borrowDamage(src, link.controller(), useDamage);
+        return true;
+    }
+
+    /** Spirit Reaper : détruit après la résolution d'un effet qui le ciblait face recto (sans chaîne). */
+    private void destroyFragileTargets(ChainLink link) {
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = state.card(link.targetUids().get(i));
+            if (t == null || t.incarnation() != link.targetIncarnations().get(i) || !t.zone().isOnField() || !t.isFaceUp()
+                    || effectsNegated(t) || !hasOwnRule(t, EffectParts.RestrictionKind.DESTROYED_AFTER_TARGETED)) continue;
+            new Ctx(t, t.controller(), List.of()).destroy(t);
+        }
+    }
+
+    /** Gravekeeper's Chief : {@code player} contrôle déjà un autre exemplaire face recto de cette carte « unique ». */
+    private boolean uniqueCopyControlled(CardInstance c, int player) {
+        if (!hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_FACE_UP)) return false;
+        return state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
+    }
+
+    /** Necrovalley s'applique à cette carte du Cimetière (Gravekeeper's Chief protège le Cimetière de son contrôleur). */
+    private boolean necrovalleyAppliesTo(CardInstance c) {
+        if (!ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
+        for (CardInstance src : state.allCards())
+            if (src.controller() == c.owner && src.zone().isOnField() && src.isFaceUp() && !effectsNegated(src)
+                    && hasOwnRule(src, EffectParts.RestrictionKind.OWN_GRAVEYARD_UNAFFECTED_BY_NECROVALLEY)) return false;
         return true;
     }
 
@@ -1393,7 +1425,10 @@ public final class DuelEngine {
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
-        events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
+        CardInstance dealer = state.card(sourceUid);
+        if (dealer != null && restricted(dealer, EffectParts.RestrictionKind.BATTLE_DAMAGE_IS_EFFECT_DAMAGE))
+            events.add(new DuelEvent.EffectDamage(player, amount, sourceUid));    // Gravekeeper's Vassal : dommages d'effet
+        else events.add(new DuelEvent.BattleDamage(player, amount, sourceUid, victim));
         changeLp(player, -amount);
     }
 
@@ -2212,6 +2247,18 @@ public final class DuelEngine {
             }
         }
         removeUnsupportedCards();
+        for (int p = 0; p < 2; p++) {                                // « You can only control 1 face-up … » : les autres sont détruits
+            Set<Long> seen = new HashSet<>();
+            List<CardInstance> mine = new ArrayList<>(state.player(p).monsters());
+            mine.sort(java.util.Comparator.comparingInt(CardInstance::turnPlaced));
+            for (CardInstance m : mine) {
+                if (!m.isFaceUp() || !hasOwnRule(m, EffectParts.RestrictionKind.UNIQUE_FACE_UP)) continue;
+                if (!seen.add(m.data.id())) {
+                    events.add(new DuelEvent.CardDestroyed(m.uid, false));
+                    moveCard(m, ZoneType.GRAVEYARD, -1);
+                }
+            }
+        }
         syncDecksTurnedOver();
         boolean l0 = state.player(0).lifePoints() <= 0, l1 = state.player(1).lifePoints() <= 0;
         if (l0 && l1) state.endDuel(2, "both_lp_zero");
@@ -2583,7 +2630,7 @@ public final class DuelEngine {
         Ctx paying() { paying = true; return this; }
 
         @Override public boolean canBeTargeted(CardInstance c) {
-            if (c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY) && !necroImmune()) return false;
+            if (c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT));
@@ -3001,7 +3048,7 @@ public final class DuelEngine {
          * sont pas des effets, sauf le bannissement (une carte du Cimetière ne peut pas être bannie du tout).
          */
         private boolean necroLocked(CardInstance c) {
-            return !paying && c.zone() == ZoneType.GRAVEYARD && ruleActive(EffectParts.RestrictionKind.NECROVALLEY) && !necroImmune();
+            return !paying && c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune();
         }
 
         /** Rite of Spirit : l'activation et l'effet de la carte source ne sont pas affectés par Necrovalley. */
@@ -3599,6 +3646,7 @@ public final class DuelEngine {
             // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data)));
+            if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie
             if (c.data.isMonster() && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED)       // Spirit

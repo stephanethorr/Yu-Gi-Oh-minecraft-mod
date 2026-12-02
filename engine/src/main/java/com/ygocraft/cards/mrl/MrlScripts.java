@@ -411,7 +411,7 @@ public final class MrlScripts {
                         .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), MrlScripts::megamorphDelta, ctx -> 0).build())));
         // Hiro's Shadow Scout — FLIP: Your opponent draws 3 cards. Both players look at the cards. If there are any Spell
         // Cards among them, discard all those Spell Card(s) to the Graveyard.
-        add(r, SimpleScript.of(81863068L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+        add(r, SimpleScript.of(81863068L, EffectDefinition.builder("flip", EffectType.FLIP).makesDiscard().resolve(ctx -> {
             java.util.Set<CardInstance> before = new java.util.HashSet<>(opponentHand(ctx));
             ctx.draw(ctx.opponent(), 3);
             for (CardInstance c : opponentHand(ctx)) {
@@ -674,7 +674,7 @@ public final class MrlScripts {
                 ctx.modifyStatsUntil(ctx.target(0), 0, -500, EffectContext.Until.END_OF_TURN);
         }));
         // Confiscation : Pay 1000 LP. Look at your opponent's hand, select 1 card in it and discard that card.
-        add(r, SimpleScript.of(17375316L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(17375316L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
                 .condition(ctx -> !opponentHand(ctx).isEmpty())
                 .cost(payLp(1000))
                 .resolve(ctx -> {
@@ -683,7 +683,7 @@ public final class MrlScripts {
                     ctx.selectRevealed("ygocraft.select.discard_opponent", hand, 1, 1).forEach(ctx::discard);
                 }).build()));
         // Delinquent Duo : Pay 1000 LP; your opponent discards 1 random card, and if they have any other cards, discard 1 more of their choice.
-        add(r, SimpleScript.of(44763025L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(44763025L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
                 .condition(ctx -> !opponentHand(ctx).isEmpty())
                 .cost(payLp(1000))
                 .resolve(ctx -> {

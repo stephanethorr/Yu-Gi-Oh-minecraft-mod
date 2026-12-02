@@ -422,6 +422,25 @@ Lot D (24e-5, 15 monstres à effet) : `PgdBatchDTest` (16 scénarios).
 Écarts connus (PGD, lot D) :
 
 - **Don Zaloog** : l'effet est choisi à la résolution (le texte actuel le fait choisir à l'activation).
+Lot D' (24e-5-bis, 7 monstres à mécanique nouvelle) : `PgdBatchDBisTest` (13 scénarios).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Dommages de combat infligés traités comme des dommages d'effet (`BATTLE_DAMAGE_IS_EFFECT_DAMAGE`) : déclenchent Dark Room of Nightmare, pas les effets « inflige des dommages de combat » | Gravekeeper's Vassal |
+| Catégorie « effet qui fait défausser » (`makesDiscard`), déclarée par toutes les cartes de LOB à PGD qui font défausser à leur résolution et vérifiée par le fuzz | Gravekeeper's Watcher (Confiscation, Delinquent Duo, White Magical Hat, Robbin' Goblin, Hiro's Shadow Scout, The Cheerful Coffin, Smoke Grenade of the Thief, The Secret of the Bandit, Drop Off, Fengsheng Mirror, Spiritual Energy Settle Machine, Hino-Kagu-Tsuchi, Magic Drain, Forced Requisition, Trap of Board Eraser, Dark Coffin, Mirage of Nightmare, Royal Tribute, Don Zaloog, Helpoemer, Spirit Reaper) |
+| « Vous ne pouvez contrôler qu'1 X face recto » : Invocation / Invocation Flip / Invocation Spéciale refusées, un 2e exemplaire retourné face recto est détruit (la Pose reste permise) | Gravekeeper's Chief |
+| Cimetière du contrôleur insensible à Necrovalley (celui de l'adversaire reste protégé) | Gravekeeper's Chief |
+| Carte Posée regardée par son seul joueur (`selectRevealed`), remise face verso | A Man with Wdjat, Cobraman Sakuzy |
+| Détruit après la résolution d'un effet qui le ciblait face recto (sans chaîne) | Spirit Reaper |
+| Procédure depuis la main vers le Terrain ADVERSE en Sacrifiant 2 monstres adverses ; pas d'Invocation Normale ce tour-là (ni avant) ; l'écran propose les monstres adverses | Lava Golem |
+
+Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
+
+- **Gravekeeper's Watcher** : répond à l'activation d'une carte Magie / Piège ou d'un effet de monstre de l'adversaire
+  qui fait défausser N'IMPORTE QUEL joueur (y compris lui-même : Cheerful Coffin) ; pas à l'effet d'une Magie / d'un
+  Piège déjà face recto.
+- **A Man with Wdjat** : le texte « select » cible (règle des anciens textes) ; rien ne se passe sans carte Posée adverse.
+- **Spirit Reaper** : retourné face verso par l'effet qui le ciblait (Book of Moon), il n'est pas détruit.
 
 Écarts connus (PGD) :
 

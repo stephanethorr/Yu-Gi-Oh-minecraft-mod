@@ -536,7 +536,7 @@ public final class PsvScripts {
                 Targeting.NONE, ctx -> ctx.negateThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS)));
         // Magic Drain — When your opponent activates a Spell Card: They can discard 1 Spell Card to negate this card's
         // effect, otherwise negate the activation of their Spell Card, and if you do, destroy it. (Contre-Piège)
-        add(r, SimpleScript.of(59344077L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(59344077L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
                 .condition(ctx -> {
                     var link = ctx.respondingTo();
                     return link != null && link.controller() == ctx.opponent() && link.source().data.isSpell()
@@ -660,7 +660,7 @@ public final class PsvScripts {
         // discard from your hand, your opponent must also discard the same number of cards. (Piège Continu)
         add(r, new SimpleScript(74923978L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).condition(ctx -> myDiscards(ctx) > 0).build(),
-                EffectDefinition.builder("requisition", EffectType.TRIGGER)
+                EffectDefinition.builder("requisition", EffectType.TRIGGER).makesDiscard()
                         .when((ctx, e) -> faceUpOnField(ctx.source())
                                 && e instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded d && d.player() == ctx.controller())
                         .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.setCostValue(myDiscards(ctx))))

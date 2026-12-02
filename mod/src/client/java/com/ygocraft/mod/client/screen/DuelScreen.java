@@ -1282,16 +1282,26 @@ public final class DuelScreen extends Screen {
 
     /** Invocation Spéciale depuis la main par sacrifice (Gate Guardian, Larvae Moth…) : le serveur vérifie les matériels. */
     private void beginHandProcedure(int handUid, DuelView v, int me) {
+        CardView card = v.cards().stream().filter(c -> c.uid() == handUid).findFirst().orElse(null);
+        // Lava Golem : Invoqué sur le Terrain adverse en Sacrifiant des monstres de l'adversaire
+        boolean theirs = card != null && ClientCardData.opponentFieldProcedure(card.cardId());
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == me) mine.add(c.uid());
+            if (c.zone() == ZoneType.MONSTER_ZONE && (c.controller() == me) != theirs) mine.add(c.uid());
         // sans Sacrifice (Toon Mermaid sans monstre, The Fiend Megacyber, bannissement du Cimetière) : demande directe, le
         // serveur vérifie la procédure et demande lui-même les cartes à bannir
-        CardView card = v.cards().stream().filter(c -> c.uid() == handUid).findFirst().orElse(null);
         if (mine.isEmpty() || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || ClientCardData.selfSpecialFromHand(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
         beginPick(mine, 0, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
     }
+    /** Pour les tests : monstres proposés comme matériels de la procédure de cette carte de la main. */
+    public Set<Integer> testProcedureMaterials(int handUid) {
+        beginHandProcedure(handUid, duel.view(), duel.bottomPlayer());
+        Set<Integer> out = mode == Mode.MATERIALS ? new HashSet<>(pickable) : Set.of();
+        endPick();
+        return out;
+    }
+
     /** Pour les tests : ouvre le panneau de l'Extra Deck. */
     public void testOpenExtraDeck() { openExtraDeck(); }
 

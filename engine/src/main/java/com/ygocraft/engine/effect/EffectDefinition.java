@@ -31,6 +31,8 @@ import java.util.Objects;
  *                             (Barrel Behind the Door, Trap of Board Eraser) ; vérifié par le fuzz
  * @param listener             effet continu qui OBSERVE les événements sans chaîne (cette carte face recto sur le Terrain,
  *                             non annulée) : compteurs de Great Dezard, de Mucus Yolk…
+ * @param makesDiscard         effet qui fait défausser (un joueur, à la résolution) : Gravekeeper's Watcher peut l'annuler ;
+ *                             vérifié par le fuzz
  */
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
@@ -43,7 +45,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax,
                                boolean eitherPlayer, boolean specialSummons, EffectParts.DamageThreat damageThreat,
                                boolean destroysTargets, EffectParts.DamageThreat recoveryThreat,
-                               EffectParts.EventListener listener) {
+                               EffectParts.EventListener listener, boolean makesDiscard) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -68,7 +70,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat, listener);
+                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat, listener, makesDiscard);
     }
 
     /** Le même effet, déclaré comme « effet qui détruit ses cibles ». */
@@ -76,7 +78,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat, listener);
+                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat, listener, makesDiscard);
     }
 
     /** Le même effet, déclaré comme « effet qui fait gagner des LP » à {@code who}. */
@@ -84,7 +86,15 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, destroysTargets, who, listener);
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, who, listener, makesDiscard);
+    }
+
+    /** Le même effet, déclaré comme « effet qui fait défausser ». */
+    public EffectDefinition withMakesDiscard() {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, true);
     }
 
     /** Le même effet, déclaré comme « effet qui Invoque Spécialement ». */
@@ -92,7 +102,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat, listener);
+                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard);
     }
 
     public static final class Builder {
@@ -170,6 +180,11 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = EffectParts.SummonProcedure.selecting(materials); return this;
         }
 
+        /** « Must be Special Summoned (from your hand) to your opponent's field by Tributing … » (Lava Golem). */
+        public Builder opponentFieldProcedure(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
+            this.summonProcedure = EffectParts.SummonProcedure.toOpponentField(materials); return this;
+        }
+
         public Builder handSpecialSummon(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
             this.summonProcedure = new EffectParts.SummonProcedure(materials, true); return this;
         }
@@ -211,12 +226,15 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private EffectParts.EventListener listener;
         /** Observe chaque événement sans chaîne tant que la carte est face recto sur le Terrain (effet CONTINUOUS). */
         public Builder onEvent(EffectParts.EventListener l) { this.listener = l; return this; }
+        private boolean makesDiscard;
+        /** Effet qui fait défausser à sa résolution (voir {@link EffectDefinition#makesDiscard()}). */
+        public Builder makesDiscard() { this.makesDiscard = true; return this; }
 
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
-                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener);
+                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard);
         }
     }
 }

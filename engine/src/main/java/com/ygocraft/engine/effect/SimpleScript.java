@@ -28,6 +28,12 @@ public record SimpleScript(long cardId, List<EffectDefinition> effects) implemen
         return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withRecoveryThreat(who) : e).toList());
     }
 
+    /** Le même script, l'effet {@code key} étant déclaré comme « effet qui fait défausser » (Gravekeeper's Watcher). */
+    public SimpleScript makesDiscard(String key) {
+        if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
+        return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withMakesDiscard() : e).toList());
+    }
+
     /** Le même script, l'effet {@code key} étant déclaré comme « effet qui détruit ses cibles » (Curse of Royal). */
     public SimpleScript destroysTargets(String key) {
         if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);

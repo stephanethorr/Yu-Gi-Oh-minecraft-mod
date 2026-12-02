@@ -1921,6 +1921,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 null, true, 0, 0, 0));
         deckTops.add(new com.ygocraft.engine.state.CardView(9045, 39711336L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
                 null, true, 0, 0, 0));
+        // Lava Golem : ses matériels sont les monstres de l'ADVERSAIRE
+        deckTops.add(new com.ygocraft.engine.state.CardView(9046, 102380L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
+                null, true, 0, 0, 0));
         ctx.runOnClient(mc -> {
             ((DuelScreen) mc.gui.screen()).testClearOverlays();
             YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
@@ -1946,6 +1949,14 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (richieButtons.contains("ygocraft.ui.action.special_summon") || richieButtons.contains("ygocraft.ui.action.summon")
                 || richieButtons.contains("ygocraft.ui.action.set"))
             throw new AssertionError("Fushioh Richie : aucune Invocation depuis la main, boutons " + richieButtons);
+        var golemExpected = ctx.computeOnClient(mc -> YgoClientNetworking.DUEL.view().cards().stream()
+                .filter(c -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && c.controller() == opp)
+                .map(com.ygocraft.engine.state.CardView::uid).collect(java.util.stream.Collectors.toSet()));
+        if (!golemExpected.isEmpty()) {
+            var golemMaterials = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testProcedureMaterials(9046));
+            if (!golemMaterials.equals(golemExpected))
+                throw new AssertionError("Lava Golem : matériels " + golemMaterials + " au lieu des monstres adverses " + golemExpected);
+        }
         ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9043));
         ctx.waitTicks(5);
         ctx.takeScreenshot("16c_decks_retournes_niveau_reduit");

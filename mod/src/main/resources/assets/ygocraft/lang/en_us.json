@@ -53,6 +53,7 @@
   "ygocraft.select.pyramid_energy": "Pyramid Energy: which effect?",
   "ygocraft.option.pyramid_atk": "+200 ATK to your monsters",
   "ygocraft.option.pyramid_def": "+500 DEF to your monsters",
+  "ygocraft.select.look_at": "You look at the card(s), then they return to their original position",
   "ygocraft.select.zaloog": "Don Zaloog: choose the effect",
   "ygocraft.option.zaloog_discard": "Discard 1 random card from their hand",
   "ygocraft.option.zaloog_mill": "Send the top 2 cards of their Deck to the GY",

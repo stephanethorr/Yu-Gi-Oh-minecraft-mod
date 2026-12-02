@@ -53,6 +53,7 @@
   "ygocraft.select.pyramid_energy": "Pyramid Energy : quel effet ?",
   "ygocraft.option.pyramid_atk": "+200 ATK à vos monstres",
   "ygocraft.option.pyramid_def": "+500 DEF à vos monstres",
+  "ygocraft.select.look_at": "Vous regardez la ou les cartes, puis elles reprennent leur position",
   "ygocraft.select.zaloog": "Don Zaloog : choisissez l'effet",
   "ygocraft.option.zaloog_discard": "Défausser 1 carte au hasard de sa main",
   "ygocraft.option.zaloog_mill": "Envoyer les 2 cartes du dessus de son Deck au Cimetière",
