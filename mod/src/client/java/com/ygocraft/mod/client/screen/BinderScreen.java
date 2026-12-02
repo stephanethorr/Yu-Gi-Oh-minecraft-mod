@@ -606,9 +606,6 @@ public final class BinderScreen extends Screen {
         g.fill(r.x() + r.w() - bw - 1, r.y() + r.h() - 12, r.x() + r.w() - 1, r.y() + r.h() - 1, 0xD0000000);
         g.text(font, count, r.x() + r.w() - bw + 2, r.y() + r.h() - 10, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, false);
         if (!deckMode && e.cardId() == focusCard) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, GOLD);   // carte cliquée
-        // liste du serveur, comme dans le vrai jeu : rond barré (interdite), « 1 » (limitée), « 2 » (semi-limitée)
-        int ban = BanlistIcon.drawTopRight(g, font, e.cardId(), r.x(), r.y(), r.w(), BanlistIcon.sizeFor(r.w()));
-        if (ban >= 0) banIcons.put("cell:" + e.cardId(), ban);
         int used = inDeck.getOrDefault(e.cardId(), 0);
         if (used > 0) {                                        // exemplaires déjà dans le deck édité
             String u = String.valueOf(used);
@@ -616,6 +613,10 @@ public final class BinderScreen extends Screen {
             g.fill(r.x() + 1, r.y() + 1, r.x() + 1 + uw, r.y() + 12, used >= e.count() ? 0xE0803020 : 0xE0206030);
             g.text(font, u, r.x() + 4, r.y() + 3, TEXT, false);
         }
+        // liste du serveur, comme dans le vrai jeu : rond barré (interdite), « 1 » (limitée), « 2 » (semi-limitée) ;
+        // dessinée après le compteur du deck (en haut à gauche) pour ne jamais être recouverte
+        int ban = BanlistIcon.drawTopRight(g, font, e.cardId(), r.x(), r.y(), r.w(), BanlistIcon.sizeFor(r.w()));
+        if (ban >= 0) banIcons.put("cell:" + e.cardId(), ban);
         if (hover) {
             g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, 0xFFFFF2C0);
             g.outline(r.x() - 3, r.y() - 3, r.w() + 6, r.h() + 6, 0x60FFC83D);
