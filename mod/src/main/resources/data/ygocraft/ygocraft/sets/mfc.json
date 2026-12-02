@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MFC",
+  "name": {
+    "en": "Magician's Force"
+  },
+  "release_date": "2003-10-10",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 108,
+  "cards": "ygocraft:cards/mfc.json",
+  "boosters": [
+    "ygocraft:mfc_classic"
+  ],
+  "cover_card": 38033121
+}
