@@ -1135,7 +1135,7 @@ public final class LodScripts {
      * Invoqué Normalement ou retourné face recto (sauf sous Spiritual Energy Settle Machine). {@code more} : ses autres
      * effets.
      */
-    static List<EffectDefinition> spirit(EffectDefinition... more) {
+    public static List<EffectDefinition> spirit(EffectDefinition... more) {
         List<EffectDefinition> out = new ArrayList<>(List.of(
                 EffectDefinition.builder("spirit_only", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()).build(),

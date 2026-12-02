@@ -1102,7 +1102,7 @@ public final class DuelEngine {
             case NONE -> {}
             case PRE_DRAW -> normalDraw();
             case DRAW -> enterStandbyPhase();
-            case STANDBY -> setPhase(Phase.MAIN1, null);
+            case STANDBY -> enterMainPhase1();
             case BATTLE_START -> setPhase(Phase.BATTLE, BattleStep.BATTLE);
             case ATTACK -> startDamageStep();
             case DAMAGE_START -> beforeDamageCalculation();
@@ -1331,12 +1331,25 @@ public final class DuelEngine {
             moveCard(c, banished ? ZoneType.BANISHED : ZoneType.GRAVEYARD, -1);
             if (negated && c.zone() != ZoneType.DECK) negatedVictims.put(c.uid, c.incarnation());
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
+            runBattleDestructionWatches(c);
         }
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         backToBattleStep();
         // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
         // activer quelque chose (ex. Numinous Healer, Michizure)
         if (!state.isOver()) openWindow("after_battle", state.turnPlayer(), Flow.NONE);
+    }
+
+    private final List<Object[]> battleWatches = new ArrayList<>();   // {carte, incarnation, source, contrôleur, effet} (Cobra Jar)
+
+    /** Effets « quand ce monstre est détruit au combat » posés par une autre carte : appliqués tout de suite, sans chaîne. */
+    private void runBattleDestructionWatches(CardInstance c) {
+        for (Object[] w : List.copyOf(battleWatches)) {
+            if (w[0] != c) continue;
+            battleWatches.remove(w);
+            ((EffectParts.Resolution) w[4]).resolve(new Ctx((CardInstance) w[2], (int) w[3], List.of()));
+        }
+        battleWatches.removeIf(w -> ((CardInstance) w[0]).incarnation() != (int) w[1]);   // parti autrement : oublié
     }
 
     /** Nombre d'attaques permises à ce monstre pendant chaque Battle Phase (2 s'il peut « attaquer deux fois »). */
@@ -1665,12 +1678,21 @@ public final class DuelEngine {
     }
 
     private void enterStandbyPhase() {
-        if (skippedPhases.remove(state.turnPlayer() + ":" + Phase.STANDBY)) { setPhase(Phase.MAIN1, null); return; }
+        if (skippedPhases.remove(state.turnPlayer() + ":" + Phase.STANDBY)) { enterMainPhase1(); return; }
         setPhase(Phase.STANDBY, null);
         returnCardsAtStandby();
         returnMonstersAtStandby();
         if (openWindow("standby_phase", state.turnPlayer(), Flow.STANDBY)) return;
-        setPhase(Phase.MAIN1, null);
+        enterMainPhase1();
+    }
+
+    /** Main Phase 1, sauf si elle est sautée (Timeater) : Battle Phase directement (ou End Phase sans Battle Phase). */
+    private void enterMainPhase1() {
+        int tp = state.turnPlayer();
+        if (!skippedPhases.remove(tp + ":" + Phase.MAIN1)) { setPhase(Phase.MAIN1, null); return; }
+        if (state.turnNumber() == 1 || skippedPhases.remove(tp + ":" + Phase.BATTLE)) { endTurn(); return; }
+        setPhase(Phase.BATTLE, BattleStep.START);
+        if (!openWindow("battle_start", tp, Flow.BATTLE_START)) setPhase(Phase.BATTLE, BattleStep.BATTLE);
     }
 
     private void endTurn() {
@@ -2926,6 +2948,7 @@ public final class DuelEngine {
                 moveCard(c, ZoneType.GRAVEYARD, -1);
                 CardInstance killer = c == atk ? def : atk;
                 battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
+                runBattleDestructionWatches(c);
             }
         }
 
@@ -3428,6 +3451,24 @@ public final class DuelEngine {
         }
 
         @Override public int normalSummonCount(int player) { return normalSummonCount[player]; }
+
+        @Override public void whenDestroyedByBattle(CardInstance c, EffectParts.Resolution r) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            battleWatches.add(new Object[]{c, c.incarnation(), source, controller, r});
+        }
+
+        @Override public boolean attackTargetWasFaceDown() {
+            if (pendingAttack == null || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
+            CardInstance t = state.card(pendingAttack[1]);
+            return pendingAttack.length > 3 || (t != null && t.zone() == ZoneType.MONSTER_ZONE && !t.isFaceUp());
+        }
+
+        @Override public int rollDieFor(int player) {
+            int value = 1 + rng.nextInt(6);
+            events.add(new DuelEvent.DiceRolled(player, value));
+            return value;
+        }
 
         @Override public void changeRaceUntilEndOfTurn(CardInstance c, MonsterRace race) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;

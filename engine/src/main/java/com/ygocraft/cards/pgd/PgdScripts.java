@@ -40,6 +40,12 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * (Contre-Pièges) ; Ring of Destruction, Needle Ceiling, Statue of the Wicked, Dark Coffin, Trap Dustshoot, Pyro Clock of
  * Destiny, Reckless Greed, Pharaoh's Treasure, Curse of Aging, Raigeki Break, Disturbance Strategy, Rite of Spirit, Non
  * Aggression Area, D. Tribe, Rope of Life (Normaux).</p>
+ *
+ * <p>Lot C (24e-4) — les 8 monstres FLIP (Jowls of Dark Demise, Poison Mummy, Dice Jar, Gravekeeper's Spy, Gravekeeper's
+ * Guard, A Cat of Ill Omen, An Owl of Luck, Cobra Jar) et 17 monstres à effet : King Tiger Wanghu, Birdface, Kryuel,
+ * Arsenal Bug, Timeater, Servant of Catabolism, Gora Turtle, Sasuke Samurai, Dark Dust Spirit, Royal Keeper, Swarm of
+ * Scarabs, Swarm of Locusts, Giant Axe Mummy, 8-Claws Scorpion, Guardian Sphinx, Pyramid Turtle, Dark Scorpion
+ * Burglars.</p>
  */
 public final class PgdScripts {
     private PgdScripts() {}
@@ -52,6 +58,266 @@ public final class PgdScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchB(r);
+        registerBatchC(r);
+    }
+
+    public static final com.ygocraft.engine.card.CardData SNAKE_TOKEN = com.ygocraft.engine.card.CardData.monster(86801872L,
+            "Poisonous Snake Token", new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL,
+                    java.util.Set.of(), com.ygocraft.engine.card.Attribute.EARTH, MonsterRace.REPTILE, 3, 1200, 1200), "");
+
+    static void registerBatchC(CardScriptRegistry r) {
+        // ---------------------------------------------------------------- monstres FLIP
+
+        // Jowls of Dark Demise — FLIP: Take control of 1 monster on your opponent's side of the field until the end of the
+        // turn that this card's effect is activated. When the controlled monster attacks, it can attack your opponent's
+        // Life Points directly. (Cible, comme la référence EDOPro.)
+        add(r, SimpleScript.of(5257687L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || t.controller() != ctx.opponent()) return;
+                    if (ctx.takeControl(t, EffectContext.Until.END_OF_TURN))
+                        ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c == t);
+                }).build()));
+
+        // Poison Mummy — FLIP: Inflict 500 damage to your opponent.
+        add(r, SimpleScript.of(43716289L, EffectDefinition.builder("flip", EffectType.FLIP).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+
+        // Dice Jar — FLIP: Both players roll a six-sided die. The player with the lower result takes damage equal to their
+        // opponent's roll x 500. However, if the winner rolled a 6, the loser takes 6000 damage. If the rolls are the same,
+        // both players roll again.
+        add(r, SimpleScript.of(3549275L, EffectDefinition.builder("flip", EffectType.FLIP).inflictsDamage(EffectParts.DamageThreat.BOTH)
+                .resolve(ctx -> {
+                    int mine, theirs;
+                    do {
+                        mine = ctx.rollDieFor(ctx.controller());
+                        theirs = ctx.rollDieFor(ctx.opponent());
+                    } while (mine == theirs);
+                    int loser = mine < theirs ? ctx.controller() : ctx.opponent();
+                    int winning = Math.max(mine, theirs);
+                    ctx.inflictDamage(loser, winning == 6 ? 6000 : winning * 500);
+                }).build()));
+
+        // Gravekeeper's Spy — FLIP: Special Summon 1 "Gravekeeper's" monster with 1500 or less ATK from your Deck.
+        add(r, SimpleScript.of(24317029L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons()
+                .resolve(ctx -> {
+                    List<CardInstance> options = ctx.state().player(ctx.controller()).deck().stream()
+                            .filter(c -> c.data.isMonster() && isGravekeeper(c) && c.data.monster().atk() <= 1500 && ctx.canBeSpecialSummoned(c)).toList();
+                    if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance chosen = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
+                    ctx.specialSummon(chosen, ctx.controller(), ctx.choosePosition(chosen));
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Gravekeeper's Guard — FLIP: Target 1 monster your opponent controls; return that target to the hand.
+        add(r, SimpleScript.of(37101832L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build()));
+
+        // A Cat of Ill Omen — FLIP: Choose 1 Trap from your Deck and place it on top of your Deck, or, if "Necrovalley" is
+        // on the field, you can add that Trap to your hand instead.
+        add(r, SimpleScript.of(24140059L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> topOrHand(ctx, c -> c.data.isTrap())).build()));
+
+        // An Owl of Luck — FLIP: Select 1 Field Spell Card from your Deck and place it on top of your Deck. If "Necrovalley"
+        // is on the field, you can add the selected Field Spell Card to your hand instead.
+        add(r, SimpleScript.of(23927567L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> topOrHand(ctx, c -> c.data.isSpell() && c.data.spellType() == SpellType.FIELD)).build()));
+
+        // Cobra Jar — FLIP: Special Summon 1 "Poisonous Snake Token" (Reptile-Type/EARTH/3 Stars/ATK 1200/DEF 1200). When
+        // the "Poisonous Snake Token" is destroyed as a result of battle, inflict 500 points of damage to your opponent's
+        // Life Points. (Les 500 dommages : sans chaîne, comme la référence EDOPro.)
+        add(r, SimpleScript.of(86801871L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons()
+                .resolve(ctx -> {
+                    if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    BattlePosition pos = ctx.chooseOption(ctx.controller(), "ygocraft.select.position",
+                            List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
+                    if (!ctx.specialSummonToken(SNAKE_TOKEN, ctx.controller(), pos)) return;
+                    ctx.state().player(ctx.controller()).monsters().stream()
+                            .filter(m -> m.isToken() && m.data.id() == SNAKE_TOKEN.id()).max(java.util.Comparator.comparingInt(m -> m.uid))
+                            .ifPresent(token -> ctx.whenDestroyedByBattle(token, c2 -> c2.inflictDamage(c2.opponent(), 500)));
+                }).build()));
+
+        // ---------------------------------------------------------------- monstres à effet
+
+        // King Tiger Wanghu — When a monster(s) with 1400 or less ATK is Normal Summoned or Special Summoned: Destroy those
+        // monsters with 1400 or less ATK. This card must be face-up on the field to activate and to resolve this effect.
+        // (Les monstres concernés sont notés à l'activation, sans les cibler.)
+        add(r, SimpleScript.of(83986578L, EffectDefinition.builder("tiger", EffectType.TRIGGER)
+                .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.Summoned s && s.uid() != ctx.source().uid
+                        && s.type() != com.ygocraft.engine.summon.SummonType.FLIP && s.type() != com.ygocraft.engine.summon.SummonType.SET
+                        && weak(ctx, ctx.state().card(s.uid())))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> {
+                    // Invoqué en même temps que les autres : il ne les voit pas (référence EDOPro)
+                    boolean self = ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid);
+                    List<CardInstance> prey = self ? List.of() : weakSummoned(ctx);
+                    ctx.setCardCounter(ctx.source(), "prey", prey.size());
+                    for (int i = 0; i < prey.size(); i++) {
+                        ctx.setCardCounter(ctx.source(), "prey" + i, prey.get(i).uid);
+                        ctx.setCardCounter(ctx.source(), "prey_inc" + i, prey.get(i).incarnation() + 1);
+                    }
+                }))
+                .resolve(ctx -> {
+                    if (!faceUpOnField(ctx.source())) return;
+                    List<CardInstance> doomed = new ArrayList<>();
+                    for (int i = 0; i < ctx.cardCounter(ctx.source(), "prey"); i++) {
+                        CardInstance m = ctx.state().card(ctx.cardCounter(ctx.source(), "prey" + i));
+                        if (m != null && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp() && m.incarnation() + 1 == ctx.cardCounter(ctx.source(), "prey_inc" + i)
+                                && ctx.effectiveAtk(m) <= 1400) doomed.add(m);
+                    }
+                    doomed.forEach(ctx::destroy);
+                }).build()));
+
+        // Birdface — When this card is destroyed by battle and sent to the GY: You can add 1 "Harpie Lady" from your Deck to
+        // your hand.
+        add(r, SimpleScript.of(45547649L, EffectDefinition.builder("search", EffectType.TRIGGER).optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !named(ctx, "Harpie Lady").isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> found = named(ctx, "Harpie Lady");
+                    if (found.isEmpty()) return;
+                    ctx.select("ygocraft.select.search_deck", found, 1, 1).forEach(ctx::returnToHand);
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Kryuel — When this card is sent to the Graveyard as a result of battle, toss a coin and call it. If you call it
+        // right, destroy 1 monster on your opponent's side of the field. (Le monstre est choisi avant le lancer : un choix
+        // ne peut pas suivre un tirage au hasard dans ce moteur.)
+        add(r, SimpleScript.of(82642348L, EffectDefinition.builder("curse", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
+                .resolve(ctx -> {
+                    List<CardInstance> theirs = ctx.state().player(ctx.opponent()).monsters();
+                    List<CardInstance> victim = theirs.isEmpty() ? List.of() : ctx.select("ygocraft.select.destroy", theirs, 1, 1);
+                    if (ctx.callCoin()) victim.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE).forEach(ctx::destroy);
+                }).build()));
+
+        // Arsenal Bug — If you control no other Insect-Type monsters, this card's ATK and DEF become 1000. (Insectes face
+        // recto, comme la référence EDOPro.)
+        add(r, SimpleScript.of(42364374L, EffectDefinition.builder("alone", EffectType.CONTINUOUS)
+                .scalingAura(Filters.self(), ctx -> lonelyBug(ctx) ? 1000 - ctx.source().data.monster().atk() : 0,
+                        ctx -> lonelyBug(ctx) ? 1000 - ctx.source().data.monster().def() : 0).build()));
+
+        // Timeater — If this card destroys an opponent's monster by battle: Your opponent skips their next Main Phase 1.
+        add(r, SimpleScript.of(44913552L, EffectDefinition.builder("time", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
+                .resolve(ctx -> ctx.skipNextPhase(ctx.opponent(), Phase.MAIN1)).build()));
+
+        // Servant of Catabolism — This monster may attack your opponent's Life Points directly.
+        add(r, SimpleScript.of(2792265L, EffectDefinition.builder("direct", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.CAN_ATTACK_DIRECTLY, Filters.self()).build()));
+
+        // Gora Turtle — As long as this card remains face-up on the field, monsters with an ATK equal to 1900 or more cannot
+        // declare an attack.
+        add(r, SimpleScript.of(80233946L, EffectDefinition.builder("shell", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && ctx.effectiveAtk(c) >= 1900).build()));
+
+        // Sasuke Samurai — At the start of the Damage Step, if this card attacks a face-down Defense Position monster:
+        // Destroy that face-down monster.
+        add(r, SimpleScript.of(16222645L, EffectDefinition.builder("cut", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START && ctx.attacker() == ctx.source()
+                        && ctx.attackTarget() != null && ctx.attackTarget().position() == BattlePosition.FACE_DOWN_DEFENSE)
+                .resolve(ctx -> {
+                    CardInstance t = ctx.attackTarget();
+                    if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.position() == BattlePosition.FACE_DOWN_DEFENSE) ctx.destroy(t);
+                }).build()));
+
+        // Dark Dust Spirit — Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or
+        // flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: Destroy all other
+        // face-up monsters on the field.
+        add(r, new SimpleScript(89111398L, com.ygocraft.cards.lod.LodScripts.spirit(
+                EffectDefinition.builder("dust", EffectType.TRIGGER).when(PgdScripts::normalSummonedOrFlipped)
+                        .resolve(ctx -> ctx.state().monstersOnField().stream().filter(m -> m != ctx.source() && m.isFaceUp()).toList()
+                                .forEach(ctx::destroy)).build())));
+
+        // Royal Keeper — Once per turn, you can flip this card into face-down Defense Position. When this card is flipped
+        // face-up, it gains 300 ATK and DEF until the end of the turn. (If attacked, this effect resolves after damage
+        // calculation.) (Effet de retournement : il se résout après le calcul des dommages, comme un effet FLIP.)
+        add(r, new SimpleScript(16509093L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("keeper", EffectType.FLIP).resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                        ctx.modifyStatsUntil(ctx.source(), 300, 300, EffectContext.Until.END_OF_TURN);
+                }).build())));
+
+        // Swarm of Scarabs — Once per turn: You can change this card to face-down Defense Position. When this card is Flip
+        // Summoned: Target 1 monster your opponent controls; destroy that target.
+        add(r, new SimpleScript(15383415L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("scarabs", EffectType.TRIGGER).when(PgdScripts::flipSummoned)
+                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+
+        // Swarm of Locusts — Once per turn: You can change this card to face-down Defense Position. When this card is Flip
+        // Summoned: Target 1 Spell/Trap Card your opponent controls; destroy that target.
+        add(r, new SimpleScript(41872150L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("locusts", EffectType.TRIGGER).when(PgdScripts::flipSummoned).destroysTargets()
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+
+        // Giant Axe Mummy — You can flip this card into face-down Defense Position once per turn during your Main Phase. If
+        // the ATK of a monster on your opponent's side of the field that attacks this card in face-down Defense Position is
+        // lower than the DEF of this monster, the attacking monster is destroyed. (Comparé au calcul des dommages ;
+        // l'attaquant est détruit à la fin du Damage Step, par un effet obligatoire.)
+        add(r, new SimpleScript(78266168L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("guard", EffectType.CONTINUOUS).afterBeingAttacked((ctx, attacker) -> {
+                    if (ctx.attackTargetWasFaceDown() && attacker.controller() == ctx.opponent()
+                            && ctx.effectiveAtk(attacker) < ctx.effectiveDef(ctx.source())) {
+                        ctx.setCardCounter(ctx.source(), "axe_victim", attacker.uid);
+                        ctx.setCardCounter(ctx.source(), "axe_inc", attacker.incarnation() + 1);
+                    }
+                }).build(),
+                EffectDefinition.builder("axe", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.END
+                                && ctx.cardCounter(ctx.source(), "axe_victim") != 0)
+                        .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> {
+                            ctx.setCardCounter(ctx.source(), "axe_victim_link", ctx.cardCounter(ctx.source(), "axe_victim"));
+                            ctx.setCardCounter(ctx.source(), "axe_inc_link", ctx.cardCounter(ctx.source(), "axe_inc"));
+                            ctx.setCardCounter(ctx.source(), "axe_victim", 0);
+                        }))
+                        .resolve(ctx -> {
+                            CardInstance a = ctx.state().card(ctx.cardCounter(ctx.source(), "axe_victim_link"));
+                            if (a != null && a.zone() == ZoneType.MONSTER_ZONE && a.incarnation() + 1 == ctx.cardCounter(ctx.source(), "axe_inc_link"))
+                                ctx.destroy(a);
+                        }).build())));
+
+        // 8-Claws Scorpion — Once per turn, you can flip this card into face-down Defense Position. When this card attacks an
+        // opponent's face-down Defense Position monster, this card's ATK becomes 2400 during damage calculation only.
+        add(r, new SimpleScript(14261867L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("claws", EffectType.CONTINUOUS).scalingAura(Filters.self(),
+                        ctx -> ctx.state().damageTiming() == DamageStepTiming.CALCULATION && ctx.attacker() == ctx.source()
+                                && ctx.attackTarget() != null && ctx.attackTarget().controller() == ctx.opponent() && ctx.attackTargetWasFaceDown()
+                                ? 2400 - ctx.source().data.monster().atk() : 0, ctx -> 0).build())));
+
+        // Guardian Sphinx — Once per turn: You can change this card to face-down Defense Position. When this card is Flip
+        // Summoned: Return all monsters your opponent controls to the hand.
+        add(r, new SimpleScript(40659562L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("sphinx", EffectType.TRIGGER).when(PgdScripts::flipSummoned)
+                        .resolve(ctx -> List.copyOf(ctx.state().player(ctx.opponent()).monsters()).forEach(ctx::returnToHand)).build())));
+
+        // Pyramid Turtle — When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Zombie monster
+        // with 2000 or less DEF from your Deck. (Position au choix, face recto.)
+        add(r, SimpleScript.of(77044671L, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !pyramidZombies(ctx).isEmpty()
+                        && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .resolve(ctx -> {
+                    List<CardInstance> options = pyramidZombies(ctx);
+                    if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance chosen = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
+                    ctx.specialSummon(chosen, ctx.controller(), ctx.choosePosition(chosen));
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Dark Scorpion Burglars — When this card inflicts Battle Damage to your opponent: Your opponent sends 1 Spell Card
+        // from their Deck to the Graveyard.
+        add(r, SimpleScript.of(40933924L, EffectDefinition.builder("burgle", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
+                .resolve(ctx -> {
+                    List<CardInstance> spells = ctx.state().player(ctx.opponent()).deck().stream().filter(c -> c.data.isSpell()).toList();
+                    if (spells.isEmpty()) return;
+                    ctx.selectRevealed(ctx.opponent(), "ygocraft.select.burglars", spells, 1, 1).forEach(ctx::sendToGraveyard);
+                }).build()));
     }
 
     public static final com.ygocraft.engine.card.CardData WICKED_TOKEN = com.ygocraft.engine.card.CardData.monster(65810490L,
@@ -663,6 +929,76 @@ public final class PgdScripts {
     }
 
     // =========================================================================== outils
+
+    /** « Once per turn: You can change this card to face-down Defense Position. » (effet d'Ignition, OPT par exemplaire) */
+    private static EffectDefinition turnSelfFaceDown() {
+        return EffectDefinition.builder("set", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp() && ctx.faceDownAllowed())
+                .resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()) ctx.changePosition(ctx.source(), BattlePosition.FACE_DOWN_DEFENSE);
+                }).build();
+    }
+
+    /** « When this card is Flip Summoned » */
+    private static boolean flipSummoned(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == com.ygocraft.engine.summon.SummonType.FLIP;
+    }
+
+    /** « When this card is Normal Summoned or flipped face-up » */
+    private static boolean normalSummonedOrFlipped(EffectContext ctx, DuelEvent e) {
+        if (e instanceof DuelEvent.Summoned s) return s.uid() == ctx.source().uid
+                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE);
+        return e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid && p.from() != null && !p.from().isFaceUp()
+                && p.position().isFaceUp();
+    }
+
+    /** Monstres face recto de 1400 ATK ou moins qui viennent d'être Invoqués Normalement ou Spécialement (King Tiger Wanghu). */
+    private static List<CardInstance> weakSummoned(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (DuelEvent e : ctx.recentEvents())
+            if (e instanceof DuelEvent.Summoned s && s.uid() != ctx.source().uid && s.type() != com.ygocraft.engine.summon.SummonType.FLIP
+                    && s.type() != com.ygocraft.engine.summon.SummonType.SET) {
+                CardInstance m = ctx.state().card(s.uid());
+                if (weak(ctx, m) && !out.contains(m)) out.add(m);
+            }
+        return out;
+    }
+
+    private static boolean weak(EffectContext ctx, CardInstance m) {
+        return m != null && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp() && ctx.effectiveAtk(m) <= 1400;
+    }
+
+    /** Cartes de votre Deck qui portent exactement ce nom. */
+    private static List<CardInstance> named(EffectContext ctx, String name) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.name().equals(name)).toList();
+    }
+
+    /** Arsenal Bug : aucun autre Insecte face recto de votre côté. */
+    private static boolean lonelyBug(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).monsters().stream()
+                .noneMatch(m -> m != ctx.source() && m.isFaceUp() && ctx.race(m) == MonsterRace.INSECT);
+    }
+
+    private static List<CardInstance> pyramidZombies(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
+                && c.data.monster().race() == MonsterRace.ZOMBIE && c.data.monster().def() <= 2000 && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    /**
+     * A Cat of Ill Omen / An Owl of Luck : 1 carte du Deck choisie, placée sur le dessus du Deck (mélangé avant) — ou
+     * ajoutée à la main si Necrovalley est sur le Terrain et que le joueur le veut.
+     */
+    private static void topOrHand(EffectContext ctx, java.util.function.Predicate<CardInstance> kind) {
+        List<CardInstance> options = ctx.state().player(ctx.controller()).deck().stream().filter(kind).toList();
+        if (options.isEmpty()) return;
+        CardInstance chosen = ctx.select("ygocraft.select.search_deck", options, 1, 1).getFirst();
+        boolean valley = ctx.state().allCards().stream().anyMatch(c -> c.data.id() == NECROVALLEY && c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp());
+        boolean toHand = valley && ctx.chooseOption(ctx.controller(), "ygocraft.select.top_or_hand",
+                List.of("ygocraft.option.deck_top", "ygocraft.option.to_hand")) == 1;
+        if (toHand) { ctx.returnToHand(chosen); ctx.shuffleDeck(ctx.controller()); return; }
+        ctx.shuffleDeck(ctx.controller());
+        ctx.sendToDeckTop(chosen);
+    }
 
     /** 0 = Monstre, 1 = Magie, 2 = Piège (ordre des options « ygocraft.option.card_* »). */
     private static int cardType(CardInstance c) { return c.data.isMonster() ? 0 : c.data.isSpell() ? 1 : 2; }

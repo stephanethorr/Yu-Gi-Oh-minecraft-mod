@@ -491,6 +491,15 @@ public interface EffectContext {
     /** D. Tribe : ce monstre face recto a ce Type jusqu'à la fin du tour (perdu s'il quitte le Terrain ou est retourné face verso). */
     void changeRaceUntilEndOfTurn(CardInstance c, com.ygocraft.engine.card.MonsterRace race);
 
+    /** Cobra Jar : quand ce monstre sera détruit au combat, {@code r} est appliqué (sans chaîne, avec cette source). */
+    void whenDestroyedByBattle(CardInstance c, EffectParts.Resolution r);
+
+    /** Le monstre attaqué était face verso en Défense au début du combat (8-Claws Scorpion, Giant Axe Mummy). */
+    boolean attackTargetWasFaceDown();
+
+    /** Lance un dé pour ce joueur (Dice Jar : chaque joueur lance le sien). */
+    int rollDieFor(int player);
+
     /** Pyro Clock of Destiny : les cartes dont un compte de tours est en cours (une entrée par compte). */
     List<CardInstance> turnCountHolders();
 
