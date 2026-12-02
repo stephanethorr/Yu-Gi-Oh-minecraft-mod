@@ -255,8 +255,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests ; règle des
                   monstres Spirit (retour en main à l'End Phase, pas d'Invocation Spéciale) et Spiritual Energy Settle
                   Machine (Magie reportée du lot A)
-            - [ ] 24d-5 : lot D — les 19 derniers monstres à effet + tests
-            - [ ] 24d-6 : bilan LOD — `LodScriptCoverageTest` (toutes les cartes à effet ont un script), « lod » ajouté à
+            - [x] 24d-5 : lot D — les 19 derniers monstres à effet + tests
+            - [x] 24d-6 : bilan LOD — `LodScriptCoverageTest` (toutes les cartes à effet ont un script), « lod » ajouté à
                   `RealDuel.SETS` et au test des 50 duels de bots, `FocusFuzzTest` vert, audit de fidélité carte par
                   carte (texte ↔ script) dans docs/CARD_FIDELITY.md, pré-version, résumé au propriétaire
         - 24d-bis : **Duels en 2 contre 2** (demandé le 2026-12-02 : après LOD, AVANT de reprendre les extensions).
@@ -341,6 +341,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   monstres détruits au combat annulés / bannis, Magies / Pièges qui ciblent une carte protégée annulés et détruits,
   passage en défense après l'attaque, Invocation Spéciale interdite / depuis le Cimetière / contre 1 Dragon, Invocation
   Normale seulement sans monstre. 539 tests verts.
+- 2026-12-02 (9 h 30) : 24d-5 et 24d-6 — 19 derniers monstres LOD (`LodBatchDTest`, 19 scénarios) ; moteur : cibles
+  d'attaque choisies par l'adversaire (Patrician), attaques sur chaque monstre (Asura Priest), dommages de combat
+  divisés par 2, Battle Phase sautée, effets différés à la prochaine Draw Phase avant la pioche (chaîne), Invocation
+  par procédure qui CHOISIT un monstre sans le Sacrifier (Gradius' Option), déclencheurs d'une carte qui vient d'être
+  renvoyée dans le Deck, « une fois par Duel ». Bilan : `LodScriptCoverageTest` vert (toutes les cartes à effet LOD
+  ont un script), 50 duels de bots avec les 6 extensions, fuzz LOD (600 duels) + toutes cartes (800) sans anomalie.
+  563 tests verts. **LOD terminée** ; pré-version à taguer par le propriétaire. Correctif au passage : les duellistes
+  errants ne comptent plus dans le nombre d'habitants d'un village (échec intermittent du test client).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

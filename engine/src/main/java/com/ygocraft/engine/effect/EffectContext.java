@@ -418,6 +418,26 @@ public interface EffectContext {
     /** La pioche normale de ce tour est encore à venir (Draw Phase, avant la pioche). */
     boolean normalDrawPending();
 
+    /** La carte était face recto quand elle a quitté le Terrain pour la dernière fois (Serpentine Princess). */
+    boolean wasFaceUpWhenItLeftTheField(CardInstance c);
+
+    /** Détruite sur le Terrain (combat ou effet) et envoyée au Cimetière pendant CE tour, toujours au Cimetière (Twin-Headed Behemoth). */
+    boolean destroyedOnFieldThisTurn(CardInstance c);
+
+    /** « Once per Duel » pour {@link #controller()} : {@code key} déjà utilisée ? */
+    boolean usedOncePerDuel(String key);
+
+    void markUsedOncePerDuel(String key);
+
+    /**
+     * Effet différé : au début de la prochaine Draw Phase de {@code drawPlayer}, avant sa pioche, l'effet {@code effectKey}
+     * de cette carte se déclenche (chaîne), contrôlé par {@link #controller()} (Maharaghi, Hino-Kagu-Tsuchi).
+     */
+    void atNextDrawPhase(int drawPlayer, String effectKey);
+
+    /** Monstre de l'adversaire sélectionné pour l'Invocation par procédure de cette carte (Gradius' Option), ou null. */
+    CardInstance procedureMaterial(CardInstance c);
+
     /** « Destroy that monster, and if you do, banish it » (Bottomless Trap Hole) : détruite puis bannie au lieu du Cimetière. */
     boolean destroyAndBanish(CardInstance c);
 

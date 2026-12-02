@@ -123,6 +123,11 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
          * « You can Special Summon this card (from your hand) » si {@code materials} est satisfait (souvent sans matériel,
          * ex. The Fiend Megacyber) : Invocation Spéciale intrinsèque (sans chaîne), le monstre reste Invocable Normalement.
          */
+        /** « Cannot be Normal Summoned/Set » ; Invocation Spéciale depuis la main en CHOISISSANT des monstres qui restent (Gradius' Option). */
+        public Builder selectingProcedure(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
+            this.summonProcedure = EffectParts.SummonProcedure.selecting(materials); return this;
+        }
+
         public Builder handSpecialSummon(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
             this.summonProcedure = new EffectParts.SummonProcedure(materials, true); return this;
         }

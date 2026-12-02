@@ -56,6 +56,9 @@ class LodEngineRulesTest {
     static final CardData BOTTOMLESS = CardData.trap(29401950L, "Bottomless Trap Hole", TrapType.NORMAL, "");
     static final CardData NUTRIENT = CardData.trap(29389368L, "Nutrient Z", TrapType.NORMAL, "");
     static final CardData LAST_TURN = CardData.trap(28566710L, "Last Turn", TrapType.NORMAL, "");
+    static final CardData SUSA = effect(40473581L, "Susa Soldier", Attribute.EARTH, MonsterRace.THUNDER, 4, 2000, 1600);
+    static final CardData ASURA = effect(2134346L, "Asura Priest", Attribute.LIGHT, MonsterRace.FAIRY, 4, 1700, 1200);
+    static final CardData PATRICIAN = effect(19153634L, "Patrician", Attribute.DARK, MonsterRace.ZOMBIE, 5, 2000, 1400);
     static final CardData REBORN = CardData.spell(83764718L, "Monster Reborn", SpellType.NORMAL, "");
     static final CardData YATA = effect(3078576L, "Yata-Garasu", Attribute.WIND, MonsterRace.FIEND, 2, 200, 100);
     static final CardData SPEAR = effect(31553716L, "Spear Dragon", Attribute.WIND, MonsterRace.DRAGON, 4, 1900, 0);
@@ -69,7 +72,7 @@ class LodEngineRulesTest {
         LodScripts.registerAll(s);
         DuelEngine e = new DuelEngine(mapRepo(HEART, GUNFIRE, FISSURE, DRAGON, WEAK, BIG, SPRING, REFLECTOR, MST, STRUGGLE,
                 REJUVENATION, OCEAN, CONVULSION, SEADRA, WARRIOR, BLUE, SIMOCHI, RED_MEDICINE, READY, SWORD, FEINT, MACHINE,
-                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, LAST_TURN, REBORN, YATA, SPEAR, LESSER, FREED, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
+                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, LAST_TURN, REBORN, YATA, SUSA, ASURA, PATRICIAN, SPEAR, LESSER, FREED, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
         e.start(deckOf(TestCards.BEAVER_WARRIOR, 40), deckOf(TestCards.BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -338,5 +341,35 @@ class LodEngineRulesTest {
         assertEquals(hand + 1, e.state().player(0).hand().size());
         assertEquals(deck - 1, e.state().player(0).deck().size());
         assertTrue(e.state().player(0).hand().stream().anyMatch(c -> c.data == WARRIOR), "Guerrier ajouté au lieu de piocher");
+    }
+
+    /** HALVE_BATTLE_DAMAGE_DEALT et ATTACKS_ALL_MONSTERS (chaque monstre une fois, pas d'attaque directe ensuite). */
+    @Test
+    void halvedDamageAndAttackAll() {
+        DuelEngine e = engine();
+        CardInstance susa = put(e, SUSA, 0, ZoneType.MONSTER_ZONE, 0);
+        CardInstance asura = put(e, ASURA, 0, ZoneType.MONSTER_ZONE, 1);
+        CardInstance w1 = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 0), w2 = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 1);
+        toBattleStep(e, 3);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.DeclareAttack(susa.uid, w1.uid)));
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        assertEquals(8000 - (2000 - 300) / 2, e.state().player(1).lifePoints());
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.DeclareAttack(asura.uid, w2.uid)));
+        com.ygocraft.engine.MrdBatchBTest.drain(e);
+        assertFalse(e.submit(0, new Action.DeclareAttack(asura.uid, Action.DeclareAttack.DIRECT)).accepted());
+    }
+
+    /** CHOOSES_OPPONENTS_ATTACK_TARGETS : le défenseur choisit la cible parmi les monstres attaquables. */
+    @Test
+    void defenderChoosesTheAttackTarget() {
+        DuelEngine e = engine();
+        CardInstance attacker = put(e, BIG, 0, ZoneType.MONSTER_ZONE, 0);
+        put(e, PATRICIAN, 1, ZoneType.MONSTER_ZONE, 0);
+        CardInstance weak = put(e, WEAK, 1, ZoneType.MONSTER_ZONE, 1);
+        toBattleStep(e, 3);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new Action.DeclareAttack(attacker.uid, weak.uid)));
+        var q = (com.ygocraft.engine.decision.PendingDecision.SelectCards) e.pendingDecision();
+        assertEquals(1, q.player());
+        assertEquals(2, q.candidates().size());
     }
 }

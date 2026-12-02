@@ -262,7 +262,13 @@ public final class EffectParts {
         /** l'effet d'un Piège qui cible une carte concernée est annulé et le Piège détruit (Tyrant Dragon) */
         NEGATE_TARGETING_TRAPS,
         /** un monstre concerné qui a attaqué passe en défense à la fin du Damage Step (Spear Dragon) */
-        DEFENSE_AFTER_ATTACKING
+        DEFENSE_AFTER_ATTACKING,
+        /** le contrôleur choisit les cibles des attaques de son adversaire (Patrician of Darkness) ; filtre non utilisé */
+        CHOOSES_OPPONENTS_ATTACK_TARGETS,
+        /** un monstre concerné peut attaquer chaque monstre adverse une fois (Asura Priest) */
+        ATTACKS_ALL_MONSTERS,
+        /** les dommages de combat infligés par un monstre concerné sont divisés par 2 (Susa Soldier) */
+        HALVE_BATTLE_DAMAGE_DEALT
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -303,14 +309,19 @@ public final class EffectParts {
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
-                                  int banishCount, CardFilter banishFilter) {
+                                  int banishCount, CardFilter banishFilter, boolean selectsMaterials) {
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable) {
-            this(materials, alsoNormalSummonable, 0, null);
+            this(materials, alsoNormalSummonable, 0, null, false);
+        }
+
+        /** « Special Summoned by selecting 1 face-up … » : le monstre choisi reste sur le Terrain (Gradius' Option). */
+        public static SummonProcedure selecting(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) {
+            return new SummonProcedure(materials, false, 0, null, true);
         }
 
         /** « Must be Special Summoned (from your hand) by banishing N … from your GY » : les cartes sont demandées ensuite. */
         public static SummonProcedure banishing(int count, CardFilter filter) {
-            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, count, filter);
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, count, filter, false);
         }
 
         public static final SummonProcedure NONE = new SummonProcedure(null);

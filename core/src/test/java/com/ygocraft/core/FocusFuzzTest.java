@@ -63,6 +63,20 @@ class FocusFuzzTest {
         run(DUELS, 1, FocusFuzzTest::deck);
     }
 
+    /** Decks faits des cartes de Legacy of Darkness (Spirits, Pièges, Magies LOD) + quelques cartes de remplissage. */
+    @Test
+    void randomPlayersWithLodCardsNeverBreakTheEngine() {
+        RealDuel.scripts();                                                    // enregistre les scripts LOD
+        List<Long> lod = List.copyOf(com.ygocraft.cards.lod.LodScripts.SCRIPTED);
+        assertTrue(lod.size() > 80, "cartes LOD : " + lod.size());
+        run(Integer.getInteger("ygocraft.fuzz.lod", 150), 200_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 32) ids.add(lod.get(rng.nextInt(lod.size())));
+            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

@@ -189,7 +189,7 @@ Conforme aux règles, mais peut sembler « ne pas marcher » en jeu :
 - **Blind Destruction** : le dé n'est lancé que pendant VOTRE Standby Phase (déclencheur obligatoire à valider).
 - **Spirit Elimination** : sans effet visible tant qu'on ne bannit pas de monstre de son Cimetière ce tour-ci.
 
-# Legacy of Darkness (LOD) — en cours (étape 24d)
+# Legacy of Darkness (LOD) — terminée (étape 24d)
 
 Lot A (24d-2, Magies) : 23 Magies scriptées et testées avec les vraies données (`LodBatchATest`, 41 scénarios ;
 `LodEngineRulesTest` pour les règles ajoutées au moteur ; `WireDuelTest` pour le réseau). Spiritual Energy Settle
@@ -292,3 +292,37 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
   propre déclaration d'attaque dans ce moteur.
 - **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
   (pas de question).
+
+Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngineRulesTest`.
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Défausse en Main Phase 1 : 2 attaques ce tour-ci | Gray Wing |
+| Détruit au combat → un autre exemplaire depuis le Deck | Troop Dragon |
+| Renvoyée face recto du Terrain dans le Deck → Niveau 3 ou moins depuis le Deck | Serpentine Princess |
+| Le joueur de Patrician choisit la cible de chaque attaque adverse (parmi les monstres attaquables) | Patrician of Darkness |
+| Détruit dès que vous contrôlez un monstre face recto non-LUMIÈRE | Thunder Nyan Nyan |
+| Invoquée en choisissant une Gradius face recto (qui reste) ; ATK/DEF = celles de la Gradius ; détruite si elle part | Gradius' Option |
+| Envoie un Équipement équipé à elle : 500 dommages | Woodland Sprite |
+| Perce-défense ; dommages de combat → pioche 1 | Airknight Parshath |
+| End Phase du tour où il a été détruit sur le Terrain : revient à 1000/1000, une fois par Duel | Twin-Headed Behemoth |
+| 2000 LP pendant le calcul des dommages : +3000 ATK pour ce calcul seulement, une fois par combat | Injection Fairy Lily |
+| Attaque directe | Inaba White Rabbit |
+| Dommages de combat divisés par 2 | Susa Soldier |
+| Pioche jusqu'à 5 cartes | Yamata Dragon |
+| Gagne les dommages infligés | Fushi No Tori |
+| Saute la prochaine Battle Phase adverse | Great Long Nose |
+| Attaque chaque monstre adverse une fois, pas d'attaque directe ensuite | Asura Priest |
+| Change la position d'un monstre adverse (optionnel, cible) quand il est Invoqué Normalement ou retourné | Otohime |
+| Au début de la prochaine Draw Phase adverse, avant la pioche : toute la main défaussée (chaîne) | Hino-Kagu-Tsuchi |
+| Au début de votre prochaine Draw Phase : regarde la carte du dessus, la laisse ou la met en dessous | Maharaghi |
+
+Écarts connus (LOD, lot D) :
+
+- **Patrician of Darkness** : seulement quand l'attaque vise un monstre (une attaque directe permise n'est pas
+  détournée).
+- **Maharaghi / Hino-Kagu-Tsuchi** : l'effet différé est perdu si la carte a été renvoyée dans le Deck entre-temps.
+
+Bilan LOD (24d-6) : toutes les cartes à effet ont un script (`LodScriptCoverageTest`) ; chaque script reprend le texte
+de la carte en commentaire, et les tableaux ci-dessus listent ce qui est vérifié par un scénario. 50 duels de bots avec
+les 6 extensions et 1 550 duels aléatoires (fuzz) sans anomalie.
