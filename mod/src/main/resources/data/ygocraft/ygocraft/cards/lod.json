@@ -1,0 +1,2195 @@
+{
+  "format": 1,
+  "set": "LOD",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-02",
+  "cards": [
+    {
+      "id": 3078576,
+      "set_number": "LOD-000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Yata-Garasu",
+        "fr": "Yata-Garasu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 2,
+      "atk": 200,
+      "def": 100,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to its owner's hand during the End Phase of the turn it is Normal Summoned or flipped face-up. When this card inflicts Battle Damage to your opponent, they skip their next Draw Phase.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée Normalement ou retournée face recto. Lorsque cette carte inflige des dommages de combat à votre adversaire, celui-ci saute sa prochaine Draw Phase."
+      },
+      "image": {
+        "id": 3078576
+      }
+    },
+    {
+      "id": 53982768,
+      "set_number": "LOD-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dark Ruler Ha Des",
+        "fr": "Ha Dès le Gouverneur des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2450,
+      "def": 1600,
+      "text": {
+        "en": "Cannot be Special Summoned from the GY. Negate the effects of monsters destroyed by battle with Fiend monsters you control.",
+        "fr": "Non Invocable Spécialement depuis le Cimetière. Annulez les effets des monstres détruits au combat avec les monstres Démon que vous contrôlez."
+      },
+      "image": {
+        "id": 53982768
+      }
+    },
+    {
+      "id": 80071763,
+      "set_number": "LOD-002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Balter the Terrible",
+        "fr": "Dark Balter le Terrible"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        52860176,
+        38742075
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "\"Possessed Dark Soul\" + \"Frontier Wiseman\"\nA Fusion Summon of this monster can only be conducted with the above Fusion Material Monsters. When a Normal Spell Card is activated, negate the effect by paying 1000 Life Points. The effect of an Effect Monster that this monster destroys as a result of battle is negated.",
+        "fr": "\"Âme Possédée\" + \"Le Sage de la Frontière\"\nUne Invocation Fusion de ce monstre ne peut être réalisée qu'avec les Monstres-Matériels de Fusion ci-dessus. Tant que cette carte reste face recto sur le Terrain, payez 1000 Life Points pour annuler l'effet d'une Carte Magie Normale lorsque celle-ci est activée. De plus, annulez les effets des Monstres à Effet détruits à l'issue d'un combat par ce monstre."
+      },
+      "image": {
+        "id": 80071763
+      }
+    },
+    {
+      "id": 16475472,
+      "set_number": "LOD-003",
+      "rarity": "rare",
+      "name": {
+        "en": "Lesser Fiend",
+        "fr": "Démon Mineur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "(This card is always treated as an \"Archfiend\" card.)\nBanish any monster destroyed by battle with this card.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nBannissez les monstres détruits au combat avec cette carte."
+      },
+      "image": {
+        "id": 16475472
+      }
+    },
+    {
+      "id": 52860176,
+      "set_number": "LOD-004",
+      "rarity": "common",
+      "name": {
+        "en": "Possessed Dark Soul",
+        "fr": "Âme Possédée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "You can Tribute this face-up card; take control of all face-up Level 3 or lower monsters your opponent currently controls.",
+        "fr": "Vous pouvez Sacrifier cette carte face recto ; prenez le contrôle de tous les monstres face recto de max. Niveau 3 actuellement contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 52860176
+      }
+    },
+    {
+      "id": 89258225,
+      "set_number": "LOD-005",
+      "rarity": "common",
+      "name": {
+        "en": "Winged Minion",
+        "fr": "Minion Ailé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 700,
+      "def": 700,
+      "text": {
+        "en": "Tribute this face-up card. Select 1 face-up Fiend-Type monster on the field. Increase the ATK and DEF of the monster by 700 points as long as it remains face-up on the field.",
+        "fr": "Sacrifiez cette carte face recto. Sélectionnez 1 monstre de Type Démon face recto sur le Terrain et augmentez son ATK et sa DEF de 700 points tant qu'il reste face recto sur le Terrain."
+      },
+      "image": {
+        "id": 89258225
+      }
+    },
+    {
+      "id": 15653824,
+      "set_number": "LOD-006",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Knight #2",
+        "fr": "Crâne Chevalier N°2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 1200,
+      "text": {
+        "en": "If you Tribute Summon a Fiend-Type monster by Tributing this monster, Special Summon 1 \"Skull Knight #2\" from your Deck. Then shuffle your Deck.",
+        "fr": "Si vous Invoquez par Invocation Sacrifice un monstre de Type Démon en sacrifiant ce monstre, faites une Invocation Spéciale d'1 \"Crâne Chevalier N°2\" de votre Deck. Mélangez ensuite votre Deck."
+      },
+      "image": {
+        "id": 15653824
+      }
+    },
+    {
+      "id": 42647539,
+      "set_number": "LOD-007",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu-Kishin Clown",
+        "fr": "Clown Ryu-Kishin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 800,
+      "def": 500,
+      "text": {
+        "en": "When this card is Summoned (including Flip Summon and Special Summon), select 1 face-up monster on the field and change its battle position.",
+        "fr": "Lorsque cette carte est Invoquée : ciblez 1 monstre face recto sur le Terrain ; changez sa position de combat."
+      },
+      "image": {
+        "id": 42647539
+      }
+    },
+    {
+      "id": 88132637,
+      "set_number": "LOD-008",
+      "rarity": "common",
+      "name": {
+        "en": "Twin-Headed Wolf",
+        "fr": "Loup à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "While you control another Fiend monster, negate the effects of Flip monsters destroyed by battle with this card.",
+        "fr": "Tant que vous contrôlez un autre monstre Démon, annulez les effets des monstres Flip détruits au combat avec cette carte."
+      },
+      "image": {
+        "id": 88132637
+      }
+    },
+    {
+      "id": 14531242,
+      "set_number": "LOD-009",
+      "rarity": "rare",
+      "name": {
+        "en": "Opticlops",
+        "fr": "Opticlops"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1700,
+      "text": {
+        "en": "A one-eyed giant that serves the \"Dark Ruler Ha Des\", it skewers its enemies with its sharp horn, shattering them to pieces.",
+        "fr": "Serviteur de \"Ha Dès le Gouverneur des Ténèbres\", ce cyclope transperce ses ennemis de sa corne avant de les mettre en pièce."
+      },
+      "image": {
+        "id": 14531242
+      }
+    },
+    {
+      "id": 41925941,
+      "set_number": "LOD-010",
+      "rarity": "common",
+      "name": {
+        "en": "Bark of Dark Ruler",
+        "fr": "Le Rugissement du Gouverneur des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a Fiend-Type monster you control battles, during the Damage Step: Pay LP (in multiples of 100 points), then target the opponent's battling monster; that opponent's monster loses that much ATK and DEF, until the end of this turn.",
+        "fr": "Si un monstre Démon que vous contrôlez combat, durant la Damage Step : payez des LP (en multiples de 100), puis ciblez le monstre combattant de l'adversaire ; jusqu'à la fin de ce tour, le monstre de l'adversaire perd autant d'ATK/DEF."
+      },
+      "image": {
+        "id": 41925941
+      }
+    },
+    {
+      "id": 77910045,
+      "set_number": "LOD-011",
+      "rarity": "rare",
+      "name": {
+        "en": "Fatal Abacus",
+        "fr": "Abacus Fatal"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time 1 monster is sent from the field to the Graveyard, inflict 500 points of damage per card to the respective card owner's Life Points.",
+        "fr": "À chaque fois qu'1 Carte Monstre est envoyée du Terrain au Cimetière, son propriétaire reçoit 500 points de dommages par carte à ses Life Points."
+      },
+      "image": {
+        "id": 77910045
+      }
+    },
+    {
+      "id": 14318794,
+      "set_number": "LOD-012",
+      "rarity": "common",
+      "name": {
+        "en": "Life Absorbing Machine",
+        "fr": "Absorbeur de Vie"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Standby Phase, gain Life Points equal to half of the total Life Points you paid during your last turn.",
+        "fr": "Durant chacune de vos Standby Phases, gagnez un nombre de Life Points égal à la moitié du total des Life Points que vous avez payés durant votre tour précédent."
+      },
+      "image": {
+        "id": 14318794
+      }
+    },
+    {
+      "id": 40703393,
+      "set_number": "LOD-013",
+      "rarity": "common",
+      "name": {
+        "en": "The Puppet Magic of Dark Ruler",
+        "fr": "Poupée Magique du Gouverneur des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 Fiend-Type monster from your Graveyard. Remove from play monsters on your side of the field whose total Levels exactly equal the Level of the selected Fiend-Type monster. Then Special Summon the selected monster from your Graveyard.",
+        "fr": "Ciblez 1 monstre Démon dans votre Cimetière ; bannissez des monstres face recto que vous contrôlez dont le Niveau total est exactement égal au Niveau du monstre, puis Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 40703393
+      }
+    },
+    {
+      "id": 76297408,
+      "set_number": "LOD-014",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Demolition",
+        "fr": "Démolition de l'Âme"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "You can only activate this card's effect when you have a Fiend-Type monster on your side of the field. Pay 500 Life Points to use this effect. Both players select 1 Monster Card from their opponent's Graveyard. Remove the selected cards from play.",
+        "fr": "Si vous contrôlez un monstre Démon : vous pouvez payer 500 LP, puis chaque joueur cible 1 monstre dans le Cimetière se son adversaire ; bannissez les cibles."
+      },
+      "image": {
+        "id": 76297408
+      }
+    },
+    {
+      "id": 3682106,
+      "set_number": "LOD-015",
+      "rarity": "common",
+      "name": {
+        "en": "Double Snare",
+        "fr": "Double Piège"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy 1 face-up card on the field that has an effect that negates Trap Cards' effects.",
+        "fr": "Sélectionnez 1 carte face recto sur le Terrain dont l'effet annule les effets des Cartes Piège et détruisez-la."
+      },
+      "image": {
+        "id": 3682106
+      }
+    },
+    {
+      "id": 49681811,
+      "set_number": "LOD-016",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Freed the Matchless General",
+        "fr": "Freed le Général Irremplaçable"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2300,
+      "def": 1700,
+      "text": {
+        "en": "Negate any Spell effects that target this card, and if you do, destroy that Spell Card. During your Draw Phase, instead of conducting your normal draw: You can add 1 Level 4 or lower Warrior-Type monster from your Deck to your hand. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Annulez les effets de Magie qui ciblent cette carte sur le Terrain lorsqu'ils sont résolus, et si vous le faites, détruisez la carte. Durant votre Draw Phase, au lieu de mener votre pioche normale : vous pouvez ajouter 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 49681811
+      }
+    },
+    {
+      "id": 76075810,
+      "set_number": "LOD-017",
+      "rarity": "common",
+      "name": {
+        "en": "Throwstone Unit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 900,
+      "def": 2000,
+      "text": {
+        "en": "Tribute 1 Warrior-Type monster on your side of the field to destroy 1 face-up monster on the field whose DEF is equal to or less than the ATK of this card."
+      },
+      "image": {
+        "id": 76075810
+      }
+    },
+    {
+      "id": 2460565,
+      "set_number": "LOD-018",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Marauding Captain",
+        "fr": "Capitaine en Maraude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "Your opponent cannot target Warrior monsters for attacks, except this one. When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand.",
+        "fr": "Votre adversaire ne peut pas cibler de monstres Guerrier (celui-ci exclu) avec une attaque. Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 2460565
+      }
+    },
+    {
+      "id": 49868263,
+      "set_number": "LOD-019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ryu Senshi",
+        "fr": "Ryu Senshi"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        75953262,
+        67957315
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "\"Warrior Dai Grepher\" + \"Spirit Ryu\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. When a Normal Trap Card is activated (Quick Effect): You can pay 1000 LP; negate that effect. This card must be face-up on the field to activate and to resolve this effect. Negate the effects of any Spell Card that targets this card and destroy it.",
+        "fr": "\"Dai Grepher le Guerrier\" + \"Esprit Ryu\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Lorsqu'une Carte Piège Normal est activée (Effet Rapide) : vous pouvez payer 1000 LP ; annulez l'effet. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet. Annulez les effets des Cartes Magie qui ciblent cette carte et détruisez-les."
+      },
+      "image": {
+        "id": 49868263
+      }
+    },
+    {
+      "id": 75953262,
+      "set_number": "LOD-020",
+      "rarity": "common",
+      "name": {
+        "en": "Warrior Dai Grepher",
+        "fr": "Dai Grepher le Guerrier"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "The warrior who can manipulate dragons. Nobody knows his mysterious past.",
+        "fr": "Personne ne connaît le passé mystérieux de l'homme qui murmurait à l'oreille des dragons."
+      },
+      "image": {
+        "id": 75953262
+      }
+    },
+    {
+      "id": 1347977,
+      "set_number": "LOD-021",
+      "rarity": "common",
+      "name": {
+        "en": "Mysterious Guard",
+        "fr": "Garde Mystérieux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "FLIP: Target 1 face-up monster on the field, and if you control a face-up Warrior-Type monster, you can target 1 additional face-up monster on the field; return the first target to the top of the Deck, then return the additional target (if any) to the hand if you still control a face-up Warrior-Type monster.",
+        "fr": "FLIP : Ciblez 1 monstre face recto sur le Terrain, et si vous contrôlez un monstre Guerrier face recto, vous pouvez cibler 1 monstre face recto supplémentaire sur le Terrain ; placez la première cible au-dessus du Deck, puis renvoyez la cible supplémentaire (s'il y en a une) à la main si vous contrôlez toujours un monstre Guerrier face recto."
+      },
+      "image": {
+        "id": 1347977
+      }
+    },
+    {
+      "id": 38742075,
+      "set_number": "LOD-022",
+      "rarity": "common",
+      "name": {
+        "en": "Frontier Wiseman",
+        "fr": "Le Sage de la Frontière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "Negate any Spell effects that target a Warrior-Type monster you control, and if you do, destroy that card.",
+        "fr": "Annulez les effets de Magie qui ciblent un monstre de Type Guerrier que vous contrôlez, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 38742075
+      }
+    },
+    {
+      "id": 74131780,
+      "set_number": "LOD-023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Exiled Force",
+        "fr": "La Troupe Exilée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute this card to target 1 monster on the field; destroy that target.",
+        "fr": "Vous pouvez Sacrifier cette carte, puis ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 74131780
+      }
+    },
+    {
+      "id": 1525329,
+      "set_number": "LOD-024",
+      "rarity": "common",
+      "name": {
+        "en": "The Hunter with 7 Weapons"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal Summoned, declare 1 Type of monster. When battling that Type of monster, increase the ATK of this card by 1000 points during Damage Calculation."
+      },
+      "image": {
+        "id": 1525329
+      }
+    },
+    {
+      "id": 37620434,
+      "set_number": "LOD-025",
+      "rarity": "rare",
+      "name": {
+        "en": "Shadow Tamer",
+        "fr": "Dresseuse des Ombres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 700,
+      "text": {
+        "en": "(This card is always treated as an \"Archfiend\" card.)\nFLIP: Target 1 Fiend-Type monster your opponent controls; take control of that target until the End Phase.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nFLIP : Ciblez 1 monstre de Type Démon contrôlé par votre adversaire ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 37620434
+      }
+    },
+    {
+      "id": 63018132,
+      "set_number": "LOD-026",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Manipulator",
+        "fr": "Dresseur de Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 700,
+      "def": 800,
+      "text": {
+        "en": "FLIP: Take control of 1 face-up Dragon-Type monster on your opponent's side of the field until the end of the End Phase.",
+        "fr": "FLIP : Contrôlez 1 monstre de Type Dragon face recto sur le Terrain de votre adversaire jusqu'à la fin du tour."
+      },
+      "image": {
+        "id": 63018132
+      }
+    },
+    {
+      "id": 403847,
+      "set_number": "LOD-027",
+      "rarity": "rare",
+      "name": {
+        "en": "The A. Forces",
+        "fr": "Les Forces A."
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All Warrior-Type monsters you control gain 200 ATK for each Warrior or Spellcaster-Type monster you control.",
+        "fr": "Tous les monstres de Type Guerrier que vous contrôlez gagnent 200 ATK pour chaque monstre de Type Guerrier ou Magicien que vous contrôlez."
+      },
+      "image": {
+        "id": 403847
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "LOD-028",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 69296555,
+      "set_number": "LOD-029",
+      "rarity": "rare",
+      "name": {
+        "en": "Array of Revealing Light",
+        "fr": "Tableau de Lumière Révélatrice"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Declare 1 Type of monster. Any monster of the declared Type cannot declare an attack during the turn it is Normal Summoned, Flip Summoned or Special Summoned.",
+        "fr": "Annoncez 1 Type de monstre. Tous les monstres du Type annoncé ne peuvent pas attaquer durant le tour où ils sont Invoqués par Invocation Normale, Flip ou Spéciale."
+      },
+      "image": {
+        "id": 69296555
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "LOD-030",
+      "rarity": "rare",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 31785398,
+      "set_number": "LOD-031",
+      "rarity": "common",
+      "name": {
+        "en": "Ready for Intercepting",
+        "fr": "Paré à l'Interception"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior or Spellcaster monster on the field; change that target to face-down Defense Position.",
+        "fr": "Ciblez 1 monstre Guerrier ou Magicien sur le Terrain ; changez la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 31785398
+      }
+    },
+    {
+      "id": 68170903,
+      "set_number": "LOD-032",
+      "rarity": "common",
+      "name": {
+        "en": "A Feint Plan"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "A player cannot attack face-down monsters during this turn."
+      },
+      "image": {
+        "id": 68170903
+      }
+    },
+    {
+      "id": 53046408,
+      "set_number": "LOD-033",
+      "rarity": "common",
+      "name": {
+        "en": "Emergency Provisions",
+        "fr": "Provisions de Secours"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Send any number of other Spell/Trap Cards you control to the Graveyard; gain 1000 LP for each card sent to the Graveyard this way.",
+        "fr": "Envoyez un nombre de votre choix d'autres Cartes Magie/Piège que vous contrôlez au Cimetière ; gagnez 1000 LP pour chaque carte envoyée au Cimetière de cette façon."
+      },
+      "image": {
+        "id": 53046408
+      }
+    },
+    {
+      "id": 94568601,
+      "set_number": "LOD-034",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Tyrant Dragon",
+        "fr": "Dragon Tyran"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2900,
+      "def": 2500,
+      "text": {
+        "en": "During your Battle Phase, if your opponent controls a monster after this card's first attack, this card can make a second attack. Negate any Trap effects that target this card on the field, and if you do, destroy that Trap. This card cannot be Special Summoned from the GY, unless you Tribute 1 Dragon monster.",
+        "fr": "Durant votre Battle Phase, si votre adversaire contrôle un monstre après la première attaque de cette carte, cette dernière peut attaquer une seconde fois. Annulez les effets de Piège qui ciblent cette carte sur le Terrain, et si vous le faites, détruisez le Piège. Cette carte ne peut pas être Invoquée Spécialement depuis votre Cimetière, sauf si vous Sacrifiez 1 monstre Dragon."
+      },
+      "image": {
+        "id": 94568601
+      }
+    },
+    {
+      "id": 31553716,
+      "set_number": "LOD-035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spear Dragon",
+        "fr": "Lance Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 31553716
+      }
+    },
+    {
+      "id": 67957315,
+      "set_number": "LOD-036",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit Ryu",
+        "fr": "Esprit Ryu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During your Battle Step, if this card battles (Quick Effect): You can discard 1 Dragon monster to the GY; this card gains 1000 ATK/DEF until the end of the Battle Phase.",
+        "fr": "Durant votre Battle Step, si cette carte combat (Effet Rapide) : vous pouvez défausser 1 monstre Dragon au Cimetière ; jusqu'à la fin de la Battle Phase, cette carte gagne 1000 ATK/DEF."
+      },
+      "image": {
+        "id": 67957315
+      }
+    },
+    {
+      "id": 93346024,
+      "set_number": "LOD-037",
+      "rarity": "common",
+      "name": {
+        "en": "The Dragon Dwelling in the Cave",
+        "fr": "Le Dragon Tapi dans la Caverne"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1300,
+      "def": 2000,
+      "text": {
+        "en": "A huge dragon dwelling in a cave. It is horrible when it gets angry, although it is usually quiet. It is said to preserve certain treasures.",
+        "fr": "Un imposant dragon vivant dans une caverne. Calme de nature, il est redoutable lorsqu'il se met en colère. Selon la légende, il protègerait certains trésors."
+      },
+      "image": {
+        "id": 93346024
+      }
+    },
+    {
+      "id": 20831168,
+      "set_number": "LOD-038",
+      "rarity": "common",
+      "name": {
+        "en": "Lizard Soldier"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1100,
+      "def": 800,
+      "text": {
+        "en": "A beast soldier derived from dragons, it is small for a Dragon-Type. Moving very quickly, this monster is an excellent strategist."
+      },
+      "image": {
+        "id": 20831168
+      }
+    },
+    {
+      "id": 66235877,
+      "set_number": "LOD-039",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fiend Skull Dragon",
+        "fr": "Dragon Crâne Démon"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        93220472,
+        16475472
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "\"Cave Dragon\" + \"Lesser Fiend\"\r\n(This card is always treated as an \"Archfiend\" card.)\r\nA Fusion Summon of this card can only be done with the above Fusion Material Monsters. Negate the effects of Flip Effect Monsters. Negate any Trap effects that target this card on the field, and if you do, destroy that Trap Card.",
+        "fr": "\"Dragon des Cavernes\" + \"Démon Mineur\"\n(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Monstres-Matériels de Fusion ci-dessus. Annulez les effets de Monstre à Effet Flip. Annulez les effets de Piège qui ciblent cette carte sur le Terrain, et si vous le faites, détruisez la Carte Piège."
+      },
+      "image": {
+        "id": 66235877
+      }
+    },
+    {
+      "id": 93220472,
+      "set_number": "LOD-040",
+      "rarity": "short_print",
+      "name": {
+        "en": "Cave Dragon",
+        "fr": "Dragon des Cavernes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 2000,
+      "def": 100,
+      "text": {
+        "en": "Cannot be Normal Summoned while you control a monster. This card cannot declare an attack unless you control another Dragon-Type monster.",
+        "fr": "Non Invocable Normalement tant que vous contrôlez un monstre. Cette carte ne peut pas déclarer d'attaque sauf si vous contrôlez un autre monstre de Type Dragon."
+      },
+      "image": {
+        "id": 93220472
+      }
+    },
+    {
+      "id": 29618570,
+      "set_number": "LOD-041",
+      "rarity": "common",
+      "name": {
+        "en": "Gray Wing",
+        "fr": "Aile Grise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1300,
+      "def": 700,
+      "text": {
+        "en": "Discard 1 card from your hand during your Main Phase 1. This monster can attack twice during the Battle Phase of this turn.",
+        "fr": "Défaussez 1 carte de votre main durant la Main Phase 1. Ce monstre peut attaquer deux fois durant la Battle Phase de ce tour."
+      },
+      "image": {
+        "id": 29618570
+      }
+    },
+    {
+      "id": 55013285,
+      "set_number": "LOD-042",
+      "rarity": "common",
+      "name": {
+        "en": "Troop Dragon",
+        "fr": "Troupe Draconique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 2,
+      "atk": 700,
+      "def": 800,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Special Summon 1 \"Troop Dragon\" from your Deck.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : Invoquez Spécialement 1 \"Troupe Draconique\" depuis votre Deck."
+      },
+      "image": {
+        "id": 55013285
+      }
+    },
+    {
+      "id": 92408984,
+      "set_number": "LOD-043",
+      "rarity": "rare",
+      "name": {
+        "en": "The Dragon's Bead",
+        "fr": "La Pierre du Dragon"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Discard 1 card from your hand. Negate the effect of a Trap Card that targets 1 face-up Dragon-Type monster and destroy the Trap Card.",
+        "fr": "Défaussez 1 carte de votre main pour annuler l'effet d'une Carte Piège désignant 1 monstre de Type Dragon face recto comme cible et détruisez-la."
+      },
+      "image": {
+        "id": 92408984
+      }
+    },
+    {
+      "id": 28596933,
+      "set_number": "LOD-044",
+      "rarity": "common",
+      "name": {
+        "en": "A Wingbeat of Giant Dragon",
+        "fr": "Le Battement d'Aile du Dragon Géant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Return 1 Level 5 or higher Dragon-Type monster you control to the hand, and if you do, destroy all Spell and Trap Cards on the field.",
+        "fr": "Renvoyez 1 monstre de Type Dragon de min. Niveau 5 que vous contrôlez à la main, et si vous le faites, détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 28596933
+      }
+    },
+    {
+      "id": 55991637,
+      "set_number": "LOD-045",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon's Gunfire",
+        "fr": "Le Souffle du Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a Dragon monster: Activate 1 of these effects;\r\n● Inflict 800 damage to your opponent.\r\n● Target 1 monster with 800 or less DEF; destroy that target.",
+        "fr": "Si vous contrôlez un monstre Dragon : activez 1 de ces effets ;\n●Infligez 800 points de dommages à votre adversaire.\n●Ciblez 1 monstre avec max. 800 DEF ; détruisez la cible."
+      },
+      "image": {
+        "id": 55991637
+      }
+    },
+    {
+      "id": 81385346,
+      "set_number": "LOD-046",
+      "rarity": "common",
+      "name": {
+        "en": "Stamping Destruction",
+        "fr": "Écrasement Destructeur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a Dragon monster: Target 1 Spell/Trap on the field; destroy that target, and if you do, inflict 500 damage to its controller.",
+        "fr": "Si vous contrôlez un monstre Dragon : ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible, et si vous le faites, infligez 500 points de dommages à son contrôleur."
+      },
+      "image": {
+        "id": 81385346
+      }
+    },
+    {
+      "id": 27770341,
+      "set_number": "LOD-047",
+      "rarity": "common",
+      "name": {
+        "en": "Super Rejuvenation",
+        "fr": "Super Rajeunissement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "During the End Phase of the turn this card was activated, draw a number of cards equal to the combined number of Dragon monsters you discarded or Tributed from your hand or field this turn.",
+        "fr": "Durant la End Phase du tour où cette carte a été activée, piochez un nombre de cartes égal à la somme des monstres Dragon que vous avez défaussés ou Sacrifiés depuis votre main ou Terrain ce tour."
+      },
+      "image": {
+        "id": 27770341
+      }
+    },
+    {
+      "id": 54178050,
+      "set_number": "LOD-048",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon's Rage",
+        "fr": "La Colère du Dragon"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Dragon-Type monsters you control inflict piercing Battle Damage when they attack a Defense Position monster.",
+        "fr": "Durant un combat entre un monstre attaquant de Type Dragon que vous contrôlez et un monstre en Position de Défense dont la DEF est inférieure à l'ATK du monstre attaquant, infligez la différence en tant que dommages de combat à votre adversaire."
+      },
+      "image": {
+        "id": 54178050
+      }
+    },
+    {
+      "id": 80163754,
+      "set_number": "LOD-049",
+      "rarity": "common",
+      "name": {
+        "en": "Burst Breath",
+        "fr": "Souffle Ardent"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Dragon-Type monster; destroy all face-up monsters on the field whose DEF is less than or equal to the ATK the Tributed monster had on the field.",
+        "fr": "Sacrifiez 1 monstre de Type Dragon ; détruisez tous les monstres face recto sur le Terrain dont la DEF est inférieure ou égale à l'ATK que le monstre Sacrifié avait sur le Terrain."
+      },
+      "image": {
+        "id": 80163754
+      }
+    },
+    {
+      "id": 17658803,
+      "set_number": "LOD-050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Luster Dragon #2",
+        "fr": "Dragon Étincelant N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "This dragon feeds on emerald. Enchanted by this monster even when attacked, few people live to tell of its beauty.",
+        "fr": "Ce dragon se nourrit d'émeraudes. Le peu de personnes ayant survécu à sa rencontre ne tarissent pas d'éloges sur sa beauté."
+      },
+      "image": {
+        "id": 17658803
+      }
+    },
+    {
+      "id": 44203504,
+      "set_number": "LOD-051",
+      "rarity": "common",
+      "name": {
+        "en": "Robotic Knight",
+        "fr": "Chevalier Robotisé"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "The Commander of Machine-Types, he serves the Machine King. He is famous for the way he controls his troops.",
+        "fr": "Serviteur du Roi des Machines, ce commandant est reputé pour la manière dont il contrôle ses troupes."
+      },
+      "image": {
+        "id": 44203504
+      }
+    },
+    {
+      "id": 56369281,
+      "set_number": "LOD-052",
+      "rarity": "common",
+      "name": {
+        "en": "Wolf Axwielder",
+        "fr": "Loup Manieur de Hache"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1650,
+      "def": 1000,
+      "text": {
+        "en": "Once it has started battle, this monster attacks fiercely and cannot stop.",
+        "fr": "''Une fois qu'il a commencé à se battre, ce monstre attaque férocement et ne peut plus s'arrêter.''\n"
+      },
+      "image": {
+        "id": 56369281
+      }
+    },
+    {
+      "id": 83764996,
+      "set_number": "LOD-053",
+      "rarity": "common",
+      "name": {
+        "en": "The Illusory Gentleman",
+        "fr": "Le Gentleman de l'Illusion"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "Wearing odd fashions, this gentleman is very fickle. He sometimes saves people and at other times commits crimes.",
+        "fr": "''Issu d'une autre époque, ce gentleman lunatique sait faire le bien comme le mal.''\n"
+      },
+      "image": {
+        "id": 83764996
+      }
+    },
+    {
+      "id": 92421852,
+      "set_number": "LOD-054",
+      "rarity": "common",
+      "name": {
+        "en": "Robolady"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 450,
+      "def": 900,
+      "text": {
+        "en": "A warrior fully covered with metal. It upgrades by fusing with \"Roboyarou\"."
+      },
+      "image": {
+        "id": 92421852
+      }
+    },
+    {
+      "id": 38916461,
+      "set_number": "LOD-055",
+      "rarity": "common",
+      "name": {
+        "en": "Roboyarou"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 900,
+      "def": 450,
+      "text": {
+        "en": "A warrior fully covered with metal. It upgrades by fusing with \"Robolady\"."
+      },
+      "image": {
+        "id": 38916461
+      }
+    },
+    {
+      "id": 78706415,
+      "set_number": "LOD-056",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fiber Jar",
+        "fr": "Fiberjarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Each player shuffles all cards from their hand, field, and Graveyard into the Deck, then draws 5 cards.",
+        "fr": "FLIP : Chaque joueur mélange toutes les cartes depuis leur main, Terrain et Cimetière dans le Deck, puis pioche 5 cartes."
+      },
+      "image": {
+        "id": 78706415
+      }
+    },
+    {
+      "id": 71829750,
+      "set_number": "LOD-057",
+      "rarity": "common",
+      "name": {
+        "en": "Serpentine Princess",
+        "fr": "Princesse Reptile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1400,
+      "def": 2000,
+      "text": {
+        "en": "If this face-up card is returned from the field to your Deck, select and Special Summon 1 Level 3 or lower monster from your Deck to your side of the field. Then shuffle your Deck.",
+        "fr": "Si cette carte face recto est renvoyée du Terrain dans votre Deck, faites une Invocation Spéciale d'1 monstre de Niveau 3 ou moins de votre Deck."
+      },
+      "image": {
+        "id": 71829750
+      }
+    },
+    {
+      "id": 19153634,
+      "set_number": "LOD-058",
+      "rarity": "common",
+      "name": {
+        "en": "Patrician of Darkness",
+        "fr": "Patricien des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2000,
+      "def": 1400,
+      "text": {
+        "en": "You choose the attack targets for your opponent's attacks.",
+        "fr": "Vous choisissez la cible de l'attaque des attaques de votre adversaire."
+      },
+      "image": {
+        "id": 19153634
+      }
+    },
+    {
+      "id": 70797118,
+      "set_number": "LOD-059",
+      "rarity": "rare",
+      "name": {
+        "en": "Thunder Nyan Nyan",
+        "fr": "Nyan Nyan du Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1900,
+      "def": 800,
+      "text": {
+        "en": "If there is a non-LIGHT monster on your side of the field, destroy this face-up card.",
+        "fr": "S'il y a un monstre autre que LUMIÈRE face recto sur votre Terrain, détruisez cette carte face recto."
+      },
+      "image": {
+        "id": 70797118
+      }
+    },
+    {
+      "id": 14291024,
+      "set_number": "LOD-060",
+      "rarity": "common",
+      "name": {
+        "en": "Gradius' Option",
+        "fr": "Option de Gradius"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 1,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This monster can only be Special Summoned by selecting 1 face-up \"Gradius\" on your side of the field. The ATK and DEF of this card becomes the same as the ATK and DEF of the selected \"Gradius\". If the selected \"Gradius\" is removed from the field, destroy this card.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale qu'en sélectionnant 1 \"Gradius\" face recto sur votre Terrain. L'ATK et la DEF de ce monstre sont toujours égales à l'ATK et la DEF du \"Gradius\" sélectionné. Si le \"Gradius\" sélectionné est détruit ou retiré du Terrain, cette carte est également détruite."
+      },
+      "image": {
+        "id": 14291024
+      }
+    },
+    {
+      "id": 6979239,
+      "set_number": "LOD-061",
+      "rarity": "common",
+      "name": {
+        "en": "Woodland Sprite",
+        "fr": "Fée des Bois"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 3,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "Send 1 Equip Card equipped to this card to the Graveyard. Inflict 500 points of damage to your opponent's Life Points.",
+        "fr": "Envoyez 1 Carte d'Équipement équipée à ce monstre au Cimetière pour infliger 500 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 6979239
+      }
+    },
+    {
+      "id": 18036057,
+      "set_number": "LOD-062",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Airknight Parshath",
+        "fr": "Parshath le Chevalier du Ciel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1900,
+      "def": 1400,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage. If this card inflicts battle damage to your opponent: Draw 1 card.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte inflige des dommages de combat à votre adversaire : piochez 1 carte."
+      },
+      "image": {
+        "id": 18036057
+      }
+    },
+    {
+      "id": 43586926,
+      "set_number": "LOD-063",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Twin-Headed Behemoth",
+        "fr": "Béhémoth à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "During the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can Special Summon this card, but its ATK/DEF become 1000. You can only use this effect of \"Twin-Headed Behemoth\" once per Duel.",
+        "fr": "Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle a été détruite sur le Terrain et y a été envoyée ce tour : vous pouvez Invoquer Spécialement cette carte, mais son ATK/DEF deviennent 1000. Vous ne pouvez utiliser cet effet de \"Béhémoth à Deux Têtes\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 43586926
+      }
+    },
+    {
+      "id": 40695128,
+      "set_number": "LOD-064",
+      "rarity": "short_print",
+      "name": {
+        "en": "Maharaghi",
+        "fr": "Maharaghi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1200,
+      "def": 1700,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. If this card is Normal Summoned or flipped face-up, look at 1 card on the top of your Deck during your next Draw Phase (before you draw), and return the card to the top or the bottom of your Deck.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Si cette carte est Invoquée par Invocation Normale ou retournée face recto, regardez 1 carte du dessus de votre Deck durant votre prochaine Draw Phase (avant de piocher) et renvoyez-la au-dessus ou au-dessous de votre Deck."
+      },
+      "image": {
+        "id": 40695128
+      }
+    },
+    {
+      "id": 77084837,
+      "set_number": "LOD-065",
+      "rarity": "short_print",
+      "name": {
+        "en": "Inaba White Rabbit",
+        "fr": "Inaba le Lapin Blanc"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. This monster attacks your opponent's Life Points directly.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Ce monstre attaque directement les Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 77084837
+      }
+    },
+    {
+      "id": 40473581,
+      "set_number": "LOD-066",
+      "rarity": "rare",
+      "name": {
+        "en": "Susa Soldier",
+        "fr": "Soldat Susa"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 4,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. The Battle Damage this card inflicts to your opponent's Life Points is halved.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Les dommages de combat que cette carte inflige aux Life Points de votre adversaire sont divisés par deux."
+      },
+      "image": {
+        "id": 40473581
+      }
+    },
+    {
+      "id": 76862289,
+      "set_number": "LOD-067",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Yamata Dragon",
+        "fr": "Dragon Yamata"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 3100,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to its owner's hand during the End Phase of the turn it is Normal Summoned or flipped face-up. When this card inflicts Battle Damage to your opponent, draw cards until you have 5 cards in your hand.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée Normalement ou retournée face recto. Lorsque cette carte inflige des dommages de combat à votre adversaire, piochez des cartes de votre Deck jusqu'à avoir 5 cartes dans votre main."
+      },
+      "image": {
+        "id": 76862289
+      }
+    },
+    {
+      "id": 39751093,
+      "set_number": "LOD-069",
+      "rarity": "super_short_print",
+      "name": {
+        "en": "Otohime",
+        "fr": "Otohimé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 0,
+      "def": 100,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: You can target 1 face-up monster your opponent controls; change that target's battle position.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Lorsque cette carte est Invoquée Normalement ou retournée face recto : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; changez la position de combat de la cible."
+      },
+      "image": {
+        "id": 39751093
+      }
+    },
+    {
+      "id": 75745607,
+      "set_number": "LOD-070",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Hino-Kagu-Tsuchi",
+        "fr": "Hino-Kagu-Tsuchi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 8,
+      "atk": 2800,
+      "def": 2900,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to its owner's hand during the End Phase of the turn it is Normal Summoned or flipped face-up. If this card inflicts Battle Damage to your opponent, they discard all cards in their hand during the next Draw Phase, before they draw.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Cette carte revient dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée Normalement ou retournée face recto. Si cette carte inflige des dommages de combat aux Life Points de votre adversaire, celui-ci se défausse de toutes les cartes de sa main durant sa prochaine Draw Phase, avant de piocher."
+      },
+      "image": {
+        "id": 75745607
+      }
+    },
+    {
+      "id": 2134346,
+      "set_number": "LOD-071",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Asura Priest",
+        "fr": "Prêtre d'Asura"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. This card can attack all monsters your opponent controls once each.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Cette carte peut attaquer une fois chacun des monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 2134346
+      }
+    },
+    {
+      "id": 38538445,
+      "set_number": "LOD-072",
+      "rarity": "common",
+      "name": {
+        "en": "Fushi No Tori",
+        "fr": "Fushi No Tori"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "FIRE",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. When this card inflicts Battle Damage to your opponent's Life Points, increase your Life Points by an amount equal to the Battle Damage.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Lorsque cette carte inflige des dommages de combat aux Life Points de votre adversaire, augmentez vos Life Points d'un nombre égal à ces dommages."
+      },
+      "image": {
+        "id": 38538445
+      }
+    },
+    {
+      "id": 75923050,
+      "set_number": "LOD-073",
+      "rarity": "common",
+      "name": {
+        "en": "Super Robolady",
+        "fr": "Super Robolady"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        92421852,
+        38916461
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "atk": 1200,
+      "def": 500,
+      "text": {
+        "en": "\"Robolady\" + \"Roboyarou\"\nYou can Special Summon \"Super Roboyarou\" by returning this card from the field to the Extra Deck. You cannot use this effect during the same turn this monster is Special Summoned. In addition, increase the ATK of this monster by 1000 points during the Damage Step when this monster inflicts Direct Damage to your opponent's Life Points.",
+        "fr": "\"Robolady\" + \"Roboyarou\"\r\nVous pouvez faire l'Invocation Spéciale de \"Super Roboyarou\" en renvoyant cette carte du Terrain dans le Fusion Deck. Vous ne pouvez pas utiliser cet effet durant le tour où ce monstre est Invoqué par Invocation Spéciale. De plus, augmentez l'ATK de ce monstre de 1000 points durant la Damage Step lorsque ce monstre inflige des dommages de combat par une attaque directe.\n"
+      },
+      "image": {
+        "id": 75923050
+      }
+    },
+    {
+      "id": 1412158,
+      "set_number": "LOD-074",
+      "rarity": "common",
+      "name": {
+        "en": "Super Roboyarou",
+        "fr": "Super Roboyaro"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        38916461,
+        92421852
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "atk": 1200,
+      "def": 500,
+      "text": {
+        "en": "\"Roboyarou\" + \"Robolady\"\nYou can Special Summon \"Super Robolady\" by returning this card from the field to the Extra Deck. You cannot use this effect during the same turn this monster is Special Summoned. In addition, increase the ATK of this monster by 1000 points during the Damage Step when this monster battles with a monster.",
+        "fr": "\"Roboyaro\" + \"Robolady\"\r\nVous pouvez faire une Invocation Spéciale de \"Super Robolady\" en renvoyant cette carte du Terrain dans le Fusion Deck. Vous ne pouvez pas utiliser cet effet durant le tour où ce monstre est Invoqué par Invocation Spéciale. De plus, augmentez l'ATK de ce monstre de 1000 points durant la Damage Step lorsque ce monstre combat un monstre.\n"
+      },
+      "image": {
+        "id": 1412158
+      }
+    },
+    {
+      "id": 37406863,
+      "set_number": "LOD-075",
+      "rarity": "common",
+      "name": {
+        "en": "Fengsheng Mirror",
+        "fr": "Miroir de Fengsheng"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Look at your opponent's hand. Select and discard 1 Spirit monster to the Graveyard if Spirit monsters exist in his/her hand.",
+        "fr": "Regardez la main de votre adversaire. S'il y a un/des monstre(s) Spirit dans sa main, sélectionnez et défaussez-en 1 au Cimetière.\n"
+      },
+      "image": {
+        "id": 37406863
+      }
+    },
+    {
+      "id": 94425169,
+      "set_number": "LOD-076",
+      "rarity": "common",
+      "name": {
+        "en": "Spring of Rebirth",
+        "fr": "Printemps de la Renaissance"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Increase your Life Points by 500 points every time monsters return from the field to the owner's hand.",
+        "fr": "À chaque fois que des monstres sont renvoyés du Terrain dans la main de leur propriétaire, augmentez vos Life Points de 500 points."
+      },
+      "image": {
+        "id": 94425169
+      }
+    },
+    {
+      "id": 64801562,
+      "set_number": "LOD-077",
+      "rarity": "common",
+      "name": {
+        "en": "Heart of Clear Water",
+        "fr": "Cœur de L'Eau Claire"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "If the equipped monster's ATK is 1300 or higher, this card is destroyed. The monster equipped with this card is not destroyed as a result of battle or by the effect of a card that targets the monster. (Damage calculation is applied normally.)",
+        "fr": "Si l'ATK du monstre équipé est de 1300 ou plus, détruisez cette carte. Le monstre équipé de cette carte n'est pas détruit en combat ou par l'effet d'une carte désignant une cible. Les dommages de combat sont calculés normalement."
+      },
+      "image": {
+        "id": 64801562
+      }
+    },
+    {
+      "id": 295517,
+      "set_number": "LOD-078",
+      "rarity": "common",
+      "name": {
+        "en": "A Legendary Ocean",
+        "fr": "Océan Légendaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "(This card's name is always treated as \"Umi\".)\r\nAll WATER monsters on the field gain 200 ATK/DEF. Reduce the Level of all WATER monsters in both players' hands and on the field by 1.",
+        "fr": "(Le nom de cette carte est toujours traité comme \"Umi\".)\nTous les monstres EAU sur le Terrain gagnent 200 ATK/DEF. Réduisez le Niveau de tous les monstres EAU dans la main de chaque joueur et sur le Terrain de 1."
+      },
+      "image": {
+        "id": 295517
+      }
+    },
+    {
+      "id": 37684215,
+      "set_number": "LOD-079",
+      "rarity": "rare",
+      "name": {
+        "en": "Fusion Sword Murasame Blade",
+        "fr": "Murasame l'Épée de Fusion"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Warrior-Type monster. It gains 800 ATK. While equipped to a monster, this card cannot be destroyed by card effects.",
+        "fr": "Équipable uniquement à un monstre Guerrier. Il gagne 800 ATK. Tant qu'elle est équipée à un monstre, cette carte ne peut pas être détruite par des effets de carte."
+      },
+      "image": {
+        "id": 37684215
+      }
+    },
+    {
+      "id": 63789924,
+      "set_number": "LOD-080",
+      "rarity": "short_print",
+      "name": {
+        "en": "Smoke Grenade of the Thief",
+        "fr": "Fumigène du Voleur"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "When this card is destroyed by a card effect while equipped to a monster: Look at your opponent's hand and discard 1 card from their hand.",
+        "fr": "Lorsque cette carte est détruite par un effet de carte tant qu'elle est équipée à un monstre : regardez la main de votre adversaire et défaussez-lui 1 carte."
+      },
+      "image": {
+        "id": 63789924
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "LOD-081",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 99173029,
+      "set_number": "LOD-082",
+      "rarity": "common",
+      "name": {
+        "en": "Spiritual Energy Settle Machine",
+        "fr": "Arrangeur d'Énergie Spirituelle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "As long as this card remains face-up on the field, all Spirit monsters remain face-up on the field and do not return to their owners' hands during the End Phase even if they are Normal Summoned or flipped face-up. Discard 1 card from your hand during each of your End Phases. If you do not, destroy this card. When this card is removed from the field, all face-up Spirit monsters return to the owners' hands.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, tous les monstres Spirit face recto restent sur le Terrain. Défaussez 1 carte de votre main durant chacune de vos End Phases. Si vous ne défaussez pas, détruisez cette carte. De plus, lorsque cette carte est détruite ou retirée du Terrain, tous les monstres Spirit face recto sur le Terrain retournent dans les mains de leur propriétaire."
+      },
+      "image": {
+        "id": 99173029
+      }
+    },
+    {
+      "id": 36562627,
+      "set_number": "LOD-083",
+      "rarity": "rare",
+      "name": {
+        "en": "Second Coin Toss",
+        "fr": "Deuxième Pile ou Face"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a coin toss is performed, you can choose to redo the coin toss. (If the toss involved multiple coin flips, redo all of them.) You can only use the effect of \"Second Coin Toss\" once per turn.",
+        "fr": "Lorsqu'un lancer de pièce est effectué, vous pouvez choisir de le relancer. (Si plusieurs lancers étaient impliqués, refaites-les tous.) Vous ne pouvez utiliser l'effet de \"Deuxième Pile ou Face\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 36562627
+      }
+    },
+    {
+      "id": 62966332,
+      "set_number": "LOD-084",
+      "rarity": "common",
+      "name": {
+        "en": "Convulsion of Nature",
+        "fr": "Convulsion de la Nature"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "As long as this card remains face-up on the field, both players must turn their respective Decks upside down and proceed with the current Duel.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, les deux joueurs doivent retourner leur Deck à l'envers et continuer ainsi ce Duel."
+      },
+      "image": {
+        "id": 62966332
+      }
+    },
+    {
+      "id": 99351431,
+      "set_number": "LOD-085",
+      "rarity": "common",
+      "name": {
+        "en": "The Secret of the Bandit",
+        "fr": "Le Secret du Bandit"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "This card can only be activated during Main Phase 1. Select 1 face-up monster on the field. Each time the selected monster inflicts Battle Damage to your opponent's Life Points this turn, your opponent discards 1 random card.",
+        "fr": "Cette carte ne peut être activée que durant la Main Phase 1. Sélectionnez 1 monstre face recto sur le Terrain. Durant ce tour, chaque fois que le monstre sélectionné inflige des dommages de combat à votre adversaire, celui-ci se défausse au hasard d'1 carte de sa main."
+      },
+      "image": {
+        "id": 99351431
+      }
+    },
+    {
+      "id": 25345186,
+      "set_number": "LOD-086",
+      "rarity": "rare",
+      "name": {
+        "en": "After the Struggle",
+        "fr": "Après la Bataille"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "This card can only be activated during Main Phase 1. All monsters on both sides of the field that have been involved in damage calculation are destroyed during the End Step of the turn.",
+        "fr": "Cette carte ne peut être activée que durant la Main Phase 1. Tous vos monstres et ceux de votre adversaire impliqués dans le calcul des dommages en combat dans ce tour sont détruits durant la End Step."
+      },
+      "image": {
+        "id": 25345186
+      }
+    },
+    {
+      "id": 61844784,
+      "set_number": "LOD-087",
+      "rarity": "rare",
+      "name": {
+        "en": "Magic Reflector",
+        "fr": "Réflecteur Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell Card you control; place 1 counter on it. If it would ever be destroyed, remove the counter instead.",
+        "fr": "Sélectionnez 1 Carte Magie face recto que vous contrôlez et posez 1 compteur dessus. Si la carte sélectionnée est détruite, retirez le compteur à la place."
+      },
+      "image": {
+        "id": 61844784
+      }
+    },
+    {
+      "id": 98239899,
+      "set_number": "LOD-088",
+      "rarity": "rare",
+      "name": {
+        "en": "Blast with Chain",
+        "fr": "Chaîne Explosive"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; equip this card to that target. It gains 500 ATK. If this card is destroyed by a card effect while equipped: Target 1 card on the field; destroy that target.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; équipez cette carte à la cible. Il gagne 500 ATK. Si cette carte est détruite par un effet de carte tant qu'elle était équipée : ciblez 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 98239899
+      }
+    },
+    {
+      "id": 24623598,
+      "set_number": "LOD-089",
+      "rarity": "short_print",
+      "name": {
+        "en": "Disappear",
+        "fr": "Disparaître"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Remove from play 1 card from your opponent's Graveyard.",
+        "fr": "Retirez du jeu 1 carte du Cimetière de votre adversaire."
+      },
+      "image": {
+        "id": 24623598
+      }
+    },
+    {
+      "id": 61622107,
+      "set_number": "LOD-090",
+      "rarity": "common",
+      "name": {
+        "en": "Bubble Crash",
+        "fr": "Crash Boursier"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "This card can only be activated when any player has 6 or more cards on the field and/or in their hand. The player(s) then select and send cards to their respective Graveyards until the amount remaining on the field and in their hand is 5.",
+        "fr": "Cette carte ne peut être activée que lorsqu'un joueur détient 6 cartes ou plus, sur le Terrain ou dans sa main. Les deux joueurs sélectionnent et envoient au Cimetière autant de cartes que nécessaire de leur Terrain ou de leur main jusqu'à ce qu'il reste 5 cartes sur leur Terrain ou dans leur main."
+      },
+      "image": {
+        "id": 61622107
+      }
+    },
+    {
+      "id": 93016201,
+      "set_number": "LOD-091",
+      "rarity": "rare",
+      "name": {
+        "en": "Royal Oppression",
+        "fr": "Oppression Royale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Either player can pay 800 Life Points to negate the Special Summon of a monster(s), and/or an effect that Special Summons a monster(s), and destroy those cards.",
+        "fr": "Chaque joueur peut payer 800 Life Points pour annuler l'Invocation Spéciale d'un ou plusieurs monstres, et/ou un effet qui permet d'Invoquer Spécialement un ou plusieurs monstres, et détruire ces cartes."
+      },
+      "image": {
+        "id": 93016201
+      }
+    },
+    {
+      "id": 29401950,
+      "set_number": "LOD-092",
+      "rarity": "rare",
+      "name": {
+        "en": "Bottomless Trap Hole",
+        "fr": "Trappe sans Fond"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with 1500 or more ATK, and if you do, banish it.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres avec min. 1500 ATK : détruisez ces monstres avec min. 1500 ATK, et si vous le faites, bannissez-les."
+      },
+      "image": {
+        "id": 29401950
+      }
+    },
+    {
+      "id": 40633297,
+      "set_number": "LOD-093",
+      "rarity": "common",
+      "name": {
+        "en": "Bad Reaction to Simochi",
+        "fr": "Effets Secondaires"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "As long as this card remains face-up on the field, any effect of increasing your opponent's Life Points is changed to inflict the same amount of points in damage to your opponent's Life Points.",
+        "fr": "Les effets qui augmentent les Life Points de votre adversaire deviennent des effets qui infligent des dommages à ses Life Points."
+      },
+      "image": {
+        "id": 40633297
+      }
+    },
+    {
+      "id": 56995655,
+      "set_number": "LOD-094",
+      "rarity": "common",
+      "name": {
+        "en": "Ominous Fortunetelling",
+        "fr": "Sinistre Prédiction"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Standby Phase, select 1 random card from your opponent's hand. Call the type of card (Monster, Spell, or Trap). If you call it right, inflict 700 points of damage to your opponent's Life Points. You can use this effect only once per turn.",
+        "fr": "Durant votre Standby Phase, sélectionnez au hasard 1 carte de la main de votre adversaire et devinez son Type (Monstre, Magie ou Piège). Si vous devinez juste, infligez 700 points de dommages aux Life Points de votre adversaire. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 56995655
+      }
+    },
+    {
+      "id": 92394653,
+      "set_number": "LOD-095",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit's Invitation",
+        "fr": "Invitation Spirit"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time your Spirit monster returns to your hand, select 1 monster on your opponent's side of the field and return it to its owner's hand. Pay 500 Life Points during each of your Standby Phases. If you do not, destroy this card.",
+        "fr": "Chaque fois qu'un monstre Spirit retourne dans votre main, votre adversaire sélectionne 1 monstre sur son Terrain et le renvoie dans la main de son propriétaire. Payez 500 Life Points durant chacune de vos Standby Phases. Si vous ne payez pas, cette carte est détruite."
+      },
+      "image": {
+        "id": 92394653
+      }
+    },
+    {
+      "id": 29389368,
+      "set_number": "LOD-096",
+      "rarity": "common",
+      "name": {
+        "en": "Nutrient Z",
+        "fr": "Ration Z"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During damage calculation, when you are about to take 2000 or more battle damage: Gain 4000 LP first.",
+        "fr": "Durant le calcul des dommages, lorsque vous allez recevoir min. 2000 points de dommages de combat : gagnez d'abord 4000 LP."
+      },
+      "image": {
+        "id": 29389368
+      }
+    },
+    {
+      "id": 55773067,
+      "set_number": "LOD-097",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Drop Off",
+        "fr": "Laissez Tomber"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent draws for their normal draw in their Draw Phase: Your opponent discards 1 card they just drew.",
+        "fr": "Lorsque votre adversaire pioche pour sa pioche normale durant sa Draw Phase : votre adversaire défausse 1 carte qu'il vient de piocher."
+      },
+      "image": {
+        "id": 55773067
+      }
+    },
+    {
+      "id": 81172176,
+      "set_number": "LOD-098",
+      "rarity": "common",
+      "name": {
+        "en": "Fiend Comedian"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Toss a coin and call it. If you call it right, all your opponent's cards in the Graveyard are removed from play immediately. If you call it wrong, send a number of cards equal to the cards in your opponent's Graveyard from your Deck to your Graveyard."
+      },
+      "image": {
+        "id": 81172176
+      }
+    },
+    {
+      "id": 28566710,
+      "set_number": "LOD-099",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Last Turn",
+        "fr": "Dernier Tour"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "This card can only be activated during your opponent's turn when your Life Points are 1000 or less. Select 1 monster on your side of the field and send all other cards on the field and in their respective owners' hands to their respective Graveyards. After that, your opponent selects and Special Summons 1 monster from their Deck in face-up Attack Position and attacks your selected monster. (Any Battle Damage from this battle is treated as 0.) The player whose monster remains alone on the field at the End Phase of this turn wins the Duel. Any other case results in a DRAW.",
+        "fr": "Cette carte ne peut être activée que durant le tour de votre adversaire lorsque vos Life Points sont de 1000 ou moins. Sélectionnez 1 monstre sur votre Terrain et envoyez toutes les autres cartes sur le Terrain et dans les mains des deux joueurs au Cimetière. Votre adversaire sélectionne alors 1 monstre de son Deck, fait une Invocation Spéciale de celui-ci en Position d'Attaque face recto et le fait combattre (les dommages de combat aux joueurs sont considérés comme 0). Lors de la End Phase, le joueur dont le monstre reste seul sur le Terrain gagne le Duel. Dans tout autre cas, le résultat est une ÉGALITÉ."
+      },
+      "image": {
+        "id": 28566710
+      }
+    },
+    {
+      "id": 79575620,
+      "set_number": "LOD-100",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Injection Fairy Lily",
+        "fr": "Lily Fée des Piqûres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 400,
+      "def": 1500,
+      "text": {
+        "en": "If this card attacks or is attacked, during damage calculation (in either player's turn): You can pay 2000 LP once per battle; this card gains 3000 ATK during that damage calculation only.",
+        "fr": "Si cette carte attaque ou est attaquée, durant le calcul des dommages (du tour de chaque joueur) : une fois par combat, vous pouvez payer 2000 LP ; durant ce calcul des dommages uniquement, cette carte gagne 3000 ATK."
+      },
+      "image": {
+        "id": 79575620
+      }
+    },
+    {
+      "id": 2356994,
+      "set_number": "LOD-EN068",
+      "rarity": "short_print",
+      "name": {
+        "en": "Great Long Nose",
+        "fr": "Long-Nez le Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 5,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. If this card inflicts Battle Damage to your opponent's Life Points, your opponent skips their next Battle Phase.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Si cette carte inflige des dommages de combat aux Life Points de votre adversaire, celui-ci saute la Battle Phase de son prochain tour."
+      },
+      "image": {
+        "id": 2356994
+      }
+    }
+  ]
+}
