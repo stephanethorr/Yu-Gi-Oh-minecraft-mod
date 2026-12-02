@@ -205,6 +205,8 @@ public final class DuelScreen extends Screen {
             List<CardView> hand = v.cards().stream().filter(c -> c.zone() == ZoneType.HAND && c.controller() == player)
                     .sorted(Comparator.comparingInt(CardView::uid)).toList();
             for (int i = 0; i < hand.size(); i++) cardRects.put(hand.get(i).uid(), layout.handCard(mine, i, hand.size()));
+            v.cards().stream().filter(c -> c.zone() == ZoneType.DECK && c.controller() == player)   // Decks retournés
+                    .findFirst().ifPresent(top -> cardRects.put(top.uid(), layout.slot(mine, ZoneType.DECK, 0)));
             for (ZoneType pile : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {
                 v.cards().stream().filter(c -> c.zone() == pile && c.controller() == player)
                         .max(Comparator.comparingInt(CardView::sequence))      // dessus = dernière carte envoyée
@@ -371,7 +373,9 @@ public final class DuelScreen extends Screen {
     private void drawPiles(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
         for (int p : new int[]{me, opp}) {
             boolean mine = p == me;
-            pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), true, p);
+            int seat = p;
+            boolean deckTopShown = v.cards().stream().anyMatch(c -> c.zone() == ZoneType.DECK && c.controller() == seat);
+            pile(g, layout.slot(mine, ZoneType.DECK, 0), v.deckSizes().get(p), !deckTopShown, p);   // Convulsion of Nature
             pile(g, layout.slot(mine, ZoneType.EXTRA_DECK, 0), v.extraSizes().get(p), true, p);
             int player = p;
             for (ZoneType pileZone : List.of(ZoneType.GRAVEYARD, ZoneType.BANISHED)) {   // compteur en pastille
@@ -889,7 +893,7 @@ public final class DuelScreen extends Screen {
                     && ((nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
-                int tributes = SummonRules.tributesRequired(info.level());
+                int tributes = SummonRules.tributesRequired(currentLevel(c, info));
                 acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), tributes, false)));
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             }
@@ -915,6 +919,16 @@ public final class DuelScreen extends Screen {
             y += 18;
         }
     }
+
+    /** Pour les tests : Sacrifices demandés par le client pour Invoquer cette carte de la main (-1 : inconnue). */
+    public int testTributesNeeded(int uid) {
+        CardView c = duel.card(uid);
+        CardInfo info = c == null || c.hidden() ? null : info(c.cardId());
+        return info == null ? -1 : SummonRules.tributesRequired(currentLevel(c, info));
+    }
+
+    /** Niveau actuel envoyé par le serveur (A Legendary Ocean le réduit), sinon le Niveau imprimé. */
+    private static int currentLevel(CardView c, CardInfo info) { return c.level() > 0 ? c.level() : info.level(); }
 
     private UiButton action(String key, Runnable r) { return new UiButton(new Rect(0, 0, 0, 0), Component.translatable(key), r); }
 
@@ -1416,7 +1430,7 @@ public final class DuelScreen extends Screen {
 
         if (c.zone() == ZoneType.HAND && info != null && open && main) {
             if (info.isMonster() && !info.needsSpecialProcedure()) {
-                int tributes = SummonRules.tributesRequired(info.level());
+                int tributes = SummonRules.tributesRequired(currentLevel(c, info));
                 for (int i = 0; i < 5; i++) {
                     int zone = i;
                     if (!occupied(ZoneType.MONSTER_ZONE, me, i) || tributes > 0)

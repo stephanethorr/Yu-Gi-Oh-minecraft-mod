@@ -211,6 +211,18 @@ public final class DuelState {
         }
     }
 
+    private boolean decksFaceUp;
+
+    /** Convulsion of Nature : la carte du dessus de chaque Deck est visible par tous. */
+    public boolean decksFaceUp() { return decksFaceUp; }
+
+    /** Retourne les deux Decks (Convulsion of Nature) : l'ordre est inversé et la carte du dessus devient visible. */
+    public void turnDecksOver(boolean faceUp) {
+        if (faceUp == decksFaceUp) return;
+        decksFaceUp = faceUp;
+        for (PlayerState p : players) java.util.Collections.reverse(p.deck);
+    }
+
     public void shuffleDeck(int player, java.util.random.RandomGenerator rng) {
         List<CardInstance> d = players[player].deck;
         for (int i = d.size() - 1; i > 0; i--) {
@@ -264,7 +276,12 @@ public final class DuelState {
     public DuelView viewFor(int viewer) {
         List<CardView> cards = new ArrayList<>();
         for (CardInstance c : byUid.values()) {
-            if (c.zone() == ZoneType.DECK) continue;                                      // taille seulement
+            if (c.zone() == ZoneType.DECK) {                                              // taille seulement…
+                List<CardInstance> deck = players[c.owner].deck;
+                if (decksFaceUp && !deck.isEmpty() && deck.getFirst() == c)               // … sauf le dessus des Decks retournés
+                    cards.add(new CardView(c.uid, c.data.id(), c.owner, ZoneType.DECK, 0, null, true, 0, 0));
+                continue;
+            }
             // Extra Deck : son propriétaire le voit ; les autres ne voient que les Pendules face recto
             if (c.zone() == ZoneType.EXTRA_DECK && c.owner != viewer && !c.isFaceUp()) continue;
             boolean ownSecret = viewer == c.controller()

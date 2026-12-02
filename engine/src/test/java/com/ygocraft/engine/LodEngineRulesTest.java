@@ -35,6 +35,9 @@ class LodEngineRulesTest {
     static final CardData MST = CardData.spell(5318639L, "Mystical Space Typhoon", SpellType.QUICK_PLAY, "");
     static final CardData STRUGGLE = CardData.spell(25345186L, "After the Struggle", SpellType.NORMAL, "");
     static final CardData REJUVENATION = CardData.spell(27770341L, "Super Rejuvenation", SpellType.QUICK_PLAY, "");
+    static final CardData OCEAN = CardData.spell(295517L, "A Legendary Ocean", SpellType.FIELD, "");
+    static final CardData CONVULSION = CardData.spell(62966332L, "Convulsion of Nature", SpellType.CONTINUOUS, "");
+    static final CardData SEADRA = effect(4L, "Water 5", Attribute.WATER, MonsterRace.SEA_SERPENT, 5, 1600, 1300);
 
     static DuelEngine engine() {
         CardScriptRegistry s = new CardScriptRegistry();
@@ -42,7 +45,7 @@ class LodEngineRulesTest {
         com.ygocraft.cards.mrl.MrlScripts.registerAll(s);
         LodScripts.registerAll(s);
         DuelEngine e = new DuelEngine(mapRepo(HEART, GUNFIRE, FISSURE, DRAGON, WEAK, BIG, SPRING, REFLECTOR, MST, STRUGGLE,
-                REJUVENATION, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
+                REJUVENATION, OCEAN, CONVULSION, SEADRA, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
         e.start(deckOf(TestCards.BEAVER_WARRIOR, 40), deckOf(TestCards.BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -107,5 +110,28 @@ class LodEngineRulesTest {
         int hand = e.state().player(0).hand().size();
         advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN1);
         assertEquals(hand + 1, e.state().player(0).hand().size());
+    }
+
+    /** LEVEL_MINUS_ONE : le Niveau baisse en main (moins de Sacrifices) ; vue envoyée au propriétaire seulement. */
+    @Test
+    void levelMinusOneChangesTributeCount() {
+        DuelEngine e = engine();
+        CardInstance seadra = inHand(e, SEADRA, 0);
+        play(e, 0, inHand(e, OCEAN, 0));
+        assertEquals(4, e.effectiveLevel(seadra));
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(0, new com.ygocraft.engine.action.Action.NormalSummon(seadra.uid, List.of())));
+    }
+
+    /** DECKS_TURNED_OVER : ordre des Decks inversé et carte du dessus visible, remis à l'endroit ensuite. */
+    @Test
+    void decksTurnedOverWhileTheCardIsFaceUp() {
+        DuelEngine e = engine();
+        CardInstance bottom = e.state().player(1).deck().getLast();
+        CardInstance convulsion = inHand(e, CONVULSION, 0);
+        play(e, 0, convulsion);
+        assertEquals(bottom, e.state().player(1).deck().getFirst());
+        assertEquals(bottom.data.id(), e.viewFor(0).cards().stream().filter(v -> v.uid() == bottom.uid).findFirst().orElseThrow().cardId());
+        play(e, 0, inHand(e, MST, 0), convulsion);
+        assertEquals(bottom, e.state().player(1).deck().getLast());
     }
 }

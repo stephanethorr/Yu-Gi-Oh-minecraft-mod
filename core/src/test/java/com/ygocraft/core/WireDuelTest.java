@@ -283,4 +283,31 @@ class WireDuelTest {
         assertEquals(ZoneType.BANISHED, w.seen(1, other.uid).zone());
         assertEquals(1900, w.seen(1, bazoo.uid).atk());
     }
+
+    /** Protocole 27 : le Niveau actuel (A Legendary Ocean) et le dessus des Decks (Convulsion of Nature) passent le réseau. */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void lodLevelsAndDeckTopsOverTheWire(boolean autoPass) {
+        Wire w = new Wire(autoPass);
+        CardInstance seadra = w.setup.hand("Spike Seadra", 0);
+        CardInstance foeSeadra = w.setup.hand("Spike Seadra", 1);
+        CardInstance ocean = w.setup.hand("A Legendary Ocean", 0);
+        CardInstance convulsion = w.setup.hand("Convulsion of Nature", 0);
+        w.refresh();
+        w.activate(0, ocean);
+        w.settle();
+        w.activate(0, convulsion);
+        w.settle();
+        assertEquals(4, w.seen(0, seadra.uid).level(), "Niveau actuel reçu par le propriétaire");
+        assertTrue(w.seen(0, foeSeadra.uid).hidden());
+        assertEquals(0, w.seen(0, foeSeadra.uid).level(), "rien sur une carte cachée");
+        for (int s = 0; s < 2; s++) {
+            List<CardView> tops = w.view[s].cards().stream().filter(c -> c.zone() == ZoneType.DECK).toList();
+            assertEquals(2, tops.size(), "le client " + s + " voit le dessus des deux Decks");
+            assertTrue(tops.stream().noneMatch(CardView::hidden));
+        }
+        w.send(0, new Action.NormalSummon(seadra.uid, List.of()));          // Niveau 4 : sans Sacrifice
+        w.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, w.seen(1, seadra.uid).zone());
+    }
 }

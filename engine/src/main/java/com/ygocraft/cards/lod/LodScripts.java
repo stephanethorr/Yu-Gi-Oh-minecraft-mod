@@ -31,6 +31,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Dark Ruler.</p>
  * <p>Lot A (Magies), 2e partie : Double Snare, Magic Reflector, Array of Revealing Light, The Secret of the Bandit,
  * After the Struggle, Super Rejuvenation.</p>
+ * <p>Lot A (Magies), 3e partie : Second Coin Toss, A Legendary Ocean, Convulsion of Nature. Spiritual Energy Settle
+ * Machine dépend des monstres Spirit : avec eux (24d-4/5).</p>
  */
 public final class LodScripts {
     private LodScripts() {}
@@ -212,24 +214,24 @@ public final class LodScripts {
         add(r, spell(40703393L, EffectParts.Condition.ALWAYS,
                 Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) ->
                         c.data.monster().race() == MonsterRace.FIEND && ctx.canBeSpecialSummoned(c)
-                                && subsetWithLevels(levelsOnField(ctx), c.data.monster().level()))),
+                                && subsetWithLevels(ctx, levelsOnField(ctx), c.data.monster().level()))),
                 ctx -> {
                     CardInstance fiend = ctx.target(0);
                     if (!ctx.isStillValidTarget(fiend)) return;
                     int need = fiend.data.monster().level();
                     List<CardInstance> pool = new ArrayList<>(levelsOnField(ctx));
-                    if (!subsetWithLevels(pool, need)) return;
+                    if (!subsetWithLevels(ctx, pool, need)) return;
                     // choix un par un, en ne proposant que les monstres qui gardent une somme exacte possible
                     List<CardInstance> chosen = new ArrayList<>();
                     int left = need;
                     while (left > 0) {
                         final int rest = left;
-                        List<CardInstance> ok = pool.stream().filter(m -> m.data.monster().level() == rest
-                                || (m.data.monster().level() < rest && subsetWithLevels(without(pool, m), rest - m.data.monster().level()))).toList();
+                        List<CardInstance> ok = pool.stream().filter(m -> ctx.level(m) == rest
+                                || (ctx.level(m) < rest && subsetWithLevels(ctx, without(pool, m), rest - ctx.level(m)))).toList();
                         CardInstance m = ctx.select("ygocraft.select.banish_levels", ok, 1, 1).getFirst();
                         chosen.add(m);
                         pool.remove(m);
-                        left -= m.data.monster().level();
+                        left -= ctx.level(m);
                     }
                     var position = ctx.choosePosition(fiend);               // tous les choix avant de modifier le duel
                     for (CardInstance m : chosen) ctx.banish(m);
@@ -307,6 +309,25 @@ public final class LodScripts {
         add(r, new SimpleScript(36562627L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("redo", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.MAY_REDO_COIN_TOSSES, (ctx, c) -> false).build())));
+
+        // A Legendary Ocean — (This card's name is always treated as "Umi".) All WATER monsters on the field gain 200
+        // ATK/DEF. Reduce the Level of all WATER monsters in both players' hands and on the field by 1.
+        // (Niveau réduit : Sacrifices pour l'Invocation Normale, effets qui lisent le Niveau via ctx.level.)
+        add(r, new SimpleScript(295517L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("water", EffectType.CONTINUOUS)
+                        .scalingAura((ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                                && ctx.attribute(c) == com.ygocraft.engine.card.Attribute.WATER, ctx -> 200, ctx -> 200).build(),
+                EffectDefinition.builder("levels", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.LEVEL_MINUS_ONE, (ctx, c) -> c.data.isMonster()
+                                && (c.zone() == ZoneType.HAND || (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()))
+                                && ctx.attribute(c) == com.ygocraft.engine.card.Attribute.WATER).build())));
+
+        // Convulsion of Nature — As long as this card remains face-up on the field, both players must turn their
+        // respective Decks upside down and proceed with the current Duel. (La carte du dessus est visible par tous et
+        // on pioche par l'autre bout ; les Decks se retournent quand elle quitte le Terrain ou est annulée.)
+        add(r, new SimpleScript(62966332L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("upside_down", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.DECKS_TURNED_OVER, (ctx, c) -> false).build())));
     }
 
     private static boolean mainPhase1(EffectContext ctx) { return ctx.state().phase() == com.ygocraft.engine.phase.Phase.MAIN1; }
@@ -329,7 +350,7 @@ public final class LodScripts {
 
     private static List<CardInstance> bigDragons(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.isFaceUp() && ctx.race(m) == MonsterRace.DRAGON && m.data.monster().level() >= 5).toList();
+                .filter(m -> m.isFaceUp() && ctx.race(m) == MonsterRace.DRAGON && ctx.level(m) >= 5).toList();
     }
 
     private static List<CardInstance> spellTraps(EffectContext ctx) {
@@ -353,7 +374,7 @@ public final class LodScripts {
     /** Vos monstres du Terrain qui ont un Niveau (pas les Xyz / Lien). */
     private static List<CardInstance> levelsOnField(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.data.monster().hasLevel() && m.data.monster().level() > 0).toList();
+                .filter(m -> ctx.level(m) > 0).toList();
     }
 
     private static List<CardInstance> without(List<CardInstance> pool, CardInstance m) {
@@ -363,11 +384,11 @@ public final class LodScripts {
     }
 
     /** Un sous-ensemble (non vide si total > 0) de ces monstres a-t-il exactement ce total de Niveaux ? */
-    static boolean subsetWithLevels(List<CardInstance> monsters, int total) {
+    static boolean subsetWithLevels(EffectContext ctx, List<CardInstance> monsters, int total) {
         boolean[] reach = new boolean[total + 1];
         reach[0] = true;
         for (CardInstance m : monsters) {
-            int l = m.data.monster().level();
+            int l = ctx.level(m);
             for (int s = total; s >= l; s--) if (reach[s - l]) reach[s] = true;
         }
         return total > 0 && reach[total];

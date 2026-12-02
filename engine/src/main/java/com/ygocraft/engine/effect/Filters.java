@@ -58,6 +58,9 @@ public final class Filters {
     /** La carte source elle-même (capacités du type « ce monstre peut attaquer directement »). */
     public static CardFilter self() { return (ctx, c) -> c == ctx.source(); }
 
+    /** « Umi », ou une carte dont le nom est toujours traité comme « Umi » (A Legendary Ocean). */
+    public static boolean isUmi(com.ygocraft.engine.state.CardInstance c) { return c.data.id() == 22702055L || c.data.id() == 295517L; }
+
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }
 
     public static CardFilter race(MonsterRace first, MonsterRace... more) {

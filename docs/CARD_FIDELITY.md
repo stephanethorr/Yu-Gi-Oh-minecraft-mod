@@ -188,3 +188,33 @@ Conforme aux règles, mais peut sembler « ne pas marcher » en jeu :
   attaque sur un autre monstre.
 - **Blind Destruction** : le dé n'est lancé que pendant VOTRE Standby Phase (déclencheur obligatoire à valider).
 - **Spirit Elimination** : sans effet visible tant qu'on ne bannit pas de monstre de son Cimetière ce tour-ci.
+
+# Legacy of Darkness (LOD) — en cours (étape 24d)
+
+Lot A (24d-2, Magies) : 23 Magies scriptées et testées avec les vraies données (`LodBatchATest`, 41 scénarios ;
+`LodEngineRulesTest` pour les règles ajoutées au moteur ; `WireDuelTest` pour le réseau). Spiritual Energy Settle
+Machine est reportée aux monstres Spirit (24d-4/5).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Plusieurs effets au choix à l'activation : un bouton par effet, libellé traduit | Dragon's Gunfire |
+| Pas détruit par un effet qui le CIBLE (un effet qui ne cible pas le détruit) | Heart of Clear Water |
+| Compteur qui remplace une destruction par effet, visible des deux joueurs | Magic Reflector |
+| « A un effet qui annule les Pièges » = effet de type Jinzo actif (face recto, non annulé) | Double Snare |
+| Effets différés à la fin de la Battle Phase / à l'End Phase de CE tour, sans chaîne | After the Struggle, Super Rejuvenation |
+| Monstres passés par un calcul des dommages (attaquant et cible) | After the Struggle |
+| Sacrifices et défausses du tour par Type (Type au moment du Sacrifice, Type imprimé pour une défausse) | Super Rejuvenation |
+| Lancer de pièce rejoué à l'identique ; relancer toutes les pièces d'un lancer, une fois par tour | Second Coin Toss, Barrel Dragon |
+| Nom toujours traité comme « Umi » | A Legendary Ocean (The Legendary Fisherman) |
+| Niveau réduit en main et sur le Terrain : Sacrifices de l'Invocation Normale, Niveau envoyé au client | A Legendary Ocean |
+| Decks retournés : ordre inversé, dessus visible par tous, remis à l'endroit si la carte part ou est annulée | Convulsion of Nature |
+| Chaque joueur choisit son monstre, contrôle échangé pour de bon, positions bloquées ce tour-ci | Creature Swap |
+| Équipement réservé à un Type : détruit si le monstre change de Type | Fusion Sword Murasame Blade |
+
+Écarts connus (LOD, lot A) :
+
+- **A Legendary Ocean** : les scripts plus anciens qui lisent le Niveau imprimé (Rituels, effets « Niveau 4 ou
+  moins »…) ne voient pas la réduction ; l'Invocation Normale et les scripts LOD, si.
+- **Super Rejuvenation** : activée pendant l'End Phase elle-même, elle ne fait plus piocher (le moment est passé).
+- **Spring of Rebirth** : détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant Dragon), elle ne
+  se déclenche pas (elle n'est plus sur le Terrain).

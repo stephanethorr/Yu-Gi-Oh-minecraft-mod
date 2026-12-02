@@ -364,6 +364,9 @@ public interface EffectContext {
     /** Compteur que cette carte avait AVANT son dernier changement de zone (ex. Spear Cretin : « après avoir été retournée »). */
     int previousCardCounter(CardInstance c, String key);
 
+    /** Niveau actuel d'un monstre (A Legendary Ocean le réduit en main et sur le Terrain) ; 0 sans Niveau. */
+    int level(CardInstance c);
+
     /** Magic Reflector : la prochaine fois que cette carte devrait être détruite par un effet, un compteur est retiré à la place. */
     void addDestructionShield(CardInstance c);
 

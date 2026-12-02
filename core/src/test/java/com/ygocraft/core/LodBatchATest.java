@@ -691,4 +691,91 @@ class LodBatchATest {
         d.settle();
         assertEquals(3, d.events(com.ygocraft.engine.event.DuelEvent.CoinTossed.class).size());
     }
+
+    // ------------------------------------------------------------------ A Legendary Ocean
+
+    @Test
+    void legendaryOceanBoostsWaterAndLowersLevelsInHandAndOnTheField() {
+        RealDuel d = new RealDuel();
+        CardInstance seadra = d.hand("Spike Seadra", 0);                    // EAU Niv. 5, 1600
+        CardInstance mine = d.monster("Bottom Dweller", 0);                 // EAU Niv. 5, 1650
+        CardInstance foeWater = d.monster("Spike Seadra", 1);
+        CardInstance land = d.monster("Celtic Guardian", 0);
+        CardInstance foeHand = d.hand("Misairuzame", 1);
+        d.activate(0, d.hand("A Legendary Ocean", 0));
+        d.settle();
+        assertEquals(1850, d.e.effectiveAtk(mine));
+        assertEquals(1800, d.e.effectiveAtk(foeWater), "les monstres EAU des deux joueurs");
+        assertEquals(1400, d.e.effectiveAtk(land));
+        assertEquals(4, d.e.effectiveLevel(seadra), "Niveau réduit dans la main");
+        assertEquals(4, d.e.effectiveLevel(mine), "et sur le Terrain");
+        assertEquals(4, d.e.effectiveLevel(foeHand), "aussi dans la main adverse");
+        assertEquals(4, d.e.effectiveLevel(land), "pas EAU : inchangé");
+        // le client reçoit le Niveau actuel de SA carte en main, jamais celui de la main adverse
+        assertEquals(4, d.e.viewFor(0).cards().stream().filter(v -> v.uid() == seadra.uid).findFirst().orElseThrow().level());
+        assertEquals(0, d.e.viewFor(0).cards().stream().filter(v -> v.uid() == foeHand.uid).findFirst().orElseThrow().level());
+        // Niveau 4 : Invocation Normale SANS Sacrifice
+        d.ok(0, new Action.NormalSummon(seadra.uid, List.of()));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, seadra.zone());
+    }
+
+    @Test
+    void legendaryOceanCountsAsUmiForTheLegendaryFisherman() {
+        RealDuel d = new RealDuel();
+        CardInstance fisher = d.monster("The Legendary Fisherman", 0);
+        d.activate(0, d.hand("A Legendary Ocean", 0));
+        d.settle();
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Fissure", 1));                                // Magie : sans effet sur lui (Umi sur le Terrain)
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, fisher.zone(), "A Legendary Ocean compte comme Umi");
+    }
+
+    @Test
+    void withoutTheOceanTheLevel5NeedsATribute() {
+        RealDuel d = new RealDuel();
+        CardInstance seadra = d.hand("Spike Seadra", 0);
+        assertEquals(5, d.e.effectiveLevel(seadra));
+        assertFalse(d.submit(0, new Action.NormalSummon(seadra.uid, List.of())).accepted());
+    }
+
+    // ------------------------------------------------------------------ Convulsion of Nature
+
+    @Test
+    void convulsionOfNatureTurnsBothDecksOverAndShowsTheirTopCard() {
+        RealDuel d = new RealDuel();
+        CardInstance bottom0 = d.e.state().player(0).deck().getLast();
+        CardInstance bottom1 = d.e.state().player(1).deck().getLast();
+        assertTrue(d.e.viewFor(1).cards().stream().noneMatch(v -> v.zone() == ZoneType.DECK), "Decks cachés au départ");
+        CardInstance convulsion = d.hand("Convulsion of Nature", 0);
+        d.activate(0, convulsion);
+        d.settle();
+        for (int viewer = 0; viewer < 2; viewer++) {
+            List<com.ygocraft.engine.state.CardView> tops = d.e.viewFor(viewer).cards().stream().filter(v -> v.zone() == ZoneType.DECK).toList();
+            assertEquals(Set.of(bottom0.uid, bottom1.uid), tops.stream().map(com.ygocraft.engine.state.CardView::uid).collect(java.util.stream.Collectors.toSet()),
+                    "les anciennes cartes du dessous sont maintenant visibles par le joueur " + viewer);
+            assertTrue(tops.stream().noneMatch(com.ygocraft.engine.state.CardView::hidden));
+        }
+        d.advanceTo(2, Phase.MAIN1);
+        assertEquals(ZoneType.HAND, bottom1.zone(), "on pioche la carte visible");
+        // la carte quitte le Terrain : les Decks se retournent de nouveau
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), convulsion);
+        d.settle();
+        assertFalse(d.e.state().decksFaceUp());
+        assertTrue(d.e.viewFor(0).cards().stream().noneMatch(v -> v.zone() == ZoneType.DECK));
+    }
+
+    @Test
+    void convulsionOfNatureNegatedByImperialOrder() {
+        RealDuel d = new RealDuel();
+        d.activate(0, d.hand("Convulsion of Nature", 0));
+        d.settle();
+        assertTrue(d.e.state().decksFaceUp());
+        CardInstance order = d.setCard("Imperial Order", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, order);
+        d.settle();
+        assertFalse(d.e.state().decksFaceUp(), "effet annulé : Decks remis à l'endroit");
+    }
 }

@@ -292,12 +292,12 @@ public final class ProtocolCodec {
 
     static void writeCard(WireWriter w, CardView c) {
         w.varInt(c.uid()).varLong(c.cardId()).varInt(c.controller()).enumOrNull(c.zone()).varInt(c.sequence())
-                .enumOrNull(c.position()).bool(c.faceUp()).varInt(c.atk()).varInt(c.def());
+                .enumOrNull(c.position()).bool(c.faceUp()).varInt(c.atk()).varInt(c.def()).varInt(c.level());
     }
 
     static CardView readCard(WireReader r) {
         return new CardView(r.varInt(), r.varLong(), r.varInt(), r.enumValue(ZoneType.class), r.varInt(),
-                r.enumOrNull(BattlePosition.class), r.bool(), r.varInt(), r.varInt());
+                r.enumOrNull(BattlePosition.class), r.bool(), r.varInt(), r.varInt(), r.varInt());
     }
 
     static void writeActivatable(WireWriter w, ActivatableEffect e) {

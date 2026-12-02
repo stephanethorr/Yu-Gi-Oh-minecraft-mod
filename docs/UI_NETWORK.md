@@ -51,6 +51,10 @@ avez une carte activable. Les spectateurs reçoivent la vue `SPECTATOR` (aucune 
 2. Les événements ne contiennent que des `uid`, jamais d'ID de carte.
 3. Une carte qui retourne dans le Deck reçoit un **nouvel uid** (`DuelState.moveCard`) : sinon l'adversaire
    pourrait la reconnaître quand elle est piochée plus tard.
+4. Les cartes du Deck ne sont jamais envoyées, sauf la carte du dessus de chaque Deck quand les Decks sont retournés
+   (Convulsion of Nature, `DuelState.decksFaceUp`) : `CardView` en zone `DECK`, visible par tous.
+5. `CardView.level` (protocole 27) : Niveau ACTUEL d'un monstre visible par ce joueur (A Legendary Ocean le réduit) ;
+   0 = inconnu, le client prend alors le Niveau imprimé. Le client s'en sert pour le nombre de Sacrifices.
 
 ## 3. Session de duel (serveur)
 

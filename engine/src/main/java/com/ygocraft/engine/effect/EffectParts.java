@@ -184,6 +184,10 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_EFFECT,
         /** … ne peuvent pas être DÉTRUITES au combat (les dommages de combat sont quand même infligés) */
         CANNOT_BE_DESTROYED_BY_BATTLE,
+        /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
+        LEVEL_MINUS_ONE,
+        /** les deux Decks sont retournés : la carte du dessus est visible et on pioche par l'autre bout (Convulsion of Nature) ; filtre non utilisé */
+        DECKS_TURNED_OVER,
         /** son contrôleur peut faire relancer ses propres lancers de pièce, une fois par tour (Second Coin Toss) ; filtre non utilisé */
         MAY_REDO_COIN_TOSSES,
         /** … ne peuvent pas être détruites par un effet qui les CIBLE (Heart of Clear Water) ; un effet qui ne cible pas les détruit */

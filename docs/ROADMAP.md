@@ -245,10 +245,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         chaque case (voir « Tests » ci-dessous) : un test par interaction, et les cartes jouées avec `RealDuel`.
         - 24d : Legacy of Darkness (LOD) — 101 cartes, 86 à scripter (liste : `docs/worklists/lod.md`), découpée :
             - [x] 24d-1 : données importées (workflow « Import d'extension », branche `import/lod-2`) ; serveur : 688 cartes
-            - [ ] 24d-2 : lot A — les 24 Magies (EN COURS dans une session interactive le 2026-12-02 : voir le Journal) (Continues, Équipement, Terrain, Normales, Jeu-Rapide) : `LodScripts`
+            - [x] 24d-2 : lot A — les 24 Magies (23 faites ; Spiritual Energy Settle Machine reportée aux Spirits, 24d-4/5) (Continues, Équipement, Terrain, Normales, Jeu-Rapide) : `LodScripts`
                   (enregistré comme les autres extensions) + tests JUnit (un par interaction) + scénarios `RealDuel`
             - [ ] 24d-3 : lot B — les 21 Pièges (Continus, Normaux) + tests + scénarios `RealDuel`
-            - [ ] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests
+            - [ ] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests ; règle des
+                  monstres Spirit (retour en main à l'End Phase, pas d'Invocation Spéciale) et Spiritual Energy Settle
+                  Machine (Magie reportée du lot A)
             - [ ] 24d-5 : lot D — les 19 derniers monstres à effet + tests
             - [ ] 24d-6 : bilan LOD — `LodScriptCoverageTest` (toutes les cartes à effet ont un script), « lod » ajouté à
                   `RealDuel.SETS` et au test des 50 duels de bots, `FocusFuzzTest` vert, audit de fidélité carte par
@@ -313,6 +315,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   (corrections des 7 cartes LON + données LOD, commit 80ae55b) est prête à taguer.
 - 2026-12-02 (6 h) : 24d-2 commencée en session interactive (le propriétaire a demandé de ne pas attendre la tâche
   planifiée). Spiritual Energy Settle Machine dépend des monstres Spirit : à faire avec eux (24d-4/5).
+- 2026-12-02 (6 h 30) : 24d-2 terminée — 23 Magies LOD + mécaniques moteur (voir CARD_FIDELITY), boutons par effet,
+  protocole 27 (Niveau actuel dans CardView, dessus des Decks retournés). 450+ tests verts en local.
+  Les captures du test client ne peuvent pas être téléchargées depuis les sessions Claude (hôte d'artefacts bloqué) :
+  seules les assertions du test client sont vérifiées.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

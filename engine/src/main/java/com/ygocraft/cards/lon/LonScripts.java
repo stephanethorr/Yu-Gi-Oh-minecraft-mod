@@ -681,7 +681,7 @@ public final class LonScripts {
     private static boolean umiOnField(EffectContext ctx) {
         for (int p = 0; p < 2; p++) {
             CardInstance f = ctx.state().player(p).fieldZone();
-            if (f != null && f.isFaceUp() && f.data.id() == UMI) return true;
+            if (f != null && f.isFaceUp() && Filters.isUmi(f)) return true;   // A Legendary Ocean compte comme Umi
         }
         return false;
     }

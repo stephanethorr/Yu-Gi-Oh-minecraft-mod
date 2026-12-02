@@ -249,7 +249,7 @@ public final class DuelEngine {
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         PlayerState ps = state.player(player);
         if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
-        int required = SummonRules.tributesRequired(c.data.monster().level());
+        int required = SummonRules.tributesRequired(effectiveLevel(c));
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
         if (tributeUids.size() != required || new HashSet<>(tributeUids).size() != required) return E_TRIBUTES;
         for (int t : tributeUids) {
@@ -1842,6 +1842,7 @@ public final class DuelEngine {
             }
         }
         removeUnsupportedCards();
+        syncDecksTurnedOver();
         boolean l0 = state.player(0).lifePoints() <= 0, l1 = state.player(1).lifePoints() <= 0;
         if (l0 && l1) state.endDuel(2, "both_lp_zero");
         else if (l0) state.endDuel(1, "lp_zero");
@@ -1942,6 +1943,26 @@ public final class DuelEngine {
     }
 
     /** Une carte face recto (non Piège annulé) porte cette restriction globale (ex. Jinzo, monstre). */
+    /** Niveau actuel : Niveau imprimé, moins 1 par effet LEVEL_MINUS_ONE qui le concerne (minimum 1). */
+    public int effectiveLevel(CardInstance c) {
+        if (!c.data.isMonster() || !c.data.monster().hasLevel()) return 0;
+        int base = c.data.monster().level();
+        if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.MONSTER_ZONE) return base;
+        if (c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()) return base;
+        return Math.max(1, base - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE));
+    }
+
+    /** Convulsion of Nature : les Decks sont retournés tant qu'une telle carte est face recto (non annulée). */
+    private void syncDecksTurnedOver() {
+        boolean on = false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DECKS_TURNED_OVER) on = true;
+        }
+        state.turnDecksOver(on);
+    }
+
     private final int[] secondTossUsed = {-1, -1};                      // Second Coin Toss : n° du tour d'utilisation
 
     /** Ce joueur contrôle une carte face recto (non annulée) qui lui permet de relancer ses pièces. */
@@ -1994,10 +2015,12 @@ public final class DuelEngine {
                 CardInstance h = state.card(v.uid());
                 return new CardView(v.uid(), h.data.id(), v.controller(), v.zone(), v.sequence(), v.position(), v.faceUp(), 0, 0);
             }
-            if (v.hidden() || v.zone() != ZoneType.MONSTER_ZONE) return v;
             CardInstance c = state.card(v.uid());
+            if (!v.hidden() && v.zone() == ZoneType.HAND && c.data.isMonster())       // Niveau actuel en main (A Legendary Ocean)
+                return new CardView(v.uid(), v.cardId(), v.controller(), v.zone(), v.sequence(), v.position(), v.faceUp(), 0, 0, effectiveLevel(c));
+            if (v.hidden() || v.zone() != ZoneType.MONSTER_ZONE) return v;
             return new CardView(v.uid(), v.cardId(), v.controller(), v.zone(), v.sequence(), v.position(),
-                    v.faceUp(), effectiveAtk(c), effectiveDef(c));
+                    v.faceUp(), effectiveAtk(c), effectiveDef(c), effectiveLevel(c));
         }).toList();
         return new DuelView(raw.viewer(), raw.turnNumber(), raw.turnPlayer(), raw.phase(), raw.lifePoints(),
                 raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers());
@@ -2141,6 +2164,8 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
         }
+
+        @Override public int level(CardInstance c) { return effectiveLevel(c); }
 
         @Override public void addDestructionShield(CardInstance c) {
             if (c.zone().isOnField()) setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) + 1);

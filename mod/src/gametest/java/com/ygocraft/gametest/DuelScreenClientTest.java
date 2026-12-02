@@ -1284,6 +1284,32 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             throw new AssertionError("Deux effets : boutons " + twoEffects);
         ctx.takeScreenshot("16b_deux_effets_une_carte");
 
+        // LOD : Convulsion of Nature (carte du dessus des deux Decks visible) et A Legendary Ocean (Niveau 5 → 4 en main :
+        // le serveur envoie le Niveau actuel, l'Invocation ne demande alors aucun Sacrifice)
+        long spikeSeadra = 85326399L;
+        var deckTops = new java.util.ArrayList<>(cards);
+        deckTops.add(fakeCard(9041, blueEyes, me, com.ygocraft.engine.state.ZoneType.DECK, 0));
+        deckTops.add(fakeCard(9042, darkMagician, opp, com.ygocraft.engine.state.ZoneType.DECK, 0));
+        deckTops.add(new com.ygocraft.engine.state.CardView(9043, spikeSeadra, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
+                null, true, 0, 0, 4));
+        ctx.runOnClient(mc -> {
+            ((DuelScreen) mc.gui.screen()).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    java.util.List.of(8000, 8000), java.util.List.of(2, 1), java.util.List.of(30, 30), java.util.List.of(0, 0),
+                    deckTops, java.util.List.of(), java.util.List.of()), java.util.List.of()));
+            YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of()));
+        });
+        ctx.waitTicks(10);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9043));
+        ctx.waitTicks(10);
+        var oceanButtons = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
+        if (!oceanButtons.contains("ygocraft.ui.action.summon"))
+            throw new AssertionError("Niveau 4 (réduit) : bouton d'Invocation attendu, boutons " + oceanButtons);
+        int tributesNeeded = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testTributesNeeded(9043));
+        if (tributesNeeded != 0) throw new AssertionError("Niveau réduit à 4 : " + tributesNeeded + " Sacrifice(s) demandé(s) au lieu de 0");
+        ctx.takeScreenshot("16c_decks_retournes_niveau_reduit");
+
         // longues listes (Type, nom de carte déclaré) : panneau avec recherche ; zones Monstre bloquées
         ctx.runOnClient(mc -> {
             ((DuelScreen) mc.gui.screen()).testClearOverlays();

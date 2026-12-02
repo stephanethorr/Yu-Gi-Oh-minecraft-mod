@@ -130,7 +130,9 @@ class FocusFuzzTest {
                 if (c == null || v.cardId() == CardView.HIDDEN || c.controller() == viewer) continue;
                 boolean secret = c.zone() == ZoneType.HAND || c.zone() == ZoneType.DECK
                         || (c.zone().isOnField() && !c.isFaceUp()) || (c.zone() == ZoneType.BANISHED && !c.isFaceUp());
-                if (secret && c.zone() != ZoneType.HAND)
+                boolean deckTopShown = c.zone() == ZoneType.DECK && e.state().decksFaceUp()     // Convulsion of Nature
+                        && e.state().player(c.owner).deck().getFirst() == c;
+                if (secret && c.zone() != ZoneType.HAND && !deckTopShown)
                     problems.add("seed " + seed + " : carte cachée visible par " + viewer + " : " + c + " en " + c.zone());
             }
         }
