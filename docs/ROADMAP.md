@@ -293,7 +293,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               cartes possédées vérifiées) ; fond du duel transparent (réglage) ; touche « retour à la réalité »
               (bandeau + mini-terrain, le duel continue) ; aucun défi pendant un duel.
               (Feu vert pour 24e donné par le propriétaire le 2026-12-02 à 14 h 13.)
-        - [ ] 24e : Pharaonic Guardian (PGD) — 105 cartes, 101 à scripter (liste : `docs/worklists/pgd.md`), découpée.
+        - [x] 24e : Pharaonic Guardian (PGD) — 105 cartes, 101 à scripter (liste : `docs/worklists/pgd.md`), découpée.
               Feu vert du propriétaire donné le 2026-12-02 (14 h 13) ; à la fin : bilan + liste de cartes interdites /
               limitées conseillée (`docs/banlists/`), puis on enchaîne sur 24f sans pause (demande du propriétaire, 14 h 50).
             - [x] 24e-1 : données importées (workflow « Import d'extension », branche `import/pgd-3`) ; serveur : 796 cartes
@@ -337,7 +337,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Cimetière insensible à Necrovalley), A Man with Wdjat et Cobraman Sakuzy (regarder des cartes Posées),
                   Spirit Reaper (détruit après un effet qui le cible), Lava Golem (Invoqué sur le Terrain adverse en
                   Sacrifiant 2 monstres adverses) + tests
-            - [ ] 24e-6 : bilan PGD — `PgdScriptCoverageTest` (toutes les cartes à effet ont un script), « pgd » dans les
+            - [x] 24e-6 : bilan PGD — `PgdScriptCoverageTest` (toutes les cartes à effet ont un script), « pgd » dans les
                   50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites conseillée (`docs/banlists/after-pgd.md`
                   + config serveur), pré-version
         - [ ] 24f : Magician's Force (MFC)
@@ -510,6 +510,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Necrovalley), A Man with Wdjat et Cobraman Sakuzy (cartes Posées regardées par leur seul joueur), Spirit Reaper
   (détruit après un effet qui le ciblait), Lava Golem (procédure vers le Terrain adverse ; l'écran propose les monstres
   adverses). Tests : `PgdBatchDBisTest` (13), test du vrai client.
+- 2026-12-02 (23 h 45) : 24e-6 — bilan PGD (commit a2d4c26, CI verte). **PGD terminée** : les 101 cartes à effet ont un
+  script (`PgdScriptCoverageTest`), PGD se débloque donc à sa date ; 50 duels de bots avec les 7 extensions ; fuzz PGD
+  (nouveau) et toutes cartes : 600 + 600 duels sans anomalie en local (le fuzz « toutes cartes » faisait trop peu
+  d'essais pour Book of Life : corrigé). 140 scénarios `RealDuel` pour PGD (`PgdBatchATest` à `PgdBatchDBisTest`).
+  Liste conseillée `docs/banlists/after-pgd.md`, reprise dans la config par défaut et l'exemple : Mirage of Nightmare
+  interdite (pioche gratuite avec Emergency Provisions) ; Ring of Destruction, Reckless Greed, Metamorphosis, Spirit
+  Reaper, Trap Dustshoot, Lava Golem limitées ; Book of Moon, Reasoning, Don Zaloog, Gravekeeper's Spy, Different
+  Dimension Capsule, Dice Jar semi-limitées. Prochaine étape : 24f (MFC), à découper (import des données d'abord).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
