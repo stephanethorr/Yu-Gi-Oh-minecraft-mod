@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PGD",
+  "name": {
+    "en": "Pharaonic Guardian"
+  },
+  "release_date": "2003-07-18",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 108,
+  "cards": "ygocraft:cards/pgd.json",
+  "boosters": [
+    "ygocraft:pgd_classic"
+  ],
+  "cover_card": 83555666
+}

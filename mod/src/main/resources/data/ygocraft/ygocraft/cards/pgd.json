@@ -1,0 +1,2327 @@
+{
+  "format": 1,
+  "set": "PGD",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-02",
+  "cards": [
+    {
+      "id": 83555666,
+      "set_number": "PGD-000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ring of Destruction",
+        "fr": "Anneau de Destruction"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's turn: Target 1 face-up monster your opponent controls whose ATK is less than or equal to their LP; destroy that face-up monster, and if you do, take damage equal to its original ATK, then inflict damage to your opponent, equal to the damage you took. You can only activate 1 \"Ring of Destruction\" per turn.",
+        "fr": "Durant le tour de votre adversaire : ciblez 1 monstre face recto contrôlé par votre adversaire dont l'ATK est inférieure ou égale à ses LP ; détruisez le monstre face recto, et si vous le faites, recevez des dommages égaux à son ATK d'origine, puis infligez des dommages à votre adversaire égaux aux dommages que vous avez reçus. Vous ne pouvez activer qu'1 \"Anneau de Destruction\" par tour."
+      },
+      "image": {
+        "id": 83555666
+      }
+    },
+    {
+      "id": 17192817,
+      "set_number": "PGD-001",
+      "rarity": "common",
+      "name": {
+        "en": "Molten Behemoth"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 5,
+      "atk": 1000,
+      "def": 2200,
+      "text": {
+        "en": "A giant born from magma, it attacks with a magma punch."
+      },
+      "image": {
+        "id": 17192817
+      }
+    },
+    {
+      "id": 4035199,
+      "set_number": "PGD-002",
+      "rarity": "common",
+      "name": {
+        "en": "Shapesnatch",
+        "fr": "Agrippe-Forme"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 5,
+      "atk": 1200,
+      "def": 1700,
+      "text": {
+        "en": "A bow tie with horrible power, it attacks an opponent by controlling others.",
+        "fr": "''Un arc chargé d'une horrible puissance, il attaque un adversaire en contrôlant les autres.''\n"
+      },
+      "image": {
+        "id": 4035199
+      }
+    },
+    {
+      "id": 31242786,
+      "set_number": "PGD-003",
+      "rarity": "common",
+      "name": {
+        "en": "Souleater"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fish",
+      "level": 4,
+      "atk": 1200,
+      "def": 0,
+      "text": {
+        "en": "A living wonder of mystery."
+      },
+      "image": {
+        "id": 31242786
+      }
+    },
+    {
+      "id": 83986578,
+      "set_number": "PGD-004",
+      "rarity": "rare",
+      "name": {
+        "en": "King Tiger Wanghu",
+        "fr": "Tigre-Roi Wanghu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "When a monster(s) with 1400 or less ATK is Normal Summoned or Special Summoned: Destroy those monsters with 1400 or less ATK. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Lorsqu'un ou plusieurs monstres avec max. 1400 ATK sont Invoqués Normalement ou Spécialement : détruisez ces monstres avec max. 1400 ATK. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 83986578
+      }
+    },
+    {
+      "id": 45547649,
+      "set_number": "PGD-005",
+      "rarity": "common",
+      "name": {
+        "en": "Birdface",
+        "fr": "Visage d'Oiseau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can add 1 \"Harpie Lady\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez ajouter 1 \"Dame Harpie\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 45547649
+      }
+    },
+    {
+      "id": 82642348,
+      "set_number": "PGD-006",
+      "rarity": "common",
+      "name": {
+        "en": "Kryuel",
+        "fr": "Kryuel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1000,
+      "def": 1700,
+      "text": {
+        "en": "When this card is sent to the Graveyard as a result of battle, toss a coin and call it. If you call it right, destroy 1 monster on your opponent's side of the field.",
+        "fr": "Lorsque cette carte est envoyée dans le Cimetière à l'issue d'un combat, prenez une pièce et jouez à pile ou face. Si vous gagnez, détruisez 1 monstre sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 82642348
+      }
+    },
+    {
+      "id": 42364374,
+      "set_number": "PGD-007",
+      "rarity": "common",
+      "name": {
+        "en": "Arsenal Bug",
+        "fr": "Insecte Arsenal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "If you control no other Insect-Type monsters, this card's ATK and DEF become 1000.",
+        "fr": "Si vous ne contrôlez aucun autre monstre de Type Insecte, l'ATK/DEF de cette carte deviennent 1000."
+      },
+      "image": {
+        "id": 42364374
+      }
+    },
+    {
+      "id": 17214465,
+      "set_number": "PGD-008",
+      "rarity": "short_print",
+      "name": {
+        "en": "Maiden of the Aqua",
+        "fr": "Servante de l'Aqua"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 700,
+      "def": 2000,
+      "text": {
+        "en": "As long as this card remains face-up on the field, the field is treated as \"Umi\" (however there is no increasing or decreasing of ATK/DEF due to \"Umi\"'s effect). If there is an active Field Spell Card on the field, this effect is not applied.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, le Terrain est traité comme \"Umi\" (il n'y a cependant pas d'augmentation ou de diminution de l' ATK/DEF due à l'effet de \"Umi\"). S'il y a une Carte Magie de Terrain active sur le Terrain, cet effet ne s'applique pas."
+      },
+      "image": {
+        "id": 17214465
+      }
+    },
+    {
+      "id": 5257687,
+      "set_number": "PGD-009",
+      "rarity": "rare",
+      "name": {
+        "en": "Jowls of Dark Demise",
+        "fr": "Mâchoires de la Sombre Mort"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 2,
+      "atk": 200,
+      "def": 100,
+      "text": {
+        "en": "FLIP: Take control of 1 monster on your opponent's side of the field until the end of the turn that this card's effect is activated. When the controlled monster attacks, it can attack your opponent's Life Points directly.",
+        "fr": "FLIP : Prenez le contrôle d'1 monstre de votre adversaire jusqu'à la fin de ce tour. Lorsque le monstre contrôlé attaque, il peut attaquer directement les Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 5257687
+      }
+    },
+    {
+      "id": 44913552,
+      "set_number": "PGD-010",
+      "rarity": "common",
+      "name": {
+        "en": "Timeater",
+        "fr": "Mangeur de Temps"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "If this card destroys an opponent's monster by battle: Your opponent skips their next Main Phase 1.",
+        "fr": "Si cette carte détruit un monstre de l'adversaire au combat : votre adversaire saute sa prochaine Main Phase 1.\n"
+      },
+      "image": {
+        "id": 44913552
+      }
+    },
+    {
+      "id": 70307656,
+      "set_number": "PGD-011",
+      "rarity": "common",
+      "name": {
+        "en": "Mucus Yolk",
+        "fr": "Vitelline"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "aqua",
+      "level": 3,
+      "atk": 0,
+      "def": 100,
+      "text": {
+        "en": "This card can attack your opponent's Life Points directly. Each time this card inflicts Battle Damage to your opponent's Life Points, increase the ATK of this card by 1000 points during your next Standby Phase. The ATK increase lasts as long as this card remains face-up on the field.",
+        "fr": "Cette carte peut attaquer directement les Life Points de votre adversaire. À chaque fois que cette carte inflige des dommages de combat aux Life Points de votre adversaire, augmentez l'ATK de cette carte de 1000 points durant votre prochaine Standby Phase. L'augmentation d'ATK dure tant que cette carte reste face recto sur le Terrain."
+      },
+      "image": {
+        "id": 70307656
+      }
+    },
+    {
+      "id": 2792265,
+      "set_number": "PGD-012",
+      "rarity": "common",
+      "name": {
+        "en": "Servant of Catabolism",
+        "fr": "Serviteur du Catabolisme"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "aqua",
+      "level": 3,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "This monster may attack your opponent's Life Points directly.",
+        "fr": "Ce monstre peut attaquer directement les Life Points de votre adversaire.\n"
+      },
+      "image": {
+        "id": 2792265
+      }
+    },
+    {
+      "id": 75285069,
+      "set_number": "PGD-013",
+      "rarity": "rare",
+      "name": {
+        "en": "Moisture Creature",
+        "fr": "Créature de la Buée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 9,
+      "atk": 2800,
+      "def": 2900,
+      "text": {
+        "en": "If you Tribute Summon this monster by Tributing 3 monsters on the field, destroy all Spell and Trap Cards on your opponent's side of the field.",
+        "fr": "Vous pouvez Sacrifier 3 monstres pour Invoquer par Sacrifice (mais pas Poser) cette carte. Si elle est Invoquée de cette façon : détruisez toutes les Magies/Pièges contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 75285069
+      }
+    },
+    {
+      "id": 80233946,
+      "set_number": "PGD-014",
+      "rarity": "rare",
+      "name": {
+        "en": "Gora Turtle",
+        "fr": "Tortue Gora"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1100,
+      "def": 1100,
+      "text": {
+        "en": "As long as this card remains face-up on the field, monsters with an ATK equal to 1900 or more cannot declare an attack.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, les monstres avec une ATK de 1900 ou plus ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 80233946
+      }
+    },
+    {
+      "id": 16222645,
+      "set_number": "PGD-015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sasuke Samurai",
+        "fr": "Samouraï Sasuke"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 2,
+      "atk": 500,
+      "def": 800,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a face-down Defense Position monster: Destroy that face-down monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face verso : détruisez le monstre face verso."
+      },
+      "image": {
+        "id": 16222645
+      }
+    },
+    {
+      "id": 43716289,
+      "set_number": "PGD-016",
+      "rarity": "common",
+      "name": {
+        "en": "Poison Mummy",
+        "fr": "Momie Venimeuse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "FLIP: Inflict 500 damage to your opponent.",
+        "fr": "FLIP : Inflige 500 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 43716289
+      }
+    },
+    {
+      "id": 89111398,
+      "set_number": "PGD-017",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dark Dust Spirit",
+        "fr": "Esprit de Poussière des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: Destroy all other face-up monsters on the field.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Lorsque cette carte est Invoquée Normalement ou retournée face recto : détruisez tous les autres monstres face recto sur le Terrain."
+      },
+      "image": {
+        "id": 89111398
+      }
+    },
+    {
+      "id": 16509093,
+      "set_number": "PGD-018",
+      "rarity": "common",
+      "name": {
+        "en": "Royal Keeper",
+        "fr": "Garde Royal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1600,
+      "def": 1700,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card is flipped face-up, it gains 300 ATK and DEF until the end of the turn. (If attacked, this effect resolves after damage calculation.)",
+        "fr": "Une fois par tour, vous pouvez tourner cette carte en Position de Défense face verso. Lorsque cette carte est retournée face recto, elle gagne 300 points d'ATK et de DEF jusqu'à la fin du tour (si elle est attaquée, cet effet se résout après le calcul des dommages)."
+      },
+      "image": {
+        "id": 16509093
+      }
+    },
+    {
+      "id": 42994702,
+      "set_number": "PGD-019",
+      "rarity": "rare",
+      "name": {
+        "en": "Wandering Mummy",
+        "fr": "Momie Errante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "You can flip this card into face-down Defense Position once per turn during your Main Phase. After you use this effect, rearrange the face-down Defense Position monsters in your Main Monster Zones, then return them in face-down Defense Position.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Après avoir utilisé cet effet, mélangez tous les monstres en Position de Défense face verso de votre Terrain et remettez-les en Position de Défense face verso sur votre Terrain."
+      },
+      "image": {
+        "id": 42994702
+      }
+    },
+    {
+      "id": 88989706,
+      "set_number": "PGD-020",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Great Dezard",
+        "fr": "Grand Dezard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 1900,
+      "def": 2300,
+      "text": {
+        "en": "When this monster destroys the following number of monsters as a result of battle, the following effects are activated in order:\nOne: As long as this card remains face-up on the field, negate the activation and effects of all Spell and Trap Cards that target this card and destroy them.\nTwo: You can Special Summon 1 \"Fushioh Richie\" from your hand or your Deck by Tributing this card during your Main Phase.",
+        "fr": "Les effets suivants sont activés consécutivement, lorsque ce monstre détruit le nombre de monstres indiqué ci-après à l'issue d'un combat:\nUn : Tant que cette carte reste face recto sur le Terrain, annulez l'activation et les effets de toutes les Cartes Magie et Piège qui désignent cette carte comme cible, et détruisez-les.\nDeux : Vous pouvez faire l'Invocation Spéciale d'1 \"Fushioh Richie\" depuis votre main ou votre Deck en sacrifiant cette carte durant votre Main Phase."
+      },
+      "image": {
+        "id": 88989706
+      }
+    },
+    {
+      "id": 15383415,
+      "set_number": "PGD-021",
+      "rarity": "common",
+      "name": {
+        "en": "Swarm of Scarabs",
+        "fr": "Nuée de Scarabées"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 3,
+      "atk": 500,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Target 1 monster your opponent controls; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 15383415
+      }
+    },
+    {
+      "id": 41872150,
+      "set_number": "PGD-022",
+      "rarity": "common",
+      "name": {
+        "en": "Swarm of Locusts",
+        "fr": "Nuée de Sauterelles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Target 1 Spell/Trap Card your opponent controls; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 41872150
+      }
+    },
+    {
+      "id": 78266168,
+      "set_number": "PGD-023",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Axe Mummy",
+        "fr": "Momie à la Hache Géante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 5,
+      "atk": 1700,
+      "def": 2000,
+      "text": {
+        "en": "You can flip this card into face-down Defense Position once per turn during your Main Phase. If the ATK of a monster on your opponent's side of the field that attacks this card in face-down Defense Position is lower than the DEF of this monster, the attacking monster is destroyed.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Lorsque l'ATK d'un monstre de votre adversaire qui attaque cette carte en Position de Défense est inférieure à la DEF de ce monstre, le monstre attaquant est détruit."
+      },
+      "image": {
+        "id": 78266168
+      }
+    },
+    {
+      "id": 14261867,
+      "set_number": "PGD-024",
+      "rarity": "common",
+      "name": {
+        "en": "8-Claws Scorpion",
+        "fr": "Scorpion aux 8 Pinces"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 2,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card attacks an opponent's face-down Defense Position monster, this card's ATK becomes 2400 during damage calculation only.",
+        "fr": "Une fois par tour, vous pouvez retourner cette carte en Position de Défense face verso. Lorsque cette carte attaque un monstre adverse en Position de Défense face verso, l'ATK de cette carte devient 2400 durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 14261867
+      }
+    },
+    {
+      "id": 40659562,
+      "set_number": "PGD-025",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Guardian Sphinx",
+        "fr": "Sphinx Gardien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1700,
+      "def": 2400,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Return all monsters your opponent controls to the hand.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est Invoquée par Flip : renvoyez tous les monstres contrôlés par votre adversaire à la main."
+      },
+      "image": {
+        "id": 40659562
+      }
+    },
+    {
+      "id": 77044671,
+      "set_number": "PGD-026",
+      "rarity": "rare",
+      "name": {
+        "en": "Pyramid Turtle",
+        "fr": "Tortue Pyramide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Zombie monster with 2000 or less DEF from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre Zombie avec max. 2000 DEF depuis votre Deck."
+      },
+      "image": {
+        "id": 77044671
+      }
+    },
+    {
+      "id": 3549275,
+      "set_number": "PGD-027",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dice Jar",
+        "fr": "Jarre Dés"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "rock",
+      "level": 3,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "FLIP: Both players roll a six-sided die. The player with the lower result takes damage equal to their opponent's roll x 500. However, if the winner rolled a 6, the loser takes 6000 damage. If the rolls are the same, both players roll again.",
+        "fr": "FLIP : Chaque joueur lance un dé à six faces. Le joueur avec le résultat le plus faible reçoit des dommages égaux au résultat de son adversaire x 500. Cependant, si le résultat du gagnant est 6, le perdant reçoit 6000 points de dommages. Si les résultats sont les mêmes, chaque joueur relance le dé."
+      },
+      "image": {
+        "id": 3549275
+      }
+    },
+    {
+      "id": 40933924,
+      "set_number": "PGD-028",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dark Scorpion Burglars",
+        "fr": "Pilleurs du Scorpion Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent: Your opponent sends 1 Spell Card from their Deck to the Graveyard.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : votre adversaire envoie 1 Carte Magie depuis son Deck au Cimetière."
+      },
+      "image": {
+        "id": 40933924
+      }
+    },
+    {
+      "id": 76922029,
+      "set_number": "PGD-029",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Don Zaloog",
+        "fr": "Don Zaloog"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1500,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can activate 1 of these effects;\r\n● Discard 1 random card from their hand.\r\n● Send the top 2 cards of their Deck to the GY.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez activer 1 de ces effets ;\n●Défaussez-lui 1 carte au hasard.\n●Envoyez les 2 cartes du dessus de son Deck au Cimetière."
+      },
+      "image": {
+        "id": 76922029
+      }
+    },
+    {
+      "id": 2326738,
+      "set_number": "PGD-030",
+      "rarity": "common",
+      "name": {
+        "en": "Des Lacooda",
+        "fr": "Des Lacooda"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 3,
+      "atk": 500,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Draw 1 card.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : piochez 1 carte."
+      },
+      "image": {
+        "id": 2326738
+      }
+    },
+    {
+      "id": 39711336,
+      "set_number": "PGD-031",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fushioh Richie",
+        "fr": "Fushioh Richie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 7,
+      "atk": 2600,
+      "def": 2900,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned from your hand or your Deck by Tributing 1 \"Great Dezard\" that has fulfilled the condition. You can flip this card into face-down Defense Position once per turn during your Main Phase. As long as this monster remains face-up on the field, negate the activation and effects of all Spell and Trap Cards that target this card and destroy them. When this card is flipped face-up, you can Special Summon 1 Zombie-Type monster from your Graveyard.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée que par Invocation Spéciale depuis votre main ou votre Deck en sacrificiant 1 \"Grand Dezard\" qui a rempli les conditions. Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Tant que ce monstre reste face recto sur le Terrain, annulez l'activation et les effets de toutes les Cartes Magie et Piège qui désignent cette carte comme cible, et détruisez-les. Lorsque cette carte est retournée face recto, vous pouvez faire l'Invocation Spéciale d'1 monstre de Type Zombie depuis votre Cimetière."
+      },
+      "image": {
+        "id": 39711336
+      }
+    },
+    {
+      "id": 75109441,
+      "set_number": "PGD-032",
+      "rarity": "common",
+      "name": {
+        "en": "Cobraman Sakuzy"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 3,
+      "atk": 800,
+      "def": 1400,
+      "text": {
+        "en": "You can flip this card into face-down Defense Position once per turn during your Main Phase. When this card is flipped face-up, look at all Set Spell and Trap Cards on your opponent's side of the field and then return them to their original position."
+      },
+      "image": {
+        "id": 75109441
+      }
+    },
+    {
+      "id": 2204140,
+      "set_number": "PGD-033",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Book of Life",
+        "fr": "Le Livre de la Vie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Zombie monster in your GY and 1 monster in your opponent's GY; Special Summon the first target, also banish the second target.",
+        "fr": "Ciblez 1 monstre Zombie dans votre Cimetière et 1 monstre dans le Cimetière de votre adversaire ; Invoquez Spécialement la première cible, et aussi, bannissez la seconde cible."
+      },
+      "image": {
+        "id": 2204140
+      }
+    },
+    {
+      "id": 38699854,
+      "set_number": "PGD-034",
+      "rarity": "short_print",
+      "name": {
+        "en": "Book of Taiyou",
+        "fr": "Le Livre de Taiyou"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Flip 1 face-down monster on the field into face-up Attack Position.",
+        "fr": "Retournez 1 monstre face verso sur le Terrain, en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 38699854
+      }
+    },
+    {
+      "id": 14087893,
+      "set_number": "PGD-035",
+      "rarity": "rare",
+      "name": {
+        "en": "Book of Moon",
+        "fr": "Le Livre de la Lune"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; change that target to face-down Defense Position.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 14087893
+      }
+    },
+    {
+      "id": 41482598,
+      "set_number": "PGD-036",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mirage of Nightmare",
+        "fr": "Mirage du Cauchemar"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during your opponent's Standby Phase: Draw cards until you have 4 cards in your hand. If you do, during your next Standby Phase after that: Randomly discard the same number of cards you drew (or your entire hand, if you do not have enough cards).",
+        "fr": "Une fois par tour, durant la Standby Phase de votre adversaire : piochez des cartes jusqu'à en avoir 4 dans votre main. Si vous le faites, durant votre prochaine Standby Phase après ça : défaussez au hasard le même nombre de cartes que vous avez piochées (ou toute votre main si vous n'avez pas assez de cartes)."
+      },
+      "image": {
+        "id": 41482598
+      }
+    },
+    {
+      "id": 77876207,
+      "set_number": "PGD-037",
+      "rarity": "common",
+      "name": {
+        "en": "Secret Pass to the Treasures",
+        "fr": "Passage Secret vers les Trésors"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up monster with an ATK equal to 1000 points or less on your side of the field. During the turn this card is activated, the selected monster can attack your opponent's Life Points directly.",
+        "fr": "Sélectionnez 1 monstre face recto avec une ATK de 1000 points ou moins sur votre Terrain. Durant ce tour le monstre sélectionné peut attaquer directement les Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 77876207
+      }
+    },
+    {
+      "id": 4861205,
+      "set_number": "PGD-038",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Mummy",
+        "fr": "L'Appel de la Momie"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Zombie monster from your hand. You must control no monsters to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre Zombie depuis votre main. Vous ne devez contrôler aucun monstre pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 4861205
+      }
+    },
+    {
+      "id": 40350910,
+      "set_number": "PGD-039",
+      "rarity": "common",
+      "name": {
+        "en": "Timidity",
+        "fr": "Timidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Neither player can destroy Set Spell and Trap Cards on the field until your opponent's next End Phase.",
+        "fr": "Aucun joueur ne peut détruire de Carte Magie ou Piège Posée sur le Terrain jusqu'à la End Phase du prochain tour de votre adversaire."
+      },
+      "image": {
+        "id": 40350910
+      }
+    },
+    {
+      "id": 76754619,
+      "set_number": "PGD-040",
+      "rarity": "common",
+      "name": {
+        "en": "Pyramid Energy",
+        "fr": "Énergie de la Pyramide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "You can select and activate 1 of the following effects:\n● Increase the ATK of all face-up monsters on your side of the field by 200 points until the End Phase of the turn this card is activated.\n● Increase the DEF of all face-up monsters on your side of the field by 500 points until the End Phase of the turn this card is activated.",
+        "fr": "Vous pouvez sélectionner et activer 1 des effets suivants :\n ● Augmentez l'ATK de tous les monstres face recto sur votre Terrain de 200 points jusqu'à la End Phase de ce tour.\n ● Augmentez la DEF de tous les monstres face recto sur votre Terrain de 500 points jusqu'à la End Phase de ce tour."
+      },
+      "image": {
+        "id": 76754619
+      }
+    },
+    {
+      "id": 3149764,
+      "set_number": "PGD-041",
+      "rarity": "common",
+      "name": {
+        "en": "Tutan Mask",
+        "fr": "Masque de Tutan"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card is activated that targets exactly 1 Zombie monster on the field (and no other cards): Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie/Piège qui cible exactement 1 monstre Zombie sur le Terrain (et aucune autre carte) est activée : annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 3149764
+      }
+    },
+    {
+      "id": 39537362,
+      "set_number": "PGD-042",
+      "rarity": "short_print",
+      "name": {
+        "en": "Ordeal of a Traveler",
+        "fr": "Ordalie du Voyageur"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Your opponent chooses 1 random card in your hand and calls the type of the card (Monster, Spell, or Trap), and if they call it wrong, return the attacking monster to the hand.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : votre adversaire choisit 1 carte au hasard dans votre main et devine le type de carte (Monstre, Magie ou Piège), et s'il a mal deviné, renvoyez le monstre attaquant à la main."
+      },
+      "image": {
+        "id": 39537362
+      }
+    },
+    {
+      "id": 76532077,
+      "set_number": "PGD-043",
+      "rarity": "common",
+      "name": {
+        "en": "Bottomless Shifting Sand",
+        "fr": "Sables Mouvants Insondables"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "At the end of your opponent's turn, destroy the face-up monster(s) with the highest ATK on the field. During your own Standby Phase, if you have 4 or less cards in your hand, this card is destroyed.",
+        "fr": "À la fin du tour de votre adversaire, détruisez-le(s) monstre(s) face recto avec l'ATK la plus élevée sur le Terrain. Durant votre Standby Phase, si vous avez 4 cartes ou moins dans votre main, cette carte est détruite."
+      },
+      "image": {
+        "id": 76532077
+      }
+    },
+    {
+      "id": 2926176,
+      "set_number": "PGD-044",
+      "rarity": "rare",
+      "name": {
+        "en": "Curse of Royal",
+        "fr": "Malédiction du Roi"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Negate the activation and the effect of a Spell or Trap Card that includes the effect of destroying 1 Spell or Trap Card and destroy it.",
+        "fr": "Annulez l'activation d'une Carte Magie ou Piège qui inclut comme effet la destruction d'1 Carte Magie ou Piège et détruisez-la."
+      },
+      "image": {
+        "id": 2926176
+      }
+    },
+    {
+      "id": 38411870,
+      "set_number": "PGD-045",
+      "rarity": "common",
+      "name": {
+        "en": "Needle Ceiling",
+        "fr": "Plafond de Piques"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When there are 4 or more monsters on the field: Destroy all face-up monsters.",
+        "fr": "Lorsqu'il y a min. 4 monstres sur le Terrain : détruisez tous les monstres face recto."
+      },
+      "image": {
+        "id": 38411870
+      }
+    },
+    {
+      "id": 65810489,
+      "set_number": "PGD-046",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Statue of the Wicked",
+        "fr": "Statue du Maléfique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When this face-down card is destroyed and sent to the Graveyard, Special Summon 1 \"Wicked Token\" (Fiend-Type/DARK/Level 4/ATK 1000/DEF 1000) on your side of the field.",
+        "fr": "Si cette carte Posée est détruite et envoyée au Cimetière : Invoquez Spécialement 1 \"Jeton Nuisible\" (Démon/TÉNÈBRES/Niveau 4/ATK 1000/DEF 1000)."
+      },
+      "image": {
+        "id": 65810489
+      }
+    },
+    {
+      "id": 1804528,
+      "set_number": "PGD-047",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dark Coffin",
+        "fr": "Cercueil des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When this face-down card is destroyed and sent to the Graveyard, your opponent selects and executes 1 of the following effects:\n● Discard 1 random card in their hand.\n● Select 1 monster on their side of the field and destroy it.",
+        "fr": "Lorsque cette carte face verso est détruite et envoyée au Cimetière, votre adversaire doit sélectionner et exécuter 1 des effets suivants :\n ● Défausser au hasard 1 carte de sa main.\n ● Sélectionner 1 monstre sur son Terrain et le détruire."
+      },
+      "image": {
+        "id": 1804528
+      }
+    },
+    {
+      "id": 38299233,
+      "set_number": "PGD-048",
+      "rarity": "common",
+      "name": {
+        "en": "Needle Wall",
+        "fr": "Mur de Piques"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per turn, during your Standby Phase: Roll a six-sided die. Treat your opponent's Main Monster Zones as numbers 1-5, counting from your right, and destroy the monster that is in the same Main Monster Zone as the result. If the result is 6, roll again.",
+        "fr": "Une fois par tour, durant votre Standby Phase : lancez un dé à six faces. Numérotez les Zones Carte Monstre de votre adversaire de 1 à 5 en partant de votre droite, et détruisez le monstre qui est dans la même Zone Carte Monstre que le résultat. Si le résultat est 6, relancez le dé."
+      },
+      "image": {
+        "id": 38299233
+      }
+    },
+    {
+      "id": 64697231,
+      "set_number": "PGD-049",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Dustshoot",
+        "fr": "Chausse-Trape"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only if your opponent has 4 or more cards in their hand. Look at your opponent's hand, select 1 Monster Card in it, and return that card to its owner's Deck.",
+        "fr": "Activable uniquement lorsque votre adversaire a 4 cartes ou plus dans sa main. Regardez sa main, sélectionnez-y 1 Carte Monstre et renvoyez cette carte dans le Deck de son propriétaire."
+      },
+      "image": {
+        "id": 64697231
+      }
+    },
+    {
+      "id": 1082946,
+      "set_number": "PGD-050",
+      "rarity": "common",
+      "name": {
+        "en": "Pyro Clock of Destiny",
+        "fr": "Horloge Pyro de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Move the turn count forward by 1 turn. The turn in which this card is activated continues as normal.",
+        "fr": "Avancez le décompte des tours de 1. Le tour de l'activation de cette carte se poursuit normalement.\n"
+      },
+      "image": {
+        "id": 1082946
+      }
+    },
+    {
+      "id": 37576645,
+      "set_number": "PGD-051",
+      "rarity": "rare",
+      "name": {
+        "en": "Reckless Greed",
+        "fr": "Avidité Téméraire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Draw 2 cards and skip your next 2 Draw Phases.",
+        "fr": "Piochez 2 cartes et sautez vos 2 prochaines Draw Phases."
+      },
+      "image": {
+        "id": 37576645
+      }
+    },
+    {
+      "id": 63571750,
+      "set_number": "PGD-052",
+      "rarity": "rare",
+      "name": {
+        "en": "Pharaoh's Treasure",
+        "fr": "Trésor du Pharaon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Shuffle this card face-up into your Deck. If you draw this face-up card that was added to the Deck by this effect: Send it to the GY, then target 1 card in your GY, except this card; add that target to your hand.",
+        "fr": "Mélangez face recto cette carte dans votre Deck. Si vous piochez cette carte face recto qui a été ajoutée au Deck par cet effet : envoyez-la au Cimetière, puis ciblez 1 carte dans votre Cimetière (cette carte exclue) ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 63571750
+      }
+    },
+    {
+      "id": 24530661,
+      "set_number": "PGD-053",
+      "rarity": "common",
+      "name": {
+        "en": "Master Kyonshee",
+        "fr": "Maître Kyonshee"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1750,
+      "def": 1000,
+      "text": {
+        "en": "A wandering Kyonshee searching for a strong rival to defeat. They say he was known as the master of all martial arts.",
+        "fr": "Un Kyonshee errant à la recherche d’un solide rival à défaire. Il est connu comme ayant été le maître de tous les arts martiaux."
+      },
+      "image": {
+        "id": 24530661
+      }
+    },
+    {
+      "id": 51934376,
+      "set_number": "PGD-054",
+      "rarity": "common",
+      "name": {
+        "en": "Kabazauls",
+        "fr": "Kabazauls"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "A huge monster in the shape of a hippopotamus. The sneezing from his gigantic body is so fierce that people mistake it for a hurricane.",
+        "fr": "Un monstre immense ayant la forme d'un hippopotame. La violence de son éternuement est telle que les gens le confondent avec un ouragan."
+      },
+      "image": {
+        "id": 51934376
+      }
+    },
+    {
+      "id": 97923414,
+      "set_number": "PGD-055",
+      "rarity": "common",
+      "name": {
+        "en": "Inpachi",
+        "fr": "Inpachi"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1900,
+      "text": {
+        "en": "A log that attacks lost travelers in the forest. Originally a big tree, it was cut down and possessed by a wicked spirit.",
+        "fr": "Un tronc qui s'attaque aux voyageurs égarés dans la forêt. Après avoir été un bel arbre, il a été coupé et possédé par un esprit maléfique."
+      },
+      "image": {
+        "id": 97923414
+      }
+    },
+    {
+      "id": 90980792,
+      "set_number": "PGD-056",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Jeroid",
+        "fr": "Jeroid des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "If this card is Summoned: Target 1 face-up monster on the field; it loses 800 ATK.",
+        "fr": "Si cette carte est Invoquée : ciblez 1 monstre face recto sur le Terrain ; il perd 800 ATK."
+      },
+      "image": {
+        "id": 90980792
+      }
+    },
+    {
+      "id": 4335645,
+      "set_number": "PGD-057",
+      "rarity": "rare",
+      "name": {
+        "en": "Newdoria",
+        "fr": "Newdoria"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Target 1 monster on the field; destroy that target.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 4335645
+      }
+    },
+    {
+      "id": 76052811,
+      "set_number": "PGD-058",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Helpoemer",
+        "fr": "Helpoemer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2000,
+      "def": 1400,
+      "text": {
+        "en": "Cannot be Special Summoned from the GY. At the end of your opponent's Battle Phase, if this card is in the GY because it was destroyed by battle: Make your opponent discard 1 random card. This card must be in the GY to activate and to resolve this effect.",
+        "fr": "Non Invocable Spécialement depuis le Cimetière. À la fin de la Battle Phase de votre adversaire, si cette carte est dans le Cimetière parce qu'elle a été détruite au combat : faites défausser 1 carte au hasard à votre adversaire. Cette carte doit être dans le Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 76052811
+      }
+    },
+    {
+      "id": 24317029,
+      "set_number": "PGD-059",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Spy",
+        "fr": "Espion des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Gravekeeper's\" monster with 1500 or less ATK from your Deck.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre \"Protecteurs du Tombeau\" avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 24317029
+      }
+    },
+    {
+      "id": 50712728,
+      "set_number": "PGD-060",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Curse",
+        "fr": "Malédiction des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is Summoned: Inflict 500 damage to your opponent.",
+        "fr": "Si cette carte est Invoquée : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 50712728
+      }
+    },
+    {
+      "id": 37101832,
+      "set_number": "PGD-061",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Guard",
+        "fr": "Garde des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1000,
+      "def": 1900,
+      "text": {
+        "en": "FLIP: Target 1 monster your opponent controls; return that target to the hand.",
+        "fr": "FLIP : Ciblez 1 monstre contrôlé par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37101832
+      }
+    },
+    {
+      "id": 63695531,
+      "set_number": "PGD-062",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Spear Soldier",
+        "fr": "Lancier des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing Battle Damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 63695531
+      }
+    },
+    {
+      "id": 99690140,
+      "set_number": "PGD-063",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Vassal",
+        "fr": "Vassal des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "Any battle damage this card inflicts to your opponent is treated as effect damage instead.",
+        "fr": "Les dommages de combat que cette carte inflige à votre adversaire sont traités comme des dommages d'effet à la place."
+      },
+      "image": {
+        "id": 99690140
+      }
+    },
+    {
+      "id": 26084285,
+      "set_number": "PGD-064",
+      "rarity": "rare",
+      "name": {
+        "en": "Gravekeeper's Watcher",
+        "fr": "Sentinelle des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During either player's turn, when your opponent activates a Spell/Trap Card or monster effect that could make them discard when it resolves: You can send this card from your hand to the Graveyard; negate the activation, and if you do, destroy it.",
+        "fr": "Durant le tour de chaque joueur, lorsque votre adversaire active une Carte Magie/Piège ou un effet de monstre qui le ferait défausser lors de sa résolution : vous pouvez envoyer cette carte depuis votre main au Cimetière ; annulez l'activation, et si vous le faites, détruisez-la/le."
+      },
+      "image": {
+        "id": 26084285
+      }
+    },
+    {
+      "id": 62473983,
+      "set_number": "PGD-065",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gravekeeper's Chief",
+        "fr": "Chef des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 5,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can only control 1 face-up \"Gravekeeper's Chief\". Your GY is unaffected by \"Necrovalley\". When this card is Tribute Summoned: You can target 1 \"Gravekeeper's\" monster in your GY; Special Summon that target.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Chef des Protecteurs du Tombeau\" face recto. Votre Cimetière n'est pas affecté par \"Vallée Mortuaire\". Lorsque cette carte est Invoquée par Sacrifice : vous pouvez cibler 1 monstre \"Protecteurs du Tombeau\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 62473983
+      }
+    },
+    {
+      "id": 99877698,
+      "set_number": "PGD-066",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Cannonholder",
+        "fr": "Canonnier des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "You can Tribute 1 \"Gravekeeper's\" monster, except \"Gravekeeper's Cannonholder\"; inflict 700 damage to your opponent.",
+        "fr": "Vous pouvez Sacrifier 1 monstre \"Protecteurs du Tombeau\" (\"Canonnier des Protecteurs du Tombeau\" exclu) ; infligez 700 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 99877698
+      }
+    },
+    {
+      "id": 25262697,
+      "set_number": "PGD-067",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Assailant",
+        "fr": "Assaillant des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "When this card declares an attack while \"Necrovalley\" is on the field: You can target 1 face-up monster your opponent controls; change that target's battle position.",
+        "fr": "Lorsque cette carte déclare une attaque tant que \"Vallée Mortuaire\" est sur le Terrain : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; changez la position de combat de la cible."
+      },
+      "image": {
+        "id": 25262697
+      }
+    },
+    {
+      "id": 51351302,
+      "set_number": "PGD-068",
+      "rarity": "common",
+      "name": {
+        "en": "A Man with Wdjat",
+        "fr": "Un Homme avec Wdjat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "When you Normal Summon this card, and during each of your Standby Phases, select 1 Set card on your opponent's side of the field. Pick it up and look at it, then return it to its original position.",
+        "fr": "Lorsque vous faites l'Invocation Normale de cette carte et durant chacune de vos Standby Phases, sélectionnez 1 carte Posée sur le Terrain de votre adversaire. Prenez-la et regardez-la, puis retournez-la dans sa position d'origine."
+      },
+      "image": {
+        "id": 51351302
+      }
+    },
+    {
+      "id": 98745000,
+      "set_number": "PGD-069",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mystical Knight of Jackal",
+        "fr": "Chevalier Mystique du Chacal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 7,
+      "atk": 2700,
+      "def": 1200,
+      "text": {
+        "en": "When this card destroys 1 monster on your opponent's side of the field and sends it to your opponent's Graveyard as a result of battle, you can then return the card to the top of your opponent's Deck.",
+        "fr": "Lorsque cette carte détruit 1 monstre sur le Terrain de votre adversaire à l'issue d'un combat et l'envoie au Cimetière de votre adversaire, vous pouvez renvoyer la carte sur le dessus du Deck de votre adversaire."
+      },
+      "image": {
+        "id": 98745000
+      }
+    },
+    {
+      "id": 24140059,
+      "set_number": "PGD-070",
+      "rarity": "common",
+      "name": {
+        "en": "A Cat of Ill Omen",
+        "fr": "Un Chat de Mauvais Augure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 2,
+      "atk": 500,
+      "def": 300,
+      "text": {
+        "en": "FLIP: Choose 1 Trap from your Deck and place it on top of your Deck, or, if \"Necrovalley\" is on the field, you can add that Trap to your hand instead.",
+        "fr": "FLIP : Choisissez 1 Piège depuis votre Deck et placez-le au-dessus de votre Deck, ou, si \"Vallée Mortuaire\" est sur le Terrain, vous pouvez ajouter le Piège à votre main à la place."
+      },
+      "image": {
+        "id": 24140059
+      }
+    },
+    {
+      "id": 51534754,
+      "set_number": "PGD-071",
+      "rarity": "common",
+      "name": {
+        "en": "Yomi Ship",
+        "fr": "Bateau Yomi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 800,
+      "def": 1400,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Destroy the monster that destroyed this card.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : détruisez le monstre qui a détruit cette carte."
+      },
+      "image": {
+        "id": 51534754
+      }
+    },
+    {
+      "id": 87523462,
+      "set_number": "PGD-072",
+      "rarity": "rare",
+      "name": {
+        "en": "Winged Sage Falcos",
+        "fr": "Falcos, le Sage Ailé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "When this card destroys an opponent's face-up Attack Position monster by battle and sends it to their Graveyard: You can place that monster on top of their Deck.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire en Position d'Attaque face recto au combat et l'envoie au Cimetière de votre adversaire : vous pouvez placer le monstre au-dessus de son Deck."
+      },
+      "image": {
+        "id": 87523462
+      }
+    },
+    {
+      "id": 23927567,
+      "set_number": "PGD-073",
+      "rarity": "common",
+      "name": {
+        "en": "An Owl of Luck",
+        "fr": "Un Hibou de Chance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Select 1 Field Spell Card from your Deck and place it on top of your Deck. If \"Necrovalley\" is on the field, you can add the selected Field Spell Card to your hand instead.",
+        "fr": "FLIP : Sélectionnez 1 Carte Magie de Terrain de votre Deck et placez-la sur le dessus de votre Deck. Si \"Vallée Mortuaire\" est active sur le Terrain, vous pouvez ajouter la Carte Magie de Terrain sélectionnée à votre main."
+      },
+      "image": {
+        "id": 23927567
+      }
+    },
+    {
+      "id": 50412166,
+      "set_number": "PGD-074",
+      "rarity": "common",
+      "name": {
+        "en": "Charm of Shabti",
+        "fr": "Charme de Shabti"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "During either player's turn: You can discard this card; until the End Phase, \"Gravekeeper's\" monsters you control cannot be destroyed by battle.",
+        "fr": "Durant le tour de chaque joueur : vous pouvez défausser cette carte ; jusqu'à la End Phase, les monstres \"Protecteurs du Tombeau\" que vous contrôlez ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 50412166
+      }
+    },
+    {
+      "id": 86801871,
+      "set_number": "PGD-075",
+      "rarity": "common",
+      "name": {
+        "en": "Cobra Jar",
+        "fr": "Jarre à Cobra"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 2,
+      "atk": 600,
+      "def": 300,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Poisonous Snake Token\" (Reptile-Type/EARTH/3 Stars/ATK 1200/DEF 1200). When the \"Poisonous Snake Token\" is destroyed as a result of battle, inflict 500 points of damage to your opponent's Life Points.",
+        "fr": "FLIP : Faites l'Invocation Spéciale d'1 \"Jeton Serpent Venimeux\" (Type Reptile/TERRE/Niveau 3/ATK 1200/DEF 1200). Lorsque le \"Jeton Serpent Venimeux\" est détruit à l'issue d'un combat, infligez 500 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 86801871
+      }
+    },
+    {
+      "id": 23205979,
+      "set_number": "PGD-076",
+      "rarity": "rare",
+      "name": {
+        "en": "Spirit Reaper",
+        "fr": "Moissonneur d'Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Cannot be destroyed by battle. After resolving a card effect that targets this face-up card, destroy this card. When this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from their hand.",
+        "fr": "Non destructible au combat. Après la résolution d'un effet de carte qui cible cette carte face recto, détruisez cette carte. Lorsque cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez-lui 1 carte au hasard."
+      },
+      "image": {
+        "id": 23205979
+      }
+    },
+    {
+      "id": 59290628,
+      "set_number": "PGD-077",
+      "rarity": "common",
+      "name": {
+        "en": "Nightmare Horse",
+        "fr": "Cheval de Cauchemar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 2,
+      "atk": 500,
+      "def": 400,
+      "text": {
+        "en": "This card can attack your opponent's Life Points directly even if there is a monster on your opponent's side of the field.",
+        "fr": "Cette carte peut attaquer directement les Life Points de votre adversaire, même s'il y a un monstre sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 59290628
+      }
+    },
+    {
+      "id": 85684223,
+      "set_number": "PGD-078",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Reaper on the Nightmare",
+        "fr": "Moissonneur Cauchemardesque"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        23205979,
+        59290628
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "\"Spirit Reaper\" + \"Nightmare Horse\"\nThis card is not destroyed as a result of battle. Destroy this card when it is targeted by the effect of a Spell, Trap, or Effect Monster. This card can attack your opponent's Life Points directly even if there is a monster on your opponent's side of the field. If this card successfully attacks your opponent's Life Points directly, your opponent discards 1 card randomly from his/her hand.",
+        "fr": "\"Moissonneur d'Esprit\" + \"Cheval de Cauchemar\"\nCette carte n'est pas détruite à l'issue d'un combat. Détruisez cette carte lorsqu'elle est désignée comme cible d'un effet d'une Carte Magie, Piège ou Monstre à Effet. Cette carte peut attaquer directement les Life Points de votre adversaire, même s'il y a un monstre sur le Terrain de votre adversaire. Si cette carte attaque directement avec succès les Life Points de votre adversaire, il se défausse d'1 carte au hasard de sa main."
+      },
+      "image": {
+        "id": 85684223
+      }
+    },
+    {
+      "id": 78053598,
+      "set_number": "PGD-079",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Designator",
+        "fr": "Désignateur des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Declare 1 Monster Card name. If the declared card is in your opponent's Deck, add 1 of that card to your opponent's hand.",
+        "fr": "Déclarez 1 nom de Carte Monstre. Si la carte déclarée est dans le Deck de votre adversaire, ajoutez-en 1 dans la main de votre adversaire."
+      },
+      "image": {
+        "id": 78053598
+      }
+    },
+    {
+      "id": 12183332,
+      "set_number": "PGD-080",
+      "rarity": "common",
+      "name": {
+        "en": "Card Shuffle",
+        "fr": "Mélange de Cartes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Pay 300 Life Points to use this card's effect. Shuffle either your or your opponent's Deck. You can only use this effect during your turn, once per turn.",
+        "fr": "Payez 300 Life Points. Mélangez votre Deck ou celui de votre adversaire. Vous pouvez utiliser cet effet durant votre tour, une fois par tour."
+      },
+      "image": {
+        "id": 12183332
+      }
+    },
+    {
+      "id": 58577036,
+      "set_number": "PGD-081",
+      "rarity": "common",
+      "name": {
+        "en": "Reasoning",
+        "fr": "Raisonnement"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Your opponent declares a monster Level from 1 to 12. Excavate cards from the top of your Deck until you excavate a monster that can be Normal Summoned/Set, then, if that monster is the same Level as the one declared by your opponent, send all excavated cards to the GY. If not, Special Summon the excavated monster, also send the remaining cards to the GY.",
+        "fr": "Votre adversaire déclare un Niveau de monstre de 1 à 12. Dévoilez des cartes du dessus de votre Deck jusqu'à dévoiler un monstre qui est Invocable/Posable Normalement, puis, si le monstre est du même Niveau que celui déclaré par votre adversaire, envoyez toutes les cartes dévoilées au Cimetière. Sinon, Invoquez Spécialement le monstre dévoilé, et aussi, envoyez les cartes restantes au Cimetière."
+      },
+      "image": {
+        "id": 58577036
+      }
+    },
+    {
+      "id": 85562745,
+      "set_number": "PGD-082",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Room of Nightmare",
+        "fr": "Chambre Ténébreuse du Cauchemar"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time your opponent takes damage from a card effect, except \"Dark Room of Nightmare\", inflict 300 damage to your opponent.",
+        "fr": "Chaque fois que votre adversaire subit des dommages par l'effet d'une carte, excepté \"Chambre Ténébreuse du Cauchemar\", infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 85562745
+      }
+    },
+    {
+      "id": 11961740,
+      "set_number": "PGD-083",
+      "rarity": "common",
+      "name": {
+        "en": "Different Dimension Capsule",
+        "fr": "Capsule d'une Autre Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 card from your Deck and remove it from play face-down. During your 2nd Standby Phase after activation, destroy this card and add the removed card to your hand.",
+        "fr": "Bannissez face verso 1 carte depuis votre Deck. Après activation de cette carte, elle reste sur le Terrain. Détruisez cette carte durant votre 2e Standby Phase après avoir activé cette carte, et si vous le faites, ajoutez la carte bannie à la main."
+      },
+      "image": {
+        "id": 11961740
+      }
+    },
+    {
+      "id": 47355498,
+      "set_number": "PGD-084",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Necrovalley",
+        "fr": "Vallée Mortuaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Gravekeeper's\" monsters gain 500 ATK and DEF. Cards in the Graveyard cannot be banished. Negate any card effect that would move a card in the Graveyard to a different place. Negate any card effect that changes Types or Attributes in the Graveyard.",
+        "fr": "Tous les monstres \"Protecteurs du Tombeau\" gagnent 500 ATK/DEF. Les cartes dans le Cimetière ne peuvent pas être bannies. Annulez les effets de carte qui vont déplacer une carte dans le Cimetière à un autre endroit. Annulez les effets de carte qui changent les Types ou Attributs dans le Cimetière."
+      },
+      "image": {
+        "id": 47355498
+      }
+    },
+    {
+      "id": 84740193,
+      "set_number": "PGD-085",
+      "rarity": "common",
+      "name": {
+        "en": "Buster Rancher",
+        "fr": "Rancher Destructeur"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Only a monster with an ATK of 1000 points or less can be equipped with this card. During damage calculation, increase the ATK of the monster equipped with this card by 2500 points if the opponent's monster that battles it is in Attack Position and its ATK is 2500 or more, OR if the opponent's monster that battles it is in Defense Position and its DEF is 2500 or more.",
+        "fr": "Seul un monstre avec une ATK de 1000 points ou moins peut être équipé avec cette carte. Durant le calcul des dommages, augmentez l'ATK du monstre équipé de cette carte de 2500 points si le monstre de votre adversaire qu'il combat est en Position d'Attaque et que son ATK est de 2500 points ou plus, OU si le monstre de votre adversaire qu'il combat est en Position de Défense et que sa DEF est de 2500 points ou plus."
+      },
+      "image": {
+        "id": 84740193
+      }
+    },
+    {
+      "id": 10248192,
+      "set_number": "PGD-086",
+      "rarity": "common",
+      "name": {
+        "en": "Hieroglyph Lithograph",
+        "fr": "Lithographie de Hiéroglyphes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 Life Points. During the current Duel, your hand size limit becomes 7.",
+        "fr": "Payez 1000 Life Points. Durant le duel en cours, la limite du nombre de cartes de votre main devient de 7 cartes."
+      },
+      "image": {
+        "id": 10248192
+      }
+    },
+    {
+      "id": 47233801,
+      "set_number": "PGD-087",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Snake Syndrome",
+        "fr": "Syndrome du Serpent des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During each of your Standby Phases: Inflict damage to both players. This damage begins at 200 and is doubled during each of your following Standby Phases.",
+        "fr": "Durant chacune de vos Standby Phases : infligez des dommages à chaque joueur. Les dommages commencent à 200 et sont doublés durant chacune de vos prochaines Standby Phases."
+      },
+      "image": {
+        "id": 47233801
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "PGD-088",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 10012614,
+      "set_number": "PGD-089",
+      "rarity": "common",
+      "name": {
+        "en": "Banner of Courage",
+        "fr": "Bannière du Courage"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All monsters you control gain 200 ATK during your Battle Phase only.",
+        "fr": "Durant votre Battle Phase uniquement, tous les monstres que vous contrôlez gagnent 200 ATK."
+      },
+      "image": {
+        "id": 10012614
+      }
+    },
+    {
+      "id": 46411259,
+      "set_number": "PGD-090",
+      "rarity": "common",
+      "name": {
+        "en": "Metamorphosis",
+        "fr": "Métamorphose"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 1 monster. Special Summon 1 Fusion Monster from your Extra Deck with the same Level as the Tributed monster.",
+        "fr": "Sacrifiez 1 monstre sur votre Terrain. Faites l'Invocation Spéciale de votre Extra Deck, d'1 Monstre de Fusion de même Niveau que celui du monstre Sacrifié."
+      },
+      "image": {
+        "id": 46411259
+      }
+    },
+    {
+      "id": 72405967,
+      "set_number": "PGD-091",
+      "rarity": "common",
+      "name": {
+        "en": "Royal Tribute",
+        "fr": "Sacrifice Royal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Necrovalley\": Both players discard any monsters in their hands.",
+        "fr": "Si vous contrôlez \"Vallée Mortuaire\" : chaque joueur défausse les monstres dans sa main."
+      },
+      "image": {
+        "id": 72405967
+      }
+    },
+    {
+      "id": 5990062,
+      "set_number": "PGD-092",
+      "rarity": "common",
+      "name": {
+        "en": "Reversal Quiz",
+        "fr": "Énigme Inversée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send all cards in your hand and on your side of the field to the Graveyard. Call the type of card (Spell, Trap, or Monster) on top of your Deck. If you call it right, exchange your current Life Points with your opponent's current ones.",
+        "fr": "Envoyez toutes les cartes de votre main et de votre Terrain au Cimetière. Annoncez le type (Monstre, Magie ou Piège) de la carte du dessus de votre Deck. Si vous avez annoncé juste, échangez vos Life Points avec ceux de votre adversaire."
+      },
+      "image": {
+        "id": 5990062
+      }
+    },
+    {
+      "id": 65830223,
+      "set_number": "PGD-093",
+      "rarity": "rare",
+      "name": {
+        "en": "Coffin Seller",
+        "fr": "Vendeur de Cercueils"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a monster(s) is sent to your opponent's GY: Inflict 300 damage to your opponent.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres sont envoyés au Cimetière de votre adversaire : infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 65830223
+      }
+    },
+    {
+      "id": 41398771,
+      "set_number": "PGD-094",
+      "rarity": "common",
+      "name": {
+        "en": "Curse of Aging",
+        "fr": "Malédiction du Vieillissement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card from your hand. Decrease the ATK and DEF of all monsters on your opponent's side of the field by 500 points until the end of the turn this card is activated.",
+        "fr": "Défaussez 1 carte de votre main. Jusqu'à la fin du tour, diminuez l'ATK et la DEF de tous les monstres sur le Terrain de votre adversaire de 500 points."
+      },
+      "image": {
+        "id": 41398771
+      }
+    },
+    {
+      "id": 78783370,
+      "set_number": "PGD-095",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Barrel Behind the Door",
+        "fr": "Canon Derrière la Porte"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate only when a card's effect that would inflict damage to you is activated. Your opponent takes the damage instead.",
+        "fr": "Activable uniquement lorsqu'un effet de carte qui doit vous infliger des dommages est activé. Votre adversaire subit les dommages à la place."
+      },
+      "image": {
+        "id": 78783370
+      }
+    },
+    {
+      "id": 4178474,
+      "set_number": "PGD-096",
+      "rarity": "common",
+      "name": {
+        "en": "Raigeki Break",
+        "fr": "Interruption de Raigeki"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 card on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 4178474
+      }
+    },
+    {
+      "id": 40172183,
+      "set_number": "PGD-097",
+      "rarity": "common",
+      "name": {
+        "en": "Narrow Pass",
+        "fr": "Passage Étroit"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "This card can only be activated when both players have 2 monsters or less on their respective sides of the field. Both players can only Normal Summon up to 2 additional monsters on their sides of the field.",
+        "fr": "Cette carte ne peut être activée que lorsque les deux joueurs ont 2 monstres ou moins sur le Terrain. Les deux joueurs ne peuvent que faire l'Invocation Normale de jusqu'à 2 monstres supplémentaires sur le Terrain."
+      },
+      "image": {
+        "id": 40172183
+      }
+    },
+    {
+      "id": 77561728,
+      "set_number": "PGD-098",
+      "rarity": "common",
+      "name": {
+        "en": "Disturbance Strategy",
+        "fr": "Stratégie de Confusion"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Your opponent shuffles their entire hand into the Deck, then draws the same number of cards.",
+        "fr": "Votre adversaire mélange toute sa main dans le Deck, puis pioche le même nombre de cartes."
+      },
+      "image": {
+        "id": 77561728
+      }
+    },
+    {
+      "id": 3055837,
+      "set_number": "PGD-099",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Trap of Board Eraser",
+        "fr": "Piège du Tampon Effaceur"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "You can only activate this card when an effect that inflicts damage to your Life Points is activated (except Battle Damage). Negate the Effect Damage you receive and your opponent then selects 1 card from his/her hand and discards it.",
+        "fr": "Lorsqu'un effet qui inflige des dommages aux Life Points est activé (exceptés les dommages de combat), annulez les dommages infligés à vos Life Points. Votre adversaire sélectionne ensuite 1 carte de sa main et la défausse."
+      },
+      "image": {
+        "id": 3055837
+      }
+    },
+    {
+      "id": 30450531,
+      "set_number": "PGD-100",
+      "rarity": "common",
+      "name": {
+        "en": "Rite of Spirit",
+        "fr": "Rite de l'Esprit"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Gravekeeper's\" monster in your GY; Special Summon that target. This card's activation and effect are unaffected by \"Necrovalley\".",
+        "fr": "Ciblez 1 monstre \"Protecteurs du Tombeau\" dans votre Cimetière ; Invoquez Spécialement la cible. L'activation et l'effet de cette carte ne sont pas affectés par \"Vallée Mortuaire\"."
+      },
+      "image": {
+        "id": 30450531
+      }
+    },
+    {
+      "id": 76848240,
+      "set_number": "PGD-101",
+      "rarity": "common",
+      "name": {
+        "en": "Non Aggression Area",
+        "fr": "Zone Pacifiée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You can only activate this card during your Standby Phase. Discard 1 card from your hand. Your opponent cannot Normal Summon, Set and/or Special Summon during his/her next turn.",
+        "fr": "Vous ne pouvez activer cette carte que durant votre Standby Phase. Défaussez 1 carte de votre main. Votre adversaire ne peut Poser, faire d'Invocation Normale ni d'Invocation Spéciale de monstre durant son prochain tour."
+      },
+      "image": {
+        "id": 76848240
+      }
+    },
+    {
+      "id": 2833249,
+      "set_number": "PGD-102",
+      "rarity": "common",
+      "name": {
+        "en": "D. Tribe",
+        "fr": "Tribu D."
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "All monsters on your side of the field are treated as Dragon-Type until the End Phase of this turn.",
+        "fr": "Tous les monstres sur votre Terrain deviennent de Type Dragon jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 2833249
+      }
+    },
+    {
+      "id": 17597059,
+      "set_number": "PGD-103",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Byser Shock",
+        "fr": "Choc de Byser"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "If this card is Summoned: Return all Set cards on the field to the hand.",
+        "fr": "Si cette carte est Invoquée : renvoyez toutes les cartes Posées sur le Terrain à la main."
+      },
+      "image": {
+        "id": 17597059
+      }
+    },
+    {
+      "id": 38723936,
+      "set_number": "PGD-104",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Question",
+        "fr": "Question"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "When activating this card, your opponent cannot check cards in the Graveyard. Your opponent calls the name of the first monster found at the bottom of your Graveyard. If he/she calls it right, the monster is removed from play. If he/she calls it wrong, the monster is Special Summoned to your side of the field.",
+        "fr": "Lorsque vous activez cette carte, votre adversaire ne peut plus vérifier les cartes dans le Cimetière. Votre adversaire annonce le nom de la carte du premier monstre du dessous de votre Cimetière. S'il annonce juste, le monstre est retiré du jeu. S'il annonce faux, faites l'Invocation Spéciale de ce monstre sur votre Terrain."
+      },
+      "image": {
+        "id": 38723936
+      }
+    },
+    {
+      "id": 93382620,
+      "set_number": "PGD-105",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Rope of Life",
+        "fr": "Filin de Survie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is destroyed by battle and sent to your GY: Discard your entire hand (min.1), then target 1 of those monsters; Special Summon it, and if you do, it gains 800 ATK.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont détruits au combat et envoyés à votre Cimetière : défaussez toute votre main (min. 1), puis ciblez 1 de ces monstres ; Invoquez-le Spécialement, et si vous le faites, il gagne 800 ATK."
+      },
+      "image": {
+        "id": 93382620
+      }
+    },
+    {
+      "id": 54704216,
+      "set_number": "PGD-106",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Nightmare Wheel",
+        "fr": "Roue du Cauchemar"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster your opponent controls; it cannot attack or change its battle position. When it leaves the field, destroy this card. Once per turn, during your Standby Phase: Inflict 500 damage to your opponent. That monster must be on the field to activate and to resolve this effect.",
+        "fr": "Activez cette carte en ciblant 1 monstre contrôlé par votre adversaire ; il ne peut ni attaquer ni changer sa position de combat. Lorsqu'il quitte le Terrain, détruisez cette carte. Une fois par tour, durant votre Standby Phase : infligez 500 points de dommages à votre adversaire. Le monstre doit être sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 54704216
+      }
+    },
+    {
+      "id": 102380,
+      "set_number": "PGD-107",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Lava Golem",
+        "fr": "Golem de Lave"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) to your opponent's field by Tributing 2 monsters they control. You cannot Normal Summon/Set the turn you Special Summon this card. Once per turn, during your Standby Phase: Take 1000 damage.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) sur le Terrain de votre adversaire en Sacrifiant 2 monstres qu'il contrôle. Vous ne pouvez pas Invoquer/Poser Normalement le tour où vous Invoquez Spécialement cette carte. Une fois par tour, durant votre Standby Phase : recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 102380
+      }
+    }
+  ]
+}
