@@ -312,8 +312,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [ ] 24e-ui-3 : boutique — la liste des paquets doit défiler (molette + barre de défilement) : selon la
                   taille de l'interface, des paquets sont inaccessibles ou débordent. Test client à petite taille
                   d'interface (capture, vérifier que le dernier paquet est atteignable).
-            - [ ] 24e-ui-4 : constructeur de deck (panneau de droite) : afficher le nombre de Monstres, de Magies et de
-                  Pièges du Main Deck (en plus des totaux existants). Test client + capture.
+            - [ ] 24e-ui-4 : constructeur de deck (panneau de droite) : la liste des cartes du deck est TRIÉE par type
+                  (Monstres ensemble, puis Magies, puis Pièges ; Extra Deck et Side à part), avec un en-tête par
+                  groupe qui donne son nombre de cartes (« Monstres : 18 », « Magies : 14 », « Pièges : 8 ») et le
+                  total du deck (« Main Deck : 40 »). Test client + capture.
             - [ ] 24e-ui-5 : touche R (Défier) hors duel = exactement ce que fait le clic droit dans le vide avec le Duel
                   Disk (liste des joueurs à portée, 1 vs 1 / 2 vs 2), même si on ne vise personne ; viser un joueur garde
                   le comportement actuel si c'est ce que fait le Disk ; pendant un duel, R reste le « retour à la
