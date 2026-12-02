@@ -51,6 +51,10 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * « Umi »), Mucus Yolk (observateur sans chaîne), Moisture Creature (Invocation par 3 Sacrifices), Wandering Mummy
  * (monstres face verso mélangés), Great Dezard et Fushioh Richie (victoires au combat comptées, « Must be Special
  * Summoned by »).</p>
+ *
+ * <p>Lot D (24e-5) — 15 monstres à effet : Don Zaloog, Des Lacooda, Dark Jeroid, Newdoria, Helpoemer, Gravekeeper's Curse,
+ * Gravekeeper's Spear Soldier, Gravekeeper's Cannonholder, Gravekeeper's Assailant, Mystical Knight of Jackal, Yomi Ship,
+ * Winged Sage Falcos, Charm of Shabti, Nightmare Horse, Byser Shock.</p>
  */
 public final class PgdScripts {
     private PgdScripts() {}
@@ -65,6 +69,181 @@ public final class PgdScripts {
         registerBatchB(r);
         registerBatchC(r);
         registerBatchCBis(r);
+        registerBatchD(r);
+    }
+
+    static void registerBatchD(CardScriptRegistry r) {
+        // Don Zaloog — When this card inflicts battle damage to your opponent: You can activate 1 of these effects;
+        // ● Discard 1 random card from their hand. ● Send the top 2 cards of their Deck to the GY.
+        // (L'effet est choisi à la résolution, parmi ceux qui peuvent faire quelque chose.)
+        add(r, SimpleScript.of(76922029L, EffectDefinition.builder("zaloog", EffectType.TRIGGER).optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
+                .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty() || !ctx.state().player(ctx.opponent()).deck().isEmpty())
+                .resolve(ctx -> {
+                    boolean hand = !ctx.state().player(ctx.opponent()).hand().isEmpty(), deck = !ctx.state().player(ctx.opponent()).deck().isEmpty();
+                    if (!hand && !deck) return;
+                    boolean discard = hand && (!deck || ctx.chooseOption(ctx.controller(), "ygocraft.select.zaloog",
+                            List.of("ygocraft.option.zaloog_discard", "ygocraft.option.zaloog_mill")) == 0);
+                    if (discard) ctx.discardRandom(ctx.opponent(), 1);
+                    else ctx.sendTopOfDeckToGraveyard(ctx.opponent(), 2);
+                }).build()));
+
+        // Des Lacooda — Once per turn: You can change this card to face-down Defense Position. When this card is Flip
+        // Summoned: Draw 1 card.
+        add(r, new SimpleScript(2326738L, List.of(turnSelfFaceDown(),
+                EffectDefinition.builder("draw", EffectType.TRIGGER).when(PgdScripts::flipSummoned)
+                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+
+        // Dark Jeroid — If this card is Summoned: Target 1 face-up monster on the field; it loses 800 ATK.
+        add(r, SimpleScript.of(90980792L, EffectDefinition.builder("jeroid", EffectType.TRIGGER).when(PgdScripts::summonedSelf)
+                .target(Targeting.exactly(1, Filters.faceUpMonster()))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.modifyStats(t, -800, 0);
+                }).build()));
+
+        // Newdoria — If this card is destroyed by battle and sent to the GY: Target 1 monster on the field; destroy that
+        // target.
+        add(r, SimpleScript.of(4335645L, EffectDefinition.builder("newdoria", EffectType.TRIGGER).destroysTargets()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
+                .target(Targeting.exactly(1, Filters.monsterOnField()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+
+        // Helpoemer — Cannot be Special Summoned from the GY. At the end of your opponent's Battle Phase, if this card is in
+        // the GY because it was destroyed by battle: Make your opponent discard 1 random card. This card must be in the GY
+        // to activate and to resolve this effect. (À chaque Battle Phase adverse tant qu'il reste au Cimetière.)
+        add(r, new SimpleScript(76052811L, List.of(
+                EffectDefinition.builder("grave", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD, Filters.self()).build(),
+                EffectDefinition.builder("helpoemer", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE
+                                && p.step() == com.ygocraft.engine.phase.BattleStep.END && ctx.state().turnPlayer() == ctx.opponent()
+                                && ctx.battleDestructionPosition(ctx.source()) != null)
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                        .resolve(ctx -> {
+                            if (ctx.battleDestructionPosition(ctx.source()) != null) ctx.discardRandom(ctx.opponent(), 1);
+                        }).build())));
+
+        // Gravekeeper's Curse — If this card is Summoned: Inflict 500 damage to your opponent.
+        add(r, SimpleScript.of(50712728L, EffectDefinition.builder("curse", EffectType.TRIGGER).when(PgdScripts::summonedSelf)
+                .inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build()));
+
+        // Gravekeeper's Spear Soldier — If this card attacks a Defense Position monster, inflict piercing Battle Damage to
+        // your opponent.
+        add(r, SimpleScript.of(63695531L, EffectDefinition.builder("pierce", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.PIERCING, Filters.self()).build()));
+
+        // Gravekeeper's Cannonholder — You can Tribute 1 "Gravekeeper's" monster, except "Gravekeeper's Cannonholder";
+        // inflict 700 damage to your opponent.
+        add(r, SimpleScript.of(99877698L, EffectDefinition.builder("cannon", EffectType.IGNITION)
+                .inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .cost(EffectParts.Cost.choose("ygocraft.select.tribute",
+                        ctx -> ctx.state().player(ctx.controller()).monsters().stream()
+                                .filter(m -> isGravekeeper(m) && !m.data.name().equals("Gravekeeper's Cannonholder")).toList(), 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::tribute)))
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 700)).build()));
+
+        // Gravekeeper's Assailant — When this card declares an attack while "Necrovalley" is on the field: You can target 1
+        // face-up monster your opponent controls; change that target's battle position.
+        add(r, SimpleScript.of(25262697L, EffectDefinition.builder("assail", EffectType.TRIGGER).optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared a && a.attackerUid() == ctx.source().uid && necrovalleyOnField(ctx))
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                    ctx.changePosition(t, t.position() == BattlePosition.FACE_UP_ATTACK ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                }).build()));
+
+        // Mystical Knight of Jackal — When this card destroys 1 monster on your opponent's side of the field and sends it to
+        // your opponent's Graveyard as a result of battle, you can then return the card to the top of your opponent's Deck.
+        add(r, SimpleScript.of(98745000L, EffectDefinition.builder("jackal", EffectType.TRIGGER).optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && faceUpOnField(ctx.source())
+                        && isBattleVictim(ctx, ctx.state().card(d.uid()), false))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> rememberVictim(ctx, false)))
+                .resolve(ctx -> {
+                    CardInstance v = rememberedVictim(ctx);
+                    if (v != null) ctx.sendToDeckTop(v);
+                }).build()));
+
+        // Yomi Ship — If this card is destroyed by battle and sent to the GY: Destroy the monster that destroyed this card.
+        add(r, SimpleScript.of(51534754L, EffectDefinition.builder("yomi", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
+                .resolve(ctx -> List.copyOf(ctx.state().monstersOnField()).stream()
+                        .filter(m -> ctx.destroyedByBattleThisTurn(m).contains(ctx.source())).forEach(ctx::destroy)).build()));
+
+        // Winged Sage Falcos — When this card destroys an opponent's face-up Attack Position monster by battle and sends it
+        // to their Graveyard: You can place that monster on top of their Deck.
+        add(r, SimpleScript.of(87523462L, EffectDefinition.builder("falcos", EffectType.TRIGGER).optional().canMissTiming()
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && faceUpOnField(ctx.source())
+                        && isBattleVictim(ctx, ctx.state().card(d.uid()), true))
+                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> rememberVictim(ctx, true)))
+                .resolve(ctx -> {
+                    CardInstance v = rememberedVictim(ctx);
+                    if (v != null) ctx.sendToDeckTop(v);
+                }).build()));
+
+        // Charm of Shabti — During either player's turn: You can discard this card; until the End Phase, "Gravekeeper's"
+        // monsters you control cannot be destroyed by battle.
+        add(r, SimpleScript.of(50412166L, EffectDefinition.builder("charm", EffectType.QUICK).fromHand()
+                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.discard(ctx.source())))
+                .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE,
+                        (c2, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == c2.controller() && isGravekeeper(c))).build()));
+
+        // Nightmare Horse — This card can attack your opponent's Life Points directly even if there is a monster on your
+        // opponent's side of the field.
+        add(r, SimpleScript.of(59290628L, EffectDefinition.builder("direct", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.CAN_ATTACK_DIRECTLY, Filters.self()).build()));
+
+        // Byser Shock — If this card is Summoned: Return all Set cards on the field to the hand.
+        add(r, SimpleScript.of(17597059L, EffectDefinition.builder("shock", EffectType.TRIGGER).when(PgdScripts::summonedSelf)
+                .resolve(ctx -> {
+                    List<CardInstance> set = new ArrayList<>();
+                    for (int p = 0; p < 2; p++) {
+                        for (CardInstance m : ctx.state().player(p).monsters()) if (!m.isFaceUp()) set.add(m);
+                        for (CardInstance st : ctx.state().player(p).spellTraps()) if (!st.isFaceUp()) set.add(st);
+                    }
+                    set.forEach(ctx::returnToHand);
+                }).build()));
+    }
+
+    /** « If this card is Summoned » : Invocation Normale, par Sacrifice, Flip ou Spéciale (pas une Pose). */
+    private static boolean summonedSelf(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() != com.ygocraft.engine.summon.SummonType.SET;
+    }
+
+    private static boolean necrovalleyOnField(EffectContext ctx) {
+        return ctx.state().allCards().stream().anyMatch(c -> c.data.id() == NECROVALLEY && c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp());
+    }
+
+    /**
+     * {@code v} : monstre adverse que cette carte a détruit au combat ce tour-ci et qui est dans le Cimetière de son
+     * propriétaire depuis ce combat (Mystical Knight of Jackal) ; {@code faceUpAttack} : il était en Attaque face recto
+     * pendant ce combat (Winged Sage Falcos).
+     */
+    private static boolean isBattleVictim(EffectContext ctx, CardInstance v, boolean faceUpAttack) {
+        BattlePosition pos = v == null ? null : ctx.battleDestructionPosition(v);
+        return pos != null && v.owner == ctx.opponent() && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v)
+                && (!faceUpAttack || pos == BattlePosition.FACE_UP_ATTACK);
+    }
+
+    /** À l'activation : retient la victime du combat qui vient d'avoir lieu (événements qui ont déclenché l'effet). */
+    private static void rememberVictim(EffectContext ctx, boolean faceUpAttack) {
+        for (DuelEvent e : ctx.recentEvents())
+            if (e instanceof DuelEvent.CardDestroyed d && d.byBattle() && isBattleVictim(ctx, ctx.state().card(d.uid()), faceUpAttack)) {
+                CardInstance v = ctx.state().card(d.uid());
+                ctx.setCardCounter(ctx.source(), "victim", v.uid);
+                ctx.setCardCounter(ctx.source(), "victim_inc", v.incarnation() + 1);
+                return;
+            }
+    }
+
+    /** La victime retenue, si elle est toujours la même carte dans le Cimetière. */
+    private static CardInstance rememberedVictim(EffectContext ctx) {
+        CardInstance v = ctx.state().card(ctx.cardCounter(ctx.source(), "victim"));
+        return v != null && v.zone() == ZoneType.GRAVEYARD && v.incarnation() + 1 == ctx.cardCounter(ctx.source(), "victim_inc") ? v : null;
     }
 
     public static final long GREAT_DEZARD = 88989706L, FUSHIOH_RICHIE = 39711336L;

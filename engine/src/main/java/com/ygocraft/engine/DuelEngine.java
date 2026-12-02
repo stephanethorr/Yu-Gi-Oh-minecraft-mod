@@ -1331,7 +1331,10 @@ public final class DuelEngine {
             CardInstance killer = c == atk ? def : atk;                // monstre détruit au combat PAR l'autre
             boolean negated = killer != null && victimNegatedBy(c, killer);
             boolean banished = killer != null && restricted(killer, EffectParts.RestrictionKind.BANISH_BATTLE_VICTIMS);   // Lesser Fiend
+            BattlePosition lastPosition = c.position();
             moveCard(c, banished ? ZoneType.BANISHED : ZoneType.GRAVEYARD, -1);
+            if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
+                battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
             if (negated && c.zone() != ZoneType.DECK) negatedVictims.put(c.uid, c.incarnation());
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
             runBattleDestructionWatches(c);
@@ -1626,6 +1629,8 @@ public final class DuelEngine {
 
     /** Monstres détruits au combat ce tour-ci, par monstre vainqueur (uid → uids des victimes). */
     private final Map<Integer, List<Integer>> battleKills = new HashMap<>();
+    /** Monstres envoyés au Cimetière par une destruction au combat : uid → {incarnation au Cimetière, position au combat}. */
+    private final Map<Integer, int[]> battleGraves = new HashMap<>();
 
     private void startTurn(int player) {
         battleKills.clear();
@@ -3633,6 +3638,11 @@ public final class DuelEngine {
         }
 
         @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
+
+        @Override public BattlePosition battleDestructionPosition(CardInstance c) {
+            int[] g = battleGraves.get(c.uid);
+            return g == null || c.zone() != ZoneType.GRAVEYARD || g[0] != c.incarnation() ? null : BattlePosition.values()[g[1]];
+        }
 
         @Override public void shuffleFaceDownMonsters(int player) {
             List<CardInstance> hidden = new ArrayList<>();

@@ -405,6 +405,23 @@ Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBat
 - **Wandering Mummy** : les monstres sont mélangés au hasard (le joueur ne choisit pas leur nouvel ordre) ; pour
   l'adversaire, c'est identique.
 - **Mucus Yolk** : la hausse d'ATK s'applique sans chaîne au début de votre Standby Phase.
+Lot D (24e-5, 15 monstres à effet) : `PgdBatchDTest` (16 scénarios).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Dommages de combat infligés → au choix : 1 carte au hasard défaussée ou 2 cartes du Deck au Cimetière | Don Zaloog |
+| « If this card is Summoned » : Normale, par Sacrifice, Flip ou Spéciale, pas une Pose | Dark Jeroid, Gravekeeper's Curse, Byser Shock |
+| Détruit au combat → détruit une cible / le monstre qui l'a détruit | Newdoria, Yomi Ship |
+| Au Cimetière parce que détruit au combat (retenu par le moteur, avec la position pendant le combat) : à chaque fin de Battle Phase adverse | Helpoemer |
+| Victime du combat remise sur le Deck ; seulement si elle était en Attaque face recto | Mystical Knight of Jackal, Winged Sage Falcos |
+| Coût : Sacrifier un « Gravekeeper's » autre que Cannonholder | Gravekeeper's Cannonholder |
+| Déclaration d'attaque sous Necrovalley | Gravekeeper's Assailant |
+| Effet rapide depuis la main (défausse) : « Gravekeeper's » indestructibles au combat ce tour-ci | Charm of Shabti |
+| Perce-défense, attaque directe, Flip qui pioche | Gravekeeper's Spear Soldier, Nightmare Horse, Des Lacooda |
+
+Écarts connus (PGD, lot D) :
+
+- **Don Zaloog** : l'effet est choisi à la résolution (le texte actuel le fait choisir à l'activation).
 
 Écarts connus (PGD) :
 

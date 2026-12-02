@@ -564,6 +564,12 @@ public interface EffectContext {
     /** Pourrait être Invoqué Spécialement par sa propre procédure (Fushioh Richie par Great Dezard), sans rien faire. */
     boolean canBeSpecialSummonedProperly(CardInstance c);
 
+    /**
+     * Ce monstre est au Cimetière parce qu'il y a été envoyé par une destruction au combat (et n'en a pas bougé) :
+     * sa position pendant ce combat, sinon null (Helpoemer, Winged Sage Falcos).
+     */
+    BattlePosition battleDestructionPosition(CardInstance c);
+
     /** Nombre de monstres Sacrifiés pour l'Invocation (ou la Pose) Normale de ce monstre, 0 sinon (Moisture Creature). */
     int tributesForSummon(CardInstance c);
 
