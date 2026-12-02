@@ -257,8 +257,11 @@ public interface EffectContext {
     /** Payer des LP (coût : ce ne sont pas des dommages). */
     void payLifePoints(int amount);
 
-    /** Lancer une pièce : true = Face. */
+    /** Lancer une pièce : true = Face. (Second Coin Toss peut faire relancer.) */
     boolean tossCoin();
+
+    /** Lancer {@code n} pièces en une fois (Barrel Dragon) : Second Coin Toss fait alors relancer toutes les pièces. */
+    List<Boolean> tossCoins(int n);
 
     /**
      * Tirage aléatoire dans [0, bound) qui ne modifie pas le duel et reste identique quand la résolution est rejouée

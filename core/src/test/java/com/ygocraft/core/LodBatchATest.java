@@ -606,4 +606,89 @@ class LodBatchATest {
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(hand, d.e.state().player(0).hand().size());
     }
+
+    // ------------------------------------------------------------------ Second Coin Toss
+
+    /** Lance Barrel Dragon sur ce monstre et renvoie l'invite de Second Coin Toss (ou null). */
+    static PendingDecision.SelectCards barrel(RealDuel d, CardInstance barrel, CardInstance target) {
+        d.activate(0, barrel, "barrel", target);
+        d.passAll();
+        return d.decision() instanceof PendingDecision.SelectCards q && "ygocraft.select.second_coin_toss".equals(q.promptKey()) ? q : null;
+    }
+
+    @Test
+    void secondCoinTossShowsTheResultAndRedoesAllThreeCoins() {
+        RealDuel d = new RealDuel(11);
+        CardInstance barrel = d.monster("Barrel Dragon", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        d.activate(0, d.hand("Second Coin Toss", 0));
+        d.settle();
+        PendingDecision.SelectCards q = barrel(d, barrel, foe);
+        assertNotNull(q, "Second Coin Toss propose de relancer");
+        assertEquals(0, q.player());
+        assertTrue(q.optionKeys().getFirst().matches("ygocraft\\.option\\.coins_keep_[0-3]_of_3"), q.optionKeys().toString());
+        assertEquals("ygocraft.option.coin_redo", q.optionKeys().get(1));
+        d.ok(0, new Action.Select(List.of(q.candidates().get(1))));         // relancer
+        d.settle();
+        assertEquals(3, d.events(com.ygocraft.engine.event.DuelEvent.CoinTossed.class).size(), "seulement les 3 pièces finales");
+        long heads = d.events(com.ygocraft.engine.event.DuelEvent.CoinTossed.class).stream().filter(c -> c.heads()).count();
+        assertEquals(heads >= 2 ? ZoneType.GRAVEYARD : ZoneType.MONSTER_ZONE, foe.zone());
+    }
+
+    @Test
+    void secondCoinTossKeepingGivesExactlyTheShownResult() {
+        for (long seed = 1; seed <= 8; seed++) {
+            RealDuel d = new RealDuel(seed);
+            CardInstance barrel = d.monster("Barrel Dragon", 0);
+            CardInstance foe = d.monster("Beaver Warrior", 1);
+            d.activate(0, d.hand("Second Coin Toss", 0));
+            d.settle();
+            PendingDecision.SelectCards q = barrel(d, barrel, foe);
+            int shown = Integer.parseInt(q.optionKeys().getFirst().replaceAll("\\D*_(\\d)_of_3", "$1"));
+            d.ok(0, new Action.Select(List.of(q.candidates().getFirst())));     // garder
+            d.settle();
+            long heads = d.events(com.ygocraft.engine.event.DuelEvent.CoinTossed.class).stream().filter(c -> c.heads()).count();
+            assertEquals(shown, heads, "le résultat gardé est celui qui a été montré (seed " + seed + ")");
+            assertEquals(shown >= 2 ? ZoneType.GRAVEYARD : ZoneType.MONSTER_ZONE, foe.zone());
+        }
+    }
+
+    @Test
+    void secondCoinTossOncePerTurnAndOnlyForYourOwnTosses() {
+        RealDuel d = new RealDuel(3);
+        CardInstance barrel = d.monster("Barrel Dragon", 0);
+        CardInstance wizard = d.monster("Time Wizard", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        d.activate(0, d.hand("Second Coin Toss", 0));
+        d.settle();
+        PendingDecision.SelectCards q = barrel(d, barrel, foe);
+        d.ok(0, new Action.Select(List.of(q.candidates().get(1))));         // utilisé ce tour-ci
+        d.settle();
+        d.activate(0, wizard);
+        d.passAll();
+        PendingDecision.SelectCards call = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertNotEquals("ygocraft.select.second_coin_toss", call.promptKey(), "annonce Pile/Face de Time Wizard");
+        d.ok(0, new Action.Select(List.of(call.candidates().getFirst())));
+        assertFalse(d.decision() instanceof PendingDecision.SelectCards s && "ygocraft.select.second_coin_toss".equals(s.promptKey()),
+                "déjà utilisée ce tour-ci");
+        d.settle();
+        // l'adversaire lance une pièce : Second Coin Toss (joueur 0) ne s'applique pas
+        CardInstance foeBarrel = d.monster("Barrel Dragon", 1);
+        CardInstance mine = d.monster("Beaver Warrior", 0);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, foeBarrel, "barrel", mine);
+        d.passAll();
+        assertFalse(d.decision() instanceof PendingDecision.SelectCards s && "ygocraft.select.second_coin_toss".equals(s.promptKey()));
+        d.settle();
+    }
+
+    @Test
+    void withoutSecondCoinTossNoQuestionIsAsked() {
+        RealDuel d = new RealDuel(4);
+        CardInstance barrel = d.monster("Barrel Dragon", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        assertNull(barrel(d, barrel, foe));
+        d.settle();
+        assertEquals(3, d.events(com.ygocraft.engine.event.DuelEvent.CoinTossed.class).size());
+    }
 }

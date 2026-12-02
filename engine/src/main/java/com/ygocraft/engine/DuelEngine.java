@@ -1942,6 +1942,18 @@ public final class DuelEngine {
     }
 
     /** Une carte face recto (non Piège annulé) porte cette restriction globale (ex. Jinzo, monstre). */
+    private final int[] secondTossUsed = {-1, -1};                      // Second Coin Toss : n° du tour d'utilisation
+
+    /** Ce joueur contrôle une carte face recto (non annulée) qui lui permet de relancer ses pièces. */
+    private boolean maySecondToss(int player) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.MAY_REDO_COIN_TOSSES) return true;
+        }
+        return false;
+    }
+
     private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
@@ -2651,10 +2663,36 @@ public final class DuelEngine {
             return r;
         }
 
-        @Override public boolean tossCoin() {
-            boolean heads = rng.nextBoolean();
-            events.add(new DuelEvent.CoinTossed(controller, heads));
-            return heads;
+        @Override public boolean tossCoin() { return tossCoins(1).getFirst(); }
+
+        @Override public List<Boolean> tossCoins(int n) {
+            List<Boolean> result = recordedTosses(n);
+            // Second Coin Toss : le joueur voit le résultat et peut tout relancer (avant que le lancer soit annoncé)
+            boolean canAsk = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation
+                    && secondTossUsed[controller] != state.turnNumber() && maySecondToss(controller);
+            if (canAsk) {
+                int heads = (int) result.stream().filter(b -> b).count();
+                String keep = n == 1 ? (heads == 1 ? "ygocraft.option.coin_keep_heads" : "ygocraft.option.coin_keep_tails")
+                        : "ygocraft.option.coins_keep_" + heads + "_of_" + n;
+                if (chooseOption(controller, "ygocraft.select.second_coin_toss", List.of(keep, "ygocraft.option.coin_redo")) == 1) {
+                    secondTossUsed[controller] = state.turnNumber();
+                    result = recordedTosses(n);
+                }
+            }
+            for (boolean heads : result) events.add(new DuelEvent.CoinTossed(controller, heads));
+            return result;
+        }
+
+        /** Résultats tirés une seule fois puis rejoués à l'identique quand le script est relancé après un choix. */
+        private List<Boolean> recordedTosses(int n) {
+            if (answerIndex < answers.size()) return answers.get(answerIndex++).stream().map(i -> i == 1).toList();
+            List<Boolean> out = new ArrayList<>();
+            for (int i = 0; i < n; i++) out.add(rng.nextBoolean());
+            if (answers instanceof ArrayList<List<Integer>> list) {
+                list.add(out.stream().map(b -> b ? 1 : 0).toList());
+                answerIndex++;
+            }
+            return out;
         }
 
         @Override public CardInstance attacker() { return pendingAttack == null ? null : state.card(pendingAttack[0]); }

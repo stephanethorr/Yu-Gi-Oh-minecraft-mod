@@ -41,6 +41,7 @@ public final class LodScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchA2(r);
+        registerBatchA3(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -297,6 +298,15 @@ public final class LodScripts {
             int n = later.tributedOrDiscardedThisTurn(later.controller(), MonsterRace.DRAGON);
             if (n > 0) later.draw(later.controller(), n);
         })));
+    }
+
+    static void registerBatchA3(CardScriptRegistry r) {
+        // Second Coin Toss — When a coin toss is performed, you can choose to redo the coin toss. (If the toss involved
+        // multiple coin flips, redo all of them.) You can only use the effect of "Second Coin Toss" once per turn.
+        // (Référence EDOPro : seulement vos propres lancers ; on voit le résultat avant de décider.)
+        add(r, new SimpleScript(36562627L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("redo", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.MAY_REDO_COIN_TOSSES, (ctx, c) -> false).build())));
     }
 
     private static boolean mainPhase1(EffectContext ctx) { return ctx.state().phase() == com.ygocraft.engine.phase.Phase.MAIN1; }

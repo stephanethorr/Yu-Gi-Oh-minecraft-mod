@@ -212,8 +212,7 @@ public final class MrdScripts {
         add(r, SimpleScript.of(81480460L, EffectDefinition.builder("barrel", EffectType.IGNITION).oncePerTurn()
                 .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
                 .resolve(ctx -> {
-                    int heads = 0;
-                    for (int i = 0; i < 3; i++) if (ctx.tossCoin()) heads++;
+                    int heads = (int) ctx.tossCoins(3).stream().filter(h -> h).count();   // un seul lancer de 3 pièces
                     if (heads >= 2 && ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
                 }).build()));
         // Thunder Dragon : You can discard this card; add up to 2 "Thunder Dragon" from your Deck to your hand.
