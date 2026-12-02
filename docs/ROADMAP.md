@@ -239,10 +239,20 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               Spirit Elimination, The Emperor's Holiday, Fairy Guardian, Jam Defender, Blind Destruction, Ekibyo
               Drakmord, Bait Doll — vérifiées au moteur, à travers le réseau et par des joueurs aléatoires ; 3 corrigées
               (voir docs/CARD_FIDELITY.md, fin du fichier).
-        **Consigne du 2026-12-02** : le travail se fait sur la branche `claude/tests-cartes-lon-et-extensions` (pas sur
-        `main`). Une extension à la fois : après CHAQUE extension, s'arrêter et faire un point au propriétaire (ce qui est
-        fait, ce qui marche, les écarts) avant la suivante. Beaucoup de tests (voir « Tests » ci-dessous).
-        - [ ] 24d : Legacy of Darkness (LOD)
+        **Consigne du 2026-12-02** : une tâche planifiée avance d'UNE case par exécution (toutes les heures), sur `main`
+        une fois tout vérifié. Une extension à la fois, découpée en petites cases ; la DERNIÈRE case de chaque extension
+        est son bilan (ce qui est fait, ce qui marche, les écarts), à résumer au propriétaire. Beaucoup de tests à
+        chaque case (voir « Tests » ci-dessous) : un test par interaction, et les cartes jouées avec `RealDuel`.
+        - 24d : Legacy of Darkness (LOD) — 101 cartes, 86 à scripter (liste : `docs/worklists/lod.md`), découpée :
+            - [x] 24d-1 : données importées (workflow « Import d'extension », branche `import/lod-2`) ; serveur : 688 cartes
+            - [ ] 24d-2 : lot A — les 24 Magies (Continues, Équipement, Terrain, Normales, Jeu-Rapide) : `LodScripts`
+                  (enregistré comme les autres extensions) + tests JUnit (un par interaction) + scénarios `RealDuel`
+            - [ ] 24d-3 : lot B — les 21 Pièges (Continus, Normaux) + tests + scénarios `RealDuel`
+            - [ ] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests
+            - [ ] 24d-5 : lot D — les 19 derniers monstres à effet + tests
+            - [ ] 24d-6 : bilan LOD — `LodScriptCoverageTest` (toutes les cartes à effet ont un script), « lod » ajouté à
+                  `RealDuel.SETS` et au test des 50 duels de bots, `FocusFuzzTest` vert, audit de fidélité carte par
+                  carte (texte ↔ script) dans docs/CARD_FIDELITY.md, pré-version, résumé au propriétaire
         - [ ] 24e : Pharaonic Guardian (PGD)
         - [ ] 24f : Magician's Force (MFC)
         - [ ] 24g : Dark Crisis (DCR)
@@ -275,6 +285,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   ciblés et 600 duels aléatoires toutes cartes sans anomalie). 24d (LOD) pas commencée : l'import des données passe
   par l'API YGOPRODeck (inaccessible depuis la session cloud) → lancer le workflow « Import d'extension » (set LOD) ou
   importer en local.
+- 2026-12-02 (5 h) : corrections fusionnées sur `main` (PR #1), données LOD importées (24d-1), 24d découpée en 6 cases ;
+  tâche planifiée horaire créée (prompt du propriétaire : une case par exécution, CI verte, captures vérifiées).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
