@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * chaque action est vérifiée et tous les événements sont gardés.
  */
 final class RealDuel {
-    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon"};
+    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod"};
     private static InMemoryCardCatalog catalog;
     private static CardScriptRegistry scripts;
 
@@ -54,6 +54,7 @@ final class RealDuel {
             com.ygocraft.cards.mrl.MrlScripts.registerAll(scripts);
             com.ygocraft.cards.psv.PsvScripts.registerAll(scripts);
             com.ygocraft.cards.lon.LonScripts.registerAll(scripts);
+            com.ygocraft.cards.lod.LodScripts.registerAll(scripts);
         }
         return scripts;
     }
@@ -85,6 +86,9 @@ final class RealDuel {
     // ------------------------------------------------------------------ mise en place
 
     CardInstance hand(String name, int p) { return e.state().createCard(card(name), p, ZoneType.HAND); }
+
+    /** Carte placée sur le dessus du Deck. */
+    CardInstance deck(String name, int p) { return e.state().createCard(card(name), p, ZoneType.DECK); }
 
     CardInstance grave(String name, int p) {
         CardInstance c = hand(name, p);

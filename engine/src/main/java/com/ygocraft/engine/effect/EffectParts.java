@@ -184,6 +184,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_EFFECT,
         /** … ne peuvent pas être DÉTRUITES au combat (les dommages de combat sont quand même infligés) */
         CANNOT_BE_DESTROYED_BY_BATTLE,
+        /** … ne peuvent pas être détruites par un effet qui les CIBLE (Heart of Clear Water) ; un effet qui ne cible pas les détruit */
+        CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT,
         /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */
         HALVE_ATK,
         /** les monstres ne peuvent être ni Posés ni retournés face verso (Light of Intervention) ; filtre non utilisé */

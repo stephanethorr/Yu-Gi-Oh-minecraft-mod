@@ -2082,6 +2082,7 @@ public final class DuelEngine {
         @Override public boolean destroy(CardInstance c) {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
+            if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             events.add(new DuelEvent.CardDestroyed(c.uid, false));

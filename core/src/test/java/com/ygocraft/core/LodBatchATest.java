@@ -1,0 +1,408 @@
+package com.ygocraft.core;
+
+import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.decision.PendingDecision;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
+import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.ZoneType;
+import org.junit.jupiter.api.Test;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * LOD, lot A (Magies), 1re partie — jouées avec les vraies données et les vrais scripts, uniquement via ce que
+ * l'interface propose ({@link RealDuel}). Un test par interaction particulière.
+ */
+class LodBatchATest {
+
+    // ------------------------------------------------------------------ The A. Forces
+
+    @Test
+    void aForcesCountsWarriorsAndSpellcastersButBoostsOnlyWarriors() {
+        RealDuel d = new RealDuel();
+        CardInstance w1 = d.monster("Celtic Guardian", 0), w2 = d.monster("Gaia The Fierce Knight", 0);
+        CardInstance caster = d.monster("Gemini Elf", 0);                  // Magicien
+        CardInstance down = d.monster("Celtic Guardian", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance beast = d.monster("Beaver Warrior", 0);               // Bête-Guerrier : ni compté ni renforcé
+        CardInstance enemy = d.monster("Celtic Guardian", 1);
+        d.activate(0, d.hand("The A. Forces", 0));
+        d.settle();
+        int bonus = 200 * 3;                                              // 2 Guerriers + 1 Magicien face recto
+        assertEquals(1400 + bonus, d.e.effectiveAtk(w1));
+        assertEquals(1200, d.e.effectiveAtk(beast));
+        assertEquals(2300 + bonus, d.e.effectiveAtk(w2));
+        assertEquals(1900, d.e.effectiveAtk(caster), "le Magicien compte mais ne gagne rien");
+        assertEquals(1400, d.e.effectiveAtk(enemy), "seulement vos monstres");
+        assertNotNull(down);
+    }
+
+    // ------------------------------------------------------------------ Spring of Rebirth
+
+    @Test
+    void springOfRebirthAlsoCountsTheOpponentsMonsters() {
+        RealDuel d = new RealDuel();
+        d.activate(0, d.hand("Spring of Rebirth", 0));
+        d.settle();
+        CardInstance hane = d.monster("Hane-Hane", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.ok(1, new Action.FlipSummon(hane.uid));
+        for (int i = 0; i < 10 && !(d.decision() instanceof PendingDecision.PlaceTrigger); i++) d.ok(d.decision().player(), new Action.Pass());
+        PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, d.decision());
+        d.ok(1, new Action.Activate(hane.uid, t.trigger().effectKey(), List.of(foe.uid)));
+        d.settle();
+        assertEquals(ZoneType.HAND, foe.zone());
+        assertEquals(8000 + 500, d.lp(0), "le contrôleur de Spring of Rebirth gagne 500, même pour un monstre adverse");
+    }
+
+    @Test
+    void springOfRebirthWithAWingbeat() {
+        RealDuel d = new RealDuel();
+        d.activate(0, d.hand("Spring of Rebirth", 0));
+        d.settle();
+        CardInstance dragon = d.monster("Tri-Horned Dragon", 0);
+        d.activate(0, d.hand("A Wingbeat of Giant Dragon", 0));
+        d.settle();
+        assertEquals(ZoneType.HAND, dragon.zone());
+        assertEquals(8000, d.lp(0), "Spring of Rebirth est détruite par le même effet : elle n'est plus là pour se déclencher");
+    }
+
+    // ------------------------------------------------------------------ Fusion Sword Murasame Blade
+
+    @Test
+    void murasameBladeWarriorOnlyPlus800AndSurvivesEffects() {
+        RealDuel d = new RealDuel();
+        CardInstance warrior = d.monster("Celtic Guardian", 0);
+        CardInstance dragon = d.monster("Beaver Warrior", 0);              // Bête-Guerrier
+        CardInstance blade = d.hand("Fusion Sword Murasame Blade", 0);
+        List<Integer> targets = d.offer(0, blade).orElseThrow().targetCandidates();
+        assertTrue(targets.contains(warrior.uid));
+        assertFalse(targets.contains(dragon.uid), "Équipement réservé aux Guerriers");
+        d.activate(0, blade, warrior);
+        d.settle();
+        assertEquals(2200, d.e.effectiveAtk(warrior));
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), blade);
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, blade.zone(), "ne peut pas être détruite par un effet");
+        d.activate(1, d.hand("Raigeki", 1));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, warrior.zone());
+        assertEquals(ZoneType.GRAVEYARD, blade.zone(), "plus de monstre équipé : envoyée au Cimetière par la règle");
+    }
+
+    // ------------------------------------------------------------------ Heart of Clear Water
+
+    @Test
+    void heartOfClearWaterProtectsFromBattleAndTargetingEffectsOnly() {
+        RealDuel d = new RealDuel();
+        CardInstance small = d.monster("Kuriboh", 0);                       // 300 ATK
+        CardInstance heart = d.hand("Heart of Clear Water", 0);
+        d.activate(0, heart, small);
+        d.settle();
+        CardInstance gaia = d.monster("Gaia The Fierce Knight", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        CardInstance smash = d.hand("Fissure", 1);                         // ne cible pas : détruit quand même ?
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(gaia.uid, small.uid));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, small.zone(), "pas détruit au combat");
+        assertEquals(8000 - (2300 - 300), d.lp(0), "les dommages restent normaux");
+        d.advanceTo(2, Phase.MAIN2);
+        assertNotNull(smash);
+        d.activate(1, d.hand("Tribute to the Doomed", 1), small);          // cible : pas détruit
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, small.zone(), "un effet qui cible ne le détruit pas");
+        d.activate(1, d.hand("Fissure", 1));                                // ne cible pas : détruit
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, small.zone());
+    }
+
+    @Test
+    void heartOfClearWaterBreaksAt1300Atk() {
+        RealDuel d = new RealDuel();
+        CardInstance small = d.monster("Kuriboh", 0);                       // 300 ATK
+        CardInstance heart = d.hand("Heart of Clear Water", 0);
+        d.activate(0, heart, small);
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, heart.zone());
+        d.activate(0, d.hand("Axe of Despair", 0), small);                  // +1000 → 1300
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, heart.zone(), "ATK ≥ 1300 : détruite");
+    }
+
+    // ------------------------------------------------------------------ Smoke Grenade of the Thief
+
+    @Test
+    void smokeGrenadeDestroyedByAnEffectWhileEquippedMakesTheOpponentDiscard() {
+        RealDuel d = new RealDuel();
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        CardInstance smoke = d.hand("Smoke Grenade of the Thief", 0);
+        d.activate(0, smoke, beaver);
+        d.settle();
+        int hand = d.e.state().player(1).hand().size();
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), smoke);
+        d.passAll();
+        PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, d.decision());
+        assertEquals(0, t.player());
+        d.ok(0, new Action.Activate(smoke.uid, t.trigger().effectKey(), List.of()));
+        d.passAll();
+        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(0, q.player());
+        assertTrue(q.shownIds().stream().noneMatch(id -> id == 0L), "la main adverse est montrée");
+        d.ok(0, new Action.Select(List.of(q.candidates().getFirst())));
+        d.settle();
+        assertEquals(hand + 1 - 1, d.e.state().player(1).hand().size(), "pioche du tour 2, MST jouée, 1 défausse");
+    }
+
+    @Test
+    void smokeGrenadeSetFaceDownOrLosingItsMonsterDoesNothing() {
+        RealDuel d = new RealDuel();
+        CardInstance setSmoke = d.setCard("Smoke Grenade of the Thief", 0);
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        CardInstance smoke = d.hand("Smoke Grenade of the Thief", 0);
+        d.activate(0, smoke, beaver);
+        d.settle();
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), setSmoke);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, setSmoke.zone());
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger, "Posée face verso : pas équipée");
+        d.activate(1, d.hand("Fissure", 1));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, smoke.zone(), "détruite par la règle (plus de monstre)");
+        assertFalse(d.decision() instanceof PendingDecision.PlaceTrigger);
+    }
+
+    // ------------------------------------------------------------------ Reinforcement of the Army / Warrior Returning Alive
+
+    @Test
+    void reinforcementOfTheArmyOnlyLevel4OrLowerWarriors() {
+        RealDuel d = new RealDuel();
+        // le Deck : 40 Beaver Warrior (Bêtes-Guerriers) + 2 Guerriers ajoutés
+        CardInstance small = d.deck("Celtic Guardian", 0), big = d.deck("Gaia The Fierce Knight", 0);
+        CardInstance r = d.hand("Reinforcement of the Army", 0);
+        int hand = d.e.state().player(0).hand().size();
+        d.activate(0, r);
+        d.passAll();
+        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(List.of(small.uid), q.candidates(), "seul Guerrier de Niveau 4 ou moins : pas Gaia (Niv. 7), pas les Bêtes-Guerriers");
+        d.ok(0, new Action.Select(List.of(small.uid)));
+        d.settle();
+        assertEquals(ZoneType.HAND, small.zone());
+        assertEquals(ZoneType.DECK, big.zone());
+        assertEquals(hand - 1 + 1, d.e.state().player(0).hand().size());
+    }
+
+    @Test
+    void warriorReturningAliveTargetsOnlyYourGraveyardWarriors() {
+        RealDuel d = new RealDuel();
+        CardInstance w = d.grave("Gaia The Fierce Knight", 0);
+        CardInstance notW = d.grave("Beaver Warrior", 0);
+        CardInstance theirs = d.grave("Celtic Guardian", 1);
+        CardInstance spell = d.hand("The Warrior Returning Alive", 0);
+        List<Integer> t = d.offer(0, spell).orElseThrow().targetCandidates();
+        assertEquals(List.of(w.uid), t);
+        d.activate(0, spell, w);
+        d.settle();
+        assertEquals(ZoneType.HAND, w.zone());
+        assertNotNull(notW);
+        assertNotNull(theirs);
+    }
+
+    // ------------------------------------------------------------------ A Wingbeat of Giant Dragon
+
+    @Test
+    void wingbeatNeedsALevel5DragonAndDestroysEverySpellTrap() {
+        RealDuel d = new RealDuel();
+        CardInstance wing = d.hand("A Wingbeat of Giant Dragon", 0);
+        CardInstance small = d.monster("Petit Dragon", 0);                  // Niv. 2
+        assertFalse(d.canUse(0, wing), "pas de Dragon de Niveau 5 ou plus");
+        CardInstance big = d.monster("Tri-Horned Dragon", 0);
+        CardInstance s1 = d.setCard("Mystical Space Typhoon", 1), s2 = d.setCard("Trap Hole", 0);
+        d.activate(0, d.hand("Messenger of Peace", 0));
+        d.settle();
+        d.activate(0, wing);
+        d.settle();
+        assertEquals(ZoneType.HAND, big.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, small.zone());
+        assertEquals(ZoneType.GRAVEYARD, s1.zone());
+        assertEquals(ZoneType.GRAVEYARD, s2.zone());
+        assertTrue(d.where(0, ZoneType.SPELL_TRAP_ZONE, c -> true).isEmpty());
+    }
+
+    // ------------------------------------------------------------------ Dragon's Gunfire
+
+    @Test
+    void dragonsGunfireOffersTwoEffectsOnlyWithADragon() {
+        RealDuel d = new RealDuel();
+        CardInstance gunfire = d.hand("Dragon's Gunfire", 0);
+        CardInstance weak = d.monster("Kuriboh", 1);                       // DEF 200
+        CardInstance strong = d.monster("Mystic Horseman", 1);             // DEF 1550
+        assertFalse(d.canUse(0, gunfire), "pas de Dragon");
+        d.monster("Petit Dragon", 0);
+        Set<String> keys = new HashSet<>();
+        d.e.activatable(0).stream().filter(a -> a.uid() == gunfire.uid).forEach(a -> keys.add(a.effectKey()));
+        assertEquals(Set.of("burn", "destroy"), keys);
+        assertEquals(List.of(weak.uid), d.offer(0, gunfire, "destroy").orElseThrow().targetCandidates().stream()
+                .filter(u -> d.e.state().card(u).controller() == 1).toList());
+        d.activate(0, gunfire, "destroy", weak);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, weak.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, strong.zone());
+        d.activate(0, d.hand("Dragon's Gunfire", 0), "burn");
+        d.settle();
+        assertEquals(8000 - 800, d.lp(1));
+    }
+
+    // ------------------------------------------------------------------ Stamping Destruction
+
+    @Test
+    void stampingDestructionDamagesTheDestroyedCardsController() {
+        RealDuel d = new RealDuel();
+        CardInstance stamp = d.hand("Stamping Destruction", 0);
+        CardInstance target = d.setCard("Trap Hole", 1);
+        assertFalse(d.canUse(0, stamp));
+        d.monster("Petit Dragon", 0);
+        d.activate(0, stamp, target);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, target.zone());
+        assertEquals(8000 - 500, d.lp(1));
+        // sa propre carte : c'est lui qui prend les dommages
+        CardInstance own = d.setCard("Trap Hole", 0);
+        d.activate(0, d.hand("Stamping Destruction", 0), own);
+        d.settle();
+        assertEquals(8000 - 500, d.lp(0));
+    }
+
+    // ------------------------------------------------------------------ Fengsheng Mirror
+
+    @Test
+    void fengshengMirrorShowsTheHandAndDiscardsOnlyASpirit() {
+        RealDuel d = new RealDuel();
+        CardInstance spirit = d.hand("Yata-Garasu", 1);
+        CardInstance other = d.hand("Pot of Greed", 1);
+        d.activate(0, d.hand("Fengsheng Mirror", 0));
+        d.passAll();
+        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertTrue(q.candidates().containsAll(List.of(spirit.uid, other.uid)), "toute la main est montrée");
+        assertEquals(1, q.min());
+        d.ok(0, new Action.Select(List.of(other.uid)));                      // pas un Spirit : rien n'est défaussé
+        d.settle();
+        assertEquals(ZoneType.HAND, other.zone());
+        d.activate(0, d.hand("Fengsheng Mirror", 0));
+        d.passAll();
+        d.ok(0, new Action.Select(List.of(spirit.uid)));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, spirit.zone());
+    }
+
+    @Test
+    void fengshengMirrorWithoutSpiritsJustLooks() {
+        RealDuel d = new RealDuel();
+        d.hand("Pot of Greed", 1);
+        d.activate(0, d.hand("Fengsheng Mirror", 0));
+        d.passAll();
+        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(0, q.min(), "aucun Spirit : on regarde seulement");
+        d.ok(0, new Action.Select(List.of()));
+        d.settle();
+    }
+
+    // ------------------------------------------------------------------ Creature Swap
+
+    @Test
+    void creatureSwapEachPlayerChoosesAndPositionsAreLocked() {
+        RealDuel d = new RealDuel();
+        CardInstance mine = d.monster("Kuriboh", 0), mine2 = d.monster("Beaver Warrior", 0);
+        CardInstance theirs = d.monster("Gaia The Fierce Knight", 1);
+        CardInstance swap = d.hand("Creature Swap", 0);
+        d.activate(0, swap);
+        d.passAll();
+        PendingDecision.SelectCards a = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(0, a.player());
+        assertEquals(Set.of(mine.uid, mine2.uid), new HashSet<>(a.candidates()));
+        d.ok(0, new Action.Select(List.of(mine.uid)));
+        PendingDecision.SelectCards b = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(1, b.player(), "l'adversaire choisit lui-même");
+        d.ok(1, new Action.Select(List.of(theirs.uid)));
+        d.settle();
+        assertEquals(1, mine.controller());
+        assertEquals(0, theirs.controller());
+        assertFalse(d.submit(0, new Action.ChangePosition(theirs.uid)).accepted(), "position bloquée ce tour-ci");
+        d.advanceTo(3, Phase.MAIN1);
+        assertEquals(0, theirs.controller(), "échange permanent");
+        assertTrue(d.submit(0, new Action.ChangePosition(theirs.uid)).accepted());
+    }
+
+    @Test
+    void creatureSwapNeedsMonstersOnBothSides() {
+        RealDuel d = new RealDuel();
+        CardInstance swap = d.hand("Creature Swap", 0);
+        d.monster("Kuriboh", 0);
+        assertFalse(d.canUse(0, swap));
+    }
+
+    // ------------------------------------------------------------------ Emergency Provisions
+
+    @Test
+    void emergencyProvisionsSendsOtherSpellTrapsAsCost() {
+        RealDuel d = new RealDuel();
+        CardInstance a = d.setCard("Trap Hole", 0), b = d.setCard("Pot of Greed", 0);
+        CardInstance provisions = d.setCard("Emergency Provisions", 0);
+        assertTrue(d.canUse(0, provisions));
+        d.ok(0, new Action.Activate(provisions.uid, "activate", List.of()));
+        PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(Set.of(a.uid, b.uid), new HashSet<>(q.candidates()), "pas elle-même");
+        d.ok(0, new Action.Select(List.of(a.uid, b.uid)));
+        assertEquals(ZoneType.GRAVEYARD, a.zone(), "coût payé dès l'activation");
+        d.settle();
+        assertEquals(8000 + 2000, d.lp(0));
+    }
+
+    @Test
+    void emergencyProvisionsNeedsAnotherSpellTrap() {
+        RealDuel d = new RealDuel();
+        assertFalse(d.canUse(0, d.hand("Emergency Provisions", 0)));
+    }
+
+    // ------------------------------------------------------------------ The Puppet Magic of Dark Ruler
+
+    @Test
+    void puppetMagicBanishesExactLevelsThenRevivesTheFiend() {
+        RealDuel d = new RealDuel();
+        CardInstance fiend = d.grave("Summoned Skull", 0);                  // Démon Niv. 6
+        CardInstance l4 = d.monster("Beaver Warrior", 0), l2 = d.monster("Petit Dragon", 0), l3 = d.monster("Fairy Guardian", 0);
+        CardInstance puppet = d.hand("The Puppet Magic of Dark Ruler", 0);
+        d.activate(0, puppet, fiend);
+        d.passAll();
+        PendingDecision.SelectCards q1 = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(Set.of(l4.uid, l2.uid), new HashSet<>(q1.candidates()), "le Niv. 3 ne permet pas une somme de 6");
+        d.ok(0, new Action.Select(List.of(l4.uid)));
+        PendingDecision.SelectCards q2 = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+        assertEquals(List.of(l2.uid), q2.candidates());
+        d.ok(0, new Action.Select(List.of(l2.uid)));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, l4.zone());
+        assertEquals(ZoneType.BANISHED, l2.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, l3.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, fiend.zone());
+    }
+
+    @Test
+    void puppetMagicNeedsAnExactSum() {
+        RealDuel d = new RealDuel();
+        CardInstance fiend = d.grave("Summoned Skull", 0);
+        d.monster("Beaver Warrior", 0);
+        d.monster("Fairy Guardian", 0);                                    // 4 + 3 ≠ 6
+        CardInstance puppet = d.hand("The Puppet Magic of Dark Ruler", 0);
+        assertFalse(d.canUse(0, puppet));
+        assertNotNull(fiend);
+    }
+}
