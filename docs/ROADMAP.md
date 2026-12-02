@@ -260,7 +260,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
-        lots) avec les scripts existants les plus proches (`fichier:ligne`) ; il ne génère aucune logique de carte.
+        lots) avec les scripts existants les plus proches (`fichier:ligne`) et le lien du script de référence EDOPro
+        (ProjectIgnis, qui suit les décisions officielles : à LIRE pour timing, cibles, coûts, cas limites, jamais à
+        copier) ; il ne génère aucune logique de carte : un générateur automatique ferait des cartes moins fiables.
         Quand la liste est finie : ajouter ici les 10 extensions suivantes (ordre de sortie, liste YGOPRODeck) et continuer.
         Une extension trop grosse pour une itération est découpée en sous-cases (données + lots de scripts).
         Pour CHAQUE extension : audit de fidélité carte par carte (texte affiché ↔ script : timing, cibles, coûts, OPT,

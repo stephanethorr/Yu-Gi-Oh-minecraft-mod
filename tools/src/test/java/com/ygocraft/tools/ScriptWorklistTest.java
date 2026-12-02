@@ -39,6 +39,7 @@ class ScriptWorklistTest {
         var todo = work.stream().map(e -> new ScriptWorklist.Entry(e.card(), e.batch(), false, e.similar())).toList();
         String md = ScriptWorklist.markdown("mrl", todo);
         assertTrue(md.contains("Cyber Jar") && md.contains("34124316L"), md.substring(0, 300));
+        assertTrue(md.contains("https://github.com/ProjectIgnis/CardScripts/blob/master/official/c34124316.lua"), "lien de référence");
         var created = ScriptWorklist.scaffold(tmp, "zzz", todo);
         assertEquals(2, created.size());
         String src = Files.readString(created.getFirst());

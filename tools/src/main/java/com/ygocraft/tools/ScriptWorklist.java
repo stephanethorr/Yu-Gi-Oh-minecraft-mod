@@ -78,6 +78,14 @@ public final class ScriptWorklist {
         return !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION);
     }
 
+    /**
+     * Script de la carte dans EDOPro (ProjectIgnis), qui suit les décisions officielles : sert à vérifier timing, cibles,
+     * coûts et cas limites pendant l'écriture et l'audit de fidélité. Lien seulement, rien n'est copié dans le projet.
+     */
+    static String referenceUrl(long id) {
+        return "https://github.com/ProjectIgnis/CardScripts/blob/master/official/c" + id + ".lua";
+    }
+
     static List<Entry> build(Path root, String set) throws IOException {
         Map<Long, CardData> all = new LinkedHashMap<>();
         List<CardData> target = null;
@@ -191,6 +199,7 @@ public final class ScriptWorklist {
                 if (c.isMonster()) sb.append(" — Niv. ").append(c.monster().level()).append(", ").append(c.monster().attribute())
                         .append(" ").append(c.monster().race()).append(", ").append(c.monster().atk()).append("/").append(c.monster().def());
                 sb.append("\n  > ").append(c.text() == null ? "" : c.text().replace("\n", " ")).append('\n');
+                sb.append("  - référence des règles (à lire, jamais à copier) : ").append(referenceUrl(c.id())).append('\n');
                 for (Similar s : e.similar())
                     sb.append("  - proche (").append(Math.round(s.score() * 100)).append(" %) : ").append(s.card().name())
                             .append(" → `").append(s.location()).append("`\n");
