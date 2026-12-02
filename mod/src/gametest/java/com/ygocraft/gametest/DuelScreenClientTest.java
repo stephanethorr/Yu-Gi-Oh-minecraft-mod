@@ -203,6 +203,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.takeScreenshot("00f_duel_disk_liste_2v2");
             ctx.runOnClient(mc -> mc.gui.screen().onClose());
             ctx.waitTicks(5);
+            duelDiskScreensLayoutSection(ctx);
             world.getServer().runOnServer(server -> {
                 var pl = server.getPlayerList().getPlayers().getFirst();
                 var pos = pl.blockPosition().relative(pl.getDirection(), 2);
@@ -1500,6 +1501,78 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         List<String> problems = ctx.computeOnClient(mc -> binder(mc).testLayoutProblems());
         System.out.println("[YGOCraft test] mise en page du Classeur (" + when + ") : " + (problems.isEmpty() ? "OK" : problems));
         if (!problems.isEmpty()) throw new AssertionError("Mise en page du Classeur (" + when + ") : " + problems);
+    }
+
+    // ============================================================== écrans Duel Disk / salon / défi (24e-ui-2)
+
+    /**
+     * Écrans du Duel Disk, du salon et des défis à plusieurs tailles d'interface : rien ne se chevauche ni ne déborde,
+     * la liste des joueurs défile quand elle ne tient pas. Données d'exemple (aucun message n'est envoyé au serveur).
+     */
+    private static void duelDiskScreensLayoutSection(ClientGameTestContext ctx) {
+        var many = new java.util.ArrayList<com.ygocraft.core.protocol.Message.DiskPlayer>();
+        for (int i = 1; i <= 9; i++) many.add(new com.ygocraft.core.protocol.Message.DiskPlayer("00000000-0000-0000-0000-00000000000" + i, "Duelliste_n" + i));
+        var disk = new com.ygocraft.core.protocol.Message.DiskPlayers(15, many);
+        var nobody = new com.ygocraft.core.protocol.Message.DiskPlayers(15, List.of());
+        var lobby = new com.ygocraft.core.protocol.Message.LobbyState(true, true, List.of(
+                new com.ygocraft.core.protocol.Message.LobbyMember("Player0", 0, true),
+                new com.ygocraft.core.protocol.Message.LobbyMember("Yugi_Mutou_2000", 1, false),
+                new com.ygocraft.core.protocol.Message.LobbyMember("Seto_Kaiba_Corp", -1, false),
+                new com.ygocraft.core.protocol.Message.LobbyMember("Joey_Wheeler_XX", -1, false)), 0, "");
+        var lobby1 = new com.ygocraft.core.protocol.Message.LobbyState(true, false, List.of(
+                new com.ygocraft.core.protocol.Message.LobbyMember("Player0", 0, true)), 0, "");
+        var offer = new com.ygocraft.core.protocol.Message.ChallengeOffer("Kaito_Tenjo_Galax",
+                com.ygocraft.core.protocol.Message.ChallengeKind.TAG_DUEL, 30);
+        int[][] sizes = {{640, 360}, {854, 480}, {1280, 720}, {1920, 1080}};
+        for (int[] sz : sizes) {
+            ctx.getInput().resizeWindow(sz[0], sz[1]);
+            ctx.waitTicks(5);
+            String size = sz[0] + "x" + sz[1];
+            ctx.setScreen(() -> new com.ygocraft.mod.client.screen.DiskScreen(disk));
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).testSetTag(true));
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "Duel Disk 9 joueurs " + size);
+            int rows = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).testVisibleRows());
+            if (rows < 9) {                                              // liste défilante : le dernier joueur atteignable
+                ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).testScrollTo(9));
+                ctx.waitTicks(2);
+                assertDiskLayout(ctx, "Duel Disk défilé " + size);
+            }
+            if (sz[0] == 854) ctx.takeScreenshot("00f2_duel_disk_" + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.screen.DiskScreen(nobody));
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "Duel Disk personne " + size);
+            if (sz[0] == 1280) ctx.takeScreenshot("00f3_duel_disk_personne_" + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.screen.LobbyScreen(lobby));
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "salon 2v2 " + size);
+            if (sz[0] == 854) ctx.takeScreenshot("00f4_salon_2v2_" + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.screen.LobbyScreen(lobby1));
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "salon 1v1 " + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.challenge.ChallengeOfferScreen(offer, null));
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "proposition de défi " + size);
+            if (sz[0] == 640) ctx.takeScreenshot("00f5_defi_propose_" + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.challenge.ChallengeChoiceScreen("Kaito_Tenjo_Galax", "00000000-0000-0000-0000-000000000001"));
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "choix du défi " + size);
+            ctx.setScreen(() -> null);
+        }
+        ctx.getInput().resizeWindow(1280, 720);
+        ctx.waitTicks(5);
+    }
+
+    private static void assertDiskLayout(ClientGameTestContext ctx, String when) {
+        List<String> problems = ctx.computeOnClient(mc -> switch (mc.gui.screen()) {
+            case com.ygocraft.mod.client.screen.DiskScreen d -> d.testLayoutProblems();
+            case com.ygocraft.mod.client.screen.LobbyScreen l -> l.testLayoutProblems();
+            case com.ygocraft.mod.client.challenge.ChallengeOfferScreen o -> o.testLayoutProblems();
+            case com.ygocraft.mod.client.challenge.ChallengeChoiceScreen c -> c.testLayoutProblems();
+            case null, default -> List.of("écran inattendu : " + mc.gui.screen());
+        });
+        System.out.println("[YGOCraft test] mise en page (" + when + ") : " + (problems.isEmpty() ? "OK" : problems));
+        if (!problems.isEmpty()) throw new AssertionError("Mise en page (" + when + ") : " + problems);
     }
 
     // ============================================================== boutique : liste des paquets défilante (24e-ui-3)

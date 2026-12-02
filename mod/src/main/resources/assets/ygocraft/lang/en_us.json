@@ -191,6 +191,7 @@
   "ygocraft.challenge.offer_duel": "%s challenges you to a duel!",
   "ygocraft.challenge.offer_trade": "%s offers you a trade!",
   "ygocraft.challenge.time_left": "%s s left to answer",
+  "ygocraft.challenge.offer_heading": "Duel Disk — challenge",
   "ygocraft.challenge.accept": "Accept",
   "ygocraft.challenge.refuse": "Refuse",
   "ygocraft.challenge.refused_duel": "%s refused your duel.",

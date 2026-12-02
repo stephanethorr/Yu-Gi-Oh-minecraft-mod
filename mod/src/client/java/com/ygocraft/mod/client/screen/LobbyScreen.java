@@ -16,7 +16,7 @@ import java.util.List;
 public final class LobbyScreen extends Screen {
     static final int PANEL = 0xF0141A28, BORDER = 0xFF6A4FA0, GOLD = 0xFFFFC83D, DIM = 0xFFA0A8B8, READY = 0xFF7CFC7C, TEAM_A = 0xFF6FB7FF,
             TEAM_B = 0xFFFF8A80;
-    static final int W = 300, H = 190;
+    static final int W = 300;
 
     private Message.LobbyState state;
     private boolean closedByServer;
@@ -42,35 +42,79 @@ public final class LobbyScreen extends Screen {
 
     private Message.LobbyMember me() { return state.you() >= 0 && state.you() < state.members().size() ? state.members().get(state.you()) : null; }
 
+    private final List<DiskFrame.Box> boxes = new java.util.ArrayList<>();
+    private com.ygocraft.mod.client.duel.DuelLayout.Rect frame = new com.ygocraft.mod.client.duel.DuelLayout.Rect(0, 0, 0, 0);
+    private int membersY, placesY, freeY;                       // positions calculées par layout()
+    private static final int BTN_H = 20, LINE = 12;
+
+    /** Membres sans équipe (2v2). */
+    private List<Message.LobbyMember> teamless() {
+        return state.members().stream().filter(m -> m.team() < 0).toList();
+    }
+
+    /**
+     * Mise en page en flux : titre, 1 vs 1 / 2 vs 2, membres (2v2 : deux colonnes d'équipe + joueurs sans équipe),
+     * boutons « Rejoindre l'équipe », nombre de joueurs, puis Prêt / Quitter. Tout est calculé à partir du contenu.
+     */
+    private void layout() {
+        int w = DiskFrame.width(width, W);
+        int y = DiskFrame.TITLE_H + 6 + BTN_H + 8;
+        membersY = y;
+        if (state.tag()) {
+            y += LINE + 2 * LINE + 4;                                // en-têtes d'équipe + 2 membres par équipe
+            freeY = y;
+            y += teamless().size() * LINE + (teamless().isEmpty() ? 0 : 4);
+            y += BTN_H + 8;                                         // Rejoindre l'équipe 1 / 2
+        } else {
+            y += Math.max(2, state.members().size()) * 14 + 4;
+        }
+        placesY = y;
+        y += LINE + 4 + BTN_H + DiskFrame.PAD;
+        frame = new com.ygocraft.mod.client.duel.DuelLayout.Rect((width - w) / 2, Math.max(8, (height - y) / 2), w, y);
+    }
+
+    private void add(String name, int x, int y, int w, Component label, Runnable press, boolean active) {
+        Button b = Button.builder(label, btn -> press.run()).bounds(x, y, w, BTN_H).build();
+        b.active = active;
+        addRenderableWidget(b);
+        boxes.add(new DiskFrame.Box(name, new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, y, w, BTN_H), label));
+    }
+
     @Override
     protected void init() {
-        int x = (width - W) / 2, y = (height - H) / 2;
+        boxes.clear();
+        layout();
+        int x = frame.x() + DiskFrame.PAD, inner = frame.w() - 2 * DiskFrame.PAD, half = (inner - 8) / 2, top = frame.y();
         Message.LobbyMember me = me();
-        Button one = Button.builder(Component.translatable("ygocraft.lobby.mode_1v1"), b -> act(Message.LobbyOp.MODE, 0))
-                .bounds(x + 40, y + 24, 105, 20).build();
-        Button two = Button.builder(Component.translatable("ygocraft.lobby.mode_2v2"), b -> act(Message.LobbyOp.MODE, 1))
-                .bounds(x + W - 145, y + 24, 105, 20).build();
-        one.active = state.tag();
-        two.active = !state.tag();
-        addRenderableWidget(one);
-        addRenderableWidget(two);
+        add("mode_1v1", x, top + DiskFrame.TITLE_H + 6, half, Component.translatable("ygocraft.lobby.mode_1v1"),
+                () -> act(Message.LobbyOp.MODE, 0), state.tag());
+        add("mode_2v2", x + inner - half, top + DiskFrame.TITLE_H + 6, half, Component.translatable("ygocraft.lobby.mode_2v2"),
+                () -> act(Message.LobbyOp.MODE, 1), !state.tag());
         if (state.tag()) {
+            boxes.add(new DiskFrame.Box("equipes", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, top + membersY, inner, 3 * LINE)));
+            if (!teamless().isEmpty())
+                boxes.add(new DiskFrame.Box("sans_equipe", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, top + freeY, inner, teamless().size() * LINE)));
+            int jy = top + placesY - BTN_H - 8;
             for (int team = 0; team < 2; team++) {
                 int t = team;
-                Button join = Button.builder(Component.translatable("ygocraft.lobby.join_team", team + 1), b -> act(Message.LobbyOp.TEAM, t))
-                        .bounds(x + 20 + team * 140, y + 126, 120, 20).build();
-                join.active = me != null && me.team() != team;
-                addRenderableWidget(join);
+                add("rejoindre_" + (team + 1), team == 0 ? x : x + inner - half, jy, half,
+                        Component.translatable("ygocraft.lobby.join_team", team + 1), () -> act(Message.LobbyOp.TEAM, t),
+                        me != null && me.team() != team);
             }
+        } else {
+            boxes.add(new DiskFrame.Box("membres", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, top + membersY, inner,
+                    Math.max(2, state.members().size()) * 14)));
         }
+        boxes.add(new DiskFrame.Box("places", new com.ygocraft.mod.client.duel.DuelLayout.Rect(x, top + placesY, inner, LINE - 3)));
         boolean ready = me != null && me.ready();
-        Button readyButton = Button.builder(Component.translatable(ready ? "ygocraft.lobby.not_ready" : "ygocraft.lobby.ready"),
-                b -> act(Message.LobbyOp.READY, ready ? 0 : 1)).bounds(x + 40, y + H - 30, 105, 20).build();
-        readyButton.active = me != null && me.team() >= 0;
-        addRenderableWidget(readyButton);
-        addRenderableWidget(Button.builder(Component.translatable("ygocraft.lobby.leave"), b -> onClose())
-                .bounds(x + W - 145, y + H - 30, 105, 20).build());
+        int by = top + placesY + LINE + 4;
+        add("pret", x, by, half, Component.translatable(ready ? "ygocraft.lobby.not_ready" : "ygocraft.lobby.ready"),
+                () -> act(Message.LobbyOp.READY, ready ? 0 : 1), me != null && me.team() >= 0);
+        add("quitter", x + inner - half, by, half, Component.translatable("ygocraft.lobby.leave"), this::onClose, true);
     }
+
+    /** Tests client : défauts de mise en page (chevauchements, débordements). */
+    public List<String> testLayoutProblems() { return DiskFrame.problems(font, width, height, frame, boxes); }
 
     private void act(Message.LobbyOp op, int value) { YgoClientNetworking.send(new Message.LobbyAction(op, value)); }
 
@@ -88,35 +132,34 @@ public final class LobbyScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-        int x = (width - W) / 2, y = (height - H) / 2;
-        g.fill(x, y, x + W, y + H, PANEL);
-        g.outline(x, y, W, H, BORDER);
-        g.centeredText(font, Component.translatable(state.tag() ? "ygocraft.lobby.title_2v2" : "ygocraft.lobby.title_1v1"),
-                width / 2, y + 8, GOLD);
+        DiskFrame.draw(g, font, frame, Component.translatable(state.tag() ? "ygocraft.lobby.title_2v2" : "ygocraft.lobby.title_1v1"));
+        int x = frame.x(), top = frame.y(), cx = x + frame.w() / 2;
         List<Message.LobbyMember> members = state.members();
         if (state.tag()) {
+            int colW = (frame.w() - 2 * DiskFrame.PAD) / 2;
             for (int team = 0; team < 2; team++) {
-                int cx = x + 80 + team * 140;
-                g.centeredText(font, Component.translatable("ygocraft.lobby.team", team + 1), cx, y + 54, team == 0 ? TEAM_A : TEAM_B);
+                int tx = x + DiskFrame.PAD + team * colW + colW / 2;
+                g.centeredText(font, Component.translatable("ygocraft.lobby.team", team + 1), tx, top + membersY, team == 0 ? TEAM_A : TEAM_B);
                 int row = 0;
-                for (Message.LobbyMember m : members) if (m.team() == team) drawMember(g, m, cx, y + 68 + 12 * row++);
+                for (Message.LobbyMember m : members) if (m.team() == team && row < 2) drawMember(g, m, tx, top + membersY + LINE * ++row, colW - 6);
             }
             int row = 0;
-            for (Message.LobbyMember m : members)
-                if (m.team() < 0) g.centeredText(font, Component.translatable("ygocraft.lobby.no_team", m.name()), width / 2, y + 100 + 12 * row++, DIM);
+            for (Message.LobbyMember m : teamless())
+                g.centeredText(font, Component.literal(font.plainSubstrByWidth(Component.translatable("ygocraft.lobby.no_team", m.name()).getString(),
+                        frame.w() - 2 * DiskFrame.PAD)), cx, top + freeY + LINE * row++, DIM);
         } else {
             int row = 0;
-            for (Message.LobbyMember m : members) drawMember(g, m, width / 2, y + 60 + 14 * row++);
+            for (Message.LobbyMember m : members) drawMember(g, m, cx, top + membersY + 14 * row++, frame.w() - 2 * DiskFrame.PAD);
         }
         int places = state.tag() ? 4 : 2;
-        g.centeredText(font, Component.translatable("ygocraft.lobby.places", members.size(), places), width / 2, y + H - 46, DIM);
+        g.centeredText(font, Component.translatable("ygocraft.lobby.places", members.size(), places), cx, top + placesY, DIM);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
-    private void drawMember(GuiGraphicsExtractor g, Message.LobbyMember m, int cx, int yy) {
+    private void drawMember(GuiGraphicsExtractor g, Message.LobbyMember m, int cx, int yy, int maxW) {
         boolean you = me() == m;
         Component label = Component.translatable(m.ready() ? "ygocraft.lobby.member_ready" : "ygocraft.lobby.member_waiting",
                 you ? Component.translatable("ygocraft.lobby.you", m.name()) : Component.literal(m.name()));
-        g.centeredText(font, label, cx, yy, m.ready() ? READY : 0xFFFFFFFF);
+        g.centeredText(font, Component.literal(font.plainSubstrByWidth(label.getString(), maxW)), cx, yy, m.ready() ? READY : 0xFFFFFFFF);
     }
 }

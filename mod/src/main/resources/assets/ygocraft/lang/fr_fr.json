@@ -191,6 +191,7 @@
   "ygocraft.challenge.offer_duel": "%s vous défie en duel !",
   "ygocraft.challenge.offer_trade": "%s vous propose un échange !",
   "ygocraft.challenge.time_left": "%s s pour répondre",
+  "ygocraft.challenge.offer_heading": "Duel Disk — défi",
   "ygocraft.challenge.accept": "Accepter",
   "ygocraft.challenge.refuse": "Refuser",
   "ygocraft.challenge.refused_duel": "%s a refusé votre duel.",

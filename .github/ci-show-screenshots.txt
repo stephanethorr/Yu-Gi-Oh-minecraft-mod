@@ -1,5 +1,6 @@
-00b4_classeur_banlist
+00f2_duel_disk
+00f4_salon
+00f5_defi
 00h0_deck_trie
-00h1_deck_banlist
 20b_boutique_petite
 36a_touche_r
