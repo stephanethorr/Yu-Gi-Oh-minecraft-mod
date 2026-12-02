@@ -1268,6 +1268,22 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             throw new AssertionError("Bouton « Attaque directe » absent");
         ctx.takeScreenshot("16_attaque_directe");
 
+        // carte avec deux effets proposés en même temps (Dragon's Gunfire : 800 dommages / détruire) : un bouton par effet
+        ctx.runOnClient(mc -> {
+            ((DuelScreen) mc.gui.screen()).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(scene.apply("MAIN1", java.util.List.of()));
+            YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of(
+                    new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(9021, "burn", 0, 0, java.util.List.of()),
+                    new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(9021, "destroy", 1, 1, java.util.List.of(9031)))));
+        });
+        ctx.waitTicks(10);
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9021));
+        ctx.waitTicks(10);
+        var twoEffects = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
+        if (!twoEffects.contains("ygocraft.ui.action.activate.burn") || !twoEffects.contains("ygocraft.ui.action.activate.destroy"))
+            throw new AssertionError("Deux effets : boutons " + twoEffects);
+        ctx.takeScreenshot("16b_deux_effets_une_carte");
+
         // longues listes (Type, nom de carte déclaré) : panneau avec recherche ; zones Monstre bloquées
         ctx.runOnClient(mc -> {
             ((DuelScreen) mc.gui.screen()).testClearOverlays();

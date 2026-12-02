@@ -876,8 +876,11 @@ public final class DuelScreen extends Screen {
         if (c != null && c.controller() == me) {
         CardInfo info = c.hidden() ? null : info(c.cardId());
 
+        // plusieurs effets proposés pour la même carte (Dragon's Gunfire…) : un bouton par effet, avec son propre libellé
+        long offeredHere = prompt.activatable().stream().filter(e -> e.uid() == c.uid()).count();
         for (ActivatableEffect e : prompt.activatable()) {
-            if (e.uid() == c.uid()) acts.add(action("ygocraft.ui.action.activate", () -> activate(e)));
+            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 ? "ygocraft.ui.action.activate." + e.effectKey()
+                    : "ygocraft.ui.action.activate", () -> activate(e)));
         }
         if (myOpenTurn && info != null) {
             boolean main = phase.startsWith("MAIN");
