@@ -85,8 +85,10 @@ public final class DuelistSpawner {
     public static DuelistEntity fillVillage(ServerPlayer p, BoundingBox bb, DuelistSpawnRules.Settings s) {
         ServerLevel level = p.level();
         long key = DuelistSpawnRules.villageKey(bb.minX(), bb.minZ());
+        // seulement les habitants (rattachés à un village) : un duelliste errant de passage ne compte pas, sinon le village
+        // pourrait rester sous son nombre visé (test client « Duellistes du village : 1 (visés 2) »)
         int present = level.getEntitiesOfClass(DuelistEntity.class, new AABB(bb.minX() - 16, bb.minY() - 16, bb.minZ() - 16,
-                bb.maxX() + 17, bb.maxY() + 17, bb.maxZ() + 17)).size();
+                bb.maxX() + 17, bb.maxY() + 17, bb.maxZ() + 17), d -> d.home() != null).size();
         if (DuelistSpawnRules.villageToSpawn(present, key, s) == 0) return null;
         for (int attempt = 0; attempt < 12; attempt++) {
             int x = RNG.nextInt(bb.minX(), bb.maxX() + 1), z = RNG.nextInt(bb.minZ(), bb.maxZ() + 1);
