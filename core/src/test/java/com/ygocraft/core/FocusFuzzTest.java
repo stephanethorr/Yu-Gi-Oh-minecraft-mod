@@ -63,6 +63,13 @@ class FocusFuzzTest {
         run(DUELS, 1, FocusFuzzTest::deck);
     }
 
+    /** Duels en 2 contre 2 (Tag Duel OCG) avec toutes les cartes : mêmes invariants, information cachée comprise. */
+    @Test
+    void randomTagDuelsNeverBreakTheEngine() {
+        run(Integer.getInteger("ygocraft.fuzz.tag", 150), 300_001,
+                rng -> com.ygocraft.core.duel.TestDecks.random(RealDuel.catalog(), RealDuel.scripts(), rng), true);
+    }
+
     /** Decks faits des cartes de Legacy of Darkness (Spirits, Pièges, Magies LOD) + quelques cartes de remplissage. */
     @Test
     void randomPlayersWithLodCardsNeverBreakTheEngine() {
@@ -85,13 +92,18 @@ class FocusFuzzTest {
     }
 
     static void run(int duels, long firstSeed, java.util.function.Function<SplittableRandom, DuelDeck> decks) {
+        run(duels, firstSeed, decks, false);
+    }
+
+    static void run(int duels, long firstSeed, java.util.function.Function<SplittableRandom, DuelDeck> decks, boolean tag) {
         Map<String, Integer> refused = new TreeMap<>();
         List<String> problems = new ArrayList<>();
         int finished = 0;
         for (long seed = firstSeed; seed < firstSeed + duels; seed++) {
             SplittableRandom rng = new SplittableRandom(seed * 7919);
             DuelEngine e = new DuelEngine(RealDuel.catalog(), RealDuel.scripts(), DuelConfig.STANDARD, seed);
-            e.start(decks.apply(rng), decks.apply(rng), (int) (seed % 2));
+            if (tag) e.startTag(List.of(decks.apply(rng), decks.apply(rng)), List.of(decks.apply(rng), decks.apply(rng)), (int) (seed % 2));
+            else e.start(decks.apply(rng), decks.apply(rng), (int) (seed % 2));
             int total = e.state().allCards().size();
             int steps = 0, stuck = 0;
             try {
@@ -146,7 +158,7 @@ class FocusFuzzTest {
                 boolean secret = c.zone() == ZoneType.HAND || c.zone() == ZoneType.DECK
                         || (c.zone().isOnField() && !c.isFaceUp()) || (c.zone() == ZoneType.BANISHED && !c.isFaceUp());
                 boolean deckTopShown = c.zone() == ZoneType.DECK && e.state().decksFaceUp()     // Convulsion of Nature
-                        && e.state().player(c.owner).deck().getFirst() == c;
+                        && e.state().player(c.owner).deckOf(c.seat()).getFirst() == c;   // 2v2 : le Deck de chaque Duelliste
                 if (secret && c.zone() != ZoneType.HAND && !deckTopShown)
                     problems.add("seed " + seed + " : carte cachée visible par " + viewer + " : " + c + " en " + c.zone());
             }

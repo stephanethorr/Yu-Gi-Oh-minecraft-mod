@@ -38,6 +38,11 @@ public final class CardInstance {
     private int incarnation;
     final List<CardInstance> overlay = new ArrayList<>();   // unités de matériel Xyz attachées à cette carte
 
+    /** 2v2 : siège (0 ou 1) du Duelliste propriétaire dans son camp — sa main / son Deck ; toujours 0 en 1v1. */
+    int seat;
+
+    public int seat() { return seat; }
+
     CardInstance(int uid, CardData data, int owner, ZoneType zone) {
         this.uid = uid;
         this.data = data;

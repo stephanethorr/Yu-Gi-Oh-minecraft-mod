@@ -268,7 +268,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   partenaire, cartes qui ciblent « l'adversaire »…) vérifiées sur des sources fiables et écrites dans
                   docs/TAG_DUEL.md avec la conception (moteur, protocole, session, salon d'attente, Disk, Table) ;
                   découper ensuite les cases suivantes si besoin
-            - [ ] 24d-bis-2 : moteur — duel à 4 joueurs en 2 équipes selon docs/TAG_DUEL.md, 1v1 inchangé ; tests JUnit
+            - [x] 24d-bis-2 : moteur — duel à 4 joueurs en 2 équipes selon docs/TAG_DUEL.md, 1v1 inchangé ; tests JUnit
                   (ordre des tours, PV, information cachée par joueur, fin du duel) + parties `RealDuel` en 2v2
             - [ ] 24d-bis-3 : serveur — `DuelSession` à 4 sièges, vues filtrées par joueur (`viewFor`), salon d'attente
                   (équipes, « Prêt », annulation, déconnexion), protocole ; tests JUnit
@@ -354,6 +354,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-02 (10 h) : 24d-bis-1 — docs/TAG_DUEL.md : règle OCG officielle retenue (Terrain, LP 8000, Cimetière par
   équipe ; un joueur actif par équipe ; ordre A → C → B → D), comparée à la règle TCG, et conception (sièges dans
   `PlayerState`, `DuelSession` à 4, salon d'attente, Table, Disk, écran).
+- 2026-12-02 (10 h 30) : 24d-bis-2 — moteur 2v2 : `PlayerState` = un camp avec 1 ou 2 sièges (main, Deck, Extra Deck
+  par Duelliste ; `hand()/deck()` = siège actif, aucun script modifié), `CardInstance.seat()` (retour chez le bon
+  Duelliste), `DuelEngine.startTag`, rotation A → C → B → D. `TagDuelTest` (9 tests) + fuzz 2v2 (500 duels, toutes
+  cartes, information cachée vérifiée). 573 tests verts. Reste pour l'écran : la vue ne donne encore que la taille de
+  la main / du Deck du siège actif (24d-bis-3/6).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

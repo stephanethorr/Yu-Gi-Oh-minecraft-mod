@@ -68,10 +68,16 @@ public final class DuelState {
 
     // ------------------------------------------------------------------ mutations (moteur)
     public CardInstance createCard(CardData data, int owner, ZoneType zone) {
+        return createCard(data, owner, players[owner].activeSeat, zone);
+    }
+
+    /** 2v2 : carte d'un Duelliste précis ({@code seat}) du camp {@code owner}. */
+    public CardInstance createCard(CardData data, int owner, int seat, ZoneType zone) {
         CardInstance c = new CardInstance(nextUid++, data, owner, zone);
+        c.seat = seat;
         byUid.put(c.uid, c);
         PlayerState p = players[owner];
-        List<CardInstance> list = p.listFor(zone);
+        List<CardInstance> list = p.listFor(zone, seat);
         if (list == null) throw new IllegalArgumentException("createCard only in list zones");
         list.add(c);
         return c;
@@ -139,7 +145,9 @@ public final class DuelState {
         if (to == ZoneType.DECK) {
             byUid.remove(c.uid);
             c.place(ZoneType.DECK, home, -1);                 // l'ancien exemplaire n'est plus sur le Terrain
+            int seat = c.seat;
             c = new CardInstance(nextUid++, c.printed(), c.owner, ZoneType.DECK);
+            c.seat = seat;
             byUid.put(c.uid, c);
         }
         PlayerState dest = players[to.isOnField() ? controller : home];      // hors terrain → chez le propriétaire (sauf prêt)
@@ -162,8 +170,10 @@ public final class DuelState {
                 dest.fieldZone = c;
             }
             default -> {
-                if (to == ZoneType.DECK && sequence == 0) dest.deck.addFirst(c);
-                else dest.listFor(to).add(c);
+                // main / Deck : chez le Duelliste propriétaire (2v2), ou chez le joueur actif pour une carte prêtée
+                int seat = dest.index == c.owner && c.seat < dest.seatCount() ? c.seat : dest.activeSeat;
+                if (to == ZoneType.DECK && sequence == 0) dest.listFor(ZoneType.DECK, seat).addFirst(c);
+                else dest.listFor(to, seat).add(c);
             }
         }
         c.place(to, to.isOnField() ? controller : home, to.isOnField() ? sequence : -1);
@@ -207,7 +217,11 @@ public final class DuelState {
             case SPELL_TRAP_ZONE -> p.spellTrapZones[c.sequence()] = null;
             case FIELD_ZONE -> p.fieldZone = null;
             case OVERLAY -> byUid.get(c.sequence()).overlay.remove(c);
-            default -> players[c.controller()].listFor(c.zone()).remove(c);   // = propriétaire, sauf carte prêtée
+            default -> {                                                        // = propriétaire, sauf carte prêtée
+                PlayerState holder = players[c.controller()];
+                boolean removed = false;
+                for (int s = 0; s < holder.seatCount() && !removed; s++) removed = holder.listFor(c.zone(), s).remove(c);
+            }
         }
     }
 
@@ -220,18 +234,31 @@ public final class DuelState {
     public void turnDecksOver(boolean faceUp) {
         if (faceUp == decksFaceUp) return;
         decksFaceUp = faceUp;
-        for (PlayerState p : players) java.util.Collections.reverse(p.deck);
+        for (PlayerState p : players)
+            for (PlayerState.Seat s : p.seats) java.util.Collections.reverse(s.deck);
     }
 
+    /** Mélange le(s) Deck(s) de ce camp (en 2v2, ceux des deux Duellistes : une carte a pu revenir chez le partenaire). */
     public void shuffleDeck(int player, java.util.random.RandomGenerator rng) {
-        List<CardInstance> d = players[player].deck;
-        for (int i = d.size() - 1; i > 0; i--) {
-            int j = rng.nextInt(i + 1);
-            CardInstance t = d.get(i);
-            d.set(i, d.get(j));
-            d.set(j, t);
+        for (PlayerState.Seat s : players[player].seats) {
+            List<CardInstance> d = s.deck;
+            for (int i = d.size() - 1; i > 0; i--) {
+                int j = rng.nextInt(i + 1);
+                CardInstance t = d.get(i);
+                d.set(i, d.get(j));
+                d.set(j, t);
+            }
         }
     }
+
+    /** 2v2 (Tag Duel) : deux Duellistes par camp. À appeler avant de créer la moindre carte. */
+    public void enableTagDuel() {
+        if (!byUid.isEmpty()) throw new IllegalStateException("tag duel after cards were created");
+        for (int p = 0; p < 2; p++) players[p] = new PlayerState(p, players[p].lifePoints, 2);
+    }
+
+    /** 2v2 : le Duelliste actif de ce camp change (début du tour de ce camp). */
+    public void setActiveSeat(int player, int seat) { players[player].setActiveSeat(seat); }
 
     public void setLifePoints(int player, int lp) { players[player].lifePoints = Math.max(0, lp); }
     /** Zones Monstre principales inutilisables : bit i = zone i du joueur. */
@@ -277,7 +304,7 @@ public final class DuelState {
         List<CardView> cards = new ArrayList<>();
         for (CardInstance c : byUid.values()) {
             if (c.zone() == ZoneType.DECK) {                                              // taille seulement…
-                List<CardInstance> deck = players[c.owner].deck;
+                List<CardInstance> deck = players[c.owner].listFor(ZoneType.DECK, Math.min(c.seat, players[c.owner].seatCount() - 1));
                 if (decksFaceUp && !deck.isEmpty() && deck.getFirst() == c)               // … sauf le dessus des Decks retournés
                     cards.add(new CardView(c.uid, c.data.id(), c.owner, ZoneType.DECK, 0, null, true, 0, 0));
                 continue;

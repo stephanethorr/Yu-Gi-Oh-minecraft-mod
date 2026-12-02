@@ -47,7 +47,7 @@ presque tous les scripts. Les extensions suivantes ne sont pas concernées.
 
 ## 3. Conception
 
-### Moteur (`engine/`, 24d-bis-2)
+### Moteur (`engine/`, 24d-bis-2 — fait)
 
 - `PlayerState` reste « un camp » : Terrain, Cimetière, bannies, LP partagés. Il reçoit **deux sièges** (`Seat`) : main,
   Deck, Extra Deck par Duelliste, et l'indice du siège actif. `hand()`, `deck()`, `extraDeck()` renvoient ceux du siège

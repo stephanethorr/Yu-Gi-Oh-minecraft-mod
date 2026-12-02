@@ -3,7 +3,11 @@ package com.ygocraft.engine.state;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Tout ce qui appartient à un joueur pendant un duel. */
+/**
+ * Un CAMP du duel : son Terrain, son Cimetière, ses cartes bannies et ses LP. En 1v1, un seul Duelliste (siège 0) ; en
+ * 2v2 (Tag Duel, docs/TAG_DUEL.md), deux sièges qui ont chacun leur main, leur Deck et leur Extra Deck : {@link #hand()},
+ * {@link #deck()} et {@link #extraDeck()} sont ceux du siège ACTIF, si bien que les scripts n'ont rien à savoir du 2v2.
+ */
 public final class PlayerState {
     /** Zones Monstre principales (0-4). */
     public static final int MONSTER_ZONES = 5;
@@ -15,9 +19,16 @@ public final class PlayerState {
 
     public final int index;
     int lifePoints;
-    final List<CardInstance> deck = new ArrayList<>();      // index 0 = dessus du deck
-    final List<CardInstance> hand = new ArrayList<>();
-    final List<CardInstance> extraDeck = new ArrayList<>();
+    /** Main, Deck et Extra Deck d'un Duelliste. */
+    static final class Seat {
+        final List<CardInstance> deck = new ArrayList<>();      // index 0 = dessus du deck
+        final List<CardInstance> hand = new ArrayList<>();
+        final List<CardInstance> extraDeck = new ArrayList<>();
+    }
+
+    final Seat[] seats;
+    int activeSeat;
+    List<CardInstance> deck, hand, extraDeck;               // = ceux du siège actif
     final List<CardInstance> graveyard = new ArrayList<>();  // dernier = dessus du cimetière
     final List<CardInstance> banished = new ArrayList<>();
     final CardInstance[] monsterZones = new CardInstance[MONSTER_ZONES + 2];   // 0-4 principales, 5-6 Extra
@@ -26,10 +37,30 @@ public final class PlayerState {
     boolean normalSummonUsed;
     boolean pendulumSummonUsed;
 
-    PlayerState(int index, int lifePoints) {
+    PlayerState(int index, int lifePoints) { this(index, lifePoints, 1); }
+
+    PlayerState(int index, int lifePoints, int seatCount) {
         this.index = index;
         this.lifePoints = lifePoints;
+        this.seats = new Seat[seatCount];
+        for (int i = 0; i < seatCount; i++) seats[i] = new Seat();
+        setActiveSeat(0);
     }
+
+    void setActiveSeat(int seat) {
+        activeSeat = seat;
+        deck = seats[seat].deck;
+        hand = seats[seat].hand;
+        extraDeck = seats[seat].extraDeck;
+    }
+
+    /** Nombre de Duellistes de ce camp (1 en 1v1, 2 en 2v2). */
+    public int seatCount() { return seats.length; }
+    /** Siège du Duelliste actif de ce camp. */
+    public int activeSeat() { return activeSeat; }
+    public List<CardInstance> handOf(int seat) { return List.copyOf(seats[seat].hand); }
+    public List<CardInstance> deckOf(int seat) { return List.copyOf(seats[seat].deck); }
+    public List<CardInstance> extraDeckOf(int seat) { return List.copyOf(seats[seat].extraDeck); }
 
     public int lifePoints() { return lifePoints; }
     public List<CardInstance> deck() { return List.copyOf(deck); }
@@ -90,6 +121,16 @@ public final class PlayerState {
     private static int firstNull(CardInstance[] zones) {
         for (int i = 0; i < zones.length; i++) if (zones[i] == null) return i;
         return -1;
+    }
+
+    /** Liste privée (main, Deck, Extra Deck) de ce siège ; zones publiques : celles du camp. */
+    List<CardInstance> listFor(ZoneType zone, int seat) {
+        return switch (zone) {
+            case DECK -> seats[seat].deck;
+            case HAND -> seats[seat].hand;
+            case EXTRA_DECK -> seats[seat].extraDeck;
+            default -> listFor(zone);
+        };
     }
 
     List<CardInstance> listFor(ZoneType zone) {

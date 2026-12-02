@@ -134,6 +134,42 @@ public final class DuelEngine {
     // Démarrage
     // =====================================================================================
 
+    /**
+     * Duel en 2 contre 2 (Tag Duel, règle OCG : docs/TAG_DUEL.md). {@code team0} / {@code team1} = les Decks des deux
+     * Duellistes de chaque camp, dans l'ordre de jeu (siège 0 joue le premier tour de son camp). Chacun pioche 5 cartes ;
+     * l'équipe {@code firstPlayer} commence, puis A → C → B → D.
+     */
+    public List<DuelEvent> startTag(List<DuelDeck> team0, List<DuelDeck> team1, int firstPlayer) {
+        if (team0.size() != 2 || team1.size() != 2) throw new IllegalArgumentException("2 Decks par équipe");
+        events.clear();
+        triggerScan = 0;
+        tag = true;
+        state.enableTagDuel();
+        List<List<DuelDeck>> teams = List.of(team0, team1);
+        for (int p = 0; p < 2; p++) {
+            for (int seat = 0; seat < 2; seat++) {
+                DuelDeck d = teams.get(p).get(seat);
+                for (long id : d.main()) state.createCard(cards.get(id), p, seat, ZoneType.DECK);
+                for (long id : d.extra()) state.createCard(cards.get(id), p, seat, ZoneType.EXTRA_DECK);
+            }
+            state.shuffleDeck(p, rng);
+            for (int seat = 1; seat >= 0; seat--) {                        // chaque Duelliste pioche sa main de départ
+                state.setActiveSeat(p, seat);
+                for (int i = 0; i < config.startingHand(); i++) draw(p);
+            }
+        }
+        startTurn(firstPlayer);
+        checkStateBased();
+        if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
+        return flush();
+    }
+
+    /** Duel en 2 contre 2 ({@link #startTag}). */
+    public boolean isTagDuel() { return tag; }
+
+    private boolean tag;
+    private final int[] campTurns = new int[2];                       // tours déjà commencés par chaque camp
+
     public List<DuelEvent> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer) {
         events.clear();
         triggerScan = 0;
@@ -1512,6 +1548,8 @@ public final class DuelEngine {
         }
         revertTempMods(EffectContext.Until.END_OF_TURN);
         revertTempMods(EffectContext.Until.END_OF_NEXT_TURN);
+        // 2v2 : le partenaire devient le Duelliste actif de son camp (sauf au tout premier tour du camp)
+        if (tag && campTurns[player]++ > 0) state.setActiveSeat(player, 1 - state.player(player).activeSeat());
         if (state.turnNumber() > 0) lpPaidLastOwnTurn[state.turnPlayer()] = lpPaidThisTurn[state.turnPlayer()];
         lpPaidThisTurn[0] = lpPaidThisTurn[1] = 0;
         floatingRestrictions.removeIf(f -> (int) f[0] < state.turnNumber() + 1);
