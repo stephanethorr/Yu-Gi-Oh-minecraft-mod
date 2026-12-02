@@ -268,6 +268,26 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(5);
             ctx.takeScreenshot("09_choix_resolution");
 
+            // ---------------------------------------------------------------- Patrician of Darkness (LOD) : le défenseur
+            // choisit lequel de ses monstres est attaqué (même panneau, question dédiée) — invite simulée côté client
+            var defenders = YgoClientNetworking.DUEL.view().cards().stream()
+                    .filter(c -> c.controller() == YgoClientNetworking.DUEL.bottomPlayer() && !c.hidden()
+                            && (c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE || c.zone() == com.ygocraft.engine.state.ZoneType.HAND))
+                    .limit(2).toList();
+            java.util.List<com.ygocraft.engine.decision.PendingDecision.ActivatableEffect> targets = new java.util.ArrayList<>();
+            for (var c : defenders) targets.add(new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(c.uid(), Long.toString(c.cardId()), 1, 1, java.util.List.of()));
+            var patrician = new com.ygocraft.core.protocol.Message.DuelPrompt(YgoClientNetworking.DUEL.duelId(), YgoClientNetworking.DUEL.seq(),
+                    PromptKind.SELECT, YgoClientNetworking.DUEL.bottomPlayer(), "ygocraft.select.attack_target", false, targets, 30);
+            ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(patrician));
+            ctx.waitTicks(30);
+            int offered = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testSelectCandidates().size());
+            if (offered != defenders.size())
+                throw new AssertionError("Patrician : le panneau montre " + offered + " cartes au lieu de " + defenders.size());
+            ctx.takeScreenshot("09b_patrician_cible_attaque");
+            int defended = defenders.getFirst().uid();
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(defended));
+            ctx.waitTicks(5);
+
             // ---------------------------------------------------------------- Cimetières consultables + carte révélée
             var gyView = YgoClientNetworking.DUEL.view();
             int meSeat = YgoClientNetworking.DUEL.bottomPlayer();
