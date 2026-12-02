@@ -1564,8 +1564,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         boolean row = icons.entrySet().stream().anyMatch(e -> e.getKey().startsWith("row:") && e.getKey().endsWith(":" + forbiddenId) && e.getValue() == 0);
         if (!row) throw new AssertionError("Pas d'icône « interdite » sur la ligne du deck : " + icons);
         if (!Integer.valueOf(0).equals(icons.get("cell:" + forbiddenId))) throw new AssertionError("Pas d'icône sur la carte de la grille : " + icons);
-        if (semiId != 0 && !Integer.valueOf(2).equals(icons.get("row:MAIN:" + semiId)))
+        // semi-limitée : icône sur la grille, et sur sa ligne du deck si elle est à l'écran (liste défilante)
+        boolean semiRowShown = ctx.computeOnClient(mc -> binder(mc).testButtonKeys()).contains("row:MAIN:" + semiId);
+        if (semiId != 0 && semiRowShown && !Integer.valueOf(2).equals(icons.get("row:MAIN:" + semiId)))
             throw new AssertionError("Pas d'icône « 2 » sur la ligne du deck : " + icons);
+        boolean semiCellShown = ctx.computeOnClient(mc -> binder(mc).page().entries().stream().anyMatch(en -> en.cardId() == semiId));
+        if (semiId != 0 && semiCellShown && !Integer.valueOf(2).equals(icons.get("cell:" + semiId)))
+            throw new AssertionError("Pas d'icône « 2 » sur la carte de la grille : " + icons);
         assertBinderLayout(ctx, "deck avec cartes interdites / limitées");
         System.out.println("[YGOCraft test] icônes de la liste dans le deck : " + icons);
         ctx.takeScreenshot("00h1_deck_banlist");
