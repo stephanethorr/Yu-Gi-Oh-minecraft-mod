@@ -35,6 +35,8 @@ public final class DuelSession {
     public static final String E_NOT_DUELIST = "ygocraft.duel.error.not_a_duelist";
     public static final String E_STALE = "ygocraft.duel.error.stale_action";
     public static final String E_OVER = "ygocraft.duel.error.duel_over";
+    /** 2v2 : seul le Duelliste actif de chaque équipe agit (règle Tag Duel OCG). */
+    public static final String E_PARTNER_ACTIVE = "ygocraft.duel.error.partner_active";
     public static final String REASON_TIMEOUT = "timeout";
 
     public record Outbound(UUID to, Message.S2C message) {}
@@ -45,7 +47,8 @@ public final class DuelSession {
     }
 
     private final String id;
-    private final UUID[] seats;
+    private final UUID[] seats;                                  // camp → joueur (1v1) ; en 2v2 : siège 0 de chaque équipe
+    private final UUID[][] members;                              // camp → Duellistes (1 en 1v1, 2 en 2v2, dans l'ordre de jeu)
     private final List<String> names;
     private final String[] seatTags = {"", ""};
     private final DuelEngine engine;
@@ -59,10 +62,40 @@ public final class DuelSession {
     public DuelSession(String id, UUID player0, UUID player1, List<String> names, DuelEngine engine, Timeouts timeouts) {
         this.id = id;
         this.seats = new UUID[]{player0, player1};
+        this.members = new UUID[][]{{player0}, {player1}};
         this.names = List.copyOf(names);
         this.engine = engine;
         this.timeouts = timeouts;
     }
+
+    /**
+     * Duel en 2 contre 2 (docs/TAG_DUEL.md) : {@code team0} / {@code team1} = 2 joueurs chacun, dans l'ordre de jeu
+     * (le premier joue le premier tour de son équipe). {@code names} = un libellé par équipe (« A & B »).
+     */
+    public DuelSession(String id, List<UUID> team0, List<UUID> team1, List<String> names, DuelEngine engine, Timeouts timeouts) {
+        if (team0.size() != 2 || team1.size() != 2) throw new IllegalArgumentException("2 joueurs par équipe");
+        this.id = id;
+        this.seats = new UUID[]{team0.getFirst(), team1.getFirst()};
+        this.members = new UUID[][]{team0.toArray(UUID[]::new), team1.toArray(UUID[]::new)};
+        this.names = List.copyOf(names);
+        this.engine = engine;
+        this.timeouts = timeouts;
+    }
+
+    /** Tous les Duellistes (2 en 1v1, 4 en 2v2). */
+    public List<UUID> duelists() {
+        List<UUID> out = new ArrayList<>();
+        for (UUID[] team : members) out.addAll(List.of(team));
+        return out;
+    }
+
+    /** Le Duelliste qui joue pour ce camp en ce moment (2v2 : le joueur actif de l'équipe). */
+    public UUID activeMember(int camp) {
+        UUID[] team = members[camp];
+        return team.length == 1 ? team[0] : team[engine.state().player(camp).activeSeat()];
+    }
+
+    public boolean isTag() { return members[0].length == 2; }
 
     public String id() { return id; }
     public int seq() { return seq; }
@@ -86,8 +119,8 @@ public final class DuelSession {
 
     /** 0/1 pour un duelliste, -1 sinon. */
     public int seatOf(UUID player) {
-        if (seats[0].equals(player)) return 0;
-        if (seats[1].equals(player)) return 1;
+        for (int camp = 0; camp < 2; camp++)
+            for (UUID u : members[camp]) if (u.equals(player)) return camp;
         return DuelView.SPECTATOR;
     }
 
@@ -95,8 +128,18 @@ public final class DuelSession {
 
     public List<Outbound> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer, long nowTick) {
         List<DuelEvent> events = engine.start(deck0, deck1, firstPlayer);
+        return opened(events, nowTick);
+    }
+
+    /** 2v2 : un Deck par Duelliste, dans l'ordre des équipes passées au constructeur. */
+    public List<Outbound> startTag(List<DuelDeck> team0, List<DuelDeck> team1, int firstPlayer, long nowTick) {
+        return opened(engine.startTag(team0, team1, firstPlayer), nowTick);
+    }
+
+    private List<Outbound> opened(List<DuelEvent> events, long nowTick) {
         List<Outbound> out = new ArrayList<>();
-        for (int s = 0; s < 2; s++) out.add(new Outbound(seats[s], new DuelOpened(id, s, names, List.of(seatTags))));
+        for (int s = 0; s < 2; s++)
+            for (UUID u : members[s]) out.add(new Outbound(u, new DuelOpened(id, s, names, List.of(seatTags))));
         out.addAll(broadcast(events, nowTick));
         return out;
     }
@@ -113,18 +156,14 @@ public final class DuelSession {
 
     // ------------------------------------------------------------------ déconnexion / reconnexion
 
-    private final boolean[] absent = new boolean[2];
+    private final Set<UUID> absent = new java.util.HashSet<>();
 
     /** Duelliste déconnecté : le moteur n'agit plus à sa place à l'expiration des délais (le mod gère le délai de grâce). */
     public void markAbsent(UUID player) {
-        int seat = seatOf(player);
-        if (seat >= 0) absent[seat] = true;
+        if (seatOf(player) >= 0) absent.add(player);
     }
 
-    public boolean isAbsent(UUID player) {
-        int seat = seatOf(player);
-        return seat >= 0 && absent[seat];
-    }
+    public boolean isAbsent(UUID player) { return absent.contains(player); }
 
     /**
      * Le duelliste revient : il reçoit l'ouverture de l'écran, l'état complet (filtré pour lui) et l'invite en cours ;
@@ -133,13 +172,13 @@ public final class DuelSession {
     public List<Outbound> resync(UUID player, long nowTick) {
         int seat = seatOf(player);
         if (seat < 0 || closed) return List.of();
-        absent[seat] = false;
+        absent.remove(player);
         PendingDecision d = engine.pendingDecision();
         deadlineTick = nowTick + (d instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());
         return List.of(
                 new Outbound(player, new DuelOpened(id, seat, names, List.of(seatTags))),
                 new Outbound(player, new DuelSnapshot(id, seq, engine.viewFor(seat), List.of())),
-                new Outbound(player, prompt(seat, d, nowTick)));
+                new Outbound(player, promptFor(player, seat, d, nowTick)));
     }
 
     /** Abandon forcé (déconnexion prolongée, sortie de portée du Duel Disk…). */
@@ -156,6 +195,7 @@ public final class DuelSession {
         if (seat < 0) return List.of(new Outbound(from, new ActionRejected(id, seq, E_NOT_DUELIST)));
         if (closed) return List.of(new Outbound(from, new ActionRejected(id, seq, E_OVER)));
         if (msg.expectedSeq() != seq) return List.of(new Outbound(from, new ActionRejected(id, seq, E_STALE)));
+        if (!from.equals(activeMember(seat))) return List.of(new Outbound(from, new ActionRejected(id, seq, E_PARTNER_ACTIVE)));
 
         SubmitResult r = engine.submit(seat, msg.action());
         if (!r.accepted()) return List.of(new Outbound(from, new ActionRejected(id, seq, r.errorKey())));
@@ -169,7 +209,7 @@ public final class DuelSession {
         PendingDecision d = engine.pendingDecision();
         int p = d.player();
         if (p < 0) return List.of();
-        if (absent[p]) return List.of();                      // déconnecté : on attend son retour (ou l'abandon après le délai de grâce)
+        if (absent.contains(activeMember(p))) return List.of();   // déconnecté : on attend son retour (ou l'abandon après le délai de grâce)
         SubmitResult r;
         if (++strikes[p] >= timeouts.maxStrikes()) {
             r = engine.submit(p, new Action.Surrender());
@@ -234,8 +274,11 @@ public final class DuelSession {
 
         List<Outbound> out = new ArrayList<>();
         for (int s = 0; s < 2; s++) {
-            out.add(new Outbound(seats[s], new DuelSnapshot(id, seq, engine.viewFor(s), events)));
-            out.add(new Outbound(seats[s], prompt(s, decision, nowTick)));
+            DuelSnapshot snap = new DuelSnapshot(id, seq, engine.viewFor(s), events);   // vue du camp : partagée par l'équipe
+            for (UUID u : members[s]) {
+                out.add(new Outbound(u, snap));
+                out.add(new Outbound(u, promptFor(u, s, decision, nowTick)));
+            }
         }
         if (!spectators.isEmpty()) {
             DuelSnapshot spectatorSnap = new DuelSnapshot(id, seq, engine.viewFor(DuelView.SPECTATOR), events);
@@ -248,7 +291,7 @@ public final class DuelSession {
         if (decision instanceof PendingDecision.DuelOver over) {
             closed = true;
             DuelClosed msg = new DuelClosed(id, over.winner(), "ygocraft.duel.end." + over.reason());
-            for (UUID u : seats) out.add(new Outbound(u, msg));
+            for (UUID u : duelists()) out.add(new Outbound(u, msg));
             for (UUID u : spectators) out.add(new Outbound(u, msg));
         }
         return out;
@@ -258,6 +301,15 @@ public final class DuelSession {
      * Invite pour un observateur. Celui qui n'a pas la main reçoit WAIT sans aucune option :
      * il ne peut pas déduire si l'autre joueur a une carte activable.
      */
+    /** 2v2 : le partenaire non actif ne joue pas ; il reçoit WAIT, comme un spectateur de son propre camp. */
+    private DuelPrompt promptFor(UUID player, int camp, PendingDecision d, long nowTick) {
+        if (!player.equals(activeMember(camp)) && !(d instanceof PendingDecision.DuelOver)) {
+            int secondsLeft = (int) Math.max(0, (deadlineTick - nowTick) / 20);
+            return new DuelPrompt(id, seq, PromptKind.WAIT, d.player(), null, false, List.of(), secondsLeft);
+        }
+        return prompt(camp, d, nowTick);
+    }
+
     private DuelPrompt prompt(int viewer, PendingDecision d, long nowTick) {
         int secondsLeft = (int) Math.max(0, (deadlineTick - nowTick) / 20);
         if (d instanceof PendingDecision.DuelOver) {

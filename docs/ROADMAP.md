@@ -270,10 +270,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   découper ensuite les cases suivantes si besoin
             - [x] 24d-bis-2 : moteur — duel à 4 joueurs en 2 équipes selon docs/TAG_DUEL.md, 1v1 inchangé ; tests JUnit
                   (ordre des tours, PV, information cachée par joueur, fin du duel) + parties `RealDuel` en 2v2
-            - [ ] 24d-bis-3 : serveur — `DuelSession` à 4 sièges, vues filtrées par joueur (`viewFor`), salon d'attente
-                  (équipes, « Prêt », annulation, déconnexion), protocole ; tests JUnit
-            - [ ] 24d-bis-4 : Table de duel — écran de choix 1v1 / 2v2, choix d'équipe, bouton « Prêt » ; test du vrai
-                  client avec captures
+            - [x] 24d-bis-3 : serveur — `DuelSession` à 4 sièges, vues filtrées par joueur (`viewFor`), salon d'attente
+                  (équipes, « Prêt », annulation, déconnexion) ; tests JUnit (le protocole du salon va avec l'écran, 24d-bis-4)
+            - [ ] 24d-bis-4 : Table de duel — protocole du salon (`DuelLobby`), écran de choix 1v1 / 2v2, choix d'équipe,
+                  bouton « Prêt », lancement d'une `DuelSession` 2v2 par le mod ; test du vrai client avec captures
             - [ ] 24d-bis-5 : Duel Disk — liste des joueurs équipés d'un Duel Disk dans le périmètre, 1v1 et 2v2 ; test
                   du vrai client avec captures
             - [ ] 24d-bis-6 : écran de duel en 2v2 (partenaire, deux adversaires, à qui est le tour) ; captures ;
@@ -359,6 +359,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Duelliste), `DuelEngine.startTag`, rotation A → C → B → D. `TagDuelTest` (9 tests) + fuzz 2v2 (500 duels, toutes
   cartes, information cachée vérifiée). 573 tests verts. Reste pour l'écran : la vue ne donne encore que la taille de
   la main / du Deck du siège actif (24d-bis-3/6).
+- 2026-12-02 (11 h) : 24d-bis-3 — `DuelSession` à 4 Duellistes (seul le joueur actif de chaque équipe agit, le
+  partenaire reçoit la vue de son camp et WAIT ; abandon d'un partenaire = défaite de l'équipe) et `DuelLobby` (1v1 /
+  2v2, équipes, « Prêt », tout changement annule les « Prêt »). `TagSessionAndLobbyTest` (6 tests).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
