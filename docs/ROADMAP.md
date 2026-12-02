@@ -245,7 +245,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         chaque case (voir « Tests » ci-dessous) : un test par interaction, et les cartes jouées avec `RealDuel`.
         - 24d : Legacy of Darkness (LOD) — 101 cartes, 86 à scripter (liste : `docs/worklists/lod.md`), découpée :
             - [x] 24d-1 : données importées (workflow « Import d'extension », branche `import/lod-2`) ; serveur : 688 cartes
-            - [ ] 24d-2 : lot A — les 24 Magies (Continues, Équipement, Terrain, Normales, Jeu-Rapide) : `LodScripts`
+            - [ ] 24d-2 : lot A — les 24 Magies (EN COURS dans une session interactive le 2026-12-02 : voir le Journal) (Continues, Équipement, Terrain, Normales, Jeu-Rapide) : `LodScripts`
                   (enregistré comme les autres extensions) + tests JUnit (un par interaction) + scénarios `RealDuel`
             - [ ] 24d-3 : lot B — les 21 Pièges (Continus, Normaux) + tests + scénarios `RealDuel`
             - [ ] 24d-4 : lot C — les 3 monstres FLIP et les 19 premiers monstres à effet de la liste + tests
@@ -311,6 +311,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Ajout demandé : duels 2v2 (24d-bis) entre LOD et PGD. Les sessions Claude ne peuvent pas créer de tag (refusé) :
   les pré-versions doivent être publiées par le propriétaire (tag `v0.1.0-alpha.N` poussé à la main) ; v0.1.0-alpha.53
   (corrections des 7 cartes LON + données LOD, commit 80ae55b) est prête à taguer.
+- 2026-12-02 (6 h) : 24d-2 commencée en session interactive (le propriétaire a demandé de ne pas attendre la tâche
+  planifiée). Spiritual Energy Settle Machine dépend des monstres Spirit : à faire avec eux (24d-4/5).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
