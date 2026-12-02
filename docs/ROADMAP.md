@@ -298,7 +298,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               limitées conseillée (`docs/banlists/`), puis on enchaîne sur 24f sans pause (demande du propriétaire, 14 h 50).
             - [x] 24e-1 : données importées (workflow « Import d'extension », branche `import/pgd-3`) ; serveur : 796 cartes
             - [x] 24e-2 : lot A — les 23 Magies (dont Necrovalley : règle « Cimetière intouchable ») + tests (`PgdBatchATest`, 27)
-            - [ ] 24e-ui-1 : (demande du propriétaire, 2026-12-02 18 h, À FAIRE AVANT la suite de PGD) icônes de la
+            - [x] 24e-ui-1 : (demande du propriétaire, 2026-12-02 18 h, À FAIRE AVANT la suite de PGD) icônes de la
                   liste de cartes interdites / limitées comme dans le vrai jeu : petit logo en haut à droite de la
                   carte (rond rouge barré = interdite, « 1 » = limitée, « 2 » = semi-limitée) partout où l'on voit des
                   cartes du joueur — Classeur (collection) et constructeur de deck, avec la liste du serveur (à envoyer
@@ -448,6 +448,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   (Hieroglyph Lithograph), échange de LP (Reversal Quiz), restrictions flottantes jusqu'à un tour donné (Timidity),
   `canBeNormalSummonedOrSet` (Reasoning). Extension incomplète verrouillée (`SetCompleteness`) : PGD reste fermée tant
   que toutes ses cartes ne sont pas scriptées. Écart connu : Question ne cache pas le Cimetière pendant la réponse.
+- 2026-12-02 (19 h) : 24e-ui-1 — icônes de la liste de cartes interdites / limitées, comme dans le vrai jeu : rond
+  rouge barré (interdite), rond rouge « 1 » (limitée), rond orange « 2 » (semi-limitée), en haut à droite des cartes
+  du Classeur, sur les lignes du deck (ligne en rouge s'il y a trop d'exemplaires) et dans l'écran d'échange ; statut
+  écrit dans le détail de la carte. Protocole 32 : `BanlistState` (liste réellement appliquée, vide si
+  `enforce_in_duels` est faux), envoyé à la connexion, au `/ygo reloadconfig` et à l'ouverture du Classeur.
+  `ServerConfigLoader.set` (config en mémoire, API / tests). Tests : `BanlistIconsTest` ; test du vrai client
+  (icônes 0 / 1 / 2 sur la grille et dans le deck, refus FORBIDDEN du serveur, captures 00b4 / 00h1).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
