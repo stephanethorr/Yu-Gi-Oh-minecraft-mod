@@ -730,7 +730,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (!profession.value().acquirableJobSite().test(poi.get()))
                 throw new AssertionError("Le métier ne s'obtient pas avec la Table d'échange");
             var pos = pl.blockPosition().relative(pl.getDirection(), 3);
-            var v = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var v = net.minecraft.world.entity.EntityTypes.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             v.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, pl.getYRot() + 180f, 0f);
             v.setVillagerData(v.getVillagerData().withProfession(profession));
             v.setNoAi(true);                                              // reste face à la caméra pour la capture
@@ -763,11 +763,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             float hp = v.getHealth();
             v.hurtServer(level, level.damageSources().playerAttack(pl), 2f);
             if (v.getHealth() >= hp) sb.append(" invincible;");
-            var baby = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var baby = net.minecraft.world.entity.EntityTypes.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             baby.setVillagerData(v.getVillagerData());
             baby.setAge(-24000);
             if (com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(baby)) sb.append(" enfant marchand;");
-            var plain = net.minecraft.world.entity.EntityType.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            var plain = net.minecraft.world.entity.EntityTypes.VILLAGER.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
             if (com.ygocraft.mod.entity.BoosterVillagers.isBoosterMerchant(plain)) sb.append(" villageois sans métier pris pour un marchand;");
             v.discard();
             return sb.toString();
