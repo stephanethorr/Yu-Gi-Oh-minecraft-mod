@@ -53,7 +53,10 @@ jobs:
         run: |
           set -o pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers libgl1-mesa-dri > /dev/null
-          xvfb-run -a -s "-screen 0 1280x720x24" gradle :mod:runClientGameTest --console=plain 2>&1 | tee client.log | grep -E 'YGOCraft|ygocraft|ERROR|Exception|FAIL|passed|failed' | head -80
+          # en cas d'échec, la cause (AssertionError + pile) est recopiée dans le journal du job : les sessions qui ne
+          # peuvent pas télécharger l'artefact « screenshots » la voient quand même
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle :mod:runClientGameTest --console=plain 2>&1 | tee client.log | grep -E 'YGOCraft|ygocraft|ERROR|Exception|AssertionError|FAIL|passed|failed' | head -80 \
+            || { echo "----- cause de l'échec du test client -----"; grep -A25 'gametests failed' client.log | head -40; exit 1; }
 
       - name: Captures d'écran du test client
         if: always()
