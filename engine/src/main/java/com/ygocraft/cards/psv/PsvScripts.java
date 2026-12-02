@@ -118,7 +118,7 @@ public final class PsvScripts {
         }));
         // Bubonic Vermin — FLIP: You can Special Summon 1 "Bubonic Vermin" from your Deck in face-down Defense Position.
         // Then shuffle your Deck.
-        add(r, SimpleScript.of(BUBONIC_VERMIN, EffectDefinition.builder("flip", EffectType.FLIP).optional()
+        add(r, SimpleScript.of(BUBONIC_VERMIN, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().optional()
                 .resolve(ctx -> {
                     List<CardInstance> copies = ctx.state().player(ctx.controller()).deck().stream()
                             .filter(c -> c.data.id() == BUBONIC_VERMIN && ctx.canBeSpecialSummoned(c)).toList();
@@ -128,7 +128,7 @@ public final class PsvScripts {
                 }).build()));
         // Insect Imitation — Tribute 1 monster. Special Summon 1 Insect-Type monster from your Deck whose Level is 1
         // higher than the Tributed monster's. (le Niveau du monstre sacrifié est retenu par le coût)
-        add(r, SimpleScript.of(96965364L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(96965364L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", PsvScripts::imitationTributes, 1, (ctx, chosen) -> {
                     ctx.setCostValue(levelOf(chosen.getFirst()));
                     ctx.tribute(chosen.getFirst());
@@ -366,7 +366,7 @@ public final class PsvScripts {
         // that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped
         // monster.
         add(r, new SimpleScript(70828912L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).cost(payLp(800))
+                EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons().cost(payLp(800))
                         .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> ctx.canBeSpecialSummoned(c))))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .resolve(ctx -> {
@@ -381,7 +381,7 @@ public final class PsvScripts {
         // Call of the Haunted — Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack
         // Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.
         add(r, new SimpleScript(97077563L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                         .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> ctx.canBeSpecialSummoned(c))))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .resolve(ctx -> {
@@ -449,7 +449,7 @@ public final class PsvScripts {
         }).build()));
         // Vampire Baby — At the end of the Battle Phase, if this card destroyed a monster by battle and sent it to the
         // Graveyard this turn: You can Special Summon that monster to your side of the field.
-        add(r, SimpleScript.of(56387350L, EffectDefinition.builder("revive", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(56387350L, EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons().optional()
                 .when((ctx, e) -> endOfBattlePhase(e) && faceUpOnField(ctx.source()))
                 .condition(ctx -> !vampireVictims(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .resolve(ctx -> {
@@ -474,7 +474,7 @@ public final class PsvScripts {
         // the top of their Deck, until they excavate the same number of monsters they shuffled into their Main Deck. Special
         // Summon all excavated Level 4 or lower monsters in face-down Defense Position, also send the remaining cards to the
         // Graveyard.
-        add(r, SimpleScript.of(79106360L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+        add(r, SimpleScript.of(79106360L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
             int[] shuffled = new int[2];
             for (CardInstance m : ctx.state().monstersOnField()) {
                 if (!m.data.isExtraDeck()) shuffled[m.owner]++;              // Fusions : Extra Deck, pas le Main Deck
@@ -577,7 +577,7 @@ public final class PsvScripts {
                 }).build()));
         // The Shallow Grave — Each player targets 1 monster in their own GY; each player Special Summons the target from
         // their GY in face-down Defense Position. (choix faits à la résolution, d'abord vous puis l'adversaire)
-        add(r, spell(43434803L, ctx -> !shallowGraveChoices(ctx, ctx.controller()).isEmpty()
+        add(r, summoningSpell(43434803L, ctx -> !shallowGraveChoices(ctx, ctx.controller()).isEmpty()
                 || !shallowGraveChoices(ctx, ctx.opponent()).isEmpty(), Targeting.NONE, ctx -> {
             CardInstance[] chosen = new CardInstance[2];
             for (int p : new int[]{ctx.controller(), ctx.opponent()}) {
@@ -806,7 +806,7 @@ public final class PsvScripts {
         // Major Riot — You can activate this card when 1 or more of your monsters are returned from the field to your hand
         // by your opponent's effect. Return all Monster Cards on the field to their respective hands. Both players then
         // Special Summon from their hand the same number of Monster Cards in face-down Defense Position.
-        add(r, spell(9074847L, ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m
+        add(r, summoningSpell(9074847L, ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m
                 && ctx.myMonsterReturnedByOpponent(m)), Targeting.NONE, ctx -> {
             List<CardInstance> field = ctx.state().monstersOnField();
             List<List<CardInstance>> chosen = new java.util.ArrayList<>(List.of(List.of(), List.of()));
@@ -840,7 +840,7 @@ public final class PsvScripts {
                 EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
                     if (ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) ctx.shuffleIntoDeckOf(ctx.source(), ctx.opponent());
                 }).build(),
-                EffectDefinition.builder("drawn", EffectType.TRIGGER)
+                EffectDefinition.builder("drawn", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDrawn d && d.uid() == ctx.source().uid
                                 && ctx.source().owner != d.player())                     // arrivée dans ce Deck par son effet FLIP
                         .resolve(ctx -> {
@@ -1087,6 +1087,11 @@ public final class PsvScripts {
     private static void add(CardScriptRegistry r, SimpleScript s) {
         r.register(s);
         SCRIPTED.add(s.cardId());
+    }
+
+    /** Magie / Piège qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler). */
+    private static SimpleScript summoningSpell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {
+        return spell(id, cond, targeting, res).specialSummons("activate");
     }
 
     private static SimpleScript spell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {

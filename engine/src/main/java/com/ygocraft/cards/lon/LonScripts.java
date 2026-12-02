@@ -371,7 +371,7 @@ public final class LonScripts {
         // Summon 1 monster from their GY.
         add(r, new SimpleScript(45894482L, List.of(
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.isEmpty()).build(),
-                EffectDefinition.builder("gift", EffectType.TRIGGER)
+                EffectDefinition.builder("gift", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && ctx.summonedByOwnProcedure(ctx.source()))
                         .resolve(ctx -> {
                             int opp = ctx.opponent();
@@ -422,7 +422,7 @@ public final class LonScripts {
                         .restriction(RestrictionKind.NO_SUMMONS, (ctx, c) -> false).build())));
         // Summoner of Illusions — FLIP: Tribute 1 other monster, and if you do, Special Summon 1 Fusion Monster from your
         // Extra Deck, but destroy it during the End Phase of this turn.
-        add(r, SimpleScript.of(14644902L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+        add(r, SimpleScript.of(14644902L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
             List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source()).toList();
             List<CardInstance> extra = ctx.state().player(ctx.controller()).extraDeck().stream()
                     .filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION).toList();
@@ -440,7 +440,7 @@ public final class LonScripts {
         }).build()));
         // De-Fusion — Target 1 Fusion Monster on the field; return it to the Extra Deck, then, if all the Fusion Materials
         // used for its Fusion Summon are in your GY, you can Special Summon all of them.
-        add(r, SimpleScript.of(95286165L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(95286165L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c.data.monster().frame() == MonsterFrame.FUSION)))
                 .resolve(ctx -> {
                     CardInstance fusion = ctx.target(0);
@@ -465,7 +465,7 @@ public final class LonScripts {
     static void registerBatchD(CardScriptRegistry r) {
         // Chosen One — Select 1 Monster and 2 non-Monster Cards from your hand. Your opponent randomly selects 1. If it is a
         // Monster, it is Special Summoned and the other 2 are sent to the GY. If not, send all the cards to the GY.
-        add(r, spell(21888494L, ctx -> !chosenMonsters(ctx).isEmpty() && chosenOthers(ctx).size() >= 2
+        add(r, summoningSpell(21888494L, ctx -> !chosenMonsters(ctx).isEmpty() && chosenOthers(ctx).size() >= 2
                 && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0, Targeting.NONE, ctx -> {
             List<CardInstance> monsters = chosenMonsters(ctx), others = chosenOthers(ctx);
             if (monsters.isEmpty() || others.size() < 2) return;
@@ -630,7 +630,7 @@ public final class LonScripts {
         // Jam Breeding Machine — During each of your Standby Phases: Special Summon 1 "Slime Token" in Attack Position. You
         // cannot Summon any monsters, except "Slime Tokens" (but you can Set).
         add(r, new SimpleScript(21770260L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("breed", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                EffectDefinition.builder("breed", EffectType.TRIGGER).specialSummons().when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                         .resolve(ctx -> {
                             if (faceUpOnField(ctx.source())) ctx.specialSummonToken(SLIME_TOKEN, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
                         }).build(),
@@ -639,7 +639,7 @@ public final class LonScripts {
         // Fusion Gate — While this card is on the field: the turn player can Fusion Summon 1 Fusion Monster, by banishing
         // Fusion Materials listed on it from their hand or field. (effet de Magie, utilisable par les deux joueurs)
         add(r, new SimpleScript(33550694L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("gate", EffectType.IGNITION).eitherPlayer()
+                EffectDefinition.builder("gate", EffectType.IGNITION).specialSummons().eitherPlayer()
                         .condition(com.ygocraft.cards.lob.LobScripts::canFuse)
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) com.ygocraft.cards.lob.LobScripts.fuse(ctx, true); }).build())));
         // Bait Doll — Target 1 Set card in the Spell & Trap Zone; reveal it, force its activation if it is a Trap, then
@@ -850,6 +850,11 @@ public final class LonScripts {
     private static void add(CardScriptRegistry r, SimpleScript s) {
         r.register(s);
         SCRIPTED.add(s.cardId());
+    }
+
+    /** Magie / Piège qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler). */
+    private static SimpleScript summoningSpell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {
+        return spell(id, cond, targeting, res).specialSummons("activate");
     }
 
     private static SimpleScript spell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {

@@ -55,6 +55,7 @@ class LodEngineRulesTest {
     static final CardData BLAST = CardData.trap(98239899L, "Blast with Chain", TrapType.NORMAL, "");
     static final CardData BOTTOMLESS = CardData.trap(29401950L, "Bottomless Trap Hole", TrapType.NORMAL, "");
     static final CardData NUTRIENT = CardData.trap(29389368L, "Nutrient Z", TrapType.NORMAL, "");
+    static final CardData LAST_TURN = CardData.trap(28566710L, "Last Turn", TrapType.NORMAL, "");
 
     static DuelEngine engine() {
         CardScriptRegistry s = new CardScriptRegistry();
@@ -63,7 +64,7 @@ class LodEngineRulesTest {
         LodScripts.registerAll(s);
         DuelEngine e = new DuelEngine(mapRepo(HEART, GUNFIRE, FISSURE, DRAGON, WEAK, BIG, SPRING, REFLECTOR, MST, STRUGGLE,
                 REJUVENATION, OCEAN, CONVULSION, SEADRA, WARRIOR, BLUE, SIMOCHI, RED_MEDICINE, READY, SWORD, FEINT, MACHINE,
-                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
+                DEMOLITION, BLAST, BOTTOMLESS, NUTRIENT, LAST_TURN, TestCards.BEAVER_WARRIOR), s, DuelConfig.STANDARD, 5L);
         e.start(deckOf(TestCards.BEAVER_WARRIOR, 40), deckOf(TestCards.BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -259,5 +260,31 @@ class LodEngineRulesTest {
         assertEquals(com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION, e.state().damageTiming());
         play(e, 0, z);
         assertEquals(8000 + 4000 - 2700, e.state().player(0).lifePoints());
+    }
+
+    /**
+     * Combat immédiat hors Battle Phase sans dommages (monstre face verso retourné), effet différé à la prochaine End
+     * Phase, duel décidé par un effet : le tour s'arrête là.
+     */
+    @Test
+    void immediateBattleThenDuelDecidedAtTheEndPhase() {
+        DuelEngine e = engine();
+        CardInstance last = setTrap(e, LAST_TURN, 0, 0);
+        CardInstance wall = put(e, WARRIOR, 0, ZoneType.MONSTER_ZONE, 0);
+        wall.setPosition(BattlePosition.FACE_DOWN_DEFENSE);                 // DEF 1200 contre Beaver Warrior (1200 ATK)
+        e.state().setLifePoints(0, 900);
+        advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN1);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(1, new Action.NormalSummon(inHand(e, WEAK, 1).uid, List.of())));
+        play(e, 0, last);                                                   // drain : 1ers choix (le Guerrier, 1er monstre du Deck)
+        assertTrue(wall.isFaceUp(), "retourné par l'attaque");
+        assertEquals(ZoneType.MONSTER_ZONE, wall.zone(), "1200 contre 1200 en défense : pas détruit");
+        assertEquals(900, e.state().player(0).lifePoints());
+        assertTrue(e.state().player(0).hand().isEmpty() && e.state().player(1).hand().isEmpty());
+        assertEquals(1, e.state().player(1).monsters().size(), "seulement le monstre venu du Deck");
+        advanceTo(e, 2, com.ygocraft.engine.phase.Phase.MAIN2);
+        com.ygocraft.engine.MrdBatchATest.ok(e.submit(1, new Action.NextPhase()));
+        assertTrue(e.state().isOver());
+        assertEquals(2, e.state().winner(), "un monstre de chaque côté : match nul");
+        assertEquals(2, e.state().turnNumber());
     }
 }

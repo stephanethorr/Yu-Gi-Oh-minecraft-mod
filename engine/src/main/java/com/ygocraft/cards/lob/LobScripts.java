@@ -71,7 +71,7 @@ public final class LobScripts {
 
         // --- Magies : ciblage divers -------------------------------------------------------
         // Monster Reborn : Target 1 monster in either GY ; Special Summon it.
-        r.register(spell(83764718L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
+        r.register(summoningSpell(83764718L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
                 Targeting.exactly(1, Filters.monsterInGraveyard().and((ctx, c) -> ctx.canBeSpecialSummoned(c))),
                 ctx -> {
                     CardInstance t = ctx.target(0);
@@ -181,7 +181,7 @@ public final class LobScripts {
 
         // Polymerization : Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand
         // or field as Fusion Material. (choix à la résolution : le monstre Fusion, puis ses matériels)
-        r.register(SimpleScript.of(24094653L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        r.register(SimpleScript.of(24094653L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(LobScripts::canFuse)
                 .resolve(ctx -> fuse(ctx, false))
                 .build()));
@@ -241,6 +241,11 @@ public final class LobScripts {
     }
 
     // =========================================================================== helpers
+
+    /** Magie / Piège qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler). */
+    private static SimpleScript summoningSpell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {
+        return spell(id, cond, targeting, res).specialSummons("activate");
+    }
 
     private static SimpleScript spell(long id, Condition cond, Targeting targeting,
                                       com.ygocraft.engine.effect.EffectParts.Resolution res) {

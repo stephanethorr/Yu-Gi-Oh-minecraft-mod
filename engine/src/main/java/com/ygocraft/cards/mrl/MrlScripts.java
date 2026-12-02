@@ -55,7 +55,7 @@ public final class MrlScripts {
         // Cyber Jar — FLIP: Destroy all monsters on the field, then both players reveal the top 5 cards of their Decks, then
         // Special Summon all revealed Level 4 or lower monsters in face-up Attack or face-down Defense Position, also add
         // any remaining cards to their hand. (moins de 5 cartes : autant que possible)
-        add(r, SimpleScript.of(34124316L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+        add(r, SimpleScript.of(34124316L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
             // tous les choix (positions) d'abord, avant de modifier le duel
             List<List<CardInstance>> tops = new ArrayList<>();
             java.util.Map<CardInstance, BattlePosition> positions = new java.util.HashMap<>();
@@ -82,11 +82,11 @@ public final class MrlScripts {
         // Spear Cretin — FLIP: When this card is sent to the GY after being flipped, each player selects 1 monster from
         // their GY, and Special Summons it in face-up Attack Position or face-down Defense Position.
         add(r, new SimpleScript(58551308L, List.of(
-                EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+                EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
                     if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "flipped", 1);
                     else if (ctx.source().zone() == ZoneType.GRAVEYARD) cretinRevival(ctx);   // retourné par une attaque puis détruit
                 }).build(),
-                EffectDefinition.builder("revive", EffectType.TRIGGER)
+                EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && m.to() == ZoneType.GRAVEYARD && ctx.previousCardCounter(ctx.source(), "flipped") == 1)
                         .resolve(MrlScripts::cretinRevival).build())));
@@ -438,7 +438,7 @@ public final class MrlScripts {
         // "Wall Shadow" from your Deck.
         add(r, new SimpleScript(64389297L, List.of(
                 equipActivation(Filters.faceUpMonster().and((ctx, c) -> c.data.id() == LABYRINTH_WALL), 0, 0),
-                EffectDefinition.builder("shadow", EffectType.IGNITION)
+                EffectDefinition.builder("shadow", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && !wallShadows(ctx).isEmpty())
                         .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null
                                 && ctx.equippedMonster(ctx.source()).controller() == ctx.controller(),
@@ -514,7 +514,7 @@ public final class MrlScripts {
      * Spéciale facultative d'autant d'exemplaires du Deck que voulu (choisis avant toute modification).
      */
     private static SimpleScript swarm(long id, EffectParts.Resolution first, BattlePosition position) {
-        return SimpleScript.of(id, EffectDefinition.builder("swarm", EffectType.TRIGGER)
+        return SimpleScript.of(id, EffectDefinition.builder("swarm", EffectType.TRIGGER).specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
                 .resolve(ctx -> {
@@ -585,7 +585,7 @@ public final class MrlScripts {
      * Le choix est redemandé tant qu'il n'est pas valide (aucune modification du duel avant).
      */
     public static SimpleScript ritualSpell(long spellId, long ritualId) {
-        return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, ritualId).stream().anyMatch(m -> canRitual(ctx, m)))
                 .resolve(ctx -> {
                     List<CardInstance> rituals = ritualMonsters(ctx, ritualId).stream().filter(m -> canRitual(ctx, m)).toList();
@@ -813,7 +813,7 @@ public final class MrlScripts {
 
     /** Recruteur : déclencheur optionnel quand il est détruit au combat et envoyé au Cimetière. */
     static SimpleScript recruiter(long id, Attribute attribute) {
-        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).optional().canMissTiming()
+        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !recruits(ctx, attribute).isEmpty()   // « and sent to the GY »
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)

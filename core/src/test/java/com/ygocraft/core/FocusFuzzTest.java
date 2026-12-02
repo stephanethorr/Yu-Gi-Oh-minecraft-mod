@@ -104,7 +104,8 @@ class FocusFuzzTest {
         StringBuilder sb = new StringBuilder();
         refused.forEach((k, v) -> sb.append("\n  refus d'un effet proposé ×").append(v).append(" : ").append(k));
         problems.stream().distinct().limit(40).forEach(p -> sb.append("\n  ").append(p));
-        assertTrue(refused.isEmpty() && problems.isEmpty(), "problèmes trouvés :" + sb);
+        UNDECLARED_SPECIAL.forEach(x -> sb.append("\n  Invocation Spéciale non déclarée (specialSummons()) : ").append(x));
+        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty(), "problèmes trouvés :" + sb);
         assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
     }
 
@@ -204,27 +205,59 @@ class FocusFuzzTest {
     }
 
     static boolean accept(DuelEngine e, int p, Action a) {
-        SubmitResult r = e.submit(p, a);
+        SubmitResult r = sub(e, p, a);
         return r.accepted();
     }
 
     static final Map<String, Integer> USED = new TreeMap<>();
 
+    /**
+     * Invariant de catégorie : un maillon dont la résolution Invoque Spécialement doit être déclaré
+     * {@code specialSummons()} (sinon Royal Oppression ne pourrait pas l'annuler).
+     */
+    static final java.util.Set<String> UNDECLARED_SPECIAL = new java.util.TreeSet<>();
+    private static final Map<Integer, Object[]> LINKS = new java.util.HashMap<>();   // n° de maillon → {uid, clé}
+    private static boolean summonedDuringResolution;
+
+    static SubmitResult sub(DuelEngine e, int p, Action a) {
+        if (e.state().chain().isEmpty()) summonedDuringResolution = false;
+        SubmitResult r = e.submit(p, a);
+        if (!r.accepted()) return r;
+        for (var ev : r.events()) {
+            switch (ev) {
+                case com.ygocraft.engine.event.DuelEvent.ChainLinkAdded x -> LINKS.put(x.number(), new Object[]{x.uid(), x.effectKey()});
+                case com.ygocraft.engine.event.DuelEvent.Summoned x when x.type().isSpecial() -> summonedDuringResolution = true;
+                case com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x -> {
+                    Object[] link = LINKS.get(x.number());
+                    if (summonedDuringResolution && link != null && !x.fizzled()) {
+                        var card = e.state().card((int) link[0]);
+                        var def = card == null ? null : RealDuel.scripts().get(card.data.id()) == null ? null
+                                : RealDuel.scripts().get(card.data.id()).effect((String) link[1]);
+                        if (def != null && !def.specialSummons()) UNDECLARED_SPECIAL.add(card.data.name() + " [" + link[1] + "]");
+                    }
+                    summonedDuringResolution = false;
+                }
+                default -> { }
+            }
+        }
+        return r;
+    }
+
     static boolean offered(DuelEngine e, int p, ActivatableEffect a, SplittableRandom rng, Map<String, Integer> refused, long seed) {
         List<Integer> targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
         String who = name(e, a.uid()) + " [" + a.effectKey() + "]";
-        SubmitResult r = e.submit(p, new Action.Activate(a.uid(), a.effectKey(), targets));
+        SubmitResult r = sub(e, p, new Action.Activate(a.uid(), a.effectKey(), targets));
         // ensemble de cibles avec une règle (Two-Pronged Attack : 2 à vous + 1 adverse) : un autre choix doit marcher
         for (int i = 0; i < 40 && !r.accepted() && com.ygocraft.engine.DuelEngine.E_BAD_TARGETS.equals(r.errorKey()); i++) {
             targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
-            r = e.submit(p, new Action.Activate(a.uid(), a.effectKey(), targets));
+            r = sub(e, p, new Action.Activate(a.uid(), a.effectKey(), targets));
         }
         if (r.accepted()) { USED.merge(who, 1, Integer::sum); return true; }
         refused.merge(who + " → " + r.errorKey(), 1, Integer::sum);
         if (refused.size() < 3) System.out.println("refus seed " + seed + " : " + who + " cibles " + targets.stream().map(u -> name(e, u)).toList()
                 + " → " + r.errorKey() + " ; phase " + e.state().phase() + " tour " + e.state().turnNumber());
         // ne pas bloquer le duel : on passe / change de phase
-        if (e.submit(p, new Action.Pass()).accepted()) return true;
-        return e.submit(p, new Action.NextPhase()).accepted();
+        if (sub(e, p, new Action.Pass()).accepted()) return true;
+        return sub(e, p, new Action.NextPhase()).accepted();
     }
 }

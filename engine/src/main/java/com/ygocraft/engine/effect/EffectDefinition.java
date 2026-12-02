@@ -22,6 +22,8 @@ import java.util.Objects;
  * @param optional             « you can » → le joueur peut refuser un déclencheur
  * @param canMissTiming        « When … , you can » optionnel → peut manquer le timing
  * @param allowedInDamageStep  activable pendant la Damage Step (modifie ATK/DEF, Contre-Piège…)
+ * @param specialSummons       effet qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler) ; vérifié
+ *                             par le fuzz (tout maillon qui Invoque Spécialement doit le déclarer)
  */
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
@@ -32,7 +34,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                com.ygocraft.engine.phase.Phase ignitionPhase, EffectParts.AttackCost attackCost,
                                EffectParts.TrapThreat trapThreat, EffectParts.AfterBeingAttacked afterBeingAttacked,
                                EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax,
-                               boolean eitherPlayer) {
+                               boolean eitherPlayer, boolean specialSummons) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -52,6 +54,14 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
 
     public static Builder builder(String key, EffectType type) { return new Builder(key, type); }
 
+    /** Le même effet, déclaré comme « effet qui Invoque Spécialement ». */
+    public EffectDefinition withSpecialSummons() {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, true);
+    }
+
     public static final class Builder {
         private final String key;
         private final EffectType type;
@@ -62,7 +72,9 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         private Resolution resolution = Resolution.NOTHING;
         private StatAura aura;
         private Restriction restriction;
-        private boolean eitherPlayer;
+        private boolean eitherPlayer, specialSummons;
+        /** Effet qui Invoque Spécialement à sa résolution (voir {@link EffectDefinition#specialSummons()}). */
+        public Builder specialSummons() { this.specialSummons = true; return this; }
         private WinCondition winCondition;
         private EffectParts.TriggerWhen triggerWhen;
         private boolean fromHand;
@@ -154,7 +166,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
-                    attackTax, battleSubstitute, handTax, eitherPlayer);
+                    attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons);
         }
     }
 }

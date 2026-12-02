@@ -721,4 +721,151 @@ class LodBatchBTest {
         d.grave("Pot of Greed", 1);
         assertTrue(d.offer(0, comedian).isPresent());
     }
+
+    // ------------------------------------------------------------------ Royal Oppression
+
+    @Test
+    void royalOppressionNegatesAnEffectThatSpecialSummonsUsableByEitherPlayer() {
+        RealDuel d = new RealDuel();
+        CardInstance oppression = d.setCard("Royal Oppression", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, oppression, "activate");
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance blue = d.grave("Blue-Eyes White Dragon", 0);
+        CardInstance reborn = d.hand("Monster Reborn", 0);
+        d.activate(0, reborn, blue);
+        assertTrue(d.offer(0, oppression, "oppress").isEmpty(), "le joueur qui vient d'activer n'a pas la priorité");
+        d.activate(1, oppression, "oppress");
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, blue.zone(), "Invocation annulée");
+        assertEquals(ZoneType.GRAVEYARD, reborn.zone());
+        assertEquals(8000 - 800, d.lp(1));
+        // l'adversaire du contrôleur peut aussi l'utiliser
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance reborn2 = d.hand("Monster Reborn", 1);
+        d.activate(1, reborn2, blue);
+        d.activate(0, oppression, "oppress");
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, blue.zone());
+        assertEquals(8000 - 800, d.lp(0), "payé par le joueur qui l'utilise");
+    }
+
+    @Test
+    void royalOppressionIgnoresEffectsThatDoNotSpecialSummon() {
+        RealDuel d = new RealDuel();
+        CardInstance oppression = d.setCard("Royal Oppression", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, oppression, "activate");
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Pot of Greed", 0));
+        assertTrue(d.offer(1, oppression, "oppress").isEmpty());
+    }
+
+    @Test
+    void royalOppressionNegatesASpecialSummonByProcedureAndCanBeActivatedForIt() {
+        RealDuel d = new RealDuel();
+        for (int i = 0; i < 3; i++) d.grave("Summoned Skull", 0);
+        CardInstance oppression = d.setCard("Royal Oppression", 1);
+        CardInstance necro = d.hand("Dark Necrofear", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.ok(0, new Action.ProcedureSummon(necro.uid, List.of(), Action.ANY_ZONE));
+        while (d.decision() instanceof PendingDecision.SelectCards q && q.player() == 0)
+            d.ok(0, new Action.Select(q.candidates().subList(0, q.min())));
+        assertTrue(d.offer(1, oppression, "activate").isPresent());
+        d.activate(1, oppression, "stop");                                  // activée directement en réponse
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, necro.zone());
+        assertEquals(8000 - 800, d.lp(1));
+        CardInstance normal = d.hand("Gemini Elf", 0);
+        d.ok(0, new Action.NormalSummon(normal.uid, List.of()));
+        assertTrue(d.offer(1, oppression, "oppress").isEmpty(), "une Invocation Normale n'est pas concernée");
+    }
+
+    // ------------------------------------------------------------------ Last Turn
+
+    /** Le joueur 0 (1000 LP) active Last Turn pendant le tour 2, en réponse à une Invocation du joueur 1. */
+    static RealDuel lastTurn(String keptName, String challengerName) {
+        RealDuel d = new RealDuel();
+        CardInstance last = d.setCard("Last Turn", 0);
+        d.monster(keptName, 0);
+        d.monster("Celtic Guardian", 0);
+        d.setCard("Trap Hole", 0);
+        d.monster("Beaver Warrior", 1);
+        if (challengerName != null) d.deck(challengerName, 1);
+        d.e.state().setLifePoints(0, 1000);
+        d.advanceTo(2, Phase.MAIN1);
+        d.ok(1, new Action.NormalSummon(d.hand("Beaver Warrior", 1).uid, List.of()));
+        d.activate(0, last);
+        d.passAll();
+        PendingDecision.SelectCards keep = question(d);
+        assertEquals("ygocraft.select.last_turn_keep", keep.promptKey());
+        CardInstance kept = d.where(0, ZoneType.MONSTER_ZONE, c -> c.data.name().equals(keptName)).getFirst();
+        d.ok(0, new Action.Select(List.of(kept.uid)));
+        PendingDecision.SelectCards pick = question(d);
+        assertEquals(1, pick.player());
+        assertEquals("ygocraft.select.last_turn_challenger", pick.promptKey());
+        int choice = pick.candidates().getFirst();
+        if (challengerName != null)
+            choice = pick.candidates().stream().filter(u -> d.e.state().card(u).data.name().equals(challengerName)).findFirst().orElseThrow();
+        d.ok(1, new Action.Select(List.of(choice)));
+        d.settle();
+        return d;
+    }
+
+    @Test
+    void lastTurnClearsEverythingAndTheKeptMonsterWinsItsBattle() {
+        RealDuel d = lastTurn("Blue-Eyes White Dragon", null);              // Beaver Warrior (1200) contre 3000
+        assertEquals(1, d.e.state().player(0).monsters().size());
+        assertTrue(d.e.state().player(1).monsters().isEmpty(), "le monstre du Deck est détruit au combat");
+        assertTrue(d.e.state().player(0).hand().isEmpty() && d.e.state().player(1).hand().isEmpty(), "mains vidées");
+        assertEquals(1000, d.lp(0), "pas de dommages de combat");
+        assertEquals(8000, d.lp(1));
+        assertFalse(d.e.state().isOver());
+        for (int i = 0; i < 50 && !d.e.state().isOver(); i++) {
+            PendingDecision x = d.decision();
+            if (x instanceof PendingDecision.OpenGameState o) d.ok(o.player(), new Action.NextPhase()); else d.settle();
+        }
+        assertEquals(2, d.e.state().turnNumber());
+        assertEquals(0, d.e.state().winner());
+        assertEquals("last_turn", d.e.state().endReason());
+    }
+
+    @Test
+    void lastTurnTheOpponentsChallengerCanWin() {
+        RealDuel d = lastTurn("Celtic Guardian", "Tri-Horned Dragon");
+        assertTrue(d.e.state().player(0).monsters().isEmpty());
+        for (int i = 0; i < 50 && !d.e.state().isOver(); i++) {
+            PendingDecision x = d.decision();
+            if (x instanceof PendingDecision.OpenGameState o) d.ok(o.player(), new Action.NextPhase()); else d.settle();
+        }
+        assertEquals(1, d.e.state().winner());
+        assertEquals(2, d.e.state().turnNumber(), "à l'End Phase de CE tour");
+    }
+
+    @Test
+    void lastTurnEqualMonstersMeanADraw() {
+        RealDuel d = lastTurn("Beaver Warrior", null);                       // 1200 contre 1200 : les deux détruits
+        assertTrue(d.e.state().player(0).monsters().isEmpty() && d.e.state().player(1).monsters().isEmpty());
+        for (int i = 0; i < 50 && !d.e.state().isOver(); i++) {
+            PendingDecision x = d.decision();
+            if (x instanceof PendingDecision.OpenGameState o) d.ok(o.player(), new Action.NextPhase()); else d.settle();
+        }
+        assertEquals(2, d.e.state().winner());
+        assertEquals("last_turn_draw", d.e.state().endReason());
+    }
+
+    @Test
+    void lastTurnOnlyOnTheOpponentsTurnAt1000OrLess() {
+        RealDuel d = new RealDuel();
+        CardInstance last = d.setCard("Last Turn", 0);
+        d.monster("Celtic Guardian", 0);
+        d.e.state().setLifePoints(0, 1000);
+        assertTrue(d.offer(0, last).isEmpty(), "votre propre tour");
+        d.e.state().setLifePoints(0, 1100);
+        d.advanceTo(2, Phase.MAIN1);
+        d.ok(1, new Action.NormalSummon(d.hand("Beaver Warrior", 1).uid, List.of()));
+        assertTrue(d.offer(0, last).isEmpty(), "plus de 1000 LP");
+    }
 }

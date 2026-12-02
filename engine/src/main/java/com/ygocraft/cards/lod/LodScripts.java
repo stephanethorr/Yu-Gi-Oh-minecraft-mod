@@ -36,7 +36,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Lot B (Pièges) : Fatal Abacus, Life Absorbing Machine, Soul Demolition, The Dragon's Bead, Dragon's Rage, Bad
  * Reaction to Simochi, Ominous Fortunetelling, Bark of Dark Ruler, Ready for Intercepting, A Feint Plan, Burst Breath,
  * Blast with Chain, Disappear, Bubble Crash, Bottomless Trap Hole, Nutrient Z, Drop Off, Fiend Comedian. Spirit's
- * Invitation dépend des monstres Spirit (24d-4/5) ; Royal Oppression et Last Turn : 24d-3b.</p>
+ * Invitation dépend des monstres Spirit (24d-4/5).</p>
+ * <p>Lot B, 2e partie (24d-3b) : Royal Oppression (catégorie « effet qui Invoque Spécialement »), Last Turn.</p>
  */
 public final class LodScripts {
     private LodScripts() {}
@@ -49,6 +50,7 @@ public final class LodScripts {
         registerBatchA2(r);
         registerBatchA3(r);
         registerBatchB(r);
+        registerBatchB2(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -216,7 +218,7 @@ public final class LodScripts {
         // The Puppet Magic of Dark Ruler — Select 1 Fiend-Type monster from your Graveyard. Remove from play monsters on
         // your side of the field whose total Levels exactly equal the Level of the selected Fiend-Type monster. Then
         // Special Summon the selected monster from your Graveyard. (Le texte actuel CIBLE le Démon.)
-        add(r, spell(40703393L, EffectParts.Condition.ALWAYS,
+        add(r, summoningSpell(40703393L, EffectParts.Condition.ALWAYS,
                 Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) ->
                         c.data.monster().race() == MonsterRace.FIEND && ctx.canBeSpecialSummoned(c)
                                 && subsetWithLevels(ctx, levelsOnField(ctx), c.data.monster().level()))),
@@ -514,6 +516,50 @@ public final class LodScripts {
                 }));
     }
 
+    static void registerBatchB2(CardScriptRegistry r) {
+        // Royal Oppression — Either player can pay 800 Life Points to negate the Special Summon of a monster(s), and/or an
+        // effect that Special Summons a monster(s), and destroy those cards. (Piège Continu ; effet rapide des deux joueurs,
+        // sans limite ; « stop » = activer la carte directement en réponse, comme EDOPro)
+        EffectParts.Cost pay800 = EffectParts.Cost.of(ctx -> lifePoints(ctx) >= 800, ctx -> ctx.payLifePoints(800));
+        EffectParts.Resolution oppress = ctx -> {
+            var link = ctx.respondingTo();
+            if (link != null) ctx.negateActivation(link);
+            else specialSummonsToNegate(ctx).forEach(ctx::negateSummon);
+        };
+        add(r, new SimpleScript(93016201L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+                EffectDefinition.builder("stop", CARD_ACTIVATION).condition(LodScripts::canOppress).cost(pay800).resolve(oppress).build(),
+                EffectDefinition.builder("oppress", EffectType.QUICK).eitherPlayer()
+                        .condition(LodScripts::canOppress).cost(pay800).resolve(oppress).build())));
+
+        // Last Turn — This card can only be activated during your opponent's turn when your Life Points are 1000 or less.
+        // Select 1 monster on your side of the field and send all other cards on the field and in their respective owners'
+        // hands to their respective Graveyards. After that, your opponent selects and Special Summons 1 monster from their
+        // Deck in face-up Attack Position and attacks your selected monster. (Any Battle Damage from this battle is treated
+        // as 0.) The player whose monster remains alone on the field at the End Phase of this turn wins the Duel. Any other
+        // case results in a DRAW. (Le monstre du Deck est choisi avant l'envoi au Cimetière, qui ne change pas le Deck ;
+        // activée pendant l'End Phase : vérification à la suivante, comme EDOPro.)
+        add(r, SimpleScript.of(28566710L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> lifePoints(ctx) <= 1000 && ctx.state().turnPlayer() == ctx.opponent()
+                        && !ctx.state().player(ctx.controller()).monsters().isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
+                    if (mine.isEmpty()) return;
+                    CardInstance kept = ctx.select("ygocraft.select.last_turn_keep", mine, 1, 1).getFirst();
+                    List<CardInstance> fromDeck = ctx.state().player(ctx.opponent()).deck().stream()
+                            .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+                    CardInstance challenger = fromDeck.isEmpty() ? null
+                            : ctx.select(ctx.opponent(), "ygocraft.select.last_turn_challenger", fromDeck, 1, 1).getFirst();
+                    for (CardInstance c : List.copyOf(ctx.state().allCards()))
+                        if (c != kept && (c.zone() == ZoneType.HAND || c.zone().isOnField())) ctx.sendToGraveyard(c);
+                    if (challenger != null && ctx.specialSummon(challenger, ctx.opponent(), com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK))
+                        ctx.battleWithoutDamage(challenger, kept);
+                    ctx.atNextEndPhase(end -> {
+                        boolean m0 = !end.state().player(0).monsters().isEmpty(), m1 = !end.state().player(1).monsters().isEmpty();
+                        end.decideDuel(m0 && !m1 ? 0 : m1 && !m0 ? 1 : 2, m0 != m1 ? "last_turn" : "last_turn_draw");
+                    });
+                }).build()));
+    }
+
     static void registerBatchA3(CardScriptRegistry r) {
         // Second Coin Toss — When a coin toss is performed, you can choose to redo the coin toss. (If the toss involved
         // multiple coin flips, redo all of them.) You can only use the effect of "Second Coin Toss" once per turn.
@@ -626,6 +672,18 @@ public final class LodScripts {
         return out;
     }
 
+    /** Royal Oppression : monstres dont l'Invocation SPÉCIALE est en attente de réponse (pas pendant une chaîne). */
+    private static List<CardInstance> specialSummonsToNegate(EffectContext ctx) {
+        if (ctx.respondingTo() != null) return List.of();
+        return ctx.beingSummoned().stream().filter(m -> ctx.recentEvents().stream().anyMatch(e ->
+                e instanceof DuelEvent.Summoned s && s.uid() == m.uid && s.type().isSpecial())).toList();
+    }
+
+    private static boolean canOppress(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        return link != null ? link.effect().specialSummons() : !specialSummonsToNegate(ctx).isEmpty();
+    }
+
     /** Drop Off : carte que l'adversaire vient de piocher normalement pendant sa Draw Phase (toujours dans sa main). */
     private static CardInstance normalDraw(EffectContext ctx) {
         if (ctx.state().phase() != com.ygocraft.engine.phase.Phase.DRAW || ctx.state().turnPlayer() != ctx.opponent()) return null;
@@ -713,6 +771,11 @@ public final class LodScripts {
     private static void add(CardScriptRegistry r, SimpleScript s) {
         r.register(s);
         SCRIPTED.add(s.cardId());
+    }
+
+    /** Magie / Piège qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler). */
+    private static SimpleScript summoningSpell(long id, EffectParts.Condition cond, Targeting targeting, EffectParts.Resolution res) {
+        return spell(id, cond, targeting, res).specialSummons("activate");
     }
 
     private static SimpleScript spell(long id, EffectParts.Condition cond, Targeting targeting, EffectParts.Resolution res) {

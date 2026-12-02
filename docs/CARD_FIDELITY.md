@@ -220,7 +220,7 @@ Machine est reportée aux monstres Spirit (24d-4/5).
   se déclenche pas (elle n'est plus sur le Terrain).
 
 Lot B (24d-3, Pièges) : 18 Pièges scriptés et testés (`LodBatchBTest`, 35 scénarios ; `LodEngineRulesTest`). Reportés :
-Spirit's Invitation (monstres Spirit, 24d-4/5), Royal Oppression et Last Turn (24d-3b).
+Spirit's Invitation (monstres Spirit, 24d-4/5). Royal Oppression et Last Turn faits ensuite (24d-3b).
 
 | Règle particulière | Cartes testées |
 |---|---|
@@ -241,6 +241,8 @@ Spirit's Invitation (monstres Spirit, 24d-4/5), Royal Oppression et Last Turn (2
 | Pioche normale de la Draw Phase seulement (pas une pioche d'effet) ; la carte piochée est défaussée | Drop Off |
 | Les deux issues du lancer ; tout le Cimetière adverse (monstres ou non) ; Spirit Elimination adverse respectée | Fiend Comedian |
 | Bubble Crash compte pour son contrôleur mais ne peut pas être choisie ; vous choisissez d'abord | Bubble Crash |
+| Effet rapide utilisable par LES DEUX joueurs (800 LP payés par celui qui l'utilise) ; annule une Invocation Spéciale (procédure) ou un effet déclaré « Invoque Spécialement » ; activable directement en réponse | Royal Oppression |
+| Tout le reste au Cimetière (mains comprises), monstre du Deck choisi par l'adversaire, combat immédiat sans dommages, victoire / match nul au début de l'End Phase | Last Turn |
 
 Écarts connus (LOD, lot B) :
 
@@ -249,3 +251,7 @@ Spirit's Invitation (monstres Spirit, 24d-4/5), Royal Oppression et Last Turn (2
   celle-ci.
 - **The Dragon's Bead** : « annule l'effet » est traité comme « annule l'activation » (le Piège est détruit dans les
   deux cas).
+- **Royal Oppression** : un effet qui Invoque Spécialement plus tard (« à la prochaine Standby Phase ») n'est pas
+  concerné ; la catégorie est vérifiée par le fuzz seulement pour les effets que les duels aléatoires utilisent.
+- **Last Turn** : le combat a lieu sans fenêtre de réponse (personne n'a plus de carte en main ni sur le Terrain,
+  hormis les deux monstres) ; le monstre du Deck est choisi avant l'envoi au Cimetière (le Deck n'en dépend pas).

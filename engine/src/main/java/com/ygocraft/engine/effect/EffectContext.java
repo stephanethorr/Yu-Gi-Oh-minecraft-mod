@@ -391,6 +391,18 @@ public interface EffectContext {
      */
     void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected);
 
+    /** Effet différé au début de la prochaine End Phase (celle de CE tour, ou du tour suivant si on y est déjà : Last Turn). */
+    void atNextEndPhase(EffectParts.Resolution r);
+
+    /**
+     * Last Turn : {@code attacker} attaque {@code target} tout de suite, même hors Battle Phase ; pas de dommages de
+     * combat, les règles de destruction au combat s'appliquent (un monstre face verso est retourné).
+     */
+    void battleWithoutDamage(CardInstance attacker, CardInstance target);
+
+    /** Fin du duel décidée par un effet : {@code winner} = 0 ou 1, 2 = match nul. */
+    void decideDuel(int winner, String reason);
+
     /** « Destroy that monster, and if you do, banish it » (Bottomless Trap Hole) : détruite puis bannie au lieu du Cimetière. */
     boolean destroyAndBanish(CardInstance c);
 

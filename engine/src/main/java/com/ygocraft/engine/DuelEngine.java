@@ -440,6 +440,9 @@ public final class DuelEngine {
     private void askProcedurePosition(int player, CardInstance m) {
         if (m.data.monster().isLink()) { openResponseWindow("summon:" + m.uid); return; }
         pendingPositionUid = m.uid;
+        // la fenêtre de réponse s'ouvrira après le choix de la position (autre action) : l'Invocation doit rester « ce qui
+        // vient de se passer » (Solemn Judgment, Horn of Heaven, Royal Oppression)
+        procedureSummonEvents = events.stream().filter(ev -> ev instanceof DuelEvent.Summoned).toList();
         pendingSelect = PendingDecision.SelectCards.option(player, "ygocraft.select.position",
                 List.of("ygocraft.option.attack", "ygocraft.option.defense"));
     }
@@ -786,7 +789,8 @@ public final class DuelEngine {
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
     private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
     private PendingDecision.SelectCards pendingSelect;
-    private int pendingPositionUid = -1;                       // Invocation par procédure : position à choisir (puis fenêtre)
+    private int pendingPositionUid = -1;
+    private List<DuelEvent> procedureSummonEvents = List.of();      // Invocation par procédure en attente de sa position                       // Invocation par procédure : position à choisir (puis fenêtre)
     private Object[] pendingActivation;                       // {joueur, Action.Activate} en attente du choix de son coût
     private List<Integer> pendingCostAnswer;
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
@@ -874,7 +878,13 @@ public final class DuelEngine {
             CardInstance m = state.card(pendingPositionUid);
             pendingPositionUid = -1;
             if (m != null && uids.getFirst() == 1 && m.zone() == ZoneType.MONSTER_ZONE) m.setPosition(BattlePosition.FACE_UP_DEFENSE);
-            if (m != null) openResponseWindow("summon:" + m.uid);
+            if (m != null) {
+                openResponseWindow("summon:" + m.uid);
+                List<DuelEvent> happened = new ArrayList<>(procedureSummonEvents);
+                happened.addAll(recentEvents);
+                recentEvents = List.copyOf(happened);
+            }
+            procedureSummonEvents = List.of();
             return null;
         }
         if (pendingActivation != null) {                      // choix d'un coût : on rejoue l'activation avec la réponse
@@ -1455,6 +1465,7 @@ public final class DuelEngine {
 
     private void endTurn() {
         setPhase(Phase.END, null);
+        if (state.isOver()) return;                                     // Last Turn : duel décidé au début de l'End Phase
         if (openWindow("end_phase", state.turnPlayer(), Flow.END_PHASE)) return;
         finishEndPhase();
     }
@@ -1618,7 +1629,7 @@ public final class DuelEngine {
     /** Effets différés de CE tour (After the Struggle, Super Rejuvenation) : appliqués une seule fois, sans chaîne. */
     private void runPhaseHooks(String when) {
         for (Object[] h : List.copyOf(phaseHooks)) {
-            if (!when.equals(h[1])) continue;
+            if (!when.equals(h[1]) || (int) h[0] > state.turnNumber()) continue;    // tour suivant : on garde
             phaseHooks.remove(h);
             if ((int) h[0] != state.turnNumber()) continue;
             ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of()));
@@ -2572,6 +2583,41 @@ public final class DuelEngine {
                         && (filter == EffectParts.CardFilter.ANY || (m.isFaceUp() && filter.test(this, m)))).toList();
             if (!canBanishFromGraveyard()) return List.of();
             return state.player(player).graveyard().stream().filter(c -> c.data.isMonster() && filter.test(this, c)).toList();
+        }
+
+        @Override public void atNextEndPhase(EffectParts.Resolution r) {
+            silentMutation = true;
+            int turn = state.phase() == Phase.END ? state.turnNumber() + 1 : state.turnNumber();
+            phaseHooks.add(new Object[]{turn, "end_phase", source, controller, r});
+        }
+
+        @Override public void decideDuel(int winner, String reason) {
+            if (!state.isOver()) state.endDuel(winner, reason);
+        }
+
+        @Override public void battleWithoutDamage(CardInstance atk, CardInstance def) {
+            if (atk.zone() != ZoneType.MONSTER_ZONE || def.zone() != ZoneType.MONSTER_ZONE || !atk.position().isAttack()
+                    || atk.controller() == def.controller()) return;
+            events.add(new DuelEvent.AttackDeclared(atk.uid, def.uid));
+            atk.markAttacked();
+            turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
+            turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
+            if (def.position() == BattlePosition.FACE_DOWN_DEFENSE) changePosition(def, BattlePosition.FACE_UP_DEFENSE);   // FLIP
+            List<CardInstance> destroyed = new ArrayList<>();
+            int a = effectiveAtk(atk);
+            if (def.position().isAttack()) {
+                int d = effectiveAtk(def);
+                if (a > d) destroyed.add(def);
+                else if (a < d) destroyed.add(atk);
+                else if (a > 0) { destroyed.add(atk); destroyed.add(def); }
+            } else if (a > effectiveDef(def)) destroyed.add(def);
+            destroyed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE));
+            for (CardInstance c : destroyed) {
+                events.add(new DuelEvent.CardDestroyed(c.uid, true));
+                moveCard(c, ZoneType.GRAVEYARD, -1);
+                CardInstance killer = c == atk ? def : atk;
+                battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
+            }
         }
 
         @Override public void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected) {

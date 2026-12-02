@@ -444,7 +444,7 @@ public final class MrdScripts {
         // Harpie Lady Sisters : Cannot be Normal Summoned/Set. Must first be Special Summoned with "Elegant Egotist".
         add(r, SimpleScript.of(HARPIE_SISTERS, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
         // Elegant Egotist : If "Harpie Lady" is on the field: Special Summon 1 "Harpie Lady" or "Harpie Lady Sisters" from your hand or Deck.
-        add(r, spell(90219263L, ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == HARPIE_LADY)
+        add(r, summoningSpell(90219263L, ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == HARPIE_LADY)
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !harpies(ctx).isEmpty(), Targeting.NONE,
                 ctx -> {
                     List<CardInstance> harpies = harpies(ctx);
@@ -641,6 +641,11 @@ public final class MrdScripts {
     private static void add(CardScriptRegistry r, SimpleScript s) {
         r.register(s);
         SCRIPTED.add(s.cardId());
+    }
+
+    /** Magie / Piège qui Invoque Spécialement à sa résolution (Royal Oppression peut l'annuler). */
+    private static SimpleScript summoningSpell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {
+        return spell(id, cond, targeting, res).specialSummons("activate");
     }
 
     private static SimpleScript spell(long id, Condition cond, Targeting targeting, EffectParts.Resolution res) {
