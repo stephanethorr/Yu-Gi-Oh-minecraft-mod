@@ -764,8 +764,9 @@ public final class BinderScreen extends Screen {
         } else {
             g.text(font, Component.translatable("ygocraft.deck.ui.invalid", problems.size()), left, y, RED, false);
             y += 10;
-            // problèmes : au plus ~35 % du panneau, la suite est résumée par « … »
-            int maxY = y + (int) (p.h() * 0.35);
+            // problèmes : au plus ~35 % du panneau, et toujours assez de place pour 6 lignes de la liste du deck en
+            // dessous ; la suite est résumée par « … »
+            int maxY = Math.min(y + (int) (p.h() * 0.35), p.y() + p.h() - 2 - 6 * DECK_ROW_H - font.lineHeight - 3);
             for (DeckProblem pr : problems) {
                 Component text = problemText(pr);
                 int lines = font.split(text, p.w() - 14).size();
