@@ -60,13 +60,24 @@ class FocusFuzzTest {
 
     @Test
     void randomPlayersNeverBreakTheEngine() {
+        run(DUELS, 1, FocusFuzzTest::deck);
+    }
+
+    /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
+    @Test
+    void randomPlayersWithEveryCardNeverBreakTheEngine() {
+        run(Integer.getInteger("ygocraft.fuzz.all", 300), 100_001,
+                rng -> com.ygocraft.core.duel.TestDecks.random(RealDuel.catalog(), RealDuel.scripts(), rng));
+    }
+
+    static void run(int duels, long firstSeed, java.util.function.Function<SplittableRandom, DuelDeck> decks) {
         Map<String, Integer> refused = new TreeMap<>();
         List<String> problems = new ArrayList<>();
         int finished = 0;
-        for (long seed = 1; seed <= DUELS; seed++) {
+        for (long seed = firstSeed; seed < firstSeed + duels; seed++) {
             SplittableRandom rng = new SplittableRandom(seed * 7919);
             DuelEngine e = new DuelEngine(RealDuel.catalog(), RealDuel.scripts(), DuelConfig.STANDARD, seed);
-            e.start(deck(rng), deck(rng), (int) (seed % 2));
+            e.start(decks.apply(rng), decks.apply(rng), (int) (seed % 2));
             int total = e.state().allCards().size();
             int steps = 0, stuck = 0;
             try {
@@ -94,7 +105,7 @@ class FocusFuzzTest {
         refused.forEach((k, v) -> sb.append("\n  refus d'un effet proposé ×").append(v).append(" : ").append(k));
         problems.stream().distinct().limit(40).forEach(p -> sb.append("\n  ").append(p));
         assertTrue(refused.isEmpty() && problems.isEmpty(), "problèmes trouvés :" + sb);
-        assertTrue(finished >= DUELS * 0.6, "duels terminés : " + finished + "/" + DUELS);
+        assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
     }
 
     static void checkDecision(DuelEngine e, PendingDecision d, long seed, List<String> problems) {
@@ -201,6 +212,11 @@ class FocusFuzzTest {
         List<Integer> targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
         String who = name(e, a.uid()) + " [" + a.effectKey() + "]";
         SubmitResult r = e.submit(p, new Action.Activate(a.uid(), a.effectKey(), targets));
+        // ensemble de cibles avec une règle (Two-Pronged Attack : 2 à vous + 1 adverse) : un autre choix doit marcher
+        for (int i = 0; i < 40 && !r.accepted() && com.ygocraft.engine.DuelEngine.E_BAD_TARGETS.equals(r.errorKey()); i++) {
+            targets = pick(a.targetCandidates(), a.minTargets(), a.maxTargets(), rng);
+            r = e.submit(p, new Action.Activate(a.uid(), a.effectKey(), targets));
+        }
         if (r.accepted()) { USED.merge(who, 1, Integer::sum); return true; }
         refused.merge(who + " → " + r.errorKey(), 1, Integer::sum);
         if (refused.size() < 3) System.out.println("refus seed " + seed + " : " + who + " cibles " + targets.stream().map(u -> name(e, u)).toList()

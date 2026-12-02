@@ -76,6 +76,12 @@ final class RealDuel {
 
     RealDuel() { this(7L); }
 
+    /** Enveloppe un moteur déjà démarré (ex. par une {@link com.ygocraft.core.duel.DuelSession}) pour la mise en place. */
+    RealDuel(DuelEngine started) { e = started; }
+
+    /** Deck de 40 Beaver Warrior (cartes de remplissage). */
+    static DuelDeck fillerDeck() { return new DuelDeck(Collections.nCopies(40, card("Beaver Warrior").id()), List.of()); }
+
     // ------------------------------------------------------------------ mise en place
 
     CardInstance hand(String name, int p) { return e.state().createCard(card(name), p, ZoneType.HAND); }

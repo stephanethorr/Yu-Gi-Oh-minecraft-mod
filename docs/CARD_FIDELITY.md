@@ -157,10 +157,34 @@ défausse au hasard payée comme coût ne compte plus comme un effet.
 - **The Emperor's Holiday** : une Carte d'Équipement activée pendant qu'elle est face recto va au Cimetière au lieu de
   rester attachée sans effet.
 - **Cartes d'Équipement réservées à un Type** : elles ne sont pas détruites si le Type du monstre change ensuite.
-- **Fairy Guardian** : compte les Magies détruites, défaussées ou envoyées du Deck par l'adversaire, pas un simple envoi
-  depuis le Terrain.
 - **Jam Defender** : activée pendant une attaque, elle ne protège qu'à partir de l'attaque suivante.
 - **Blind Destruction** : seuls les monstres face recto sont concernés.
-- **Ekibyo Drakmord** : la fin du 2e tour est calculée à l'activation ; un tour sauté ensuite n'est pas pris en compte.
+- **Ekibyo Drakmord** : la fin du 2e tour est calculée à l'activation ; un tour sauté ou un changement de contrôle
+  ensuite n'est pas pris en compte.
 - **Bait Doll** : « au bon moment » = le Piège pourrait s'activer quand Bait Doll se résout ; il s'active juste après la
   chaîne.
+
+## Cartes LON signalées par le propriétaire (2026-12-01 → 02)
+
+Signalées « ne marchent pas » : Spirit Elimination (69832741), The Emperor's Holiday (68400115), Fairy Guardian
+(22419772), Jam Defender (21558682), Blind Destruction (32015116), Ekibyo Drakmord (69954399), Bait Doll (7165085).
+Vérifiées à trois niveaux : moteur (`ReportedLonCardsTest`, vraies données JSON), réseau (`WireDuelTest` : tout passe par
+le codec et chaque joueur ne décide qu'avec ce que reçoit son client) et joueurs aléatoires (`FocusFuzzTest`).
+Comparées aux scripts de référence EDOPro (ProjectIgnis). Corrigé :
+
+- **Ekibyo Drakmord** : le tour de l'activation compte comme 1er tour s'il est celui du contrôleur du monstre équipé
+  (son propre monstre équipé au tour 3 → détruit à la fin du tour 5, et non 7) ; la carte ne revient en main que si
+  le monstre a vraiment été détruit.
+- **Fairy Guardian** : cible la Magie à l'activation (on la clique dans le Cimetière) ; un envoi au Cimetière depuis le
+  Terrain SANS destruction par un effet adverse compte aussi.
+- **Spirit Elimination** : les monstres du Terrain qui remplacent ceux du Cimetière doivent remplir la même exigence
+  (Démons pour Dark Necrofear, TERRE pour The Rock Spirit…) et être face recto ; sans exigence (Bazoo, Skull Lair),
+  un monstre face verso convient.
+
+Conforme aux règles, mais peut sembler « ne pas marcher » en jeu :
+
+- **Jam Defender** : activée EN RÉPONSE à une déclaration d'attaque, elle ne transfère pas cette attaque-là (comme
+  EDOPro) ; il faut l'activer avant (ex. au début de la Battle Phase adverse), son effet est ensuite proposé à chaque
+  attaque sur un autre monstre.
+- **Blind Destruction** : le dé n'est lancé que pendant VOTRE Standby Phase (déclencheur obligatoire à valider).
+- **Spirit Elimination** : sans effet visible tant qu'on ne bannit pas de monstre de son Cimetière ce tour-ci.

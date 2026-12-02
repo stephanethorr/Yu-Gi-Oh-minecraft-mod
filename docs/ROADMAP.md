@@ -235,8 +235,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
               au Cimetière ≠ Sacrifier ≠ défausser ≠ bannir, « ne peut pas être ciblé » n'arrête pas un effet qui ne
               cible pas, etc. ; tests + captures.
         - [x] 24c : Labyrinth of Nightmare (LON)
-        **⛔ ARRÊT après 24c (demandé le 2026-12-01)** : le propriétaire donnera d'autres consignes. Tant que cette ligne
-        est là, NE PAS commencer 24d ni la suite : s'il ne reste que des cases après cette ligne, ne rien faire.
+        - [x] 24c-bis : **7 cartes LON signalées** (demandé le 2026-12-01, branche `claude/tests-cartes-lon-et-extensions`) :
+              Spirit Elimination, The Emperor's Holiday, Fairy Guardian, Jam Defender, Blind Destruction, Ekibyo
+              Drakmord, Bait Doll — vérifiées au moteur, à travers le réseau et par des joueurs aléatoires ; 3 corrigées
+              (voir docs/CARD_FIDELITY.md, fin du fichier).
+        **Consigne du 2026-12-02** : le travail se fait sur la branche `claude/tests-cartes-lon-et-extensions` (pas sur
+        `main`). Une extension à la fois : après CHAQUE extension, s'arrêter et faire un point au propriétaire (ce qui est
+        fait, ce qui marche, les écarts) avant la suivante. Beaucoup de tests (voir « Tests » ci-dessous).
         - [ ] 24d : Legacy of Darkness (LOD)
         - [ ] 24e : Pharaonic Guardian (PGD)
         - [ ] 24f : Magician's Force (MFC)
@@ -251,6 +256,26 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         Pour CHAQUE extension : audit de fidélité carte par carte (texte affiché ↔ script : timing, cibles, coûts, OPT,
         positions), un test par interaction particulière, 50 duels de bots sans erreur moteur avec les extensions
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
+## Tests (comment tout vérifier)
+
+- `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
+- Duels de test avec les VRAIES données et les vrais scripts : `core/src/test/.../RealDuel.java` (activation seulement
+  via ce que l'interface propose : `activatable` + cibles surlignées).
+- Bout en bout comme dans le mod : `WireDuelTest` (chaque message passe par `ProtocolCodec`, chaque joueur ne décide qu'avec
+  sa vue et son invite ; avec et sans « passer automatiquement »).
+- Joueurs aléatoires : `FocusFuzzTest` (effet proposé ⇒ accepté, pas de blocage, pas d'information cachée visible, aucune
+  carte perdue) ; plus long : `-Dygocraft.fuzz=600 -Dygocraft.fuzz.all=600`.
+- Session cloud sans accès à Maven Central / Fabric : compiler `engine` + `core` avec `javac` (JDK 25 via apt) et lancer
+  `junit-platform-console-standalone` (apt `junit5`), Gson pris dans une installation locale ; le module `mod` n'est
+  compilé que par la CI GitHub.
+
+## Journal
+
+- 2026-12-02 : 7 cartes LON signalées vérifiées et 3 corrigées (24c-bis). 401 tests verts (+ 600 duels aléatoires
+  ciblés et 600 duels aléatoires toutes cartes sans anomalie). 24d (LOD) pas commencée : l'import des données passe
+  par l'API YGOPRODeck (inaccessible depuis la session cloud) → lancer le workflow « Import d'extension » (set LOD) ou
+  importer en local.
+
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
 — chaque point doit être couvert par au moins une case ci-dessus.
