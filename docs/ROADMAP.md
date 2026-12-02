@@ -320,8 +320,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Disk (liste des joueurs à portée, 1 vs 1 / 2 vs 2), même si on ne vise personne ; viser un joueur garde
                   le comportement actuel si c'est ce que fait le Disk ; pendant un duel, R reste le « retour à la
                   réalité ». Test client.
-            - [ ] 24e-3 : lot B — les 25 Pièges + tests
-            - [ ] 24e-4 : lot C — les 8 monstres FLIP et les 22 premiers monstres à effet + tests
+            - [x] 24e-3 : lot B — les 25 Pièges + tests (`PgdBatchBTest`, 41)
+            - [ ] 24e-4 : lot C — les 8 monstres FLIP et 17 des 22 premiers monstres à effet + tests (redécoupé le
+                  2026-12-02 : les 5 cartes qui demandent une mécanique nouvelle passent en 24e-4-bis)
+            - [ ] 24e-4-bis : lot C' — Maiden of the Aqua (le Terrain compte comme « Umi »), Mucus Yolk (ATK qui monte à
+                  chaque Standby après des dommages), Moisture Creature (Invocation par Sacrifice de 3 monstres, interface
+                  comprise), Wandering Mummy (monstres face verso mélangés), Great Dezard (victoires au combat comptées,
+                  Fushioh Richie) + tests
             - [ ] 24e-5 : lot D — les 23 derniers monstres à effet + tests ; couverture complète, fuzz, 50 duels de bots,
                   CARD_FIDELITY, liste de cartes interdites conseillée
         - [ ] 24f : Magician's Force (MFC)
@@ -464,6 +469,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   avec un cadre commun `DiskFrame` (violet et or, losanges aux coins), mise en page en flux, liste des joueurs
   défilante ; test du vrai client à 640×360, 854×480, 1280×720 et 1920×1080 sans chevauchement (captures 00f2-00f5,
   20b, 36a, 00h0). Tests : `DeckListGroupsTest`, codec.
+- 2026-12-02 (21 h) : 24e-3 — PGD lot B, les 25 Pièges (`PgdScripts.registerBatchB`). Moteur : catégories d'effet
+  déclarées par les scripts (`inflictsDamage`, `recoversLp`, `destroysTargets`) — toutes les cartes concernées de LOB à
+  PSV déclarées, nouvel invariant du fuzz « dommages non déclarés » ; dommages d'un maillon renvoyés (Barrel Behind the
+  Door) ou annulés (Trap of Board Eraser) ; comptes de tours avançables (Pyro Clock of Destiny : Swords, Lightforce
+  Sword, Steel Scorpion) ; plusieurs Draw Phases sautées (Reckless Greed) ; Invocations Normales comptées et interdites
+  (Narrow Pass) ; aucune Invocation / Pose au prochain tour adverse (Non Aggression Area) ; Type changé jusqu'à la fin
+  du tour (D. Tribe) ; immunité à Necrovalley (Rite of Spirit) ; carte remise face recto dans le Deck (Pharaoh's
+  Treasure). Tests : `PgdBatchBTest` (41) ; 590 tests moteur/core passés en local avec un petit lanceur JUnit (pas de
+  Maven Central dans la session). CI : le test du vrai client échouait (SIGPIPE de « grep | head -80 » avec pipefail,
+  sortie devenue trop longue) alors que ses tests passaient — corrigé (`awk 'NR <= 150'`). 24e-4 redécoupée (24e-4-bis).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

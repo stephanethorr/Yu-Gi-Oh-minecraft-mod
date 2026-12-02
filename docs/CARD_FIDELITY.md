@@ -326,3 +326,45 @@ Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngin
 Bilan LOD (24d-6) : toutes les cartes à effet ont un script (`LodScriptCoverageTest`) ; chaque script reprend le texte
 de la carte en commentaire, et les tableaux ci-dessus listent ce qui est vérifié par un scénario. 50 duels de bots avec
 les 6 extensions et 1 550 duels aléatoires (fuzz) sans anomalie.
+# Pharaonic Guardian (PGD) — en cours (étape 24e)
+
+PGD reste verrouillée en jeu (`SetCompleteness`) tant que toutes ses cartes à effet n'ont pas de script.
+
+Lot A (24e-2, les 23 Magies) : `PgdBatchATest` (27 scénarios). Mécaniques ajoutées : règle Necrovalley (aucun effet ne
+cible, déplace ni bannit une carte du Cimetière), limite de main par joueur (Hieroglyph Lithograph), échange de LP
+(Reversal Quiz), restrictions flottantes jusqu'à un tour donné (Timidity), « peut être Invoqué Normalement / Posé »
+(Reasoning).
+
+Lot B (24e-3, les 25 Pièges) : `PgdBatchBTest` (41 scénarios).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Catégorie « effet qui inflige des dommages » (`inflictsDamage`, et `recoversLp` pour un gain de LP inversé par Bad Reaction to Simochi), déclarée par les scripts et vérifiée par le fuzz | Barrel Behind the Door, Trap of Board Eraser (+ toutes les cartes de LOB à PGD qui infligent des dommages ou font gagner des LP) |
+| Dommages d'un maillon renvoyés à l'adversaire / annulés pour un joueur | Barrel Behind the Door, Trap of Board Eraser |
+| Catégorie « effet qui détruit ses cibles » (`destroysTargets`) | Curse of Royal (MST, Dust Tornado, Remove Trap, Stamping Destruction, Nobleman of Extermination, Gust, Driving Snow, Bait Doll, Raigeki Break) |
+| Comptes de tours avançables d'un tour (choix s'il y en a plusieurs) | Pyro Clock of Destiny (Swords of Revealing Light, Lightforce Sword, Steel Scorpion) |
+| Plusieurs Draw Phases sautées d'affilée | Reckless Greed |
+| Invocations Normales comptées par joueur ; Invocation Normale interdite (Pose permise) | Narrow Pass |
+| Ni Invocation Normale, ni Pose, ni Invocation Spéciale pendant le prochain tour d'un joueur (Invocation Flip permise) | Non Aggression Area |
+| Type changé jusqu'à la fin du tour (perdu face verso / hors du Terrain) | D. Tribe |
+| Activation et effet non affectés par Necrovalley | Rite of Spirit |
+| Carte remise face recto dans le Deck, effet quand elle est piochée | Pharaoh's Treasure |
+| « Quand cette carte face verso est détruite et envoyée au Cimetière » | Statue of the Wicked (Jeton Wicked), Dark Coffin |
+
+Choix suivant la référence EDOPro (cas limites) :
+
+- **Barrel Behind the Door / Trap of Board Eraser** : répondent à un effet de monstre ou à l'activation d'une Magie /
+  d'un Piège, pas à l'effet d'une Magie / d'un Piège déjà face recto (Coffin Seller, Dark Room of Nightmare…). Contre
+  Ring of Destruction, Barrel renvoie les dommages qui vous visent : le joueur de Ring subit les deux.
+- **Curse of Royal** : une Magie / un Piège qui cible exactement 1 Magie / Piège sur le Terrain pour le détruire.
+- **Ordeal of a Traveler** : effet obligatoire (pas de « you can ») ; rien si votre main est vide.
+- **Narrow Pass** : compte les Invocations Normales (par Sacrifice comprises) faites après sa résolution ; les Poses
+  ne comptent pas et restent permises.
+- **Needle Wall** : la zone n compte depuis votre droite, c'est-à-dire la n-ième zone de l'adversaire depuis sa gauche.
+- **Pyro Clock of Destiny** : ne s'active que s'il y a un compte de tours en cours (Swords of Revealing Light,
+  Lightforce Sword, Steel Scorpion) ; un compte qui arrive au bout s'applique tout de suite.
+- **D. Tribe** : les monstres face recto au moment de la résolution.
+
+Écarts connus (PGD) :
+
+- **Question** (lot A) : l'adversaire n'est pas empêché de regarder les Cimetières pendant sa réponse.
