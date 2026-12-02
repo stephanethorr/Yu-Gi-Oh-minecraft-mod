@@ -349,6 +349,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   ont un script), 50 duels de bots avec les 6 extensions, fuzz LOD (600 duels) + toutes cartes (800) sans anomalie.
   563 tests verts. **LOD terminée** ; pré-version à taguer par le propriétaire. Correctif au passage : les duellistes
   errants ne comptent plus dans le nombre d'habitants d'un village (échec intermittent du test client).
+  Collision : la tâche planifiée a fait 24d-5 en parallèle (668d534, 77f1d9d, test client rouge) ; fusion qui garde la
+  version de la session interactive (aucun historique réécrit).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
