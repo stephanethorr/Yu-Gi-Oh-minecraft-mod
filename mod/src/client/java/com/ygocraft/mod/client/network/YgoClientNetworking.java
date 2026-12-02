@@ -18,8 +18,10 @@ public final class YgoClientNetworking {
 
     public static void init() {
         // pochette choisie : envoyée au serveur à chaque connexion (il la montre à l'adversaire pendant les duels)
-        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) ->
-                send(new Message.SetSleeve(com.ygocraft.mod.client.ClientConfig.current().sleeve())));
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            com.ygocraft.mod.client.data.ClientBanlist.set(null);   // liste du serveur précédent oubliée (le nouveau l'envoie)
+            send(new Message.SetSleeve(com.ygocraft.mod.client.ClientConfig.current().sleeve()));
+        });
         ClientPlayNetworking.registerGlobalReceiver(YgoPayload.TYPE, (payload, context) -> {
             Message msg;
             try {
@@ -31,6 +33,10 @@ public final class YgoClientNetworking {
                 Minecraft mc = context.client();
                 if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.BinderScreen b) b.update(page);
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
+                return;
+            }
+            if (msg instanceof Message.BanlistState banlist) {          // icônes interdite / limitée des cartes
+                com.ygocraft.mod.client.data.ClientBanlist.set(banlist.banlist());
                 return;
             }
             if (msg instanceof Message.CardFilesOffer offer) {         // fichiers de cartes des datapacks du serveur

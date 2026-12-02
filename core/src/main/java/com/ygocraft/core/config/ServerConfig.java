@@ -22,6 +22,15 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
         if (duelists == null) duelists = com.ygocraft.core.duelist.DuelistSpawnRules.Settings.DEFAULTS;
     }
 
+    /** Liste réellement appliquée aux decks (vide si {@code enforce_in_duels} est désactivé) : c'est aussi celle montrée aux joueurs. */
+    public Banlist effectiveBanlist() { return enforceBanlistInDuels ? banlist : Banlist.NONE; }
+
+    /** Même config avec une autre liste de cartes interdites / limitées. */
+    public ServerConfig withBanlist(Banlist newBanlist, boolean enforce) {
+        return new ServerConfig(unlock, newBanlist, enforce, deckRules, economy, boosters, duel, images, downloadUrl,
+                requireClientMod, duelists);
+    }
+
     /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */
     public record Unlock(String mode, LocalDate currentDate, LocalDate startRealDate, LocalDate startFormatDate,
                          int daysPerStep, int stepMonths, Set<String> forceUnlock, Set<String> forceLock) {

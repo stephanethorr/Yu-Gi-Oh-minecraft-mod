@@ -111,6 +111,14 @@ public sealed interface Message {
         }
     }
 
+    /**
+     * Liste de cartes interdites / limitées appliquée par le serveur (vide si elle n'est pas appliquée) : envoyée à la
+     * connexion, au rechargement de la config et à l'ouverture du Classeur, pour les icônes des cartes.
+     */
+    record BanlistState(com.ygocraft.core.rules.Banlist banlist) implements S2C {
+        public BanlistState { if (banlist == null) banlist = com.ygocraft.core.rules.Banlist.NONE; }
+    }
+
     // ------------------------------------------------------------------ boutique de boosters
 
     /** Ouvrir / rafraîchir la boutique. */

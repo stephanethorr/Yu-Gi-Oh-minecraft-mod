@@ -30,6 +30,12 @@ public final class ServerConfigLoader {
     public static ServerConfig get() { return current; }
 
     /**
+     * Remplace la config active en mémoire (sans toucher au fichier) : API pour d'autres mods et tests du vrai
+     * client. Thread serveur ; prévenir ensuite les joueurs si la liste de cartes a changé ({@code BanlistSync}).
+     */
+    public static void set(ServerConfig config) { current = java.util.Objects.requireNonNull(config); }
+
+    /**
      * Règle de déblocage du jour : celle de la config, plus les extensions pas encore finies (une carte à effet sans
      * script) toujours verrouillées, même si la date ou {@code force_unlock} les débloqueraient.
      */
@@ -60,7 +66,10 @@ public final class ServerConfigLoader {
                 current = cfg;
                 onDone.accept("ygocraft.config.reloaded");
                 // nouvelle liste de cartes interdites / limitées : prévenir les joueurs dont le deck actif ne passe plus
-                for (var player : server.getPlayerList().getPlayers()) com.ygocraft.mod.collection.BanlistNotice.check(player);
+                for (var player : server.getPlayerList().getPlayers()) {
+                    com.ygocraft.mod.collection.BanlistSync.send(player);   // icônes du Classeur à jour
+                    com.ygocraft.mod.collection.BanlistNotice.check(player);
+                }
             }
         }));
     }

@@ -20,6 +20,7 @@ public final class CollectionService {
     private CollectionService() {}
 
     public static void openFor(ServerPlayer player) {
+        BanlistSync.send(player);                                  // icônes interdite / limitée à jour avant l'écran
         send(player, true, 0, CollectionQuery.Filter.ALL);
     }
 

@@ -4,6 +4,7 @@ import com.ygocraft.core.deck.DeckEditor;
 import com.ygocraft.core.deck.DeckProblem;
 import com.ygocraft.core.profile.CollectionQuery;
 import com.ygocraft.core.protocol.Message;
+import com.ygocraft.mod.client.data.ClientBanlist;
 import com.ygocraft.mod.client.data.ClientCardData;
 import com.ygocraft.mod.client.data.ClientCardData.CardInfo;
 import com.ygocraft.mod.client.duel.DuelLayout.Rect;
@@ -70,6 +71,7 @@ public final class BinderScreen extends Screen {
     private long testPopupCard;                  // tests : détail affiché sans survol (0 = aucun)
     private long hoveredDeckCard;                // éditeur : carte de la liste du deck survolée (0 = aucune)
     private long testDeckRowCard;                // tests : survol simulé d'une ligne du deck
+    private final Map<String, Integer> banIcons = new LinkedHashMap<>();   // icônes dessinées à la dernière image (tests)
 
     // ---- onglet Decks
     private final boolean deckMode;
@@ -241,6 +243,7 @@ public final class BinderScreen extends Screen {
         ClientImages.get().tickRenderThread();
         buttons.clear();
         cellRects.clear();
+        banIcons.clear();
         String player = Minecraft.getInstance().getUser() == null ? "" : Minecraft.getInstance().getUser().getName();
         Component heading = Component.translatable("ygocraft.binder.heading", player);
         g.text(font, heading, 12, 10, GOLD, true);
@@ -603,6 +606,9 @@ public final class BinderScreen extends Screen {
         g.fill(r.x() + r.w() - bw - 1, r.y() + r.h() - 12, r.x() + r.w() - 1, r.y() + r.h() - 1, 0xD0000000);
         g.text(font, count, r.x() + r.w() - bw + 2, r.y() + r.h() - 10, e.count() > 3 ? SURPLUS : e.count() == 3 ? GOLD : TEXT, false);
         if (!deckMode && e.cardId() == focusCard) g.outline(r.x() - 1, r.y() - 1, r.w() + 2, r.h() + 2, GOLD);   // carte cliquée
+        // liste du serveur, comme dans le vrai jeu : rond barré (interdite), « 1 » (limitée), « 2 » (semi-limitée)
+        int ban = BanlistIcon.drawTopRight(g, font, e.cardId(), r.x(), r.y(), r.w(), BanlistIcon.sizeFor(r.w()));
+        if (ban >= 0) banIcons.put("cell:" + e.cardId(), ban);
         int used = inDeck.getOrDefault(e.cardId(), 0);
         if (used > 0) {                                        // exemplaires déjà dans le deck édité
             String u = String.valueOf(used);
@@ -807,7 +813,14 @@ public final class BinderScreen extends Screen {
                 if (hover) { g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0x40FFFFFF); hoveredDeckCard = id; }
                 CardInfo info = info(id);
                 String label = e.getValue() + "× " + (info == null ? Long.toString(id) : info.name());
-                g.text(font, font.plainSubstrByWidth(label, r.w() - 6), r.x() + 3, r.y() + 1, hover ? GOLD : TEXT, false);
+                int ban = ClientBanlist.limit(id);
+                int iconRoom = ban >= 0 ? DECK_ROW_H + 2 : 0;         // icône de la liste au bout de la ligne
+                g.text(font, font.plainSubstrByWidth(label, r.w() - 6 - iconRoom), r.x() + 3, r.y() + 1,
+                        hover ? GOLD : ban >= 0 && e.getValue() > ban ? RED : TEXT, false);
+                if (ban >= 0) {
+                    BanlistIcon.draw(g, font, r.x() + r.w() - DECK_ROW_H, r.y() + 1, DECK_ROW_H - 1, ban);
+                    banIcons.put("row:" + section.name() + ":" + id, ban);
+                }
                 deckRows.add(new UiButton("row:" + section.name() + ":" + id, r, Component.literal(label), false,
                         () -> {
                             if (coverPick) { coverPick = false; deckEdit(Message.DeckOp.SET_COVER, selectedId(), "", id, section); }
@@ -849,6 +862,10 @@ public final class BinderScreen extends Screen {
         if (owned > 3) line = line.copy().append(" · ").append(Component.translatable("ygocraft.binder.surplus", owned - 3));
         if (deckMode && decks != null && !selectedId().isEmpty())
             line = line.copy().append(owned >= 0 ? " · " : "").append(Component.translatable("ygocraft.binder.in_deck", inDeck));
+        int ban = ClientBanlist.limit(id);                         // statut dans la liste du serveur
+        if (ban >= 0) line = line.copy().append(line.getString().isEmpty() ? "" : " · ")
+                .append(Component.translatable("ygocraft.binder.banlist." + ban).withStyle(ban == 2 ? net.minecraft.ChatFormatting.GOLD
+                        : net.minecraft.ChatFormatting.RED));
         return line;
     }
 
@@ -994,6 +1011,12 @@ public final class BinderScreen extends Screen {
     public String testSellStatus() { return sellStatus == null ? "" : sellStatus.getString(); }
 
     public long testFocusedCard() { return focusCard; }
+
+    /** Tests client : icônes de la liste dessinées à la dernière image (« cell:id » ou « row:MAIN:id » → 0 / 1 / 2). */
+    public Map<String, Integer> testBanIcons() { return Map.copyOf(banIcons); }
+
+    /** Tests client : ligne « Possédées · Dans le deck · statut » du détail de la carte. */
+    public String testCountsLine(long id) { return countsLine(id).getString(); }
 
     public CollectionQuery.Filter testFilter() { return filter; }
 

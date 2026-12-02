@@ -22,4 +22,17 @@ public record Banlist(Set<Long> forbidden, Set<Long> limited, Set<Long> semiLimi
         if (semiLimited.contains(cardId)) return Math.min(2, defaultMax);
         return defaultMax;
     }
+
+    /**
+     * Statut affiché à côté de la carte (icône du Classeur, comme dans le vrai jeu) : 0 = interdite, 1 = limitée,
+     * 2 = semi-limitée, -1 = absente de la liste.
+     */
+    public int listedLimit(long cardId) {
+        if (forbidden.contains(cardId)) return 0;
+        if (limited.contains(cardId)) return 1;
+        if (semiLimited.contains(cardId)) return 2;
+        return -1;
+    }
+
+    public boolean isEmpty() { return forbidden.isEmpty() && limited.isEmpty() && semiLimited.isEmpty(); }
 }

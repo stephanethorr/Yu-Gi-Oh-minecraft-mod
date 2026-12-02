@@ -82,6 +82,7 @@ public final class ProfileManager {
             } else {
                 EconomyService.dailyLogin(player);
             }
+            com.ygocraft.mod.collection.BanlistSync.send(player);      // icônes interdite / limitée du Classeur
             com.ygocraft.mod.collection.BanlistNotice.check(player);   // la liste a pu changer depuis la dernière visite
         }));
     }

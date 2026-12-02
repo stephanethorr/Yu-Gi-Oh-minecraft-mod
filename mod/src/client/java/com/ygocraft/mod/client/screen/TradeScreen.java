@@ -223,6 +223,7 @@ public final class TradeScreen extends Screen {
         } else {
             g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), 0xFF6B5A3A);
         }
+        BanlistIcon.drawTopRight(g, font, cardId, r.x(), r.y(), r.w(), BanlistIcon.sizeFor(r.w()));   // interdite / limitée
     }
 
     // =========================================================================== entrées

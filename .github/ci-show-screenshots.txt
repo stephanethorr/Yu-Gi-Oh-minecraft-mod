@@ -1,2 +1,2 @@
-17e_exodia
-17d_exodia
+00b4_classeur_banlist
+00h1_deck_banlist

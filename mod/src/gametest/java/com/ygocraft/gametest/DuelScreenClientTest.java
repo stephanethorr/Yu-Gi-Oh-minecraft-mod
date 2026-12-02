@@ -75,6 +75,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             int collected = ctx.computeOnClient(mc ->
                     ((com.ygocraft.mod.client.screen.BinderScreen) mc.gui.screen()).page().totalCards());
             if (collected != 27) throw new AssertionError("Le Classeur affiche " + collected + " cartes au lieu de 27");
+            testBinderBanlistIcons(ctx, world);
             // réglages du joueur : bouton du Classeur → écran, bascule enregistrée dans config/ygocraft/client.json
             clickBinder(ctx, "tab:settings");
             ctx.waitForScreen(com.ygocraft.mod.client.screen.SettingsScreen.class);
@@ -1376,6 +1377,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         assertBinderLayout(ctx, "deck en cours d'édition");
         ctx.takeScreenshot("00h_deck_edition");
+        testDeckBanlistIcons(ctx, world, firstId);
         long focused = ctx.computeOnClient(mc -> binder(mc).testFocusFirstCard());
         if (focused == 0) throw new AssertionError("Aucune carte à afficher en détail");
         ctx.waitTicks(40);
@@ -1488,6 +1490,90 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         List<String> problems = ctx.computeOnClient(mc -> binder(mc).testLayoutProblems());
         System.out.println("[YGOCraft test] mise en page du Classeur (" + when + ") : " + (problems.isEmpty() ? "OK" : problems));
         if (!problems.isEmpty()) throw new AssertionError("Mise en page du Classeur (" + when + ") : " + problems);
+    }
+
+    // ============================================================== icônes de la liste de cartes interdites / limitées
+
+    /** Remplace la liste du serveur (en mémoire) et l'envoie aux joueurs. @return la config d'avant, à remettre */
+    private static com.ygocraft.core.config.ServerConfig withServerBanlist(TestSingleplayerContext world,
+                                                                            com.ygocraft.core.rules.Banlist banlist) {
+        return world.getServer().computeOnServer(server -> {
+            var before = com.ygocraft.mod.config.ServerConfigLoader.get();
+            com.ygocraft.mod.config.ServerConfigLoader.set(before.withBanlist(banlist, true));
+            server.getPlayerList().getPlayers().forEach(com.ygocraft.mod.collection.BanlistSync::send);
+            return before;
+        });
+    }
+
+    private static void restoreServerConfig(ClientGameTestContext ctx, TestSingleplayerContext world,
+                                            com.ygocraft.core.config.ServerConfig config) {
+        world.getServer().runOnServer(server -> {
+            com.ygocraft.mod.config.ServerConfigLoader.set(config);
+            server.getPlayerList().getPlayers().forEach(com.ygocraft.mod.collection.BanlistSync::send);
+        });
+        var expected = config.effectiveBanlist();
+        ctx.waitFor(mc -> expected.equals(com.ygocraft.mod.client.data.ClientBanlist.get()), 100);
+    }
+
+    /**
+     * 24e-ui-1 : la liste du serveur arrive au client et chaque carte listée du Classeur porte son icône, comme dans le
+     * vrai jeu (rond rouge barré = interdite, « 1 » = limitée, « 2 » = semi-limitée) ; le détail de la carte le dit aussi.
+     */
+    private static void testBinderBanlistIcons(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        var initial = ctx.computeOnClient(mc -> com.ygocraft.mod.client.data.ClientBanlist.get());
+        var enforced = world.getServer().computeOnServer(server -> com.ygocraft.mod.config.ServerConfigLoader.get().effectiveBanlist());
+        if (!initial.equals(enforced)) throw new AssertionError("Liste du serveur non reçue à l'ouverture du Classeur : " + initial);
+        List<Long> ids = ctx.computeOnClient(mc -> binder(mc).page().entries().stream().limit(3)
+                .map(com.ygocraft.core.protocol.Message.CollectionEntry::cardId).toList());
+        if (ids.size() < 3) throw new AssertionError("Pas assez de cartes pour tester les icônes : " + ids);
+        var original = withServerBanlist(world, new com.ygocraft.core.rules.Banlist(java.util.Set.of(ids.get(0)),
+                java.util.Set.of(ids.get(1)), java.util.Set.of(ids.get(2))));
+        ctx.waitFor(mc -> com.ygocraft.mod.client.data.ClientBanlist.limit(ids.get(2)) == 2, 100);
+        ctx.waitTicks(5);
+        var icons = ctx.computeOnClient(mc -> binder(mc).testBanIcons());
+        for (int i = 0; i < 3; i++)
+            if (!Integer.valueOf(i).equals(icons.get("cell:" + ids.get(i))))
+                throw new AssertionError("Icône de la carte " + ids.get(i) + " : " + icons.get("cell:" + ids.get(i)) + " au lieu de " + i);
+        if (icons.size() != 3) throw new AssertionError("Icônes sur des cartes hors liste : " + icons);
+        // détail de la carte limitée (clic) : « Limitée (1) »
+        ctx.runOnClient(mc -> binder(mc).testClickCell(1));
+        ctx.waitTicks(20);
+        String line = ctx.computeOnClient(mc -> binder(mc).testCountsLine(ids.get(1)));
+        String limited = ctx.computeOnClient(mc -> net.minecraft.network.chat.Component.translatable("ygocraft.binder.banlist.1").getString());
+        if (!line.contains(limited)) throw new AssertionError("Détail de la carte limitée : « " + line + " »");
+        System.out.println("[YGOCraft test] icônes de la liste du Classeur : " + icons + " ; détail : " + line);
+        ctx.takeScreenshot("00b4_classeur_banlist");
+        ctx.runOnClient(mc -> binder(mc).testClickCell(1));                 // on désélectionne
+        restoreServerConfig(ctx, world, original);
+    }
+
+    /** 24e-ui-1 : constructeur de deck — icônes sur la grille ET sur les lignes du deck ; le serveur refuse la carte interdite. */
+    private static void testDeckBanlistIcons(ClientGameTestContext ctx, TestSingleplayerContext world, long forbiddenId) {
+        var state = deckState(ctx);
+        long semiId = state.main().stream().filter(id -> id != forbiddenId).findFirst().orElse(0L);
+        var original = withServerBanlist(world, new com.ygocraft.core.rules.Banlist(java.util.Set.of(forbiddenId), java.util.Set.of(),
+                semiId == 0 ? java.util.Set.of() : java.util.Set.of(semiId)));
+        ctx.waitFor(mc -> com.ygocraft.mod.client.data.ClientBanlist.limit(forbiddenId) == 0, 100);
+        String deckId = state.selectedDeckId();
+        ctx.runOnClient(mc -> YgoClientNetworking.send(new com.ygocraft.core.protocol.Message.DeckEdit(
+                com.ygocraft.core.protocol.Message.DeckOp.OPEN, deckId, "", 0, null)));
+        ctx.waitFor(mc -> binder(mc).deckState().problems().stream().anyMatch(pr ->
+                pr.code() == com.ygocraft.core.deck.DeckProblem.Code.FORBIDDEN && pr.cardId() == forbiddenId), 100);
+        ctx.waitTicks(10);
+        var icons = ctx.computeOnClient(mc -> binder(mc).testBanIcons());
+        boolean row = icons.entrySet().stream().anyMatch(e -> e.getKey().startsWith("row:") && e.getKey().endsWith(":" + forbiddenId) && e.getValue() == 0);
+        if (!row) throw new AssertionError("Pas d'icône « interdite » sur la ligne du deck : " + icons);
+        if (!Integer.valueOf(0).equals(icons.get("cell:" + forbiddenId))) throw new AssertionError("Pas d'icône sur la carte de la grille : " + icons);
+        if (semiId != 0 && !Integer.valueOf(2).equals(icons.get("row:MAIN:" + semiId)))
+            throw new AssertionError("Pas d'icône « 2 » sur la ligne du deck : " + icons);
+        assertBinderLayout(ctx, "deck avec cartes interdites / limitées");
+        System.out.println("[YGOCraft test] icônes de la liste dans le deck : " + icons);
+        ctx.takeScreenshot("00h1_deck_banlist");
+        restoreServerConfig(ctx, world, original);
+        ctx.runOnClient(mc -> YgoClientNetworking.send(new com.ygocraft.core.protocol.Message.DeckEdit(
+                com.ygocraft.core.protocol.Message.DeckOp.OPEN, deckId, "", 0, null)));
+        ctx.waitFor(mc -> binder(mc).deckState().problems().stream().noneMatch(pr ->
+                pr.code() == com.ygocraft.core.deck.DeckProblem.Code.FORBIDDEN && pr.cardId() == forbiddenId), 100);
     }
 
     private static com.ygocraft.mod.client.data.ClientCardData.CardInfo card(long id) {
