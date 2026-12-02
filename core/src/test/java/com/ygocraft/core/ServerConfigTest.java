@@ -29,7 +29,9 @@ class ServerConfigTest {
             assertEquals(500, r.config().economy().startingBalance());
         }
         ServerConfig example = parseFile(Path.of("..", "docs", "config", "server.example.json")).config();
-        assertEquals(0, example.banlist().maxCopies(55144522L, 3), "Pot of Greed interdite dans l'exemple");
+        assertEquals(1, example.banlist().maxCopies(55144522L, 3), "Pot of Greed limitée dans l'exemple (liste conseillée jusqu'à LOD)");
+        assertEquals(0, example.banlist().maxCopies(12580477L, 3), "Raigeki interdite");
+        assertEquals(2, example.banlist().maxCopies(71044499L, 3), "Nobleman of Crossout semi-limitée");
         assertEquals(1, example.banlist().maxCopies(83764718L, 3), "Monster Reborn limitée dans l'exemple");
     }
 

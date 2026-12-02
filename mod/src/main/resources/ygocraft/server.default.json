@@ -11,12 +11,19 @@
   },
 
   "banlist": {
-    "_comment": "IDs de cartes. Les cartes restent possédables et peuvent tomber des boosters ; elles sont refusées en validation de deck / duel.",
+    "_comment": "IDs de cartes. Les cartes restent possédables et peuvent tomber des boosters ; elles sont refusées en validation de deck / duel. Liste conseillée jusqu'à Legacy of Darkness (raisons : docs/banlists/after-lod.md) ; modifiable à la main, puis /ygo reloadconfig.",
+    "_forbidden_names": "Change of Heart, Raigeki, Snatch Steal, The Forceful Sentry, Confiscation, Painful Choice, Delinquent Duo, Yata-Garasu, Cyber Jar, Fiber Jar, Last Turn, Card of Safe Return, Thousand-Eyes Restrict, Imperial Order",
+    "_limited_names": "Pot of Greed, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Messenger of Peace, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier",
+    "_semi_limited_names": "Nobleman of Crossout, Reinforcement of the Army, Marauding Captain, Giant Trunade, Dust Tornado, Twin-Headed Behemoth, Mask of Restrict",
     "enforce_in_duels": true,
-    "forbidden": [],
-    "limited": [],
-    "semi_limited": []
+    "forbidden": [4031928, 12580477, 45986603, 42829885, 17375316, 74191942, 44763025, 3078576, 34124316, 78706415,
+                  28566710, 57953380, 63519819, 61740673],
+    "limited": [55144522, 53129443, 83764718, 44095762, 97077563, 70828912, 19613556, 5318639, 72302403, 44656491,
+                77585513, 53582587, 62279055, 41420027, 36468556, 78010363, 26202165, 31560081, 74131780, 79575620,
+                70368879, 79106360, 11384280],
+    "semi_limited": [71044499, 32807846, 2460565, 42703248, 60082869, 43586926, 29549364]
   },
+
 
   "deck_rules": {
     "min_main": 40,
