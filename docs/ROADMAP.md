@@ -341,7 +341,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites conseillée (`docs/banlists/after-pgd.md`
                   + config serveur), pré-version
         - [ ] 24f : Magician's Force (MFC) — 108 cartes, 94 à scripter (liste : `docs/worklists/mfc.md`), découpée :
-            - [ ] 24f-1 : données importées (workflow « Import d'extension », branche `import/mfc-4`, fusion en avance
+            - [x] 24f-1 : données importées (workflow « Import d'extension », branche `import/mfc-4`, fusion en avance
                   rapide) ; booster dans `SealedBoosters.BUNDLED` ; MFC reste verrouillée (`SetCompleteness`)
             - [ ] 24f-2 : lot A — les 27 Magies (Continues, Équipement, Normales, Jeu-Rapide, Rituelle White Dragon Ritual
                   avec Paladin of White Dragon) + tests ; celles qui dépendent des Unions ou des compteurs de Magie passent
@@ -535,6 +535,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   interdite (pioche gratuite avec Emergency Provisions) ; Ring of Destruction, Reckless Greed, Metamorphosis, Spirit
   Reaper, Trap Dustshoot, Lava Golem limitées ; Book of Moon, Reasoning, Don Zaloog, Gravekeeper's Spy, Different
   Dimension Capsule, Dice Jar semi-limitées. Prochaine étape : 24f (MFC), à découper (import des données d'abord).
+- 2026-12-03 (0 h 15) : 24f-1 — données MFC importées (workflow « Import d'extension », branche `import/mfc-4` fusionnée
+  en avance rapide : 108 cartes, 94 à scripter), booster dans `SealedBoosters.BUNDLED` (commit b48161d, CI verte) ; 24f
+  découpée en 7 cases (Magies, Pièges, Unions, compteurs de Magie, autres monstres, bilan). MFC reste verrouillée en jeu
+  (`SetCompleteness`). Pré-version : la session ne peut pas pousser de tag (refusé) ; v0.1.0-alpha.53 (PGD terminée,
+  commit 061705d) est à taguer par le propriétaire.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
