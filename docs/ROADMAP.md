@@ -343,14 +343,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 24f : Magician's Force (MFC) — 108 cartes, 94 à scripter (liste : `docs/worklists/mfc.md`), découpée :
             - [x] 24f-1 : données importées (workflow « Import d'extension », branche `import/mfc-4`, fusion en avance
                   rapide) ; booster dans `SealedBoosters.BUNDLED` ; MFC reste verrouillée (`SetCompleteness`)
-            - [ ] 24f-2 : lot A — les 27 Magies (Continues, Équipement, Normales, Jeu-Rapide, Rituelle White Dragon Ritual
+            - [x] 24f-2 : lot A — les 27 Magies (Continues, Équipement, Normales, Jeu-Rapide, Rituelle White Dragon Ritual
                   avec Paladin of White Dragon) + tests ; celles qui dépendent des Unions ou des compteurs de Magie passent
                   avec leur mécanique (24f-4 / 24f-5) ; redécoupé le 2026-12-03 : les 4 Magies qui demandent une mécanique
                   nouvelle passent en 24f-2-bis
             - [ ] 24f-2-bis : lot A' — Kaiser Colosseum (nombre de monstres de l'adversaire limité au vôtre), Double Spell
-                  (placer une Magie du Cimetière adverse et résoudre son effet comme le sien), My Body as a Shield
-                  (catégorie « effet qui détruirait un monstre du Terrain », déclarée par toutes les cartes de LOB à MFC et
-                  vérifiée par le fuzz), Diffusion Wave-Motion (attaque obligatoire de chaque monstre adverse) + tests
+                  (placer une Magie du Cimetière adverse et résoudre son effet comme le sien), Diffusion Wave-Motion
+                  (attaque obligatoire de chaque monstre adverse) + tests
+            - [ ] 24f-2-ter : My Body as a Shield — catégorie « effet qui détruirait un monstre du Terrain » (comme
+                  `makesDiscard`), déclarée par toutes les cartes de LOB à MFC qui détruisent un monstre et vérifiée par un
+                  invariant du fuzz ; puis la carte + tests
             - [ ] 24f-3 : lot B — les 20 Pièges + tests
             - [ ] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
                   substitution) + Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon,
@@ -545,6 +547,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   découpée en 7 cases (Magies, Pièges, Unions, compteurs de Magie, autres monstres, bilan). MFC reste verrouillée en jeu
   (`SetCompleteness`). Pré-version : la session ne peut pas pousser de tag (refusé) ; v0.1.0-alpha.53 (PGD terminée,
   commit 061705d) est à taguer par le propriétaire.
+- 2026-12-03 (1 h 10) : 24f-2 — MFC lot A (commit 44d3e7f, CI verte) : 19 Magies + White Dragon Ritual et Paladin of
+  White Dragon (`MfcScripts`, enregistré dans le mod). Moteur : Niveau −2 (Demotion), monstres non ciblables par
+  l'adversaire du contrôleur de la carte, Terrain / Cimetières / bannis compris (Metalsilver Armor), attaquant plus
+  faible détruit à la fin du Damage Step (Continuous Destruction Punch), annulation de l'EFFET d'un maillon sans annuler
+  l'activation (Jar Robber), dessus du Deck remis en ordre sans changer de zone (Spellbook Organization) ; Poison of the
+  Old Man : un bouton par effet (choix à l'activation). Tests : `MfcBatchATest` (23) ; 771 tests verts en local (JDK 25
+  et JUnit installés par apt). Cette exécution a pu lire les scripts de référence EDOPro (raw.githubusercontent.com).
+  24f-2 redécoupée : Kaiser Colosseum, Double Spell, Diffusion Wave-Motion → 24f-2-bis ; My Body as a Shield → 24f-2-ter
+  (catégorie à déclarer sur toutes les cartes qui détruisent un monstre).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
