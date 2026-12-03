@@ -1,0 +1,440 @@
+package com.ygocraft.cards.mfc;
+
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import com.ygocraft.engine.effect.EffectContext;
+import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
+import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
+import com.ygocraft.engine.effect.EffectParts.Targeting;
+import com.ygocraft.engine.effect.EffectType;
+import com.ygocraft.engine.effect.Filters;
+import com.ygocraft.engine.effect.SimpleScript;
+import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.phase.DamageStepTiming;
+import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
+import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.ZoneType;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
+
+/**
+ * Scripts de Magician's Force (MFC). Mêmes règles que les autres extensions : une carte n'est scriptée que si TOUT son
+ * texte est géré, avec le vocabulaire de {@code docs/CARD_FIDELITY.md}. Liste de travail : {@code docs/worklists/mfc.md}
+ * (avec, pour chaque carte, le lien du script de référence EDOPro, lu pour les cas limites, jamais copié).
+ *
+ * <p>Lot A (24f-2) — 19 Magies : Kishido Spirit, Wave-Motion Cannon, Continuous Destruction Punch, Mass Driver, Senri Eye
+ * (Continues) ; Demotion, Autonomous Action Unit, Raregold Armor, Metalsilver Armor, Big Bang Shot (Équipement) ; Ante,
+ * Dark Core, Tribute Doll, Amazoness Spellcaster, Gather Your Mind, Emblem of Dragon Destroyer (Normales) ; Poison of the
+ * Old Man, Jar Robber, Spellbook Organization (Jeu-Rapide) ; et la Magie Rituelle White Dragon Ritual avec Paladin of
+ * White Dragon. Kaiser Colosseum, Double Spell, My Body as a Shield et Diffusion Wave-Motion demandent une mécanique
+ * nouvelle (24f-2-bis) ; Frontline Base et Combination Attack vont avec les Unions (24f-4), Mega Ton Magical Cannon avec
+ * les compteurs de Magie (24f-5).</p>
+ */
+public final class MfcScripts {
+    private MfcScripts() {}
+
+    /** IDs des cartes à effet de MFC déjà scriptées (suivi des lots, tests). */
+    public static final java.util.Set<Long> SCRIPTED = new java.util.LinkedHashSet<>();
+
+    public static final long POT_OF_GREED = 55144522L, BUSTER_BLADER = 78193831L, BLUE_EYES = 89631139L;
+    public static final long PALADIN_OF_WHITE_DRAGON = 73398797L, GATHER_YOUR_MIND = 7512044L;
+
+    public static void registerAll(CardScriptRegistry r) {
+        registerBatchA(r);
+    }
+
+    static void registerBatchA(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ Magies Continues
+
+        // Kishido Spirit — Monsters on your side of the field cannot be destroyed in a battle if the monsters' ATK are
+        // equal. (Comparaison des ATK des deux monstres du combat, quelle que soit la position : référence EDOPro.)
+        add(r, new SimpleScript(60519422L, List.of(activate(),
+                EffectDefinition.builder("kishido", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> {
+                            if (c.zone() != ZoneType.MONSTER_ZONE || c.controller() != ctx.controller()) return false;
+                            CardInstance other = ctx.attacker() == c ? ctx.attackTarget() : ctx.attackTarget() == c ? ctx.attacker() : null;
+                            return other != null && other.zone() == ZoneType.MONSTER_ZONE && ctx.effectiveAtk(other) == ctx.effectiveAtk(c);
+                        }).build())));
+
+        // Wave-Motion Cannon — During your Main Phase: You can send this face-up card to the GY; inflict 1000 damage to
+        // your opponent for each of your Standby Phases that have passed since this card was activated. (Les Standby
+        // Phases sont comptées sans chaîne ; il en faut au moins une pour l'utiliser.)
+        add(r, new SimpleScript(38992735L, List.of(activate(),
+                EffectDefinition.builder("count", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
+                        ctx.setCardCounter(ctx.source(), "standby", ctx.cardCounter(ctx.source(), "standby") + 1);
+                }).build(),
+                EffectDefinition.builder("cannon", EffectType.IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                        .condition(ctx -> ctx.cardCounter(ctx.source(), "standby") > 0)
+                        .cost(EffectParts.Cost.of(ctx -> faceUpOnField(ctx.source()), ctx -> {
+                            ctx.setCostValue(1000 * ctx.cardCounter(ctx.source(), "standby"));
+                            ctx.sendToGraveyard(ctx.source());
+                        }))
+                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.costValue())).build())));
+
+        // Continuous Destruction Punch — If the DEF of the attacked Defense Position monster on your side of the field is
+        // higher than the ATK of the attacking monster on your opponent's side of the field, destroy the attacking monster.
+        // Damage calculation is applied normally. (À la fin du Damage Step, sans chaîne.)
+        add(r, new SimpleScript(68057622L, List.of(activate(),
+                EffectDefinition.builder("punch", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.DESTROYS_WEAKER_ATTACKERS, Filters.controlledByYou()).build())));
+
+        // Mass Driver — Tribute 1 monster on your side of the field to inflict 400 points of damage to your opponent's Life
+        // Points. (Effet d'Ignition, autant de fois qu'on le veut.)
+        add(r, new SimpleScript(34906152L, List.of(activate(),
+                EffectDefinition.builder("driver", EffectType.IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                        .cost(EffectParts.Cost.choose("ygocraft.select.tribute", MfcScripts::myMonsters, 1,
+                                (ctx, chosen) -> ctx.tribute(chosen.getFirst())))
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.inflictDamage(ctx.opponent(), 400); }).build())));
+
+        // Senri Eye — Once per turn, during each of your Standby Phases, you can pay 100 Life Points to look at 1 card on
+        // the top of your opponent's Deck and return it to its original position. Your opponent cannot look at the card.
+        add(r, new SimpleScript(60391791L, List.of(activate(),
+                EffectDefinition.builder("eye", EffectType.TRIGGER).optional().oncePerTurn()
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).deck().isEmpty())
+                        .cost(payLp(100))
+                        .resolve(ctx -> {
+                            List<CardInstance> deck = ctx.state().player(ctx.opponent()).deck();
+                            if (!faceUpOnField(ctx.source()) || deck.isEmpty()) return;
+                            ctx.selectRevealed("ygocraft.select.look_at", List.of(deck.getFirst()), 1, 1);
+                        }).build())));
+
+        // ------------------------------------------------------------------ Magies d'Équipement
+
+        // Demotion — Downgrade the monster equipped with this card by 2 Levels. (Niveau 1 au minimum.)
+        add(r, new SimpleScript(72575145L, List.of(equip(Filters.faceUpMonster(), 0),
+                EffectDefinition.builder("demote", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.LEVEL_MINUS_TWO, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
+
+        // Autonomous Action Unit — Pay 1500 Life Points, then target 1 monster in your opponent's Graveyard; Special Summon
+        // that target to your side of the field in face-up Attack Position, and equip it with this card. When this card
+        // leaves the field, destroy the equipped monster. (Équipée seulement à ce monstre : elle ne peut pas être déplacée.)
+        add(r, new SimpleScript(71453557L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons().cost(payLp(1500))
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByOpponent())
+                                .and((ctx, c) -> ctx.canBeSpecialSummoned(c))))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!faceUpOnField(ctx.source()) || !ctx.isStillValidTarget(t)
+                                    || !ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK)) return;
+                            ctx.equip(ctx.source(), t, 0, 0);
+                            remember(ctx, t);
+                        }).build(),
+                leavesField("unit", ctx -> {
+                    CardInstance m = remembered(ctx);
+                    if (m != null) ctx.destroy(m);
+                }))));
+
+        // Raregold Armor — As long as you control the monster equipped with this card, your opponent cannot attack other
+        // monsters other than the equipped monster. (Ses autres monstres ne peuvent pas être choisis comme cible d'une
+        // attaque ; l'attaque directe reste impossible tant que vous avez un monstre.)
+        add(r, new SimpleScript(7625614L, List.of(equip(Filters.faceUpMonster(), 0),
+                EffectDefinition.builder("raregold", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> {
+                            CardInstance m = ctx.equippedMonster(ctx.source());
+                            return m != null && m.controller() == ctx.controller() && c != m && c.zone() == ZoneType.MONSTER_ZONE
+                                    && c.controller() == ctx.controller();
+                        }).build())));
+
+        // Metalsilver Armor — As long as you control the monster equipped with this card, your opponent cannot use the effect
+        // of a Spell, Trap, or Effect Monster that targets 1 monster, except the equipped monster. (Référence EDOPro : aucun
+        // autre monstre — Terrain, Cimetières, bannis face recto — ne peut être ciblé par les effets de l'adversaire.)
+        add(r, new SimpleScript(33114323L, List.of(equip(Filters.faceUpMonster(), 0),
+                EffectDefinition.builder("metalsilver", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT, (ctx, c) -> {
+                            CardInstance m = ctx.equippedMonster(ctx.source());
+                            return m != null && m.controller() == ctx.controller() && c != m;
+                        }).build())));
+
+        // Big Bang Shot — The equipped monster gains 400 ATK. If the equipped monster attacks a Defense Position monster,
+        // inflict piercing battle damage to your opponent. When this card leaves the field, banish the equipped monster.
+        // (Le monstre banni est celui qu'elle équipait au moment de quitter le Terrain : suivi si elle est déplacée.)
+        add(r, new SimpleScript(61127349L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!faceUpOnField(ctx.source()) || !ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
+                            ctx.equip(ctx.source(), t, 400, 0);
+                            remember(ctx, t);
+                        }).build(),
+                EffectDefinition.builder("follow", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (!(e instanceof DuelEvent.EquipMoved m) || m.equipUid() != ctx.source().uid) return;
+                    CardInstance now = ctx.equippedMonster(ctx.source());
+                    if (now != null) remember(ctx, now);
+                }).build(),
+                EffectDefinition.builder("pierce", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.PIERCING, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build(),
+                leavesField("big_bang", ctx -> {
+                    CardInstance m = remembered(ctx);
+                    if (m != null) ctx.banish(m);
+                }))));
+
+        // ------------------------------------------------------------------ Magies Normales
+
+        // Ante — Each Player reveals 1 card from their hand. If one card is higher Level than the other, the card with the
+        // lower Level is sent to the Graveyard, and the player who revealed it takes 1000 damage. (Non-Monster Cards are
+        // treated as Level 0.) (Chaque joueur choisit sa carte ; égalité : rien.)
+        add(r, SimpleScript.of(34236961L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .inflictsDamage(EffectParts.DamageThreat.BOTH)
+                .condition(ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c != ctx.source())
+                        && !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> mine = ctx.state().player(ctx.controller()).hand();
+                    List<CardInstance> theirs = ctx.state().player(ctx.opponent()).hand();
+                    if (mine.isEmpty() || theirs.isEmpty()) return;
+                    CardInstance a = ctx.select(ctx.controller(), "ygocraft.select.ante", mine, 1, 1).getFirst();
+                    CardInstance b = ctx.select(ctx.opponent(), "ygocraft.select.ante", theirs, 1, 1).getFirst();
+                    ctx.reveal(a);
+                    ctx.reveal(b);
+                    int la = anteLevel(ctx, a), lb = anteLevel(ctx, b);
+                    if (la == lb) return;
+                    CardInstance lower = la < lb ? a : b;
+                    int loser = la < lb ? ctx.controller() : ctx.opponent();
+                    ctx.inflictDamage(loser, 1000);
+                    if (lower.zone() == ZoneType.HAND) ctx.sendToGraveyard(lower);
+                }).build()));
+
+        // Dark Core — Discard 1 card, then target 1 face-up monster on the field; banish that target.
+        add(r, SimpleScript.of(70231910L, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(discardOne())
+                .target(Targeting.exactly(1, Filters.faceUpMonster()))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.banish(t);
+                }).build()));
+
+        // Tribute Doll — Tribute 1 monster; Special Summon 1 Level 7 monster from your hand that can be Normal Summoned/Set.
+        // It cannot attack this turn. (Si vos zones sont pleines, le Sacrifice doit libérer une zone Monstre principale.)
+        add(r, SimpleScript.of(2903036L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> !levelSevens(ctx).isEmpty())
+                .cost(EffectParts.Cost.choose("ygocraft.select.tribute", MfcScripts::dollTributes, 1,
+                        (ctx, chosen) -> ctx.tribute(chosen.getFirst())))
+                .resolve(ctx -> {
+                    List<CardInstance> sevens = levelSevens(ctx);
+                    if (sevens.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance m = ctx.select("ygocraft.select.special_summon_hand", sevens, 1, 1).getFirst();
+                    BattlePosition pos = ctx.choosePosition(m);
+                    if (ctx.specialSummon(m, ctx.controller(), pos)) ctx.forbidAttackUntilTurn(m, ctx.state().turnNumber());
+                }).build()));
+
+        // Amazoness Spellcaster — Target 1 "Amazoness" monster you control and 1 face-up monster your opponent controls;
+        // switch the original ATK of those targets until the end of this turn.
+        add(r, SimpleScript.of(81325903L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().monstersOnField().stream().anyMatch(c -> c.isFaceUp() && c.controller() == ctx.controller()
+                        && isAmazoness(c) && ctx.canBeTargeted(c))
+                        && ctx.state().monstersOnField().stream().anyMatch(c -> c.isFaceUp() && c.controller() == ctx.opponent()
+                        && ctx.canBeTargeted(c)))
+                .target(new Targeting(2, 2, Filters.faceUpMonster().and((ctx, c) -> c.controller() == ctx.opponent()
+                        || (c.controller() == ctx.controller() && isAmazoness(c))))
+                        .withSetRule((ctx, chosen) -> chosen.stream().filter(c -> c.controller() == ctx.controller()).count() <= 1
+                                && chosen.stream().filter(c -> c.controller() == ctx.opponent()).count() <= 1))
+                .resolve(ctx -> {
+                    CardInstance mine = null, theirs = null;
+                    for (CardInstance t : ctx.targets()) if (t.controller() == ctx.controller()) mine = t; else theirs = t;
+                    if (mine == null || theirs == null || !ctx.isStillValidTarget(mine) || !ctx.isStillValidTarget(theirs)
+                            || !mine.isFaceUp() || !theirs.isFaceUp()) return;
+                    int a = Math.max(0, mine.data.monster().atk()), b = Math.max(0, theirs.data.monster().atk());
+                    ctx.modifyStatsUntil(mine, b - a, 0, EffectContext.Until.END_OF_TURN);
+                    ctx.modifyStatsUntil(theirs, a - b, 0, EffectContext.Until.END_OF_TURN);
+                }).build()));
+
+        // Gather Your Mind — Add 1 "Gather Your Mind" card from your Deck to your hand. Your Deck is then shuffled. You can
+        // only use 1 "Gather Your Mind" per turn. (Une seule activation par tour, même annulée.)
+        add(r, SimpleScript.of(GATHER_YOUR_MIND, EffectDefinition.builder("activate", CARD_ACTIVATION).hardOncePerTurn()
+                .condition(ctx -> !named(ctx, GATHER_YOUR_MIND, false).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> copies = named(ctx, GATHER_YOUR_MIND, false);
+                    if (copies.isEmpty()) return;
+                    ctx.returnToHand(ctx.select("ygocraft.select.search_deck", copies, 1, 1).getFirst());
+                    ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // Emblem of Dragon Destroyer — Add 1 "Buster Blader" from your Deck or Graveyard to your hand. (Sous Necrovalley,
+        // seulement depuis le Deck.)
+        add(r, SimpleScript.of(6390406L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !named(ctx, BUSTER_BLADER, true).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> found = named(ctx, BUSTER_BLADER, true);
+                    if (found.isEmpty()) return;
+                    CardInstance c = ctx.select("ygocraft.select.search_deck_or_graveyard", found, 1, 1).getFirst();
+                    boolean fromDeck = c.zone() == ZoneType.DECK;
+                    ctx.returnToHand(c);
+                    if (fromDeck) ctx.shuffleDeck(ctx.controller());
+                }).build()));
+
+        // ------------------------------------------------------------------ Magies Jeu-Rapide
+
+        // Poison of the Old Man — Activate 1 of these effects; ● Gain 1200 LP. ● Inflict 800 damage to your opponent.
+        // (L'effet est choisi à l'activation : un bouton par effet.)
+        add(r, new SimpleScript(8842266L, List.of(
+                EffectDefinition.builder("heal", CARD_ACTIVATION).recoversLp(EffectParts.DamageThreat.CONTROLLER)
+                        .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), 1200)).build(),
+                EffectDefinition.builder("burn", CARD_ACTIVATION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 800)).build())));
+
+        // Jar Robber — You can only activate this card when "Pot of Greed" is activated. Negate the effect of the "Pot of
+        // Greed" and draw 1 card from your Deck. (L'activation n'est pas annulée : Pot of Greed va au Cimetière sans effet.)
+        add(r, SimpleScript.of(33784505L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> {
+                    var link = ctx.respondingTo();
+                    return link != null && link.effect().type() == CARD_ACTIVATION && link.source().data.id() == POT_OF_GREED
+                            && !ctx.state().player(ctx.controller()).deck().isEmpty();
+                })
+                .resolve(ctx -> {
+                    var link = ctx.respondingTo();
+                    if (link == null || link.source().data.id() != POT_OF_GREED) return;
+                    if (ctx.negateEffect(link)) ctx.draw(ctx.controller(), 1);
+                }).build()));
+
+        // Spellbook Organization — Look at the top 3 cards of your Deck, then return them to the top of the Deck in any
+        // order.
+        add(r, SimpleScript.of(96677818L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 3)
+                .resolve(ctx -> {
+                    List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
+                    if (deck.size() < 3) return;
+                    List<CardInstance> top = deck.subList(0, 3);
+                    List<CardInstance> order = ctx.selectRevealed("ygocraft.select.big_eye", top, 3, 3);
+                    ctx.reorderDeckTop(ctx.controller(), order);
+                }).build()));
+
+        // ------------------------------------------------------------------ Rituel
+
+        // White Dragon Ritual — This card is used to Ritual Summon "Paladin of White Dragon". You must also Tribute monsters
+        // from your hand or field whose total Levels equal 4 or more.
+        add(r, com.ygocraft.cards.mrl.MrlScripts.ritualSpell(9786492L, PALADIN_OF_WHITE_DRAGON));
+
+        // Paladin of White Dragon — You can Ritual Summon this card with "White Dragon Ritual". At the start of the Damage
+        // Step, if this card attacks a face-down Defense Position monster: Destroy that face-down monster. You can Tribute
+        // this card; Special Summon 1 "Blue-Eyes White Dragon" from your hand or Deck, but "Blue-Eyes White Dragons" cannot
+        // attack for the rest of this turn. (Tous les « Blue-Eyes White Dragon » du Terrain, même si l'Invocation échoue.)
+        add(r, new SimpleScript(PALADIN_OF_WHITE_DRAGON, List.of(
+                EffectDefinition.builder("cut", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.START
+                                && ctx.attacker() == ctx.source() && ctx.attackTarget() != null
+                                && ctx.attackTarget().position() == BattlePosition.FACE_DOWN_DEFENSE)
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.attackTarget();
+                            if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.position() == BattlePosition.FACE_DOWN_DEFENSE) ctx.destroy(t);
+                        }).build(),
+                EffectDefinition.builder("white_dragon", EffectType.IGNITION).specialSummons()
+                        .condition(ctx -> !blueEyesToSummon(ctx).isEmpty()
+                                && (ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 || ctx.source().sequence() < 5))
+                        .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE
+                                && ctx.source().isFaceUp(), ctx -> ctx.tribute(ctx.source()))))
+                        .resolve(ctx -> {
+                            List<CardInstance> blue = blueEyesToSummon(ctx);
+                            if (!blue.isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0) {
+                                CardInstance m = ctx.select("ygocraft.select.special_summon", blue, 1, 1).getFirst();
+                                boolean fromDeck = m.zone() == ZoneType.DECK;
+                                BattlePosition pos = ctx.choosePosition(m);
+                                ctx.specialSummon(m, ctx.controller(), pos);
+                                if (fromDeck) ctx.shuffleDeck(ctx.controller());
+                            }
+                            ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.zone() == ZoneType.MONSTER_ZONE
+                                    && c.data.id() == BLUE_EYES);
+                        }).build())));
+    }
+
+    // =========================================================================== outils
+
+    /** « Level 7 monster from your hand that can be Normal Summoned/Set » (Niveau actuel), Invocable Spécialement. */
+    private static List<CardInstance> levelSevens(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && ctx.level(c) == 7
+                && ctx.canBeNormalSummonedOrSet(c) && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    /** Tribute Doll : un monstre à Sacrifier ; si toutes les zones sont prises, il doit être dans une zone principale. */
+    private static List<CardInstance> dollTributes(EffectContext ctx) {
+        boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;
+        return myMonsters(ctx).stream().filter(m -> free || m.sequence() < 5).toList();
+    }
+
+    private static List<CardInstance> myMonsters(EffectContext ctx) { return ctx.state().player(ctx.controller()).monsters(); }
+
+    /** Ante : Niveau actuel d'un monstre, 0 pour une Magie / un Piège (ou un monstre sans Niveau). */
+    private static int anteLevel(EffectContext ctx, CardInstance c) { return c.data.isMonster() ? ctx.level(c) : 0; }
+
+    static boolean isAmazoness(CardInstance c) { return c.data.name().startsWith("Amazoness"); }
+
+    /** Exemplaires de cette carte dans votre Deck (et votre Cimetière si {@code graveyardToo}, hors Necrovalley). */
+    private static List<CardInstance> named(EffectContext ctx, long id, boolean graveyardToo) {
+        List<CardInstance> out = new ArrayList<>();
+        var me = ctx.state().player(ctx.controller());
+        for (CardInstance c : me.deck()) if (c.data.id() == id) out.add(c);
+        // Necrovalley : une carte du Cimetière ne peut pas en être déplacée (le test de ciblage le reflète)
+        if (graveyardToo) for (CardInstance c : me.graveyard()) if (c.data.id() == id && ctx.canBeTargeted(c)) out.add(c);
+        return out;
+    }
+
+    private static List<CardInstance> blueEyesToSummon(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        var me = ctx.state().player(ctx.controller());
+        for (CardInstance c : me.hand()) if (c.data.id() == BLUE_EYES && ctx.canBeSpecialSummoned(c)) out.add(c);
+        for (CardInstance c : me.deck()) if (c.data.id() == BLUE_EYES && ctx.canBeSpecialSummoned(c)) out.add(c);
+        return out;
+    }
+
+    /** Retient le monstre lié à cette carte (uid et incarnation). */
+    private static void remember(EffectContext ctx, CardInstance m) {
+        ctx.setCardCounter(ctx.source(), "linked", m.uid + 1);
+        ctx.setCardCounter(ctx.source(), "linked_inc", m.incarnation() + 1);
+    }
+
+    /** Le monstre retenu avant que cette carte quitte le Terrain, s'il est toujours le même sur le Terrain, sinon null. */
+    private static CardInstance remembered(EffectContext ctx) {
+        int uid = ctx.previousCardCounter(ctx.source(), "linked") - 1;
+        int inc = ctx.previousCardCounter(ctx.source(), "linked_inc") - 1;
+        if (uid < 0) return null;
+        CardInstance m = ctx.state().card(uid);
+        return m != null && m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == inc ? m : null;
+    }
+
+    /** « When this card leaves the field, … » : déclencheur obligatoire (comme Premature Burial / Call of the Haunted). */
+    private static EffectDefinition leavesField(String key, EffectParts.Resolution r) {
+        return EffectDefinition.builder(key, EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
+                        && !m.to().isOnField() && remembered(ctx) != null)
+                .resolve(r).build();
+    }
+
+    /** Coût « Défaussez 1 carte » (une autre carte que celle-ci). */
+    private static EffectParts.Cost discardOne() {
+        return EffectParts.Cost.choose("ygocraft.select.discard_cost",
+                ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
+                (ctx, chosen) -> chosen.forEach(ctx::discard));
+    }
+
+    private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
+
+    /** Début de la Standby Phase de {@code player}, cette carte face recto sur le Terrain. */
+    private static boolean standbyOf(EffectContext ctx, DuelEvent e, int player) {
+        return faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
+                && ctx.state().turnPlayer() == player;
+    }
+
+    private static EffectParts.Cost payLp(int amount) {
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+    }
+
+    private static EffectDefinition activate() { return EffectDefinition.builder("activate", CARD_ACTIVATION).build(); }
+
+    /** Activation d'une Magie d'Équipement : cible 1 monstre, s'équipe (bonus d'ATK). */
+    private static EffectDefinition equip(EffectParts.CardFilter target, int atk) {
+        return EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, target))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, atk, 0);
+                }).build();
+    }
+
+    private static void add(CardScriptRegistry r, SimpleScript s) {
+        r.register(s);
+        SCRIPTED.add(s.cardId());
+    }
+}

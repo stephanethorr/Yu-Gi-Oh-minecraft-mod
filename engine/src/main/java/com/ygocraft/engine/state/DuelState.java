@@ -238,6 +238,17 @@ public final class DuelState {
             for (PlayerState.Seat s : p.seats) java.util.Collections.reverse(s.deck);
     }
 
+    /**
+     * Remet ces cartes du Deck (actif) de ce joueur sur le dessus, dans cet ordre : la première au-dessus (Spellbook
+     * Organization). Les autres cartes gardent leur ordre ; rien ne change de zone.
+     */
+    public void reorderDeckTop(int player, List<CardInstance> topFirst) {
+        List<CardInstance> d = players[player].deck;
+        if (!d.containsAll(topFirst)) throw new IllegalArgumentException("cards not in deck of player " + player);
+        d.removeAll(topFirst);
+        d.addAll(0, topFirst);
+    }
+
     /** Mélange le(s) Deck(s) de ce camp (en 2v2, ceux des deux Duellistes : une carte a pu revenir chez le partenaire). */
     public void shuffleDeck(int player, java.util.random.RandomGenerator rng) {
         for (PlayerState.Seat s : players[player].seats) {

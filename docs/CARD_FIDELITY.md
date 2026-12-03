@@ -451,3 +451,47 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 Écarts connus (PGD) :
 
 - **Question** (lot A) : l'adversaire n'est pas empêché de regarder les Cimetières pendant sa réponse.
+
+# Magician's Force (MFC) — en cours (étape 24f)
+
+MFC reste verrouillée en jeu (`SetCompleteness`) tant que toutes ses cartes à effet n'ont pas de script. Scripts :
+`MfcScripts` ; scripts de référence EDOPro relus pour chaque carte (cas limites), jamais copiés.
+
+Lot A (24f-2, 19 Magies + White Dragon Ritual et Paladin of White Dragon) : `MfcBatchATest` (23 scénarios `RealDuel`).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Niveau −2 (minimum 1) pour le monstre équipé (`LEVEL_MINUS_TWO`) | Demotion |
+| Aucun autre monstre (Terrain, Cimetières, bannis face recto, des deux joueurs) ne peut être ciblé par les effets de l'adversaire du contrôleur de la carte, tant qu'il contrôle le monstre équipé (`CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT`, référence EDOPro) | Metalsilver Armor |
+| Attaquant adverse détruit à la fin du Damage Step, sans chaîne, si la DEF du monstre attaqué en Défense est supérieure à son ATK (`DESTROYS_WEAKER_ATTACKERS`) | Continuous Destruction Punch |
+| Annuler l'EFFET d'un maillon sans annuler son activation (`EffectContext.negateEffect`) : la carte va au Cimetière normalement | Jar Robber |
+| Remettre les cartes du dessus du Deck dans un ordre choisi, sans les faire changer de zone (`EffectContext.reorderDeckTop`) | Spellbook Organization |
+| Choix de l'effet à l'activation : un bouton par effet (deux effets d'activation sur la même carte) | Poison of the Old Man |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Monstre non détruit au combat si les ATK des deux monstres sont égales (référence EDOPro : quelle que soit sa position) | Kishido Spirit |
+| Standby Phases de son contrôleur comptées sans chaîne depuis l'activation ; coût : envoyer la carte au Cimetière ; inutilisable avant la 1re | Wave-Motion Cannon |
+| Effet d'Ignition répétable, coût : Sacrifier 1 monstre | Mass Driver |
+| Déclencheur optionnel 1 fois par tour, coût 100 LP, carte du dessus du Deck adverse montrée à vous seul | Senri Eye |
+| Monstre de l'adversaire Invoqué en Attaque de votre côté, équipé ; détruit quand la carte quitte le Terrain (déclencheur obligatoire, comme Premature Burial) ; la carte ne peut pas être déplacée sur un autre monstre | Autonomous Action Unit |
+| Les attaques adverses doivent viser le monstre équipé (ni un autre monstre, ni directement) | Raregold Armor |
+| +400 ATK, dommages perçants ; banni quand la carte quitte le Terrain (le monstre qu'elle équipe à ce moment, même si elle a été déplacée) | Big Bang Shot |
+| Chaque joueur choisit la carte qu'il révèle ; Magie / Piège = Niveau 0 ; égalité : rien | Ante |
+| Coût : défausser 1 carte ; cible face recto bannie | Dark Core |
+| Sacrifice (zone principale libérée si le Terrain est plein), monstre de Niveau 7 Invocable Normalement, sans attaque ce tour-ci | Tribute Doll |
+| ATK d'origine échangées jusqu'à la fin du tour (1 « Amazoness » à vous + 1 monstre adverse face recto) | Amazoness Spellcaster |
+| 1 seule activation par tour (même annulée) | Gather Your Mind |
+| Depuis le Deck ou le Cimetière ; sous Necrovalley, seulement le Deck | Emblem of Dragon Destroyer |
+| Seulement en réponse à l'activation de Pot of Greed | Jar Robber |
+| Rituel (Niveaux ≥ 4) ; détruit un monstre face verso en Défense qu'il attaque au début du Damage Step ; se Sacrifie pour Invoquer un Blue-Eyes de la main ou du Deck, et aucun « Blue-Eyes White Dragon » du Terrain ne peut attaquer ce tour-ci (même si l'Invocation échoue, référence EDOPro) | White Dragon Ritual, Paladin of White Dragon |
+
+Choix et écarts connus (MFC, lot A) :
+
+- **Autonomous Action Unit** : si le monstre est retourné face verso, il n'est plus considéré comme le même (il ne sera
+  pas détruit quand la carte quittera le Terrain).
+- **Wave-Motion Cannon** : les Standby Phases ne sont pas comptées pendant que ses effets sont annulés.
+
+Reportées à 24f-2-bis (mécanique nouvelle) : Kaiser Colosseum (nombre de monstres limité), Double Spell (jouer la Magie
+d'un Cimetière comme la sienne), My Body as a Shield (catégorie « effet qui détruit un monstre » pour toutes les
+cartes), Diffusion Wave-Motion (attaque obligatoire de chaque monstre).

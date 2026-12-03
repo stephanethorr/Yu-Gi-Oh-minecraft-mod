@@ -282,6 +282,18 @@ public interface EffectContext {
     /** Annule l'activation de ce maillon et détruit la carte (Contre-Pièges). */
     void negateActivation(com.ygocraft.engine.chain.ChainLink link);
 
+    /**
+     * Annule l'EFFET de ce maillon (pas son activation) : il ne se résout pas, la carte n'est pas détruite et va au
+     * Cimetière comme d'habitude (Jar Robber). @return false si ce maillon ne peut pas être annulé
+     */
+    boolean negateEffect(com.ygocraft.engine.chain.ChainLink link);
+
+    /**
+     * Remet ces cartes (du dessus du Deck de {@code player}) sur le dessus, dans cet ordre : la première au-dessus
+     * (Spellbook Organization). Rien n'est révélé.
+     */
+    void reorderDeckTop(int player, List<CardInstance> topFirst);
+
     /** Annule l'Invocation de ce monstre (il est détruit ; il n'a pas été Invoqué). */
     void negateSummon(CardInstance monster);
 

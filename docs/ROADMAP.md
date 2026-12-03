@@ -345,7 +345,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   rapide) ; booster dans `SealedBoosters.BUNDLED` ; MFC reste verrouillée (`SetCompleteness`)
             - [ ] 24f-2 : lot A — les 27 Magies (Continues, Équipement, Normales, Jeu-Rapide, Rituelle White Dragon Ritual
                   avec Paladin of White Dragon) + tests ; celles qui dépendent des Unions ou des compteurs de Magie passent
-                  avec leur mécanique (24f-4 / 24f-5)
+                  avec leur mécanique (24f-4 / 24f-5) ; redécoupé le 2026-12-03 : les 4 Magies qui demandent une mécanique
+                  nouvelle passent en 24f-2-bis
+            - [ ] 24f-2-bis : lot A' — Kaiser Colosseum (nombre de monstres de l'adversaire limité au vôtre), Double Spell
+                  (placer une Magie du Cimetière adverse et résoudre son effet comme le sien), My Body as a Shield
+                  (catégorie « effet qui détruirait un monstre du Terrain », déclarée par toutes les cartes de LOB à MFC et
+                  vérifiée par le fuzz), Diffusion Wave-Motion (attaque obligatoire de chaque monstre adverse) + tests
             - [ ] 24f-3 : lot B — les 20 Pièges + tests
             - [ ] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
                   substitution) + Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon,

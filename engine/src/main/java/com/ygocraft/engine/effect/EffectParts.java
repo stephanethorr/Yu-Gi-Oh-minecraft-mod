@@ -293,7 +293,19 @@ public final class EffectParts {
         /** le Cimetière du contrôleur de la carte n'est pas affecté par Necrovalley (Gravekeeper's Chief) ; filtre non utilisé */
         OWN_GRAVEYARD_UNAFFECTED_BY_NECROVALLEY,
         /** règle de la carte elle-même : pas d'Invocation (ni de Pose) Normale le tour où on l'Invoque Spécialement (Lava Golem) */
-        NO_NORMAL_SUMMON_THE_TURN_SUMMONED
+        NO_NORMAL_SUMMON_THE_TURN_SUMMONED,
+        /** les monstres concernés (main ou Terrain, face recto) perdent 2 Niveaux, minimum 1 (Demotion) */
+        LEVEL_MINUS_TWO,
+        /**
+         * les monstres concernés (Terrain, Cimetière, bannis face recto) ne peuvent pas être ciblés par les effets de
+         * l'ADVERSAIRE DU CONTRÔLEUR DE LA CARTE SOURCE, quel que soit leur propre contrôleur (Metalsilver Armor)
+         */
+        CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT,
+        /**
+         * à la fin du Damage Step, un monstre de l'adversaire du contrôleur qui a attaqué un monstre concerné en Défense
+         * dont la DEF est supérieure à son ATK est détruit, sans chaîne (Continuous Destruction Punch)
+         */
+        DESTROYS_WEAKER_ATTACKERS
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

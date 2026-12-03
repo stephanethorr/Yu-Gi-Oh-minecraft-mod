@@ -874,6 +874,7 @@ public final class DuelEngine {
     private List<Integer> pendingCostAnswer;
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
+    private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk, def, échéance}
     private final boolean[] noBattleDamage = new boolean[2];
     private final Set<String> usedWhileFaceUp = new HashSet<>();        // « uid:incarnation:clé »
@@ -905,7 +906,8 @@ public final class DuelEngine {
         boolean fizzled = negatedLinks.contains(link.number())                 // activation annulée (Contre-Piège)
                 || (isCardActivation && !(src.zone().isOnField() && src.isFaceUp()));
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
-        boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src)));
+        boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
+                || negatedEffectLinks.contains(link.number()));                       // Jar Robber
         // Magie / Piège qui cible une carte protégée (Freed, Frontier Wiseman, Tyrant Dragon) : effet annulé, carte détruite
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && targetsProtectedCard(link)) {
             effectNegated = true;
@@ -1028,6 +1030,7 @@ public final class DuelEngine {
     private void finishChain() {
         events.add(new DuelEvent.ChainResolved());
         negatedLinks.clear();
+        negatedEffectLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
         damageNegations.clear();
@@ -1372,10 +1375,30 @@ public final class DuelEngine {
             runBattleDestructionWatches(c);
         }
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
+        else if (def != null) continuousPunch(atk, def);
         backToBattleStep();
         // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
         // activer quelque chose (ex. Numinous Healer, Michizure)
         if (!state.isOver()) openWindow("after_battle", state.turnPlayer(), Flow.NONE);
+    }
+
+    /**
+     * Continuous Destruction Punch (fin du Damage Step, sans chaîne) : l'attaquant adverse est détruit si le monstre
+     * attaqué, toujours sur le Terrain en Défense, a une DEF supérieure à son ATK (valeurs à ce moment, référence EDOPro).
+     */
+    private void continuousPunch(CardInstance atk, CardInstance def) {
+        if (atk.zone() != ZoneType.MONSTER_ZONE || def.zone() != ZoneType.MONSTER_ZONE || !def.position().isDefense()
+                || def.controller() == atk.controller() || effectiveAtk(atk) >= effectiveDef(def)) return;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != def.controller() || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.DESTROYS_WEAKER_ATTACKERS) continue;
+                Ctx ctx = new Ctx(src, src.controller(), List.of());
+                if (!e.restriction().affected().test(ctx, def)) continue;
+                ctx.destroy(atk);
+                return;
+            }
+        }
     }
 
     private final List<Object[]> battleWatches = new ArrayList<>();   // {carte, incarnation, source, contrôleur, effet} (Cobra Jar)
@@ -2126,6 +2149,24 @@ public final class DuelEngine {
     }
 
     /**
+     * Metalsilver Armor : ce monstre (Terrain, Cimetière ou banni face recto) ne peut pas être ciblé par un effet de
+     * {@code effectPlayer}, parce qu'une carte face recto (non annulée) de l'ADVERSAIRE de ce joueur le protège.
+     */
+    private boolean shieldedFromOpponentOfSource(CardInstance c, int effectPlayer) {
+        if (!c.data.isMonster()) return false;
+        boolean place = c.zone() == ZoneType.MONSTER_ZONE || c.zone() == ZoneType.GRAVEYARD
+                || (c.zone() == ZoneType.BANISHED && c.isFaceUp());
+        if (!place) return false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == effectPlayer || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), c)) return true;
+        }
+        return false;
+    }
+
+    /**
      * Monstre face recto retourné face verso par un effet : ce qui s'appliquait à lui est perdu (modifications d'ATK/DEF,
      * y compris temporaires) ; ses Cartes d'Équipement seront détruites par la règle (vérification d'état), sans retirer
      * un bonus déjà effacé.
@@ -2362,13 +2403,17 @@ public final class DuelEngine {
     }
 
     /** Une carte face recto (non Piège annulé) porte cette restriction globale (ex. Jinzo, monstre). */
-    /** Niveau actuel : Niveau imprimé, moins 1 par effet LEVEL_MINUS_ONE qui le concerne (minimum 1). */
+    /**
+     * Niveau actuel : Niveau imprimé, moins 1 par effet LEVEL_MINUS_ONE et moins 2 par effet LEVEL_MINUS_TWO qui le
+     * concernent (minimum 1).
+     */
     public int effectiveLevel(CardInstance c) {
         if (!c.data.isMonster() || !c.data.monster().hasLevel()) return 0;
         int base = c.data.monster().level();
         if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.MONSTER_ZONE) return base;
         if (c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()) return base;
-        return Math.max(1, base - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE));
+        return Math.max(1, base - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
+                - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
     }
 
     /** Convulsion of Nature : les Decks sont retournés tant qu'une telle carte est face recto (non annulée). */
@@ -2631,6 +2676,7 @@ public final class DuelEngine {
 
         @Override public boolean canBeTargeted(CardInstance c) {
             if (c.zone() == ZoneType.GRAVEYARD && necrovalleyAppliesTo(c) && !necroImmune()) return false;
+            if (shieldedFromOpponentOfSource(c, controller)) return false;                // Metalsilver Armor
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT));
@@ -3313,6 +3359,18 @@ public final class DuelEngine {
             negatedLinks.add(link.number());
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
             if (link.source().zone().isOnField()) destroy(link.source());
+        }
+
+        @Override public boolean negateEffect(ChainLink link) {
+            if (link == null || cannotBeNegated(link.source())) return false;
+            silentMutation = true;
+            negatedEffectLinks.add(link.number());
+            return true;
+        }
+
+        @Override public void reorderDeckTop(int player, List<CardInstance> topFirst) {
+            silentMutation = true;
+            state.reorderDeckTop(player, topFirst);
         }
 
         @Override public void negateSummon(CardInstance monster) {
