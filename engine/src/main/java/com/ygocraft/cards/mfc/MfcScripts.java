@@ -1,5 +1,6 @@
 package com.ygocraft.cards.mfc;
 
+import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
@@ -30,9 +31,10 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * (Continues) ; Demotion, Autonomous Action Unit, Raregold Armor, Metalsilver Armor, Big Bang Shot (Équipement) ; Ante,
  * Dark Core, Tribute Doll, Amazoness Spellcaster, Gather Your Mind, Emblem of Dragon Destroyer (Normales) ; Poison of the
  * Old Man, Jar Robber, Spellbook Organization (Jeu-Rapide) ; et la Magie Rituelle White Dragon Ritual avec Paladin of
- * White Dragon. Kaiser Colosseum, Double Spell, My Body as a Shield et Diffusion Wave-Motion demandent une mécanique
- * nouvelle (24f-2-bis) ; Frontline Base et Combination Attack vont avec les Unions (24f-4), Mega Ton Magical Cannon avec
- * les compteurs de Magie (24f-5).</p>
+ * White Dragon. Frontline Base et Combination Attack vont avec les Unions (24f-4), Mega Ton Magical Cannon avec les
+ * compteurs de Magie (24f-5), My Body as a Shield avec sa catégorie d'effets (24f-2-ter).</p>
+ *
+ * <p>Lot A' (24f-2-bis) — Kaiser Colosseum, Double Spell, Diffusion Wave-Motion (mécaniques nouvelles du moteur).</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -45,6 +47,52 @@ public final class MfcScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
+        registerBatchABis(r);
+    }
+
+    static void registerBatchABis(CardScriptRegistry r) {
+        // Kaiser Colosseum — If there is 1 or more monster(s) on the field of the controller of this card, his/her opponent
+        // cannot place a monster on the field if his/her number of monsters would exceed the number of monsters that are on
+        // the field of this card's controller. The cards that are already on the field before this card's activation are
+        // unaffected by this effect. (Sacrifices comptés : ils quittent le Terrain avant. Prendre le contrôle d'un monstre
+        // et un monstre placé chez l'adversaire par le contrôleur de la carte ne sont pas limités : référence EDOPro.)
+        add(r, new SimpleScript(35059553L, List.of(activate(),
+                EffectDefinition.builder("colosseum", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.LIMITS_OPPONENT_MONSTERS, EffectParts.CardFilter.ANY).build())));
+
+        // Double Spell — Discard 1 Spell Card, then target 1 Spell Card in your opponent's Graveyard; place that target in
+        // the appropriate Zone on your side of the field, and as this card's effect resolution, follow its card text as if
+        // you had used it yourself. (Seulement une Magie dont l'activation serait possible maintenant : condition, coût,
+        // cibles, zone libre ; ses cibles et son coût sont choisis à la résolution, sans nouvelle chaîne.)
+        add(r, SimpleScript.of(24096228L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand()
+                        .stream().filter(c -> c != ctx.source() && c.data.isSpell()).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByOpponent())
+                        .and((ctx, c) -> ctx.canUseAsOwnSpell(c))))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t)) ctx.useAsOwnSpell(t);
+                }).build()));
+
+        // Diffusion Wave-Motion — (This card is not treated as a "Fusion" card.) If your opponent controls a monster: Pay
+        // 1000 LP, then target 1 Level 7 or higher Spellcaster monster you control; this turn, it must attack all monsters
+        // your opponent controls once each, also other monsters you control cannot attack. The effects of monsters destroyed
+        // by these attacks cannot activate and are negated. (Pour finir la Battle Phase, il doit avoir attaqué chaque monstre
+        // adverse qu'il peut attaquer.)
+        add(r, SimpleScript.of(87880531L, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(payLp(1000))
+                .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())
+                        .and(Filters.race(MonsterRace.SPELLCASTER)).and((ctx, c) -> ctx.level(c) >= 7)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.controller() != ctx.controller()) return;
+                    int inc = t.incarnation(), me = ctx.controller();
+                    EffectParts.CardFilter it = (c2, c) -> c == t && c.incarnation() == inc;
+                    ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, it);
+                    ctx.restrictThisTurn(RestrictionKind.ATTACKS_ALL_MONSTERS, it);
+                    ctx.restrictThisTurn(RestrictionKind.NEGATE_BATTLE_VICTIMS, it);
+                    ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == me && !it.test(c2, c));
+                }).build()));
     }
 
     static void registerBatchA(CardScriptRegistry r) {

@@ -202,7 +202,7 @@ public final class DuelState {
      */
     public boolean switchControl(CardInstance c, int newController) {
         if (c.zone() != ZoneType.MONSTER_ZONE || c.controller() == newController) return false;
-        int seq = players[newController].freeMonsterZone();
+        int seq = players[newController].freeMonsterZoneUncapped();   // Kaiser Colosseum ne limite pas le contrôle (EDOPro)
         if (seq < 0) return false;
         detach(c);
         players[newController].monsterZones[seq] = c;

@@ -370,6 +370,21 @@ public interface EffectContext {
     /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */
     boolean equipMonster(CardInstance monster, CardInstance holder);
 
+    /**
+     * Double Spell : cette Magie d'un Cimetière pourrait-elle être utilisée maintenant par le contrôleur comme s'il
+     * l'activait (condition, coût, cibles ; une zone libre pour une Magie Continue / d'Équipement, en plus de celle de la
+     * carte source si elle est encore en main) ?
+     */
+    boolean canUseAsOwnSpell(CardInstance spell);
+
+    /**
+     * Double Spell : choisit l'effet, les cibles et le coût de cette Magie et la place de votre côté du Terrain ; juste après
+     * ce maillon, son coût est payé et son effet se résout comme si vous l'aviez activée, sans nouvelle chaîne (elle va
+     * ensuite au Cimetière de son propriétaire, sauf si elle reste sur le Terrain). À appeler avant toute autre modification.
+     * @return false si elle ne peut plus être utilisée
+     */
+    boolean useAsOwnSpell(CardInstance spell);
+
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
 

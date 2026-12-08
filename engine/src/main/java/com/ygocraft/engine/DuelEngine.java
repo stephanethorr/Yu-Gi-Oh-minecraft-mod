@@ -133,6 +133,21 @@ public final class DuelEngine {
         this.config = config;
         this.state = new DuelState(config.startingLp());
         this.rng = new SplittableRandom(seed);
+        for (int p = 0; p < 2; p++) { int me = p; state.player(p).setMonsterCap(() -> monsterCap(me)); }
+    }
+
+    /**
+     * Kaiser Colosseum : nombre maximal de monstres de {@code player} après en avoir placé un — celui des monstres de
+     * l'adversaire qui contrôle la carte face recto (non annulée), s'il en a au moins 1.
+     */
+    private int monsterCap(int player) {
+        PlayerState opp = state.player(DuelState.opponentOf(player));
+        for (CardInstance src : opp.spellTraps()) {
+            if (!src.isFaceUp() || !hasOwnRule(src, EffectParts.RestrictionKind.LIMITS_OPPONENT_MONSTERS) || effectsNegated(src)) continue;
+            int n = opp.monsters().size();
+            if (n > 0) return n;
+        }
+        return Integer.MAX_VALUE;
     }
 
     public DuelState state() { return state; }
@@ -307,6 +322,7 @@ public final class DuelEngine {
             if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player) return E_TRIBUTES;
         }
         if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
+        if (!ps.roomForMonster(required)) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
         // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
         if (ps.freeMonsterZone() < 0 && tributeUids.stream().map(state::card)
                 .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
@@ -524,7 +540,8 @@ public final class DuelEngine {
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
         if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
         if (!proc.selectsMaterials()) for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
-        int zone = state.player(side).freeMonsterZone();
+        // Lava Golem placé chez l'adversaire : Kaiser Colosseum ne limite que l'adversaire de son contrôleur (EDOPro)
+        int zone = side == player ? state.player(side).freeMonsterZone() : state.player(side).freeMonsterZoneUncapped();
         if (zone < 0) return E_NO_ZONE;
         placeProcedureMonster(m, zone, side, SummonType.SPECIAL);
         if (nsLock) state.player(player).setNormalSummonUsed(true);          // Lava Golem : plus d'Invocation Normale ce tour
@@ -618,6 +635,7 @@ public final class DuelEngine {
         List<Integer> mainFree = new ArrayList<>();
         for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) if (ps.monsterZoneUsable(i)) mainFree.add(i);
         if (fromHand.size() > mainFree.size()) return E_NO_ZONE;
+        if (!ps.roomForMonster(1 - fromHand.size() - fromExtra.size())) return E_NO_ZONE;   // Kaiser Colosseum
         Map<CardInstance, Integer> placement = new java.util.LinkedHashMap<>();
         for (int i = 0; i < fromHand.size(); i++) placement.put(fromHand.get(i), mainFree.get(i));
         Set<Integer> taken = new HashSet<>(placement.values());
@@ -860,6 +878,8 @@ public final class DuelEngine {
     }
 
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
+    private ChainLink continuation;                           // Double Spell : effet copié, résolu juste après son maillon
+    private Runnable continuationCost;                        // … et son coût, payé juste avant
     private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
     private PendingDecision.SelectCards pendingSelect;
     private int pendingPositionUid = -1;
@@ -898,7 +918,10 @@ public final class DuelEngine {
                 answers = new ArrayList<>();
             }
             if (!resolveLink(resolving)) return;              // en attente d'un choix
-            resolving = null;
+            resolving = continuation;                         // Double Spell : la Magie copiée se résout dans la foulée
+            continuation = null;
+            answers = new ArrayList<>();
+            if (continuationCost != null) { continuationCost.run(); continuationCost = null; }
         }
         finishChain();
     }
@@ -991,6 +1014,11 @@ public final class DuelEngine {
                 || !s.candidates().containsAll(uids))
             return E_BAD_SELECTION;
         pendingSelect = null;
+        if (pendingForcedAttacker >= 0) {                     // cible de l'attaque obligatoire (Diffusion Wave-Motion)
+            int atk = pendingForcedAttacker;
+            pendingForcedAttacker = -1;
+            return declareAttack(player, atk, uids.getFirst());
+        }
         if (pendingPatrician != null) {                       // cible choisie par le joueur de Patrician of Darkness
             int[] pa = pendingPatrician;
             String err = declareAttack(pa[1], pa[0], uids.getFirst());
@@ -1600,6 +1628,7 @@ public final class DuelEngine {
                 }
             }
             case BATTLE -> {
+                if (state.battleStep() == BattleStep.BATTLE && askForcedAttack(player)) return null;   // Diffusion Wave-Motion
                 setPhase(Phase.BATTLE, BattleStep.END);
                 if (!openWindow("battle_end", state.turnPlayer(), Flow.BATTLE_END)) leaveBattlePhase();
             }
@@ -1607,6 +1636,28 @@ public final class DuelEngine {
             default -> { return E_WRONG_PHASE; }
         }
         return null;
+    }
+
+    private int pendingForcedAttacker = -1;                       // monstre qui doit attaquer : sa cible est demandée
+
+    /**
+     * Un monstre qui doit attaquer (MUST_ATTACK) peut encore attaquer un monstre adverse : au lieu de finir la Battle
+     * Phase, son joueur choisit la cible de cette attaque obligatoire.
+     */
+    private boolean askForcedAttack(int player) {
+        for (CardInstance atk : state.player(player).monsters()) {
+            if (atk.position() != BattlePosition.FACE_UP_ATTACK || atk.attacksThisTurn() >= attacksAllowed(atk)
+                    || !restricted(atk, EffectParts.RestrictionKind.MUST_ATTACK)) continue;
+            // shortcut: seule une attaque sur un monstre est imposée (l'attaque directe reste au choix du joueur)
+            List<CardInstance> legal = state.player(DuelState.opponentOf(player)).monsters().stream()
+                    .filter(m -> attackError(player, atk, m.uid) == null).toList();
+            if (legal.isEmpty()) continue;
+            pendingForcedAttacker = atk.uid;
+            pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.must_attack", legal.stream().map(m -> m.uid).toList(),
+                    legal.stream().map(m -> m.isFaceUp() ? m.data.id() : 0L).toList(), 1, 1);
+            return true;
+        }
+        return false;
     }
 
     private boolean mainPhase1Untouched = true;                  // Cold Wave : « at the start of Main Phase 1 »
@@ -2766,7 +2817,7 @@ public final class DuelEngine {
             List<Integer> zones = new ArrayList<>(List.of(monster.sequence()));
             for (int i = 0; i < PlayerState.MONSTER_ZONES && zones.size() <= fromDeck.size(); i++)
                 if (state.player(player).monsterZoneUsable(i)) zones.add(i);
-            if (zones.size() <= fromDeck.size()) return false;
+            if (zones.size() <= fromDeck.size() || !state.player(player).roomForMonster(1 - fromDeck.size())) return false;
             silentMutation = true;
             monster.setPosition(BattlePosition.FACE_DOWN_DEFENSE);
             checkStateBased();                                  // ses Cartes d'Équipement sont détruites
@@ -3502,6 +3553,57 @@ public final class DuelEngine {
                     List.of(newTarget.uid), List.of(newTarget.incarnation()));
             state.chain().replace(link, moved);
             silentMutation = true;
+            return true;
+        }
+
+        @Override public boolean canUseAsOwnSpell(CardInstance spell) { return !usableAsOwn(spell).isEmpty(); }
+
+        /** Effets d'activation de cette Magie du Cimetière utilisables maintenant par ce joueur (Double Spell). */
+        private List<EffectDefinition> usableAsOwn(CardInstance spell) {
+            if (spell == null || !spell.data.isSpell() || spell.zone() != ZoneType.GRAVEYARD || prohibited(spell)) return List.of();
+            if (staysFaceUpType(spell) && spell.data.spellType() != SpellType.FIELD) {     // Continue / Équipement : une zone
+                PlayerState ps = state.player(controller);
+                int free = 0;
+                for (int i = 0; i < PlayerState.SPELL_TRAP_ZONES; i++) if (ps.spellTrapZone(i) == null) free++;
+                if (free < (source.zone() == ZoneType.HAND ? 2 : 1)) return List.of();   // la carte qui copie en prend une
+            }
+            Ctx as = new Ctx(spell, controller, List.of());
+            return effectsOf(spell).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION && e.condition().test(as)
+                    && payable(e, as) && e.targeting().isSatisfiable(as)).toList();
+        }
+
+        @Override public boolean useAsOwnSpell(CardInstance spell) {
+            List<EffectDefinition> usable = usableAsOwn(spell);
+            if (usable.isEmpty() || resolving == null) return false;
+            // choix (effet, cibles, coût) AVANT toute modification : la résolution peut être rejouée
+            EffectDefinition e = usable.size() == 1 ? usable.getFirst() : usable.get(chooseOption(controller,   // (rejeu : 1 réponse par question)
+                    "ygocraft.select.copied_effect", usable.stream().map(x -> "ygocraft.ui.action.activate." + x.key()).toList()));
+            Ctx as = new Ctx(spell, controller, List.of());
+            EffectParts.Targeting tg = e.targeting();
+            List<CardInstance> targets = tg.required()
+                    ? select(controller, "ygocraft.select.copied_targets", tg.candidates(as), tg.min(), tg.max()) : List.of();
+            if (targets.size() < tg.min() || !tg.setAllowed(as, targets)) return false;
+            EffectParts.CostChoice choice = e.cost().choice(new Ctx(spell, controller, targets));
+            List<CardInstance> costChosen = choice == null ? List.of()
+                    : select(controller, choice.promptKey(), choice.candidates(), choice.min(), choice.max());
+            // placée de votre côté du Terrain ; faute de zone, une Magie qui ne reste pas s'applique depuis le Cimetière (EDOPro)
+            PlayerState ps = state.player(controller);
+            if (spell.data.spellType() == SpellType.FIELD) {
+                if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
+                moveCard(spell, ZoneType.FIELD_ZONE, 0, controller);
+            } else if (ps.freeSpellTrapZone() >= 0) moveCard(spell, ZoneType.SPELL_TRAP_ZONE, ps.freeSpellTrapZone(), controller);
+            if (spell.zone().isOnField()) {
+                spell.setFaceUp(true);
+                faceUpClock.put(spell.uid, new int[]{spell.incarnation(), ++clock});
+            }
+            ChainLink link = new ChainLink(resolving.number(), spell, e, controller, e.speedFor(spell.data),
+                    targets.stream().map(t -> t.uid).toList(), targets.stream().map(CardInstance::incarnation).toList());
+            continuation = link;
+            continuationCost = () -> {                        // payé au début de sa résolution (après ce maillon)
+                Ctx payCtx = new Ctx(spell, controller, targets).paying();
+                if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
+                costValues.put(link.number(), payCtx.costValue);
+            };
             return true;
         }
 

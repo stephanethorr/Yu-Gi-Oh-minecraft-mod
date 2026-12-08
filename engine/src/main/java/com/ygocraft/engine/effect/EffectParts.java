@@ -305,7 +305,14 @@ public final class EffectParts {
          * à la fin du Damage Step, un monstre de l'adversaire du contrôleur qui a attaqué un monstre concerné en Défense
          * dont la DEF est supérieure à son ATK est détruit, sans chaîne (Continuous Destruction Punch)
          */
-        DESTROYS_WEAKER_ATTACKERS
+        DESTROYS_WEAKER_ATTACKERS,
+        /**
+         * si le contrôleur de la carte a au moins 1 monstre, son adversaire ne peut pas placer de monstre au-delà de ce
+         * nombre ; les monstres déjà là restent, prendre le contrôle n'est pas limité (Kaiser Colosseum) ; filtre non utilisé
+         */
+        LIMITS_OPPONENT_MONSTERS,
+        /** le monstre concerné doit attaquer : la Battle Phase ne se termine pas tant qu'il a une cible (Diffusion Wave-Motion) */
+        MUST_ATTACK
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -42,6 +42,7 @@ public final class ExtraDeckZones {
      */
     public static List<Integer> allowed(DuelState state, int player, CardData monster, boolean faceUpPendulum, Set<Integer> leaving) {
         PlayerState ps = state.player(player), opp = state.player(DuelState.opponentOf(player));
+        if (!ps.roomForMonster((int) ps.monsters().stream().filter(m -> leaving.contains(m.uid)).count())) return List.of();   // Kaiser Colosseum
         boolean restricted = monster.monster().isLink() || (faceUpPendulum && monster.monster().isPendulum());
         Set<Integer> out = new LinkedHashSet<>();
         Set<Integer> linked = linkedMainZones(state, player, leaving);

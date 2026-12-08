@@ -97,8 +97,19 @@ public final class PlayerState {
     /** Zone Monstre libre ET utilisable. */
     public boolean monsterZoneUsable(int i) { return monsterZones[i] == null && !monsterZoneBlocked(i); }
 
-    /** Première zone Monstre PRINCIPALE libre (-1 si aucune). */
-    public int freeMonsterZone() {
+    /** Nombre maximal de monstres que ce joueur peut contrôler en en plaçant un (Kaiser Colosseum) ; posé par le moteur. */
+    private java.util.function.IntSupplier monsterCap = () -> Integer.MAX_VALUE;
+
+    public void setMonsterCap(java.util.function.IntSupplier cap) { monsterCap = cap; }
+
+    /** Ce joueur peut-il placer un monstre de plus sur son Terrain, {@code leaving} de ses monstres l'ayant quitté avant ? */
+    public boolean roomForMonster(int leaving) { return monsters().size() - leaving < monsterCap.getAsInt(); }
+
+    /** Première zone Monstre PRINCIPALE libre (-1 si aucune, ou si ce joueur ne peut plus placer de monstre). */
+    public int freeMonsterZone() { return roomForMonster(0) ? freeMonsterZoneUncapped() : -1; }
+
+    /** Comme {@link #freeMonsterZone()}, sans la limite de Kaiser Colosseum (contrôle pris, monstre placé par son contrôleur). */
+    public int freeMonsterZoneUncapped() {
         for (int i = 0; i < MONSTER_ZONES; i++) if (monsterZoneUsable(i)) return i;
         return -1;
     }

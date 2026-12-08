@@ -289,12 +289,8 @@ class FocusFuzzTest {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded) discarded = true;
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
-                if (discarded && link != null && !x.fizzled()) {
-                    var card = e.state().card((int) link[0]);
-                    var script = card == null ? null : RealDuel.scripts().get(card.data.id());
-                    var def = script == null ? null : script.effect((String) link[1]);
-                    if (def != null && !def.makesDiscard()) UNDECLARED_DISCARD.add(card.data.name() + " [" + link[1] + "]");
-                }
+                if (discarded && link != null && !x.fizzled() && !declares(e, link, x, d -> d.makesDiscard(), true))
+                    UNDECLARED_DISCARD.add(name(e, x.uid()) + " [" + link[1] + "]");
                 discarded = false;
             }
             switch (ev) {
@@ -303,18 +299,17 @@ class FocusFuzzTest {
                 case com.ygocraft.engine.event.DuelEvent.EffectDamage x -> DAMAGE_SOURCES.add(x.sourceUid());
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x -> {
                     Object[] link = LINKS.get(x.number());
-                    if (summonedDuringResolution && link != null && !x.fizzled()) {
-                        var card = e.state().card((int) link[0]);
-                        var def = card == null ? null : RealDuel.scripts().get(card.data.id()) == null ? null
-                                : RealDuel.scripts().get(card.data.id()).effect((String) link[1]);
-                        if (def != null && !def.specialSummons()) UNDECLARED_SPECIAL.add(card.data.name() + " [" + link[1] + "]");
-                    }
-                    if (link != null && !x.fizzled() && DAMAGE_SOURCES.contains((int) link[0])) {
-                        var card = e.state().card((int) link[0]);
+                    if (summonedDuringResolution && link != null && !x.fizzled() && !declares(e, link, x, d -> d.specialSummons(), false))
+                        UNDECLARED_SPECIAL.add(name(e, x.uid()) + " [" + link[1] + "]");
+                    if (link != null && !x.fizzled() && DAMAGE_SOURCES.contains(x.uid())) {
+                        var card = e.state().card(x.uid());
                         var script = card == null ? null : RealDuel.scripts().get(card.data.id());
                         var def = script == null ? null : script.effect((String) link[1]);
-                        boolean counts = def != null && (card.data.isMonster() || def.type() == com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION);
-                        if (counts && def.damageThreat() == null && def.recoveryThreat() == null) UNDECLARED_DAMAGE.add(card.data.name() + " [" + link[1] + "]");
+                        // monstre, activation d'une Magie / d'un Piège, ou Magie copiée par Double Spell (autre carte)
+                        boolean counts = card != null && (card.data.isMonster() || x.uid() != (int) link[0]
+                                || (def != null && def.type() == com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION));
+                        if (counts && !declares(e, link, x, d -> d.damageThreat() != null || d.recoveryThreat() != null, false))
+                            UNDECLARED_DAMAGE.add(card.data.name() + " [" + link[1] + "]");
                     }
                     DAMAGE_SOURCES.clear();
                     summonedDuringResolution = false;
@@ -323,6 +318,21 @@ class FocusFuzzTest {
             }
         }
         return r;
+    }
+
+    /**
+     * Le maillon qui vient de se résoudre déclare-t-il cette catégorie ? Si c'est une Magie copiée par Double Spell (même
+     * numéro de maillon, autre carte), l'un des effets d'activation de la Magie copiée doit la déclarer — ou, si
+     * {@code costCounts}, avoir un coût (payé alors pendant la résolution : Dark Core, Double Spell copiés).
+     */
+    static boolean declares(DuelEngine e, Object[] link, com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x,
+                            java.util.function.Predicate<com.ygocraft.engine.effect.EffectDefinition> category, boolean costCounts) {
+        CardInstance card = e.state().card(x.uid());
+        var script = card == null ? null : RealDuel.scripts().get(card.data.id());
+        if (script == null) return true;
+        if (x.uid() == (int) link[0]) { var def = script.effect((String) link[1]); return def == null || category.test(def); }
+        return script.effects().stream().filter(d -> d.type() == com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION)
+                .anyMatch(d -> category.test(d) || (costCounts && d.cost() != com.ygocraft.engine.effect.EffectParts.Cost.NONE));
     }
 
     static boolean offered(DuelEngine e, int p, ActivatableEffect a, SplittableRandom rng, Map<String, Integer> refused, long seed) {
