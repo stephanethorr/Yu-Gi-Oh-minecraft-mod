@@ -204,6 +204,9 @@ class TagSessionAndLobbyTest {
         for (Message m : List.<Message>of(forB, new Message.LobbyAction(Message.LobbyOp.TEAM, 1),
                 new Message.LobbyState(false, false, List.of(), -1, "ygocraft.table.left_range"),
                 new Message.DiskPlayers(15, List.of(new Message.DiskPlayer(c.toString(), "C"))),
+                new Message.DiskPlayers(15, List.of(), List.of(new Message.DiskDuel("d1", List.of("Alice", "Bob"), false, 3),
+                        new Message.DiskDuel("d2", List.of("A & B", "C & D"), true, 7))),
+                new Message.SpectateRequest("d2"),
                 new Message.DiskInvite(true, List.of(b.toString(), c.toString(), d.toString())),
                 new Message.ChallengeOffer("A", Message.ChallengeKind.TAG_DUEL, 30)))
             assertEquals(m, com.ygocraft.core.protocol.ProtocolCodec.decode(com.ygocraft.core.protocol.ProtocolCodec.encode(m)));

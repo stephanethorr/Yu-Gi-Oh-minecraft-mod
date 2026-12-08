@@ -253,6 +253,16 @@ public final class DuelManager {
         return null;
     }
 
+    /** Duel Disk : duels en cours (1v1 et 2v2) que {@code viewer} peut regarder d'où il est (portée des spectateurs). */
+    public List<Message.DiskDuel> watchable(ServerPlayer viewer) {
+        List<Message.DiskDuel> out = new java.util.ArrayList<>();
+        for (DuelSession s : duels.values())
+            if (!s.isClosed() && s.seatOf(viewer.getUUID()) < 0 && !s.spectators().contains(viewer.getUUID())
+                    && inSpectatorRange(viewer, s, null))
+                out.add(new Message.DiskDuel(s.id(), s.names(), s.isTag(), s.engine().state().turnNumber()));
+        return out;
+    }
+
     /** Duels en cours (résumés publics) pour {@code /ygo duels}. */
     public List<DuelSession.Summary> running() {
         return duels.values().stream().filter(s -> !s.isClosed()).map(DuelSession::summary).toList();

@@ -17,6 +17,8 @@ import java.util.Set;
  * Duel Disk : joueurs à portée qui ont un Duel Disk. 1v1 : on en choisit un (défi habituel) ; 2v2 : on en choisit 3,
  * qui reçoivent une invitation dans le salon (équipes et « Prêt », docs/TAG_DUEL.md).
  *
+ * Onglet « Regarder » : les duels en cours à portée (1v1 et 2v2) ; un clic les ouvre en spectateur.
+ *
  * <p>Mise en page en flux, recalculée à chaque taille d'interface : titre, 1 vs 1 / 2 vs 2, consigne (sur plusieurs
  * lignes si besoin), liste des joueurs (défilante à la molette si elle ne tient pas), puis Défier / Annuler. Rien ne
  * se chevauche ({@link #testLayoutProblems()}).</p>
@@ -26,7 +28,7 @@ public final class DiskScreen extends Screen {
 
     private final Message.DiskPlayers players;
     private final Set<String> chosen = new LinkedHashSet<>();
-    private boolean tag;
+    private boolean tag, watch;
     private int listScroll;                                   // première ligne affichée de la liste
     private final List<DiskFrame.Box> boxes = new ArrayList<>();
     private Rect frame = new Rect(0, 0, 0, 0), listRect = new Rect(0, 0, 0, 0), hintRect = new Rect(0, 0, 0, 0);
@@ -42,7 +44,21 @@ public final class DiskScreen extends Screen {
     private int needed() { return tag ? 3 : 1; }
 
     private Component hint() {
+        if (watch) return Component.translatable("ygocraft.disk.choose_duel");
         return Component.translatable(tag ? "ygocraft.disk.choose_three" : "ygocraft.disk.choose_one", players.range());
+    }
+
+    private int rowCount() { return watch ? players.duels().size() : players.players().size(); }
+
+    private Component emptyText() {
+        return watch ? Component.translatable("ygocraft.disk.no_duel") : Component.translatable("ygocraft.disk.nobody", players.range());
+    }
+
+    /** « Alice vs Bob · tour 3 » (en 2v2, les noms des camps sont déjà « A & B »). */
+    private Component duelLabel(Message.DiskDuel d, int w) {
+        String names = String.join(" vs ", d.names());
+        return Component.translatable(d.tag() ? "ygocraft.disk.duel_row_tag" : "ygocraft.disk.duel_row",
+                font.plainSubstrByWidth(names, w - 70), d.turn());
     }
 
     /** Calcule le cadre et la zone de la liste pour la taille d'écran actuelle. */
@@ -50,7 +66,7 @@ public final class DiskScreen extends Screen {
         int w = DiskFrame.width(width, WANTED_W);
         int inner = w - 2 * DiskFrame.PAD;
         int hintH = DiskFrame.wrappedHeight(font, hint(), inner);
-        int n = players.players().size();
+        int n = rowCount();
         int fixed = DiskFrame.TITLE_H + 6 + BTN_H + 8 + hintH + 6 + 8 + BTN_H + DiskFrame.PAD;   // tout sauf la liste
         int maxRows = Math.max(1, (height - 16 - fixed) / ROW);
         visibleRows = Math.max(1, Math.min(n, maxRows));
@@ -75,13 +91,25 @@ public final class DiskScreen extends Screen {
         boxes.clear();
         layout();
         int x = frame.x() + DiskFrame.PAD, inner = frame.w() - 2 * DiskFrame.PAD, half = (inner - 8) / 2;
+        int third = (inner - 8) / 3;
         int y = frame.y() + DiskFrame.TITLE_H + 6;
-        add("mode_1v1", x, y, half, Component.translatable("ygocraft.lobby.mode_1v1"), () -> setTag(false), tag);
-        add("mode_2v2", x + inner - half, y, half, Component.translatable("ygocraft.lobby.mode_2v2"), () -> setTag(true), !tag);
+        add("mode_1v1", x, y, third, Component.translatable("ygocraft.lobby.mode_1v1"), () -> setMode(false, false), tag || watch);
+        add("mode_2v2", x + third + 4, y, third, Component.translatable("ygocraft.lobby.mode_2v2"), () -> setMode(true, false), !tag || watch);
+        add("mode_watch", x + inner - third, y, third, Component.translatable("ygocraft.disk.mode_watch", players.duels().size()),
+                () -> setMode(false, true), !watch);
         boxes.add(new DiskFrame.Box("consigne", hintRect));
+        int rowW = inner - (rowCount() > visibleRows ? 8 : 0);            // place pour la barre de défilement
+        if (rowCount() == 0) boxes.add(new DiskFrame.Box("personne", listRect));
+        if (watch) {
+            List<Message.DiskDuel> duels = players.duels();
+            for (int i = 0; i < visibleRows && listScroll + i < duels.size(); i++) {
+                Message.DiskDuel d = duels.get(listScroll + i);
+                add("duel:" + d.duelId(), x, listRect.y() + i * ROW, rowW, duelLabel(d, rowW), () -> spectate(d.duelId()), true);
+            }
+            add("annuler", x + inner - half, listRect.y() + listRect.h() + 8, half, Component.translatable("gui.cancel"), this::onClose, true);
+            return;
+        }
         List<Message.DiskPlayer> list = players.players();
-        if (list.isEmpty()) boxes.add(new DiskFrame.Box("personne", listRect));
-        int rowW = inner - (list.size() > visibleRows ? 8 : 0);           // place pour la barre de défilement
         for (int i = 0; i < visibleRows && listScroll + i < list.size(); i++) {
             Message.DiskPlayer p = list.get(listScroll + i);
             boolean on = chosen.contains(p.playerUuid());
@@ -95,11 +123,22 @@ public final class DiskScreen extends Screen {
         add("annuler", x + inner - half, by, half, Component.translatable("gui.cancel"), this::onClose, true);
     }
 
-    private void setTag(boolean t) {
+    private void setMode(boolean t, boolean w) {
         tag = t;
+        watch = w;
         chosen.clear();
+        listScroll = 0;
         rebuildWidgets();
     }
+
+    /** Regarde ce duel en spectateur (aussi utilisé par les tests). */
+    public void spectate(String duelId) {
+        YgoClientNetworking.send(new Message.SpectateRequest(duelId));
+        onClose();
+    }
+
+    /** Pour les tests : onglet « Regarder ». */
+    public void testSetWatch() { setMode(false, true); }
 
     /** Sélectionne / désélectionne un joueur (aussi utilisé par les tests). */
     public void toggle(String uuid) {
@@ -111,7 +150,7 @@ public final class DiskScreen extends Screen {
     }
 
     /** Pour les tests : choisir le mode. */
-    public void testSetTag(boolean t) { setTag(t); }
+    public void testSetTag(boolean t) { setMode(t, false); }
 
     /** Envoie l'invitation (aussi utilisé par les tests). */
     public void invite() {
@@ -124,7 +163,7 @@ public final class DiskScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        int max = Math.max(0, players.players().size() - visibleRows);
+        int max = Math.max(0, rowCount() - visibleRows);
         if (max > 0) {
             int next = Math.clamp(listScroll - (int) Math.signum(scrollY), 0, max);
             if (next != listScroll) { listScroll = next; rebuildWidgets(); }
@@ -148,12 +187,11 @@ public final class DiskScreen extends Screen {
         DiskFrame.centeredWrapped(g, font, hint(), frame.x() + frame.w() / 2, hintRect.y(), hintRect.w(), DiskFrame.DIM);
         // cadre de la liste des joueurs
         g.fill(listRect.x() - 2, listRect.y() - 2, listRect.x() + listRect.w() + 2, listRect.y() + listRect.h(), 0x60000000);
-        if (players.players().isEmpty())
-            DiskFrame.centeredWrapped(g, font, Component.translatable("ygocraft.disk.nobody", players.range()),
-                    frame.x() + frame.w() / 2, listRect.y() + Math.max(2, (ROW - DiskFrame.wrappedHeight(font,
-                            Component.translatable("ygocraft.disk.nobody", players.range()), listRect.w() - 8)) / 2),
+        if (rowCount() == 0)
+            DiskFrame.centeredWrapped(g, font, emptyText(), frame.x() + frame.w() / 2,
+                    listRect.y() + Math.max(2, (ROW - DiskFrame.wrappedHeight(font, emptyText(), listRect.w() - 8)) / 2),
                     listRect.w() - 8, DiskFrame.DIM);
-        int n = players.players().size();
+        int n = rowCount();
         if (n > visibleRows) {                                     // barre de défilement
             int bx = listRect.x() + listRect.w() - 5, th = Math.max(8, listRect.h() * visibleRows / n);
             int ty = listRect.y() + (listRect.h() - th) * listScroll / Math.max(1, n - visibleRows);

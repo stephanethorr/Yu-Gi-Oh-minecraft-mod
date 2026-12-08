@@ -1518,6 +1518,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         for (int i = 1; i <= 9; i++) many.add(new com.ygocraft.core.protocol.Message.DiskPlayer("00000000-0000-0000-0000-00000000000" + i, "Duelliste_n" + i));
         var disk = new com.ygocraft.core.protocol.Message.DiskPlayers(15, many);
         var nobody = new com.ygocraft.core.protocol.Message.DiskPlayers(15, List.of());
+        var duels = new com.ygocraft.core.protocol.Message.DiskPlayers(15, many, List.of(
+                new com.ygocraft.core.protocol.Message.DiskDuel("d1", List.of("Yugi_Mutou_2000", "Seto_Kaiba_Corp"), false, 4),
+                new com.ygocraft.core.protocol.Message.DiskDuel("d2", List.of("Joey_Wheeler_XX & Mai", "Bandit_Keith & Rex"), true, 12)));
         var lobby = new com.ygocraft.core.protocol.Message.LobbyState(true, true, List.of(
                 new com.ygocraft.core.protocol.Message.LobbyMember("Player0", 0, true),
                 new com.ygocraft.core.protocol.Message.LobbyMember("Yugi_Mutou_2000", 1, false),
@@ -1543,6 +1546,15 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 assertDiskLayout(ctx, "Duel Disk défilé " + size);
             }
             if (sz[0] == 854) ctx.takeScreenshot("00f2_duel_disk_" + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.screen.DiskScreen(duels));
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).testSetWatch());
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "Duel Disk onglet Regarder " + size);
+            if (sz[0] == 854) ctx.takeScreenshot("00f2b_duel_disk_regarder_" + size);
+            ctx.setScreen(() -> new com.ygocraft.mod.client.screen.DiskScreen(nobody));
+            ctx.runOnClient(mc -> ((com.ygocraft.mod.client.screen.DiskScreen) mc.gui.screen()).testSetWatch());
+            ctx.waitTicks(3);
+            assertDiskLayout(ctx, "Duel Disk aucun duel " + size);
             ctx.setScreen(() -> new com.ygocraft.mod.client.screen.DiskScreen(nobody));
             ctx.waitTicks(3);
             assertDiskLayout(ctx, "Duel Disk personne " + size);

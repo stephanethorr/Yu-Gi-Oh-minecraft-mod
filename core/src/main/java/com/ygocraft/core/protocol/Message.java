@@ -192,12 +192,21 @@ public sealed interface Message {
     record DiskPlayer(String playerUuid, String name) {}
 
     /** Duel Disk utilisé dans le vide : la liste des joueurs à portée ({@code range} blocs) qui ont un Duel Disk. */
-    record DiskPlayers(int range, List<DiskPlayer> players) implements S2C {
-        public DiskPlayers { players = List.copyOf(players); }
+    record DiskPlayers(int range, List<DiskPlayer> players, List<DiskDuel> duels) implements S2C {
+        public DiskPlayers { players = List.copyOf(players); duels = List.copyOf(duels); }
+        public DiskPlayers(int range, List<DiskPlayer> players) { this(range, players, List.of()); }
     }
 
     /** Touche « Défier » sans viser personne : comme le Duel Disk utilisé dans le vide (réponse : {@link DiskPlayers}). */
     record DiskPlayersRequest() implements C2S {}
+
+    /** Duel Disk : un duel en cours (1v1 ou 2v2) assez proche pour être regardé ; {@code names} = les deux camps. */
+    record DiskDuel(String duelId, List<String> names, boolean tag, int turn) {
+        public DiskDuel { names = List.copyOf(names); }
+    }
+
+    /** Duel Disk : regarder ce duel en spectateur (le serveur revérifie la portée et la disponibilité). */
+    record SpectateRequest(String duelId) implements C2S {}
 
     /** Invitation au Duel Disk : 1 joueur en 1v1 (défi habituel), 3 joueurs en 2v2 (salon avec équipes et « Prêt »). */
     record DiskInvite(boolean tag, List<String> playerUuids) implements C2S {

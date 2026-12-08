@@ -37,7 +37,14 @@ public final class DiskLobbyManager {
         List<Message.DiskPlayer> list = new ArrayList<>();
         for (ServerPlayer p : nearbyWithDisk(player, range))
             list.add(new Message.DiskPlayer(p.getUUID().toString(), p.getName().getString()));
-        YgoNetworking.send(player, new Message.DiskPlayers(range, list));
+        YgoNetworking.send(player, new Message.DiskPlayers(range, list, DuelManager.get().watchable(player)));
+    }
+
+    /** Duel Disk, onglet « Regarder » : observer un duel proche (même portée que {@code /ygo spectate}). */
+    public static void onSpectate(ServerPlayer player, String duelId) {
+        if (!ChallengeService.hasDisk(player)) { feedback(player, "ygocraft.challenge.error.no_disk"); return; }
+        String err = DuelManager.get().spectateDuel(player, duelId);
+        if (err != null) feedback(player, err);
     }
 
     /**
