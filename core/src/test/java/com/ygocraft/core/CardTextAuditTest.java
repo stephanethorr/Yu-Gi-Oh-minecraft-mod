@@ -1,0 +1,185 @@
+package com.ygocraft.core;
+
+import com.ygocraft.engine.card.CardData;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * Relecture automatique (peu coûteuse) : pour chaque carte scriptée, les mots-clés de son texte officiel doivent se
+ * retrouver dans le code de son script (commentaires retirés) : « negate » → une annulation, « destroy » → une
+ * destruction, « banish » → un bannissement… et les nombres du texte (LP, dégâts, tours) doivent y figurer.
+ * Ne remplace pas les tests de comportement : attrape les fautes de lecture (annuler au lieu de détruire, 1000 au lieu
+ * de 2, mauvais montant). Une exception justifiée va dans {@link #EXCEPTIONS}.
+ */
+class CardTextAuditTest {
+
+    /** mot-clé du texte → l'une de ces chaînes doit apparaître dans le code du script (minuscules). */
+    private static final Map<String, List<String>> KEYWORDS = new LinkedHashMap<>();
+    static {
+        KEYWORDS.put("negate", List.of("negat"));
+        KEYWORDS.put("destroy", List.of("destroy", "destruct", "negateactivation", "negatesummon"));   // annuler l'activation détruit la carte
+        KEYWORDS.put("banish", List.of("banish"));
+        KEYWORDS.put("remove from play", List.of("banish"));
+        KEYWORDS.put("removed from play", List.of("banish"));
+        KEYWORDS.put("draw", List.of("draw"));
+        KEYWORDS.put("special summon", List.of("special"));
+        KEYWORDS.put("discard", List.of("discard"));
+        KEYWORDS.put("inflict", List.of("damage", "burn", "pierc", "reverse_recovery"));
+    }
+
+    /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
+    static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("69296555:special summon", "condition (« Special Summoned » ce tour), pas une action"),
+            Map.entry("7165085:negate", "jamais activée : la détruire suffit (référence EDOPro)"),
+            Map.entry("53982768:destroy", "condition « détruit au combat » (règle NEGATE_BATTLE_VICTIMS)"),
+            Map.entry("93599951:negate", "replaceAttacker annule l'attaque d'origine"),
+            Map.entry("42578427:special summon", "« excluding Special Summon »"),
+            Map.entry("11324436:discard", "condition « défaussée par l'adversaire »"),
+            Map.entry("32539892:discard", "condition « défaussée par l'adversaire »"),
+            Map.entry("49681811:destroy", "règle NEGATE_TARGETING_SPELLS : le moteur annule et détruit (resolveLink)"),
+            Map.entry("38742075:destroy", "règle NEGATE_TARGETING_SPELLS : le moteur annule et détruit (resolveLink)"),
+            Map.entry("94568601:destroy", "règle de ciblage protégé : le moteur annule et détruit (resolveLink)"),
+            Map.entry("83986578:special summon", "condition « Invoqué Spécialement »"),
+            Map.entry("16475472:destroy", "condition « détruit au combat » (BANISH_BATTLE_VICTIMS)"),
+            Map.entry("88132637:destroy", "condition « détruit au combat » (NEGATE_BATTLE_VICTIMS)"),
+            Map.entry("63789924:destroy", "condition « détruite par un effet »"),
+            Map.entry("72302403:destroy", "destruction à la 3e End Phase adverse par le moteur (keepOnFieldForOpponentTurns)"),
+            Map.entry("47355498:negate", "règle NECROVALLEY appliquée par le moteur"),
+            Map.entry("76848240:special summon", "interdiction (CONTROLLER_CANNOT_SUMMON), pas une Invocation"),
+            Map.entry("74191942:discard", "« discard » des cartes du Deck = envoi au Cimetière (sendToGraveyard)"),
+            Map.entry("38369349:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
+            Map.entry("65458948:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
+            Map.entry("91842653:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
+            Map.entry("93016201:destroy", "résolution « oppress » définie au-dessus : negateActivation / negateSummon détruisent"),
+            Map.entry("42647539:special summon", "condition « Invoqué (y compris Spécialement) »"));
+
+    private static final Pattern ID = Pattern.compile("\\b(\\d{5,9})L\\b");
+    private static final Pattern NUMBER = Pattern.compile("\\b(\\d{3,5})\\b");
+    private static final Pattern TURNS = Pattern.compile("\\b(\\d+|two|three|four|five) (?:turns|standby phases)\\b");
+
+    @Test
+    void scriptsMatchTheirCardText() throws IOException {
+        Map<Long, String> blocks = scriptBlocks();
+        Map<String, String> problems = new TreeMap<>();
+        for (CardData c : RealDuel.catalog().all()) {
+            String code = blocks.get(c.id());
+            if (code == null || c.text() == null) continue;
+            String text = c.text().toLowerCase(Locale.ROOT).replace("non-", "non");
+            String low = code.toLowerCase(Locale.ROOT);
+            for (Map.Entry<String, List<String>> k : KEYWORDS.entrySet()) {
+                if (!text.contains(k.getKey()) || onlyNegative(text, k.getKey())) continue;
+                if (k.getValue().stream().noneMatch(low::contains)) flag(problems, c, k.getKey(), "texte « " + k.getKey() + " », rien de tel dans le script");
+            }
+            Matcher n = NUMBER.matcher(text);
+            while (n.find()) {
+                String num = n.group(1);
+                if (c.isMonster() && (num.equals(String.valueOf(c.monster().atk())) || num.equals(String.valueOf(c.monster().def())))) continue;
+                if (!code.contains(num) && !code.contains(num.replaceAll("(\\d)(\\d{3})$", "$1_$2")))
+                    flag(problems, c, num, "nombre " + num + " absent du script");
+            }
+            Matcher t = TURNS.matcher(text);
+            while (t.find()) {
+                String num = switch (t.group(1)) { case "two" -> "2"; case "three" -> "3"; case "four" -> "4"; case "five" -> "5"; default -> t.group(1); };
+                if (!code.matches("(?s).*\\b" + num + "\\b.*")) flag(problems, c, "turns" + num, "« " + t.group() + " » : " + num + " absent du script");
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        problems.forEach((k, v) -> sb.append(k).append(" : ").append(v).append('\n'));
+        System.out.println("=== RELECTURE : " + problems.size() + " points ===\n" + sb);
+        assertTrue(problems.isEmpty(), "Relecture : texte et script ne concordent pas (corriger ou justifier dans EXCEPTIONS)\n" + sb);
+    }
+
+    private static void flag(Map<String, String> problems, CardData c, String what, String why) {
+        String key = c.id() + ":" + what;
+        if (!EXCEPTIONS.containsKey(key)) problems.put(c.name() + " [" + key + "]", why);
+    }
+
+    /** « cannot be destroyed », « is not destroyed », « cannot be negated » : pas d'action à trouver dans le script. */
+    private static boolean onlyNegative(String text, String kw) {
+        String rest = text.replaceAll("(cannot|can't|is not|are not|be) (be )?" + kw + "(ed|d)?", "")
+                .replaceAll("(cannot|can't) " + kw, "");
+        return !rest.contains(kw);
+    }
+
+    /** Code de chaque carte : du littéral {@code <id>L} jusqu'au littéral d'une autre carte, commentaires retirés,
+     *  plus le corps des aides qu'il appelle (3 niveaux). Une carte nommée par une constante prend les blocs qui l'utilisent. */
+    static Map<Long, String> scriptBlocks() throws IOException {
+        Path root = Path.of("..", "engine", "src", "main", "java", "com", "ygocraft", "cards");
+        if (!Files.isDirectory(root)) root = Path.of("engine", "src", "main", "java", "com", "ygocraft", "cards");
+        List<String> sources = new ArrayList<>();
+        try (Stream<Path> s = Files.walk(root)) {
+            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java")).toList())
+                sources.add(Files.readString(f).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", ""));
+        }
+        String all = String.join("\n", sources);
+        Map<Long, String> out = new LinkedHashMap<>();
+        Pattern constant = Pattern.compile("\\b([A-Z][A-Z0-9_]+)\\s*=\\s*$");
+        for (String src : sources) {
+            Matcher m = ID.matcher(src);
+            List<Integer> spots = new ArrayList<>();
+            List<Long> ids = new ArrayList<>();
+            while (m.find()) {                                  // un id comparé dans un script (« id() == 50045299L ») ne coupe pas
+                String line = src.substring(src.lastIndexOf('\n', m.start()) + 1, m.start());
+                if (line.matches(".*(add\\(r|SimpleScript|register|static final long|, ).*") && !line.matches(".*(==|!=)\\s*$"))
+                    { spots.add(m.start()); ids.add(Long.parseLong(m.group(1))); }
+            }
+            for (int i = 0; i < ids.size(); i++) {
+                int end = i + 1 < ids.size() ? spots.get(i + 1) : src.length();
+                String block = src.substring(src.lastIndexOf('\n', spots.get(i)) + 1, end);   // depuis le début de la ligne (« recruiter(id… »)
+                Matcher k = constant.matcher(src.substring(Math.max(0, spots.get(i) - 60), spots.get(i)));
+                if (k.find()) {                                     // « GIANT_GERM = 95178994L » : les blocs qui l'emploient
+                    Matcher use = Pattern.compile("\\(" + k.group(1) + "\\b").matcher(src);
+                    StringBuilder sb = new StringBuilder();
+                    while (use.find()) {
+                        int stop = src.indexOf("\n        add(r", use.end());
+                        int from = src.lastIndexOf('\n', use.start()) + 1;
+                        sb.append(src, from, stop < 0 ? Math.min(src.length(), use.start() + 1500) : stop);
+                    }
+                    block = sb.toString();
+                }
+                out.merge(ids.get(i), block + expandHelpers(block, all, 3), String::concat);
+            }
+        }
+        return out;
+    }
+
+    /** Ajoute le corps des aides appelées par le code (récursivement), pour lire « destroyIfValid » comme une destruction. */
+    private static String expandHelpers(String code, String all, int depth) {
+        if (depth == 0) return "";
+        StringBuilder sb = new StringBuilder();
+        Matcher constant = Pattern.compile("\\b([A-Z][A-Z0-9_]{2,})\\b").matcher(code);   // jetons, montants nommés
+        java.util.Set<String> consts = new java.util.HashSet<>();
+        while (constant.find()) {
+            if (!consts.add(constant.group(1))) continue;
+            Matcher decl = Pattern.compile("\\b" + constant.group(1) + "\\s*=[^;]*;").matcher(all);
+            if (decl.find()) sb.append('\n').append(decl.group());
+        }
+        Matcher call = Pattern.compile("\\b([a-z]\\w*)\\(|::([a-z]\\w*)").matcher(code);
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        while (call.find()) {
+            String name = call.group(1) != null ? call.group(1) : call.group(2);
+            if (!seen.add(name)) continue;
+            Matcher def = Pattern.compile("static [\\w<>\\[\\], .?]*\\b" + name + "\\(").matcher(all);
+            if (!def.find()) continue;
+            int bodyEnd = all.indexOf("\n    }", def.start());
+            if (bodyEnd < 0) continue;
+            String body = all.substring(def.start(), bodyEnd);
+            sb.append('\n').append(body).append(expandHelpers(body, all, depth - 1));
+        }
+        return sb.toString();
+    }
+}
