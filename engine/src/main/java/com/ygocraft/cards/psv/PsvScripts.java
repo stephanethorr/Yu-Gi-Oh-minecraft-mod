@@ -5,6 +5,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -93,7 +94,7 @@ public final class PsvScripts {
         // Niveau d'un monstre face verso n'est pas connu)
         add(r, SimpleScript.of(83994646L, EffectDefinition.builder("flip", EffectType.FLIP)
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
-                        .filter(m -> m.isFaceUp() && levelOf(m) == 4).toList().forEach(ctx::destroy)).build()));
+                        .filter(m -> m.isFaceUp() && levelOf(m) == 4).toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Bite Shoes — FLIP: Change the battle position of 1 face-up monster on the field.
         add(r, SimpleScript.of(50122883L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
             List<CardInstance> faceUp = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
@@ -265,7 +266,7 @@ public final class PsvScripts {
                         && m.from() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && m.to() == com.ygocraft.engine.state.ZoneType.GRAVEYARD
                         && ctx.state().card(m.uid()) != null && ctx.state().card(m.uid()).owner == ctx.controller()))
                 .target(Targeting.exactly(1, Filters.monsterOnField()))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
         // Shadow of Eyes — When a monster(s) is Set on your opponent's field: Target 1 of those Set monsters; change that
         // Set monster to face-up Attack Position. (Flip Effects are not activated.)
         add(r, SimpleScript.of(58621589L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -377,7 +378,7 @@ public final class PsvScripts {
                         }).build(),
                 EffectDefinition.builder("destroyed", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid)
-                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).build())));
+                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
         // Call of the Haunted — Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack
         // Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.
         add(r, new SimpleScript(97077563L, List.of(
@@ -393,7 +394,7 @@ public final class PsvScripts {
                 EffectDefinition.builder("left", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.uid() == ctx.source().uid
                                 && m.from().isOnField() && !m.to().isOnField())
-                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).build(),
+                        .resolve(ctx -> destroyLinked(ctx, ctx.previousCardCounter(ctx.source(), "linked"))).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("monster_destroyed", EffectType.TRIGGER)
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed d
                                 && ctx.cardCounter(ctx.source(), "linked") == d.uid() + 1)
@@ -446,7 +447,7 @@ public final class PsvScripts {
             CardInstance seen = ctx.select("ygocraft.select.look_face_down", hidden, 1, 1).getFirst();
             ctx.reveal(seen);
             if (ctx.isEffectMonster(seen)) ctx.destroy(seen);
-        }).build()));
+        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Vampire Baby — At the end of the Battle Phase, if this card destroyed a monster by battle and sent it to the
         // Graveyard this turn: You can Special Summon that monster to your side of the field.
         add(r, SimpleScript.of(56387350L, EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons().optional()
@@ -563,7 +564,7 @@ public final class PsvScripts {
             if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;
             if (t.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD) ctx.banish(t);
             if (t.data.isMonster() && t.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)) banishFromDecks(ctx, t.data.name());
-        }));
+        }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
         // Nobleman of Extermination — Target 1 Set Spell/Trap on the field; destroy that target, and if you do, banish it,
         // then, if it was a Trap, each player reveals their Main Deck, then banishes all cards from it with that name.
         add(r, SimpleScript.of(17449108L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -599,7 +600,7 @@ public final class PsvScripts {
             var doomed = pair.get(ctx.chooseOption(ctx.opponent(), "ygocraft.select.earthshaker_opponent", attributeKeys(pair)));
             ctx.state().monstersOnField().stream()
                     .filter(m -> m.isFaceUp() && ctx.attribute(m) == doomed).toList().forEach(ctx::destroy);
-        }));
+        }).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Respect Play — During their respective turns, each player must show their opponent their hand. (Piège Continu)
         add(r, new SimpleScript(8951260L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -708,7 +709,7 @@ public final class PsvScripts {
                 EffectDefinition.builder("dismiss", EffectType.TRIGGER)
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
                                 && p.phase() == com.ygocraft.engine.phase.Phase.END && !dismissed(ctx).isEmpty())
-                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) dismissed(ctx).forEach(ctx::destroy); }).build())));
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) dismissed(ctx).forEach(ctx::destroy); }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
     }
 
     /** Lot I : Types modifiés, zones bloquées, monstres face verso interdits, nom de carte déclaré. */

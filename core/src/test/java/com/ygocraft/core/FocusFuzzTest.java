@@ -147,7 +147,9 @@ class FocusFuzzTest {
         UNDECLARED_SPECIAL.forEach(x -> sb.append("\n  Invocation Spéciale non déclarée (specialSummons()) : ").append(x));
         UNDECLARED_DAMAGE.forEach(x -> sb.append("\n  dommages non déclarés (inflictsDamage()) : ").append(x));
         UNDECLARED_DISCARD.forEach(x -> sb.append("\n  défausse non déclarée (makesDiscard()) : ").append(x));
-        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty(),
+        UNDECLARED_MONSTER_DESTRUCTION.forEach(x -> sb.append("\n  destruction de monstre non déclarée (threatensMonsters()) : ").append(x));
+        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty()
+                        && UNDECLARED_MONSTER_DESTRUCTION.isEmpty(),
                 "problèmes trouvés :" + sb);
         assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
     }
@@ -277,6 +279,21 @@ class FocusFuzzTest {
      */
     static final java.util.Set<String> UNDECLARED_DISCARD = new java.util.TreeSet<>();
 
+    /**
+     * Invariant de catégorie : un maillon dont la résolution détruit un monstre du Terrain doit être déclaré
+     * {@code threatensMonsters(…)} (sinon My Body as a Shield ne pourrait pas l'annuler). Ne comptent pas les monstres
+     * détruits par leur propre règle (Spirit Reaper ciblé, Thunder Nyan Nyan…), qui n'est pas l'effet du maillon.
+     */
+    static final java.util.Set<String> UNDECLARED_MONSTER_DESTRUCTION = new java.util.TreeSet<>();
+
+    /** Ce monstre est détruit par sa propre règle (DESTROYED_UNLESS, DESTROYED_AFTER_TARGETED), pas par l'effet du maillon. */
+    private static boolean destroyedByOwnRule(CardInstance c) {
+        var script = c == null ? null : RealDuel.scripts().get(c.data.id());
+        return script != null && script.effects().stream().anyMatch(d -> d.restriction() != null
+                && (d.restriction().kind() == com.ygocraft.engine.effect.EffectParts.RestrictionKind.DESTROYED_UNLESS
+                || d.restriction().kind() == com.ygocraft.engine.effect.EffectParts.RestrictionKind.DESTROYED_AFTER_TARGETED));
+    }
+
     static SubmitResult sub(DuelEngine e, int p, Action a) {
         if (e.state().chain().isEmpty()) {                       // (aussi : uid d'un duel précédent terminé en pleine chaîne)
             summonedDuringResolution = false;
@@ -285,8 +302,20 @@ class FocusFuzzTest {
         SubmitResult r = e.submit(p, a);
         if (!r.accepted()) return r;
         boolean discarded = false;                               // défausse pendant cette action, avant la fin d'un maillon
+        boolean monsterDestroyed = false;                        // monstre du Terrain détruit par un effet, idem
+        java.util.Set<Integer> destroyedNow = new java.util.HashSet<>();
         for (var ev : r.events()) {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded) discarded = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed x && !x.byBattle()) destroyedNow.add(x.uid());
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
+                    && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid()))) monsterDestroyed = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
+                Object[] link = LINKS.get(x.number());
+                if (monsterDestroyed && link != null && !x.fizzled() && !declares(e, link, x, d -> d.monsterThreat() != null, false))
+                    UNDECLARED_MONSTER_DESTRUCTION.add(name(e, x.uid()) + " [" + link[1] + "]");
+                monsterDestroyed = false;
+                destroyedNow.clear();
+            }
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
                 if (discarded && link != null && !x.fizzled() && !declares(e, link, x, d -> d.makesDiscard(), true))

@@ -5,6 +5,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -169,7 +170,7 @@ public final class LodScripts {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.effectiveDef(t) <= 800) ctx.destroy(t);
-                        }).build())).inflictsDamage("burn", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
+                        }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build())).inflictsDamage("burn", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
 
         // Stamping Destruction — If you control a Dragon monster: Target 1 Spell/Trap on the field; destroy that target,
         // and if you do, inflict 500 damage to its controller.
@@ -261,7 +262,7 @@ public final class LodScripts {
         // Double Snare — Destroy 1 face-up card on the field that has an effect that negates Trap Cards' effects.
         // (= une carte dont un effet annule les Pièges, comme Jinzo ; elle est ciblée)
         add(r, spell(3682106L, EffectParts.Condition.ALWAYS, Targeting.exactly(1, (ctx, c) -> ctx.negatesTraps(c)),
-                ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.negatesTraps(ctx.target(0))) ctx.destroy(ctx.target(0)); }));
+                ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.negatesTraps(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
 
         // Magic Reflector — Target 1 face-up Spell Card you control; place 1 counter on it. If it would ever be
         // destroyed, remove the counter instead. (Référence EDOPro : pas elle-même ; destruction par un effet.)
@@ -309,7 +310,7 @@ public final class LodScripts {
         add(r, spell(25345186L, LodScripts::mainPhase1, Targeting.NONE, ctx -> ctx.atEndOfBattlePhase(later -> {
             for (CardInstance m : later.involvedInDamageCalculationThisTurn())
                 if (m.zone() == ZoneType.MONSTER_ZONE) later.destroy(m);
-        })));
+        })).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
 
         // Super Rejuvenation — During the End Phase of the turn this card was activated, draw a number of cards equal to
         // the combined number of Dragon monsters you discarded or Tributed from your hand or field this turn.
@@ -442,7 +443,7 @@ public final class LodScripts {
                     ctx.tribute(chosen.getFirst());
                 }))
                 .resolve(ctx -> faceUpMonsters(ctx).stream().filter(m -> ctx.effectiveDef(m) <= ctx.costValue()).toList()
-                        .forEach(ctx::destroy)).build()));
+                        .forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Blast with Chain — Target 1 face-up monster you control; equip this card to that target. It gains 500 ATK. If this
         // card is destroyed by a card effect while equipped: Target 1 card on the field; destroy that target.
@@ -465,7 +466,7 @@ public final class LodScripts {
                                 && s.from() == ZoneType.SPELL_TRAP_ZONE && ctx.source().zone() == ZoneType.GRAVEYARD
                                 && ctx.previousCardCounter(ctx.source(), "equipped") == 1)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField()))
-                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build())));
 
         // Disappear — Remove from play 1 card from your opponent's Graveyard. (EDOPro : cible)
         add(r, spell(24623598L, EffectParts.Condition.ALWAYS,
@@ -497,7 +498,7 @@ public final class LodScripts {
                         .forEach(m -> ctx.setCardCounter(m, "bottomless_" + ctx.source().uid, 1))))
                 .resolve(ctx -> faceUpMonsters(ctx).stream()
                         .filter(m -> ctx.cardCounter(m, "bottomless_" + ctx.source().uid) == 1 && ctx.effectiveAtk(m) >= 1500)
-                        .toList().forEach(ctx::destroyAndBanish)).build()));
+                        .toList().forEach(ctx::destroyAndBanish)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Nutrient Z — During damage calculation, when you are about to take 2000 or more battle damage: Gain 4000 LP first.
         add(r, SimpleScript.of(29389368L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
@@ -537,9 +538,9 @@ public final class LodScripts {
             else specialSummonsToNegate(ctx).forEach(ctx::negateSummon);
         };
         add(r, new SimpleScript(93016201L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("stop", CARD_ACTIVATION).condition(LodScripts::canOppress).cost(pay800).resolve(oppress).build(),
+                EffectDefinition.builder("stop", CARD_ACTIVATION).condition(LodScripts::canOppress).cost(pay800).resolve(oppress).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build(),
                 EffectDefinition.builder("oppress", EffectType.QUICK).eitherPlayer()
-                        .condition(LodScripts::canOppress).cost(pay800).resolve(oppress).build())));
+                        .condition(LodScripts::canOppress).cost(pay800).resolve(oppress).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build())));
 
         // Last Turn — This card can only be activated during your opponent's turn when your Life Points are 1000 or less.
         // Select 1 monster on your side of the field and send all other cards on the field and in their respective owners'
@@ -750,7 +751,7 @@ public final class LodScripts {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.source().zone() == ZoneType.MONSTER_ZONE
                             && ctx.effectiveDef(t) <= ctx.effectiveAtk(ctx.source())) ctx.destroy(t);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Marauding Captain — Your opponent cannot target Warrior monsters for attacks, except this one. When this card is
         // Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand.
@@ -777,7 +778,7 @@ public final class LodScripts {
         // Exiled Force — You can Tribute this card to target 1 monster on the field; destroy that target.
         add(r, SimpleScript.of(74131780L, EffectDefinition.builder("exile", EffectType.IGNITION).cost(tributeSelf())
                 .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.notSelf())))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // The Hunter with 7 Weapons — When this card is Normal Summoned, declare 1 Type of monster. When battling that Type
         // of monster, increase the ATK of this card by 1000 points during Damage Calculation.

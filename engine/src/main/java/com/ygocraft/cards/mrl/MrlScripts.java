@@ -4,6 +4,7 @@ import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.StatAura;
@@ -78,7 +79,7 @@ public final class MrlScripts {
                     if (pos == null || !ctx.specialSummon(c, p, pos)) ctx.returnToHand(c);
                 }
             }
-        }).build()));
+        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Spear Cretin — FLIP: When this card is sent to the GY after being flipped, each player selects 1 monster from
         // their GY, and Special Summons it in face-up Attack Position or face-down Defense Position.
         add(r, new SimpleScript(58551308L, List.of(
@@ -95,7 +96,7 @@ public final class MrlScripts {
         add(r, SimpleScript.of(19406822L, EffectDefinition.builder("same_name", EffectType.TRIGGER)
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()
                         && !kotodamaVictims(ctx, List.of(e)).isEmpty())
-                .resolve(ctx -> kotodamaVictims(ctx, ctx.recentEvents()).forEach(ctx::destroy)).build()));
+                .resolve(ctx -> kotodamaVictims(ctx, ctx.recentEvents()).forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Weather Report — FLIP: Destroys all of your opponent's face-up "Swords of Revealing Light". If one is destroyed,
         // you can perform your Battle Phase twice this turn (or your next turn, if activated during your opponent's turn).
         add(r, SimpleScript.of(72053645L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
@@ -356,7 +357,7 @@ public final class MrlScripts {
                             int total = mine.stream().mapToInt(ctx::effectiveAtk).sum();
                             mine.forEach(ctx::destroy);
                             ctx.inflictDamage(ctx.opponent(), total / 2);
-                        }).build())).inflictsDamage("blast", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())).inflictsDamage("blast", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
     }
 
     /** Carte envoyée de la main / du Deck au Cimetière par un effet de l'adversaire de son propriétaire. */
@@ -389,8 +390,8 @@ public final class MrlScripts {
     static void registerBatchE(CardScriptRegistry r) {
         // Eatgaboon / House of Adhesive Tape : monstre Invoqué Normalement / par Flip par l'adversaire avec 500 ATK / DEF ou
         // moins : détruit.
-        add(r, summonTrap(42578427L, true));
-        add(r, summonTrap(15083728L, false));
+        add(r, summonTrap(42578427L, true).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
+        add(r, summonTrap(15083728L, false).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Giant Germ : détruit au combat et envoyé au Cimetière : 500 de dommages, puis vous pouvez Invoquer Spécialement
         // autant de « Giant Germ » de votre Deck que voulu, en Attaque face recto.
         add(r, swarm(GIANT_GERM, ctx -> ctx.inflictDamage(ctx.opponent(), 500), BattlePosition.FACE_UP_ATTACK).inflictsDamage("swarm", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
@@ -715,7 +716,7 @@ public final class MrlScripts {
                 }).build()));
         // Eternal Rest : Destroy all monsters equipped with Equip Cards.
         add(r, spell(95051344L, ctx -> !equippedMonsters(ctx).isEmpty(), Targeting.NONE,
-                ctx -> equippedMonsters(ctx).forEach(ctx::destroy)));
+                ctx -> equippedMonsters(ctx).forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Chorus of Sanctuary : Increase the DEF of all Defense Position monsters by 500 points.
         add(r, new SimpleScript(81380218L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("aura", EffectType.CONTINUOUS)
@@ -753,7 +754,7 @@ public final class MrlScripts {
                 EffectDefinition.builder("self_destruct", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
-                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).build(),
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("weak", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> ctx.state().player(ctx.opponent()).monsters().isEmpty() ? 0 : -1000, ctx -> 0).build())));
     }
@@ -791,7 +792,7 @@ public final class MrlScripts {
                     List<CardInstance> all = new ArrayList<>(ctx.state().monstersOnField());
                     all.addAll(allSpellTraps(ctx));
                     all.stream().filter(c -> c != ctx.source()).forEach(ctx::destroy);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // --- « When this card is destroyed by battle and sent to the GY: You can Special Summon 1 <Attribut> monster
         //       with 1500 or less ATK from your Deck, in face-up Attack Position. » ----------------------------------

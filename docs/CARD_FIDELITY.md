@@ -513,4 +513,17 @@ Choix et écarts connus (MFC, lot A') :
 - **Diffusion Wave-Motion** : seules les attaques sur les monstres sont imposées ; si l'adversaire n'a plus de monstre,
   l'attaque directe reste au choix du joueur.
 
-Reportée à 24f-2-ter : My Body as a Shield (catégorie « effet qui détruit un monstre » pour toutes les cartes).
+- **Double Spell** : un Double Spell copié ne peut pas lui-même en copier un autre (vérification non imbriquée).
+
+My Body as a Shield (24f-2-ter) : `MfcBatchATerTest` (6 scénarios `RealDuel`).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Catégorie « effet qui détruirait un monstre du Terrain » (`threatensMonsters`, `EffectContext.threatensMonsters(link)`), déclarée par toutes les cartes de LOB à MFC qui détruisent un monstre et vérifiée par le fuzz (un maillon qui détruit un monstre du Terrain doit la déclarer ; pas les monstres détruits par leur propre règle). Trois formes : des monstres non ciblés s'il y en a (Dark Hole, Mirror Force, Time Wizard…), un monstre parmi les cibles (Raigeki Break, Blast with Chain, Man-Eater Bug…), ou l'annulation qui détruit un monstre (Solemn Judgment, Horn of Heaven, Royal Oppression, Gravekeeper's Watcher, My Body as a Shield) | My Body as a Shield (et 68 effets déclarés) |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Seulement contre l'activation d'une Magie / d'un Piège ou un effet de monstre de l'adversaire (pas l'effet d'une carte déjà face recto) ; coût 1500 LP ; la carte annulée est détruite, monstre compris (effet FLIP de Man-Eater Bug) ; Raigeki Break ne l'ouvre que s'il vise un monstre | My Body as a Shield |
+
+Toute nouvelle carte qui détruit un monstre doit déclarer `threatensMonsters` (le fuzz le vérifie pour les effets que
+les duels aléatoires utilisent).

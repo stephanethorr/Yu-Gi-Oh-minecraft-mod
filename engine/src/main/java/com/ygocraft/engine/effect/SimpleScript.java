@@ -34,6 +34,12 @@ public record SimpleScript(long cardId, List<EffectDefinition> effects) implemen
         return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withMakesDiscard() : e).toList());
     }
 
+    /** Le même script, l'effet {@code key} étant déclaré comme « effet qui détruirait un monstre du Terrain ». */
+    public SimpleScript threatensMonsters(String key, EffectParts.MonsterThreat t) {
+        if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
+        return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withMonsterThreat(t) : e).toList());
+    }
+
     /** Le même script, l'effet {@code key} étant déclaré comme « effet qui détruit ses cibles » (Curse of Royal). */
     public SimpleScript destroysTargets(String key) {
         if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);

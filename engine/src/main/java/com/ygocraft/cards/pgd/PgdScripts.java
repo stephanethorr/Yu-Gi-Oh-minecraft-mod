@@ -5,6 +5,7 @@ import com.ygocraft.engine.card.SpellType;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
@@ -92,7 +93,7 @@ public final class PgdScripts {
                             && (link.source().data.isMonster() || link.effect().type() == CARD_ACTIVATION);
                 })
                 .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
-                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build()));
 
         // Gravekeeper's Chief — You can only control 1 face-up "Gravekeeper's Chief". Your GY is unaffected by
         // "Necrovalley". When this card is Tribute Summoned: You can target 1 "Gravekeeper's" monster in your GY; Special
@@ -198,7 +199,7 @@ public final class PgdScripts {
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
                 .target(Targeting.exactly(1, Filters.monsterOnField()))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Helpoemer — Cannot be Special Summoned from the GY. At the end of your opponent's Battle Phase, if this card is in
         // the GY because it was destroyed by battle: Make your opponent discard 1 random card. This card must be in the GY
@@ -262,7 +263,7 @@ public final class PgdScripts {
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
                 .resolve(ctx -> List.copyOf(ctx.state().monstersOnField()).stream()
-                        .filter(m -> ctx.destroyedByBattleThisTurn(m).contains(ctx.source())).forEach(ctx::destroy)).build()));
+                        .filter(m -> ctx.destroyedByBattleThisTurn(m).contains(ctx.source())).forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Winged Sage Falcos — When this card destroys an opponent's face-up Attack Position monster by battle and sends it
         // to their Graveyard: You can place that monster on top of their Deck.
@@ -555,7 +556,7 @@ public final class PgdScripts {
                                 && ctx.effectiveAtk(m) <= 1400) doomed.add(m);
                     }
                     doomed.forEach(ctx::destroy);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Birdface — When this card is destroyed by battle and sent to the GY: You can add 1 "Harpie Lady" from your Deck to
         // your hand.
@@ -579,7 +580,7 @@ public final class PgdScripts {
                     List<CardInstance> theirs = ctx.state().player(ctx.opponent()).monsters();
                     List<CardInstance> victim = theirs.isEmpty() ? List.of() : ctx.select("ygocraft.select.destroy", theirs, 1, 1);
                     if (ctx.callCoin()) victim.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE).forEach(ctx::destroy);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Arsenal Bug — If you control no other Insect-Type monsters, this card's ATK and DEF become 1000. (Insectes face
         // recto, comme la référence EDOPro.)
@@ -610,7 +611,7 @@ public final class PgdScripts {
                 .resolve(ctx -> {
                     CardInstance t = ctx.attackTarget();
                     if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.position() == BattlePosition.FACE_DOWN_DEFENSE) ctx.destroy(t);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Dark Dust Spirit — Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or
         // flipped face-up: Return it to the hand. When this card is Normal Summoned or flipped face-up: Destroy all other
@@ -618,7 +619,7 @@ public final class PgdScripts {
         add(r, new SimpleScript(89111398L, com.ygocraft.cards.lod.LodScripts.spirit(
                 EffectDefinition.builder("dust", EffectType.TRIGGER).when(PgdScripts::normalSummonedOrFlipped)
                         .resolve(ctx -> ctx.state().monstersOnField().stream().filter(m -> m != ctx.source() && m.isFaceUp()).toList()
-                                .forEach(ctx::destroy)).build())));
+                                .forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
 
         // Royal Keeper — Once per turn, you can flip this card into face-down Defense Position. When this card is flipped
         // face-up, it gains 300 ATK and DEF until the end of the turn. (If attacked, this effect resolves after damage
@@ -634,7 +635,7 @@ public final class PgdScripts {
         add(r, new SimpleScript(15383415L, List.of(turnSelfFaceDown(),
                 EffectDefinition.builder("scarabs", EffectType.TRIGGER).when(PgdScripts::flipSummoned)
                         .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
-                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build())));
 
         // Swarm of Locusts — Once per turn: You can change this card to face-down Defense Position. When this card is Flip
         // Summoned: Target 1 Spell/Trap Card your opponent controls; destroy that target.
@@ -667,7 +668,7 @@ public final class PgdScripts {
                             CardInstance a = ctx.state().card(ctx.cardCounter(ctx.source(), "axe_victim_link"));
                             if (a != null && a.zone() == ZoneType.MONSTER_ZONE && a.incarnation() + 1 == ctx.cardCounter(ctx.source(), "axe_inc_link"))
                                 ctx.destroy(a);
-                        }).build())));
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
 
         // 8-Claws Scorpion — Once per turn, you can flip this card into face-down Defense Position. When this card attacks an
         // opponent's face-down Defense Position monster, this card's ATK becomes 2400 during damage calculation only.
@@ -746,7 +747,7 @@ public final class PgdScripts {
                             List<CardInstance> up = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
                             int best = up.stream().mapToInt(ctx::effectiveAtk).max().orElse(-1);
                             up.stream().filter(m -> ctx.effectiveAtk(m) == best).toList().forEach(ctx::destroy);
-                        }).build(),
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("sinking", EffectType.TRIGGER)
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && handSize(ctx) <= 4)
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.destroy(ctx.source()); }).build())));
@@ -763,7 +764,7 @@ public final class PgdScripts {
                             int zone = die - 1;
                             for (CardInstance m : List.copyOf(ctx.state().player(ctx.opponent()).monsters()))
                                 if (m.sequence() == zone) ctx.destroy(m);
-                        }).build())));
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
 
         // Coffin Seller — Each time a monster(s) is sent to your opponent's GY: Inflict 300 damage to your opponent.
         add(r, new SimpleScript(65830223L, List.of(activate(),
@@ -872,12 +873,12 @@ public final class PgdScripts {
                     ctx.inflictDamage(ctx.controller(), original);
                     int taken = before - me.lifePoints();
                     if (taken > 0 && me.lifePoints() > 0) ctx.inflictDamage(ctx.opponent(), taken);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Needle Ceiling — When there are 4 or more monsters on the field: Destroy all face-up monsters.
         add(r, spell(38411870L, ctx -> ctx.state().monstersOnField().size() >= 4
                         && ctx.state().monstersOnField().stream().anyMatch(CardInstance::isFaceUp), Targeting.NONE,
-                ctx -> ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList().forEach(ctx::destroy)));
+                ctx -> ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList().forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
 
         // Statue of the Wicked — When this face-down card is destroyed and sent to the Graveyard, Special Summon 1 "Wicked
         // Token" (Fiend-Type/DARK/Level 4/ATK 1000/DEF 1000) on your side of the field. (Pas d'effet à l'activation : la
@@ -904,7 +905,7 @@ public final class PgdScripts {
                             List.of("ygocraft.option.coffin_discard", "ygocraft.option.coffin_destroy")) : hand ? 0 : 1;
                     if (choice == 0) { ctx.discardRandom(ctx.opponent(), 1); return; }
                     ctx.select(ctx.opponent(), "ygocraft.select.dark_coffin_destroy", them.monsters(), 1, 1).forEach(ctx::destroy);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Trap Dustshoot — Activate only if your opponent has 4 or more cards in their hand. Look at your opponent's hand,
         // select 1 Monster Card in it, and return that card to its owner's Deck. (Le reste de la main est montré ensuite.)
@@ -971,7 +972,7 @@ public final class PgdScripts {
         add(r, SimpleScript.of(4178474L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysTargets()
                 .cost(discardOne())
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c != ctx.source()))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Disturbance Strategy — Your opponent shuffles their entire hand into the Deck, then draws the same number of cards.
         add(r, spell(77561728L, ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty(), Targeting.NONE, ctx -> {

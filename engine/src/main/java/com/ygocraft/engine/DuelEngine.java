@@ -880,6 +880,7 @@ public final class DuelEngine {
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
     private ChainLink continuation;                           // Double Spell : effet copié, résolu juste après son maillon
     private Runnable continuationCost;                        // … et son coût, payé juste avant
+    private boolean checkingCopy;                             // Double Spell : vérification en cours (pas d'imbrication)
     private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
     private PendingDecision.SelectCards pendingSelect;
     private int pendingPositionUid = -1;
@@ -3560,7 +3561,14 @@ public final class DuelEngine {
 
         /** Effets d'activation de cette Magie du Cimetière utilisables maintenant par ce joueur (Double Spell). */
         private List<EffectDefinition> usableAsOwn(CardInstance spell) {
-            if (spell == null || !spell.data.isSpell() || spell.zone() != ZoneType.GRAVEYARD || prohibited(spell)) return List.of();
+            if (spell == null || spell == source || !spell.data.isSpell() || spell.zone() != ZoneType.GRAVEYARD || prohibited(spell)) return List.of();
+            // shortcut: vérification non imbriquée — un Double Spell copié ne peut pas lui-même en copier un autre (pas de boucle)
+            if (checkingCopy) return List.of();
+            checkingCopy = true;
+            try { return usableAsOwnNow(spell); } finally { checkingCopy = false; }
+        }
+
+        private List<EffectDefinition> usableAsOwnNow(CardInstance spell) {
             if (staysFaceUpType(spell) && spell.data.spellType() != SpellType.FIELD) {     // Continue / Équipement : une zone
                 PlayerState ps = state.player(controller);
                 int free = 0;
@@ -3667,6 +3675,13 @@ public final class DuelEngine {
         @Override public void protectTrapsDuring(com.ygocraft.engine.chain.ChainLink link) {
             silentMutation = true;
             trapShields.put(link.number(), controller);
+        }
+
+        @Override public boolean threatensMonsters(ChainLink link) {
+            if (link == null || link.effect().monsterThreat() == null) return false;
+            List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
+            ChainLink below = state.chain().links().stream().filter(l -> l.number() == link.number() - 1).findFirst().orElse(null);
+            return link.effect().monsterThreat().test(new Ctx(link.source(), link.controller(), targets), below);
         }
 
         @Override public boolean threatensTrapsOf(ChainLink link, int player) {

@@ -5,6 +5,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.StatAura;
@@ -105,7 +106,7 @@ public final class MrdScripts {
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
                         .filter(m -> m.position() != null && m.position().isAttack()).toList()
                         .forEach(ctx::destroy))
-                .build()));
+                .threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
     }
 
     /**
@@ -161,7 +162,7 @@ public final class MrdScripts {
                 .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
                 .resolve(ctx -> ctx.select("ygocraft.select.destroy", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
                         .forEach(ctx::destroy))
-                .build()));
+                .threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Tainted Wisdom : If this Attack Position card is changed to face-up Defense Position: Shuffle your Deck.
         add(r, trigger(28725004L, (ctx, e) -> positionChanged(ctx, e, true, false), ctx -> ctx.shuffleDeck(ctx.controller())));
         // Yado Karu : When this card is changed from Attack Position to Defense Position, you can place any number of
@@ -207,14 +208,14 @@ public final class MrdScripts {
                         mine.forEach(ctx::destroy);
                         ctx.inflictDamage(ctx.controller(), total / 2);
                     }
-                }).build()).inflictsDamage("wizard", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()).inflictsDamage("wizard", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Barrel Dragon : Once per turn: target 1 monster your opponent controls; toss a coin 3 times, destroy it if 2+ heads.
         add(r, SimpleScript.of(81480460L, EffectDefinition.builder("barrel", EffectType.IGNITION).oncePerTurn()
                 .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
                 .resolve(ctx -> {
                     int heads = (int) ctx.tossCoins(3).stream().filter(h -> h).count();   // un seul lancer de 3 pièces
                     if (heads >= 2 && ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
-                }).build()));
+                }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
         // Thunder Dragon : You can discard this card; add up to 2 "Thunder Dragon" from your Deck to your hand.
         add(r, SimpleScript.of(31786629L, EffectDefinition.builder("search", EffectType.IGNITION).fromHand()
                 .condition(ctx -> !namedInDeck(ctx, 31786629L).isEmpty())
@@ -255,7 +256,7 @@ public final class MrdScripts {
                 .resolve(ctx -> {
                     if (ctx.respondingTo() != null) ctx.negateActivation(ctx.respondingTo());
                     else ctx.beingSummoned().forEach(ctx::negateSummon);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build()));
         // Magic Jammer : When a Spell Card is activated: Discard 1 card; negate the activation, and if you do, destroy it.
         add(r, SimpleScript.of(77414722L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> cardActivationBelow(ctx, true, false))
@@ -271,7 +272,7 @@ public final class MrdScripts {
         add(r, SimpleScript.of(98069388L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !summonToNegate(ctx).isEmpty())
                 .cost(tribute(1, (ctx, m) -> {}))
-                .resolve(ctx -> ctx.beingSummoned().forEach(ctx::negateSummon)).build()));
+                .resolve(ctx -> ctx.beingSummoned().forEach(ctx::negateSummon)).threatensMonsters(MonsterThreat.NEGATED_MONSTER).build()));
     }
 
     /** Lot D : stats variables, Équipements à effet continu, sorts divers, Jirai Gumo, Dragon Piper, Big Eye. */
@@ -326,7 +327,7 @@ public final class MrdScripts {
                         ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
                         (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .target(Targeting.exactly(1, Filters.monsterOnField()))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
         // The Cheerful Coffin : Discard up to 3 Monster Cards from your hand to the Graveyard.
         add(r, spell(41142615L, ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c.data.isMonster()), Targeting.NONE,
                 ctx -> {
@@ -380,7 +381,7 @@ public final class MrdScripts {
                     if (weak.isEmpty()) return;
                     ctx.select("ygocraft.select.destroy", weak, Math.min(2, weak.size()), Math.min(2, weak.size()))
                             .forEach(ctx::destroy);
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Change of Heart : Target 1 monster your opponent controls; take control of it until the End Phase.
         add(r, spell(4031928L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
                 Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())),

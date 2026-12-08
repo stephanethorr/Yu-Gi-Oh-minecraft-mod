@@ -4,6 +4,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.StatAura;
@@ -48,10 +49,10 @@ public final class LobScripts {
         // --- Magies : destruction ---------------------------------------------------------
         // Dark Hole : Destroy all monsters on the field.
         r.register(spell(53129443L, ctx -> !ctx.state().monstersOnField().isEmpty(), Targeting.NONE,
-                ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)));
+                ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Raigeki : Destroy all monsters your opponent controls.
         r.register(spell(12580477L, ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty(), Targeting.NONE,
-                ctx -> ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy)));
+                ctx -> ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Fissure : Destroy the 1 face-up monster your opponent controls that has the lowest ATK.
         r.register(spell(66788016L, ctx -> !opponentFaceUpMonsters(ctx).isEmpty(), Targeting.NONE,
                 ctx -> {
@@ -63,7 +64,7 @@ public final class LobScripts {
                     CardInstance victim = tied.size() == 1 ? tied.getFirst()
                             : ctx.select("ygocraft.select.fissure", tied, 1, 1).getFirst();
                     ctx.destroy(victim);
-                }));
+                }).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Remove Trap : Target 1 face-up Trap on the field ; destroy it.
         r.register(SimpleScript.of(51482758L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.faceUpTrap())).threatensTraps(LobScripts::targetsTrapOf).destroysTargets()
@@ -118,7 +119,7 @@ public final class LobScripts {
 
         // --- Monstres FLIP -------------------------------------------------------------------
         // Man-Eater Bug — FLIP: Target 1 monster on the field ; destroy it.
-        r.register(flip(54652250L, Targeting.exactly(1, Filters.monsterOnField()), ctx -> destroyIfValid(ctx, ctx.target(0))));
+        r.register(flip(54652250L, Targeting.exactly(1, Filters.monsterOnField()), ctx -> destroyIfValid(ctx, ctx.target(0))).threatensMonsters("flip", MonsterThreat.TARGETED_MONSTER));
         // Hane-Hane — FLIP: Target 1 monster on the field ; return it to the hand.
         r.register(flip(7089711L, Targeting.exactly(1, Filters.monsterOnField()), ctx -> {
             if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0));
@@ -143,7 +144,7 @@ public final class LobScripts {
                 .condition(ctx -> trapHoleTarget(ctx) != null)
                 .target(Targeting.exactly(1, (ctx, c) -> c == trapHoleTarget(ctx)))
                 .resolve(ctx -> destroyIfValid(ctx, ctx.target(0)))
-                .build()));
+                .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Two-Pronged Attack (texte actuel) : Target 2 monsters you control and 1 monster your opponent controls;
         // destroy them.
@@ -154,7 +155,7 @@ public final class LobScripts {
                         chosen.stream().filter(c -> c.controller() == ctx.controller()).count() == 2
                                 && chosen.stream().filter(c -> c.controller() == ctx.opponent()).count() == 1))
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::destroy))
-                .build()));
+                .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Dragon Capture Jar : Change all face-up Dragon-Type monsters on the field to Defense Position,
         // also they cannot change their battle positions. (Piège Continu : restriction tant qu'il est face recto)

@@ -4,6 +4,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
@@ -32,9 +33,11 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Dark Core, Tribute Doll, Amazoness Spellcaster, Gather Your Mind, Emblem of Dragon Destroyer (Normales) ; Poison of the
  * Old Man, Jar Robber, Spellbook Organization (Jeu-Rapide) ; et la Magie Rituelle White Dragon Ritual avec Paladin of
  * White Dragon. Frontline Base et Combination Attack vont avec les Unions (24f-4), Mega Ton Magical Cannon avec les
- * compteurs de Magie (24f-5), My Body as a Shield avec sa catégorie d'effets (24f-2-ter).</p>
+ * compteurs de Magie (24f-5).</p>
  *
- * <p>Lot A' (24f-2-bis) — Kaiser Colosseum, Double Spell, Diffusion Wave-Motion (mécaniques nouvelles du moteur).</p>
+ * <p>Lot A' (24f-2-bis) — Kaiser Colosseum, Double Spell, Diffusion Wave-Motion (mécaniques nouvelles du moteur).
+ * 24f-2-ter — My Body as a Shield, avec la catégorie « effet qui détruirait un monstre du Terrain »
+ * ({@code threatensMonsters}), déclarée par toutes les cartes qui détruisent un monstre.</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -48,6 +51,21 @@ public final class MfcScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchABis(r);
+        registerBatchATer(r);
+    }
+
+    static void registerBatchATer(CardScriptRegistry r) {
+        // My Body as a Shield — When your opponent activates a Spell/Trap Card or monster effect that would destroy a
+        // monster(s) on the field: Pay 1500 LP; negate the activation, and if you do, destroy it. (Effets déclarés
+        // « threatensMonsters » ; l'effet d'une Magie / d'un Piège déjà face recto n'est pas une activation de carte.)
+        add(r, SimpleScript.of(69279219L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .cost(payLp(1500)).threatensMonsters(MonsterThreat.NEGATED_MONSTER)
+                .condition(ctx -> {
+                    var link = ctx.respondingTo();
+                    return link != null && link.controller() == ctx.opponent()
+                            && (link.source().data.isMonster() || link.effect().type() == CARD_ACTIVATION) && ctx.threatensMonsters(link);
+                })
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
     }
 
     static void registerBatchABis(CardScriptRegistry r) {
@@ -177,7 +195,7 @@ public final class MfcScripts {
                 leavesField("unit", ctx -> {
                     CardInstance m = remembered(ctx);
                     if (m != null) ctx.destroy(m);
-                }))));
+                }))).threatensMonsters("unit", MonsterThreat.ANY_MONSTER));
 
         // Raregold Armor — As long as you control the monster equipped with this card, your opponent cannot attack other
         // monsters other than the equipped monster. (Ses autres monstres ne peuvent pas être choisis comme cible d'une
@@ -369,7 +387,7 @@ public final class MfcScripts {
                         .resolve(ctx -> {
                             CardInstance t = ctx.attackTarget();
                             if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.position() == BattlePosition.FACE_DOWN_DEFENSE) ctx.destroy(t);
-                        }).build(),
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("white_dragon", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> !blueEyesToSummon(ctx).isEmpty()
                                 && (ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 || ctx.source().sequence() < 5))

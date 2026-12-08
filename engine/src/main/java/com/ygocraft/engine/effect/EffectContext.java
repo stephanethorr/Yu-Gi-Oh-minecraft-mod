@@ -503,6 +503,8 @@ public interface EffectContext {
 
     /** Fake Trap : l'effet de ce maillon détruirait-il un Piège contrôlé par {@code player} ? */
     boolean threatensTrapsOf(com.ygocraft.engine.chain.ChainLink link, int player);
+    /** Ce maillon détruirait-il un monstre du Terrain (catégorie déclarée par {@code threatensMonsters}) ? (My Body as a Shield) */
+    boolean threatensMonsters(com.ygocraft.engine.chain.ChainLink link);
 
     /** Ce maillon (activé) est-il un effet qui infligerait des dommages à {@code player} ? (catégorie déclarée par son script) */
     boolean wouldInflictDamage(com.ygocraft.engine.chain.ChainLink link, int player);

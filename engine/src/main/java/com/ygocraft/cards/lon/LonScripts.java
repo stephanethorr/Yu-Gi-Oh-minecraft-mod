@@ -9,6 +9,7 @@ import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
 import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.Condition;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
@@ -66,7 +67,7 @@ public final class LonScripts {
                 EffectDefinition.builder("self_destruct", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
-                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).build(),
+                        .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.destroy(ctx.source()); }).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("weak", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> -200 * ctx.state().player(ctx.opponent()).monsters().size(), ctx -> 0).build())));
         // Mask of Weakness — Target 1 attacking monster; that target loses 700 ATK until the end of this turn.
@@ -99,7 +100,7 @@ public final class LonScripts {
         add(r, scalingEquip(83746708L, ctx -> 500 * ctx.state().player(ctx.controller()).spellTraps().size()));
         // Torrential Tribute — When a monster(s) is Summoned: Destroy all monsters on the field.
         add(r, spell(53582587L, ctx -> ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.Summoned), Targeting.NONE,
-                ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)));
+                ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Magic Cylinder — When an opponent's monster declares an attack: Target the attacking monster; negate the attack,
         // and if you do, inflict damage to your opponent equal to its ATK.
         add(r, SimpleScript.of(62279055L, EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -130,7 +131,7 @@ public final class LonScripts {
                     List<CardInstance> t = others.isEmpty() || !ctx.tributesAllowed() ? List.of()
                             : ctx.select("ygocraft.select.upkeep_tribute", others, 0, 1);
                     if (t.isEmpty()) ctx.destroy(ctx.source()); else ctx.tribute(t.getFirst());
-                }).build()));
+                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Amazoness Archer — You can Tribute 2 monsters; inflict 1200 damage to your opponent.
         add(r, SimpleScript.of(91869203L, EffectDefinition.builder("arrows", EffectType.IGNITION).cost(tribute(2))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1200)).build()).inflictsDamage("arrows", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
@@ -175,7 +176,7 @@ public final class LonScripts {
         add(r, spell(19230407L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
             if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
             ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
-        }));
+        }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
         // Tornado Bird — FLIP: Return 2 Spell or Trap Cards on the field to their owners' hands. (ne cible pas)
         add(r, SimpleScript.of(71283180L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
             List<CardInstance> cards = new ArrayList<>();
@@ -409,7 +410,7 @@ public final class LonScripts {
                 EffectDefinition.builder("purge", EffectType.IGNITION)
                         .cost(EffectParts.Cost.of(ctx -> !ctx.state().player(ctx.controller()).hand().isEmpty(),
                                 ctx -> ctx.discardRandom(ctx.controller(), 1)))
-                        .resolve(ctx -> ctx.state().monstersOnField().stream().filter(ctx::wasSpecialSummoned).toList().forEach(ctx::destroy)).build(),
+                        .resolve(ctx -> ctx.state().monstersOnField().stream().filter(ctx::wasSpecialSummoned).toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("seal", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.NO_SPECIAL_SUMMONS, (ctx, c) -> false).build())));
         // The Last Warrior from Another Planet — If this card is Special Summoned: Destroy all other monsters you control.
@@ -417,7 +418,7 @@ public final class LonScripts {
         add(r, new SimpleScript(86099788L, List.of(
                 EffectDefinition.builder("alone", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
-                        .resolve(ctx -> myMonsters(ctx).stream().filter(m -> m != ctx.source()).forEach(ctx::destroy)).build(),
+                        .resolve(ctx -> myMonsters(ctx).stream().filter(m -> m != ctx.source()).forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build(),
                 EffectDefinition.builder("last", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.NO_SUMMONS, (ctx, c) -> false).build())));
         // Summoner of Illusions — FLIP: Tribute 1 other monster, and if you do, Special Summon 1 Fusion Monster from your
@@ -548,13 +549,13 @@ public final class LonScripts {
                                 && c.data.monster().level() >= 1 && c.data.monster().level() <= myDeadMonsters(ctx).size())))
                         .cost(skullLairCost())
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.destroy(ctx.target(0)); })
-                        .build())));
+                        .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build())));
         // Destruction Punch — If the ATK of an attacking opponent's monster is lower than the DEF of the attacked Defense
         // Position monster you control, destroy the attacker at the end of the Damage Step.
         add(r, SimpleScript.of(5616412L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent() && ctx.attackTarget() != null
                         && ctx.attackTarget().position().isDefense() && ctx.effectiveAtk(ctx.attacker()) < ctx.effectiveDef(ctx.attackTarget()))
-                .resolve(EffectContext::destroyWeakerAttackerAfterBattle).build()));
+                .resolve(EffectContext::destroyWeakerAttackerAfterBattle).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Blind Destruction — Once per turn, during your Standby Phase: roll a die. 1-5: destroy all monsters with that
         // Level; 6: destroy all Level 6 or higher monsters. (monstres face recto : un Niveau face verso n'est pas connu)
         add(r, new SimpleScript(32015116L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -564,7 +565,7 @@ public final class LonScripts {
                             int die = ctx.rollDie();
                             ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel()
                                     && (die == 6 ? m.data.monster().level() >= 6 : m.data.monster().level() == die)).toList().forEach(ctx::destroy);
-                        }).build())));
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
         // Ekibyo Drakmord — The equipped monster cannot attack. Destroy it at the end of its controller's 2nd turn after
         // this card is activated. At that time, this card is returned to the owner's hand.
         // Les tours comptés sont ceux du contrôleur du monstre équipé, en comptant le tour de l'activation s'il est le sien
@@ -590,7 +591,7 @@ public final class LonScripts {
                             CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
                             if (m == null) return;
                             if (ctx.destroy(m)) ctx.returnToHand(ctx.source());   // avant que l'Équipement ne soit détruit faute de monstre
-                        }).build())));
+                        }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
         // Destiny Board — When this card and all 4 "Spirit Message" cards are on your field, you win the Duel. During your
         // opponent's End Phase: place the next message (I, N, A, L) from your hand or Deck face-up. When any of these cards
         // leaves the field, send all the others to the GY.

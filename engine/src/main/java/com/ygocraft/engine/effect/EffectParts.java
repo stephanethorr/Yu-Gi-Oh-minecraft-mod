@@ -345,6 +345,26 @@ public final class EffectParts {
     public interface TrapThreat { boolean test(EffectContext ctx, int player); }
 
     /**
+     * « Effet qui détruirait un monstre du Terrain » (My Body as a Shield). {@code ctx} = contexte du maillon (source,
+     * contrôleur, cibles) ; {@code below} = le maillon auquel il répond (null s'il n'y en a pas).
+     */
+    public interface MonsterThreat {
+        boolean test(EffectContext ctx, com.ygocraft.engine.chain.ChainLink below);
+
+        /** Détruit des monstres non ciblés (Dark Hole, Mirror Force…) : il y a au moins un monstre sur le Terrain. */
+        MonsterThreat ANY_MONSTER = (ctx, below) -> !ctx.state().monstersOnField().isEmpty();
+        /** Détruit ses cibles : l'une d'elles est un monstre du Terrain (Raigeki Break, Blast with Chain…). */
+        MonsterThreat TARGETED_MONSTER = (ctx, below) -> ctx.targets().stream()
+                .anyMatch(c -> c != null && c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE);
+        /**
+         * Annule puis détruit : l'activation annulée est un effet de monstre sur le Terrain, ou (sans maillon en dessous)
+         * l'Invocation annulée est celle d'un monstre (Solemn Judgment, Horn of Heaven, Gravekeeper's Watcher…).
+         */
+        MonsterThreat NEGATED_MONSTER = (ctx, below) -> below != null
+                ? below.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE : !ctx.beingSummoned().isEmpty();
+    }
+
+    /**
      * « Effet qui inflige des dommages » (catégorie de l'effet, connue dès son activation) : {@code ctx} = contexte du
      * maillon (source, contrôleur, cibles) ; vrai si la résolution infligerait des dommages à {@code player}. Sert à
      * Barrel Behind the Door et Trap of Board Eraser ; vérifié par le fuzz (tout maillon qui inflige des dommages le déclare).
