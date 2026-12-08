@@ -122,7 +122,7 @@ class CardTextAuditTest {
         if (!Files.isDirectory(root)) root = Path.of("engine", "src", "main", "java", "com", "ygocraft", "cards");
         List<String> sources = new ArrayList<>();
         try (Stream<Path> s = Files.walk(root)) {
-            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java")).toList())
+            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java")).sorted().toList())   // ordre stable (CI)
                 sources.add(Files.readString(f).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", ""));
         }
         String all = String.join("\n", sources);
@@ -151,7 +151,7 @@ class CardTextAuditTest {
                     }
                     block = sb.toString();
                 }
-                out.merge(ids.get(i), block + expandHelpers(block, all, 3), String::concat);
+                out.merge(ids.get(i), block + expandHelpers(block, src + "\n" + all, 3), String::concat);   // aide du même fichier d'abord
             }
         }
         return out;
