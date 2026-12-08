@@ -201,6 +201,39 @@ class LodBatchATest {
     }
 
     @Test
+    void reinforcementStillResolvesWhenDestroyedInChainByDustTornado() {
+        RealDuel d = new RealDuel();
+        CardInstance small = d.deck("Celtic Guardian", 0);
+        CardInstance dust = d.setCard("Dust Tornado", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance r = d.hand("Reinforcement of the Army", 0);
+        d.activate(0, r);
+        d.activate(1, dust, r);                     // Dust Tornado détruit, n'annule pas
+        d.passAll();
+        d.settle();
+        if (d.decision() instanceof PendingDecision.SelectCards) d.ok(0, new Action.Select(List.of(small.uid)));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, r.zone());
+        assertEquals(ZoneType.HAND, small.zone(), "Magie Normale détruite en chaîne : son effet se résout quand même");
+    }
+
+    @Test
+    void torrentialTributeAnswersSummonsNotALaterSpell() {
+        RealDuel d = new RealDuel();
+        CardInstance tt = d.setCard("Torrential Tribute", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance m = d.hand("Celtic Guardian", 0);
+        CardInstance r = d.hand("Reinforcement of the Army", 0);
+        d.deck("Celtic Guardian", 0);
+        d.ok(0, new Action.NormalSummon(m.uid, List.of()));
+        assertTrue(d.canUse(1, tt), "répond à l'Invocation");
+        d.passAll();
+        d.settle();
+        d.activate(0, r);
+        assertFalse(d.canUse(1, tt), "une Magie activée ensuite n'est pas une Invocation");
+    }
+
+    @Test
     void warriorReturningAliveTargetsOnlyYourGraveyardWarriors() {
         RealDuel d = new RealDuel();
         CardInstance w = d.grave("Gaia The Fierce Knight", 0);

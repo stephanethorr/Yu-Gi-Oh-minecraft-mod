@@ -783,7 +783,10 @@ public final class DuelEngine {
         if (pendingTriggers.isEmpty()) {
             state.setPriority(DuelState.opponentOf(player));
             state.setConsecutivePasses(0);
-            if (responseWindow == null) responseWindow = "chain";
+            if (responseWindow == null) {                     // chaîne ouverte librement : « ce qui vient de se passer »
+                responseWindow = "chain";                     // = cette activation, pas l'Invocation d'avant (Torrential Tribute)
+                if (!isTrigger) recentEvents = List.copyOf(events);   // un effet déclenché garde ce qui l'a déclenché
+            }
         }
         return null;
     }
@@ -902,9 +905,11 @@ public final class DuelEngine {
         CardInstance src = link.source();
         EffectDefinition e = link.effect();
         boolean isCardActivation = e.type() == EffectType.CARD_ACTIVATION;
-        // une Magie/Piège détruite en chaîne avant sa résolution ne se résout pas
+        // détruite en chaîne avant sa résolution : une Magie Normale / Jeu-Rapide / Rituelle ou un Piège Normal / Contre
+        // se résout quand même (Dust Tornado détruit, il n'annule pas) ; une carte qui doit rester face recto
+        // (Continue, Équipement, Terrain, Piège Continu) ne se résout pas
         boolean fizzled = negatedLinks.contains(link.number())                 // activation annulée (Contre-Piège)
-                || (isCardActivation && !(src.zone().isOnField() && src.isFaceUp()));
+                || (isCardActivation && staysFaceUpType(src) && !(src.zone().isOnField() && src.isFaceUp()));
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
                 || negatedEffectLinks.contains(link.number()));                       // Jar Robber
@@ -958,6 +963,13 @@ public final class DuelEngine {
             if (src.controller() == c.owner && src.zone().isOnField() && src.isFaceUp() && !effectsNegated(src)
                     && hasOwnRule(src, EffectParts.RestrictionKind.OWN_GRAVEYARD_UNAFFECTED_BY_NECROVALLEY)) return false;
         return true;
+    }
+
+    /** Magie Continue / d'Équipement / de Terrain ou Piège Continu : son effet n'existe que tant qu'elle est face recto. */
+    private static boolean staysFaceUpType(CardInstance c) {
+        if (c.data.isSpell()) return c.data.spellType() == SpellType.CONTINUOUS || c.data.spellType() == SpellType.EQUIP
+                || c.data.spellType() == SpellType.FIELD;
+        return c.data.isTrap() && c.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS;
     }
 
     /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
