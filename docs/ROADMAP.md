@@ -347,7 +347,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   avec Paladin of White Dragon) + tests ; celles qui dépendent des Unions ou des compteurs de Magie passent
                   avec leur mécanique (24f-4 / 24f-5) ; redécoupé le 2026-12-03 : les 4 Magies qui demandent une mécanique
                   nouvelle passent en 24f-2-bis
-            - [ ] 24f-2-bis : lot A' — Kaiser Colosseum (nombre de monstres de l'adversaire limité au vôtre), Double Spell
+            - [x] 24f-2-bis : lot A' — Kaiser Colosseum (nombre de monstres de l'adversaire limité au vôtre), Double Spell
                   (placer une Magie du Cimetière adverse et résoudre son effet comme le sien), Diffusion Wave-Motion
                   (attaque obligatoire de chaque monstre adverse) + tests
             - [ ] 24f-2-ter : My Body as a Shield — catégorie « effet qui détruirait un monstre du Terrain » (comme
@@ -556,6 +556,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   et JUnit installés par apt). Cette exécution a pu lire les scripts de référence EDOPro (raw.githubusercontent.com).
   24f-2 redécoupée : Kaiser Colosseum, Double Spell, Diffusion Wave-Motion → 24f-2-bis ; My Body as a Shield → 24f-2-ter
   (catégorie à déclarer sur toutes les cartes qui détruisent un monstre).
+- 2026-12-08 (22 h) : 24f-2-bis — MFC lot A' (commit 030c493, CI verte) : Kaiser Colosseum, Double Spell, Diffusion
+  Wave-Motion. Moteur : nombre de monstres de l'adversaire limité (`PlayerState.roomForMonster`, Sacrifices comptés,
+  Invocations Spéciales, Extra Deck, Jetons ; contrôle pris et Lava Golem non limités, référence EDOPro), attaque
+  obligatoire (« Phase suivante » demande la cible), Magie du Cimetière adverse résolue comme la sienne juste après le
+  maillon, sans nouvelle chaîne (`EffectContext.useAsOwnSpell`). Tests : `MfcBatchABisTest` (13) ; 788 tests verts en
+  local (JDK 25 et JUnit installés par apt) ; le fuzz attribue les catégories d'une Magie copiée à la carte copiée.
+  Le dépôt de skills du propriétaire (Claude-skills) n'était pas accessible à cette exécution.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
