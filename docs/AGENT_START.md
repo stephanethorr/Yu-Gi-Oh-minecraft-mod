@@ -1,7 +1,6 @@
 # Démarrage rapide pour l'agent (à lire en premier)
 
-Ce fichier remplace la lecture complète des documents à chaque session. ROADMAP, CARD_FIDELITY et
-ARCHITECTURE pèsent ensemble plus de 120 Ko : ne lis que les parties indiquées ici.
+Sommaire et pièges déjà rencontrés. Il ne remplace pas la lecture d'ARCHITECTURE et de CARD_FIDELITY.
 
 ## 1. Règles
 
@@ -9,12 +8,11 @@ Lis `CLAUDE.md` en entier (court).
 
 ## 2. Où est le travail
 
-- Prochaine case : `grep -n '^- \[ \]' docs/ROADMAP.md | head -5` (première case non cochée).
-  Lis seulement la section « À faire (dans l'ordre) » (environ lignes 16 à 70), pas le reste.
-- Journal : ne lis que les 20 dernières lignes (`tail -20 docs/ROADMAP.md`).
-- Worklist du set en cours : `docs/worklists/<set>.md` (liste des cartes à scripter).
-- Fidélité d'une carte : `grep -n '<nom de la carte>' docs/CARD_FIDELITY.md` ; ne lis pas le fichier entier.
-- Architecture : ne lis que la section concernée (`grep -n '^## ' docs/ARCHITECTURE.md`).
+- Lis `docs/ARCHITECTURE.md` EN ENTIER et `docs/CARD_FIDELITY.md` EN ENTIER avant toute carte.
+  Qualité avant tokens : ces lectures ne sont pas à sauter.
+- Prochaine case : première case non cochée de `docs/ROADMAP.md` (section « À faire »).
+- Journal : les 20 dernières lignes (`tail -20 docs/ROADMAP.md`).
+- Worklist du set en cours : `docs/worklists/<set>.md`.
 
 ## 3. Pour chaque nouvelle carte
 
