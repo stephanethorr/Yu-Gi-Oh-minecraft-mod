@@ -1219,7 +1219,7 @@ public final class PgdScripts {
                             ctx.banishFaceDown(chosen);
                             ctx.shuffleDeck(ctx.controller());
                             if (!ctx.source().zone().isOnField()) return;
-                            ctx.keepOnFieldForOpponentTurns(ctx.source(), 1_000);
+                            ctx.keepOnFieldWithCount(ctx.source(), 2);   // 2 Standby Phases
                             ctx.setCardCounter(ctx.source(), "capsule", chosen.uid);
                             ctx.setCardCounter(ctx.source(), "capsule_standby", 0);
                         }).build(),
@@ -1229,7 +1229,7 @@ public final class PgdScripts {
                             if (!faceUpOnField(ctx.source())) return;
                             int seen = ctx.cardCounter(ctx.source(), "capsule_standby") + 1;
                             ctx.setCardCounter(ctx.source(), "capsule_standby", seen);
-                            if (seen < 2) return;
+                            if (seen < 2) { ctx.keepOnFieldWithCount(ctx.source(), 2 - seen); return; }
                             CardInstance kept = ctx.state().card(ctx.cardCounter(ctx.source(), "capsule"));
                             ctx.destroy(ctx.source());
                             if (kept != null && kept.zone() == ZoneType.BANISHED && !kept.isFaceUp()) ctx.returnToHand(kept);

@@ -104,6 +104,8 @@ public final class DuelEngine {
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
+    /** Valeur de {@code lingering} au-delà de laquelle la carte ne s'use pas toute seule (seul son script la retire). */
+    private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
@@ -1627,7 +1629,7 @@ public final class DuelEngine {
         List<Object[]> out = new ArrayList<>();
         for (Map.Entry<Integer, Integer> en : lingering.entrySet()) {
             CardInstance c = state.card(en.getKey());
-            if (c == null || !c.zone().isOnField() || en.getValue() >= 1_000) continue;     // 1000 = « tant qu'il le faut » (DDC)
+            if (c == null || !c.zone().isOnField() || en.getValue() >= SCRIPT_HELD) continue;   // retirée par son script (DDC)
             int uid = en.getKey();
             out.add(new Object[]{c, (Runnable) () -> {
                 int left = lingering.get(uid) - 1;
@@ -1822,7 +1824,7 @@ public final class DuelEngine {
         // cartes qui restent « N tours adverses » : décompte à la fin de chaque tour adverse, puis Cimetière
         for (Map.Entry<Integer, Integer> en : List.copyOf(lingering.entrySet())) {
             CardInstance c = state.card(en.getKey());
-            if (c == null || c.controller() == tp) continue;
+            if (c == null || c.controller() == tp || en.getValue() >= SCRIPT_HELD) continue;
             int left = en.getValue() - 1;
             if (left > 0) lingering.put(en.getKey(), left);
             else {                                               // « you must destroy it » : détruite, pas seulement envoyée
@@ -2517,7 +2519,7 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
             if (canDeclareDirectAttack(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.DIRECT_ATTACK, 1));
             Integer left = lingering.get(c.uid);
-            if (left != null) out.add(new DuelView.Marker(c.uid, DuelView.Marker.TURNS_LEFT, left));
+            if (left != null) out.add(new DuelView.Marker(c.uid, DuelView.Marker.TURNS_LEFT, left % SCRIPT_HELD));
             int[] ban = attackBans.get(c.uid);
             if (ban != null && ban[0] == c.incarnation() && turn <= ban[1])
                 out.add(new DuelView.Marker(c.uid, DuelView.Marker.NO_ATTACK_UNTIL, ban[1]));
@@ -3628,6 +3630,9 @@ public final class DuelEngine {
 
         @Override public void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns) {
             if (card.zone().isOnField()) lingering.put(card.uid, opponentTurns);
+        }
+        @Override public void keepOnFieldWithCount(CardInstance card, int shownCount) {
+            if (card.zone().isOnField()) lingering.put(card.uid, SCRIPT_HELD + shownCount);
         }
         @Override public int overlayCount(CardInstance xyz) { return xyz.overlayUnits().size(); }
 

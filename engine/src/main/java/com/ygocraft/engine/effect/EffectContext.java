@@ -236,6 +236,10 @@ public interface EffectContext {
      */
     void keepOnFieldForOpponentTurns(CardInstance card, int opponentTurns);
 
+    /** La carte reste sur le Terrain jusqu'à ce que son propre script la retire (Different Dimension Capsule) ;
+     *  {@code shownCount} = compteur affiché au joueur (ex. Standby Phases restantes). */
+    void keepOnFieldWithCount(CardInstance card, int shownCount);
+
     // ---- actions ajoutées pour Metal Raiders (lot B) ----
 
     /** Le joueur défausse {@code count} carte(s) au hasard de sa main. */

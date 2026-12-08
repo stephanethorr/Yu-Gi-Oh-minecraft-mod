@@ -275,6 +275,27 @@ class LodBatchCTest {
         }
     }
 
+    @Test
+    void flipInBattleActivatesAfterDamageCalculationEvenIfDestroyed() {
+        RealDuel d = new RealDuel();
+        CardInstance gaia = d.monster("Gaia The Fierce Knight", 0);
+        CardInstance bug = d.monster("Man-Eater Bug", 1, BattlePosition.FACE_DOWN_DEFENSE);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(gaia.uid, bug.uid));
+        boolean asked = false;
+        for (int i = 0; i < 20 && !asked; i++) {
+            if (d.decision() instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == bug.uid) {
+                asked = true;
+                assertEquals(java.util.List.of(gaia.uid), t.trigger().targetCandidates(), "vise l'attaquant encore sur le Terrain");
+            } else if (d.decision() instanceof PendingDecision.OpenGameState) break;
+            else d.ok(d.decision().player(), new Action.Pass());
+        }
+        d.settle();
+        assertTrue(asked, "l'effet FLIP se déclenche même si le monstre est détruit au combat");
+        assertEquals(ZoneType.GRAVEYARD, bug.zone(), "détruit au combat (2300 > 600 DEF)");
+        assertEquals(ZoneType.GRAVEYARD, gaia.zone(), "puis son effet FLIP détruit l'attaquant");
+    }
+
     // ------------------------------------------------------------------ Possessed Dark Soul / Winged Minion / Exiled Force
 
     @Test

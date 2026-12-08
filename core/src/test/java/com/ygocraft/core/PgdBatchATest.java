@@ -376,6 +376,9 @@ class PgdBatchATest {
         assertNotNull(q);
         d.advanceTo(3, Phase.MAIN1);
         assertTrue(capsule.zone().isOnField(), "1re Standby : rien");
+        assertEquals(java.util.List.of(1), d.e.viewFor(0).markers().stream()
+                .filter(m -> m.uid() == capsule.uid && m.key().equals(com.ygocraft.engine.state.DuelView.Marker.TURNS_LEFT))
+                .map(com.ygocraft.engine.state.DuelView.Marker::value).toList(), "affiche 1 Standby restante, pas 1000");
         d.advanceTo(5, Phase.MAIN1);
         assertEquals(ZoneType.GRAVEYARD, capsule.zone(), "2e Standby : détruite");
         assertEquals(ZoneType.HAND, kept.zone());
