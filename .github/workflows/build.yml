@@ -60,9 +60,11 @@ jobs:
 
       - name: Captures d'écran du test client
         if: always()
+        continue-on-error: true          # quota de stockage plein : pas un échec du mod
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
+          retention-days: 3
           path: |
             mod/build/run/clientGameTest/screenshots/
             client.log
@@ -88,9 +90,11 @@ jobs:
           done < .github/ci-show-screenshots.txt
 
       - name: Jar disponible en artefact
+        continue-on-error: true          # quota de stockage plein : pas un échec du mod
         uses: actions/upload-artifact@v4
         with:
           name: ygocraft-jar
+          retention-days: 3
           path: mod/build/libs/*.jar
           if-no-files-found: error
 
