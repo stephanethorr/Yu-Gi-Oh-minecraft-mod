@@ -141,9 +141,11 @@ public final class DuelScreen extends Screen {
         hoveredUid = -1;
         for (Map.Entry<Integer, Rect> e : cardRects.entrySet()) if (e.getValue().contains(mouseX, mouseY)) hoveredUid = e.getKey();
         // la carte survolée / sélectionnée est dessinée en dernier (par-dessus les autres)
-        for (CardView c : v.cards()) if (c.uid() != hoveredUid && c.uid() != selectedUid) drawCard(g, c, cardRects.get(c.uid()));
-        for (CardView c : v.cards()) if (c.uid() == selectedUid && c.uid() != hoveredUid) drawCard(g, c, cardRects.get(c.uid()));
-        for (CardView c : v.cards()) if (c.uid() == hoveredUid) drawCard(g, c, cardRects.get(c.uid()));
+        List<CardView> shown = showingPartnerHand(v)
+                ? java.util.stream.Stream.concat(v.cards().stream(), duel.partnerHand().stream()).toList() : v.cards();
+        for (CardView c : shown) if (c.uid() != hoveredUid && c.uid() != selectedUid) drawCard(g, c, cardRects.get(c.uid()));
+        for (CardView c : shown) if (c.uid() == selectedUid && c.uid() != hoveredUid) drawCard(g, c, cardRects.get(c.uid()));
+        for (CardView c : shown) if (c.uid() == hoveredUid) drawCard(g, c, cardRects.get(c.uid()));
         drawPiles(g, v, me, opp);
         drawHeader(g, v, me, opp);
         drawChain(g, v);
@@ -220,7 +222,8 @@ public final class DuelScreen extends Screen {
         for (int p = 0; p < 2; p++) {
             boolean mine = p == me;
             int player = p;
-            List<CardView> hand = v.cards().stream().filter(c -> c.zone() == ZoneType.HAND && c.controller() == player)
+            List<CardView> hand = mine && showingPartnerHand(v) ? duel.partnerHand()
+                    : v.cards().stream().filter(c -> c.zone() == ZoneType.HAND && c.controller() == player)
                     .sorted(Comparator.comparingInt(CardView::uid)).toList();
             for (int i = 0; i < hand.size(); i++) cardRects.put(hand.get(i).uid(), layout.handCard(mine, i, hand.size()));
             v.cards().stream().filter(c -> c.zone() == ZoneType.DECK && c.controller() == player)   // Decks retournés
@@ -467,6 +470,9 @@ public final class DuelScreen extends Screen {
         List<CardView> partner = duel.partnerHand();
         int x = 6, y = layout.actionArea.y() - 24;                       // au-dessus des boutons d'action
         g.text(font, Component.translatable("ygocraft.ui.partner_hand", partner.size()).getString(), x, y - 10, 0xFFA0A8B8, false);
+        // bouton : la main du bas montre ma main ou celle du partenaire (lecture seule)
+        buttons.add(new UiButton(new Rect(x, y - 24, 110, 12), Component.translatable(viewPartnerHand
+                ? "ygocraft.ui.view_my_hand" : "ygocraft.ui.view_partner_hand"), () -> viewPartnerHand = !viewPartnerHand));
         for (int i = 0; i < partner.size(); i++) {
             int cx = x + i * 16;
             g.fill(cx, y, cx + 14, y + 20, 0xFF2A3348);
@@ -480,6 +486,13 @@ public final class DuelScreen extends Screen {
     }
 
     private final Map<Integer, Rect> partnerHandRects = new HashMap<>();
+    /** 2v2 : la main affichée en bas est celle du partenaire (lecture seule : ses cartes n'ont aucune action). */
+    private boolean viewPartnerHand;
+
+    private boolean showingPartnerHand(DuelView v) { return viewPartnerHand && v.isTag(); }
+
+    /** Pour les tests : bascule la main affichée en 2v2. */
+    public void testTogglePartnerHand() { viewPartnerHand = !viewPartnerHand; }
 
     /** Pour les tests : nombre de cartes affichées dans la main du partenaire. */
     public int testPartnerHandShown() { return partnerHandRects.size(); }

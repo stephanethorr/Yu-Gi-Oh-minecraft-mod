@@ -65,6 +65,7 @@ public final class ClientDuelState {
                 view = partner.isEmpty() ? s.view() : withoutPartnerHand(s.view());
                 byUid.clear();
                 for (CardView c : view.cards()) byUid.put(c.uid(), c);
+                for (CardView c : partnerHand) byUid.put(c.uid(), c);         // détail au survol quand on regarde sa main
                 pendingAnimations.addAll(s.events());
                 for (DuelEvent ev : s.events()) { eventLog.addLast(ev); if (eventLog.size() > 256) eventLog.removeFirst(); }
                 return true;

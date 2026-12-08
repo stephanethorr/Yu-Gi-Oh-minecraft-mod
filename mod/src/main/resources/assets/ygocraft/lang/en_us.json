@@ -42,6 +42,8 @@
   "ygocraft.option.coin_keep_heads": "Keep: Heads",
   "ygocraft.option.coin_keep_tails": "Keep: Tails",
   "ygocraft.option.coin_redo": "Redo the toss",
+  "ygocraft.ui.view_partner_hand": "Show partner's hand",
+  "ygocraft.ui.view_my_hand": "Show my hand",
   "ygocraft.ui.action.activate.shuffle": "Shuffle (300 LP)",
   "ygocraft.ui.action.activate.mummy": "Summon Zombie",
   "ygocraft.select.shuffle_deck": "Which Deck to shuffle?",
