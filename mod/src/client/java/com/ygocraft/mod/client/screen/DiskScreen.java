@@ -56,9 +56,11 @@ public final class DiskScreen extends Screen {
 
     /** « Alice vs Bob · tour 3 » (en 2v2, les noms des camps sont déjà « A & B »). */
     private Component duelLabel(Message.DiskDuel d, int w) {
+        String key = d.tag() ? "ygocraft.disk.duel_row_tag" : "ygocraft.disk.duel_row";
+        int room = w - 12 - font.width(Component.translatable(key, "…", d.turn()));   // place laissée aux noms
         String names = String.join(" vs ", d.names());
-        return Component.translatable(d.tag() ? "ygocraft.disk.duel_row_tag" : "ygocraft.disk.duel_row",
-                font.plainSubstrByWidth(names, w - 70), d.turn());
+        if (font.width(names) > room) names = font.plainSubstrByWidth(names, Math.max(0, room - font.width("…"))) + "…";
+        return Component.translatable(key, names, d.turn());
     }
 
     /** Calcule le cadre et la zone de la liste pour la taille d'écran actuelle. */
