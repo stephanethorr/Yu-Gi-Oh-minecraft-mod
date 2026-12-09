@@ -285,17 +285,17 @@ public final class DcrScripts {
 
         // Archfiend's Oath — Once per turn: You can pay 500 Life Points, then declare 1 card name; excavate the top card of
         // your Deck, and if it is the declared card, add it to your hand. Otherwise, send it to the Graveyard. (Nom déclaré
-        // à la résolution, comme Great Phantom Thief.)
+        // à l'activation, comme EDOPro.)
         add(r, new SimpleScript(22796548L, List.of(activate(),
                 EffectDefinition.builder("oath", EffectType.IGNITION).oncePerTurn()
-                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
-                        .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
+                        .cost(com.ygocraft.cards.mfc.MfcScripts.declareName(EffectParts.Cost.of(
+                                ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500))))
+                        .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty() && !ctx.allCardNames().isEmpty())
                         .resolve(ctx -> {
                             List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
                             List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
                             if (all.isEmpty() || deck.isEmpty()) return;
-                            String name = all.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name",
-                                    all.stream().map(c -> "card:" + c.id()).toList())).name();
+                            String name = all.get(ctx.costValue()).name();
                             CardInstance top = deck.getFirst();
                             ctx.reveal(top);
                             if (top.data.name().equals(name)) ctx.returnToHand(top);

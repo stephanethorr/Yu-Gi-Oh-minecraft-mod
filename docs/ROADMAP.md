@@ -709,6 +709,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   « choix conforme » (EDOPro relu). Reste dans LON : Ekibyo Drakmord (tours comptés à l'activation). CI : pré-versions
   « dernier-build » / « build-precedent » (lien fixe du .jar), ménage automatique des anciens artefacts et des Releases
   v* au-delà des 2 dernières (demande du propriétaire). Tests : `FidelityGapsTest` (2), `ReportedLonCardsTest` (+2).
+- 2026-12-09 (18 h) : priorité 1, suite (CI à vérifier par l'exécution suivante ; celle de 873ba69 est verte et le
+  lien fixe du .jar marche) : Kotodama et Fatal Abacus agissent sans chaîne (observateur d'un lot d'événements,
+  `EventListener.batch`) ; Mucus Yolk grandit par un déclencheur obligatoire de Standby Phase ; déclaration à
+  l'activation, visible par les deux joueurs (`Cost.declaring`, événement `Declared`, protocole 39) pour Tribe-Infecting
+  Virus, Great Phantom Thief et Archfiend's Oath ; Cobra Jar et Ominous Fortunetelling marqués « choix conforme ».
+  Tests : `FidelityGapsTest` (+6).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

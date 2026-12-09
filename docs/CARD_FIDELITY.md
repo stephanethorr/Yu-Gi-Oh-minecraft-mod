@@ -59,8 +59,8 @@ n'est plus proposé.
 
 ## Écarts restants (connus)
 
-- **Kotodama** : la destruction passe par un effet déclenché (l'adversaire pourrait y répondre), alors que la carte agit
-  sans chaîne. Le résultat (quels monstres sont détruits) est le bon.
+Aucun. Corrigé le 2026-12-09 : **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
+voit tout un lot d'événements à la fois (`EffectParts.EventListener.batch`) ; `FidelityGapsTest`.
 
 # Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)
 
@@ -257,11 +257,11 @@ Spirit's Invitation (monstres Spirit, 24d-4/5). Royal Oppression et Last Turn fa
 | Effet rapide utilisable par LES DEUX joueurs (800 LP payés par celui qui l'utilise) ; annule une Invocation Spéciale (procédure) ou un effet déclaré « Invoque Spécialement » ; activable directement en réponse | Royal Oppression |
 | Tout le reste au Cimetière (mains comprises), monstre du Deck choisi par l'adversaire, combat immédiat sans dommages, victoire / match nul au début de l'End Phase | Last Turn |
 
-Écarts connus (LOD, lot B) :
+Écarts connus (LOD, lot B) — **Fatal Abacus** corrigé le 2026-12-09 (effet continu sans chaîne, un montant par
+propriétaire pour un envoi simultané, comme EDOPro ; `FidelityGapsTest`) :
 
-- **Fatal Abacus** : effet déclenché (chaîne) au lieu d'un effet continu sans chaîne, comme Skull Invitation.
-- **Ominous Fortunetelling** : proposée au début de votre Standby Phase (déclencheur optionnel), pas à tout moment de
-  celle-ci.
+- **Ominous Fortunetelling** : choix conforme — proposée au début de votre Standby Phase, comme le déclencheur
+  d'EDOPro ; optionnelle (« You can use this effect »), alors qu'EDOPro la rend obligatoire.
 - **The Dragon's Bead** : « annule l'effet » est traité comme « annule l'activation » (le Piège est détruit dans les
   deux cas).
 - **Royal Oppression** : un effet qui Invoque Spécialement plus tard (« à la prochaine Standby Phase ») n'est pas
@@ -407,7 +407,7 @@ Lot C (24e-4, les 8 monstres FLIP et 17 monstres à effet) : `PgdBatchCTest` (28
 
 - **Kryuel** : le monstre à détruire est choisi avant le lancer de pièce (le moteur ne sait pas faire suivre un choix
   après un tirage au hasard dans le même effet) ; le résultat est le même.
-- **Cobra Jar** : les 500 dommages s'appliquent sans chaîne (comme la référence EDOPro).
+- **Cobra Jar** : choix conforme — les 500 dommages s'appliquent sans chaîne (comme la référence EDOPro).
 Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBatchCBisTest` (15 scénarios).
 
 | Mécanique ajoutée au moteur | Cartes |
@@ -419,11 +419,11 @@ Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBat
 | « Must be Special Summoned by … » : jamais Invoqué Spécialement autrement, même après (pas de résurrection) | Fushioh Richie (par Great Dezard) |
 | Magies et Pièges qui le ciblent annulés et détruits dès 1 victoire au combat ; Fushioh Richie dès 2 | Great Dezard |
 
-Écarts connus (PGD, lot C') :
+Écarts connus (PGD, lot C') — **Mucus Yolk** corrigé le 2026-12-09 : la hausse d'ATK passe par un déclencheur
+obligatoire de votre Standby Phase (chaîne), comme EDOPro ; `FidelityGapsTest` :
 
 - **Wandering Mummy** : les monstres sont mélangés au hasard (le joueur ne choisit pas leur nouvel ordre) ; pour
   l'adversaire, c'est identique.
-- **Mucus Yolk** : la hausse d'ATK s'applique sans chaîne au début de votre Standby Phase.
 Lot D (24e-5, 15 monstres à effet) : `PgdBatchDTest` (16 scénarios).
 
 | Règle particulière | Cartes testées |
@@ -732,8 +732,9 @@ Lot E (24f-6, 19 monstres à effet et FLIP) : `MfcBatchETest` (17 scénarios `Re
 
 Choix et écarts connus (MFC, lot E) :
 
-- **Tribe-Infecting Virus, Great Phantom Thief** : le Type / le nom sont déclarés à la résolution (EDOPro : à
-  l'activation).
+- **Tribe-Infecting Virus, Great Phantom Thief** : corrigé le 2026-12-09 — le Type / le nom sont déclarés à
+  l'activation (après le coût), comme EDOPro, et montrés aux deux joueurs (`Cost.declaring`, événement `Declared`,
+  protocole 39) ; `FidelityGapsTest`.
 - **Magical Merchant** : sans Magie ni Piège dans le Deck, rien ne se passe.
 - **Spell Canceller** : comme Jinzo, la règle s'applique même si l'effet du monstre est annulé par un autre effet.
 
@@ -815,7 +816,7 @@ Lot A' (24g-2-bis, Magies Rituelles et leurs monstres, Mustering of the Dark Sco
 
 Choix et écarts connus (DCR, lot A') :
 
-- **Archfiend's Oath** : le nom est déclaré à la résolution (EDOPro : à l'activation), comme Great Phantom Thief.
+- **Archfiend's Oath** : corrigé le 2026-12-09 — nom déclaré à l'activation, après les 500 LP (comme EDOPro).
 - **Shinato** : l'ATK d'origine est l'ATK imprimée (un effet qui change l'ATK d'origine n'est pas vu), comme Adhesion
   Trap Hole.
 

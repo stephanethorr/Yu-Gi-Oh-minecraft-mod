@@ -349,20 +349,26 @@ public final class PgdScripts {
 
         // Mucus Yolk — This card can attack your opponent's Life Points directly. Each time this card inflicts Battle Damage
         // to your opponent's Life Points, increase the ATK of this card by 1000 points during your next Standby Phase. The
-        // ATK increase lasts as long as this card remains face-up on the field. (Sans chaîne ; les compteurs suivent la
-        // carte tant qu'elle reste face recto sur le Terrain.)
+        // ATK increase lasts as long as this card remains face-up on the field. (Dommages comptés sans chaîne ; la hausse est
+        // un déclencheur obligatoire de votre Standby Phase, comme EDOPro ; les compteurs suivent la carte tant qu'elle
+        // reste face recto sur le Terrain.)
         add(r, new SimpleScript(70307656L, List.of(
                 EffectDefinition.builder("direct", EffectType.CONTINUOUS).restriction(RestrictionKind.CAN_ATTACK_DIRECTLY, Filters.self()).build(),
                 EffectDefinition.builder("yolk", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
                     CardInstance self = ctx.source();
                     if (e instanceof DuelEvent.BattleDamage b && b.sourceUid() == self.uid && b.player() == ctx.opponent() && b.amount() > 0)
                         ctx.setCardCounter(self, "yolk_pending", ctx.cardCounter(self, "yolk_pending") + 1);
-                    else if (e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller()
-                            && ctx.cardCounter(self, "yolk_pending") > 0) {
-                        ctx.setCardCounter(self, "yolk_atk", ctx.cardCounter(self, "yolk_atk") + 1000 * ctx.cardCounter(self, "yolk_pending"));
-                        ctx.setCardCounter(self, "yolk_pending", 0);
-                    }
                 }).build(),
+                EffectDefinition.builder("grow", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
+                                && ctx.state().turnPlayer() == ctx.controller() && faceUpOnField(ctx.source())
+                                && ctx.cardCounter(ctx.source(), "yolk_pending") > 0)
+                        .resolve(ctx -> {
+                            CardInstance self = ctx.source();
+                            if (!faceUpOnField(self)) return;
+                            ctx.setCardCounter(self, "yolk_atk", ctx.cardCounter(self, "yolk_atk") + 1000 * ctx.cardCounter(self, "yolk_pending"));
+                            ctx.setCardCounter(self, "yolk_pending", 0);
+                        }).build(),
                 EffectDefinition.builder("growth", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> ctx.cardCounter(ctx.source(), "yolk_atk"), ctx -> 0).build())));
 

@@ -49,6 +49,24 @@ public final class EffectParts {
         /** Paiement avec les cartes choisies (pour un coût avec {@link #choice}). */
         default void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { pay(ctx); }
 
+        /** Déclaration demandée à l'activation, après le choix du coût (null = aucune). Voir {@link #declaring}. */
+        default Declaration declaration(EffectContext ctx) { return null; }
+
+        /**
+         * « …, then declare 1 Type / 1 card name ; … » : le joueur déclare à l'activation (l'adversaire le voit avant de
+         * répondre) ; la résolution lit l'index choisi avec {@link EffectContext#costValue}.
+         */
+        static Cost declaring(Cost inner, String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public boolean tributes() { return inner.tributes(); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
+                public Declaration declaration(EffectContext ctx) { return new Declaration(promptKey, options.apply(ctx)); }
+            };
+        }
+
         /**
          * Coût « choisir N cartes parmi … puis payer avec elles ». {@code payWith} peut appeler
          * {@link EffectContext#setCostValue} (ex. ATK du monstre sacrifié pour Catapult Turtle).
@@ -94,6 +112,9 @@ public final class EffectParts {
     }
 
     public record CostChoice(String promptKey, java.util.List<com.ygocraft.engine.state.CardInstance> candidates, int min, int max) {}
+
+    /** Déclaration à l'activation : une option parmi {@code optionKeys} (clés de traduction ou « card:ID »). */
+    public record Declaration(String promptKey, java.util.List<String> optionKeys) {}
 
     /** Filtre de carte (cibles, effets de zone, auras). */
     @FunctionalInterface
@@ -419,7 +440,22 @@ public final class EffectParts {
      * Observateur sans chaîne : appelé pour chaque événement pendant que {@code ctx.source()} est face recto sur le Terrain
      * et que ses effets ne sont pas annulés (compteurs : Great Dezard, Mucus Yolk). Ne doit rien demander aux joueurs.
      */
-    public interface EventListener { void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e); }
+    public interface EventListener {
+        void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e);
+
+        /** Appelé une fois par lot d'événements arrivés ensemble ; par défaut, {@link #on} pour chacun. */
+        default void onAll(EffectContext ctx, List<com.ygocraft.engine.event.DuelEvent> events) {
+            for (com.ygocraft.engine.event.DuelEvent e : events) on(ctx, e);
+        }
+
+        /** Observateur qui réagit une seule fois à tout un lot (envois ou Invocations simultanés : Fatal Abacus, Kotodama). */
+        static EventListener batch(java.util.function.BiConsumer<EffectContext, List<com.ygocraft.engine.event.DuelEvent>> f) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { f.accept(ctx, List.of(e)); }
+                public void onAll(EffectContext ctx, List<com.ygocraft.engine.event.DuelEvent> events) { f.accept(ctx, events); }
+            };
+        }
+    }
 
     /** Effet appliqué après un combat où cette carte ({@code ctx.source()}) a été attaquée par {@code attacker}. */
     public interface AfterBeingAttacked { void apply(EffectContext ctx, CardInstance attacker); }

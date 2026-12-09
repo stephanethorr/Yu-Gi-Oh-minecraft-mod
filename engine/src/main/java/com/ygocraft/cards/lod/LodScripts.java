@@ -322,18 +322,18 @@ public final class LodScripts {
 
     static void registerBatchB(CardScriptRegistry r) {
         // Fatal Abacus — Each time 1 monster is sent from the field to the Graveyard, inflict 500 points of damage per card
-        // to the respective card owner's Life Points. (un seul déclenchement par envoi simultané, 500 par monstre)
+        // to the respective card owner's Life Points. (effet continu sans chaîne, comme EDOPro ; un envoi simultané : un
+        // seul montant par propriétaire, 500 par monstre)
         add(r, new SimpleScript(77910045L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("abacus", EffectType.TRIGGER)
-                        .when((ctx, e) -> faceUpOnField(ctx.source()) && monsterSentFromField(ctx, e) != null)
-                        .resolve(ctx -> {
+                EffectDefinition.builder("abacus", EffectType.CONTINUOUS)
+                        .onEvent(EffectParts.EventListener.batch((ctx, events) -> {
                             int[] perOwner = new int[2];
-                            for (DuelEvent e : ctx.recentEvents()) {
+                            for (DuelEvent e : events) {
                                 CardInstance c = monsterSentFromField(ctx, e);
                                 if (c != null) perOwner[c.owner]++;
                             }
                             for (int p = 0; p < 2; p++) if (perOwner[p] > 0) ctx.inflictDamage(p, 500 * perOwner[p]);
-                        }).build())));
+                        })).build())));
 
         // Life Absorbing Machine — During your Standby Phase, gain Life Points equal to half of the total Life Points you
         // paid during your last turn. (moitié arrondie au supérieur ; rien payé : pas d'effet)

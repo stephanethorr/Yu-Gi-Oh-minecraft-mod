@@ -70,4 +70,6 @@ public sealed interface DuelEvent {
     record TurnSkipped(int player) implements DuelEvent {}
     /** Dé à 6 faces lancé par un effet de {@code player}. */
     record DiceRolled(int player, int value) implements DuelEvent {}
+    /** Déclaration faite à l'activation (Type, nom de carte…), publique : {@code optionKey} comme une option de choix. */
+    record Declared(int player, String optionKey) implements DuelEvent {}
 }

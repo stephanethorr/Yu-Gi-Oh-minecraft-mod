@@ -648,13 +648,13 @@ public final class MfcScripts {
                         .restriction(RestrictionKind.NEGATE_BATTLE_VICTIMS, Filters.self()).build())));
 
         // Tribe-Infecting Virus — Discard 1 card from your hand and declare 1 Type of monster. Destroy all face-up monsters
-        // of the declared Type on the field. (Le Type est déclaré à la résolution.)
+        // of the declared Type on the field. (Le Type est déclaré à l'activation, après la défausse, comme EDOPro.)
         add(r, SimpleScript.of(33184167L, EffectDefinition.builder("virus", EffectType.IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
-                .cost(discardOne())
+                .cost(EffectParts.Cost.declaring(discardOne(), "ygocraft.select.declare_type", ctx -> raceKeys()))
                 .resolve(ctx -> {
-                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
+                    MonsterRace race = MonsterRace.values()[ctx.costValue()];
                     for (CardInstance m : List.copyOf(ctx.state().monstersOnField()))
-                        if (m.isFaceUp() && ctx.race(m) == MonsterRace.values()[race]) ctx.destroy(m);
+                        if (m.isFaceUp() && ctx.race(m) == race) ctx.destroy(m);
                 }).build()));
 
         // Magical Merchant — FLIP: Excavate cards from the top of your Deck until you excavate a Spell/Trap, then add that
@@ -681,13 +681,15 @@ public final class MfcScripts {
                 }).build()));
 
         // Great Phantom Thief — If this card inflicts battle damage to your opponent: Declare 1 card name; look at your
-        // opponent's hand, and if you do, discard all cards with that name in their hand.
+        // opponent's hand, and if you do, discard all cards with that name in their hand. (Nom déclaré à l'activation,
+        // comme EDOPro.)
         add(r, SimpleScript.of(10809984L, EffectDefinition.builder("thief", EffectType.TRIGGER).makesDiscard()
                 .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
                 .condition(ctx -> !ctx.allCardNames().isEmpty())
+                .cost(declareName(EffectParts.Cost.NONE))
                 .resolve(ctx -> {
                     List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
-                    int i = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name", all.stream().map(c -> "card:" + c.id()).toList());
+                    int i = ctx.costValue();
                     List<CardInstance> hand = List.copyOf(ctx.state().player(ctx.opponent()).hand());
                     ctx.selectRevealed("ygocraft.select.look_hand", hand, 0, 1);       // la main est montrée au joueur
                     for (CardInstance c : hand) if (c.data.name().equals(all.get(i).name())) ctx.discard(c);
@@ -1615,6 +1617,12 @@ public final class MfcScripts {
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                         && !m.to().isOnField() && remembered(ctx) != null)
                 .resolve(r).build();
+    }
+
+    /** « Declare 1 card name » à l'activation (après {@code inner}), parmi tous les noms du jeu ; index lu avec {@code ctx.costValue()}. */
+    public static EffectParts.Cost declareName(EffectParts.Cost inner) {
+        return EffectParts.Cost.declaring(inner, "ygocraft.select.declare_name",
+                ctx -> ctx.allCardNames().stream().map(c -> "card:" + c.id()).toList());
     }
 
     /** Coût « Défaussez 1 carte » (une autre carte que celle-ci). */

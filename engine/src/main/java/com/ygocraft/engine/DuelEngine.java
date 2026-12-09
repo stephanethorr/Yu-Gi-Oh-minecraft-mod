@@ -763,24 +763,38 @@ public final class DuelEngine {
         for (int t : a.targetUids()) if (candidates.stream().noneMatch(x -> x.uid == t)) return E_BAD_TARGETS;
         if (!e.targeting().setAllowed(ctx, a.targetUids().stream().map(state::card).toList())) return E_BAD_TARGETS;
 
-        // coût avec un choix : demandé AVANT toute modification du duel, puis l'activation est rejouée avec la réponse
+        // coût avec un choix, puis déclaration : demandés AVANT toute modification du duel ; l'activation est rejouée
+        // avec les réponses déjà données (dans l'ordre)
         List<CardInstance> costChosen = List.of();
+        int asked = 0;
         // (le coût peut dépendre des cibles : Skull Lair bannit autant de monstres que le Niveau de la cible)
-        EffectParts.CostChoice choice = e.cost().choice(new Ctx(c, player, a.targetUids().stream().map(state::card).toList()));
+        Ctx targeted = new Ctx(c, player, a.targetUids().stream().map(state::card).toList());
+        EffectParts.CostChoice choice = e.cost().choice(targeted);
         if (choice != null) {
-            if (pendingCostAnswer == null) {
+            if (activationAnswers.size() <= asked) {
                 pendingActivation = new Object[]{player, a};
                 List<Integer> uids = choice.candidates().stream().map(x -> x.uid).toList();
                 List<Long> shown = choice.candidates().stream().map(x -> visibleTo(player, x) ? x.data.id() : 0L).toList();
                 pendingSelect = new PendingDecision.SelectCards(player, choice.promptKey(), uids, shown, choice.min(), choice.max());
                 return null;
             }
-            for (int uid : pendingCostAnswer) {
-                if (choice.candidates().stream().noneMatch(x -> x.uid == uid)) { pendingCostAnswer = null; return E_BAD_SELECTION; }
+            for (int uid : activationAnswers.get(asked)) {
+                if (choice.candidates().stream().noneMatch(x -> x.uid == uid)) { activationAnswers.clear(); return E_BAD_SELECTION; }
             }
-            costChosen = pendingCostAnswer.stream().map(state::card).toList();
-            pendingCostAnswer = null;
+            costChosen = activationAnswers.get(asked++).stream().map(state::card).toList();
         }
+        EffectParts.Declaration declaration = e.cost().declaration(targeted);
+        int declared = -1;
+        if (declaration != null && !declaration.optionKeys().isEmpty()) {
+            if (activationAnswers.size() <= asked) {
+                pendingActivation = new Object[]{player, a};
+                pendingSelect = PendingDecision.SelectCards.option(player, declaration.promptKey(), declaration.optionKeys());
+                return null;
+            }
+            declared = activationAnswers.get(asked).getFirst();
+            if (declared < 0 || declared >= declaration.optionKeys().size()) { activationAnswers.clear(); return E_BAD_SELECTION; }
+        }
+        activationAnswers.clear();
 
         if (isTrigger) pendingTriggers.poll();
 
@@ -808,6 +822,10 @@ public final class DuelEngine {
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
         Ctx payCtx = new Ctx(c, player, targets).paying();
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
+        if (declared >= 0) {
+            payCtx.costValue = declared;
+            events.add(new DuelEvent.Declared(player, declaration.optionKeys().get(declared)));
+        }
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids(), incarnations);
         costValues.put(link.number(), payCtx.costValue);
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
@@ -913,7 +931,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> negatedVictims = new HashMap<>();   // détruit au combat, effets annulés : uid → incarnation
     private List<DuelEvent> procedureSummonEvents = List.of();      // Invocation par procédure en attente de sa position                       // Invocation par procédure : position à choisir (puis fenêtre)
     private Object[] pendingActivation;                       // {joueur, Action.Activate} en attente du choix de son coût
-    private List<Integer> pendingCostAnswer;
+    private final List<List<Integer>> activationAnswers = new ArrayList<>();   // réponses déjà données (coût, déclaration)
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
@@ -1147,11 +1165,13 @@ public final class DuelEngine {
             procedureSummonEvents = List.of();
             return null;
         }
-        if (pendingActivation != null) {                      // choix d'un coût : on rejoue l'activation avec la réponse
+        if (pendingActivation != null) {                      // choix d'un coût / déclaration : on rejoue l'activation
             Object[] pa = pendingActivation;
             pendingActivation = null;
-            pendingCostAnswer = List.copyOf(uids);
-            return activate((Integer) pa[0], (Action.Activate) pa[1]);
+            activationAnswers.add(List.copyOf(uids));
+            String err = activate((Integer) pa[0], (Action.Activate) pa[1]);
+            if (err != null) activationAnswers.clear();
+            return err;
         }
         answers.add(List.copyOf(uids));
         continueResolving();
@@ -1692,7 +1712,7 @@ public final class DuelEngine {
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.listener() == null) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
-                for (DuelEvent ev : happened) e.listener().on(ctx, ev);
+                e.listener().onAll(ctx, happened);
             }
         }
         Set<String> queued = new HashSet<>();

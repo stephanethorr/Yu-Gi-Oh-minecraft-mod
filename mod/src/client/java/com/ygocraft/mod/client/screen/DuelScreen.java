@@ -1812,6 +1812,9 @@ public final class DuelScreen extends Screen {
                 case com.ygocraft.engine.event.DuelEvent.DiceRolled d ->
                         floating.add(new FloatingText(Component.translatable("ygocraft.ui.dice", d.value()).getString(),
                                 width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
+                case com.ygocraft.engine.event.DuelEvent.Declared q ->            // Type / nom déclaré à l'activation
+                        floating.add(new FloatingText(optionLabel(q.optionKey()).getString(),
+                                width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
                 case com.ygocraft.engine.event.DuelEvent.CoinTossed c ->
                         floating.add(new FloatingText(Component.translatable(c.heads() ? "ygocraft.option.heads" : "ygocraft.option.tails").getString(),
                                 width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));

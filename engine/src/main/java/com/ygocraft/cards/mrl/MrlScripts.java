@@ -92,11 +92,9 @@ public final class MrlScripts {
                                 && m.to() == ZoneType.GRAVEYARD && ctx.previousCardCounter(ctx.source(), "flipped") == 1)
                         .resolve(MrlScripts::cretinRevival).build())));
         // Kotodama : face-up monsters with the same name on the field are destroyed (the newly face-up ones; all of
-        // them if they arrived at the same time).
-        add(r, SimpleScript.of(19406822L, EffectDefinition.builder("same_name", EffectType.TRIGGER)
-                .when((ctx, e) -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()
-                        && !kotodamaVictims(ctx, List.of(e)).isEmpty())
-                .resolve(ctx -> kotodamaVictims(ctx, ctx.recentEvents()).forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
+        // them if they arrived at the same time). (Effet continu sans chaîne, comme EDOPro.)
+        add(r, SimpleScript.of(19406822L, EffectDefinition.builder("same_name", EffectType.CONTINUOUS)
+                .onEvent(EffectParts.EventListener.batch((ctx, events) -> kotodamaVictims(ctx, events).forEach(ctx::destroy))).build()));
         // Weather Report — FLIP: Destroys all of your opponent's face-up "Swords of Revealing Light". If one is destroyed,
         // you can perform your Battle Phase twice this turn (or your next turn, if activated during your opponent's turn).
         add(r, SimpleScript.of(72053645L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
