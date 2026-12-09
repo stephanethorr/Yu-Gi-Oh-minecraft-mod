@@ -2827,9 +2827,9 @@ public final class DuelEngine {
     /** Piège face recto avec cette règle (Imperial Order…), et lui-même non annulé (Jinzo, Metal Detector). */
     private boolean trapRuleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap() || trapsNegated(src)) continue;
-            for (EffectDefinition e : effectsOf(src))
-                if (e.restriction() != null && e.restriction().kind() == kind) return true;
+            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap()) continue;
+            for (EffectDefinition e : effectsOf(src))       // trapsNegated (coûteux) seulement si la règle correspond
+                if (e.restriction() != null && e.restriction().kind() == kind && !trapsNegated(src)) return true;
         }
         return false;
     }
@@ -2874,10 +2874,11 @@ public final class DuelEngine {
     private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
-            // Jinzo l'emporte sur Skill Drain (Skill Drain est un Piège) : sa propre vérification évite aussi la boucle
-            if (kind != EffectParts.RestrictionKind.NEGATE_TRAPS && skillDrained(src)) continue;
             for (EffectDefinition e : effectsOf(src))
-                if (e.restriction() != null && e.restriction().kind() == kind) return true;
+                // Jinzo l'emporte sur Skill Drain (un Piège) : ne pas le vérifier pour NEGATE_TRAPS évite aussi la boucle ;
+                // skillDrained (coûteux) seulement pour une carte qui porte la règle
+                if (e.restriction() != null && e.restriction().kind() == kind
+                        && (kind == EffectParts.RestrictionKind.NEGATE_TRAPS || !skillDrained(src))) return true;
         }
         return false;
     }

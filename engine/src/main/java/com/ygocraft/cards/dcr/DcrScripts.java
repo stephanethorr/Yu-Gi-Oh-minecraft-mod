@@ -487,9 +487,6 @@ public final class DcrScripts {
             new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(), Attribute.LIGHT,
                     MonsterRace.BEAST, 2, 0, 1000), "");
 
-    /** Les 5 cartes de Dark Scorpion Combination : Don Zaloog, Cliff, Chick, Gorg, Meanae. */
-    static final List<Long> SCORPION_FIVE = List.of(DON_ZALOOG, 6967870L, 61587183L, 48768179L, 74153887L);
-
     static void registerBatchBBis(CardScriptRegistry r) {
         // ------------------------------------------------------------------ Piège Continu
 
@@ -629,11 +626,14 @@ public final class DcrScripts {
         return n;
     }
 
-    /** Les 5 cartes de Dark Scorpion Combination face recto chez vous (une de chaque, au plus). */
+    /** Les 5 cartes de Dark Scorpion Combination, par nom : CardTextAuditTest rattache un identifiant au code qui le suit. */
+    static final List<String> SCORPION_FIVE = List.of("Don Zaloog", "Dark Scorpion - Cliff the Trap Remover",
+            "Dark Scorpion - Chick the Yellow", "Dark Scorpion - Gorg the Strong", "Dark Scorpion - Meanae the Thorn");
+
     private static List<CardInstance> scorpionFive(EffectContext ctx) {
         List<CardInstance> out = new java.util.ArrayList<>();
-        for (long id : SCORPION_FIVE)
-            ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && m.data.id() == id).findFirst().ifPresent(out::add);
+        for (String name : SCORPION_FIVE)
+            ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && m.data.name().equals(name)).findFirst().ifPresent(out::add);
         return out;
     }
 
