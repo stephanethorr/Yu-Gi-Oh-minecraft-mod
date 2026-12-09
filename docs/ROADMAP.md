@@ -340,7 +340,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24e-6 : bilan PGD — `PgdScriptCoverageTest` (toutes les cartes à effet ont un script), « pgd » dans les
                   50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites conseillée (`docs/banlists/after-pgd.md`
                   + config serveur), pré-version
-        - [ ] 24f : Magician's Force (MFC) — 108 cartes, 94 à scripter (liste : `docs/worklists/mfc.md`), découpée :
+        - [x] 24f : Magician's Force (MFC) — 108 cartes, 94 à scripter (liste : `docs/worklists/mfc.md`), découpée :
             - [x] 24f-1 : données importées (workflow « Import d'extension », branche `import/mfc-4`, fusion en avance
                   rapide) ; booster dans `SealedBoosters.BUNDLED` ; MFC reste verrouillée (`SetCompleteness`)
             - [x] 24f-2 : lot A — les 27 Magies (Continues, Équipement, Normales, Jeu-Rapide, Rituelle White Dragon Ritual
@@ -368,20 +368,20 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Combination Attack passent en 24f-4-bis
             - [x] 24f-4-bis : Union Rider (prend une Union adverse et s'en équipe), Frontline Base, Formation Union,
                   Combination Attack (l'Union redevient un monstre, le monstre peut attaquer encore) + tests
-            - [ ] 24f-5 : compteurs de Magie (posés quand une Magie se résout, visibles sur la carte, retirés comme coût)
+            - [x] 24f-5 : compteurs de Magie (posés quand une Magie se résout, visibles sur la carte, retirés comme coût)
                   + Skilled White / Dark Magician, Apprentice Magician, Breaker the Magical Warrior, Royal Magical Library,
                   Magical Marionette, Magical Plant Mandragola, Armor Exe, Mega Ton Magical Cannon, Pitch-Black Power
                   Stone, Anti-Spell, Exhausting Spell, Miracle Restoring + tests
-            - [ ] 24f-6 : lot E — les autres monstres à effet et FLIP + tests ; redécoupé le 2026-12-09 : 19 cartes ici
+            - [x] 24f-6 : lot E — les autres monstres à effet et FLIP + tests ; redécoupé le 2026-12-09 : 19 cartes ici
                   (Dark Magician Girl, Decayed Commander, Giant Orc, D.D. Crazy Beast, Spell Canceller, Old Vindictive
                   Magician, Des Koala, Dark Cat with White Tail, Amazoness Paladin / Tiger / Blowpiper, Ultimate Obedient
                   Fiend, Tribe-Infecting Virus, Magical Merchant, Dimension Jar, Great Phantom Thief, Pixie Knight, Dark
                   Scorpion - Cliff the Trap Remover) ; les 8 qui demandent une mécanique nouvelle passent en 24f-6-bis
-            - [ ] 24f-6-bis : Neko Mane King (fin du tour), Chaos Command Magician (effet de monstre qui le cible
+            - [x] 24f-6-bis : Neko Mane King (fin du tour), Chaos Command Magician (effet de monstre qui le cible
                   annulé), Cat's Ear Tribe (ATK d'origine 200), Magical Scientist (Fusion renvoyée à la fin du tour),
                   Helping Robo for Combat (pioche puis choix), Amazoness Fighter / Swords Woman (dommages de combat annulés
                   / renvoyés), Roulette Barrel (choix après un lancer de dé) + tests
-            - [ ] 24f-7 : bilan MFC — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
+            - [x] 24f-7 : bilan MFC — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-mfc.md` + config serveur), pré-version
         - [ ] 24g : Dark Crisis (DCR)
         - [ ] 24h : Invasion of Chaos (IOC)
@@ -643,6 +643,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   extensions, liste conseillée `docs/banlists/after-mfc.md` (Magical Scientist interdite ; Breaker the Magical Warrior
   et Tribe-Infecting Virus limitées) reprise dans `server.default.json` et `server.example.json` (`ServerConfigTest`).
   Le tag de pré-version sera poussé quand la CI de ce commit sera verte.
+- 2026-12-09 (9 h 55) : 24f-5, 24f-6, 24f-6-bis, 24f-7 cochées : MFC terminée (commit d8d39c4 ; son run n'a échoué que
+  sur le test client « Images de secours » d'une autre session, corrigé par 445d7e1 dont la CI, qui contient d8d39c4, est
+  verte). Pré-version v0.1.0-alpha.53. Liste conseillée : `docs/banlists/after-mfc.md`. Prochaine étape : 24g (DCR) ;
+  ses données ont déjà été importées dans la branche `import/dcr-5` (workflow lancé par une autre session).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
