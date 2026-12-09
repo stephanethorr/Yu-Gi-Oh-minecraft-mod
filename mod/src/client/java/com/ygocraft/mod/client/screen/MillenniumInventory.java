@@ -68,6 +68,14 @@ public final class MillenniumInventory {
         return new int[]{c[0] + SLOT - 6, c[1] + 1, 5};
     }
 
+    /** Bouton œil, en haut à droite du cadre du joueur : affiche / masque l'onglet des emplacements. */
+    static int[] eyeButton(Screen screen) {
+        int[] p = WalletHud.panel(screen);
+        return new int[]{p[0] + 64, p[1] + 9, 11, 8};
+    }
+
+    private static boolean tabShown() { return com.ygocraft.mod.client.ClientConfig.current().millenniumTab(); }
+
     static int[] questBox() { return new int[]{4, 4, QUEST_BOX}; }
 
     static int[] questRow(int i) { return new int[]{4, 4 + QUEST_BOX + 4 + 14 + i * ROW_H, PANEL_W, ROW_H - 2}; }
@@ -80,6 +88,12 @@ public final class MillenniumInventory {
 
     private static boolean allowClick(Screen screen, MouseButtonEvent event) {
         double x = event.x(), y = event.y();
+        if (in(eyeButton(screen), x, y)) {
+            var cfg = com.ygocraft.mod.client.ClientConfig.current();
+            com.ygocraft.mod.client.ClientConfig.save(cfg.withMillenniumTab(!cfg.millenniumTab()));
+            ClientFx.click();
+            return false;
+        }
         List<Item> revealed = ClientMillennium.revealed();
         if (!revealed.isEmpty() && in(questBox(), x, y)) { questsOpen = !questsOpen; ClientFx.click(); return false; }
         if (questsOpen && !revealed.isEmpty()) {
@@ -95,7 +109,7 @@ public final class MillenniumInventory {
             int[] r = questRow(revealed.size() - 1);
             if (x < r[0] + r[2] && y < r[1] + r[3]) return false;      // clic dans la liste : rien derrière
         }
-        for (Item item : Item.values()) {
+        for (Item item : tabShown() ? Item.values() : new Item[0]) {
             boolean secret = !ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item);
             if (!secret && in(toggle(screen, item.ordinal()), x, y)) {
                 YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.TOGGLE_VISIBLE, item.ordinal()));
@@ -116,15 +130,22 @@ public final class MillenniumInventory {
         if (!ClientMillennium.known()) return;
         Font font = Minecraft.getInstance().font;
         g.nextStratum();
-        drawTab(g, screen);
-        for (Item item : Item.values()) drawSlot(g, screen, item);
+        drawEye(g, screen, in(eyeButton(screen), mx, my));
+        if (tabShown()) {
+            drawTab(g, screen);
+            for (Item item : Item.values()) drawSlot(g, screen, item);
+        }
         List<Item> revealed = ClientMillennium.revealed();
         if (!revealed.isEmpty()) {                                     // quêtes secrètes : rien avant la première réussite
             drawQuestBox(g, font);
             if (questsOpen) drawQuests(g, font, mx, my, revealed);
         }
         // infobulle d'une bulle survolée
-        for (Item item : Item.values()) {
+        if (in(eyeButton(screen), mx, my)) {
+            tooltip(g, screen, font, mx, my, List.of(Component.translatable(tabShown() ? "ygocraft.millennium.tab_hide" : "ygocraft.millennium.tab_show")));
+            return;
+        }
+        for (Item item : tabShown() ? Item.values() : new Item[0]) {
             boolean secret = !ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item);
             if (!secret && in(toggle(screen, item.ordinal()), mx, my)) {
                 tooltip(g, screen, font, mx, my, List.of(Component.translatable(ClientMillennium.shownBehind(item)
@@ -163,6 +184,27 @@ public final class MillenniumInventory {
             int w = (int) Math.round(Math.sqrt(r * r - dy * dy + 0.5 * r));
             g.fill(cx - w, cy + dy, cx + w, cy + dy + 1, color);
         }
+    }
+
+    /** Petit œil (amande + pupille), doré si l'onglet est affiché, gris sinon. */
+    private static void drawEye(GuiGraphicsExtractor g, Screen screen, boolean hover) {
+        int[] e = eyeButton(screen);
+        int x = e[0], y = e[1];
+        boolean on = tabShown();
+        int line = on ? (hover ? GOLD_LIGHT : GOLD) : (hover ? 0xFFB0B0B0 : 0xFF7A7A7A), iris = on ? 0xFF1B1430 : 0xFF3A3A3A;
+        g.fill(x + 3, y, x + 8, y + 1, line);                         // paupière haute
+        g.fill(x + 1, y + 1, x + 3, y + 2, line);
+        g.fill(x + 8, y + 1, x + 10, y + 2, line);
+        g.fill(x, y + 2, x + 1, y + 4, line);                          // coins
+        g.fill(x + 10, y + 2, x + 11, y + 4, line);
+        g.fill(x + 1, y + 4, x + 3, y + 5, line);                      // paupière basse
+        g.fill(x + 8, y + 4, x + 10, y + 5, line);
+        g.fill(x + 3, y + 5, x + 8, y + 6, line);
+        g.fill(x + 1, y + 2, x + 10, y + 4, on ? 0xFFF3E6C4 : 0xFFBDBDBD);   // blanc de l'œil
+        g.fill(x + 1, y + 2, x + 3, y + 4, on ? 0xFFF3E6C4 : 0xFFBDBDBD);
+        g.fill(x + 4, y + 1, x + 7, y + 5, iris);                      // iris
+        g.fill(x + 5, y + 2, x + 6, y + 3, on ? 0xFFFFD54F : 0xFF9A9A9A);    // reflet
+        g.fill(x + 5, y + 6, x + 6, y + 8, line);                      // larme de l'oudjat
     }
 
     /** Onglet au style des panneaux de Minecraft (gris clair, bord noir, biseau clair / sombre). */

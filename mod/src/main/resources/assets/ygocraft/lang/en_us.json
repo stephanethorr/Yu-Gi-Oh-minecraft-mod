@@ -817,5 +817,7 @@
   "ygocraft.millennium.charged": "%s is activated!",
   "ygocraft.millennium.active": "Activated",
   "ygocraft.millennium.uncharged": "Uncharged: click with 1 Orichalcum to activate it",
-  "effect.ygocraft.no_fall_damage": "No Fall Damage"
+  "effect.ygocraft.no_fall_damage": "No Fall Damage",
+  "ygocraft.millennium.tab_hide": "Hide the Millennium slots",
+  "ygocraft.millennium.tab_show": "Show the Millennium slots"
 }

@@ -817,5 +817,7 @@
   "ygocraft.millennium.charged": "%s est activé !",
   "ygocraft.millennium.active": "Activé",
   "ygocraft.millennium.uncharged": "Déchargé : clic avec 1 Orichalque pour l'activer",
-  "effect.ygocraft.no_fall_damage": "Pas de dégâts de chute"
+  "effect.ygocraft.no_fall_damage": "Pas de dégâts de chute",
+  "ygocraft.millennium.tab_hide": "Masquer les emplacements du Millénium",
+  "ygocraft.millennium.tab_show": "Afficher les emplacements du Millénium"
 }

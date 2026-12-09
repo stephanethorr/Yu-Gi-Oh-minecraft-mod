@@ -140,6 +140,16 @@ class MillenniumTest {
     }
 
     @Test
+    void slotsTabSettingIsSavedAndShownByDefault() {
+        var d = com.ygocraft.core.settings.ClientSettings.DEFAULT;
+        assertTrue(d.millenniumTab());
+        var hidden = com.ygocraft.core.settings.ClientSettings.parse(d.withMillenniumTab(false).toJson());
+        assertFalse(hidden.millenniumTab());
+        assertTrue(hidden.withPixelArt(false).withMillenniumTab(true).millenniumTab());
+        assertTrue(com.ygocraft.core.settings.ClientSettings.parse("{}").millenniumTab());   // ancien fichier
+    }
+
+    @Test
     void protocolRoundTrip() {
         var a = new Message.MillenniumAction(Message.MillenniumOp.SLOT_CLICK, 3);
         assertEquals(a, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(a)));

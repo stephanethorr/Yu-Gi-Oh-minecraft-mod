@@ -910,6 +910,11 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
         ctx.waitTicks(20);
         ctx.takeScreenshot("60_millenium_inventaire_bulles");
+        // bouton œil : masque seulement l'onglet (réglage client), sans toucher aux objets
+        ctx.runOnClient(mc -> com.ygocraft.mod.client.ClientConfig.save(com.ygocraft.mod.client.ClientConfig.current().withMillenniumTab(false)));
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("60_millenium_inventaire_onglet_masque");
+        ctx.runOnClient(mc -> com.ygocraft.mod.client.ClientConfig.save(com.ygocraft.mod.client.ClientConfig.current().withMillenniumTab(true)));
         com.ygocraft.mod.client.screen.MillenniumInventory.testSetQuestsOpen(true);
         ctx.waitTicks(5);
         ctx.takeScreenshot("60_millenium_inventaire_quetes");
