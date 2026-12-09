@@ -750,5 +750,8 @@
   "ygocraft.select.earthshaker": "Earthshaker: choose an Attribute",
   "ygocraft.select.earthshaker_opponent": "Earthshaker: choose the Attribute whose face-up monsters are destroyed",
   "ygocraft.select.shallow_grave": "The Shallow Grave: choose 1 monster in your Graveyard to Special Summon face-down",
-  "ygocraft.select.inspection": "Inspection: card looked at in your opponent's hand"
+  "ygocraft.select.inspection": "Inspection: card looked at in your opponent's hand",
+  "block.ygocraft.orichalcum_ore": "Orichalcum Ore",
+  "item.ygocraft.orichalcum_powder": "Orichalcum Powder",
+  "item.ygocraft.orichalcum": "Orichalcum"
 }

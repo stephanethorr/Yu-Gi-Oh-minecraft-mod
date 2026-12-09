@@ -63,7 +63,7 @@ public final class ServerConfigParser {
         List<String> categories = new ArrayList<>(strings(bo, "allowed_categories"));
         if (categories.isEmpty()) categories.add("classic");
         ServerConfig.Boosters boosters = new ServerConfig.Boosters(bool(bo, "shop_enabled", true), List.copyOf(categories),
-                strings(bo, "disabled"), chance(bo, "chest_booster_chance", 0.5, w));
+                strings(bo, "disabled"), chance(bo, "chest_booster_chance", 0.55, w));
 
         JsonObject du = obj(root, "duel");
         int range = positive(du, "duel_disk_max_range", 15, w);

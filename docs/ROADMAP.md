@@ -110,7 +110,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 21b. [x] **Boosters scellés dans les coffres** : objet « Booster scellé » (un par booster défini + un « Booster
         aléatoire » qui tire dans le pool de toutes les extensions débloquées, mêmes taux), clic droit = même écran
         d'ouverture animée que la boutique, cartes ajoutées à la collection. Ajout à TOUTES les tables de loot de
-        coffres (vanilla, autres mods, datapacks : toute table `chests/…`), 1 chance sur 2 d'y trouver un booster, tiré
+        coffres (vanilla, autres mods, datapacks : toute table `chests/…`), 55 % de chances d'y trouver un booster, tiré
         parmi les boosters dont l'extension est débloquée sur le serveur (jamais une extension future) — le choix se
         fait à l'ouverture du coffre côté serveur. Tests (tirage, déblocage, booster aléatoire) + capture.
 21c. [x] **Détail des cartes dans l'éditeur de deck et la boutique** : survoler une carte de la collection (le clic l'ajoute

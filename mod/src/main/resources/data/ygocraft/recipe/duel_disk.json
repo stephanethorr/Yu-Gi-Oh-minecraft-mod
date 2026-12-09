@@ -5,12 +5,13 @@
     "I": "minecraft:iron_ingot",
     "B": "minecraft:iron_bars",
     "R": "minecraft:redstone",
-    "L": "minecraft:leather"
+    "L": "minecraft:leather",
+    "O": "ygocraft:orichalcum"
   },
   "pattern": [
     "IBI",
     "LRL",
-    " I "
+    "OI "
   ],
   "result": {
     "id": "ygocraft:duel_disk"

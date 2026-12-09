@@ -41,6 +41,9 @@ public final class YgoCreativeTab {
                         for (SealedBoosters.Bundled b : SealedBoosters.BUNDLED)        // un booster de chaque extension
                             out.accept(SealedBoosterItem.create(b.id(), Component.translatable("item.ygocraft.sealed_booster.named", b.setName())));
                         out.accept(YgoItems.PORTABLE_SHOP);
+                        out.accept(YgoBlocks.ORICHALCUM_ORE_ITEM);
+                        out.accept(YgoItems.ORICHALCUM_POWDER);
+                        out.accept(YgoItems.ORICHALCUM);
                     })
                     .build());
 

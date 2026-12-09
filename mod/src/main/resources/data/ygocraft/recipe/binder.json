@@ -1,7 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "ingredients": ["minecraft:book", "minecraft:leather", "minecraft:gold_ingot"],
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:leather",
+    "minecraft:gold_ingot",
+    "ygocraft:orichalcum"
+  ],
   "result": {
     "id": "ygocraft:binder"
   }

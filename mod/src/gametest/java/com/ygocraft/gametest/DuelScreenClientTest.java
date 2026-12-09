@@ -676,6 +676,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 return n;
             });
             if (recipes != 4) throw new AssertionError("Recettes YGOCraft chargées : " + recipes + "/4");
+            orichalcumSection(world);
             if (!net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(
                     net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "main")))
                 throw new AssertionError("Onglet créatif YGOCraft absent");
@@ -847,6 +848,32 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
      * Partage de decks : un code exporté se réimporte (copie du deck), un code avec des cartes non possédées est
      * refusé sans rien créer, la commande /ygo deck existe (share / accept / import).
      */
+    /** Orichalque : recettes, pioche en fer minimum, drop de poudre, filons présents dans l'Overworld. */
+    private static void orichalcumSection(TestSingleplayerContext world) {
+        String err = world.getServer().computeOnServer(server -> {
+            var level = server.overworld();
+            var ore = com.ygocraft.mod.block.YgoBlocks.ORICHALCUM_ORE.defaultBlockState();
+            for (String r : new String[]{"orichalcum", "duel_disk", "binder", "duel_table", "trade_table", "portable_shop"})
+                if (server.getRecipeManager().byKey(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.RECIPE,
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", r))).isEmpty()) return "recette absente : " + r;
+            if (new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE_PICKAXE).isCorrectToolForDrops(ore))
+                return "le minerai se récolte à la pioche en pierre";
+            var iron = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_PICKAXE);
+            if (!iron.isCorrectToolForDrops(ore)) return "le minerai ne se récolte pas à la pioche en fer";
+            var drops = net.minecraft.world.level.block.Block.getDrops(ore, level, net.minecraft.core.BlockPos.ZERO, null, null, iron);
+            if (drops.isEmpty() || drops.stream().anyMatch(s -> s.getItem() != com.ygocraft.mod.item.YgoItems.ORICHALCUM_POWDER))
+                return "drop du minerai : " + drops;
+            var placed = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.PLACED_FEATURE)
+                    .get(net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "ore_orichalcum"));
+            if (placed.isEmpty()) return "placed_feature ore_orichalcum absente";
+            var plains = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.BIOME)
+                    .getOrThrow(net.minecraft.world.level.biome.Biomes.PLAINS).value();
+            if (!plains.getGenerationSettings().hasFeature(placed.get().value())) return "filons absents des plaines";
+            return null;
+        });
+        if (err != null) throw new AssertionError("Orichalque : " + err);
+    }
+
     private static void deckShareSection(TestSingleplayerContext world) {
         String result = world.getServer().computeOnServer(server -> {
             var pl = server.getPlayerList().getPlayers().getFirst();

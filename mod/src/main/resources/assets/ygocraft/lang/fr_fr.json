@@ -750,5 +750,8 @@
   "ygocraft.select.earthshaker": "Earthshaker : choisissez un Attribut",
   "ygocraft.select.earthshaker_opponent": "Earthshaker : choisissez l'Attribut dont les monstres face recto sont détruits",
   "ygocraft.select.shallow_grave": "The Shallow Grave : choisissez 1 monstre de votre Cimetière à Invoquer face verso",
-  "ygocraft.select.inspection": "Inspection : carte regardée dans la main adverse"
+  "ygocraft.select.inspection": "Inspection : carte regardée dans la main adverse",
+  "block.ygocraft.orichalcum_ore": "Minerai d'Orichalque",
+  "item.ygocraft.orichalcum_powder": "Poudre d'Orichalque",
+  "item.ygocraft.orichalcum": "Orichalque"
 }

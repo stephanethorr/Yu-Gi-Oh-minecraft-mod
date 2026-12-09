@@ -4,12 +4,13 @@
   "key": {
     "W": "minecraft:green_wool",
     "P": "#minecraft:planks",
-    "G": "minecraft:gold_ingot"
+    "G": "minecraft:gold_ingot",
+    "O": "ygocraft:orichalcum"
   },
   "pattern": [
     "WWW",
     "PGP",
-    "P P"
+    "POP"
   ],
   "result": {
     "id": "ygocraft:duel_table"

@@ -22,7 +22,11 @@ public final class YgoItems {
     public static final Item SEALED_BOOSTER = register("sealed_booster",
             new SealedBoosterItem(props("sealed_booster").stacksTo(16).rarity(Rarity.UNCOMMON)));
 
-    /** Boutique portable (émeraude + 8 boosters scellés quelconques) : la boutique sans PNJ. */
+    /** Poudre d'Orichalque (minerai) ; 4 poudres = 1 Orichalque, ingrédient de chaque recette du mod. */
+    public static final Item ORICHALCUM_POWDER = register("orichalcum_powder", new Item(props("orichalcum_powder")));
+    public static final Item ORICHALCUM = register("orichalcum", new Item(props("orichalcum").rarity(Rarity.UNCOMMON)));
+
+    /** Boutique portable (bloc d'émeraude + Orichalque + 7 boosters scellés quelconques) : la boutique sans PNJ. */
     public static final Item PORTABLE_SHOP = register("portable_shop",
             new PortableShopItem(props("portable_shop").stacksTo(1).rarity(Rarity.RARE)));
 

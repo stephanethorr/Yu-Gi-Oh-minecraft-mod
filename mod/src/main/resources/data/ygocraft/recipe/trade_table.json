@@ -4,12 +4,13 @@
   "key": {
     "W": "minecraft:red_wool",
     "P": "#minecraft:planks",
-    "E": "minecraft:emerald"
+    "E": "minecraft:emerald",
+    "O": "ygocraft:orichalcum"
   },
   "pattern": [
     "WWW",
     "PEP",
-    "P P"
+    "POP"
   ],
   "result": {
     "id": "ygocraft:trade_table"

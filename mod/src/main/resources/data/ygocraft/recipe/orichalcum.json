@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["ygocraft:orichalcum_powder", "ygocraft:orichalcum_powder", "ygocraft:orichalcum_powder", "ygocraft:orichalcum_powder"],
+  "result": {
+    "id": "ygocraft:orichalcum"
+  }
+}
