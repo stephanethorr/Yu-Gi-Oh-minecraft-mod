@@ -816,5 +816,6 @@
   "ygocraft.millennium.rule": "Duels of at least 3 turns, against players or duelists (not training)",
   "ygocraft.millennium.charged": "%s is activated!",
   "ygocraft.millennium.active": "Activated",
-  "ygocraft.millennium.uncharged": "Uncharged: click with 1 Orichalcum to activate it"
+  "ygocraft.millennium.uncharged": "Uncharged: click with 1 Orichalcum to activate it",
+  "effect.ygocraft.no_fall_damage": "No Fall Damage"
 }

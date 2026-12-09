@@ -180,7 +180,7 @@ public final class MillenniumService {
 
     private static EffectSpec spec(Millennium.Effect e) {
         return switch (e) {
-            case NO_FALL_DAMAGE -> null;                             // géré par ALLOW_DAMAGE
+            case NO_FALL_DAMAGE -> new EffectSpec(com.ygocraft.mod.effect.YgoEffects.NO_FALL_DAMAGE, 0);   // icône ; ALLOW_DAMAGE annule la chute
             case SATURATION -> new EffectSpec(MobEffects.SATURATION, 0);
             case FIRE_RESISTANCE -> new EffectSpec(MobEffects.FIRE_RESISTANCE, 0);
             case HASTE_II -> new EffectSpec(MobEffects.HASTE, 1);
@@ -197,7 +197,6 @@ public final class MillenniumService {
         int eq = profile.millenniumEquipped() & profile.millenniumCharged();     // déchargé : pas d'effet
         for (Item item : Item.values()) {
             EffectSpec s = spec(item.effect);
-            if (s == null) continue;
             MobEffectInstance cur = p.getEffect(s.effect());
             if ((eq & item.bit()) != 0) {
                 boolean ours = cur != null && cur.isInfiniteDuration() && cur.isAmbient();

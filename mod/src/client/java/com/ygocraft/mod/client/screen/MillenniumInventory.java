@@ -24,7 +24,8 @@ import java.util.Locale;
 /**
  * Inventaire de survie : les 7 emplacements des objets du Millénium (colonne au style Minecraft collée à gauche du
  * panneau, petit carré vert / gris en haut à droite de chacun = affiché ou non derrière le joueur) et la case « quêtes » dans le coin en haut à
- * gauche de l'écran (liste des quêtes, réclamer un objet débloqué). Le serveur revalide chaque clic.
+ * gauche de l'écran (liste des quêtes, réclamer un objet débloqué). Les quêtes sont secrètes : rien n'est montré
+ * (ni case, ni objet, ni progression) avant qu'une quête soit accomplie. Le serveur revalide chaque clic.
  */
 public final class MillenniumInventory {
     private MillenniumInventory() {}
@@ -79,21 +80,24 @@ public final class MillenniumInventory {
 
     private static boolean allowClick(Screen screen, MouseButtonEvent event) {
         double x = event.x(), y = event.y();
-        if (in(questBox(), x, y)) { questsOpen = !questsOpen; ClientFx.click(); return false; }
-        if (questsOpen) {
-            for (Item item : Item.values()) {
-                if (!in(questRow(item.ordinal()), x, y)) continue;
+        List<Item> revealed = ClientMillennium.revealed();
+        if (!revealed.isEmpty() && in(questBox(), x, y)) { questsOpen = !questsOpen; ClientFx.click(); return false; }
+        if (questsOpen && !revealed.isEmpty()) {
+            for (int row = 0; row < revealed.size(); row++) {
+                Item item = revealed.get(row);
+                if (!in(questRow(row), x, y)) continue;
                 if (ClientMillennium.claimable(item)) {
                     YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.CLAIM, item.ordinal()));
                     ClientFx.click();
                 }
                 return false;
             }
-            int[] r = questRow(Millennium.COUNT - 1);
+            int[] r = questRow(revealed.size() - 1);
             if (x < r[0] + r[2] && y < r[1] + r[3]) return false;      // clic dans la liste : rien derrière
         }
         for (Item item : Item.values()) {
-            if (in(toggle(screen, item.ordinal()), x, y)) {
+            boolean secret = !ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item);
+            if (!secret && in(toggle(screen, item.ordinal()), x, y)) {
                 YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.TOGGLE_VISIBLE, item.ordinal()));
                 ClientFx.click();
                 return false;
@@ -114,11 +118,15 @@ public final class MillenniumInventory {
         g.nextStratum();
         drawTab(g, screen);
         for (Item item : Item.values()) drawSlot(g, screen, item);
-        drawQuestBox(g, font);
-        if (questsOpen) drawQuests(g, font, mx, my);
+        List<Item> revealed = ClientMillennium.revealed();
+        if (!revealed.isEmpty()) {                                     // quêtes secrètes : rien avant la première réussite
+            drawQuestBox(g, font);
+            if (questsOpen) drawQuests(g, font, mx, my, revealed);
+        }
         // infobulle d'une bulle survolée
         for (Item item : Item.values()) {
-            if (in(toggle(screen, item.ordinal()), mx, my)) {
+            boolean secret = !ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item);
+            if (!secret && in(toggle(screen, item.ordinal()), mx, my)) {
                 tooltip(g, screen, font, mx, my, List.of(Component.translatable(ClientMillennium.shownBehind(item)
                         ? "ygocraft.millennium.show" : "ygocraft.millennium.hide")));
                 return;
@@ -132,11 +140,15 @@ public final class MillenniumInventory {
 
     private static List<Component> describe(Item item) {
         List<Component> lines = new ArrayList<>();
+        if (!ClientMillennium.unlocked(item) && !ClientMillennium.equipped(item)) {   // encore secret
+            lines.add(Component.literal("???").withStyle(s -> s.withColor(0x888888)));
+            return lines;
+        }
         lines.add(Component.translatable("item.ygocraft." + item.id).withStyle(s -> s.withColor(0xFFD54F)));
         lines.add(Component.translatable("ygocraft.millennium.effect." + item.effect.name().toLowerCase(Locale.ROOT))
                 .withStyle(s -> s.withColor(0x8FE3FF)));
         lines.add(Component.translatable("ygocraft.millennium.stat." + item.stat.name().toLowerCase(Locale.ROOT))
-                .append(" : " + progress(item)).withStyle(s -> s.withColor(0xBBBBBB)));
+                .withStyle(s -> s.withColor(0xBBBBBB)));
         if (ClientMillennium.equipped(item))
             lines.add(Component.translatable(ClientMillennium.charged(item) ? "ygocraft.millennium.active" : "ygocraft.millennium.uncharged")
                     .withStyle(s -> s.withColor(ClientMillennium.charged(item) ? 0x7CFC8A : 0xF59BCB)));
@@ -145,9 +157,6 @@ public final class MillenniumInventory {
         return lines;
     }
 
-    private static String progress(Item item) {
-        return WalletHud.format(Math.min(ClientMillennium.stat(item.stat), item.goal)) + " / " + WalletHud.format(item.goal);
-    }
 
     private static void circle(GuiGraphicsExtractor g, int cx, int cy, int r, int color) {
         for (int dy = -r; dy <= r; dy++) {
@@ -178,6 +187,7 @@ public final class MillenniumInventory {
         g.fill(x + 1, y + n - 1, x + n, y + n, 0xFFFFFFFF);
         g.fill(x + n - 1, y + 1, x + n, y + n, 0xFFFFFFFF);
         boolean eq = ClientMillennium.equipped(item);
+        if (!eq && !ClientMillennium.unlocked(item)) return;          // secret : emplacement vide, sans silhouette ni carré
         g.item(new ItemStack(YgoItems.MILLENNIUM[item.ordinal()]), x + 1, y + 1);
         g.nextStratum();
         if (!eq) g.fill(x + 1, y + 1, x + n - 1, y + n - 1, 0xB08B8B8B);   // vide : silhouette grisée
@@ -206,15 +216,16 @@ public final class MillenniumInventory {
         }
     }
 
-    private static void drawQuests(GuiGraphicsExtractor g, Font font, int mx, int my) {
-        int[] first = questRow(0), last = questRow(Millennium.COUNT - 1);
+    private static void drawQuests(GuiGraphicsExtractor g, Font font, int mx, int my, List<Item> revealed) {
+        int[] first = questRow(0), last = questRow(revealed.size() - 1);
         int x = first[0], top = first[1] - 14, bottom = last[1] + last[3] + 3;
         g.nextStratum();
         g.fill(x, top, x + PANEL_W, bottom, 0xF0120E16);
         g.outline(x, top, PANEL_W, bottom - top, GOLD);
         g.text(font, Component.translatable("ygocraft.millennium.quests"), x + 5, top + 3, 0xFFFFD54F, true);
-        for (Item item : Item.values()) {
-            int[] r = questRow(item.ordinal());
+        for (int row = 0; row < revealed.size(); row++) {
+            Item item = revealed.get(row);
+            int[] r = questRow(row);
             boolean ready = ClientMillennium.claimable(item), done = ClientMillennium.claimed(item);
             int bg = ready ? (in(r, mx, my) ? 0x6050C060 : 0x4040A050) : 0x22FFFFFF;
             g.fill(r[0] + 2, r[1], r[0] + r[2] - 2, r[1] + r[3], bg);
@@ -223,13 +234,11 @@ public final class MillenniumInventory {
             g.text(font, Component.translatable("item.ygocraft." + item.id), tx, r[1] + 1, done ? 0xFF9A9A9A : 0xFFFFE08A, false);
             small(g, font, Component.translatable("ygocraft.millennium.stat." + item.stat.name().toLowerCase(Locale.ROOT)),
                     tx, r[1] + 10, 0xFFBFBFBF);
-            // barre de progression avec l'état écrit dessus
-            long have = Math.min(ClientMillennium.stat(item.stat), item.goal);
+            // état (prêt / réclamé) ; aucune progression : les quêtes sont secrètes
             int bw = tw - 2, by = r[1] + r[3] - 6;
-            g.fill(tx, by, tx + bw, by + 6, 0xFF2A2430);
-            g.fill(tx, by, tx + (int) (bw * (double) have / item.goal), by + 6, ready ? 0xFF3FA552 : done ? 0xFF5E5E5E : 0xFFA9791E);
+            g.fill(tx, by, tx + bw, by + 6, ready ? 0xFF3FA552 : 0xFF5E5E5E);
             Component status = done ? Component.translatable("ygocraft.millennium.claimed_short")
-                    : ready ? Component.translatable("ygocraft.millennium.quest_ready") : Component.literal(progress(item));
+                    : Component.translatable("ygocraft.millennium.quest_ready");
             int sw = (int) (font.width(status) * 0.75f);
             g.nextStratum();
             small(g, font, status, tx + (bw - sw) / 2, by, 0xFFFFFFFF);

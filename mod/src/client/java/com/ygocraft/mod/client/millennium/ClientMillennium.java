@@ -58,6 +58,13 @@ public final class ClientMillennium {
         for (Millennium.Item i : Millennium.Item.values()) if (claimable(i)) n++;
         return n;
     }
+    /** Quêtes accomplies (débloquées), dans l'ordre : seules celles-ci sont montrées (les quêtes sont secrètes). */
+    public static java.util.List<Millennium.Item> revealed() {
+        java.util.List<Millennium.Item> out = new java.util.ArrayList<>();
+        for (Millennium.Item i : Millennium.Item.values()) if (unlocked(i)) out.add(i);
+        return out;
+    }
+
     public static boolean allActive() { return (equipped & charged & Millennium.ALL) == Millennium.ALL; }
 
     /** Objets affichés derrière ce joueur (un bit par objet), 0 si aucun. */

@@ -43,6 +43,7 @@ public final class YgoCraftMod implements ModInitializer {
             }
         }
         com.ygocraft.mod.entity.YgoEntities.init();
+        com.ygocraft.mod.effect.YgoEffects.init();
         com.ygocraft.mod.item.YgoItems.init();
         com.ygocraft.mod.block.YgoBlocks.init();
         com.ygocraft.mod.entity.BoosterVillagers.init();

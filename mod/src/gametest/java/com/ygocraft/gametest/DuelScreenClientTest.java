@@ -893,7 +893,9 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             try {
                 profile.addMillenniumStats(all);
                 int everything = com.ygocraft.core.millennium.Millennium.ALL;
-                profile.setMillenniumMasks(everything & ~com.ygocraft.core.millennium.Millennium.Item.SCALE.bit(), everything,
+                // Sceptre : quête pas encore accomplie (640 000 dégâts) → emplacement vide, secret
+                int rod = com.ygocraft.core.millennium.Millennium.Item.ROD.bit();
+                profile.setMillenniumMasks(everything & ~com.ygocraft.core.millennium.Millennium.Item.SCALE.bit() & ~rod, everything & ~rod,
                         com.ygocraft.core.millennium.Millennium.Item.EYE.bit());
                 profile.setMillenniumCharged(everything & ~com.ygocraft.core.millennium.Millennium.Item.KEY.bit());   // Clé déchargée
             } finally { profile.lock().unlock(); }
@@ -918,7 +920,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var player = server.getPlayerList().getPlayers().getFirst();
             var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
             profile.lock().lock();
-            try { profile.setMillenniumMasks(profile.millenniumClaimed(), profile.millenniumEquipped(), 0); } finally { profile.lock().unlock(); }
+            try {
+                profile.setMillenniumMasks(profile.millenniumClaimed(), com.ygocraft.core.millennium.Millennium.ALL, 0);
+                profile.setMillenniumCharged(com.ygocraft.core.millennium.Millennium.ALL);
+            } finally { profile.lock().unlock(); }
             com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);
         });
         ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));

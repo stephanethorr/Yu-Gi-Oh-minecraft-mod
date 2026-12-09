@@ -816,5 +816,6 @@
   "ygocraft.millennium.rule": "Duels d'au moins 3 tours, contre des joueurs ou des duellistes (pas l'entraînement)",
   "ygocraft.millennium.charged": "%s est activé !",
   "ygocraft.millennium.active": "Activé",
-  "ygocraft.millennium.uncharged": "Déchargé : clic avec 1 Orichalque pour l'activer"
+  "ygocraft.millennium.uncharged": "Déchargé : clic avec 1 Orichalque pour l'activer",
+  "effect.ygocraft.no_fall_damage": "Pas de dégâts de chute"
 }
