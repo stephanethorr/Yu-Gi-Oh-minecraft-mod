@@ -345,7 +345,11 @@ public final class EffectParts {
          * Monstre Union de l'ancienne règle : « 1 monster can only be equipped with 1 Union Monster at a time » (il ne
          * s'équipe pas à un monstre qui a déjà une Union, et aucune autre Union ne s'équipe au sien) ; filtre non utilisé
          */
-        ONE_UNION_PER_MONSTER
+        ONE_UNION_PER_MONSTER,
+        /** la carte concernée ne peut pas être activée (Fairy of the Spring : l'Équipement repris, ce tour-ci) */
+        CANNOT_BE_ACTIVATED,
+        /** les dommages de combat qu'un monstre concerné inflige à l'adversaire de son contrôleur valent 1000 (Rod of the Mind's Eye) */
+        BATTLE_DAMAGE_DEALT_IS_1000
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

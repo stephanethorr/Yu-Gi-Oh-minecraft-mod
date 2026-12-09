@@ -280,6 +280,8 @@
   "ygocraft.select.tribute_forced": "Choisissez 1 de vos monstres à sacrifier",
   "ygocraft.select.big_eye": "Choisissez l'ordre des cartes du dessus de votre Deck (1re = dessus)",
   "ygocraft.select.discard_cost": "Coût : choisissez la carte à défausser",
+  "ygocraft.select.hand_to_send": "Coût : choisissez la carte de votre main à envoyer au Cimetière",
+  "ygocraft.select.dragged_down": "Choisissez la carte de la main adverse à défausser",
   "ygocraft.select.return_to_hand": "Choisissez le monstre à renvoyer dans la main",
   "ygocraft.select.destroy": "Choisissez le monstre à détruire",
   "ygocraft.select.spell_to_send": "Choisissez une Magie à envoyer au Cimetière",

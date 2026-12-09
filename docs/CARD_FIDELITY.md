@@ -748,3 +748,37 @@ Choix et écarts connus (MFC, lot E') :
 - **Cat's Ear Tribe** : les effets qui lisent l'ATK d'origine (Amazoness Spellcaster…) ne voient pas le changement.
 - **Magical Scientist** : la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être ressuscitée).
 
+# Dark Crisis (DCR) — en cours (étape 24g)
+
+Lot A (24g-2, 13 Magies) : `DcrBatchATest` (14 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour les règles ajoutées au
+moteur. Scripts : `DcrScripts` (texte de la carte en commentaire).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Carte qui ne peut pas être activée (`CANNOT_BE_ACTIVATED`), ici jusqu'à la fin du tour | Fairy of the Spring |
+| Dommages de combat infligés à l'adversaire par le monstre ramenés ou portés à 1000, aussi dans les dommages prévus (`BATTLE_DAMAGE_DEALT_IS_1000`) | Rod of the Mind's Eye |
+| Positions figées (`CANNOT_CHANGE_POSITION`) : l'Invocation Flip est aussi refusée (référence EDOPro) | Gravity Axe - Grarl (Spellbinding Circle, Nightmare Wheel) |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Invocation par Sacrifice (pas une Pose) avec 2 Sacrifices ou plus : pioche 2 ; 1 Sacrifice : rien | Precious Cards from Beyond |
+| +300 ATK ; détruite pendant qu'elle équipe : retour en main au choix ; détruite parce que le monstre est parti : rien | Butterfly Dagger - Elma |
+| −1000 ATK et attaque directe | Shooting Star Bow - Ceal |
+| +500 ATK ; monstres adverses : ni changement de position ni Invocation Flip ; les vôtres changent | Gravity Axe - Grarl |
+| Coût : envoyer (pas défausser) 1 carte de la main ; +500 ATK ; effets des monstres détruits au combat annulés | Wicked-Breaking Flamberge - Baou |
+| +500 DEF ; Magie qui cible le monstre équipé annulée et détruite | Rod of Silence - Kay'est |
+| Coût : envoyer 1 carte de la main ; −500 ATK, deux attaques | Twin Swords of Flashing Light - Tryce |
+| Dommages de combat infligés = 1000 (1100 → 1000, 800 → 1000) | Rod of the Mind's Eye |
+| Elfe seulement ; +500 ATK ; gagne les dommages de combat infligés | Cestus of Dagla |
+| Magie d'Équipement de votre Cimetière en main, pas activable ce tour-ci | Fairy of the Spring |
+| Tous les Jetons des deux Terrains détruits, 800 LP par Jeton détruit ; pas activable sans Jeton | Token Thanksgiving |
+| Coût : 2 Magies de la main envoyées ; Magie de votre Cimetière ciblée en main | Spell Reproduction |
+| Mains révélées ; vous choisissez d'abord dans la main adverse, puis l'adversaire dans la vôtre ; les deux défaussées ; chacun pioche 1 | Dragged Down into the Grave |
+
+Choix et écarts connus (DCR, lot A) :
+
+- **Spell Reproduction** : la cible est choisie avec l'activation, avant le coût : une Magie envoyée par le coût ne peut
+  pas être ciblée.
+- **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
+  revient seulement si elle est traitée avant le monstre.
+- **Dragged Down into the Grave** : activable seulement si les deux mains ont une carte (en plus d'elle-même).

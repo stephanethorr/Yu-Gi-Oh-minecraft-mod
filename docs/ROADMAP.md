@@ -384,10 +384,17 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24f-7 : bilan MFC — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-mfc.md` + config serveur), pré-version
         - [ ] 24g : Dark Crisis (DCR) — 106 cartes, 98 à scripter (liste : `docs/worklists/dcr.md`), découpée :
-            - [ ] 24g-1 : données importées (workflow « Import d'extension », branche `import/dcr-5`) ; booster dans
+            - [x] 24g-1 : données importées (workflow « Import d'extension », branche `import/dcr-5`) ; booster dans
                   `SealedBoosters.BUNDLED` ; DCR reste verrouillée (`SetCompleteness`)
-            - [ ] 24g-2 : lot A — les 29 Magies (Continues, Équipement, Terrain, Normales, Jeu-Rapide, Rituelles avec leurs
-                  monstres Rituels) + tests
+            - [ ] 24g-2 : lot A — Magies + tests ; redécoupé le 2026-12-09 : 13 Magies ici (Precious Cards from Beyond,
+                  Butterfly Dagger - Elma, Shooting Star Bow - Ceal, Gravity Axe - Grarl, Wicked-Breaking Flamberge - Baou,
+                  Rod of Silence - Kay'est, Twin Swords of Flashing Light - Tryce, Rod of the Mind's Eye, Cestus of Dagla,
+                  Fairy of the Spring, Token Thanksgiving, Spell Reproduction, Dragged Down into the Grave)
+            - [ ] 24g-2-bis : les autres Magies — Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Archfiend's
+                  Oath, Cost Down, Final Countdown, Mustering of the Dark Scorpions, les 4 Magies Rituelles avec Shinato,
+                  Legendary Flame Lord et Dark Master - Zorc ; celles qui dépendent d'un monstre de DCR (Falling Down,
+                  Pandemonium, Checkmate : Archfiends ; Contract with Exodia : Exodia Necross ; A Deal with Dark Ruler :
+                  Berserk Dragon) vont avec ce monstre + tests
             - [ ] 24g-3 : lot B — les 18 Pièges + tests
             - [ ] 24g-4 : lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests
@@ -660,6 +667,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-09 (10 h 05) : 24g-1 — données DCR importées (workflow « Import d'extension », branche `import/dcr-5`,
   reprise sur main : 106 cartes, 98 à scripter), booster dans `SealedBoosters.BUNDLED` (CI à vérifier) ; 24g découpée
   en 6 cases. DCR reste verrouillée tant que ses cartes ne sont pas toutes scriptées.
+- 2026-12-09 (11 h 45) : 24g-1 cochée (commit 4cd2e81, CI verte). 24g-2 — DCR lot A, 13 Magies (CI à vérifier par
+  l'exécution suivante) : Precious Cards from Beyond, Butterfly Dagger - Elma (retour en main seulement si détruite
+  pendant qu'elle équipe), Shooting Star Bow - Ceal, Gravity Axe - Grarl, Wicked-Breaking Flamberge - Baou, Rod of
+  Silence - Kay'est, Twin Swords of Flashing Light - Tryce, Rod of the Mind's Eye, Cestus of Dagla, Fairy of the Spring,
+  Token Thanksgiving, Spell Reproduction, Dragged Down into the Grave. Moteur : carte non activable
+  (`CANNOT_BE_ACTIVATED`), dommages de combat infligés ramenés à 1000 (`BATTLE_DAMAGE_DEALT_IS_1000`), positions figées
+  qui interdisent aussi l'Invocation Flip. Tests : `DcrBatchATest` (14), `DcrEngineRulesTest` (3). 24g-2 redécoupée :
+  les 16 autres Magies → 24g-2-bis (ou avec leur monstre). JDK 25, JUnit et Gson installés par apt, `ygotest.sh` recréé.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

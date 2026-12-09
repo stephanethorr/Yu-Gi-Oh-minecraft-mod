@@ -379,6 +379,7 @@ public final class DuelEngine {
         if (summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         if (uniqueCopyControlled(c, player)) return E_INVALID_CARD;               // Gravekeeper's Chief
         if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;                 // Rivalry of Warlords
+        if (restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)) return E_INVALID_CARD;   // Gravity Axe - Grarl
         c.setPosition(BattlePosition.FACE_UP_ATTACK);
         c.markPositionChanged();
         events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_DOWN_DEFENSE));
@@ -692,6 +693,7 @@ public final class DuelEngine {
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
         if (c.data.isTrap() && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return false;   // Jinzo
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
+        if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c)) return false;   // effet d'une carte annulée
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
@@ -1629,6 +1631,8 @@ public final class DuelEngine {
                 && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
         if (restricted(state.card(sourceUid), EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) amount /= 2;   // Susa Soldier
         if (amount <= 0) return;
+        CardInstance src = state.card(sourceUid);                       // Rod of the Mind's Eye
+        if (src != null && player != src.controller() && restricted(src, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) amount = 1000;
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
@@ -2461,6 +2465,8 @@ public final class DuelEngine {
         }
         if (restricted(atk, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[defender] /= 2;
         if (def != null && restricted(def, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[attacker] /= 2;
+        if (out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[defender] = 1000;
+        if (def != null && out[attacker] > 0 && restricted(def, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[attacker] = 1000;
         for (int p = 0; p < 2; p++)
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
