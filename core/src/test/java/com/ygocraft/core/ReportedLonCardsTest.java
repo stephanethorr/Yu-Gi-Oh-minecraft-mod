@@ -481,6 +481,24 @@ class ReportedLonCardsTest {
         }
 
         @Test
+        void countsTheTurnsOfTheCurrentControllerAfterAControlChange() {
+            RealDuel d = new RealDuel();
+            CardInstance horse = d.monster("Mystic Horseman", 1);
+            CardInstance ekibyo = d.hand("Ekibyo Drakmord", 0);
+            d.advanceTo(3, Phase.MAIN1);
+            d.activate(0, ekibyo, horse);
+            d.settle();
+            d.activate(0, d.hand("Snatch Steal", 0), horse);
+            d.settle();
+            assertEquals(0, horse.controller(), "pris par Snatch Steal");
+            d.advanceTo(5, Phase.MAIN1);
+            assertEquals(ZoneType.MONSTER_ZONE, horse.zone(), "tour 3 (son nouveau contrôleur) : 1er tour compté");
+            d.advanceTo(6, Phase.MAIN1);
+            assertEquals(ZoneType.GRAVEYARD, horse.zone(), "détruit à la fin du tour 5 (2e tour de son contrôleur actuel), pas du 7");
+            assertEquals(ZoneType.HAND, ekibyo.zone());
+        }
+
+        @Test
         void turnsLeftAreShownToBothPlayers() {
             RealDuel d = new RealDuel();
             CardInstance horse = d.monster("Mystic Horseman", 1);
@@ -491,6 +509,8 @@ class ReportedLonCardsTest {
             for (int viewer = 0; viewer < 2; viewer++) {
                 CardView v = d.e.viewFor(viewer).cards().stream().filter(c -> c.uid() == ekibyo.uid).findFirst().orElseThrow();
                 assertNotNull(v);
+                assertTrue(d.e.viewFor(viewer).markersOf(ekibyo.uid).stream()
+                        .anyMatch(m -> m.key().equals("shown_ekibyo_left") && m.value() == 2), "2 tours restants, vus par tous");
             }
         }
     }

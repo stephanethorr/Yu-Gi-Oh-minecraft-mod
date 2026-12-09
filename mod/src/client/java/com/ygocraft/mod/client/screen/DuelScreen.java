@@ -352,7 +352,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
             case "shown_type" -> "Type";
             case "shown_attribute" -> "Att.";
-            case "shown_due_turn" -> "\u2620T" + m.value();
+            case "shown_ekibyo_left" -> "\u2620" + m.value();
             case "shown_name" -> "\u2718";
             case DuelView.BLOCKED_ZONES -> "\u2716";
             default -> "\u00D7" + m.value();

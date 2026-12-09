@@ -568,25 +568,30 @@ public final class LonScripts {
                         }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
         // Ekibyo Drakmord — The equipped monster cannot attack. Destroy it at the end of its controller's 2nd turn after
         // this card is activated. At that time, this card is returned to the owner's hand.
-        // Les tours comptés sont ceux du contrôleur du monstre équipé, en comptant le tour de l'activation s'il est le sien
-        // (référence EDOPro : compteur +1 à chaque End Phase de ce joueur, destruction quand il atteint 2). La carte ne
-        // revient dans la main que si le monstre a bien été détruit.
+        // Les tours comptés sont ceux du contrôleur ACTUEL du monstre équipé, en comptant le tour de l'activation s'il est
+        // le sien (référence EDOPro : compteur +1 à chaque End Phase de ce joueur, sans chaîne ; destruction quand il
+        // atteint 2 : un changement de contrôle ou un tour sauté est donc suivi). La carte ne revient dans la main que si
+        // le monstre a bien été détruit.
         add(r, new SimpleScript(69954399L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                            int wait = t.controller() == ctx.state().turnPlayer() ? 2 : 3;       // le tour en cours compte s'il est le sien
                             ctx.equip(ctx.source(), t, 0, 0);
-                            ctx.setCardCounter(ctx.source(), "shown_due_turn", ctx.state().turnNumber() + wait);
+                            ctx.setCardCounter(ctx.source(), "ekibyo_ends", 0);
+                            ctx.setCardCounter(ctx.source(), "shown_ekibyo_left", 2);
                         }).build(),
                 EffectDefinition.builder("bound", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build(),
+                EffectDefinition.builder("count", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (!ekibyoEndPhase(ctx, e)) return;
+                    int ends = ctx.cardCounter(ctx.source(), "ekibyo_ends") + 1;
+                    ctx.setCardCounter(ctx.source(), "ekibyo_ends", ends);
+                    ctx.setCardCounter(ctx.source(), "shown_ekibyo_left", Math.max(0, 2 - ends));
+                }).build(),
                 EffectDefinition.builder("plague", EffectType.TRIGGER)
-                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
-                                && ctx.equippedMonster(ctx.source()) != null
-                                && ctx.equippedMonster(ctx.source()).controller() == ctx.state().turnPlayer()
-                                && ctx.state().turnNumber() >= ctx.cardCounter(ctx.source(), "shown_due_turn"))
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && ekibyoEndPhase(ctx, e)
+                                && ctx.cardCounter(ctx.source(), "ekibyo_ends") == 2)
                         .resolve(ctx -> {
                             CardInstance m = faceUpOnField(ctx.source()) ? ctx.equippedMonster(ctx.source()) : null;
                             if (m == null) return;
@@ -662,6 +667,12 @@ public final class LonScripts {
     }
 
     // ---------------------------------------------------------------- aides
+
+    /** Ekibyo Drakmord : début de l'End Phase du contrôleur actuel du monstre équipé. */
+    private static boolean ekibyoEndPhase(EffectContext ctx, DuelEvent e) {
+        CardInstance m = ctx.equippedMonster(ctx.source());
+        return e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && m != null && m.controller() == ctx.state().turnPlayer();
+    }
 
     private static List<CardInstance> chosenMonsters(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();

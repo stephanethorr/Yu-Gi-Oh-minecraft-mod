@@ -715,6 +715,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   l'activation, visible par les deux joueurs (`Cost.declaring`, événement `Declared`, protocole 39) pour Tribe-Infecting
   Virus, Great Phantom Thief et Archfiend's Oath ; Cobra Jar et Ominous Fortunetelling marqués « choix conforme ».
   Tests : `FidelityGapsTest` (+6).
+- 2026-12-09 (18 h 20) : Ekibyo Drakmord compte les End Phases du contrôleur actuel du monstre équipé (dernier écart
+  des cartes LON signalées) ; marqueur « tours restants » (☠N). Tests : `ReportedLonCardsTest` (+1), `WireDuelTest`.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

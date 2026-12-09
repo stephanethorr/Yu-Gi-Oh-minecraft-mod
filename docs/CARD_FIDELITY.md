@@ -150,10 +150,9 @@ Toutes les cartes à effet ont un script (`LonScriptCoverageTest`) et des tests 
 Corrigé en chemin : un déclencheur obligatoire dont la seule cible a disparu avant d'être placé bloquait le duel ; une
 défausse au hasard payée comme coût ne compte plus comme un effet.
 
-Écarts connus de LON :
-
-- **Ekibyo Drakmord** : la fin du 2e tour est calculée à l'activation ; un tour sauté ou un changement de contrôle
-  ensuite n'est pas pris en compte.
+Écarts connus de LON : aucun. **Ekibyo Drakmord** corrigé le 2026-12-09 : les End Phases du contrôleur ACTUEL du
+monstre équipé sont comptées une à une (changement de contrôle et tour sauté suivis, comme EDOPro) ; tours restants
+affichés aux deux joueurs (☠2, ☠1).
 
 Choix conformes (référence EDOPro relue) :
 
@@ -229,8 +228,8 @@ Machine est reportée aux monstres Spirit (24d-4/5).
 - **A Legendary Ocean** : les scripts plus anciens qui lisent le Niveau imprimé (Rituels, effets « Niveau 4 ou
   moins »…) ne voient pas la réduction ; l'Invocation Normale et les scripts LOD, si.
 - **Super Rejuvenation** : activée pendant l'End Phase elle-même, elle ne fait plus piocher (le moment est passé).
-- **Spring of Rebirth** : détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant Dragon), elle ne
-  se déclenche pas (elle n'est plus sur le Terrain).
+- **Spring of Rebirth** : choix conforme — détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant
+  Dragon), elle ne se déclenche pas : elle n'est plus sur le Terrain (EDOPro : déclencheur limité à la zone Magie/Piège).
 
 Lot B (24d-3, Pièges) : 18 Pièges scriptés et testés (`LodBatchBTest`, 35 scénarios ; `LodEngineRulesTest`). Reportés :
 Spirit's Invitation (monstres Spirit, 24d-4/5). Royal Oppression et Last Turn faits ensuite (24d-3b).

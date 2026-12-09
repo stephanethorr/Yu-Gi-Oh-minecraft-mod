@@ -234,8 +234,8 @@ class WireDuelTest {
         w.activate(0, ekibyo, horse);
         w.settle();
         for (int s = 0; s < 2; s++)
-            assertTrue(w.view[s].markersOf(ekibyo.uid).stream().anyMatch(m -> m.value() == 4),
-                    "le client " + s + " voit le tour de destruction (4) : " + w.view[s].markersOf(ekibyo.uid));
+            assertTrue(w.view[s].markersOf(ekibyo.uid).stream().anyMatch(m -> m.key().equals("shown_ekibyo_left") && m.value() == 2),
+                    "le client " + s + " voit les 2 tours restants : " + w.view[s].markersOf(ekibyo.uid));
         w.advanceTo(5, "MAIN1");
         assertEquals(ZoneType.GRAVEYARD, w.seen(0, horse.uid).zone());
         assertEquals(ZoneType.HAND, w.seen(0, ekibyo.uid).zone());

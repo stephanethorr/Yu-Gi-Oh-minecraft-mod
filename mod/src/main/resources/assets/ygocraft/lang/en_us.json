@@ -616,7 +616,7 @@
   "ygocraft.option.no": "No",
   "ygocraft.ui.dice": "Die: %s",
   "ygocraft.ui.marker.shown_attribute": "Attribute: %s",
-  "ygocraft.ui.marker.shown_due_turn": "Equipped monster destroyed at the end of turn %s",
+  "ygocraft.ui.marker.shown_ekibyo_left": "Equipped monster destroyed at the end of its controller's turn in %s turn(s)",
   "ygocraft.select.declare_attribute": "Choose an Attribute",
   "ygocraft.select.chosen_monster": "Choose 1 monster in your hand",
   "ygocraft.select.chosen_others": "Choose 2 non-monster cards in your hand",
