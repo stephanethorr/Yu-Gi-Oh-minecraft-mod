@@ -645,7 +645,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Le tag de pré-version sera poussé quand la CI de ce commit sera verte.
 - 2026-12-09 (9 h 55) : 24f-5, 24f-6, 24f-6-bis, 24f-7 cochées : MFC terminée (commit d8d39c4 ; son run n'a échoué que
   sur le test client « Images de secours » d'une autre session, corrigé par 445d7e1 dont la CI, qui contient d8d39c4, est
-  verte). Pré-version v0.1.0-alpha.53. Liste conseillée : `docs/banlists/after-mfc.md`. Prochaine étape : 24g (DCR) ;
+  verte). Tag de pré-version v0.1.0-alpha.53 NON poussé : l'envoi de tags est refusé depuis cette session (à pousser par
+  le propriétaire sur e3e0d1e ou plus récent). Liste conseillée : `docs/banlists/after-mfc.md`. Prochaine étape : 24g (DCR) ;
   ses données ont déjà été importées dans la branche `import/dcr-5` (workflow lancé par une autre session).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
