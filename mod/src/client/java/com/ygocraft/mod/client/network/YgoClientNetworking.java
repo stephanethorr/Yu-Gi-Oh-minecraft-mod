@@ -43,6 +43,14 @@ public final class YgoClientNetworking {
                 com.ygocraft.mod.client.data.CardSyncClient.onOffer(offer);
                 return;
             }
+            if (msg instanceof Message.MillenniumState st) {           // objets du Millénium : progression, emplacements
+                com.ygocraft.mod.client.millennium.ClientMillennium.update(st);
+                return;
+            }
+            if (msg instanceof Message.MillenniumWearers mw) {         // objets affichés derrière les joueurs
+                com.ygocraft.mod.client.millennium.ClientMillennium.update(mw);
+                return;
+            }
             if (msg instanceof Message.ImageChunk chunk) {             // image de secours envoyée par le serveur
                 com.ygocraft.mod.client.image.ServerImageFallback.onChunk(chunk);
                 return;

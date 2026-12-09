@@ -29,6 +29,9 @@ public final class PlayerProfile {
     private long revision;
     private boolean starterGranted;
     private String activeDeckId;
+    // objets du Millénium : compteurs de duel (Millennium.Stat), objets réclamés / équipés / masqués (un bit par objet)
+    private final long[] millenniumStats = new long[com.ygocraft.core.millennium.Millennium.Stat.values().length];
+    private int millenniumClaimed, millenniumEquipped, millenniumHidden;
     private volatile boolean dirty;
     private final ReentrantLock lock = new ReentrantLock();
 
@@ -89,6 +92,33 @@ public final class PlayerProfile {
 
     public void removeDeck(String deckId) {
         if (decks.remove(deckId) != null) touch();
+    }
+
+    // ------------------------------------------------------------------ objets du Millénium (sous lock())
+    public long millenniumStat(com.ygocraft.core.millennium.Millennium.Stat stat) { return millenniumStats[stat.ordinal()]; }
+    public long[] millenniumStats() { return millenniumStats.clone(); }
+    public int millenniumClaimed() { return millenniumClaimed; }
+    public int millenniumEquipped() { return millenniumEquipped; }
+    public int millenniumHidden() { return millenniumHidden; }
+
+    /** Ajoute aux compteurs (valeurs négatives ignorées ; plafonné à Long.MAX_VALUE). */
+    public void addMillenniumStats(long[] delta) {
+        boolean changed = false;
+        for (int i = 0; i < millenniumStats.length && i < delta.length; i++) {
+            if (delta[i] <= 0) continue;
+            long room = Long.MAX_VALUE - millenniumStats[i];
+            millenniumStats[i] = delta[i] > room ? Long.MAX_VALUE : millenniumStats[i] + delta[i];
+            changed = true;
+        }
+        if (changed) touch();
+    }
+
+    public void setMillenniumMasks(int claimed, int equipped, int hidden) {
+        int all = com.ygocraft.core.millennium.Millennium.ALL;
+        millenniumClaimed = claimed & all;
+        millenniumEquipped = equipped & all;
+        millenniumHidden = hidden & all;
+        touch();
     }
 
     private void touch() {

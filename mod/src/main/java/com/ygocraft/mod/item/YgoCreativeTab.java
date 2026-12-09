@@ -44,6 +44,7 @@ public final class YgoCreativeTab {
                         out.accept(YgoBlocks.ORICHALCUM_ORE_ITEM);
                         out.accept(YgoItems.ORICHALCUM_POWDER);
                         out.accept(YgoItems.ORICHALCUM);
+                        for (var m : YgoItems.MILLENNIUM) out.accept(m);
                     })
                     .build());
 

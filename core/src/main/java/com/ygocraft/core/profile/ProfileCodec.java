@@ -43,6 +43,13 @@ public final class ProfileCodec {
                 root.addProperty("bot_rewards_today", p.botRewardsToday());
             }
             if (p.activeDeckId() != null) root.addProperty("active_deck", p.activeDeckId());
+            JsonObject mil = new JsonObject();                       // objets du Millénium (absent des anciens profils)
+            for (var st : com.ygocraft.core.millennium.Millennium.Stat.values())
+                if (p.millenniumStat(st) > 0) mil.addProperty(st.name().toLowerCase(java.util.Locale.ROOT), p.millenniumStat(st));
+            mil.addProperty("claimed", p.millenniumClaimed());
+            mil.addProperty("equipped", p.millenniumEquipped());
+            mil.addProperty("hidden", p.millenniumHidden());
+            root.add("millennium", mil);
             JsonObject coll = new JsonObject();
             p.collectionView().entrySet().stream().sorted(Map.Entry.comparingByKey())
                     .forEach(e -> coll.addProperty(Long.toString(e.getKey()), e.getValue()));
@@ -86,6 +93,18 @@ public final class ProfileCodec {
                     o.has("cover") ? o.get("cover").getAsLong() : 0L));
         }
         if (root.has("active_deck")) p.setActiveDeck(root.get("active_deck").getAsString());
+        if (root.has("millennium")) {
+            JsonObject mil = root.getAsJsonObject("millennium");
+            var stats = com.ygocraft.core.millennium.Millennium.Stat.values();
+            long[] values = new long[stats.length];
+            for (var st : stats) {
+                String k = st.name().toLowerCase(java.util.Locale.ROOT);
+                if (mil.has(k)) values[st.ordinal()] = Math.max(0, mil.get(k).getAsLong());
+            }
+            p.addMillenniumStats(values);
+            p.setMillenniumMasks(mil.has("claimed") ? mil.get("claimed").getAsInt() : 0,
+                    mil.has("equipped") ? mil.get("equipped").getAsInt() : 0, mil.has("hidden") ? mil.get("hidden").getAsInt() : 0);
+        }
         p.clearDirty();
         return p;
     }

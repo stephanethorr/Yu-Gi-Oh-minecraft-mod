@@ -77,7 +77,7 @@ public final class ShopService {
             send(player, false, E_DISABLED);
             return;
         }
-        BoosterOpener opener = opener();
+        BoosterOpener opener = opener().withLuck(com.ygocraft.mod.millennium.MillenniumService.boosterLuck(player));   // 7 objets du Millénium
         if (opener.pool(def).isEmpty()) { send(player, false, BoosterShop.E_LOCKED); return; }   // cadenas
         // x1 / x5 / x10 / x Max : tout le lot est revalidé ici (solde, plafond), tout ou rien
         BoosterShop.Purchase result = new BoosterShop(opener, new HashSet<>(cfg.allowedCategories()))
@@ -118,7 +118,8 @@ public final class ShopService {
         if (def == null) return "ygocraft.booster.unavailable";
         SplittableRandom rng = new SplittableRandom();
         List<com.ygocraft.core.catalog.CardPrinting> cards = new java.util.ArrayList<>();
-        for (int i = 0; i < count; i++) cards.addAll(opener.open(def, rng));
+        BoosterOpener lucky = opener.withLuck(com.ygocraft.mod.millennium.MillenniumService.boosterLuck(player));   // 7 objets du Millénium
+        for (int i = 0; i < count; i++) cards.addAll(lucky.open(def, rng));
         profile.lock().lock();
         try { for (var c : cards) profile.addCards(c.cardId(), 1); } finally { profile.lock().unlock(); }
         YgoCraftMod.LOG.info("{} opened {} sealed {} ({} cards)", player.getName().getString(), count, def.id(), cards.size());

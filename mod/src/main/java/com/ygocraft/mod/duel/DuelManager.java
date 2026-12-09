@@ -69,7 +69,8 @@ public final class DuelManager {
     private final Map<UUID, net.minecraft.world.phys.Vec3> spectatorAnchor = new HashMap<>();   // spectateur → Table observée
     private final Map<UUID, Long> reconnectDeadline = new HashMap<>();   // duelliste déconnecté → fin du délai de grâce (tick)
     private final Map<String, Long> botNextMove = new HashMap<>();
-    private final Map<String, DuelBot> botAi = new HashMap<>();         // duelId → IA du bot (niveau)
+    private final Map<String, DuelBot> botAi = new HashMap<>();
+    private final Map<String, com.ygocraft.core.millennium.MillenniumTally> tallies = new HashMap<>();   // objets du Millénium         // duelId → IA du bot (niveau)
     private final java.util.Set<String> wanderingDuels = new java.util.HashSet<>();   // duels contre un duelliste errant
     private final Map<UUID, Challenge> challenges = new HashMap<>();   // cible → défi reçu
     private MinecraftServer server;
@@ -214,7 +215,12 @@ public final class DuelManager {
         DuelSession session = new DuelSession(id, ids0, ids1, memberNames, engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
-        session.setEventListener(ev -> com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev));
+        var tally = new com.ygocraft.core.millennium.MillenniumTally();
+        tallies.put(id, tally);
+        session.setEventListener(ev -> {
+            tally.accept(session, ev);
+            com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev);
+        });
         duels.put(id, session);
         for (ServerPlayer p : all) duelOf.put(p.getUUID(), id);
         seatsOf.put(id, new UUID[]{ids0.getFirst(), ids1.getFirst()});
@@ -367,7 +373,12 @@ public final class DuelManager {
         DuelSession session = new DuelSession(id, a, b, List.of(nameA, nameB), engine,
                 new DuelSession.Timeouts(cfg.turnTimeoutSeconds() * 20, cfg.responseTimeoutSeconds() * 20, 3));
         session.setAutoPassWhenNoResponse(cfg.autoPassNoResponse());
-        session.setEventListener(ev -> com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev));
+        var tally = new com.ygocraft.core.millennium.MillenniumTally();
+        tallies.put(id, tally);
+        session.setEventListener(ev -> {
+            tally.accept(session, ev);
+            com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev);
+        });
         duels.put(id, session);
         duelOf.put(a, id);
         if (bot) botOf.put(id, b); else duelOf.put(b, id);
@@ -465,6 +476,7 @@ public final class DuelManager {
                 botOf.remove(s.id());
                 botNextMove.remove(s.id());
                 botAi.remove(s.id());
+                tallies.remove(s.id());
                 wanderingDuels.remove(s.id());
                 rangeWatched.remove(s.id());
                 it.remove();
@@ -492,6 +504,15 @@ public final class DuelManager {
             long reward = com.ygocraft.core.economy.EconomyRules.duelReward(eco, winner == seat, draw, vsBot, st.turnNumber(), surrendered);
             if (reward > 0) com.ygocraft.mod.profile.EconomyService.reward(member, reward,
                     winner == seat ? "ygocraft.economy.reward.win" : "ygocraft.economy.reward.loss");
+        }
+        // objets du Millénium : duel d'au moins 3 tours, contre un joueur ou un duelliste errant (pas le bot d'entraînement)
+        var tally = tallies.remove(s.id());
+        boolean trainingBot = vsBot && !wanderingDuels.contains(s.id());
+        if (tally != null && server != null && com.ygocraft.core.millennium.Millennium.countsForProgress(st.turnNumber(), trainingBot)) {
+            for (UUID member : s.duelists()) {
+                if (vsBot && member.equals(botOf.get(s.id()))) continue;
+                com.ygocraft.mod.millennium.MillenniumService.recordDuel(server, member, tally.totalsFor(member, winner == s.seatOf(member)));
+            }
         }
         UUID winnerId = winner == 0 || winner == 1 ? seats[winner] : null;
         com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.invoker().onEnd(s.id(), winnerId, st.endReason());

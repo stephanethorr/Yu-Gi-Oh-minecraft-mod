@@ -41,6 +41,11 @@ public final class YgoItems {
     public static final Item MONEY_BAG_LARGE = register("money_bag_large",
             new MoneyBagItem("large", props("money_bag_large").stacksTo(16).rarity(Rarity.RARE)));
 
+    /** Objets du Millénium, dans l'ordre de {@code Millennium.Item} (un seul exemplaire, résistent au feu). */
+    public static final Item[] MILLENNIUM = java.util.Arrays.stream(com.ygocraft.core.millennium.Millennium.Item.values())
+            .map(m -> register(m.id, new Item(props(m.id).stacksTo(1).fireResistant().rarity(Rarity.EPIC))))
+            .toArray(Item[]::new);
+
     private static Item.Properties props(String name) {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(YgoCraftMod.MOD_ID, name)));
     }

@@ -24,11 +24,25 @@ public final class BoosterOpener {
     private final CardCatalog catalog;
     private final UnlockPolicy unlock;
     private final Map<String, RarityDefinition> rarities;
+    private final double luck;
 
     public BoosterOpener(CardCatalog catalog, UnlockPolicy unlock, Map<String, RarityDefinition> rarities) {
+        this(catalog, unlock, rarities, 0);
+    }
+
+    private BoosterOpener(CardCatalog catalog, UnlockPolicy unlock, Map<String, RarityDefinition> rarities, double luck) {
         this.catalog = catalog;
         this.unlock = unlock;
         this.rarities = Map.copyOf(rarities);
+        this.luck = luck;
+    }
+
+    /**
+     * Même ouvreur avec un bonus de chance (objets du Millénium) : dans un emplacement à plusieurs raretés, le poids
+     * de chaque rareté au-dessus de la plus commune est multiplié par {@code 1 + luck}.
+     */
+    public BoosterOpener withLuck(double luck) {
+        return luck <= 0 ? this : new BoosterOpener(catalog, unlock, rarities, luck);
     }
 
     /** Pool éligible, groupé par rareté de slot (triée de la plus commune à la plus rare). */
@@ -59,7 +73,7 @@ public final class BoosterOpener {
         List<CardPrinting> out = new ArrayList<>();
         for (BoosterDefinition.Slot slot : def.slots()) {
             for (int i = 0; i < slot.count(); i++) {
-                RarityDefinition r = rarity(pickWeighted(slot.weights(), rng));
+                RarityDefinition r = rarity(luck > 0 ? pickLucky(slot.weights(), rng) : pickWeighted(slot.weights(), rng));
                 Map.Entry<Integer, List<CardPrinting>> bucket = pool.floorEntry(r.sortOrder());
                 if (bucket == null) bucket = pool.firstEntry();              // repli vers le bas, sinon le plus commun
                 out.add(pickCard(bucket.getValue(), rng));
@@ -89,6 +103,38 @@ public final class BoosterOpener {
             if (roll < 0) return e.getKey();
         }
         return entries.getLast().getKey();
+    }
+
+    private String pickLucky(Map<String, Integer> weights, RandomGenerator rng) {
+        Map<String, Double> w = luckyWeights(weights);
+        double total = w.values().stream().mapToDouble(Double::doubleValue).sum();
+        double roll = rng.nextDouble() * total;
+        String last = null;
+        for (Map.Entry<String, Double> e : w.entrySet()) {
+            roll -= e.getValue();
+            last = e.getKey();
+            if (roll < 0) return last;
+        }
+        return last;
+    }
+
+    /** Poids avec la chance : la rareté la plus commune de l'emplacement garde son poids, les autres × (1 + luck). */
+    Map<String, Double> luckyWeights(Map<String, Integer> weights) {
+        String base = weights.keySet().stream().min(Comparator.comparingInt((String k) -> rarity(k).sortOrder())
+                .thenComparing(Comparator.naturalOrder())).orElseThrow();
+        Map<String, Double> out = new TreeMap<>();
+        weights.forEach((k, v) -> out.put(k, k.equals(base) ? v : v * (1 + luck)));
+        return out;
+    }
+
+    /** Probabilités d'un emplacement avec ce bonus de chance (affichage, tests). */
+    public Map<String, Double> slotOddsWithLuck(BoosterDefinition.Slot slot) {
+        Map<String, Double> w = luck > 0 ? luckyWeights(slot.weights()) : new TreeMap<>();
+        if (luck <= 0) slot.weights().forEach((k, v) -> w.put(k, v.doubleValue()));
+        double total = w.values().stream().mapToDouble(Double::doubleValue).sum();
+        Map<String, Double> odds = new TreeMap<>();
+        w.forEach((k, v) -> odds.put(k, v / total));
+        return odds;
     }
 
     private RarityDefinition rarity(String id) {

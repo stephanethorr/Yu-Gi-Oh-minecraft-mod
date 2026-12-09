@@ -274,6 +274,28 @@ public sealed interface Message {
     /** Morceau {@code index}/{@code count} d'un fichier de cartes compressé (gzip). */
     record CardFileChunk(String fileId, String sha256, int index, int count, byte[] data) implements S2C {}
 
+    // ===================================================================== objets du Millénium
+    enum MillenniumOp { REQUEST, CLAIM, SLOT_CLICK, TOGGLE_VISIBLE }
+
+    /**
+     * Inventaire : demande d'état (REQUEST), réclamer l'objet {@code index} débloqué (CLAIM), clic sur son emplacement
+     * (SLOT_CLICK : équiper l'objet tenu au curseur ou le reprendre), afficher / masquer derrière le joueur.
+     */
+    record MillenniumAction(MillenniumOp op, int index) implements C2S {}
+
+    /** Progression et emplacements du joueur (compteurs dans l'ordre de {@code Millennium.Stat}). */
+    record MillenniumState(List<Long> stats, int claimed, int equipped, int hidden) implements S2C {
+        public MillenniumState { stats = List.copyOf(stats); }
+    }
+
+    /** Un joueur et les objets affichés derrière lui (un bit par objet). */
+    record MillenniumWearer(String playerUuid, int shown) {}
+
+    /** Objets du Millénium visibles derrière chaque joueur (pour le rendu). */
+    record MillenniumWearers(List<MillenniumWearer> wearers) implements S2C {
+        public MillenniumWearers { wearers = List.copyOf(wearers); }
+    }
+
     // ===================================================================== images de secours
     /**
      * Le client n'a pas pu télécharger une image lui-même : il la demande au serveur (copie locale du serveur).

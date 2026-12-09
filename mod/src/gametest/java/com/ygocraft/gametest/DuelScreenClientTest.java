@@ -678,6 +678,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (recipes != 4) throw new AssertionError("Recettes YGOCraft chargées : " + recipes + "/4");
             orichalcumSection(world);
             imageFallbackSection(ctx);
+            millenniumSection(ctx, world);
             if (!net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(
                     net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "main")))
                 throw new AssertionError("Onglet créatif YGOCraft absent");
@@ -849,6 +850,83 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
      * Partage de decks : un code exporté se réimporte (copie du deck), un code avec des cartes non possédées est
      * refusé sans rien créer, la commande /ygo deck existe (share / accept / import).
      */
+    /**
+     * Objets du Millénium : réclamer (case quêtes), équiper depuis le curseur, effet appliqué ; puis captures de
+     * l'inventaire (bulles + quêtes) et du joueur de dos / de face avec les 7 objets derrière lui.
+     */
+    private static void millenniumSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        String err = world.getServer().computeOnServer(server -> {
+            var player = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
+            long[] wins = new long[com.ygocraft.core.millennium.Millennium.Stat.values().length];
+            wins[com.ygocraft.core.millennium.Millennium.Stat.WINS.ordinal()] = 100;
+            profile.lock().lock();
+            try { profile.addMillenniumStats(wins); } finally { profile.lock().unlock(); }
+            var puzzle = com.ygocraft.core.millennium.Millennium.Item.PUZZLE;
+            com.ygocraft.mod.millennium.MillenniumService.onAction(player,
+                    new com.ygocraft.core.protocol.Message.MillenniumAction(com.ygocraft.core.protocol.Message.MillenniumOp.CLAIM, puzzle.ordinal()));
+            int slot = player.getInventory().findSlotMatchingItem(com.ygocraft.mod.millennium.MillenniumService.stack(puzzle));
+            if (slot < 0) return "Puzzle réclamé absent de l'inventaire";
+            if ((profile.millenniumClaimed() & puzzle.bit()) == 0) return "Puzzle non marqué réclamé";
+            player.containerMenu.setCarried(player.getInventory().removeItem(slot, 1));
+            com.ygocraft.mod.millennium.MillenniumService.onAction(player,
+                    new com.ygocraft.core.protocol.Message.MillenniumAction(com.ygocraft.core.protocol.Message.MillenniumOp.SLOT_CLICK, puzzle.ordinal()));
+            if ((profile.millenniumEquipped() & puzzle.bit()) == 0 || !player.containerMenu.getCarried().isEmpty()) return "Puzzle non équipé";
+            com.ygocraft.mod.millennium.MillenniumService.applyEffects(player);
+            if (!player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)) return "Résistance au feu absente";
+            // pour les captures : 6 quêtes réussies, 7 objets équipés (Œil masqué pour montrer le carré gris),
+            // une quête encore à réclamer
+            long[] all = new long[wins.length];
+            for (var item : com.ygocraft.core.millennium.Millennium.Item.values()) all[item.stat.ordinal()] = item.goal;
+            all[com.ygocraft.core.millennium.Millennium.Stat.DAMAGE_DEALT.ordinal()] = 640_000;
+            profile.lock().lock();
+            try {
+                profile.addMillenniumStats(all);
+                int everything = com.ygocraft.core.millennium.Millennium.ALL;
+                profile.setMillenniumMasks(everything & ~com.ygocraft.core.millennium.Millennium.Item.SCALE.bit(), everything,
+                        com.ygocraft.core.millennium.Millennium.Item.EYE.bit());
+            } finally { profile.lock().unlock(); }
+            com.ygocraft.mod.millennium.MillenniumService.sendState(player);
+            com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);
+            player.setYRot(0); player.setYBodyRot(0); player.setYHeadRot(0); player.setXRot(10);
+            return null;
+        });
+        if (err != null) throw new AssertionError("Millénium : " + err);
+        ctx.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
+        ctx.waitTicks(20);
+        com.ygocraft.mod.client.screen.MillenniumInventory.testSetQuestsOpen(true);
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("60_millenium_inventaire");
+        com.ygocraft.mod.client.screen.MillenniumInventory.testSetQuestsOpen(false);
+        ctx.setScreen(() -> null);
+        // tous affichés pour les vues du joueur
+        world.getServer().runOnServer(server -> {
+            var player = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
+            profile.lock().lock();
+            try { profile.setMillenniumMasks(profile.millenniumClaimed(), profile.millenniumEquipped(), 0); } finally { profile.lock().unlock(); }
+            com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);
+        });
+        ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("61_millenium_dos");
+        ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        ctx.waitTicks(30);
+        ctx.takeScreenshot("62_millenium_face");
+        ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        // remise à zéro pour la suite du test
+        world.getServer().runOnServer(server -> {
+            var player = server.getPlayerList().getPlayers().getFirst();
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
+            profile.lock().lock();
+            try { profile.setMillenniumMasks(0, 0, 0); } finally { profile.lock().unlock(); }
+            com.ygocraft.mod.millennium.MillenniumService.applyEffects(player);
+            com.ygocraft.mod.millennium.MillenniumService.sendState(player);
+            com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);
+        });
+        ctx.waitTicks(5);
+    }
+
     /**
      * Images de secours : une image copiée sur le serveur arrive au client par le réseau du jeu ; une image de booster
      * inconnue du serveur est refusée (le serveur ne télécharge jamais une URL choisie par un client).

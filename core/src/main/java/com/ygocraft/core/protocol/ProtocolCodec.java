@@ -41,8 +41,8 @@ public final class ProtocolCodec {
     public static final int MAX_C2S_BYTES = 8 * 1024;
 
     // identifiants de messages
-    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121;
+    static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17, MILLENNIUM_ACTION = 18;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -94,6 +94,10 @@ public final class ProtocolCodec {
             case Message.DiskPlayersRequest d -> w.varInt(DISK_PLAYERS_REQUEST);
             case Message.SpectateRequest s -> w.varInt(SPECTATE_REQUEST).string(s.duelId());
             case Message.ImageRequest q -> w.varInt(IMAGE_REQUEST).varInt(q.requestId()).enumOrNull(q.kind()).varLong(q.cardId()).string(q.packUrl());
+            case Message.MillenniumAction a -> w.varInt(MILLENNIUM_ACTION).enumOrNull(a.op()).varInt(a.index());
+            case Message.MillenniumState ms -> w.varInt(MILLENNIUM_STATE).list(ms.stats(), WireWriter::varLong)
+                    .varInt(ms.claimed()).varInt(ms.equipped()).varInt(ms.hidden());
+            case Message.MillenniumWearers mw -> w.varInt(MILLENNIUM_WEARERS).list(mw.wearers(), (ww, x) -> ww.string(x.playerUuid()).varInt(x.shown()));
             case Message.ImageChunk c -> w.varInt(IMAGE_CHUNK).varInt(c.requestId()).varInt(c.index()).varInt(c.count()).bytes(c.data());
             case Message.DiskInvite d -> w.varInt(DISK_INVITE).bool(d.tag()).list(d.playerUuids(), WireWriter::string);
             case Message.DiskPlayers d -> w.varInt(DISK_PLAYERS).varInt(d.range())
@@ -173,6 +177,9 @@ public final class ProtocolCodec {
             case DISK_PLAYERS_REQUEST -> new Message.DiskPlayersRequest();
             case SPECTATE_REQUEST -> new Message.SpectateRequest(r.string());
             case IMAGE_REQUEST -> new Message.ImageRequest(r.varInt(), r.enumValue(com.ygocraft.core.images.ImageMirror.Kind.class), r.varLong(), r.string());
+            case MILLENNIUM_ACTION -> new Message.MillenniumAction(r.enumValue(Message.MillenniumOp.class), r.varInt());
+            case MILLENNIUM_STATE -> new Message.MillenniumState(r.list(WireReader::varLong), r.varInt(), r.varInt(), r.varInt());
+            case MILLENNIUM_WEARERS -> new Message.MillenniumWearers(r.list(rr -> new Message.MillenniumWearer(rr.string(), rr.varInt())));
             case IMAGE_CHUNK -> new Message.ImageChunk(r.varInt(), r.varInt(), r.varInt(), r.bytes());
             case DISK_INVITE -> new Message.DiskInvite(r.bool(), r.list(WireReader::string));
             case DISK_PLAYERS -> new Message.DiskPlayers(r.varInt(), r.list(rr -> new Message.DiskPlayer(rr.string(), rr.string())),

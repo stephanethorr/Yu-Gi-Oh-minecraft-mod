@@ -70,7 +70,7 @@ public final class WalletHud {
     }
 
     /** x, y, largeur, hauteur du panneau de l'inventaire (le livre de recettes peut le décaler). */
-    private static int[] panel(Screen screen) {
+    static int[] panel(Screen screen) {
         int iw = screen instanceof CreativeModeInventoryScreen ? 195 : 176;
         int ih = screen instanceof CreativeModeInventoryScreen ? 136 : 166;
         try {

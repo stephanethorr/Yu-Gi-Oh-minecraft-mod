@@ -98,6 +98,8 @@ public final class ClientDuelState {
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }
             case Message.ImageChunk c -> { return false; }           // image de secours (ServerImageFallback)
+            case Message.MillenniumState m -> { return false; }      // objets du Millénium (ClientMillennium)
+            case Message.MillenniumWearers m -> { return false; }
             case DuelClosed c -> {
                 if (!c.duelId().equals(duelId)) return false;
                 closed = c;
