@@ -323,7 +323,19 @@ public final class EffectParts {
          * le contrôle de tous les monstres revient à leurs propriétaires et ne peut plus changer ; il repart à qui l'avait
          * quand la carte disparaît, si l'effet de contrôle s'applique encore (Remove Brainwashing) ; filtre non utilisé
          */
-        CONTROL_TO_OWNERS
+        CONTROL_TO_OWNERS,
+        /**
+         * Carte d'Équipement (monstre Union) : si le monstre {@code affected} qu'elle équipe serait détruit AU COMBAT, elle
+         * est détruite à sa place (sans chaîne)
+         */
+        DESTROYED_INSTEAD_IN_BATTLE,
+        /** Même chose pour une destruction au combat OU par un effet de carte (Y-Dragon Head, Z-Metal Tank) */
+        DESTROYED_INSTEAD,
+        /**
+         * Monstre Union de l'ancienne règle : « 1 monster can only be equipped with 1 Union Monster at a time » (il ne
+         * s'équipe pas à un monstre qui a déjà une Union, et aucune autre Union ne s'équipe au sien) ; filtre non utilisé
+         */
+        ONE_UNION_PER_MONSTER
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

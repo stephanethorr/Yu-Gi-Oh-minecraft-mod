@@ -372,6 +372,35 @@ public interface EffectContext {
     /** Le maillon {@code link} accepterait-il {@code candidate} comme cible ? */
     boolean isAppropriateTarget(com.ygocraft.engine.chain.ChainLink link, CardInstance candidate);
 
+    // ---- monstres Union (MFC, 24f-4) ----
+
+    /**
+     * Monstre Union : {@code union} (monstre face recto du Terrain) devient une Carte d'Équipement dans la zone
+     * Magie/Piège de son contrôleur, équipée à {@code holder} (un AUTRE de ses monstres face recto) « par son effet » :
+     * ses effets d'Union s'appliquent (bonus, destruction à la place du monstre…). false (rien ne change) si
+     * {@link #canUnionEquipTo} est faux ou s'il n'y a pas de zone libre.
+     */
+    boolean unionEquip(CardInstance union, CardInstance holder);
+
+    /** {@code holder} peut-il recevoir cette Union maintenant (face recto, même contrôleur, règle « 1 Union par monstre ») ? */
+    boolean canUnionEquipTo(CardInstance union, CardInstance holder);
+
+    /** Carte équipée par son effet d'Union (ou par Formation Union) et toujours équipée ? */
+    boolean isUnionEquipped(CardInstance c);
+
+    /** Monstre équipé par cette Union, si elle est équipée par son effet d'Union (sinon null). */
+    default CardInstance unionHolder(CardInstance union) { return isUnionEquipped(union) ? equippedMonster(union) : null; }
+
+    /** Une Union équipée (par son effet) est déséquipée et Invoquée Spécialement. false si impossible. */
+    boolean unionUnequip(CardInstance union, BattlePosition position);
+
+    /**
+     * « Once per turn, you can either: … OR: … » : utilisation partagée par plusieurs effets de la carte source, pour ce
+     * tour (même si elle change de zone sur le Terrain).
+     */
+    boolean usedThisTurn(String key);
+    void markUsedThisTurn(String key);
+
     /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */
     boolean equipMonster(CardInstance monster, CardInstance holder);
 

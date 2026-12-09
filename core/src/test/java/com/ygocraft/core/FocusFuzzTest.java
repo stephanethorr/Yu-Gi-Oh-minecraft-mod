@@ -98,6 +98,21 @@ class FocusFuzzTest {
         });
     }
 
+    /** Monstres Union de MFC et leurs partenaires (s'équiper, se libérer, destruction à la place) + Dark Hole, Mystical Space Typhoon. */
+    static final String[] UNIONS = {"X-Head Cannon", "Y-Dragon Head", "Z-Metal Tank", "Dark Blade", "Kiryu", "Pitch-Dark Dragon",
+            "Burning Beast", "Freezing Beast", "Decayed Commander", "Zombie Tiger", "Giant Orc", "Second Goblin", "Vampiric Orchis",
+            "Des Dendle", "Aitsu", "Koitsu", "Dark Hole", "Mystical Space Typhoon"};
+
+    @Test
+    void randomPlayersWithUnionMonstersNeverBreakTheEngine() {
+        run(Integer.getInteger("ygocraft.fuzz.union", 100), 500_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 34) ids.add(RealDuel.card(UNIONS[rng.nextInt(UNIONS.length)]).id());
+            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

@@ -101,6 +101,7 @@ public final class DuelEngine {
     public static final String E_PENDULUM_SCALES = "ygocraft.duel.error.pendulum_scales";
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
+    private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
@@ -1485,6 +1486,7 @@ public final class DuelEngine {
         destroyed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE));
         for (CardInstance c : destroyed) {
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
+            if (sub == null) sub = equipSubstitute(c, true);     // monstre Union : l'Union est détruite à sa place
             if (sub != null) {
                 events.add(new DuelEvent.CardDestroyed(sub.uid, false));
                 moveCard(sub, ZoneType.GRAVEYARD, -1);
@@ -1563,6 +1565,27 @@ public final class DuelEngine {
             if (e.battleSubstitute() == null) continue;
             CardInstance sub = e.battleSubstitute().pick(new Ctx(c, c.controller(), List.of()));
             if (sub != null && sub.zone().isOnField()) return sub;
+        }
+        return null;
+    }
+
+    /**
+     * Monstre Union (« if the equipped monster would be destroyed …, destroy this card instead ») : la Carte d'Équipement
+     * face recto, non annulée, qui serait détruite à la place de {@code m} (au combat si {@code battle}, sinon par un
+     * effet), ou null. Avec plusieurs Unions qui le protègent, la première trouvée.
+     */
+    private CardInstance equipSubstitute(CardInstance m, boolean battle) {
+        if (m.zone() != ZoneType.MONSTER_ZONE) return null;
+        for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
+            if (en.getValue()[0] != m.uid) continue;
+            CardInstance eq = state.card(en.getKey());
+            if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq)) continue;
+            for (EffectDefinition e : effectsOf(eq)) {
+                if (e.restriction() == null) continue;
+                EffectParts.RestrictionKind k = e.restriction().kind();
+                if ((k == EffectParts.RestrictionKind.DESTROYED_INSTEAD || (battle && k == EffectParts.RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE))
+                        && e.restriction().affected().test(new Ctx(eq, eq.controller(), List.of()), m)) return eq;
+            }
         }
         return null;
     }
@@ -2785,6 +2808,12 @@ public final class DuelEngine {
             }
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
+            CardInstance sub = equipSubstitute(c, false);              // Y-Dragon Head : l'Union est détruite à sa place
+            if (sub != null) {
+                events.add(new DuelEvent.CardDestroyed(sub.uid, false));
+                moveCard(sub, ZoneType.GRAVEYARD, -1);
+                return false;
+            }
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
             moveCard(c, destination, -1);
@@ -3712,6 +3741,56 @@ public final class DuelEngine {
             };
             return true;
         }
+
+        @Override public boolean unionEquip(CardInstance union, CardInstance holder) {
+            if (union.zone() != ZoneType.MONSTER_ZONE || !union.isFaceUp() || !canUnionEquipTo(union, holder)) return false;
+            int p = union.controller();
+            int zone = state.player(p).freeSpellTrapZone();
+            if (zone < 0) return false;
+            moveCard(union, ZoneType.SPELL_TRAP_ZONE, zone, p);
+            union.clearStatModifiers();                                  // ce n'est plus un monstre : ses modifications disparaissent
+            union.setFaceUp(true);
+            union.setEquippedTo(holder.uid);
+            equipBonus.put(union.uid, new int[]{holder.uid, 0, 0});      // le bonus est une aura de l'Union (annulable)
+            unionState.put(union.uid, union.incarnation());
+            return true;
+        }
+
+        @Override public boolean canUnionEquipTo(CardInstance union, CardInstance holder) {
+            if (holder == null || holder == union || holder.zone() != ZoneType.MONSTER_ZONE || !holder.isFaceUp()
+                    || holder.controller() != union.controller()) return false;
+            boolean exclusive = hasOwnRule(union, EffectParts.RestrictionKind.ONE_UNION_PER_MONSTER);
+            for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
+                if (en.getValue()[0] != holder.uid) continue;
+                CardInstance other = state.card(en.getKey());
+                if (other != null && isUnionEquipped(other)
+                        && (exclusive || hasOwnRule(other, EffectParts.RestrictionKind.ONE_UNION_PER_MONSTER))) return false;
+            }
+            return true;
+        }
+
+        @Override public boolean isUnionEquipped(CardInstance c) {
+            Integer inc = c == null ? null : unionState.get(c.uid);
+            return inc != null && inc == c.incarnation() && c.zone() == ZoneType.SPELL_TRAP_ZONE && equipBonus.containsKey(c.uid);
+        }
+
+        @Override public boolean unionUnequip(CardInstance union, BattlePosition position) {
+            if (!isUnionEquipped(union) || !canBeSpecialSummoned(union) || state.player(union.controller()).freeMonsterZone() < 0
+                    || (!position.isFaceUp() && faceDownForbidden())) return false;
+            int[] eq = equipBonus.remove(union.uid);
+            CardInstance holder = state.card(eq[0]);
+            if (holder != null && holder.zone() == ZoneType.MONSTER_ZONE) holder.addStatModifier(-eq[1], -eq[2]);
+            union.setEquippedTo(null);
+            unionState.remove(union.uid);
+            if (specialSummon(union, union.controller(), position)) return true;
+            events.add(new DuelEvent.CardDestroyed(union.uid, false));   // plus équipée et pas Invoquée : détruite (règle)
+            moveCard(union, ZoneType.GRAVEYARD, -1);
+            return false;
+        }
+
+        @Override public boolean usedThisTurn(String key) { return softOptUsed.contains(source.uid + ":shared:" + key); }
+
+        @Override public void markUsedThisTurn(String key) { silentMutation = true; softOptUsed.add(source.uid + ":shared:" + key); }
 
         @Override public boolean equipMonster(CardInstance monster, CardInstance holder) {
             // depuis le Terrain (Relinquished) ou le Cimetière (Sword Hunter)

@@ -593,3 +593,41 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 
 - **Rivalry of Warlords** : une Invocation Spéciale face verso d'un autre Type est aussi refusée.
 - **Remove Brainwashing** : sans zone libre, les monstres envoyés au Cimetière ne sont pas choisis par le joueur.
+
+Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `randomPlayersWithUnionMonstersNeverBreakTheEngine`
+(100 duels avec les Unions de MFC et leurs partenaires).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Union : « Once per turn, you can either » s'équiper à un monstre précis que vous contrôlez (cible) OU se libérer et être Invoquée Spécialement en Attaque face recto ; « once per turn » partagé entre les deux effets, même après le changement de zone (`EffectContext.usedThisTurn`) ; aide `MfcScripts.union(…)` | Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon, Zombie Tiger, Second Goblin, Des Dendle, Koitsu |
+| Union équipée « par son effet » (`unionEquip`, `isUnionEquipped`, `unionHolder`) : ses effets d'Union (bonus = aura, annulable) ne s'appliquent que dans cet état ; détruite si le monstre quitte le Terrain | toutes |
+| Destruction à la place du monstre équipé, sans chaîne : au combat (`DESTROYED_INSTEAD_IN_BATTLE`) ou aussi par un effet (`DESTROYED_INSTEAD`, texte actuel) | Y-Dragon Head, Z-Metal Tank (combat et effet) ; les autres (combat) |
+| « 1 monster can only be equipped with 1 Union Monster at a time » (`ONE_UNION_PER_MONSTER`) : une Union de l'ancien texte ne s'équipe pas à un monstre qui a déjà une Union, et aucune autre ne rejoint la sienne ; les Unions au texte actuel (Y-Dragon Head, Z-Metal Tank) peuvent se cumuler | Kiryu, Pitch-Dark Dragon, Z-Metal Tank |
+| Boutons « S'équiper » / « Se libérer » dans l'écran de duel (un bouton par effet) | toutes |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| +400 ATK/DEF ; détruite à la place contre Dark Hole et au combat (les dommages de combat restent) | Y-Dragon Head, Z-Metal Tank |
+| « destroyed as a result of battle » : pas contre un effet ; détruite quand Dark Blade quitte le Terrain | Kiryu |
+| Sacrifiée (coût) : le monstre équipé peut attaquer directement ce tour-ci (bonus perdu) | Kiryu |
+| Dommages perçants du monstre équipé ; Koitsu : +3000 ATK seulement | Pitch-Dark Dragon, Koitsu |
+| Dommages de combat infligés à l'adversaire → 1 carte face recto / face verso des zones Magie-Piège ou de Terrain détruite, choisie à la résolution (le texte ne cible pas), une Union équipée comptant comme Magie d'Équipement | Burning Beast, Freezing Beast |
+| Le monstre équipé détruit un monstre adverse au combat → 1 carte au hasard défaussée | Zombie Tiger |
+| Change la position du monstre équipé, 1 fois par tour | Second Goblin |
+| Le monstre équipé détruit un monstre adverse au combat → « Wicked Plant Token » (position au choix) | Des Dendle |
+| Invoquée Normalement → Des Dendle de la main (optionnel, peut manquer le moment) | Vampiric Orchis |
+
+Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
+
+- **Union** : si la cible n'est plus correcte à la résolution, l'Union reste un monstre (l'effet compte quand même pour
+  le « once per turn ») ; l'Union déséquipée est toujours Invoquée en Attaque face recto.
+- **Des Dendle** : « destroys 1 of your opponent's monsters » = au combat.
+
+Écarts connus (MFC, Unions) :
+
+- Avec plusieurs Unions qui protègent le même monstre, la première trouvée est détruite (le joueur ne choisit pas).
+- Une Union qui quitte le Terrain puis y revient le même tour ne peut plus utiliser son effet ce tour-ci.
+- Les effets qui ne voient qu'une « Carte Magie » face recto par son type (pas par sa zone) ne voient pas une Union
+  équipée ; ceux qui visent les zones Magie/Piège (Mystical Space Typhoon, Heavy Storm…) la voient.
+- Un effet qui détruit à la fois le monstre et son Union (Huge Revolution…) : si le monstre est traité d'abord, l'Union
+  est détruite à sa place et le monstre reste.

@@ -358,13 +358,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Hole, Amazoness Archers, Dramatic Rescue, Hidden Spellbook, Disarmament, The Spell Absorbing Life) ;
                   Formation Union passe en 24f-4, Pitch-Black Power Stone / Anti-Spell / Exhausting Spell / Miracle
                   Restoring en 24f-5 (My Body as a Shield : 24f-2-ter)
-            - [ ] 24f-3-bis : Rivalry of Warlords (1 seul Type de monstre par joueur : choix à l'activation, Invocations
+            - [x] 24f-3-bis : Rivalry of Warlords (1 seul Type de monstre par joueur : choix à l'activation, Invocations
                   refusées, monstres en trop envoyés au Cimetière sans chaîne) et Remove Brainwashing (contrôle rendu aux
                   propriétaires tant qu'elle est face recto, changements de contrôle impossibles) + tests
             - [ ] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
                   substitution) + Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon,
-                  Union Rider, Zombie Tiger, Second Goblin, Des Dendle (et Vampiric Orchis), Koitsu, Frontline Base,
-                  Formation Union, Combination Attack + tests ; interface (bouton « S'équiper » / « Se libérer »)
+                  Zombie Tiger, Second Goblin, Des Dendle (et Vampiric Orchis), Koitsu + tests ; interface (bouton
+                  « S'équiper » / « Se libérer ») ; redécoupé le 2026-12-09 : Union Rider, Frontline Base, Formation Union,
+                  Combination Attack passent en 24f-4-bis
+            - [ ] 24f-4-bis : Union Rider (prend une Union adverse et s'en équipe), Frontline Base, Formation Union,
+                  Combination Attack (l'Union redevient un monstre, le monstre peut attaquer encore) + tests
             - [ ] 24f-5 : compteurs de Magie (posés quand une Magie se résout, visibles sur la carte, retirés comme coût)
                   + Skilled White / Dark Magician, Apprentice Magician, Breaker the Magical Warrior, Royal Magical Library,
                   Magical Marionette, Magical Plant Mandragola, Armor Exe, Mega Ton Magical Cannon, Pitch-Black Power
@@ -587,6 +590,17 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   10 cartes qui changent le contrôle ne s'activent plus ; le contrôle repart ensuite si son effet s'applique encore).
   Tests : `MfcBatchBBisTest` (9), `MfcEngineRulesTest` (+2) ; 829 tests verts en local (JDK 25, JUnit et Gson installés
   par apt, `ygotest.sh` recréé). Ni le dépôt de skills (Claude-skills) ni les scripts EDOPro n'étaient accessibles.
+- 2026-12-09 (3 h 15) : 24f-3-bis cochée (commit 7b4efb0, CI verte). 24f-4 — règle des monstres Union et 11 cartes
+  (CI à vérifier par l'exécution suivante). Moteur : `unionEquip` / `unionUnequip` / `isUnionEquipped` /
+  `canUnionEquipTo` (Union devenue Carte d'Équipement « par son effet », 1 Union par monstre pour les anciens textes),
+  destruction à la place du monstre équipé (`DESTROYED_INSTEAD_IN_BATTLE`, `DESTROYED_INSTEAD`, au combat et par
+  effet), « once per turn » partagé entre deux effets (`usedThisTurn`). Aide `MfcScripts.union(…)` ; cartes :
+  Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon, Zombie Tiger, Second Goblin,
+  Des Dendle (Jeton Plante Maléfique, connu du client), Koitsu, Vampiric Orchis ; boutons « S'équiper » / « Se
+  libérer ». Tests : `MfcUnionTest` (12), fuzz `randomPlayersWithUnionMonstersNeverBreakTheEngine` (100 duels) ; 842
+  tests verts en local (JDK 25, JUnit et Gson installés par apt, `ygotest.sh` recréé). 24f-4 redécoupée : Union Rider,
+  Frontline Base, Formation Union, Combination Attack → 24f-4-bis. Ni le dépôt de skills (Claude-skills) ni les scripts
+  EDOPro n'étaient accessibles.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

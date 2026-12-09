@@ -47,6 +47,10 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  *
  * <p>Lot B' (24f-3-bis) — Rivalry of Warlords (1 seul Type de monstre par joueur) et Remove Brainwashing (contrôle rendu
  * aux propriétaires) : deux règles du moteur, appliquées sans chaîne.</p>
+ *
+ * <p>Unions (24f-4) — règle des monstres Union ({@link #union}) et Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast,
+ * Freezing Beast, Pitch-Dark Dragon, Zombie Tiger, Second Goblin, Des Dendle, Koitsu, avec Vampiric Orchis. Union Rider,
+ * Frontline Base, Formation Union et Combination Attack passent en 24f-4-bis.</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -63,6 +67,199 @@ public final class MfcScripts {
         registerBatchATer(r);
         registerBatchB(r);
         registerBatchBBis(r);
+        registerUnions(r);
+    }
+
+    static final long WICKED_PLANT_TOKEN_ID = 12965762L, DES_DENDLE = 12965761L;
+    /** Jeton de Des Dendle (Plante / TERRE / Niveau 1 / 800 / 800). */
+    public static final com.ygocraft.engine.card.CardData WICKED_PLANT_TOKEN = com.ygocraft.engine.card.CardData.monster(
+            WICKED_PLANT_TOKEN_ID, "Wicked Plant Token", new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL,
+                    java.util.Set.of(), com.ygocraft.engine.card.Attribute.EARTH, MonsterRace.PLANT, 1, 800, 800), "");
+
+    static void registerUnions(CardScriptRegistry r) {
+        // Y-Dragon Head — Once per turn, you can either: Target 1 "X-Head Cannon" you control; equip this card to that
+        // target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 400 ATK/DEF, also if
+        // the equipped monster would be destroyed by battle or card effect, destroy this card instead.
+        add(r, new SimpleScript(65622692L, union(java.util.Set.of("X-Head Cannon"), 400, 400, false, false)));
+
+        // Z-Metal Tank — Once per turn, you can either: Target 1 "X-Head Cannon" or "Y-Dragon Head" you control; equip this
+        // card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 600
+        // ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.
+        add(r, new SimpleScript(64500000L, union(java.util.Set.of("X-Head Cannon", "Y-Dragon Head"), 600, 600, false, false)));
+
+        // Kiryu — Once per turn, during your Main Phase, if you control this card on the field, you can equip it to your
+        // "Dark Blade" as an Equip Spell Card, OR unequip the Union equipment and Special Summon this card in face-up Attack
+        // Position. While equipped to a monster by this card's effect, increase the ATK/DEF of the equipped monster by 900
+        // points, and you can Tribute this card to allow the equipped monster to attack your opponent's Life Points
+        // directly this turn. (1 monster can only be equipped with 1 Union Monster at a time. If the equipped monster is
+        // destroyed as a result of battle, destroy this card instead.)
+        add(r, new SimpleScript(84814897L, union(java.util.Set.of("Dark Blade"), 900, 900, true, true,
+                EffectDefinition.builder("kiryu_direct", EffectType.IGNITION)
+                        .condition(ctx -> ctx.unionHolder(ctx.source()) != null)
+                        .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.unionHolder(ctx.source()) != null, ctx -> {
+                            ctx.setCostValue(ctx.unionHolder(ctx.source()).uid);
+                            ctx.tribute(ctx.source());
+                        })))
+                        .resolve(ctx -> {
+                            CardInstance m = ctx.state().card(ctx.costValue());
+                            if (m == null || m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp()) return;
+                            int inc = m.incarnation();
+                            ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c == m && c.incarnation() == inc);
+                        }).build())));
+
+        // Burning Beast — … you can equip it to your "Freezing Beast" as an Equip Spell Card, OR unequip the Union equipment
+        // and Special Summon this card in face-up Attack Position. While equipped to a monster by this card's effect, each
+        // time the equipped monster inflicts Battle Damage to your opponent, destroy 1 face-up Spell or Trap Card on the
+        // field. (1 monster can only be equipped with 1 Union Monster at a time. If the equipped monster is destroyed as a
+        // result of battle, destroy this card instead.) (La carte est choisie à la résolution : le texte ne cible pas.)
+        add(r, new SimpleScript(59364406L, union(java.util.Set.of("Freezing Beast"), 0, 0, true, true, beastDestroys(true))));
+
+        // Freezing Beast — même texte, équipée à « Burning Beast » : destroy 1 face-down Spell or Trap Card on the field.
+        add(r, new SimpleScript(85359414L, union(java.util.Set.of("Burning Beast"), 0, 0, true, true, beastDestroys(false))));
+
+        // Pitch-Dark Dragon — … equip it to your "Dark Blade" … While equipped to a monster by this card's effect, increase
+        // the ATK/DEF of the equipped monster by 400 points. When it attacks with an ATK that is higher than the DEF of a
+        // Defense Position monster, inflict the difference as Battle Damage to your opponent's Life Points. (1 monster can
+        // only be equipped with 1 Union Monster at a time. If the equipped monster is destroyed as a result of battle,
+        // destroy this card instead.)
+        add(r, new SimpleScript(47415292L, union(java.util.Set.of("Dark Blade"), 400, 400, true, true, unionPiercing())));
+
+        // Koitsu — … equip it to your "Aitsu" … increase the ATK of the equipped monster by 3000 points. When it attacks with
+        // an ATK that is higher than the DEF of a Defense Position monster, inflict the difference as Battle Damage to your
+        // opponent's Life Points. (1 monster can only be equipped with 1 Union Monster at a time. If the equipped monster is
+        // destroyed as a result of battle, destroy this card instead.)
+        add(r, new SimpleScript(69456283L, union(java.util.Set.of("Aitsu"), 3000, 0, true, true, unionPiercing())));
+
+        // Zombie Tiger — Once per turn, you can either: Target 1 "Decayed Commander" you control; equip this card to that
+        // target, OR: Unequip this card and Special Summon it in Attack Position. While equipped by this effect, the equipped
+        // monster gains 500 ATK/DEF. If the equipped monster destroys an opponent's monster by battle: Discard 1 random card
+        // from their hand. (A monster can only be equipped with 1 Union monster at a time. If the equipped monster would be
+        // destroyed by battle, destroy this card instead.)
+        add(r, new SimpleScript(47693640L, union(java.util.Set.of("Decayed Commander"), 500, 500, true, true,
+                EffectDefinition.builder("tiger_discard", EffectType.TRIGGER).makesDiscard()
+                        .when(MfcScripts::holderDestroyedByBattle)
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                        .resolve(ctx -> ctx.discardRandom(ctx.opponent(), 1)).build())));
+
+        // Second Goblin — … equip it to your "Giant Orc" … While equipped to a monster by this card's effect, you can change
+        // the equipped monster's battle position once per turn. (1 monster can only be equipped with 1 Union Monster at a
+        // time. If the equipped monster is destroyed as a result of battle, destroy this card instead.)
+        add(r, new SimpleScript(19086954L, union(java.util.Set.of("Giant Orc"), 0, 0, true, true,
+                EffectDefinition.builder("goblin_position", EffectType.IGNITION).oncePerTurn()
+                        .condition(ctx -> ctx.unionHolder(ctx.source()) != null)
+                        .resolve(ctx -> {
+                            CardInstance m = ctx.unionHolder(ctx.source());
+                            if (m != null) ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                        }).build())));
+
+        // Des Dendle — … equip it to your "Vampiric Orchis" … While equipped to a monster by this card's effect, each time the
+        // equipped monster destroys 1 of your opponent's monsters, Special Summon 1 "Wicked Plant Token" (Plant-Type/EARTH/
+        // Level 1/ATK 800/DEF 800). (1 monster can only be equipped with 1 Union Monster at a time. If the equipped monster
+        // is destroyed as a result of battle, destroy this card instead.) (Monstre détruit au combat ; position au choix.)
+        add(r, new SimpleScript(DES_DENDLE, union(java.util.Set.of("Vampiric Orchis"), 0, 0, true, true,
+                EffectDefinition.builder("dendle_token", EffectType.TRIGGER).specialSummons()
+                        .when(MfcScripts::holderDestroyedByBattle)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .resolve(ctx -> {
+                            if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                            BattlePosition pos = ctx.chooseOption(ctx.controller(), "ygocraft.select.position",
+                                    List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
+                            ctx.specialSummonToken(WICKED_PLANT_TOKEN, ctx.controller(), pos);
+                        }).build())));
+
+        // Vampiric Orchis — When this card is Normal Summoned: You can Special Summon 1 "Des Dendle" from your hand.
+        add(r, SimpleScript.of(46571052L, EffectDefinition.builder("orchis", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                        && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
+                .condition(ctx -> !dendlesInHand(ctx).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> dendles = dendlesInHand(ctx);
+                    if (dendles.isEmpty()) return;
+                    CardInstance m = ctx.select("ygocraft.select.special_summon", dendles, 1, 1).getFirst();
+                    ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                }).build()));
+    }
+
+    /**
+     * Monstre Union : « Once per turn, you can either: Target 1 "X" you control; equip this card to that target, OR:
+     * Unequip this card and Special Summon it (in face-up Attack Position). » Les deux effets partagent le « once per
+     * turn » (même si la carte change de zone). Équipée par cet effet : le monstre équipé gagne {@code atk}/{@code def}, et
+     * s'il devait être détruit au combat (et aussi par un effet si {@code inBattleOnly} est faux), l'Union est détruite à
+     * sa place. {@code exclusive} : « 1 monster can only be equipped with 1 Union Monster at a time ». {@code more} : les
+     * autres effets de la carte, qui s'appliquent par {@link EffectContext#unionHolder}. Si la cible n'est plus correcte
+     * à la résolution, l'Union reste un monstre.
+     */
+    public static List<EffectDefinition> union(java.util.Set<String> partners, int atk, int def, boolean inBattleOnly,
+                                               boolean exclusive, EffectDefinition... more) {
+        EffectParts.Cost markUsed = EffectParts.Cost.of(ctx -> !ctx.usedThisTurn("union"), ctx -> ctx.markUsedThisTurn("union"));
+        List<EffectDefinition> out = new ArrayList<>(List.of(
+                EffectDefinition.builder("union_equip", EffectType.IGNITION)
+                        .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()
+                                && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
+                        .target(Targeting.exactly(1, (ctx, c) -> partners.contains(c.data.name()) && ctx.canUnionEquipTo(ctx.source(), c)))
+                        .cost(markUsed)
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (ctx.isStillValidTarget(t) && partners.contains(t.data.name())) ctx.unionEquip(ctx.source(), t);
+                        }).build(),
+                EffectDefinition.builder("union_unequip", EffectType.IGNITION).specialSummons()
+                        .condition(ctx -> ctx.isUnionEquipped(ctx.source()) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
+                                && ctx.canBeSpecialSummoned(ctx.source()))
+                        .cost(markUsed)
+                        .resolve(ctx -> ctx.unionUnequip(ctx.source(), BattlePosition.FACE_UP_ATTACK)).build(),
+                EffectDefinition.builder("union_protect", EffectType.CONTINUOUS)
+                        .restriction(inBattleOnly ? RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE : RestrictionKind.DESTROYED_INSTEAD,
+                                (ctx, c) -> c == ctx.unionHolder(ctx.source())).build()));
+        if (atk != 0 || def != 0)
+            out.add(EffectDefinition.builder("union_bonus", EffectType.CONTINUOUS)
+                    .aura(new EffectParts.StatAura((ctx, c) -> c == ctx.unionHolder(ctx.source()), atk, def)).build());
+        if (exclusive)
+            out.add(EffectDefinition.builder("union_one", EffectType.CONTINUOUS)
+                    .restriction(RestrictionKind.ONE_UNION_PER_MONSTER, EffectParts.CardFilter.ANY).build());
+        out.addAll(List.of(more));
+        return out;
+    }
+
+    /** Union : dommages perçants pour le monstre équipé. */
+    private static EffectDefinition unionPiercing() {
+        return EffectDefinition.builder("union_pierce", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.PIERCING, (ctx, c) -> c == ctx.unionHolder(ctx.source())).build();
+    }
+
+    /** « If the equipped monster destroys an opponent's monster by battle » (Union équipée par son effet). */
+    private static boolean holderDestroyedByBattle(EffectContext ctx, DuelEvent e) {
+        CardInstance h = ctx.unionHolder(ctx.source());
+        return h != null && e instanceof DuelEvent.CardDestroyed d && d.byBattle()
+                && ctx.destroyedByBattleThisTurn(h).stream().anyMatch(v -> v.uid == d.uid() && v != h);
+    }
+
+    /**
+     * Burning Beast / Freezing Beast : à chaque fois que le monstre équipé inflige des dommages de combat à l'adversaire,
+     * détruit 1 carte face recto / face verso des zones Magie/Piège ou de Terrain (une Union équipée y compte comme Magie
+     * d'Équipement).
+     */
+    private static EffectDefinition beastDestroys(boolean faceUp) {
+        return EffectDefinition.builder("beast_destroy", EffectType.TRIGGER)
+                .when((ctx, e) -> {
+                    CardInstance h = ctx.unionHolder(ctx.source());
+                    return h != null && e instanceof DuelEvent.BattleDamage b && b.sourceUid() == h.uid && b.player() == ctx.opponent();
+                })
+                .condition(ctx -> !spellTrapsOnField(ctx, faceUp).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> cands = spellTrapsOnField(ctx, faceUp);
+                    if (cands.isEmpty()) return;
+                    ctx.destroy(ctx.select("ygocraft.select.destroy_spell_trap", cands, 1, 1).getFirst());
+                }).build();
+    }
+
+    private static List<CardInstance> spellTrapsOnField(EffectContext ctx, boolean faceUp) {
+        return ctx.state().allCards().stream().filter(c -> (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE)
+                && c.isFaceUp() == faceUp).toList();
+    }
+
+    private static List<CardInstance> dendlesInHand(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> c.data.id() == DES_DENDLE && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     static void registerBatchBBis(CardScriptRegistry r) {

@@ -121,10 +121,15 @@ public final class ClientCardData {
             {"id":21770261,"name":{"en":"Slime Token","fr":"Jeton Slime"},"kind":"monster","frame":"normal","attribute":"WATER",
              "race":"aqua","level":1,"atk":500,"def":500,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Jam Breeding Machine\\".","fr":"Invoqué Spécialement par l'effet de la carte « Machine à Gelée »."}}""";
+    private static final String WICKED_PLANT_TOKEN = """
+            {"id":12965762,"name":{"en":"Wicked Plant Token","fr":"Jeton Plante Maléfique"},"kind":"monster","frame":"normal","attribute":"EARTH",
+             "race":"plant","level":1,"atk":800,"def":800,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Des Dendle\\".","fr":"Invoqué Spécialement par l'effet de la carte « Dendle Des »."}}""";
 
     private static void load() {
         raw = new HashMap<>();
         raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
+        raw.put(12965762L, com.google.gson.JsonParser.parseString(WICKED_PLANT_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {
