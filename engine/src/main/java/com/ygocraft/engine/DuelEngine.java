@@ -1621,7 +1621,8 @@ public final class DuelEngine {
             return E_CHAIN_OPEN;
         switch (state.phase()) {
             case MAIN1 -> {
-                if (state.turnNumber() == 1 || skippedPhases.remove(player + ":" + Phase.BATTLE)) endTurn();   // Great Long Nose
+                if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber()          // Thunder of Ruler
+                        || skippedPhases.remove(player + ":" + Phase.BATTLE)) endTurn();   // Great Long Nose
                 else {
                     setPhase(Phase.BATTLE, BattleStep.START);
                     if (!openWindow("battle_start", state.turnPlayer(), Flow.BATTLE_START))
@@ -1831,7 +1832,8 @@ public final class DuelEngine {
     private void enterMainPhase1() {
         int tp = state.turnPlayer();
         if (!skippedPhases.remove(tp + ":" + Phase.MAIN1)) { setPhase(Phase.MAIN1, null); return; }
-        if (state.turnNumber() == 1 || skippedPhases.remove(tp + ":" + Phase.BATTLE)) { endTurn(); return; }
+        if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber()
+                || skippedPhases.remove(tp + ":" + Phase.BATTLE)) { endTurn(); return; }
         setPhase(Phase.BATTLE, BattleStep.START);
         if (!openWindow("battle_start", tp, Flow.BATTLE_START)) setPhase(Phase.BATTLE, BattleStep.BATTLE);
     }
@@ -2177,6 +2179,8 @@ public final class DuelEngine {
     }
 
     private int secondBattleTurn = -1, secondBattlePlayer = -1;
+    /** Thunder of Ruler : tour sans Battle Phase (une Battle Phase « sautée » par Great Long Nose reste à sauter). */
+    private int noBattlePhaseTurn = -1;
 
     private boolean positionLocked(CardInstance c) {
         int[] l = positionLocks.get(c.uid);
@@ -3942,6 +3946,8 @@ public final class DuelEngine {
         }
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
+
+        @Override public void noBattlePhaseThisTurn() { silentMutation = true; noBattlePhaseTurn = state.turnNumber(); }
 
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 

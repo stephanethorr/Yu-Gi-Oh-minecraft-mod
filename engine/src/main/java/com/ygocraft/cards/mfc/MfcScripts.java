@@ -38,6 +38,12 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Lot A' (24f-2-bis) — Kaiser Colosseum, Double Spell, Diffusion Wave-Motion (mécaniques nouvelles du moteur).
  * 24f-2-ter — My Body as a Shield, avec la catégorie « effet qui détruirait un monstre du Terrain »
  * ({@code threatensMonsters}), déclarée par toutes les cartes qui détruisent un monstre.</p>
+ *
+ * <p>Lot B (24f-3) — 13 Pièges : Spell Shield Type-8 (Contre-Piège) ; Huge Revolution, Thunder of Ruler, Meteorain,
+ * Pineapple Blast, Secret Barrel, Physical Double, Adhesion Trap Hole, Amazoness Archers, Dramatic Rescue, Hidden
+ * Spellbook, Disarmament, The Spell Absorbing Life (Normaux). Rivalry of Warlords et Remove Brainwashing (mécaniques
+ * nouvelles) passent en 24f-3-bis ; Formation Union va avec les Unions (24f-4) ; Pitch-Black Power Stone, Anti-Spell,
+ * Exhausting Spell, Miracle Restoring avec les compteurs de Magie (24f-5).</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -52,6 +58,171 @@ public final class MfcScripts {
         registerBatchA(r);
         registerBatchABis(r);
         registerBatchATer(r);
+        registerBatchB(r);
+    }
+
+    static void registerBatchB(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ Contre-Piège
+
+        // Spell Shield Type-8 — Activate 1 of these effects. ● When a Spell Card is activated that targets exactly 1 monster
+        // on the field: Negate the activation, and if you do, destroy it. ● When a Spell Card is activated: Send 1 Spell Card
+        // from your hand to the Graveyard; negate the activation, and if you do, destroy it. (Un bouton par effet ; envoyer
+        // n'est pas défausser.)
+        add(r, new SimpleScript(38275183L, List.of(
+                EffectDefinition.builder("shield_target", CARD_ACTIVATION).allowedInDamageStep()
+                        .condition(ctx -> spellActivation(ctx) && soleMonsterTarget(ctx))
+                        .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build(),
+                EffectDefinition.builder("shield_send", CARD_ACTIVATION).allowedInDamageStep()
+                        .condition(MfcScripts::spellActivation)
+                        .cost(EffectParts.Cost.choose("ygocraft.select.spell_to_send", ctx -> ctx.state().player(ctx.controller()).hand()
+                                .stream().filter(c -> c != ctx.source() && c.data.isSpell()).toList(), 1,
+                                (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
+                        .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build())));
+
+        // ------------------------------------------------------------------ Pièges Normaux
+
+        // Huge Revolution — This card can only be activated during your Main Phase when "People Running About", "Oppressed
+        // People", and "United Resistance" are face-up on your side of the field. Send all cards in your opponent's hand to
+        // the Graveyard and destroy all cards your opponent controls on the field. (Envoyer n'est pas défausser.)
+        add(r, SimpleScript.of(65396880L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.controller()
+                        && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2)
+                        && REVOLUTION.stream().allMatch(n -> ctx.state().player(ctx.controller()).monsters().stream()
+                                .anyMatch(m -> m.isFaceUp() && m.data.name().equals(n)))
+                        && (!ctx.state().player(ctx.opponent()).hand().isEmpty() || !opponentField(ctx).isEmpty()))
+                .resolve(ctx -> {
+                    List.copyOf(ctx.state().player(ctx.opponent()).hand()).forEach(ctx::sendToGraveyard);
+                    opponentField(ctx).forEach(ctx::destroy);
+                }).build()));
+
+        // Thunder of Ruler — During your opponent's Standby Phase: You can activate this card; there is no Battle Phase this
+        // turn.
+        add(r, SimpleScript.of(91781589L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.opponent() && ctx.state().phase() == Phase.STANDBY)
+                .resolve(EffectContext::noBattlePhaseThisTurn).build()));
+
+        // Meteorain — During this turn, when your monsters attack with an ATK that is higher than the DEF of your opponent's
+        // Defense Position monster, inflict the difference as Battle Damage to your opponent's Life Points. (Dommages
+        // perçants pour tous vos monstres, ceux qui arrivent ensuite compris, jusqu'à la fin du tour.)
+        add(r, SimpleScript.of(64274292L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .resolve(ctx -> {
+                    int me = ctx.controller();
+                    ctx.restrictThisTurn(RestrictionKind.PIERCING, (c2, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == me);
+                }).build()));
+
+        // Pineapple Blast — When you Normal Summon a monster, if your opponent controls more monsters than you do: Destroy
+        // your opponent's monsters so that your opponent controls the same number of monsters as you (your opponent chooses
+        // which of their monsters are destroyed). (Nombres comptés à la résolution.)
+        add(r, SimpleScript.of(90669991L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .condition(ctx -> normalSummonedByYou(ctx) && pineappleExcess(ctx) > 0)
+                .resolve(ctx -> {
+                    int excess = pineappleExcess(ctx);
+                    if (excess <= 0) return;
+                    ctx.select(ctx.opponent(), "ygocraft.select.pineapple", ctx.state().player(ctx.opponent()).monsters(), excess, excess)
+                            .forEach(ctx::destroy);
+                }).build()));
+
+        // Secret Barrel — Inflict 200 damage to your opponent for each card in their hand and for each card they control.
+        add(r, SimpleScript.of(27053506L, EffectDefinition.builder("activate", CARD_ACTIVATION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .condition(ctx -> barrelCount(ctx) > 0)
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 200 * barrelCount(ctx))).build()));
+
+        // Physical Double — During your opponent's turn: Target 1 face-up monster your opponent controls; Special Summon 1
+        // "Mirage Token" with the same Level, Type, Attribute, ATK, and DEF as that target. Destroy this Token during the End
+        // Phase. (Valeurs actuelles de la cible à la résolution ; position au choix.)
+        add(r, SimpleScript.of(63442604L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.opponent() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    var data = com.ygocraft.engine.card.CardData.monster(MIRAGE_TOKEN, "Mirage Token",
+                            new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(),
+                                    ctx.attribute(t), ctx.race(t), ctx.level(t), Math.max(0, ctx.effectiveAtk(t)),
+                                    Math.max(0, ctx.effectiveDef(t))), "");
+                    BattlePosition pos = ctx.chooseOption(ctx.controller(), "ygocraft.select.position",
+                            List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
+                    if (!ctx.specialSummonToken(data, ctx.controller(), pos)) return;
+                    ctx.state().player(ctx.controller()).monsters().stream()
+                            .filter(m -> m.isToken() && m.data.id() == MIRAGE_TOKEN).max(java.util.Comparator.comparingInt(m -> m.uid))
+                            .ifPresent(token -> ctx.destroyAtEndPhaseOfTurn(token, ctx.state().turnNumber()));
+                }).build()));
+
+        // Adhesion Trap Hole — When your opponent Summons a monster(s): Halve that monster(s)'s original ATK. (Invocation
+        // Normale, Flip ou Spéciale ; ne cible pas : les monstres concernés sont notés à l'activation. ATK d'origine divisée
+        // par 2, arrondie au supérieur, tant qu'il reste face recto sur le Terrain.)
+        add(r, SimpleScript.of(62325062L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !summonedByOpponent(ctx).isEmpty())
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> summonedByOpponent(ctx)
+                        .forEach(m -> ctx.setCardCounter(m, "adhesion_" + ctx.source().uid, 1))))
+                .resolve(ctx -> ctx.state().monstersOnField().stream()
+                        .filter(m -> m.isFaceUp() && ctx.cardCounter(m, "adhesion_" + ctx.source().uid) == 1).toList()
+                        .forEach(m -> {
+                            int original = Math.max(0, m.data.monster().atk());
+                            ctx.modifyStats(m, (original + 1) / 2 - original, 0);
+                        })).build()));
+
+        // Amazoness Archers — When an opponent's monster declares an attack, while you control an "Amazoness" monster: Change
+        // all monsters your opponent currently controls to face-up Attack Position (Flip Effects are not activated), they
+        // lose 500 ATK, also they must attack this turn, if able.
+        add(r, SimpleScript.of(67987611L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> opponentDeclaredAttack(ctx) && ctx.state().player(ctx.controller()).monsters().stream()
+                        .anyMatch(m -> m.isFaceUp() && isAmazoness(m)))
+                .resolve(ctx -> {
+                    List<CardInstance> theirs = List.copyOf(ctx.state().player(ctx.opponent()).monsters());
+                    for (CardInstance m : theirs) ctx.flipWithoutEffect(m, BattlePosition.FACE_UP_ATTACK);
+                    java.util.Map<Integer, Integer> archers = new java.util.HashMap<>();
+                    for (CardInstance m : theirs) {
+                        if (m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp()) continue;
+                        ctx.modifyStats(m, -500, 0);
+                        archers.put(m.uid, m.incarnation());
+                    }
+                    ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, (c2, c) -> archers.containsKey(c.uid)
+                            && archers.get(c.uid) == c.incarnation());
+                }).build()));
+
+        // Dramatic Rescue — Activate only when a card is activated that targets an "Amazoness" monster. Return the targeted
+        // monster to its owner's hand and Special Summon 1 other monster from your hand. (Une activation de carte ou d'effet
+        // qui cible un « Amazoness » face recto sur le Terrain, de n'importe quel joueur.)
+        add(r, SimpleScript.of(80193355L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> rescued(ctx) != null)
+                .resolve(ctx -> {
+                    CardInstance amazoness = rescued(ctx);
+                    if (amazoness == null) return;
+                    boolean room = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 || amazoness.controller() == ctx.controller();
+                    List<CardInstance> fromHand = room ? ctx.state().player(ctx.controller()).hand().stream()
+                            .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList() : List.of();
+                    CardInstance m = fromHand.isEmpty() ? null
+                            : ctx.select("ygocraft.select.special_summon_hand", fromHand, 1, 1).getFirst();
+                    BattlePosition pos = m == null ? null : ctx.choosePosition(m);
+                    ctx.returnToHand(amazoness);
+                    if (m != null && m.zone() == ZoneType.HAND) ctx.specialSummon(m, ctx.controller(), pos);
+                }).build()));
+
+        // Hidden Spellbook — During your turn: Target 2 Spell Cards in your Graveyard; shuffle those targets into the Deck.
+        add(r, SimpleScript.of(21840375L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.controller())
+                .target(Targeting.exactly(2, Filters.cardInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.data.isSpell())))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList()
+                        .forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner))).build()));
+
+        // Disarmament — Destroy all Equip Cards on the field. (Magies d'Équipement et cartes devenues des Cartes
+        // d'Équipement : monstres, Pièges.)
+        add(r, SimpleScript.of(20727787L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !equipCards(ctx).isEmpty())
+                .resolve(ctx -> equipCards(ctx).forEach(ctx::destroy)).build()));
+
+        // The Spell Absorbing Life — Flip all face-down Defense Position Monster Cards on the field face-up. Flip Effects are
+        // not activated at this time. Increase your Life Points by 400 points for each Effect Monster Card on the field.
+        // (Monstres à Effet face recto comptés après le retournement.)
+        add(r, SimpleScript.of(99517131L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .recoversLp(EffectParts.DamageThreat.CONTROLLER)
+                .resolve(ctx -> {
+                    ctx.state().monstersOnField().stream().filter(m -> m.position() == BattlePosition.FACE_DOWN_DEFENSE).toList()
+                            .forEach(m -> ctx.flipWithoutEffect(m, BattlePosition.FACE_UP_DEFENSE));
+                    long effects = ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && ctx.isEffectMonster(m)).count();
+                    if (effects > 0) ctx.gainLifePoints(ctx.controller(), 400 * (int) effects);
+                }).build()));
     }
 
     static void registerBatchATer(CardScriptRegistry r) {
@@ -408,6 +579,90 @@ public final class MfcScripts {
     }
 
     // =========================================================================== outils
+
+    public static final long MIRAGE_TOKEN = 63442605L;
+    private static final List<String> REVOLUTION = List.of("People Running About", "Oppressed People", "United Resistance");
+
+    /** Le maillon auquel on répond est l'activation d'une carte Magie. */
+    private static boolean spellActivation(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        return link != null && link.effect().type() == CARD_ACTIVATION && link.source().data.isSpell();
+    }
+
+    /** Ce maillon cible exactement 1 carte, un monstre du Terrain (toujours le même). */
+    private static boolean soleMonsterTarget(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        if (link == null || link.targetUids().size() != 1) return false;
+        CardInstance t = ctx.state().card(link.targetUids().getFirst());
+        return t != null && t.zone() == ZoneType.MONSTER_ZONE
+                && (link.targetIncarnations().isEmpty() || t.incarnation() == link.targetIncarnations().getFirst());
+    }
+
+    /** Cartes de l'adversaire sur le Terrain (monstres, Magies / Pièges, Terrain). */
+    private static List<CardInstance> opponentField(EffectContext ctx) {
+        var them = ctx.state().player(ctx.opponent());
+        List<CardInstance> out = new ArrayList<>(them.monsters());
+        out.addAll(them.spellTraps());
+        if (them.fieldZone() != null) out.add(them.fieldZone());
+        return out;
+    }
+
+    /** Secret Barrel : cartes dans la main de l'adversaire + cartes qu'il contrôle. */
+    private static int barrelCount(EffectContext ctx) {
+        return ctx.state().player(ctx.opponent()).hand().size() + opponentField(ctx).size();
+    }
+
+    /** Vous venez d'Invoquer Normalement un monstre (par Sacrifice compris ; pas une Pose). */
+    private static boolean normalSummonedByYou(EffectContext ctx) {
+        return ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.Summoned s && s.player() == ctx.controller()
+                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE));
+    }
+
+    /** Pineapple Blast : monstres de l'adversaire en trop par rapport aux vôtres. */
+    private static int pineappleExcess(EffectContext ctx) {
+        return ctx.state().player(ctx.opponent()).monsters().size() - ctx.state().player(ctx.controller()).monsters().size();
+    }
+
+    /** Monstres que l'adversaire vient d'Invoquer (Normale, Flip, Spéciale), face recto sur le Terrain. */
+    private static List<CardInstance> summonedByOpponent(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (DuelEvent e : ctx.recentEvents()) {
+            if (!(e instanceof DuelEvent.Summoned s) || s.player() != ctx.opponent()) continue;
+            CardInstance c = ctx.state().card(s.uid());
+            if (c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !out.contains(c)) out.add(c);
+        }
+        return out;
+    }
+
+    /** Un monstre de l'adversaire vient de déclarer une attaque. */
+    private static boolean opponentDeclaredAttack(EffectContext ctx) {
+        for (DuelEvent e : ctx.recentEvents()) {
+            if (!(e instanceof DuelEvent.AttackDeclared a)) continue;
+            CardInstance attacker = ctx.state().card(a.attackerUid());
+            if (attacker != null && attacker.controller() == ctx.opponent() && attacker.zone() == ZoneType.MONSTER_ZONE) return true;
+        }
+        return false;
+    }
+
+    /** Dramatic Rescue : l'« Amazoness » face recto ciblé par le maillon auquel on répond (le premier), sinon null. */
+    private static CardInstance rescued(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        if (link == null) return null;
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = ctx.state().card(link.targetUids().get(i));
+            if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp() && isAmazoness(t)
+                    && (link.targetIncarnations().size() <= i || t.incarnation() == link.targetIncarnations().get(i))) return t;
+        }
+        return null;
+    }
+
+    /** Disarmament : Cartes d'Équipement sur le Terrain (équipées à un monstre). */
+    private static List<CardInstance> equipCards(EffectContext ctx) {
+        List<CardInstance> out = new ArrayList<>();
+        for (int p = 0; p < 2; p++)
+            for (CardInstance c : ctx.state().player(p).spellTraps()) if (ctx.equippedMonster(c) != null) out.add(c);
+        return out;
+    }
 
     /** « Level 7 monster from your hand that can be Normal Summoned/Set » (Niveau actuel), Invocable Spécialement. */
     private static List<CardInstance> levelSevens(EffectContext ctx) {

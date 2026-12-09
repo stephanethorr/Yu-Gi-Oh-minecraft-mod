@@ -350,10 +350,17 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24f-2-bis : lot A' — Kaiser Colosseum (nombre de monstres de l'adversaire limité au vôtre), Double Spell
                   (placer une Magie du Cimetière adverse et résoudre son effet comme le sien), Diffusion Wave-Motion
                   (attaque obligatoire de chaque monstre adverse) + tests
-            - [ ] 24f-2-ter : My Body as a Shield — catégorie « effet qui détruirait un monstre du Terrain » (comme
+            - [x] 24f-2-ter : My Body as a Shield — catégorie « effet qui détruirait un monstre du Terrain » (comme
                   `makesDiscard`), déclarée par toutes les cartes de LOB à MFC qui détruisent un monstre et vérifiée par un
                   invariant du fuzz ; puis la carte + tests
-            - [ ] 24f-3 : lot B — les 20 Pièges + tests
+            - [ ] 24f-3 : lot B — les 20 Pièges + tests ; redécoupé le 2026-12-09 : 13 Pièges ici (Spell Shield Type-8, Huge
+                  Revolution, Thunder of Ruler, Meteorain, Pineapple Blast, Secret Barrel, Physical Double, Adhesion Trap
+                  Hole, Amazoness Archers, Dramatic Rescue, Hidden Spellbook, Disarmament, The Spell Absorbing Life) ;
+                  Formation Union passe en 24f-4, Pitch-Black Power Stone / Anti-Spell / Exhausting Spell / Miracle
+                  Restoring en 24f-5 (My Body as a Shield : 24f-2-ter)
+            - [ ] 24f-3-bis : Rivalry of Warlords (1 seul Type de monstre par joueur : choix à l'activation, Invocations
+                  refusées, monstres en trop envoyés au Cimetière sans chaîne) et Remove Brainwashing (contrôle rendu aux
+                  propriétaires tant qu'elle est face recto, changements de contrôle impossibles) + tests
             - [ ] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
                   substitution) + Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon,
                   Union Rider, Zombie Tiger, Second Goblin, Des Dendle (et Vampiric Orchis), Koitsu, Frontline Base,
@@ -563,6 +570,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   maillon, sans nouvelle chaîne (`EffectContext.useAsOwnSpell`). Tests : `MfcBatchABisTest` (13) ; 788 tests verts en
   local (JDK 25 et JUnit installés par apt) ; le fuzz attribue les catégories d'une Magie copiée à la carte copiée.
   Le dépôt de skills du propriétaire (Claude-skills) n'était pas accessible à cette exécution.
+- 2026-12-08 (22 h 25) : 24f-2-ter — My Body as a Shield (commit 3bf302e, CI verte, vérifiée le 2026-12-09) : catégorie
+  « effet qui détruirait un monstre du Terrain » (`threatensMonsters`) déclarée par 68 effets de LOB à MFC et vérifiée
+  par le fuzz ; `MfcBatchATerTest` (6).
+- 2026-12-09 (1 h) : 24f-3 — MFC lot B, 13 Pièges (CI à vérifier par l'exécution suivante) : Spell Shield Type-8 (un
+  bouton par effet), Huge Revolution, Thunder of Ruler (moteur : tour sans Battle Phase, `noBattlePhaseThisTurn`),
+  Meteorain, Pineapple Blast, Secret Barrel, Physical Double (Jeton aux valeurs actuelles de la cible), Adhesion Trap
+  Hole, Amazoness Archers, Dramatic Rescue, Hidden Spellbook, Disarmament, The Spell Absorbing Life. Tests :
+  `MfcBatchBTest` (23), `MfcEngineRulesTest` (1) ; 818 tests verts en local (JDK 25 et JUnit installés par apt, script `ygotest.sh` recréé).
+  Rivalry of Warlords et Remove Brainwashing → 24f-3-bis. Ni le dépôt de skills (Claude-skills) ni les scripts de
+  référence EDOPro n'étaient accessibles à cette exécution : choix notés dans CARD_FIDELITY.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

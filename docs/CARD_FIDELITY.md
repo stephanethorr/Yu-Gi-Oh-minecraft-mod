@@ -527,3 +527,41 @@ My Body as a Shield (24f-2-ter) : `MfcBatchATerTest` (6 scénarios `RealDuel`).
 
 Toute nouvelle carte qui détruit un monstre doit déclarer `threatensMonsters` (le fuzz le vérifie pour les effets que
 les duels aléatoires utilisent).
+
+Lot B (24f-3, 13 Pièges) : `MfcBatchBTest` (23 scénarios `RealDuel`) ; `MfcEngineRulesTest` pour la règle ajoutée au moteur.
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Tour sans Battle Phase (`EffectContext.noBattlePhaseThisTurn`) ; une Battle Phase à sauter (Great Long Nose) reste à sauter | Thunder of Ruler |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Deux effets au choix (un bouton par effet) : Magie qui cible exactement 1 monstre du Terrain, ou toute Magie contre l'envoi (pas la défausse) d'1 Magie de la main | Spell Shield Type-8 |
+| Seulement pendant votre Main Phase, les 3 « People » face recto ; main adverse envoyée (pas défaussée) et Terrain adverse détruit | Huge Revolution |
+| Seulement pendant la Standby Phase adverse | Thunder of Ruler |
+| Dommages perçants pour tous vos monstres jusqu'à la fin du tour | Meteorain |
+| Après VOTRE Invocation Normale (Sacrifice compris ; ni Pose ni Flip) ; l'adversaire choisit les monstres détruits, nombres comptés à la résolution | Pineapple Blast |
+| 200 par carte de la main et du Terrain adverses | Secret Barrel |
+| Tour adverse seulement ; Jeton aux Niveau, Type, Attribut, ATK et DEF actuels de la cible ; détruit à l'End Phase | Physical Double |
+| Invocation Normale, Flip ou Spéciale adverse ; monstres notés à l'activation, sans cibler | Adhesion Trap Hole |
+| Monstre « Amazoness » face recto ; monstres adverses en Attaque face recto sans effet FLIP, −500 ATK, attaque obligatoire ce tour-ci | Amazoness Archers |
+| « Amazoness » ciblé renvoyé en main, autre monstre de la main Invoqué Spécialement | Dramatic Rescue |
+| Seulement pendant votre tour ; 2 Magies de votre Cimetière mélangées dans le Deck | Hidden Spellbook |
+| Toutes les Cartes d'Équipement (Magies, monstres ou Pièges devenus Équipements) | Disarmament |
+| Monstres face verso retournés sans effet FLIP, puis 400 LP par Monstre à Effet face recto | The Spell Absorbing Life |
+
+Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
+
+- **Dramatic Rescue** : répond à toute activation (carte ou effet, de n'importe quel joueur) qui cible un « Amazoness »
+  face recto sur le Terrain ; s'il y en a plusieurs, le premier ciblé est renvoyé.
+- **Huge Revolution, Secret Barrel, Disarmament** : pas activables s'il n'y a rien à envoyer, détruire ou compter.
+- **Physical Double** : position du Jeton au choix.
+
+Écarts connus (MFC, lot B) :
+
+- **Adhesion Trap Hole** : l'ATK est réduite de la moitié de l'ATK d'origine imprimée (arrondie au supérieur) ; les
+  effets qui lisent l'ATK d'origine (Amazoness Spellcaster…) voient encore l'ATK imprimée, et une 2e Adhesion Trap Hole
+  sur le même monstre retire encore la moitié de l'ATK imprimée.
+- **Physical Double** : l'écran du client ne connaît pas le « Mirage Token » (nom, Type et Attribut non affichés) ; ses
+  ATK, DEF et Niveau sont bien affichés.
+
