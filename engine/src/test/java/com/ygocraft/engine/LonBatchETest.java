@@ -129,12 +129,7 @@ class LonBatchETest {
         jar.setTurnPlaced(e.state().turnNumber());                  // Posé ce tour-ci : normalement pas activable
         int theirs = e.state().player(1).hand().size(), deck = e.state().player(0).deck().size();
         use(e, 0, inHand(e, DOLL, 0), "activate", jar);
-        for (int i = 0; i < 6 && e.pendingDecision() instanceof PendingDecision.RespondWindow w; i++) ok(e.submit(w.player(), new Action.Pass()));
-        PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, e.pendingDecision());
-        assertEquals(1, t.player());
-        assertFalse(t.optional(), "activation forcée");
-        assertFalse(e.submit(1, new Action.Pass()).accepted());
-        drain(e);
+        drain(e);                                                   // forcée : résolue avec Bait Doll, sans chaîne
         assertEquals(theirs + 1, e.state().player(1).hand().size(), "Jar of Greed s'est résolue");
         assertEquals(ZoneType.GRAVEYARD, jar.zone());
         assertEquals(deck + 1, e.state().player(0).deck().size(), "Bait Doll est mélangée dans le Deck");

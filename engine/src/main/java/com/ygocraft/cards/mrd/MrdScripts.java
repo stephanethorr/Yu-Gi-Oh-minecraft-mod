@@ -80,8 +80,9 @@ public final class MrdScripts {
                     if (ctx.isStillValidTarget(t) && t.position() == BattlePosition.FACE_UP_ATTACK)
                         ctx.changePosition(t, BattlePosition.FACE_UP_DEFENSE);
                 }));
-        // Soul Release : Target up to 5 cards in any GY(s) ; banish them.
-        add(r, spell(5758500L, Condition.ALWAYS, Targeting.upTo(5, Filters.cardInGraveyard()),
+        // Soul Release : Target up to 5 cards in any GY(s) ; banish them. (Spirit Elimination : monstres du Terrain à la place)
+        add(r, spell(5758500L, Condition.ALWAYS, Targeting.upTo(5, Filters.cardInGraveyard().and((ctx, c) -> !c.data.isMonster())
+                        .or(Filters.monsterInGraveyardOrSubstitute())),
                 ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).forEach(ctx::banish)));
 
         // --- FLIP -------------------------------------------------------------------------------------------------
@@ -294,7 +295,7 @@ public final class MrdScripts {
         // --- Équipements ---------------------------------------------------------------------------------------------
         // Paralyzing Potion : A non Machine-Type monster equipped with this card cannot attack.
         add(r, new SimpleScript(50152549L, List.of(
-                equipActivation(Filters.faceUpMonster().and((ctx, c) -> ctx.race(c) != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
+                equipActivation(Filters.faceUpMonster().and(notMachine()), 0, 0), com.ygocraft.cards.lob.LobScripts.equipOnlyTo(notMachine()),
                 EffectDefinition.builder("paralyze", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
         // Stim-Pack : The equipped monster gains 700 ATK. During each of your Standby Phases, it loses 200 ATK.
@@ -305,7 +306,7 @@ public final class MrdScripts {
                         .resolve(ctx -> ctx.adjustEquipBonus(ctx.source(), -200, 0)).build())));
         // Germ Infection : equip only to a non Machine-Type monster ; its ATK decreases by 300 at each of its Standby Phases.
         add(r, new SimpleScript(24668830L, List.of(
-                equipActivation(Filters.faceUpMonster().and((ctx, c) -> ctx.race(c) != com.ygocraft.engine.card.MonsterRace.MACHINE), 0, 0),
+                equipActivation(Filters.faceUpMonster().and(notMachine()), 0, 0), com.ygocraft.cards.lob.LobScripts.equipOnlyTo(notMachine()),
                 EffectDefinition.builder("germ", EffectType.TRIGGER)
                         .when((ctx, e) -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
@@ -684,4 +685,6 @@ public final class MrdScripts {
         }
         return false;
     }
+
+    private static EffectParts.CardFilter notMachine() { return (ctx, c) -> ctx.race(c) != MonsterRace.MACHINE; }
 }

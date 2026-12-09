@@ -1192,14 +1192,6 @@ public final class DuelEngine {
                 return;
             }
         }
-        if (forced != null) {                               // toujours Posé et activable : son contrôleur doit l'activer
-            PendingTrigger t = forced;
-            forced = null;
-            CardInstance trap = state.card(t.uid());
-            EffectDefinition e = trap == null ? null : effect(trap, t.key());
-            if (e != null && trap.zone() == ZoneType.SPELL_TRAP_ZONE && !trap.isFaceUp()
-                    && e.targeting().isSatisfiable(new Ctx(trap, trap.controller(), List.of()))) pendingTriggers.add(t);
-        }
         // chaîne résolue pendant une fenêtre de phase / de Damage Step : on reste dans la même étape,
         // le joueur du tour reprend la priorité (la fenêtre se rouvre si quelqu'un peut encore répondre)
         if (flow != Flow.NONE && flow != Flow.ATTACK && responseWindow != null) {
@@ -2210,7 +2202,6 @@ public final class DuelEngine {
     }
 
     private final Map<Integer, int[]> attributeStamps = new HashMap<>(); // uid → {incarnation, ordre, Attribut}
-    private PendingTrigger forced;                                       // Bait Doll : Piège à activer après cette chaîne
     private CardInstance punch;                                          // Destruction Punch actif pour le combat en cours
     private int punchController;
 
@@ -3245,13 +3236,32 @@ public final class DuelEngine {
             return null;
         }
 
-        @Override public boolean timingIsCorrect(CardInstance trap) { return forcedEffect(trap) != null; }
-
-        @Override public void forceActivation(CardInstance trap) {
+        @Override public boolean forceActivation(CardInstance trap) {
             EffectDefinition e = forcedEffect(trap);
-            if (e == null) return;
+            if (e == null || resolving == null) return false;
+            // le contrôleur du Piège choisit cibles et coût AVANT toute modification (la résolution peut être rejouée)
+            int p = trap.controller();
+            Ctx as = new Ctx(trap, p, List.of());
+            EffectParts.Targeting tg = e.targeting();
+            List<CardInstance> targets = tg.required()
+                    ? select(p, "ygocraft.select.forced_targets", tg.candidates(as), tg.min(), tg.max()) : List.of();
+            if (targets.size() < tg.min() || !tg.setAllowed(as, targets)) return false;
+            EffectParts.CostChoice choice = e.cost().choice(new Ctx(trap, p, targets));
+            List<CardInstance> costChosen = choice == null ? List.of()
+                    : select(p, choice.promptKey(), choice.candidates(), choice.min(), choice.max());
             silentMutation = true;
-            forced = new PendingTrigger(trap.uid, e.key(), trap.controller());
+            trap.setFaceUp(true);
+            faceUpClock.put(trap.uid, new int[]{trap.incarnation(), ++clock});
+            // son effet se résout juste après ce maillon, sans chaîne (référence EDOPro), comme une Magie copiée
+            ChainLink link = new ChainLink(resolving.number(), trap, e, p, e.speedFor(trap.data),
+                    targets.stream().map(t -> t.uid).toList(), targets.stream().map(CardInstance::incarnation).toList());
+            continuation = link;
+            continuationCost = () -> {
+                Ctx payCtx = new Ctx(trap, p, targets).paying();
+                if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
+                costValues.put(link.number(), payCtx.costValue);
+            };
+            return true;
         }
 
         @Override public void substituteBanishedMonstersThisTurn() {
@@ -3263,10 +3273,12 @@ public final class DuelEngine {
             return banishableGraveyardMonstersOf(controller, filter);
         }
 
+        @Override public boolean fieldReplacesGraveyard(int player) { return substituteTurn[player] == state.turnNumber(); }
+
         @Override public List<CardInstance> banishableGraveyardMonstersOf(int player, EffectParts.CardFilter filter) {
             // Spirit Elimination : les monstres du Terrain remplacent ceux du Cimetière, avec la même exigence (ex. Démons pour
             // Dark Necrofear) ; un monstre face verso n'a pas de propriété connue, il ne convient que sans exigence
-            if (substituteTurn[player] == state.turnNumber())
+            if (fieldReplacesGraveyard(player))
                 return state.player(player).monsters().stream().filter(m -> m != source
                         && (filter == EffectParts.CardFilter.ANY || (m.isFaceUp() && filter.test(this, m)))).toList();
             if (!canBanishFromGraveyard()) return List.of();

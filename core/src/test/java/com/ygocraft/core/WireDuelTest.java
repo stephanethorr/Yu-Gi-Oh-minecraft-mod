@@ -253,9 +253,8 @@ class WireDuelTest {
         assertTrue(w.seen(0, dust.uid).hidden(), "carte Posée adverse cachée");
         w.activate(0, doll, dust);
         for (int i = 0; i < 10 && w.prompt[w.acting()].kind() == PromptKind.RESPOND; i++) w.send(w.acting(), new Action.Pass());
-        assertEquals(PromptKind.TRIGGER, w.prompt[1].kind(), "le client 1 doit activer son Piège forcé");
-        assertFalse(w.prompt[1].optional());
-        w.activate(1, dust, mine);
+        assertEquals(PromptKind.SELECT, w.prompt[1].kind(), "le client 1 choisit la cible de son Piège forcé");
+        w.send(1, new Action.Select(List.of(mine.uid)));
         w.settle();
         assertEquals(ZoneType.GRAVEYARD, w.seen(0, mine.uid).zone());
         assertEquals(ZoneType.GRAVEYARD, w.seen(0, dust.uid).zone());

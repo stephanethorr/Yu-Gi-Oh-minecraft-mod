@@ -152,17 +152,22 @@ défausse au hasard payée comme coût ne compte plus comme un effet.
 
 Écarts connus de LON :
 
-- **Spirit Elimination** : le remplacement vaut pour les coûts et procédures du joueur qui l'a jouée (esprits, Bazoo,
-  Skull Lair), pas pour les effets qui bannissent des monstres d'un Cimetière (Kycoo, Soul Release…).
-- **The Emperor's Holiday** : une Carte d'Équipement activée pendant qu'elle est face recto va au Cimetière au lieu de
-  rester attachée sans effet.
-- **Cartes d'Équipement réservées à un Type** : elles ne sont pas détruites si le Type du monstre change ensuite.
-- **Jam Defender** : activée pendant une attaque, elle ne protège qu'à partir de l'attaque suivante.
-- **Blind Destruction** : seuls les monstres face recto sont concernés.
 - **Ekibyo Drakmord** : la fin du 2e tour est calculée à l'activation ; un tour sauté ou un changement de contrôle
   ensuite n'est pas pris en compte.
-- **Bait Doll** : « au bon moment » = le Piège pourrait s'activer quand Bait Doll se résout ; il s'active juste après la
-  chaîne.
+
+Choix conformes (référence EDOPro relue) :
+
+- **The Emperor's Holiday** : une Carte d'Équipement activée pendant qu'elle est face recto voit son effet annulé et va
+  au Cimetière (EDOPro : `NegateEffect` de l'activation d'un Équipement).
+- **Jam Defender** : activée pendant une attaque, elle ne protège qu'à partir de l'attaque suivante (déclencheur sur la
+  déclaration d'attaque).
+- **Blind Destruction** : seuls les monstres face recto sont concernés.
+
+Corrigé le 2026-12-09 (priorité 1) : `FidelityGapsTest`, `ReportedLonCardsTest`.
+
+- **Cartes d'Équipement réservées à un Type** (les 15 de LOB, Paralyzing Potion, Germ Infection, 7 Completed ; Murasame
+  Blade et Cestus of Dagla l'étaient déjà) : détruites par la règle dès que le monstre équipé n'a plus le bon Type
+  (`LobScripts.equipOnlyTo`).
 
 ## Cartes LON signalées par le propriétaire (2026-12-01 → 02)
 
@@ -180,6 +185,14 @@ Comparées aux scripts de référence EDOPro (ProjectIgnis). Corrigé :
 - **Spirit Elimination** : les monstres du Terrain qui remplacent ceux du Cimetière doivent remplir la même exigence
   (Démons pour Dark Necrofear, TERRE pour The Rock Spirit…) et être face recto ; sans exigence (Bazoo, Skull Lair),
   un monstre face verso convient.
+
+- **Spirit Elimination** (2026-12-09) : vaut aussi pour les effets qui bannissent des monstres du Cimetière de son
+  joueur (référence EDOPro, `aux.SpElimFilter`) : Soul Release cible ses monstres du Terrain à la place, et l'adversaire
+  les choisit avec Dimension Jar (`Filters.monsterInGraveyardOrSubstitute`, `EffectContext.fieldReplacesGraveyard`).
+  Gravedigger Ghoul, Kycoo et Book of Life ne peuvent pas la rencontrer (Magie Normale jouée pendant son propre tour,
+  effet pendant le tour de Kycoo).
+- **Bait Doll** (2026-12-09) : le Piège forcé se résout PENDANT la résolution de Bait Doll, sans chaîne (personne ne
+  peut y répondre) ; son contrôleur choisit ses cibles et son coût à ce moment (référence EDOPro).
 
 Conforme aux règles, mais peut sembler « ne pas marcher » en jeu :
 

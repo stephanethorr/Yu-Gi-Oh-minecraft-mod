@@ -671,7 +671,7 @@ public final class MfcScripts {
                 }).build()));
 
         // Dimension Jar — FLIP: Both players can remove from play up to 3 monsters from their opponent's Graveyard.
-        // (Le contrôleur choisit d'abord ; Necrovalley et Kycoo respectés pour chaque joueur.)
+        // (Le contrôleur choisit d'abord ; Necrovalley et Kycoo respectés pour chaque joueur ; Spirit Elimination : Terrain.)
         add(r, SimpleScript.of(73414375L, EffectDefinition.builder("flip", EffectType.FLIP)
                 .resolve(ctx -> {
                     List<CardInstance> mine = ctx.select(ctx.controller(), "ygocraft.select.banish_opponent_graveyard", jarCandidates(ctx, ctx.controller()), 0, 3);
@@ -815,8 +815,9 @@ public final class MfcScripts {
                 .filter(c -> c.data.name().equals("Zombie Tiger") && ctx.canBeSpecialSummoned(c)).toList();
     }
 
-    /** Dimension Jar : monstres du Cimetière de l'adversaire de {@code player} qu'il peut bannir. */
+    /** Dimension Jar : monstres du Cimetière de l'autre joueur (s'il est sous Spirit Elimination : de son Terrain à la place). */
     private static List<CardInstance> jarCandidates(EffectContext ctx, int player) {
+        if (ctx.fieldReplacesGraveyard(1 - player)) return List.copyOf(ctx.state().player(1 - player).monsters());
         if (!ctx.canBanishFromGraveyard(player)) return List.of();
         return ctx.state().player(1 - player).graveyard().stream().filter(c -> c.data.isMonster()).toList();
     }

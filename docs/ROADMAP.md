@@ -397,7 +397,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24g-2-ter : Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown +
                   tests ; celles qui dépendent d'un monstre de DCR (Falling Down, Pandemonium, Checkmate : Archfiends ;
                   Contract with Exodia : Exodia Necross ; A Deal with Dark Ruler : Berserk Dragon) vont avec ce monstre
-            - [ ] 24g-3 : lot B — Pièges + tests ; redécoupé le 2026-12-09 : 8 Pièges ici (Final Attack Orders, Sakuretsu
+            - [x] 24g-3 : lot B — Pièges + tests ; redécoupé le 2026-12-09 : 8 Pièges ici (Final Attack Orders, Sakuretsu
                   Armor, Ray of Hope, Really Eternal Rest, Altar for Tribute, Arsenal Robber, Interdimensional Matter
                   Transporter, Frozen Soul)
             - [ ] 24g-3-bis : les autres Pièges — Skill Drain, Ojama Trio, Staunch Defender, Spell Vanishing, Judgment of
@@ -701,6 +701,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Sakuretsu Armor, Ray of Hope, Really Eternal Rest, Altar for Tribute, Arsenal Robber, Interdimensional Matter
   Transporter, Frozen Soul. Tests : `DcrBatchBTest` (8), `DcrEngineRulesTest` (+1). 24g-3 redécoupée : 8 Pièges →
   24g-3-bis, Battle-Scarred avec les Archfiends.
+- 2026-12-09 (17 h) : 24g-3 cochée (run de bfbe27d vert). Priorité 1 (écarts de CARD_FIDELITY, cartes LON signalées
+  par le propriétaire d'abord) — CI à vérifier par l'exécution suivante : Spirit Elimination vaut aussi pour les effets
+  qui bannissent des monstres d'un Cimetière (Soul Release, Dimension Jar ; `Filters.monsterInGraveyardOrSubstitute`) ;
+  le Piège forcé par Bait Doll se résout pendant sa résolution, sans chaîne ; Cartes d'Équipement réservées à un Type
+  détruites si le Type change (`LobScripts.equipOnlyTo`) ; The Emperor's Holiday, Jam Defender, Blind Destruction marqués
+  « choix conforme » (EDOPro relu). Reste dans LON : Ekibyo Drakmord (tours comptés à l'activation). CI : pré-versions
+  « dernier-build » / « build-precedent » (lien fixe du .jar), ménage automatique des anciens artefacts et des Releases
+  v* au-delà des 2 dernières (demande du propriétaire). Tests : `FidelityGapsTest` (2), `ReportedLonCardsTest` (+2).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

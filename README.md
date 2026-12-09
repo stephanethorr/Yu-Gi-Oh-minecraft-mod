@@ -29,8 +29,11 @@ Documentation : [Architecture](docs/ARCHITECTURE.md) · [Formats JSON](docs/FORM
 - ⏳ À venir : chargement des datapacks, Classeur / Table de duel / Duel Disk, rendu de l'écran de duel
 
 ## Télécharger le mod
-Le `.jar` est compilé automatiquement par GitHub Actions à chaque push (onglet *Actions* → artefact `ygocraft-jar`)
-et publié dans les [Releases](https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases) pour chaque tag `v*` :
+Dernière version de `main` (remplacée à chaque build vert) :
+[ygocraft.jar](https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/download/dernier-build/ygocraft.jar)
+(pré-version « dernier-build » des [Releases](https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases)) ;
+la version d'avant reste dans la pré-version « build-precedent ». Les anciens artefacts et les Releases numérotées
+au-delà des 2 dernières sont supprimés automatiquement. Versions numérotées : publiées pour chaque tag `v*` :
 ```
 git tag v0.1.0-alpha.2 && git push origin v0.1.0-alpha.2
 ```

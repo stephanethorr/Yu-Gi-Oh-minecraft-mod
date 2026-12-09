@@ -310,7 +310,7 @@ public final class PsvScripts {
         }));
         // 7 Completed — Activate this card by choosing ATK or DEF; equip only to a Machine monster. It gains 700 ATK or
         // DEF, depending on the choice.
-        add(r, SimpleScript.of(86198326L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, new SimpleScript(86198326L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(MonsterRace.MACHINE))))
                 .resolve(ctx -> {
                     int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.seven_completed",
@@ -318,7 +318,7 @@ public final class PsvScripts {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp())
                         ctx.equip(ctx.source(), t, choice == 0 ? 700 : 0, choice == 0 ? 0 : 700);
-                }).build()));
+                }).build(), com.ygocraft.cards.lob.LobScripts.equipOnlyTo(Filters.race(MonsterRace.MACHINE)))));
         // Invitation to a Dark Sleep — When this monster is summoned (excluding Special Summon), select 1 of your
         // opponent's monsters. As long as this card remains face-up on the field, the selected monster cannot attack.
         add(r, new SimpleScript(52675689L, List.of(

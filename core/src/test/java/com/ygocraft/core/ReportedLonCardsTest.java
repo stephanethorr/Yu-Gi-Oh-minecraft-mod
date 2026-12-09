@@ -543,13 +543,16 @@ class ReportedLonCardsTest {
             d.advanceTo(3, Phase.MAIN1);
             d.activate(0, d.hand("Bait Doll", 0), dust);
             d.passAll();
-            PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, d.decision());
-            assertEquals(1, t.player());
-            assertFalse(t.optional());
-            assertTrue(t.trigger().targetCandidates().contains(mine.uid));
-            d.ok(1, new Action.Activate(dust.uid, t.trigger().effectKey(), List.of(mine.uid)));
+            PendingDecision.SelectCards q = assertInstanceOf(PendingDecision.SelectCards.class, d.decision());
+            assertEquals(1, q.player(), "le contrôleur du Piège choisit, pendant la résolution de Bait Doll");
+            assertEquals("ygocraft.select.forced_targets", q.promptKey());
+            assertTrue(q.candidates().contains(mine.uid));
+            d.ok(1, new Action.Select(List.of(mine.uid)));
             d.settle();
             assertEquals(ZoneType.GRAVEYARD, mine.zone());
+            assertEquals(ZoneType.GRAVEYARD, dust.zone());
+            assertTrue(d.events(DuelEvent.ChainLinkAdded.class).stream().noneMatch(a -> a.uid() == dust.uid),
+                    "sans chaîne (référence EDOPro) : personne ne peut y répondre");
         }
 
         @Test
@@ -662,6 +665,53 @@ class ReportedLonCardsTest {
             assertEquals(ZoneType.BANISHED, other.zone());
             assertEquals(ZoneType.GRAVEYARD, dead.zone());
             assertEquals(1600 + 300, d.e.effectiveAtk(bazoo));
+        }
+
+        /** Effets qui bannissent des monstres d'un Cimetière (référence EDOPro, aux.SpElimFilter) : le Terrain à la place. */
+        @Test
+        void soulReleaseTargetsYourFieldMonstersInsteadOfYourGraveyardMonsters() {
+            RealDuel d = new RealDuel();
+            CardInstance deadMine = d.grave("Beaver Warrior", 0);
+            CardInstance spellMine = d.grave("Dark Hole", 0);
+            CardInstance deadTheirs = d.grave("Mystic Horseman", 1);
+            CardInstance fieldMine = d.monster("Celtic Guardian", 0);
+            CardInstance hiddenMine = d.monster("Mystical Elf", 0, BattlePosition.FACE_DOWN_DEFENSE);
+            CardInstance fieldTheirs = d.monster("Gemini Elf", 1);
+            CardInstance release = d.hand("Soul Release", 0);
+            d.advanceTo(3, Phase.MAIN1);
+            d.activate(0, d.hand("Spirit Elimination", 0));
+            d.settle();
+            var offer = d.offer(0, release).orElseThrow();
+            assertFalse(offer.targetCandidates().contains(deadMine.uid), "vos monstres du Cimetière : remplacés");
+            assertFalse(offer.targetCandidates().contains(fieldTheirs.uid), "Spirit Elimination ne vaut que pour vous");
+            d.activate(0, release, fieldMine, hiddenMine, spellMine, deadTheirs);
+            d.settle();
+            for (CardInstance x : List.of(fieldMine, hiddenMine, spellMine, deadTheirs)) assertEquals(ZoneType.BANISHED, x.zone());
+            assertEquals(ZoneType.GRAVEYARD, deadMine.zone());
+        }
+
+        @Test
+        void dimensionJarOpponentBanishesFromYourFieldInstead() {
+            RealDuel d = new RealDuel();
+            CardInstance jar = d.monster("Dimension Jar", 0, BattlePosition.FACE_DOWN_DEFENSE);
+            CardInstance deadMine = d.grave("Beaver Warrior", 0);
+            CardInstance fieldMine = d.monster("Celtic Guardian", 0);
+            CardInstance deadTheirs = d.grave("Mystic Horseman", 1);
+            d.advanceTo(3, Phase.MAIN1);
+            d.activate(0, d.hand("Spirit Elimination", 0));
+            d.settle();
+            MfcBatchETest.flip(d, 0, jar);
+            PendingDecision.SelectCards q0 = PgdBatchBTest.until(d, "ygocraft.select.banish_opponent_graveyard");
+            assertEquals(List.of(deadTheirs.uid), q0.candidates(), "le Cimetière adverse n'est pas concerné");
+            d.ok(0, new Action.Select(List.of()));
+            PendingDecision.SelectCards q1 = PgdBatchBTest.until(d, "ygocraft.select.banish_opponent_graveyard");
+            assertEquals(1, q1.player());
+            assertTrue(q1.candidates().contains(fieldMine.uid));
+            assertFalse(q1.candidates().contains(deadMine.uid));
+            d.ok(1, new Action.Select(List.of(fieldMine.uid)));
+            d.settle();
+            assertEquals(ZoneType.BANISHED, fieldMine.zone());
+            assertEquals(ZoneType.GRAVEYARD, deadMine.zone());
         }
 
         @Test

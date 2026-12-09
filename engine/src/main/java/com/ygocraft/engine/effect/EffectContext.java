@@ -139,12 +139,16 @@ public interface EffectContext {
     boolean specialSummonToken(com.ygocraft.engine.card.CardData token, int player, BattlePosition position);
     /** Comme {@link #fusionSummon}, mais les Matériels sont bannis (Fusion Gate). */
     boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials);
-    /** Ce Piège Posé pourrait-il s'activer maintenant (condition, coût, cibles ; sans tenir compte du tour où il a été Posé) ? */
-    boolean timingIsCorrect(CardInstance trap);
-    /** Le contrôleur de ce Piège devra l'activer dès la fin de cette chaîne (Bait Doll). */
-    void forceActivation(CardInstance trap);
+    /**
+     * Bait Doll : si ce Piège Posé pourrait s'activer maintenant (condition, coût, cibles ; même Posé ce tour-ci), son
+     * contrôleur choisit cibles et coût, il passe face recto et son effet se résout juste après ce maillon, sans chaîne.
+     * Faux (rien n'est fait) si le moment n'est pas le bon.
+     */
+    boolean forceActivation(CardInstance trap);
     /** Spirit Elimination : ce tour-ci, vos monstres du Terrain sont bannis à la place de ceux de votre Cimetière (coûts, procédures). */
     void substituteBanishedMonstersThisTurn();
+    /** Spirit Elimination s'applique-t-il à {@code player} ce tour-ci (ses monstres du Terrain remplacent ceux de son Cimetière) ? */
+    boolean fieldReplacesGraveyard(int player);
     /** Monstres que vous pouvez bannir « depuis votre Cimetière » (ou leurs substituts, voir Spirit Elimination). */
     List<CardInstance> banishableGraveyardMonsters(com.ygocraft.engine.effect.EffectParts.CardFilter filter);
     /** Type actuel du monstre (effets comme DNA Surgery compris). */

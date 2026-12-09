@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write          # ménage des anciens artefacts
 
 jobs:
   build:
@@ -26,6 +27,23 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.9.2'
+
+      - name: Ménage des anciens artefacts (quota de stockage)
+        # garde seulement le .jar du build précédent ; celui de ce build sera ajouté ensuite
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$GITHUB_REPOSITORY
+          keep=$(gh api "repos/$R/actions/artifacts?name=ygocraft-jar&per_page=1" --jq '.artifacts[0].id // empty')
+          ids=$(for page in $(seq 1 20); do
+                  out=$(gh api "repos/$R/actions/artifacts?per_page=100&page=$page" --jq '.artifacts[].id')
+                  [ -z "$out" ] && break; echo "$out"
+                done)
+          n=0
+          for id in $ids; do [ "$id" = "$keep" ] || { gh api -X DELETE "repos/$R/actions/artifacts/$id" && n=$((n+1)); }; done
+          echo "$n artefact(s) supprimé(s), gardé : ${keep:-aucun}"
 
       - name: Tests (moteur + core, sans Minecraft)
         run: gradle :engine:test :core:test :tools:test --stacktrace
@@ -98,6 +116,29 @@ jobs:
           path: mod/build/libs/*.jar
           if-no-files-found: error
 
+      - name: Dernier build de main (pré-version « dernier-build »)
+        # les artefacts expirent et dépendent d'un quota de stockage souvent plein : le .jar de chaque build vert de main
+        # remplace celui de la pré-version « dernier-build » (lien fixe : releases/download/dernier-build/ygocraft.jar)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JAR=$(ls mod/build/libs/*.jar | grep -v -- '-sources' | head -1)
+          cp "$JAR" ygocraft.jar
+          NOTES="Build automatique de main : commit ${GITHUB_SHA::7}, $(date -u '+%Y-%m-%d %H:%M') UTC. Remplacé à chaque build vert de main."
+          # l'ancien « dernier build » devient le « build précédent » (une seule version gardée en plus de l'active)
+          if mkdir -p prev && gh release download dernier-build -p ygocraft.jar -D prev 2>/dev/null; then
+            OLD=$(gh release view dernier-build --json body --jq .body)
+            gh release view build-precedent > /dev/null 2>&1 \
+              || gh release create build-precedent --prerelease --target "$GITHUB_SHA" --title "YGOCraft — build précédent de main" --notes "$OLD"
+            gh release upload build-precedent prev/ygocraft.jar --clobber
+            gh release edit build-precedent --notes "$OLD"
+          fi
+          gh release view dernier-build > /dev/null 2>&1 \
+            || gh release create dernier-build --prerelease --target "$GITHUB_SHA" --title "YGOCraft — dernier build de main" --notes "$NOTES"
+          gh release upload dernier-build ygocraft.jar --clobber
+          gh release edit dernier-build --notes "$NOTES"
+
       - name: Release (tags v* uniquement)
         if: startsWith(github.ref, 'refs/tags/v')
         env:
@@ -106,3 +147,15 @@ jobs:
           JAR=$(ls mod/build/libs/*.jar | grep -v -- '-sources' | head -1)
           PRE=""; case "${GITHUB_REF_NAME}" in *-*) PRE="--prerelease";; esac   # v0.2.0-alpha.1 → pré-version
           gh release create "${GITHUB_REF_NAME}" "$JAR" --title "YGOCraft ${GITHUB_REF_NAME}" --generate-notes $PRE
+
+      - name: Ménage des anciennes Releases numérotées
+        # garde les 2 plus récentes Releases v* (la nouvelle et la précédente) ; les tags restent
+        if: github.event_name == 'push' && !cancelled()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R=$GITHUB_REPOSITORY
+          gh api "repos/$R/releases?per_page=100" \
+            --jq '[.[] | select(.tag_name | startswith("v"))] | sort_by(.created_at) | reverse | .[2:] | .[] | "\(.id) \(.tag_name)"' \
+            | while read -r id tag; do gh api -X DELETE "repos/$R/releases/$id" && echo "Release $tag supprimée (tag gardé)"; done

@@ -264,13 +264,25 @@ public final class LobScripts {
                 .recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER);
     }
 
-    /** Équipement : cible 1 monstre face recto du Type ; s'équipe et donne +300 ATK/DEF. */
+    /** Équipement : cible 1 monstre face recto du Type ; s'équipe et donne +300 ATK/DEF ; détruit si le Type change. */
     private static SimpleScript equip(long id, MonsterRace race) {
-        return spell(id, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(race))),
-                ctx -> {
+        return new SimpleScript(id, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(race))))
+                .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.equip(ctx.source(), t, 300, 300);
-                });
+                }).build(), equipOnlyTo(Filters.race(race))));
+    }
+
+    /**
+     * « Equip only to … » : la Carte d'Équipement est détruite (règle, sans chaîne) dès que le monstre équipé ne remplit
+     * plus la condition (ex. Type changé par DNA Surgery).
+     */
+    public static EffectDefinition equipOnlyTo(EffectParts.CardFilter allowed) {
+        return EffectDefinition.builder("equip_only", EffectType.CONTINUOUS).restriction(EffectParts.RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> {
+            CardInstance m = ctx.equippedMonster(ctx.source());
+            return m == null || allowed.test(ctx, m);
+        }).build();
     }
 
     private static StatAura aura(int amount, MonsterRace first, MonsterRace... more) {

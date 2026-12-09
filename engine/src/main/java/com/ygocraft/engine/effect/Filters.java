@@ -41,6 +41,15 @@ public final class Filters {
         return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.data.isMonster();
     }
 
+    /**
+     * Monstre qu'un effet bannit « du Cimetière » : celui du Cimetière de son propriétaire ou, si Spirit Elimination
+     * s'applique à ce joueur ce tour-ci, un monstre de son Terrain à la place (face verso compris ; référence EDOPro).
+     */
+    public static CardFilter monsterInGraveyardOrSubstitute() {
+        return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE ? ctx.fieldReplacesGraveyard(c.controller())
+                : c.zone() == ZoneType.GRAVEYARD && c.data.isMonster() && !ctx.fieldReplacesGraveyard(c.owner);
+    }
+
     public static CardFilter controlledByOpponent() { return (ctx, c) -> c.controller() == ctx.opponent(); }
     public static CardFilter controlledByYou() { return (ctx, c) -> c.controller() == ctx.controller(); }
     /** Monstre dont le contrôle peut changer (pas sous Remove Brainwashing). */

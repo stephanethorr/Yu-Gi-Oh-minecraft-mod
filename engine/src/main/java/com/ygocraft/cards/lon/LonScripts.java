@@ -645,15 +645,14 @@ public final class LonScripts {
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) com.ygocraft.cards.lob.LobScripts.fuse(ctx, true); }).build())));
         // Bait Doll — Target 1 Set card in the Spell & Trap Zone; reveal it, force its activation if it is a Trap, then
         // negate its effect if the activation timing is incorrect, and destroy it. (Otherwise return it face-down.) When
-        // this card resolves, shuffle it into the Deck.
+        // this card resolves, shuffle it into the Deck. (Le Piège forcé se résout pendant sa résolution, sans chaîne : EDOPro.)
         add(r, spell(7165085L, Condition.ALWAYS, Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE && !c.isFaceUp()
                 && c != ctx.source()), ctx -> {
             CardInstance t = ctx.target(0);
             if (ctx.isStillValidTarget(t) && !t.isFaceUp()) {
+                boolean forced = t.data.isTrap() && ctx.forceActivation(t);     // choix du contrôleur du Piège d'abord
                 ctx.reveal(t);
-                if (t.data.isTrap()) {
-                    if (ctx.timingIsCorrect(t)) ctx.forceActivation(t); else ctx.destroy(t);
-                }
+                if (t.data.isTrap() && !forced) ctx.destroy(t);
             }
             ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner);
         }).destroysTargets("activate"));
