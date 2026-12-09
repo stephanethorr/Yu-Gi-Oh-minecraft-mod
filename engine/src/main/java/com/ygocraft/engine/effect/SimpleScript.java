@@ -45,4 +45,10 @@ public record SimpleScript(long cardId, List<EffectDefinition> effects) implemen
         if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
         return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withDestroysTargets() : e).toList());
     }
+
+    /** Le même script, l'effet {@code key} détruirait une Magie / un Piège du Terrain (Judgment of Anubis peut l'annuler). */
+    public SimpleScript destroysSpellTraps(String key, EffectParts.Condition when) {
+        if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
+        return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withDestroysSpellTraps(when) : e).toList());
+    }
 }

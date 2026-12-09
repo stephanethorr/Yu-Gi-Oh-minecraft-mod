@@ -592,6 +592,24 @@ public interface EffectContext {
 
     /** Fake Trap : l'effet de ce maillon détruirait-il un Piège contrôlé par {@code player} ? */
     boolean threatensTrapsOf(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Ce maillon détruirait-il une Magie / un Piège du Terrain (déclaré {@code destroysSpellTraps}) ? Judgment of Anubis. */
+    boolean destroysSpellTrapsOf(com.ygocraft.engine.chain.ChainLink link);
+
+    /**
+     * Ce monstre ne peut plus être Sacrifié tant qu'il reste sur le Terrain : pour une Invocation Sacrifice seulement
+     * ({@code onlyForTributeSummon}, Ojama Trio) ou pour aucun Sacrifice (Archfiend's Roar).
+     */
+    void forbidTribute(CardInstance c, boolean onlyForTributeSummon);
+
+    /**
+     * Chaque fois que ce monstre est détruit (y compris un Jeton, qui disparaît aussitôt), {@code r} est appliqué sans
+     * chaîne avec cette source et ce contrôleur ; {@code r} reçoit le monstre détruit comme unique cible (Ojama Trio).
+     */
+    void whenDestroyed(CardInstance c, EffectParts.Resolution r);
+
+    /** Dice Re-Roll : une fois pendant le reste du tour, ce joueur peut faire relancer un dé lancé par l'un ou l'autre joueur. */
+    void allowDiceRerollThisTurn();
     /** Ce maillon détruirait-il un monstre du Terrain (catégorie déclarée par {@code threatensMonsters}) ? (My Body as a Shield) */
     boolean threatensMonsters(com.ygocraft.engine.chain.ChainLink link);
 

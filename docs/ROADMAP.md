@@ -400,10 +400,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24g-3 : lot B — Pièges + tests ; redécoupé le 2026-12-09 : 8 Pièges ici (Final Attack Orders, Sakuretsu
                   Armor, Ray of Hope, Really Eternal Rest, Altar for Tribute, Arsenal Robber, Interdimensional Matter
                   Transporter, Frozen Soul)
-            - [ ] 24g-3-bis : (EN COURS dans une session de chat avec le propriétaire, 2026-12-09 : NE PAS PRENDRE, passer à la case suivante libre) les autres Pièges — Skill Drain, Ojama Trio, Staunch Defender, Spell Vanishing, Judgment of
+            - [x] 24g-3-bis : les autres Pièges — Skill Drain, Ojama Trio, Staunch Defender, Spell Vanishing, Judgment of
                   Anubis, Dark Scorpion Combination, Dice Re-Roll, Archfiend's Roar + tests ; Battle-Scarred va avec les
                   Archfiends (monstres)
-            - [ ] 24g-4 : lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
+            - [ ] 24g-4 : (EN COURS dans une session de chat avec le propriétaire, 2026-12-09 : NE PAS PRENDRE, passer à la case suivante libre) lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests
             - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-dcr.md` + config serveur), pré-version
@@ -743,6 +743,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-09 (22 h 20) : Magical Merchant sans Magie ni Piège : tout le Deck est montré puis mélangé (EDOPro) ;
   Interdimensional Matter Transporter activé pendant l'End Phase : retour à la fin de celle-ci. Tests : `MfcBatchETest` (+1),
   `FidelityGapsTest` (+1).
+- 2026-12-09 (23 h 50) : 24g-3-bis — DCR lot B-bis, 8 Pièges (session de chat ; CI à vérifier). Moteur : annulation
+  des effets de monstres (Skill Drain, Jinzo l'emporte), « ne peut pas être Sacrifié », surveillance de destruction (Jetons
+  compris), relance de dé, déclaration `destroysSpellTraps`, attaque directe à 400. Tests : `DcrBatchBBisTest` (11).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

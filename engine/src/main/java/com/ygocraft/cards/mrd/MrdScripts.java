@@ -70,6 +70,7 @@ public final class MrdScripts {
         // Heavy Storm : Destroy all Spell and Trap Cards on the field.
         add(r, SimpleScript.of(19613556L, EffectDefinition.builder("activate", CARD_ACTIVATION)   // activable même seule sur le Terrain
                 .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .destroysSpellTraps(ctx -> allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source()))
                 .resolve(ctx -> allSpellTraps(ctx).forEach(ctx::destroy)).build()));
         // Block Attack : Target 1 face-up Attack Position monster your opponent controls ; change it to face-up Defense Position.
         add(r, spell(25880422L, Condition.ALWAYS,

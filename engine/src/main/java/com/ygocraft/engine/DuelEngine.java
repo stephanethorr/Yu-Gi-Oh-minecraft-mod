@@ -327,7 +327,7 @@ public final class DuelEngine {
         if (tributeUids.size() != required || new HashSet<>(tributeUids).size() != required) return E_TRIBUTES;
         for (int t : tributeUids) {
             CardInstance tc = state.card(t);
-            if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player) return E_TRIBUTES;
+            if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player || cannotBeTributed(tc, true)) return E_TRIBUTES;
         }
         if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
         if (!ps.roomForMonster(required)) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
@@ -699,7 +699,8 @@ public final class DuelEngine {
         if (c.data.isTrap() && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return false;   // Jinzo
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring
-        if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c)) return false;   // effet d'une carte annulée
+        // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
+        if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c) && !skillDrained(c)) return false;
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
@@ -1003,6 +1004,7 @@ public final class DuelEngine {
                 || (isCardActivation && staysFaceUpType(src) && !(src.zone().isOnField() && src.isFaceUp()));
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
+                || skillDrained(src)                                                  // monstre encore face recto sur le Terrain
                 || negatedEffectLinks.contains(link.number()));                       // Jar Robber
         // Magie / Piège qui cible une carte protégée (Freed, Frontier Wiseman, Tyrant Dragon) : effet annulé, carte détruite
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && targetsProtectedCard(link)) {
@@ -1651,6 +1653,32 @@ public final class DuelEngine {
     }
 
     private final List<Object[]> battleWatches = new ArrayList<>();   // {carte, incarnation, source, contrôleur, effet} (Cobra Jar)
+    private final List<Object[]> destructionWatches = new ArrayList<>();   // même forme, toute destruction (Ojama Trio)
+    /** « Ne peut pas être Sacrifié » : uid → {incarnation, 1 = pour une Invocation Sacrifice seulement, 2 = aucun Sacrifice}. */
+    private final Map<Integer, int[]> untributable = new HashMap<>();
+    private final int[] diceRerollGranted = {-1, -1}, diceRerollUsed = {-1, -1};   // Dice Re-Roll : n° du tour
+
+    /** Ce monstre ne peut pas être Sacrifié ({@code forTributeSummon} : pour une Invocation Sacrifice). Bots compris. */
+    public boolean cannotBeTributed(CardInstance c, boolean forTributeSummon) {
+        int[] u = untributable.get(c.uid);
+        return u != null && u[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && (u[1] == 2 || forTributeSummon);
+    }
+
+    /** Effets « chaque fois que ce monstre est détruit » posés par une autre carte : appliqués sans chaîne (Ojama Trio). */
+    private void runDestructionWatches(List<DuelEvent> happened) {
+        if (destructionWatches.isEmpty()) return;
+        for (DuelEvent ev : happened) {
+            if (!(ev instanceof DuelEvent.CardDestroyed cd)) continue;
+            for (Object[] w : List.copyOf(destructionWatches)) {
+                CardInstance c = (CardInstance) w[0];
+                if (c.uid != cd.uid()) continue;
+                destructionWatches.remove(w);
+                ((EffectParts.Resolution) w[4]).resolve(new Ctx((CardInstance) w[2], (int) w[3], List.of(c)));
+            }
+        }
+        destructionWatches.removeIf(w -> ((CardInstance) w[0]).zone() != ZoneType.MONSTER_ZONE
+                || ((CardInstance) w[0]).incarnation() != (int) w[1]);       // parti autrement : oublié
+    }
 
     /** Effets « quand ce monstre est détruit au combat » posés par une autre carte : appliqués tout de suite, sans chaîne. */
     private void runBattleDestructionWatches(CardInstance c) {
@@ -1730,6 +1758,8 @@ public final class DuelEngine {
         if (amount <= 0) return;
         CardInstance src = state.card(sourceUid);                       // Rod of the Mind's Eye
         if (src != null && player != src.controller() && restricted(src, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) amount = 1000;
+        if (src != null && player != src.controller() && pendingAttack != null && pendingAttack[0] == sourceUid      // Dark Scorpion Combination
+                && pendingAttack[1] == Action.DeclareAttack.DIRECT && restricted(src, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400)) amount = 400;
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
@@ -1789,6 +1819,7 @@ public final class DuelEngine {
                 CardInstance c = state.card(d.uid());                    // défausse : Type imprimé (référence EDOPro)
                 turnTributesAndDiscards.add(new int[]{state.turnNumber(), d.player(), c.data.isMonster() ? c.data.monster().race().ordinal() : -1, 0});
             }
+        runDestructionWatches(happened);
         // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées ; aussi celles
         // qui viennent d'aller du Terrain au Cimetière, pour les observateurs qui le demandent (Different Dimension Gate)
         Set<Integer> justToGrave = new HashSet<>();
@@ -2599,6 +2630,7 @@ public final class DuelEngine {
         if (restricted(atk, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[defender] /= 2;
         if (def != null && restricted(def, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[attacker] /= 2;
         if (out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[defender] = 1000;
+        if (def == null && out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400)) out[defender] = 400;
         if (def != null && out[attacker] > 0 && restricted(def, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[attacker] = 1000;
         for (int p = 0; p < 2; p++)
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman
@@ -2759,7 +2791,13 @@ public final class DuelEngine {
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
             return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);
-        return flipEffectsNegated(c);
+        return flipEffectsNegated(c) || skillDrained(c);
+    }
+
+    /** Skill Drain : monstre face recto sur le Terrain dont les effets sont annulés. */
+    private boolean skillDrained(CardInstance c) {
+        return c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                && trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS);
     }
 
     /** Royal Command : les effets des monstres FLIP sont annulés, où qu'ils soient. */
@@ -2833,6 +2871,8 @@ public final class DuelEngine {
     private boolean cardRestrictionActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
+            // Jinzo l'emporte sur Skill Drain (Skill Drain est un Piège) : sa propre vérification évite aussi la boucle
+            if (kind != EffectParts.RestrictionKind.NEGATE_TRAPS && skillDrained(src)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == kind) return true;
         }
@@ -3311,9 +3351,23 @@ public final class DuelEngine {
             attributeStamps.put(source.uid, new int[]{source.incarnation(), ++clock, attribute.ordinal()});
         }
 
-        @Override public int rollDie() {
-            int value = 1 + rng.nextInt(6);
-            events.add(new DuelEvent.DiceRolled(controller, value));
+        @Override public int rollDie() { return rollDieFor(controller); }
+
+        /**
+         * Résultat tiré une seule fois puis rejoué à l'identique quand le script est relancé après un choix ; Dice Re-Roll :
+         * le joueur qui en a le droit ce tour-ci voit le résultat et peut le faire relancer (une fois par tour).
+         */
+        private int recordedDie(int roller) {
+            int value = recordedTosses(1, 6).getFirst();
+            boolean canAsk = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
+            for (int p = 0; p < 2 && canAsk; p++) {
+                if (diceRerollGranted[p] != state.turnNumber() || diceRerollUsed[p] == state.turnNumber()) continue;
+                if (chooseOption(p, "ygocraft.select.dice_reroll", List.of("ygocraft.option.dice_keep_" + value, "ygocraft.option.dice_reroll")) == 1) {
+                    diceRerollUsed[p] = state.turnNumber();
+                    value = recordedTosses(1, 6).getFirst();
+                }
+                break;
+            }
             return value;
         }
 
@@ -3653,7 +3707,7 @@ public final class DuelEngine {
         }
 
         @Override public void tribute(CardInstance c) {
-            if (!tributesAllowed()) return;
+            if (!tributesAllowed() || cannotBeTributed(c, false)) return;
             recordTribute(c, controller);
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
@@ -3790,11 +3844,16 @@ public final class DuelEngine {
 
         /** Résultats tirés une seule fois puis rejoués à l'identique quand le script est relancé après un choix. */
         private List<Boolean> recordedTosses(int n) {
-            if (answerIndex < answers.size()) return answers.get(answerIndex++).stream().map(i -> i == 1).toList();
-            List<Boolean> out = new ArrayList<>();
-            for (int i = 0; i < n; i++) out.add(rng.nextBoolean());
+            return recordedTosses(n, 2).stream().map(i -> i == 1).toList();
+        }
+
+        /** {@code n} tirages entre 0 et {@code faces - 1} (pièce : 2, dé : 6, rendu en 1-6), rejoués à l'identique. */
+        private List<Integer> recordedTosses(int n, int faces) {
+            if (answerIndex < answers.size()) return answers.get(answerIndex++);
+            List<Integer> out = new ArrayList<>();
+            for (int i = 0; i < n; i++) out.add(faces == 2 ? (rng.nextBoolean() ? 1 : 0) : 1 + rng.nextInt(faces));
             if (answers instanceof ArrayList<List<Integer>> list) {
-                list.add(out.stream().map(b -> b ? 1 : 0).toList());
+                list.add(out);
                 answerIndex++;
             }
             return out;
@@ -4153,6 +4212,29 @@ public final class DuelEngine {
             return link.effect().monsterThreat().test(new Ctx(link.source(), link.controller(), targets), below);
         }
 
+        @Override public boolean destroysSpellTrapsOf(ChainLink link) {
+            if (link == null || link.effect().destroysSpellTraps() == null) return false;
+            List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
+            return link.effect().destroysSpellTraps().test(new Ctx(link.source(), link.controller(), targets));
+        }
+
+        @Override public void forbidTribute(CardInstance c, boolean onlyForTributeSummon) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            untributable.put(c.uid, new int[]{c.incarnation(), onlyForTributeSummon ? 1 : 2});
+        }
+
+        @Override public void whenDestroyed(CardInstance c, EffectParts.Resolution r) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            destructionWatches.add(new Object[]{c, c.incarnation(), source, controller, r});
+        }
+
+        @Override public void allowDiceRerollThisTurn() {
+            silentMutation = true;
+            diceRerollGranted[controller] = state.turnNumber();
+        }
+
         @Override public boolean threatensTrapsOf(ChainLink link, int player) {
             if (link == null || link.effect().trapThreat() == null) return false;
             List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
@@ -4192,7 +4274,7 @@ public final class DuelEngine {
         }
 
         @Override public int rollDieFor(int player) {
-            int value = 1 + rng.nextInt(6);
+            int value = recordedDie(player);
             events.add(new DuelEvent.DiceRolled(player, value));
             return value;
         }
@@ -4238,7 +4320,7 @@ public final class DuelEngine {
 
         @Override public boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels) {
             if (ritual.zone() != ZoneType.HAND || ritual.controller() != controller || tributes.contains(ritual) || prohibited(ritual)) return false;
-            if (!materialsUsable(tributes, true)) return false;
+            if (!materialsUsable(tributes, true) || tributes.stream().anyMatch(t -> cannotBeTributed(t, false))) return false;
             if (!com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels))
                 return false;
             return procedureSummon(ritual, tributes, SummonType.RITUAL);

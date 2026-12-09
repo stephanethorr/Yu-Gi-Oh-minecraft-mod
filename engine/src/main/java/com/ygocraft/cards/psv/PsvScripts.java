@@ -216,7 +216,13 @@ public final class PsvScripts {
         // Burning Land — When this card is activated: If there are any Field Spell Cards on the field, destroy them.
         // During each player's Standby Phase: The turn player takes 500 damage.
         add(r, new SimpleScript(24294108L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
+                EffectDefinition.builder("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> {
+                    for (int p = 0; p < 2; p++) {
+                        CardInstance field = ctx.state().player(p).fieldZone();
+                        if (field != null && field.isFaceUp()) return true;
+                    }
+                    return false;
+                }).resolve(ctx -> {
                     for (int p = 0; p < 2; p++) {
                         CardInstance field = ctx.state().player(p).fieldZone();
                         if (field != null && field.isFaceUp()) ctx.destroy(field);
@@ -570,6 +576,7 @@ public final class PsvScripts {
         add(r, SimpleScript.of(17449108L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.spellTrapOnField().and((ctx, c) -> !c.isFaceUp())))
                 .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .destroysSpellTraps(ctx -> !ctx.targets().isEmpty())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;

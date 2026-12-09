@@ -118,7 +118,7 @@ public final class DuelBot {
     private Action beginnerMain(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
         PlayerState me = s.player(seat);
         if (!me.normalSummonUsed() && rng.nextBoolean()) {
-            List<CardInstance> field = me.monsters();
+            List<CardInstance> field = me.monsters().stream().filter(m -> !engine.cannotBeTributed(m, true)).toList();   // Jetons Ojama
             List<CardInstance> ok = me.hand().stream().filter(c -> SummonRules.canBeNormalSummoned(c.data)).filter(c -> {
                 int t = SummonRules.tributesRequired(c.data.monster().level());
                 return t == 0 ? me.freeMonsterZone() >= 0 : field.size() >= t;
@@ -171,7 +171,7 @@ public final class DuelBot {
     private Optional<Action> bestSummon(DuelEngine engine, DuelState s, int seat) {
         PlayerState me = s.player(seat);
         if (me.normalSummonUsed()) return Optional.empty();
-        List<CardInstance> fieldByAtk = new ArrayList<>(me.monsters());
+        List<CardInstance> fieldByAtk = new ArrayList<>(me.monsters().stream().filter(m -> !engine.cannotBeTributed(m, true)).toList());
         fieldByAtk.sort(Comparator.comparingInt(engine::effectiveAtk));
         Optional<CardInstance> best = me.hand().stream()
                 .filter(c -> SummonRules.canBeNormalSummoned(c.data))

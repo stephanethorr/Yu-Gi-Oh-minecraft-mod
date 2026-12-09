@@ -68,6 +68,7 @@ public final class LobScripts {
         // Remove Trap : Target 1 face-up Trap on the field ; destroy it.
         r.register(SimpleScript.of(51482758L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.faceUpTrap())).threatensTraps(LobScripts::targetsTrapOf).destroysTargets()
+                .destroysSpellTraps(ctx -> !ctx.targets().isEmpty())
                 .resolve(ctx -> destroyIfValid(ctx, ctx.target(0))).build()));
 
         // --- Magies : ciblage divers -------------------------------------------------------

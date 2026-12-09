@@ -800,6 +800,7 @@ public final class MrlScripts {
         add(r, SimpleScript.of(5318639L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.notSelf())))
                 .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .destroysSpellTraps(ctx -> !ctx.targets().isEmpty())
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()).destroysTargets("activate"));
         // Giant Trunade : Return all Spell and Trap Cards on the field to the hand. (pas elle-même : elle se résout)
         add(r, spell(42703248L, ctx -> allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source()), Targeting.NONE,

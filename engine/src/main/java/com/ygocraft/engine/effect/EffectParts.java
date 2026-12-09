@@ -261,6 +261,11 @@ public final class EffectParts {
         NO_TRIBUTES,
         /** Piège : effets des monstres FLIP annulés et non activables (Royal Command) ; filtre non utilisé */
         NEGATE_FLIP_MONSTERS,
+        /**
+         * Skill Drain : les effets des monstres face recto sur le Terrain sont annulés tant qu'ils y restent face recto ;
+         * ils peuvent quand même être activés (l'effet est annulé à la résolution si le monstre y est encore).
+         */
+        NEGATE_MONSTER_EFFECTS,
         /** Piège : effets des Cartes d'Équipement annulés (The Emperor's Holiday) ; filtre non utilisé */
         NEGATE_EQUIPS,
         /** les Pièges ne peuvent pas être activés et leurs effets sur le Terrain sont annulés (Jinzo) ; filtre non utilisé */
@@ -381,6 +386,8 @@ public final class EffectParts {
         CANNOT_BE_ACTIVATED,
         /** les dommages de combat qu'un monstre concerné inflige à l'adversaire de son contrôleur valent 1000 (Rod of the Mind's Eye) */
         BATTLE_DAMAGE_DEALT_IS_1000,
+        /** les dommages de combat d'une attaque directe d'un monstre concerné valent 400 (Dark Scorpion Combination) */
+        DIRECT_ATTACK_DAMAGE_IS_400,
         /** monstres concernés face recto mis en Attaque et gardés en Attaque (Final Attack Orders) ; FORCED_DEFENSE l'emporte */
         FORCED_ATTACK
     }

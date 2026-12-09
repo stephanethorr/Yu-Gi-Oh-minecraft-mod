@@ -35,6 +35,8 @@ import java.util.Objects;
  *                             vérifié par le fuzz
  * @param monsterThreat        effet qui détruirait un monstre du Terrain (null = jamais) : My Body as a Shield peut l'annuler ;
  *                             vérifié par le fuzz
+ * @param destroysSpellTraps   Magie dont l'activation détruirait une Magie / un Piège du Terrain (Mystical Space Typhoon,
+ *                             Heavy Storm…), évalué avec ses cibles (null = jamais) : Judgment of Anubis peut l'annuler
  */
 public record EffectDefinition(String key, EffectType type, SpellSpeed speedOverride,
                                Condition condition, Cost cost, Targeting targeting,
@@ -47,7 +49,8 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                                EffectParts.AttackTax attackTax, EffectParts.BattleSubstitute battleSubstitute, int handTax,
                                boolean eitherPlayer, boolean specialSummons, EffectParts.DamageThreat damageThreat,
                                boolean destroysTargets, EffectParts.DamageThreat recoveryThreat,
-                               EffectParts.EventListener listener, boolean makesDiscard, EffectParts.MonsterThreat monsterThreat) {
+                               EffectParts.EventListener listener, boolean makesDiscard, EffectParts.MonsterThreat monsterThreat,
+                               Condition destroysSpellTraps) {
 
     public EffectDefinition {
         Objects.requireNonNull(key);
@@ -72,7 +75,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat);
+                eitherPlayer, specialSummons, who, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat, destroysSpellTraps);
     }
 
     /** Le même effet, déclaré comme « effet qui détruit ses cibles ». */
@@ -80,7 +83,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat, listener, makesDiscard, monsterThreat);
+                eitherPlayer, specialSummons, damageThreat, true, recoveryThreat, listener, makesDiscard, monsterThreat, destroysSpellTraps);
     }
 
     /** Le même effet, déclaré comme « effet qui fait gagner des LP » à {@code who}. */
@@ -88,7 +91,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, destroysTargets, who, listener, makesDiscard, monsterThreat);
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, who, listener, makesDiscard, monsterThreat, destroysSpellTraps);
     }
 
     /** Le même effet, déclaré comme « effet qui fait défausser ». */
@@ -96,15 +99,23 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, true, monsterThreat);
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, true, monsterThreat, destroysSpellTraps);
     }
 
     /** Le même effet, déclaré comme « effet qui détruirait un monstre du Terrain » (quand {@code t} est vrai). */
+    /** Le même effet, déclaré comme « détruirait une Magie / un Piège du Terrain » (Judgment of Anubis). */
+    public EffectDefinition withDestroysSpellTraps(Condition when) {
+        return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat, when);
+    }
+
     public EffectDefinition withMonsterThreat(EffectParts.MonsterThreat t) {
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, t);
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, t, destroysSpellTraps);
     }
 
     /** Le même effet, déclaré comme « effet qui Invoque Spécialement ». */
@@ -112,7 +123,7 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,
                 triggerWhen, activateFromHand, scalingAura, oncePerTurn, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
                 summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
-                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat);
+                eitherPlayer, true, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat, destroysSpellTraps);
     }
 
     public static final class Builder {
@@ -243,13 +254,16 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         /** Effet qui détruirait un monstre du Terrain (voir {@link EffectDefinition#monsterThreat()}) : s'il y en a un. */
         public Builder threatensMonsters() { return threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER); }
         public Builder threatensMonsters(EffectParts.MonsterThreat t) { this.monsterThreat = t; return this; }
+        private Condition destroysSpellTraps;
+        /** Magie qui détruirait une Magie / un Piège du Terrain, si {@code c} (voir {@link EffectDefinition#destroysSpellTraps()}). */
+        public Builder destroysSpellTraps(Condition c) { this.destroysSpellTraps = c; return this; }
 
         public EffectDefinition build() {
             return new EffectDefinition(key, type, speed, condition, cost, targeting, resolution, aura, restriction, winCondition,
                     triggerWhen, fromHand, scalingAura,
                     opt, hopt, optional, missTiming, damageStep, summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked,
                     attackTax, battleSubstitute, handTax, eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard,
-                    monsterThreat);
+                    monsterThreat, destroysSpellTraps);
         }
     }
 }

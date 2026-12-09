@@ -151,6 +151,7 @@ public final class LodScripts {
         add(r, SimpleScript.of(28596933L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !bigDragons(ctx).isEmpty())
                 .threatensTraps((ctx, p) -> spellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .destroysSpellTraps(ctx -> spellTraps(ctx).stream().anyMatch(c -> c != ctx.source()))
                 .resolve(ctx -> {
                     List<CardInstance> dragons = bigDragons(ctx);
                     if (dragons.isEmpty()) return;
@@ -178,6 +179,7 @@ public final class LodScripts {
                 .condition(LodScripts::controlsDragon)
                 .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.notSelf())))
                 .threatensTraps((ctx, p) -> ctx.targets().stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .destroysSpellTraps(ctx -> !ctx.targets().isEmpty())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;

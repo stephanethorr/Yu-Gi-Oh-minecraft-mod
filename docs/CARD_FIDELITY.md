@@ -874,3 +874,28 @@ Choix et écarts connus (DCR, lot B) :
 - **Altar for Tribute** : l'envoi au Cimetière est un coût (texte actuel / EDOPro), pas une cible.
 - **Interdimensional Matter Transporter** : corrigé le 2026-12-09 — activé pendant l'End Phase, le monstre revient à la
   fin de celle-ci (EDOPro : EVENT_PHASE + PHASE_END).
+
+### Dark Crisis — lot B-bis (24g-3-bis)
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Coût 1000 LP ; effets des monstres face recto annulés, mais encore activables (annulés à la résolution) ; Jinzo l'emporte | Skill Drain |
+| 3 Jetons en Défense chez l'adversaire (3 zones libres) ; pas de Sacrifice pour une Invocation Sacrifice ; 300 dommages quand l'un est détruit | Ojama Trio |
+| Quand l'adversaire déclare une attaque : seul le monstre choisi peut être attaqué, et tous ses monstres face recto doivent l'attaquer | Staunch Defender |
+| Les 5 cartes face recto : attaque directe ce tour-ci, 400 dommages chacune | Dark Scorpion Combination |
+| Une fois ce tour-ci : le dé que vous lancez peut être relancé (le résultat est montré) | Dice Re-Roll |
+| Coût 500 LP ; un « Archfiend » du Cimetière Invoqué en Attaque, ne peut pas être Sacrifié, détruit à l'End Phase | Archfiend's Roar |
+| Coût 2 cartes ; annule une Magie ; Main et Deck adverses montrés, Magies du même nom envoyées au Cimetière, Deck mélangé | Spell Vanishing |
+| Contre une Magie adverse qui détruirait une Magie/Piège (`destroysSpellTraps`) ; coût 1 carte ; puis 0-1 monstre face recto adverse détruit, dommages = son ATK | Judgment of Anubis |
+
+Choix et écarts connus (DCR, lot B-bis) :
+
+- **Ojama Trio** : les 300 dommages vont au propriétaire du Jeton, pas à son contrôleur si le contrôle a changé.
+- **Dice Re-Roll** : la relance n'est proposée que pour un dé lancé avant tout autre changement du Duel dans l'effet
+  (le 2e dé de Dice Jar, par exemple, ne peut pas être relancé).
+- **Archfiend's Roar** : « Archfiend » = nom contenant « Archfiend ».
+- **Sacrifices impossibles** : un coût payé par `ctx.tribute` avec un monstre qui ne peut pas être Sacrifié est ignoré.
+- **Skill Drain** : un monstre aussi annulé pour une autre raison peut encore activer son effet.
+- **Judgment of Anubis** : seules les Magies déclarées `destroysSpellTraps` la déclenchent (Heavy Storm, Mystical Space
+  Typhoon, A Wingbeat of Giant Dragon, Stamping Destruction, Nobleman of Extermination, Burning Land avec une Magie de
+  Terrain, Remove Trap).

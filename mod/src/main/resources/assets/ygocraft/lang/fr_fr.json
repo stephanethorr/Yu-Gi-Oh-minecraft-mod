@@ -826,5 +826,14 @@
   "ygocraft.millennium.uncharged": "Déchargé : clic avec 1 Orichalque pour l'activer",
   "effect.ygocraft.no_fall_damage": "Pas de dégâts de chute",
   "ygocraft.millennium.tab_hide": "Masquer les emplacements du Millénium",
-  "ygocraft.millennium.tab_show": "Afficher les emplacements du Millénium"
+  "ygocraft.millennium.tab_show": "Afficher les emplacements du Millénium",
+  "ygocraft.select.anubis_destroy": "Détruire 1 monstre face recto adverse (dommages = son ATK) ?",
+  "ygocraft.select.dice_reroll": "Dice Re-Roll : faire relancer ce dé ?",
+  "ygocraft.option.dice_reroll": "Relancer",
+  "ygocraft.option.dice_keep_1": "Garder le 1",
+  "ygocraft.option.dice_keep_2": "Garder le 2",
+  "ygocraft.option.dice_keep_3": "Garder le 3",
+  "ygocraft.option.dice_keep_4": "Garder le 4",
+  "ygocraft.option.dice_keep_5": "Garder le 5",
+  "ygocraft.option.dice_keep_6": "Garder le 6"
 }

@@ -45,6 +45,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Lot B (24g-3) — 8 Pièges : Final Attack Orders (Continu) ; Sakuretsu Armor, Ray of Hope, Really Eternal Rest,
  * Altar for Tribute, Arsenal Robber, Interdimensional Matter Transporter, Frozen Soul (Normaux). Les autres passent en
  * 24g-3-bis ; Battle-Scarred va avec les Archfiends.</p>
+ *
+ * <p>24g-3-bis — les autres Pièges : Skill Drain (Continu) ; Ojama Trio, Staunch Defender, Dark Scorpion Combination,
+ * Dice Re-Roll, Archfiend's Roar (Normaux) ; Spell Vanishing, Judgment of Anubis (Contre-Pièges).</p>
  */
 public final class DcrScripts {
     private DcrScripts() {}
@@ -57,6 +60,7 @@ public final class DcrScripts {
         registerBatchABis(r);
         registerBatchATer(r);
         registerBatchB(r);
+        registerBatchBBis(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -478,7 +482,176 @@ public final class DcrScripts {
                 .resolve(ctx -> ctx.skipNextPhase(ctx.opponent(), com.ygocraft.engine.phase.Phase.BATTLE)).build()));
     }
 
+    /** Jeton Ojama (Bête / LUMIÈRE / Niveau 2 / ATK 0 / DEF 1000). */
+    public static final com.ygocraft.engine.card.CardData OJAMA_TOKEN = com.ygocraft.engine.card.CardData.monster(29843092L, "Ojama Token",
+            new com.ygocraft.engine.card.MonsterData(com.ygocraft.engine.card.MonsterFrame.NORMAL, java.util.Set.of(), Attribute.LIGHT,
+                    MonsterRace.BEAST, 2, 0, 1000), "");
+
+    /** Les 5 cartes de Dark Scorpion Combination : Don Zaloog, Cliff, Chick, Gorg, Meanae. */
+    static final List<Long> SCORPION_FIVE = List.of(DON_ZALOOG, 6967870L, 61587183L, 48768179L, 74153887L);
+
+    static void registerBatchBBis(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ Piège Continu
+
+        // Skill Drain — Activate by paying 1000 LP. Negate the effects of all face-up monsters while they are face-up on the
+        // field (but their effects can still be activated). (Règle NEGATE_MONSTER_EFFECTS du moteur : un effet activé est
+        // annulé à la résolution si le monstre est encore face recto sur le Terrain.)
+        add(r, new SimpleScript(82732705L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).cost(payLp(1000)).build(),
+                EffectDefinition.builder("drain", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_MONSTER_EFFECTS, (ctx, c) -> false).build())));
+
+        // ------------------------------------------------------------------ Pièges Normaux
+
+        // Ojama Trio — Special Summon 3 "Ojama Tokens" (Beast-Type/LIGHT/Level 2/ATK 0/DEF 1000) to your opponent's field in
+        // Defense Position. They cannot be Tributed for a Tribute Summon, and each time 1 is destroyed, its controller takes
+        // 300 damage. (3 zones libres adverses exigées ; les 300 vont au joueur chez qui le Jeton a été Invoqué.)
+        add(r, SimpleScript.of(29843091L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> freeZones(ctx.state().player(ctx.opponent())) >= 3)
+                .resolve(ctx -> {
+                    int opp = ctx.opponent();
+                    if (freeZones(ctx.state().player(opp)) < 3) return;
+                    for (int i = 0; i < 3; i++) {
+                        List<CardInstance> before = ctx.state().player(opp).monsters();
+                        if (!ctx.specialSummonToken(OJAMA_TOKEN, opp, BattlePosition.FACE_UP_DEFENSE)) return;
+                        for (CardInstance t : ctx.state().player(opp).monsters()) {
+                            if (before.contains(t)) continue;
+                            ctx.forbidTribute(t, true);
+                            ctx.whenDestroyed(t, c2 -> c2.inflictDamage(c2.target(0).owner, 300));
+                        }
+                    }
+                }).build()));
+
+        // Staunch Defender — You can only activate this card when your opponent declares an attack. Select 1 face-up monster
+        // on your side of the field. During this turn, your opponent can only designate the selected monster as an attack
+        // target and your opponent must attack the selected monster with all face-up monsters. (Le monstre est ciblé :
+        // référence EDOPro ; l'attaque déjà déclarée garde sa cible.)
+        add(r, SimpleScript.of(92854392L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(com.ygocraft.cards.lon.LonScripts::opponentDeclaredAttack)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.controller() != ctx.controller()) return;
+                    int inc = t.incarnation(), opp = ctx.opponent();
+                    ctx.restrictThisTurn(RestrictionKind.MUST_BE_ATTACKED, (c2, c) -> c == t && c.incarnation() == inc);
+                    ctx.restrictThisTurn(RestrictionKind.MUST_ATTACK, (c2, c) -> c.controller() == opp && c.isFaceUp());
+                }).build()));
+
+        // Dark Scorpion Combination — You can only activate this card when there are "Don Zaloog", "Cliff the Trap Remover",
+        // "Dark Scorpion - Chick the Yellow", "Dark Scorpion - Gorg the Strong", and "Dark Scorpion - Meanae the Thorn"
+        // face-up on your side of the field. During this turn, any of these 5 cards can attack your opponent's Life Points
+        // directly. In that case, the Battle Damage inflicted to your opponent by each of those cards becomes 400 points.
+        add(r, SimpleScript.of(20858318L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> scorpionFive(ctx).size() == SCORPION_FIVE.size())
+                .resolve(ctx -> {
+                    for (CardInstance m : scorpionFive(ctx)) {
+                        int inc = m.incarnation();
+                        EffectParts.CardFilter it = (c2, c) -> c == m && c.incarnation() == inc;
+                        ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, it);
+                        ctx.restrictThisTurn(RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400, it);
+                    }
+                }).build()));
+
+        // Dice Re-Roll — One time, during the rest of this turn, if either player(s) rolls a die (or dice), you can have the
+        // player(s) re-roll. (You can only gain this effect once per turn.)
+        add(r, SimpleScript.of(83241722L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .resolve(EffectContext::allowDiceRerollThisTurn).build()));
+
+        // Archfiend's Roar — Pay 500 Life Points, then target 1 "Archfiend" monster in your Graveyard; Special Summon that
+        // target. It cannot be Tributed. Destroy it during the End Phase of this turn. (« Archfiend » : nom qui le contient.)
+        add(r, SimpleScript.of(56246017L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons().cost(payLp(500))
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
+                        .and((ctx, c) -> c.data.name().contains("Archfiend") && ctx.canBeSpecialSummoned(c))))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK)) return;
+                    ctx.forbidTribute(t, false);
+                    ctx.destroyAtEndPhaseOfTurn(t, ctx.state().turnNumber());
+                }).build()));
+
+        // ------------------------------------------------------------------ Contre-Pièges
+
+        // Spell Vanishing — Discard 2 cards from your hand. Negate the activation of a Spell Card and destroy it. Also, look
+        // at your opponent's hand and Deck and if you find any Spell Cards of the same name as the destroyed Spell Card, send
+        // all of them to the Graveyard. (Main et Deck adverses montrés, puis mélangés : référence EDOPro.)
+        add(r, SimpleScript.of(29735721L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> spellActivationBelow(ctx) && !handAndDeck(ctx, ctx.opponent()).isEmpty())
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", DcrScripts::otherCardsInHand, 2,
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                .resolve(ctx -> {
+                    String name = ctx.respondingTo().source().data.name();
+                    int opp = ctx.opponent();
+                    List<CardInstance> seen = handAndDeck(ctx, opp);
+                    // regarder avant d'annuler : une question n'est posée qu'avant toute modification du Duel
+                    if (!seen.isEmpty()) ctx.selectRevealed(ctx.controller(), "ygocraft.select.look_at", seen, 0, 1);
+                    ctx.negateActivation(ctx.respondingTo());
+                    seen.stream().filter(c -> c.data.isSpell() && c.data.name().equals(name)).toList().forEach(ctx::sendToGraveyard);
+                    ctx.shuffleDeck(opp);
+                }).build()));
+
+        // Judgment of Anubis — When your opponent activates a Spell Card that would destroy a Spell/Trap Card(s) on the field:
+        // Discard 1 card; negate the activation, and if you do, destroy it, then you can destroy 1 face-up monster your
+        // opponent controls, and if you do that, inflict damage to your opponent equal to the destroyed monster's ATK on the
+        // field. (Magies déclarées « destroysSpellTraps » : Mystical Space Typhoon, Heavy Storm, Burning Land…)
+        add(r, SimpleScript.of(55256016L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .condition(ctx -> {
+                    var link = ctx.respondingTo();
+                    return spellActivationBelow(ctx) && link.controller() == ctx.opponent() && ctx.destroysSpellTrapsOf(link);
+                })
+                .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", DcrScripts::otherCardsInHand, 1,
+                        (ctx, chosen) -> chosen.forEach(ctx::discard)))
+                .resolve(ctx -> {
+                    ctx.negateActivation(ctx.respondingTo());
+                    ctx.andThen(c2 -> {
+                        List<CardInstance> mons = c2.state().player(c2.opponent()).monsters().stream().filter(CardInstance::isFaceUp).toList();
+                        if (mons.isEmpty()) return;
+                        List<CardInstance> pick = c2.select("ygocraft.select.anubis_destroy", mons, 0, 1);
+                        if (pick.isEmpty()) return;
+                        CardInstance m = pick.getFirst();
+                        int atk = c2.effectiveAtk(m);
+                        if (c2.destroy(m)) c2.inflictDamage(c2.opponent(), atk);
+                    });
+                }).build()));
+    }
+
     // ------------------------------------------------------------------ aides
+
+    private static EffectParts.Cost payLp(int amount) {
+        return EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+    }
+
+    /** Zones de monstre libres et utilisables de ce joueur. */
+    private static int freeZones(PlayerState ps) {
+        int n = 0;
+        for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) if (ps.monsterZoneUsable(i) && ps.roomForMonster(-n)) n++;
+        return n;
+    }
+
+    /** Les 5 cartes de Dark Scorpion Combination face recto chez vous (une de chaque, au plus). */
+    private static List<CardInstance> scorpionFive(EffectContext ctx) {
+        List<CardInstance> out = new java.util.ArrayList<>();
+        for (long id : SCORPION_FIVE)
+            ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && m.data.id() == id).findFirst().ifPresent(out::add);
+        return out;
+    }
+
+    /** Activation d'une carte Magie juste en dessous dans la chaîne. */
+    private static boolean spellActivationBelow(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        return link != null && link.effect().type() == CARD_ACTIVATION && link.source().data.isSpell();
+    }
+
+    private static List<CardInstance> otherCardsInHand(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList();
+    }
+
+    private static List<CardInstance> handAndDeck(EffectContext ctx, int player) {
+        List<CardInstance> out = new java.util.ArrayList<>(ctx.state().player(player).hand());
+        out.addAll(ctx.state().player(player).deck());
+        return out;
+    }
 
     /** Monstres sur le Terrain auxquels au moins une carte est équipée (Really Eternal Rest). */
     private static List<CardInstance> equippedMonsters(EffectContext ctx) {
