@@ -39,6 +39,7 @@ public final class MillenniumInventory {
         ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
             if (!(screen instanceof InventoryScreen)) return;
             YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.REQUEST, 0));
+            placeQuestBox(screen);
             ScreenEvents.afterExtract(screen).register(MillenniumInventory::draw);
             ScreenMouseEvents.allowMouseClick(screen).register(MillenniumInventory::allowClick);
         });
@@ -49,11 +50,44 @@ public final class MillenniumInventory {
 
     // ------------------------------------------------------------------ disposition
 
-    /** Onglet des emplacements, collé au bord gauche du panneau : x, y, largeur, hauteur. */
+    // ------------------------------------------------------------------ cohabitation avec d'autres mods
+    // Ce que d'autres mods ajoutent autour de l'inventaire (boutons, emplacements hors du panneau : Trinkets,
+    // Accessories…) : nos éléments prennent la première position libre parmi plusieurs.
+
+    /** Zones occupées par d'autres : boutons de l'écran et emplacements du menu en dehors du panneau. */
+    static List<int[]> occupied(Screen screen) {
+        List<int[]> out = new ArrayList<>();
+        for (var w : net.fabricmc.fabric.api.client.screen.v1.Screens.getWidgets(screen))
+            if (w.visible) out.add(new int[]{w.getX(), w.getY(), w.getWidth(), w.getHeight()});
+        if (screen instanceof InventoryScreen inv) {
+            int[] p = WalletHud.panel(screen);
+            for (var slot : inv.getMenu().slots) {
+                boolean outside = slot.x < 0 || slot.y < 0 || slot.x + 16 > p[2] || slot.y + 16 > p[3];
+                if (outside && slot.isActive()) out.add(new int[]{p[0] + slot.x - 1, p[1] + slot.y - 1, 18, 18});
+            }
+        }
+        return out;
+    }
+
+    private static boolean free(List<int[]> taken, int[] r) {
+        for (int[] o : taken)
+            if (r[0] < o[0] + o[2] && o[0] < r[0] + r[2] && r[1] < o[1] + o[3] && o[1] < r[1] + r[3]) return false;
+        return true;
+    }
+
+    /** Première position libre ; à défaut la première (préférée). */
+    private static int[] firstFree(List<int[]> taken, List<int[]> candidates) {
+        for (int[] c : candidates) if (free(taken, c)) return c;
+        return candidates.getFirst();
+    }
+
+    /** Onglet des emplacements, collé au bord gauche du panneau (sinon plus à gauche) : x, y, largeur, hauteur. */
     static int[] tab(Screen screen) {
         int[] p = WalletHud.panel(screen);
-        int h = Millennium.COUNT * SLOT + 8;
-        return new int[]{p[0] - TAB_W + 1, p[1] + (p[3] - h) / 2, TAB_W, h};
+        int h = Millennium.COUNT * SLOT + 8, y = p[1] + (p[3] - h) / 2;
+        List<int[]> c = new ArrayList<>();
+        for (int k = 0; k < 4; k++) c.add(new int[]{p[0] - TAB_W + 1 - k * (TAB_W + 2), y, TAB_W, h});
+        return firstFree(occupied(screen), c);
     }
 
     /** Emplacement {@code i} : x, y, côté (18, comme un emplacement d'armure). */
@@ -68,17 +102,27 @@ public final class MillenniumInventory {
         return new int[]{c[0] + SLOT - 6, c[1] + 1, 5};
     }
 
-    /** Bouton œil, en haut à droite du cadre du joueur : affiche / masque l'onglet des emplacements. */
+    /** Bouton œil dans un coin libre du cadre du joueur (en haut à droite de préférence) : affiche / masque l'onglet. */
     static int[] eyeButton(Screen screen) {
         int[] p = WalletHud.panel(screen);
-        return new int[]{p[0] + 64, p[1] + 9, 11, 8};
+        return firstFree(occupied(screen), List.of(new int[]{p[0] + 64, p[1] + 9, 11, 8}, new int[]{p[0] + 27, p[1] + 9, 11, 8},
+                new int[]{p[0] + 64, p[1] + 69, 11, 8}, new int[]{p[0] + 27, p[1] + 69, 11, 8}));
     }
 
     private static boolean tabShown() { return com.ygocraft.mod.client.ClientConfig.current().millenniumTab(); }
 
-    static int[] questBox() { return new int[]{4, 4, QUEST_BOX}; }
+    private static int questTop = 4;
 
-    static int[] questRow(int i) { return new int[]{4, 4 + QUEST_BOX + 4 + 14 + i * ROW_H, PANEL_W, ROW_H - 2}; }
+    /** Case des quêtes dans le coin en haut à gauche, descendue si un autre mod occupe déjà ce coin. */
+    static int[] questBox() { return new int[]{4, questTop, QUEST_BOX}; }
+
+    private static void placeQuestBox(Screen screen) {
+        List<int[]> taken = occupied(screen);
+        questTop = 4;
+        for (int k = 0; k < 6 && !free(taken, new int[]{4, questTop, QUEST_BOX, QUEST_BOX}); k++) questTop += QUEST_BOX + 4;
+    }
+
+    static int[] questRow(int i) { return new int[]{4, questTop + QUEST_BOX + 4 + 14 + i * ROW_H, PANEL_W, ROW_H - 2}; }
 
     private static boolean in(int[] r, double x, double y) { return x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + (r.length > 3 ? r[3] : r[2]); }
 
