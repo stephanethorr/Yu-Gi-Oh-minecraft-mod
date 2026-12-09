@@ -600,13 +600,11 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 - **Rivalry of Warlords** : la vérification d'une Invocation se fait avant les Sacrifices (Sacrifier son dernier Guerrier
   ne permet pas d'Invoquer un Dragon) ; un monstre face verso n'a pas de Type connu et reste ; les monstres en trop sont
   envoyés après la résolution de la chaîne, jamais entre le début du Damage Step et le calcul des dommages.
-- **Remove Brainwashing** : un monstre contrôlé par l'adversaire qui ne trouve pas de zone libre chez son propriétaire est
-  envoyé au Cimetière ; un monstre placé chez l'adversaire (Lava Golem) revient à son propriétaire, puis repart quand
+- **Remove Brainwashing** : sans zone libre, le propriétaire choisit les monstres rendus envoyés au Cimetière (EDOPro) ;
+  deux Terrains pleins échangent leurs monstres ; un monstre placé chez l'adversaire (Lava Golem) revient à son propriétaire, puis repart quand
   elle disparaît.
 
-Écarts connus (MFC, lot B') :
-
-- **Remove Brainwashing** : sans zone libre, les monstres envoyés au Cimetière ne sont pas choisis par le joueur.
+Écarts connus (MFC, lot B') : aucun (Rivalry of Warlords et Remove Brainwashing corrigés le 2026-12-09).
 
 Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `randomPlayersWithUnionMonstersNeverBreakTheEngine`
 (100 duels avec les Unions de MFC et leurs partenaires).

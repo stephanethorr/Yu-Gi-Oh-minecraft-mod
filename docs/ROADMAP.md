@@ -738,6 +738,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   `EffectContext.canBeSpecialSummoned(c, position)`) ; Graverobber : Poser la Magie empruntée ne l'utilise pas (dommages
   à son activation, au Cimetière en End Phase si elle n'est pas jouée), pas de dommages si l'activation est annulée.
   Tests : `FidelityGapsTest` (+3).
+- 2026-12-09 (21 h 30) : Remove Brainwashing sans zone libre : le propriétaire choisit les monstres rendus envoyés au
+  Cimetière (EDOPro) ; deux Terrains pleins échangent leurs monstres (`DuelState.swapControl`). Tests : `MfcBatchBBisTest` (+2).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

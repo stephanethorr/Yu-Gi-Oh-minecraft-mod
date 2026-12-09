@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
+import java.util.Set;
+
 import static com.ygocraft.core.LodBatchBTest.question;
 import static com.ygocraft.core.MfcBatchATerTest.windowFor;
 import static com.ygocraft.core.MfcBatchATest.pick;
@@ -243,5 +245,52 @@ class MfcBatchBBisTest {
         d.settle();
         assertEquals(1, mine.controller(), "Remove Brainwashing partie : l'échange s'applique de nouveau");
         assertEquals(0, theirs.controller());
+    }
+
+    @Test
+    void removeBrainwashingLetsTheOwnerChooseWhatGoesToTheGraveyardWithoutRoom() {
+        RealDuel d = new RealDuel();
+        CardInstance elf = d.monster("Gemini Elf", 1);
+        CardInstance guardian = d.monster("Celtic Guardian", 1);
+        CardInstance rb = d.setCard("Remove Brainwashing", 1);
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance heart = d.hand("Change of Heart", 0);
+        d.activate(0, heart, elf);
+        d.settle();
+        CardInstance steal = d.hand("Snatch Steal", 0);
+        d.activate(0, steal, guardian);
+        windowAfter(d, () -> steal.isFaceUp() && d.e.state().chain().isEmpty(), 1);
+        for (int i = 0; i < 4; i++) d.monster("Lesser Dragon", 1);           // 1 seule zone libre pour 2 monstres rendus
+        d.activate(1, rb);
+        d.passAll();
+        PendingDecision.SelectCards q = question(d);
+        assertEquals("ygocraft.select.brainwash_grave", q.promptKey());
+        assertEquals(1, q.player(), "le propriétaire choisit (EDOPro)");
+        assertEquals(Set.of(elf.uid, guardian.uid), Set.copyOf(q.candidates()));
+        pick(d, elf);
+        assertEquals(ZoneType.GRAVEYARD, elf.zone());
+        assertEquals(1, guardian.controller(), "l'autre revient");
+    }
+
+    @Test
+    void removeBrainwashingSwapsBackWhenBothFieldsAreFull() {
+        RealDuel d = new RealDuel();
+        CardInstance mine = d.monster("Celtic Guardian", 0);
+        CardInstance theirs = d.monster("Gemini Elf", 1);
+        CardInstance rb = d.setCard("Remove Brainwashing", 1);
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance swap = d.hand("Creature Swap", 0);
+        d.activate(0, swap);
+        for (int i = 0; i < 10 && d.decision() instanceof PendingDecision.RespondWindow w; i++) d.ok(w.player(), new Action.Pass());
+        pick(d, mine);
+        pick(d, theirs);
+        windowAfter(d, () -> swap.zone() == ZoneType.GRAVEYARD, 1);
+        for (int i = 0; i < 4; i++) { d.monster("Lesser Dragon", 0); d.monster("Lesser Dragon", 1); }
+        d.activate(1, rb);
+        d.settle();
+        assertEquals(0, mine.controller(), "Terrains pleins : les deux reviennent ensemble");
+        assertEquals(1, theirs.controller());
+        assertEquals(ZoneType.MONSTER_ZONE, mine.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, theirs.zone());
     }
 }

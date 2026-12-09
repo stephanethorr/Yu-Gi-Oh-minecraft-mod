@@ -113,6 +113,7 @@ public final class DuelEngine {
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
     private final int[] warlordRace = {-1, -1};                         // Rivalry of Warlords : Type gardé par joueur (-1 = aucun)
     private PendingDecision.SelectCards warlordQuestion;                 // question « quel Type gardez-vous ? » en attente
+    private PendingDecision.SelectCards brainwashQuestion;               // Remove Brainwashing : monstres rendus envoyés au Cimetière
     private final Map<Integer, int[]> brainwashClaims = new HashMap<>(); // Remove Brainwashing : uid → {incarnation, contrôleur repris}
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
     private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
@@ -1101,14 +1102,42 @@ public final class DuelEngine {
      */
     private void enforceBrainwashing() {
         if (ruleActive(EffectParts.RestrictionKind.CONTROL_TO_OWNERS)) {
-            for (CardInstance m : List.copyOf(state.monstersOnField())) {
-                int was = m.controller();
-                if (was == m.owner) continue;
-                if (state.switchControl(m, m.owner)) {
-                    brainwashClaims.put(m.uid, new int[]{m.incarnation(), was});
-                    events.add(new DuelEvent.ControlChanged(m.uid, was, m.owner));
-                } else moveCard(m, ZoneType.GRAVEYARD, -1);
+            if (brainwashQuestion != null) return;
+            for (int i = 0; i < 2; i++) {                   // trop de monstres à rendre : le propriétaire choisit ceux envoyés (EDOPro)
+                int p = i == 0 ? state.turnPlayer() : DuelState.opponentOf(state.turnPlayer());
+                List<CardInstance> back = state.monstersOnField().stream().filter(m -> m.owner == p && m.controller() != p).toList();
+                long leaving = state.player(p).monsters().stream().filter(m -> m.owner != p).count();
+                int free = 0;
+                for (int z = 0; z < PlayerState.MONSTER_ZONES; z++) if (state.player(p).monsterZoneUsable(z)) free++;
+                int excess = (int) (back.size() - leaving - free);
+                if (excess <= 0) continue;
+                if (pendingSelect == null && resolving == null)
+                    pendingSelect = brainwashQuestion = new PendingDecision.SelectCards(p, "ygocraft.select.brainwash_grave",
+                            back.stream().map(m -> m.uid).toList(), back.stream().map(m -> m.data.id()).toList(), excess, excess);
+                return;
             }
+            List<CardInstance> stuck = new ArrayList<>(state.monstersOnField().stream().filter(m -> m.controller() != m.owner).toList());
+            for (boolean moved = true; moved; ) {           // un monstre qui part libère une zone pour un autre
+                moved = false;
+                for (CardInstance m : List.copyOf(stuck)) {
+                    int was = m.controller();
+                    if (!state.switchControl(m, m.owner)) continue;
+                    brainwashReturned(m, was);
+                    stuck.remove(m);
+                    moved = true;
+                }
+            }
+            while (stuck.size() >= 2) {                     // Terrains pleins : les deux contrôles reviennent ensemble
+                CardInstance a = stuck.removeFirst();
+                CardInstance b = stuck.stream().filter(m -> m.controller() == a.owner).findFirst().orElse(null);
+                if (b == null) { stuck.addLast(a); break; }
+                stuck.remove(b);
+                int wa = a.controller(), wb = b.controller();
+                state.swapControl(a, b);
+                brainwashReturned(a, wa);
+                brainwashReturned(b, wb);
+            }
+            for (CardInstance m : stuck) moveCard(m, ZoneType.GRAVEYARD, -1);   // garde-fou : ne devrait plus arriver
             return;
         }
         for (Map.Entry<Integer, int[]> en : List.copyOf(brainwashClaims.entrySet())) {
@@ -1119,6 +1148,11 @@ public final class DuelEngine {
                 events.add(new DuelEvent.ControlChanged(m.uid, m.owner, taker));
         }
         brainwashClaims.clear();
+    }
+
+    private void brainwashReturned(CardInstance m, int was) {
+        brainwashClaims.put(m.uid, new int[]{m.incarnation(), was});
+        events.add(new DuelEvent.ControlChanged(m.uid, was, m.owner));
     }
 
     /** Un effet de contrôle se termine (le monstre doit revenir à son propriétaire) : Remove Brainwashing ne le rendra plus. */
@@ -1157,6 +1191,12 @@ public final class DuelEngine {
                 || !s.candidates().containsAll(uids))
             return E_BAD_SELECTION;
         pendingSelect = null;
+        if (s == brainwashQuestion) {                         // sans zone libre (Remove Brainwashing)
+            brainwashQuestion = null;
+            for (int uid : uids) moveCard(state.card(uid), ZoneType.GRAVEYARD, -1);
+            enforceBrainwashing();                            // les autres reviennent
+            return null;
+        }
         if (s == warlordQuestion) {                           // Type gardé (Rivalry of Warlords)
             warlordQuestion = null;
             keepOnlyRace(player, raceOf(state.card(uids.getFirst())));

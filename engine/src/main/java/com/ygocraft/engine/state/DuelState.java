@@ -210,6 +210,15 @@ public final class DuelState {
         return true;
     }
 
+    /** Échange les zones de deux monstres de contrôleurs différents (contrôles rendus ensemble, Terrains pleins). */
+    public void swapControl(CardInstance a, CardInstance b) {
+        int ca = a.controller(), sa = a.sequence(), cb = b.controller(), sb = b.sequence();
+        players[ca].monsterZones[sa] = b;
+        players[cb].monsterZones[sb] = a;
+        a.place(ZoneType.MONSTER_ZONE, cb, sb);
+        b.place(ZoneType.MONSTER_ZONE, ca, sa);
+    }
+
     private void detach(CardInstance c) {
         PlayerState p = players[c.controller()];
         switch (c.zone()) {
