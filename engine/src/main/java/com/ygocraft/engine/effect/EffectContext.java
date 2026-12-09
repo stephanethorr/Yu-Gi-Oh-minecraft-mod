@@ -55,6 +55,11 @@ public interface EffectContext {
     List<CardInstance> selectRevealed(int player, String promptKey, List<CardInstance> candidates, int min, int max);
     // ---- actions ----
     boolean destroy(CardInstance c);
+    /**
+     * Détruit ces cartes en même temps (« destroy all cards … ») : une Union détruite avec son monstre ne peut pas être
+     * détruite à sa place (EDOPro : un substitut ne fait pas partie du groupe détruit).
+     */
+    void destroyAll(List<CardInstance> cards);
     void sendToGraveyard(CardInstance c);
     /** Détruit une carte de la main ou du Deck (ex. Chain Destruction) ; sur le Terrain, comme {@link #destroy}. */
     boolean destroyAnywhere(CardInstance c);
@@ -430,7 +435,7 @@ public interface EffectContext {
 
     /**
      * « Once per turn, you can either: … OR: … » : utilisation partagée par plusieurs effets de la carte source, pour ce
-     * tour (même si elle change de zone sur le Terrain).
+     * tour (même si elle change de zone sur le Terrain ; oublié quand elle quitte le Terrain).
      */
     boolean usedThisTurn(String key);
     void markUsedThisTurn(String key);

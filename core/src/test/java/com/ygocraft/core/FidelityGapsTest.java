@@ -486,4 +486,42 @@ class FidelityGapsTest {
         assertEquals(ZoneType.MONSTER_ZONE, elf.zone(), "revenu à la fin de cette End Phase (EDOPro), pas au tour suivant");
         assertEquals(BattlePosition.FACE_UP_DEFENSE, elf.position());
     }
+
+    @Test
+    void gravityBindSeesTheLevelLoweredByALegendaryOcean() {
+        RealDuel d = new RealDuel();
+        CardInstance fish = d.monster("7 Colored Fish", 0);                 // EAU Niv. 4 → 3
+        CardInstance celtic = d.monster("Celtic Guardian", 0);              // TERRE Niv. 4
+        CardInstance bind = d.setCard("Gravity Bind", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, bind);
+        d.settle();
+        d.activate(0, d.hand("A Legendary Ocean", 0));
+        d.settle();
+        d.toBattle(3);
+        assertFalse(d.submit(0, new Action.DeclareAttack(celtic.uid, Action.DeclareAttack.DIRECT)).accepted(), "Niveau 4 : bloqué");
+        assertTrue(d.submit(0, new Action.DeclareAttack(fish.uid, Action.DeclareAttack.DIRECT)).accepted(),
+                "Niveau 3 sous A Legendary Ocean : peut attaquer");
+    }
+
+    @Test
+    void aRitualUsesTheLevelsLoweredByALegendaryOcean() {
+        RealDuel d = new RealDuel();
+        CardInstance gaia = d.monster("Gaia The Fierce Knight", 0);         // Niv. 7
+        d.advanceTo(1, Phase.MAIN1);
+        List.copyOf(d.e.state().player(0).hand()).forEach(c -> d.e.state().moveCard(c, ZoneType.DECK, 0, -1));   // main vide
+        CardInstance crab = d.hand("Crab Turtle", 0);                       // EAU Niv. 8 → 7 dans la main
+        CardInstance oath = d.hand("Turtle Oath", 0);
+        assertFalse(d.canUse(0, oath), "7 < 8 sans l'Océan");
+        d.activate(0, d.hand("A Legendary Ocean", 0));
+        d.settle();
+        d.activate(0, oath);
+        d.passAll();
+        MfcBatchATest.pick(d, crab);
+        MfcBatchATest.pick(d, gaia);                                        // 7 ≥ 7
+        PgdBatchATest.option(d, "ygocraft.option.attack");
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, crab.zone(), "Invoquée par Rituel avec un seul Niveau 7");
+        assertEquals(ZoneType.GRAVEYARD, gaia.zone());
+    }
 }

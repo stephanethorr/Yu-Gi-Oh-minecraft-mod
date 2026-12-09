@@ -225,8 +225,8 @@ public final class MfcScripts {
         // Formation Union — Select and activate 1 of the following effects: ● Equip 1 Union Monster on your side of the field
         // to an appropriate monster on your side of the field as an Equip Spell Card. ● Unequip 1 of your equipped Union
         // Monsters and Special Summon it to your side of the field in face-up Attack Position. (Un bouton par effet ; comme
-        // EDOPro, les deux cartes sont ciblées et l'Union est équipée « par son effet » ; si l'équipement n'est plus
-        // possible à la résolution, l'Union reste un monstre.)
+        // EDOPro, les deux cartes sont ciblées et l'Union est équipée « par son effet » ; si le monstre est parti, face
+        // verso ou sans zone libre à la résolution, l'Union est envoyée au Cimetière.)
         add(r, new SimpleScript(26931058L, List.of(
                 EffectDefinition.builder("formation_equip", CARD_ACTIVATION)
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0
@@ -236,11 +236,20 @@ public final class MfcScripts {
                                         || (isUnion(two.get(1)) && ctx.canEquipTo(two.get(1), two.get(0)))))
                         .resolve(ctx -> {
                             CardInstance a = ctx.target(0), b = ctx.target(1);
-                            if (!ctx.isStillValidTarget(a) || !ctx.isStillValidTarget(b)) return;
+                            boolean va = ctx.isStillValidTarget(a) && a.controller() == ctx.controller();
+                            boolean vb = ctx.isStillValidTarget(b) && b.controller() == ctx.controller();
+                            CardInstance u = isUnion(a) == isUnion(b) ? null : isUnion(a) ? a : b;   // l'Union, si une seule l'est
+                            // EDOPro : l'Union encore là, mais monstre parti, face verso ou plus de zone → au Cimetière
+                            if (u != null && (u == a ? va : vb) && (!(u == a ? vb : va) || !(u == a ? b : a).isFaceUp()
+                                    || ctx.state().player(ctx.controller()).freeSpellTrapZone() < 0)) {
+                                ctx.sendToGraveyard(u);
+                                return;
+                            }
+                            if (!va || !vb) return;
                             boolean ab = isUnion(a) && ctx.canEquipTo(a, b), ba = isUnion(b) && ctx.canEquipTo(b, a);
                             if (ab && ba) {                                         // Burning Beast et Freezing Beast : au choix
-                                CardInstance u = ctx.select("ygocraft.select.union_to_equip", List.of(a, b), 1, 1).getFirst();
-                                ctx.unionEquip(u, u == a ? b : a);
+                                CardInstance pick = ctx.select("ygocraft.select.union_to_equip", List.of(a, b), 1, 1).getFirst();
+                                ctx.unionEquip(pick, pick == a ? b : a);
                             } else if (ab) ctx.unionEquip(a, b);
                             else if (ba) ctx.unionEquip(b, a);
                         }).build(),
@@ -263,12 +272,14 @@ public final class MfcScripts {
                 .resolve(ctx -> {
                     CardInstance m = ctx.target(0);
                     if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
-                    for (CardInstance u : combinedUnions(ctx, m)) {
-                        if (ctx.state().player(u.controller()).freeMonsterZone() < 0) continue;
-                        BattlePosition pos = ctx.chooseOption(u.controller(), "ygocraft.select.position",
-                                List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
-                        ctx.unionUnequip(u, pos);
-                    }
+                    List<CardInstance> unions = combinedUnions(ctx, m).stream()
+                            .filter(u -> ctx.state().player(u.controller()).freeMonsterZone() >= 0).toList();
+                    List<BattlePosition> positions = new ArrayList<>();      // tous les choix avant la 1re Invocation
+                    for (CardInstance u : unions)
+                        positions.add(ctx.chooseOption(u.controller(), "ygocraft.select.position", List.of("ygocraft.option.attack",
+                                "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                    for (int i = 0; i < unions.size(); i++)
+                        if (ctx.state().player(unions.get(i).controller()).freeMonsterZone() >= 0) ctx.unionUnequip(unions.get(i), positions.get(i));
                     ctx.allowAttackAgain(m);
                 }).build()));
     }
@@ -482,10 +493,8 @@ public final class MfcScripts {
         add(r, SimpleScript.of(32062913L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.controller() == ctx.opponent()))
                 .cost(removeOwnSpellCounters(10))
-                .resolve(ctx -> {
-                    for (CardInstance c : List.copyOf(ctx.state().allCards()))
-                        if (c.zone().isOnField() && c.controller() == ctx.opponent()) ctx.destroy(c);
-                }).build()));
+                .resolve(ctx -> ctx.destroyAll(ctx.state().allCards().stream()
+                        .filter(c -> c.zone().isOnField() && c.controller() == ctx.opponent()).toList())).build()));
 
         // Pitch-Black Power Stone — Activate this card by placing 3 Spell Counters on it. Once per turn, during your turn: You
         // can target 1 other face-up card on the field that you can place a Spell Counter on; remove 1 Spell Counter from
@@ -865,12 +874,13 @@ public final class MfcScripts {
 
     /**
      * Monstre Union : « Once per turn, you can either: Target 1 "X" you control; equip this card to that target, OR:
-     * Unequip this card and Special Summon it (in face-up Attack Position). » Les deux effets partagent le « once per
-     * turn » (même si la carte change de zone). Équipée par cet effet : le monstre équipé gagne {@code atk}/{@code def}, et
-     * s'il devait être détruit au combat (et aussi par un effet si {@code inBattleOnly} est faux), l'Union est détruite à
-     * sa place. {@code exclusive} : « 1 monster can only be equipped with 1 Union Monster at a time ». {@code more} : les
+     * Unequip this card and Special Summon it (in face-up Attack Position). » (position au choix pour le texte actuel,
+     * sans « Attack Position » : {@code exclusive} faux, comme le {@code oldrule} d'EDOPro). Les deux effets partagent le
+     * « once per turn » (même en passant de monstre à Équipement ; plus après avoir quitté le Terrain). Équipée par cet
+     * effet : le monstre équipé gagne {@code atk}/{@code def}, et s'il devait être détruit au combat (et aussi par un
+     * effet si {@code inBattleOnly} est faux), l'Union est détruite à sa place. {@code exclusive} : « 1 monster can only be equipped with 1 Union Monster at a time ». {@code more} : les
      * autres effets de la carte, qui s'appliquent par {@link EffectContext#unionHolder}. Si la cible n'est plus correcte
-     * à la résolution, l'Union reste un monstre.
+     * à la résolution, l'Union est envoyée au Cimetière (EDOPro, {@code aux.UnionOperation}).
      */
     public static List<EffectDefinition> union(java.util.Set<String> partners, int atk, int def, boolean inBattleOnly,
                                                boolean exclusive, EffectDefinition... more) {
@@ -882,14 +892,17 @@ public final class MfcScripts {
                         .target(Targeting.exactly(1, (ctx, c) -> partners.contains(c.data.name()) && ctx.canUnionEquipTo(ctx.source(), c)))
                         .cost(markUsed)
                         .resolve(ctx -> {
-                            CardInstance t = ctx.target(0);
-                            if (ctx.isStillValidTarget(t) && partners.contains(t.data.name())) ctx.unionEquip(ctx.source(), t);
+                            CardInstance u = ctx.source(), t = ctx.target(0);
+                            if (u.zone() != ZoneType.MONSTER_ZONE || !u.isFaceUp()) return;
+                            if (ctx.isStillValidTarget(t) && partners.contains(t.data.name())) ctx.unionEquip(u, t);
+                            else ctx.sendToGraveyard(u);                    // cible partie : au Cimetière (EDOPro)
                         }).build(),
                 EffectDefinition.builder("union_unequip", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> ctx.isUnionEquipped(ctx.source()) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
                                 && ctx.canBeSpecialSummoned(ctx.source()))
                         .cost(markUsed)
-                        .resolve(ctx -> ctx.unionUnequip(ctx.source(), BattlePosition.FACE_UP_ATTACK)).build(),
+                        .resolve(ctx -> ctx.unionUnequip(ctx.source(), exclusive ? BattlePosition.FACE_UP_ATTACK   // ancien texte
+                                : ctx.choosePosition(ctx.source()))).build(),
                 EffectDefinition.builder("union_protect", EffectType.CONTINUOUS)
                         .restriction(inBattleOnly ? RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE : RestrictionKind.DESTROYED_INSTEAD,
                                 (ctx, c) -> c == ctx.unionHolder(ctx.source())).build()));
@@ -991,7 +1004,7 @@ public final class MfcScripts {
                         && (!ctx.state().player(ctx.opponent()).hand().isEmpty() || !opponentField(ctx).isEmpty()))
                 .resolve(ctx -> {
                     List.copyOf(ctx.state().player(ctx.opponent()).hand()).forEach(ctx::sendToGraveyard);
-                    opponentField(ctx).forEach(ctx::destroy);
+                    ctx.destroyAll(opponentField(ctx));
                 }).build()));
 
         // Thunder of Ruler — During your opponent's Standby Phase: You can activate this card; there is no Battle Phase this

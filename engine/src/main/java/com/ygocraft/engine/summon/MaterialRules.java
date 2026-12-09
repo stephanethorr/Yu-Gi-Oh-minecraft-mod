@@ -30,12 +30,17 @@ public final class MaterialRules {
      * et aucun sacrifice superflu (on ne peut pas sacrifier un monstre dont on n'a pas besoin pour atteindre le total).
      */
     public static boolean ritual(CardData ritual, List<CardData> tributes, boolean exact) {
+        if (!isFrame(ritual, MonsterFrame.RITUAL) || !allMonsters(tributes)) return false;
+        return ritual(ritual, tributes, exact, ritual.monster().level(), tributes.stream().map(t -> t.monster().level()).toList());
+    }
+
+    /** Même règle avec les Niveaux actuels du Rituel ({@code need}) et des Sacrifices ({@code levels}) : A Legendary Ocean, Cost Down. */
+    public static boolean ritual(CardData ritual, List<CardData> tributes, boolean exact, int need, List<Integer> levels) {
         if (!isFrame(ritual, MonsterFrame.RITUAL) || tributes.isEmpty() || !allMonsters(tributes)) return false;
         if (tributes.stream().anyMatch(t -> !t.monster().hasLevel())) return false;
-        int need = ritual.monster().level();
-        int sum = tributes.stream().mapToInt(t -> t.monster().level()).sum();
+        int sum = levels.stream().mapToInt(Integer::intValue).sum();
         if (exact ? sum != need : sum < need) return false;
-        for (CardData t : tributes) if (sum - t.monster().level() >= need) return false;   // superflu
+        for (int l : levels) if (sum - l >= need) return false;   // superflu
         return true;
     }
 

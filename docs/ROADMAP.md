@@ -746,6 +746,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-09 (23 h 50) : 24g-3-bis — DCR lot B-bis, 8 Pièges (session de chat ; CI à vérifier). Moteur : annulation
   des effets de monstres (Skill Drain, Jinzo l'emporte), « ne peut pas être Sacrifié », surveillance de destruction (Jetons
   compris), relance de dé, déclaration `destroysSpellTraps`, attaque directe à 400. Tests : `DcrBatchBBisTest` (11).
+- 2026-12-10 (0 h 15) : écarts de fidélité (CI de 74f7c2a verte ; celle-ci à vérifier par l'exécution suivante),
+  EDOPro relu (`proc_union.lua`, Formation Union) : une Union dont la cible est partie va au Cimetière ; une Union au texte actuel
+  (Y-Dragon Head, Z-Metal Tank) choisit sa position en se libérant ; « once per turn » retrouvé par une carte qui quitte
+  le Terrain puis revient ; Formation Union envoie l'Union au Cimetière (monstre parti, face verso, plus de zone) ; cartes
+  détruites ensemble (`EffectContext.destroyAll` : Huge Revolution, Mega Ton Magical Cannon, Final Destiny) : l'Union
+  ne protège plus son monstre détruit en même temps. A Legendary Ocean (et Demotion, Cost Down) vue par tous les scripts :
+  Rituels (`MaterialRules.ritual` aux Niveaux actuels), Gravity Bind, 4-Starred Ladybug of Doom, Insect Imitation, Skull
+  Lair, Blind Destruction, Marauding Captain. Combination Attack demande toutes les positions avant d'Invoquer (2 Unions :
+  erreur moteur trouvée par le fuzz). Tests : `MfcUnionTest` (+3, 1 réécrit), `MfcUnionBisTest` (+1), `FidelityGapsTest` (+2).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

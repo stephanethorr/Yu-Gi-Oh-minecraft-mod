@@ -604,7 +604,8 @@ public final class MrlScripts {
                     List<CardInstance> tributes = List.of();
                     for (int attempt = 0; attempt < 8; attempt++) {
                         tributes = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
-                        if (com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact)) break;
+                        if (com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact,
+                                ctx.level(ritual), tributes.stream().map(ctx::level).toList())) break;
                     }
                     BattlePosition pos = ctx.choosePosition(ritual);
                     if (ctx.ritualSummon(ritual, tributes, exact)) ctx.summonedInPosition(ritual, pos);
@@ -632,16 +633,16 @@ public final class MrlScripts {
      */
     private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact) {
         List<CardInstance> pool = tributePool(ctx, ritual);
-        int need = ritual.data.monster().level();
+        int need = ctx.level(ritual);                    // Niveaux actuels (A Legendary Ocean, Cost Down)
         boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;
         if (!exact) {
-            int sum = pool.stream().mapToInt(c -> c.data.monster().level()).sum();
+            int sum = pool.stream().mapToInt(ctx::level).sum();
             return sum >= need && (free || pool.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE));
         }
         boolean[][] reach = new boolean[need + 1][2];      // [total][un Sacrifice du Terrain inclus ?]
         reach[0][0] = true;
         for (CardInstance c : pool) {
-            int l = c.data.monster().level(), f = c.zone() == ZoneType.MONSTER_ZONE ? 1 : 0;
+            int l = ctx.level(c), f = c.zone() == ZoneType.MONSTER_ZONE ? 1 : 0;
             for (int s = need; s >= l; s--) for (int k = 0; k < 2; k++) if (reach[s - l][k]) reach[s][k | f] = true;
         }
         return reach[need][1] || (free && reach[need][0]);
@@ -813,7 +814,7 @@ public final class MrlScripts {
                 .resolve(ctx -> {
                     List<CardInstance> all = new ArrayList<>(ctx.state().monstersOnField());
                     all.addAll(allSpellTraps(ctx));
-                    all.stream().filter(c -> c != ctx.source()).forEach(ctx::destroy);
+                    ctx.destroyAll(all.stream().filter(c -> c != ctx.source()).toList());
                 }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // --- « When this card is destroyed by battle and sent to the GY: You can Special Summon 1 <Attribut> monster

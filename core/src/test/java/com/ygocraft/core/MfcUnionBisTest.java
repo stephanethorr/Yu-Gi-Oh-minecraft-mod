@@ -133,6 +133,29 @@ class MfcUnionBisTest {
     }
 
     @Test
+    void formationUnionSendsTheUnionToTheGraveyardWhenTheMonsterIsGoneOrFaceDown() {
+        RealDuel d = new RealDuel();
+        CardInstance x = d.monster("X-Head Cannon", 0);
+        CardInstance y = d.monster("Y-Dragon Head", 0);
+        CardInstance fu = d.setCard("Formation Union", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, fu, "formation_equip", x, y);
+        d.e.state().moveCard(x, ZoneType.HAND, 0, -1);           // le monstre quitte le Terrain avant la résolution
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, y.zone(), "monstre parti : l'Union va au Cimetière (EDOPro)");
+
+        CardInstance x2 = d.monster("X-Head Cannon", 0);
+        CardInstance y2 = d.monster("Y-Dragon Head", 0);
+        CardInstance fu2 = d.setCard("Formation Union", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, fu2, "formation_equip", y2, x2);
+        x2.setPosition(BattlePosition.FACE_DOWN_DEFENSE);         // retourné face verso avant la résolution
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, y2.zone(), "monstre face verso : l'Union va au Cimetière");
+        assertEquals(ZoneType.MONSTER_ZONE, x2.zone());
+    }
+
+    @Test
     void formationUnionAsksWhichBeastToEquipWhenBothWork() {
         RealDuel d = new RealDuel();
         CardInstance burning = d.monster("Burning Beast", 0);

@@ -86,6 +86,21 @@ class MfcUnionTest {
     }
 
     @Test
+    void aUnionDestroyedTogetherWithItsMonsterCannotBeDestroyedInstead() {
+        RealDuel d = new RealDuel();
+        CardInstance x = d.monster("X-Head Cannon", 1);
+        CardInstance y = d.monster("Y-Dragon Head", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        equip(d, 1, y, x);
+        d.advanceTo(3, Phase.MAIN1);
+        while (d.e.state().player(0).hand().size() < 5) d.hand("Beaver Warrior", 0);
+        d.activate(0, d.hand("Final Destiny", 0));                       // « Destroy all cards on the field »
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, x.zone(), "l'Union détruite en même temps ne le protège pas (EDOPro)");
+        assertEquals(ZoneType.GRAVEYARD, y.zone());
+    }
+
+    @Test
     void oldUnionsProtectOnlyInBattleAndAreDestroyedWhenTheMonsterLeaves() {
         RealDuel d = new RealDuel();
         CardInstance blade = d.monster("Dark Blade", 0);
@@ -119,7 +134,7 @@ class MfcUnionTest {
     }
 
     @Test
-    void anUnequippedUnionTargetGoneLeavesTheUnionAsAMonster() {
+    void aUnionWhoseTargetIsGoneIsSentToTheGraveyard() {
         RealDuel d = new RealDuel();
         CardInstance x = d.monster("X-Head Cannon", 0);
         CardInstance y = d.monster("Y-Dragon Head", 0);
@@ -127,8 +142,46 @@ class MfcUnionTest {
         d.activate(0, y, "union_equip", x);
         d.e.state().moveCard(x, ZoneType.HAND, 0, -1);           // la cible quitte le Terrain avant la résolution
         d.settle();
-        assertEquals(ZoneType.MONSTER_ZONE, y.zone(), "cible partie : l'Union reste un monstre");
-        assertTrue(d.offer(0, y, "union_equip").isEmpty(), "l'effet a quand même été utilisé ce tour-ci");
+        assertEquals(ZoneType.GRAVEYARD, y.zone(), "cible partie : l'Union est envoyée au Cimetière (EDOPro)");
+        assertTrue(d.events(DuelEvent.CardDestroyed.class).stream().noneMatch(c -> c.uid() == y.uid), "envoyée, pas détruite");
+    }
+
+    @Test
+    void modernUnionsChooseTheirPositionWhenUnequippedOldOnesAttack() {
+        RealDuel d = new RealDuel();
+        CardInstance x = d.monster("X-Head Cannon", 0);
+        CardInstance y = d.monster("Y-Dragon Head", 0);
+        CardInstance blade = d.monster("Dark Blade", 0);
+        CardInstance kiryu = d.monster("Kiryu", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        equip(d, 0, y, x);
+        equip(d, 0, kiryu, blade);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, y, "union_unequip");
+        d.passAll();
+        PgdBatchATest.option(d, "ygocraft.option.defense");                 // « Special Summon it » : au choix (EDOPro)
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, y.position());
+        d.activate(0, kiryu, "union_unequip");
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_ATTACK, kiryu.position(), "« in face-up Attack Position » : sans question");
+    }
+
+    @Test
+    void aUnionThatLeftTheFieldAndCameBackCanUseItsEffectAgainThatTurn() {
+        RealDuel d = new RealDuel();
+        CardInstance x = d.monster("X-Head Cannon", 0);
+        CardInstance y = d.monster("Y-Dragon Head", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        equip(d, 0, y, x);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, y.zone(), "détruite à la place de X-Head Cannon");
+        d.activate(0, d.hand("Monster Reborn", 0), y);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, y.zone());
+        assertTrue(y.isFaceUp());
+        assertTrue(d.offer(0, y, "union_equip").isPresent(), "revenue sur le Terrain : nouvelle carte, « once per turn » neuf");
     }
 
     // ================================================================== effets des Unions de MFC

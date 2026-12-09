@@ -223,8 +223,9 @@ Machine est reportée aux monstres Spirit (24d-4/5).
 
 Écarts connus (LOD, lot A) :
 
-- **A Legendary Ocean** : les scripts plus anciens qui lisent le Niveau imprimé (Rituels, effets « Niveau 4 ou
-  moins »…) ne voient pas la réduction ; l'Invocation Normale et les scripts LOD, si.
+- **A Legendary Ocean** : corrigé le 2026-12-09 — tous les scripts lisent le Niveau actuel en main et sur le Terrain
+  (`EffectContext.level`) : Rituels (`MaterialRules.ritual` avec les Niveaux actuels), Gravity Bind, 4-Starred Ladybug of
+  Doom, Insect Imitation, Skull Lair, Blind Destruction, Marauding Captain… (Demotion et Cost Down aussi).
 - **Super Rejuvenation** : corrigé le 2026-12-09 — activée pendant l'End Phase, elle fait piocher à la fin de celle-ci
   (EDOPro).
 - **Spring of Rebirth** : choix conforme — détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant
@@ -631,18 +632,20 @@ Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `rando
 
 Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
 
-- **Union** : si la cible n'est plus correcte à la résolution, l'Union reste un monstre (l'effet compte quand même pour
-  le « once per turn ») ; l'Union déséquipée est toujours Invoquée en Attaque face recto.
+- **Union** : corrigé le 2026-12-09 (EDOPro `proc_union.lua` relu) — si la cible n'est plus correcte à la résolution,
+  l'Union est envoyée au Cimetière ; déséquipée, une Union au texte actuel (Y-Dragon Head, Z-Metal Tank : « Special Summon
+  it ») choisit sa position, les autres sont Invoquées en Attaque ; une Union (comme toute carte) qui quitte le Terrain
+  puis y revient retrouve son « once per turn ».
 - **Des Dendle** : « destroys 1 of your opponent's monsters » = au combat.
 
 Écarts connus (MFC, Unions) :
 
 - Avec plusieurs Unions qui protègent le même monstre, la première trouvée est détruite (le joueur ne choisit pas).
-- Une Union qui quitte le Terrain puis y revient le même tour ne peut plus utiliser son effet ce tour-ci.
 - Les effets qui ne voient qu'une « Carte Magie » face recto par son type (pas par sa zone) ne voient pas une Union
   équipée ; ceux qui visent les zones Magie/Piège (Mystical Space Typhoon, Heavy Storm…) la voient.
-- Un effet qui détruit à la fois le monstre et son Union (Huge Revolution…) : si le monstre est traité d'abord, l'Union
-  est détruite à sa place et le monstre reste.
+- Un effet qui détruit à la fois le monstre et son Union : corrigé le 2026-12-09 — les cartes détruites ensemble
+  (`EffectContext.destroyAll` : Huge Revolution, Mega Ton Magical Cannon, Final Destiny) ne peuvent pas être détruites à la
+  place d'une autre du groupe (EDOPro) ; les deux vont au Cimetière.
 
 Cartes autour des Unions (24f-4-bis) : `MfcUnionBisTest` (9 scénarios `RealDuel`) ; fuzz Union élargi à ces 4 cartes.
 Scripts de référence EDOPro relus.
@@ -661,8 +664,9 @@ Scripts de référence EDOPro relus.
 
 Choix et écarts connus (MFC, 24f-4-bis) :
 
-- **Formation Union** : si l'équipement n'est plus possible à la résolution, l'Union reste un monstre (EDOPro l'envoie au
-  Cimetière), comme pour l'effet d'Union lui-même.
+- **Formation Union** : corrigé le 2026-12-09 — monstre parti, face verso ou plus de zone libre : l'Union va au
+  Cimetière (EDOPro). Si les deux cartes ciblées sont des Unions (Y-Dragon Head + Z-Metal Tank, Burning + Freezing Beast)
+  et qu'une seule reste, rien ne se passe : le moteur ne retient pas laquelle devait s'équiper.
 - **Combination Attack** : l'Union de Union Rider ne compte pas (elle n'est pas équipée « par son effet »).
 
 Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; fuzz `randomPlayersWithSpellCountersNeverBreakTheEngine`

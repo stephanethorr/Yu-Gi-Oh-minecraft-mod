@@ -83,7 +83,7 @@ public final class PsvScripts {
         add(r, new SimpleScript(85742772L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("lock", EffectType.CONTINUOUS)
-                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> levelOf(c) >= 4).build())));
+                        .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> levelOf(ctx, c) >= 4).build())));
         // Insect Barrier — Insect-Type monsters your opponent controls cannot declare an attack. (Magie Continue)
         add(r, new SimpleScript(23615409L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -94,7 +94,7 @@ public final class PsvScripts {
         // Niveau d'un monstre face verso n'est pas connu)
         add(r, SimpleScript.of(83994646L, EffectDefinition.builder("flip", EffectType.FLIP)
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
-                        .filter(m -> m.isFaceUp() && levelOf(m) == 4).toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
+                        .filter(m -> m.isFaceUp() && levelOf(ctx, m) == 4).toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Bite Shoes — FLIP: Change the battle position of 1 face-up monster on the field.
         add(r, SimpleScript.of(50122883L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
             List<CardInstance> faceUp = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
@@ -131,7 +131,7 @@ public final class PsvScripts {
         // higher than the Tributed monster's. (le Niveau du monstre sacrifié est retenu par le coût)
         add(r, SimpleScript.of(96965364L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", PsvScripts::imitationTributes, 1, (ctx, chosen) -> {
-                    ctx.setCostValue(levelOf(chosen.getFirst()));
+                    ctx.setCostValue(levelOf(ctx, chosen.getFirst()));
                     ctx.tribute(chosen.getFirst());
                 }))
                 .resolve(ctx -> {
@@ -905,7 +905,7 @@ public final class PsvScripts {
     }
 
     private static List<CardInstance> dismissed(EffectContext ctx) {
-        return ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel() && m.data.monster().level() <= 3
+        return ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel() && ctx.level(m) <= 3
                 && ctx.normalOrFlipSummonedThisTurn(m)).toList();
     }
 
@@ -1052,8 +1052,9 @@ public final class PsvScripts {
                 }).build();
     }
 
-    private static int levelOf(CardInstance c) {
-        return c.data.isMonster() ? c.data.monster().level() : -1;
+    /** Niveau actuel (A Legendary Ocean, Demotion…) ; -1 pour une Magie / un Piège. */
+    private static int levelOf(EffectContext ctx, CardInstance c) {
+        return c.data.isMonster() ? ctx.level(c) : -1;
     }
 
     private static int busterBladerBonus(EffectContext ctx) {
@@ -1076,14 +1077,14 @@ public final class PsvScripts {
         // (un monstre face verso peut aussi être sacrifié : son contrôleur connaît son Niveau)
         List<CardInstance> out = new ArrayList<>();
         for (CardInstance m : ctx.state().player(ctx.controller()).monsters())
-            if (levelOf(m) > 0 && !insectsOfLevel(ctx, levelOf(m) + 1).isEmpty()) out.add(m);
+            if (levelOf(ctx, m) > 0 && !insectsOfLevel(ctx, levelOf(ctx, m) + 1).isEmpty()) out.add(m);
         return out;
     }
 
     private static List<CardInstance> insectsOfLevel(EffectContext ctx, int level) {
         return ctx.state().player(ctx.controller()).deck().stream()
                 .filter(c -> c.data.isMonster() && c.data.monster().race() == MonsterRace.INSECT
-                        && c.data.monster().frame() != MonsterFrame.FUSION && levelOf(c) == level)
+                        && c.data.monster().frame() != MonsterFrame.FUSION && levelOf(ctx, c) == level)
                 .filter(ctx::canBeSpecialSummoned).toList();
     }
 

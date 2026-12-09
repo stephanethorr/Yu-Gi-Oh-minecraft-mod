@@ -546,7 +546,7 @@ public final class LonScripts {
         add(r, new SimpleScript(6733059L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("feast", EffectType.QUICK)
                         .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c.data.monster().hasLevel()
-                                && c.data.monster().level() >= 1 && c.data.monster().level() <= myDeadMonsters(ctx).size())))
+                                && ctx.level(c) >= 1 && ctx.level(c) <= myDeadMonsters(ctx).size())))
                         .cost(skullLairCost())
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.destroy(ctx.target(0)); })
                         .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build())));
@@ -564,7 +564,7 @@ public final class LonScripts {
                             if (!faceUpOnField(ctx.source())) return;
                             int die = ctx.rollDie();
                             ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.monster().hasLevel()
-                                    && (die == 6 ? m.data.monster().level() >= 6 : m.data.monster().level() == die)).toList().forEach(ctx::destroy);
+                                    && (die == 6 ? ctx.level(m) >= 6 : ctx.level(m) == die)).toList().forEach(ctx::destroy);
                         }).threatensMonsters(MonsterThreat.ANY_MONSTER).build())));
         // Ekibyo Drakmord — The equipped monster cannot attack. Destroy it at the end of its controller's 2nd turn after
         // this card is activated. At that time, this card is returned to the owner's hand.
@@ -710,7 +710,7 @@ public final class LonScripts {
             public boolean canPay(EffectContext ctx) { return !myDeadMonsters(ctx).isEmpty(); }
             public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
             public EffectParts.CostChoice choice(EffectContext ctx) {
-                int level = ctx.target(0).data.monster().level();
+                int level = ctx.level(ctx.target(0));
                 return new EffectParts.CostChoice("ygocraft.select.banish_graveyard", myDeadMonsters(ctx), level, level);
             }
             public void pay(EffectContext ctx, List<CardInstance> chosen) { chosen.forEach(ctx::banish); }

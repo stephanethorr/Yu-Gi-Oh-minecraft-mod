@@ -1718,17 +1718,19 @@ public final class DuelEngine {
         return null;
     }
 
+    private Set<CardInstance> destroyGroup = Set.of();                  // cartes détruites ensemble (Ctx.destroyAll)
+
     /**
      * Monstre Union (« if the equipped monster would be destroyed …, destroy this card instead ») : la Carte d'Équipement
      * face recto, non annulée, qui serait détruite à la place de {@code m} (au combat si {@code battle}, sinon par un
-     * effet), ou null. Avec plusieurs Unions qui le protègent, la première trouvée.
+     * effet), ou null. Avec plusieurs Unions qui le protègent, la première trouvée ; jamais une carte détruite en même temps.
      */
     private CardInstance equipSubstitute(CardInstance m, boolean battle) {
         if (m.zone() != ZoneType.MONSTER_ZONE) return null;
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
-            if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq)) continue;
+            if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq) || destroyGroup.contains(eq)) continue;
             for (EffectDefinition e : effectsOf(eq)) {
                 if (e.restriction() == null) continue;
                 EffectParts.RestrictionKind k = e.restriction().kind();
@@ -2427,6 +2429,7 @@ public final class DuelEngine {
     }
 
     private void onLeaveField(CardInstance c) {
+        softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
@@ -3049,6 +3052,12 @@ public final class DuelEngine {
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
+
+        @Override public void destroyAll(List<CardInstance> cards) {
+            Set<CardInstance> outer = destroyGroup;
+            destroyGroup = Set.copyOf(cards);
+            try { cards.forEach(this::destroy); } finally { destroyGroup = outer; }
+        }
 
         @Override public boolean destroyAndBanish(CardInstance c) { return destroyTo(c, ZoneType.BANISHED); }
 
@@ -4321,7 +4330,8 @@ public final class DuelEngine {
         @Override public boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels) {
             if (ritual.zone() != ZoneType.HAND || ritual.controller() != controller || tributes.contains(ritual) || prohibited(ritual)) return false;
             if (!materialsUsable(tributes, true) || tributes.stream().anyMatch(t -> cannotBeTributed(t, false))) return false;
-            if (!com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels))
+            if (!com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels,
+                    effectiveLevel(ritual), tributes.stream().map(DuelEngine.this::effectiveLevel).toList()))
                 return false;
             return procedureSummon(ritual, tributes, SummonType.RITUAL);
         }

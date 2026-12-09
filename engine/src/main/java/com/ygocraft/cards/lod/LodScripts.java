@@ -1243,7 +1243,7 @@ public final class LodScripts {
     private static List<CardInstance> smallInHand(EffectContext ctx) {
         if (ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return List.of();
         return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().hasLevel()
-                && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+                && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     /** The Hunter with 7 Weapons : en calcul des dommages contre un monstre du Type déclaré. */
