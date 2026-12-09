@@ -33,7 +33,7 @@ public final class WalletHud {
 
     /** Pièce dessinée en {@code size}×{@code size} px. */
     public static void coin(GuiGraphicsExtractor g, int x, int y, int size) {
-        g.blit(RenderPipelines.GUI_TEXTURED, COIN, x, y, 0f, 0f, size, size, 16, 16, 16, 16);
+        g.blit(RenderPipelines.GUI_TEXTURED, COIN, x, y, 0f, 0f, size, size, 32, 32, 32, 32);
     }
 
     /** Pièce + montant ; renvoie la largeur dessinée. */
