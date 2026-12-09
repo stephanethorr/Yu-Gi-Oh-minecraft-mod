@@ -862,16 +862,16 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     .resolve("ygocraft-images").resolve("small").resolve("999999991.img");
             java.nio.file.Files.createDirectories(file.getParent());
             java.nio.file.Files.write(file, img);
-            byte[] got = ctx.computeOnClient(mc -> com.ygocraft.mod.client.image.ServerImageFallback
-                    .request(com.ygocraft.core.images.ImageMirror.Kind.SMALL, 999999991L, "")).get(30, java.util.concurrent.TimeUnit.SECONDS);
+            // le jeu n'avance que pendant les attentes du test : pas de get() bloquant, waitFor puis lecture
+            var small = ctx.computeOnClient(mc -> com.ygocraft.mod.client.image.ServerImageFallback
+                    .request(com.ygocraft.core.images.ImageMirror.Kind.SMALL, 999999991L, ""));
+            ctx.waitFor(mc -> small.isDone(), 20 * 30);
+            byte[] got = small.get();
             if (!java.util.Arrays.equals(img, got)) throw new AssertionError("Image de secours reçue différente");
-            try {
-                ctx.computeOnClient(mc -> com.ygocraft.mod.client.image.ServerImageFallback.request(com.ygocraft.core.images.ImageMirror.Kind.PACK, 0,
-                        "https://example.org/not-a-booster.png")).get(30, java.util.concurrent.TimeUnit.SECONDS);
-                throw new AssertionError("Image de booster inconnue acceptée par le serveur");
-            } catch (java.util.concurrent.ExecutionException expected) {
-                // refus attendu
-            }
+            var pack = ctx.computeOnClient(mc -> com.ygocraft.mod.client.image.ServerImageFallback.request(
+                    com.ygocraft.core.images.ImageMirror.Kind.PACK, 0, "https://example.org/not-a-booster.png"));
+            ctx.waitFor(mc -> pack.isDone(), 20 * 30);
+            if (!pack.isCompletedExceptionally()) throw new AssertionError("Image de booster inconnue acceptée par le serveur");
             java.nio.file.Files.deleteIfExists(file);
         } catch (AssertionError e) {
             throw e;
