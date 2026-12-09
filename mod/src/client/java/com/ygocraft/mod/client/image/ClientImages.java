@@ -153,9 +153,9 @@ public final class ClientImages {
             packs = new CardImageCache<>(FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("packs"),
                     "", "", new Uploader("pack"), 8, 32, 2, 4, 2).withUrlResolver(packUrls::get)
                     .withFallback((key, size) -> {
-                        String url = packUrls.get(key);
-                        return url == null ? java.util.concurrent.CompletableFuture.failedFuture(new java.io.IOException("unknown pack"))
-                                : ServerImageFallback.request(com.ygocraft.core.images.ImageMirror.Kind.PACK, 0, url);
+                        String packUrl = packUrls.get(key);
+                        return packUrl == null ? java.util.concurrent.CompletableFuture.failedFuture(new java.io.IOException("unknown pack"))
+                                : ServerImageFallback.request(com.ygocraft.core.images.ImageMirror.Kind.PACK, 0, packUrl);
                     });
         }
         long key = packKey(url);
