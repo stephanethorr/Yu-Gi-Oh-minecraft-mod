@@ -89,5 +89,6 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
                        int duelDiskMaxRange, int leaveGraceSeconds, int spectatorRange, boolean autoPassNoResponse,
                        boolean allowLoanerDecks, int reconnectGraceSeconds) {}
 
-    public record Images(String full, String small, int maxRequestsPerSecond) {}
+    /** @param serverFallback le serveur garde une copie des images et les sert aux clients dont le téléchargement échoue */
+    public record Images(String full, String small, int maxRequestsPerSecond, boolean serverFallback) {}
 }

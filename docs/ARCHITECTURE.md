@@ -178,6 +178,12 @@ Voir `docs/formats/` et `mod/src/main/resources/data/ygocraft/ygocraft/` pour le
      de rendu en budget par frame (ex. 4 uploads/frame) → pas de saccades.
    * **Cache mémoire LRU borné** : ~256 miniatures + ~24 illustrations pleines ; à l'éviction, la texture
      GPU est libérée (`close()`).
+   * **Secours par le serveur** (`images.server_fallback`) : si le site d'images ne répond pas (réseau, 5xx, 429),
+     le client demande l'image au serveur Minecraft (`ImageRequest`), qui l'envoie en morceaux (`ImageChunk`, 128 Ko)
+     depuis sa copie `ygocraft-images/`, ou la télécharge lui-même. Le site est ensuite sauté 5 min par le client.
+     Le serveur ne télécharge que ses propres URL (modèles de la config, images de ses boosters), jamais une URL
+     choisie par un client ; 16 demandes en cours au plus par joueur. `/ygo admin images download` remplit la copie
+     à l'avance. Aucune image dans le .jar (`core/images/ImageMirror`, `mod/images/ServerImages`).
    * **Repli immédiat** : tant que l'image n'est pas prête, on dessine un cadre procédural (couleur selon
      type : Normal = jaune, Effet = orange, Fusion = violet, Rituel = bleu, Magie = vert, Piège = rose)
      + nom, niveau, ATK/DEF et texte. Le texte est donc **toujours lisible tout de suite**.

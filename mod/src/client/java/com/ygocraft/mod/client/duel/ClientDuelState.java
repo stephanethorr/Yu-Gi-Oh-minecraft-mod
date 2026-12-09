@@ -97,6 +97,7 @@ public final class ClientDuelState {
             case Message.BanlistState banlist -> { return false; }   // icônes de la liste (ClientBanlist)
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }
+            case Message.ImageChunk c -> { return false; }           // image de secours (ServerImageFallback)
             case DuelClosed c -> {
                 if (!c.duelId().equals(duelId)) return false;
                 closed = c;

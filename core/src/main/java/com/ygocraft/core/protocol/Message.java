@@ -274,6 +274,18 @@ public sealed interface Message {
     /** Morceau {@code index}/{@code count} d'un fichier de cartes compressé (gzip). */
     record CardFileChunk(String fileId, String sha256, int index, int count, byte[] data) implements S2C {}
 
+    // ===================================================================== images de secours
+    /**
+     * Le client n'a pas pu télécharger une image lui-même : il la demande au serveur (copie locale du serveur).
+     * {@code packUrl} sert seulement pour une image de booster ; le serveur n'accepte que les URL de ses boosters.
+     */
+    record ImageRequest(int requestId, com.ygocraft.core.images.ImageMirror.Kind kind, long cardId, String packUrl) implements C2S {
+        public ImageRequest { packUrl = packUrl == null ? "" : packUrl; }
+    }
+
+    /** Morceau {@code index}/{@code count} de l'image demandée ; {@code count == 0} : image indisponible. */
+    record ImageChunk(int requestId, int index, int count, byte[] data) implements S2C {}
+
     // ===================================================================== échanges
     enum TradeOp { SET_CARD, SET_CURRENCY, READY, UNREADY, CONFIRM, CANCEL }
 

@@ -757,5 +757,9 @@
   "ygocraft.select.inspection": "Inspection : carte regardée dans la main adverse",
   "block.ygocraft.orichalcum_ore": "Minerai d'Orichalque",
   "item.ygocraft.orichalcum_powder": "Poudre d'Orichalque",
-  "item.ygocraft.orichalcum": "Orichalque"
+  "item.ygocraft.orichalcum": "Orichalque",
+  "ygocraft.admin.images.started": "Copie de secours des images : %s images à vérifier (les images déjà copiées sont sautées).",
+  "ygocraft.admin.images.progress": "Copie des images : %s / %s (%s échecs).",
+  "ygocraft.admin.images.done": "Copie des images terminée : %s nouvelles, %s échecs, %s au total.",
+  "ygocraft.admin.error.images_running": "Une copie des images est déjà en cours."
 }

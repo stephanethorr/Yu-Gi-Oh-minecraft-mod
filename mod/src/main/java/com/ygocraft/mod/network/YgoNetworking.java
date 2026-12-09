@@ -45,6 +45,7 @@ public final class YgoNetworking {
                 case Message.SpectateRequest s -> com.ygocraft.mod.duel.DiskLobbyManager.onSpectate(player, s.duelId());
                 case Message.DiskInvite d -> com.ygocraft.mod.duel.DiskLobbyManager.onInvite(player, d);
                 case Message.CardFilesRequest q -> com.ygocraft.mod.data.CardSyncServer.onRequest(player, q);
+                case Message.ImageRequest q -> com.ygocraft.mod.images.ServerImages.onRequest(player, q);
             }
         });
     }

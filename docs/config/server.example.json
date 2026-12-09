@@ -79,7 +79,9 @@
     "_comment": "Envoyé aux clients au handshake. {id} = passcode. Mettre l'URL d'un miroir perso pour ne pas solliciter l'API publique.",
     "full": "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg",
     "small": "https://images.ygoprodeck.com/images/cards_small/{id}.jpg",
-    "max_requests_per_second": 10
+    "max_requests_per_second": 10,
+    "_fallback_comment": "Secours : si un joueur n'arrive pas à télécharger une image, le serveur la lui envoie depuis sa copie (dossier ygocraft-images). /ygo admin images download remplit cette copie à l'avance.",
+    "server_fallback": true
   },
 
   "duelists": {

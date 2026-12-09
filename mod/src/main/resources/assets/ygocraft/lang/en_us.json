@@ -757,5 +757,9 @@
   "ygocraft.select.inspection": "Inspection: card looked at in your opponent's hand",
   "block.ygocraft.orichalcum_ore": "Orichalcum Ore",
   "item.ygocraft.orichalcum_powder": "Orichalcum Powder",
-  "item.ygocraft.orichalcum": "Orichalcum"
+  "item.ygocraft.orichalcum": "Orichalcum",
+  "ygocraft.admin.images.started": "Image backup copy: %s images to check (images already copied are skipped).",
+  "ygocraft.admin.images.progress": "Copying images: %s / %s (%s failed).",
+  "ygocraft.admin.images.done": "Image copy finished: %s new, %s failed, %s total.",
+  "ygocraft.admin.error.images_running": "An image copy is already running."
 }

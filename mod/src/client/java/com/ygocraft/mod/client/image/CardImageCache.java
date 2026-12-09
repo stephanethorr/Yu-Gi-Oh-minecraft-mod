@@ -78,6 +78,26 @@ public final class CardImageCache<T> implements AutoCloseable {
         return this;
     }
 
+    /** Secours quand le site d'images ne répond pas : l'image est demandée ailleurs (au serveur Minecraft). */
+    public interface Fallback {
+        java.util.concurrent.CompletableFuture<byte[]> fetch(long key, Size size);
+    }
+
+    private volatile Fallback fallback;
+    /** Site d'images en panne jusqu'à cet instant : on passe directement par le secours, sans attendre ses délais. */
+    private final AtomicLong siteDownUntil = new AtomicLong();
+    private static final long SITE_DOWN_MILLIS = 5 * 60_000;
+
+    public CardImageCache<T> withFallback(Fallback f) {
+        this.fallback = f;
+        return this;
+    }
+
+    /** Le site ne répond pas (réseau, 5xx, 429), à distinguer d'une image absente (404). */
+    private static final class SiteDown extends IOException {
+        SiteDown(String m, Throwable cause) { super(m, cause); }
+    }
+
     /** Utilise une URL propre à chaque clé au lieu des modèles {id} (ex. images de boosters). */
     public CardImageCache<T> withUrlResolver(java.util.function.LongFunction<String> resolver) {
         this.urlResolver = resolver;
@@ -179,20 +199,48 @@ public final class CardImageCache<T> implements AutoCloseable {
         Path file = cacheDir.resolve(key.size().name().toLowerCase(java.util.Locale.ROOT)).resolve(key.cardId() + ".jpg");
         if (Files.isRegularFile(file)) return Files.readAllBytes(file);
 
+        byte[] body;
+        Fallback fb = fallback;
+        try {
+            if (fb != null && System.currentTimeMillis() < siteDownUntil.get()) throw new IOException("image site recently down");
+            body = download(key);
+        } catch (IOException e) {
+            if (fb == null) throw e;
+            // seul un vrai échec du site le marque en panne (sinon la panne se prolongerait d'elle-même)
+            if (e instanceof SiteDown) siteDownUntil.set(System.currentTimeMillis() + SITE_DOWN_MILLIS);
+            try {
+                body = fb.fetch(key.cardId(), key.size()).get(90, TimeUnit.SECONDS);
+            } catch (java.util.concurrent.ExecutionException | java.util.concurrent.TimeoutException fe) {
+                IOException out = new IOException("image unavailable (site and server) for " + key, fe);
+                out.addSuppressed(e);
+                throw out;
+            }
+        }
+
+        Files.createDirectories(file.getParent());
+        Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+        Files.write(tmp, body);
+        Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        return body;
+    }
+
+    private byte[] download(Key key) throws IOException, InterruptedException {
         throttle();
         String template = key.size() == Size.SMALL ? urlSmall : urlFull;
         java.util.function.LongFunction<String> resolver = urlResolver;
         String url = resolver != null ? resolver.apply(key.cardId()) : template.replace("{id}", Long.toString(key.cardId()));
         if (url == null || !url.startsWith("https://")) throw new IOException("no https image URL for " + key);
         URI uri = URI.create(url);
-        HttpResponse<byte[]> resp = http.send(HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(20))
-                .header("User-Agent", "YGOCraft-Minecraft-Mod").GET().build(), HttpResponse.BodyHandlers.ofByteArray());
-        if (resp.statusCode() != 200) throw new IOException("HTTP " + resp.statusCode() + " for " + uri);
-
-        Files.createDirectories(file.getParent());
-        Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
-        Files.write(tmp, resp.body());
-        Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        HttpResponse<byte[]> resp;
+        try {
+            resp = http.send(HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(20))
+                    .header("User-Agent", "YGOCraft-Minecraft-Mod").GET().build(), HttpResponse.BodyHandlers.ofByteArray());
+        } catch (IOException e) {
+            throw new SiteDown("cannot reach " + uri.getHost(), e);
+        }
+        int status = resp.statusCode();
+        if (status >= 500 || status == 429) throw new SiteDown("HTTP " + status + " for " + uri, null);
+        if (status != 200) throw new IOException("HTTP " + status + " for " + uri);
         return resp.body();
     }
 

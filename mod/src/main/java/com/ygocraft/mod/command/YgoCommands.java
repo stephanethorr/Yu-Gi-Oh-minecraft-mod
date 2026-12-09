@@ -123,7 +123,8 @@ public final class YgoCommands {
      * <ul>
      *   <li>{@code /ygo admin cards <joueurs> [extension]} : chaque carte (de tout le catalogue, ou d'une extension,
      *       débloquée ou non) complétée à 3 exemplaires ;</li>
-     *   <li>{@code /ygo admin points <joueurs> <montant>} : crédite la monnaie des boosters (solde plafonné par la config).</li>
+     *   <li>{@code /ygo admin points <joueurs> <montant>} : crédite la monnaie des boosters (solde plafonné par la config) ;</li>
+     *   <li>{@code /ygo admin images download} : copie de secours de toutes les images sur le serveur.</li>
      * </ul>
      */
     private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> adminCommand() {
@@ -143,7 +144,9 @@ public final class YgoCommands {
                                 .then(Commands.argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1,
                                                 com.ygocraft.core.profile.AdminGrants.MAX_POINTS))
                                         .executes(ctx -> givePoints(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
-                                                com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "amount"))))));
+                                                com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "amount"))))))
+                .then(Commands.literal("images").then(Commands.literal("download")
+                        .executes(ctx -> reply(ctx.getSource(), com.ygocraft.mod.images.ServerImages.startPrefetch(ctx.getSource())))));
     }
 
     private static int giveCards(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, String set) {

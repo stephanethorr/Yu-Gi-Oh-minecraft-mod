@@ -43,6 +43,10 @@ public final class YgoClientNetworking {
                 com.ygocraft.mod.client.data.CardSyncClient.onOffer(offer);
                 return;
             }
+            if (msg instanceof Message.ImageChunk chunk) {             // image de secours envoyée par le serveur
+                com.ygocraft.mod.client.image.ServerImageFallback.onChunk(chunk);
+                return;
+            }
             if (msg instanceof Message.CardFileChunk chunk) {
                 com.ygocraft.mod.client.data.CardSyncClient.onChunk(chunk);
                 return;

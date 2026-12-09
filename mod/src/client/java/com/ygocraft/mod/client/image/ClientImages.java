@@ -46,7 +46,9 @@ public final class ClientImages {
         if (cache == null) {
             cache = CardImageCache.withDefaults(
                     FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("images"),
-                    urlArt, urlSmall, new Uploader());
+                    urlArt, urlSmall, new Uploader())
+                    .withFallback((id, size) -> ServerImageFallback.request(
+                            size == Size.SMALL ? com.ygocraft.core.images.ImageMirror.Kind.SMALL : com.ygocraft.core.images.ImageMirror.Kind.FULL, id, ""));
             pixelArt = com.ygocraft.mod.client.ClientConfig.current().pixelArt();
             if (pixelArt) cache.withTransform(ClientImages::pixelate);
         }
@@ -149,7 +151,12 @@ public final class ClientImages {
         if (url == null || !url.startsWith("https://")) return null;
         if (packs == null) {
             packs = new CardImageCache<>(FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("packs"),
-                    "", "", new Uploader("pack"), 8, 32, 2, 4, 2).withUrlResolver(packUrls::get);
+                    "", "", new Uploader("pack"), 8, 32, 2, 4, 2).withUrlResolver(packUrls::get)
+                    .withFallback((key, size) -> {
+                        String url = packUrls.get(key);
+                        return url == null ? java.util.concurrent.CompletableFuture.failedFuture(new java.io.IOException("unknown pack"))
+                                : ServerImageFallback.request(com.ygocraft.core.images.ImageMirror.Kind.PACK, 0, url);
+                    });
         }
         long key = packKey(url);
         packUrls.put(key, url);

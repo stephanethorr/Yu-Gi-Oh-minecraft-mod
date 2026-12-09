@@ -81,7 +81,7 @@ public final class ServerConfigParser {
         ServerConfig.Images images = new ServerConfig.Images(
                 str(im, "full", "https://images.ygoprodeck.com/images/cards_cropped/{id}.jpg"),
                 str(im, "small", "https://images.ygoprodeck.com/images/cards_small/{id}.jpg"),
-                positive(im, "max_requests_per_second", 10, w));
+                positive(im, "max_requests_per_second", 10, w), bool(im, "server_fallback", true));
         for (String url : List.of(images.full(), images.small()))
             if (!url.contains("{id}")) w.add("images : l'URL '" + url + "' ne contient pas {id}");
 

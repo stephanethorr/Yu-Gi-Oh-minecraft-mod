@@ -677,6 +677,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             });
             if (recipes != 4) throw new AssertionError("Recettes YGOCraft chargées : " + recipes + "/4");
             orichalcumSection(world);
+            imageFallbackSection();
             if (!net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(
                     net.minecraft.resources.Identifier.fromNamespaceAndPath("ygocraft", "main")))
                 throw new AssertionError("Onglet créatif YGOCraft absent");
@@ -848,6 +849,37 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
      * Partage de decks : un code exporté se réimporte (copie du deck), un code avec des cartes non possédées est
      * refusé sans rien créer, la commande /ygo deck existe (share / accept / import).
      */
+    /**
+     * Images de secours : une image copiée sur le serveur arrive au client par le réseau du jeu ; une image de booster
+     * inconnue du serveur est refusée (le serveur ne télécharge jamais une URL choisie par un client).
+     */
+    private static void imageFallbackSection() {
+        try {
+            byte[] img = new byte[300 * 1024];                           // plus d'un morceau
+            img[0] = (byte) 0xFF; img[1] = (byte) 0xD8; img[2] = (byte) 0xFF;
+            for (int i = 3; i < img.length; i++) img[i] = (byte) (i * 31);
+            var file = net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir()
+                    .resolve("ygocraft-images").resolve("small").resolve("999999991.img");
+            java.nio.file.Files.createDirectories(file.getParent());
+            java.nio.file.Files.write(file, img);
+            byte[] got = com.ygocraft.mod.client.image.ServerImageFallback
+                    .request(com.ygocraft.core.images.ImageMirror.Kind.SMALL, 999999991L, "").get(30, java.util.concurrent.TimeUnit.SECONDS);
+            if (!java.util.Arrays.equals(img, got)) throw new AssertionError("Image de secours reçue différente");
+            try {
+                com.ygocraft.mod.client.image.ServerImageFallback.request(com.ygocraft.core.images.ImageMirror.Kind.PACK, 0,
+                        "https://example.org/not-a-booster.png").get(30, java.util.concurrent.TimeUnit.SECONDS);
+                throw new AssertionError("Image de booster inconnue acceptée par le serveur");
+            } catch (java.util.concurrent.ExecutionException expected) {
+                // refus attendu
+            }
+            java.nio.file.Files.deleteIfExists(file);
+        } catch (AssertionError e) {
+            throw e;
+        } catch (Exception e) {
+            throw new AssertionError("Images de secours : " + e, e);
+        }
+    }
+
     /** Orichalque : recettes, pioche en fer minimum, drop de poudre, filons présents dans l'Overworld. */
     private static void orichalcumSection(TestSingleplayerContext world) {
         String err = world.getServer().computeOnServer(server -> {
