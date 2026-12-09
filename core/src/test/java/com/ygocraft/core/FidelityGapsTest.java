@@ -411,4 +411,65 @@ class FidelityGapsTest {
         assertEquals(ZoneType.HAND, hole.zone(), "Dark Hole envoyée par le coût puis reprise (EDOPro : coût avant SelectTarget)");
         assertEquals(ZoneType.GRAVEYARD, pot.zone());
     }
+
+    @Test
+    void rivalryOfWarlordsStillAllowsAFaceDownSpecialSummonOfAnotherType() {
+        RealDuel d = new RealDuel();
+        d.monster("Celtic Guardian", 0);                                         // Guerrier face recto
+        CardInstance rivalry = d.setCard("Rivalry of Warlords", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, rivalry);
+        d.settle();
+        CardInstance dragon = d.grave("Lesser Dragon", 0);
+        assertTrue(d.offer(0, d.hand("Monster Reborn", 0)).isEmpty(), "face recto : toujours refusé");
+        d.activate(0, d.hand("The Shallow Grave", 0));
+        PendingDecision.SelectCards q = until(d, "ygocraft.select.shallow_grave");
+        assertTrue(q.candidates().contains(dragon.uid));
+        MfcBatchATest.pick(d, dragon);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, dragon.zone(), "face verso : permis (EDOPro : EFFECT_FORCE_SPSUMMON_POSITION)");
+        assertFalse(dragon.isFaceUp());
+    }
+
+    /** Graverobber Posé et résolu (joueur 0) sur la Magie {@code spell} du Cimetière adverse : la renvoie, en main. */
+    private static CardInstance robbed(RealDuel d, String spell) {
+        CardInstance robber = d.setCard("Graverobber", 0);
+        CardInstance borrowed = d.grave(spell, 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, robber, borrowed);
+        d.settle();
+        assertEquals(ZoneType.HAND, borrowed.zone());
+        return borrowed;
+    }
+
+    @Test
+    void graverobberSettingTheBorrowedSpellIsNotUsingIt() {
+        RealDuel d = new RealDuel();
+        CardInstance pot = robbed(d, "Pot of Greed");
+        d.ok(0, new Action.SetSpellTrap(pot.uid));
+        assertEquals(8000, d.lp(0), "Posée : pas encore utilisée (EDOPro : dommages à la résolution de son activation)");
+        d.activate(0, pot);
+        d.settle();
+        assertEquals(6000, d.lp(0), "activée ensuite : 2000 dommages");
+        RealDuel d2 = new RealDuel();
+        CardInstance pot2 = robbed(d2, "Pot of Greed");
+        d2.ok(0, new Action.SetSpellTrap(pot2.uid));
+        d2.advanceTo(4, Phase.MAIN1);
+        assertEquals(ZoneType.GRAVEYARD, pot2.zone(), "Posée sans être jouée : au Cimetière à la fin du tour");
+        assertEquals(1, pot2.controller());
+        assertEquals(8000, d2.lp(0));
+    }
+
+    @Test
+    void graverobberNoDamageWhenTheBorrowedSpellIsNegated() {
+        RealDuel d = new RealDuel();
+        CardInstance jammer = d.setCard("Magic Jammer", 1);
+        d.hand("Beaver Warrior", 1);
+        CardInstance pot = robbed(d, "Pot of Greed");
+        d.activate(0, pot);
+        d.activate(1, jammer);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, pot.zone());
+        assertEquals(8000, d.lp(0), "activation annulée : pas utilisée (EDOPro : EVENT_CHAIN_SOLVED)");
+    }
 }

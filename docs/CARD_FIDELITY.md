@@ -117,8 +117,6 @@ retourne dans le Deck ne fait plus planter le duel.
 
 - **Magical Hats** : les cartes cachées n'ont ni Type, ni Attribut, ni Niveau officiels ; le moteur leur donne
   DARK / Magicien / Niveau 1. Leur Invocation n'ouvre pas de réponse à une Invocation.
-- **Graverobber** : Poser la Magie empruntée compte comme l'utiliser (2000 dommages tout de suite). Les dommages sont
-  infligés même si l'activation est annulée.
 - **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck. Son Invocation passe par un effet
   déclenché, auquel on peut répondre.
 - **Prohibition** : un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer d'effet portant ce nom.
@@ -588,7 +586,7 @@ Lot B' (24f-3-bis, Rivalry of Warlords et Remove Brainwashing) : `MfcBatchBBisTe
 
 | Mécanique ajoutée au moteur | Cartes |
 |---|---|
-| Un seul Type de monstre face recto par joueur (`ONE_TYPE_PER_PLAYER`), sans chaîne : les autres sont envoyés au Cimetière (pas détruits) ; le joueur choisit le Type gardé s'il en a plusieurs (joueur du tour d'abord), puis ce Type reste gardé sans nouvelle question ; Invocations face recto d'un autre Type refusées (Normale, Flip, Spéciale, procédures, Pendule), Pose permise | Rivalry of Warlords |
+| Un seul Type de monstre face recto par joueur (`ONE_TYPE_PER_PLAYER`), sans chaîne : les autres sont envoyés au Cimetière (pas détruits) ; le joueur choisit le Type gardé s'il en a plusieurs (joueur du tour d'abord), puis ce Type reste gardé sans nouvelle question ; Invocations face recto d'un autre Type refusées (Normale, Flip, Spéciale, procédures, Pendule), Pose et Invocation Spéciale face verso permises (EDOPro, The Shallow Grave) | Rivalry of Warlords |
 | Contrôle des monstres rendu aux propriétaires (`CONTROL_TO_OWNERS`), sans chaîne ; plus aucun changement de contrôle (`EffectContext.controlCanChange`, `Filters.controlCanChange` : Change of Heart, Snatch Steal, Creature Swap, Jowls of Dark Demise, Dragon Manipulator, Shadow Tamer, Possessed Dark Soul, Dark Necrofear, Invader of the Throne, Mushroom Man #2 ne s'activent plus) ; quand la carte disparaît, le contrôle repart au joueur qui l'avait si son effet s'applique encore (Change of Heart avant l'End Phase, Snatch Steal encore là, échange permanent) | Remove Brainwashing |
 
 | Règle particulière | Cartes testées |
@@ -608,7 +606,6 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 
 Écarts connus (MFC, lot B') :
 
-- **Rivalry of Warlords** : une Invocation Spéciale face verso d'un autre Type est aussi refusée.
 - **Remove Brainwashing** : sans zone libre, les monstres envoyés au Cimetière ne sont pas choisis par le joueur.
 
 Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `randomPlayersWithUnionMonstersNeverBreakTheEngine`

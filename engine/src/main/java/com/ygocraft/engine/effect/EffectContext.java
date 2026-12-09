@@ -657,7 +657,10 @@ public interface EffectContext {
      * Peut-il être Invoqué Spécialement par un effet (Monster Reborn…) ? Non pour un monstre de l'Extra Deck, Rituel ou
      * « Cannot be Normal Summoned » qui n'a jamais été Invoqué correctement.
      */
-    boolean canBeSpecialSummoned(CardInstance c);
+    default boolean canBeSpecialSummoned(CardInstance c) { return canBeSpecialSummoned(c, BattlePosition.FACE_UP_ATTACK); }
+
+    /** Même question dans une position donnée (Rivalry of Warlords : un autre Type reste permis face verso, EDOPro). */
+    boolean canBeSpecialSummoned(CardInstance c, BattlePosition pos);
 
     /** Monstre à Effet ? (Monstre Normal : non ; Fusion/Rituel : seulement s'ils ont un effet, comme Relinquished). */
     boolean isEffectMonster(CardInstance c);

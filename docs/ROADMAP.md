@@ -734,6 +734,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-09 (19 h 40) : Spell Reproduction choisit sa cible après le coût, comme EDOPro (`Targeting.chosenAfterCost` :
   une Magie envoyée par le coût peut être reprise ; activation seulement s'il y a déjà une Magie au Cimetière). Tests :
   `FidelityGapsTest` (+1), `DcrBatchATest`.
+- 2026-12-09 (21 h 30) : Rivalry of Warlords laisse Invoquer Spécialement face verso un autre Type (EDOPro :
+  `EffectContext.canBeSpecialSummoned(c, position)`) ; Graverobber : Poser la Magie empruntée ne l'utilise pas (dommages
+  à son activation, au Cimetière en End Phase si elle n'est pas jouée), pas de dommages si l'activation est annulée.
+  Tests : `FidelityGapsTest` (+3).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

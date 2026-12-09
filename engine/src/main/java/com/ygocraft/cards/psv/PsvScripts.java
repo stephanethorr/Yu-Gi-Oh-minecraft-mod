@@ -122,7 +122,7 @@ public final class PsvScripts {
         add(r, SimpleScript.of(BUBONIC_VERMIN, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().optional()
                 .resolve(ctx -> {
                     List<CardInstance> copies = ctx.state().player(ctx.controller()).deck().stream()
-                            .filter(c -> c.data.id() == BUBONIC_VERMIN && ctx.canBeSpecialSummoned(c)).toList();
+                            .filter(c -> c.data.id() == BUBONIC_VERMIN && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
                     if (!copies.isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         ctx.specialSummon(copies.getFirst(), ctx.controller(), BattlePosition.FACE_DOWN_DEFENSE);
                     ctx.shuffleDeck(ctx.controller());
@@ -494,7 +494,7 @@ public final class PsvScripts {
                 for (CardInstance c : excavated) ctx.reveal(c);
                 for (CardInstance c : excavated) {
                     boolean summon = c.data.isMonster() && c.data.monster().level() <= 4 && !c.data.isExtraDeck()
-                            && ctx.canBeSpecialSummoned(c) && ctx.state().player(p).freeMonsterZone() >= 0;
+                            && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE) && ctx.state().player(p).freeMonsterZone() >= 0;
                     if (!summon || !ctx.specialSummon(c, p, BattlePosition.FACE_DOWN_DEFENSE)) ctx.sendToGraveyard(c);
                 }
             }
@@ -814,8 +814,8 @@ public final class PsvScripts {
             for (int p : new int[]{ctx.controller(), ctx.opponent()}) {            // choix AVANT de renvoyer les monstres
                 List<CardInstance> back = field.stream().filter(m -> m.owner == p && !m.data.isExtraDeck()).toList();
                 List<CardInstance> options = new java.util.ArrayList<>(ctx.state().player(p).hand().stream()
-                        .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList());
-                back.stream().filter(ctx::canBeSpecialSummoned).forEach(options::add);
+                        .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList());
+                back.stream().filter(c -> ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).forEach(options::add);
                 int n = Math.min(back.size(), options.size());
                 if (n > 0 && ctx.faceDownAllowed()) chosen.set(p, ctx.select(p, "ygocraft.select.special_summon_hand", options, n, n));
             }
@@ -927,7 +927,7 @@ public final class PsvScripts {
     private static List<CardInstance> shallowGraveChoices(EffectContext ctx, int player) {
         if (ctx.state().player(player).freeMonsterZone() < 0) return List.of();
         return ctx.state().player(player).graveyard().stream()
-                .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+                .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
     }
 
     private static List<String> attributeKeys(List<com.ygocraft.engine.card.Attribute> attributes) {

@@ -165,10 +165,11 @@ public final class MrlScripts {
         BattlePosition[] pos = new BattlePosition[2];
         for (int p = 0; p < 2; p++) {
             List<CardInstance> gy = ctx.state().player(p).graveyard().stream()
-                    .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
+                    .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
             if (gy.isEmpty() || ctx.state().player(p).freeMonsterZone() < 0) continue;
             picks[p] = ctx.select(p, "ygocraft.select.special_summon", gy, 1, 1).getFirst();
-            pos[p] = ctx.chooseOption(p, "ygocraft.select.position", List.of("ygocraft.option.attack",
+            // face recto interdit (Rivalry of Warlords) : face verso sans question
+            pos[p] = ctx.canBeSpecialSummoned(picks[p]) && ctx.chooseOption(p, "ygocraft.select.position", List.of("ygocraft.option.attack",
                     "ygocraft.option.defense_set")) == 0 ? BattlePosition.FACE_UP_ATTACK : BattlePosition.FACE_DOWN_DEFENSE;
         }
         for (int p = 0; p < 2; p++) if (picks[p] != null) ctx.specialSummon(picks[p], p, pos[p]);
@@ -182,7 +183,8 @@ public final class MrlScripts {
     }
 
     private static boolean jarSummonable(EffectContext ctx, CardInstance c) {
-        return c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 4 && ctx.canBeSpecialSummoned(c);
+        return c.data.isMonster() && c.data.monster().hasLevel() && c.data.monster().level() <= 4
+                && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE);
     }
 
     /** Paires (Carte d'Équipement, nouveau monstre possible) pour Tailor of the Fickle. */

@@ -830,7 +830,7 @@ public final class MfcScripts {
 
     private static List<CardInstance> apprentices(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().race() == MonsterRace.SPELLCASTER && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)).toList();
+                && c.data.monster().race() == MonsterRace.SPELLCASTER && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_DOWN_DEFENSE)).toList();
     }
 
     private static boolean isUnion(CardInstance c) {

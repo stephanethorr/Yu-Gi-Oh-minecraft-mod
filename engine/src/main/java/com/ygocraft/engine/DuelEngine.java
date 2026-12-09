@@ -420,7 +420,7 @@ public final class DuelEngine {
         if (!(c.data.isSpell() && c.data.spellType() == SpellType.FIELD) && ps.freeSpellTrapZone() < 0) return E_NO_ZONE;
         if (spellTrapsLocked()) return E_SPELL_TRAPS_LOCKED;                 // Cold Wave
         if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
-        int borrowDamage = takeBorrowed(c);                                  // Graverobber
+        Object[] lent = borrowedEntry(c);                                    // Graverobber
         if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
             if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
             moveCard(c, ZoneType.FIELD_ZONE, 0, player);
@@ -433,21 +433,24 @@ public final class DuelEngine {
         c.setFaceUp(false);
         c.setTurnPlaced(state.turnNumber());
         events.add(new DuelEvent.SpellTrapSet(c.uid, player));
-        borrowDamage(c, player, borrowDamage);
+        if (lent != null) lent[1] = c.incarnation();         // Posée : toujours prêtée, pas encore utilisée (EDOPro)
         return null;
     }
 
     private final List<Object[]> borrowed = new ArrayList<>();             // {carte, incarnation, dommages} (Graverobber)
     private final Map<Integer, Integer> linkDamage = new HashMap<>();      // maillon → dommages après sa résolution
 
-    /** La carte prêtée va être jouée : renvoie les dommages que son utilisateur subira (0 = carte normale). */
+    /** La carte prêtée est activée (depuis la main ou Posée) : renvoie les dommages que son utilisateur subira (0 = carte normale). */
     private int takeBorrowed(CardInstance c) {
-        for (Object[] b : borrowed)
-            if (b[0] == c && (int) b[1] == c.incarnation() && c.zone() == ZoneType.HAND) {
-                borrowed.remove(b);
-                return (int) b[2];
-            }
-        return 0;
+        Object[] b = borrowedEntry(c);
+        if (b == null) return 0;
+        borrowed.remove(b);
+        return (int) b[2];
+    }
+
+    private Object[] borrowedEntry(CardInstance c) {
+        for (Object[] b : borrowed) if (b[0] == c && (int) b[1] == c.incarnation()) return b;
+        return null;
     }
 
     private void borrowDamage(CardInstance c, int player, int amount) {
@@ -1027,7 +1030,8 @@ public final class DuelEngine {
             moveCard(src, ZoneType.GRAVEYARD, -1);
         }
         Integer useDamage = linkDamage.remove(link.number());
-        if (useDamage != null) borrowDamage(src, link.controller(), useDamage);
+        // EDOPro : EVENT_CHAIN_SOLVED, donc rien si l'activation a été annulée
+        if (useDamage != null && !negatedLinks.contains(link.number())) borrowDamage(src, link.controller(), useDamage);
         return true;
     }
 
@@ -2069,9 +2073,9 @@ public final class DuelEngine {
     private void finishEndPhase() {
         int tp = state.turnPlayer();
         runPhaseHooks("end_phase");                             // prévus PENDANT l'End Phase (Super Rejuvenation, EDOPro)
-        for (Object[] b : borrowed) {                           // Graverobber : pas jouée, elle retourne au Cimetière
+        for (Object[] b : borrowed) {                           // Graverobber : pas jouée (en main ou Posée), au Cimetière
             CardInstance c = (CardInstance) b[0];
-            if (c.zone() == ZoneType.HAND && c.incarnation() == (int) b[1]) moveCard(c, ZoneType.GRAVEYARD, -1);
+            if (c.incarnation() == (int) b[1]) moveCard(c, ZoneType.GRAVEYARD, -1);
         }
         borrowed.clear();
         for (Object[] r : endOfTurnReturns) {                   // Return of the Doomed
@@ -4259,12 +4263,12 @@ public final class DuelEngine {
             };
         }
 
-        @Override public boolean canBeSpecialSummoned(CardInstance c) {
+        @Override public boolean canBeSpecialSummoned(CardInstance c, BattlePosition pos) {
             // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data)));
             if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
-            if (warlordsForbid(c, controller)) return false;                                        // Rivalry of Warlords
+            if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie
             if (c.data.isMonster() && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED)       // Spirit
@@ -4333,7 +4337,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
-            if (!canBeSpecialSummoned(c) || necroLocked(c)) return false;
+            if (!canBeSpecialSummoned(c, pos) || necroLocked(c)) return false;
             if (c.zone() == ZoneType.GRAVEYARD && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) {
                 List<CardInstance> dragons = dragonsToTribute(ctrl);              // Tyrant Dragon : 1 Dragon Sacrifié d'abord
                 if (dragons.isEmpty()) return false;
