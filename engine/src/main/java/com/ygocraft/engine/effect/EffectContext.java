@@ -472,7 +472,7 @@ public interface EffectContext {
     /** Effet différé, appliqué une fois à la fin de la Battle Phase de CE tour (ou au début de la Main Phase 2 / End Phase s'il n'y en a pas). */
     void atEndOfBattlePhase(EffectParts.Resolution r);
 
-    /** Effet différé, appliqué une fois au début de l'End Phase de CE tour. */
+    /** Effet différé, appliqué une fois au début de l'End Phase de CE tour (prévu pendant l'End Phase : à sa fin). */
     void atEndPhase(EffectParts.Resolution r);
 
     /**
@@ -516,7 +516,7 @@ public interface EffectContext {
 
     /**
      * Effet différé, appliqué une fois à la fin du tour {@code turnNumber} (après son End Phase), même si la carte source a
-     * quitté le Terrain (Final Countdown).
+     * quitté le Terrain (Final Countdown). C'est un compte de tours : Pyro Clock of Destiny peut l'avancer.
      */
     void atEndOfTurn(int turnNumber, EffectParts.Resolution r);
 
@@ -539,6 +539,12 @@ public interface EffectContext {
      * de cette carte se déclenche (chaîne), contrôlé par {@link #controller()} (Maharaghi, Hino-Kagu-Tsuchi).
      */
     void atNextDrawPhase(int drawPlayer, String effectKey);
+
+    /**
+     * Effet différé SANS chaîne : au début de la prochaine Draw Phase de {@code drawPlayer}, avant sa pioche, {@code r} est
+     * appliqué, où que soit cette carte (Hino-Kagu-Tsuchi ; EDOPro : effet enregistré sur le joueur). Pas de choix possible.
+     */
+    void beforeNextDraw(int drawPlayer, EffectParts.Resolution r);
 
     /** Monstre de l'adversaire sélectionné pour l'Invocation par procédure de cette carte (Gradius' Option), ou null. */
     CardInstance procedureMaterial(CardInstance c);

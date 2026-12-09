@@ -166,16 +166,16 @@ public final class PgdScripts {
     static void registerBatchD(CardScriptRegistry r) {
         // Don Zaloog — When this card inflicts battle damage to your opponent: You can activate 1 of these effects;
         // ● Discard 1 random card from their hand. ● Send the top 2 cards of their Deck to the GY.
-        // (L'effet est choisi à la résolution, parmi ceux qui peuvent faire quelque chose.)
+        // (L'effet est choisi à l'activation, parmi ceux qui peuvent faire quelque chose, comme EDOPro ; un seul possible :
+        // retenu sans question.)
         add(r, SimpleScript.of(76922029L, EffectDefinition.builder("zaloog", EffectType.TRIGGER).makesDiscard().optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
-                .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty() || !ctx.state().player(ctx.opponent()).deck().isEmpty())
+                .cost(EffectParts.Cost.declaring(EffectParts.Cost.of(ctx -> zaloogCanDiscard(ctx) || zaloogCanMill(ctx),
+                                ctx -> ctx.setCostValue(zaloogCanDiscard(ctx) ? 0 : 1)), "ygocraft.select.zaloog",
+                        ctx -> zaloogCanDiscard(ctx) && zaloogCanMill(ctx)
+                                ? List.of("ygocraft.option.zaloog_discard", "ygocraft.option.zaloog_mill") : List.of()))
                 .resolve(ctx -> {
-                    boolean hand = !ctx.state().player(ctx.opponent()).hand().isEmpty(), deck = !ctx.state().player(ctx.opponent()).deck().isEmpty();
-                    if (!hand && !deck) return;
-                    boolean discard = hand && (!deck || ctx.chooseOption(ctx.controller(), "ygocraft.select.zaloog",
-                            List.of("ygocraft.option.zaloog_discard", "ygocraft.option.zaloog_mill")) == 0);
-                    if (discard) ctx.discardRandom(ctx.opponent(), 1);
+                    if (ctx.costValue() == 0) ctx.discardRandom(ctx.opponent(), 1);
                     else ctx.sendTopOfDeckToGraveyard(ctx.opponent(), 2);
                 }).build()));
 
@@ -299,6 +299,10 @@ public final class PgdScripts {
                     set.forEach(ctx::returnToHand);
                 }).build()));
     }
+
+    private static boolean zaloogCanDiscard(EffectContext ctx) { return !ctx.state().player(ctx.opponent()).hand().isEmpty(); }
+
+    private static boolean zaloogCanMill(EffectContext ctx) { return ctx.state().player(ctx.opponent()).deck().size() >= 2; }
 
     /** « If this card is Summoned » : Invocation Normale, par Sacrifice, Flip ou Spéciale (pas une Pose). */
     private static boolean summonedSelf(EffectContext ctx, DuelEvent e) {
@@ -577,15 +581,16 @@ public final class PgdScripts {
                 }).build()));
 
         // Kryuel — When this card is sent to the Graveyard as a result of battle, toss a coin and call it. If you call it
-        // right, destroy 1 monster on your opponent's side of the field. (Le monstre est choisi avant le lancer : un choix
-        // ne peut pas suivre un tirage au hasard dans ce moteur.)
+        // right, destroy 1 monster on your opponent's side of the field. (Le monstre est choisi après le lancer, comme
+        // EDOPro.)
         add(r, SimpleScript.of(82642348L, EffectDefinition.builder("curse", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
                 .resolve(ctx -> {
-                    List<CardInstance> theirs = ctx.state().player(ctx.opponent()).monsters();
-                    List<CardInstance> victim = theirs.isEmpty() ? List.of() : ctx.select("ygocraft.select.destroy", theirs, 1, 1);
-                    if (ctx.callCoin()) victim.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE).forEach(ctx::destroy);
+                    if (ctx.callCoin()) ctx.andThen(c2 -> {
+                        List<CardInstance> theirs = c2.state().player(c2.opponent()).monsters();
+                        if (!theirs.isEmpty()) c2.destroy(c2.select("ygocraft.select.destroy", theirs, 1, 1).getFirst());
+                    });
                 }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
 
         // Arsenal Bug — If you control no other Insect-Type monsters, this card's ATK and DEF become 1000. (Insectes face

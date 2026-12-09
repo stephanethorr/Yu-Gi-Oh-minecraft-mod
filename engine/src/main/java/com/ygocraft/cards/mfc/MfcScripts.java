@@ -1194,12 +1194,12 @@ public final class MfcScripts {
 
         // Wave-Motion Cannon — During your Main Phase: You can send this face-up card to the GY; inflict 1000 damage to
         // your opponent for each of your Standby Phases that have passed since this card was activated. (Les Standby
-        // Phases sont comptées sans chaîne ; il en faut au moins une pour l'utiliser.)
+        // Phases sont comptées sans chaîne, même effets annulés comme EDOPro ; il en faut au moins une pour l'utiliser.)
         add(r, new SimpleScript(38992735L, List.of(activate(),
-                EffectDefinition.builder("count", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                EffectDefinition.builder("count", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
                     if (e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
                         ctx.setCardCounter(ctx.source(), "standby", ctx.cardCounter(ctx.source(), "standby") + 1);
-                }).build(),
+                })).build(),
                 EffectDefinition.builder("cannon", EffectType.IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> ctx.cardCounter(ctx.source(), "standby") > 0)
                         .cost(EffectParts.Cost.of(ctx -> faceUpOnField(ctx.source()), ctx -> {

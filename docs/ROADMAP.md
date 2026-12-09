@@ -717,6 +717,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Tests : `FidelityGapsTest` (+6).
 - 2026-12-09 (18 h 20) : Ekibyo Drakmord compte les End Phases du contrôleur actuel du monstre équipé (dernier écart
   des cartes LON signalées) ; marqueur « tours restants » (☠N). Tests : `ReportedLonCardsTest` (+1), `WireDuelTest`.
+- 2026-12-09 (19 h) : priorité 1, suite (CI de de9d955 verte ; celle-ci à vérifier par l'exécution suivante), références
+  EDOPro relues : The Dragon's Bead annule l'EFFET du Piège (pas l'activation) ; Kryuel choisit le monstre après le
+  lancer ; Don Zaloog choisit son effet à l'activation (montré à l'adversaire) ; Wave-Motion Cannon compte les Standby
+  Phases même annulée (`EventListener.evenIfNegated`) ; Hino-Kagu-Tsuchi défausse sans chaîne, où que soit la carte
+  (`EffectContext.beforeNextDraw`) ; Super Rejuvenation activée pendant l'End Phase fait piocher à sa fin ; Pyro Clock of
+  Destiny avance Final Countdown. Wandering Mummy et Magical Scientist marqués « choix conforme ». Tests :
+  `FidelityGapsTest` (+7).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

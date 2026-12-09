@@ -922,7 +922,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
     private final Set<String> oncePerDuel = new HashSet<>();               // « joueur:clé »
-    private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé, contrôleur}
+    private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
     private final Map<Integer, int[]> procedureLinks = new HashMap<>();     // monstre (uid) → {matériel uid, incarnation}
     private final Map<Integer, Set<Integer>> attackedTargets = new HashMap<>();   // Asura Priest : attaquant → cibles ce tour
     private int[] pendingPatrician;                                          // {attaquant, joueur} : cible choisie par l'adversaire                            // Draw Phase : pioche normale pas encore faite
@@ -1708,9 +1708,10 @@ public final class DuelEngine {
             }
         // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées
         for (CardInstance c : List.copyOf(state.allCards())) {
-            if (!c.zone().isOnField() || !c.isFaceUp() || effectsNegated(c)) continue;
+            if (!c.zone().isOnField() || !c.isFaceUp()) continue;
+            boolean negated = effectsNegated(c);
             for (EffectDefinition e : effectsOf(c)) {
-                if (e.listener() == null) continue;
+                if (e.listener() == null || negated && !e.listener().evenIfNegated()) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 e.listener().onAll(ctx, happened);
             }
@@ -1875,6 +1876,15 @@ public final class DuelEngine {
                 }
             }});
         }
+        for (Object[] h : phaseHooks) {                                  // Final Countdown (EDOPro : avancée par Pyro Clock)
+            if (!"turn_end".equals(h[1])) continue;
+            out.add(new Object[]{h[2], (Runnable) () -> {
+                h[0] = (int) h[0] - 1;
+                if ((int) h[0] >= state.turnNumber()) return;
+                phaseHooks.remove(h);
+                ((EffectParts.Resolution) h[4]).resolve(new Ctx((CardInstance) h[2], (int) h[3], List.of()));
+            }});
+        }
         return out;
     }
 
@@ -1948,9 +1958,14 @@ public final class DuelEngine {
         normalDrawPending = !(state.turnNumber() == 1 && !config.firstPlayerDraws());
         // avant la pioche : effets « au lieu de piocher » (Freed the Matchless General) ; une fenêtre seulement s'il y en a
         if (normalDrawPending) {
+            for (Object[] d : List.copyOf(drawPhaseEffects)) {           // sans chaîne (Hino-Kagu-Tsuchi), d'abord
+                if ((int) d[0] != player || (int) d[1] >= state.turnNumber() || !(d[3] instanceof EffectParts.Resolution r)) continue;
+                drawPhaseEffects.remove(d);
+                r.resolve(new Ctx((CardInstance) d[2], (int) d[4], List.of()));
+            }
             recentEvents = List.copyOf(events);
             collectTriggers();
-            boolean scheduled = false;                                   // Maharaghi, Hino-Kagu-Tsuchi
+            boolean scheduled = false;                                   // Maharaghi
             for (Object[] d : List.copyOf(drawPhaseEffects)) {
                 if ((int) d[0] != player || (int) d[1] >= state.turnNumber()) continue;
                 drawPhaseEffects.remove(d);
@@ -2008,6 +2023,7 @@ public final class DuelEngine {
     /** Fin de la End Phase : limite de main (le joueur choisit quoi défausser), puis tour suivant. */
     private void finishEndPhase() {
         int tp = state.turnPlayer();
+        runPhaseHooks("end_phase");                             // prévus PENDANT l'End Phase (Super Rejuvenation, EDOPro)
         for (Object[] b : borrowed) {                           // Graverobber : pas jouée, elle retourne au Cimetière
             CardInstance c = (CardInstance) b[0];
             if (c.zone() == ZoneType.HAND && c.incarnation() == (int) b[1]) moveCard(c, ZoneType.GRAVEYARD, -1);
@@ -3323,6 +3339,11 @@ public final class DuelEngine {
         @Override public void atNextDrawPhase(int drawPlayer, String effectKey) {
             silentMutation = true;
             drawPhaseEffects.add(new Object[]{drawPlayer, state.turnNumber(), source, effectKey, controller});
+        }
+
+        @Override public void beforeNextDraw(int drawPlayer, EffectParts.Resolution r) {
+            silentMutation = true;
+            drawPhaseEffects.add(new Object[]{drawPlayer, state.turnNumber(), source, r, controller});
         }
 
         @Override public CardInstance procedureMaterial(CardInstance c) {

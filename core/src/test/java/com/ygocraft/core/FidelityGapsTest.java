@@ -143,4 +143,165 @@ class FidelityGapsTest {
         d.settle();
         assertEquals(ZoneType.HAND, top.zone(), "nom déclaré juste : en main");
     }
+
+    @Test
+    void dragonsBeadNegatesTheTrapsEffectNotItsActivation() {
+        RealDuel d = new RealDuel();
+        CardInstance bead = d.setCard("The Dragon's Bead", 0);
+        d.activate(0, bead);
+        d.settle();
+        CardInstance trapHole = d.setCard("Trap Hole", 1);
+        CardInstance dragon = d.hand("Blackland Fire Dragon", 0);
+        CardInstance fodder = d.hand("Beaver Warrior", 0);
+        d.ok(0, new Action.NormalSummon(dragon.uid, List.of()));
+        d.activate(1, trapHole, dragon);
+        d.activate(0, bead, "bead");
+        d.ok(0, new Action.Select(List.of(fodder.uid)));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, dragon.zone(), "effet de Trap Hole annulé");
+        assertEquals(ZoneType.GRAVEYARD, trapHole.zone(), "Trap Hole détruit");
+        assertTrue(d.events(DuelEvent.ActivationNegated.class).isEmpty(),
+                "« negate the effect » : l'activation n'est pas annulée (référence EDOPro : NegateEffect)");
+    }
+
+    @Test
+    void kryuelPicksTheMonsterOnlyAfterARightCall() {
+        int right = 0, wrong = 0;
+        for (long seed = 1; seed <= 12; seed++) {
+            RealDuel d = new RealDuel(seed);
+            CardInstance kryuel = d.monster("Kryuel", 0);
+            CardInstance skull = d.monster("Summoned Skull", 1);
+            CardInstance elf = d.monster("Gemini Elf", 1);
+            d.toBattle(2);
+            d.ok(1, new Action.DeclareAttack(skull.uid, kryuel.uid));
+            boolean asked = false;
+            for (int i = 0; i < 200; i++) {
+                PendingDecision x = d.decision();
+                if (x instanceof PendingDecision.SelectCards s && s.promptKey().equals("ygocraft.select.destroy")) {
+                    assertFalse(d.events(DuelEvent.CoinTossed.class).isEmpty(), "monstre choisi APRÈS le lancer (référence EDOPro)");
+                    asked = true;
+                    d.ok(s.player(), new Action.Select(List.of(elf.uid)));
+                } else if (x instanceof PendingDecision.SelectCards s) d.ok(s.player(), new Action.Select(s.candidates().subList(0, s.min())));
+                else if (x instanceof PendingDecision.RespondWindow w) d.ok(w.player(), new Action.Pass());
+                else if (x instanceof PendingDecision.PlaceTrigger t) d.ok(t.player(), new Action.Activate(t.trigger().uid(),
+                        t.trigger().effectKey(), t.trigger().targetCandidates().subList(0, t.trigger().minTargets())));
+                else break;
+            }
+            assertEquals(ZoneType.GRAVEYARD, kryuel.zone());
+            assertEquals(asked, elf.zone() == ZoneType.GRAVEYARD, "le monstre choisi est détruit");
+            assertEquals(ZoneType.MONSTER_ZONE, skull.zone());
+            if (asked) right++; else wrong++;
+        }
+        assertTrue(right > 0 && wrong > 0, "annonce juste : choix puis destruction ; annonce fausse : aucune question");
+    }
+
+    @Test
+    void donZaloogChoosesItsEffectWhenActivated() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance don = d.monster("Don Zaloog", 0);
+        d.toBattle(3);
+        int hand = d.e.state().player(1).hand().size(), deck = d.e.state().player(1).deck().size();
+        d.ok(0, new Action.DeclareAttack(don.uid, Action.DeclareAttack.DIRECT));
+        PgdBatchDTest.fire(d, don, "zaloog");
+        PendingDecision.SelectCards q = (PendingDecision.SelectCards) d.decision();
+        assertEquals("ygocraft.select.zaloog", q.promptKey(), "effet choisi à l'activation (référence EDOPro : SelectEffect)");
+        assertTrue(d.events(DuelEvent.ChainLinkAdded.class).stream().noneMatch(l -> l.uid() == don.uid), "avant le maillon");
+        d.ok(0, new Action.Select(List.of(q.optionKeys().indexOf("ygocraft.option.zaloog_mill"))));
+        assertTrue(d.events(DuelEvent.Declared.class).stream().anyMatch(e -> e.optionKey().equals("ygocraft.option.zaloog_mill")),
+                "choix montré à l'adversaire avant qu'il réponde");
+        d.settle();
+        assertEquals(hand, d.e.state().player(1).hand().size());
+        assertEquals(deck - 2, d.e.state().player(1).deck().size());
+
+        RealDuel d2 = new RealDuel();                                  // main adverse vide : seul effet possible, sans question
+        d2.advanceTo(3, Phase.MAIN1);
+        CardInstance don2 = d2.monster("Don Zaloog", 0);
+        d2.toBattle(3);
+        PgdBatchBTest.emptyHand(d2, 1);
+        int deck2 = d2.e.state().player(1).deck().size();
+        d2.ok(0, new Action.DeclareAttack(don2.uid, Action.DeclareAttack.DIRECT));
+        PgdBatchDTest.fire(d2, don2, "zaloog");
+        assertFalse(d2.decision() instanceof PendingDecision.SelectCards s && s.promptKey().equals("ygocraft.select.zaloog"));
+        d2.settle();
+        assertEquals(deck2 - 2, d2.e.state().player(1).deck().size(), "2 cartes du dessus du Deck");
+    }
+
+    @Test
+    void waveMotionCannonCountsStandbyPhasesEvenWhileNegated() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance cannon = PgdBatchATest.faceUpSpell(d, "Wave-Motion Cannon", 0);
+        CardInstance canceller = d.monster("Spell Canceller", 1);          // effets des Magies face recto annulés
+        CardInstance skull = d.monster("Summoned Skull", 0);
+        d.toBattle(5);                                                      // Standby Phases des tours 3 et 5, annulée
+        PgdBatchCTest.attack(d, 0, skull, canceller);
+        assertEquals(ZoneType.GRAVEYARD, canceller.zone());
+        d.advanceTo(5, Phase.MAIN2);
+        d.activate(0, cannon, "cannon");
+        d.settle();
+        assertEquals(8000 - 700 - 2000, d.lp(1), "2 Standby Phases comptées malgré l'annulation (référence EDOPro : CANNOT_DISABLE)");
+    }
+
+    @Test
+    void hinoKaguTsuchiEmptiesTheHandWithoutAChainEvenFromTheDeck() {
+        RealDuel d = new RealDuel();
+        for (int i = 0; i < 2; i++) d.monster("Celtic Guardian", 0);
+        CardInstance hino = d.hand("Hino-Kagu-Tsuchi", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        List<CardInstance> tributes = d.e.state().player(0).monsters();
+        LodBatchCTest.summon(d, 0, hino, tributes.get(0), tributes.get(1));
+        d.settle();
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        d.ok(0, new Action.DeclareAttack(hino.uid, Action.DeclareAttack.DIRECT));
+        d.settle();
+        d.advanceTo(3, Phase.MAIN2);
+        d.e.state().moveCard(hino, ZoneType.DECK, 0, -1);                 // renvoyé dans le Deck entre-temps
+        int before = d.e.state().player(1).hand().size();
+        assertTrue(before > 0);
+        int links = d.events(DuelEvent.ChainLinkAdded.class).size();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(1, d.e.state().player(1).hand().size(), "main défaussée (effet enregistré sur le joueur, EDOPro), puis la pioche");
+        assertEquals(links, d.events(DuelEvent.ChainLinkAdded.class).size(), "sans chaîne : personne ne peut y répondre");
+    }
+
+    @Test
+    void pyroClockMovesFinalCountdownForward() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, d.hand("Final Countdown", 0));
+        d.settle();
+        CardInstance clock = d.setCard("Pyro Clock of Destiny", 0);
+        d.advanceTo(19, Phase.MAIN1);
+        d.activate(0, clock);
+        d.settle();
+        assertFalse(d.e.state().isOver());
+        for (int i = 0; i < 50 && !d.e.state().isOver(); i++) {
+            if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
+            else d.settle();
+        }
+        assertEquals("final_countdown", d.e.state().endReason());
+        assertEquals(0, d.e.state().winner());
+        assertEquals(19, d.e.state().turnNumber(), "un tour de moins à compter (référence EDOPro : Pyro Clock avance Final Countdown)");
+    }
+
+    @Test
+    void superRejuvenationActivatedDuringTheEndPhaseStillDraws() {
+        RealDuel d = new RealDuel();
+        CardInstance petit = d.monster("Petit Dragon", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        PgdBatchBTest.emptyHand(d, 0);
+        CardInstance big = d.hand("Summoned Skull", 0);
+        CardInstance rejuvenation = d.hand("Super Rejuvenation", 0);
+        d.ok(0, new Action.NormalSummon(big.uid, List.of(petit.uid)));      // 1 Dragon Sacrifié
+        d.settle();
+        d.advanceTo(3, Phase.END);
+        assertEquals(1, d.e.state().player(0).hand().size());
+        d.activate(0, rejuvenation);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(1, d.e.state().player(0).hand().size(),
+                "activée pendant l'End Phase : pioche quand même (référence EDOPro : EVENT_PHASE + PHASE_END)");
+    }
 }

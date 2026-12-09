@@ -364,13 +364,17 @@ public final class LodScripts {
                         }).build())));
 
         // The Dragon's Bead — Discard 1 card from your hand. Negate the effect of a Trap Card that targets 1 face-up
-        // Dragon-Type monster and destroy the Trap Card. (effet rapide du Piège Continu face recto, en réponse)
+        // Dragon-Type monster and destroy the Trap Card. (effet rapide du Piège Continu face recto, en réponse ; l'EFFET est
+        // annulé, pas l'activation, puis le Piège détruit s'il est encore sur le Terrain — référence EDOPro)
         add(r, new SimpleScript(92408984L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("bead", EffectType.QUICK)
                         .condition(LodScripts::trapTargetsDragon)
                         .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
                                 ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard)))
-                        .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build())));
+                        .resolve(ctx -> {
+                            var link = ctx.respondingTo();
+                            if (ctx.negateEffect(link) && link.source().zone().isOnField()) ctx.destroy(link.source());
+                        }).build())));
 
         // Dragon's Rage — Dragon-Type monsters you control inflict piercing Battle Damage when they attack a Defense
         // Position monster.
@@ -995,12 +999,13 @@ public final class LodScripts {
                 }).build())));
 
         // Hino-Kagu-Tsuchi — If this card inflicts Battle Damage to your opponent, they discard all cards in their hand during
-        // the next Draw Phase, before they draw.
+        // the next Draw Phase, before they draw. (La défausse s'applique sans chaîne, où que soit la carte, comme EDOPro.)
         add(r, new SimpleScript(75745607L, spirit(
                 EffectDefinition.builder("fire", EffectType.TRIGGER).makesDiscard().when(LodScripts::inflictsBattleDamage)
-                        .resolve(ctx -> ctx.atNextDrawPhase(ctx.opponent(), "scorch")).build(),
-                EffectDefinition.builder("scorch", EffectType.TRIGGER).makesDiscard().when((ctx, e) -> false)
-                        .resolve(ctx -> List.copyOf(ctx.state().player(ctx.opponent()).hand()).forEach(ctx::discard)).build())));
+                        .resolve(ctx -> {
+                            int victim = ctx.opponent();
+                            ctx.beforeNextDraw(victim, c2 -> List.copyOf(c2.state().player(victim).hand()).forEach(c2::discard));
+                        }).build())));
 
         // Asura Priest — This card can attack all monsters your opponent controls once each.
         add(r, new SimpleScript(2134346L, spirit(EffectDefinition.builder("all", EffectType.CONTINUOUS)

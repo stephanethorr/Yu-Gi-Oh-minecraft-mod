@@ -455,6 +455,17 @@ public final class EffectParts {
                 public void onAll(EffectContext ctx, List<com.ygocraft.engine.event.DuelEvent> events) { f.accept(ctx, events); }
             };
         }
+
+        /** Observateur qui agit même quand les effets de la carte sont annulés (compte de tours, EDOPro : CANNOT_DISABLE). */
+        default boolean evenIfNegated() { return false; }
+
+        static EventListener evenIfNegated(EventListener l) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
+                public void onAll(EffectContext ctx, List<com.ygocraft.engine.event.DuelEvent> events) { l.onAll(ctx, events); }
+                public boolean evenIfNegated() { return true; }
+            };
+        }
     }
 
     /** Effet appliqué après un combat où cette carte ({@code ctx.source()}) a été attaquée par {@code attacker}. */

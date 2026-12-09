@@ -227,7 +227,8 @@ Machine est reportée aux monstres Spirit (24d-4/5).
 
 - **A Legendary Ocean** : les scripts plus anciens qui lisent le Niveau imprimé (Rituels, effets « Niveau 4 ou
   moins »…) ne voient pas la réduction ; l'Invocation Normale et les scripts LOD, si.
-- **Super Rejuvenation** : activée pendant l'End Phase elle-même, elle ne fait plus piocher (le moment est passé).
+- **Super Rejuvenation** : corrigé le 2026-12-09 — activée pendant l'End Phase, elle fait piocher à la fin de celle-ci
+  (EDOPro).
 - **Spring of Rebirth** : choix conforme — détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant
   Dragon), elle ne se déclenche pas : elle n'est plus sur le Terrain (EDOPro : déclencheur limité à la zone Magie/Piège).
 
@@ -257,12 +258,11 @@ Spirit's Invitation (monstres Spirit, 24d-4/5). Royal Oppression et Last Turn fa
 | Tout le reste au Cimetière (mains comprises), monstre du Deck choisi par l'adversaire, combat immédiat sans dommages, victoire / match nul au début de l'End Phase | Last Turn |
 
 Écarts connus (LOD, lot B) — **Fatal Abacus** corrigé le 2026-12-09 (effet continu sans chaîne, un montant par
-propriétaire pour un envoi simultané, comme EDOPro ; `FidelityGapsTest`) :
+propriétaire pour un envoi simultané, comme EDOPro ; `FidelityGapsTest`) ; **The Dragon's Bead** aussi : l'EFFET du Piège
+est annulé (pas son activation), puis le Piège détruit (EDOPro : `NegateEffect`) :
 
 - **Ominous Fortunetelling** : choix conforme — proposée au début de votre Standby Phase, comme le déclencheur
   d'EDOPro ; optionnelle (« You can use this effect »), alors qu'EDOPro la rend obligatoire.
-- **The Dragon's Bead** : « annule l'effet » est traité comme « annule l'activation » (le Piège est détruit dans les
-  deux cas).
 - **Royal Oppression** : un effet qui Invoque Spécialement plus tard (« à la prochaine Standby Phase ») n'est pas
   concerné ; la catégorie est vérifiée par le fuzz seulement pour les effets que les duels aléatoires utilisent.
 - **Last Turn** : le combat a lieu sans fenêtre de réponse (personne n'a plus de carte en main ni sur le Terrain,
@@ -326,14 +326,18 @@ Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngin
 | Saute la prochaine Battle Phase adverse | Great Long Nose |
 | Attaque chaque monstre adverse une fois, pas d'attaque directe ensuite | Asura Priest |
 | Change la position d'un monstre adverse (optionnel, cible) quand il est Invoqué Normalement ou retourné | Otohime |
-| Au début de la prochaine Draw Phase adverse, avant la pioche : toute la main défaussée (chaîne) | Hino-Kagu-Tsuchi |
+| Au début de la prochaine Draw Phase adverse, avant la pioche : toute la main défaussée (sans chaîne) | Hino-Kagu-Tsuchi |
 | Au début de votre prochaine Draw Phase : regarde la carte du dessus, la laisse ou la met en dessous | Maharaghi |
 
 Écarts connus (LOD, lot D) :
 
+- **Hino-Kagu-Tsuchi** : corrigé le 2026-12-09 — la main est défaussée sans chaîne, où que soit la carte (EDOPro : effet
+  enregistré sur le joueur, `EffectContext.beforeNextDraw`).
 - **Patrician of Darkness** : seulement quand l'attaque vise un monstre (une attaque directe permise n'est pas
   détournée).
-- **Maharaghi / Hino-Kagu-Tsuchi** : l'effet différé est perdu si la carte a été renvoyée dans le Deck entre-temps.
+- **Maharaghi** : le regard du dessus du Deck passe par un déclencheur (chaîne), alors qu'EDOPro l'applique sans chaîne
+  (il demande deux choix, que le moteur ne sait poser qu'en résolvant un maillon) ; l'effet différé est perdu si la carte
+  a été renvoyée dans le Deck entre-temps.
 
 Bilan LOD (24d-6) : toutes les cartes à effet ont un script (`LodScriptCoverageTest`) ; chaque script reprend le texte
 de la carte en commentaire, et les tableaux ci-dessus listent ce qui est vérifié par un scénario. 50 duels de bots avec
@@ -404,8 +408,7 @@ Lot C (24e-4, les 8 monstres FLIP et 17 monstres à effet) : `PgdBatchCTest` (28
 
 Écarts connus (PGD, lot C) :
 
-- **Kryuel** : le monstre à détruire est choisi avant le lancer de pièce (le moteur ne sait pas faire suivre un choix
-  après un tirage au hasard dans le même effet) ; le résultat est le même.
+- **Kryuel** : corrigé le 2026-12-09 — le monstre est choisi après le lancer, seulement si l'annonce est juste (EDOPro).
 - **Cobra Jar** : choix conforme — les 500 dommages s'appliquent sans chaîne (comme la référence EDOPro).
 Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBatchCBisTest` (15 scénarios).
 
@@ -421,8 +424,7 @@ Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBat
 Écarts connus (PGD, lot C') — **Mucus Yolk** corrigé le 2026-12-09 : la hausse d'ATK passe par un déclencheur
 obligatoire de votre Standby Phase (chaîne), comme EDOPro ; `FidelityGapsTest` :
 
-- **Wandering Mummy** : les monstres sont mélangés au hasard (le joueur ne choisit pas leur nouvel ordre) ; pour
-  l'adversaire, c'est identique.
+- **Wandering Mummy** : choix conforme — les monstres sont mélangés au hasard (EDOPro : `ShuffleSetCard`).
 Lot D (24e-5, 15 monstres à effet) : `PgdBatchDTest` (16 scénarios).
 
 | Règle particulière | Cartes testées |
@@ -437,9 +439,8 @@ Lot D (24e-5, 15 monstres à effet) : `PgdBatchDTest` (16 scénarios).
 | Effet rapide depuis la main (défausse) : « Gravekeeper's » indestructibles au combat ce tour-ci | Charm of Shabti |
 | Perce-défense, attaque directe, Flip qui pioche | Gravekeeper's Spear Soldier, Nightmare Horse, Des Lacooda |
 
-Écarts connus (PGD, lot D) :
-
-- **Don Zaloog** : l'effet est choisi à la résolution (le texte actuel le fait choisir à l'activation).
+Écarts connus (PGD, lot D) : aucun. **Don Zaloog** corrigé le 2026-12-09 : l'effet est choisi à l'activation, parmi ceux
+qui peuvent faire quelque chose, et montré à l'adversaire (EDOPro : `SelectEffect`) ; `FidelityGapsTest`.
 Lot D' (24e-5-bis, 7 monstres à mécanique nouvelle) : `PgdBatchDBisTest` (13 scénarios).
 
 | Mécanique ajoutée au moteur | Cartes |
@@ -506,7 +507,8 @@ Choix et écarts connus (MFC, lot A) :
 
 - **Autonomous Action Unit** : si le monstre est retourné face verso, il n'est plus considéré comme le même (il ne sera
   pas détruit quand la carte quittera le Terrain).
-- **Wave-Motion Cannon** : les Standby Phases ne sont pas comptées pendant que ses effets sont annulés.
+- **Wave-Motion Cannon** : corrigé le 2026-12-09 — les Standby Phases sont comptées même effets annulés (EDOPro :
+  `CANNOT_DISABLE`, `EventListener.evenIfNegated`).
 
 Lot A' (24f-2-bis, Kaiser Colosseum, Double Spell, Diffusion Wave-Motion) : `MfcBatchABisTest` (13 scénarios `RealDuel`).
 
@@ -759,7 +761,8 @@ Choix et écarts connus (MFC, lot E') :
 
 - **Neko Mane King** : les déclencheurs en attente quand le tour passe à l'End Phase restent à placer ensuite.
 - **Cat's Ear Tribe** : les effets qui lisent l'ATK d'origine (Amazoness Spellcaster…) ne voient pas le changement.
-- **Magical Scientist** : la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être ressuscitée).
+- **Magical Scientist** : choix conforme — la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être
+  ressuscitée) : EDOPro l'Invoque Spécialement sans procédure.
 
 # Dark Crisis (DCR) — en cours (étape 24g)
 
@@ -847,7 +850,8 @@ Choix et écarts connus (DCR, 24g-2-ter) :
 - **Different Dimension Gate** : le retour passe par un déclencheur (chaîne) au lieu d'être immédiat.
 - **Cost Down** : un monstre Invoqué depuis la main puis retourné face verso et de nouveau face recto le même tour
   retrouve la réduction (EDOPro : perdue).
-- **Final Countdown** : les tours restants ne sont pas affichés ; Pyro Clock of Destiny ne l'avance pas.
+- **Final Countdown** : les tours restants ne sont pas affichés. Pyro Clock of Destiny l'avance d'un tour (corrigé le
+  2026-12-09, comme EDOPro).
 
 Lot B (24g-3, 8 Pièges) : `DcrBatchBTest` (8 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour la règle ajoutée au
 moteur. Scripts de référence EDOPro relus.
