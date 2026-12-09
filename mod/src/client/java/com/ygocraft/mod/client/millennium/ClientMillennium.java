@@ -13,7 +13,7 @@ public final class ClientMillennium {
     private ClientMillennium() {}
 
     private static volatile long[] stats = new long[Millennium.Stat.values().length];
-    private static volatile int claimed, equipped, hidden;
+    private static volatile int claimed, equipped, hidden, charged;
     private static volatile boolean known;
     private static volatile Map<UUID, Integer> shown = Map.of();
 
@@ -31,6 +31,7 @@ public final class ClientMillennium {
         claimed = s.claimed();
         equipped = s.equipped();
         hidden = s.hidden();
+        charged = s.charged();
         known = true;
     }
 
@@ -49,6 +50,7 @@ public final class ClientMillennium {
     public static boolean unlocked(Millennium.Item i) { return stat(i.stat) >= i.goal; }
     public static boolean claimed(Millennium.Item i) { return (claimed & i.bit()) != 0; }
     public static boolean equipped(Millennium.Item i) { return (equipped & i.bit()) != 0; }
+    public static boolean charged(Millennium.Item i) { return (charged & i.bit()) != 0; }
     public static boolean shownBehind(Millennium.Item i) { return (hidden & i.bit()) == 0; }
     public static boolean claimable(Millennium.Item i) { return unlocked(i) && !claimed(i); }
     public static int claimableCount() {
@@ -56,7 +58,7 @@ public final class ClientMillennium {
         for (Millennium.Item i : Millennium.Item.values()) if (claimable(i)) n++;
         return n;
     }
-    public static boolean allEquipped() { return (equipped & Millennium.ALL) == Millennium.ALL; }
+    public static boolean allActive() { return (equipped & charged & Millennium.ALL) == Millennium.ALL; }
 
     /** Objets affichés derrière ce joueur (un bit par objet), 0 si aucun. */
     public static int shownFor(UUID player) { return shown.getOrDefault(player, 0); }

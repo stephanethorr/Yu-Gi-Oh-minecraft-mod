@@ -22,14 +22,14 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Inventaire de survie : les 7 emplacements des objets du Millénium (bulles à gauche du panneau, carré vert / gris
- * en haut à droite de chacune = affiché ou non derrière le joueur) et la case « quêtes » dans le coin en haut à
+ * Inventaire de survie : les 7 emplacements des objets du Millénium (colonne au style Minecraft collée à gauche du
+ * panneau, petit carré vert / gris en haut à droite de chacun = affiché ou non derrière le joueur) et la case « quêtes » dans le coin en haut à
  * gauche de l'écran (liste des quêtes, réclamer un objet débloqué). Le serveur revalide chaque clic.
  */
 public final class MillenniumInventory {
     private MillenniumInventory() {}
 
-    static final int BUBBLE_R = 11, BUBBLE_STEP = 23, QUEST_BOX = 22, ROW_H = 25, PANEL_W = 172;
+    static final int SLOT = 18, TAB_W = 26, QUEST_BOX = 22, ROW_H = 25, PANEL_W = 172;
     private static boolean questsOpen;
 
     private static final int GOLD = 0xFFE2B33C, GOLD_DARK = 0xFF7A5410, GOLD_LIGHT = 0xFFFFE48A, INK = 0xF0151019;
@@ -48,18 +48,23 @@ public final class MillenniumInventory {
 
     // ------------------------------------------------------------------ disposition
 
-    /** Centre de la bulle {@code i}. */
-    static int[] bubble(Screen screen, int i) {
+    /** Onglet des emplacements, collé au bord gauche du panneau : x, y, largeur, hauteur. */
+    static int[] tab(Screen screen) {
         int[] p = WalletHud.panel(screen);
-        int cx = p[0] - BUBBLE_R - 6;
-        int top = p[1] + (p[3] - (Millennium.COUNT - 1) * BUBBLE_STEP) / 2;
-        return new int[]{cx, top + i * BUBBLE_STEP};
+        int h = Millennium.COUNT * SLOT + 8;
+        return new int[]{p[0] - TAB_W + 1, p[1] + (p[3] - h) / 2, TAB_W, h};
     }
 
-    /** Carré « affiché / masqué » de la bulle {@code i} : x, y, côté. */
+    /** Emplacement {@code i} : x, y, côté (18, comme un emplacement d'armure). */
+    static int[] slot(Screen screen, int i) {
+        int[] t = tab(screen);
+        return new int[]{t[0] + 4, t[1] + 4 + i * SLOT, SLOT};
+    }
+
+    /** Carré « affiché / masqué » de l'emplacement {@code i}, dans son coin en haut à droite : x, y, côté. */
     static int[] toggle(Screen screen, int i) {
-        int[] c = bubble(screen, i);
-        return new int[]{c[0] + 5, c[1] - BUBBLE_R, 7};
+        int[] c = slot(screen, i);
+        return new int[]{c[0] + SLOT - 6, c[1] + 1, 5};
     }
 
     static int[] questBox() { return new int[]{4, 4, QUEST_BOX}; }
@@ -68,11 +73,7 @@ public final class MillenniumInventory {
 
     private static boolean in(int[] r, double x, double y) { return x >= r[0] && y >= r[1] && x < r[0] + r[2] && y < r[1] + (r.length > 3 ? r[3] : r[2]); }
 
-    private static boolean inBubble(Screen s, int i, double x, double y) {
-        int[] c = bubble(s, i);
-        double dx = x - c[0], dy = y - c[1];
-        return dx * dx + dy * dy <= BUBBLE_R * BUBBLE_R;
-    }
+    private static boolean inSlot(Screen s, int i, double x, double y) { return in(slot(s, i), x, y); }
 
     // ------------------------------------------------------------------ clics
 
@@ -97,7 +98,7 @@ public final class MillenniumInventory {
                 ClientFx.click();
                 return false;
             }
-            if (inBubble(screen, item.ordinal(), x, y)) {
+            if (inSlot(screen, item.ordinal(), x, y)) {
                 YgoClientNetworking.send(new Message.MillenniumAction(Message.MillenniumOp.SLOT_CLICK, item.ordinal()));
                 return false;                                           // sinon l'objet tenu tomberait hors du panneau
             }
@@ -111,7 +112,8 @@ public final class MillenniumInventory {
         if (!ClientMillennium.known()) return;
         Font font = Minecraft.getInstance().font;
         g.nextStratum();
-        for (Item item : Item.values()) drawBubble(g, screen, item);
+        drawTab(g, screen);
+        for (Item item : Item.values()) drawSlot(g, screen, item);
         drawQuestBox(g, font);
         if (questsOpen) drawQuests(g, font, mx, my);
         // infobulle d'une bulle survolée
@@ -121,7 +123,7 @@ public final class MillenniumInventory {
                         ? "ygocraft.millennium.show" : "ygocraft.millennium.hide")));
                 return;
             }
-            if (inBubble(screen, item.ordinal(), mx, my)) {
+            if (inSlot(screen, item.ordinal(), mx, my)) {
                 tooltip(g, screen, font, mx, my, describe(item));
                 return;
             }
@@ -135,8 +137,11 @@ public final class MillenniumInventory {
                 .withStyle(s -> s.withColor(0x8FE3FF)));
         lines.add(Component.translatable("ygocraft.millennium.stat." + item.stat.name().toLowerCase(Locale.ROOT))
                 .append(" : " + progress(item)).withStyle(s -> s.withColor(0xBBBBBB)));
+        if (ClientMillennium.equipped(item))
+            lines.add(Component.translatable(ClientMillennium.charged(item) ? "ygocraft.millennium.active" : "ygocraft.millennium.uncharged")
+                    .withStyle(s -> s.withColor(ClientMillennium.charged(item) ? 0x7CFC8A : 0xF59BCB)));
         lines.add(Component.translatable("ygocraft.millennium.slot_hint").withStyle(s -> s.withColor(0x888888)));
-        if (ClientMillennium.allEquipped()) lines.add(Component.translatable("ygocraft.millennium.all_seven").withStyle(s -> s.withColor(0x7CFC8A)));
+        if (ClientMillennium.allActive()) lines.add(Component.translatable("ygocraft.millennium.all_seven").withStyle(s -> s.withColor(0x7CFC8A)));
         return lines;
     }
 
@@ -151,23 +156,38 @@ public final class MillenniumInventory {
         }
     }
 
-    private static void drawBubble(GuiGraphicsExtractor g, Screen screen, Item item) {
-        int[] c = bubble(screen, item.ordinal());
-        int cx = c[0], cy = c[1];
+    /** Onglet au style des panneaux de Minecraft (gris clair, bord noir, biseau clair / sombre). */
+    private static void drawTab(GuiGraphicsExtractor g, Screen screen) {
+        int[] t = tab(screen);
+        int x = t[0], y = t[1], w = t[2], h = t[3];
+        g.fill(x + 1, y, x + w - 1, y + h, 0xFF000000);              // bord noir aux coins coupés
+        g.fill(x, y + 1, x + w, y + h - 1, 0xFF000000);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFC6C6C6);      // fond
+        g.fill(x + 1, y + 1, x + w - 3, y + 3, 0xFFFFFFFF);          // lumière en haut / à gauche
+        g.fill(x + 1, y + 1, x + 3, y + h - 3, 0xFFFFFFFF);
+        g.fill(x + 3, y + h - 3, x + w - 1, y + h - 1, 0xFF555555);  // ombre en bas / à droite
+        g.fill(x + w - 3, y + 3, x + w - 1, y + h - 1, 0xFF555555);
+    }
+
+    private static void drawSlot(GuiGraphicsExtractor g, Screen screen, Item item) {
+        int[] c = slot(screen, item.ordinal());
+        int x = c[0], y = c[1], n = c[2];
+        g.fill(x, y, x + n, y + n, 0xFF8B8B8B);                      // emplacement creusé, comme l'armure
+        g.fill(x, y, x + n - 1, y + 1, 0xFF373737);
+        g.fill(x, y, x + 1, y + n - 1, 0xFF373737);
+        g.fill(x + 1, y + n - 1, x + n, y + n, 0xFFFFFFFF);
+        g.fill(x + n - 1, y + 1, x + n, y + n, 0xFFFFFFFF);
         boolean eq = ClientMillennium.equipped(item);
-        circle(g, cx, cy, BUBBLE_R, eq ? GOLD : 0xFF8C6A2A);                  // anneau doré
-        circle(g, cx, cy, BUBBLE_R - 1, eq ? 0xF0281C10 : INK);                // intérieur
-        circle(g, cx, cy + 1, BUBBLE_R - 3, eq ? 0x30FFD86A : 0x18FFFFFF);     // lueur
-        g.fill(cx - 5, cy - BUBBLE_R + 3, cx - 1, cy - BUBBLE_R + 4, 0x70FFFFFF);   // reflet de bulle
-        g.fill(cx - 7, cy - BUBBLE_R + 4, cx - 4, cy - BUBBLE_R + 6, 0x50FFFFFF);
-        g.item(new ItemStack(YgoItems.MILLENNIUM[item.ordinal()]), cx - 8, cy - 8);
-        if (!eq) {                                                             // emplacement vide : silhouette fantôme
-            g.nextStratum();
-            circle(g, cx, cy, BUBBLE_R - 2, ClientMillennium.claimed(item) ? 0xA0181420 : 0xD0181420);
+        g.item(new ItemStack(YgoItems.MILLENNIUM[item.ordinal()]), x + 1, y + 1);
+        g.nextStratum();
+        if (!eq) g.fill(x + 1, y + 1, x + n - 1, y + n - 1, 0xB08B8B8B);   // vide : silhouette grisée
+        else if (!ClientMillennium.charged(item)) {                    // déchargé : terne + point d'Orichalque
+            g.fill(x + 1, y + 1, x + n - 1, y + n - 1, 0x608B8B8B);
+            g.fill(x + 2, y + n - 5, x + 5, y + n - 2, 0xFFE86EB4);
+            g.fill(x + 2, y + n - 5, x + 3, y + n - 4, 0xFFFFF0FA);
         }
         int[] t = toggle(screen, item.ordinal());
-        g.nextStratum();
-        g.fill(t[0] - 1, t[1] - 1, t[0] + t[2] + 1, t[1] + t[2] + 1, 0xFF101010);
+        g.fill(t[0] - 1, t[1] - 1, t[0] + t[2] + 1, t[1] + t[2] + 1, 0xFF202020);
         g.fill(t[0], t[1], t[0] + t[2], t[1] + t[2], ClientMillennium.shownBehind(item) ? 0xFF3FCF55 : 0xFF7A7A7A);
         g.fill(t[0], t[1], t[0] + t[2], t[1] + 1, ClientMillennium.shownBehind(item) ? 0xFF9BF0A8 : 0xFFB0B0B0);
     }

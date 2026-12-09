@@ -68,11 +68,13 @@ class MillenniumTest {
         PlayerProfile p = new PlayerProfile(UUID.randomUUID());
         p.addMillenniumStats(stats(Stat.SPELLS_USED, 42));
         p.setMillenniumMasks(Item.EYE.bit() | Item.RING.bit(), Item.RING.bit(), Item.RING.bit());
+        p.setMillenniumCharged(Item.RING.bit());
         PlayerProfile back = ProfileCodec.decode(ProfileCodec.encode(p));
         assertEquals(42, back.millenniumStat(Stat.SPELLS_USED));
         assertEquals(Item.EYE.bit() | Item.RING.bit(), back.millenniumClaimed());
         assertEquals(Item.RING.bit(), back.millenniumEquipped());
         assertEquals(Item.RING.bit(), back.millenniumHidden());
+        assertEquals(Item.RING.bit(), back.millenniumCharged());
         String old = ProfileCodec.encode(new PlayerProfile(UUID.randomUUID())).replaceAll("(?s),\\s*\"millennium\": \\{[^}]*}", "");
         assertFalse(old.contains("millennium"));
         assertEquals(0, ProfileCodec.decode(old).millenniumClaimed());
@@ -113,6 +115,12 @@ class MillenniumTest {
         p.setMillenniumMasks(Millennium.ALL, Millennium.ALL & ~Item.EYE.bit(), 0);
         assertEquals(0, Millennium.boosterLuck(p));
         p.setMillenniumMasks(Millennium.ALL, Millennium.ALL, Millennium.ALL);   // masqués mais équipés : compte
+        assertEquals(0, Millennium.boosterLuck(p));                               // ... sauf s'ils sont déchargés
+        p.setMillenniumCharged(Millennium.ALL & ~Item.ROD.bit());
+        assertEquals(0, Millennium.boosterLuck(p));
+        assertFalse(Millennium.active(p, Item.ROD));
+        assertTrue(Millennium.active(p, Item.KEY));
+        p.setMillenniumCharged(Millennium.ALL);
         assertEquals(0.10, Millennium.boosterLuck(p));
 
         Map<String, RarityDefinition> rarities = Map.of(
@@ -135,7 +143,7 @@ class MillenniumTest {
     void protocolRoundTrip() {
         var a = new Message.MillenniumAction(Message.MillenniumOp.SLOT_CLICK, 3);
         assertEquals(a, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(a)));
-        var st = new Message.MillenniumState(List.of(1L, 2_000_000L, 3L, 4L, 5L, 6L, 7L), 5, 4, 1);
+        var st = new Message.MillenniumState(List.of(1L, 2_000_000L, 3L, 4L, 5L, 6L, 7L), 5, 4, 1, 4);
         assertEquals(st, ProtocolCodec.decode(ProtocolCodec.encode(st)));
         var w = new Message.MillenniumWearers(List.of(new Message.MillenniumWearer(UUID.randomUUID().toString(), 0x7F)));
         assertEquals(w, ProtocolCodec.decode(ProtocolCodec.encode(w)));

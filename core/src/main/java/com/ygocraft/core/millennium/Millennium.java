@@ -7,8 +7,9 @@ import java.util.List;
 
 /**
  * Les 7 objets du Millénium : chacun se débloque par un exploit de duelliste (dans n'importe quel ordre), se réclame
- * dans la case « quêtes » de l'inventaire, puis s'équipe dans son emplacement (bulle) où il donne un effet permanent.
- * Les 7 équipés ensemble : un peu plus de chance dans les boosters ({@link #BOOSTER_LUCK}).
+ * dans la case « quêtes » de l'inventaire, puis s'équipe dans son emplacement. Un objet arrive déchargé : il faut
+ * l'activer une fois avec 1 Orichalque ; équipé et activé, il donne un effet permanent.
+ * Les 7 équipés et activés : un peu plus de chance dans les boosters ({@link #BOOSTER_LUCK}).
  * Java pur : le mod applique les effets et l'affichage.
  */
 public final class Millennium {
@@ -84,7 +85,12 @@ public final class Millennium {
         return out;
     }
 
+    /** Équipé et activé : son effet s'applique. */
+    public static boolean active(PlayerProfile p, Item item) {
+        return (p.millenniumEquipped() & p.millenniumCharged() & item.bit()) != 0;
+    }
+
     public static double boosterLuck(PlayerProfile p) {
-        return (p.millenniumEquipped() & ALL) == ALL ? BOOSTER_LUCK : 0;
+        return (p.millenniumEquipped() & p.millenniumCharged() & ALL) == ALL ? BOOSTER_LUCK : 0;
     }
 }

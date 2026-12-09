@@ -32,6 +32,7 @@ public final class PlayerProfile {
     // objets du Millénium : compteurs de duel (Millennium.Stat), objets réclamés / équipés / masqués (un bit par objet)
     private final long[] millenniumStats = new long[com.ygocraft.core.millennium.Millennium.Stat.values().length];
     private int millenniumClaimed, millenniumEquipped, millenniumHidden;
+    private int millenniumCharged;                       // activés avec 1 Orichalque (une fois par objet)
     private volatile boolean dirty;
     private final ReentrantLock lock = new ReentrantLock();
 
@@ -100,6 +101,12 @@ public final class PlayerProfile {
     public int millenniumClaimed() { return millenniumClaimed; }
     public int millenniumEquipped() { return millenniumEquipped; }
     public int millenniumHidden() { return millenniumHidden; }
+    public int millenniumCharged() { return millenniumCharged; }
+
+    public void setMillenniumCharged(int charged) {
+        millenniumCharged = charged & com.ygocraft.core.millennium.Millennium.ALL;
+        touch();
+    }
 
     /** Ajoute aux compteurs (valeurs négatives ignorées ; plafonné à Long.MAX_VALUE). */
     public void addMillenniumStats(long[] delta) {

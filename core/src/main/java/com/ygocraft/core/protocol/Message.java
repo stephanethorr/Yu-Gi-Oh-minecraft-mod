@@ -279,12 +279,13 @@ public sealed interface Message {
 
     /**
      * Inventaire : demande d'état (REQUEST), réclamer l'objet {@code index} débloqué (CLAIM), clic sur son emplacement
-     * (SLOT_CLICK : équiper l'objet tenu au curseur ou le reprendre), afficher / masquer derrière le joueur.
+     * (SLOT_CLICK : équiper l'objet tenu au curseur, l'activer avec 1 Orichalque tenu, ou le reprendre),
+     * afficher / masquer derrière le joueur.
      */
     record MillenniumAction(MillenniumOp op, int index) implements C2S {}
 
     /** Progression et emplacements du joueur (compteurs dans l'ordre de {@code Millennium.Stat}). */
-    record MillenniumState(List<Long> stats, int claimed, int equipped, int hidden) implements S2C {
+    record MillenniumState(List<Long> stats, int claimed, int equipped, int hidden, int charged) implements S2C {
         public MillenniumState { stats = List.copyOf(stats); }
     }
 

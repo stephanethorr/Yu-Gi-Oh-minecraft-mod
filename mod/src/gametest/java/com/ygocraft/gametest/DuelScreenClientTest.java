@@ -873,7 +873,17 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     new com.ygocraft.core.protocol.Message.MillenniumAction(com.ygocraft.core.protocol.Message.MillenniumOp.SLOT_CLICK, puzzle.ordinal()));
             if ((profile.millenniumEquipped() & puzzle.bit()) == 0 || !player.containerMenu.getCarried().isEmpty()) return "Puzzle non équipé";
             com.ygocraft.mod.millennium.MillenniumService.applyEffects(player);
-            if (!player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)) return "Résistance au feu absente";
+            if (player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)) return "Puzzle déchargé mais effet actif";
+            // activation : 1 Orichalque tenu au curseur, une seule fois
+            player.containerMenu.setCarried(new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.ORICHALCUM, 2));
+            com.ygocraft.mod.millennium.MillenniumService.onAction(player,
+                    new com.ygocraft.core.protocol.Message.MillenniumAction(com.ygocraft.core.protocol.Message.MillenniumOp.SLOT_CLICK, puzzle.ordinal()));
+            if ((profile.millenniumCharged() & puzzle.bit()) == 0 || player.containerMenu.getCarried().getCount() != 1) return "Activation par l'Orichalque";
+            if (!player.hasEffect(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE)) return "Résistance au feu absente après activation";
+            com.ygocraft.mod.millennium.MillenniumService.onAction(player,                     // déjà activé : l'Orichalque reste au curseur
+                    new com.ygocraft.core.protocol.Message.MillenniumAction(com.ygocraft.core.protocol.Message.MillenniumOp.SLOT_CLICK, puzzle.ordinal()));
+            if (player.containerMenu.getCarried().getCount() != 1) return "Orichalque consommé deux fois";
+            player.containerMenu.setCarried(net.minecraft.world.item.ItemStack.EMPTY);
             // pour les captures : 6 quêtes réussies, 7 objets équipés (Œil masqué pour montrer le carré gris),
             // une quête encore à réclamer
             long[] all = new long[wins.length];
@@ -885,6 +895,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 int everything = com.ygocraft.core.millennium.Millennium.ALL;
                 profile.setMillenniumMasks(everything & ~com.ygocraft.core.millennium.Millennium.Item.SCALE.bit(), everything,
                         com.ygocraft.core.millennium.Millennium.Item.EYE.bit());
+                profile.setMillenniumCharged(everything & ~com.ygocraft.core.millennium.Millennium.Item.KEY.bit());   // Clé déchargée
             } finally { profile.lock().unlock(); }
             com.ygocraft.mod.millennium.MillenniumService.sendState(player);
             com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);
@@ -922,7 +933,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             var player = server.getPlayerList().getPlayers().getFirst();
             var profile = com.ygocraft.mod.profile.ProfileManager.get().online(player.getUUID()).orElseThrow();
             profile.lock().lock();
-            try { profile.setMillenniumMasks(0, 0, 0); } finally { profile.lock().unlock(); }
+            try { profile.setMillenniumMasks(0, 0, 0); profile.setMillenniumCharged(0); } finally { profile.lock().unlock(); }
             com.ygocraft.mod.millennium.MillenniumService.applyEffects(player);
             com.ygocraft.mod.millennium.MillenniumService.sendState(player);
             com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);

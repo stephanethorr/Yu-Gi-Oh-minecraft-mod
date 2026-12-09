@@ -49,6 +49,7 @@ public final class ProfileCodec {
             mil.addProperty("claimed", p.millenniumClaimed());
             mil.addProperty("equipped", p.millenniumEquipped());
             mil.addProperty("hidden", p.millenniumHidden());
+            mil.addProperty("charged", p.millenniumCharged());
             root.add("millennium", mil);
             JsonObject coll = new JsonObject();
             p.collectionView().entrySet().stream().sorted(Map.Entry.comparingByKey())
@@ -102,6 +103,7 @@ public final class ProfileCodec {
                 if (mil.has(k)) values[st.ordinal()] = Math.max(0, mil.get(k).getAsLong());
             }
             p.addMillenniumStats(values);
+            if (mil.has("charged")) p.setMillenniumCharged(mil.get("charged").getAsInt());
             p.setMillenniumMasks(mil.has("claimed") ? mil.get("claimed").getAsInt() : 0,
                     mil.has("equipped") ? mil.get("equipped").getAsInt() : 0, mil.has("hidden") ? mil.get("hidden").getAsInt() : 0);
         }

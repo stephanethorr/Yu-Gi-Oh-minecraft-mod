@@ -798,7 +798,7 @@
   "ygocraft.millennium.show": "Shown behind you",
   "ygocraft.millennium.hide": "Hidden",
   "ygocraft.millennium.slot_hint": "Click with the item to equip it, click empty-handed to take it back",
-  "ygocraft.millennium.all_seven": "All 7 items: +10%% luck on booster rarities",
+  "ygocraft.millennium.all_seven": "All 7 items activated: +10%% luck on booster rarities",
   "ygocraft.millennium.stat.damage_dealt": "Deal 1,000,000 damage",
   "ygocraft.millennium.stat.damage_taken": "Take 1,000,000 damage",
   "ygocraft.millennium.stat.wins": "Win 100 duels",
@@ -813,5 +813,8 @@
   "ygocraft.millennium.effect.speed_ii": "Speed II",
   "ygocraft.millennium.effect.dolphins_grace": "Dolphin's Grace",
   "ygocraft.millennium.effect.water_breathing": "Water Breathing",
-  "ygocraft.millennium.rule": "Duels of at least 3 turns, against players or duelists (not training)"
+  "ygocraft.millennium.rule": "Duels of at least 3 turns, against players or duelists (not training)",
+  "ygocraft.millennium.charged": "%s is activated!",
+  "ygocraft.millennium.active": "Activated",
+  "ygocraft.millennium.uncharged": "Uncharged: click with 1 Orichalcum to activate it"
 }

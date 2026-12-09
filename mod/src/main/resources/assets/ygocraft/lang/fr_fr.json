@@ -798,7 +798,7 @@
   "ygocraft.millennium.show": "Affiché derrière toi",
   "ygocraft.millennium.hide": "Masqué",
   "ygocraft.millennium.slot_hint": "Clic avec l'objet pour l'équiper, clic vide pour le reprendre",
-  "ygocraft.millennium.all_seven": "Les 7 objets : +10 %% de chance aux raretés des boosters",
+  "ygocraft.millennium.all_seven": "Les 7 objets activés : +10 %% de chance aux raretés des boosters",
   "ygocraft.millennium.stat.damage_dealt": "Infliger 1 000 000 de dégâts",
   "ygocraft.millennium.stat.damage_taken": "Subir 1 000 000 de dégâts",
   "ygocraft.millennium.stat.wins": "Gagner 100 duels",
@@ -813,5 +813,8 @@
   "ygocraft.millennium.effect.speed_ii": "Vitesse II",
   "ygocraft.millennium.effect.dolphins_grace": "Grâce du dauphin",
   "ygocraft.millennium.effect.water_breathing": "Respiration aquatique",
-  "ygocraft.millennium.rule": "Duels d'au moins 3 tours, contre des joueurs ou des duellistes (pas l'entraînement)"
+  "ygocraft.millennium.rule": "Duels d'au moins 3 tours, contre des joueurs ou des duellistes (pas l'entraînement)",
+  "ygocraft.millennium.charged": "%s est activé !",
+  "ygocraft.millennium.active": "Activé",
+  "ygocraft.millennium.uncharged": "Déchargé : clic avec 1 Orichalque pour l'activer"
 }

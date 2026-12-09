@@ -56,9 +56,10 @@ public final class MillenniumService {
 
     private static PlayerProfile profile(ServerPlayer p) { return ProfileManager.get().online(p.getUUID()).orElse(null); }
 
+    /** Équipé et activé (Orichalque) : l'effet s'applique. */
     static boolean equipped(ServerPlayer p, Item item) {
         PlayerProfile profile = profile(p);
-        return profile != null && (profile.millenniumEquipped() & item.bit()) != 0;
+        return profile != null && Millennium.active(profile, item);
     }
 
     /** Bonus de chance aux boosters (les 7 objets équipés), 0 sinon. */
@@ -136,7 +137,10 @@ public final class MillenniumService {
         player.containerMenu.broadcastChanges();
     }
 
-    /** Emplacement vide + bon objet au curseur → équipé ; emplacement plein + curseur vide → l'objet revient au curseur. */
+    /**
+     * Emplacement vide + bon objet au curseur → équipé ; objet déchargé + Orichalque au curseur → activé (1 Orichalque,
+     * une seule fois) ; emplacement plein + curseur vide → l'objet revient au curseur.
+     */
     private static void slotClick(ServerPlayer player, PlayerProfile profile, Item item) {
         var menu = player.containerMenu;
         ItemStack carried = menu.getCarried();
@@ -150,6 +154,13 @@ public final class MillenniumService {
                 menu.setCarried(carried.isEmpty() ? ItemStack.EMPTY : carried);
                 profile.setMillenniumMasks(profile.millenniumClaimed(), eq | item.bit(), profile.millenniumHidden());
                 changed = true;
+            } else if (in && (profile.millenniumCharged() & item.bit()) == 0 && carried.getItem() == YgoItems.ORICHALCUM) {
+                carried.shrink(1);
+                menu.setCarried(carried.isEmpty() ? ItemStack.EMPTY : carried);
+                profile.setMillenniumCharged(profile.millenniumCharged() | item.bit());
+                changed = true;
+                player.sendSystemMessage(Component.translatable("ygocraft.millennium.charged",
+                        Component.translatable("item.ygocraft." + item.id)).withStyle(st -> st.withColor(0xFFD54F)));
             } else if (in && carried.isEmpty()) {
                 menu.setCarried(stack(item));
                 profile.setMillenniumMasks(profile.millenniumClaimed(), eq & ~item.bit(), profile.millenniumHidden());
@@ -183,7 +194,7 @@ public final class MillenniumService {
     public static void applyEffects(ServerPlayer p) {
         PlayerProfile profile = profile(p);
         if (profile == null) return;
-        int eq = profile.millenniumEquipped();
+        int eq = profile.millenniumEquipped() & profile.millenniumCharged();     // déchargé : pas d'effet
         for (Item item : Item.values()) {
             EffectSpec s = spec(item.effect);
             if (s == null) continue;
@@ -205,17 +216,18 @@ public final class MillenniumService {
         PlayerProfile profile = profile(p);
         if (profile == null) return;
         List<Long> stats = new ArrayList<>();
-        int claimed, equipped, hidden;
+        int claimed, equipped, hidden, charged;
         profile.lock().lock();
         try {
             for (long v : profile.millenniumStats()) stats.add(v);
             claimed = profile.millenniumClaimed();
             equipped = profile.millenniumEquipped();
             hidden = profile.millenniumHidden();
+            charged = profile.millenniumCharged();
         } finally {
             profile.lock().unlock();
         }
-        YgoNetworking.send(p, new Message.MillenniumState(stats, claimed, equipped, hidden));
+        YgoNetworking.send(p, new Message.MillenniumState(stats, claimed, equipped, hidden, charged));
     }
 
     private static Map<String, Integer> shown(MinecraftServer server) {
