@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DCR",
+  "name": {
+    "en": "Dark Crisis"
+  },
+  "release_date": "2003-12-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 106,
+  "cards": "ygocraft:cards/dcr.json",
+  "boosters": [
+    "ygocraft:dcr_classic"
+  ],
+  "cover_card": 53839837
+}

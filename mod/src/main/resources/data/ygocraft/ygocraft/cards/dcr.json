@@ -1,0 +1,2283 @@
+{
+  "format": 1,
+  "set": "DCR",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-09",
+  "cards": [
+    {
+      "id": 53839837,
+      "set_number": "DCR-000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Vampire Lord",
+        "fr": "Seigneur Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2000,
+      "def": 1500,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent: Declare 1 type of card (Monster, Spell, or Trap); your opponent sends 1 card of that type from their Deck to the GY. Once per turn, during your next Standby Phase after this card in your possession was destroyed and sent to your GY by an opponent's card effect: Special Summon this card from the GY.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire : déclarez 1 type de carte (Monstre, Magie ou Piège) ; votre adversaire envoie 1 carte de ce type depuis son Deck au Cimetière. Une fois par tour, durant votre prochaine Standby Phase après que cette carte en votre possession a été détruite et envoyée à votre Cimetière par un effet de carte de l'adversaire : Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 53839837
+      }
+    },
+    {
+      "id": 48094997,
+      "set_number": "DCR-001",
+      "rarity": "common",
+      "name": {
+        "en": "Battle Footballer",
+        "fr": "Footballeur de Combat"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 2100,
+      "text": {
+        "en": "A cyborg with high defense power. Originally it was invented for a football machine.",
+        "fr": "Cyborg doté d'un fort potentiel défensif, c'était à l'origine un robot footballeur."
+      },
+      "image": {
+        "id": 48094997
+      }
+    },
+    {
+      "id": 11987744,
+      "set_number": "DCR-002",
+      "rarity": "common",
+      "name": {
+        "en": "Nin-Ken Dog",
+        "fr": "Chien Nin-Ken"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "A Ninja dog who has mastered extreme Ninjutsu. Through hard training, it learned the technique to metamorphose into a human being.",
+        "fr": "Chien ninja possédant la parfaite maîtrise du Nin-Jitsu, il a acquis, par le biais d'un entraînement intensif, l'art de la métamorphose en être humain."
+      },
+      "image": {
+        "id": 11987744
+      }
+    },
+    {
+      "id": 47372349,
+      "set_number": "DCR-003",
+      "rarity": "common",
+      "name": {
+        "en": "Acrobat Monkey",
+        "fr": "Singe Acrobate"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "An autonomous monkey type robot which was developed with cutting-edge technology. It moves very acrobatically.",
+        "fr": "Robot autonome de type simiesque développé à l'aide d'une technologie de pointe, il se déplace d'une manière très acrobatique."
+      },
+      "image": {
+        "id": 47372349
+      }
+    },
+    {
+      "id": 85489096,
+      "set_number": "DCR-004",
+      "rarity": "common",
+      "name": {
+        "en": "Arsenal Summoner",
+        "fr": "Invocateur de l'Arsenal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "FLIP: Add 1 \"Guardian\" card from your Deck to your hand, except \"Celtic Guardian\", \"Winged Dragon, Guardian of the Fortress #1\", \"Winged Dragon, Guardian of the Fortress #2\", \"Guardian of the Labyrinth\", or \"The Reliable Guardian\".",
+        "fr": "FLIP : Ajoutez une carte \"Gardien\" (\"Gardien Celte\", \"Dragon Ailé, Gardien de la Forteresse N°1\", \"Dragon Ailé, Gardien de la Forteresse N°2\", \"Gardien du Labyrinthe\", \"Gardien Mystérieux\", \"Gardien Demi-Bouclier\", \"Trident du Dieu Gardien\", \"Sang Putride, Le Gardien des Limbes\", \"Gardien Zéro\" et \"Le Gardien Fiable\" exclus) depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 85489096
+      }
+    },
+    {
+      "id": 74367458,
+      "set_number": "DCR-005",
+      "rarity": "common",
+      "name": {
+        "en": "Guardian Elma",
+        "fr": "Gardien Elma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fairy",
+      "level": 3,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Summoned unless you control a face-up \"Butterfly Dagger - Elma\". When this card is Normal or Special Summoned: You can target 1 appropriate Equip Spell Card in your Graveyard; equip that target to this card.",
+        "fr": "Non Invocable sauf si vous contrôlez \"Elma - Dague Papillon\" face recto. Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler 1 Carte Magie d'Équipement appropriée dans votre Cimetière ; équipez la cible à cette carte."
+      },
+      "image": {
+        "id": 74367458
+      }
+    },
+    {
+      "id": 10755153,
+      "set_number": "DCR-006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Guardian Ceal",
+        "fr": "Gardien Ceal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1700,
+      "def": 1400,
+      "text": {
+        "en": "Cannot be Summoned unless you control a face-up \"Shooting Star Bow - Ceal\". You can send 1 Equip Spell Card you control that is equipped to this card to the Graveyard to target 1 monster your opponent controls; destroy that target.",
+        "fr": "Non Invocable sauf si vous contrôlez \"Ceal - Arc d'Étoile Filante\" face recto. Vous pouvez envoyer 1 Carte Magie d'Équipement que vous contrôlez équipée à cette carte au Cimetière pour cibler 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 10755153
+      }
+    },
+    {
+      "id": 47150851,
+      "set_number": "DCR-007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Guardian Grarl",
+        "fr": "Gardien Grarl"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 5,
+      "atk": 2500,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Summoned unless you control a face-up \"Gravity Axe - Grarl\". If this is the only card in your hand, you can Special Summon it (from your hand).",
+        "fr": "Non Invocable sauf si vous contrôlez \"Grarl - Hache Gravitationnelle\" face recto. Si c'est la seule carte dans votre main, vous pouvez l'Invoquer Spécialement (depuis votre main)."
+      },
+      "image": {
+        "id": 47150851
+      }
+    },
+    {
+      "id": 73544866,
+      "set_number": "DCR-008",
+      "rarity": "rare",
+      "name": {
+        "en": "Guardian Baou",
+        "fr": "Gardien Baou"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 800,
+      "def": 400,
+      "text": {
+        "en": "Cannot be Summoned unless you control a face-up \"Wicked-Breaking Flamberge - Baou\". When this card destroys an opponent's monster by battle and sends it to the Graveyard: It gains 1000 ATK. Negate the effects of monsters destroyed by battle with this card.",
+        "fr": "Non Invocable sauf si vous contrôlez \"Baou - Flamberge Destructrice des Nuisibles\" face recto. Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : elle gagne 1000 ATK. Annulez les effets des monstres détruits au combat avec cette carte."
+      },
+      "image": {
+        "id": 73544866
+      }
+    },
+    {
+      "id": 9633505,
+      "set_number": "DCR-009",
+      "rarity": "common",
+      "name": {
+        "en": "Guardian Kay'est",
+        "fr": "Gardien Kay'est"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Summoned unless you control a face-up \"Rod of Silence - Kay'est\". This card is unaffected by Spell effects and cannot be targeted for attacks, but does not prevent your opponent from attacking you directly.",
+        "fr": "Non Invocable sauf si vous contrôlez \"Kay'est - Bâton de Silence\" face recto. Cette carte n'est pas affectée par les effets de Magie et ne peut pas être ciblée par des attaques, mais elle n'empêche pas votre adversaire de vous attaquer directement."
+      },
+      "image": {
+        "id": 9633505
+      }
+    },
+    {
+      "id": 46037213,
+      "set_number": "DCR-010",
+      "rarity": "rare",
+      "name": {
+        "en": "Guardian Tryce",
+        "fr": "Gardien Tryce"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 5,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "Cannot be Summoned unless you control a face-up \"Twin Swords of Flashing Light - Tryce\". When this card is destroyed and sent to the Graveyard: Special Summon the monster from the Graveyard that was used for its Tribute Summon.",
+        "fr": "Non Invocable sauf si vous contrôlez \"Tryce - Épées Jumelles aux Éclats Lumineux\" face recto. Lorsque cette carte est détruite et envoyée au Cimetière : Invoquez Spécialement depuis le Cimetière le monstre qui a été utilisé pour son Invocation Sacrifice."
+      },
+      "image": {
+        "id": 46037213
+      }
+    },
+    {
+      "id": 39978267,
+      "set_number": "DCR-011",
+      "rarity": "short_print",
+      "name": {
+        "en": "Cyber Raider",
+        "fr": "Cyber Maraudeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Summoned: Activate 1 of these effects.\r\n● Target 1 Equip Card on the field; destroy that target.\r\n● Target 1 Equip Card on the field; equip that target to this card.",
+        "fr": "Si cette carte est Invoquée : activez 1 de ces effets.\n●Ciblez 1 Carte d'Équipement sur le Terrain ; détruisez la cible.\n●Ciblez 1 Carte d'Équipement sur le Terrain ; équipez la cible à cette carte."
+      },
+      "image": {
+        "id": 39978267
+      }
+    },
+    {
+      "id": 2851070,
+      "set_number": "DCR-012",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Reflect Bounder",
+        "fr": "Reflect Bounder"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "Before damage calculation, if this card is being attacked by an opponent's monster, and was in face-up Attack Position at the start of the Damage Step: Inflict damage to your opponent equal to the attacking monster's ATK. If you do, after damage calculation: Destroy this card.",
+        "fr": "Avant le calcul des dommages, si cette carte est attaquée par un monstre de votre adversaire et était en Position d'Attaque face recto au début de la Damage Step : infligez des dommages à votre adversaire égaux à l'ATK du monstre attaquant. Si vous le faites, après le calcul des dommages : détruisez cette carte."
+      },
+      "image": {
+        "id": 2851070
+      }
+    },
+    {
+      "id": 90790253,
+      "set_number": "DCR-013",
+      "rarity": "common",
+      "name": {
+        "en": "Little-Winguard",
+        "fr": "Petit Guerrier Ailé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn, during your End Phase: You can change the battle position of this card.",
+        "fr": "Une fois par tour, durant votre End Phase : vous pouvez changer la position de combat de cette carte."
+      },
+      "image": {
+        "id": 90790253
+      }
+    },
+    {
+      "id": 81985784,
+      "set_number": "DCR-014",
+      "rarity": "rare",
+      "name": {
+        "en": "Des Feral Imp",
+        "fr": "Lutin Sauvage Des"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "FLIP: Target 1 card in your Graveyard; shuffle that target into the Deck.",
+        "fr": "FLIP : Ciblez 1 carte dans votre Cimetière ; mélangez la cible dans le Deck."
+      },
+      "image": {
+        "id": 81985784
+      }
+    },
+    {
+      "id": 50939127,
+      "set_number": "DCR-015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Different Dimension Dragon",
+        "fr": "Dragon Extra-Dimensionnel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "This card cannot be destroyed by Spell/Trap effects that do not target it. This card cannot be destroyed by battle with a monster that has 1900 or less ATK.",
+        "fr": "Cette carte ne peut pas être détruite par l'effet d'une Carte Magie ou Piège qui ne la cible pas. Cette carte ne peut pas être détruite au combat contre un monstre avec une ATK de 1900 ou moins."
+      },
+      "image": {
+        "id": 50939127
+      }
+    },
+    {
+      "id": 86327225,
+      "set_number": "DCR-016",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Shinato, King of a Higher Plane",
+        "fr": "Shinato, Roi d'un Plan Supérieur"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 3300,
+      "def": 3000,
+      "text": {
+        "en": "This card can only be Ritual Summoned with the Ritual Spell Card, \"Shinato's Ark\". You must also Tribute monsters whose total Levels equal 8 or more from the field or your hand. When this card destroys a Defense Position monster and sends it to the Graveyard as a result of battle, inflict damage to your opponent's Life Points equal to the original ATK of the destroyed monster.",
+        "fr": "Cette carte ne peut être Invoquée que par Invocation Rituelle avec la Carte Magie Rituelle, \"Arche de Shinato\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 8 ou plus du Terrain ou de votre main. Lorsque cette carte détruit un monstre en Position de Défense et l'envoie au Cimetière à l'issue d'un combat, infligez des dommages aux Life Points de votre adversaire égaux à l'ATK d'origine du monstre détruit."
+      },
+      "image": {
+        "id": 86327225
+      }
+    },
+    {
+      "id": 13722870,
+      "set_number": "DCR-017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Flare Knight",
+        "fr": "Chevalier du Flamboiement des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        46986414,
+        45231177
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 800,
+      "text": {
+        "en": "\"Dark Magician\" + \"Flame Swordsman\"\nYou take no Battle Damage from battles involving this card. When this card is destroyed by battle and sent to the Graveyard: Special Summon 1 \"Mirage Knight\" from your hand or Deck.",
+        "fr": "\"Magicien Sombre\" + \"Spadassin des Flammes\"\nVous ne recevez aucun dommage de combat de combats impliquant cette carte. Lorsque cette carte est détruite au combat et envoyée au Cimetière : Invoquez Spécialement 1 \"Chevalier Mirage\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 13722870
+      }
+    },
+    {
+      "id": 49217579,
+      "set_number": "DCR-018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mirage Knight",
+        "fr": "Chevalier Mirage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Dark Flare Knight\" and cannot be Special Summoned by other ways. During damage calculation only, this card gains ATK equal to the original ATK of the opponent's monster it is battling. During the End Phase of a turn this card attacked or was attacked: Banish this card.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement avec \"Chevalier du Flamboiement des Ténèbres\" et non Invocable Spécialement autrement. Durant le calcul des dommages uniquement, cette carte gagne une ATK égale à l'ATK d'origine du monstre de votre adversaire qu'elle combat. Durant la End Phase d'un tour où cette carte a attaqué ou a été attaquée : bannissez cette carte."
+      },
+      "image": {
+        "id": 49217579
+      }
+    },
+    {
+      "id": 85605684,
+      "set_number": "DCR-019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Berserk Dragon",
+        "fr": "Dragon Furieux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 8,
+      "atk": 3500,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"A Deal with Dark Ruler\" and cannot be Special Summoned by other ways. This card can attack all monsters your opponent controls once each. During each of your End Phases, this card loses 500 ATK.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement avec \"Accord avec le Maître des Ténèbres\" et non Invocable Spécialement autrement. Cette carte peut attaquer une fois chacun des monstres contrôlés par votre adversaire. Durant chacune de vos End Phases, cette carte perd 500 ATK."
+      },
+      "image": {
+        "id": 85605684
+      }
+    },
+    {
+      "id": 12600382,
+      "set_number": "DCR-020",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Exodia Necross",
+        "fr": "Éxodia Necross"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Contract with Exodia\", and cannot be Special Summoned by other ways. Cannot be destroyed by battle or Spell/Trap effect. Once per turn, during your Standby Phase: This card gains 500 ATK. Destroy this card unless all 5 of these cards are in your Graveyard - \"Exodia the Forbidden One\", \"Right Arm of the Forbidden One\", \"Left Arm of the Forbidden One\", \"Right Leg of the Forbidden One\" and \"Left Leg of the Forbidden One\".",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Contrat avec Éxodia\" et non Invocable Spécialement autrement. Non destructible ni au combat ni par des effets de Magie/Piège. Une fois par tour, durant votre Standby Phase : cette carte gagne 500 ATK. Détruisez cette carte sauf si toutes ces 5 cartes sont dans votre Cimetière - \"Éxodia l'Interdit\", \"Bras Droit de l'Interdit\", \"Bras Gauche de l'Interdit\", \"Jambe Droite de l'Interdit\" et \"Jambe Gauche de l'Interdit\"."
+      },
+      "image": {
+        "id": 12600382
+      }
+    },
+    {
+      "id": 9817927,
+      "set_number": "DCR-021",
+      "rarity": "common",
+      "name": {
+        "en": "Gyaku-Gire Panda",
+        "fr": "Panda Gyaku-Gire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "Increase the ATK of this card by 500 points for each monster on your opponent's side of the field. When this card attacks with an ATK that is higher than the DEF of your opponent's Defense Position monster, inflict the difference as Battle Damage to your opponent's Life Points.",
+        "fr": "Augmentez l'ATK de cette carte de 500 points pour chaque monstre sur le Terrain de votre adversaire. Lorsque cette carte attaque avec une ATK supérieure à la DEF du monstre en Position de Défense, infligez la différence aux Life Points de votre adversaire en tant que dommages de combat."
+      },
+      "image": {
+        "id": 9817927
+      }
+    },
+    {
+      "id": 35215622,
+      "set_number": "DCR-022",
+      "rarity": "common",
+      "name": {
+        "en": "Blindly Loyal Goblin",
+        "fr": "Gobelin à la Loyauté Parfaite"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "As long as this card remains face-up on the field, control of this card cannot switch.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, le contrôle de cette carte ne peut pas changer."
+      },
+      "image": {
+        "id": 35215622
+      }
+    },
+    {
+      "id": 71200730,
+      "set_number": "DCR-023",
+      "rarity": "short_print",
+      "name": {
+        "en": "Despair from the Dark",
+        "fr": "Désespoir des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 8,
+      "atk": 2800,
+      "def": 3000,
+      "text": {
+        "en": "If this card is sent from your hand or Deck to your GY by an opponent's card effect: Special Summon this card.",
+        "fr": "Si cette carte est envoyée depuis votre main ou Deck à votre Cimetière par un effet de carte de l'adversaire : Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 71200730
+      }
+    },
+    {
+      "id": 8794435,
+      "set_number": "DCR-024",
+      "rarity": "short_print",
+      "name": {
+        "en": "Maju Garzett",
+        "fr": "Maju Garzett"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "The ATK of this card becomes equal to the combined original ATK of the 2 monsters you Tributed for the Tribute Summon of this card.",
+        "fr": "L'ATK de cette carte devient égale à la somme des ATK originales des 2 monstres que vous avez sacrifié pour l'Invocation Sacrifice de cette carte."
+      },
+      "image": {
+        "id": 8794435
+      }
+    },
+    {
+      "id": 34193084,
+      "set_number": "DCR-025",
+      "rarity": "rare",
+      "name": {
+        "en": "Fear from the Dark",
+        "fr": "Crainte des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "When this card is sent from your hand or Deck to your Graveyard by an opponent's card effect: Special Summon this card.",
+        "fr": "Lorsque cette carte est envoyée depuis votre main ou Deck à votre Cimetière par un effet de carte de votre adversaire : Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 34193084
+      }
+    },
+    {
+      "id": 61587183,
+      "set_number": "DCR-026",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Scorpion - Chick the Yellow",
+        "fr": "Chick le Jaune - Scorpion Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent, you can activate 1 of these effects:\n● Target 1 card on the field; return that target to the hand.\n● Look at the top card of their Deck, then return it to the top or bottom of the Deck.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire, vous pouvez activer 1 de ces effets :\n ●Ciblez 1 carte sur le Terrain ; renvoyez la cible à la main.\n ●Regardez la carte du dessus de son Deck, puis renvoyez-la au-dessus ou au-dessous du Deck."
+      },
+      "image": {
+        "id": 61587183
+      }
+    },
+    {
+      "id": 7572887,
+      "set_number": "DCR-027",
+      "rarity": "super_rare",
+      "name": {
+        "en": "D.D. Warrior Lady",
+        "fr": "Dame Guerrière D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "After damage calculation, when this card battles an opponent's monster: You can banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte combat un monstre de l'adversaire : vous pouvez bannir le monstre, et aussi, bannissez cette carte."
+      },
+      "image": {
+        "id": 7572887
+      }
+    },
+    {
+      "id": 33977496,
+      "set_number": "DCR-028",
+      "rarity": "common",
+      "name": {
+        "en": "Thousand Needles",
+        "fr": "Mille Aiguilles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "When this Defense Position card is attacked and if the DEF of this card is higher than the ATK of the attacking monster, destroy the attacking monster at the end of the Damage Step.",
+        "fr": "Lorsque cette carte en Position de Défense est attaquée et que l'ATK du monstre attaquant est inférieure à la DEF de cette carte, détruisez le monstre attaquant à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 33977496
+      }
+    },
+    {
+      "id": 60365591,
+      "set_number": "DCR-029",
+      "rarity": "common",
+      "name": {
+        "en": "Shinato's Ark",
+        "fr": "Arche de Shinato"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Shinato, King of a Higher Plane\". You must also Tribute monsters whose total Levels equal 8 or more from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire l'Invocation Rituelle de \"Shinato, Roi d'un Plan Supérieur\". Vous devez également sacrifier un nombre de monstres dont le total cumulé de Niveaux est de 8 ou plus de votre main ou de votre terrain."
+      },
+      "image": {
+        "id": 60365591
+      }
+    },
+    {
+      "id": 6850209,
+      "set_number": "DCR-030",
+      "rarity": "common",
+      "name": {
+        "en": "A Deal with Dark Ruler",
+        "fr": "Accord avec le Maître des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "(This card is always treated as an \"Archfiend\" card.)\nIf a Level 8 or higher monster under your control was sent to the Graveyard this turn: Special Summon 1 \"Berserk Dragon\" from your hand or Deck.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nSi un monstre de min. Niveau 8 sous votre contrôle a été envoyé au Cimetière ce tour : Invoquez Spécialement 1 \"Dragon Furieux\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 6850209
+      }
+    },
+    {
+      "id": 33244944,
+      "set_number": "DCR-031",
+      "rarity": "common",
+      "name": {
+        "en": "Contract with Exodia",
+        "fr": "Contrat avec Éxodia"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you have all 5 of \"Exodia the Forbidden One\", \"Right Arm of the Forbidden One\", \"Left Arm of the Forbidden One\", \"Right Leg of the Forbidden One\", and \"Left Leg of the Forbidden One\" in your Graveyard: Special Summon 1 \"Exodia Necross\" from your hand.",
+        "fr": "Si vous avez tous les 5 \"Éxodia l'Interdit\", \"Bras Droit de l'Interdit\", \"Bras Gauche de l'Interdit\", \"Jambe Droite de l'Interdit\" et \"Jambe Gauche de l'Interdit\" dans votre Cimetière : Invoquez Spécialement 1 \"Éxodia Necross\" depuis votre main."
+      },
+      "image": {
+        "id": 33244944
+      }
+    },
+    {
+      "id": 69243953,
+      "set_number": "DCR-032",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Butterfly Dagger - Elma",
+        "fr": "Elma - Dague Papillon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 300 ATK. When this card is destroyed and sent to the Graveyard while equipped: You can return this card to the hand.",
+        "fr": "Le monstre équipé gagne 300 ATK. Lorsque cette carte est détruite et envoyée au Cimetière tant qu'elle était équipée : vous pouvez renvoyer cette carte à la main."
+      },
+      "image": {
+        "id": 69243953
+      }
+    },
+    {
+      "id": 95638658,
+      "set_number": "DCR-033",
+      "rarity": "common",
+      "name": {
+        "en": "Shooting Star Bow - Ceal",
+        "fr": "Ceal - Arc d'Étoile Filante"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster loses 1000 ATK, but it can attack your opponent directly.",
+        "fr": "Le monstre équipé perd 1000 ATK, mais il peut attaquer directement votre adversaire."
+      },
+      "image": {
+        "id": 95638658
+      }
+    },
+    {
+      "id": 32022366,
+      "set_number": "DCR-034",
+      "rarity": "common",
+      "name": {
+        "en": "Gravity Axe - Grarl",
+        "fr": "Grarl - Hache Gravitationnelle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK. Monsters your opponent controls cannot change their battle positions.",
+        "fr": "Le monstre équipé gagne 500 ATK. Les monstres contrôlés par votre adversaire ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 32022366
+      }
+    },
+    {
+      "id": 68427465,
+      "set_number": "DCR-035",
+      "rarity": "rare",
+      "name": {
+        "en": "Wicked-Breaking Flamberge - Baou",
+        "fr": "Baou - Flamberge Destructrice des Nuisibles"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Send 1 card from your hand to the GY, then target 1 monster on the field; equip this card to that target. It gains 500 ATK. Negate the effects of opponent's monsters destroyed by battle with the equipped monster.",
+        "fr": "Envoyez 1 carte depuis votre main au Cimetière, puis ciblez 1 monstre sur le Terrain ; équipez cette carte à la cible. Il gagne 500 ATK. Annulez les effets des monstres de l'adversaire détruits au combat avec le monstre équipé."
+      },
+      "image": {
+        "id": 68427465
+      }
+    },
+    {
+      "id": 95515060,
+      "set_number": "DCR-036",
+      "rarity": "common",
+      "name": {
+        "en": "Rod of Silence - Kay'est",
+        "fr": "Kay'est - Bâton de Silence"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 DEF. Negate other Spell effects that target the equipped monster, and if you do, destroy that Spell Card.",
+        "fr": "Le monstre équipé gagne 500 DEF. Annulez les autres effets de Magie qui ciblent le monstre équipé, et si vous le faites, détruisez la Carte Magie."
+      },
+      "image": {
+        "id": 95515060
+      }
+    },
+    {
+      "id": 21900719,
+      "set_number": "DCR-037",
+      "rarity": "common",
+      "name": {
+        "en": "Twin Swords of Flashing Light - Tryce",
+        "fr": "Tryce - Épées Jumelles aux Éclats Lumineux"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Send 1 card from your hand to the Graveyard; equip this card to a monster. It loses 500 ATK, but it can make a second attack during each Battle Phase.",
+        "fr": "Envoyez 1 carte depuis votre main au Cimetière ; équipez cette carte à un monstre. Il perd 500 ATK, mais durant chaque Battle Phase, il peut attaquer une seconde fois."
+      },
+      "image": {
+        "id": 21900719
+      }
+    },
+    {
+      "id": 68304813,
+      "set_number": "DCR-038",
+      "rarity": "common",
+      "name": {
+        "en": "Precious Cards from Beyond",
+        "fr": "Précieuses Cartes de l'Au-Delà"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When you Tribute Summon a monster using 2 or more Tributes: Draw 2 cards.",
+        "fr": "Lorsque vous Invoquez par Sacrifice un monstre en utilisant min. 2 Sacrifices : piochez 2 cartes."
+      },
+      "image": {
+        "id": 68304813
+      }
+    },
+    {
+      "id": 94793422,
+      "set_number": "DCR-039",
+      "rarity": "common",
+      "name": {
+        "en": "Rod of the Mind's Eye",
+        "fr": "Baguette de l'Oeil de l'Esprit"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "If a monster equipped with this card inflicts Battle Damage to your opponent, the damage becomes 1000 points.",
+        "fr": "Si un monstre équipé avec cette carte inflige des dommages de combat à votre adversaire, le montant des dommages devient 1000 points."
+      },
+      "image": {
+        "id": 94793422
+      }
+    },
+    {
+      "id": 20188127,
+      "set_number": "DCR-040",
+      "rarity": "common",
+      "name": {
+        "en": "Fairy of the Spring",
+        "fr": "Faérie du Printemps"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Equip Spell Card in your Graveyard; add that target to your hand. That Equip Spell Card cannot be activated this turn.",
+        "fr": "Ciblez 1 Carte Magie d'Équipement dans votre Cimetière ; ajoutez la cible à votre main. La Carte Magie d'Équipement ne peut pas être activée ce tour."
+      },
+      "image": {
+        "id": 20188127
+      }
+    },
+    {
+      "id": 57182235,
+      "set_number": "DCR-041",
+      "rarity": "common",
+      "name": {
+        "en": "Token Thanksgiving",
+        "fr": "Jeton d'Action de Grâce"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all tokens on the field. Increase your Life Points by the number of tokens destroyed x 800 points.",
+        "fr": "Détruisez tous les jetons sur le Terrain. Augmentez vos life Points du nombre de jetons détruits x 800 points."
+      },
+      "image": {
+        "id": 57182235
+      }
+    },
+    {
+      "id": 93671934,
+      "set_number": "DCR-042",
+      "rarity": "common",
+      "name": {
+        "en": "Morale Boost",
+        "fr": "Hausse du Moral"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a player equips an Equip Spell Card, increase the Life Points of the controller of that Equip Spell Card by 1000 points. Each time an Equip Spell Card is removed from the field, the controller of that Equip Spell Card takes 1000 points of damage.",
+        "fr": "A chaque fois qu'un joueur équipe une Carte Magie d'Équipement, augmentez les Life Points du contrôleur de cette Carte Magie d'Équipement de 1000 points. A chaque fois qu'une Carte Magie d'Équipement est retirée du Terrain, le contrôleur de cette Carte Magie d'Équipement reçoit 1000 points de dommages."
+      },
+      "image": {
+        "id": 93671934
+      }
+    },
+    {
+      "id": 20065549,
+      "set_number": "DCR-043",
+      "rarity": "common",
+      "name": {
+        "en": "Non-Spellcasting Area",
+        "fr": "Zone de Neutralisation des Sorts"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "All face-up monsters, except for Effect Monsters, are unaffected by other Spell effects.",
+        "fr": "Tous les monstres (Monstres à Effet exclus) face recto sur le Terrain ne sont pas affectés par d'autres effets de Magie."
+      },
+      "image": {
+        "id": 20065549
+      }
+    },
+    {
+      "id": 56460688,
+      "set_number": "DCR-044",
+      "rarity": "rare",
+      "name": {
+        "en": "Different Dimension Gate",
+        "fr": "Barrière vers une Autre Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster on each side of the field; banish those targets. When this card is destroyed and sent to the Graveyard: Return those banished monsters to the field in the same battle positions they were in.",
+        "fr": "Activez cette carte en ciblant 1 monstre sur chaque Terrain ; bannissez les cibles. Lorsque cette carte est détruite et envoyée au Cimetière : renvoyez ces monstres bannis sur le Terrain dans la même position de combat où ils étaient."
+      },
+      "image": {
+        "id": 56460688
+      }
+    },
+    {
+      "id": 52503575,
+      "set_number": "DCR-045",
+      "rarity": "common",
+      "name": {
+        "en": "Final Attack Orders",
+        "fr": "Derniers Ordres de Combat"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "All face-up monsters on the field are changed to Attack Position and their battle positions cannot be changed.",
+        "fr": "Tous les monstres face recto sur le Terrain sont changés en Position d'Attaque et leur position de combat ne peut pas être changée."
+      },
+      "image": {
+        "id": 52503575
+      }
+    },
+    {
+      "id": 92854392,
+      "set_number": "DCR-046",
+      "rarity": "common",
+      "name": {
+        "en": "Staunch Defender",
+        "fr": "Défenseur Résolu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You can only activate this card when your opponent declares an attack. Select 1 face-up monster on your side of the field. During this turn, your opponent can only designate the selected monster as an attack target and your opponent must attack the selected monster with all face-up monsters.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque votre adversaire déclare une attaque. Sélectionnez 1 monstre face recto sur votre Terrain. Durant ce tour, votre adversaire ne peut désigner le monstre sélectionné que comme cible d'une attaque et votre adversaire doit attaquer le monstre sélectionné avec tous les monstres face recto."
+      },
+      "image": {
+        "id": 92854392
+      }
+    },
+    {
+      "id": 29843091,
+      "set_number": "DCR-047",
+      "rarity": "short_print",
+      "name": {
+        "en": "Ojama Trio",
+        "fr": "Trio Ojama"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 3 \"Ojama Tokens\" (Beast-Type/LIGHT/Level 2/ATK 0/DEF 1000) to your opponent's field in Defense Position. They cannot be Tributed for a Tribute Summon, and each time 1 is destroyed, its controller takes 300 damage.",
+        "fr": "Invoquez Spécialement 3 \"Jeton Ojama\" (Type Bête/LUMIÈRE/Niveau 2/ATK 0/DEF 1000) sur le Terrain de votre adversaire en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice, et chaque fois qu'1 est détruit, son contrôleur reçoit 300 points de dommages."
+      },
+      "image": {
+        "id": 29843091
+      }
+    },
+    {
+      "id": 55348096,
+      "set_number": "DCR-048",
+      "rarity": "common",
+      "name": {
+        "en": "Arsenal Robber",
+        "fr": "Voleur de l'Arsenal"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Your opponent selects 1 Equip Spell Card from his/her Deck and sends it to the Graveyard.",
+        "fr": "Votre adversaire sélectionne 1 Carte Magie d'Équipement de son Deck et l'envoie au Cimetière."
+      },
+      "image": {
+        "id": 55348096
+      }
+    },
+    {
+      "id": 82732705,
+      "set_number": "DCR-049",
+      "rarity": "rare",
+      "name": {
+        "en": "Skill Drain",
+        "fr": "Absorption de Compétence"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate by paying 1000 LP. Negate the effects of all face-up monsters while they are face-up on the field (but their effects can still be activated).",
+        "fr": "Activez cette carte en payant 1000 LP. Annulez les effets de tous les monstres face recto tant qu'ils sont face recto sur le Terrain (mais leurs effets peuvent toujours être activés)."
+      },
+      "image": {
+        "id": 82732705
+      }
+    },
+    {
+      "id": 28121403,
+      "set_number": "DCR-050",
+      "rarity": "common",
+      "name": {
+        "en": "Really Eternal Rest",
+        "fr": "Repos Définitivement Éternel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Destroy all monsters equipped with an Equip Card(s).",
+        "fr": "Détruisez tous les monstres équipés avec une ou plusieurs Cartes d'Équipement."
+      },
+      "image": {
+        "id": 28121403
+      }
+    },
+    {
+      "id": 52824910,
+      "set_number": "DCR-051",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Kaiser Glider",
+        "fr": "Planeur du Kaiser"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 2200,
+      "text": {
+        "en": "Cannot be destroyed by battle with a monster that has the same ATK. If this card is destroyed and sent to the Graveyard: Target 1 monster on the field; return that target to the hand.",
+        "fr": "Non destructible au combat avec un monstre qui a la même ATK. Si cette carte est détruite et envoyée au Cimetière : ciblez 1 monstre sur le Terrain ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 52824910
+      }
+    },
+    {
+      "id": 36261276,
+      "set_number": "DCR-052",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Interdimensional Matter Transporter",
+        "fr": "Transporteur Interdimensionel de Matière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; banish that target until the End Phase.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la End Phase, bannissez la cible."
+      },
+      "image": {
+        "id": 36261276
+      }
+    },
+    {
+      "id": 23265313,
+      "set_number": "DCR-053",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cost Down",
+        "fr": "Ristourne"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; for the rest of this turn, reduce the Levels of all monsters in your hand by 2 (even after they are Summoned).",
+        "fr": "Défaussez 1 carte ; le reste de ce tour, réduisez le Niveau de tous les monstres dans votre main de 2 (même après qu'ils sont Invoqués)."
+      },
+      "image": {
+        "id": 23265313
+      }
+    },
+    {
+      "id": 49003308,
+      "set_number": "DCR-054",
+      "rarity": "common",
+      "name": {
+        "en": "Gagagigo",
+        "fr": "Gagagigo"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1850,
+      "def": 1000,
+      "text": {
+        "en": "This young evildoer used to have an evil heart, but by meeting a special person, he discovered justice.",
+        "fr": "Ce jeune infâme, dont le cœur était particulièrement maléfique, a découvert la justice en rencontrant une personne un peu particulière."
+      },
+      "image": {
+        "id": 49003308
+      }
+    },
+    {
+      "id": 86498013,
+      "set_number": "DCR-055",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Trainer",
+        "fr": "Entraîneur D.D."
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "A poor goblin that was sucked into a different dimension. However, he's doing his best with his new destiny.",
+        "fr": "Pauvre Gobelin aspiré dans une autre dimension, il fait son possible pour s'adapter à sa nouvelle vie."
+      },
+      "image": {
+        "id": 86498013
+      }
+    },
+    {
+      "id": 12482652,
+      "set_number": "DCR-056",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama Green",
+        "fr": "Ojama Vert"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "He's one of the Ojama Trio. It's said that he butts in by any means necessary. It's also said that when the three are together, something happens.",
+        "fr": "Un membre du trio Ojama, qui a la réputation de se mêler de tout et par tous les moyens. Il est dit également que lorsque les trois sont réunis, il se passe toujours quelque chose."
+      },
+      "image": {
+        "id": 12482652
+      }
+    },
+    {
+      "id": 49881766,
+      "set_number": "DCR-057",
+      "rarity": "rare",
+      "name": {
+        "en": "Archfiend Soldier",
+        "fr": "Archdémon Soldat"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 1500,
+      "text": {
+        "en": "An expert at battle who belongs to a crack diabolical unit. He's famous because he always gets the job done.",
+        "fr": "Expert en combat qui appartient à une unité d'élite diabolique, il est réputé pour toujours mener à bien les missions qui lui sont confiées."
+      },
+      "image": {
+        "id": 49881766
+      }
+    },
+    {
+      "id": 75375465,
+      "set_number": "DCR-058",
+      "rarity": "common",
+      "name": {
+        "en": "Pandemonium Watchbear",
+        "fr": "Ours de Garde du Pandémonium"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1800,
+      "text": {
+        "en": "As long as this card remains face-up on your side of the field, \"Pandemonium\" on your side of the field is not destroyed by your opponent's card effects.",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, \"Pandémonium\" sur votre Terrain est détruit par les effets des cartes de votre adversaire."
+      },
+      "image": {
+        "id": 75375465
+      }
+    },
+    {
+      "id": 11760174,
+      "set_number": "DCR-059",
+      "rarity": "common",
+      "name": {
+        "en": "Sasuke Samurai #2",
+        "fr": "Samouraï Sasuke N°2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "Once per turn, during your Main Phase, you can pay 800 Life Points. If you do this, until the End Phase, Spell and Trap Cards cannot be activated.",
+        "fr": "Payez 800 Life Points. Jusqu'à la End Phase, les Cartes Magie et Piège ne peuvent pas être activées."
+      },
+      "image": {
+        "id": 11760174
+      }
+    },
+    {
+      "id": 48768179,
+      "set_number": "DCR-060",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Scorpion - Gorg the Strong",
+        "fr": "Gorg le Fort - Scorpion Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent, you can activate 1 of these effects:\n● Target 1 monster your opponent controls; return that target to the top of the Deck.\n● Send the top card of their Deck to the Graveyard.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire, vous pouvez activer 1 de ces effets :\n●Ciblez 1 monstre contrôlé par votre adversaire ; renvoyez la cible au-dessus du Deck.\n●Envoyez la carte du dessus de son Deck au Cimetière."
+      },
+      "image": {
+        "id": 48768179
+      }
+    },
+    {
+      "id": 74153887,
+      "set_number": "DCR-061",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Scorpion - Meanae the Thorn",
+        "fr": "Meanae l'Épineux - Scorpion Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent, you can activate 1 of these effects:\n● Add 1 \"Dark Scorpion\" card from your Deck to your hand.\n● Target 1 \"Dark Scorpion\" card in your Graveyard; add that target to your hand.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire, vous pouvez activer 1 de ces effets :\n●Ajoutez 1 carte \"Scorpion Noir\" depuis votre Deck à votre main.\n●Ciblez 1 carte \"Scorpion Noir\" dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 74153887
+      }
+    },
+    {
+      "id": 11548522,
+      "set_number": "DCR-062",
+      "rarity": "short_print",
+      "name": {
+        "en": "Outstanding Dog Marron",
+        "fr": "Chien Marron Exceptionnel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "When this card is sent to your Graveyard, add it to your Deck and shuffle it.",
+        "fr": "Lorsque cette carte est envoyée à votre Cimetière : mélangez-la dans votre Deck."
+      },
+      "image": {
+        "id": 11548522
+      }
+    },
+    {
+      "id": 47942531,
+      "set_number": "DCR-063",
+      "rarity": "rare",
+      "name": {
+        "en": "Great Maju Garzett",
+        "fr": "Grand Maju Garzett"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "The ATK of this card becomes twice the original ATK of 1 monster that you Tributed for the Tribute Summon of this card.",
+        "fr": "L'ATK de cette carte devient le double de l'ATK d'origine d'1 monstre sacrifié pour l'Invocation Sacrifice de cette carte."
+      },
+      "image": {
+        "id": 47942531
+      }
+    },
+    {
+      "id": 73431236,
+      "set_number": "DCR-064",
+      "rarity": "common",
+      "name": {
+        "en": "Iron Blacksmith Kotetsu",
+        "fr": "Forgeron Kotetsu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Add 1 Equip Spell from your Deck to your hand.",
+        "fr": "FLIP : Ajoutez 1 Magie d'Équipement depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73431236
+      }
+    },
+    {
+      "id": 425934,
+      "set_number": "DCR-065",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin of Greed",
+        "fr": "Gobelin Cupide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "As long as this card remains face-up on your side of the field, neither player can activate an effect by discarding from his/her hand.",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, aucun joueur ne peut activer \"l'effet d'activer en défaussant de sa main\"."
+      },
+      "image": {
+        "id": 425934
+      }
+    },
+    {
+      "id": 46820049,
+      "set_number": "DCR-066",
+      "rarity": "rare",
+      "name": {
+        "en": "Mefist the Infernal General",
+        "fr": "Mefist, le Général Abominable"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 1800,
+      "def": 1700,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage. If this card inflicts battle damage to your opponent: Make your opponent discard 1 random card.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte inflige des dommages de combat à votre adversaire : faites défausser 1 carte au hasard à votre adversaire."
+      },
+      "image": {
+        "id": 46820049
+      }
+    },
+    {
+      "id": 73219648,
+      "set_number": "DCR-067",
+      "rarity": "common",
+      "name": {
+        "en": "Vilepawn Archfiend",
+        "fr": "Pion Ignoble - Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 2,
+      "atk": 1200,
+      "def": 200,
+      "text": {
+        "en": "The controller of this card pays 500 Life Points during each of his/her Standby Phases (this is not optional). When this card is targeted by the effect of a card controlled by your opponent, when resolving the effect, roll a six-sided die. If the result is 3, negate the effect and destroy the opponent's card. As long as this card remains on the field, your opponent cannot attack any Archfiend Monster Card on your side of the field except \"Vilepawn Archfiend\".",
+        "fr": "Le contrôleur de cette carte paye 500 Life Points durant chacune de ses Standby Phases (ceci est obligatoire). Lorsque cette carte est désignée comme cible de l'effet d'une carte contrôlée par votre adversaire, lors de la résolution de l'effet, lancez un dé à six faces. Si le résultat est 3, annulez l'effet et détruisez la carte de votre adversaire. Tant que cette carte reste sur le Terrain, votre adversaire ne peut pas attaquer une Carte Monstre Archdémon excepté \"Pion Ignoble - Archdémon\"."
+      },
+      "image": {
+        "id": 73219648
+      }
+    },
+    {
+      "id": 9603356,
+      "set_number": "DCR-068",
+      "rarity": "common",
+      "name": {
+        "en": "Shadowknight Archfiend",
+        "fr": "Chevalier de l'Ombre - Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "The controller of this card pays 900 Life Points during each of his/her Standby Phases (this is not optional). When this card is targeted by the effect of a card controlled by your opponent, when resolving the effect, roll a six-sided die. If the result is 3, negate the effect and destroy the opponent's card. The Battle Damage this card inflicts to your opponent is halved.",
+        "fr": "Le contrôleur de cette carte paye 900 Life Points durant chacune de ses Standby Phases (ceci est obligatoire). Lorsque cette carte est désignée comme cible de l'effet d'une carte contrôlée par votre adversaire, lors de la résolution de l'effet, lancez un dé à six faces. Si le résultat est 3, annulez l'effet et détruisez la carte de votre adversaire. Les dommages de combat que cette carte inflige à votre adversaire sont divisés par deux."
+      },
+      "image": {
+        "id": 9603356
+      }
+    },
+    {
+      "id": 35798491,
+      "set_number": "DCR-069",
+      "rarity": "rare",
+      "name": {
+        "en": "Darkbishop Archfiend",
+        "fr": "Fou des Ténèbres - Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 3,
+      "atk": 300,
+      "def": 1400,
+      "text": {
+        "en": "The controller of this card pays 500 Life Points during each of his/her Standby Phases (this is not optional). When an Archfiend Monster Card on your side of the field is targeted by the effect of a card controlled by your opponent, when resolving the effect, roll a six-sided die. If the result is 1, 3, or 6, negate the effect and destroy the opponent's card.",
+        "fr": "Le contrôleur de cette carte paye 500 Life Points durant chacune de ses Standby Phases (ceci est obligatoire). Lorsqu'une carte monstre Archdémon sur votre Terrain est désignée comme cible de l'effet d'une carte contrôlée par votre adversaire, lors de la résolution de l'effet, lancez un dé à six faces. Si le résultat est 1, 3, ou 6, annulez l'effet et détruisez la carte de votre adversaire."
+      },
+      "image": {
+        "id": 35798491
+      }
+    },
+    {
+      "id": 72192100,
+      "set_number": "DCR-070",
+      "rarity": "common",
+      "name": {
+        "en": "Desrook Archfiend",
+        "fr": "Tour Des - Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1100,
+      "def": 1800,
+      "text": {
+        "en": "The controller of this card pays 500 Life Points during each of his/her Standby Phases (this is not optional). When this card is targeted by the effect of a card controlled by your opponent, when resolving the effect, roll a six-sided die. If the result is 3, negate the effect and destroy the opponent's card. When a \"Terrorking Archfiend\" on your side of the field is destroyed and sent to the Graveyard, you can send this card from your hand to the Graveyard to Special Summon the \"Terrorking Archfiend\".",
+        "fr": "Le contrôleur de cette carte paye 500 Life Points durant chacune de ses Standby Phases (ceci est obligatoire). Lorsque cette carte est désignée comme cible de l'effet d'une carte contrôlée par votre adversaire, lors de la résolution de l'effet, lancez un dé à six faces. Si le résultat est 3, annulez l'effet et détruisez la carte de votre adversaire. Lorsqu'un \"Roi de la Terreur - Archdémon\" sur votre Terrain est détruit et envoyé au Cimetière, vous pouvez envoyer cette carte de votre main au Cimetière pour faire l'Invocation Spéciale du \"Roi de la Terreur - Archdémon\"."
+      },
+      "image": {
+        "id": 72192100
+      }
+    },
+    {
+      "id": 8581705,
+      "set_number": "DCR-071",
+      "rarity": "rare",
+      "name": {
+        "en": "Infernalqueen Archfiend",
+        "fr": "Reine Infernale - Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 4,
+      "atk": 900,
+      "def": 1500,
+      "text": {
+        "en": "The controller of this card pays 500 Life Points during each of his/her Standby Phases (this is not optional). When this card is targeted by the effect of a card controlled by your opponent, when resolving the effect, roll a six-sided die. If the result is 2 or 5, negate the effect and destroy the opponent's card. As long as this card remains on the field, during each Standby Phase, increase the ATK of 1 Archfiend Monster Card by 1000 points until the End Phase.",
+        "fr": "Le contrôleur de cette carte paye 500 Life Points durant chacune de ses Standby Phases (ceci est obligatoire). Lorsque cette carte est désignée comme cible de l'effet d'une carte contrôlée par votre adversaire, lors de la résolution de l'effet, lancez un dé à six faces. Si le résultat est 2 ou 5, annulez l'effet et détruisez la carte de votre adversaire. Tant que cette carte reste sur le Terrain, durant chaque Standby Phase, augmentez l'ATK d'1 Carte Monstre Archdémon de 1000 points."
+      },
+      "image": {
+        "id": 8581705
+      }
+    },
+    {
+      "id": 35975813,
+      "set_number": "DCR-072",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Terrorking Archfiend",
+        "fr": "Roi de la Terreur - Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 2000,
+      "def": 1500,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Flip Summoned unless you have an Archfiend Monster Card on your side of the field. The controller of this card pays 800 Life Points during each of his/her Standby Phases (this is not optional). When this card is targeted by the effect of a card controlled by your opponent, when resolving the effect, roll a six-sided die. If the result is 2 or 5, negate the effect and destroy the opponent's card. The effects of an Effect Monster that this card destroyed as a result of battle are negated.",
+        "fr": "Vous ne pouvez faire l'Invocation Normale ou l'Invocation Flip de cette carte à moins que vous n'ayez une Carte Monstre Archdémon sur votre Terrain. Le contrôleur de cette carte paye 800 Life Points durant chacune de ses Standby Phases (ceci est obligatoire). Lorsque cette carte est désignée comme cible de l'effet d'une carte contrôlée par votre adversaire, lors de la résolution de l'effet, lancez un dé à six faces. Si le résultat est 2 ou 5, annulez l'effet et détruisez la carte de votre adversaire. L'effet d'un Monstre à Effet détruit par cette carte à l'issue d'un combat est annulé."
+      },
+      "image": {
+        "id": 35975813
+      }
+    },
+    {
+      "id": 61370518,
+      "set_number": "DCR-073",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Skull Archfiend of Lightning",
+        "fr": "Crâne Archdémon d'Éclairs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "During each of your Standby Phases, you must pay 500 Life Points (this is not optional), or this card is destroyed. Before resolving an opponent's card effect that targets this card, roll a six-sided die, negate the effect if you roll 1, 3, or 6, and if you do, destroy that card.",
+        "fr": "Durant chacune de vos Standby Phases, vous devez payer 500 Life Points (ceci est obligatoire), sinon cette carte est détruite. Lorsqu'un effet de carte de votre adversaire qui cible cette carte est résolu, lancez un dé à six faces, annulez l'effet si le résultat est 1, 3 ou 6, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 61370518
+      }
+    },
+    {
+      "id": 7369217,
+      "set_number": "DCR-074",
+      "rarity": "rare",
+      "name": {
+        "en": "Metallizing Parasite - Lunatite",
+        "fr": "Lunatite - Parasite Métallisant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 7,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Once per turn, during your Main Phase, if you control this monster on the field, you can equip it to a face-up monster on your side of the field as an Equip Spell Card, OR unequip the Union equipment and Special Summon this card in face-up Attack Position. While equipped to a monster by this card's effect, that monster will be unaffected by the effects of Spell Cards controlled by your opponent. (1 monster can only be equipped with 1 Union Monster at a time. If the monster that this card is equipped to is destroyed as a result of battle, destroy this card instead.)",
+        "fr": "Une fois par tour, durant votre Main Phase, si vous contrôlez ce monstre sur le Terrain, vous pouvez l'équiper à un monstre face recto sur votre Terrain comme une Carte Magie d'Équipement, OU libérer cet équipement Union et faire l'Invocation Spéciale de cette carte en Position d'Attaque face recto. Lorsque cette carte est équipée par l'effet de cette carte, ce monstre n'est plus affecté par les effets des Cartes Magie contrôlées par votre adversaire. (1 monstre ne peut être équipé que par 1 Monstre Union. Si le monstre équipé avec cette carte est détruit à l'issue d'un combat, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 7369217
+      }
+    },
+    {
+      "id": 34853266,
+      "set_number": "DCR-075",
+      "rarity": "rare",
+      "name": {
+        "en": "Tsukuyomi",
+        "fr": "Tsukuyomi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1100,
+      "def": 1400,
+      "text": {
+        "en": "Cannot be Special Summoned. If this card is Normal Summoned or flipped face-up: Target 1 face-up monster on the field; change that target to face-down Defense Position. Once per turn, during the End Phase, if this card was Normal Summoned or flipped face-up this turn: Return it to the hand.",
+        "fr": "Non Invocable Spécialement. Si cette carte est Invoquée Normalement ou retournée face recto : ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou retournée face recto ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 34853266
+      }
+    },
+    {
+      "id": 82108372,
+      "set_number": "DCR-076",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mudora",
+        "fr": "Mudora"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "This card gains 200 ATK for each Fairy-Type monster in your Graveyard.",
+        "fr": "Gagne 200 ATK pour chaque monstre Elfe dans votre Cimetière."
+      },
+      "image": {
+        "id": 82108372
+      }
+    },
+    {
+      "id": 80441106,
+      "set_number": "DCR-077",
+      "rarity": "common",
+      "name": {
+        "en": "Keldo",
+        "fr": "Keldo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "When this card is destroyed and sent to the Graveyard as a result of battle, select 2 cards from your opponent's Graveyard, add them to your opponent's Deck and the Deck is then shuffled.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 2 cartes dans le Cimetière de votre adversaire ; mélangez-les dans le Deck."
+      },
+      "image": {
+        "id": 80441106
+      }
+    },
+    {
+      "id": 54878498,
+      "set_number": "DCR-078",
+      "rarity": "common",
+      "name": {
+        "en": "Kelbek",
+        "fr": "Kelbek"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "A monster that attacks this card returns to the hand. Damage calculation is applied normally.",
+        "fr": "Si cette carte est attaquée par un monstre, après le calcul des dommages : renvoyez le monstre à la main."
+      },
+      "image": {
+        "id": 54878498
+      }
+    },
+    {
+      "id": 16268841,
+      "set_number": "DCR-079",
+      "rarity": "common",
+      "name": {
+        "en": "Zolga",
+        "fr": "Zolga"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "When a monster is Tribute Summoned by Tributing this card: The owner of this card gains 2000 Life Points.",
+        "fr": "Si un monstre est Invoqué par Sacrifice en Sacrifiant cette carte : gagnez 2000 LP."
+      },
+      "image": {
+        "id": 16268841
+      }
+    },
+    {
+      "id": 16135253,
+      "set_number": "DCR-080",
+      "rarity": "common",
+      "name": {
+        "en": "Agido",
+        "fr": "Agido"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "When this card is destroyed and sent to the Graveyard as a result of battle, roll a six-sided die. You can Special Summon 1 Fairy-Type monster from your Graveyard whose Level is equal to the number rolled. (If the result is 6, you can Special Summon a Level 6 or higher monster.)",
+        "fr": "Lorsque cette carte est détruite à l'issue d'un combat et envoyée au Cimetière, lancez un dé à six faces. Vous pouvez faire l'Invocation Spéciale d'1 monstre de Type Elfe depuis votre Cimetière dont le Niveau est égal au résultat du dé. (Si le résultat est 6, vous pouvez faire l'Invocation Spéciale d'un monstre de Niveau 6 ou plus.)"
+      },
+      "image": {
+        "id": 16135253
+      }
+    },
+    {
+      "id": 60258960,
+      "set_number": "DCR-081",
+      "rarity": "rare",
+      "name": {
+        "en": "Legendary Flame Lord",
+        "fr": "Seigneur de la Flamme Légendaire"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "This card can only be Ritual Summoned with the Ritual Spell Card, \"Incandescent Ordeal\". You must also Tribute monsters whose total Levels equal 7 or more from the field or your hand. Each time you or your opponent activates 1 Spell Card, put 1 Spell Counter on this card. Remove 3 Spell Counters from this card to destroy all monsters on the field except this card.",
+        "fr": "Ce monstre ne peut être Invoqué que par Invocation Rituelle avec la Carte Magie Rituelle, \"Épreuve du Feu\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 7 ou plus du Terrain ou de votre main. À chaque fois que vous ou votre adversaire activez 1 Carte Magie, mettez 1 Compteur Magie sur cette carte. Retirez 3 Compteurs Magie de cette carte pour détruire tous les monstres sur le Terrain exceptée cette carte."
+      },
+      "image": {
+        "id": 60258960
+      }
+    },
+    {
+      "id": 97642679,
+      "set_number": "DCR-082",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Master - Zorc",
+        "fr": "Zorc - Maître des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2700,
+      "def": 1500,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Contract with the Dark Master\". Once per turn: You can roll a six-sided die, then destroy all monsters your opponent controls if you roll 1 or 2, destroy 1 monster your opponent controls if you roll 3, 4 or 5, or destroy all monsters you control if you roll 6.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Contrat avec le Maître des Ténèbres\". Une fois par tour : vous pouvez lancer un dé à six faces, puis détruisez tous les monstres contrôlés par votre adversaire si le résultat est 1 ou 2, détruisez 1 monstre contrôlé par votre adversaire si le résultat est 3, 4 ou 5, ou détruisez tous les monstres que vous contrôlez si le résultat est 6."
+      },
+      "image": {
+        "id": 97642679
+      }
+    },
+    {
+      "id": 29228529,
+      "set_number": "DCR-083",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Reproduction",
+        "fr": "Duplication de Sort"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 2 Spells from your hand to the GY, then target 1 Spell in your GY; add it to your hand.",
+        "fr": "Envoyez 2 Magies depuis votre main au Cimetière, puis ciblez 1 Magie dans votre Cimetière ; ajoutez-la à votre main."
+      },
+      "image": {
+        "id": 29228529
+      }
+    },
+    {
+      "id": 16435215,
+      "set_number": "DCR-084",
+      "rarity": "common",
+      "name": {
+        "en": "Dragged Down into the Grave",
+        "fr": "Entraîné dans la Tombe"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players reveal their hands, each chooses 1 card from their opponent's hand, then you discard the chosen cards from both players' hands, then both players draw 1 card.",
+        "fr": "Chaque joueur révèle sa main, choisit 1 carte depuis la main de son adversaire, puis vous défaussez les cartes choisies depuis la main de chaque joueur, puis chaque joueur pioche 1 carte."
+      },
+      "image": {
+        "id": 16435215
+      }
+    },
+    {
+      "id": 33031674,
+      "set_number": "DCR-085",
+      "rarity": "common",
+      "name": {
+        "en": "Incandescent Ordeal",
+        "fr": "Épreuve du Feu"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Legendary Flame Lord\". You must also Tribute monsters whose total Levels equal 7 or more from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire une Invocation Rituelle de \"Seigneur de la Flamme Légendaire\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 7 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 33031674
+      }
+    },
+    {
+      "id": 69035382,
+      "set_number": "DCR-086",
+      "rarity": "rare",
+      "name": {
+        "en": "Contract with the Abyss",
+        "fr": "Contrat avec les Abysses"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card can be used to Ritual Summon any DARK Ritual Monster. You must also Tribute monsters from your hand or field whose total Levels exactly equal the Level of the Ritual Monster you Ritual Summon.",
+        "fr": "Cette carte peut être utilisée pour Invoquer Rituellement un Monstre Rituel TÉNÈBRES. Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est exactement égal au Niveau du Monstre Rituel que vous Invoquez Rituellement."
+      },
+      "image": {
+        "id": 69035382
+      }
+    },
+    {
+      "id": 96420087,
+      "set_number": "DCR-087",
+      "rarity": "common",
+      "name": {
+        "en": "Contract with the Dark Master",
+        "fr": "Contrat avec le Maître des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Dark Master - Zorc\". You must also Tribute monsters from your hand or field whose total Levels equal 8 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Zorc - Maître des Ténèbres\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 8."
+      },
+      "image": {
+        "id": 96420087
+      }
+    },
+    {
+      "id": 32919136,
+      "set_number": "DCR-088",
+      "rarity": "short_print",
+      "name": {
+        "en": "Falling Down",
+        "fr": "Effondrement"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by targeting an opponent's monster; equip this card to it. Take control of it. Destroy this card unless you control an \"Archfiend\" card. During each of your opponent's Standby Phases: You take 800 damage.",
+        "fr": "Activez cette carte en ciblant un monstre de votre adversaire ; équipez-lui cette carte. Prenez-en le contrôle. Détruisez cette carte sauf si vous contrôlez une carte \"Archdémon\". Durant chacune des Standby Phases de votre adversaire : vous recevez 800 points de dommages."
+      },
+      "image": {
+        "id": 32919136
+      }
+    },
+    {
+      "id": 69313735,
+      "set_number": "DCR-089",
+      "rarity": "common",
+      "name": {
+        "en": "Checkmate",
+        "fr": "Échec et Mat"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 1 Archfiend monster on your side of the field. During this turn, 1 \"Terrorking Archfiend\" on your side of the field can attack your opponent's Life Points directly.",
+        "fr": "Sacrifiez 1 monstre Archdémon sur votre Terrain. Durant ce tour, 1 \"Roi de la Terreur - Archdémon\" sur votre Terrain peut attaquer directement les Life Points de votre adversaire.\n"
+      },
+      "image": {
+        "id": 69313735
+      }
+    },
+    {
+      "id": 28106077,
+      "set_number": "DCR-090",
+      "rarity": "common",
+      "name": {
+        "en": "Cestus of Dagla",
+        "fr": "Cestus de Dagla"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Fairy-Type monster. It gains 500 ATK. If it inflicts battle damage to your opponent: Gain LP equal to the damage inflicted.",
+        "fr": "Équipable uniquement à un monstre Elfe. Il gagne 500 ATK. S'il inflige des dommages de combat à votre adversaire : gagnez des LP égaux aux dommages infligés."
+      },
+      "image": {
+        "id": 28106077
+      }
+    },
+    {
+      "id": 95308449,
+      "set_number": "DCR-091",
+      "rarity": "common",
+      "name": {
+        "en": "Final Countdown",
+        "fr": "Compte à Rebours Final"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 2000 Life Points. After 20 turns have passed (counting the turn you activate this card as the 1st turn), you win the Duel.",
+        "fr": "Payez 2000 Life Points. Après que 20 tours soient passés après l'activation de cette carte (en comptant le tour d'activation de cette carte comme premier tour), vous gagnez le Duel."
+      },
+      "image": {
+        "id": 95308449
+      }
+    },
+    {
+      "id": 22796548,
+      "set_number": "DCR-092",
+      "rarity": "common",
+      "name": {
+        "en": "Archfiend's Oath",
+        "fr": "Serment de l'Archdémon"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can pay 500 Life Points, then declare 1 card name; excavate the top card of your Deck, and if it is the declared card, add it to your hand. Otherwise, send it to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez payer 500 LP, puis déclarez 1 nom de carte ; dévoilez la carte du dessus de votre Deck, et si c'est la carte déclarée, ajoutez-la à votre main. Sinon, envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 22796548
+      }
+    },
+    {
+      "id": 68191243,
+      "set_number": "DCR-093",
+      "rarity": "common",
+      "name": {
+        "en": "Mustering of the Dark Scorpions",
+        "fr": "Assemblée des Scorpion Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a face-up \"Don Zaloog\": You can Special Summon any number of \"Dark Scorpion\" monsters from your hand, but only 1 copy of each.",
+        "fr": "Si vous contrôlez \"Don Zaloog\" face recto : vous pouvez Invoquer Spécialement un nombre de votre choix de monstres \"Scorpion Noir\" depuis votre main, mais uniquement 1 exemplaire de chacun."
+      },
+      "image": {
+        "id": 68191243
+      }
+    },
+    {
+      "id": 94585852,
+      "set_number": "DCR-094",
+      "rarity": "short_print",
+      "name": {
+        "en": "Pandemonium",
+        "fr": "Pandémonium"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Neither player has to pay Life Points during the Standby Phase for \"Archfiend\" monsters. Each time a player's \"Archfiend\" monster(s) is destroyed and sent to the Graveyard, except by battle, that player can add 1 \"Archfiend\" monster from their Deck to their hand that is a lower Level than the destroyed card.",
+        "fr": "Aucun joueur n'a à payer de Life Points durant la Standby Phase pour les monstres \"Archdémon\". À chaque fois qu'un monstre \"Archdémon\" d'un joueur est détruit et envoyé au Cimetière, excepté au combat, ce joueur peut ajouter à sa main 1 monstre \"Archdémon\" de son Deck avec un Niveau inférieur à celui de la carte détruite."
+      },
+      "image": {
+        "id": 94585852
+      }
+    },
+    {
+      "id": 21070956,
+      "set_number": "DCR-095",
+      "rarity": "common",
+      "name": {
+        "en": "Altar for Tribute",
+        "fr": "Autel Sacrificiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 monster on your side of the field and send it to the Graveyard. Increase your Life Points by an amount equal to the original ATK of the monster.",
+        "fr": "Sélectionnez 1 monstre sur votre Terrain et envoyez-le au Cimetière. Augmentez vos Life Points d'un montant égal à l'ATK d'origine du monstre."
+      },
+      "image": {
+        "id": 21070956
+      }
+    },
+    {
+      "id": 57069605,
+      "set_number": "DCR-096",
+      "rarity": "common",
+      "name": {
+        "en": "Frozen Soul",
+        "fr": "Âme Gelée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You can only activate this card when your Life Points are at least 2000 lower than your opponent's. Skip your opponent's next Battle Phase.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque les Life Points de votre adversaire sont supérieurs d'au moins 2000 points aux vôtres. Sautez la prochaine Battle Phase de votre adversaire."
+      },
+      "image": {
+        "id": 57069605
+      }
+    },
+    {
+      "id": 94463200,
+      "set_number": "DCR-097",
+      "rarity": "common",
+      "name": {
+        "en": "Battle-Scarred",
+        "fr": "Angoisse de Combat"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Select 1 Archfiend monster on your side of the field to activate this card. Your opponent also pays the same Life Points that you pay for the selected monster during the Standby Phase. If this card is removed from the field, destroy the selected monster. When the selected monster is removed from the field, destroy this card.",
+        "fr": "Sélectionnez 1 monstre Archdémon sur votre Terrain pour activer cette carte. Votre adversaire paye également les mêmes Life Points que vous payez pour le monstre sélectionné durant la Standby Phase. Si cette carte est retirée du Terrain, détruisez le monstre sélectionné. Lorsque le monstre sélectionné est retiré du Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 94463200
+      }
+    },
+    {
+      "id": 20858318,
+      "set_number": "DCR-098",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Scorpion Combination",
+        "fr": "Coalition des Scorpion Noir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You can only activate this card when there are \"Don Zaloog\", \"Cliff the Trap Remover\", \"Dark Scorpion - Chick the Yellow\", \"Dark Scorpion - Gorg the Strong\", and \"Dark Scorpion - Meanae the Thorn\" face-up on your side of the field. During this turn, any of these 5 cards can attack your opponent's Life Points directly. In that case, the Battle Damage inflicted to your opponent by each of those cards becomes 400 points.",
+        "fr": "Vous ne pouvez activer cette carte que si vous avez \"Don Zaloog\", \"Cliff, le Désamorceur - Scorpion Noir\", \"Chick le Jaune - Scorpion Noir\", \"Gorg le Fort - Scorpion Noir\" et \"Meanae l'Épineux - Scorpion Noir\" face recto sur votre Terrain. Durant ce tour, chacune de ces 5 cartes peut attaquer directement les Life Points de votre adversaire. Dans ce cas, les dommages de combat infligés à votre adversaire par chacune de ces cartes deviennent 400 points."
+      },
+      "image": {
+        "id": 20858318
+      }
+    },
+    {
+      "id": 56246017,
+      "set_number": "DCR-099",
+      "rarity": "common",
+      "name": {
+        "en": "Archfiend's Roar",
+        "fr": "Rugissement de l'Archdémon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points, then target 1 \"Archfiend\" monster in your Graveyard; Special Summon that target. It cannot be Tributed. Destroy it during the End Phase of this turn.",
+        "fr": "Payez 500 Life Points, puis ciblez 1 monstre \"Archdémon\" dans votre Cimetière ; Invoquez Spécialement la cible. Il ne peut pas être Sacrifié. Durant la End Phase de ce tour, détruisez-le."
+      },
+      "image": {
+        "id": 56246017
+      }
+    },
+    {
+      "id": 83241722,
+      "set_number": "DCR-100",
+      "rarity": "short_print",
+      "name": {
+        "en": "Dice Re-Roll",
+        "fr": "Relance de Dé"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "One time, during the rest of this turn, if either player(s) rolls a die (or dice), you can have the player(s) re-roll. (You can only gain this effect once per turn.)",
+        "fr": "Une fois, durant le reste de ce tour, si un ou plusieurs joueurs ont lancé un ou plusieurs dés, vous pouvez les faire relancer les dés. (Vous ne pouvez gagner cet effet qu'une fois par tour.)"
+      },
+      "image": {
+        "id": 83241722
+      }
+    },
+    {
+      "id": 29735721,
+      "set_number": "DCR-101",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spell Vanishing",
+        "fr": "Dissipation de Magie"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Discard 2 cards from your hand. Negate the activation of a Spell Card and destroy it. Also, look at your opponent's hand and Deck and if you find any Spell Cards of the same name as the destroyed Spell Card, send all of them to the Graveyard.",
+        "fr": "Défaussez 2 cartes de votre main. Annulez l'activation d'une Carte Magie et détruisez-la. De plus, regardez dans la main et le Deck de votre adversaire et si vous trouvez des Cartes Magie du même nom que la Carte Magie détruite envoyez-les toutes au Cimetière."
+      },
+      "image": {
+        "id": 29735721
+      }
+    },
+    {
+      "id": 56120475,
+      "set_number": "DCR-102",
+      "rarity": "common",
+      "name": {
+        "en": "Sakuretsu Armor",
+        "fr": "Armure de Sakuretsu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; destroy that target.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; détruisez la cible."
+      },
+      "image": {
+        "id": 56120475
+      }
+    },
+    {
+      "id": 82529174,
+      "set_number": "DCR-103",
+      "rarity": "common",
+      "name": {
+        "en": "Ray of Hope",
+        "fr": "Lueur d'Espoir"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Add 2 LIGHT monsters from your Graveyard to your Deck and shuffle it.",
+        "fr": "Ajoutez 2 monstres LUMIÈRE de votre Cimetière à votre Deck puis mélangez votre Deck."
+      },
+      "image": {
+        "id": 82529174
+      }
+    },
+    {
+      "id": 89041555,
+      "set_number": "DCR-104",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blast Held by a Tribute",
+        "fr": "Contrecoup Sacrificiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster that was Tribute Summoned declares an attack: Destroy as many face-up Attack Position monsters they control as possible, and if you do, inflict 1000 damage to your opponent.",
+        "fr": "Lorsqu'un monstre de l'adversaire qui a été Invoqué par Sacrifice déclare une attaque : détruisez autant de monstres en Position d'Attaque face recto monstres qu'il contrôle que possible, et si vous le faites, infligez 1000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 89041555
+      }
+    },
+    {
+      "id": 55256016,
+      "set_number": "DCR-105",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Judgment of Anubis",
+        "fr": "Jugement d'Anubis"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell Card that would destroy a Spell/Trap Card(s) on the field: Discard 1 card; negate the activation, and if you do, destroy it, then you can destroy 1 face-up monster your opponent controls, and if you do that, inflict damage to your opponent equal to the destroyed monster's ATK on the field.",
+        "fr": "Lorsque votre adversaire active une Carte Magie qui va détruire une ou plusieurs Magies/Pièges sur le Terrain : défaussez 1 carte ; annulez l'activation, et si vous le faites, détruisez-la, puis vous pouvez détruire 1 monstre face recto contrôlé par votre adversaire, et si vous faites ça, infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit sur le Terrain."
+      },
+      "image": {
+        "id": 55256016
+      }
+    }
+  ]
+}
