@@ -28,7 +28,7 @@ class ServerConfigTest {
             assertEquals(8000, r.config().duel().startingLp());
             assertEquals(500, r.config().economy().startingBalance());
         }
-        // liste conseillée jusqu'à PGD (docs/banlists/after-pgd.md), identique dans la config par défaut et l'exemple
+        // liste conseillée jusqu'à MFC (docs/banlists/after-mfc.md), identique dans la config par défaut et l'exemple
         for (Path p : new Path[]{Path.of("..", "mod", "src", "main", "resources", "ygocraft", "server.default.json"),
                 Path.of("..", "docs", "config", "server.example.json")}) {
             ServerConfig c = parseFile(p).config();
@@ -39,6 +39,9 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(41482598L, 3), "Mirage of Nightmare interdite (PGD)");
             assertEquals(1, c.banlist().maxCopies(83555666L, 3), "Ring of Destruction limitée (PGD)");
             assertEquals(2, c.banlist().maxCopies(14087893L, 3), "Book of Moon semi-limitée (PGD)");
+            assertEquals(0, c.banlist().maxCopies(34206604L, 3), "Magical Scientist interdite (MFC)");
+            assertEquals(1, c.banlist().maxCopies(71413901L, 3), "Breaker the Magical Warrior limitée (MFC)");
+            assertEquals(1, c.banlist().maxCopies(33184167L, 3), "Tribe-Infecting Virus limitée (MFC)");
         }
     }
 

@@ -236,6 +236,16 @@ public final class EffectParts {
         NEGATE_TRAPS,
         /** les effets des Magies sur le Terrain sont annulés (Imperial Order) ; filtre non utilisé */
         NEGATE_SPELLS,
+        /** les Magies ne peuvent pas être activées et leurs effets sur le Terrain sont annulés (Spell Canceller) ; filtre non utilisé */
+        NO_SPELLS,
+        /** son contrôleur ne subit aucun dommage de combat des combats où se trouve le monstre concerné (Amazoness Fighter) */
+        NO_BATTLE_DAMAGE_IN_ITS_BATTLES,
+        /** les dommages de combat que subirait son contrôleur dans les combats du monstre concerné vont à l'adversaire (Amazoness Swords Woman) */
+        REFLECT_BATTLE_DAMAGE,
+        /** l'effet d'un monstre qui cible seulement le monstre concerné est annulé (Chaos Command Magician) */
+        NEGATE_TARGETING_MONSTER_EFFECTS,
+        /** pendant le tour de son adversaire, l'ATK d'origine du monstre qui combat le monstre concerné vaut 200 pendant le Damage Step (Cat's Ear Tribe) */
+        BATTLER_ORIGINAL_ATK_200,
         /**
          * les monstres concernés ne peuvent pas être choisis comme cible d'une attaque (A Feint Plan) ; contrairement à
          * {@link #CANNOT_BE_ATTACKED}, ils empêchent quand même l'attaque directe

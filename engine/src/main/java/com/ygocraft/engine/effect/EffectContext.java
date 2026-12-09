@@ -97,6 +97,8 @@ public interface EffectContext {
     com.ygocraft.engine.state.ZoneType arrivedFrom(CardInstance c);
     /** Le contrôleur de cet effet peut-il bannir des cartes des Cimetières (pas de Kycoo adverse) ? */
     boolean canBanishFromGraveyard();
+    /** Même chose pour {@code player} (Dimension Jar : chaque joueur bannit). */
+    boolean canBanishFromGraveyard(int player);
     /** {@link #canBeSpecialSummoned}, comme si {@code gone} avait déjà quitté le Terrain (De-Fusion). */
     boolean canBeSpecialSummonedWithout(CardInstance c, CardInstance gone);
     /** Ce monstre du Terrain y est-il arrivé par Invocation Spéciale ? */
@@ -356,6 +358,18 @@ public interface EffectContext {
      * EDOPro ; ne se cumule pas avec « attaquer deux fois »).
      */
     void allowAttackAgain(CardInstance c);
+
+    /**
+     * « A, then B » quand B demande un choix qui dépend de A (Helping Robo for Combat : piocher, puis remettre une carte de
+     * la main) : {@code next} est résolu juste après cette résolution, comme sa suite (ses choix sont posés à ce moment).
+     */
+    void andThen(EffectParts.Resolution next);
+
+    /** Neko Mane King : dès la fin de la chaîne, le tour passe à l'End Phase. */
+    void endPhaseNow();
+
+    /** Ce maillon ajouté est-il l'activation d'une carte Magie (pas l'effet d'une Magie déjà face recto) ? */
+    boolean isSpellCardActivation(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded added);
 
     /** La position de ce monstre ne peut plus être changée par son contrôleur ce tour-ci (les effets le peuvent). */
     void lockPositionThisTurn(CardInstance c);

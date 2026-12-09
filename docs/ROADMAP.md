@@ -366,13 +366,21 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Zombie Tiger, Second Goblin, Des Dendle (et Vampiric Orchis), Koitsu + tests ; interface (bouton
                   « S'équiper » / « Se libérer ») ; redécoupé le 2026-12-09 : Union Rider, Frontline Base, Formation Union,
                   Combination Attack passent en 24f-4-bis
-            - [ ] 24f-4-bis : Union Rider (prend une Union adverse et s'en équipe), Frontline Base, Formation Union,
+            - [x] 24f-4-bis : Union Rider (prend une Union adverse et s'en équipe), Frontline Base, Formation Union,
                   Combination Attack (l'Union redevient un monstre, le monstre peut attaquer encore) + tests
             - [ ] 24f-5 : compteurs de Magie (posés quand une Magie se résout, visibles sur la carte, retirés comme coût)
                   + Skilled White / Dark Magician, Apprentice Magician, Breaker the Magical Warrior, Royal Magical Library,
                   Magical Marionette, Magical Plant Mandragola, Armor Exe, Mega Ton Magical Cannon, Pitch-Black Power
                   Stone, Anti-Spell, Exhausting Spell, Miracle Restoring + tests
-            - [ ] 24f-6 : lot E — les autres monstres à effet et FLIP + tests
+            - [ ] 24f-6 : lot E — les autres monstres à effet et FLIP + tests ; redécoupé le 2026-12-09 : 19 cartes ici
+                  (Dark Magician Girl, Decayed Commander, Giant Orc, D.D. Crazy Beast, Spell Canceller, Old Vindictive
+                  Magician, Des Koala, Dark Cat with White Tail, Amazoness Paladin / Tiger / Blowpiper, Ultimate Obedient
+                  Fiend, Tribe-Infecting Virus, Magical Merchant, Dimension Jar, Great Phantom Thief, Pixie Knight, Dark
+                  Scorpion - Cliff the Trap Remover) ; les 8 qui demandent une mécanique nouvelle passent en 24f-6-bis
+            - [ ] 24f-6-bis : Neko Mane King (fin du tour), Chaos Command Magician (effet de monstre qui le cible
+                  annulé), Cat's Ear Tribe (ATK d'origine 200), Magical Scientist (Fusion renvoyée à la fin du tour),
+                  Helping Robo for Combat (pioche puis choix), Amazoness Fighter / Swords Woman (dommages de combat annulés
+                  / renvoyés), Roulette Barrel (choix après un lancer de dé) + tests
             - [ ] 24f-7 : bilan MFC — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-mfc.md` + config serveur), pré-version
         - [ ] 24g : Dark Crisis (DCR)
@@ -610,6 +618,31 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   joueur choisit laquelle s'équipe. Tests : `MfcUnionBisTest` (9), fuzz Union élargi aux 4 cartes ; 851 tests verts en local. Scripts EDOPro relus
   (via la page web) ; dépôt de skills cloné, « ponytail » chargé. Exécution lancée à la main par le propriétaire malgré
   une autre session active (Orichalque).
+- 2026-12-09 (7 h 15) : 24f-5 — compteurs de Magie et 13 cartes (CI à vérifier par l'exécution suivante ; demande
+  du propriétaire : « continue et fais tout »). Compteur montré aux deux joueurs (`shown_spell`), perdu quand la carte
+  change de zone ou passe face verso ; maximum par carte (`MfcScripts.SPELL_COUNTER_CAP`) ; chargement sans chaîne à la
+  résolution d'une carte Magie activée (pas d'une Magie annulée, pas de l'effet d'une Magie déjà face recto :
+  `EffectContext.isSpellCardActivation`) ; coût « retirez N compteurs de votre côté » avec choix des cartes à vider
+  d'abord. Cartes : Skilled White / Dark Magician, Apprentice Magician, Breaker the Magical Warrior, Royal Magical
+  Library, Magical Marionette, Magical Plant Mandragola, Armor Exe, Mega Ton Magical Cannon, Pitch-Black Power Stone,
+  Anti-Spell, Exhausting Spell, Miracle Restoring. Tests : `MfcSpellCounterTest` (14), fuzz
+  `randomPlayersWithSpellCountersNeverBreakTheEngine` (100 duels).
+- 2026-12-09 (8 h 10) : 24f-4-bis cochée (commit af8f044, CI verte). 24f-6 — lot E, 19 monstres (CI à vérifier).
+  Moteur : `NO_SPELLS` (Spell Canceller : Magies non activables, effets face recto annulés),
+  `canBanishFromGraveyard(joueur)` (Dimension Jar : chaque joueur bannit). Cliff the Trap Remover : deux déclencheurs
+  dont le premier activé empêche l'autre (cible choisie à l'activation). Tests : `MfcBatchETest` (17).
+- 2026-12-09 (8 h 45) : 24f-6-bis — les 8 derniers monstres de MFC (CI à vérifier). Moteur : `EffectContext.andThen`
+  (« A, then B » : la suite est résolue juste après, avec ses propres choix — Helping Robo for Combat pioche puis remet
+  une carte, Roulette Barrel lance deux dés puis fait choisir), `endPhaseNow` (Neko Mane King : End Phase dès la fin de
+  la chaîne), règles `NO_BATTLE_DAMAGE_IN_ITS_BATTLES` / `REFLECT_BATTLE_DAMAGE` (Amazoness Fighter / Swords Woman, aussi
+  dans les dommages prévus), `NEGATE_TARGETING_MONSTER_EFFECTS` (Chaos Command Magician), `BATTLER_ORIGINAL_ATK_200`
+  (Cat's Ear Tribe). Magical Scientist : Fusion de Niveau 6 ou moins de l'Extra Deck, sans attaque directe, renvoyée à
+  la fin du tour. Tests : `MfcBatchEBisTest` (7), fuzz `randomPlayersWithMfcBatchEMonstersNeverBreakTheEngine` (100 duels).
+  Toutes les cartes à effet de MFC ont maintenant un script : MFC n'est plus verrouillée par `SetCompleteness`.
+- 2026-12-09 (9 h) : 24f-7 — bilan MFC (CI à vérifier) : `MfcScriptCoverageTest`, 50 duels de bots avec les 8
+  extensions, liste conseillée `docs/banlists/after-mfc.md` (Magical Scientist interdite ; Breaker the Magical Warrior
+  et Tribe-Infecting Virus limitées) reprise dans `server.default.json` et `server.example.json` (`ServerConfigTest`).
+  Le tag de pré-version sera poussé quand la CI de ce commit sera verte.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

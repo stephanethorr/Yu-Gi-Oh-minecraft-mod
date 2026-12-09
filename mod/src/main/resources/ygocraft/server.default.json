@@ -11,16 +11,17 @@
   },
 
   "banlist": {
-    "_comment": "IDs de cartes. Les cartes restent possédables et peuvent tomber des boosters ; elles sont refusées en validation de deck / duel. Liste conseillée jusqu'à Pharaonic Guardian (raisons : docs/banlists/after-pgd.md) ; modifiable à la main, puis /ygo reloadconfig.",
-    "_forbidden_names": "Change of Heart, Raigeki, Snatch Steal, The Forceful Sentry, Confiscation, Painful Choice, Delinquent Duo, Yata-Garasu, Cyber Jar, Fiber Jar, Last Turn, Card of Safe Return, Thousand-Eyes Restrict, Imperial Order, Mirage of Nightmare",
-    "_limited_names": "Pot of Greed, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Messenger of Peace, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier, Ring of Destruction, Reckless Greed, Metamorphosis, Spirit Reaper, Trap Dustshoot, Lava Golem",
+    "_comment": "IDs de cartes. Les cartes restent possédables et peuvent tomber des boosters ; elles sont refusées en validation de deck / duel. Liste conseillée jusqu'à Magician's Force (raisons : docs/banlists/after-mfc.md) ; modifiable à la main, puis /ygo reloadconfig.",
+    "_forbidden_names": "Change of Heart, Raigeki, Snatch Steal, The Forceful Sentry, Confiscation, Painful Choice, Delinquent Duo, Yata-Garasu, Cyber Jar, Fiber Jar, Last Turn, Card of Safe Return, Thousand-Eyes Restrict, Imperial Order, Mirage of Nightmare, Magical Scientist",
+    "_limited_names": "Pot of Greed, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Messenger of Peace, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier, Ring of Destruction, Reckless Greed, Metamorphosis, Spirit Reaper, Trap Dustshoot, Lava Golem, Breaker the Magical Warrior, Tribe-Infecting Virus",
     "_semi_limited_names": "Nobleman of Crossout, Reinforcement of the Army, Marauding Captain, Giant Trunade, Dust Tornado, Twin-Headed Behemoth, Mask of Restrict, Book of Moon, Reasoning, Don Zaloog, Gravekeeper's Spy, Different Dimension Capsule, Dice Jar",
     "enforce_in_duels": true,
     "forbidden": [4031928, 12580477, 45986603, 42829885, 17375316, 74191942, 44763025, 3078576, 34124316, 78706415,
-                  28566710, 57953380, 63519819, 61740673, 41482598],
+                  28566710, 57953380, 63519819, 61740673, 41482598, 34206604],
     "limited": [55144522, 53129443, 83764718, 44095762, 97077563, 70828912, 19613556, 5318639, 72302403, 44656491,
                 77585513, 53582587, 62279055, 41420027, 36468556, 78010363, 26202165, 31560081, 74131780, 79575620,
-                70368879, 79106360, 11384280, 83555666, 37576645, 46411259, 23205979, 64697231, 102380],
+                70368879, 79106360, 11384280, 83555666, 37576645, 46411259, 23205979, 64697231, 102380, 71413901,
+                33184167],
     "semi_limited": [71044499, 32807846, 2460565, 42703248, 60082869, 43586926, 29549364, 14087893, 58577036, 76922029,
                      24317029, 11961740, 3549275]
   },

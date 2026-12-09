@@ -114,6 +114,40 @@ class FocusFuzzTest {
         });
     }
 
+    /** Cartes à compteurs de Magie de MFC (24f-5) + des Magies pour les charger. */
+    static final String[] SPELL_COUNTERS = {"Skilled White Magician", "Skilled Dark Magician", "Apprentice Magician",
+            "Breaker the Magical Warrior", "Royal Magical Library", "Magical Marionette", "Magical Plant Mandragola", "Armor Exe",
+            "Mega Ton Magical Cannon", "Pitch-Black Power Stone", "Anti-Spell", "Exhausting Spell", "Miracle Restoring",
+            "Dark Magician", "Buster Blader", "Hinotama", "Pot of Greed", "Dark Hole", "Mystical Space Typhoon"};
+
+    @Test
+    void randomPlayersWithSpellCountersNeverBreakTheEngine() {
+        run(Integer.getInteger("ygocraft.fuzz.spellcounter", 100), 600_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 34) ids.add(RealDuel.card(SPELL_COUNTERS[rng.nextInt(SPELL_COUNTERS.length)]).id());
+            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
+    /** Monstres du lot E de MFC (24f-6 / 24f-6-bis) + Dark Hole, Raigeki Break, des Fusions pour Magical Scientist. */
+    static final String[] MFC_BATCH_E = {"Dark Magician Girl", "Decayed Commander", "Zombie Tiger", "Giant Orc", "D.D. Crazy Beast",
+            "Spell Canceller", "Old Vindictive Magician", "Des Koala", "Dark Cat with White Tail", "Amazoness Paladin",
+            "Amazoness Tiger", "Amazoness Blowpiper", "Ultimate Obedient Fiend", "Tribe-Infecting Virus", "Magical Merchant",
+            "Dimension Jar", "Great Phantom Thief", "Pixie Knight", "Dark Scorpion - Cliff the Trap Remover", "Neko Mane King",
+            "Chaos Command Magician", "Cat's Ear Tribe", "Magical Scientist", "Helping Robo for Combat", "Amazoness Fighter",
+            "Amazoness Swords Woman", "Roulette Barrel", "Dark Hole", "Raigeki Break"};
+
+    @Test
+    void randomPlayersWithMfcBatchEMonstersNeverBreakTheEngine() {
+        run(Integer.getInteger("ygocraft.fuzz.mfce", 100), 700_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 34) ids.add(RealDuel.card(MFC_BATCH_E[rng.nextInt(MFC_BATCH_E.length)]).id());
+            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

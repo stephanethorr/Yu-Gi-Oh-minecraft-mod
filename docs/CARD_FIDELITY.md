@@ -452,10 +452,14 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 
 - **Question** (lot A) : l'adversaire n'est pas empêché de regarder les Cimetières pendant sa réponse.
 
-# Magician's Force (MFC) — en cours (étape 24f)
+# Magician's Force (MFC) — terminée (étape 24f)
 
-MFC reste verrouillée en jeu (`SetCompleteness`) tant que toutes ses cartes à effet n'ont pas de script. Scripts :
-`MfcScripts` ; scripts de référence EDOPro relus pour chaque carte (cas limites), jamais copiés.
+Bilan (24f-7) : les cartes à effet de MFC ont toutes un script (`MfcScriptCoverageTest`) ; MFC n'est donc plus
+verrouillée par `SetCompleteness` et se débloque à sa date comme les autres extensions. Scripts : `MfcScripts` (texte de
+la carte en commentaire) ; scripts de référence EDOPro relus pour les cas limites, jamais copiés. 50 duels de bots avec
+les 8 extensions (`LobDataAndBotTest.fiftyBotDuelsWithMfcRunWithoutEngineErrors`) et les fuzz ciblés (Unions, compteurs
+de Magie, lot E : 100 duels chacun) se jouent sans anomalie. Liste de cartes interdites conseillée :
+`docs/banlists/after-mfc.md` (reprise dans la config par défaut du serveur).
 
 Lot A (24f-2, 19 Magies + White Dragon Ritual et Paladin of White Dragon) : `MfcBatchATest` (23 scénarios `RealDuel`).
 
@@ -652,4 +656,95 @@ Choix et écarts connus (MFC, 24f-4-bis) :
 - **Formation Union** : si l'équipement n'est plus possible à la résolution, l'Union reste un monstre (EDOPro l'envoie au
   Cimetière), comme pour l'effet d'Union lui-même.
 - **Combination Attack** : l'Union de Union Rider ne compte pas (elle n'est pas équipée « par son effet »).
+
+Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; fuzz `randomPlayersWithSpellCountersNeverBreakTheEngine`
+(100 duels).
+
+| Mécanique ajoutée | Cartes |
+|---|---|
+| Compteur de Magie montré aux deux joueurs (`shown_spell`), perdu si la carte change de zone ou passe face verso ; maximum par carte (`MfcScripts.SPELL_COUNTER_CAP`) ; seules les cartes face recto qui ont un maximum peuvent en recevoir | toutes |
+| « Each time a Spell Card is activated, place 1 Spell Counter … when that Spell resolves » : sans chaîne, carte face recto sur le Terrain à l'activation et à la résolution ; rien si l'activation est annulée ; l'effet d'une Magie déjà face recto ne compte pas (`EffectContext.isSpellCardActivation`) | Skilled White / Dark Magician, Royal Magical Library (max. 3), Magical Marionette (sans maximum) |
+| Coût « Remove N Spell Counters on your side of the field » : avec plusieurs cartes, le joueur choisit celles à vider d'abord | Mega Ton Magical Cannon, Anti-Spell, Miracle Restoring (et Armor Exe à la Standby Phase) |
+| Détruite quand son dernier compteur est retiré (par n'importe quelle carte) | Pitch-Black Power Stone |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Un Piège ou une Magie annulée ne charge pas ; une carte retournée face verso perd ses compteurs | Royal Magical Library, Anti-Spell |
+| Sacrifie la carte à 3 compteurs ; Buster Blader / Dark Magician de la main, du Deck ou du Cimetière (pas du Cimetière sous Necrovalley) | Skilled White Magician, Skilled Dark Magician |
+| 3 compteurs retirés : pioche 1 | Royal Magical Library |
+| +200 / +300 ATK par compteur ; 2 / 1 compteur(s) retirés : détruit un monstre / une Magie-Piège ciblé | Magical Marionette, Breaker the Magical Warrior |
+| Invoqué (pas Posé) : 1 compteur sur une carte ciblée qui peut en recevoir ; détruit au combat : Niveau 2 ou moins Magicien du Deck face verso en Défense | Apprentice Magician |
+| FLIP : 1 compteur sur chaque carte face recto qui peut en recevoir, des deux côtés | Magical Plant Mandragola |
+| Pas d'attaque le tour de son Invocation ; à chaque Standby Phase, retirer 1 compteur de votre côté (au choix) ou être détruit | Armor Exe |
+| 10 compteurs retirés : toutes les cartes adverses détruites ; la Magie elle-même charge ensuite | Mega Ton Magical Cannon |
+| 3 compteurs à l'activation ; pendant votre tour, 1 fois par tour, passe 1 compteur à une autre carte | Pitch-Black Power Stone |
+| Contre l'activation d'une Magie ; 2 compteurs retirés | Anti-Spell |
+| Tous les compteurs retirés, des deux côtés (seulement s'il y en a) | Exhausting Spell |
+| 2 compteurs retirés ; Dark Magician / Buster Blader du Cimetière ciblé | Miracle Restoring |
+
+Choix faits (référence EDOPro lue de mémoire, non relue pendant cette exécution) :
+
+- **Armor Exe** : le joueur choisit de retirer un compteur ou de laisser détruire la carte ; sans compteur, elle est détruite.
+- **Breaker the Magical Warrior** : le compteur est placé par un effet déclenché (texte actuel).
+- **Pitch-Black Power Stone** : son effet est un effet d'Ignition (Main Phase de votre tour).
+
+Écarts connus (MFC, compteurs de Magie) :
+
+- Les compteurs de Magie ne sont pas des « cartes » : un effet d'une autre extension qui placerait des compteurs sur une
+  carte absente de `SPELL_COUNTER_CAP` devra l'y ajouter.
+
+Lot E (24f-6, 19 monstres à effet et FLIP) : `MfcBatchETest` (17 scénarios `RealDuel`).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Magies non activables et effets des Magies face recto annulés (`NO_SPELLS`) | Spell Canceller |
+| Bannir depuis le Cimetière vérifié pour chaque joueur (`canBanishFromGraveyard(joueur)` : Necrovalley, Kycoo) | Dimension Jar |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| +300 ATK par « Dark Magician » / « Magician of Black Chaos » dans les deux Cimetières | Dark Magician Girl |
+| Invoqué Normalement : Zombie Tiger de la main (optionnel) ; dommages d'une attaque directe : 1 carte au hasard défaussée | Decayed Commander |
+| A attaqué : en Défense à la fin de la Battle Phase, position bloquée jusqu'à la fin de votre prochain tour | Giant Orc |
+| Monstres détruits au combat bannis | D.D. Crazy Beast |
+| FLIP : monstre adverse ciblé détruit ; 400 par carte de la main adverse ; 2 monstres adverses + 1 à vous ciblés renvoyés en main | Old Vindictive Magician, Des Koala, Dark Cat with White Tail |
+| +100 / +400 ATK par « Amazoness » face recto que vous contrôlez ; 1 seul Amazoness Tiger face recto ; vos autres « Amazoness » face recto ne peuvent pas être attaqués | Amazoness Paladin, Amazoness Tiger |
+| À chacune de vos Standby Phases : −500 ATK jusqu'à la fin du tour à un monstre adverse ciblé | Amazoness Blowpiper |
+| Attaque seulement seul sur votre Terrain, main vide ; effets des monstres qu'il détruit au combat annulés | Ultimate Obedient Fiend |
+| Coût : défausser 1 carte ; Type déclaré, tous les monstres face recto de ce Type détruits | Tribe-Infecting Virus |
+| FLIP : cartes du Deck révélées jusqu'à une Magie / un Piège, ajouté à la main, les autres au Cimetière | Magical Merchant |
+| FLIP : chaque joueur bannit jusqu'à 3 monstres du Cimetière de l'autre (le contrôleur d'abord) | Dimension Jar |
+| Dommages de combat : nom déclaré, main adverse regardée, tous les exemplaires défaussés | Great Phantom Thief |
+| Détruit au combat : l'adversaire choisit une Magie de votre Cimetière, placée sur votre Deck | Pixie Knight |
+| Dommages de combat : 1 des 2 effets (Magie/Piège ciblé détruit, ou 2 cartes du Deck adverse au Cimetière) | Dark Scorpion - Cliff the Trap Remover |
+
+Choix et écarts connus (MFC, lot E) :
+
+- **Tribe-Infecting Virus, Great Phantom Thief** : le Type / le nom sont déclarés à la résolution (EDOPro : à
+  l'activation).
+- **Magical Merchant** : sans Magie ni Piège dans le Deck, rien ne se passe.
+- **Spell Canceller** : comme Jinzo, la règle s'applique même si l'effet du monstre est annulé par un autre effet.
+
+Lot E' (24f-6-bis, 8 monstres à mécanique nouvelle) : `MfcBatchEBisTest` (7 scénarios `RealDuel`) ; fuzz
+`randomPlayersWithMfcBatchEMonstersNeverBreakTheEngine` (100 duels avec tout le lot E).
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| « A, then B » dont B demande un choix qui dépend de A : B est résolu juste après, comme la suite du même maillon (`EffectContext.andThen`) | Helping Robo for Combat, Roulette Barrel |
+| End Phase dès la fin de la chaîne (attaque et Battle Phase terminées, Main Phase 2 sautée) (`EffectContext.endPhaseNow`) | Neko Mane King |
+| Pas de dommages de combat pour le contrôleur dans les combats du monstre (`NO_BATTLE_DAMAGE_IN_ITS_BATTLES`) ; dommages renvoyés à l'adversaire (`REFLECT_BATTLE_DAMAGE`) ; aussi dans les dommages prévus (Nutrient Z…) | Amazoness Fighter, Amazoness Swords Woman |
+| Effet de monstre qui cible seulement ce monstre : annulé (`NEGATE_TARGETING_MONSTER_EFFECTS`) | Chaos Command Magician |
+| Pendant le tour adverse, ATK d'origine 200 pour le monstre qui le combat, pendant le Damage Step (`BATTLER_ORIGINAL_ATK_200`) | Cat's Ear Tribe |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Envoyé au Cimetière par un effet adverse pendant le tour adverse (détruit ou envoyé) : pas de Battle Phase ensuite | Neko Mane King |
+| 1000 LP : Fusion de Niveau 6 ou moins de l'Extra Deck (sans Invocation Fusion), position au choix, pas d'attaque directe, renvoyée dans l'Extra Deck à la fin du tour | Magical Scientist |
+| Détruit un monstre adverse au combat : pioche 1, puis une carte de la main (la piochée comprise) en dessous du Deck | Helping Robo for Combat |
+| 1 fois par tour : deux dés, un résultat choisi, un monstre face recto de ce Niveau détruit (choisi après les lancers) | Roulette Barrel |
+
+Choix et écarts connus (MFC, lot E') :
+
+- **Neko Mane King** : les déclencheurs en attente quand le tour passe à l'End Phase restent à placer ensuite.
+- **Cat's Ear Tribe** : les effets qui lisent l'ATK d'origine (Amazoness Spellcaster…) ne voient pas le changement.
+- **Magical Scientist** : la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être ressuscitée).
 

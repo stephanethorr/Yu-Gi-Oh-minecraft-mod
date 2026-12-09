@@ -102,6 +102,7 @@ public final class DuelEngine {
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
+    private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
     private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
@@ -690,6 +691,7 @@ public final class DuelEngine {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
         if (c.data.isTrap() && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return false;   // Jinzo
+        if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c)) return false;   // effet d'une carte annulée
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
@@ -954,12 +956,16 @@ public final class DuelEngine {
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
         if (!fizzled && !effectNegated) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
                 Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
                 rctx.costValue = costValues.getOrDefault(link.number(), 0);
                 e.resolution().resolve(rctx);
+                if (rctx.then != null)                    // « …, then … » : suite résolue juste après, avec ses propres choix
+                    continuation = new ChainLink(link.number(), src, EffectDefinition.builder(e.key(), e.type()).resolve(rctx.then).build(),
+                            link.controller(), link.speed(), link.targetUids(), link.targetIncarnations());
             } catch (NeedSelection n) {
                 pendingSelect = n.request;
                 return false;
@@ -1168,6 +1174,19 @@ public final class DuelEngine {
         recentEvents = List.copyOf(events);
         checkStateBased();
         if (state.isOver()) { responseWindow = null; flow = Flow.NONE; return; }
+        if (endPhaseNow) {                                   // Neko Mane King : « It becomes the End Phase of this turn »
+            endPhaseNow = false;
+            if (state.phase() != Phase.END) {
+                if (state.phase() == Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
+                pendingAttack = null;
+                pendingForcedAttacker = -1;
+                state.setDamageTiming(null);
+                flow = Flow.NONE;
+                closeResponseWindow();
+                endTurn();
+                return;
+            }
+        }
         if (forced != null) {                               // toujours Posé et activable : son contrôleur doit l'activer
             PendingTrigger t = forced;
             forced = null;
@@ -1593,7 +1612,18 @@ public final class DuelEngine {
         return null;
     }
 
+    /** Le joueur {@code p} contrôle l'un des deux monstres du combat en cours, porteur de cette règle (Amazoness). */
+    private boolean battlerRule(int p, EffectParts.RestrictionKind kind) {
+        if (pendingAttack == null) return false;
+        CardInstance a = state.card(pendingAttack[0]);
+        CardInstance d = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+        return (a != null && a.zone() == ZoneType.MONSTER_ZONE && a.controller() == p && restricted(a, kind))
+                || (d != null && d.zone() == ZoneType.MONSTER_ZONE && d.controller() == p && restricted(d, kind));
+    }
+
     private void battleDamage(int player, int amount, int sourceUid) {
+        if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
+        if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (pendingAttack != null && sourceUid == pendingAttack[0]
                 && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
@@ -2362,6 +2392,15 @@ public final class DuelEngine {
     }
 
     /** Le maillon est une Magie (un Piège) dont une cible encore là est protégée contre les Magies (les Pièges) qui la ciblent. */
+    /** Effet de monstre qui cible seulement un monstre face recto protégé par NEGATE_TARGETING_MONSTER_EFFECTS. */
+    private boolean monsterEffectTargetsProtected(ChainLink link) {
+        if (!link.source().data.isMonster() || link.targetUids().size() != 1) return false;
+        CardInstance t = state.card(link.targetUids().getFirst());
+        boolean same = link.targetIncarnations().isEmpty() || (t != null && t.incarnation() == link.targetIncarnations().getFirst());
+        return t != null && same && t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp()
+                && restricted(t, EffectParts.RestrictionKind.NEGATE_TARGETING_MONSTER_EFFECTS);
+    }
+
     private boolean targetsProtectedCard(ChainLink link) {
         CardInstance src = link.source();
         if (src.data.isMonster() || link.targetUids().isEmpty()) return false;
@@ -2422,6 +2461,9 @@ public final class DuelEngine {
         }
         if (restricted(atk, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[defender] /= 2;
         if (def != null && restricted(def, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[attacker] /= 2;
+        for (int p = 0; p < 2; p++)
+            if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman
+        for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
         for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
         if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
         return out;
@@ -2520,11 +2562,22 @@ public final class DuelEngine {
     // ---------------------------------------------------------------- stats continues
 
     public int effectiveAtk(CardInstance c) {
-        int atk = Math.max(0, c.currentAtk() + auraBonus(c, true) - negatedEquipBonus(c, true));
+        int atk = Math.max(0, c.currentAtk() + catsEarDelta(c) + auraBonus(c, true) - negatedEquipBonus(c, true));
         if (c.zone() == ZoneType.MONSTER_ZONE)                       // Mirror Wall (arrondi au supérieur)
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
         return atk;
     }
+    /** Cat's Ear Tribe : pendant le Damage Step du tour de {@code c}, son ATK d'origine vaut 200 contre ce monstre. */
+    private int catsEarDelta(CardInstance c) {
+        if (pendingAttack == null || state.damageTiming() == null || c.zone() != ZoneType.MONSTER_ZONE || state.turnPlayer() != c.controller())
+            return 0;
+        int other = c.uid == pendingAttack[0] ? pendingAttack[1] : c.uid == pendingAttack[1] ? pendingAttack[0] : -1;
+        CardInstance o = other < 0 || other == Action.DeclareAttack.DIRECT ? null : state.card(other);
+        if (o == null || o.zone() != ZoneType.MONSTER_ZONE || !o.isFaceUp() || o.controller() == c.controller()
+                || !restricted(o, EffectParts.RestrictionKind.BATTLER_ORIGINAL_ATK_200)) return 0;
+        return 200 - Math.max(0, c.data.monster().atk());
+    }
+
     public int effectiveDef(CardInstance c) { return Math.max(0, c.currentDef() + auraBonus(c, false) - negatedEquipBonus(c, false)); }
 
     /** Bonus d'Équipements dont les effets sont annulés (Imperial Order, Armored Glass…) : retirés des stats affichées. */
@@ -2550,6 +2603,7 @@ public final class DuelEngine {
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
         if (c.data.isTrap()) return trapsNegated(c);
         if (c.data.isSpell()) return spellNegatedThisTurn(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
+                || cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
             return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);
@@ -2991,10 +3045,12 @@ public final class DuelEngine {
 
         @Override public ZoneType arrivedFrom(CardInstance c) { return arrivedFrom.get(c.uid); }
 
-        @Override public boolean canBanishFromGraveyard() {
+        @Override public boolean canBanishFromGraveyard() { return canBanishFromGraveyard(controller); }
+
+        @Override public boolean canBanishFromGraveyard(int player) {
             if (ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
             for (CardInstance src : state.allCards()) {
-                if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == controller || effectsNegated(src)) continue;
+                if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
                 for (EffectDefinition e : effectsOf(src))
                     if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPPONENT_CANNOT_BANISH_FROM_GRAVEYARD) return false;
             }
@@ -3813,6 +3869,18 @@ public final class DuelEngine {
         @Override public void lockPositionUntilTurn(CardInstance c, int turnNumber) {
             silentMutation = true;
             positionLocks.put(c.uid, new int[]{c.incarnation(), turnNumber});
+        }
+
+        private EffectParts.Resolution then;
+
+        @Override public void andThen(EffectParts.Resolution next) { then = next; }
+
+        @Override public void endPhaseNow() { silentMutation = true; endPhaseNow = true; }
+
+        @Override public boolean isSpellCardActivation(DuelEvent.ChainLinkAdded added) {
+            CardInstance c = state.card(added.uid());
+            EffectDefinition e = c == null ? null : effect(c, added.effectKey());
+            return e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell();
         }
 
         @Override public void allowAttackAgain(CardInstance c) {

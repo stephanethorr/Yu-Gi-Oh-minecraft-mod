@@ -66,7 +66,11 @@ class CardTextAuditTest {
             Map.entry("91842653:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
             Map.entry("93016201:destroy", "résolution « oppress » définie au-dessus : negateActivation / negateSummon détruisent"),
             Map.entry("42647539:special summon", "condition « Invoqué (y compris Spécialement) »"),
-            Map.entry("87880531:destroy", "condition « détruits par ces attaques » (NEGATE_BATTLE_VICTIMS)"));
+            Map.entry("87880531:destroy", "condition « détruits par ces attaques » (NEGATE_BATTLE_VICTIMS)"),
+            Map.entry("7180418:special summon", "condition « Invoqué ce tour-ci » (summonedThisTurn), pas une Invocation"),
+            Map.entry("48148828:destroy", "condition « détruit au combat » (BANISH_BATTLE_VICTIMS)"),
+            Map.entry("32240937:destroy", "condition « détruits au combat » (NEGATE_BATTLE_VICTIMS)"),
+            Map.entry("84636823:negate", "règle NO_SPELLS : le moteur annule les Magies (effectsNegated)"));
 
     private static final Pattern ID = Pattern.compile("\\b(\\d{5,9})L\\b");
     private static final Pattern NUMBER = Pattern.compile("\\b(\\d{3,5})\\b");

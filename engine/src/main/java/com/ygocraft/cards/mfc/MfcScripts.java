@@ -53,6 +53,13 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Frontline Base, Formation Union et Combination Attack passent en 24f-4-bis.</p>
  *
  * <p>Unions (24f-4-bis) — Union Rider, Frontline Base, Formation Union, Combination Attack ({@link #registerUnionsBis}).</p>
+ *
+ * <p>Compteurs de Magie (24f-5) — {@link #registerSpellCounters} : Skilled White / Dark Magician, Apprentice Magician,
+ * Breaker the Magical Warrior, Royal Magical Library, Magical Marionette, Magical Plant Mandragola, Armor Exe, Mega Ton
+ * Magical Cannon, Pitch-Black Power Stone, Anti-Spell, Exhausting Spell, Miracle Restoring.</p>
+ *
+ * <p>Lot E (24f-6) — {@link #registerBatchE} : 19 monstres à effet et FLIP (Dark Magician Girl, les Amazoness, Spell
+ * Canceller…). Les 8 qui demandent une mécanique nouvelle passent en 24f-6-bis ({@link #registerBatchEBis}).</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -71,6 +78,9 @@ public final class MfcScripts {
         registerBatchBBis(r);
         registerUnions(r);
         registerUnionsBis(r);
+        registerSpellCounters(r);
+        registerBatchE(r);
+        registerBatchEBis(r);
     }
 
     static final long WICKED_PLANT_TOKEN_ID = 12965762L, DES_DENDLE = 12965761L;
@@ -261,6 +271,562 @@ public final class MfcScripts {
                     }
                     ctx.allowAttackAgain(m);
                 }).build()));
+    }
+
+    // =========================================================================== compteurs de Magie (24f-5)
+
+    /** Compteurs de Magie : compteur montré aux deux joueurs, remis à 0 quand la carte change de zone ou passe face verso. */
+    static final String SPELL_COUNTER = "shown_spell";
+    static final long PITCH_BLACK_POWER_STONE = 34029630L;
+    /** Cartes qui peuvent recevoir des compteurs de Magie → nombre maximum. */
+    static final java.util.Map<Long, Integer> SPELL_COUNTER_CAP = java.util.Map.of(
+            46363422L, 3, 73752131L, 3, 70791313L, 3,      // Skilled White / Dark Magician, Royal Magical Library
+            8034697L, Integer.MAX_VALUE,                       // Magical Marionette (sans maximum)
+            71413901L, 1,                                      // Breaker the Magical Warrior
+            PITCH_BLACK_POWER_STONE, 3);
+
+    static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
+
+    /** « face-up card … that you can place a Spell Counter on ». */
+    static boolean canTakeSpellCounter(EffectContext ctx, CardInstance c) {
+        Integer cap = SPELL_COUNTER_CAP.get(c.data.id());
+        return cap != null && c.zone().isOnField() && c.isFaceUp() && spellCounters(ctx, c) < cap;
+    }
+
+    static void placeSpellCounter(EffectContext ctx, CardInstance c) {
+        if (canTakeSpellCounter(ctx, c)) ctx.setCardCounter(c, SPELL_COUNTER, spellCounters(ctx, c) + 1);
+    }
+
+    /** Retire {@code n} compteurs de {@code c} ; Pitch-Black Power Stone est détruite quand son dernier compteur part. */
+    static void removeSpellCounters(EffectContext ctx, CardInstance c, int n) {
+        int left = Math.max(0, spellCounters(ctx, c) - n);
+        ctx.setCardCounter(c, SPELL_COUNTER, left);
+        if (left == 0 && c.data.id() == PITCH_BLACK_POWER_STONE && c.zone().isOnField()) ctx.destroy(c);
+    }
+
+    /** Cartes face recto de {@code player} qui portent des compteurs de Magie. */
+    private static List<CardInstance> spellCounterHolders(EffectContext ctx, int player) {
+        return ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.isFaceUp() && c.controller() == player
+                && spellCounters(ctx, c) > 0).toList();
+    }
+
+    /**
+     * Coût « Remove N Spell Counters on your side of the field » : s'il y a plusieurs cartes, le joueur choisit celles à
+     * vider d'abord (dans l'ordre), le reste est pris sur les autres.
+     */
+    static EffectParts.Cost removeOwnSpellCounters(int n) {
+        return new EffectParts.Cost() {
+            public boolean canPay(EffectContext ctx) {
+                return spellCounterHolders(ctx, ctx.controller()).stream().mapToInt(c -> spellCounters(ctx, c)).sum() >= n;
+            }
+            public EffectParts.CostChoice choice(EffectContext ctx) {
+                List<CardInstance> h = spellCounterHolders(ctx, ctx.controller());
+                return h.size() <= 1 ? null : new EffectParts.CostChoice("ygocraft.select.spell_counter_from", h, 1, h.size());
+            }
+            public void pay(EffectContext ctx) { pay(ctx, List.of()); }
+            public void pay(EffectContext ctx, List<CardInstance> chosen) {
+                List<CardInstance> order = new ArrayList<>(chosen);
+                for (CardInstance c : spellCounterHolders(ctx, ctx.controller())) if (!order.contains(c)) order.add(c);
+                int left = n;
+                for (CardInstance c : order) {
+                    int take = Math.min(left, spellCounters(ctx, c));
+                    if (take > 0) removeSpellCounters(ctx, c, take);
+                    left -= take;
+                }
+            }
+        };
+    }
+
+    /** Coût « remove N Spell Counters from this card ». */
+    private static EffectParts.Cost removeOwnCounters(int n) {
+        return EffectParts.Cost.of(ctx -> spellCounters(ctx, ctx.source()) >= n, ctx -> removeSpellCounters(ctx, ctx.source(), n));
+    }
+
+    /**
+     * « Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card resolves » : sans
+     * chaîne ; la carte doit être face recto sur le Terrain quand la Magie est activée et quand elle se résout (pas si
+     * l'activation est annulée). Le maximum vient de {@link #SPELL_COUNTER_CAP}.
+     */
+    private static EffectDefinition spellCounterCharger() {
+        return EffectDefinition.builder("spell_charge", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+            if (e instanceof DuelEvent.ChainLinkAdded a) {
+                ctx.setCardCounter(ctx.source(), "spell_link_" + a.number(), ctx.isSpellCardActivation(a) ? 1 : 0);
+            } else if (e instanceof DuelEvent.ChainLinkResolved res) {
+                boolean seen = ctx.cardCounter(ctx.source(), "spell_link_" + res.number()) == 1;
+                if (seen) ctx.setCardCounter(ctx.source(), "spell_link_" + res.number(), 0);
+                if (seen && !res.fizzled()) placeSpellCounter(ctx, ctx.source());
+            }
+        }).build();
+    }
+
+    /** Skilled White / Dark Magician : Sacrifiez cette carte avec 3 compteurs ; Invoque le monstre nommé (main, Deck, Cimetière). */
+    private static EffectDefinition skilledSummon(String name) {
+        return EffectDefinition.builder("skilled", EffectType.IGNITION).specialSummons()
+                .condition(ctx -> !skilledTargets(ctx, name).isEmpty())
+                .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE
+                        && ctx.source().isFaceUp() && spellCounters(ctx, ctx.source()) >= 3, ctx -> ctx.tribute(ctx.source()))))
+                .resolve(ctx -> {
+                    List<CardInstance> found = skilledTargets(ctx, name);
+                    if (found.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    CardInstance m = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
+                    boolean fromDeck = m.zone() == ZoneType.DECK;
+                    ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                    if (fromDeck) ctx.shuffleDeck(ctx.controller());
+                }).build();
+    }
+
+    /** Monstres « name » de la main, du Deck ou du Cimetière (sous Necrovalley, pas du Cimetière) Invocables Spécialement. */
+    private static List<CardInstance> skilledTargets(EffectContext ctx, String name) {
+        var me = ctx.state().player(ctx.controller());
+        List<CardInstance> out = new ArrayList<>();
+        for (CardInstance c : me.hand()) if (c.data.name().equals(name) && ctx.canBeSpecialSummoned(c)) out.add(c);
+        for (CardInstance c : me.deck()) if (c.data.name().equals(name) && ctx.canBeSpecialSummoned(c)) out.add(c);
+        for (CardInstance c : me.graveyard())
+            if (c.data.name().equals(name) && ctx.canBeTargeted(c) && ctx.canBeSpecialSummoned(c)) out.add(c);
+        return out;
+    }
+
+    static void registerSpellCounters(CardScriptRegistry r) {
+        // Skilled White Magician — Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell
+        // Card resolves (max. 3). You can Tribute this card with 3 Spell Counters on it; Special Summon 1 "Buster Blader"
+        // from your hand, Deck, or Graveyard.
+        add(r, new SimpleScript(46363422L, List.of(spellCounterCharger(), skilledSummon("Buster Blader"))));
+
+        // Skilled Dark Magician — … (max. 3). You can Tribute this card with 3 Spell Counters on it; Special Summon 1 "Dark
+        // Magician" from your hand, Deck, or GY.
+        add(r, new SimpleScript(73752131L, List.of(spellCounterCharger(), skilledSummon("Dark Magician"))));
+
+        // Royal Magical Library — … (max. 3). You can remove 3 Spell Counters from this card; draw 1 card.
+        add(r, new SimpleScript(70791313L, List.of(spellCounterCharger(),
+                EffectDefinition.builder("library", EffectType.IGNITION)
+                        .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
+                        .cost(removeOwnCounters(3))
+                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+
+        // Magical Marionette — Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card
+        // resolves. This card gains 200 ATK for each Spell Counter on it. You can remove 2 Spell Counters from this card,
+        // then target 1 monster on the field; destroy that target.
+        add(r, new SimpleScript(8034697L, List.of(spellCounterCharger(),
+                EffectDefinition.builder("marionette_atk", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> 200 * spellCounters(ctx, ctx.source()), ctx -> 0).build(),
+                EffectDefinition.builder("marionette", EffectType.IGNITION).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
+                        .cost(removeOwnCounters(2))
+                        .target(Targeting.exactly(1, Filters.monsterOnField()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+
+        // Breaker the Magical Warrior — If this card is Normal Summoned: Place 1 Spell Counter on it (max. 1). Gains 300 ATK
+        // for each Spell Counter on it. You can remove 1 Spell Counter from this card, then target 1 Spell/Trap on the
+        // field; destroy that target.
+        add(r, new SimpleScript(71413901L, List.of(
+                EffectDefinition.builder("breaker_charge", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
+                        .resolve(ctx -> placeSpellCounter(ctx, ctx.source())).build(),
+                EffectDefinition.builder("breaker_atk", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> 300 * spellCounters(ctx, ctx.source()), ctx -> 0).build(),
+                EffectDefinition.builder("breaker", EffectType.IGNITION).destroysTargets()
+                        .cost(removeOwnCounters(1))
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+
+        // Apprentice Magician — If this card is Summoned: Target 1 face-up card on the field that you can place a Spell
+        // Counter on; place 1 Spell Counter on that target. If this card is destroyed by battle: You can Special Summon 1
+        // Level 2 or lower Spellcaster monster from your Deck in face-down Defense Position.
+        add(r, new SimpleScript(9156135L, List.of(
+                EffectDefinition.builder("apprentice", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && s.type() != com.ygocraft.engine.summon.SummonType.SET)
+                        .target(Targeting.exactly(1, (ctx, c) -> canTakeSpellCounter(ctx, c)))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) placeSpellCounter(ctx, ctx.target(0)); }).build(),
+                EffectDefinition.builder("apprentice_call", EffectType.TRIGGER).optional().specialSummons()
+                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !apprentices(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> found = apprentices(ctx);
+                            if (found.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                            CardInstance m = ctx.select("ygocraft.select.special_summon", found, 1, 1).getFirst();
+                            ctx.specialSummon(m, ctx.controller(), BattlePosition.FACE_DOWN_DEFENSE);
+                            ctx.shuffleDeck(ctx.controller());
+                        }).build())));
+
+        // Magical Plant Mandragola — FLIP: Place 1 Spell Counter on each face-up card on the field that you can place a
+        // Spell Counter on.
+        add(r, SimpleScript.of(7802006L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> {
+                    for (CardInstance c : List.copyOf(ctx.state().allCards())) placeSpellCounter(ctx, c);
+                }).build()));
+
+        // Armor Exe — This card cannot attack in the same turn it is Normal Summoned, Flip Summoned, or Special Summoned.
+        // During each of your and your opponent's Standby Phases, remove 1 Spell Counter on your side of the field. If you
+        // do not, destroy this card. (Retirer est au choix du joueur s'il en a un ; sinon la carte est détruite.)
+        add(r, new SimpleScript(7180418L, List.of(
+                EffectDefinition.builder("exe_no_attack", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source() && ctx.summonedThisTurn(c)).build(),
+                EffectDefinition.builder("exe_upkeep", EffectType.TRIGGER)
+                        .threatensMonsters((ctx, below) -> ctx.source().zone() == ZoneType.MONSTER_ZONE)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY)
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            List<CardInstance> holders = spellCounterHolders(ctx, ctx.controller());
+                            boolean remove = !holders.isEmpty() && ctx.chooseOption(ctx.controller(), "ygocraft.select.armor_exe",
+                                    List.of("ygocraft.option.remove_spell_counter", "ygocraft.option.destroy_card")) == 0;
+                            if (!remove) { ctx.destroy(ctx.source()); return; }
+                            CardInstance from = holders.size() == 1 ? holders.getFirst()
+                                    : ctx.select("ygocraft.select.spell_counter_from", holders, 1, 1).getFirst();
+                            removeSpellCounters(ctx, from, 1);
+                        }).build())));
+
+        // Mega Ton Magical Cannon — Remove 10 Spell Counters on your side of the field. Destroy all cards on your opponent's
+        // side of the field.
+        add(r, SimpleScript.of(32062913L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .condition(ctx -> ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.controller() == ctx.opponent()))
+                .cost(removeOwnSpellCounters(10))
+                .resolve(ctx -> {
+                    for (CardInstance c : List.copyOf(ctx.state().allCards()))
+                        if (c.zone().isOnField() && c.controller() == ctx.opponent()) ctx.destroy(c);
+                }).build()));
+
+        // Pitch-Black Power Stone — Activate this card by placing 3 Spell Counters on it. Once per turn, during your turn: You
+        // can target 1 other face-up card on the field that you can place a Spell Counter on; remove 1 Spell Counter from
+        // this card, and if you do, place 1 Spell Counter on that target. When the last Spell Counter(s) is removed from
+        // this card, destroy it.
+        add(r, new SimpleScript(PITCH_BLACK_POWER_STONE, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .resolve(ctx -> {
+                            if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), SPELL_COUNTER, 3);
+                        }).build(),
+                EffectDefinition.builder("power_stone", EffectType.IGNITION).oncePerTurn()
+                        .condition(ctx -> spellCounters(ctx, ctx.source()) > 0)
+                        .target(Targeting.exactly(1, Filters.notSelf().and((ctx, c) -> canTakeSpellCounter(ctx, c))))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (!faceUpOnField(ctx.source()) || spellCounters(ctx, ctx.source()) == 0) return;
+                            removeSpellCounters(ctx, ctx.source(), 1);
+                            if (ctx.isStillValidTarget(t)) placeSpellCounter(ctx, t);
+                        }).build())));
+
+        // Anti-Spell — Remove 2 Spell Counters on your side of the field to negate the activation of a Spell Card and
+        // destroy it.
+        add(r, SimpleScript.of(53112492L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(MfcScripts::spellActivation)
+                .cost(removeOwnSpellCounters(2))
+                .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())).build()));
+
+        // Exhausting Spell (Piège Normal) — Remove all Spell Counters on both sides of the field. (Seulement s'il y en a au
+        // moins 1.)
+        add(r, SimpleScript.of(95451366L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !spellCounterHolders(ctx, 0).isEmpty() || !spellCounterHolders(ctx, 1).isEmpty())
+                .resolve(ctx -> {
+                    for (int p = 0; p < 2; p++)
+                        for (CardInstance c : spellCounterHolders(ctx, p)) removeSpellCounters(ctx, c, spellCounters(ctx, c));
+                }).build()));
+
+        // Miracle Restoring — Remove 2 Spell Counters from your side of the field, then target 1 "Dark Magician" or "Buster
+        // Blader" in your Graveyard; Special Summon that target.
+        add(r, SimpleScript.of(68334074L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .cost(removeOwnSpellCounters(2))
+                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou())
+                        .and((ctx, c) -> (c.data.name().equals("Dark Magician") || c.data.name().equals("Buster Blader"))
+                                && ctx.canBeSpecialSummoned(c))))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
+                }).build()));
+    }
+
+
+    private static int amazonessYouControl(EffectContext ctx) {
+        return (int) ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && isAmazoness(m)).count();
+    }
+
+    static void registerBatchE(CardScriptRegistry r) {
+        // Dark Magician Girl — Gains 300 ATK for every "Dark Magician" or "Magician of Black Chaos" in the GY. (Les deux
+        // Cimetières.)
+        add(r, SimpleScript.of(38033121L, EffectDefinition.builder("dmg_atk", EffectType.CONTINUOUS)
+                .scalingAura(Filters.self(), ctx -> 300 * (int) ctx.state().allCards().stream().filter(c -> c.zone() == ZoneType.GRAVEYARD
+                        && (c.data.name().equals("Dark Magician") || c.data.name().equals("Magician of Black Chaos"))).count(), ctx -> 0).build()));
+
+        // Decayed Commander — When this card is Normal Summoned: You can Special Summon 1 "Zombie Tiger" from your hand. If
+        // this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from their hand.
+        add(r, new SimpleScript(10209545L, List.of(
+                EffectDefinition.builder("commander", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !tigersInHand(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> tigers = tigersInHand(ctx);
+                            if (tigers.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                            CardInstance m = ctx.select("ygocraft.select.special_summon", tigers, 1, 1).getFirst();
+                            ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                        }).build(),
+                EffectDefinition.builder("commander_discard", EffectType.TRIGGER).makesDiscard()
+                        .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid
+                                && b.player() == ctx.opponent() && b.victimUid() < 0)
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty())
+                        .resolve(ctx -> ctx.discardRandom(ctx.opponent(), 1)).build())));
+
+        // Giant Orc — If this card attacks, it is changed to Defense Position at the end of the Battle Phase. You cannot
+        // change this battle position until the end of your next turn. (Comme Goblin Attack Force.)
+        add(r, SimpleScript.of(73698349L, EffectDefinition.builder("rest", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE
+                        && p.step() == com.ygocraft.engine.phase.BattleStep.END
+                        && ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().attacksThisTurn() > 0)
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (me.zone() != ZoneType.MONSTER_ZONE) return;
+                    if (me.isFaceUp()) ctx.changePosition(me, BattlePosition.FACE_UP_DEFENSE);
+                    ctx.lockPositionUntilTurn(me, ctx.state().turnNumber() + 2);
+                }).build()));
+
+        // D.D. Crazy Beast — A monster that this card destroys as a result of battle is removed from play.
+        add(r, SimpleScript.of(48148828L, EffectDefinition.builder("crazy_beast", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.BANISH_BATTLE_VICTIMS, Filters.self()).build()));
+
+        // Spell Canceller — Spell Cards, and their effects on the field, cannot be activated. Negate all Spell effects on the
+        // field.
+        add(r, SimpleScript.of(84636823L, EffectDefinition.builder("canceller", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.NO_SPELLS, (ctx, c) -> false).build()));
+
+        // Old Vindictive Magician — FLIP: Target 1 monster your opponent controls; destroy that target.
+        add(r, SimpleScript.of(45141844L, EffectDefinition.builder("flip", EffectType.FLIP).destroysTargets()
+                .threatensMonsters(MonsterThreat.TARGETED_MONSTER)
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+
+        // Des Koala — FLIP: Inflict 400 damage to your opponent for each card in their hand.
+        add(r, SimpleScript.of(69579761L, EffectDefinition.builder("flip", EffectType.FLIP).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 400 * ctx.state().player(ctx.opponent()).hand().size())).build()));
+
+        // Dark Cat with White Tail — FLIP: Return 2 Monster Cards on your opponent's side of the field and 1 Monster Card on
+        // your side of the field to their owners' hands. (Texte actuel / EDOPro : les 3 monstres sont ciblés ; celui de votre
+        // côté peut être Dark Cat elle-même.)
+        add(r, SimpleScript.of(8634636L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(3, Filters.monsterOnField()).withSetRule((ctx, chosen) ->
+                        chosen.stream().filter(c -> c.controller() == ctx.controller()).count() <= 1
+                                && chosen.stream().filter(c -> c.controller() == ctx.opponent()).count() <= 2))
+                .condition(ctx -> ctx.state().player(ctx.opponent()).monsters().size() >= 2)
+                .resolve(ctx -> {
+                    for (CardInstance t : List.copyOf(ctx.targets()))
+                        if (t != null && ctx.isStillValidTarget(t)) ctx.returnToHand(t);
+                }).build()));
+
+        // Amazoness Paladin — This card gains 100 ATK for each "Amazoness" monster you control. (Face recto, elle comprise.)
+        add(r, SimpleScript.of(47480070L, EffectDefinition.builder("paladin_atk", EffectType.CONTINUOUS)
+                .scalingAura(Filters.self(), ctx -> 100 * amazonessYouControl(ctx), ctx -> 0).build()));
+
+        // Amazoness Tiger — You can only control 1 "Amazoness Tiger". This card gains 400 ATK for each "Amazoness" monster you
+        // control. Your opponent cannot attack any face-up "Amazoness" monsters, except this one.
+        add(r, new SimpleScript(10979723L, List.of(
+                EffectDefinition.builder("unique", EffectType.CONTINUOUS).restriction(RestrictionKind.UNIQUE_FACE_UP, (ctx, c) -> false).build(),
+                EffectDefinition.builder("tiger_atk", EffectType.CONTINUOUS)
+                        .scalingAura(Filters.self(), ctx -> 400 * amazonessYouControl(ctx), ctx -> 0).build(),
+                EffectDefinition.builder("tiger_guard", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c != ctx.source() && c.zone() == ZoneType.MONSTER_ZONE
+                                && c.controller() == ctx.controller() && c.isFaceUp() && isAmazoness(c)).build())));
+
+        // Amazoness Blowpiper — Select 1 face-up monster your opponent controls during each of your Standby Phases. It loses
+        // 500 ATK until the end of this turn. (« Select » d'un ancien texte : cible.)
+        add(r, SimpleScript.of(73574678L, EffectDefinition.builder("blowpiper", EffectType.TRIGGER)
+                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.source().zone() == ZoneType.MONSTER_ZONE)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp()) ctx.modifyStatsUntil(t, -500, 0, EffectContext.Until.END_OF_TURN);
+                }).build()));
+
+        // Ultimate Obedient Fiend — This card can only attack if this card is the only card on your side of the field and if
+        // you also have no cards in your hand. The effects of Effect Monsters that this card destroys are negated.
+        add(r, new SimpleScript(32240937L, List.of(
+                EffectDefinition.builder("obedient", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.source()
+                                && (!ctx.state().player(ctx.controller()).hand().isEmpty() || ctx.state().allCards().stream()
+                                .anyMatch(o -> o != c && o.zone().isOnField() && o.controller() == ctx.controller()))).build(),
+                EffectDefinition.builder("obedient_negate", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_BATTLE_VICTIMS, Filters.self()).build())));
+
+        // Tribe-Infecting Virus — Discard 1 card from your hand and declare 1 Type of monster. Destroy all face-up monsters
+        // of the declared Type on the field. (Le Type est déclaré à la résolution.)
+        add(r, SimpleScript.of(33184167L, EffectDefinition.builder("virus", EffectType.IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .cost(discardOne())
+                .resolve(ctx -> {
+                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
+                    for (CardInstance m : List.copyOf(ctx.state().monstersOnField()))
+                        if (m.isFaceUp() && ctx.race(m) == MonsterRace.values()[race]) ctx.destroy(m);
+                }).build()));
+
+        // Magical Merchant — FLIP: Excavate cards from the top of your Deck until you excavate a Spell/Trap, then add that
+        // card to your hand, also send the remaining cards to the GY. (Sans Magie/Piège dans le Deck : rien.)
+        add(r, SimpleScript.of(32362575L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> {
+                    List<CardInstance> deck = List.copyOf(ctx.state().player(ctx.controller()).deck());
+                    int i = 0;
+                    while (i < deck.size() && deck.get(i).data.isMonster()) i++;
+                    if (i == deck.size()) return;
+                    for (int k = 0; k <= i; k++) ctx.reveal(deck.get(k));
+                    ctx.returnToHand(deck.get(i));
+                    for (int k = 0; k < i; k++) ctx.sendToGraveyard(deck.get(k));
+                }).build()));
+
+        // Dimension Jar — FLIP: Both players can remove from play up to 3 monsters from their opponent's Graveyard.
+        // (Le contrôleur choisit d'abord ; Necrovalley et Kycoo respectés pour chaque joueur.)
+        add(r, SimpleScript.of(73414375L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> {
+                    List<CardInstance> mine = ctx.select(ctx.controller(), "ygocraft.select.banish_opponent_graveyard", jarCandidates(ctx, ctx.controller()), 0, 3);
+                    List<CardInstance> theirs = ctx.select(ctx.opponent(), "ygocraft.select.banish_opponent_graveyard", jarCandidates(ctx, ctx.opponent()), 0, 3);
+                    for (CardInstance c : mine) ctx.banish(c);
+                    for (CardInstance c : theirs) ctx.banish(c);
+                }).build()));
+
+        // Great Phantom Thief — If this card inflicts battle damage to your opponent: Declare 1 card name; look at your
+        // opponent's hand, and if you do, discard all cards with that name in their hand.
+        add(r, SimpleScript.of(10809984L, EffectDefinition.builder("thief", EffectType.TRIGGER).makesDiscard()
+                .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
+                .condition(ctx -> !ctx.allCardNames().isEmpty())
+                .resolve(ctx -> {
+                    List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
+                    int i = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name", all.stream().map(c -> "card:" + c.id()).toList());
+                    List<CardInstance> hand = List.copyOf(ctx.state().player(ctx.opponent()).hand());
+                    ctx.selectRevealed("ygocraft.select.look_hand", hand, 0, 1);       // la main est montrée au joueur
+                    for (CardInstance c : hand) if (c.data.name().equals(all.get(i).name())) ctx.discard(c);
+                }).build()));
+
+        // Pixie Knight — When this card is sent to the Graveyard as a result of battle, your opponent selects 1 Spell Card
+        // from your Graveyard, and places that card on the top of your Deck.
+        add(r, SimpleScript.of(35429292L, EffectDefinition.builder("pixie", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
+                        && ctx.source().zone() == ZoneType.GRAVEYARD)
+                .condition(ctx -> !pixieSpells(ctx).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> spells = pixieSpells(ctx);
+                    if (spells.isEmpty()) return;
+                    ctx.sendToDeckTop(ctx.select(ctx.opponent(), "ygocraft.select.spell_to_deck_top", spells, 1, 1).getFirst());
+                }).build()));
+
+        // Dark Scorpion - Cliff the Trap Remover — When this card inflicts Battle Damage to your opponent, you can activate 1
+        // of these effects: ● Target 1 Spell/Trap Card on the field; destroy that target. ● Send the top 2 cards of their
+        // Deck to the Graveyard. (Deux déclencheurs ; le premier activé empêche l'autre.)
+        EffectParts.Cost oneOfTwo = EffectParts.Cost.of(ctx -> !ctx.usedThisTurn("cliff"),
+                ctx -> ctx.markUsedThisTurn("cliff"));
+        add(r, new SimpleScript(6967870L, List.of(
+                EffectDefinition.builder("cliff_destroy", EffectType.TRIGGER).optional().canMissTiming().destroysTargets().cost(oneOfTwo)
+                        .when(MfcScripts::cliffDamage)
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build(),
+                EffectDefinition.builder("cliff_mill", EffectType.TRIGGER).optional().canMissTiming().cost(oneOfTwo)
+                        .when(MfcScripts::cliffDamage)
+                        .condition(ctx -> !ctx.state().player(ctx.opponent()).deck().isEmpty())
+                        .resolve(ctx -> ctx.sendTopOfDeckToGraveyard(ctx.opponent(), 2)).build())));
+    }
+
+    private static List<String> raceKeys() {
+        return java.util.Arrays.stream(MonsterRace.values()).map(x -> "ygocraft.race." + x.name().toLowerCase(java.util.Locale.ROOT)).toList();
+    }
+
+    static void registerBatchEBis(CardScriptRegistry r) {
+        // Neko Mane King — During your opponent's turn, when this card in your possession is sent to your Graveyard by an
+        // opponent's card effect: It becomes the End Phase of this turn. (Dès la fin de la chaîne.)
+        add(r, SimpleScript.of(11021521L, EffectDefinition.builder("neko", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.SentByEffect s && s.uid() == ctx.source().uid
+                        && s.byPlayer() != ctx.source().owner && ctx.source().zone() == ZoneType.GRAVEYARD
+                        && ctx.state().turnPlayer() != ctx.source().owner)
+                .resolve(EffectContext::endPhaseNow).build()));
+
+        // Chaos Command Magician — Negate the effect of a Monster Card that targets this 1 card.
+        add(r, SimpleScript.of(72630549L, EffectDefinition.builder("chaos_command", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.NEGATE_TARGETING_MONSTER_EFFECTS, Filters.self()).build()));
+
+        // Cat's Ear Tribe — The original ATK of your opponent's monster(s) that battles with this card during his/her turn
+        // becomes 200 points during the Damage Step.
+        add(r, SimpleScript.of(95841282L, EffectDefinition.builder("cats_ear", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.BATTLER_ORIGINAL_ATK_200, Filters.self()).build()));
+
+        // Amazoness Fighter — You take no battle damage from attacks involving this card.
+        add(r, SimpleScript.of(55821894L, EffectDefinition.builder("fighter", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES, Filters.self()).build()));
+
+        // Amazoness Swords Woman — Your opponent takes any battle damage you would have taken from battles involving this
+        // card instead.
+        add(r, SimpleScript.of(94004268L, EffectDefinition.builder("swords_woman", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.REFLECT_BATTLE_DAMAGE, Filters.self()).build()));
+
+        // Magical Scientist — Pay 1000 Life Points to Special Summon 1 level 6 or lower Fusion Monster from your Extra Deck
+        // in face-up Attack or Defense Position. That Fusion Monster cannot attack your opponent's Life Points directly, and
+        // is returned to your Extra Deck at the end of the turn.
+        add(r, SimpleScript.of(34206604L, EffectDefinition.builder("scientist", EffectType.IGNITION).specialSummons()
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !scientistFusions(ctx).isEmpty())
+                .cost(payLp(1000))
+                .resolve(ctx -> {
+                    List<CardInstance> fusions = scientistFusions(ctx);
+                    if (fusions.isEmpty()) return;
+                    CardInstance m = ctx.select("ygocraft.select.special_summon", fusions, 1, 1).getFirst();
+                    if (!ctx.specialSummonFromExtra(m, ctx.choosePosition(m))) return;
+                    int inc = m.incarnation();
+                    ctx.restrictThisTurn(RestrictionKind.CANNOT_ATTACK_DIRECTLY, (c2, c) -> c == m && c.incarnation() == inc);
+                    ctx.returnToHandAtEndOfTurn(m);                   // une Fusion « renvoyée en main » va dans l'Extra Deck
+                }).build()));
+
+        // Helping Robo for Combat — If this card destroys an opponent's monster by battle: Draw 1 card, then return 1 card
+        // from your hand to the bottom of the Deck.
+        add(r, SimpleScript.of(47025270L, EffectDefinition.builder("robo", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
+                .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
+                .resolve(ctx -> {
+                    ctx.draw(ctx.controller(), 1);
+                    ctx.andThen(c2 -> {
+                        List<CardInstance> hand = List.copyOf(c2.state().player(c2.controller()).hand());
+                        if (hand.isEmpty()) return;
+                        c2.sendToDeckBottom(c2.select("ygocraft.select.to_deck_bottom", hand, 1, 1).getFirst());
+                    });
+                }).build()));
+
+        // Roulette Barrel — Once per turn: You can roll a six-sided die twice, choose 1 result, and destroy 1 monster on the
+        // field whose Level is equal to that result. (Monstre face recto, choisi après les lancers.)
+        add(r, SimpleScript.of(46303688L, EffectDefinition.builder("roulette", EffectType.IGNITION).oncePerTurn()
+                .threatensMonsters(MonsterThreat.ANY_MONSTER)
+                .condition(ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && ctx.level(m) >= 1 && ctx.level(m) <= 6))
+                .resolve(ctx -> {
+                    int a = ctx.rollDie(), b = ctx.rollDie();
+                    ctx.andThen(c2 -> {
+                        int level = a == b ? a : c2.chooseOption(c2.controller(), "ygocraft.select.roulette",
+                                List.of("ygocraft.option.die_" + a, "ygocraft.option.die_" + b)) == 0 ? a : b;
+                        List<CardInstance> hits = c2.state().monstersOnField().stream()
+                                .filter(m -> m.isFaceUp() && c2.level(m) == level).toList();
+                        if (hits.isEmpty()) return;
+                        c2.destroy(c2.select("ygocraft.select.destroy", hits, 1, 1).getFirst());
+                    });
+                }).build()));
+    }
+
+    private static List<CardInstance> scientistFusions(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).extraDeck().stream().filter(c -> c.data.isMonster()
+                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.FUSION && c.data.monster().level() <= 6).toList();
+    }
+
+    private static boolean cliffDamage(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent();
+    }
+
+    private static List<CardInstance> tigersInHand(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> c.data.name().equals("Zombie Tiger") && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    /** Dimension Jar : monstres du Cimetière de l'adversaire de {@code player} qu'il peut bannir. */
+    private static List<CardInstance> jarCandidates(EffectContext ctx, int player) {
+        if (!ctx.canBanishFromGraveyard(player)) return List.of();
+        return ctx.state().player(1 - player).graveyard().stream().filter(c -> c.data.isMonster()).toList();
+    }
+
+    private static List<CardInstance> pixieSpells(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isSpell() && ctx.canBeTargeted(c)).toList();
+    }
+
+    private static List<CardInstance> apprentices(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isMonster()
+                && c.data.monster().race() == MonsterRace.SPELLCASTER && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static boolean isUnion(CardInstance c) {
