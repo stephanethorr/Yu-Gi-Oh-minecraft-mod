@@ -782,3 +782,26 @@ Choix et écarts connus (DCR, lot A) :
 - **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
   revient seulement si elle est traitée avant le monstre.
 - **Dragged Down into the Grave** : activable seulement si les deux mains ont une carte (en plus d'elle-même).
+
+Lot A' (24g-2-bis, Magies Rituelles et leurs monstres, Mustering of the Dark Scorpions, Archfiend's Oath) :
+`DcrBatchABisTest` (7 scénarios `RealDuel`). Scripts de référence EDOPro relus.
+
+| Mécanique ajoutée | Cartes |
+|---|---|
+| Magie Rituelle pour tout Monstre Rituel d'un Attribut, total des Niveaux EXACTEMENT égal (`MrlScripts.ritualSpell(id, filtre, exact)`) : activable seulement si une partie des Sacrifices possibles fait le Niveau exact (avec un Sacrifice du Terrain s'il n'y a pas de zone libre) | Contract with the Abyss |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Niveaux ≥ celui du Monstre Rituel, Sacrifices de la main ou du Terrain, position au choix | Shinato's Ark, Incandescent Ordeal, Contract with the Dark Master |
+| Seulement un Monstre Rituel DARK (pas Shinato) ; choix redemandé tant que le total n'est pas exact | Contract with the Abyss |
+| Monstre en Défense (face recto ou verso) détruit au combat : dommages = son ATK d'origine ; en Attaque : rien de plus | Shinato, King of a Higher Plane |
+| Compteur à chaque Magie activée par l'un ou l'autre joueur, sans maximum ; 3 retirés : tous les autres monstres détruits | Legendary Flame Lord |
+| 1 fois par tour, dé : 1-2 tous les monstres adverses, 3-5 un monstre adverse choisi après le lancer, 6 tous les vôtres | Dark Master - Zorc |
+| Don Zaloog face recto ; « Dark Scorpion » de la main (Don Zaloog compris, référence EDOPro), 1 exemplaire par nom, autant que de zones ; positions choisies | Mustering of the Dark Scorpions |
+| 1 fois par tour, 500 LP ; carte du dessus montrée ; en main si c'est le nom déclaré, sinon au Cimetière | Archfiend's Oath |
+
+Choix et écarts connus (DCR, lot A') :
+
+- **Archfiend's Oath** : le nom est déclaré à la résolution (EDOPro : à l'activation), comme Great Phantom Thief.
+- **Shinato** : l'ATK d'origine est l'ATK imprimée (un effet qui change l'ATK d'origine n'est pas vu), comme Adhesion
+  Trap Hole.

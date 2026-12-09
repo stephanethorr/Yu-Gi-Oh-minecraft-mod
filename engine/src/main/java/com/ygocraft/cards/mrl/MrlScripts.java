@@ -586,25 +586,34 @@ public final class MrlScripts {
      * Le choix est redemandé tant qu'il n'est pas valide (aucune modification du duel avant).
      */
     public static SimpleScript ritualSpell(long spellId, long ritualId) {
+        return ritualSpell(spellId, m -> m.id() == ritualId, false);
+    }
+
+    /**
+     * Magie Rituelle pour tout Monstre Rituel accepté par {@code which} ; {@code exact} : total des Niveaux exactement
+     * égal à celui du Monstre Rituel (Contract with the Abyss), sinon au moins égal.
+     */
+    public static SimpleScript ritualSpell(long spellId, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which, boolean exact) {
         return SimpleScript.of(spellId, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, ritualId).stream().anyMatch(m -> canRitual(ctx, m)))
+                .condition(ctx -> ctx.tributesAllowed() && ritualMonsters(ctx, which).stream().anyMatch(m -> canRitual(ctx, m, exact)))
                 .resolve(ctx -> {
-                    List<CardInstance> rituals = ritualMonsters(ctx, ritualId).stream().filter(m -> canRitual(ctx, m)).toList();
+                    List<CardInstance> rituals = ritualMonsters(ctx, which).stream().filter(m -> canRitual(ctx, m, exact)).toList();
                     if (rituals.isEmpty() || !ctx.tributesAllowed()) return;
                     CardInstance ritual = ctx.select("ygocraft.select.ritual_monster", rituals, 1, 1).getFirst();
                     List<CardInstance> pool = tributePool(ctx, ritual);
                     List<CardInstance> tributes = List.of();
                     for (int attempt = 0; attempt < 8; attempt++) {
                         tributes = ctx.select("ygocraft.select.ritual_tributes", pool, 1, pool.size());
-                        if (com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), false)) break;
+                        if (com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact)) break;
                     }
                     BattlePosition pos = ctx.choosePosition(ritual);
-                    if (ctx.ritualSummon(ritual, tributes, false)) ctx.summonedInPosition(ritual, pos);
+                    if (ctx.ritualSummon(ritual, tributes, exact)) ctx.summonedInPosition(ritual, pos);
                 }).build());
     }
 
-    private static List<CardInstance> ritualMonsters(EffectContext ctx, long ritualId) {
-        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.id() == ritualId).toList();
+    private static List<CardInstance> ritualMonsters(EffectContext ctx, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster()
+                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL && which.test(c.data)).toList();
     }
 
     /** Sacrifices possibles : monstres de la main (sauf le Rituel) et du Terrain du joueur, avec un Niveau. */
@@ -617,13 +626,25 @@ public final class MrlScripts {
         return pool;
     }
 
-    /** Le total des Niveaux disponibles suffit, et une zone Monstre sera libre (ou libérée par un Sacrifice du Terrain). */
-    private static boolean canRitual(EffectContext ctx, CardInstance ritual) {
+    /**
+     * Le total des Niveaux disponibles suffit (ou, {@code exact}, une partie des Sacrifices possibles fait exactement le
+     * Niveau), et une zone Monstre sera libre (ou libérée par un Sacrifice du Terrain).
+     */
+    private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact) {
         List<CardInstance> pool = tributePool(ctx, ritual);
-        int sum = pool.stream().mapToInt(c -> c.data.monster().level()).sum();
-        boolean room = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
-                || pool.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE);
-        return sum >= ritual.data.monster().level() && room;
+        int need = ritual.data.monster().level();
+        boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;
+        if (!exact) {
+            int sum = pool.stream().mapToInt(c -> c.data.monster().level()).sum();
+            return sum >= need && (free || pool.stream().anyMatch(c -> c.zone() == ZoneType.MONSTER_ZONE));
+        }
+        boolean[][] reach = new boolean[need + 1][2];      // [total][un Sacrifice du Terrain inclus ?]
+        reach[0][0] = true;
+        for (CardInstance c : pool) {
+            int l = c.data.monster().level(), f = c.zone() == ZoneType.MONSTER_ZONE ? 1 : 0;
+            for (int s = need; s >= l; s--) for (int k = 0; k < 2; k++) if (reach[s - l][k]) reach[s][k | f] = true;
+        }
+        return reach[need][1] || (free && reach[need][0]);
     }
 
     /**

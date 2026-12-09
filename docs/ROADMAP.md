@@ -386,15 +386,17 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
         - [ ] 24g : Dark Crisis (DCR) — 106 cartes, 98 à scripter (liste : `docs/worklists/dcr.md`), découpée :
             - [x] 24g-1 : données importées (workflow « Import d'extension », branche `import/dcr-5`) ; booster dans
                   `SealedBoosters.BUNDLED` ; DCR reste verrouillée (`SetCompleteness`)
-            - [ ] 24g-2 : lot A — Magies + tests ; redécoupé le 2026-12-09 : 13 Magies ici (Precious Cards from Beyond,
+            - [x] 24g-2 : lot A — Magies + tests ; redécoupé le 2026-12-09 : 13 Magies ici (Precious Cards from Beyond,
                   Butterfly Dagger - Elma, Shooting Star Bow - Ceal, Gravity Axe - Grarl, Wicked-Breaking Flamberge - Baou,
                   Rod of Silence - Kay'est, Twin Swords of Flashing Light - Tryce, Rod of the Mind's Eye, Cestus of Dagla,
                   Fairy of the Spring, Token Thanksgiving, Spell Reproduction, Dragged Down into the Grave)
-            - [ ] 24g-2-bis : les autres Magies — Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Archfiend's
-                  Oath, Cost Down, Final Countdown, Mustering of the Dark Scorpions, les 4 Magies Rituelles avec Shinato,
-                  Legendary Flame Lord et Dark Master - Zorc ; celles qui dépendent d'un monstre de DCR (Falling Down,
-                  Pandemonium, Checkmate : Archfiends ; Contract with Exodia : Exodia Necross ; A Deal with Dark Ruler :
-                  Berserk Dragon) vont avec ce monstre + tests
+            - [ ] 24g-2-bis : Magies Rituelles et leurs monstres (Shinato's Ark, Incandescent Ordeal, Contract with the
+                  Dark Master, Contract with the Abyss ; Shinato, King of a Higher Plane, Legendary Flame Lord, Dark Master -
+                  Zorc), Mustering of the Dark Scorpions, Archfiend's Oath + tests ; redécoupé le 2026-12-09 : les autres
+                  Magies → 24g-2-ter
+            - [ ] 24g-2-ter : Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown +
+                  tests ; celles qui dépendent d'un monstre de DCR (Falling Down, Pandemonium, Checkmate : Archfiends ;
+                  Contract with Exodia : Exodia Necross ; A Deal with Dark Ruler : Berserk Dragon) vont avec ce monstre
             - [ ] 24g-3 : lot B — les 18 Pièges + tests
             - [ ] 24g-4 : lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests
@@ -675,6 +677,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   (`CANNOT_BE_ACTIVATED`), dommages de combat infligés ramenés à 1000 (`BATTLE_DAMAGE_DEALT_IS_1000`), positions figées
   qui interdisent aussi l'Invocation Flip. Tests : `DcrBatchATest` (14), `DcrEngineRulesTest` (3). 24g-2 redécoupée :
   les 16 autres Magies → 24g-2-bis (ou avec leur monstre). JDK 25, JUnit et Gson installés par apt, `ygotest.sh` recréé.
+- 2026-12-09 (14 h 41) : 24g-2 cochée (commit e56c89e : son run n'a échoué que sur la compilation client des Objets du
+  Millénium d'une autre session, corrigée par f08fa17 dont la CI, qui contient e56c89e, est verte). 24g-2-bis — DCR lot A',
+  9 cartes (CI à vérifier par l'exécution suivante) : Shinato's Ark, Incandescent Ordeal, Contract with the Dark Master,
+  Contract with the Abyss (tout Monstre Rituel DARK, Niveaux exactement égaux : `MrlScripts.ritualSpell` généralisé),
+  Shinato (dommages = ATK d'origine d'un monstre en Défense détruit au combat), Legendary Flame Lord (compteurs de Magie
+  de MFC), Dark Master - Zorc (dé, choix après le lancer par `andThen`), Mustering of the Dark Scorpions, Archfiend's Oath.
+  Tests : `DcrBatchABisTest` (7). Relecture : exception ajoutée pour Blue-Eyes Toon Dragon (procédure Toon, comme les
+  autres Toons ; elle passait jusque-là par hasard). 24g-2-bis redécoupée : 5 Magies → 24g-2-ter. Scripts de référence
+  EDOPro accessibles cette fois et relus.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

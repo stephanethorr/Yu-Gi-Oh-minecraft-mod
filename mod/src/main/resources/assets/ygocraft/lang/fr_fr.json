@@ -567,6 +567,7 @@
   "ygocraft.ui.action.activate.formation_equip": "Équiper Union",
   "ygocraft.ui.action.activate.formation_unequip": "Libérer Union",
   "ygocraft.ui.action.activate.frontline": "Invoquer Union",
+  "ygocraft.ui.action.activate.oath": "Excaver",
   "ygocraft.select.union_to_equip": "Choisissez le monstre Union à équiper",
   "ygocraft.ui.action.summon": "Invoquer",
   "ygocraft.ui.action.set": "Poser",

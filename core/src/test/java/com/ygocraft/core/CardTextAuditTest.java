@@ -64,6 +64,7 @@ class CardTextAuditTest {
             Map.entry("38369349:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
             Map.entry("65458948:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
             Map.entry("91842653:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
+            Map.entry("53183600:special summon", "procédure d'Invocation Spéciale Toon (moteur)"),
             Map.entry("93016201:destroy", "résolution « oppress » définie au-dessus : negateActivation / negateSummon détruisent"),
             Map.entry("42647539:special summon", "condition « Invoqué (y compris Spécialement) »"),
             Map.entry("87880531:destroy", "condition « détruits par ces attaques » (NEGATE_BATTLE_VICTIMS)"),

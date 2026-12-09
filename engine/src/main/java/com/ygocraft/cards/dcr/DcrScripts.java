@@ -1,5 +1,8 @@
 package com.ygocraft.cards.dcr;
 
+import com.ygocraft.cards.mfc.MfcScripts;
+import com.ygocraft.cards.mrl.MrlScripts;
+import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.card.SpellType;
 import com.ygocraft.engine.effect.CardScriptRegistry;
@@ -12,7 +15,9 @@ import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
+import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
+import com.ygocraft.engine.state.PlayerState;
 import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
 
@@ -29,6 +34,10 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Ceal, Gravity Axe - Grarl, Wicked-Breaking Flamberge - Baou, Rod of Silence - Kay'est, Twin Swords of Flashing Light -
  * Tryce, Rod of the Mind's Eye, Cestus of Dagla (Équipement) ; Fairy of the Spring, Token Thanksgiving, Spell
  * Reproduction, Dragged Down into the Grave (Normales). Les autres Magies passent en 24g-2-bis.</p>
+ *
+ * <p>Lot A' (24g-2-bis) — les 4 Magies Rituelles avec Shinato, King of a Higher Plane, Legendary Flame Lord et Dark
+ * Master - Zorc ; Mustering of the Dark Scorpions, Archfiend's Oath. Les 5 dernières Magies sans monstre passent en
+ * 24g-2-ter.</p>
  */
 public final class DcrScripts {
     private DcrScripts() {}
@@ -38,6 +47,7 @@ public final class DcrScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
+        registerBatchABis(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -178,7 +188,139 @@ public final class DcrScripts {
                 }).build()));
     }
 
+    static final long DON_ZALOOG = 76922029L;
+
+    static void registerBatchABis(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ Magies Rituelles et Monstres Rituels
+        // « This card can only be Ritual Summoned with … » : règle du moteur (Monstre Rituel = procédure obligatoire).
+
+        // Shinato's Ark — This card is used to Ritual Summon "Shinato, King of a Higher Plane". You must also Tribute
+        // monsters whose total Levels equal 8 or more from the field or your hand.
+        add(r, MrlScripts.ritualSpell(60365591L, 86327225L));
+        // Incandescent Ordeal — This card is used to Ritual Summon "Legendary Flame Lord". You must also Tribute monsters
+        // whose total Levels equal 7 or more from the field or your hand.
+        add(r, MrlScripts.ritualSpell(33031674L, 60258960L));
+        // Contract with the Dark Master — This card is used to Ritual Summon "Dark Master - Zorc". You must also Tribute
+        // monsters from your hand or field whose total Levels equal 8 or more.
+        add(r, MrlScripts.ritualSpell(96420087L, 97642679L));
+        // Contract with the Abyss — This card can be used to Ritual Summon any DARK Ritual Monster. You must also Tribute
+        // monsters from your hand or field whose total Levels exactly equal the Level of the Ritual Monster you Ritual Summon.
+        add(r, MrlScripts.ritualSpell(69035382L, m -> m.monster().attribute() == Attribute.DARK, true));
+
+        // Shinato, King of a Higher Plane — […] When this card destroys a Defense Position monster and sends it to the
+        // Graveyard as a result of battle, inflict damage to your opponent's Life Points equal to the original ATK of the
+        // destroyed monster. (Déclencheur obligatoire ; ATK d'origine = ATK imprimée, retenue à l'activation.)
+        add(r, SimpleScript.of(86327225L, EffectDefinition.builder("shinato", EffectType.TRIGGER)
+                .inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && faceUpOnField(ctx.source())
+                        && shinatoVictim(ctx, ctx.state().card(d.uid())))
+                .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> {
+                    for (DuelEvent e : ctx.recentEvents())
+                        if (e instanceof DuelEvent.CardDestroyed d && d.byBattle() && shinatoVictim(ctx, ctx.state().card(d.uid()))) {
+                            ctx.setCardCounter(ctx.source(), "shinato_damage", Math.max(0, ctx.state().card(d.uid()).data.monster().atk()));
+                            return;
+                        }
+                }))
+                .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), ctx.cardCounter(ctx.source(), "shinato_damage"))).build()));
+
+        // Legendary Flame Lord — […] Each time you or your opponent activates 1 Spell Card, put 1 Spell Counter on this
+        // card. Remove 3 Spell Counters from this card to destroy all monsters on the field except this card.
+        // (Compteur placé quand la Magie se résout, comme les cartes de MFC ; effet d'Ignition, référence EDOPro.)
+        add(r, new SimpleScript(60258960L, List.of(MfcScripts.spellCounterCharger(),
+                EffectDefinition.builder("flame", EffectType.IGNITION)
+                        .threatensMonsters((ctx, below) -> !othersOnField(ctx).isEmpty())
+                        .cost(MfcScripts.removeOwnCounters(3))
+                        .condition(ctx -> !othersOnField(ctx).isEmpty())
+                        .resolve(ctx -> othersOnField(ctx).forEach(ctx::destroy)).build())));
+
+        // Dark Master - Zorc — You can Ritual Summon this card with "Contract with the Dark Master". Once per turn: You can
+        // roll a six-sided die, then destroy all monsters your opponent controls if you roll 1 or 2, destroy 1 monster your
+        // opponent controls if you roll 3, 4 or 5, or destroy all monsters you control if you roll 6. (Le monstre détruit
+        // sur 3-5 est choisi après le lancer, sans cibler.)
+        add(r, SimpleScript.of(97642679L, EffectDefinition.builder("zorc", EffectType.IGNITION).oncePerTurn()
+                .threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
+                .resolve(ctx -> {
+                    int die = ctx.rollDie();
+                    List<CardInstance> theirs = ctx.state().player(ctx.opponent()).monsters();
+                    if (die <= 2) theirs.forEach(ctx::destroy);
+                    else if (die <= 5) ctx.andThen(c2 -> {
+                        List<CardInstance> now = c2.state().player(c2.opponent()).monsters();
+                        if (!now.isEmpty()) c2.destroy(c2.select("ygocraft.select.destroy", now, 1, 1).getFirst());
+                    });
+                    else ctx.state().player(ctx.controller()).monsters().forEach(ctx::destroy);
+                }).build()));
+
+        // ------------------------------------------------------------------ Magie Normale
+
+        // Mustering of the Dark Scorpions — If you control a face-up "Don Zaloog": You can Special Summon any number of
+        // "Dark Scorpion" monsters from your hand, but only 1 copy of each. (Don Zaloog compte comme « Dark Scorpion » :
+        // référence EDOPro ; chacun face recto, position au choix.)
+        add(r, SimpleScript.of(68191243L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == DON_ZALOOG)
+                        && monsterRoom(ctx) > 0 && !scorpionsInHand(ctx, List.of()).isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> chosen = new java.util.ArrayList<>();
+                    int room = monsterRoom(ctx);
+                    while (chosen.size() < room) {
+                        List<CardInstance> left = scorpionsInHand(ctx, chosen);
+                        if (left.isEmpty()) break;
+                        List<CardInstance> pick = ctx.select("ygocraft.select.special_summon", left, chosen.isEmpty() ? 1 : 0, 1);
+                        if (pick.isEmpty()) break;
+                        chosen.addAll(pick);
+                    }
+                    List<BattlePosition> positions = chosen.stream().map(ctx::choosePosition).toList();   // choix avant d'Invoquer
+                    for (int i = 0; i < chosen.size(); i++) ctx.specialSummon(chosen.get(i), ctx.controller(), positions.get(i));
+                }).build()));
+
+        // ------------------------------------------------------------------ Magie Continue
+
+        // Archfiend's Oath — Once per turn: You can pay 500 Life Points, then declare 1 card name; excavate the top card of
+        // your Deck, and if it is the declared card, add it to your hand. Otherwise, send it to the Graveyard. (Nom déclaré
+        // à la résolution, comme Great Phantom Thief.)
+        add(r, new SimpleScript(22796548L, List.of(activate(),
+                EffectDefinition.builder("oath", EffectType.IGNITION).oncePerTurn()
+                        .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
+                        .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
+                        .resolve(ctx -> {
+                            List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
+                            List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
+                            if (all.isEmpty() || deck.isEmpty()) return;
+                            String name = all.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name",
+                                    all.stream().map(c -> "card:" + c.id()).toList())).name();
+                            CardInstance top = deck.getFirst();
+                            ctx.reveal(top);
+                            if (top.data.name().equals(name)) ctx.returnToHand(top);
+                            else ctx.sendToGraveyard(top);
+                        }).build())));
+    }
+
     // ------------------------------------------------------------------ aides
+
+    /** Monstre en Défense que Shinato a détruit au combat et qui est au Cimetière depuis ce combat. */
+    private static boolean shinatoVictim(EffectContext ctx, CardInstance v) {
+        BattlePosition pos = v == null ? null : ctx.battleDestructionPosition(v);
+        return pos != null && pos.isDefense() && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v);
+    }
+
+    private static List<CardInstance> othersOnField(EffectContext ctx) {
+        return ctx.state().monstersOnField().stream().filter(m -> m != ctx.source()).toList();
+    }
+
+    /** Zones Monstre que le joueur peut encore occuper (Kaiser Colosseum compris). */
+    private static int monsterRoom(EffectContext ctx) {
+        PlayerState ps = ctx.state().player(ctx.controller());
+        int n = 0;
+        for (int i = 0; i < PlayerState.MONSTER_ZONES; i++) if (ps.monsterZoneUsable(i) && ps.roomForMonster(-n)) n++;
+        return n;
+    }
+
+    /** « Dark Scorpion » de la main Invocables, sauf ceux dont le nom est déjà choisi. */
+    private static List<CardInstance> scorpionsInHand(EffectContext ctx, List<CardInstance> chosen) {
+        return ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> c.data.isMonster() && (c.data.name().startsWith("Dark Scorpion") || c.data.id() == DON_ZALOOG)
+                        && !chosen.contains(c) && chosen.stream().noneMatch(o -> o.data.name().equals(c.data.name()))
+                        && ctx.canBeSpecialSummoned(c)).toList();
+    }
 
     private static List<CardInstance> tokens(EffectContext ctx) {
         return ctx.state().monstersOnField().stream().filter(CardInstance::isToken).toList();

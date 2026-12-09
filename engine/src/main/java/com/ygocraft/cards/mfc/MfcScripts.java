@@ -283,9 +283,10 @@ public final class MfcScripts {
             46363422L, 3, 73752131L, 3, 70791313L, 3,      // Skilled White / Dark Magician, Royal Magical Library
             8034697L, Integer.MAX_VALUE,                       // Magical Marionette (sans maximum)
             71413901L, 1,                                      // Breaker the Magical Warrior
-            PITCH_BLACK_POWER_STONE, 3);
+            PITCH_BLACK_POWER_STONE, 3,
+            60258960L, Integer.MAX_VALUE);                     // Legendary Flame Lord (DCR, sans maximum)
 
-    static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
+    public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
 
     /** « face-up card … that you can place a Spell Counter on ». */
     static boolean canTakeSpellCounter(EffectContext ctx, CardInstance c) {
@@ -338,7 +339,7 @@ public final class MfcScripts {
     }
 
     /** Coût « remove N Spell Counters from this card ». */
-    private static EffectParts.Cost removeOwnCounters(int n) {
+    public static EffectParts.Cost removeOwnCounters(int n) {
         return EffectParts.Cost.of(ctx -> spellCounters(ctx, ctx.source()) >= n, ctx -> removeSpellCounters(ctx, ctx.source(), n));
     }
 
@@ -347,7 +348,7 @@ public final class MfcScripts {
      * chaîne ; la carte doit être face recto sur le Terrain quand la Magie est activée et quand elle se résout (pas si
      * l'activation est annulée). Le maximum vient de {@link #SPELL_COUNTER_CAP}.
      */
-    private static EffectDefinition spellCounterCharger() {
+    public static EffectDefinition spellCounterCharger() {
         return EffectDefinition.builder("spell_charge", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
             if (e instanceof DuelEvent.ChainLinkAdded a) {
                 ctx.setCardCounter(ctx.source(), "spell_link_" + a.number(), ctx.isSpellCardActivation(a) ? 1 : 0);
