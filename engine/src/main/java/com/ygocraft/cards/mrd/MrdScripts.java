@@ -383,7 +383,7 @@ public final class MrdScripts {
                             .forEach(ctx::destroy);
                 }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Change of Heart : Target 1 monster your opponent controls; take control of it until the End Phase.
-        add(r, spell(4031928L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
+        add(r, spell(4031928L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.controlCanChange(),
                 Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())),
                 ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.takeControl(ctx.target(0), EffectContext.Until.END_OF_TURN); }));
         // Mushroom Man #2 : its controller loses 300 LP during each of their Standby Phases ; at your End Phase you can
@@ -395,7 +395,8 @@ public final class MrdScripts {
                 EffectDefinition.builder("pass", EffectType.TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.END
                                 && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.MONSTER_ZONE
-                                && ctx.source().isFaceUp() && ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0)
+                                && ctx.source().isFaceUp() && ctx.state().player(ctx.opponent()).freeMonsterZone() >= 0
+                                && ctx.controlCanChange())
                         .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.giveControl(ctx.source(), ctx.opponent()); }).build())));
         // Dark Elf : This card requires a cost of 1000 of your own Life Points to attack.

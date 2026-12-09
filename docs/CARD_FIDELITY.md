@@ -565,3 +565,31 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 - **Physical Double** : l'écran du client ne connaît pas le « Mirage Token » (nom, Type et Attribut non affichés) ; ses
   ATK, DEF et Niveau sont bien affichés.
 
+
+Lot B' (24f-3-bis, Rivalry of Warlords et Remove Brainwashing) : `MfcBatchBBisTest` (9 scénarios `RealDuel`) ;
+`MfcEngineRulesTest` pour les deux règles ajoutées au moteur.
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Un seul Type de monstre face recto par joueur (`ONE_TYPE_PER_PLAYER`), sans chaîne : les autres sont envoyés au Cimetière (pas détruits) ; le joueur choisit le Type gardé s'il en a plusieurs (joueur du tour d'abord), puis ce Type reste gardé sans nouvelle question ; Invocations face recto d'un autre Type refusées (Normale, Flip, Spéciale, procédures, Pendule), Pose permise | Rivalry of Warlords |
+| Contrôle des monstres rendu aux propriétaires (`CONTROL_TO_OWNERS`), sans chaîne ; plus aucun changement de contrôle (`EffectContext.controlCanChange`, `Filters.controlCanChange` : Change of Heart, Snatch Steal, Creature Swap, Jowls of Dark Demise, Dragon Manipulator, Shadow Tamer, Possessed Dark Soul, Dark Necrofear, Invader of the Throne, Mushroom Man #2 ne s'activent plus) ; quand la carte disparaît, le contrôle repart au joueur qui l'avait si son effet s'applique encore (Change of Heart avant l'End Phase, Snatch Steal encore là, échange permanent) | Remove Brainwashing |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Un monstre retourné face recto par une attaque est envoyé après le calcul des dommages (le combat a lieu) | Rivalry of Warlords |
+| Activée en réponse à Change of Heart : le contrôle ne change pas | Remove Brainwashing |
+| Effet de contrôle terminé pendant qu'elle s'applique (Snatch Steal détruite) : le monstre reste à son propriétaire | Remove Brainwashing |
+
+Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
+
+- **Rivalry of Warlords** : la vérification d'une Invocation se fait avant les Sacrifices (Sacrifier son dernier Guerrier
+  ne permet pas d'Invoquer un Dragon) ; un monstre face verso n'a pas de Type connu et reste ; les monstres en trop sont
+  envoyés après la résolution de la chaîne, jamais entre le début du Damage Step et le calcul des dommages.
+- **Remove Brainwashing** : un monstre contrôlé par l'adversaire qui ne trouve pas de zone libre chez son propriétaire est
+  envoyé au Cimetière ; un monstre placé chez l'adversaire (Lava Golem) revient à son propriétaire, puis repart quand
+  elle disparaît.
+
+Écarts connus (MFC, lot B') :
+
+- **Rivalry of Warlords** : une Invocation Spéciale face verso d'un autre Type est aussi refusée.
+- **Remove Brainwashing** : sans zone libre, les monstres envoyés au Cimetière ne sont pas choisis par le joueur.

@@ -362,7 +362,7 @@ public final class LonScripts {
                 EffectDefinition.builder("possession", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldByOpponentThisTurn(ctx.source()))
-                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.source().zone() == ZoneType.GRAVEYARD && ctx.isStillValidTarget(t) && ctx.equipSelfTo(t))

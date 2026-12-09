@@ -199,7 +199,7 @@ public final class LodScripts {
 
         // Creature Swap — Each player chooses 1 monster they control and switches control of those monsters with each
         // other. Those monsters cannot change their battle positions for the rest of this turn.
-        add(r, spell(31036355L, ctx -> !ctx.state().player(ctx.controller()).monsters().isEmpty()
+        add(r, spell(31036355L, ctx -> ctx.controlCanChange() && !ctx.state().player(ctx.controller()).monsters().isEmpty()
                 && !ctx.state().player(ctx.opponent()).monsters().isEmpty(), Targeting.NONE, ctx -> {
             List<CardInstance> mine = List.copyOf(ctx.state().player(ctx.controller()).monsters());
             List<CardInstance> theirs = List.copyOf(ctx.state().player(ctx.opponent()).monsters());
@@ -672,6 +672,7 @@ public final class LodScripts {
         // Possessed Dark Soul — You can Tribute this face-up card; take control of all face-up Level 3 or lower monsters
         // your opponent currently controls.
         add(r, SimpleScript.of(52860176L, EffectDefinition.builder("possess", EffectType.IGNITION).cost(tributeSelf())
+                .condition(EffectContext::controlCanChange)
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
                         .filter(m -> m.isFaceUp() && ctx.level(m) > 0 && ctx.level(m) <= 3).toList()
                         .forEach(m -> ctx.giveControl(m, ctx.controller()))).build()));
@@ -1214,7 +1215,8 @@ public final class LodScripts {
     /** FLIP : prenez le contrôle d'1 monstre face recto adverse de ce Type jusqu'à l'End Phase (cible). */
     private static EffectDefinition takeControlFlip(MonsterRace race) {
         return EffectDefinition.builder("flip", EffectType.FLIP)
-                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> ctx.race(c) == race)))
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())
+                        .and((ctx, c) -> ctx.race(c) == race)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.race(t) == race) ctx.takeControl(t, EffectContext.Until.END_OF_TURN);

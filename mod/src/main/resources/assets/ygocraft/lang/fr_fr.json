@@ -192,6 +192,7 @@
   "ygocraft.select.return_dragon": "Choisissez le Dragon (Niveau 5 ou plus) à renvoyer dans la main",
   "ygocraft.select.discard_spirit": "Main de l'adversaire : choisissez un monstre Spirit à défausser",
   "ygocraft.select.creature_swap": "Creature Swap : choisissez le monstre que vous donnez",
+  "ygocraft.select.rivalry_type": "Rivalry of Warlords : choisissez un monstre dont vous gardez le Type",
   "ygocraft.select.provisions": "Coût : choisissez les Magies/Pièges à envoyer au Cimetière (1000 LP chacune)",
   "ygocraft.select.banish_levels": "Choisissez un monstre à bannir (le total des Niveaux doit être exact)",
   "ygocraft.ui.marker.shown_shield": "Protégée : la prochaine destruction par un effet retire un compteur à la place (%s)",

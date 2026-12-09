@@ -43,6 +43,8 @@ public final class Filters {
 
     public static CardFilter controlledByOpponent() { return (ctx, c) -> c.controller() == ctx.opponent(); }
     public static CardFilter controlledByYou() { return (ctx, c) -> c.controller() == ctx.controller(); }
+    /** Monstre dont le contrôle peut changer (pas sous Remove Brainwashing). */
+    public static CardFilter controlCanChange() { return (ctx, c) -> ctx.controlCanChange(); }
     public static CardFilter ownedByOpponent() { return (ctx, c) -> c.owner == ctx.opponent(); }
     public static CardFilter ownedByYou() { return (ctx, c) -> c.owner == ctx.controller(); }
     public static CardFilter notSelf() { return (ctx, c) -> c != ctx.source(); }

@@ -260,7 +260,7 @@ public final class MrlScripts {
         // of your opponent's Standby Phases: They gain 1000 Life Points.
         add(r, new SimpleScript(45986603L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
+                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
@@ -425,7 +425,7 @@ public final class MrlScripts {
         // with this card. This effect cannot be activated during the Battle Phase.
         add(r, SimpleScript.of(3056267L, EffectDefinition.builder("flip", EffectType.FLIP)
                 .condition(ctx -> ctx.state().phase() != com.ygocraft.engine.phase.Phase.BATTLE)
-                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || ctx.source().zone() != ZoneType.MONSTER_ZONE) return;

@@ -44,6 +44,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * Spellbook, Disarmament, The Spell Absorbing Life (Normaux). Rivalry of Warlords et Remove Brainwashing (mécaniques
  * nouvelles) passent en 24f-3-bis ; Formation Union va avec les Unions (24f-4) ; Pitch-Black Power Stone, Anti-Spell,
  * Exhausting Spell, Miracle Restoring avec les compteurs de Magie (24f-5).</p>
+ *
+ * <p>Lot B' (24f-3-bis) — Rivalry of Warlords (1 seul Type de monstre par joueur) et Remove Brainwashing (contrôle rendu
+ * aux propriétaires) : deux règles du moteur, appliquées sans chaîne.</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -59,6 +62,22 @@ public final class MfcScripts {
         registerBatchABis(r);
         registerBatchATer(r);
         registerBatchB(r);
+        registerBatchBBis(r);
+    }
+
+    static void registerBatchBBis(CardScriptRegistry r) {
+        // Rivalry of Warlords — Each player can only control 1 Type of monster. Send all other face-up monsters they control
+        // to the GY. (Piège Continu, sans chaîne : chaque joueur garde 1 Type et choisit lequel s'il en a plusieurs ; les
+        // Invocations face recto d'un autre Type sont refusées, la Pose reste permise.)
+        add(r, new SimpleScript(90846359L, List.of(activate(),
+                EffectDefinition.builder("rivalry", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.ONE_TYPE_PER_PLAYER, EffectParts.CardFilter.ANY).build())));
+
+        // Remove Brainwashing — The control of all monsters on the field returns to the owners. (Piège Continu, sans
+        // chaîne ; tant qu'il s'applique, le contrôle ne peut plus changer.)
+        add(r, new SimpleScript(94739788L, List.of(activate(),
+                EffectDefinition.builder("brainwashing", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CONTROL_TO_OWNERS, EffectParts.CardFilter.ANY).build())));
     }
 
     static void registerBatchB(CardScriptRegistry r) {

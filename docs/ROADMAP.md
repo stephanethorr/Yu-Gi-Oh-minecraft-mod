@@ -353,7 +353,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24f-2-ter : My Body as a Shield — catégorie « effet qui détruirait un monstre du Terrain » (comme
                   `makesDiscard`), déclarée par toutes les cartes de LOB à MFC qui détruisent un monstre et vérifiée par un
                   invariant du fuzz ; puis la carte + tests
-            - [ ] 24f-3 : lot B — les 20 Pièges + tests ; redécoupé le 2026-12-09 : 13 Pièges ici (Spell Shield Type-8, Huge
+            - [x] 24f-3 : lot B — les 20 Pièges + tests ; redécoupé le 2026-12-09 : 13 Pièges ici (Spell Shield Type-8, Huge
                   Revolution, Thunder of Ruler, Meteorain, Pineapple Blast, Secret Barrel, Physical Double, Adhesion Trap
                   Hole, Amazoness Archers, Dramatic Rescue, Hidden Spellbook, Disarmament, The Spell Absorbing Life) ;
                   Formation Union passe en 24f-4, Pitch-Black Power Stone / Anti-Spell / Exhausting Spell / Miracle
@@ -580,6 +580,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   `MfcBatchBTest` (23), `MfcEngineRulesTest` (1) ; 818 tests verts en local (JDK 25 et JUnit installés par apt, script `ygotest.sh` recréé).
   Rivalry of Warlords et Remove Brainwashing → 24f-3-bis. Ni le dépôt de skills (Claude-skills) ni les scripts de
   référence EDOPro n'étaient accessibles à cette exécution : choix notés dans CARD_FIDELITY.
+- 2026-12-09 (2 h 30) : 24f-3 cochée (commit 7d9e8de, CI verte). 24f-3-bis — Rivalry of Warlords et Remove Brainwashing
+  (CI à vérifier par l'exécution suivante). Moteur : un seul Type de monstre face recto par joueur (`ONE_TYPE_PER_PLAYER` :
+  Invocations face recto d'un autre Type refusées, monstres en trop envoyés au Cimetière sans chaîne, Type gardé choisi
+  par le joueur s'il en a plusieurs), contrôle rendu aux propriétaires (`CONTROL_TO_OWNERS`, `controlCanChange` : les
+  10 cartes qui changent le contrôle ne s'activent plus ; le contrôle repart ensuite si son effet s'applique encore).
+  Tests : `MfcBatchBBisTest` (9), `MfcEngineRulesTest` (+2) ; 829 tests verts en local (JDK 25, JUnit et Gson installés
+  par apt, `ygotest.sh` recréé). Ni le dépôt de skills (Claude-skills) ni les scripts EDOPro n'étaient accessibles.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

@@ -192,6 +192,7 @@
   "ygocraft.select.return_dragon": "Choose the Dragon (Level 5 or higher) to return to the hand",
   "ygocraft.select.discard_spirit": "Opponent's hand: choose a Spirit monster to discard",
   "ygocraft.select.creature_swap": "Creature Swap: choose the monster you give",
+  "ygocraft.select.rivalry_type": "Rivalry of Warlords: choose a monster whose Type you keep",
   "ygocraft.select.provisions": "Cost: choose the Spell/Trap Cards to send to the Graveyard (1000 LP each)",
   "ygocraft.select.banish_levels": "Choose a monster to banish (total Levels must match exactly)",
   "ygocraft.ui.marker.shown_shield": "Protected: the next destruction by an effect removes a counter instead (%s)",

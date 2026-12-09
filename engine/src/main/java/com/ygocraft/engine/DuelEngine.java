@@ -108,6 +108,9 @@ public final class DuelEngine {
     private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
+    private final int[] warlordRace = {-1, -1};                         // Rivalry of Warlords : Type gardé par joueur (-1 = aucun)
+    private PendingDecision.SelectCards warlordQuestion;                 // question « quel Type gardez-vous ? » en attente
+    private final Map<Integer, int[]> brainwashClaims = new HashMap<>(); // Remove Brainwashing : uid → {incarnation, contrôleur repris}
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
     private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
     private final Map<Integer, Integer> damageRedirects = new HashMap<>(); // n° de maillon → joueur dont les dommages vont à l'adversaire (Barrel)
@@ -312,6 +315,7 @@ public final class DuelEngine {
             return E_INVALID_CARD;                                                   // Cave Dragon
         if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
         if (!set && uniqueCopyControlled(c, player)) return E_INVALID_CARD;       // Gravekeeper's Chief
+        if (!set && warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;         // Rivalry of Warlords
         int required = SummonRules.tributesRequired(effectiveLevel(c));
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
@@ -371,6 +375,7 @@ public final class DuelEngine {
             return E_INVALID_CARD;
         if (summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         if (uniqueCopyControlled(c, player)) return E_INVALID_CARD;               // Gravekeeper's Chief
+        if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;                 // Rivalry of Warlords
         c.setPosition(BattlePosition.FACE_UP_ATTACK);
         c.markPositionChanged();
         events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_DOWN_DEFENSE));
@@ -458,7 +463,7 @@ public final class DuelEngine {
         if (m != null && m.zone() == ZoneType.HAND) return handProcedure(player, m, materialUids);
         if (m == null || m.zone() != ZoneType.EXTRA_DECK || m.owner != player || !m.data.isMonster()) return E_INVALID_CARD;
         if (prohibited(m)) return E_PROHIBITED;
-        if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
+        if (summonForbidden(true, player) || warlordsForbid(m, player)) return E_SUMMON_FORBIDDEN;
         com.ygocraft.engine.card.MonsterFrame frame = m.data.monster().frame();
         if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
                 && frame != com.ygocraft.engine.card.MonsterFrame.LINK) return E_INVALID_CARD;
@@ -527,6 +532,7 @@ public final class DuelEngine {
         if (proc.banishCount() > 0) return banishingProcedure(player, m, proc);
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
         int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;   // Lava Golem : Terrain adverse
+        if (warlordsForbid(m, side)) return E_SUMMON_FORBIDDEN;                  // Rivalry of Warlords
         boolean nsLock = hasOwnRule(m, EffectParts.RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED);
         if (nsLock && state.player(player).normalSummonUsed()) return E_ALREADY_SUMMONED;
         List<CardInstance> mats = new ArrayList<>();
@@ -627,6 +633,7 @@ public final class DuelEngine {
             CardInstance c = state.card(uid);
             if (c == null || c.controller() != player || !c.data.isMonster()) return E_INVALID_CARD;
             if (!com.ygocraft.engine.summon.MaterialRules.pendulumSummonable(c.data, s1, s2)) return E_PENDULUM_SCALES;
+            if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;               // Rivalry of Warlords
             if (c.zone() == ZoneType.HAND) fromHand.add(c);
             else if (c.zone() == ZoneType.EXTRA_DECK && c.isFaceUp() && c.data.monster().isPendulum()) fromExtra.add(c);
             else return E_INVALID_CARD;
@@ -982,6 +989,79 @@ public final class DuelEngine {
         return state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
     }
 
+    /**
+     * Rivalry of Warlords : {@code player} contrôle un monstre face recto d'un autre Type que {@code c} (vérifié avant les
+     * Sacrifices, qui sont encore sur le Terrain).
+     */
+    private boolean warlordsForbid(CardInstance c, int player) {
+        if (!c.data.isMonster() || !ruleActive(EffectParts.RestrictionKind.ONE_TYPE_PER_PLAYER)) return false;
+        MonsterRace race = raceOf(c);
+        return state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && raceOf(m) != race);
+    }
+
+    /**
+     * Rivalry of Warlords, sans chaîne : chaque joueur ne garde que ses monstres face recto d'1 Type ; les autres sont
+     * envoyés au Cimetière (règle). S'il en a plusieurs et que le Type gardé jusqu'ici n'en fait pas partie, il choisit
+     * (un monstre dont il garde le Type). Rien entre le début du Damage Step et le calcul des dommages.
+     */
+    private void enforceRivalry() {
+        if (!ruleActive(EffectParts.RestrictionKind.ONE_TYPE_PER_PLAYER)) { warlordRace[0] = warlordRace[1] = -1; return; }
+        DamageStepTiming t = state.damageTiming();
+        if (t != null && t.ordinal() < DamageStepTiming.AFTER_CALCULATION.ordinal()) return;
+        for (int i = 0; i < 2; i++) {
+            int p = i == 0 ? state.turnPlayer() : DuelState.opponentOf(state.turnPlayer());
+            List<CardInstance> up = state.player(p).monsters().stream().filter(CardInstance::isFaceUp).toList();
+            Set<MonsterRace> races = new HashSet<>();
+            for (CardInstance m : up) races.add(raceOf(m));
+            if (races.isEmpty()) { warlordRace[p] = -1; continue; }
+            if (races.size() == 1) { keepOnlyRace(p, races.iterator().next()); continue; }
+            if (warlordRace[p] >= 0 && races.contains(MonsterRace.values()[warlordRace[p]])) {
+                keepOnlyRace(p, MonsterRace.values()[warlordRace[p]]);
+                continue;
+            }
+            if (pendingSelect == null && resolving == null)                 // pas au milieu d'une résolution
+                pendingSelect = warlordQuestion = new PendingDecision.SelectCards(p, "ygocraft.select.rivalry_type",
+                        up.stream().map(m -> m.uid).toList(), up.stream().map(m -> m.data.id()).toList(), 1, 1);
+            return;
+        }
+    }
+
+    private void keepOnlyRace(int player, MonsterRace keep) {
+        warlordRace[player] = keep.ordinal();
+        for (CardInstance m : List.copyOf(state.player(player).monsters()))
+            if (m.isFaceUp() && raceOf(m) != keep) moveCard(m, ZoneType.GRAVEYARD, -1);
+    }
+
+    /**
+     * Remove Brainwashing, sans chaîne : tant qu'elle s'applique, chaque monstre revient à son propriétaire (sans zone
+     * libre : envoyé au Cimetière) ; quand elle disparaît, il repart au joueur qui le contrôlait si l'effet de contrôle
+     * s'applique encore (une fin de contrôle retire la reprise : {@link #controlEnded}).
+     */
+    private void enforceBrainwashing() {
+        if (ruleActive(EffectParts.RestrictionKind.CONTROL_TO_OWNERS)) {
+            for (CardInstance m : List.copyOf(state.monstersOnField())) {
+                int was = m.controller();
+                if (was == m.owner) continue;
+                if (state.switchControl(m, m.owner)) {
+                    brainwashClaims.put(m.uid, new int[]{m.incarnation(), was});
+                    events.add(new DuelEvent.ControlChanged(m.uid, was, m.owner));
+                } else moveCard(m, ZoneType.GRAVEYARD, -1);
+            }
+            return;
+        }
+        for (Map.Entry<Integer, int[]> en : List.copyOf(brainwashClaims.entrySet())) {
+            CardInstance m = state.card(en.getKey());
+            int taker = en.getValue()[1];
+            if (m != null && m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == en.getValue()[0] && m.controller() == m.owner
+                    && state.switchControl(m, taker))
+                events.add(new DuelEvent.ControlChanged(m.uid, m.owner, taker));
+        }
+        brainwashClaims.clear();
+    }
+
+    /** Un effet de contrôle se termine (le monstre doit revenir à son propriétaire) : Remove Brainwashing ne le rendra plus. */
+    private void controlEnded(CardInstance m) { brainwashClaims.remove(m.uid); }
+
     /** Necrovalley s'applique à cette carte du Cimetière (Gravekeeper's Chief protège le Cimetière de son contrôleur). */
     private boolean necrovalleyAppliesTo(CardInstance c) {
         if (!ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
@@ -1015,6 +1095,11 @@ public final class DuelEngine {
                 || !s.candidates().containsAll(uids))
             return E_BAD_SELECTION;
         pendingSelect = null;
+        if (s == warlordQuestion) {                           // Type gardé (Rivalry of Warlords)
+            warlordQuestion = null;
+            keepOnlyRace(player, raceOf(state.card(uids.getFirst())));
+            return null;
+        }
         if (pendingForcedAttacker >= 0) {                     // cible de l'attaque obligatoire (Diffusion Wave-Motion)
             int atk = pendingForcedAttacker;
             pendingForcedAttacker = -1;
@@ -1862,6 +1947,7 @@ public final class DuelEngine {
         for (Object[] r : List.copyOf(controlReturns)) {
             CardInstance c = (CardInstance) r[0];
             controlReturns.remove(r);
+            controlEnded(c);
             int was = c.controller();
             if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.MONSTER_ZONE && state.switchControl(c, (int) r[2]) && was != (int) r[2])
                 events.add(new DuelEvent.ControlChanged(c.uid, was, (int) r[2]));
@@ -2123,6 +2209,7 @@ public final class DuelEngine {
         Object[] link = controlLinks.remove(c.uid);                      // Dark Necrofear : le contrôle revient
         if (link != null) {
             CardInstance m = (CardInstance) link[0];
+            controlEnded(m);
             int was = m.controller();
             if (m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == (int) link[1] && was != (int) link[2] && state.switchControl(m, (int) link[2]))
                 events.add(new DuelEvent.ControlChanged(m.uid, was, (int) link[2]));
@@ -2370,6 +2457,8 @@ public final class DuelEngine {
                 }
             }
         }
+        enforceBrainwashing();
+        enforceRivalry();
         syncDecksTurnedOver();
         boolean l0 = state.player(0).lifePoints() <= 0, l1 = state.player(1).lifePoints() <= 0;
         if (l0 && l1) state.endDuel(2, "both_lp_zero");
@@ -2904,7 +2993,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean specialSummonFromExtra(CardInstance c, BattlePosition position) {
-            if (c.zone() != ZoneType.EXTRA_DECK || c.owner != controller || prohibited(c) || summonForbidden(true, controller)) return false;
+            if (c.zone() != ZoneType.EXTRA_DECK || c.owner != controller || prohibited(c) || summonForbidden(true, controller)
+                    || warlordsForbid(c, controller)) return false;
             List<Integer> allowed = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, c.data, false);
             if (allowed.isEmpty()) return false;
             moveCard(c, ZoneType.MONSTER_ZONE, allowed.getFirst(), controller);
@@ -2935,6 +3025,8 @@ public final class DuelEngine {
             }
             return out;
         }
+
+        @Override public boolean controlCanChange() { return !ruleActive(EffectParts.RestrictionKind.CONTROL_TO_OWNERS); }
 
         @Override public boolean takeControlWhileOnField(CardInstance monster) {
             int was = monster.controller();
@@ -3503,7 +3595,7 @@ public final class DuelEngine {
 
 
         @Override public boolean takeControl(CardInstance c, Until until) {
-            if (shielded(c)) return false;
+            if (shielded(c) || !controlCanChange()) return false;
             int from = c.controller();
             if (!state.switchControl(c, controller)) return false;
             if (from != controller) events.add(new DuelEvent.ControlChanged(c.uid, from, controller));
@@ -3512,6 +3604,8 @@ public final class DuelEngine {
         }
 
         @Override public boolean giveControl(CardInstance c, int player) {
+            if (player == c.owner) controlEnded(c);
+            else if (!controlCanChange()) return false;
             int from = c.controller();
             if (!state.switchControl(c, player)) return false;
             if (from != player) events.add(new DuelEvent.ControlChanged(c.uid, from, player));
@@ -3797,7 +3891,7 @@ public final class DuelEngine {
         }
 
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type, ZoneType materialsTo) {
-            if (summonForbidden(true, controller)) return false;
+            if (summonForbidden(true, controller) || warlordsForbid(monster, controller)) return false;
             if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller)) return false;  // Chain Energy (Rituel depuis la main)
             if (monster.zone() == ZoneType.HAND) payHandTax(controller);
             PlayerState ps = state.player(controller);
@@ -3843,6 +3937,7 @@ public final class DuelEngine {
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data)));
             if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
+            if (warlordsForbid(c, controller)) return false;                                        // Rivalry of Warlords
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie
             if (c.data.isMonster() && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED)       // Spirit

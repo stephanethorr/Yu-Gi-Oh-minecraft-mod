@@ -312,7 +312,18 @@ public final class EffectParts {
          */
         LIMITS_OPPONENT_MONSTERS,
         /** le monstre concerné doit attaquer : la Battle Phase ne se termine pas tant qu'il a une cible (Diffusion Wave-Motion) */
-        MUST_ATTACK
+        MUST_ATTACK,
+        /**
+         * chaque joueur ne peut contrôler qu'1 Type de monstre face recto : Invocations face recto d'un autre Type refusées,
+         * monstres face recto en trop envoyés au Cimetière sans chaîne, Type gardé choisi s'il y en a plusieurs (Rivalry of
+         * Warlords) ; filtre non utilisé
+         */
+        ONE_TYPE_PER_PLAYER,
+        /**
+         * le contrôle de tous les monstres revient à leurs propriétaires et ne peut plus changer ; il repart à qui l'avait
+         * quand la carte disparaît, si l'effet de contrôle s'applique encore (Remove Brainwashing) ; filtre non utilisé
+         */
+        CONTROL_TO_OWNERS
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

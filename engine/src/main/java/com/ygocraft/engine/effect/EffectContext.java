@@ -345,6 +345,9 @@ public interface EffectContext {
     /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */
     boolean giveControl(CardInstance c, int player);
 
+    /** Le contrôle des monstres peut changer (false tant que Remove Brainwashing s'applique). */
+    boolean controlCanChange();
+
     /** Ce monstre ne peut pas attaquer jusqu'à la fin du tour {@code turnNumber} inclus (s'il reste la même carte). */
     void forbidAttackUntilTurn(CardInstance c, int turnNumber);
 

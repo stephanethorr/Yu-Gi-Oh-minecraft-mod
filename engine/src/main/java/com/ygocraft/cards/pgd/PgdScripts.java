@@ -461,7 +461,7 @@ public final class PgdScripts {
         // turn that this card's effect is activated. When the controlled monster attacks, it can attack your opponent's
         // Life Points directly. (Cible, comme la référence EDOPro.)
         add(r, SimpleScript.of(5257687L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || t.controller() != ctx.opponent()) return;
