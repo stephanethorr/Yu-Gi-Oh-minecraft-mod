@@ -877,7 +877,7 @@ public final class PgdScripts {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                    int original = Math.max(0, t.data.monster().atk());
+                    int original = ctx.originalAtk(t);
                     if (!ctx.destroy(t)) return;
                     var me = ctx.state().player(ctx.controller());
                     int before = me.lifePoints();

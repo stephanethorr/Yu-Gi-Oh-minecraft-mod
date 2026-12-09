@@ -466,6 +466,17 @@ public final class EffectParts {
                 public boolean evenIfNegated() { return true; }
             };
         }
+
+        /** Appelé aussi pour le lot où la carte vient d'aller du Terrain au Cimetière (EDOPro : EVENT_TO_GRAVE continu). */
+        default boolean alsoJustSentToGraveyard() { return false; }
+
+        static EventListener alsoJustSentToGraveyard(EventListener l) {
+            return new EventListener() {
+                public void on(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { l.on(ctx, e); }
+                public void onAll(EffectContext ctx, List<com.ygocraft.engine.event.DuelEvent> events) { l.onAll(ctx, events); }
+                public boolean alsoJustSentToGraveyard() { return true; }
+            };
+        }
     }
 
     /** Effet appliqué après un combat où cette carte ({@code ctx.source()}) a été attaquée par {@code attacker}. */

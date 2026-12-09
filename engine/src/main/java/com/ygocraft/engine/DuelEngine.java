@@ -935,7 +935,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
-    private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk, def, échéance}
+    private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
     private final boolean[] noBattleDamage = new boolean[2];
     private final Set<String> usedWhileFaceUp = new HashSet<>();        // « uid:incarnation:clé »
 
@@ -1675,7 +1675,8 @@ public final class DuelEngine {
             if (m[4] != until || (until == EffectContext.Until.END_OF_NEXT_TURN && (int) m[5] >= state.turnNumber())) continue;
             tempMods.remove(m);
             CardInstance c = (CardInstance) m[0];
-            if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
+            if (m[2] instanceof int[] entry) c.removeOriginalAtk(entry);   // ATK d'origine remplacée (Amazoness Spellcaster)
+            else if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
         }
     }
 
@@ -1706,12 +1707,18 @@ public final class DuelEngine {
                 CardInstance c = state.card(d.uid());                    // défausse : Type imprimé (référence EDOPro)
                 turnTributesAndDiscards.add(new int[]{state.turnNumber(), d.player(), c.data.isMonster() ? c.data.monster().race().ordinal() : -1, 0});
             }
-        // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées
+        // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées ; aussi celles
+        // qui viennent d'aller du Terrain au Cimetière, pour les observateurs qui le demandent (Different Dimension Gate)
+        Set<Integer> justToGrave = new HashSet<>();
+        for (DuelEvent ev : happened)
+            if (ev instanceof DuelEvent.CardMoved m && m.from().isOnField() && m.to() == ZoneType.GRAVEYARD) justToGrave.add(m.uid());
         for (CardInstance c : List.copyOf(state.allCards())) {
-            if (!c.zone().isOnField() || !c.isFaceUp()) continue;
-            boolean negated = effectsNegated(c);
+            boolean inGrave = c.zone() == ZoneType.GRAVEYARD && justToGrave.contains(c.uid);
+            if (!inGrave && (!c.zone().isOnField() || !c.isFaceUp())) continue;
+            boolean negated = !inGrave && effectsNegated(c);
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.listener() == null || negated && !e.listener().evenIfNegated()) continue;
+                if (inGrave && !e.listener().alsoJustSentToGraveyard()) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 e.listener().onAll(ctx, happened);
             }
@@ -2123,7 +2130,7 @@ public final class DuelEngine {
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
-        if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, from);
+        if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, new Object[]{from, c.incarnation()});
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();
     }
 
@@ -2131,7 +2138,7 @@ public final class DuelEngine {
 
     private final Map<Integer, int[]> sentByEffect = new HashMap<>();  // uid → {incarnation, tour, joueur de l'effet}
     private final Map<Integer, int[]> sentFromFieldByEffect = new HashMap<>(); // envoi (sans destruction) : même format
-    private final Map<Integer, ZoneType> arrivedFrom = new HashMap<>(); // monstre du Terrain → zone d'où il vient
+    private final Map<Integer, Object[]> arrivedFrom = new HashMap<>(); // monstre du Terrain → {zone d'où il vient, incarnation}
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
     private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 10 bits}
@@ -2621,6 +2628,9 @@ public final class DuelEngine {
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
         return atk;
     }
+    /** ATK d'origine pour les effets : remplacée par un effet (Adhesion Trap Hole…), ou 200 contre Cat's Ear Tribe. */
+    public int originalAtk(CardInstance c) { return c.originalAtk() + catsEarDelta(c); }
+
     /** Cat's Ear Tribe : pendant le Damage Step du tour de {@code c}, son ATK d'origine vaut 200 contre ce monstre. */
     private int catsEarDelta(CardInstance c) {
         if (pendingAttack == null || state.damageTiming() == null || c.zone() != ZoneType.MONSTER_ZONE || state.turnPlayer() != c.controller())
@@ -2629,7 +2639,7 @@ public final class DuelEngine {
         CardInstance o = other < 0 || other == Action.DeclareAttack.DIRECT ? null : state.card(other);
         if (o == null || o.zone() != ZoneType.MONSTER_ZONE || !o.isFaceUp() || o.controller() == c.controller()
                 || !restricted(o, EffectParts.RestrictionKind.BATTLER_ORIGINAL_ATK_200)) return 0;
-        return 200 - Math.max(0, c.data.monster().atk());
+        return 200 - c.originalAtk();
     }
 
     public int effectiveDef(CardInstance c) { return Math.max(0, c.currentDef() + auraBonus(c, false) - negatedEquipBonus(c, false)); }
@@ -2816,6 +2826,11 @@ public final class DuelEngine {
         }
         for (Object[] b : zoneBlocks)
             if (blockActive(b)) out.add(new DuelView.Marker(((CardInstance) b[0]).uid, DuelView.BLOCKED_ZONES, (int) b[2]));
+        for (Object[] h : phaseHooks) {                                  // Final Countdown : seulement une carte visible de tous
+            if (!"turn_end".equals(h[1]) || !(h[2] instanceof CardInstance c)) continue;
+            if (c.zone() == ZoneType.GRAVEYARD || c.isFaceUp() && (c.zone() == ZoneType.BANISHED || c.zone().isOnField()))
+                out.add(new DuelView.Marker(c.uid, DuelView.Marker.WIN_AT_END_OF, (int) h[0]));
+        }
         out.sort(java.util.Comparator.comparingInt(DuelView.Marker::uid).thenComparing(DuelView.Marker::key));
         return out;
     }
@@ -3103,7 +3118,10 @@ public final class DuelEngine {
             standbySummons.add(new Object[]{c, c.incarnation(), player, position, state.turnNumber()});
         }
 
-        @Override public ZoneType arrivedFrom(CardInstance c) { return arrivedFrom.get(c.uid); }
+        @Override public ZoneType arrivedFrom(CardInstance c) {
+            Object[] a = arrivedFrom.get(c.uid);
+            return a != null && (int) a[1] == c.incarnation() ? (ZoneType) a[0] : null;
+        }
 
         @Override public boolean canBanishFromGraveyard() { return canBanishFromGraveyard(controller); }
 
@@ -3746,6 +3764,15 @@ public final class DuelEngine {
             silentMutation = true;
             c.addStatModifier(atk, def);
             tempMods.add(new Object[]{c, c.incarnation(), atk, def, until, state.turnNumber()});
+        }
+
+        @Override public int originalAtk(CardInstance c) { return DuelEngine.this.originalAtk(c); }
+
+        @Override public void setOriginalAtk(CardInstance c, int value, Until until) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            int[] entry = c.setOriginalAtk(value);
+            if (until != null) tempMods.add(new Object[]{c, c.incarnation(), entry, 0, until, state.turnNumber()});
         }
 
         @Override public void preventBattleDamage(int player) { silentMutation = true; noBattleDamage[player] = true; }

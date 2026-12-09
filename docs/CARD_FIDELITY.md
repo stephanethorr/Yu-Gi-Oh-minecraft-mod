@@ -575,11 +575,10 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 - **Huge Revolution, Secret Barrel, Disarmament** : pas activables s'il n'y a rien à envoyer, détruire ou compter.
 - **Physical Double** : position du Jeton au choix.
 
-Écarts connus (MFC, lot B) :
+Écarts connus (MFC, lot B) — **Adhesion Trap Hole** corrigé le 2026-12-09 : l'ATK d'origine elle-même est remplacée
+(EDOPro : `EFFECT_SET_BASE_ATTACK`, `EffectContext.setOriginalAtk` / `originalAtk`), vue par Amazoness Spellcaster, Shield
+& Sword, Karate Man, Megamorph, Ring of Destruction ; une 2e Adhesion Trap Hole divise encore par 2 (`FidelityGapsTest`) :
 
-- **Adhesion Trap Hole** : l'ATK est réduite de la moitié de l'ATK d'origine imprimée (arrondie au supérieur) ; les
-  effets qui lisent l'ATK d'origine (Amazoness Spellcaster…) voient encore l'ATK imprimée, et une 2e Adhesion Trap Hole
-  sur le même monstre retire encore la moitié de l'ATK imprimée.
 - **Physical Double** : l'écran du client ne connaît pas le « Mirage Token » (nom, Type et Attribut non affichés) ; ses
   ATK, DEF et Niveau sont bien affichés.
 
@@ -760,7 +759,8 @@ Lot E' (24f-6-bis, 8 monstres à mécanique nouvelle) : `MfcBatchEBisTest` (7 sc
 Choix et écarts connus (MFC, lot E') :
 
 - **Neko Mane King** : les déclencheurs en attente quand le tour passe à l'End Phase restent à placer ensuite.
-- **Cat's Ear Tribe** : les effets qui lisent l'ATK d'origine (Amazoness Spellcaster…) ne voient pas le changement.
+- **Cat's Ear Tribe** : corrigé le 2026-12-09 — l'ATK d'origine vaut 200 même si un effet l'avait déjà changée (Adhesion
+  Trap Hole), et les effets qui lisent l'ATK d'origine la voient (`EffectContext.originalAtk`).
 - **Magical Scientist** : choix conforme — la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être
   ressuscitée) : EDOPro l'Invoque Spécialement sans procédure.
 
@@ -797,7 +797,8 @@ Choix et écarts connus (DCR, lot A) :
   pas être ciblée.
 - **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
   revient seulement si elle est traitée avant le monstre.
-- **Dragged Down into the Grave** : activable seulement si les deux mains ont une carte (en plus d'elle-même).
+- **Dragged Down into the Grave** : choix conforme — activable seulement si les deux mains ont une carte (en plus
+  d'elle-même), comme la condition d'EDOPro.
 
 Lot A' (24g-2-bis, Magies Rituelles et leurs monstres, Mustering of the Dark Scorpions, Archfiend's Oath) :
 `DcrBatchABisTest` (7 scénarios `RealDuel`). Scripts de référence EDOPro relus.
@@ -819,8 +820,8 @@ Lot A' (24g-2-bis, Magies Rituelles et leurs monstres, Mustering of the Dark Sco
 Choix et écarts connus (DCR, lot A') :
 
 - **Archfiend's Oath** : corrigé le 2026-12-09 — nom déclaré à l'activation, après les 500 LP (comme EDOPro).
-- **Shinato** : l'ATK d'origine est l'ATK imprimée (un effet qui change l'ATK d'origine n'est pas vu), comme Adhesion
-  Trap Hole.
+- **Shinato** : choix conforme — l'ATK d'origine du monstre détruit est lue au Cimetière, donc l'ATK imprimée (EDOPro :
+  `GetBaseAttack` après l'envoi ; Altar for Tribute : `GetTextAttack`).
 
 24g-2-ter (Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown) : `DcrBatchATerTest`
 (6 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour les règles ajoutées au moteur. Scripts de référence EDOPro relus.
@@ -847,11 +848,12 @@ Choix et écarts connus (DCR, 24g-2-ter) :
   Morale Boost part en même temps, rien.
 - **Non-Spellcasting Area** : une Magie d'Équipement reste attachée sans donner son bonus ; une modification d'ATK faite
   par une Magie AVANT que la carte soit face recto (Rush Recklessly…) reste.
-- **Different Dimension Gate** : le retour passe par un déclencheur (chaîne) au lieu d'être immédiat.
-- **Cost Down** : un monstre Invoqué depuis la main puis retourné face verso et de nouveau face recto le même tour
-  retrouve la réduction (EDOPro : perdue).
-- **Final Countdown** : les tours restants ne sont pas affichés. Pyro Clock of Destiny l'avance d'un tour (corrigé le
-  2026-12-09, comme EDOPro).
+- **Different Dimension Gate** : corrigé le 2026-12-09 — le retour est immédiat, sans chaîne (EDOPro : `EVENT_TO_GRAVE`
+  continu ; `EventListener.alsoJustSentToGraveyard`).
+- **Cost Down** : corrigé le 2026-12-09 — un monstre passé face verso perd la réduction, même retourné face recto ensuite
+  (EDOPro : `RESET_TURN_SET` ; `EffectContext.arrivedFrom` ne vaut que pour la même incarnation).
+- **Final Countdown** : corrigé le 2026-12-09 — le tour de la victoire est montré aux deux joueurs sur la carte (marqueur
+  ⌛T, détail de la carte au Cimetière), avancé par Pyro Clock of Destiny comme EDOPro.
 
 Lot B (24g-3, 8 Pièges) : `DcrBatchBTest` (8 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour la règle ajoutée au
 moteur. Scripts de référence EDOPro relus.

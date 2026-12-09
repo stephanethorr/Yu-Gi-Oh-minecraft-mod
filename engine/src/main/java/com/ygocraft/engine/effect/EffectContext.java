@@ -93,7 +93,7 @@ public interface EffectContext {
     void returnToHandAtEndOfTurn(CardInstance c);
     /** La carte (si elle est toujours au Cimetière) est Invoquée Spécialement à la Standby Phase du prochain tour de {@code player}. */
     void specialSummonAtNextStandby(CardInstance c, int player, BattlePosition position);
-    /** D'où vient ce monstre quand il est arrivé sur le Terrain (null si inconnu). */
+    /** D'où vient ce monstre quand il est arrivé sur le Terrain (null si inconnu, ou s'il a été remis face verso depuis). */
     com.ygocraft.engine.state.ZoneType arrivedFrom(CardInstance c);
     /** Le contrôleur de cet effet peut-il bannir des cartes des Cimetières (pas de Kycoo adverse) ? */
     boolean canBanishFromGraveyard();
@@ -317,6 +317,16 @@ public interface EffectContext {
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
     void modifyStatsUntil(CardInstance c, int atk, int def, Until until);
+
+    /** ATK d'origine d'un monstre : l'ATK imprimée, sauf si un effet l'a remplacée (Adhesion Trap Hole, Cat's Ear Tribe…). */
+    int originalAtk(CardInstance c);
+
+    /**
+     * L'ATK d'origine du monstre face recto devient {@code value} (EDOPro : {@code EFFECT_SET_BASE_ATTACK}) tant qu'il reste
+     * face recto sur le Terrain, ou jusqu'à {@code until} ; le dernier remplacement l'emporte, les modifications d'ATK
+     * s'ajoutent ensuite.
+     */
+    void setOriginalAtk(CardInstance c, int value, Until until);
 
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);

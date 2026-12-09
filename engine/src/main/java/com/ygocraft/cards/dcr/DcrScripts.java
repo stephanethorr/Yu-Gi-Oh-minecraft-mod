@@ -341,7 +341,7 @@ public final class DcrScripts {
         // Different Dimension Gate — Activate this card by targeting 1 monster on each side of the field; banish those
         // targets. When this card is destroyed and sent to the Graveyard: Return those banished monsters to the field in the
         // same battle positions they were in. (Chez le joueur qui les contrôlait ; sans zone libre, au Cimetière ; un monstre
-        // qui a quitté les bannis entre-temps ne revient pas.)
+        // qui a quitté les bannis entre-temps ne revient pas. Retour sans chaîne, comme EDOPro : EVENT_TO_GRAVE continu.)
         add(r, new SimpleScript(56460688L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
                         .condition(ctx -> !ctx.state().player(ctx.controller()).monsters().isEmpty()
@@ -363,17 +363,15 @@ public final class DcrScripts {
                                 ctx.setCardCounter(ctx.source(), "gate_ctl_" + i, was + 1);
                             }
                         }).build(),
-                EffectDefinition.builder("return", EffectType.TRIGGER)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid
-                                && m.from() == ZoneType.SPELL_TRAP_ZONE && m.to() == ZoneType.GRAVEYARD
-                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source())
-                                && !gateBanished(ctx).isEmpty())
-                        .resolve(ctx -> {
-                            for (int i : gateBanished(ctx))
-                                ctx.returnToField(ctx.state().card(ctx.previousCardCounter(ctx.source(), "gate_uid_" + i) - 1),
-                                        ctx.previousCardCounter(ctx.source(), "gate_ctl_" + i) - 1,
-                                        BattlePosition.values()[ctx.previousCardCounter(ctx.source(), "gate_pos_" + i) - 1]);
-                        }).build())));
+                EffectDefinition.builder("return", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.alsoJustSentToGraveyard((ctx, e) -> {
+                    if (!(e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.SPELL_TRAP_ZONE
+                            && m.to() == ZoneType.GRAVEYARD && ctx.source().zone() == ZoneType.GRAVEYARD
+                            && ctx.destroyedOnFieldThisTurn(ctx.source()))) return;
+                    for (int i : gateBanished(ctx))
+                        ctx.returnToField(ctx.state().card(ctx.previousCardCounter(ctx.source(), "gate_uid_" + i) - 1),
+                                ctx.previousCardCounter(ctx.source(), "gate_ctl_" + i) - 1,
+                                BattlePosition.values()[ctx.previousCardCounter(ctx.source(), "gate_pos_" + i) - 1]);
+                })).build())));
 
         // ------------------------------------------------------------------ Magies Normales
 

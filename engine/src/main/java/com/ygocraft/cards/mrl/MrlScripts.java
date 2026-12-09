@@ -401,7 +401,7 @@ public final class MrlScripts {
                 .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
                 .resolve(ctx -> {
                     if (ctx.source().zone() != ZoneType.MONSTER_ZONE || !ctx.source().isFaceUp()) return;
-                    ctx.modifyStats(ctx.source(), ctx.source().data.monster().atk(), 0);
+                    ctx.setOriginalAtk(ctx.source(), 2 * ctx.originalAtk(ctx.source()), null);
                     ctx.destroyAtEndPhaseOfTurn(ctx.source(), ctx.state().turnNumber());
                 }).build()));
         // Megamorph : LP inférieurs à l'adversaire : ATK du monstre équipé = 2× son ATK d'origine ; supérieurs : la moitié.
@@ -476,7 +476,7 @@ public final class MrlScripts {
     private static int megamorphDelta(EffectContext ctx) {
         CardInstance m = ctx.equippedMonster(ctx.source());
         if (m == null) return 0;
-        int orig = m.data.monster().atk(), mine = ctx.state().player(ctx.controller()).lifePoints(),
+        int orig = ctx.originalAtk(m), mine = ctx.state().player(ctx.controller()).lifePoints(),
                 theirs = ctx.state().player(ctx.opponent()).lifePoints();
         if (mine < theirs) return orig;                 // ×2
         if (mine > theirs) return orig / 2 - orig;       // moitié

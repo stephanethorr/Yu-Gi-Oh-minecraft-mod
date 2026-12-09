@@ -724,6 +724,13 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   (`EffectContext.beforeNextDraw`) ; Super Rejuvenation activée pendant l'End Phase fait piocher à sa fin ; Pyro Clock of
   Destiny avance Final Countdown. Wandering Mummy et Magical Scientist marqués « choix conforme ». Tests :
   `FidelityGapsTest` (+7).
+- 2026-12-09 (19 h 15) : priorité 1, suite (CI de 4a86c49 verte ; celle-ci à vérifier par l'exécution suivante), références
+  EDOPro relues : ATK d'origine remplaçable (`EffectContext.setOriginalAtk` / `originalAtk`, EDOPro
+  `EFFECT_SET_BASE_ATTACK`) — Adhesion Trap Hole se cumule et est vue par Amazoness Spellcaster, Shield & Sword, Karate
+  Man, Megamorph, Ring of Destruction ; Cat's Ear Tribe fixe 200 même après elle. Different Dimension Gate rend les
+  monstres sans chaîne (`EventListener.alsoJustSentToGraveyard`) ; Cost Down perdu par un monstre passé face verso
+  (`arrivedFrom` par incarnation) ; tour de victoire de Final Countdown montré (marqueur ⌛T). Shinato et Dragged Down
+  into the Grave marqués « choix conforme ». Tests : `FidelityGapsTest` (+5).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

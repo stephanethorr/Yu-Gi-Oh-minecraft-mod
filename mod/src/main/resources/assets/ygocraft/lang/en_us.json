@@ -333,6 +333,7 @@
   "ygocraft.ui.marker.turns_left": "Stays on the field for %s more opponent turn(s)",
   "ygocraft.ui.marker.no_attack_until": "Cannot attack until turn %s (included)",
   "ygocraft.ui.marker.destroyed_on": "Will be destroyed at the end of turn %s",
+  "ygocraft.ui.marker.win_at_end_of": "Its player wins the Duel at the end of turn %s",
   "ygocraft.ui.marker.shown_castle": "Zombie bonus: level %s/5 (+200 ATK/DEF per level)",
   "ygocraft.ui.marker.shown_pumpking": "Growth: %s/4 (+100 ATK/DEF each)",
   "ygocraft.ui.pile.graveyard_mine": "Your Graveyard (%s)",

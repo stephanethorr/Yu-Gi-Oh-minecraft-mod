@@ -349,6 +349,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.TURNS_LEFT -> m.value() + "T";
             case DuelView.Marker.NO_ATTACK_UNTIL -> "\u2694T" + m.value();
             case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
+            case DuelView.Marker.WIN_AT_END_OF -> "\u231BT" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
             case "shown_type" -> "Type";
             case "shown_attribute" -> "Att.";

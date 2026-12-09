@@ -267,15 +267,20 @@ class FidelityGapsTest {
     }
 
     @Test
-    void pyroClockMovesFinalCountdownForward() {
+    void pyroClockMovesFinalCountdownForwardAndTheTurnIsShown() {
         RealDuel d = new RealDuel();
         d.advanceTo(1, Phase.MAIN1);
-        d.activate(0, d.hand("Final Countdown", 0));
+        CardInstance countdown = d.hand("Final Countdown", 0);
+        d.activate(0, countdown);
         d.settle();
+        for (int viewer = 0; viewer < 2; viewer++)
+            assertEquals(List.of(new com.ygocraft.engine.state.DuelView.Marker(countdown.uid, "win_at_end_of", 20)),
+                    d.e.viewFor(viewer).markersOf(countdown.uid), "tour de la victoire montré aux deux joueurs (Cimetière)");
         CardInstance clock = d.setCard("Pyro Clock of Destiny", 0);
         d.advanceTo(19, Phase.MAIN1);
         d.activate(0, clock);
         d.settle();
+        assertEquals(19, d.e.viewFor(1).markersOf(countdown.uid).getFirst().value(), "avancé d'un tour");
         assertFalse(d.e.state().isOver());
         for (int i = 0; i < 50 && !d.e.state().isOver(); i++) {
             if (d.decision() instanceof PendingDecision.OpenGameState) d.ok(d.e.state().turnPlayer(), new Action.NextPhase());
@@ -303,5 +308,87 @@ class FidelityGapsTest {
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(1, d.e.state().player(0).hand().size(),
                 "activée pendant l'End Phase : pioche quand même (référence EDOPro : EVENT_PHASE + PHASE_END)");
+    }
+
+    /** {@code holeOwner} Pose Adhesion Trap Hole ; {@code summoner} Invoque Normalement Gemini Elf (1900) au tour {@code turn}, le Piège répond. */
+    private static CardInstance adhesiveElf(RealDuel d, int holeOwner, int summoner, int turn) {
+        CardInstance hole = d.setCard("Adhesion Trap Hole", holeOwner);
+        d.advanceTo(turn, Phase.MAIN1);
+        CardInstance elf = d.hand("Gemini Elf", summoner);
+        d.ok(summoner, new Action.NormalSummon(elf.uid, List.of()));
+        MfcBatchATerTest.windowFor(d, holeOwner);
+        d.activate(holeOwner, hole);
+        d.settle();
+        assertEquals(950, d.e.effectiveAtk(elf));
+        return elf;
+    }
+
+    @Test
+    void amazonessSpellcasterSeesTheOriginalAtkHalvedByAdhesionTrapHole() {
+        RealDuel d = new RealDuel();
+        CardInstance fighter = d.monster("Amazoness Fighter", 0);                      // 1500
+        CardInstance elf = adhesiveElf(d, 0, 1, 2);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Amazoness Spellcaster", 0), fighter, elf);
+        d.settle();
+        assertEquals(950, d.e.effectiveAtk(fighter), "ATK d'origine de l'Elfe = 950 (EDOPro : GetBaseAttack)");
+        assertEquals(1500, d.e.effectiveAtk(elf));
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(1500, d.e.effectiveAtk(fighter));
+        assertEquals(950, d.e.effectiveAtk(elf), "l'échange finit, Adhesion Trap Hole s'applique toujours");
+    }
+
+    @Test
+    void catsEarTribeSetsTheHalvedAttackerTo200() {
+        RealDuel d = new RealDuel();
+        CardInstance cat = d.monster("Cat's Ear Tribe", 1);                            // 200
+        CardInstance elf = adhesiveElf(d, 1, 0, 3);
+        d.toBattle(3);
+        PgdBatchCTest.attack(d, 0, elf, cat);
+        assertEquals(ZoneType.GRAVEYARD, elf.zone(), "ATK d'origine 200 contre 200 : les deux détruits");
+        assertEquals(ZoneType.GRAVEYARD, cat.zone());
+        assertEquals(8000, d.lp(0));
+    }
+
+    @Test
+    void differentDimensionGateReturnsTheMonstersWithoutAChain() {
+        RealDuel d = new RealDuel();
+        CardInstance celtic = d.monster("Celtic Guardian", 0);
+        CardInstance elf = d.monster("Mystical Elf", 1);
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance gate = d.hand("Different Dimension Gate", 0);
+        d.activate(0, gate, celtic, elf);
+        d.settle();
+        d.advanceTo(2, Phase.MAIN1);
+        int links = d.events(DuelEvent.ChainLinkAdded.class).size();
+        d.activate(1, d.hand("Mystical Space Typhoon", 1), gate);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, celtic.zone());
+        assertEquals(ZoneType.MONSTER_ZONE, elf.zone());
+        assertEquals(links + 1, d.events(DuelEvent.ChainLinkAdded.class).size(),
+                "seul Mystical Space Typhoon fait un maillon : le retour est immédiat (EDOPro : EVENT_TO_GRAVE continu)");
+    }
+
+    @Test
+    void costDownIsLostByAMonsterTurnedFaceDownThenFaceUp() {
+        RealDuel d = new RealDuel();
+        CardInstance absorbing = d.setCard("The Spell Absorbing Life", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        CardInstance skull = d.hand("Summoned Skull", 0);
+        d.activate(0, d.hand("Cost Down", 0));
+        d.passAll();
+        until(d, "ygocraft.select.discard_cost");
+        MfcBatchATest.pick(d, d.e.state().player(0).hand().stream().filter(c -> c.data.name().equals("Beaver Warrior")).findFirst().orElseThrow());
+        d.settle();
+        d.ok(0, new Action.NormalSummon(skull.uid, List.of()));
+        d.settle();
+        assertEquals(4, d.e.effectiveLevel(skull));
+        d.activate(0, d.hand("Book of Moon", 0), skull);
+        d.settle();
+        assertFalse(skull.isFaceUp());
+        d.activate(0, absorbing);                                                  // retourne tout face recto
+        d.settle();
+        assertTrue(skull.isFaceUp());
+        assertEquals(6, d.e.effectiveLevel(skull), "passé face verso : la réduction est perdue (EDOPro : RESET_TURN_SET)");
     }
 }

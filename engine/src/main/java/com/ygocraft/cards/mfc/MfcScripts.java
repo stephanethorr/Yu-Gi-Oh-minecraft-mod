@@ -1044,18 +1044,15 @@ public final class MfcScripts {
                 }).build()));
 
         // Adhesion Trap Hole — When your opponent Summons a monster(s): Halve that monster(s)'s original ATK. (Invocation
-        // Normale, Flip ou Spéciale ; ne cible pas : les monstres concernés sont notés à l'activation. ATK d'origine divisée
-        // par 2, arrondie au supérieur, tant qu'il reste face recto sur le Terrain.)
+        // Normale, Flip ou Spéciale ; ne cible pas : les monstres concernés sont notés à l'activation. ATK d'origine actuelle
+        // divisée par 2, arrondie au supérieur, tant qu'il reste face recto sur le Terrain : EDOPro EFFECT_SET_BASE_ATTACK.)
         add(r, SimpleScript.of(62325062L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !summonedByOpponent(ctx).isEmpty())
                 .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS, ctx -> summonedByOpponent(ctx)
                         .forEach(m -> ctx.setCardCounter(m, "adhesion_" + ctx.source().uid, 1))))
                 .resolve(ctx -> ctx.state().monstersOnField().stream()
                         .filter(m -> m.isFaceUp() && ctx.cardCounter(m, "adhesion_" + ctx.source().uid) == 1).toList()
-                        .forEach(m -> {
-                            int original = Math.max(0, m.data.monster().atk());
-                            ctx.modifyStats(m, (original + 1) / 2 - original, 0);
-                        })).build()));
+                        .forEach(m -> ctx.setOriginalAtk(m, (ctx.originalAtk(m) + 1) / 2, null))).build()));
 
         // Amazoness Archers — When an opponent's monster declares an attack, while you control an "Amazoness" monster: Change
         // all monsters your opponent currently controls to face-up Attack Position (Flip Effects are not activated), they
@@ -1370,9 +1367,9 @@ public final class MfcScripts {
                     for (CardInstance t : ctx.targets()) if (t.controller() == ctx.controller()) mine = t; else theirs = t;
                     if (mine == null || theirs == null || !ctx.isStillValidTarget(mine) || !ctx.isStillValidTarget(theirs)
                             || !mine.isFaceUp() || !theirs.isFaceUp()) return;
-                    int a = Math.max(0, mine.data.monster().atk()), b = Math.max(0, theirs.data.monster().atk());
-                    ctx.modifyStatsUntil(mine, b - a, 0, EffectContext.Until.END_OF_TURN);
-                    ctx.modifyStatsUntil(theirs, a - b, 0, EffectContext.Until.END_OF_TURN);
+                    int a = ctx.originalAtk(mine), b = ctx.originalAtk(theirs);
+                    ctx.setOriginalAtk(mine, b, EffectContext.Until.END_OF_TURN);
+                    ctx.setOriginalAtk(theirs, a, EffectContext.Until.END_OF_TURN);
                 }).build()));
 
         // Gather Your Mind — Add 1 "Gather Your Mind" card from your Deck to your hand. Your Deck is then shuffled. You can
