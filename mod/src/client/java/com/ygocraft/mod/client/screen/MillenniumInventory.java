@@ -117,12 +117,12 @@ public final class MillenniumInventory {
         // infobulle d'une bulle survolée
         for (Item item : Item.values()) {
             if (in(toggle(screen, item.ordinal()), mx, my)) {
-                tooltip(g, font, mx, my, List.of(Component.translatable(ClientMillennium.shownBehind(item)
+                tooltip(g, screen, font, mx, my, List.of(Component.translatable(ClientMillennium.shownBehind(item)
                         ? "ygocraft.millennium.show" : "ygocraft.millennium.hide")));
                 return;
             }
             if (inBubble(screen, item.ordinal(), mx, my)) {
-                tooltip(g, font, mx, my, describe(item));
+                tooltip(g, screen, font, mx, my, describe(item));
                 return;
             }
         }
@@ -223,15 +223,12 @@ public final class MillenniumInventory {
         g.pose().popMatrix();
     }
 
-    private static void tooltip(GuiGraphicsExtractor g, Font font, int mx, int my, List<Component> lines) {
+    private static void tooltip(GuiGraphicsExtractor g, Screen s, Font font, int mx, int my, List<Component> lines) {
         int w = 0;
         for (Component c : lines) w = Math.max(w, font.width(c));
         int h = lines.size() * 10 + 6, x = mx + 12, y = my - 4;
-        Screen s = Minecraft.getInstance().screen;
-        if (s != null) {
-            if (x + w + 8 > s.width) x = Math.max(2, mx - w - 16);
-            if (y + h > s.height) y = s.height - h - 2;
-        }
+        if (x + w + 8 > s.width) x = Math.max(2, mx - w - 16);
+        if (y + h > s.height) y = s.height - h - 2;
         g.nextStratum();
         g.fill(x, y, x + w + 8, y + h, 0xF0100A14);
         g.outline(x, y, w + 8, h, GOLD_DARK);
