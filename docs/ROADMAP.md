@@ -755,6 +755,8 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Rituels (`MaterialRules.ritual` aux Niveaux actuels), Gravity Bind, 4-Starred Ladybug of Doom, Insect Imitation, Skull
   Lair, Blind Destruction, Marauding Captain. Combination Attack demande toutes les positions avant d'Invoquer (2 Unions :
   erreur moteur trouvée par le fuzz). Tests : `MfcUnionTest` (+3, 1 réécrit), `MfcUnionBisTest` (+1), `FidelityGapsTest` (+2).
+  Tous les autres tests passent ; `CardTextAuditTest` échoue déjà sur b2bcb78 seul (24g-3-bis : la liste `SCORPION_FIVE`
+  est lue comme les scripts de Chick the Yellow et Gorg the Strong, « inflict ») — laissé à la session de chat.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
