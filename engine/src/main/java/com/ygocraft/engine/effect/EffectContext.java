@@ -351,6 +351,12 @@ public interface EffectContext {
     /** Ce monstre ne peut pas attaquer jusqu'à la fin du tour {@code turnNumber} inclus (s'il reste la même carte). */
     void forbidAttackUntilTurn(CardInstance c, int turnNumber);
 
+    /**
+     * Combination Attack : ce monstre peut attaquer encore ce tour-ci, autant de fois qu'il a déjà attaqué (référence
+     * EDOPro ; ne se cumule pas avec « attaquer deux fois »).
+     */
+    void allowAttackAgain(CardInstance c);
+
     /** La position de ce monstre ne peut plus être changée par son contrôleur ce tour-ci (les effets le peuvent). */
     void lockPositionThisTurn(CardInstance c);
 
@@ -363,7 +369,7 @@ public interface EffectContext {
     /** Tailor of the Fickle : la Carte d'Équipement passe à {@code monster} si c'est une cible correcte. @return true si fait */
     boolean moveEquip(CardInstance equipCard, CardInstance monster);
 
-    /** Cible correcte pour cette Carte d'Équipement (filtre de son activation) ? */
+    /** Cible correcte pour cette Carte d'Équipement (filtre de son activation ; pour un monstre Union, celui de son effet d'Union) ? */
     boolean canEquipTo(CardInstance equipCard, CardInstance monster);
 
     /** Fairy's Hand Mirror : le maillon {@code link} (1 seule cible) cible désormais {@code newTarget} s'il est une cible correcte. */

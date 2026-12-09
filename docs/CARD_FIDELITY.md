@@ -631,3 +631,25 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
   équipée ; ceux qui visent les zones Magie/Piège (Mystical Space Typhoon, Heavy Storm…) la voient.
 - Un effet qui détruit à la fois le monstre et son Union (Huge Revolution…) : si le monstre est traité d'abord, l'Union
   est détruite à sa place et le monstre reste.
+
+Cartes autour des Unions (24f-4-bis) : `MfcUnionBisTest` (9 scénarios `RealDuel`) ; fuzz Union élargi à ces 4 cartes.
+Scripts de référence EDOPro relus.
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Attaquer encore ce tour-ci : autant d'attaques en plus que d'attaques déjà faites, sans cumul avec « attaquer deux fois » (`EffectContext.allowAttackAgain`) | Combination Attack |
+| Monstre « approprié » d'une Union = cible correcte de son effet d'Union (`canEquipTo` sur un monstre Union) | Formation Union |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Ignition 1 fois par tour, seulement sans Union déjà prise ; cible une Union adverse face recto (contrôle changeable) ; l'Union n'est pas équipée « par son effet » (ni bonus, ni « se libérer ») ; Union Rider parti : l'Union va au Cimetière de son propriétaire | Union Rider |
+| 1 fois par tour, Union de Niveau 4 ou moins de la main, face recto en position au choix | Frontline Base |
+| Un bouton par effet ; équiper : l'Union et le monstre approprié sont ciblés (dans n'importe quel ordre), l'Union est équipée « par son effet » sans utiliser son « once per turn » ; si les deux peuvent s'équiper l'une à l'autre (Burning / Freezing Beast), le joueur choisit ; libérer : Union équipée ciblée, Invoquée en Attaque | Formation Union |
+| Pendant une Battle Phase ; monstre (de l'un ou l'autre Terrain) qui a attaqué et porte une Union équipée « par son effet » ; ses Unions Invoquées Spécialement par leur contrôleur en Attaque ou en Défense ; bonus perdu | Combination Attack |
+
+Choix et écarts connus (MFC, 24f-4-bis) :
+
+- **Formation Union** : si l'équipement n'est plus possible à la résolution, l'Union reste un monstre (EDOPro l'envoie au
+  Cimetière), comme pour l'effet d'Union lui-même.
+- **Combination Attack** : l'Union de Union Rider ne compte pas (elle n'est pas équipée « par son effet »).
+

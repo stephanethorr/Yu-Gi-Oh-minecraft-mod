@@ -102,6 +102,7 @@ public final class DuelEngine {
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
+    private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
@@ -1551,7 +1552,9 @@ public final class DuelEngine {
                     .filter(m -> !done.contains(m.uid)).count();
             return Math.max(1, done.size() + (int) remaining);
         }
-        return restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) ? 2 : 1;
+        int base = restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) ? 2 : 1;
+        int[] x = extraAttacks.get(atk.uid);                                    // Combination Attack (pas cumulé, comme EDOPro)
+        return x != null && x[0] == atk.incarnation() && x[1] == state.turnNumber() ? Math.max(base, 1 + x[2]) : base;
     }
 
     private void setTiming(DamageStepTiming t) {
@@ -3650,6 +3653,7 @@ public final class DuelEngine {
         @Override public boolean canEquipTo(CardInstance equipCard, CardInstance monster) {
             if (monster == null || monster.zone() != ZoneType.MONSTER_ZONE || !monster.isFaceUp()) return false;
             EffectDefinition act = effect(equipCard, "activate");
+            if (act == null) act = effect(equipCard, "union_equip");       // monstre Union : le monstre « approprié » de son effet
             if (act == null || act.targeting().max() != 1) return false;
             return act.targeting().filter().test(new Ctx(equipCard, equipCard.controller(), List.of()), monster);
         }
@@ -3809,6 +3813,11 @@ public final class DuelEngine {
         @Override public void lockPositionUntilTurn(CardInstance c, int turnNumber) {
             silentMutation = true;
             positionLocks.put(c.uid, new int[]{c.incarnation(), turnNumber});
+        }
+
+        @Override public void allowAttackAgain(CardInstance c) {
+            silentMutation = true;
+            extraAttacks.put(c.uid, new int[]{c.incarnation(), state.turnNumber(), Math.max(1, c.attacksThisTurn())});
         }
 
         @Override public void forbidAttackUntilTurn(CardInstance c, int turnNumber) {

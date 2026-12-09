@@ -361,7 +361,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24f-3-bis : Rivalry of Warlords (1 seul Type de monstre par joueur : choix à l'activation, Invocations
                   refusées, monstres en trop envoyés au Cimetière sans chaîne) et Remove Brainwashing (contrôle rendu aux
                   propriétaires tant qu'elle est face recto, changements de contrôle impossibles) + tests
-            - [ ] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
+            - [x] 24f-4 : règle des monstres Union (s'équiper / se libérer, 1 Union par monstre, destruction de
                   substitution) + Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast, Freezing Beast, Pitch-Dark Dragon,
                   Zombie Tiger, Second Goblin, Des Dendle (et Vampiric Orchis), Koitsu + tests ; interface (bouton
                   « S'équiper » / « Se libérer ») ; redécoupé le 2026-12-09 : Union Rider, Frontline Base, Formation Union,
@@ -601,6 +601,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   tests verts en local (JDK 25, JUnit et Gson installés par apt, `ygotest.sh` recréé). 24f-4 redécoupée : Union Rider,
   Frontline Base, Formation Union, Combination Attack → 24f-4-bis. Ni le dépôt de skills (Claude-skills) ni les scripts
   EDOPro n'étaient accessibles.
+- 2026-12-09 (6 h 30) : 24f-4 cochée (commit afd5ba5, CI verte). 24f-4-bis — Union Rider, Frontline Base, Formation
+  Union, Combination Attack (CI à vérifier par l'exécution suivante). Moteur : `EffectContext.allowAttackAgain`
+  (Combination Attack : autant d'attaques en plus que d'attaques déjà faites, sans cumul avec « attaquer deux fois »),
+  `canEquipTo` reconnaît le monstre « approprié » d'une Union (filtre de son effet d'Union). Union Rider : Union adverse
+  face recto prise et équipée sans être « équipée par son effet » (ni bonus ni « se libérer »). Formation Union : les deux
+  monstres ciblés, Union équipée « par son effet » sans utiliser son « once per turn » ; Burning / Freezing Beast : le
+  joueur choisit laquelle s'équipe. Tests : `MfcUnionBisTest` (9), fuzz Union élargi aux 4 cartes ; 851 tests verts en local. Scripts EDOPro relus
+  (via la page web) ; dépôt de skills cloné, « ponytail » chargé. Exécution lancée à la main par le propriétaire malgré
+  une autre session active (Orichalque).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

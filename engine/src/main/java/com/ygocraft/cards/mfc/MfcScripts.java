@@ -51,6 +51,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Unions (24f-4) — règle des monstres Union ({@link #union}) et Y-Dragon Head, Z-Metal Tank, Kiryu, Burning Beast,
  * Freezing Beast, Pitch-Dark Dragon, Zombie Tiger, Second Goblin, Des Dendle, Koitsu, avec Vampiric Orchis. Union Rider,
  * Frontline Base, Formation Union et Combination Attack passent en 24f-4-bis.</p>
+ *
+ * <p>Unions (24f-4-bis) — Union Rider, Frontline Base, Formation Union, Combination Attack ({@link #registerUnionsBis}).</p>
  */
 public final class MfcScripts {
     private MfcScripts() {}
@@ -68,6 +70,7 @@ public final class MfcScripts {
         registerBatchB(r);
         registerBatchBBis(r);
         registerUnions(r);
+        registerUnionsBis(r);
     }
 
     static final long WICKED_PLANT_TOKEN_ID = 12965762L, DES_DENDLE = 12965761L;
@@ -178,6 +181,112 @@ public final class MfcScripts {
                     CardInstance m = ctx.select("ygocraft.select.special_summon", dendles, 1, 1).getFirst();
                     ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
                 }).build()));
+    }
+
+    static void registerUnionsBis(CardScriptRegistry r) {
+        // Union Rider — You can take control of up to 1 Union Monster that is currently a monster on your opponent's side of
+        // the field, and equip it to this card. The Union Monster that is equipped to this card cannot be changed back to a
+        // monster using its own effect. (Référence EDOPro : effet d'Ignition 1 fois par tour, qui cible, seulement si aucune
+        // Union n'est déjà équipée par cet effet ; l'Union n'est pas équipée « par son effet » : ni ses bonus ni « se
+        // libérer ».)
+        add(r, SimpleScript.of(11743119L, EffectDefinition.builder("rider", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> ridden(ctx) == null && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())
+                        .and((ctx, c) -> isUnion(c))))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (ridden(ctx) != null || !ctx.isStillValidTarget(t) || !t.isFaceUp() || !ctx.controlCanChange()
+                            || !faceUpOnField(ctx.source())) return;
+                    ctx.equipMonster(t, ctx.source());
+                }).build()));
+
+        // Frontline Base — Once per turn: You can Special Summon 1 Level 4 or lower Union monster from your hand.
+        // (Position face recto au choix, comme EDOPro.)
+        add(r, new SimpleScript(46181000L, List.of(activate(),
+                EffectDefinition.builder("frontline", EffectType.IGNITION).oncePerTurn().specialSummons()
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !frontlineUnions(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            List<CardInstance> unions = frontlineUnions(ctx);
+                            if (unions.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0 || !faceUpOnField(ctx.source())) return;
+                            CardInstance m = ctx.select("ygocraft.select.special_summon", unions, 1, 1).getFirst();
+                            ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                        }).build())));
+
+        // Formation Union — Select and activate 1 of the following effects: ● Equip 1 Union Monster on your side of the field
+        // to an appropriate monster on your side of the field as an Equip Spell Card. ● Unequip 1 of your equipped Union
+        // Monsters and Special Summon it to your side of the field in face-up Attack Position. (Un bouton par effet ; comme
+        // EDOPro, les deux cartes sont ciblées et l'Union est équipée « par son effet » ; si l'équipement n'est plus
+        // possible à la résolution, l'Union reste un monstre.)
+        add(r, new SimpleScript(26931058L, List.of(
+                EffectDefinition.builder("formation_equip", CARD_ACTIVATION)
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0
+                                && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> formationPair(ctx, c)))
+                        .target(Targeting.exactly(2, Filters.faceUpMonster().and(Filters.controlledByYou()).and(MfcScripts::formationPair))
+                                .withSetRule((ctx, two) -> two.size() < 2 || (isUnion(two.get(0)) && ctx.canEquipTo(two.get(0), two.get(1)))
+                                        || (isUnion(two.get(1)) && ctx.canEquipTo(two.get(1), two.get(0)))))
+                        .resolve(ctx -> {
+                            CardInstance a = ctx.target(0), b = ctx.target(1);
+                            if (!ctx.isStillValidTarget(a) || !ctx.isStillValidTarget(b)) return;
+                            boolean ab = isUnion(a) && ctx.canEquipTo(a, b), ba = isUnion(b) && ctx.canEquipTo(b, a);
+                            if (ab && ba) {                                         // Burning Beast et Freezing Beast : au choix
+                                CardInstance u = ctx.select("ygocraft.select.union_to_equip", List.of(a, b), 1, 1).getFirst();
+                                ctx.unionEquip(u, u == a ? b : a);
+                            } else if (ab) ctx.unionEquip(a, b);
+                            else if (ba) ctx.unionEquip(b, a);
+                        }).build(),
+                EffectDefinition.builder("formation_unequip", CARD_ACTIVATION).specialSummons()
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        .target(Targeting.exactly(1, Filters.controlledByYou().and((ctx, c) -> ctx.isUnionEquipped(c) && ctx.canBeSpecialSummoned(c))))
+                        .resolve(ctx -> {
+                            CardInstance u = ctx.target(0);
+                            if (ctx.isStillValidTarget(u)) ctx.unionUnequip(u, BattlePosition.FACE_UP_ATTACK);
+                        }).build())));
+
+        // Combination Attack — During a Battle Phase, you can use this effect on 1 monster that has attacked this turn and is
+        // equipped with a Union Monster. Change the Union Monster back to a monster in face-up Attack or Defense Position.
+        // Also, the monster that was equipped with the Union Monster may attack again this turn. (Référence EDOPro : la
+        // cible est sur l'un ou l'autre Terrain ; toutes ses Unions équipées « par leur effet » sont Invoquées
+        // Spécialement par leur contrôleur, position au choix ; il attaque encore autant de fois qu'il a déjà attaqué.)
+        add(r, SimpleScript.of(8964854L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
+                .condition(ctx -> ctx.state().phase() == Phase.BATTLE)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, c) -> c.attacksThisTurn() > 0 && !combinedUnions(ctx, c).isEmpty())))
+                .resolve(ctx -> {
+                    CardInstance m = ctx.target(0);
+                    if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
+                    for (CardInstance u : combinedUnions(ctx, m)) {
+                        if (ctx.state().player(u.controller()).freeMonsterZone() < 0) continue;
+                        BattlePosition pos = ctx.chooseOption(u.controller(), "ygocraft.select.position",
+                                List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1 ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
+                        ctx.unionUnequip(u, pos);
+                    }
+                    ctx.allowAttackAgain(m);
+                }).build()));
+    }
+
+    private static boolean isUnion(CardInstance c) {
+        return c.data.isMonster() && c.data.monster().has(com.ygocraft.engine.card.MonsterAbility.UNION);
+    }
+
+    /** Formation Union : {@code c} est une Union qui peut s'équiper à l'un de vos monstres, ou un monstre qui peut la recevoir. */
+    private static boolean formationPair(EffectContext ctx, CardInstance c) {
+        return c.isFaceUp() && ctx.state().player(ctx.controller()).monsters().stream().anyMatch(o -> o.isFaceUp()
+                && ((isUnion(c) && ctx.canEquipTo(c, o)) || (isUnion(o) && ctx.canEquipTo(o, c))));
+    }
+
+    /** Union Rider : l'Union qu'il porte par son effet (monstre Union équipé à lui sans être équipé « par son effet »). */
+    private static CardInstance ridden(EffectContext ctx) {
+        return ctx.state().allCards().stream().filter(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE && isUnion(c)
+                && Integer.valueOf(ctx.source().uid).equals(c.equippedToUid()) && !ctx.isUnionEquipped(c)).findFirst().orElse(null);
+    }
+
+    private static List<CardInstance> frontlineUnions(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream()
+                .filter(c -> isUnion(c) && ctx.level(c) <= 4 && ctx.canBeSpecialSummoned(c)).toList();
+    }
+
+    /** Combination Attack : Unions équipées « par leur effet » à {@code m} et qui peuvent être Invoquées Spécialement. */
+    private static List<CardInstance> combinedUnions(EffectContext ctx, CardInstance m) {
+        return ctx.state().allCards().stream().filter(c -> ctx.unionHolder(c) == m && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     /**

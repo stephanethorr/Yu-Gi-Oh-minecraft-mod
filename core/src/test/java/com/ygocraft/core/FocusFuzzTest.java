@@ -98,10 +98,11 @@ class FocusFuzzTest {
         });
     }
 
-    /** Monstres Union de MFC et leurs partenaires (s'équiper, se libérer, destruction à la place) + Dark Hole, Mystical Space Typhoon. */
+    /** Monstres Union de MFC et leurs partenaires (s'équiper, se libérer, destruction à la place) + Dark Hole, Mystical Space Typhoon, Union Rider, Frontline Base, Formation Union, Combination Attack. */
     static final String[] UNIONS = {"X-Head Cannon", "Y-Dragon Head", "Z-Metal Tank", "Dark Blade", "Kiryu", "Pitch-Dark Dragon",
             "Burning Beast", "Freezing Beast", "Decayed Commander", "Zombie Tiger", "Giant Orc", "Second Goblin", "Vampiric Orchis",
-            "Des Dendle", "Aitsu", "Koitsu", "Dark Hole", "Mystical Space Typhoon"};
+            "Des Dendle", "Aitsu", "Koitsu", "Dark Hole", "Mystical Space Typhoon", "Union Rider", "Frontline Base",
+            "Formation Union", "Combination Attack"};
 
     @Test
     void randomPlayersWithUnionMonstersNeverBreakTheEngine() {
