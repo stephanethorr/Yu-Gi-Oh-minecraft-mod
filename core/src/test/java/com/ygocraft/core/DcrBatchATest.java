@@ -258,10 +258,11 @@ class DcrBatchATest {
         CardInstance hole = d.hand("Dark Hole", 0);
         CardInstance fissure = d.hand("Fissure", 0);
         d.hand("Celtic Guardian", 0);                                   // pas une Magie : jamais proposée
-        d.activate(0, d.hand("Spell Reproduction", 0), pot);
+        d.activate(0, d.hand("Spell Reproduction", 0));
         PendingDecision.SelectCards q = LodBatchBTest.question(d);
         assertEquals(2, q.candidates().size(), "seulement les Magies de la main");
         pick(d, hole, fissure);
+        pick(d, pot);                                                   // cible choisie après le coût
         d.settle();
         assertEquals(ZoneType.HAND, pot.zone());
         assertEquals(ZoneType.GRAVEYARD, hole.zone());

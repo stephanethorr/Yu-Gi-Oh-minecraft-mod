@@ -154,6 +154,7 @@
   "ygocraft.select.copied_effect": "Double Spell: choose the effect to apply",
   "ygocraft.select.copied_targets": "Double Spell: choose the targets of the copied Spell",
   "ygocraft.select.forced_targets": "Bait Doll: choose the targets of your forced Trap",
+  "ygocraft.select.target": "Choose the effect's target",
   "ygocraft.select.equip_to_send": "Choose the Equip Card to send to the Graveyard",
   "ygocraft.select.maharaghi": "Maharaghi: the top card of your Deck",
   "ygocraft.select.maharaghi_where": "Maharaghi: put this card back on top or at the bottom?",

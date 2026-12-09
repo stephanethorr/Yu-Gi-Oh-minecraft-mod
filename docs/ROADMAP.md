@@ -731,6 +731,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   monstres sans chaîne (`EventListener.alsoJustSentToGraveyard`) ; Cost Down perdu par un monstre passé face verso
   (`arrivedFrom` par incarnation) ; tour de victoire de Final Countdown montré (marqueur ⌛T). Shinato et Dragged Down
   into the Grave marqués « choix conforme ». Tests : `FidelityGapsTest` (+5).
+- 2026-12-09 (19 h 40) : Spell Reproduction choisit sa cible après le coût, comme EDOPro (`Targeting.chosenAfterCost` :
+  une Magie envoyée par le coût peut être reprise ; activation seulement s'il y a déjà une Magie au Cimetière). Tests :
+  `FidelityGapsTest` (+1), `DcrBatchATest`.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

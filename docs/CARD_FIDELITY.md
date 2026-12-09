@@ -793,8 +793,9 @@ moteur. Scripts : `DcrScripts` (texte de la carte en commentaire).
 
 Choix et écarts connus (DCR, lot A) :
 
-- **Spell Reproduction** : la cible est choisie avec l'activation, avant le coût : une Magie envoyée par le coût ne peut
-  pas être ciblée.
+- **Spell Reproduction** : corrigé le 2026-12-09 — la cible est choisie après le coût (EDOPro : coût avant
+  `SelectTarget`), une Magie envoyée par le coût peut donc être reprise ; il faut déjà une Magie au Cimetière pour
+  l'activer (`Targeting.chosenAfterCost`).
 - **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
   revient seulement si elle est traitée avant le monstre.
 - **Dragged Down into the Grave** : choix conforme — activable seulement si les deux mains ont une carte (en plus

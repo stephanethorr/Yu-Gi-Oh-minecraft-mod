@@ -128,15 +128,25 @@ public final class EffectParts {
     }
 
     /** Ciblage (« Target 1 monster… ; »). Les cibles sont choisies à l'activation. */
-    public record Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule) {
+    public record Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule,
+                            boolean afterCost) {
         public static final Targeting NONE = new Targeting(0, 0, (ctx, c) -> false);
 
-        public Targeting(int min, int max, CardFilter filter) { this(min, max, filter, null); }
+        public Targeting(int min, int max, CardFilter filter) { this(min, max, filter, null, false); }
+        public Targeting(int min, int max, CardFilter filter, java.util.function.BiPredicate<EffectContext, List<CardInstance>> setRule) {
+            this(min, max, filter, setRule, false);
+        }
 
         /** Règle sur l'ensemble des cibles (ex. Two-Pronged Attack : 2 à vous + 1 adverse). */
         public Targeting withSetRule(java.util.function.BiPredicate<EffectContext, List<CardInstance>> rule) {
-            return new Targeting(min, max, filter, rule);
+            return new Targeting(min, max, filter, rule, afterCost);
         }
+
+        /**
+         * Cibles choisies APRÈS le paiement du coût (EDOPro : le coût passe avant {@code SelectTarget}) : une carte envoyée
+         * par le coût peut être ciblée (Spell Reproduction). L'activation n'est possible que s'il y a déjà assez de cibles.
+         */
+        public Targeting chosenAfterCost() { return new Targeting(min, max, filter, setRule, true); }
 
         public boolean setAllowed(EffectContext ctx, List<CardInstance> chosen) { return setRule == null || setRule.test(ctx, chosen); }
 

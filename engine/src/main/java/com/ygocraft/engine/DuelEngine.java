@@ -756,12 +756,17 @@ public final class DuelEngine {
         if (!isTrigger && (!pendingTriggers.isEmpty() || !canActivate(player, c, e))) return E_CANNOT_ACTIVATE;
 
         Ctx ctx = new Ctx(c, player, List.of());
-        List<CardInstance> candidates = e.targeting().candidates(ctx);
-        if (a.targetUids().size() < e.targeting().min() || a.targetUids().size() > e.targeting().max()
-                || new HashSet<>(a.targetUids()).size() != a.targetUids().size())
-            return E_BAD_TARGETS;
-        for (int t : a.targetUids()) if (candidates.stream().noneMatch(x -> x.uid == t)) return E_BAD_TARGETS;
-        if (!e.targeting().setAllowed(ctx, a.targetUids().stream().map(state::card).toList())) return E_BAD_TARGETS;
+        boolean targetsAfterCost = e.targeting().afterCost();          // Spell Reproduction : demandées après le coût
+        if (targetsAfterCost) {
+            if (!a.targetUids().isEmpty()) return E_BAD_TARGETS;
+        } else {
+            List<CardInstance> candidates = e.targeting().candidates(ctx);
+            if (a.targetUids().size() < e.targeting().min() || a.targetUids().size() > e.targeting().max()
+                    || new HashSet<>(a.targetUids()).size() != a.targetUids().size())
+                return E_BAD_TARGETS;
+            for (int t : a.targetUids()) if (candidates.stream().noneMatch(x -> x.uid == t)) return E_BAD_TARGETS;
+            if (!e.targeting().setAllowed(ctx, a.targetUids().stream().map(state::card).toList())) return E_BAD_TARGETS;
+        }
 
         // coût avec un choix, puis déclaration : demandés AVANT toute modification du duel ; l'activation est rejouée
         // avec les réponses déjà données (dans l'ordre)
@@ -826,8 +831,27 @@ public final class DuelEngine {
             payCtx.costValue = declared;
             events.add(new DuelEvent.Declared(player, declaration.optionKeys().get(declared)));
         }
-        ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), a.targetUids(), incarnations);
-        costValues.put(link.number(), payCtx.costValue);
+        if (targetsAfterCost) {                               // coût payé : les cibles sont choisies maintenant
+            List<CardInstance> cands = e.targeting().candidates(new Ctx(c, player, List.of()));
+            if (cands.size() >= e.targeting().min()) {
+                pendingAfterCost = new Object[]{c, e, payCtx.costValue, damageAfterUse, isTrigger, List.copyOf(events)};
+                pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.target", cands.stream().map(x -> x.uid).toList(),
+                        cands.stream().map(x -> visibleTo(player, x) ? x.data.id() : 0L).toList(), e.targeting().min(), e.targeting().max());
+                return null;
+            }
+        }
+        pushLink(player, c, e, a.targetUids(), incarnations, payCtx.costValue, damageAfterUse, isTrigger, List.of());
+        return null;
+    }
+
+    /** {carte, effet, valeur du coût, dommages de Graverobber, déclencheur ?, événements du coût} : cibles à choisir. */
+    private Object[] pendingAfterCost;
+
+    /** Ajoute le maillon d'une activation (coût déjà payé) et donne la priorité. */
+    private void pushLink(int player, CardInstance c, EffectDefinition e, List<Integer> targetUids, List<Integer> incarnations,
+                          int costValue, int damageAfterUse, boolean isTrigger, List<DuelEvent> costEvents) {
+        ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), targetUids, incarnations);
+        costValues.put(link.number(), costValue);
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
@@ -837,10 +861,13 @@ public final class DuelEngine {
             state.setConsecutivePasses(0);
             if (responseWindow == null) {                     // chaîne ouverte librement : « ce qui vient de se passer »
                 responseWindow = "chain";                     // = cette activation, pas l'Invocation d'avant (Torrential Tribute)
-                if (!isTrigger) recentEvents = List.copyOf(events);   // un effet déclenché garde ce qui l'a déclenché
+                if (!isTrigger) {                             // un effet déclenché garde ce qui l'a déclenché
+                    List<DuelEvent> all = new ArrayList<>(costEvents);
+                    all.addAll(events);
+                    recentEvents = List.copyOf(all);
+                }
             }
         }
-        return null;
     }
 
     private String pass(int player) {
@@ -1163,6 +1190,17 @@ public final class DuelEngine {
                 recentEvents = List.copyOf(happened);
             }
             procedureSummonEvents = List.of();
+            return null;
+        }
+        if (pendingAfterCost != null) {                       // cibles choisies après le coût (Spell Reproduction)
+            Object[] pa = pendingAfterCost;
+            CardInstance c = (CardInstance) pa[0];
+            EffectDefinition e = (EffectDefinition) pa[1];
+            List<CardInstance> chosen = uids.stream().map(state::card).toList();
+            if (!e.targeting().setAllowed(new Ctx(c, player, List.of()), chosen)) { pendingSelect = s; return E_BAD_SELECTION; }
+            pendingAfterCost = null;
+            pushLink(player, c, e, List.copyOf(uids), chosen.stream().map(CardInstance::incarnation).toList(), (int) pa[2],
+                    (int) pa[3], (boolean) pa[4], (List<DuelEvent>) pa[5]);
             return null;
         }
         if (pendingActivation != null) {                      // choix d'un coût / déclaration : on rejoue l'activation
@@ -2615,6 +2653,7 @@ public final class DuelEngine {
 
     private ActivatableEffect describe(CardInstance c, EffectDefinition e, int player) {
         Ctx ctx = new Ctx(c, player, List.of());
+        if (e.targeting().afterCost()) return new ActivatableEffect(c.uid, e.key(), 0, 0, List.of());   // demandées après le coût
         List<Integer> cands = e.targeting().required()
                 ? e.targeting().candidates(ctx).stream().map(x -> x.uid).toList() : List.of();
         return new ActivatableEffect(c.uid, e.key(), e.targeting().min(), e.targeting().max(), cands);

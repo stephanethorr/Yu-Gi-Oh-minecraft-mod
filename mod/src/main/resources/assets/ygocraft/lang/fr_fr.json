@@ -154,6 +154,7 @@
   "ygocraft.select.copied_effect": "Double Spell : choisissez l'effet à appliquer",
   "ygocraft.select.copied_targets": "Double Spell : choisissez les cibles de la Magie copiée",
   "ygocraft.select.forced_targets": "Bait Doll : choisissez les cibles de votre Piège forcé",
+  "ygocraft.select.target": "Choisissez la cible de l'effet",
   "ygocraft.select.equip_to_send": "Choisissez la Carte d'Équipement à envoyer au Cimetière",
   "ygocraft.select.maharaghi": "Maharaghi : la carte du dessus de votre Deck",
   "ygocraft.select.maharaghi_where": "Maharaghi : remettre cette carte sur le dessus ou en dessous ?",

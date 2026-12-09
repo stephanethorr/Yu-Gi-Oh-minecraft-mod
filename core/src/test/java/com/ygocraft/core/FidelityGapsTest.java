@@ -391,4 +391,24 @@ class FidelityGapsTest {
         assertTrue(skull.isFaceUp());
         assertEquals(6, d.e.effectiveLevel(skull), "passé face verso : la réduction est perdue (EDOPro : RESET_TURN_SET)");
     }
+
+    @Test
+    void spellReproductionCanTargetASpellSentByItsCost() {
+        RealDuel d = new RealDuel();
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance reproduction = d.hand("Spell Reproduction", 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        CardInstance fissure = d.hand("Fissure", 0);
+        assertTrue(d.offer(0, reproduction).isEmpty(), "aucune Magie au Cimetière : pas d'activation (EDOPro)");
+        CardInstance pot = d.grave("Pot of Greed", 0);
+        d.activate(0, reproduction);
+        MfcBatchATest.pick(d, hole, fissure);
+        PendingDecision.SelectCards q = LodBatchBTest.question(d);
+        assertEquals("ygocraft.select.target", q.promptKey());
+        assertTrue(q.candidates().containsAll(List.of(pot.uid, hole.uid, fissure.uid)), "les Magies envoyées par le coût aussi");
+        MfcBatchATest.pick(d, hole);
+        d.settle();
+        assertEquals(ZoneType.HAND, hole.zone(), "Dark Hole envoyée par le coût puis reprise (EDOPro : coût avant SelectTarget)");
+        assertEquals(ZoneType.GRAVEYARD, pot.zone());
+    }
 }

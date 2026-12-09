@@ -168,14 +168,17 @@ public final class DcrScripts {
                 .threatensMonsters("activate", (ctx, below) -> !tokens(ctx).isEmpty()));
 
         // Spell Reproduction — Send 2 Spells from your hand to the GY, then target 1 Spell in your GY; add it to your hand.
-        // (La cible est choisie avec l'activation : elle doit déjà être au Cimetière avant le coût.)
+        // (Cible choisie après le coût, comme EDOPro : une Magie envoyée par le coût peut être ciblée ; il faut déjà une Magie
+        // au Cimetière pour activer la carte.)
         add(r, SimpleScript.of(29228529L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.spell_to_send",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream()
                                 .filter(c -> c != ctx.source() && c.data.isSpell()).toList(), 2,
                         (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
-                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.data.isSpell())))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build()));
+                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.data.isSpell()))
+                        .chosenAfterCost())
+                .resolve(ctx -> { if (!ctx.targets().isEmpty() && ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); })
+                .build()));
 
         // Dragged Down into the Grave — Both players reveal their hands, each chooses 1 card from their opponent's hand,
         // then you discard the chosen cards from both players' hands, then both players draw 1 card. (Activable si les deux
