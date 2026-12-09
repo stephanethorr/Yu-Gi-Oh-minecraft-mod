@@ -1617,7 +1617,7 @@ public final class MfcScripts {
     }
 
     /** Coût « Défaussez 1 carte » (une autre carte que celle-ci). */
-    private static EffectParts.Cost discardOne() {
+    public static EffectParts.Cost discardOne() {
         return EffectParts.Cost.choose("ygocraft.select.discard_cost",
                 ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c != ctx.source()).toList(), 1,
                 (ctx, chosen) -> chosen.forEach(ctx::discard));

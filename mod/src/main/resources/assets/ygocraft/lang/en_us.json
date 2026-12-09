@@ -444,6 +444,7 @@
   "ygocraft.duel.end.special_win": "Special victory (e.g. Exodia assembled in hand)!",
   "ygocraft.duel.end.last_turn": "Last Turn: the only player with a monster left wins!",
   "ygocraft.duel.end.last_turn_draw": "Last Turn: draw.",
+  "ygocraft.duel.end.final_countdown": "Final Countdown: 20 turns have passed, its player wins!",
   "ygocraft.duel.end.special_win_both": "Draw: both players achieved a special victory.",
   "ygocraft.select.two_pronged_mine": "Choose 2 of your monsters to destroy",
   "ygocraft.select.two_pronged_theirs": "Choose 1 of your opponent's monsters to destroy",

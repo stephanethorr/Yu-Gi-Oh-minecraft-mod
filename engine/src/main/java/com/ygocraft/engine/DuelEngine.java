@@ -899,6 +899,8 @@ public final class DuelEngine {
     private int pendingPositionUid = -1;
     private boolean normalDrawPending;
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
+    /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
+    private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
     private final Set<String> oncePerDuel = new HashSet<>();               // « joueur:clé »
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé, contrôleur}
@@ -2037,7 +2039,13 @@ public final class DuelEngine {
             discardPending = tp;
             return;
         }
-        startTurn(DuelState.opponentOf(tp));
+        endTurnThenStart(DuelState.opponentOf(tp));
+    }
+
+    /** Fin du tour (effets différés « à la fin du tour », Final Countdown), puis tour suivant si le duel continue. */
+    private void endTurnThenStart(int next) {
+        runPhaseHooks("turn_end");
+        if (!state.isOver()) startTurn(next);
     }
 
     private String discard(int player, List<Integer> uids) {
@@ -2055,7 +2063,7 @@ public final class DuelEngine {
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
         discardPending = -1;
-        startTurn(DuelState.opponentOf(player));
+        endTurnThenStart(DuelState.opponentOf(player));
         return null;
     }
 
@@ -2264,8 +2272,16 @@ public final class DuelEngine {
     private final Map<Integer, Integer> fusionMaterials = new HashMap<>(); // Matériel (uid) → incarnation au Cimetière
     private final Map<Integer, Object[]> fusions = new HashMap<>();      // Fusion (uid) → {incarnation, uids des Matériels}
 
+    /** Ce qu'on sait d'une carte au moment où elle a quitté le Terrain, reporté sur sa nouvelle instance (Deck). */
+    private void carryLeaveInfo(CardInstance c, CardInstance moved) {
+        if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
+        if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
+    }
+
     private void onLeaveField(CardInstance c) {
         leftFieldFaceUp.put(c, c.isFaceUp());
+        if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
+        else leftFieldEquipped.remove(c);
         Object[] link = controlLinks.remove(c.uid);                      // Dark Necrofear : le contrôle revient
         if (link != null) {
             CardInstance m = (CardInstance) link[0];
@@ -2586,13 +2602,18 @@ public final class DuelEngine {
 
     public int effectiveDef(CardInstance c) { return Math.max(0, c.currentDef() + auraBonus(c, false) - negatedEquipBonus(c, false)); }
 
-    /** Bonus d'Équipements dont les effets sont annulés (Imperial Order, Armored Glass…) : retirés des stats affichées. */
+    /**
+     * Bonus d'Équipements dont les effets sont annulés (Imperial Order, Armored Glass…), ou de Magies d'Équipement sur un
+     * monstre insensible aux Magies : retirés des stats affichées.
+     */
     private int negatedEquipBonus(CardInstance monster, boolean atk) {
         int sum = 0;
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != monster.uid) continue;
             CardInstance eq = state.card(en.getKey());
-            if (eq != null && eq.zone().isOnField() && effectsNegated(eq)) sum += atk ? en.getValue()[1] : en.getValue()[2];
+            if (eq != null && eq.zone().isOnField() && (effectsNegated(eq)        // ou monstre insensible aux Magies (Non-Spellcasting Area)
+                    || eq.data.isSpell() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)))
+                sum += atk ? en.getValue()[1] : en.getValue()[2];
         }
         return sum;
     }
@@ -2978,7 +2999,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
-            if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));   // nouvelle instance dans le Deck
+            carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
             state.shuffleDeck(player, rng);
             return moved;
@@ -2992,6 +3013,7 @@ public final class DuelEngine {
             source.setFaceUp(true);
             source.setEquippedTo(holder.uid);
             equipBonus.put(source.uid, new int[]{holder.uid, 0, 0});
+            events.add(new DuelEvent.Equipped(source.uid, holder.uid));
             return true;
         }
 
@@ -3250,6 +3272,8 @@ public final class DuelEngine {
 
         @Override public boolean wasFaceUpWhenItLeftTheField(CardInstance c) { return leftFieldFaceUp.getOrDefault(c, false); }
 
+        @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
+
         @Override public boolean destroyedOnFieldThisTurn(CardInstance c) {
             int[] d = turnDestroyed.get(c.uid);
             return d != null && d[0] == c.incarnation() && d[1] == state.turnNumber() && c.zone() == ZoneType.GRAVEYARD;
@@ -3291,6 +3315,21 @@ public final class DuelEngine {
             silentMutation = true;
             int turn = state.phase() == Phase.END ? state.turnNumber() + 1 : state.turnNumber();
             phaseHooks.add(new Object[]{turn, "end_phase", source, controller, r});
+        }
+
+        @Override public void atEndOfTurn(int turnNumber, EffectParts.Resolution r) {
+            silentMutation = true;
+            phaseHooks.add(new Object[]{turnNumber, "turn_end", source, controller, r});
+        }
+
+        @Override public boolean returnToField(CardInstance c, int player, BattlePosition position) {
+            if (c.zone() != ZoneType.BANISHED) return false;
+            int zone = state.player(player).freeMonsterZone();
+            if (zone < 0) { moveCard(c, ZoneType.GRAVEYARD, -1); return false; }     // pas de zone : au Cimetière
+            moveCard(c, ZoneType.MONSTER_ZONE, zone, player);
+            c.setPosition(!position.isFaceUp() && faceDownForbidden() ? BattlePosition.FACE_UP_DEFENSE : position);
+            c.setTurnPlaced(state.turnNumber());
+            return true;
         }
 
         @Override public void decideDuel(int winner, String reason) {
@@ -3538,7 +3577,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
-            if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));   // nouvelle instance dans le Deck
+            carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 
@@ -3683,7 +3722,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck
-            if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));   // nouvelle instance dans le Deck
+            carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 
@@ -3819,6 +3858,7 @@ public final class DuelEngine {
             union.setEquippedTo(holder.uid);
             equipBonus.put(union.uid, new int[]{holder.uid, 0, 0});      // le bonus est une aura de l'Union (annulable)
             unionState.put(union.uid, union.incarnation());
+            events.add(new DuelEvent.Equipped(union.uid, holder.uid));
             return true;
         }
 
@@ -3867,6 +3907,7 @@ public final class DuelEngine {
             monster.setFaceUp(true);
             monster.setEquippedTo(holder.uid);
             equipBonus.put(monster.uid, new int[]{holder.uid, 0, 0});
+            events.add(new DuelEvent.Equipped(monster.uid, holder.uid));
             return true;
         }
 
@@ -4255,6 +4296,7 @@ public final class DuelEngine {
             equipCard.setEquippedTo(monster.uid);
             monster.addStatModifier(atkBonus, defBonus);
             equipBonus.put(equipCard.uid, new int[]{monster.uid, atkBonus, defBonus});
+            events.add(new DuelEvent.Equipped(equipCard.uid, monster.uid));
         }
     }
 

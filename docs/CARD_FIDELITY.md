@@ -805,3 +805,33 @@ Choix et écarts connus (DCR, lot A') :
 - **Archfiend's Oath** : le nom est déclaré à la résolution (EDOPro : à l'activation), comme Great Phantom Thief.
 - **Shinato** : l'ATK d'origine est l'ATK imprimée (un effet qui change l'ATK d'origine n'est pas vu), comme Adhesion
   Trap Hole.
+
+24g-2-ter (Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown) : `DcrBatchATerTest`
+(6 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour les règles ajoutées au moteur. Scripts de référence EDOPro relus.
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Événement « carte équipée » (`DuelEvent.Equipped`, transmis aux clients : protocole 38) ; contrôleur d'une carte qui a quitté le Terrain en étant équipée (`equipControllerWhenItLeftTheField`) | Morale Boost |
+| Monstre insensible aux Magies : le bonus d'une Magie d'Équipement ne s'applique plus (Deepsea Warrior aussi) | Non-Spellcasting Area |
+| Monstre banni remis sur le Terrain dans une position donnée, sans Invocation ; sans zone libre, au Cimetière (`returnToField`) | Different Dimension Gate |
+| Effet différé à la fin d'un tour donné (après son End Phase), même si la carte a quitté le Terrain (`atEndOfTurn`) | Final Countdown |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| +1000 au contrôleur de la Magie d'Équipement équipée (l'adversaire aussi) ; −1000 quand elle part en équipant un monstre ; une Magie d'Équipement Posée ne compte pas | Morale Boost |
+| Monstres face recto non à Effet : ni bonus d'Équipement, ni Dark Hole ; les Monstres à Effet restent concernés | Non-Spellcasting Area |
+| 1 monstre ciblé de chaque côté, banni ; détruite et envoyée au Cimetière : chacun revient chez son joueur, dans sa position (face verso comprise) ; renvoyée sans destruction : rien | Different Dimension Gate |
+| Coût : défausser 1 carte ; Niveaux −2 en main ce tour-ci (cartes ajoutées ensuite comprises), gardés après l'Invocation, Niveau normal au tour suivant | Cost Down |
+| 2000 LP ; victoire à la fin du 20e tour (le tour de l'activation compte) | Final Countdown |
+
+Choix et écarts connus (DCR, 24g-2-ter) :
+
+- **Morale Boost** : déclencheurs (chaîne), comme EDOPro ; déplacer un Équipement (Tailor of the Fickle) compte comme
+  équiper ; plusieurs Équipements qui partent ensemble : 1000 par joueur concerné, pas par carte (référence EDOPro). Si
+  Morale Boost part en même temps, rien.
+- **Non-Spellcasting Area** : une Magie d'Équipement reste attachée sans donner son bonus ; une modification d'ATK faite
+  par une Magie AVANT que la carte soit face recto (Rush Recklessly…) reste.
+- **Different Dimension Gate** : le retour passe par un déclencheur (chaîne) au lieu d'être immédiat.
+- **Cost Down** : un monstre Invoqué depuis la main puis retourné face verso et de nouveau face recto le même tour
+  retrouve la réduction (EDOPro : perdue).
+- **Final Countdown** : les tours restants ne sont pas affichés ; Pyro Clock of Destiny ne l'avance pas.

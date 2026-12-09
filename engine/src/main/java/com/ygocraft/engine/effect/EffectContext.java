@@ -507,6 +507,21 @@ public interface EffectContext {
     /** La carte était face recto quand elle a quitté le Terrain pour la dernière fois (Serpentine Princess). */
     boolean wasFaceUpWhenItLeftTheField(CardInstance c);
 
+    /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
+    int equipControllerWhenItLeftTheField(CardInstance c);
+
+    /**
+     * Effet différé, appliqué une fois à la fin du tour {@code turnNumber} (après son End Phase), même si la carte source a
+     * quitté le Terrain (Final Countdown).
+     */
+    void atEndOfTurn(int turnNumber, EffectParts.Resolution r);
+
+    /**
+     * Remet sur le Terrain de {@code player}, dans cette position, un monstre banni (ce n'est pas une Invocation) ; sans zone
+     * libre, il est envoyé au Cimetière (Different Dimension Gate).
+     */
+    boolean returnToField(CardInstance c, int player, BattlePosition position);
+
     /** Détruite sur le Terrain (combat ou effet) et envoyée au Cimetière pendant CE tour, toujours au Cimetière (Twin-Headed Behemoth). */
     boolean destroyedOnFieldThisTurn(CardInstance c);
 

@@ -38,6 +38,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * <p>Lot A' (24g-2-bis) — les 4 Magies Rituelles avec Shinato, King of a Higher Plane, Legendary Flame Lord et Dark
  * Master - Zorc ; Mustering of the Dark Scorpions, Archfiend's Oath. Les 5 dernières Magies sans monstre passent en
  * 24g-2-ter.</p>
+ *
+ * <p>24g-2-ter — Morale Boost, Non-Spellcasting Area, Different Dimension Gate (Continues) ; Cost Down, Final Countdown
+ * (Normales).</p>
  */
 public final class DcrScripts {
     private DcrScripts() {}
@@ -48,6 +51,7 @@ public final class DcrScripts {
     public static void registerAll(CardScriptRegistry r) {
         registerBatchA(r);
         registerBatchABis(r);
+        registerBatchATer(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -294,7 +298,140 @@ public final class DcrScripts {
                         }).build())));
     }
 
+    static void registerBatchATer(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ Magies Continues
+
+        // Morale Boost — Each time a player equips an Equip Spell Card, increase the Life Points of the controller of that
+        // Equip Spell Card by 1000 points. Each time an Equip Spell Card is removed from the field, the controller of that
+        // Equip Spell Card takes 1000 points of damage. (Déclencheurs obligatoires, référence EDOPro : déplacer un Équipement
+        // l'équipe aussi ; seule une Magie d'Équipement qui équipait un monstre compte en partant ; 1000 par joueur concerné
+        // et par événement, même si plusieurs Équipements partent ensemble.)
+        add(r, new SimpleScript(93671934L, List.of(activate(),
+                EffectDefinition.builder("morale_lp", EffectType.TRIGGER)
+                        .recoversLp((ctx, p) -> (ctx.cardCounter(ctx.source(), "morale_lp") >> p & 1) == 1)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && equipper(ctx, e) >= 0)
+                        .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS,
+                                ctx -> ctx.setCardCounter(ctx.source(), "morale_lp", playersOf(ctx, DcrScripts::equipper))))
+                        .resolve(ctx -> {
+                            for (int p = 0; p < 2; p++)
+                                if ((ctx.cardCounter(ctx.source(), "morale_lp") >> p & 1) == 1) ctx.gainLifePoints(p, 1000);
+                        }).build(),
+                EffectDefinition.builder("morale_damage", EffectType.TRIGGER)
+                        .inflictsDamage((ctx, p) -> (ctx.cardCounter(ctx.source(), "morale_damage") >> p & 1) == 1)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && unequipped(ctx, e) >= 0)
+                        .cost(EffectParts.Cost.of(EffectParts.Condition.ALWAYS,
+                                ctx -> ctx.setCardCounter(ctx.source(), "morale_damage", playersOf(ctx, DcrScripts::unequipped))))
+                        .resolve(ctx -> {
+                            for (int p = 0; p < 2; p++)
+                                if ((ctx.cardCounter(ctx.source(), "morale_damage") >> p & 1) == 1) ctx.inflictDamage(p, 1000);
+                        }).build())));
+
+        // Non-Spellcasting Area — All face-up monsters, except for Effect Monsters, are unaffected by other Spell effects.
+        // (Bonus des Magies d'Équipement et de Terrain compris.)
+        add(r, new SimpleScript(20065549L, List.of(activate(),
+                EffectDefinition.builder("area", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.UNAFFECTED_BY_SPELLS, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE
+                                && c.isFaceUp() && !ctx.isEffectMonster(c)).build())));
+
+        // Different Dimension Gate — Activate this card by targeting 1 monster on each side of the field; banish those
+        // targets. When this card is destroyed and sent to the Graveyard: Return those banished monsters to the field in the
+        // same battle positions they were in. (Chez le joueur qui les contrôlait ; sans zone libre, au Cimetière ; un monstre
+        // qui a quitté les bannis entre-temps ne revient pas.)
+        add(r, new SimpleScript(56460688L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .condition(ctx -> !ctx.state().player(ctx.controller()).monsters().isEmpty()
+                                && !ctx.state().player(ctx.opponent()).monsters().isEmpty())
+                        .target(Targeting.exactly(2, Filters.monsterOnField()).withSetRule((ctx, chosen) ->
+                                chosen.stream().anyMatch(c -> c.controller() == ctx.controller())
+                                        && chosen.stream().anyMatch(c -> c.controller() == ctx.opponent())))
+                        .resolve(ctx -> {
+                            if (!faceUpOnField(ctx.source())) return;
+                            for (int i = 0; i < 2; i++) {
+                                CardInstance t = ctx.target(i);
+                                if (!ctx.isStillValidTarget(t)) continue;
+                                int pos = t.position().ordinal(), was = t.controller();
+                                ctx.banish(t);
+                                if (t.zone() != ZoneType.BANISHED) continue;
+                                ctx.setCardCounter(ctx.source(), "gate_uid_" + i, t.uid + 1);
+                                ctx.setCardCounter(ctx.source(), "gate_inc_" + i, t.incarnation() + 1);
+                                ctx.setCardCounter(ctx.source(), "gate_pos_" + i, pos + 1);
+                                ctx.setCardCounter(ctx.source(), "gate_ctl_" + i, was + 1);
+                            }
+                        }).build(),
+                EffectDefinition.builder("return", EffectType.TRIGGER)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid
+                                && m.from() == ZoneType.SPELL_TRAP_ZONE && m.to() == ZoneType.GRAVEYARD
+                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source())
+                                && !gateBanished(ctx).isEmpty())
+                        .resolve(ctx -> {
+                            for (int i : gateBanished(ctx))
+                                ctx.returnToField(ctx.state().card(ctx.previousCardCounter(ctx.source(), "gate_uid_" + i) - 1),
+                                        ctx.previousCardCounter(ctx.source(), "gate_ctl_" + i) - 1,
+                                        BattlePosition.values()[ctx.previousCardCounter(ctx.source(), "gate_pos_" + i) - 1]);
+                        }).build())));
+
+        // ------------------------------------------------------------------ Magies Normales
+
+        // Cost Down — Discard 1 card; for the rest of this turn, reduce the Levels of all monsters in your hand by 2 (even
+        // after they are Summoned). (Aussi les monstres ajoutés à la main ensuite ; gardé par ceux Invoqués depuis la main
+        // ce tour-ci, perdu s'ils quittent le Terrain ou passent face verso : référence EDOPro.)
+        add(r, SimpleScript.of(23265313L, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(MfcScripts.discardOne())
+                .resolve(ctx -> {
+                    int turn = ctx.state().turnNumber();
+                    java.util.Set<String> before = new java.util.HashSet<>();      // déjà sur le Terrain : non concernés
+                    for (CardInstance m : ctx.state().player(ctx.controller()).monsters()) before.add(m.uid + ":" + m.incarnation());
+                    ctx.restrictThisTurn(RestrictionKind.LEVEL_MINUS_TWO, (c2, c) -> c.data.isMonster() && c.controller() == c2.controller()
+                            && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.MONSTER_ZONE && c2.arrivedFrom(c) == ZoneType.HAND
+                                    && c.turnPlaced() == turn && !before.contains(c.uid + ":" + c.incarnation())));
+                }).build()));
+
+        // Final Countdown — Pay 2000 Life Points. After 20 turns have passed (counting the turn you activate this card as the
+        // 1st turn), you win the Duel. (À la fin du 20e tour, même si la carte a quitté le Cimetière ensuite.)
+        add(r, SimpleScript.of(95308449L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> ctx.payLifePoints(2000)))
+                .resolve(ctx -> {
+                    int winner = ctx.controller();
+                    ctx.atEndOfTurn(ctx.state().turnNumber() + 20 - 1, c2 -> c2.decideDuel(winner, "final_countdown"));
+                }).build()));
+    }
+
     // ------------------------------------------------------------------ aides
+
+    /** Joueurs (masque de bits) concernés par les événements qui ont déclenché cet effet. */
+    private static int playersOf(EffectContext ctx, java.util.function.ToIntBiFunction<EffectContext, DuelEvent> who) {
+        int mask = 0;
+        for (DuelEvent e : ctx.recentEvents()) { int p = who.applyAsInt(ctx, e); if (p >= 0) mask |= 1 << p; }
+        return mask;
+    }
+
+    private static boolean isEquipSpell(CardInstance c) {
+        return c != null && c.data.isSpell() && c.data.spellType() == SpellType.EQUIP;
+    }
+
+    /** Morale Boost : contrôleur de la Magie d'Équipement qui vient d'être équipée (ou déplacée), sinon -1. */
+    private static int equipper(EffectContext ctx, DuelEvent e) {
+        int uid = e instanceof DuelEvent.Equipped q ? q.equipUid() : e instanceof DuelEvent.EquipMoved m ? m.equipUid() : -1;
+        CardInstance c = uid < 0 ? null : ctx.state().card(uid);
+        return isEquipSpell(c) && c.zone() == ZoneType.SPELL_TRAP_ZONE ? c.controller() : -1;
+    }
+
+    /** Morale Boost : contrôleur de la Magie d'Équipement qui vient de quitter le Terrain en équipant un monstre, sinon -1. */
+    private static int unequipped(EffectContext ctx, DuelEvent e) {
+        if (!(e instanceof DuelEvent.CardMoved m) || m.from() != ZoneType.SPELL_TRAP_ZONE) return -1;
+        CardInstance c = ctx.state().card(m.uid());
+        return isEquipSpell(c) ? ctx.equipControllerWhenItLeftTheField(c) : -1;
+    }
+
+    /** Different Dimension Gate : indices (0, 1) des monstres qu'elle a bannis et qui le sont toujours. */
+    private static List<Integer> gateBanished(EffectContext ctx) {
+        List<Integer> out = new java.util.ArrayList<>();
+        for (int i = 0; i < 2; i++) {
+            CardInstance c = ctx.state().card(ctx.previousCardCounter(ctx.source(), "gate_uid_" + i) - 1);
+            if (c != null && c.zone() == ZoneType.BANISHED && c.incarnation() == ctx.previousCardCounter(ctx.source(), "gate_inc_" + i) - 1)
+                out.add(i);
+        }
+        return out;
+    }
 
     /** Monstre en Défense que Shinato a détruit au combat et qui est au Cimetière depuis ce combat. */
     private static boolean shinatoVictim(EffectContext ctx, CardInstance v) {

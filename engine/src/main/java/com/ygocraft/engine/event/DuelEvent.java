@@ -62,6 +62,8 @@ public sealed interface DuelEvent {
     record ControlChanged(int uid, int from, int to) implements DuelEvent {}
     /** La Carte d'Équipement {@code equipUid} passe du monstre {@code fromUid} au monstre {@code toUid} (Tailor of the Fickle). */
     record EquipMoved(int equipUid, int fromUid, int toUid) implements DuelEvent {}
+    /** La carte {@code equipUid} est équipée au monstre {@code monsterUid} (Morale Boost). */
+    record Equipped(int equipUid, int monsterUid) implements DuelEvent {}
     /** Dommages d'EFFET (pas de combat, pas un paiement de LP) infligés à {@code player} par la carte {@code sourceUid}. */
     record EffectDamage(int player, int amount, int sourceUid) implements DuelEvent {}
     /** Le tour de {@code player} est sauté (ex. Gamble) : l'adversaire rejoue. */

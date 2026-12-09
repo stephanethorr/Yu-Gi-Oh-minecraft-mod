@@ -444,6 +444,7 @@
   "ygocraft.duel.end.special_win": "Victoire spéciale (ex. Exodia réunie en main) !",
   "ygocraft.duel.end.last_turn": "Last Turn : le seul joueur à qui il reste un monstre gagne !",
   "ygocraft.duel.end.last_turn_draw": "Last Turn : match nul.",
+  "ygocraft.duel.end.final_countdown": "Final Countdown : 20 tours sont passés, son joueur gagne !",
   "ygocraft.duel.end.special_win_both": "Égalité : victoire spéciale des deux joueurs.",
   "ygocraft.select.two_pronged_mine": "Choisissez 2 de vos monstres à détruire",
   "ygocraft.select.two_pronged_theirs": "Choisissez 1 monstre adverse à détruire",

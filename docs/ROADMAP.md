@@ -390,7 +390,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Butterfly Dagger - Elma, Shooting Star Bow - Ceal, Gravity Axe - Grarl, Wicked-Breaking Flamberge - Baou,
                   Rod of Silence - Kay'est, Twin Swords of Flashing Light - Tryce, Rod of the Mind's Eye, Cestus of Dagla,
                   Fairy of the Spring, Token Thanksgiving, Spell Reproduction, Dragged Down into the Grave)
-            - [ ] 24g-2-bis : Magies Rituelles et leurs monstres (Shinato's Ark, Incandescent Ordeal, Contract with the
+            - [x] 24g-2-bis : Magies Rituelles et leurs monstres (Shinato's Ark, Incandescent Ordeal, Contract with the
                   Dark Master, Contract with the Abyss ; Shinato, King of a Higher Plane, Legendary Flame Lord, Dark Master -
                   Zorc), Mustering of the Dark Scorpions, Archfiend's Oath + tests ; redécoupé le 2026-12-09 : les autres
                   Magies → 24g-2-ter
@@ -686,6 +686,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Tests : `DcrBatchABisTest` (7). Relecture : exception ajoutée pour Blue-Eyes Toon Dragon (procédure Toon, comme les
   autres Toons ; elle passait jusque-là par hasard). 24g-2-bis redécoupée : 5 Magies → 24g-2-ter. Scripts de référence
   EDOPro accessibles cette fois et relus.
+- 2026-12-09 (15 h 06) : 24g-2-ter — DCR, 5 Magies (CI à vérifier par l'exécution suivante). 24g-2-bis cochée (run
+  de c69e779 vert) : Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown.
+  Moteur : événement `Equipped` (codec réseau, protocole 38), contrôleur d'un Équipement parti du Terrain, bonus de Magie
+  d'Équipement ignoré par un monstre insensible aux Magies, `returnToField`, effets différés de fin de tour
+  (`atEndOfTurn`). Tests : `DcrBatchATerTest` (6), `DcrEngineRulesTest` (+4).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

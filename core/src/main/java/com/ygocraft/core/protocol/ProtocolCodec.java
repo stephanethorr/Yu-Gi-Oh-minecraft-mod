@@ -378,6 +378,7 @@ public final class ProtocolCodec {
             case DuelEvent.EffectDamage d -> w.varInt(27).varInt(d.player()).varInt(d.amount()).varInt(d.sourceUid());
             case DuelEvent.TurnSkipped t -> w.varInt(28).varInt(t.player());
             case DuelEvent.DiceRolled d -> w.varInt(29).varInt(d.player()).varInt(d.value());
+            case DuelEvent.Equipped q -> w.varInt(30).varInt(q.equipUid()).varInt(q.monsterUid());
         }
     }
 
@@ -413,6 +414,7 @@ public final class ProtocolCodec {
             case 27 -> new DuelEvent.EffectDamage(r.varInt(), r.varInt(), r.varInt());
             case 28 -> new DuelEvent.TurnSkipped(r.varInt());
             case 29 -> new DuelEvent.DiceRolled(r.varInt(), r.varInt());
+            case 30 -> new DuelEvent.Equipped(r.varInt(), r.varInt());
             default -> throw new ProtocolException("unknown event");
         };
     }
