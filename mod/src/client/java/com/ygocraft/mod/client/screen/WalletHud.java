@@ -62,7 +62,9 @@ public final class WalletHud {
         var font = Minecraft.getInstance().font;
         String s = format(value);
         int w = 12 + font.width(s) + 6, x = box[0] + box[2] + 3, y = box[1] + 4;
-        if (x + w > screen.width) { x = box[0] + box[2] - w; y = box[1] - 16; }   // écran trop étroit : au-dessus
+        // écran trop étroit, ou effets actifs affichés à droite du panneau : au-dessus
+        boolean effects = Minecraft.getInstance().player != null && !Minecraft.getInstance().player.getActiveEffects().isEmpty();
+        if (x + w > screen.width || effects) { x = box[0] + box[2] - w; y = box[1] - 16; }
         g.nextStratum();
         g.fill(x, y, x + w, y + 14, 0xC0101018);
         g.outline(x, y, w, 14, 0xFFB8902A);

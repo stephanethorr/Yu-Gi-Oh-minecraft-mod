@@ -25,7 +25,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class MillenniumOrbitLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     /** Repère de la couche : y vers le bas, l'arrière du joueur vers +z (unités = blocs). */
-    private static final float CENTER_Y = 0.30f, BEHIND = 0.62f, RADIUS = 0.56f, SCALE = 0.36f;
+    private static final float CENTER_Y = 0.12f, BEHIND = 0.55f, RADIUS = 0.82f, SCALE = 0.50f;
     private static final int FULL_BRIGHT = 0xF000F0;
 
     private final ItemStackRenderState[] states = new ItemStackRenderState[Millennium.COUNT];

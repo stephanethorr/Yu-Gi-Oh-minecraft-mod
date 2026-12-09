@@ -889,14 +889,17 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             com.ygocraft.mod.millennium.MillenniumService.sendState(player);
             com.ygocraft.mod.millennium.MillenniumService.broadcastWearersIfChanged(server);
             player.setYRot(0); player.setYBodyRot(0); player.setYHeadRot(0); player.setXRot(10);
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.item.ItemStack.EMPTY);
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY);
             return null;
         });
         if (err != null) throw new AssertionError("Millénium : " + err);
         ctx.setScreen(() -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(net.minecraft.client.Minecraft.getInstance().player));
         ctx.waitTicks(20);
+        ctx.takeScreenshot("60_millenium_inventaire_bulles");
         com.ygocraft.mod.client.screen.MillenniumInventory.testSetQuestsOpen(true);
         ctx.waitTicks(5);
-        ctx.takeScreenshot("60_millenium_inventaire");
+        ctx.takeScreenshot("60_millenium_inventaire_quetes");
         com.ygocraft.mod.client.screen.MillenniumInventory.testSetQuestsOpen(false);
         ctx.setScreen(() -> null);
         // tous affichés pour les vues du joueur

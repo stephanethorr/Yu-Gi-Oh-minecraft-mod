@@ -29,7 +29,7 @@ import java.util.Locale;
 public final class MillenniumInventory {
     private MillenniumInventory() {}
 
-    static final int BUBBLE_R = 11, BUBBLE_STEP = 23, QUEST_BOX = 22, ROW_H = 31, PANEL_W = 200;
+    static final int BUBBLE_R = 11, BUBBLE_STEP = 23, QUEST_BOX = 22, ROW_H = 25, PANEL_W = 172;
     private static boolean questsOpen;
 
     private static final int GOLD = 0xFFE2B33C, GOLD_DARK = 0xFF7A5410, GOLD_LIGHT = 0xFFFFE48A, INK = 0xF0151019;
@@ -196,22 +196,23 @@ public final class MillenniumInventory {
         for (Item item : Item.values()) {
             int[] r = questRow(item.ordinal());
             boolean ready = ClientMillennium.claimable(item), done = ClientMillennium.claimed(item);
-            int bg = ready ? (in(r, mx, my) ? 0x6050C060 : 0x4040A050) : 0x30FFFFFF & 0x22FFFFFF;
+            int bg = ready ? (in(r, mx, my) ? 0x6050C060 : 0x4040A050) : 0x22FFFFFF;
             g.fill(r[0] + 2, r[1], r[0] + r[2] - 2, r[1] + r[3], bg);
-            g.item(new ItemStack(YgoItems.MILLENNIUM[item.ordinal()]), r[0] + 5, r[1] + 6);
-            int tx = r[0] + 26, tw = r[2] - 30;
-            g.text(font, Component.translatable("item.ygocraft." + item.id), tx, r[1] + 2, done ? 0xFF9A9A9A : 0xFFFFE08A, false);
+            g.item(new ItemStack(YgoItems.MILLENNIUM[item.ordinal()]), r[0] + 4, r[1] + 3);
+            int tx = r[0] + 23, tw = r[2] - 26;
+            g.text(font, Component.translatable("item.ygocraft." + item.id), tx, r[1] + 1, done ? 0xFF9A9A9A : 0xFFFFE08A, false);
             small(g, font, Component.translatable("ygocraft.millennium.stat." + item.stat.name().toLowerCase(Locale.ROOT)),
-                    tx, r[1] + 12, 0xFFBFBFBF);
-            // barre de progression + état
+                    tx, r[1] + 10, 0xFFBFBFBF);
+            // barre de progression avec l'état écrit dessus
             long have = Math.min(ClientMillennium.stat(item.stat), item.goal);
             int bw = tw - 2, by = r[1] + r[3] - 6;
-            g.fill(tx, by, tx + bw, by + 3, 0xFF2A2430);
-            g.fill(tx, by, tx + (int) (bw * (double) have / item.goal), by + 3, ready ? 0xFF55D66A : done ? 0xFF8A8A8A : GOLD);
+            g.fill(tx, by, tx + bw, by + 6, 0xFF2A2430);
+            g.fill(tx, by, tx + (int) (bw * (double) have / item.goal), by + 6, ready ? 0xFF3FA552 : done ? 0xFF5E5E5E : 0xFFA9791E);
             Component status = done ? Component.translatable("ygocraft.millennium.claimed_short")
                     : ready ? Component.translatable("ygocraft.millennium.quest_ready") : Component.literal(progress(item));
             int sw = (int) (font.width(status) * 0.75f);
-            small(g, font, status, tx + tw - sw - 2, r[1] + 19, ready ? 0xFF7CFC8A : 0xFFD9C79A);
+            g.nextStratum();
+            small(g, font, status, tx + (bw - sw) / 2, by, 0xFFFFFFFF);
         }
     }
 
@@ -219,7 +220,7 @@ public final class MillenniumInventory {
         g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(0.75f, 0.75f);
-        g.text(font, text, 0, 0, color, false);
+        g.text(font, text, 0, 0, color, true);
         g.pose().popMatrix();
     }
 
