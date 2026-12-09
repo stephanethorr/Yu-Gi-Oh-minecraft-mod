@@ -383,7 +383,16 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   / renvoyés), Roulette Barrel (choix après un lancer de dé) + tests
             - [x] 24f-7 : bilan MFC — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-mfc.md` + config serveur), pré-version
-        - [ ] 24g : Dark Crisis (DCR)
+        - [ ] 24g : Dark Crisis (DCR) — 106 cartes, 98 à scripter (liste : `docs/worklists/dcr.md`), découpée :
+            - [ ] 24g-1 : données importées (workflow « Import d'extension », branche `import/dcr-5`) ; booster dans
+                  `SealedBoosters.BUNDLED` ; DCR reste verrouillée (`SetCompleteness`)
+            - [ ] 24g-2 : lot A — les 29 Magies (Continues, Équipement, Terrain, Normales, Jeu-Rapide, Rituelles avec leurs
+                  monstres Rituels) + tests
+            - [ ] 24g-3 : lot B — les 18 Pièges + tests
+            - [ ] 24g-4 : lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
+            - [ ] 24g-5 : lot D — les autres monstres à effet + tests
+            - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
+                  conseillée (`docs/banlists/after-dcr.md` + config serveur), pré-version
         - [ ] 24h : Invasion of Chaos (IOC)
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
@@ -648,6 +657,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   verte). Tag de pré-version v0.1.0-alpha.53 NON poussé : l'envoi de tags est refusé depuis cette session (à pousser par
   le propriétaire sur e3e0d1e ou plus récent). Liste conseillée : `docs/banlists/after-mfc.md`. Prochaine étape : 24g (DCR) ;
   ses données ont déjà été importées dans la branche `import/dcr-5` (workflow lancé par une autre session).
+- 2026-12-09 (10 h 05) : 24g-1 — données DCR importées (workflow « Import d'extension », branche `import/dcr-5`,
+  reprise sur main : 106 cartes, 98 à scripter), booster dans `SealedBoosters.BUNDLED` (CI à vérifier) ; 24g découpée
+  en 6 cases. DCR reste verrouillée tant que ses cartes ne sont pas toutes scriptées.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
