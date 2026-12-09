@@ -211,6 +211,21 @@ class MfcBatchETest {
     }
 
     @Test
+    void magicalMerchantWithoutSpellOrTrapShowsTheWholeDeck() {
+        RealDuel d = new RealDuel();                                   // Deck de remplissage : que des monstres
+        CardInstance merchant = d.monster("Magical Merchant", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        d.advanceTo(3, Phase.MAIN1);
+        int size = d.e.state().player(0).deck().size(), grave = d.e.state().player(0).graveyard().size();
+        d.log.clear();
+        flip(d, 0, merchant);
+        d.settle();
+        assertEquals(size, d.e.state().player(0).deck().size(), "rien ne quitte le Deck");
+        assertEquals(grave, d.e.state().player(0).graveyard().size());
+        assertEquals(size, d.log.stream().filter(ev -> ev instanceof DuelEvent.CardRevealed).count(),
+                "tout le Deck montré (EDOPro : ConfirmCards puis ShuffleDeck)");
+    }
+
+    @Test
     void dimensionJarLetsBothPlayersBanishFromTheOtherGraveyard() {
         RealDuel d = new RealDuel();
         CardInstance jar = d.monster("Dimension Jar", 0, BattlePosition.FACE_DOWN_DEFENSE);

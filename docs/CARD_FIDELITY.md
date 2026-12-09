@@ -730,7 +730,7 @@ Choix et écarts connus (MFC, lot E) :
 - **Tribe-Infecting Virus, Great Phantom Thief** : corrigé le 2026-12-09 — le Type / le nom sont déclarés à
   l'activation (après le coût), comme EDOPro, et montrés aux deux joueurs (`Cost.declaring`, événement `Declared`,
   protocole 39) ; `FidelityGapsTest`.
-- **Magical Merchant** : sans Magie ni Piège dans le Deck, rien ne se passe.
+- **Magical Merchant** : corrigé le 2026-12-09 — sans Magie ni Piège, tout le Deck est montré puis mélangé (EDOPro).
 - **Spell Canceller** : comme Jinzo, la règle s'applique même si l'effet du monstre est annulé par un autre effet.
 
 Lot E' (24f-6-bis, 8 monstres à mécanique nouvelle) : `MfcBatchEBisTest` (7 scénarios `RealDuel`) ; fuzz
@@ -872,4 +872,5 @@ moteur. Scripts de référence EDOPro relus.
 Choix et écarts connus (DCR, lot B) :
 
 - **Altar for Tribute** : l'envoi au Cimetière est un coût (texte actuel / EDOPro), pas une cible.
-- **Interdimensional Matter Transporter** : activé pendant l'End Phase, le monstre revient à la End Phase suivante.
+- **Interdimensional Matter Transporter** : corrigé le 2026-12-09 — activé pendant l'End Phase, le monstre revient à la
+  fin de celle-ci (EDOPro : EVENT_PHASE + PHASE_END).

@@ -4,6 +4,7 @@ import com.ygocraft.engine.action.Action;
 import com.ygocraft.engine.decision.PendingDecision;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.phase.Phase;
+import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 import org.junit.jupiter.api.Test;
@@ -471,5 +472,18 @@ class FidelityGapsTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, pot.zone());
         assertEquals(8000, d.lp(0), "activation annulée : pas utilisée (EDOPro : EVENT_CHAIN_SOLVED)");
+    }
+
+    @Test
+    void interdimensionalMatterTransporterDuringTheEndPhaseReturnsThatSameEndPhase() {
+        RealDuel d = new RealDuel();
+        CardInstance elf = d.monster("Mystical Elf", 0, BattlePosition.FACE_UP_DEFENSE);
+        CardInstance transporter = d.setCard("Interdimensional Matter Transporter", 0);
+        d.advanceTo(3, Phase.END);
+        d.activate(0, transporter, elf);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        assertEquals(ZoneType.MONSTER_ZONE, elf.zone(), "revenu à la fin de cette End Phase (EDOPro), pas au tour suivant");
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, elf.position());
     }
 }

@@ -456,7 +456,8 @@ public final class DcrScripts {
                 }).build()));
 
         // Interdimensional Matter Transporter — Target 1 face-up monster you control; banish that target until the End
-        // Phase. (Il revient dans la même position chez vous ; sans zone libre, au Cimetière.)
+        // Phase. (Il revient dans la même position chez vous ; sans zone libre, au Cimetière. Activée pendant l'End Phase :
+        // à la fin de celle-ci, EDOPro : EVENT_PHASE + PHASE_END.)
         add(r, SimpleScript.of(36261276L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
                 .resolve(ctx -> {
@@ -467,7 +468,7 @@ public final class DcrScripts {
                     ctx.banish(t);
                     if (t.zone() != ZoneType.BANISHED) return;
                     int inc = t.incarnation();
-                    ctx.atNextEndPhase(c2 -> { if (t.zone() == ZoneType.BANISHED && t.incarnation() == inc) c2.returnToField(t, player, pos); });
+                    ctx.atEndPhase(c2 -> { if (t.zone() == ZoneType.BANISHED && t.incarnation() == inc) c2.returnToField(t, player, pos); });
                 }).build()));
 
         // Frozen Soul — You can only activate this card when your Life Points are at least 2000 lower than your opponent's.

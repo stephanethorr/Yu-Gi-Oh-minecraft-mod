@@ -658,13 +658,17 @@ public final class MfcScripts {
                 }).build()));
 
         // Magical Merchant — FLIP: Excavate cards from the top of your Deck until you excavate a Spell/Trap, then add that
-        // card to your hand, also send the remaining cards to the GY. (Sans Magie/Piège dans le Deck : rien.)
+        // card to your hand, also send the remaining cards to the GY. (Sans Magie/Piège : tout le Deck montré puis mélangé, EDOPro.)
         add(r, SimpleScript.of(32362575L, EffectDefinition.builder("flip", EffectType.FLIP)
                 .resolve(ctx -> {
                     List<CardInstance> deck = List.copyOf(ctx.state().player(ctx.controller()).deck());
                     int i = 0;
                     while (i < deck.size() && deck.get(i).data.isMonster()) i++;
-                    if (i == deck.size()) return;
+                    if (i == deck.size()) {
+                        deck.forEach(ctx::reveal);
+                        if (!deck.isEmpty()) ctx.shuffleDeck(ctx.controller());
+                        return;
+                    }
                     for (int k = 0; k <= i; k++) ctx.reveal(deck.get(k));
                     ctx.returnToHand(deck.get(i));
                     for (int k = 0; k < i; k++) ctx.sendToGraveyard(deck.get(k));

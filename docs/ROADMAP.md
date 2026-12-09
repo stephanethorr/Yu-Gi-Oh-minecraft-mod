@@ -740,6 +740,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Tests : `FidelityGapsTest` (+3).
 - 2026-12-09 (21 h 30) : Remove Brainwashing sans zone libre : le propriétaire choisit les monstres rendus envoyés au
   Cimetière (EDOPro) ; deux Terrains pleins échangent leurs monstres (`DuelState.swapControl`). Tests : `MfcBatchBBisTest` (+2).
+- 2026-12-09 (22 h 20) : Magical Merchant sans Magie ni Piège : tout le Deck est montré puis mélangé (EDOPro) ;
+  Interdimensional Matter Transporter activé pendant l'End Phase : retour à la fin de celle-ci. Tests : `MfcBatchETest` (+1),
+  `FidelityGapsTest` (+1).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
