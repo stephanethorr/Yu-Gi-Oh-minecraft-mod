@@ -397,6 +397,7 @@ public final class DuelEngine {
                 || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn()
                 || c.data.monster().isLink()                                   // un monstre Lien est toujours en attaque
                 || restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE)   // ex. Dragon Capture Jar
+                || restricted(c, EffectParts.RestrictionKind.FORCED_ATTACK)    // ex. Final Attack Orders
                 || restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)   // ex. Spellbinding Circle
                 || positionLocked(c))                                          // ex. Curse of Fiend, Dark Zebra
             return E_INVALID_CARD;
@@ -2518,12 +2519,16 @@ public final class DuelEngine {
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();           // ex. Ground Collapse annulée
         checkWinConditions();
         if (state.isOver()) return;
-        // positions imposées (Dragon Capture Jar…) : les monstres face recto concernés passent en défense
+        // positions imposées : les monstres face recto concernés passent en défense (Dragon Capture Jar) ou en attaque
         for (CardInstance m : state.monstersOnField()) {
             if (m.isFaceUp() && m.position().isAttack() && !m.data.monster().isLink()
                     && restricted(m, EffectParts.RestrictionKind.FORCED_DEFENSE)) {
                 m.setPosition(BattlePosition.FACE_UP_DEFENSE);
                 events.add(new DuelEvent.PositionChanged(m.uid, BattlePosition.FACE_UP_DEFENSE, BattlePosition.FACE_UP_ATTACK));
+            } else if (m.isFaceUp() && m.position().isDefense() && restricted(m, EffectParts.RestrictionKind.FORCED_ATTACK)
+                    && !restricted(m, EffectParts.RestrictionKind.FORCED_DEFENSE)) {        // Final Attack Orders
+                m.setPosition(BattlePosition.FACE_UP_ATTACK);
+                events.add(new DuelEvent.PositionChanged(m.uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_UP_DEFENSE));
             }
         }
         for (Map.Entry<Integer, int[]> en : List.copyOf(equipBonus.entrySet())) {

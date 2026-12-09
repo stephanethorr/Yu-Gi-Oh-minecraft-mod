@@ -41,6 +41,10 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  *
  * <p>24g-2-ter — Morale Boost, Non-Spellcasting Area, Different Dimension Gate (Continues) ; Cost Down, Final Countdown
  * (Normales).</p>
+ *
+ * <p>Lot B (24g-3) — 8 Pièges : Final Attack Orders (Continu) ; Sakuretsu Armor, Ray of Hope, Really Eternal Rest,
+ * Altar for Tribute, Arsenal Robber, Interdimensional Matter Transporter, Frozen Soul (Normaux). Les autres passent en
+ * 24g-3-bis ; Battle-Scarred va avec les Archfiends.</p>
  */
 public final class DcrScripts {
     private DcrScripts() {}
@@ -52,6 +56,7 @@ public final class DcrScripts {
         registerBatchA(r);
         registerBatchABis(r);
         registerBatchATer(r);
+        registerBatchB(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -395,7 +400,94 @@ public final class DcrScripts {
                 }).build()));
     }
 
+    static void registerBatchB(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ Piège Continu
+
+        // Final Attack Orders — All face-up monsters on the field are changed to Attack Position and their battle positions
+        // cannot be changed. (Ni changement de position ni Invocation Flip : référence EDOPro, comme Gravity Axe - Grarl.)
+        add(r, new SimpleScript(52503575L, List.of(activate(),
+                EffectDefinition.builder("orders", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.FORCED_ATTACK, Filters.faceUpMonster()).build(),
+                EffectDefinition.builder("frozen", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.CANNOT_CHANGE_POSITION, Filters.monsterOnField()).build())));
+
+        // ------------------------------------------------------------------ Pièges Normaux
+
+        // Sakuretsu Armor — When an opponent's monster declares an attack: Target the attacking monster; destroy that target.
+        add(r, SimpleScript.of(56120475L, EffectDefinition.builder("activate", CARD_ACTIVATION).destroysTargets()
+                .threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
+                .condition(com.ygocraft.cards.lon.LonScripts::opponentDeclaredAttack)
+                .target(Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));
+
+        // Ray of Hope — Add 2 LIGHT monsters from your Graveyard to your Deck and shuffle it. (Les 2 monstres sont ciblés :
+        // référence EDOPro.)
+        add(r, SimpleScript.of(82529174L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(2, Filters.monsterInGraveyard().and(Filters.ownedByYou())
+                        .and(Filters.attribute(Attribute.LIGHT))))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList()
+                        .forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner))).build()));
+
+        // Really Eternal Rest — Destroy all monsters equipped with an Equip Card(s).
+        add(r, SimpleScript.of(28121403L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .threatensMonsters((ctx, below) -> !equippedMonsters(ctx).isEmpty())
+                .condition(ctx -> !equippedMonsters(ctx).isEmpty())
+                .resolve(ctx -> equippedMonsters(ctx).forEach(ctx::destroy)).build()));
+
+        // Altar for Tribute — Select 1 monster on your side of the field and send it to the Graveyard. Increase your Life
+        // Points by an amount equal to the original ATK of the monster. (Envoi = coût, ATK imprimée : référence EDOPro.)
+        add(r, SimpleScript.of(21070956L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .recoversLp(EffectParts.DamageThreat.CONTROLLER)
+                .cost(EffectParts.Cost.choose("ygocraft.select.monster_to_send",
+                        ctx -> ctx.state().player(ctx.controller()).monsters(), 1, (ctx, chosen) -> chosen.forEach(m -> {
+                            ctx.setCardCounter(ctx.source(), "altar_lp", Math.max(0, m.data.monster().atk()));
+                            ctx.sendToGraveyard(m);
+                        })))
+                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), ctx.cardCounter(ctx.source(), "altar_lp"))).build()));
+
+        // Arsenal Robber — Your opponent selects 1 Equip Spell Card from his/her Deck and sends it to the Graveyard.
+        add(r, SimpleScript.of(55348096L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !ctx.state().player(ctx.opponent()).deck().isEmpty())
+                .resolve(ctx -> {
+                    List<CardInstance> equips = ctx.state().player(ctx.opponent()).deck().stream().filter(DcrScripts::isEquipSpell).toList();
+                    if (!equips.isEmpty())
+                        ctx.selectRevealed(ctx.opponent(), "ygocraft.select.equip_to_send", equips, 1, 1).forEach(ctx::sendToGraveyard);
+                }).build()));
+
+        // Interdimensional Matter Transporter — Target 1 face-up monster you control; banish that target until the End
+        // Phase. (Il revient dans la même position chez vous ; sans zone libre, au Cimetière.)
+        add(r, SimpleScript.of(36261276L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.controller() != ctx.controller()) return;
+                    BattlePosition pos = t.position();
+                    int player = t.controller();
+                    ctx.banish(t);
+                    if (t.zone() != ZoneType.BANISHED) return;
+                    int inc = t.incarnation();
+                    ctx.atNextEndPhase(c2 -> { if (t.zone() == ZoneType.BANISHED && t.incarnation() == inc) c2.returnToField(t, player, pos); });
+                }).build()));
+
+        // Frozen Soul — You can only activate this card when your Life Points are at least 2000 lower than your opponent's.
+        // Skip your opponent's next Battle Phase.
+        add(r, SimpleScript.of(57069605L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().player(ctx.controller()).lifePoints() + 2000 <= ctx.state().player(ctx.opponent()).lifePoints())
+                .resolve(ctx -> ctx.skipNextPhase(ctx.opponent(), com.ygocraft.engine.phase.Phase.BATTLE)).build()));
+    }
+
     // ------------------------------------------------------------------ aides
+
+    /** Monstres sur le Terrain auxquels au moins une carte est équipée (Really Eternal Rest). */
+    private static List<CardInstance> equippedMonsters(EffectContext ctx) {
+        List<CardInstance> out = new java.util.ArrayList<>();
+        for (CardInstance c : ctx.state().allCards())
+            if (c.zone() == ZoneType.SPELL_TRAP_ZONE) {
+                CardInstance m = ctx.equippedMonster(c);
+                if (m != null && m.zone() == ZoneType.MONSTER_ZONE && !out.contains(m)) out.add(m);
+            }
+        return out;
+    }
 
     /** Joueurs (masque de bits) concernés par les événements qui ont déclenché cet effet. */
     private static int playersOf(EffectContext ctx, java.util.function.ToIntBiFunction<EffectContext, DuelEvent> who) {

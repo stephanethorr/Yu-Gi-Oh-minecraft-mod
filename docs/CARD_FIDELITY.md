@@ -835,3 +835,26 @@ Choix et écarts connus (DCR, 24g-2-ter) :
 - **Cost Down** : un monstre Invoqué depuis la main puis retourné face verso et de nouveau face recto le même tour
   retrouve la réduction (EDOPro : perdue).
 - **Final Countdown** : les tours restants ne sont pas affichés ; Pyro Clock of Destiny ne l'avance pas.
+
+Lot B (24g-3, 8 Pièges) : `DcrBatchBTest` (8 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour la règle ajoutée au
+moteur. Scripts de référence EDOPro relus.
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| Attaque imposée (`FORCED_ATTACK`) : monstres face recto concernés mis et gardés en Attaque ; une Défense imposée (Dragon Capture Jar) l'emporte | Final Attack Orders |
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Monstres face recto en Attaque ; ni changement de position ni Invocation Flip ; la Pose reste possible | Final Attack Orders |
+| Contre une déclaration d'attaque adverse : l'attaquant ciblé et détruit | Sakuretsu Armor |
+| 2 monstres LUMIÈRE de votre Cimetière ciblés, mélangés dans le Deck | Ray of Hope |
+| Seulement les monstres équipés (pas activable sans) | Really Eternal Rest |
+| Coût : envoyer 1 de vos monstres ; LP = son ATK d'origine | Altar for Tribute |
+| L'adversaire choisit 1 de ses Magies d'Équipement du Deck | Arsenal Robber |
+| Votre monstre face recto ciblé, banni, revient à l'End Phase dans la même position | Interdimensional Matter Transporter |
+| Seulement avec au moins 2000 LP de moins ; prochaine Battle Phase adverse sautée | Frozen Soul |
+
+Choix et écarts connus (DCR, lot B) :
+
+- **Altar for Tribute** : l'envoi au Cimetière est un coût (texte actuel / EDOPro), pas une cible.
+- **Interdimensional Matter Transporter** : activé pendant l'End Phase, le monstre revient à la End Phase suivante.

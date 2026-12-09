@@ -218,4 +218,30 @@ class DcrEngineRulesTest {
         assertEquals(BattlePosition.FACE_DOWN_DEFENSE, beaver.position());
         assertEquals(ZoneType.GRAVEYARD, gaia.zone(), "aucune zone libre chez " + tp);
     }
+
+    static final CardData ORDERS = CardData.spell(910017L, "Orders", SpellType.CONTINUOUS, "");
+
+    /** ATTAQUE IMPOSÉE : les monstres face recto passent en Attaque et n'en changent plus ; la Défense imposée l'emporte. */
+    @Test
+    void forcedAttackTurnsFaceUpMonstersToAttackUnlessDefenseIsForced() {
+        CardScriptRegistry s = new CardScriptRegistry();
+        s.register(SimpleScript.of(ORDERS.id(), EffectDefinition.builder("rule", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.FORCED_ATTACK, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()).build()));
+        s.register(SimpleScript.of(FROZEN.id(), EffectDefinition.builder("rule", EffectType.CONTINUOUS)
+                .restriction(EffectParts.RestrictionKind.FORCED_DEFENSE, (ctx, c) -> c.data.id() == TestCards.GAIA.id()).build()));
+        DuelEngine e = new DuelEngine(mapRepo(ORDERS, FROZEN, TestCards.BEAVER_WARRIOR, TestCards.GAIA), s, DuelConfig.STANDARD, 3L);
+        e.start(deckOf(TestCards.BEAVER_WARRIOR, 40), deckOf(TestCards.BEAVER_WARRIOR, 40), 0);
+        advanceTo(e, 3, Phase.MAIN1);
+        int tp = e.state().turnPlayer();
+        CardInstance beaver = put(e, TestCards.BEAVER_WARRIOR, tp, ZoneType.MONSTER_ZONE, 0);
+        beaver.setPosition(BattlePosition.FACE_UP_DEFENSE);
+        CardInstance gaia = put(e, TestCards.GAIA, tp, ZoneType.MONSTER_ZONE, 1);
+        gaia.setPosition(BattlePosition.FACE_UP_DEFENSE);
+        faceUp(e, ORDERS, tp, 0);
+        faceUp(e, FROZEN, tp, 1);
+        assertFalse(e.submit(tp, new Action.ChangePosition(beaver.uid)).accepted(), "position imposée : pas de changement");
+        ok(e.submit(tp, new Action.NextPhase()));
+        assertEquals(BattlePosition.FACE_UP_ATTACK, beaver.position());
+        assertEquals(BattlePosition.FACE_UP_DEFENSE, gaia.position(), "Défense imposée : l'emporte");
+    }
 }

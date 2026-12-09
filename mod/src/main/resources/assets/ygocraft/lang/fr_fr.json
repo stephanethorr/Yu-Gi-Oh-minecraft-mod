@@ -285,6 +285,7 @@
   "ygocraft.select.return_to_hand": "Choisissez le monstre à renvoyer dans la main",
   "ygocraft.select.destroy": "Choisissez le monstre à détruire",
   "ygocraft.select.spell_to_send": "Choisissez une Magie à envoyer au Cimetière",
+  "ygocraft.select.monster_to_send": "Coût : choisissez le monstre que vous contrôlez à envoyer au Cimetière",
   "ygocraft.select.destroy_spell_trap": "Choisissez la Magie ou le Piège à détruire",
   "ygocraft.select.pineapple": "Choisissez les monstres à détruire",
   "ygocraft.select.deck_bottom": "Choisissez les cartes à placer en dessous de votre deck (dans cet ordre)",

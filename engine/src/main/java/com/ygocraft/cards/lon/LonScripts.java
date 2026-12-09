@@ -784,7 +784,7 @@ public final class LonScripts {
     }
 
     /** « When an opponent's monster declares an attack » : seulement juste après la déclaration. */
-    private static boolean opponentDeclaredAttack(EffectContext ctx) {
+    public static boolean opponentDeclaredAttack(EffectContext ctx) {
         return ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent()
                 && ctx.recentEvents().stream().anyMatch(e -> e instanceof DuelEvent.AttackDeclared);
     }

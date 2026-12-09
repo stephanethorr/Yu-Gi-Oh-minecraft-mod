@@ -394,10 +394,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                   Dark Master, Contract with the Abyss ; Shinato, King of a Higher Plane, Legendary Flame Lord, Dark Master -
                   Zorc), Mustering of the Dark Scorpions, Archfiend's Oath + tests ; redécoupé le 2026-12-09 : les autres
                   Magies → 24g-2-ter
-            - [ ] 24g-2-ter : Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown +
+            - [x] 24g-2-ter : Morale Boost, Non-Spellcasting Area, Different Dimension Gate, Cost Down, Final Countdown +
                   tests ; celles qui dépendent d'un monstre de DCR (Falling Down, Pandemonium, Checkmate : Archfiends ;
                   Contract with Exodia : Exodia Necross ; A Deal with Dark Ruler : Berserk Dragon) vont avec ce monstre
-            - [ ] 24g-3 : lot B — les 18 Pièges + tests
+            - [ ] 24g-3 : lot B — Pièges + tests ; redécoupé le 2026-12-09 : 8 Pièges ici (Final Attack Orders, Sakuretsu
+                  Armor, Ray of Hope, Really Eternal Rest, Altar for Tribute, Arsenal Robber, Interdimensional Matter
+                  Transporter, Frozen Soul)
+            - [ ] 24g-3-bis : les autres Pièges — Skill Drain, Ojama Trio, Staunch Defender, Spell Vanishing, Judgment of
+                  Anubis, Dark Scorpion Combination, Dice Re-Roll, Archfiend's Roar + tests ; Battle-Scarred va avec les
+                  Archfiends (monstres)
             - [ ] 24g-4 : lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests
             - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
@@ -691,6 +696,11 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Moteur : événement `Equipped` (codec réseau, protocole 38), contrôleur d'un Équipement parti du Terrain, bonus de Magie
   d'Équipement ignoré par un monstre insensible aux Magies, `returnToField`, effets différés de fin de tour
   (`atEndOfTurn`). Tests : `DcrBatchATerTest` (6), `DcrEngineRulesTest` (+4).
+- 2026-12-09 (15 h 21) : 24g-3 — DCR lot B, 8 Pièges (CI à vérifier par l'exécution suivante). 24g-2-ter cochée (run de
+  577e8ac vert) : Final Attack Orders (règle moteur FORCED_ATTACK : Attaque imposée, Défense imposée prioritaire),
+  Sakuretsu Armor, Ray of Hope, Really Eternal Rest, Altar for Tribute, Arsenal Robber, Interdimensional Matter
+  Transporter, Frozen Soul. Tests : `DcrBatchBTest` (8), `DcrEngineRulesTest` (+1). 24g-3 redécoupée : 8 Pièges →
+  24g-3-bis, Battle-Scarred avec les Archfiends.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

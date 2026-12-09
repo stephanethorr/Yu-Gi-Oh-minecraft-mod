@@ -349,7 +349,9 @@ public final class EffectParts {
         /** la carte concernée ne peut pas être activée (Fairy of the Spring : l'Équipement repris, ce tour-ci) */
         CANNOT_BE_ACTIVATED,
         /** les dommages de combat qu'un monstre concerné inflige à l'adversaire de son contrôleur valent 1000 (Rod of the Mind's Eye) */
-        BATTLE_DAMAGE_DEALT_IS_1000
+        BATTLE_DAMAGE_DEALT_IS_1000,
+        /** monstres concernés face recto mis en Attaque et gardés en Attaque (Final Attack Orders) ; FORCED_DEFENSE l'emporte */
+        FORCED_ATTACK
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

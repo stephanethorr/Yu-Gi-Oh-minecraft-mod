@@ -285,6 +285,7 @@
   "ygocraft.select.return_to_hand": "Choose the monster to return to the hand",
   "ygocraft.select.destroy": "Choose the monster to destroy",
   "ygocraft.select.spell_to_send": "Choose a Spell Card to send to the Graveyard",
+  "ygocraft.select.monster_to_send": "Cost: choose the monster you control to send to the Graveyard",
   "ygocraft.select.destroy_spell_trap": "Choose the Spell or Trap Card to destroy",
   "ygocraft.select.pineapple": "Choose the monsters to destroy",
   "ygocraft.select.deck_bottom": "Choose the cards to place at the bottom of your Deck (in this order)",
