@@ -34,10 +34,10 @@ public final class EffectParts {
         /** Ce coût Sacrifie une carte (impayable sous Mask of Restrict). */
         default boolean tributes() { return false; }
 
-        /** Coût sans choix qui Sacrifie une carte (« Tribute this card »). */
+        /** Coût sans choix qui Sacrifie une carte (« Tribute this card ») : impayable si la carte ne peut pas être Sacrifiée. */
         static Cost tributing(Cost inner) {
             return new Cost() {
-                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx); }
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && ctx.canBeTributed(ctx.source()); }
                 public void pay(EffectContext ctx) { inner.pay(ctx); }
                 public boolean tributes() { return true; }
             };
@@ -75,12 +75,14 @@ public final class EffectParts {
                            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
                            int count,
                            java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
+            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
+                    ? candidates : ctx -> candidates.apply(ctx).stream().filter(ctx::canBeTributed).toList();
             return new Cost() {
-                public boolean canPay(EffectContext ctx) { return candidates.apply(ctx).size() >= count; }
+                public boolean canPay(EffectContext ctx) { return cards.apply(ctx).size() >= count; }
                 public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
-                /** Par convention, tous les choix de Sacrifice utilisent cette clé. */
-                public boolean tributes() { return promptKey.startsWith("ygocraft.select.tribute"); }
-                public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, candidates.apply(ctx), count, count); }
+                public boolean tributes() { return tributing; }
+                public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, cards.apply(ctx), count, count); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
             };
         }

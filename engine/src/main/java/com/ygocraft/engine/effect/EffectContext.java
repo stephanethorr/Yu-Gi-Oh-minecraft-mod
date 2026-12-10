@@ -122,6 +122,8 @@ public interface EffectContext {
     boolean takeControlWhileOnField(CardInstance monster);
     /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */
     boolean tributesAllowed();
+    /** Ce monstre peut-il être Sacrifié par un coût ou un effet (Mask of Restrict, Archfiend's Roar) ? */
+    boolean canBeTributed(CardInstance c);
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
     /** Un AUTRE monstre a-t-il déjà attaqué pendant cette Battle Phase ? */
@@ -528,6 +530,9 @@ public interface EffectContext {
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);
+
+    /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
+    int controllerWhenItLeftTheField(CardInstance c);
 
     /**
      * Effet différé, appliqué une fois à la fin du tour {@code turnNumber} (après son End Phase), même si la carte source a

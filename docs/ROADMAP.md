@@ -14,6 +14,15 @@ case cochée ici. Une pré-version `v0.1.0-alpha.N` est publiée après chaque �
       dos de carte (+ image perso), survol, défilement du texte, glisser-déposer, animations
 
 ## À faire (dans l'ordre)
+0a. [ ] **écart : « A, then B » dans un même effet** (CARD_FIDELITY, Vocabulaire) : le moteur traite « then » comme
+        « and » (simultanés) ; B devrait pouvoir faire manquer son moment à un « When … : you can » déclenché par A.
+        - [ ] `EffectContext.then()` : frontière d'étape dans les événements d'une résolution ;
+        - [ ] « manque son moment » calculé sur la dernière étape seulement (« and » : toutes) ;
+        - [ ] scripts dont le texte dit « then » passés à `then()`, vérifiés par `CardTextAuditTest`, tests RealDuel.
+0b. [ ] **écart : priorité du joueur du tour après sa propre déclaration d'attaque** (Spirit Ryu, LOD lot C) : la
+        réponse s'ouvre seulement à l'adversaire, d'où Spirit Ryu utilisable au début du Damage Step.
+        - [ ] fenêtre de réponse au joueur du tour d'abord après la déclaration d'attaque (Battle Step) ;
+        - [ ] Spirit Ryu sans `allowedInDamageStep` (EDOPro : effet rapide hors Damage Step), tests RealDuel + fuzz.
 1. [x] **Illustrations** : brancher `CardImageCache` dans l'écran (miniatures sur les cartes, grande image dans le détail),
        texture GPU via `DynamicTexture`, repli immédiat sur le cadre coloré.
 2. [x] **Profils joueurs persistants** : `ProfileManager` (JSON par joueur, sauvegarde asynchrone atomique),
@@ -757,6 +766,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   erreur moteur trouvée par le fuzz). Tests : `MfcUnionTest` (+3, 1 réécrit), `MfcUnionBisTest` (+1), `FidelityGapsTest` (+2).
   Tous les autres tests passent ; `CardTextAuditTest` échoue déjà sur b2bcb78 seul (24g-3-bis : la liste `SCORPION_FIVE`
   est lue comme les scripts de Chick the Yellow et Gorg the Strong, « inflict ») — laissé à la session de chat.
+- 2026-12-10 (3 h) : écarts de fidélité (CI de 095da6d verte ; celle-ci à vérifier par l'exécution suivante), EDOPro
+  relu : Archfiend's Roar voit les cartes « always treated as an "Archfiend" card » (`Filters.isArchetype` : Summoned
+  Skull, Lesser Fiend, Shadow Tamer…) ; Ojama Trio inflige les 300 au contrôleur du Jeton détruit
+  (`EffectContext.controllerWhenItLeftTheField`) ; un monstre qui ne peut pas être Sacrifié n'est plus proposé pour un
+  coût ou un effet de Sacrifice (`EffectContext.canBeTributed`, `Cost.choose` / `Cost.tributing`). Prohibition et
+  Autonomous Action Unit marqués « choix conforme » (cœur EDOPro relu : lien coupé à la remise face verso). Deux gros
+  chantiers notés en tête de « À faire » : « A, then B » (0a), priorité après sa déclaration d'attaque (0b).
+  Tests : `FidelityGapsTest` (+3).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

@@ -127,7 +127,7 @@ public final class LonScripts {
                 .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                 .resolve(ctx -> {
                     if (!faceUpOnField(ctx.source())) return;
-                    List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source()).toList();
+                    List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source() && ctx.canBeTributed(m)).toList();
                     List<CardInstance> t = others.isEmpty() || !ctx.tributesAllowed() ? List.of()
                             : ctx.select("ygocraft.select.upkeep_tribute", others, 0, 1);
                     if (t.isEmpty()) ctx.destroy(ctx.source()); else ctx.tribute(t.getFirst());
@@ -424,7 +424,7 @@ public final class LonScripts {
         // Summoner of Illusions — FLIP: Tribute 1 other monster, and if you do, Special Summon 1 Fusion Monster from your
         // Extra Deck, but destroy it during the End Phase of this turn.
         add(r, SimpleScript.of(14644902L, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().resolve(ctx -> {
-            List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source()).toList();
+            List<CardInstance> others = myMonsters(ctx).stream().filter(m -> m != ctx.source() && ctx.canBeTributed(m)).toList();
             List<CardInstance> extra = ctx.state().player(ctx.controller()).extraDeck().stream()
                     .filter(c -> c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION).toList();
             if (others.isEmpty() || extra.isEmpty() || !ctx.tributesAllowed()) return;

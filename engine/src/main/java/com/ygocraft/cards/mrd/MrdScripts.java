@@ -340,8 +340,10 @@ public final class MrdScripts {
         add(r, SimpleScript.of(56830749L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
                 .cost(tribute(1, (ctx, m) -> {}))
-                .resolve(ctx -> ctx.select(ctx.opponent(), "ygocraft.select.tribute_forced", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
-                        .forEach(ctx::tribute)).build()));
+                .resolve(ctx -> {
+                    List<CardInstance> can = ctx.state().player(ctx.opponent()).monsters().stream().filter(ctx::canBeTributed).toList();
+                    if (!can.isEmpty()) ctx.select(ctx.opponent(), "ygocraft.select.tribute_forced", can, 1, 1).forEach(ctx::tribute);
+                }).build()));
 
         // --- Monstres ------------------------------------------------------------------------------------------------
         // Jirai Gumo : When this card declares an attack: toss a coin and call it; if wrong, lose half your LP.

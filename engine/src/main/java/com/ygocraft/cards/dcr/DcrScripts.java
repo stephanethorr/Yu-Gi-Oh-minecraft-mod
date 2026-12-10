@@ -502,7 +502,7 @@ public final class DcrScripts {
 
         // Ojama Trio — Special Summon 3 "Ojama Tokens" (Beast-Type/LIGHT/Level 2/ATK 0/DEF 1000) to your opponent's field in
         // Defense Position. They cannot be Tributed for a Tribute Summon, and each time 1 is destroyed, its controller takes
-        // 300 damage. (3 zones libres adverses exigées ; les 300 vont au joueur chez qui le Jeton a été Invoqué.)
+        // 300 damage. (3 zones libres adverses exigées ; les 300 vont au joueur qui contrôlait le Jeton : référence EDOPro.)
         add(r, SimpleScript.of(29843091L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> freeZones(ctx.state().player(ctx.opponent())) >= 3)
                 .resolve(ctx -> {
@@ -514,7 +514,7 @@ public final class DcrScripts {
                         for (CardInstance t : ctx.state().player(opp).monsters()) {
                             if (before.contains(t)) continue;
                             ctx.forbidTribute(t, true);
-                            ctx.whenDestroyed(t, c2 -> c2.inflictDamage(c2.target(0).owner, 300));
+                            ctx.whenDestroyed(t, c2 -> c2.inflictDamage(c2.controllerWhenItLeftTheField(c2.target(0)), 300));
                         }
                     }
                 }).build()));
@@ -555,11 +555,12 @@ public final class DcrScripts {
                 .resolve(EffectContext::allowDiceRerollThisTurn).build()));
 
         // Archfiend's Roar — Pay 500 Life Points, then target 1 "Archfiend" monster in your Graveyard; Special Summon that
-        // target. It cannot be Tributed. Destroy it during the End Phase of this turn. (« Archfiend » : nom qui le contient.)
+        // target. It cannot be Tributed. Destroy it during the End Phase of this turn. (« Archfiend » : nom qui le contient, ou
+        // « always treated as an "Archfiend" card » : Summoned Skull, Lesser Fiend…)
         add(r, SimpleScript.of(56246017L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons().cost(payLp(500))
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
-                        .and((ctx, c) -> c.data.name().contains("Archfiend") && ctx.canBeSpecialSummoned(c))))
+                        .and((ctx, c) -> Filters.isArchetype(c, "Archfiend") && ctx.canBeSpecialSummoned(c))))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK)) return;

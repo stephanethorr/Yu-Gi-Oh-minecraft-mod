@@ -442,7 +442,8 @@ public final class MrlScripts {
                 EffectDefinition.builder("shadow", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> ctx.equippedMonster(ctx.source()) != null && !wallShadows(ctx).isEmpty())
                         .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.equippedMonster(ctx.source()) != null
-                                && ctx.equippedMonster(ctx.source()).controller() == ctx.controller(),
+                                && ctx.equippedMonster(ctx.source()).controller() == ctx.controller()
+                                && ctx.canBeTributed(ctx.equippedMonster(ctx.source())),
                                 ctx -> ctx.tribute(ctx.equippedMonster(ctx.source())))))
                         .resolve(ctx -> {
                             List<CardInstance> shadows = wallShadows(ctx);

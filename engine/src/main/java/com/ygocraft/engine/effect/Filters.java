@@ -72,6 +72,14 @@ public final class Filters {
     /** « Umi », ou une carte dont le nom est toujours traité comme « Umi » (A Legendary Ocean). */
     public static boolean isUmi(com.ygocraft.engine.state.CardInstance c) { return c.data.id() == 22702055L || c.data.id() == 295517L; }
 
+    /** Carte « X » : nom qui contient X, ou « always treated as a(n) "X" card » ; « not treated as » l'exclut (Violet Crystal). */
+    public static boolean isArchetype(com.ygocraft.engine.state.CardInstance c, String x) {
+        String t = c.data.text();
+        if (t.contains("not treated as a \"" + x + "\"") || t.contains("not treated as an \"" + x + "\"")) return false;
+        return c.data.name().contains(x)
+                || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
+    }
+
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }
 
     public static CardFilter race(MonsterRace first, MonsterRace... more) {

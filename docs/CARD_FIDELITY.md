@@ -87,6 +87,7 @@ Swords of Revealing Light et Équipements sans monstre (détruits, plus seulemen
 
 Écart connu : à l'intérieur d'UN même effet, le moteur ne distingue pas « A, then B » (B peut faire manquer le moment
 de A) de « A, and B » (simultanés) ; il les traite comme simultanés. Même limite si la chaîne s'arrête pour un choix.
+Gros chantier moteur : case « écart » 0a de `docs/ROADMAP.md`.
 
 # Pharaoh's Servant (PSV) — audit du 2026-12-01 (étape 24b)
 
@@ -119,7 +120,8 @@ retourne dans le Deck ne fait plus planter le duel.
   DARK / Magicien / Niveau 1. Leur Invocation n'ouvre pas de réponse à une Invocation.
 - **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck. Son Invocation passe par un effet
   déclenché, auquel on peut répondre.
-- **Prohibition** : un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer d'effet portant ce nom.
+- **Prohibition** : choix conforme — un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer
+  d'effet portant ce nom (EDOPro : seules les cartes restées sur le Terrain depuis l'activation échappent à l'interdiction).
 
 # Labyrinth of Nightmare (LON) — audit du 2026-12-01 (étape 24c)
 
@@ -297,10 +299,11 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
 
 Écarts connus (LOD, lot C) :
 
-- **Lesser Fiend, Shadow Tamer** : « toujours traité comme une carte "Archfiend" » n'a aucun effet (aucune carte de ces
-  extensions ne s'y réfère).
+- **Lesser Fiend, Shadow Tamer** : corrigé le 2026-12-10 — « always treated as an "Archfiend" card » est lu par
+  Archfiend's Roar (`Filters.isArchetype` : Summoned Skull, Lesser Fiend, Fiend Skull Dragon, Beast of Talwar…) ;
+  `FidelityGapsTest`.
 - **Spirit Ryu** : aussi utilisable au début du Damage Step, le joueur du tour n'ayant pas la priorité juste après sa
-  propre déclaration d'attaque dans ce moteur.
+  propre déclaration d'attaque dans ce moteur (case « écart » 0b de `docs/ROADMAP.md`).
 - **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
   (pas de question).
 
@@ -504,8 +507,9 @@ Lot A (24f-2, 19 Magies + White Dragon Ritual et Paladin of White Dragon) : `Mfc
 
 Choix et écarts connus (MFC, lot A) :
 
-- **Autonomous Action Unit** : si le monstre est retourné face verso, il n'est plus considéré comme le même (il ne sera
-  pas détruit quand la carte quittera le Terrain).
+- **Autonomous Action Unit** : choix conforme — si le monstre est retourné face verso, il n'est plus considéré comme le
+  même (il ne sera pas détruit quand la carte quittera le Terrain) : le cœur d'EDOPro (`clear_card_target` à la remise
+  face verso) coupe aussi le lien.
 - **Wave-Motion Cannon** : corrigé le 2026-12-09 — les Standby Phases sont comptées même effets annulés (EDOPro :
   `CANNOT_DISABLE`, `EventListener.evenIfNegated`).
 
@@ -735,7 +739,8 @@ Choix et écarts connus (MFC, lot E) :
   l'activation (après le coût), comme EDOPro, et montrés aux deux joueurs (`Cost.declaring`, événement `Declared`,
   protocole 39) ; `FidelityGapsTest`.
 - **Magical Merchant** : corrigé le 2026-12-09 — sans Magie ni Piège, tout le Deck est montré puis mélangé (EDOPro).
-- **Spell Canceller** : comme Jinzo, la règle s'applique même si l'effet du monstre est annulé par un autre effet.
+- **Spell Canceller** : sa règle s'arrête quand Skill Drain annule son effet (`DcrBatchBBisTest`), comme EDOPro ; Jinzo
+  l'emporte sur Skill Drain (un Piège).
 
 Lot E' (24f-6-bis, 8 monstres à mécanique nouvelle) : `MfcBatchEBisTest` (7 scénarios `RealDuel`) ; fuzz
 `randomPlayersWithMfcBatchEMonstersNeverBreakTheEngine` (100 duels avec tout le lot E).
@@ -894,11 +899,15 @@ Choix et écarts connus (DCR, lot B) :
 
 Choix et écarts connus (DCR, lot B-bis) :
 
-- **Ojama Trio** : les 300 dommages vont au propriétaire du Jeton, pas à son contrôleur si le contrôle a changé.
+- **Ojama Trio** : corrigé le 2026-12-10 — les 300 dommages vont au joueur qui contrôlait le Jeton détruit, même après
+  un changement de contrôle (EDOPro : `GetPreviousControler` ; `EffectContext.controllerWhenItLeftTheField`).
 - **Dice Re-Roll** : la relance n'est proposée que pour un dé lancé avant tout autre changement du Duel dans l'effet
   (le 2e dé de Dice Jar, par exemple, ne peut pas être relancé).
-- **Archfiend's Roar** : « Archfiend » = nom contenant « Archfiend ».
-- **Sacrifices impossibles** : un coût payé par `ctx.tribute` avec un monstre qui ne peut pas être Sacrifié est ignoré.
+- **Archfiend's Roar** : corrigé le 2026-12-10 — « Archfiend » = nom contenant « Archfiend » ou carte « always treated
+  as an "Archfiend" card » (Summoned Skull, Lesser Fiend…).
+- **Sacrifices impossibles** : corrigé le 2026-12-10 — un monstre qui ne peut pas être Sacrifié n'est plus proposé pour un
+  coût de Sacrifice (`Cost.choose`, `Cost.tributing`, `EffectContext.canBeTributed`), ni pour Share the Pain, Summoner of
+  Illusions, The Unfriendly Amazon, Magical Labyrinth et The Regulation of Tribe ; `FidelityGapsTest`.
 - **Skill Drain** : un monstre aussi annulé pour une autre raison peut encore activer son effet.
 - **Judgment of Anubis** : seules les Magies déclarées `destroysSpellTraps` la déclenchent (Heavy Storm, Mystical Space
   Typhoon, A Wingbeat of Giant Dragon, Stamping Destruction, Nobleman of Extermination, Burning Land avec une Magie de

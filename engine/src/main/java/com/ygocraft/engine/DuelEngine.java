@@ -952,6 +952,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
     /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
+    private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
     private final Set<String> oncePerDuel = new HashSet<>();               // « joueur:clé »
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
@@ -2426,11 +2427,13 @@ public final class DuelEngine {
     private void carryLeaveInfo(CardInstance c, CardInstance moved) {
         if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
+        if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
     }
 
     private void onLeaveField(CardInstance c) {
         softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
+        leftFieldController.put(c, c.controller());
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
         Object[] link = controlLinks.remove(c.uid);                      // Dark Necrofear : le contrôle revient
@@ -3491,6 +3494,7 @@ public final class DuelEngine {
         @Override public boolean wasFaceUpWhenItLeftTheField(CardInstance c) { return leftFieldFaceUp.getOrDefault(c, false); }
 
         @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
+        @Override public int controllerWhenItLeftTheField(CardInstance c) { return leftFieldController.getOrDefault(c, c.owner); }
 
         @Override public boolean destroyedOnFieldThisTurn(CardInstance c) {
             int[] d = turnDestroyed.get(c.uid);
@@ -3715,6 +3719,8 @@ public final class DuelEngine {
             pendingAttack[1] = newTarget.uid;
             return true;
         }
+
+        @Override public boolean canBeTributed(CardInstance c) { return tributesAllowed() && !cannotBeTributed(c, false); }
 
         @Override public void tribute(CardInstance c) {
             if (!tributesAllowed() || cannotBeTributed(c, false)) return;

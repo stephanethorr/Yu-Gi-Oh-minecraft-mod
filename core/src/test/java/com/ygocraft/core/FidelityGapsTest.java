@@ -524,4 +524,55 @@ class FidelityGapsTest {
         assertEquals(ZoneType.MONSTER_ZONE, crab.zone(), "Invoquée par Rituel avec un seul Niveau 7");
         assertEquals(ZoneType.GRAVEYARD, gaia.zone());
     }
+
+    @Test
+    void archfiendsRoarSeesCardsAlwaysTreatedAsArchfiend() {
+        RealDuel d = new RealDuel();
+        CardInstance skull = d.grave("Summoned Skull", 0);              // « always treated as an "Archfiend" card »
+        CardInstance lesser = d.grave("Lesser Fiend", 0);
+        CardInstance celtic = d.grave("Celtic Guardian", 0);
+        CardInstance roar = d.setCard("Archfiend's Roar", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        List<Integer> candidates = d.offer(0, roar).orElseThrow().targetCandidates();
+        assertTrue(candidates.contains(lesser.uid), "Lesser Fiend est un « Archfiend »");
+        assertFalse(candidates.contains(celtic.uid), "Celtic Guardian n'en est pas un");
+        d.activate(0, roar, skull);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, skull.zone(), "Summoned Skull Invoqué");
+    }
+
+    @Test
+    void ojamaTrioDamagesTheTokensControllerNotItsOwner() {
+        RealDuel d = new RealDuel();
+        CardInstance trio = d.setCard("Ojama Trio", 0);
+        CardInstance heart = d.hand("Change of Heart", 0);
+        CardInstance hole = d.hand("Dark Hole", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, trio);
+        d.settle();
+        d.activate(0, heart, d.e.state().player(1).monsters().getFirst());
+        d.settle();
+        assertEquals(1, d.e.state().player(0).monsters().size(), "1 Jeton pris");
+        d.activate(0, hole);
+        d.settle();
+        assertEquals(8000 - 300, d.lp(0), "Jeton contrôlé par le joueur 0 : 300 pour lui (EDOPro : contrôleur précédent)");
+        assertEquals(8000 - 600, d.lp(1), "2 Jetons restés chez l'adversaire");
+    }
+
+    @Test
+    void aMonsterThatCannotBeTributedIsNotATributeCost() {
+        RealDuel d = new RealDuel();
+        CardInstance skull = d.grave("Summoned Skull", 0);
+        CardInstance roar = d.setCard("Archfiend's Roar", 0);
+        CardInstance driver = PgdBatchATest.faceUpSpell(d, "Mass Driver", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, roar, skull);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, skull.zone());
+        assertTrue(d.offer(0, driver, "driver").isEmpty(), "Archfiend's Roar : ne peut pas être Sacrifié, même pour un coût");
+        CardInstance beaver = d.monster("Beaver Warrior", 0);
+        d.activate(0, driver, "driver");
+        PendingDecision.SelectCards cost = until(d, "ygocraft.select.tribute");
+        assertEquals(List.of(beaver.uid), cost.candidates(), "seul l'autre monstre est proposé");
+    }
 }
