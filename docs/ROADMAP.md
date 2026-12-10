@@ -743,7 +743,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-09 (22 h 20) : Magical Merchant sans Magie ni Piège : tout le Deck est montré puis mélangé (EDOPro) ;
   Interdimensional Matter Transporter activé pendant l'End Phase : retour à la fin de celle-ci. Tests : `MfcBatchETest` (+1),
   `FidelityGapsTest` (+1).
-- 2026-12-09 (23 h 50) : 24g-3-bis — DCR lot B-bis, 8 Pièges (session de chat ; CI à vérifier). Moteur : annulation
+- 2026-12-09 (23 h 50) : 24g-3-bis — DCR lot B-bis, 8 Pièges (session de chat ; run de 5c67233 vert, FocusFuzzTest ralenti puis corrigé). Moteur : annulation
   des effets de monstres (Skill Drain, Jinzo l'emporte), « ne peut pas être Sacrifié », surveillance de destruction (Jetons
   compris), relance de dé, déclaration `destroysSpellTraps`, attaque directe à 400. Tests : `DcrBatchBBisTest` (11).
 - 2026-12-10 (0 h 15) : écarts de fidélité (CI de 74f7c2a verte ; celle-ci à vérifier par l'exécution suivante),
