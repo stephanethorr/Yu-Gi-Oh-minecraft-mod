@@ -575,4 +575,34 @@ class FidelityGapsTest {
         PendingDecision.SelectCards cost = until(d, "ygocraft.select.tribute");
         assertEquals(List.of(beaver.uid), cost.candidates(), "seul l'autre monstre est proposé");
     }
+
+    @Test
+    void patricianAlsoDecidesWhetherAPossibleDirectAttackHappens() {
+        RealDuel d = new RealDuel();
+        CardInstance patrician = d.monster("Patrician of Darkness", 1);
+        CardInstance rabbit = d.monster("Inaba White Rabbit", 0);              // peut attaquer directement
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(rabbit.uid, patrician.uid));
+        PendingDecision.SelectCards q = LodBatchBTest.question(d);
+        assertEquals(1, q.player());
+        assertEquals("ygocraft.select.patrician_direct", q.promptKey());
+        d.ok(1, new Action.Select(List.of(0)));                                 // Oui : attaque directe
+        d.settle();
+        assertEquals(8000 - 700, d.lp(1), "le joueur de Patrician a imposé l'attaque directe");
+
+        RealDuel d2 = new RealDuel();
+        CardInstance patrician2 = d2.monster("Patrician of Darkness", 1);
+        CardInstance wall = d2.monster("Blue-Eyes White Dragon", 1);
+        CardInstance rabbit2 = d2.monster("Inaba White Rabbit", 0);
+        d2.toBattle(3);
+        d2.ok(0, new Action.DeclareAttack(rabbit2.uid, Action.DeclareAttack.DIRECT));
+        d2.ok(1, new Action.Select(List.of(1)));                                // Non : un monstre
+        PendingDecision.SelectCards q2 = LodBatchBTest.question(d2);
+        assertEquals("ygocraft.select.patrician", q2.promptKey());
+        assertTrue(q2.candidates().containsAll(List.of(patrician2.uid, wall.uid)));
+        d2.ok(1, new Action.Select(List.of(wall.uid)));
+        d2.settle();
+        assertEquals(ZoneType.GRAVEYARD, rabbit2.zone(), "l'attaque directe a été détournée sur Blue-Eyes");
+        assertEquals(8000, d2.lp(1));
+    }
 }

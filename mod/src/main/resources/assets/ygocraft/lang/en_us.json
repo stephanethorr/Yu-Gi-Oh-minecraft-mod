@@ -149,6 +149,7 @@
   "ygocraft.lobby.error.team_full": "This team is already complete.",
   "ygocraft.lobby.error.no_team": "Choose a team first.",
   "ygocraft.lobby.error.bad_team": "You cannot choose this team.",
+  "ygocraft.select.patrician_direct": "Patrician of Darkness: does your opponent attack you directly?",
   "ygocraft.select.patrician": "Patrician of Darkness: choose the monster your opponent attacks",
   "ygocraft.select.must_attack": "This monster must attack: choose its target",
   "ygocraft.select.copied_effect": "Double Spell: choose the effect to apply",

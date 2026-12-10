@@ -958,7 +958,7 @@ public final class DuelEngine {
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
     private final Map<Integer, int[]> procedureLinks = new HashMap<>();     // monstre (uid) → {matériel uid, incarnation}
     private final Map<Integer, Set<Integer>> attackedTargets = new HashMap<>();   // Asura Priest : attaquant → cibles ce tour
-    private int[] pendingPatrician;                                          // {attaquant, joueur} : cible choisie par l'adversaire                            // Draw Phase : pioche normale pas encore faite
+    private int[] pendingPatrician;                                          // {attaquant, joueur, étape} : cible choisie par l'adversaire                            // Draw Phase : pioche normale pas encore faite
     private final Map<Integer, int[]> turnFlips = new HashMap<>();   // uid → {incarnation, tour} : retourné face recto
     private final Map<Integer, int[]> tributedFor = new HashMap<>(); // Sacrifié (uid) → {incarnation au Cimetière, uid invoqué}
     private final Map<Integer, Integer> negatedVictims = new HashMap<>();   // détruit au combat, effets annulés : uid → incarnation
@@ -1212,7 +1212,17 @@ public final class DuelEngine {
         }
         if (pendingPatrician != null) {                       // cible choisie par le joueur de Patrician of Darkness
             int[] pa = pendingPatrician;
-            String err = declareAttack(pa[1], pa[0], uids.getFirst());
+            int target = uids.getFirst();
+            if (pa[2] == 0) {                                 // étape 0 : attaque directe ? (Oui / Non)
+                List<Integer> legal = patricianTargets(pa[1], state.card(pa[0]));
+                if (target == 1 && legal.size() > 1) {
+                    pa[2] = 1;
+                    pendingSelect = patricianQuestion(pa[1], legal);
+                    return null;
+                }
+                target = target == 0 ? Action.DeclareAttack.DIRECT : legal.getFirst();
+            }
+            String err = declareAttack(pa[1], pa[0], target);
             pendingPatrician = null;
             return err;
         }
@@ -1416,16 +1426,16 @@ public final class DuelEngine {
         if (illegal != null) return illegal;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         List<Object[]> taxes = attackTaxes(atk);                             // Toll, Gravekeeper's Servant…
-        // Patrician of Darkness : l'adversaire choisit la cible parmi les monstres attaquables (avant tout paiement)
-        if (!replay && targetUid != Action.DeclareAttack.DIRECT && pendingPatrician == null) {
+        // Patrician of Darkness : l'adversaire choisit la cible parmi les monstres attaquables, et d'abord s'il y a une
+        // attaque directe quand elle est possible (EDOPro : SelectEffectYesNo de l'adversaire) ; avant tout paiement
+        if (!replay && pendingPatrician == null) {
             int defender = DuelState.opponentOf(player);
-            List<Integer> legal = state.player(defender).monsters().stream().map(m -> m.uid)
-                    .filter(u -> attackError(player, atk, u) == null).toList();
-            if (legal.size() > 1 && choosesAttackTargets(defender)) {
-                pendingPatrician = new int[]{attackerUid, player};
-                pendingSelect = new PendingDecision.SelectCards(defender, "ygocraft.select.patrician", legal,
-                        legal.stream().map(u -> state.card(u).isFaceUp() || state.card(u).controller() == defender
-                                ? state.card(u).data.id() : 0L).toList(), 1, 1);
+            List<Integer> legal = patricianTargets(player, atk);
+            boolean direct = !legal.isEmpty() && attackError(player, atk, Action.DeclareAttack.DIRECT) == null;
+            if (legal.size() + (direct ? 1 : 0) > 1 && choosesAttackTargets(defender)) {
+                pendingPatrician = new int[]{attackerUid, player, direct ? 0 : 1};
+                pendingSelect = direct ? PendingDecision.SelectCards.option(defender, "ygocraft.select.patrician_direct",
+                        List.of("ygocraft.option.yes", "ygocraft.option.no")) : patricianQuestion(player, legal);
                 return null;
             }
         }
@@ -2596,6 +2606,19 @@ public final class DuelEngine {
     }
 
     /** Patrician of Darkness : {@code player} contrôle une carte face recto (non annulée) qui choisit les cibles adverses. */
+    /** Monstres adverses que cet attaquant peut viser (Patrician of Darkness). */
+    private List<Integer> patricianTargets(int player, CardInstance atk) {
+        return state.player(DuelState.opponentOf(player)).monsters().stream().map(m -> m.uid)
+                .filter(u -> attackError(player, atk, u) == null).toList();
+    }
+
+    private PendingDecision.SelectCards patricianQuestion(int player, List<Integer> legal) {
+        int defender = DuelState.opponentOf(player);
+        return new PendingDecision.SelectCards(defender, "ygocraft.select.patrician", legal,
+                legal.stream().map(u -> state.card(u).isFaceUp() || state.card(u).controller() == defender
+                        ? state.card(u).data.id() : 0L).toList(), 1, 1);
+    }
+
     private boolean choosesAttackTargets(int player) {
         for (CardInstance src : state.allCards()) {
             if (src.controller() != player || !src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;

@@ -335,8 +335,9 @@ Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngin
 
 - **Hino-Kagu-Tsuchi** : corrigé le 2026-12-09 — la main est défaussée sans chaîne, où que soit la carte (EDOPro : effet
   enregistré sur le joueur, `EffectContext.beforeNextDraw`).
-- **Patrician of Darkness** : seulement quand l'attaque vise un monstre (une attaque directe permise n'est pas
-  détournée).
+- **Patrician of Darkness** : corrigé le 2026-12-10 — quand l'attaquant peut aussi attaquer directement, le joueur de
+  Patrician décide d'abord s'il y a une attaque directe (Oui / Non), puis choisit le monstre (cœur EDOPro relu :
+  `SelectEffectYesNo` de l'adversaire) ; `FidelityGapsTest`.
 - **Maharaghi** : le regard du dessus du Deck passe par un déclencheur (chaîne), alors qu'EDOPro l'applique sans chaîne
   (il demande deux choix, que le moteur ne sait poser qu'en résolvant un maillon) ; l'effet différé est perdu si la carte
   a été renvoyée dans le Deck entre-temps.

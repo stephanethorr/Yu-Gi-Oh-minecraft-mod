@@ -774,6 +774,9 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Autonomous Action Unit marqués « choix conforme » (cœur EDOPro relu : lien coupé à la remise face verso). Deux gros
   chantiers notés en tête de « À faire » : « A, then B » (0a), priorité après sa déclaration d'attaque (0b).
   Tests : `FidelityGapsTest` (+3).
+- 2026-12-10 (3 h 30) : Patrician of Darkness décide aussi d'une attaque directe possible (Oui / Non, puis le monstre ;
+  cœur EDOPro relu), clé `ygocraft.select.patrician_direct` (CI de 9ab5844 à vérifier par l'exécution suivante).
+  Tests : `FidelityGapsTest` (+1).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)
