@@ -38,12 +38,12 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
      * Repère du modèle d'objet → repère du bras : la lame (x du modèle) sort vers l'extérieur du bras, le dessus du
      * plateau (y, emplacements de cartes) regarde vers l'avant, la longueur du bracelet (z) suit l'avant-bras.
      */
-    // modèle → bras : X du modèle en travers du bras, son « dessus » (les zones de cartes) vers l'extérieur, Z le long
-    // de l'avant-bras (repère retourné de 180° autour de Z le 2026-12-15 : les zones regardaient vers l'arrière)
+    // modèle → bras (repère du bras : Y le long du bras, +X vers l'extérieur pour le bras gauche) : la lame (X du modèle)
+    // le long de l'avant-bras, son dessus (les zones de cartes) vers l'extérieur, l'anneau (axe X) autour du bras
     private static final Matrix4f ARM_FRAME = new Matrix4f(
-            -1, 0, 0, 0,
-            0, 0, 1, 0,
             0, 1, 0, 0,
+            1, 0, 0, 0,
+            0, 0, -1, 0,
             0, 0, 0, 1);
 
     public DuelDiskArmLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) { super(parent); }
