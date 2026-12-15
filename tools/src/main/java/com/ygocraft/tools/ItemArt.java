@@ -24,7 +24,7 @@ public final class ItemArt {
     public static void main(String[] args) throws IOException {
         Path assets = Path.of(args.length > 0 ? args[0] : "../mod/src/main/resources/assets/ygocraft");
         writeBinder(assets);
-        writeDuelDisk(assets);
+        // Duel Disk : modèle et textures fournis par le propriétaire (2026-12-15), plus générés ici (ne pas les écraser)
         writeDyeRecipes(assets.getParent().getParent().resolve("data/ygocraft"));
         BlockArt.writeDuelTable(assets);
         BlockArt.writeTradeTable(assets);

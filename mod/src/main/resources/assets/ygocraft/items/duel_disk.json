@@ -1,13 +1,125 @@
 {
   "model": {
     "type": "minecraft:select",
-    "property": "minecraft:display_context",
+    "property": "minecraft:component",
+    "component": "minecraft:dyed_color",
     "cases": [
       {
-        "when": ["gui"],
-        "model": {"type": "minecraft:model", "model": "ygocraft:item/duel_disk", "tints": [{"type": "minecraft:constant", "value": -1}, {"type": "minecraft:dye", "default": -8758048}]}
+        "when": 1908001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_black"
+        }
+      },
+      {
+        "when": 3949738,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_blue"
+        }
+      },
+      {
+        "when": 8606770,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_brown"
+        }
+      },
+      {
+        "when": 1481884,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_cyan"
+        }
+      },
+      {
+        "when": 4673362,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_gray"
+        }
+      },
+      {
+        "when": 6192150,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_green"
+        }
+      },
+      {
+        "when": 3847130,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_light_blue"
+        }
+      },
+      {
+        "when": 10329495,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_light_gray"
+        }
+      },
+      {
+        "when": 8439583,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_lime"
+        }
+      },
+      {
+        "when": 13061821,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_magenta"
+        }
+      },
+      {
+        "when": 16351261,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_orange"
+        }
+      },
+      {
+        "when": 15961002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_pink"
+        }
+      },
+      {
+        "when": 8991416,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_purple"
+        }
+      },
+      {
+        "when": 11546150,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_red"
+        }
+      },
+      {
+        "when": 16383998,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_white"
+        }
+      },
+      {
+        "when": 16701501,
+        "model": {
+          "type": "minecraft:model",
+          "model": "ygocraft:item/duel_disk_3d_yellow"
+        }
       }
     ],
-    "fallback": {"type": "minecraft:model", "model": "ygocraft:item/duel_disk_3d", "tints": [{"type": "minecraft:constant", "value": -1}, {"type": "minecraft:dye", "default": -8758048}]}
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "ygocraft:item/duel_disk_3d"
+    }
   }
 }

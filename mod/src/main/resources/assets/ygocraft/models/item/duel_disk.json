@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "ygocraft:item/duel_disk",
-    "layer1": "ygocraft:item/duel_disk_plate"
-  }
-}

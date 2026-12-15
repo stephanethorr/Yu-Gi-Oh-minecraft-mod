@@ -1,0 +1,7 @@
+{
+  "parent": "ygocraft:item/duel_disk_3d",
+  "textures": {
+    "main": "ygocraft:item/duel_disk_model_purple",
+    "particle": "ygocraft:item/duel_disk_model_purple"
+  }
+}

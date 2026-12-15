@@ -1,10 +1,6 @@
-00f2_duel_disk
-00f4_salon
-00f5_defi
-00h0_deck_trie
-20b_boutique_petite
-36a_touche_r
-00f2b_duel_disk_regarder
-60_millenium
-61_millenium
-62_millenium
+30_objets
+31_objets
+32_inventaire
+33_duel_disks
+34_duel_disk
+35_duel_disk
