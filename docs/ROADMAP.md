@@ -777,6 +777,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
 - 2026-12-10 (3 h 30) : Patrician of Darkness décide aussi d'une attaque directe possible (Oui / Non, puis le monstre ;
   cœur EDOPro relu), clé `ygocraft.select.patrician_direct` (CI de 9ab5844 à vérifier par l'exécution suivante).
   Tests : `FidelityGapsTest` (+1).
+- 2026-12-15 (21 h) : signalé par le propriétaire — Nobleman of Crossout / of Extermination détruisent et bannissent
+  directement (`destroyAndBanish`) : la carte ne passe plus par le Cimetière, Witch of the Black Forest et Sangan ne se
+  déclenchent plus. Mirror Wall, Solemn Judgment et The Warrior Returning Alive revérifiés (posés par la vraie action, sièges
+  0 et 1) : conformes dans le moteur. Tests : `OwnerReportsDec15Test` (16).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

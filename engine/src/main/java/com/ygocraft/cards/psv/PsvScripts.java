@@ -567,8 +567,8 @@ public final class PsvScripts {
         // monster's name. (le filtre de cible ne regarde pas l'identité de la carte face verso)
         add(r, spell(71044499L, Condition.ALWAYS, Targeting.exactly(1, Filters.monsterOnField().and((ctx, c) -> !c.isFaceUp())), ctx -> {
             CardInstance t = ctx.target(0);
-            if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;
-            if (t.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD) ctx.banish(t);
+            // détruite ET bannie directement : jamais au Cimetière (Sangan, Witch of the Black Forest ne se déclenchent pas)
+            if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroyAndBanish(t)) return;
             if (t.data.isMonster() && t.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)) banishFromDecks(ctx, t.data.name());
         }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
         // Nobleman of Extermination — Target 1 Set Spell/Trap on the field; destroy that target, and if you do, banish it,
@@ -579,8 +579,8 @@ public final class PsvScripts {
                 .destroysSpellTraps(ctx -> !ctx.targets().isEmpty())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroy(t)) return;
-                    if (t.zone() == com.ygocraft.engine.state.ZoneType.GRAVEYARD) ctx.banish(t);
+                    // détruite ET bannie directement : jamais au Cimetière (Sangan, Witch of the Black Forest ne se déclenchent pas)
+                    if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroyAndBanish(t)) return;
                     if (t.data.isTrap()) banishFromDecks(ctx, t.data.name());
                 }).build()).destroysTargets("activate"));
         // The Shallow Grave — Each player targets 1 monster in their own GY; each player Special Summons the target from
