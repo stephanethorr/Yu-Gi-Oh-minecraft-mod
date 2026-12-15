@@ -39,6 +39,9 @@ class CardTextAuditTest {
         KEYWORDS.put("special summon", List.of("special"));
         KEYWORDS.put("discard", List.of("discard"));
         KEYWORDS.put("inflict", List.of("damage", "burn", "pierc", "reverse_recovery"));
+        // « détruire, et si vous le faites, bannir » : bannie directement, jamais au Cimetière (sinon Sangan se déclenche)
+        KEYWORDS.put("and if you do, banish", List.of("destroyandbanish"));
+        KEYWORDS.put("destroy, and remove from play", List.of("destroyandbanish"));
     }
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
