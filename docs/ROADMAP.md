@@ -412,7 +412,12 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [x] 24g-3-bis : les autres Pièges — Skill Drain, Ojama Trio, Staunch Defender, Spell Vanishing, Judgment of
                   Anubis, Dark Scorpion Combination, Dice Re-Roll, Archfiend's Roar + tests ; Battle-Scarred va avec les
                   Archfiends (monstres)
-            - [ ] 24g-4 : (EN COURS dans une session de chat avec le propriétaire, 2026-12-09 : NE PAS PRENDRE, passer à la case suivante libre) lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests
+            - [ ] 24g-4 : (EN COURS dans une session de chat avec le propriétaire : NE PAS PRENDRE, passer à la case suivante libre) lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests ; redécoupé le 2026-12-15 :
+                - [x] 24g-4a : Arsenal Summoner, Des Feral Imp, Iron Blacksmith Kotetsu, les 6 Guardians (moteur : condition
+                      d'Invocation SUMMON_REQUIRES, équiper une Magie d'Équipement sans l'activer), Little-Winguard
+                - [ ] 24g-4b : Vampire Lord, Cyber Raider, Reflect Bounder, Different Dimension Dragon, Mirage Knight, Berserk
+                      Dragon (+ A Deal with Dark Ruler), Exodia Necross (+ Contract with Exodia), Gyaku-Gire Panda, Blindly
+                      Loyal Goblin, Despair from the Dark, Fear from the Dark
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests
             - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-dcr.md` + config serveur), pré-version
@@ -781,6 +786,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   directement (`destroyAndBanish`) : la carte ne passe plus par le Cimetière, Witch of the Black Forest et Sangan ne se
   déclenchent plus. Mirror Wall, Solemn Judgment et The Warrior Returning Alive revérifiés (posés par la vraie action, sièges
   0 et 1) : conformes dans le moteur. Tests : `OwnerReportsDec15Test` (16).
+- 2026-12-15 (22 h) : 24g-4a — DCR, 3 monstres FLIP, 6 Guardians, Little-Winguard (session de chat ; CI à vérifier).
+  Moteur : règle SUMMON_REQUIRES (« Cannot be Summoned unless… » : Normale, Flip et Spéciale ; la Pose reste permise,
+  référence EDOPro), `equipWithoutActivating` (Magie d'Équipement équipée sans activation, via sa propre résolution).
+  Audit de texte : « détruire, et si vous le faites, bannir » doit utiliser `destroyAndBanish`. Tests : `DcrBatchCTest` (13).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

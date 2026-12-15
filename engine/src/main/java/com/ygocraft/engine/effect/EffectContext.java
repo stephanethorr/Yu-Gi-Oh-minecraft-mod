@@ -591,6 +591,12 @@ public interface EffectContext {
     List<CardInstance> banishableGraveyardMonstersOf(int player, EffectParts.CardFilter filter);
     void setCardCounter(CardInstance c, String key, int value);
 
+    /**
+     * Guardian Elma, Cyber Raider : équipe cette Magie d'Équipement (main, Cimetière…) à {@code monster} sans l'activer.
+     * Elle va face recto dans une zone libre et applique ses effets. @return false si ce n'est pas une cible correcte
+     */
+    boolean equipWithoutActivating(CardInstance equipCard, CardInstance monster);
+
     /** Équipe une carte depuis la main (ex. Cocoon of Evolution) : elle va dans une zone Magie/Piège libre, face recto. */
     boolean equipFromHand(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus);
 

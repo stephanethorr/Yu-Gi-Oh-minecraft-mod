@@ -61,6 +61,7 @@ public final class DcrScripts {
         registerBatchATer(r);
         registerBatchB(r);
         registerBatchBBis(r);
+        registerBatchC(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -612,6 +613,129 @@ public final class DcrScripts {
                         if (c2.destroy(m)) c2.inflictDamage(c2.opponent(), atk);
                     });
                 }).build()));
+    }
+
+    /** 24g-4a — les 3 monstres FLIP, les 6 Guardians et Little-Winguard. */
+    static void registerBatchC(CardScriptRegistry r) {
+        // ------------------------------------------------------------------ monstres FLIP
+
+        // Arsenal Summoner — FLIP: Add 1 "Guardian" card from your Deck to your hand, except "Celtic Guardian", "Winged
+        // Dragon, Guardian of the Fortress #1", "Winged Dragon, Guardian of the Fortress #2", "Guardian of the Labyrinth",
+        // or "The Reliable Guardian".
+        add(r, SimpleScript.of(85489096L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> searchDeck(ctx, c -> c.data.name().contains("Guardian") && !NOT_GUARDIANS.contains(c.data.name()))).build()));
+        // Des Feral Imp — FLIP: Target 1 card in your Graveyard; shuffle that target into the Deck.
+        add(r, SimpleScript.of(81985784L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.shuffleIntoDeckOf(ctx.target(0), ctx.target(0).owner); }).build()));
+        // Iron Blacksmith Kotetsu — FLIP: Add 1 Equip Spell from your Deck to your hand.
+        add(r, SimpleScript.of(73431236L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .resolve(ctx -> searchDeck(ctx, DcrScripts::isEquipSpell)).build()));
+
+        // ------------------------------------------------------------------ Guardians
+        // « Cannot be Summoned unless you control a face-up … » : Invocation Normale, Flip ou Spéciale ; la Pose reste
+        // permise (référence EDOPro : pas de EFFECT_CANNOT_MSET).
+
+        // Guardian Elma — … "Butterfly Dagger - Elma". When this card is Normal or Special Summoned: You can target 1
+        // appropriate Equip Spell Card in your Graveyard; equip that target to this card.
+        add(r, new SimpleScript(74367458L, List.of(guardianCondition("Butterfly Dagger - Elma"),
+                EffectDefinition.builder("equip", EffectType.TRIGGER).optional()
+                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
+                                && s.type() != com.ygocraft.engine.summon.SummonType.FLIP)
+                        .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou())
+                                .and((ctx, c) -> isEquipSpell(c) && ctx.canEquipTo(c, ctx.source())
+                                        && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)))
+                        .resolve(ctx -> {
+                            CardInstance t = ctx.target(0);
+                            if (faceUpOnField(ctx.source()) && ctx.isStillValidTarget(t)) ctx.equipWithoutActivating(t, ctx.source());
+                        }).build())));
+        // Guardian Ceal — … "Shooting Star Bow - Ceal". You can send 1 Equip Spell Card you control that is equipped to this
+        // card to the Graveyard to target 1 monster your opponent controls; destroy that target.
+        add(r, new SimpleScript(10755153L, List.of(guardianCondition("Shooting Star Bow - Ceal"),
+                EffectDefinition.builder("ceal", EffectType.IGNITION).threatensMonsters(EffectParts.MonsterThreat.TARGETED_MONSTER)
+                        .cost(EffectParts.Cost.choose("ygocraft.select.send_equip_cost", DcrScripts::myEquipsOnSource, 1,
+                                (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
+                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
+        // Guardian Grarl — … "Gravity Axe - Grarl". If this is the only card in your hand, you can Special Summon it (from
+        // your hand).
+        add(r, new SimpleScript(47150851L, List.of(guardianCondition("Gravity Axe - Grarl"),
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
+                        .handSpecialSummon((ctx, mats) -> mats.isEmpty() && ctx.state().player(ctx.controller()).hand().size() == 1).build())));
+        // Guardian Baou — … "Wicked-Breaking Flamberge - Baou". When this card destroys an opponent's monster by battle and
+        // sends it to the Graveyard: It gains 1000 ATK. Negate the effects of monsters destroyed by battle with this card.
+        add(r, new SimpleScript(73544866L, List.of(guardianCondition("Wicked-Breaking Flamberge - Baou"),
+                EffectDefinition.builder("negate", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.NEGATE_BATTLE_VICTIMS, Filters.self()).build(),
+                EffectDefinition.builder("gain", EffectType.TRIGGER)
+                        .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && d.byBattle()
+                                && battleVictimInGraveyard(ctx, ctx.state().card(d.uid())))
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.modifyStats(ctx.source(), 1000, 0); }).build())));
+        // Guardian Kay'est — … "Rod of Silence - Kay'est". This card is unaffected by Spell effects and cannot be targeted
+        // for attacks, but does not prevent your opponent from attacking you directly.
+        add(r, new SimpleScript(9633505L, List.of(guardianCondition("Rod of Silence - Kay'est"),
+                EffectDefinition.builder("spells", EffectType.CONTINUOUS).restriction(RestrictionKind.UNAFFECTED_BY_SPELLS, Filters.self()).build(),
+                EffectDefinition.builder("untargetable", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_ATTACKED, Filters.self()).build())));
+        // Guardian Tryce — … "Twin Swords of Flashing Light - Tryce". When this card is destroyed and sent to the Graveyard:
+        // Special Summon the monster from the Graveyard that was used for its Tribute Summon.
+        add(r, new SimpleScript(46037213L, List.of(guardianCondition("Twin Swords of Flashing Light - Tryce"),
+                EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons()
+                        .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.MONSTER_ZONE
+                                && m.to() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source()) && tryceTribute(ctx) != null)
+                        .resolve(ctx -> {
+                            CardInstance t = tryceTribute(ctx);
+                            if (t != null) ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));   // face recto, au choix (EDOPro)
+                        }).build())));
+
+        // ------------------------------------------------------------------ autres
+
+        // Little-Winguard — Once per turn, during your End Phase: You can change the battle position of this card.
+        add(r, SimpleScript.of(90790253L, EffectDefinition.builder("position", EffectType.IGNITION).oncePerTurn()
+                .ignitionDuring(com.ygocraft.engine.phase.Phase.END)
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (faceUpOnField(me)) ctx.changePosition(me, me.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                }).build()));
+    }
+
+    static final java.util.Set<String> NOT_GUARDIANS = java.util.Set.of("Celtic Guardian", "Winged Dragon, Guardian of the Fortress #1",
+            "Winged Dragon, Guardian of the Fortress #2", "Guardian of the Labyrinth", "The Reliable Guardian");
+
+    /**
+     * « Cannot be Summoned unless you control a face-up … » (carte de ce nom, face recto sur votre Terrain). Par nom :
+     * CardTextAuditTest rattache un identifiant au code qui le suit.
+     */
+    private static EffectDefinition guardianCondition(String equipName) {
+        return EffectDefinition.builder("condition", EffectType.CONTINUOUS).restriction(RestrictionKind.SUMMON_REQUIRES,
+                (ctx, c) -> ctx.state().allCards().stream().anyMatch(x -> x.data.name().equals(equipName) && x.isFaceUp()
+                        && x.zone().isOnField() && x.controller() == ctx.controller())).build();
+    }
+
+    /** Ajoute 1 carte de votre Deck à votre main (si possible), puis mélange. */
+    private static void searchDeck(EffectContext ctx, java.util.function.Predicate<CardInstance> filter) {
+        List<CardInstance> found = ctx.state().player(ctx.controller()).deck().stream().filter(filter).toList();
+        if (found.isEmpty()) return;
+        ctx.select("ygocraft.select.search_deck", found, 1, 1).forEach(ctx::returnToHand);
+        ctx.shuffleDeck(ctx.controller());
+    }
+
+    /** Magies d'Équipement que vous contrôlez, équipées à cette carte (coût de Guardian Ceal). */
+    private static List<CardInstance> myEquipsOnSource(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).spellTraps().stream()
+                .filter(c -> c.isFaceUp() && isEquipSpell(c) && ctx.equippedMonster(c) == ctx.source()).toList();
+    }
+
+    /** Monstre adverse que cette carte a détruit au combat et qui est dans le Cimetière depuis ce combat. */
+    private static boolean battleVictimInGraveyard(EffectContext ctx, CardInstance v) {
+        return v != null && v.owner == ctx.opponent() && v.zone() == ZoneType.GRAVEYARD && ctx.battleDestructionPosition(v) != null
+                && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v);
+    }
+
+    /** Guardian Tryce : le monstre Sacrifié pour son Invocation Sacrifice, toujours dans le Cimetière. */
+    private static CardInstance tryceTribute(EffectContext ctx) {
+        for (CardInstance c : ctx.state().player(ctx.controller()).graveyard())
+            if (c.data.isMonster() && ctx.tributedForSummonOf(c, ctx.source())) return c;
+        return null;
     }
 
     // ------------------------------------------------------------------ aides

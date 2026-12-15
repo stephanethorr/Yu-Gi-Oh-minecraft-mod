@@ -314,6 +314,7 @@ public final class DuelEngine {
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         if (summonLocked(player)) return E_SUMMON_FORBIDDEN;                     // Non Aggression Area (Pose comprise)
         if (!set && restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)) return E_SUMMON_FORBIDDEN;   // Narrow Pass
+        if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
@@ -378,6 +379,7 @@ public final class DuelEngine {
                 || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn())
             return E_INVALID_CARD;
         if (summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
+        if (!summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;           // Guardians
         if (uniqueCopyControlled(c, player)) return E_INVALID_CARD;               // Gravekeeper's Chief
         if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;                 // Rivalry of Warlords
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)) return E_INVALID_CARD;   // Gravity Axe - Grarl
@@ -538,6 +540,7 @@ public final class DuelEngine {
         if (m.controller() != player || proc == null || proc.materials() == null) return E_INVALID_CARD;
         if (prohibited(m)) return E_PROHIBITED;
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
+        if (!summonConditionMet(m, player)) return E_SUMMON_FORBIDDEN;           // Guardian Grarl
         if (proc.banishCount() > 0) return banishingProcedure(player, m, proc);
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
         int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;   // Lava Golem : Terrain adverse
@@ -1181,6 +1184,14 @@ public final class DuelEngine {
     private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED); }
 
     /** La carte elle-même porte cette règle, où qu'elle soit. */
+    /** Guardians : « Cannot be Summoned unless you control a face-up … » ({@code player} : celui qui l'Invoquerait). */
+    public boolean summonConditionMet(CardInstance c, int player) {
+        for (EffectDefinition e : effectsOf(c))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SUMMON_REQUIRES
+                    && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return false;
+        return true;
+    }
+
     private boolean hasOwnRule(CardInstance c, EffectParts.RestrictionKind kind) {
         for (EffectDefinition e : effectsOf(c)) if (e.restriction() != null && e.restriction().kind() == kind) return true;
         return false;
@@ -4227,6 +4238,26 @@ public final class DuelEngine {
             cardCounters.put(c.uid + ":" + key, new int[]{c.incarnation(), value});
         }
 
+        @Override public boolean equipWithoutActivating(CardInstance equipCard, CardInstance monster) {
+            if (!equipCard.data.isSpell() || equipCard.data.spellType() != SpellType.EQUIP || monster.zone() != ZoneType.MONSTER_ZONE
+                    || !canEquipTo(equipCard, monster)) return false;
+            int seq = state.player(controller).freeSpellTrapZone();
+            if (seq < 0) return false;
+            ZoneType from = equipCard.zone();
+            CardInstance placed = state.moveCard(equipCard, ZoneType.SPELL_TRAP_ZONE, controller, seq);
+            placed.setFaceUp(true);
+            events.add(new DuelEvent.CardMoved(placed.uid, from, ZoneType.SPELL_TRAP_ZONE));
+            // la résolution de sa propre activation l'équipe (bonus, règles) : même code que si elle avait été activée
+            for (EffectDefinition e : effectsOf(placed))
+                if (e.type() == EffectType.CARD_ACTIVATION && e.resolution() != null) {
+                    e.resolution().resolve(new Ctx(placed, controller, List.of(monster)));
+                    break;
+                }
+            if (Integer.valueOf(monster.uid).equals(placed.equippedToUid())) return true;
+            moveCard(placed, ZoneType.GRAVEYARD, -1);                    // rien à équiper : elle ne reste pas sur le Terrain
+            return false;
+        }
+
         @Override public boolean equipFromHand(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus) {
             int seq = -1;
             for (int i = 0; i < 5 && seq < 0; i++) if (state.player(controller).spellTrapZone(i) == null) seq = i;
@@ -4430,6 +4461,7 @@ public final class DuelEngine {
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data)));
             if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
+            if (c.data.isMonster() && !summonConditionMet(c, controller)) return false;            // Guardians
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie

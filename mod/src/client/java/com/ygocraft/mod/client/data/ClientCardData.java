@@ -79,7 +79,8 @@ public final class ClientCardData {
     /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */
     public static synchronized boolean selfSpecialFromHand(long id) {
         String en = englishText(id);
-        return !cannotNormalSummon(id) && en.contains("Special Summon this card (from your hand)");
+        return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
+                || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
     }
 
     private static String englishText(long id) {

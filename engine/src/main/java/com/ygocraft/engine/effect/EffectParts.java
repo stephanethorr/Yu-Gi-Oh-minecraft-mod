@@ -293,6 +293,11 @@ public final class EffectParts {
         REVERSE_RECOVERY,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement (monstres Spirit) */
         CANNOT_BE_SPECIAL_SUMMONED,
+        /**
+         * règle de la carte elle-même : Invocation Normale, Flip ou Spéciale seulement si le filtre est vrai pour elle (avec
+         * le joueur qui l'Invoque comme contrôleur) ; la Pose reste permise (Guardians, référence EDOPro)
+         */
+        SUMMON_REQUIRES,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
         CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD,
         /** règle de la carte elle-même : Invoquée Spécialement depuis le Cimetière, il faut Sacrifier 1 Dragon (Tyrant Dragon) */

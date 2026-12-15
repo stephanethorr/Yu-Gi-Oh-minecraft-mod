@@ -913,3 +913,21 @@ Choix et écarts connus (DCR, lot B-bis) :
 - **Judgment of Anubis** : seules les Magies déclarées `destroysSpellTraps` la déclenchent (Heavy Storm, Mystical Space
   Typhoon, A Wingbeat of Giant Dragon, Stamping Destruction, Nobleman of Extermination, Burning Land avec une Magie de
   Terrain, Remove Trap).
+
+### Dark Crisis — lot C (24g-4a)
+
+| Règle particulière | Cartes testées |
+|---|---|
+| « Cannot be Summoned unless you control a face-up … » : ni Invocation Normale, ni Flip, ni Spéciale (même par effet) ; la Pose reste permise (EDOPro) ; l'Équipement doit être face recto sur VOTRE Terrain | Guardian Elma, Ceal, Grarl, Baou, Kay'est, Tryce |
+| Invoquée Normalement ou Spécialement : une Magie d'Équipement de votre Cimetière lui est équipée sans être activée | Guardian Elma |
+| Coût : une Magie d'Équipement équipée à cette carte ; 1 monstre adverse ciblé détruit | Guardian Ceal |
+| Invocation Spéciale depuis la main si c'est la seule carte en main (sans chaîne) | Guardian Grarl |
+| +1000 ATK après avoir détruit un monstre adverse au combat ; effets de ses victimes annulés | Guardian Baou |
+| Insensible aux Magies ; ne peut pas être attaqué, l'attaque directe reste possible | Guardian Kay'est |
+| Détruit et envoyé au Cimetière : le monstre Sacrifié pour elle revient | Guardian Tryce |
+| FLIP : recherche d'un « Guardian » sauf les 5 cartes nommées / ciblage d'une carte du Cimetière / recherche d'une Magie d'Équipement | Arsenal Summoner, Des Feral Imp, Iron Blacksmith Kotetsu |
+| Une fois par tour, pendant votre End Phase : change sa position | Little-Winguard |
+
+Choix et écarts connus (DCR, lot C) :
+
+- **Arsenal Summoner** : « Guardian » = nom contenant « Guardian ».
