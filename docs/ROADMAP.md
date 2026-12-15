@@ -786,7 +786,7 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   directement (`destroyAndBanish`) : la carte ne passe plus par le Cimetière, Witch of the Black Forest et Sangan ne se
   déclenchent plus. Mirror Wall, Solemn Judgment et The Warrior Returning Alive revérifiés (posés par la vraie action, sièges
   0 et 1) : conformes dans le moteur. Tests : `OwnerReportsDec15Test` (16).
-- 2026-12-15 (22 h) : 24g-4a — DCR, 3 monstres FLIP, 6 Guardians, Little-Winguard (session de chat ; CI à vérifier).
+- 2026-12-15 (22 h) : 24g-4a — DCR, 3 monstres FLIP, 6 Guardians, Little-Winguard (session de chat ; run de 01f87fa vert).
   Moteur : règle SUMMON_REQUIRES (« Cannot be Summoned unless… » : Normale, Flip et Spéciale ; la Pose reste permise,
   référence EDOPro), `equipWithoutActivating` (Magie d'Équipement équipée sans activation, via sa propre résolution).
   Audit de texte : « détruire, et si vous le faites, bannir » doit utiliser `destroyAndBanish`. Tests : `DcrBatchCTest` (13).
