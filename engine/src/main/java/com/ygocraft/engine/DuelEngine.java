@@ -854,6 +854,7 @@ public final class DuelEngine {
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
         Ctx payCtx = new Ctx(c, player, targets).paying();
+        if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
         if (declared >= 0) {
             payCtx.costValue = declared;
