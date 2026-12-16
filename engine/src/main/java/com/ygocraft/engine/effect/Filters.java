@@ -80,6 +80,11 @@ public final class Filters {
                 || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
     }
 
+    /** Nom exact, ou « This card's name is always treated as "X" » (Harpie Lady 1/2/3). */
+    public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
+        return c.data.name().equals(name) || c.data.text().contains("name is always treated as \"" + name + "\"");
+    }
+
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }
 
     public static CardFilter race(MonsterRace first, MonsterRace... more) {

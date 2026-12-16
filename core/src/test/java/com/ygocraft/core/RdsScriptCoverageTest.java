@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de RDS (Magies, Pièges, monstres à effet) ont un script. */
 class RdsScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 41;   // à baisser à chaque lot (0 = extension finie)
+    static final int STILL_TO_SCRIPT = 32;   // à baisser à chaque lot (0 = extension finie)
 
     @Test
     void everyRdsEffectCardHasAScript() throws Exception {

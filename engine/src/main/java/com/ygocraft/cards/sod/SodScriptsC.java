@@ -23,11 +23,11 @@ import static com.ygocraft.cards.sod.SodScriptsA.faceUp;
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** SOD, lot C : stats continues ou conditionnelles, Équipements « Equip only to », Ninjitsu Art of Decoy. */
-final class SodScriptsC {
+public final class SodScriptsC {
     private SodScriptsC() {}
 
     /** Un monstre face recto de cet Attribut est sur le Terrain ({@code except} exclu). */
-    static boolean attributeOnField(EffectContext ctx, Attribute a, CardInstance except) {
+    public static boolean attributeOnField(EffectContext ctx, Attribute a, CardInstance except) {
         return ctx.state().monstersOnField().stream().anyMatch(m -> m != except && m.isFaceUp() && ctx.attribute(m) == a);
     }
 

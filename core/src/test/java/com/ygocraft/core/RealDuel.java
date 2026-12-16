@@ -246,6 +246,10 @@ final class RealDuel {
     int lp(int p) { return e.state().player(p).lifePoints(); }
     int handSize(int p) { return e.state().player(p).hand().size(); }
     int graveSize(int p) { return e.state().player(p).graveyard().size(); }
+    /** ATK actuelle (auras comprises) de la carte, relue par son uid (nouvelle incarnation après un déplacement). */
+    int atk(CardInstance c) { return e.effectiveAtk(e.state().card(c.uid)); }
+    /** Monstre de ce nom dans la zone Monstre du joueur, sinon null. */
+    CardInstance onField(int p, String name) { return where(p, ZoneType.MONSTER_ZONE, c -> c.data.name().equals(name)).stream().findFirst().orElse(null); }
 
     PendingDecision decision() { return e.pendingDecision(); }
 

@@ -1372,7 +1372,7 @@ public final class PgdScripts {
 
     /** Cartes de votre Deck qui portent exactement ce nom. */
     private static List<CardInstance> named(EffectContext ctx, String name) {
-        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.name().equals(name)).toList();
+        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> Filters.hasName(c, name)).toList();
     }
 
     /** Arsenal Bug : aucun autre Insecte face recto de votre côté. */

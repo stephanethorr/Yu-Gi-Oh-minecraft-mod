@@ -451,7 +451,7 @@ public final class MrdScripts {
         // Harpie Lady Sisters : Cannot be Normal Summoned/Set. Must first be Special Summoned with "Elegant Egotist".
         add(r, SimpleScript.of(HARPIE_SISTERS, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
         // Elegant Egotist : If "Harpie Lady" is on the field: Special Summon 1 "Harpie Lady" or "Harpie Lady Sisters" from your hand or Deck.
-        add(r, summoningSpell(90219263L, ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == HARPIE_LADY)
+        add(r, summoningSpell(90219263L, ctx -> ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && Filters.hasName(m, "Harpie Lady"))
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !harpies(ctx).isEmpty(), Targeting.NONE,
                 ctx -> {
                     List<CardInstance> harpies = harpies(ctx);
@@ -526,8 +526,8 @@ public final class MrdScripts {
     private static List<CardInstance> harpies(EffectContext ctx) {
         List<CardInstance> out = new ArrayList<>();
         var p = ctx.state().player(ctx.controller());
-        for (CardInstance c : p.hand()) if (c.data.id() == HARPIE_LADY || c.data.id() == HARPIE_SISTERS) out.add(c);
-        for (CardInstance c : p.deck()) if (c.data.id() == HARPIE_LADY || c.data.id() == HARPIE_SISTERS) out.add(c);
+        for (CardInstance c : p.hand()) if (Filters.hasName(c, "Harpie Lady") || c.data.id() == HARPIE_SISTERS) out.add(c);
+        for (CardInstance c : p.deck()) if (Filters.hasName(c, "Harpie Lady") || c.data.id() == HARPIE_SISTERS) out.add(c);
         return out;
     }
 

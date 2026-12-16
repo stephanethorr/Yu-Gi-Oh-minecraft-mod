@@ -27,11 +27,11 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
  * SOD, lot A : la famille « LV » (évolution par envoi au Cimetière : {@link #lvUp}), Level Up!, The Graveyard in the
  * Fourth Dimension, et les « début de Damage Step : détruire » des Mystic Swordsman.
  */
-final class SodScriptsA {
+public final class SodScriptsA {
     private SodScriptsA() {}
 
     /** Moment d'une évolution LV. */
-    enum LvTiming {
+    public enum LvTiming {
         /** « During your Standby Phase ». */
         OWN_STANDBY,
         /** « During the End Phase, if this card destroyed a monster by battle this turn ». */
@@ -43,12 +43,12 @@ final class SodScriptsA {
      * (Invocation correcte : les LV7/LV8 « Must be Special Summoned by … » l'acceptent). Le monstre suivant doit être
      * disponible pour activer (EDOPro). {@code key} : clé de l'effet ; {@code opt} : « Once per turn ».
      */
-    static EffectDefinition lvUp(String key, String next, LvTiming timing, boolean opt) {
+    public static EffectDefinition lvUp(String key, String next, LvTiming timing, boolean opt) {
         return lvUp(key, next, timing, opt, ctx -> true, (ctx, summoned) -> {});
     }
 
     /** Idem avec une condition en plus et une action sur le monstre Invoqué (Dark Mimic LV1 le marque). */
-    static EffectDefinition lvUp(String key, String next, LvTiming timing, boolean opt, EffectParts.Condition extra,
+    public static EffectDefinition lvUp(String key, String next, LvTiming timing, boolean opt, EffectParts.Condition extra,
                                  java.util.function.BiConsumer<EffectContext, CardInstance> afterSummon) {
         EffectDefinition.Builder b = EffectDefinition.builder(key, EffectType.TRIGGER).optional().specialSummons()
                 .when((ctx, e) -> faceUp(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && switch (timing) {
@@ -83,7 +83,7 @@ final class SodScriptsA {
         return ok ? ctx.state().card(chosen.uid) : null;
     }
 
-    static boolean faceUp(CardInstance c) { return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp(); }
+    public static boolean faceUp(CardInstance c) { return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp(); }
 
     /** « At the start of the Damage Step, if this card attacks a {@code faceDown ? face-down : face-up} Defense Position monster: Destroy that monster. » */
     static EffectDefinition startOfDamageStepDestroy(boolean faceDown) {
@@ -141,7 +141,8 @@ final class SodScriptsA {
         add(r, new SimpleScript(49441499L, List.of(
                 EffectDefinition.builder("spells", EffectType.CONTINUOUS).restriction(RestrictionKind.UNAFFECTED_BY_SPELLS, Filters.self()).build(),
                 lvUp("lv", "Ultimate Insect LV3", LvTiming.OWN_STANDBY, false,
-                        ctx -> !ctx.summonedThisTurn(ctx.source()) && ctx.source().turnPlaced() != ctx.state().turnNumber(), (ctx, m) -> {}))));
+                        ctx -> !ctx.summonedThisTurn(ctx.source()) && ctx.source().turnPlaced() != ctx.state().turnNumber(),
+                        (ctx, m) -> ctx.setCardCounter(m, "by_lv1", 1)))));
 
         // Horus the Black Flame Dragon LV4 — Control of this face-up card cannot switch. During the End Phase, if this card
         // destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 "Horus the
