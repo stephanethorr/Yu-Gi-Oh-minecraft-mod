@@ -70,7 +70,7 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
     @Override
     public void submit(PoseStack pose, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
         if (state.isInvisible) return;
-        if (isDisk(state.leftHandItemStack) || isDisk(state.rightHandItemStack)) return;
+        // tenu en main, il reste dessiné ici : la main ne le dessine pas (modèle vide en main, items/duel_disk.json)
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Entity entity = mc.level.getEntity(state.id);
@@ -93,5 +93,4 @@ public final class DuelDiskArmLayer extends RenderLayer<AvatarRenderState, Playe
         pose.popPose();
     }
 
-    private static boolean isDisk(ItemStack s) { return s != null && s.getItem() == YgoItems.DUEL_DISK; }
 }
