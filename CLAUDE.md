@@ -18,3 +18,6 @@ Lire `docs/ARCHITECTURE.md` avant toute modification. Résumé des règles non n
 11. Données de cartes = JSON (`docs/FORMATS.md`). Pas une carte par fichier : un fichier par extension.
 
 Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gradlew :mod:runClient`.
+12. **Longueur de conversation** : prévenir le propriétaire dès que la conversation devient longue (résumé automatique
+    du contexte, beaucoup de lots ou de gros fichiers lus) : lui dire de changer de conversation, mettre à jour
+    `docs/ROADMAP.md` (case « REPRISE ») et lui donner le message à coller dans la nouvelle conversation.
