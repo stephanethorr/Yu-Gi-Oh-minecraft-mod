@@ -87,6 +87,10 @@ Lis `CLAUDE.md` en entier (court).
   « Discard 1 card »), `RdsScriptsC.flippedFaceUp`. « Name always treated as "X" » : `Filters.hasName(c, "X")`, jamais `data.id() ==`.
 - « When Normal Summoned, no Traps can be activated » : `CANNOT_BE_ACTIVATED` + `ctx.beingNormalSummoned(ctx.source())` (`RdsScriptsA`).
   Nouvelle clé de traduction : l'ajouter à `en_us.json` ET `fr_fr.json` (avant le `}` final).
+- Coût « Tribute this card » : `EffectParts.Cost.tributeSelf()`. Magie qui cible annulée sans destruction : `NEGATE_TARGETING_SPELLS_KEEP` ; attaque rendue directe : `ctx.makeAttackDirect()` ;
+  copier un maillon : `ctx.copyResolution(link)` ; détruit → dessus du Deck : `ctx.destroyToDeckTop` ; Invocation sans Sacrifice : `MAY_SUMMON_WITHOUT_TRIBUTES`.
+  Test : `RdsBatchETest.toQuestion(d)` passe les fenêtres ET place les déclencheurs obligatoires jusqu'à la question (sinon `PlaceTrigger` au lieu de `SelectCards`).
+  Déclencheur « après le calcul » : `attacker()`/`attackTarget()` y sont VIDES → retenir le combat sur `AttackDeclared` (modèle : Big Core, `RdsScriptsE`).
 
 ## 4. Vérifier avant de pousser
 

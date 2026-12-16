@@ -116,6 +116,12 @@ public final class EffectParts {
             };
         }
 
+        /** « Tribute this card » (monstre face recto sur le Terrain, Sacrifiable), à réutiliser au lieu d'une aide privée. */
+        static Cost tributeSelf() {
+            return tributing(of(ctx -> ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
+                    ctx -> ctx.tribute(ctx.source())));
+        }
+
         /** « Pay N Life Points » (il faut en avoir plus que N), à réutiliser au lieu d'un payLp privé par extension. */
         static Cost payLp(int amount) {
             return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
@@ -370,6 +376,9 @@ public final class EffectParts {
         NEGATE_TARGETING_SPELLS,
         /** l'effet d'un Piège qui cible une carte concernée est annulé et le Piège détruit (Tyrant Dragon) */
         NEGATE_TARGETING_TRAPS,
+        /** l'effet d'une Magie qui cible une carte concernée est annulé SANS détruire la Magie ; chaque carte qui protège reçoit
+         *  +1 au compteur « spell_negated » (« Once » : Rare Metalmorph) ; la Magie = {@code ctx.resolvingLink()} (Silent Swordsman LV3) */
+        NEGATE_TARGETING_SPELLS_KEEP,
         /** un monstre concerné qui a attaqué passe en défense à la fin du Damage Step (Spear Dragon) */
         DEFENSE_AFTER_ATTACKING,
         /** le contrôleur choisit les cibles des attaques de son adversaire (Patrician of Darkness) ; filtre non utilisé */
@@ -389,6 +398,8 @@ public final class EffectParts {
         FIELD_TREATED_AS_UMI,
         /** règle de la carte elle-même : elle peut être Invoquée par Sacrifice en Sacrifiant 3 monstres (Moisture Creature) */
         MAY_TRIBUTE_THREE,
+        /** règle propre : ce monstre peut être Invoqué / Posé Normalement sans Sacrifice ; compteur « no_tribute » = 1 (Fusilier Dragon) */
+        MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
         SPECIAL_SUMMONED_ONLY_PROPERLY,
         /** les dommages de combat infligés par un monstre concerné sont traités comme des dommages d'effet (Gravekeeper's Vassal) */
@@ -471,6 +482,8 @@ public final class EffectParts {
         CONTROLLER_TAKES_NO_BATTLE_DAMAGE,
         /** le contrôleur ne subit aucun dommage (combat ou effet) infligé par une carte concernée (Hallowed Life Barrier) ; filtre testé sur la carte qui inflige */
         CONTROLLER_TAKES_NO_DAMAGE_FROM,
+        /** le contrôleur ne subit aucun dommage d'EFFET infligé par une carte concernée (Pikeru's Circle of Enchantment) ; filtre testé sur la carte qui inflige */
+        CONTROLLER_TAKES_NO_EFFECT_DAMAGE,
         /** effets des monstres concernés (face recto sur le Terrain) annulés comme par Skill Drain ; seulement via restrictThisTurn (Gorgon's Eye) */
         NEGATE_EFFECTS_THIS_TURN
     }

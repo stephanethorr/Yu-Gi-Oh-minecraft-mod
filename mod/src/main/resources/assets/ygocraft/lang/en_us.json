@@ -880,5 +880,10 @@
   "ygocraft.option.judgment_hand": "Look at your opponent's hand and discard 1 card",
   "ygocraft.option.judgment_field": "Send 1 card your opponent controls to the GY",
   "ygocraft.select.shuffle_into_deck": "Choose the card to shuffle into your Deck",
-  "ygocraft.ui.action.activate.lighten": "Lighten"
+  "ygocraft.ui.action.activate.lighten": "Lighten",
+  "ygocraft.select.deck_top_instead": "Place the destroyed monster on top of the Deck instead of the Graveyard?",
+  "ygocraft.ui.action.activate.fuh#monsters": "Monsters",
+  "ygocraft.ui.action.activate.fuh#spells": "Spells & Traps",
+  "ygocraft.ui.action.activate.fuh#discard": "Discard 2",
+  "ygocraft.ui.action.activate.fuh#draw": "Draw 2"
 }

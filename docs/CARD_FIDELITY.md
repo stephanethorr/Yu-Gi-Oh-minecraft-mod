@@ -936,7 +936,6 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
 Écarts connus (SOD) :
 
-- **Mystic Swordsman LV4** : son LV suivant (Mystic Swordsman LV6, RDS) n'est pas encore scripté ; l'évolution n'est proposée qu'une fois la carte présente.
 - **Level Up! / Graveyard in the Fourth Dimension** : un monstre « LV » = nom contenant « LV » (pas de vraie archétype dans le moteur).
 - **Muko** : ne voit pas (pas de maillon) la pioche en plus de Spirit of the Pot of Greed et la pioche différée de Super Rejuvenation.
 - **Two-Man Cell Battle, Ectoplasmer** : le maillon appartient au contrôleur de la carte (EDOPro : effet des deux côtés) ; c'est bien le joueur du tour qui choisit.
@@ -944,9 +943,9 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 - **Abyssal Designator** : Type et Attribut déclarés à la résolution (EDOPro : à l'activation).
 
 
-### Rise of Destiny — en cours (24k)
+### Rise of Destiny — 54/54 (24k)
 
-28 cartes sur 54 (lots A-D). Primitives : `EffectContext.beingNormalSummoned` (fenêtre de réponse à une Invocation Normale),
+54 cartes sur 54 (lots A-G). Primitives des lots A-D : `EffectContext.beingNormalSummoned` (fenêtre de réponse à une Invocation Normale),
 `Filters.hasName` (« This card's name is always treated as "X" »), `RdsScriptsB.DISCARD_1` (coût « Discard 1 card ») ;
 aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attributeOnField`).
 
@@ -966,7 +965,27 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 | Défausse au hasard choisie par `randomIndex`, dommages selon la carte défaussée | Thestalos the Firestorm Monarch |
 | Envoyée de la main au Cimetière (`CardMoved HAND → GRAVEYARD`) : retour au Deck | Roc from the Valley of Haze |
 | Regarder la main / les cartes posées adverses (`reveal` : ce sont ses propres cartes) | Mind Haxorz |
+| Magie qui cible annulée SANS être détruite (`NEGATE_TARGETING_SPELLS_KEEP` ; Magie = `ctx.resolvingLink()` ; compteur « spell_negated » pour « Once ») | Silent Swordsman LV3, Rare Metalmorph |
+| Détruit puis placé sur le dessus du Deck (`ctx.destroyToDeckTop`) | Mystic Swordsman LV6 |
+| Attaque rendue directe (`ctx.makeAttackDirect`) ; bonus « pendant la Damage Step » (`modifyStatsUntil … END_OF_DAMAGE_STEP`) | Astral Barrier, Covering Fire |
+| Invocation / Pose Normale sans Sacrifice (`MAY_SUMMON_WITHOUT_TRIBUTES`, compteur `DuelEngine.NO_TRIBUTE_KEY`) | Fusilier Dragon, the Dual-Mode Beast |
+| Combat retenu à la déclaration d'attaque, relu après le calcul (`IocScriptsB.afterBattle`, ou compteur posé sur `AttackDeclared`) | Harpie Lady 3, B.E.S. Big Core |
+| Interdiction d'attaquer sur plusieurs tours (`restrictUntilEndOfTurn(CANNOT_ATTACK, filtre uid+incarnation, dernier tour)`) | Harpie Lady 3 |
+| Retour du Cimetière en End Phase après une destruction au combat ; non Sacrifiable (`forbidTribute`) | Fox Fire |
+| Pièges « When » sur un changement de position (fenêtre de réponse ouverte après un changement manuel) | Tragedy |
+| Équipement qui retient son monstre (`Equipped`/`EquipMoved` → compteur, relu par `previousCardCounter`) puis se rééquipe / pioche | Flint, Necklace of Command |
+| Dommages d'effet à 0 ce tour (`CONTROLLER_TAKES_NO_EFFECT_DAMAGE`) ; dommages après chaque Piège (`isTrapCardActivation`, modèle Curse of Darkness) | Pikeru's Circle of Enchantment, Chain Burst |
+| Copie de la Magie Normale en dessous (`ctx.copyResolution(link)` : mêmes cibles, sans coût) | Serial Spell |
+| Pièges adverses verrouillés et annulés ce tour (`CANNOT_BE_ACTIVATED` + `NEGATE_EFFECTS_THIS_TURN`, filtre sur le Piège) ; « ATK devient X » (`setOriginalAtk`) | Triangle Ecstasy Spark, Mokey Mokey Smackdown |
+| Union (`MfcScripts.union`), coût « Tribute this card » (`EffectParts.Cost.tributeSelf()`) | Heavy Mech Support Platform, The Creator Incarnate |
+| Effet choisi par un autre joueur que le contrôleur (`select(joueur, …)`, joueur retenu par un écouteur) | Harpies' Hunting Ground |
+| « Apply 1 of these effects » sur une activation : une définition par option (`fuh#…`, libellés dans les langues) | Fuh-Rin-Ka-Zan |
 
 Écarts connus (RDS) :
 
 - **Eagle Eye & co.** : le verrou bloque aussi les effets des Pièges face recto, pas seulement leur activation.
+- **Fusilier Dragon** : la moitié est retirée par une aura, pas un vrai remplacement de l'ATK/DEF d'origine.
+- **Mokey Mokey Smackdown, Triangle Ecstasy Spark** : « l'ATK devient X » remplace l'ATK d'origine (les modificateurs s'ajoutent ensuite) ; Smackdown lit le propriétaire du Fée détruit, pas son contrôleur.
+- **Harpies' Hunting Ground** : la Magie/le Piège est choisi(e) à la résolution par le joueur qui a Invoqué, pas ciblé(e) à l'activation.
+- **Fox Fire** : reste non Sacrifiable s'il est remis face verso sans changer de zone.
+- **B.E.S. Big Core** : une attaque directe compte comme un combat.

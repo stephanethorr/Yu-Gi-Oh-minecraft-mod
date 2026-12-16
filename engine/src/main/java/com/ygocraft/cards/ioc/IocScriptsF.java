@@ -232,7 +232,7 @@ public final class IocScriptsF {
     private static void spellResolved(EffectContext ctx, DuelEvent e, java.util.function.IntConsumer then) {
         if (!faceUp(ctx.source())) return;
         if (e instanceof DuelEvent.ChainLinkAdded a) {
-            ctx.setCardCounter(ctx.source(), "spell_by_" + a.number(), ctx.isSpellCardActivation(a) ? 1 + a.player() : 0);
+            ctx.setCardCounter(ctx.source(), "spell_by_" + a.number(), ctx.isSpellCardActivation(a) && a.uid() != ctx.source().uid ? 1 + a.player() : 0);   // sa propre activation ne compte pas
         } else if (e instanceof DuelEvent.ChainLinkResolved res) {
             int by = ctx.cardCounter(ctx.source(), "spell_by_" + res.number());
             if (by == 0) return;

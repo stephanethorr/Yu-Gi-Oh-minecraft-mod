@@ -70,6 +70,11 @@ public final class ClientCardData {
         return englishText(id).contains("by Tributing 3 monsters");
     }
 
+    /** Fusilier Dragon : peut être Invoqué / Posé Normalement sans Sacrifice (le serveur le revérifie). */
+    public static synchronized boolean maySummonWithoutTributes(long id) {
+        return englishText(id).contains("Normal Summon/Set this card without Tributing");
+    }
+
     /** … ou en bannissant des cartes de son Cimetière (esprits de LON, Dark Necrofear) : le serveur demande lesquelles. */
     public static synchronized boolean banishingProcedure(long id) {
         String en = englishText(id);

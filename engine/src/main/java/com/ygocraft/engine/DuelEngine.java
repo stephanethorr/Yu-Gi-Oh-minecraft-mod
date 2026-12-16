@@ -334,6 +334,9 @@ public final class DuelEngine {
         int required = SummonRules.tributesRequired(effectiveLevel(c));
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
+        // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
+        boolean noTribute = required > 0 && tributeUids.isEmpty() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES);
+        if (noTribute) required = 0;
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
         if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
         int worth = 0;
@@ -368,6 +371,7 @@ public final class DuelEngine {
         c.markSummonedThisTurn();
         ps.setNormalSummonUsed(true);
         if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature
+        if (noTribute) cardCounters.put(c.uid + ":" + NO_TRIBUTE_KEY, new int[]{c.incarnation(), 1});
         if (set) {
             events.add(new DuelEvent.MonsterSet(c.uid, player));
             // l'adversaire peut répondre à la Pose (ex. Shadow of Eyes) : fenêtre ouverte seulement s'il a de quoi répondre
@@ -434,6 +438,13 @@ public final class DuelEngine {
         c.setPosition(np);
         c.markPositionChanged();
         events.add(new DuelEvent.PositionChanged(uid, np, old));
+        // l'adversaire peut répondre au changement de position (Tragedy) : fenêtre ouverte seulement s'il a de quoi répondre
+        openResponseWindow("position:" + uid);
+        if (activatable(DuelState.opponentOf(player)).isEmpty()) {
+            responseWindow = null;
+            windowPassesNeeded = 1;
+            state.setPriority(state.turnPlayer());
+        }
         return null;
     }
 
@@ -1068,6 +1079,10 @@ public final class DuelEngine {
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
+        }
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && keptSpellNegated(link)) {   // Silent Swordsman LV3, Rare Metalmorph
+            effectNegated = true;
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
         }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
@@ -2633,6 +2648,8 @@ public final class DuelEngine {
 
     /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
     static final String TRIBUTES_KEY = "~tributes";
+    /** Compteur posé sur un monstre Invoqué/Posé Normalement sans Sacrifice grâce à MAY_SUMMON_WITHOUT_TRIBUTES. */
+    public static final String NO_TRIBUTE_KEY = "no_tribute";
     /** Compteur de carte : 1 si ce monstre a été Invoqué par Sacrifice (pas Posé), tant qu'il garde son incarnation. */
     static final String TRIBUTE_SUMMONED_KEY = "~tribute_summoned";
     /** Fushioh Richie : carte en cours d'Invocation par sa procédure (la seule façon de l'Invoquer Spécialement). */
@@ -2669,7 +2686,8 @@ public final class DuelEngine {
     }
 
     private static boolean blocksDamage(EffectParts.RestrictionKind k, boolean battle) {
-        return k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_FROM || battle && k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE;
+        return k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_FROM || battle && k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE
+                || !battle && k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_EFFECT_DAMAGE;
     }
 
     /** Limite de main effective (Enervating Mist : 5 pour l'adversaire de son contrôleur). */
@@ -2861,6 +2879,28 @@ public final class DuelEngine {
             if (t != null && same && t.zone() == ZoneType.GRAVEYARD) return true;
         }
         return false;
+    }
+
+    /** Magie qui cible une carte protégée par NEGATE_TARGETING_SPELLS_KEEP : annulée sans être détruite ; marque chaque protecteur. */
+    private boolean keptSpellNegated(ChainLink link) {
+        if (!link.source().data.isSpell()) return false;
+        boolean negated = false;
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = state.card(link.targetUids().get(i));
+            boolean same = link.targetIncarnations().size() <= i || (t != null && t.incarnation() == link.targetIncarnations().get(i));
+            if (t == null || !same || !t.zone().isOnField() || !t.isFaceUp()) continue;
+            for (CardInstance src : state.allCards()) {
+                if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+                for (EffectDefinition e : effectsOf(src)) {
+                    if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.NEGATE_TARGETING_SPELLS_KEEP) continue;
+                    Ctx c = new Ctx(src, src.controller(), List.of());
+                    if (!e.restriction().affected().test(c, t)) continue;
+                    c.setCardCounter(src, "spell_negated", c.cardCounter(src, "spell_negated") + 1);
+                    negated = true;
+                }
+            }
+        }
+        return negated;
     }
 
     private boolean targetsProtectedCard(ChainLink link) {
@@ -3154,6 +3194,7 @@ public final class DuelEngine {
 
     private boolean trapsNegated(CardInstance trap) {
         if (jinzoNegates(trap)) return true;      // Jinzo
+        if (negatedThisTurnByFilter(trap)) return true;   // Triangle Ecstasy Spark (NEGATE_EFFECTS_THIS_TURN, filtre sur le Piège)
         return trap.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS
                 && negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_TRAPS);     // Metal Detector
     }
@@ -3436,6 +3477,8 @@ public final class DuelEngine {
 
         @Override public boolean destroyAndBanish(CardInstance c) { return destroyTo(c, ZoneType.BANISHED); }
 
+        @Override public boolean destroyToDeckTop(CardInstance c) { return destroyTo(c, ZoneType.DECK); }
+
         private boolean destroyTo(CardInstance c, ZoneType destination) {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
@@ -3463,7 +3506,8 @@ public final class DuelEngine {
             }
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
-            moveCard(c, destination, -1);
+            if (destination == ZoneType.DECK) moveCard(c, ZoneType.DECK, 0, c.owner);   // 0 = dessus du Deck de son propriétaire
+            else moveCard(c, destination, -1);
             // « détruite et envoyée du Terrain au Cimetière par un effet de carte contrôlé par … » (Gust, Driving Snow)
             if (c.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
@@ -4132,6 +4176,13 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean makeAttackDirect() {
+            if (pendingAttack == null || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
+            silentMutation = true;
+            pendingAttack[1] = Action.DeclareAttack.DIRECT;
+            return true;
+        }
+
         @Override public boolean canBeTributed(CardInstance c) { return tributesAllowed() && !cannotBeTributed(c, false); }
 
         @Override public void tribute(CardInstance c) {
@@ -4314,6 +4365,8 @@ public final class DuelEngine {
         }
 
         @Override public ChainLink respondingTo() { return state.chain().top(); }
+
+        @Override public ChainLink resolvingLink() { return resolving; }
 
         @Override public void negateActivation(ChainLink link) {
             if (link == null || cannotBeNegated(link.source())) return;
@@ -4530,6 +4583,14 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean copyResolution(ChainLink link) {
+            if (link == null || resolving == null) return false;
+            silentMutation = true;
+            continuation = new ChainLink(resolving.number(), link.source(), link.effect(), controller, link.speed(),
+                    link.targetUids(), link.targetIncarnations());
+            return true;
+        }
+
         @Override public boolean unionEquip(CardInstance union, CardInstance holder) {
             if (union.zone() != ZoneType.MONSTER_ZONE || !union.isFaceUp() || !canUnionEquipTo(union, holder)) return false;
             int p = union.controller();
@@ -4613,6 +4674,12 @@ public final class DuelEngine {
             CardInstance c = state.card(added.uid());
             EffectDefinition e = c == null ? null : effect(c, added.effectKey());
             return e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell();
+        }
+
+        @Override public boolean isTrapCardActivation(DuelEvent.ChainLinkAdded added) {
+            CardInstance c = state.card(added.uid());
+            EffectDefinition e = c == null ? null : effect(c, added.effectKey());
+            return e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isTrap();
         }
 
         @Override public void allowAttackAgain(CardInstance c) {

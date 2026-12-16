@@ -1037,7 +1037,9 @@ public final class DuelScreen extends Screen {
         Set<Integer> mine = new HashSet<>();
         for (CardView c : duel.view().cards())
             if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer()) mine.add(c.uid());
-        beginPick(mine, tributes, maxTributes(duel.card(handUid), tributes), chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
+        CardView card = duel.card(handUid);
+        int min = card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0 : tributes;
+        beginPick(mine, min, maxTributes(card, tributes), chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
                 : new Action.NormalSummon(handUid, chosen, zone)), Mode.TRIBUTES);
     }
 

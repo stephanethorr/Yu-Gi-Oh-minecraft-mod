@@ -193,6 +193,8 @@ public interface EffectContext {
     boolean canRetargetAttack(CardInstance newTarget);
     /** L'attaque en cours vise désormais {@code newTarget}. @return false si ce n'est pas une cible correcte */
     boolean retargetAttack(CardInstance newTarget);
+    /** L'attaque en cours devient une attaque directe (Astral Barrier). @return false hors attaque sur un monstre */
+    boolean makeAttackDirect();
     void returnToHand(CardInstance c);
 
     /** Montre une carte aux deux joueurs (information publique : événement {@code CardRevealed}). */
@@ -326,6 +328,9 @@ public interface EffectContext {
     /** Maillon auquel cet effet répond (celui juste en dessous dans la chaîne), ou null. */
     com.ygocraft.engine.chain.ChainLink respondingTo();
 
+    /** Maillon en train de se résoudre (null hors résolution). */
+    com.ygocraft.engine.chain.ChainLink resolvingLink();
+
     /** Annule l'activation de ce maillon et détruit la carte (Contre-Pièges). */
     void negateActivation(com.ygocraft.engine.chain.ChainLink link);
 
@@ -428,6 +433,9 @@ public interface EffectContext {
     /** Ce maillon ajouté est-il l'activation d'une carte Magie (pas l'effet d'une Magie déjà face recto) ? */
     boolean isSpellCardActivation(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded added);
 
+    /** Ce maillon est l'activation d'une carte Piège (Chain Burst). */
+    boolean isTrapCardActivation(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded added);
+
     /** La position de ce monstre ne peut plus être changée par son contrôleur ce tour-ci (les effets le peuvent). */
     void lockPositionThisTurn(CardInstance c);
 
@@ -497,6 +505,12 @@ public interface EffectContext {
      * @return false si elle ne peut plus être utilisée
      */
     boolean useAsOwnSpell(CardInstance spell);
+
+    /**
+     * Serial Spell : juste après ce maillon, l'effet de {@code link} (mêmes cibles, sans coût) se résout encore une fois comme
+     * l'effet de cette carte, sans nouvelle chaîne. @return false hors résolution
+     */
+    boolean copyResolution(com.ygocraft.engine.chain.ChainLink link);
 
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
@@ -620,6 +634,9 @@ public interface EffectContext {
 
     /** « Destroy that monster, and if you do, banish it » (Bottomless Trap Hole) : détruite puis bannie au lieu du Cimetière. */
     boolean destroyAndBanish(CardInstance c);
+
+    /** « Destroy that monster, and … place it on top of the Deck instead of sending it to the GY » (Mystic Swordsman LV6). */
+    boolean destroyToDeckTop(CardInstance c);
 
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);

@@ -9,16 +9,14 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : RDS lots A-D poussés (28/54, `STILL_TO_SCRIPT = 26`, fuzz RDS en place). Premier geste :
-              vérifier la CI de main. Puis lots `RdsScriptsE`… sur les 26 restantes, déjà classées :
-              E combat : Silent Swordsman LV3 + Rare Metalmorph (annuler une Magie adverse qui cible, SANS la détruire : nouvelle
-              primitive), Mystic Swordsman LV6 (détruire → dessus du Deck adverse au choix), Sasuke Samurai #4, Harpie Lady 3,
-              B.E.S. Big Core, Fox Fire, Gaia Soul, Raging Flame Sprite, Covering Fire, Astral Barrier, Tragedy, Flint, Fusilier Dragon ;
-              F dommages : Pikeru's Circle (dommages d'EFFET à 0), Chain Burst ; G Invocations/divers : The Creator, Creator Incarnate,
-              Heavy Mech Support Platform, Machine Duplication, Mokey Mokey Smackdown, Triangle Ecstasy Spark, Serial Spell,
-              Harpies' Hunting Ground (`Filters.hasName`), Necklace of Command, Fuh-Rin-Ka-Zan (clés d'option à ajouter).
+        - [ ] REPRISE (2026-12-16) : RDS finie et poussée (lots E-G : 54/54, `STILL_TO_SCRIPT = 0`, fuzz RDS et 50 duels de bots
+              verts en local ; liste conseillée déjà refaite jusqu'à RDS). Premier geste : vérifier la CI de main (dernier push).
+              Verte → supprimer cette case et 24k, puis 24l FET : import (recette « Nouvelle extension » d'AGENT_START §3 bis),
+              classer par mécanique, lots `FetScriptsA`…, `FetScriptCoverageTest`, fuzz FET.
+              Rouge → corriger d'abord (le test client `DuelScreenClientTest` ne tourne qu'en CI : surveiller Fusilier Dragon,
+              Sacrifices minimum 0 dans `DuelScreen.summon`).
               Local Windows : `YGO_GSON`/`YGO_JUNIT` (jars de `~/.m2`) puis `tools/local-test.sh`.
-        - [ ] 24k : Rise of Destiny (RDS) — lots A-D faits (28/54) ; reste : lots E-G (26 cartes), bilan
+        - [ ] 24k : Rise of Destiny (RDS) — 54/54 (lots A-G) et bilan faits ; à supprimer quand la CI est verte
         - [ ] 24l : Flaming Eternity (FET)
         - [ ] 24m : The Lost Millennium (TLM)
         - [ ] 24n : Cybernetic Revolution (CRV)
@@ -53,6 +51,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-16 : CI b3d4197 verte ; RDS lots E (combat) F (dommages) G (Invocations, divers) : 54/54 ; primitives `NEGATE_TARGETING_SPELLS_KEEP`, `makeAttackDirect`, `destroyToDeckTop`, `copyResolution`, `MAY_SUMMON_WITHOUT_TRIBUTES`, `CONTROLLER_TAKES_NO_EFFECT_DAMAGE`, `Cost.tributeSelf()`.
 - 2026-12-16 : liste conseillée refaite jusqu'à RDS (+ CED, BLS, Self-Destruct Button interdits ; Chaos Sorcerer, DMoC, Dimension Fusion limités ; Enemy Controller semi), livrée dans le mod et appliquée seule (`use_recommended`) ; règle « fin d'extension » (AGENT_START §6 bis).
 - 2026-12-16 : CI 682bd1c verte ; RDS lots A (Pièges interdits) B (défausse en coût, annulations) C (auras, Element, LV3) D (main/pioche) : 28/54, fuzz RDS ; `beingNormalSummoned`, `Filters.hasName`, `d.atk/d.onField`.
 - 2026-12-16 : CI 8272d9d verte ; Muko (`drawsCards` sur ~40 effets de pioche + invariant fuzz, `discardDrawsOf`) : SOD 53/53 ; RDS importée (24k-1) ; aides `d.handSize/graveSize`.

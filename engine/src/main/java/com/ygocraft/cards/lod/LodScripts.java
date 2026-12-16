@@ -679,7 +679,7 @@ public final class LodScripts {
 
         // Possessed Dark Soul — You can Tribute this face-up card; take control of all face-up Level 3 or lower monsters
         // your opponent currently controls.
-        add(r, SimpleScript.of(52860176L, EffectDefinition.builder("possess", EffectType.IGNITION).cost(tributeSelf())
+        add(r, SimpleScript.of(52860176L, EffectDefinition.builder("possess", EffectType.IGNITION).cost(EffectParts.Cost.tributeSelf())
                 .condition(EffectContext::controlCanChange)
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
                         .filter(m -> m.isFaceUp() && ctx.level(m) > 0 && ctx.level(m) <= 3).toList()
@@ -687,7 +687,7 @@ public final class LodScripts {
 
         // Winged Minion — Tribute this face-up card. Select 1 face-up Fiend-Type monster on the field. Increase the ATK and
         // DEF of the monster by 700 points as long as it remains face-up on the field.
-        add(r, SimpleScript.of(89258225L, EffectDefinition.builder("minion", EffectType.IGNITION).cost(tributeSelf())
+        add(r, SimpleScript.of(89258225L, EffectDefinition.builder("minion", EffectType.IGNITION).cost(EffectParts.Cost.tributeSelf())
                 .condition(ctx -> faceUpMonsters(ctx).stream().anyMatch(m -> m != ctx.source() && ctx.race(m) == MonsterRace.FIEND))
                 .resolve(ctx -> {
                     List<CardInstance> fiends = faceUpMonsters(ctx).stream().filter(m -> ctx.race(m) == MonsterRace.FIEND).toList();
@@ -785,7 +785,7 @@ public final class LodScripts {
                 .restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, (ctx, c) -> mine(ctx, c) && ctx.race(c) == MonsterRace.WARRIOR).build()));
 
         // Exiled Force — You can Tribute this card to target 1 monster on the field; destroy that target.
-        add(r, SimpleScript.of(74131780L, EffectDefinition.builder("exile", EffectType.IGNITION).cost(tributeSelf())
+        add(r, SimpleScript.of(74131780L, EffectDefinition.builder("exile", EffectType.IGNITION).cost(EffectParts.Cost.tributeSelf())
                 .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.notSelf())))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
@@ -1224,12 +1224,6 @@ public final class LodScripts {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.race(t) == race) ctx.takeControl(t, EffectContext.Until.END_OF_TURN);
                 }).build();
-    }
-
-    /** Coût « Sacrifiez cette carte (face recto) ». */
-    private static EffectParts.Cost tributeSelf() {
-        return EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
-                ctx -> ctx.tribute(ctx.source())));
     }
 
     private static List<CardInstance> knights(EffectContext ctx) {
