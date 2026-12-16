@@ -842,7 +842,7 @@ Choix et écarts connus (DCR, lot C) :
 | Face recto sur le Terrain : son contrôle ne peut pas changer (Change of Heart, etc.) | Blindly Loyal Goblin |
 | Envoyée de la main ou du Deck au Cimetière par un effet adverse : Invoquée Spécialement (position au choix) | Despair from the Dark, Fear from the Dark |
 
-Choix et écarts connus (DCR, 24g-4b-2, lots E à H) : aucun.
+Choix et écarts connus (DCR, 24g-4b-2, lots E à H) :
 
 | Règle particulière | Cartes testées |
 |---|---|
