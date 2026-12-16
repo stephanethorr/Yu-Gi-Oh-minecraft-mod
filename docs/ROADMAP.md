@@ -18,6 +18,8 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
         - [ ] Spirit Ryu sans `allowedInDamageStep` (EDOPro : effet rapide hors Damage Step), tests RealDuel + fuzz.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
+        - [ ] REPRISE (2026-12-16) : IOC lots A et B poussés (CI à vérifier : `gh run list`, corriger si rouge). Prochain : lot C ci-dessous.
+              Méthode et recettes : `docs/AGENT_START.md` §3 bis ; agent « fidélité » en parallèle : `docs/FIDELITY_AGENT.md`.
         - [ ] 24h : Invasion of Chaos (IOC) — 112 cartes, 102 à scripter (`docs/worklists/ioc.md`), données importées ; lots :
             - [x] A (poussé, CI à vérifier) : 7 monstres « Invocation Spéciale en bannissant du Cimetière » (`IocScriptsA`, `IocBatchATest`)
             - [x] B (poussé, CI à vérifier ; `IocScriptsB`, `IocBatchBTest`) : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,
