@@ -884,17 +884,26 @@ public final class MfcScripts {
      */
     public static List<EffectDefinition> union(java.util.Set<String> partners, int atk, int def, boolean inBattleOnly,
                                                boolean exclusive, EffectDefinition... more) {
+        return union((ctx, c) -> partners.contains(c.data.name()), atk, def, inBattleOnly, exclusive, more);
+    }
+
+    /**
+     * Même règle, mais le monstre à équiper est choisi par un filtre (ex. Metallizing Parasite - Lunatite : n'importe quel
+     * monstre face recto que vous contrôlez, {@link EffectParts.CardFilter#ANY}).
+     */
+    public static List<EffectDefinition> union(EffectParts.CardFilter partner, int atk, int def, boolean inBattleOnly,
+                                               boolean exclusive, EffectDefinition... more) {
         EffectParts.Cost markUsed = EffectParts.Cost.of(ctx -> !ctx.usedThisTurn("union"), ctx -> ctx.markUsedThisTurn("union"));
         List<EffectDefinition> out = new ArrayList<>(List.of(
                 EffectDefinition.builder("union_equip", EffectType.IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()
                                 && ctx.state().player(ctx.controller()).freeSpellTrapZone() >= 0)
-                        .target(Targeting.exactly(1, (ctx, c) -> partners.contains(c.data.name()) && ctx.canUnionEquipTo(ctx.source(), c)))
+                        .target(Targeting.exactly(1, (ctx, c) -> partner.test(ctx, c) && ctx.canUnionEquipTo(ctx.source(), c)))
                         .cost(markUsed)
                         .resolve(ctx -> {
                             CardInstance u = ctx.source(), t = ctx.target(0);
                             if (u.zone() != ZoneType.MONSTER_ZONE || !u.isFaceUp()) return;
-                            if (ctx.isStillValidTarget(t) && partners.contains(t.data.name())) ctx.unionEquip(u, t);
+                            if (ctx.isStillValidTarget(t) && partner.test(ctx, t)) ctx.unionEquip(u, t);
                             else ctx.sendToGraveyard(u);                    // cible partie : au Cimetière (EDOPro)
                         }).build(),
                 EffectDefinition.builder("union_unequip", EffectType.IGNITION).specialSummons()

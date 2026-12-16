@@ -364,6 +364,7 @@ public final class DuelEngine {
             }
         } else {
             SummonType type = required > 0 ? SummonType.TRIBUTE : SummonType.NORMAL;
+            if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTE_SUMMONED_KEY, new int[]{c.incarnation(), 1});   // Blast Held by a Tribute
             events.add(new DuelEvent.Summoned(c.uid, player, type));
             openResponseWindow("summon:" + c.uid);
         }
@@ -2430,6 +2431,8 @@ public final class DuelEngine {
 
     /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
     static final String TRIBUTES_KEY = "~tributes";
+    /** Compteur de carte : 1 si ce monstre a été Invoqué par Sacrifice (pas Posé), tant qu'il garde son incarnation. */
+    static final String TRIBUTE_SUMMONED_KEY = "~tribute_summoned";
     /** Fushioh Richie : carte en cours d'Invocation par sa procédure (la seule façon de l'Invoquer Spécialement). */
     private CardInstance properSummonInProgress;
 
@@ -2814,10 +2817,21 @@ public final class DuelEngine {
             if (en.getValue()[0] != monster.uid) continue;
             CardInstance eq = state.card(en.getKey());
             if (eq != null && eq.zone().isOnField() && (effectsNegated(eq)        // ou monstre insensible aux Magies (Non-Spellcasting Area)
-                    || eq.data.isSpell() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)))
+                    || ignoresSpell(eq, eq.controller(), monster)))
                 sum += atk ? en.getValue()[1] : en.getValue()[2];
         }
         return sum;
+    }
+
+    /**
+     * Le monstre ignore les effets de cette carte Magie contrôlée par {@code spellController} : insensible à toutes les
+     * Magies (Non-Spellcasting Area, Deepsea Warrior), ou seulement à celles de l'adversaire de son contrôleur
+     * (Metallizing Parasite - Lunatite).
+     */
+    private boolean ignoresSpell(CardInstance spell, int spellController, CardInstance monster) {
+        if (!spell.data.isSpell() || spell == monster) return false;
+        return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
+                || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS);
     }
 
     // ---------------------------------------------------------------- annulations (Jinzo, Imperial Order, Mystic Probe…)
@@ -2934,7 +2948,7 @@ public final class DuelEngine {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
-            if (src.data.isSpell() && src != target && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)) continue;
+            if (ignoresSpell(src, src.controller(), target)) continue;
             if (effectsNegated(src)) continue;                    // ex. Magie de Terrain sous Imperial Order
             for (EffectDefinition e : effectsOf(src)) {
                 Ctx actx = new Ctx(src, src.controller(), List.of());
@@ -3088,10 +3102,12 @@ public final class DuelEngine {
             return targetZones.get(t.uid) == t.zone();
         }
 
-        /** La cible ignore cet effet (ex. Deepsea Warrior : « unaffected by Spell effects » tant qu'Umi est sur le Terrain). */
+        /**
+         * La cible ignore cet effet (ex. Deepsea Warrior : « unaffected by Spell effects » tant qu'Umi est sur le Terrain ;
+         * Lunatite : Magies de l'adversaire seulement, d'après le joueur qui active ou applique l'effet).
+         */
         private boolean shielded(CardInstance target) {
-            return !paying && source != null && source != target && source.data.isSpell() && target.zone() == ZoneType.MONSTER_ZONE
-                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS);
+            return !paying && source != null && target.zone() == ZoneType.MONSTER_ZONE && ignoresSpell(source, controller, target);
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
@@ -3571,6 +3587,10 @@ public final class DuelEngine {
         @Override public boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned) {
             int[] t = tributedFor.get(tributed.uid);
             return t != null && t[0] == tributed.incarnation() && t[1] == summoned.uid;
+        }
+
+        @Override public boolean wasTributeSummoned(CardInstance c) {
+            return c != null && c.zone() == ZoneType.MONSTER_ZONE && cardCounter(c, TRIBUTE_SUMMONED_KEY) == 1;
         }
 
         @Override public void skipNormalDraw() { silentMutation = true; normalDrawPending = false; }

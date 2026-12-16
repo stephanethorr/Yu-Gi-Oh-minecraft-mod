@@ -519,6 +519,12 @@ public interface EffectContext {
     /** {@code tributed} a été Sacrifié pour l'Invocation Sacrifice de {@code summoned} (Skull Knight #2). */
     boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned);
 
+    /**
+     * Ce monstre, sur le Terrain, y a été Invoqué par Sacrifice (Blast Held by a Tribute) : pas Posé par Sacrifice puis
+     * Invoqué par Flip, et toujours la même « incarnation » (il n'a ni quitté le Terrain ni été remis face verso).
+     */
+    boolean wasTributeSummoned(CardInstance c);
+
     /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
     void skipNormalDraw();
 

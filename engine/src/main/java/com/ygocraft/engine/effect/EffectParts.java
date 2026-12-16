@@ -207,6 +207,11 @@ public final class EffectParts {
         SECOND_ATTACK,
         /** le monstre concerné n'est pas affecté par les effets de Magie (ex. Deepsea Warrior avec Umi) */
         UNAFFECTED_BY_SPELLS,
+        /**
+         * le monstre concerné n'est pas affecté par les effets des Magies contrôlées par l'adversaire de son contrôleur
+         * (ex. monstre équipé de Metallizing Parasite - Lunatite) ; ses propres Magies l'affectent normalement
+         */
+        UNAFFECTED_BY_OPPONENT_SPELLS,
         /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */
         CANNOT_BE_ATTACKED,
         /** les cartes concernées ne peuvent pas être CIBLÉES par des effets (un effet qui ne cible pas les touche quand même) */
