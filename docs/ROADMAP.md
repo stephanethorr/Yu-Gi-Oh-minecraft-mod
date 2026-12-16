@@ -9,14 +9,9 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : 24i AST FINI et poussé (101/101 cartes, lots A–M : `engine/.../cards/ast/AstScripts{A..M}.java`, tests
-              `AstBatch{A..M}Test`, `AstScriptCoverageTest`, fuzz et 50 duels de bots AST). Premier geste : vérifier la CI de main
-              (`gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/actions/runs?branch=main`) ; si elle est verte, SUPPRIMER `docs/worklists/ast.md`,
-              la ligne « 24i » ci-dessous et ce paragraphe, puis démarrer 24j (SOD : `gradle :tools:worklist --args="--set SOD --scaffold"`).
-              Si elle est rouge : corriger d'abord (le build de `mod/` n'existe qu'en CI). Pièges : nouvelle clé de prompt/option/libellé
-              multi-effet = ajouter en_us + fr_fr ; tout effet détruisant/défaussant doit déclarer `threatensMonsters/destroysSpellTraps/makesDiscard` ;
-              un déclencheur de Magie/Piège teste `zone().isOnField()`. Méthode : `docs/AGENT_START.md` §3 bis.
-        - [ ] 24i : Ancient Sanctuary (AST), en attente de CI verte
+        - [ ] REPRISE (2026-12-16) : 24i AST terminé (CI verte). Premier geste : vérifier la CI de main
+              (`gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/actions/runs?branch=main`), puis démarrer 24j
+              (SOD : `gradle :tools:worklist --args="--set SOD --scaffold"`). Local : `tools/local-test.sh`. Méthode : `docs/AGENT_START.md` §3 bis.
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
         lots) avec les scripts existants les plus proches (`fichier:ligne`) et le lien du script de référence EDOPro
