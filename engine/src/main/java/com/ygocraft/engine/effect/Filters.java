@@ -32,7 +32,7 @@ public final class Filters {
     }
 
     public static CardFilter setOrFaceUpSpell() {
-        return spellTrapOnField().and((ctx, c) -> !c.isFaceUp() || c.data.isSpell());
+        return spellTrapOnField().and((ctx, c) -> !c.isFaceUp() || ctx.isSpellCard(c));
     }
 
     public static CardFilter faceUpTrap() { return spellTrapOnField().and((ctx, c) -> c.isFaceUp() && c.data.isTrap()); }

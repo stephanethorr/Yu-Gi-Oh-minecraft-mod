@@ -270,7 +270,7 @@ public final class LodScripts {
         // destroyed, remove the counter instead. (Référence EDOPro : pas elle-même ; destruction par un effet.)
         add(r, spell(61844784L, EffectParts.Condition.ALWAYS,
                 Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.controller() == ctx.controller() && c.isFaceUp()
-                        && c.data.isSpell() && (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE)),
+                        && ctx.isSpellCard(c) && (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE)),
                 ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.addDestructionShield(ctx.target(0)); }));
 
         // Array of Revealing Light — Declare 1 Type of monster. Any monster of the declared Type cannot declare an attack

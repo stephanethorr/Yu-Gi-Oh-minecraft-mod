@@ -460,6 +460,8 @@ public interface EffectContext {
     boolean isUnionEquipped(CardInstance c);
 
     /** Monstre équipé par cette Union, si elle est équipée par son effet d'Union (sinon null). */
+    /** « Carte Magie » : une Magie, ou une Union équipée (EDOPro : elle prend le Type Magie Équipement). */
+    default boolean isSpellCard(CardInstance c) { return c.data.isSpell() || isUnionEquipped(c); }
     default CardInstance unionHolder(CardInstance union) { return isUnionEquipped(union) ? equippedMonster(union) : null; }
 
     /** Une Union équipée (par son effet) est déséquipée et Invoquée Spécialement. false si impossible. */
