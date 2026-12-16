@@ -9,8 +9,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : IOC terminée (102/102 cartes, lots A à D validés par la CI ; D', E, F, 6 dernières cartes et bilan 24h-6
-              poussés : CI à vérifier avec `gh run list`, corriger si rouge puis supprimer cette ligne). Prochain : 24i AST (données importées (import/ast-7),
+        - [ ] REPRISE (2026-12-16) : IOC terminée (102/102 cartes, CI verte, fidelity/travail fusionnée). Prochain : 24i AST (données importées (import/ast-7),
               worklist `docs/worklists/ast.md`), lots par mécanique comme IOC. Méthode et recettes : `docs/AGENT_START.md` §3 bis ;
               agent « fidélité » en parallèle : `docs/FIDELITY_AGENT.md`.
         - [ ] 24i : Ancient Sanctuary (AST)
