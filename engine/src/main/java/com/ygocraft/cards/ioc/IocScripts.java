@@ -13,5 +13,6 @@ public final class IocScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         IocScriptsA.register(r);
+        IocScriptsB.register(r);
     }
 }

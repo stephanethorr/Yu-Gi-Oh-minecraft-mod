@@ -20,7 +20,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [ ] 24h : Invasion of Chaos (IOC) — 112 cartes, 102 à scripter (`docs/worklists/ioc.md`), données importées ; lots :
             - [x] A (poussé, CI à vérifier) : 7 monstres « Invocation Spéciale en bannissant du Cimetière » (`IocScriptsA`, `IocBatchATest`)
-            - [ ] B : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,
+            - [x] B (poussé, CI à vérifier ; `IocScriptsB`, `IocBatchBTest`) : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,
                   Black Tyranno, Drillago, Amphibious Bugroth, Torpedo Fish, Cannonball Spear Shellfish, Mataza, Berserk Gorilla,
                   Des Kangaroo, Getsu Fuhma, Ryu Kokki, Prickle Fairy, Insect Princess, Invader of Darkness, Hyper Hammerhead)
             - [ ] C : déclencheurs LP / dégâts / Cimetière (Granadora, Burning Algae, Skull-Mark Ladybug, Bowganian, Guardian Angel Joan,

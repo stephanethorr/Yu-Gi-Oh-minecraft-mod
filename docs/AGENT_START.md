@@ -55,6 +55,9 @@ Lis `CLAUDE.md` en entier (court).
 
 - Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire
   doit déclarer `.makesDiscard()` (sinon le fuzz « défausse non déclarée » échoue) ; le fuzz le détecte seulement avec la carte dans un deck.
+- « À la fin de la Damage Step, si cette carte a combattu un monstre : … » : `IocScriptsB.afterBattle(id, clé, filtreAdversaire, action)` (retient l'adversaire à la déclaration d'attaque).
+  Test : l'adversaire doit SURVIVRE au combat (monstre en Défense avec DEF > ATK de l'attaquant). Stats/races réelles : lire `cards/<set>.json` (race en minuscules), jamais de mémoire.
+- « Tant qu'Umi est face recto » : voir `IocScriptsB.umiFaceUp` ; restrictions de combat existantes : `PIERCING`, `CAN_ATTACK_DIRECTLY`, `SECOND_ATTACK`, `MUST_ATTACK`, `CANNOT_BE_ATTACKED`, `UNAFFECTED_BY_SPELLS`, `DESTROYED_UNLESS`.
 
 ## 4. Vérifier avant de pousser
 
