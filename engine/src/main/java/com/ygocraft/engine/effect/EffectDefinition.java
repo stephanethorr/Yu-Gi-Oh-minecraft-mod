@@ -211,6 +211,10 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         }
 
         /** « Cannot be Normal Summoned/Set. Must be Special Summoned by banishing N … from your GY » (sans chaîne). */
+        /** « …by banishing 1 X and 1 Y from your GY » : un monstre par filtre. */
+        public Builder banishingEachProcedure(EffectParts.CardFilter... filters) {
+            this.summonProcedure = EffectParts.SummonProcedure.banishingEach(filters); return this;
+        }
         public Builder banishingProcedure(int count, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
         }

@@ -87,3 +87,11 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - Une nouvelle instance de carte (nouvelle incarnation) naît à chaque changement de zone : comparer des `CardInstance` mémorisées
   avant/après un déplacement ne marche pas ; relire `state().card(uid)` ou comparer les noms.
 - Un effet « Activate 1 of these effects » sur un DÉCLENCHEUR : une définition par option, clés `groupe#nom` (le moteur retire les autres).
+- Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
+  puis `git fetch origin 'refs/heads/import/*:refs/remotes/origin/import/*'` et `git checkout origin/import/<set>-<n> -- docs/worklists mod/src/main/resources/data`.
+- Nouvelle classe de scripts : `<Set>Scripts` (SCRIPTED + `registerAll`), à brancher dans `BuiltinCardScripts` ET `RealDuel` (SETS + registerAll).
+- « Invocation Spéciale en bannissant N du Cimetière » : `banishingProcedure(n, filtre)` ; « 1 X et 1 Y » : `banishingEachProcedure(f1, f2)` (modèle : `IocScriptsA`).
+- Test d'un déclencheur : OBLIGATOIRE (sans `.optional()`) = résolu tout seul, pas de `fire` ; `optional()` = `PgdBatchDTest.fire`. « Une fois par tour, 1 effet parmi 2 » :
+  `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
+- « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
+

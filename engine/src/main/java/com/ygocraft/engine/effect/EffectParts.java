@@ -539,7 +539,39 @@ public final class EffectParts {
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
-                                  int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField) {
+                                  int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
+                                  List<CardFilter> banishEach) {
+        /** Sans exigence « un de chaque » ({@code banishEach} vide). */
+        public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
+                               int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField) {
+            this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, toOpponentField, List.of());
+        }
+
+        /**
+         * « …by banishing 1 LIGHT and 1 DARK monster from your GY » : un monstre par filtre, tous différents (Chaos Emperor
+         * Dragon, Black Luster Soldier…). Les cartes sont demandées ensuite, la sélection est validée par {@link #eachMatched}.
+         */
+        public static SummonProcedure banishingEach(CardFilter... filters) {
+            CardFilter any = (ctx, c) -> { for (CardFilter f : filters) if (f.test(ctx, c)) return true; return false; };
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, filters.length, any, false, false, List.of(filters));
+        }
+
+        /** Les cartes {@code chosen} peuvent-elles remplir chacune un filtre {@code banishEach} (un par carte) ? */
+        public boolean eachMatched(EffectContext ctx, List<CardInstance> chosen) {
+            return banishEach.isEmpty() || assign(ctx, chosen, 0, new boolean[chosen.size()]);
+        }
+
+        private boolean assign(EffectContext ctx, List<CardInstance> chosen, int i, boolean[] used) {
+            if (i == banishEach.size()) return true;
+            for (int k = 0; k < chosen.size(); k++)
+                if (!used[k] && banishEach.get(i).test(ctx, chosen.get(k))) {
+                    used[k] = true;
+                    if (assign(ctx, chosen, i + 1, used)) return true;
+                    used[k] = false;
+                }
+            return false;
+        }
+
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                int banishCount, CardFilter banishFilter, boolean selectsMaterials) {
             this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, false);

@@ -582,6 +582,7 @@ public final class DuelEngine {
         // (avec Spirit Elimination, les monstres bannis du Terrain libèrent leur zone)
         if (state.player(player).freeMonsterZone() < 0 && options.stream().noneMatch(c -> c.zone() == ZoneType.MONSTER_ZONE)) return E_NO_ZONE;
         if (!canPayHandTax(player)) return E_HAND_TAX;
+        if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), proc.banishCount(), proc.banishCount());
@@ -1294,6 +1295,8 @@ public final class DuelEngine {
         }
         if (pendingBanishProcedureUid >= 0) {                 // cartes bannies pour Invoquer ce monstre depuis la main
             CardInstance m = state.card(pendingBanishProcedureUid);
+            var proc = summonProcedureOf(m.data);
+            if (!proc.eachMatched(new Ctx(m, player, List.of()), uids.stream().map(state::card).toList())) { pendingSelect = s; return E_BAD_SELECTION; }
             pendingBanishProcedureUid = -1;
             payHandTax(player);
             for (int uid : uids) moveCard(state.card(uid), ZoneType.BANISHED, -1);

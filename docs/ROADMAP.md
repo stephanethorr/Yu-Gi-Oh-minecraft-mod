@@ -18,7 +18,17 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
         - [ ] 24g : Dark Crisis (DCR) — 106 cartes, 98 à scripter (liste : `docs/worklists/dcr.md`), découpée :
             - [ ] REPRISE (2026-12-16) : DCR entièrement scriptée + bilan 24g-6 poussés. Vérifier la CI du dernier push ; si verte,
                   SUPPRIMER la case 24g (+ ce journal si besoin) puis passer à 24h (IOC), sinon corriger.
-        - [ ] 24h : Invasion of Chaos (IOC)
+        - [ ] 24h : Invasion of Chaos (IOC) — 112 cartes, 102 à scripter (`docs/worklists/ioc.md`), données importées ; lots :
+            - [x] A (poussé, CI à vérifier) : 7 monstres « Invocation Spéciale en bannissant du Cimetière » (`IocScriptsA`, `IocBatchATest`)
+            - [ ] B : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,
+                  Black Tyranno, Drillago, Amphibious Bugroth, Torpedo Fish, Cannonball Spear Shellfish, Mataza, Berserk Gorilla,
+                  Des Kangaroo, Getsu Fuhma, Ryu Kokki, Prickle Fairy, Insect Princess, Invader of Darkness, Hyper Hammerhead)
+            - [ ] C : déclencheurs LP / dégâts / Cimetière (Granadora, Burning Algae, Skull-Mark Ladybug, Bowganian, Guardian Angel Joan,
+                  Balloon Lizard, Sasuke Samurai #3, Strike Ninja, Freed the Brave Wanderer, Chaos Necromancer, Gren Maju, Chaosrider Gustaph)
+            - [ ] D : Invocations / recherches / FLIP (Sacred Crane, Don Turtle, Pinch Hopper, Lord Poison, Thing in the Crater, Manju,
+                  Lekunga, Coach Goblin, Chopman, D.D. Scout Plane, Crimson Ninja, Gale Lizard, Witch Doctor of Chaos, Orca, Levia-Dragon)
+            - [ ] E : Magies (continues, équipement, normales, Rituel, Jeu-Rapide : liste dans le worklist, grouper par mécanique)
+            - [ ] F : Pièges (continus, contre, normaux) ; puis bilan 24h-6 (couverture `IocScriptCoverageTest`, 50 duels, fuzz, CARD_FIDELITY, banlist)
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
