@@ -6,7 +6,7 @@
     {
       "id": 13179332,
       "set_number": "SOD-EN001",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Charcoal Inpachi",
         "fr": "Charbon d'Inpachi"
@@ -102,7 +102,7 @@
     {
       "id": 49441499,
       "set_number": "SOD-EN005",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Ultimate Insect LV1",
         "fr": "Insecte Ultime LV1"
@@ -126,7 +126,7 @@
     {
       "id": 75830094,
       "set_number": "SOD-EN006",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Horus the Black Flame Dragon LV4",
         "fr": "Horus Dragon de la Flamme Noire LV4"
@@ -150,7 +150,7 @@
     {
       "id": 11224103,
       "set_number": "SOD-EN007",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Horus the Black Flame Dragon LV6",
         "fr": "Horus Dragon de la Flamme Noire LV6"
@@ -174,7 +174,7 @@
     {
       "id": 48229808,
       "set_number": "SOD-EN008",
-      "rarity": "ultimate_rare",
+      "rarity": "ultra_rare",
       "name": {
         "en": "Horus the Black Flame Dragon LV8",
         "fr": "Horus Dragon de la Flamme Noire LV8"
@@ -224,7 +224,7 @@
     {
       "id": 1102515,
       "set_number": "SOD-EN010",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Dark Mimic LV3",
         "fr": "Imitateur des Ténèbres LV3"
@@ -248,7 +248,7 @@
     {
       "id": 47507260,
       "set_number": "SOD-EN011",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Mystic Swordsman LV2",
         "fr": "Spadassin Mystique LV2"
@@ -272,7 +272,7 @@
     {
       "id": 74591968,
       "set_number": "SOD-EN012",
-      "rarity": "ultimate_rare",
+      "rarity": "ultra_rare",
       "name": {
         "en": "Mystic Swordsman LV4",
         "fr": "Spadassin Mystique LV4"
@@ -320,7 +320,7 @@
     {
       "id": 46384672,
       "set_number": "SOD-EN014",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Armed Dragon LV5",
         "fr": "Dragon Armé LV5"
@@ -344,7 +344,7 @@
     {
       "id": 73879377,
       "set_number": "SOD-EN015",
-      "rarity": "ultimate_rare",
+      "rarity": "ultra_rare",
       "name": {
         "en": "Armed Dragon LV7",
         "fr": "Dragon Armé LV7"
@@ -440,7 +440,7 @@
     {
       "id": 4041838,
       "set_number": "SOD-EN019",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Ninja Grandmaster Sasuke",
         "fr": "Maestro Ninja Sasuke"
@@ -464,7 +464,7 @@
     {
       "id": 31440542,
       "set_number": "SOD-EN020",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Rafflesia Seduction",
         "fr": "Rafflesia Séductrice"
@@ -514,7 +514,7 @@
     {
       "id": 4929256,
       "set_number": "SOD-EN022",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Mobius the Frost Monarch",
         "fr": "Mobius le Monarque de Glace"
@@ -634,7 +634,7 @@
     {
       "id": 66690411,
       "set_number": "SOD-EN027",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Mind on Air",
         "fr": "Élévation de l'Esprit"
@@ -782,7 +782,7 @@
     {
       "id": 64751286,
       "set_number": "SOD-EN033",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Penumbral Soldier Lady",
         "fr": "Pénombre Femme Soldat"
@@ -806,7 +806,7 @@
     {
       "id": 90140980,
       "set_number": "SOD-EN034",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Ojama King",
         "fr": "Ojama Roi"
@@ -835,7 +835,7 @@
     {
       "id": 27134689,
       "set_number": "SOD-EN035",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Master of Oz",
         "fr": "Maître d'Oz"
@@ -909,7 +909,7 @@
     {
       "id": 26412047,
       "set_number": "SOD-EN038",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Hammer Shot",
         "fr": "Coup du Marteau"
@@ -981,7 +981,7 @@
     {
       "id": 52684508,
       "set_number": "SOD-EN042",
-      "rarity": "ultimate_rare",
+      "rarity": "ultra_rare",
       "name": {
         "en": "Inferno Fire Blast",
         "fr": "Souffle du Feu de l'Enfer"
@@ -999,7 +999,7 @@
     {
       "id": 97342942,
       "set_number": "SOD-EN043",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Ectoplasmer",
         "fr": "Ectoplasmer"
@@ -1141,7 +1141,7 @@
     {
       "id": 53239672,
       "set_number": "SOD-EN051",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Spirit Barrier",
         "fr": "Barrière Spirituelle"
@@ -1177,7 +1177,7 @@
     {
       "id": 26022485,
       "set_number": "SOD-EN053",
-      "rarity": "ultimate_rare",
+      "rarity": "rare",
       "name": {
         "en": "Enervating Mist",
         "fr": "Brouillard Érosif"
@@ -1213,7 +1213,7 @@
     {
       "id": 89405199,
       "set_number": "SOD-EN055",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Greed",
         "fr": "Avidité"
@@ -1249,7 +1249,7 @@
     {
       "id": 80863132,
       "set_number": "SOD-EN057",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Muko",
         "fr": "Invalidité"
@@ -1303,7 +1303,7 @@
     {
       "id": 88789641,
       "set_number": "SOD-EN060",
-      "rarity": "ultimate_rare",
+      "rarity": "super_rare",
       "name": {
         "en": "Hallowed Life Barrier",
         "fr": "Barrière Mystique de Vie"

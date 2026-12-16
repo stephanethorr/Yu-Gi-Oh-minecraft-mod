@@ -11,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -189,6 +190,11 @@ public final class YgoprodeckConverter {
         return out;
     }
 
+    /** Ultimate / Ghost / Starlight : versions de luxe d'une carte déjà imprimée autrement (SOD) ; gardées seulement si seules. */
+    static int rank(String rarity) {
+        return Set.of("ultimate_rare", "ghost_rare", "starlight_rare").contains(rarity) ? -1 : RARITY_ORDER.indexOf(rarity);
+    }
+
     /** Impression de la carte dans CETTE extension (la plus rare si plusieurs). */
     static JsonObject printing(JsonObject api, String setName, String setCode, List<String> warnings) {
         JsonObject best = null;
@@ -196,8 +202,7 @@ public final class YgoprodeckConverter {
             JsonObject p = e.getAsJsonObject();
             boolean same = setName.equalsIgnoreCase(str(p, "set_name", "")) || str(p, "set_code", "").startsWith(setCode + "-");
             if (!same) continue;
-            if (best == null || RARITY_ORDER.indexOf(rarity(str(p, "set_rarity", "Common")))
-                    > RARITY_ORDER.indexOf(rarity(str(best, "set_rarity", "Common")))) best = p;
+            if (best == null || rank(rarity(str(p, "set_rarity", "Common"))) > rank(rarity(str(best, "set_rarity", "Common")))) best = p;
         }
         if (best == null) warnings.add("pas d'impression dans " + setCode + " : " + api.get("name").getAsString());
         return best;

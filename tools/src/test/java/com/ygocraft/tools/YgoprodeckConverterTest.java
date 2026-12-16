@@ -72,6 +72,12 @@ class YgoprodeckConverterTest {
     }
 
     @Test
+    void luxuryPrintsLoseToTheRegularPrintOfTheSameSet() {        // SOD : chaque carte rare a aussi une version Ultimate Rare
+        assertTrue(YgoprodeckConverter.rank("super_rare") > YgoprodeckConverter.rank("ultimate_rare"));
+        assertTrue(YgoprodeckConverter.rank("common") > YgoprodeckConverter.rank("ghost_rare"));
+    }
+
+    @Test
     void extraDeckPendulumSpellAndTrapFieldsAreMapped() throws Exception {
         Map<Long, CardData> cards = parsed(convert());
         CardData fusion = cards.get(45231177L);
