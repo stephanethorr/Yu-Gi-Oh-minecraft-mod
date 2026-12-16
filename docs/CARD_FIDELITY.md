@@ -106,8 +106,8 @@ retourne dans le Deck ne fait plus planter le duel.
 
 - **Magical Hats** : les cartes cachées n'ont ni Type, ni Attribut, ni Niveau officiels ; le moteur leur donne
   DARK / Magicien / Niveau 1. Leur Invocation n'ouvre pas de réponse à une Invocation.
-- **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck. Son Invocation passe par un effet
-  déclenché, auquel on peut répondre.
+- **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck (EDOPro : `ReverseInDeck`, affichage seul) ;
+  son Invocation passe par un effet déclenché auquel on peut répondre, comme EDOPro.
 - **Prohibition** : choix conforme — un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer
   d'effet portant ce nom (EDOPro : seules les cartes restées sur le Terrain depuis l'activation échappent à l'interdiction).
 
@@ -274,13 +274,7 @@ Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngin
 | Attaque chaque monstre adverse une fois, pas d'attaque directe ensuite | Asura Priest |
 | Change la position d'un monstre adverse (optionnel, cible) quand il est Invoqué Normalement ou retourné | Otohime |
 | Au début de la prochaine Draw Phase adverse, avant la pioche : toute la main défaussée (sans chaîne) | Hino-Kagu-Tsuchi |
-| Au début de votre prochaine Draw Phase : regarde la carte du dessus, la laisse ou la met en dessous | Maharaghi |
-
-Écarts connus (LOD, lot D) :
-
-- **Maharaghi** : le regard du dessus du Deck passe par un déclencheur (chaîne), alors qu'EDOPro l'applique sans chaîne
-  (il demande deux choix, que le moteur ne sait poser qu'en résolvant un maillon) ; l'effet différé est perdu si la carte
-  a été renvoyée dans le Deck entre-temps.
+| Au début de votre prochaine Draw Phase : regarde la carte du dessus, la laisse ou la met en dessous (sans chaîne, deux questions posées hors maillon : `beforeNextDraw` + `runPreDrawHooks` ; acquis même si la carte part) | Maharaghi |
 
 Bilan LOD (24d-6) : toutes les cartes à effet ont un script (`LodScriptCoverageTest`) ; chaque script reprend le texte
 de la carte en commentaire, et les tableaux ci-dessus listent ce qui est vérifié par un scénario. 50 duels de bots avec
@@ -402,10 +396,6 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
   Piège déjà face recto.
 - **A Man with Wdjat** : le texte « select » cible (règle des anciens textes) ; rien ne se passe sans carte Posée adverse.
 - **Spirit Reaper** : retourné face verso par l'effet qui le ciblait (Book of Moon), il n'est pas détruit.
-
-Écarts connus (PGD) :
-
-- **Question** (lot A) : l'adversaire n'est pas empêché de regarder les Cimetières pendant sa réponse.
 
 # Magician's Force (MFC) — terminée (étape 24f)
 
@@ -576,11 +566,10 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 
 - **Des Dendle** : « destroys 1 of your opponent's monsters » = au combat.
 
-Écarts connus (MFC, Unions) :
-
-- Avec plusieurs Unions qui protègent le même monstre, la première trouvée est détruite (le joueur ne choisit pas).
-- Les effets qui ne voient qu'une « Carte Magie » face recto par son type (pas par sa zone) ne voient pas une Union
-  équipée ; ceux qui visent les zones Magie/Piège (Mystical Space Typhoon, Heavy Storm…) la voient.
+Unions (`FidGapsBTest`) : plusieurs Unions qui protègent le même monstre → son contrôleur choisit celle détruite à la place
+(`equipSubstitutes`, question avant le calcul de dommages ou au début de la résolution) ; une Union équipée est une « Carte
+Magie » pour les filtres (`EffectContext.isSpellCard`, utilisé par `Filters.setOrFaceUpSpell`, Armed Ninja, Mask of Dispel,
+Magic Reflector). Question : les Cimetières sont masqués dans `viewFor` du joueur qui répond.
 
 Cartes autour des Unions (24f-4-bis) : `MfcUnionBisTest` (9 scénarios `RealDuel`) ; fuzz Union élargi à ces 4 cartes.
 Scripts de référence EDOPro relus.
@@ -686,7 +675,6 @@ Lot E' (24f-6-bis, 8 monstres à mécanique nouvelle) : `MfcBatchEBisTest` (7 sc
 
 Choix et écarts connus (MFC, lot E') :
 
-- **Neko Mane King** : les déclencheurs en attente quand le tour passe à l'End Phase restent à placer ensuite.
 - **Magical Scientist** : choix conforme — la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être
   ressuscitée) : EDOPro l'Invoque Spécialement sans procédure.
 
