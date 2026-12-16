@@ -101,7 +101,7 @@ public final class DcrScriptsF {
 
         // Cyber Raider — If this card is Summoned: Activate 1 of these effects. ● Target 1 Equip Card on the field; destroy
         // that target. ● Target 1 Equip Card on the field; equip that target to this card. (« Equip Card » : Magie
-        // d'Équipement face recto équipée à un monstre.)
+        // d'Équipement face recto équipée à un monstre, ou Union équipée.)
         add(r, new SimpleScript(39978267L, List.of(
                 EffectDefinition.builder("raider#destroy", EffectType.TRIGGER).optional().destroysTargets()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
@@ -206,7 +206,8 @@ public final class DcrScriptsF {
     }
 
     private static boolean equipOnField(EffectContext ctx, CardInstance c) {
-        return c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.isSpell() && c.data.spellType() == SpellType.EQUIP
+        // une Union équipée est une carte d'Équipement (EDOPro : elle devient TYPE_EQUIP) : ciblable aussi
+        return c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && (c.data.isSpell() && c.data.spellType() == SpellType.EQUIP || c.data.isMonster())
                 && ctx.equippedMonster(c) != null;
     }
 

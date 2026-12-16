@@ -883,6 +883,7 @@ public final class PgdScripts {
                     int before = me.lifePoints();
                     ctx.inflictDamage(ctx.controller(), original);
                     int taken = before - me.lifePoints();
+                    ctx.then();
                     if (taken > 0 && me.lifePoints() > 0) ctx.inflictDamage(ctx.opponent(), taken);
                 }).threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
@@ -995,6 +996,7 @@ public final class PgdScripts {
                 if (c.zone() == ZoneType.DECK) returned++;
             }
             ctx.shuffleDeck(ctx.opponent());
+            ctx.then();
             ctx.draw(ctx.opponent(), returned);
         }));
 

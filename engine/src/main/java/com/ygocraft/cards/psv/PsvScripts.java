@@ -367,6 +367,7 @@ public final class PsvScripts {
                     List<CardInstance> toSet = settable.isEmpty() ? List.of()
                             : ctx.select("ygocraft.select.set_from_hand", settable, 0, 1);   // « you can » : 0 ou 1
                     if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0));
+                    ctx.then();
                     toSet.forEach(ctx::setFromHand);
                 }).build()).destroysTargets("activate"));
         // Premature Burial — Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon
@@ -488,6 +489,7 @@ public final class PsvScripts {
                 ctx.sendToDeckTop(m);
             }
             for (int p = 0; p < 2; p++) ctx.shuffleDeck(p);
+            ctx.then();
             for (int p = 0; p < 2; p++) {
                 List<CardInstance> deck = ctx.state().player(p).deck();
                 List<CardInstance> excavated = new ArrayList<>();
@@ -569,6 +571,7 @@ public final class PsvScripts {
             CardInstance t = ctx.target(0);
             // détruite ET bannie directement : jamais au Cimetière (Sangan, Witch of the Black Forest ne se déclenchent pas)
             if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroyAndBanish(t)) return;
+            ctx.then();
             if (t.data.isMonster() && t.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)) banishFromDecks(ctx, t.data.name());
         }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
         // Nobleman of Extermination — Target 1 Set Spell/Trap on the field; destroy that target, and if you do, banish it,
@@ -581,6 +584,7 @@ public final class PsvScripts {
                     CardInstance t = ctx.target(0);
                     // détruite ET bannie directement : jamais au Cimetière (Sangan, Witch of the Black Forest ne se déclenchent pas)
                     if (!ctx.isStillValidTarget(t) || t.isFaceUp() || !ctx.destroyAndBanish(t)) return;
+                    ctx.then();
                     if (t.data.isTrap()) banishFromDecks(ctx, t.data.name());
                 }).build()).destroysTargets("activate"));
         // The Shallow Grave — Each player targets 1 monster in their own GY; each player Special Summons the target from

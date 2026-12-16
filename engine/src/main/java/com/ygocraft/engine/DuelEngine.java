@@ -82,6 +82,7 @@ public final class DuelEngine {
     private final SplittableRandom rng;
 
     private final List<DuelEvent> events = new ArrayList<>();
+    private final java.util.TreeSet<Integer> stepBreaks = new java.util.TreeSet<>();   // « A, then B » : indices (dans events) où commence l'étape suivante
     private int triggerScan;                                          // événements déjà examinés par collectTriggers
     private List<DuelEvent> recentEvents = List.of();
     private String responseWindow;            // null = pas de fenêtre ouverte
@@ -171,6 +172,7 @@ public final class DuelEngine {
     public List<DuelEvent> startTag(List<DuelDeck> team0, List<DuelDeck> team1, int firstPlayer) {
         if (team0.size() != 2 || team1.size() != 2) throw new IllegalArgumentException("2 Decks par équipe");
         events.clear();
+        stepBreaks.clear();
         triggerScan = 0;
         tag = true;
         state.enableTagDuel();
@@ -201,6 +203,7 @@ public final class DuelEngine {
 
     public List<DuelEvent> start(DuelDeck deck0, DuelDeck deck1, int firstPlayer) {
         events.clear();
+        stepBreaks.clear();
         triggerScan = 0;
         DuelDeck[] decks = {deck0, deck1};
         for (int p = 0; p < 2; p++) {
@@ -261,6 +264,7 @@ public final class DuelEngine {
         if (pendingSelect != null && !(action instanceof Action.Select) && !(action instanceof Action.Surrender))
             return SubmitResult.rejected(E_CHAIN_OPEN, pendingDecision());
         events.clear();
+        stepBreaks.clear();
         triggerScan = 0;
         boolean inMain1 = state.phase() == Phase.MAIN1;
         boolean startOfMain1 = mainPhase1Untouched;
@@ -283,6 +287,7 @@ public final class DuelEngine {
         };
         if (error != null) {
             events.clear();
+            stepBreaks.clear();
             triggerScan = 0;
             return SubmitResult.rejected(error, pendingDecision());
         }
@@ -1038,9 +1043,11 @@ public final class DuelEngine {
                     rctx.eventsAtStart = events.size();            // le dé de protection n'empêche pas une question de l'effet (Bark of Dark Ruler)
                     e.resolution().resolve(rctx);
                 }
-                if (rctx.then != null)                    // « …, then … » : suite résolue juste après, avec ses propres choix
+                if (rctx.then != null) {                  // « …, then … » : suite résolue juste après, avec ses propres choix
+                    stepBreaks.add(events.size());
                     continuation = new ChainLink(link.number(), src, EffectDefinition.builder(e.key(), e.type()).resolve(rctx.then).build(),
                             link.controller(), link.speed(), link.targetUids(), link.targetIncarnations());
+                }
             } catch (NeedSelection n) {
                 pendingSelect = n.request;
                 return false;
@@ -1521,6 +1528,9 @@ public final class DuelEngine {
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
         flow = Flow.ATTACK;
         openResponseWindow("attack:" + attackerUid);
+        state.setPriority(player);                                       // EDOPro : le joueur du tour a la priorité d'abord (Spirit Ryu)
+        if (activatable(player).isEmpty()) state.setPriority(DuelState.opponentOf(player));
+        else windowPassesNeeded = 2;                                     // lui, puis l'adversaire
         return null;
     }
 
@@ -1938,7 +1948,7 @@ public final class DuelEngine {
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 boolean fired = false;
                 for (int i = 0; i < happened.size() && !fired; i++)
-                    fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i));
+                    fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i, triggerScan - happened.size()));
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
                 pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
                 queued.add(c.uid + ":" + e.key());
@@ -1956,9 +1966,13 @@ public final class DuelEngine {
      * ensuite, un effet a été activé (l'événement était un coût), un monstre a été Invoqué (Sacrifice pour une
      * Invocation) ou un autre maillon de la même chaîne s'est résolu. « Si … » ne manque jamais son moment.
      */
-    private static boolean missedTiming(List<DuelEvent> happened, int index) {
+    private boolean missedTiming(List<DuelEvent> happened, int index, int base) {
         int resolvedAfter = 0;
-        for (DuelEvent ev : happened.subList(index + 1, happened.size())) {
+        Integer nextBreak = stepBreaks.higher(base + index);      // « A, then B » : B (étape suivante) fait manquer le moment de A
+        for (int j = index + 1; j < happened.size(); j++) {
+            DuelEvent ev = happened.get(j);
+            if (ev instanceof DuelEvent.ChainLinkResolved) nextBreak = null;     // l'étape B s'arrête avec la résolution du maillon
+            else if (nextBreak != null && base + j >= nextBreak) return true;
             if (ev instanceof DuelEvent.ChainLinkAdded || ev instanceof DuelEvent.Summoned) return true;
             // le 1er « maillon résolu » est celui de l'effet qui a causé l'événement ; un 2e = autre chose s'est passé après
             if (ev instanceof DuelEvent.ChainLinkResolved r && !r.fizzled() && ++resolvedAfter > 1) return true;
@@ -2817,6 +2831,7 @@ public final class DuelEngine {
     private List<DuelEvent> flush() {
         List<DuelEvent> out = List.copyOf(events);
         events.clear();
+        stepBreaks.clear();
         triggerScan = 0;
         return out;
     }
@@ -4313,6 +4328,8 @@ public final class DuelEngine {
         private EffectParts.Resolution then;
 
         @Override public void andThen(EffectParts.Resolution next) { then = next; }
+
+        @Override public void then() { stepBreaks.add(events.size()); }
 
         @Override public void endPhaseNow() { silentMutation = true; endPhaseNow = true; }
 

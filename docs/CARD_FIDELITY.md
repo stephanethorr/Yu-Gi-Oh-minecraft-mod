@@ -72,9 +72,10 @@ Corrigé : coûts comptés comme des effets ; défausse confondue avec l'envoi d
 Swords of Revealing Light et Équipements sans monstre (détruits, plus seulement envoyés) ; « When … you can » appliqué
 (recruteurs, Senju, Sonic Bird, Axe of Despair, Malevolent Nuzzler, Yado Karu, Drill Bug).
 
-Écart connu : à l'intérieur d'UN même effet, le moteur ne distingue pas « A, then B » (B peut faire manquer le moment
-de A) de « A, and B » (simultanés) ; il les traite comme simultanés. Même limite si la chaîne s'arrête pour un choix.
-Gros chantier moteur : case « écart » 0a de `docs/ROADMAP.md`.
+« A, then B » : `EffectContext.then()` marque la frontière d'étape ; B fait manquer son moment à un « When … : you can » déclenché par A
+(« and » : pas d'appel). Branché sur Cyber Jar, Morphing Jar #2, Fiber Jar, Upstart Goblin, Dust Tornado, Nobleman of Crossout /
+Extermination, De-Fusion, Mysterious Guard, Ring of Destruction, Disturbance Strategy, Dragged Down into the Grave ;
+`WordingRulesTest.thenStepMakesAWhenTriggerMissItsTiming`.
 
 # Pharaoh's Servant (PSV) — audit du 2026-12-01 (étape 24b)
 
@@ -256,8 +257,8 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
 - **Lesser Fiend, Shadow Tamer** : corrigé le 2026-12-10 — « always treated as an "Archfiend" card » est lu par
   Archfiend's Roar (`Filters.isArchetype` : Summoned Skull, Lesser Fiend, Fiend Skull Dragon, Beast of Talwar…) ;
   `FidelityGapsTest`.
-- **Spirit Ryu** : aussi utilisable au début du Damage Step, le joueur du tour n'ayant pas la priorité juste après sa
-  propre déclaration d'attaque dans ce moteur (case « écart » 0b de `docs/ROADMAP.md`).
+- **Spirit Ryu** : corrigé — le joueur du tour a la priorité d'abord après sa déclaration d'attaque (puis l'adversaire) ;
+  plus utilisable dans le Damage Step (`FidPriorityTest`).
 - **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
   (pas de question).
 
@@ -901,8 +902,8 @@ Choix et écarts connus (DCR, 24g-4b-2, lots E à H) :
 | Maju Garzett : l'ATK d'origine est fixée à l'Invocation par Sacrifice (somme des ATK d'origine des 2 Sacrifiés ; Great Maju : le double de l'ATK d'origine du Sacrifié) | Maju Garzett, Great Maju Garzett |
 | Different Dimension Dragon : indestructible par les effets de Magie/Piège qui ne le ciblent pas, et au combat contre un monstre d'ATK ≤ 1900 (ATK actuelle) | Different Dimension Dragon |
 | Un déclencheur « Activate 1 of these effects » = un déclencheur par option (clé `groupe#nom`) ; en activer un retire les autres de la carte | Dark Scorpion x3, Cyber Raider |
-| Cyber Raider : « Equip Card » = Magie d'Équipement face recto équipée à un monstre (les Unions équipées ne sont pas ciblables) | Cyber Raider |
-| D.D. Warrior Lady : le moteur détruit les monstres du combat avant de relever les déclencheurs ; le monstre adverse est retenu à la déclaration d'attaque et banni même s'il est déjà au Cimetière (Lady aussi si elle y est). Écart : les effets « envoyé au Cimetière par le combat » du monstre adverse ont pu se déclencher | D.D. Warrior Lady |
+| Cyber Raider : « Equip Card » = Magie d'Équipement face recto équipée à un monstre, ou Union équipée (`FidUnionTest`) | Cyber Raider |
+| D.D. Warrior Lady : le moteur détruit les monstres du combat avant de relever les déclencheurs ; le monstre adverse est retenu à la déclaration d'attaque et banni même s'il est déjà au Cimetière (Lady aussi si elle y est). Les effets « envoyé au Cimetière par le combat » du monstre adverse se déclenchent aussi (règle : il y est déjà quand Lady se déclenche, les deux vont dans la même chaîne) | D.D. Warrior Lady |
 | Reflect Bounder : déclencheur avant le calcul des dommages (monstre face recto en Attaque au moment de l'attaque), puis destruction après le calcul | Reflect Bounder |
 | Sasuke Samurai #2 : aucune Magie/Piège ne peut être activée (carte ou effet) jusqu'à l'End Phase ; les effets déjà sur le Terrain continuent | Sasuke Samurai #2 |
 | Goblin of Greed : bloque les coûts « défausser » déclarés par `Cost.choose("ygocraft.select.discard_cost")` et les 3 monstres qui se défaussent eux-mêmes ; un nouveau coût de défausse doit passer par là | Goblin of Greed |
@@ -919,4 +920,4 @@ Bilan DCR (24g-6) : `DcrScriptCoverageTest` (toutes les cartes à effet ont un s
 (`LobDataAndBotTest`) et 150 duels aléatoires avec des decks 100 % DCR (`FocusFuzzTest`) sans erreur moteur. Deux bugs
 moteur trouvés et corrigés : une question posée par un effet adverse après le dé de protection d'un Archfiend (Bark of Dark
 Ruler), et un monstre déjà parti du Terrain pendant le combat (calcul de dommages). Liste conseillée : Skill Drain et
-Sasuke Samurai #2 limitées, Ojama Trio semi-limitée. Écarts DCR encore ouverts : D.D. Warrior Lady, Cyber Raider (ci-dessus).
+Sasuke Samurai #2 limitées, Ojama Trio semi-limitée. Plus d'écart DCR connu sur D.D. Warrior Lady ni Cyber Raider.
