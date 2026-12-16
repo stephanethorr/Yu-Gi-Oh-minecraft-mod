@@ -180,11 +180,6 @@ Machine est reportée aux monstres Spirit (24d-4/5).
 
 Écarts connus (LOD, lot A) :
 
-- **A Legendary Ocean** : corrigé le 2026-12-09 — tous les scripts lisent le Niveau actuel en main et sur le Terrain
-  (`EffectContext.level`) : Rituels (`MaterialRules.ritual` avec les Niveaux actuels), Gravity Bind, 4-Starred Ladybug of
-  Doom, Insect Imitation, Skull Lair, Blind Destruction, Marauding Captain… (Demotion et Cost Down aussi).
-- **Super Rejuvenation** : corrigé le 2026-12-09 — activée pendant l'End Phase, elle fait piocher à la fin de celle-ci
-  (EDOPro).
 - **Spring of Rebirth** : choix conforme — détruite par le même effet qui renvoie un monstre (A Wingbeat of Giant
   Dragon), elle ne se déclenche pas : elle n'est plus sur le Terrain (EDOPro : déclencheur limité à la zone Magie/Piège).
 
@@ -254,11 +249,6 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
 
 Écarts connus (LOD, lot C) :
 
-- **Lesser Fiend, Shadow Tamer** : corrigé le 2026-12-10 — « always treated as an "Archfiend" card » est lu par
-  Archfiend's Roar (`Filters.isArchetype` : Summoned Skull, Lesser Fiend, Fiend Skull Dragon, Beast of Talwar…) ;
-  `FidelityGapsTest`.
-- **Spirit Ryu** : corrigé — le joueur du tour a la priorité d'abord après sa déclaration d'attaque (puis l'adversaire) ;
-  plus utilisable dans le Damage Step (`FidPriorityTest`).
 - **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
   (pas de question).
 
@@ -288,11 +278,6 @@ Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngin
 
 Écarts connus (LOD, lot D) :
 
-- **Hino-Kagu-Tsuchi** : corrigé le 2026-12-09 — la main est défaussée sans chaîne, où que soit la carte (EDOPro : effet
-  enregistré sur le joueur, `EffectContext.beforeNextDraw`).
-- **Patrician of Darkness** : corrigé le 2026-12-10 — quand l'attaquant peut aussi attaquer directement, le joueur de
-  Patrician décide d'abord s'il y a une attaque directe (Oui / Non), puis choisit le monstre (cœur EDOPro relu :
-  `SelectEffectYesNo` de l'adversaire) ; `FidelityGapsTest`.
 - **Maharaghi** : le regard du dessus du Deck passe par un déclencheur (chaîne), alors qu'EDOPro l'applique sans chaîne
   (il demande deux choix, que le moteur ne sait poser qu'en résolvant un maillon) ; l'effet différé est perdu si la carte
   a été renvoyée dans le Deck entre-temps.
@@ -366,7 +351,6 @@ Lot C (24e-4, les 8 monstres FLIP et 17 monstres à effet) : `PgdBatchCTest` (28
 
 Écarts connus (PGD, lot C) :
 
-- **Kryuel** : corrigé le 2026-12-09 — le monstre est choisi après le lancer, seulement si l'annonce est juste (EDOPro).
 - **Cobra Jar** : choix conforme — les 500 dommages s'appliquent sans chaîne (comme la référence EDOPro).
 Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBatchCBisTest` (15 scénarios).
 
@@ -466,8 +450,6 @@ Choix et écarts connus (MFC, lot A) :
 - **Autonomous Action Unit** : choix conforme — si le monstre est retourné face verso, il n'est plus considéré comme le
   même (il ne sera pas détruit quand la carte quittera le Terrain) : le cœur d'EDOPro (`clear_card_target` à la remise
   face verso) coupe aussi le lien.
-- **Wave-Motion Cannon** : corrigé le 2026-12-09 — les Standby Phases sont comptées même effets annulés (EDOPro :
-  `CANNOT_DISABLE`, `EventListener.evenIfNegated`).
 
 Lot A' (24f-2-bis, Kaiser Colosseum, Double Spell, Diffusion Wave-Motion) : `MfcBatchABisTest` (13 scénarios `RealDuel`).
 
@@ -592,10 +574,6 @@ Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `rando
 
 Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
 
-- **Union** : corrigé le 2026-12-09 (EDOPro `proc_union.lua` relu) — si la cible n'est plus correcte à la résolution,
-  l'Union est envoyée au Cimetière ; déséquipée, une Union au texte actuel (Y-Dragon Head, Z-Metal Tank : « Special Summon
-  it ») choisit sa position, les autres sont Invoquées en Attaque ; une Union (comme toute carte) qui quitte le Terrain
-  puis y revient retrouve son « once per turn ».
 - **Des Dendle** : « destroys 1 of your opponent's monsters » = au combat.
 
 Écarts connus (MFC, Unions) :
@@ -603,9 +581,6 @@ Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant ce
 - Avec plusieurs Unions qui protègent le même monstre, la première trouvée est détruite (le joueur ne choisit pas).
 - Les effets qui ne voient qu'une « Carte Magie » face recto par son type (pas par sa zone) ne voient pas une Union
   équipée ; ceux qui visent les zones Magie/Piège (Mystical Space Typhoon, Heavy Storm…) la voient.
-- Un effet qui détruit à la fois le monstre et son Union : corrigé le 2026-12-09 — les cartes détruites ensemble
-  (`EffectContext.destroyAll` : Huge Revolution, Mega Ton Magical Cannon, Final Destiny) ne peuvent pas être détruites à la
-  place d'une autre du groupe (EDOPro) ; les deux vont au Cimetière.
 
 Cartes autour des Unions (24f-4-bis) : `MfcUnionBisTest` (9 scénarios `RealDuel`) ; fuzz Union élargi à ces 4 cartes.
 Scripts de référence EDOPro relus.
@@ -624,9 +599,6 @@ Scripts de référence EDOPro relus.
 
 Choix et écarts connus (MFC, 24f-4-bis) :
 
-- **Formation Union** : corrigé le 2026-12-09 — monstre parti, face verso ou plus de zone libre : l'Union va au
-  Cimetière (EDOPro). Si les deux cartes ciblées sont des Unions (Y-Dragon Head + Z-Metal Tank, Burning + Freezing Beast)
-  et qu'une seule reste, rien ne se passe : le moteur ne retient pas laquelle devait s'équiper.
 - **Combination Attack** : l'Union de Union Rider ne compte pas (elle n'est pas équipée « par son effet »).
 
 Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; fuzz `randomPlayersWithSpellCountersNeverBreakTheEngine`
@@ -691,10 +663,6 @@ Lot E (24f-6, 19 monstres à effet et FLIP) : `MfcBatchETest` (17 scénarios `Re
 
 Choix et écarts connus (MFC, lot E) :
 
-- **Tribe-Infecting Virus, Great Phantom Thief** : corrigé le 2026-12-09 — le Type / le nom sont déclarés à
-  l'activation (après le coût), comme EDOPro, et montrés aux deux joueurs (`Cost.declaring`, événement `Declared`,
-  protocole 39) ; `FidelityGapsTest`.
-- **Magical Merchant** : corrigé le 2026-12-09 — sans Magie ni Piège, tout le Deck est montré puis mélangé (EDOPro).
 - **Spell Canceller** : sa règle s'arrête quand Skill Drain annule son effet (`DcrBatchBBisTest`), comme EDOPro ; Jinzo
   l'emporte sur Skill Drain (un Piège).
 
@@ -719,8 +687,6 @@ Lot E' (24f-6-bis, 8 monstres à mécanique nouvelle) : `MfcBatchEBisTest` (7 sc
 Choix et écarts connus (MFC, lot E') :
 
 - **Neko Mane King** : les déclencheurs en attente quand le tour passe à l'End Phase restent à placer ensuite.
-- **Cat's Ear Tribe** : corrigé le 2026-12-09 — l'ATK d'origine vaut 200 même si un effet l'avait déjà changée (Adhesion
-  Trap Hole), et les effets qui lisent l'ATK d'origine la voient (`EffectContext.originalAtk`).
 - **Magical Scientist** : choix conforme — la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être
   ressuscitée) : EDOPro l'Invoque Spécialement sans procédure.
 
@@ -753,9 +719,6 @@ moteur. Scripts : `DcrScripts` (texte de la carte en commentaire).
 
 Choix et écarts connus (DCR, lot A) :
 
-- **Spell Reproduction** : corrigé le 2026-12-09 — la cible est choisie après le coût (EDOPro : coût avant
-  `SelectTarget`), une Magie envoyée par le coût peut donc être reprise ; il faut déjà une Magie au Cimetière pour
-  l'activer (`Targeting.chosenAfterCost`).
 - **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
   revient seulement si elle est traitée avant le monstre.
 - **Dragged Down into the Grave** : choix conforme — activable seulement si les deux mains ont une carte (en plus
@@ -780,7 +743,6 @@ Lot A' (24g-2-bis, Magies Rituelles et leurs monstres, Mustering of the Dark Sco
 
 Choix et écarts connus (DCR, lot A') :
 
-- **Archfiend's Oath** : corrigé le 2026-12-09 — nom déclaré à l'activation, après les 500 LP (comme EDOPro).
 - **Shinato** : choix conforme — l'ATK d'origine du monstre détruit est lue au Cimetière, donc l'ATK imprimée (EDOPro :
   `GetBaseAttack` après l'envoi ; Altar for Tribute : `GetTextAttack`).
 
@@ -809,12 +771,6 @@ Choix et écarts connus (DCR, 24g-2-ter) :
   Morale Boost part en même temps, rien.
 - **Non-Spellcasting Area** : une Magie d'Équipement reste attachée sans donner son bonus ; une modification d'ATK faite
   par une Magie AVANT que la carte soit face recto (Rush Recklessly…) reste.
-- **Different Dimension Gate** : corrigé le 2026-12-09 — le retour est immédiat, sans chaîne (EDOPro : `EVENT_TO_GRAVE`
-  continu ; `EventListener.alsoJustSentToGraveyard`).
-- **Cost Down** : corrigé le 2026-12-09 — un monstre passé face verso perd la réduction, même retourné face recto ensuite
-  (EDOPro : `RESET_TURN_SET` ; `EffectContext.arrivedFrom` ne vaut que pour la même incarnation).
-- **Final Countdown** : corrigé le 2026-12-09 — le tour de la victoire est montré aux deux joueurs sur la carte (marqueur
-  ⌛T, détail de la carte au Cimetière), avancé par Pyro Clock of Destiny comme EDOPro.
 
 Lot B (24g-3, 8 Pièges) : `DcrBatchBTest` (8 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour la règle ajoutée au
 moteur. Scripts de référence EDOPro relus.
@@ -837,8 +793,6 @@ moteur. Scripts de référence EDOPro relus.
 Choix et écarts connus (DCR, lot B) :
 
 - **Altar for Tribute** : l'envoi au Cimetière est un coût (texte actuel / EDOPro), pas une cible.
-- **Interdimensional Matter Transporter** : corrigé le 2026-12-09 — activé pendant l'End Phase, le monstre revient à la
-  fin de celle-ci (EDOPro : EVENT_PHASE + PHASE_END).
 
 ### Dark Crisis — lot B-bis (24g-3-bis)
 
@@ -855,16 +809,8 @@ Choix et écarts connus (DCR, lot B) :
 
 Choix et écarts connus (DCR, lot B-bis) :
 
-- **Ojama Trio** : corrigé le 2026-12-10 — les 300 dommages vont au joueur qui contrôlait le Jeton détruit, même après
-  un changement de contrôle (EDOPro : `GetPreviousControler` ; `EffectContext.controllerWhenItLeftTheField`).
 - **Dice Re-Roll** : la relance n'est proposée que pour un dé lancé avant tout autre changement du Duel dans l'effet
   (le 2e dé de Dice Jar, par exemple, ne peut pas être relancé).
-- **Archfiend's Roar** : corrigé le 2026-12-10 — « Archfiend » = nom contenant « Archfiend » ou carte « always treated
-  as an "Archfiend" card » (Summoned Skull, Lesser Fiend…).
-- **Sacrifices impossibles** : corrigé le 2026-12-10 — un monstre qui ne peut pas être Sacrifié n'est plus proposé pour un
-  coût de Sacrifice (`Cost.choose`, `Cost.tributing`, `EffectContext.canBeTributed`), ni pour Share the Pain, Summoner of
-  Illusions, The Unfriendly Amazon, Magical Labyrinth et The Regulation of Tribe ; `FidelityGapsTest`.
-- **Skill Drain** : un monstre aussi annulé pour une autre raison peut encore activer son effet.
 - **Judgment of Anubis** : seules les Magies déclarées `destroysSpellTraps` la déclenchent (Heavy Storm, Mystical Space
   Typhoon, A Wingbeat of Giant Dragon, Stamping Destruction, Nobleman of Extermination, Burning Land avec une Magie de
   Terrain, Remove Trap).

@@ -716,7 +716,7 @@ public final class DuelEngine {
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
-        if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c) && !skillDrained(c)) return false;
+        if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
@@ -2943,7 +2943,10 @@ public final class DuelEngine {
     private final List<Object[]> turnNegations = new ArrayList<>();
 
     /** Les effets de cette carte (face recto sur le Terrain) sont-ils annulés ? */
-    private boolean effectsNegated(CardInstance c) {
+    private boolean effectsNegated(CardInstance c) { return effectsNegatedBesidesSkillDrain(c) || skillDrained(c); }
+
+    /** Effets annulés pour une raison autre que Skill Drain (Skill Drain seul laisse activer l'effet, annulé à la résolution). */
+    private boolean effectsNegatedBesidesSkillDrain(CardInstance c) {
         Integer victim = negatedVictims.get(c.uid);                     // Dark Ruler Ha Des, Twin-Headed Wolf
         if (victim != null && victim == c.incarnation()) return true;
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
@@ -2953,7 +2956,7 @@ public final class DuelEngine {
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
             return negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS);
-        return flipEffectsNegated(c) || skillDrained(c);
+        return flipEffectsNegated(c);
     }
 
     /** Skill Drain : monstre face recto sur le Terrain dont les effets sont annulés. */
