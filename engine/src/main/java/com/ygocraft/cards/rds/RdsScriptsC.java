@@ -28,11 +28,11 @@ import static com.ygocraft.cards.sod.SodScriptsC.attributeOnField;
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** RDS, lot C : auras continues, attributs (Element, Homunculus), Ballista, Ultimate Insect LV3 (patrons SOD réutilisés). */
-final class RdsScriptsC {
+public final class RdsScriptsC {
     private RdsScriptsC() {}
 
     /** « When this card is flipped face-up » (Invocation Flip ou retournée par une attaque / un effet). */
-    static boolean flippedFaceUp(EffectContext ctx, DuelEvent e) {
+    public static boolean flippedFaceUp(EffectContext ctx, DuelEvent e) {
         if (e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid) return s.type() == SummonType.FLIP;
         return e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid && p.from() != null && !p.from().isFaceUp()
                 && p.position().isFaceUp();

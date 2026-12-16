@@ -20,11 +20,11 @@ import static com.ygocraft.cards.rds.RdsScripts.add;
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** RDS, lot B : « Discard 1 card » en coût (destructions, retour au Deck, récupération) et annulations (Divine Wrath, A-Team). */
-final class RdsScriptsB {
+public final class RdsScriptsB {
     private RdsScriptsB() {}
 
     /** Coût « Discard 1 card » (modèle : Magic Jammer). */
-    static final EffectParts.Cost DISCARD_1 = EffectParts.Cost.choose("ygocraft.select.discard_cost",
+    public static final EffectParts.Cost DISCARD_1 = EffectParts.Cost.choose("ygocraft.select.discard_cost",
             ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard));
 
     static boolean faceUpContinuousTrap(CardInstance c) {

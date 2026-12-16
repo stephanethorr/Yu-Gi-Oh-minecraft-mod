@@ -936,10 +936,37 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
 Écarts connus (SOD) :
 
-- **Ultimate Insect LV1, Mystic Swordsman LV4** : leurs LV suivants (Ultimate Insect LV3, Mystic Swordsman LV6) sortent dans une extension plus tardive ; l'évolution n'est proposée qu'une fois la carte présente.
+- **Mystic Swordsman LV4** : son LV suivant (Mystic Swordsman LV6, RDS) n'est pas encore scripté ; l'évolution n'est proposée qu'une fois la carte présente.
 - **Level Up! / Graveyard in the Fourth Dimension** : un monstre « LV » = nom contenant « LV » (pas de vraie archétype dans le moteur).
 - **Muko** : ne voit pas (pas de maillon) la pioche en plus de Spirit of the Pot of Greed et la pioche différée de Super Rejuvenation.
 - **Two-Man Cell Battle, Ectoplasmer** : le maillon appartient au contrôleur de la carte (EDOPro : effet des deux côtés) ; c'est bien le joueur du tour qui choisit.
 - **Big Wave Small Wave** : les monstres à Invoquer et leur position sont choisis avant la destruction (questions d'abord) ; on n'en garde pas plus que de monstres détruits.
 - **Abyssal Designator** : Type et Attribut déclarés à la résolution (EDOPro : à l'activation).
 
+
+### Rise of Destiny — en cours (24k)
+
+28 cartes sur 54 (lots A-D). Primitives : `EffectContext.beingNormalSummoned` (fenêtre de réponse à une Invocation Normale),
+`Filters.hasName` (« This card's name is always treated as "X" »), `RdsScriptsB.DISCARD_1` (coût « Discard 1 card ») ;
+aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attributeOnField`).
+
+| Mécanique | Cartes |
+|---|---|
+| Aucun Piège en réponse à l'Invocation Normale, jusqu'à la fin de la chaîne (`CANNOT_BE_ACTIVATED` + `beingNormalSummoned`) | Eagle Eye, Tactical Espionage Expert, Invasion of Flames, Creeping Doom Manta |
+| Pas de Piège adverse pendant la Battle Phase (`CANNOT_BE_ACTIVATED` filtré par phase) | Pitch-Black Warwolf, Mirage Dragon |
+| Piège Continu qui retient 2 cibles (`uid + 1` / `incarnation + 1` sur lui-même) et les empêche d'être activées | Xing Zhen Hu |
+| Coût « Discard 1 card » puis destruction de masse / retour au Deck / récupération | Malice Dispersion, Spell Purification, Back to Square One, Monster Reincarnation |
+| Annuler l'activation (`negateActivation`) : effet de monstre (coût défausse) ; Piège adverse (Sacrifice de soi, effet rapide) | Divine Wrath, A-Team: Trap Disposal Unit |
+| Auras (`scalingAura`) par Attribut / Type / compteur « Invoqué par LV1 » | Harpie Lady 1, Perfect Machine King, Nightmare Penguin, Ultimate Insect LV3 |
+| Patrons Element (SOD) ; effets des victimes annulés (`NEGATE_BATTLE_VICTIMS`, `NEGATE_FLIP_BATTLE_VICTIMS`) | Element Magician, Element Saurus, Harpie Lady 2 |
+| Changer d'Attribut (`declareAttribute` + `BECOMES_DECLARED_ATTRIBUTE`) | Homunculus the Alchemic Being |
+| Bonus pendant le calcul des dommages contre un défenseur face verso (modèle 8-Claws Scorpion) | Ballista of Rampart Smashing |
+| « When flipped face-up » (Invocation Flip ou `PositionChanged` face verso → face recto, `RdsScriptsC.flippedFaceUp`) | Nightmare Penguin |
+| Pioche / Deck : FLIP qui compte un nom, réordonner le dessus (modèle Spellbook Organization), mélanger une carte de la main puis piocher (`ctx.then()`) | Dekoichi, Fruits of Kozaky's Studies, Lighten the Load |
+| Défausse au hasard choisie par `randomIndex`, dommages selon la carte défaussée | Thestalos the Firestorm Monarch |
+| Envoyée de la main au Cimetière (`CardMoved HAND → GRAVEYARD`) : retour au Deck | Roc from the Valley of Haze |
+| Regarder la main / les cartes posées adverses (`reveal` : ce sont ses propres cartes) | Mind Haxorz |
+
+Écarts connus (RDS) :
+
+- **Eagle Eye & co.** : le verrou bloque aussi les effets des Pièges face recto, pas seulement leur activation.

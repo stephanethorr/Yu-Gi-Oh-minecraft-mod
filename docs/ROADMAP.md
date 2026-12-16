@@ -9,11 +9,16 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : SOD finie et RDS importée (CI de 1e0b68c verte). Premier geste : vérifier la CI de main. Puis 24k :
-              classer les 54 cartes de `docs/worklists/rds.md` par mécanique (AGENT_START §3), lots `RdsScriptsA`…, baisser
-              `RdsScriptCoverageTest.STILL_TO_SCRIPT`, fuzz « RDS seulement » dès le 1er lot (modèle : SOD dans `FocusFuzzTest`).
-              Local : `tools/local-test.sh` (Windows : voir son en-tête ; jars dans `~/.m2`).
-        - [ ] 24k : Rise of Destiny (RDS) — données en place (booster, `RdsScripts` vide) ; reste : lots de scripts (54 cartes), bilan
+        - [ ] REPRISE (2026-12-16) : RDS lots A-D poussés (28/54, `STILL_TO_SCRIPT = 26`, fuzz RDS en place). Premier geste :
+              vérifier la CI de main. Puis lots `RdsScriptsE`… sur les 26 restantes, déjà classées :
+              E combat : Silent Swordsman LV3 + Rare Metalmorph (annuler une Magie adverse qui cible, SANS la détruire : nouvelle
+              primitive), Mystic Swordsman LV6 (détruire → dessus du Deck adverse au choix), Sasuke Samurai #4, Harpie Lady 3,
+              B.E.S. Big Core, Fox Fire, Gaia Soul, Raging Flame Sprite, Covering Fire, Astral Barrier, Tragedy, Flint, Fusilier Dragon ;
+              F dommages : Pikeru's Circle (dommages d'EFFET à 0), Chain Burst ; G Invocations/divers : The Creator, Creator Incarnate,
+              Heavy Mech Support Platform, Machine Duplication, Mokey Mokey Smackdown, Triangle Ecstasy Spark, Serial Spell,
+              Harpies' Hunting Ground (`Filters.hasName`), Necklace of Command, Fuh-Rin-Ka-Zan (clés d'option à ajouter).
+              Local Windows : `YGO_GSON`/`YGO_JUNIT` (jars de `~/.m2`) puis `tools/local-test.sh`.
+        - [ ] 24k : Rise of Destiny (RDS) — lots A-D faits (28/54) ; reste : lots E-G (26 cartes), bilan
         - [ ] 24l : Flaming Eternity (FET)
         - [ ] 24m : The Lost Millennium (TLM)
         - [ ] 24n : Cybernetic Revolution (CRV)
@@ -48,6 +53,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 ## Journal
 
+- 2026-12-16 : CI 682bd1c verte ; RDS lots A (Pièges interdits) B (défausse en coût, annulations) C (auras, Element, LV3) D (main/pioche) : 28/54, fuzz RDS ; `beingNormalSummoned`, `Filters.hasName`, `d.atk/d.onField`.
 - 2026-12-16 : CI 8272d9d verte ; Muko (`drawsCards` sur ~40 effets de pioche + invariant fuzz, `discardDrawsOf`) : SOD 53/53 ; RDS importée (24k-1) ; aides `d.handSize/graveSize`.
 - 2026-12-16 : CI de main rouge (NPE Guardian Angel Joan, fuzz Tag) corrigée ; SOD lots D (main/pioche) E (dommages, Invocations) F (divers) : 19 cartes, 5 règles moteur ; Muko reportée.
 - 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
