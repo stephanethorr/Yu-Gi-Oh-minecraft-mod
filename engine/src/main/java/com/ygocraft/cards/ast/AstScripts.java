@@ -22,6 +22,7 @@ public final class AstScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         AstScriptsA.register(r);
+        AstScriptsB.register(r);
     }
 
     /** Enregistre le script et le déclare « fait » (couverture). */
