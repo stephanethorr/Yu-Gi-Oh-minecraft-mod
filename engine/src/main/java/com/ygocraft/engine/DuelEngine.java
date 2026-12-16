@@ -1032,7 +1032,8 @@ public final class DuelEngine {
             try {
                 Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
                 rctx.costValue = costValues.getOrDefault(link.number(), 0);
-                e.resolution().resolve(rctx);
+                if (diceProtects(link, rctx)) effectNegated = true;                          // Archfiends : dé de protection
+                else e.resolution().resolve(rctx);
                 if (rctx.then != null)                    // « …, then … » : suite résolue juste après, avec ses propres choix
                     continuation = new ChainLink(link.number(), src, EffectDefinition.builder(e.key(), e.type()).resolve(rctx.then).build(),
                             link.controller(), link.speed(), link.targetUids(), link.targetIncarnations());
@@ -1050,6 +1051,33 @@ public final class DuelEngine {
         // EDOPro : EVENT_CHAIN_SOLVED, donc rien si l'activation a été annulée
         if (useDamage != null && !negatedLinks.contains(link.number())) borrowDamage(src, link.controller(), useDamage);
         return true;
+    }
+
+    /**
+     * Archfiends : « when this card is targeted by the effect of a card controlled by your opponent, when resolving the effect,
+     * roll a six-sided die. If the result is …, negate the effect and destroy the opponent's card. » Le dé est lancé par le
+     * contrôleur de la carte protégée, une fois par maillon ; retourne vrai si l'effet est annulé.
+     */
+    private boolean diceProtects(ChainLink link, Ctx rctx) {
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = state.card(link.targetUids().get(i));
+            boolean same = link.targetIncarnations().size() <= i || (t != null && t.incarnation() == link.targetIncarnations().get(i));
+            if (t == null || !same || t.zone() != ZoneType.MONSTER_ZONE || !t.isFaceUp() || t.controller() == link.controller()) continue;
+            int[] set = null;
+            if (restricted(t, EffectParts.RestrictionKind.DICE_NEGATES_3)) set = new int[]{3};
+            else if (restricted(t, EffectParts.RestrictionKind.DICE_NEGATES_2_5)) set = new int[]{2, 5};
+            else if (restricted(t, EffectParts.RestrictionKind.DICE_NEGATES_1_3_6)) set = new int[]{1, 3, 6};
+            if (set == null) continue;
+            int die = rctx.rollDieFor(t.controller());
+            for (int v : set) {
+                if (v != die) continue;
+                events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
+                if (link.source().zone().isOnField()) new Ctx(t, t.controller(), List.of()).destroy(link.source());
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
 
     /** Spirit Reaper : détruit après la résolution d'un effet qui le ciblait face recto (sans chaîne). */
@@ -1201,6 +1229,15 @@ public final class DuelEngine {
 
     /** Guardians : « Cannot be Summoned unless you control a face-up … » ({@code player} : celui qui l'Invoquerait). */
     public boolean summonConditionMet(CardInstance c, int player) {
+        for (EffectDefinition e : effectsOf(c))
+            if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.SUMMON_REQUIRES
+                    || e.restriction().kind() == EffectParts.RestrictionKind.NORMAL_OR_FLIP_SUMMON_REQUIRES)
+                    && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return false;
+        return true;
+    }
+
+    /** Idem pour une Invocation Spéciale : les conditions « Normal ou Flip seulement » (Terrorking Archfiend) ne s'appliquent pas. */
+    private boolean specialSummonConditionMet(CardInstance c, int player) {
         for (EffectDefinition e : effectsOf(c))
             if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SUMMON_REQUIRES
                     && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return false;
@@ -3136,6 +3173,7 @@ public final class DuelEngine {
         private boolean destroyTo(CardInstance c, ZoneType destination) {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
+            if (c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT)) return false;   // Pandemonium Watchbear
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
             if (resolving != null && resolving.source() != null && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELL_TRAP)) return false;   // Exodia Necross
@@ -3927,6 +3965,11 @@ public final class DuelEngine {
             changeLp(controller, -amount);
         }
 
+        @Override public void payLifePointsOf(int player, int amount) {
+            if (amount > 0) lpPaidThisTurn[player] += amount;
+            changeLp(player, -amount);
+        }
+
         @Override public void reveal(CardInstance c) { events.add(new DuelEvent.CardRevealed(c.controller(), c.uid, c.data.id())); }
 
         @Override public int randomIndex(int bound) {
@@ -4526,7 +4569,7 @@ public final class DuelEngine {
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data)));
             if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
-            if (c.data.isMonster() && !summonConditionMet(c, controller)) return false;            // Guardians
+            if (c.data.isMonster() && !specialSummonConditionMet(c, controller)) return false;     // Guardians
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie

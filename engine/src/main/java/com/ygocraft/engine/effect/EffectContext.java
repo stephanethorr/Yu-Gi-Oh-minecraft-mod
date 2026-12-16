@@ -276,6 +276,8 @@ public interface EffectContext {
 
     /** Payer des LP (coût : ce ne sont pas des dommages). */
     void payLifePoints(int amount);
+    /** Fait payer {@code amount} LP à ce joueur (Battle-Scarred : l'adversaire paie aussi). */
+    void payLifePointsOf(int player, int amount);
 
     /** Lancer une pièce : true = Face. (Second Coin Toss peut faire relancer.) */
     boolean tossCoin();

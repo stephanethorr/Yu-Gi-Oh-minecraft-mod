@@ -238,6 +238,14 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP,
         /** … ne peuvent pas être détruites par un effet de Magie ou de Piège, ciblé ou non (Exodia Necross) */
         CANNOT_BE_DESTROYED_BY_SPELL_TRAP,
+        /** … ne peuvent pas être détruites par un effet de carte contrôlée par l'adversaire de leur contrôleur (Pandemonium Watchbear) */
+        CANNOT_BE_DESTROYED_BY_OPPONENT_EFFECT,
+        /** Archfiends : le contrôleur lance un dé quand un effet adverse cible la carte ; sur le résultat 3 l'effet est annulé et sa carte détruite */
+        DICE_NEGATES_3,
+        /** … sur 2 ou 5 (Infernalqueen, Terrorking) */
+        DICE_NEGATES_2_5,
+        /** … sur 1, 3 ou 6 (Darkbishop, Skull Archfiend of Lightning) */
+        DICE_NEGATES_1_3_6,
         /** aucun joueur ne peut activer d'effet en défaussant de sa main (Goblin of Greed) ; filtre non utilisé */
         NO_DISCARD_COSTS,
         /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */
@@ -313,6 +321,8 @@ public final class EffectParts {
          * le joueur qui l'Invoque comme contrôleur) ; la Pose reste permise (Guardians, référence EDOPro)
          */
         SUMMON_REQUIRES,
+        /** règle de la carte elle-même : comme SUMMON_REQUIRES mais seulement pour l'Invocation Normale ou Flip (Terrorking Archfiend) */
+        NORMAL_OR_FLIP_SUMMON_REQUIRES,
         /** règle de la carte elle-même : tant qu'elle est face recto sur le Terrain, son contrôle ne peut pas changer (Blindly Loyal Goblin) */
         CONTROL_LOCKED,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
