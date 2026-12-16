@@ -17,9 +17,13 @@ final class CoinDiceArt {
             "#wwwiiiiopiiiiwww#", "#wwwiiippppiiiwww#", "#wwwiiiippiiiiwww#", "#wwwwiiiiiiiiwwww#",
             ".##wwwwiiiiwwww##.", "...###wwwwww###...", "......######......"};
     private static final int EYE_W = 18, EYE_H = 11;
-    /** Visage « façon Creeper » 8×8 (dessin original), chaque case = 2×2 pixels. */
-    private static final String[] CREEPER = {
-            "........", ".##..##.", ".##..##.", "........", ".#....#.", ".######.", "..#..#..", "........"};
+    /** Face 16×16 (chaque case = 2×2 pixels), d'après le dessin du propriétaire : 'D' bord sombre, 'r' bord, 'L' reflet,
+     *  'g' or, 'h' tête, '#' encre. */
+    private static final String[] HEADS = {
+            ".....DDDDDD.....", "...DDLLLLLrDD...", "..DLLggggggrrD..", ".DLLggggggggrrD.", ".DLghhhhhhhhgrD.",
+            "DLgghhhhhhhhggrD", "DLggh##hh##hggrD", "DLggh##hh##hggrD", "DLgghhh##hhhggrD", "DLgghh####hhggrD",
+            "Drgghh####hhggrD", ".Drghh#hh#hhgrD.", ".DrrggggggggrrD.", "..DrrggggggrrD..", "...DDrrrrrrDD...",
+            ".....DDDDDD....."};
 
     private static boolean inCoin(int x, int y, double r) {
         double dx = x - 15.5, dy = y - 15.5;
@@ -36,6 +40,15 @@ final class CoinDiceArt {
 
     /** Pièce : {@code heads} = Face (visage), sinon Pile (Œil du Millénium). Les motifs reprennent les teintes de l'or. */
     static void coin(boolean heads, Painter p) {
+        if (heads) {
+            for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++) {
+                int c = switch (HEADS[y].charAt(x)) {
+                    case 'D' -> RIM_DARK; case 'r' -> RIM; case 'L' -> GOLD_LIGHT; case 'g' -> GOLD; case 'h' -> HEAD; case '#' -> INK_DARK;
+                    default -> 0; };
+                if (c != 0) p.rect(x * 2, y * 2, 2, 2, c);
+            }
+            return;
+        }
         for (int y = 0; y < SIZE; y++)
             for (int x = 0; x < SIZE; x++) {
                 if (!inCoin(x, y, 16)) continue;
@@ -43,13 +56,7 @@ final class CoinDiceArt {
                 if (c == RIM && x + y < 24) c = GOLD_LIGHT;            // reflet en haut à gauche
                 p.rect(x, y, 1, 1, c);
             }
-        if (heads) {
-            p.rect(8, 8, 16, 16, HEAD);                                // la tête se fond dans l'or
-            for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++)
-                if (CREEPER[y].charAt(x) == '#') p.rect(8 + x * 2, 8 + y * 2, 2, 2, INK_DARK);
-        } else {
-            eye(p, 7, 10, INK_DARK, GOLD_LIGHT, RIM, INK_DARK, 0xFFFFFFFF);
-        }
+        eye(p, 7, 10, INK_DARK, GOLD_LIGHT, RIM, INK_DARK, 0xFFFFFFFF);
     }
 
     private static final int[][][] PIPS = {
