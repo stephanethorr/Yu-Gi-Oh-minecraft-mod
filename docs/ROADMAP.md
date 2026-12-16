@@ -25,8 +25,9 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
             - [x] B (poussé, CI à vérifier ; `IocScriptsB`, `IocBatchBTest`) : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,
                   Black Tyranno, Drillago, Amphibious Bugroth, Torpedo Fish, Cannonball Spear Shellfish, Mataza, Berserk Gorilla,
                   Des Kangaroo, Getsu Fuhma, Ryu Kokki, Prickle Fairy, Insect Princess, Invader of Darkness, Hyper Hammerhead)
-            - [ ] C : (+ Insect Princess, non faite en B : force les Insectes adverses en Attaque) déclencheurs LP / dégâts / Cimetière (Granadora, Burning Algae, Skull-Mark Ladybug, Bowganian, Guardian Angel Joan,
-                  Balloon Lizard, Sasuke Samurai #3, Strike Ninja, Freed the Brave Wanderer, Chaos Necromancer, Gren Maju, Chaosrider Gustaph)
+            - [x] C (poussé, CI à vérifier ; `IocScriptsC`, `IocBatchCTest`) : 11 monstres LP / Cimetière / comptes, dont Pinch Hopper, Thing in the Crater, Lord Poison.
+            - [ ] C' : restent Balloon Lizard (compteurs ; le destructeur est inconnu), Strike Ninja (quick, bannie jusqu'à l'End Phase),
+                  Freed the Brave Wanderer et Chaosrider Gustaph (coûts « bannir du Cimetière » avec choix), Insect Princess (force l'Attaque)
             - [ ] D : Invocations / recherches / FLIP (Sacred Crane, Don Turtle, Pinch Hopper, Lord Poison, Thing in the Crater, Manju,
                   Lekunga, Coach Goblin, Chopman, D.D. Scout Plane, Crimson Ninja, Gale Lizard, Witch Doctor of Chaos, Orca, Levia-Dragon)
             - [ ] E : Magies (continues, équipement, normales, Rituel, Jeu-Rapide : liste dans le worklist, grouper par mécanique)
