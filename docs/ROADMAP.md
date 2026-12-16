@@ -15,9 +15,6 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
         - [ ] Spirit Ryu sans `allowedInDamageStep` (EDOPro : effet rapide hors Damage Step), tests RealDuel + fuzz.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24g : Dark Crisis (DCR) — 106 cartes, 98 à scripter (liste : `docs/worklists/dcr.md`), découpée :
-            - [ ] REPRISE (2026-12-16) : DCR entièrement scriptée + bilan 24g-6 poussés. Vérifier la CI du dernier push ; si verte,
-                  SUPPRIMER la case 24g (+ ce journal si besoin) puis passer à 24h (IOC), sinon corriger.
         - [ ] 24h : Invasion of Chaos (IOC) — 112 cartes, 102 à scripter (`docs/worklists/ioc.md`), données importées ; lots :
             - [x] A (poussé, CI à vérifier) : 7 monstres « Invocation Spéciale en bannissant du Cimetière » (`IocScriptsA`, `IocBatchATest`)
             - [ ] B : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,

@@ -99,7 +99,7 @@ public final class IocScriptsA {
 
         // Silpheed — (banishing 1 WIND monster). When this card is destroyed as a result of battle and sent to the GY, your
         // opponent discards 1 random card from their hand.
-        add(r, SimpleScript.of(73001017L, banishing(Attribute.WIND), EffectDefinition.builder("silpheed", EffectType.TRIGGER)
+        add(r, SimpleScript.of(73001017L, banishing(Attribute.WIND), EffectDefinition.builder("silpheed", EffectType.TRIGGER).makesDiscard()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
                 .resolve(ctx -> ctx.discardRandom(ctx.opponent(), 1)).build()));

@@ -95,3 +95,5 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
   `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
 - « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
 
+- Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire
+  doit déclarer `.makesDiscard()` (sinon le fuzz « défausse non déclarée » échoue) ; le fuzz le détecte seulement avec la carte dans un deck.
