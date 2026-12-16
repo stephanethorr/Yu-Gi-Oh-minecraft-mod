@@ -357,7 +357,8 @@ public final class DuelEngine {
             tributedFor.put(t, new int[]{state.card(t).incarnation(), handUid});      // Skull Knight #2
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
-        int zone = wantedZone >= 0 && wantedZone < PlayerState.MONSTER_ZONES && ps.monsterZoneUsable(wantedZone) ? wantedZone : ps.freeMonsterZone();
+        // sans la limite de Kaiser Colosseum : vérifiée avant les Sacrifices, elle peut revenir avec eux (Spell Canceller sacrifié)
+        int zone = wantedZone >= 0 && wantedZone < PlayerState.MONSTER_ZONES && ps.monsterZoneUsable(wantedZone) ? wantedZone : ps.freeMonsterZoneUncapped();
         moveCard(c, ZoneType.MONSTER_ZONE, zone, player);
         // Light of Intervention : au lieu d'être Posé, le monstre est Invoqué Normalement en Défense face recto
         boolean faceUpDefense = set && faceDownForbidden();
