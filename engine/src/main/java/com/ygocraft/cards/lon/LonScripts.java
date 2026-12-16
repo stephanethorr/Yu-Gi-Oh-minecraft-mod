@@ -826,7 +826,7 @@ public final class LonScripts {
 
     private static SimpleScript standbyLife(long id, int lp, java.util.function.Predicate<CardInstance> position) {
         return SimpleScript.of(id, EffectDefinition.builder("life", EffectType.TRIGGER).recoversLp(com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER)
-                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && position.test(ctx.source()))
+                .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && ctx.source().zone() == ZoneType.MONSTER_ZONE && position.test(ctx.source()))
                 .resolve(ctx -> {
                     CardInstance me = ctx.source();
                     if (me.zone() == ZoneType.MONSTER_ZONE && me.isFaceUp() && position.test(me)) ctx.gainLifePoints(ctx.controller(), lp);
