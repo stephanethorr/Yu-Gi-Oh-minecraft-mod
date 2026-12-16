@@ -811,9 +811,7 @@ Choix et écarts connus (DCR, lot B-bis) :
 
 - **Dice Re-Roll** : la relance n'est proposée que pour un dé lancé avant tout autre changement du Duel dans l'effet
   (le 2e dé de Dice Jar, par exemple, ne peut pas être relancé).
-- **Judgment of Anubis** : seules les Magies déclarées `destroysSpellTraps` la déclenchent (Heavy Storm, Mystical Space
-  Typhoon, A Wingbeat of Giant Dragon, Stamping Destruction, Nobleman of Extermination, Burning Land avec une Magie de
-  Terrain, Remove Trap).
+- **Judgment of Anubis** : ne répond qu'aux Magies déclarées `destroysSpellTraps` ; le fuzz (`UNDECLARED_SPELLTRAP_DESTRUCTION`) vérifie qu'une Magie qui détruit une Magie/un Piège le déclare (Final Destiny ajoutée).
 
 ### Dark Crisis — lot C (24g-4a)
 

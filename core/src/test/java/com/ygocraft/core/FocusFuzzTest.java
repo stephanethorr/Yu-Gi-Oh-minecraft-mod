@@ -234,7 +234,8 @@ class FocusFuzzTest {
         UNDECLARED_DAMAGE.forEach(x -> sb.append("\n  dommages non déclarés (inflictsDamage()) : ").append(x));
         UNDECLARED_DISCARD.forEach(x -> sb.append("\n  défausse non déclarée (makesDiscard()) : ").append(x));
         UNDECLARED_MONSTER_DESTRUCTION.forEach(x -> sb.append("\n  destruction de monstre non déclarée (threatensMonsters()) : ").append(x));
-        assertTrue(refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty()
+        UNDECLARED_SPELLTRAP_DESTRUCTION.forEach(x -> sb.append("\n  destruction de Magie/Piège non déclarée (destroysSpellTraps()) : ").append(x));
+        assertTrue(UNDECLARED_SPELLTRAP_DESTRUCTION.isEmpty() && refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty()
                         && UNDECLARED_MONSTER_DESTRUCTION.isEmpty(),
                 "problèmes trouvés :" + sb);
         assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
@@ -372,6 +373,13 @@ class FocusFuzzTest {
      */
     static final java.util.Set<String> UNDECLARED_MONSTER_DESTRUCTION = new java.util.TreeSet<>();
 
+    /**
+     * Invariant de catégorie : un maillon dont la résolution détruit une Magie / un Piège du Terrain (Magies seulement : c'est ce que Judgment of Anubis surveille ; autre que sa propre
+     * source, un Équipement ou une Union : détruits par règle quand le monstre part) doit être déclaré
+     * {@code destroysSpellTraps(…)} (sinon Judgment of Anubis ne pourrait pas l'annuler).
+     */
+    static final java.util.Set<String> UNDECLARED_SPELLTRAP_DESTRUCTION = new java.util.TreeSet<>();
+
     /** Ce monstre est détruit par sa propre règle (DESTROYED_UNLESS, DESTROYED_AFTER_TARGETED), pas par l'effet du maillon. */
     private static boolean destroyedByOwnRule(CardInstance c) {
         var script = c == null ? null : RealDuel.scripts().get(c.data.id());
@@ -389,6 +397,7 @@ class FocusFuzzTest {
         if (!r.accepted()) return r;
         boolean discarded = false;                               // défausse pendant cette action, avant la fin d'un maillon
         boolean monsterDestroyed = false;                        // monstre du Terrain détruit par un effet, idem
+        java.util.Set<Integer> spellTrapsDestroyed = new java.util.HashSet<>();   // Magies / Pièges du Terrain détruits, idem
         java.util.Set<Integer> destroyedNow = new java.util.HashSet<>();
         java.util.Set<Integer> negated = new java.util.HashSet<>();    // maillons annulés : la destruction de leur source est la punition (dé d'Archfiend), pas leur effet
         for (var ev : r.events()) {
@@ -397,8 +406,16 @@ class FocusFuzzTest {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed x && !x.byBattle()) destroyedNow.add(x.uid());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
                     && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid()))) monsterDestroyed = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.SPELL_TRAP_ZONE && destroyedNow.contains(m.uid())) {
+                CardInstance st = e.state().card(m.uid());
+                if (st != null && (st.data.isTrap() || st.data.isSpell() && st.data.spellType() != com.ygocraft.engine.card.SpellType.EQUIP)) spellTrapsDestroyed.add(m.uid());
+            }
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
+                spellTrapsDestroyed.remove(x.uid());                 // la carte qui se détruit elle-même (fin de Swords of Revealing Light…)
+                if (!spellTrapsDestroyed.isEmpty() && link != null && e.state().card(x.uid()) != null && e.state().card(x.uid()).data.isSpell() && !x.fizzled() && !negated.contains(x.number()) && !declares(e, link, x, d -> d.destroysSpellTraps() != null, false))
+                    UNDECLARED_SPELLTRAP_DESTRUCTION.add(name(e, x.uid()) + " [" + link[1] + "]");
+                spellTrapsDestroyed.clear();
                 if (monsterDestroyed && link != null && !x.fizzled() && !negated.contains(x.number()) && !declares(e, link, x, d -> d.monsterThreat() != null, false))
                     UNDECLARED_MONSTER_DESTRUCTION.add(name(e, x.uid()) + " [" + link[1] + "]");
                 monsterDestroyed = false;

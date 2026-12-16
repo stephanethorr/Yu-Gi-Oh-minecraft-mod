@@ -814,6 +814,7 @@ public final class MrlScripts {
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", MrlScripts::otherCardsInHand, 5,
                         (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))
+                .destroysSpellTraps(ctx -> allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source()))
                 .resolve(ctx -> {
                     List<CardInstance> all = new ArrayList<>(ctx.state().monstersOnField());
                     all.addAll(allSpellTraps(ctx));
