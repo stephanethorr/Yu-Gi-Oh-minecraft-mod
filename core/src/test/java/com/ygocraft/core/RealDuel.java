@@ -205,6 +205,17 @@ final class RealDuel {
 
     void settleOneForTest() { settleOne(); }
 
+    /** Avance (SANS refuser les déclencheurs optionnels, contrairement à {@link #advanceTo}) jusqu'à ce que {@code c} ait un déclencheur à placer. */
+    void toTrigger(CardInstance c) {
+        for (int i = 0; i < 400; i++) {
+            var x = decision();
+            if (x instanceof PendingDecision.PlaceTrigger t && t.trigger().uid() == c.uid) return;
+            if (x instanceof PendingDecision.OpenGameState) ok(e.state().turnPlayer(), new Action.NextPhase());
+            else settleOne();
+        }
+        fail("déclencheur jamais proposé pour " + c);
+    }
+
     private void settleOne() {
         PendingDecision d = e.pendingDecision();
         switch (d) {
