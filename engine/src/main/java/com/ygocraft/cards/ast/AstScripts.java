@@ -23,6 +23,7 @@ public final class AstScripts {
     public static void registerAll(CardScriptRegistry r) {
         AstScriptsA.register(r);
         AstScriptsB.register(r);
+        AstScriptsC.register(r);
     }
 
     /** Enregistre le script et le déclare « fait » (couverture). */
@@ -53,5 +54,23 @@ public final class AstScripts {
                 if (attacker != null && attacker.controller() == ctx.opponent() && attacker.zone() == ZoneType.MONSTER_ZONE) return true;
             }
         return false;
+    }
+
+    /** Un monstre de l'adversaire vient d'être détruit au combat par cette carte (face recto sur le Terrain) : renvoie ce monstre. */
+    static CardInstance killedFoe(EffectContext ctx, DuelEvent e) {
+        if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle() || ctx.source().zone() != ZoneType.MONSTER_ZONE) return null;
+        return ctx.destroyedByBattleThisTurn(ctx.source()).stream().filter(c -> c.uid == d.uid() && c.owner == ctx.opponent())
+                .findFirst().orElse(null);
+    }
+
+    /** Cette carte vient d'infliger des dommages de combat à l'adversaire. */
+    static boolean dealtBattleDamage(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent();
+    }
+
+    /** Toutes les cartes que l'adversaire contrôle sur le Terrain vérifient {@code test} (et il en a au moins une). */
+    static boolean onlyOpponentCards(EffectContext ctx, java.util.function.Predicate<CardInstance> test) {
+        List<CardInstance> cards = ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.controller() == ctx.opponent()).toList();
+        return !cards.isEmpty() && cards.stream().allMatch(test);
     }
 }
