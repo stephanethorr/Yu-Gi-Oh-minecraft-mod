@@ -9,12 +9,11 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : 24j finie (Muko, 53/53) et données RDS importées (24k-1), poussées ensemble. Premier geste : vérifier
-              la CI de main ; si verte, supprimer la case 24j et 24k-1. Puis 24k-2 : classer les 54 cartes de `docs/worklists/rds.md` par
-              mécanique (AGENT_START §3), `RdsScriptsA`… (+ fuzz « RDS seulement » dès le 1er lot, modèle : SOD dans `FocusFuzzTest`).
-              Local : `tools/local-test.sh` (Windows : voir son en-tête).
-        - [x] 24j : Soul of the Duelist (SOD) — 53/53, fuzz et 50 duels verts en local (CI à confirmer)
-        - [ ] 24k : Rise of Destiny (RDS) — [x] 24k-1 données (booster, `RdsScripts` vide, `RdsScriptCoverageTest` = 54) ; [ ] 24k-2… lots de scripts ; [ ] bilan
+        - [ ] REPRISE (2026-12-16) : SOD finie et RDS importée (CI de 1e0b68c verte). Premier geste : vérifier la CI de main. Puis 24k :
+              classer les 54 cartes de `docs/worklists/rds.md` par mécanique (AGENT_START §3), lots `RdsScriptsA`…, baisser
+              `RdsScriptCoverageTest.STILL_TO_SCRIPT`, fuzz « RDS seulement » dès le 1er lot (modèle : SOD dans `FocusFuzzTest`).
+              Local : `tools/local-test.sh` (Windows : voir son en-tête ; jars dans `~/.m2`).
+        - [ ] 24k : Rise of Destiny (RDS) — données en place (booster, `RdsScripts` vide) ; reste : lots de scripts (54 cartes), bilan
         - [ ] 24l : Flaming Eternity (FET)
         - [ ] 24m : The Lost Millennium (TLM)
         - [ ] 24n : Cybernetic Revolution (CRV)
