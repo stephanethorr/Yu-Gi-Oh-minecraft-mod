@@ -4,6 +4,9 @@ Ne garde ici QUE le travail ouvert. Une case finie et validée (CI verte) est SU
 dans git (`git log`). Le journal garde ses 10 dernières lignes.
 
 ## À faire (dans l'ordre)
+
+Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les écarts sont à l'agent « fidélité » (branche `fidelity/travail`) ; la case 24 à l'agent « extensions » (`main`).
+
 0a. [ ] **écart : « A, then B » dans un même effet** (CARD_FIDELITY, Vocabulaire) : le moteur traite « then » comme
         « and » (simultanés) ; B devrait pouvoir faire manquer son moment à un « When … : you can » déclenché par A.
         - [ ] `EffectContext.then()` : frontière d'étape dans les événements d'une résolution ;
