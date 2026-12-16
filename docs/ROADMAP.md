@@ -9,16 +9,16 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : 24i AST en cours — 74/101 cartes scriptées (lots A–H : `engine/.../cards/ast/AstScripts{A..H}.java`,
-              tests `AstBatch{A..H}Test`). fidelity/travail fusionnée. Reste 27 cartes (voir `docs/worklists/ast.md` moins `cards/ast/`) :
-              Weapon Change, Talisman of Trap/Spell Sealing, Dust Barrier, Spell Economics, Blessings of the Nile, Amplifier,
-              Sanctuary in the Sky, Monster Gate, Enchanting Fitting Room, Ninjitsu Art of Transformation, Human-Wave Tactics,
-              Dora of Fate, Light of Judgment, The End of Anubis, Protector of the Sanctuary, The Unhappy Girl, Grave Protector,
-              Double Coston, King of the Swamp, The Kick Man, Agents Saturn/Mercury/Venus/Mars, Archlord Zerato, Mazera DeVille.
-              Ensuite : `AstScriptCoverageTest` (modèle `IocScriptCoverageTest`), fuzz AST dans `FocusFuzzTest`, bots AST dans
-              `LobDataAndBotTest`. Pièges : nouvelle clé de prompt/option/libellé multi-effet = ajouter en_us + fr_fr ; tout effet
-              détruisant/défaussant doit déclarer `threatensMonsters/destroysSpellTraps/makesDiscard` (le fuzz le vérifie) ;
-              un déclencheur de Magie/Piège teste `zone().isOnField()`. Méthode : `docs/AGENT_START.md` §3 bis ; agent fidélité : `docs/FIDELITY_AGENT.md`.
+        - [ ] REPRISE (2026-12-16) : 24i AST en cours — 80/101 cartes scriptées (lots A–I : `engine/.../cards/ast/AstScripts{A..I}.java`,
+              tests `AstBatch{A..I}Test`). Lot I (Talismans, Sanctuary in the Sky, Dust Barrier, Spell Economics, Protector) NON poussé
+              avant la CI : vérifier la CI de main. Reste 21 cartes (`docs/worklists/ast.md` moins `cards/ast/`) : Weapon Change, Blessings of
+              the Nile, « 7 », Amplifier, Monster Gate + Enchanting Fitting Room (excavation : primitive à créer), Ninjitsu Art of
+              Transformation, Human-Wave Tactics, Dora of Fate, Light of Judgment, The End of Anubis, The Unhappy Girl, Grave Protector
+              (primitive « détruit au combat → Deck »), Double Coston, King of the Swamp, The Kick Man, Agents Saturn/Mercury/Venus/Mars,
+              Archlord Zerato, Mazera DeVille. Ensuite : `AstScriptCoverageTest` (modèle `IocScriptCoverageTest`), fuzz AST dans
+              `FocusFuzzTest`, bots AST dans `LobDataAndBotTest`. Pièges : nouvelle clé de prompt/option/libellé multi-effet = ajouter
+              en_us + fr_fr ; tout effet détruisant/défaussant doit déclarer `threatensMonsters/destroysSpellTraps/makesDiscard` ;
+              un déclencheur de Magie/Piège teste `zone().isOnField()`. Méthode : `docs/AGENT_START.md` §3 bis.
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par

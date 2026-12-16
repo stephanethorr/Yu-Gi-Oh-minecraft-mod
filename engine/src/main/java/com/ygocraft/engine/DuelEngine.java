@@ -2539,6 +2539,16 @@ public final class DuelEngine {
         return false;
     }
 
+    /** Une carte face recto (non annulée) de l'ADVERSAIRE de {@code player} porte cette règle globale (Protector of the Sanctuary). */
+    private boolean ruleOfOpponentOf(int player, EffectParts.RestrictionKind kind) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == kind) return true;
+        }
+        return false;
+    }
+
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
@@ -2934,7 +2944,19 @@ public final class DuelEngine {
     private boolean ignoresSpell(CardInstance spell, int spellController, CardInstance monster) {
         if (!spell.data.isSpell() || spell == monster) return false;
         return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
-                || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS);
+                || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS)
+                || restrictedBySourceOpponent(monster, spellController, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
+    }
+
+    /** Une carte face recto (non annulée) contrôlée par l'ADVERSAIRE de {@code player} protège {@code target} avec cette règle (Dust Barrier). */
+    private boolean restrictedBySourceOpponent(CardInstance target, int player, EffectParts.RestrictionKind kind) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == kind
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)) return true;
+        }
+        return false;
     }
 
     // ---------------------------------------------------------------- annulations (Jinzo, Imperial Order, Mystic Probe…)
@@ -3953,6 +3975,7 @@ public final class DuelEngine {
         }
 
         @Override public void draw(int player, int count) {
+            if (state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE)) return;
             for (int i = 0; i < count; i++) {
                 int from = events.size();
                 boolean drawn = DuelEngine.this.draw(player);
@@ -4017,6 +4040,9 @@ public final class DuelEngine {
         @Override public int costValue() { return costValue; }
 
         @Override public void payLifePoints(int amount) {
+            // Spell Economics : pas de LP à payer pour ACTIVER une Magie (coût d'activation ; l'entretien d'une Magie face recto reste dû)
+            if (paying && source.data.isSpell()
+                    && restrictedBySourceOpponent(source, 1 - controller, EffectParts.RestrictionKind.SPELLS_FREE_OF_LP_COST)) return;
             if (amount > 0) lpPaidThisTurn[controller] += amount;
             changeLp(controller, -amount);
         }

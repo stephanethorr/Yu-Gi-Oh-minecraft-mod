@@ -445,7 +445,13 @@ public final class EffectParts {
         /** les dommages de combat d'une attaque directe d'un monstre concerné valent 400 (Dark Scorpion Combination) */
         DIRECT_ATTACK_DAMAGE_IS_400,
         /** monstres concernés face recto mis en Attaque et gardés en Attaque (Final Attack Orders) ; FORCED_DEFENSE l'emporte */
-        FORCED_ATTACK
+        FORCED_ATTACK,
+        /** les monstres concernés ne sont pas affectés par les Magies de l'ADVERSAIRE DU CONTRÔLEUR DE LA CARTE SOURCE, quel que soit leur contrôleur (Dust Barrier) */
+        UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS,
+        /** son contrôleur ne paie pas de Life Points pour ACTIVER une Magie (Spell Economics) ; filtre non utilisé */
+        SPELLS_FREE_OF_LP_COST,
+        /** l'adversaire du contrôleur ne pioche que pendant les Draw Phases (Protector of the Sanctuary) ; filtre non utilisé */
+        OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
