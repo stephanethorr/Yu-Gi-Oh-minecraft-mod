@@ -123,6 +123,7 @@ public final class DuelScreen extends Screen {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
         ClientImages.get().tickRenderThread();          // uploads GPU bornés (quelques images par image)
         buttons.clear();
+        inlineIcons.clear();
         optionPrompt = null;
         cardRects.clear();
         DuelView v = duel.view();
@@ -152,6 +153,7 @@ public final class DuelScreen extends Screen {
         drawDetail(g);
         drawPromptAndActions(g, v, me);
         drawButtons(g, mouseX, mouseY);
+        for (OptionIcon ic : inlineIcons) drawOptionIcon(g, ic);
         if (panelOpen()) {
             g.nextStratum();
             drawSelectPanel(g, mouseX, mouseY);
@@ -169,6 +171,8 @@ public final class DuelScreen extends Screen {
         if (dragging) g.nextStratum();                  // la carte glissée passe au-dessus des textes
         drawDrag(g);
         drawFloating(g);
+        g.nextStratum();                                 // pièce / dé par-dessus le terrain et les panneaux
+        coinDiceFx.draw(g, font, width / 2, height / 2 - 70, System.currentTimeMillis());
         handleAutoPass();
     }
 
@@ -748,6 +752,7 @@ public final class DuelScreen extends Screen {
                     Rect r = new Rect(box.x() + 4, oy, box.w() - 8, 18);
                     buttons.add(new UiButton(r, Component.translatable(e.effectKey().substring(4)),
                             () -> { answeredSeq = seqNow; send(new Action.Select(List.of(e.uid()))); }));
+                    inlineIcons.add(new OptionIcon(r, e.effectKey().substring(4)));
                     oy += 22;
                 }
             }
@@ -872,6 +877,7 @@ public final class DuelScreen extends Screen {
         optionSearch.setWidth(pw - 20);
         optionSearch.extractRenderState(g, mx, my, partialTick);
         List<ActivatableEffect> shown = shownOptions();
+        List<OptionIcon> icons = new ArrayList<>();
         int top = py + 40, rowH = 18, cols = Math.max(1, (pw - 20) / 130), colW = (pw - 20) / cols;
         int rows = Math.max(1, (ph - 46) / rowH);
         optionMaxScroll = Math.max(0, (shown.size() + cols - 1) / cols - rows);
@@ -883,14 +889,31 @@ public final class DuelScreen extends Screen {
             String full = optionLabel(e.effectKey().substring(4)).getString();
             String text = font.width(full) <= r.w() - 6 ? full : font.plainSubstrByWidth(full, r.w() - 12) + "\u2026";
             buttons.add(new UiButton(r, Component.literal(text), () -> { answeredSeq = seqNow; send(new Action.Select(List.of(e.uid()))); }));
+            icons.add(new OptionIcon(r, e.effectKey().substring(4)));
         }
         drawButtons(g, mx, my);
+        for (OptionIcon ic : icons) drawOptionIcon(g, ic);
         if (optionMaxScroll > 0) {                                // barre de défilement
             int track = rows * rowH - 2, bar = Math.max(8, track * rows / (rows + optionMaxScroll));
             int by = top + (track - bar) * optionScroll / optionMaxScroll;
             g.fill(px + pw - 8, top, px + pw - 5, top + track, 0xFF262A33);
             g.fill(px + pw - 8, by, px + pw - 5, by + bar, GOLD);
         }
+    }
+
+    private record OptionIcon(Rect rect, String key) {}
+    private final List<OptionIcon> inlineIcons = new ArrayList<>();
+
+    /** Pièce (Face/Pile) ou dé (« Garder le N ») dessinés à gauche du bouton d'option correspondant. */
+    private void drawOptionIcon(GuiGraphicsExtractor g, OptionIcon ic) {
+        boolean heads = ic.key().endsWith("option.heads") || ic.key().contains("keep_heads");
+        boolean tails = ic.key().endsWith("option.tails") || ic.key().contains("keep_tails");
+        int die = ic.key().contains("dice_keep_") ? ic.key().charAt(ic.key().length() - 1) - '0' : 0;
+        if (!heads && !tails && (die < 1 || die > 6)) return;
+        Rect r = ic.rect();
+        CoinDiceArt.Painter p = (x, y, w, h, c) -> g.fill(r.x() + 1 + x, r.y() + (r.h() - 16) / 2 + y, r.x() + 1 + x + w,
+                r.y() + (r.h() - 16) / 2 + y + h, c);
+        if (die > 0) CoinDiceArt.die(die, p); else CoinDiceArt.coin(heads, p);
     }
 
     /** Pour les tests : textes des options affichées (page visible du panneau), et recherche. */
@@ -1755,6 +1778,7 @@ public final class DuelScreen extends Screen {
     private long lungeStart;
     private record FloatingText(String text, float x, float y, int color, long start) {}
     private final List<FloatingText> floating = new ArrayList<>();
+    private final CoinDiceFx coinDiceFx = new CoinDiceFx();
 
     /** Fait glisser la carte depuis sa position précédente (pioche, invocation, retour en main…). */
     private Rect animated(CardView c, Rect target) {
@@ -1810,15 +1834,11 @@ public final class DuelScreen extends Screen {
                     floating.add(new FloatingText(Component.translatable("ygocraft.ui.replay").getString(),
                             width / 2 - 30, panel.y() - 40, GOLD, System.currentTimeMillis()));
                 }
-                case com.ygocraft.engine.event.DuelEvent.DiceRolled d ->
-                        floating.add(new FloatingText(Component.translatable("ygocraft.ui.dice", d.value()).getString(),
-                                width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
+                case com.ygocraft.engine.event.DuelEvent.DiceRolled d -> coinDiceFx.die(d.value(), System.currentTimeMillis());
                 case com.ygocraft.engine.event.DuelEvent.Declared q ->            // Type / nom déclaré à l'activation
                         floating.add(new FloatingText(optionLabel(q.optionKey()).getString(),
                                 width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
-                case com.ygocraft.engine.event.DuelEvent.CoinTossed c ->
-                        floating.add(new FloatingText(Component.translatable(c.heads() ? "ygocraft.option.heads" : "ygocraft.option.tails").getString(),
-                                width / 2f - 30, layout.myLp.y() - 60, GOLD, System.currentTimeMillis() + 600));
+                case com.ygocraft.engine.event.DuelEvent.CoinTossed c -> coinDiceFx.coin(c.heads(), System.currentTimeMillis());
                 default -> { }
             }
         }
