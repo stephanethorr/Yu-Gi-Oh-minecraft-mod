@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de SOD (Magies, Pièges, monstres à effet) ont un script. */
 class SodScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 28;   // 53 - 14 (lot A) - 11 (lot B)
+    static final int STILL_TO_SCRIPT = 20;   // 53 - 14 (A) - 11 (B) - 8 (C)
 
     @Test
     void everySodEffectCardHasAScript() throws Exception {

@@ -902,9 +902,9 @@ Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitive
 - **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
 - **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
 
-### Soul of the Duelist — lots A et B (24j)
+### Soul of the Duelist — lots A à C (24j)
 
-25 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
+33 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
 un kill), `startOfDamageStepDestroy`, `quotedNames` (cartes « listées dans le texte ») ; moteur : `NO_NORMAL_SUMMON` porté par la carte
 elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
@@ -919,6 +919,9 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | FLIP sans cible, choix à la résolution (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
 | Plus haute ATK en Attaque (égalité : au choix) | Hammer Shot |
 | « X cannot attack the turn you activate » = `restrictUntilEndOfTurn(CANNOT_ATTACK, …)` | Inferno Fire Blast |
+| Effet tant qu'un Attribut est sur le Terrain (`SodScriptsC.attributeOnField`) ; `scalingAura` en Damage Step | Element Dragon, Element Soldier, Ultimate Baseball Kid, Penumbral Soldier Lady |
+| « Equip only to a Level 6 or lower X » + `DESTROYED_UNLESS` | Fusion Weapon, Ritual Weapon |
+| Piège Continu qui marque sa cible (`uid + 1`) puis la protège | Ninjitsu Art of Decoy |
 
 Écarts connus (SOD) :
 
