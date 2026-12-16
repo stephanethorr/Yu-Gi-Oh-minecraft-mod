@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 /** Animation de pièce et de dé au centre de l'écran de duel (dessinée en pixel art, voir {@link CoinDiceArt}). */
 final class CoinDiceFx {
     private static final long FLIGHT_MS = 1400, HOLD_MS = 900;
-    private static final int PX = 5, GOLD = 0xFFFFD75E;
+    private static final int PX = 3, GOLD = 0xFFFFD75E;
 
     private record Anim(boolean coin, int value, long start, int spins) {}   // coin : value 1 = Face ; dé : 1..6
     private final List<Anim> anims = new ArrayList<>();

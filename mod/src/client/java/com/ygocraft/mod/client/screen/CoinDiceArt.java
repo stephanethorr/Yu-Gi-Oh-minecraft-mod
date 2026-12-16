@@ -1,49 +1,54 @@
 package com.ygocraft.mod.client.screen;
 
-/** Pixel art 16×16 de la pièce (Face = visage de Creeper, Pile = Œil du Millénium) et du dé. Aucune dépendance Minecraft. */
+/** Pixel art 32×32 de la pièce (Face = visage façon Creeper, Pile = Œil du Millénium) et du dé. Aucune dépendance Minecraft. */
 final class CoinDiceArt {
     private CoinDiceArt() {}
 
     /** Dessine un rectangle plein en coordonnées de pixel d'art. */
     interface Painter { void rect(int x, int y, int w, int h, int argb); }
 
-    static final int SIZE = 16;
+    static final int SIZE = 32;
     private static final int GOLD = 0xFFE8B923, GOLD_LIGHT = 0xFFFFE27A, RIM = 0xFFB8860B, RIM_DARK = 0xFF7A5A08,
-            HEAD = 0xFFD9A81E, INK = 0xFF8A6408, INK_DARK = 0xFF6B4C05;
+            HEAD = 0xFFD9A81E, INK_DARK = 0xFF6B4C05;
 
-    /** Œil du Millénium (œil d'Horus stylisé) : '#' = trait, 'o' = reflet. */
+    /** Œil 18×11 : '#' contour, 'w' blanc de l'œil, 'i' iris, 'p' pupille, 'o' reflet. */
     private static final String[] EYE = {
-            "................", "................", "................", "....########....",
-            "................", ".....######.....", "...##......##...", "..#...####...#..",
-            "..#..#o####..#..", "..#...####...#..", "...##......##...", ".....######.....",
-            "......##........", "......#.........", "................", "................"};
-    /** Visage « façon Creeper » 8×8 (dessin original) : '#' = yeux, nez et bouche. */
+            "......######......", "...###wwwwww###...", ".##wwwwiiiiwwww##.", "#wwwwiiiiiiiiwwww#",
+            "#wwwiiiiopiiiiwww#", "#wwwiiippppiiiwww#", "#wwwiiiippiiiiwww#", "#wwwwiiiiiiiiwwww#",
+            ".##wwwwiiiiwwww##.", "...###wwwwww###...", "......######......"};
+    private static final int EYE_W = 18, EYE_H = 11;
+    /** Visage « façon Creeper » 8×8 (dessin original), chaque case = 2×2 pixels. */
     private static final String[] CREEPER = {
             "........", ".##..##.", ".##..##.", "...##...", "..####..", ".######.", ".#.##.#.", "........"};
 
     private static boolean inCoin(int x, int y, double r) {
-        double dx = x - 7.5, dy = y - 7.5;
+        double dx = x - 15.5, dy = y - 15.5;
         return dx * dx + dy * dy <= r * r;
     }
 
-    /** Pièce : {@code heads} = Face (Creeper), sinon Pile (Œil du Millénium). Les motifs reprennent les teintes de l'or. */
+    private static void eye(Painter p, int ox, int oy, int outline, int white, int iris, int pupil, int shine) {
+        for (int y = 0; y < EYE_H; y++) for (int x = 0; x < EYE_W; x++) {
+            char ch = EYE[y].charAt(x);
+            int c = switch (ch) { case '#' -> outline; case 'w' -> white; case 'i' -> iris; case 'p' -> pupil; case 'o' -> shine; default -> 0; };
+            if (c != 0) p.rect(ox + x, oy + y, 1, 1, c);
+        }
+    }
+
+    /** Pièce : {@code heads} = Face (visage), sinon Pile (Œil du Millénium). Les motifs reprennent les teintes de l'or. */
     static void coin(boolean heads, Painter p) {
         for (int y = 0; y < SIZE; y++)
             for (int x = 0; x < SIZE; x++) {
-                if (!inCoin(x, y, 8)) continue;
-                int c = !inCoin(x, y, 7.3) ? RIM_DARK : !inCoin(x, y, 6.3) ? RIM : GOLD;
-                if (c == RIM && x + y < 11) c = GOLD_LIGHT;            // reflet en haut à gauche
+                if (!inCoin(x, y, 16)) continue;
+                int c = !inCoin(x, y, 14.6) ? RIM_DARK : !inCoin(x, y, 12.8) ? RIM : GOLD;
+                if (c == RIM && x + y < 24) c = GOLD_LIGHT;            // reflet en haut à gauche
                 p.rect(x, y, 1, 1, c);
             }
         if (heads) {
-            p.rect(4, 4, 8, 8, HEAD);                                  // la tête se fond dans l'or
+            p.rect(8, 8, 16, 16, HEAD);                                // la tête se fond dans l'or
             for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++)
-                if (CREEPER[y].charAt(x) == '#') p.rect(4 + x, 4 + y, 1, 1, INK_DARK);
+                if (CREEPER[y].charAt(x) == '#') p.rect(8 + x * 2, 8 + y * 2, 2, 2, INK_DARK);
         } else {
-            for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++) {
-                char ch = EYE[y].charAt(x);
-                if (ch != '.' && inCoin(x, y, 6.3)) p.rect(x, y, 1, 1, ch == 'o' ? GOLD_LIGHT : INK);
-            }
+            eye(p, 7, 10, INK_DARK, GOLD_LIGHT, RIM, INK_DARK, 0xFFFFFFFF);
         }
     }
 
@@ -51,20 +56,17 @@ final class CoinDiceArt {
             {}, {}, {{0, 0}, {2, 2}}, {{0, 0}, {1, 1}, {2, 2}}, {{0, 0}, {2, 0}, {0, 2}, {2, 2}},
             {{0, 0}, {2, 0}, {1, 1}, {0, 2}, {2, 2}}, {{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 2}, {2, 2}}};
 
-    /** Dé : 1 = Œil du Millénium, 2 à 6 = points. */
+    /** Dé : 1 = Œil du Millénium (petit, centré), 2 à 6 = points. */
     static void die(int value, Painter p) {
-        p.rect(1, 0, 14, 16, 0xFF8C8C8C);
-        p.rect(0, 1, 16, 14, 0xFF8C8C8C);
-        p.rect(2, 1, 12, 14, 0xFFF5F0E6);
-        p.rect(1, 2, 14, 12, 0xFFF5F0E6);
-        p.rect(2, 13, 12, 1, 0xFFDAD2C0);                              // ombre du bas
+        p.rect(2, 0, 28, 32, 0xFF8C8C8C);
+        p.rect(0, 2, 32, 28, 0xFF8C8C8C);
+        p.rect(1, 1, 30, 30, 0xFF8C8C8C);
+        p.rect(3, 2, 26, 28, 0xFFF5F0E6);
+        p.rect(2, 3, 28, 26, 0xFFF5F0E6);
         if (value == 1) {
-            for (int y = 0; y < SIZE; y++) for (int x = 0; x < SIZE; x++) {
-                char ch = EYE[y].charAt(x);
-                if (ch != '.') p.rect(x, y, 1, 1, ch == 'o' ? 0xFFF5F0E6 : 0xFFB8860B);
-            }
+            eye(p, 7, 10, 0xFF7A5A08, 0xFFFFFFFF, 0xFFD9A81E, 0xFF2A1E00, 0xFFFFFFFF);
             return;
         }
-        for (int[] pip : PIPS[Math.max(2, Math.min(6, value))]) p.rect(3 + pip[0] * 4, 3 + pip[1] * 4, 2, 2, 0xFF1E1E24);
+        for (int[] pip : PIPS[Math.max(2, Math.min(6, value))]) p.rect(6 + pip[0] * 8, 6 + pip[1] * 8, 4, 4, 0xFF1E1E24);
     }
 }
