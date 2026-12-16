@@ -28,7 +28,7 @@ class ServerConfigTest {
             assertEquals(8000, r.config().duel().startingLp());
             assertEquals(500, r.config().economy().startingBalance());
         }
-        // liste conseillée jusqu'à MFC (docs/banlists/after-mfc.md), identique dans la config par défaut et l'exemple
+        // liste conseillée jusqu'à DCR (docs/banlists/after-dcr.md), identique dans la config par défaut et l'exemple
         for (Path p : new Path[]{Path.of("..", "mod", "src", "main", "resources", "ygocraft", "server.default.json"),
                 Path.of("..", "docs", "config", "server.example.json")}) {
             ServerConfig c = parseFile(p).config();
@@ -42,6 +42,8 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(34206604L, 3), "Magical Scientist interdite (MFC)");
             assertEquals(1, c.banlist().maxCopies(71413901L, 3), "Breaker the Magical Warrior limitée (MFC)");
             assertEquals(1, c.banlist().maxCopies(33184167L, 3), "Tribe-Infecting Virus limitée (MFC)");
+            assertEquals(1, c.banlist().maxCopies(82732705L, 3), "Skill Drain limitée (DCR)");
+            assertEquals(2, c.banlist().maxCopies(29843091L, 3), "Ojama Trio semi-limitée (DCR)");
         }
     }
 

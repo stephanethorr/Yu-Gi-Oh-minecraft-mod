@@ -16,13 +16,8 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [ ] 24g : Dark Crisis (DCR) — 106 cartes, 98 à scripter (liste : `docs/worklists/dcr.md`), découpée :
-            - [ ] 24g-4 : lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests ; redécoupé le 2026-12-15 :
-                - [ ] REPRISE (2026-12-16) : les 41 cartes DCR restantes + Dark Flare Knight sont scriptées (lots E à H, tests
-                      DcrBatchE/F/G/H verts, audit et fuzz verts en local). Vérifier la CI du push, puis 24g-6 et le bilan DCR.
-                      Écarts connus : D.D. Warrior Lady (bannit aussi depuis le Cimetière), Cyber Raider (Magies d'Équipement seulement).
-            - [ ] 24g-5 : lot D — les autres monstres à effet + tests
-            - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
-                  conseillée (`docs/banlists/after-dcr.md` + config serveur), pré-version
+            - [ ] REPRISE (2026-12-16) : DCR entièrement scriptée + bilan 24g-6 poussés. Vérifier la CI du dernier push ; si verte,
+                  SUPPRIMER la case 24g (+ ce journal si besoin) puis passer à 24h (IOC), sinon corriger.
         - [ ] 24h : Invasion of Chaos (IOC)
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
@@ -52,3 +47,4 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 ## Journal
 
 - 2026-12-16 : DCR 24g-4a et 24g-4b-1 faits ; docs nettoyées (cases finies supprimées, historique dans git).
+- 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.

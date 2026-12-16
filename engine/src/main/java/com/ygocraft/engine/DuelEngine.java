@@ -1033,7 +1033,10 @@ public final class DuelEngine {
                 Ctx rctx = new Ctx(src, link.controller(), targets, answers).expect(link.targetUids(), link.targetIncarnations());
                 rctx.costValue = costValues.getOrDefault(link.number(), 0);
                 if (diceProtects(link, rctx)) effectNegated = true;                          // Archfiends : dé de protection
-                else e.resolution().resolve(rctx);
+                else {
+                    rctx.eventsAtStart = events.size();            // le dé de protection n'empêche pas une question de l'effet (Bark of Dark Ruler)
+                    e.resolution().resolve(rctx);
+                }
                 if (rctx.then != null)                    // « …, then … » : suite résolue juste après, avec ses propres choix
                     continuation = new ChainLink(link.number(), src, EffectDefinition.builder(e.key(), e.type()).resolve(rctx.then).build(),
                             link.controller(), link.speed(), link.targetUids(), link.targetIncarnations());
@@ -1680,6 +1683,7 @@ public final class DuelEngine {
         setTiming(DamageStepTiming.END);
         destroyed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE));
         for (CardInstance c : destroyed) {
+            if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
             if (sub == null) sub = equipSubstitute(c, true);     // monstre Union : l'Union est détruite à sa place
             if (sub != null) {
@@ -3079,7 +3083,7 @@ public final class DuelEngine {
         private final Map<Integer, ZoneType> targetZones = new HashMap<>();
         private final List<List<Integer>> answers;
         private int answerIndex;
-        private final int eventsAtStart = events.size();
+        private int eventsAtStart = events.size();
         private boolean silentMutation;                        // modifications sans événement (stats, équipement)
 
         Ctx(CardInstance source, int controller, List<CardInstance> targets) { this(source, controller, targets, List.of()); }

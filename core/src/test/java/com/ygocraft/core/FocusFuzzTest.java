@@ -148,6 +148,18 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement de cartes de Dark Crisis (24g-6), Extra Deck compris. */
+    @Test
+    void randomPlayersWithDcrCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();                                       // enregistre les scripts (remplit SCRIPTED)
+        var all = List.copyOf(com.ygocraft.cards.dcr.DcrScripts.SCRIPTED);
+        run(Integer.getInteger("ygocraft.fuzz.dcr", 150), 800_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

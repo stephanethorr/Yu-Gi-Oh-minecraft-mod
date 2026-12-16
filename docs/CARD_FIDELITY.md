@@ -306,7 +306,7 @@ par `SetCompleteness` et se débloque à sa date comme les autres extensions. Ch
 en commentaire ; les tableaux ci-dessous listent ce qui est vérifié par un scénario `RealDuel` (`PgdBatchATest` à
 `PgdBatchDBisTest`, 140 scénarios). 50 duels de bots avec les 7 extensions et 1 200 duels aléatoires (fuzz : decks PGD
 et toutes cartes) se jouent sans anomalie ; le fuzz vérifie aussi les catégories déclarées (Invocation Spéciale,
-dommages, défausse). Liste de cartes interdites conseillée : `docs/banlists/after-pgd.md` (reprise dans la config par
+dommages, défausse). Liste de cartes interdites conseillée : `docs/banlists/after-dcr.md` (reprise dans la config par
 défaut du serveur).
 
 Lot A (24e-2, les 23 Magies) : `PgdBatchATest` (27 scénarios). Mécaniques ajoutées : règle Necrovalley (aucun effet ne
@@ -429,7 +429,7 @@ verrouillée par `SetCompleteness` et se débloque à sa date comme les autres e
 la carte en commentaire) ; scripts de référence EDOPro relus pour les cas limites, jamais copiés. 50 duels de bots avec
 les 8 extensions (`LobDataAndBotTest.fiftyBotDuelsWithMfcRunWithoutEngineErrors`) et les fuzz ciblés (Unions, compteurs
 de Magie, lot E : 100 duels chacun) se jouent sans anomalie. Liste de cartes interdites conseillée :
-`docs/banlists/after-mfc.md` (reprise dans la config par défaut du serveur).
+`docs/banlists/after-dcr.md` (reprise dans la config par défaut du serveur).
 
 Lot A (24f-2, 19 Magies + White Dragon Ritual et Paladin of White Dragon) : `MfcBatchATest` (23 scénarios `RealDuel`).
 
@@ -723,7 +723,7 @@ Choix et écarts connus (MFC, lot E') :
 - **Magical Scientist** : choix conforme — la Fusion n'est pas « Invoquée correctement » (elle ne pourra pas être
   ressuscitée) : EDOPro l'Invoque Spécialement sans procédure.
 
-# Dark Crisis (DCR) — en cours (étape 24g)
+# Dark Crisis (DCR) — terminée (étape 24g, bilan 24g-6)
 
 Lot A (24g-2, 13 Magies) : `DcrBatchATest` (14 scénarios `RealDuel`) ; `DcrEngineRulesTest` pour les règles ajoutées au
 moteur. Scripts : `DcrScripts` (texte de la carte en commentaire).
@@ -915,3 +915,8 @@ Choix et écarts connus (DCR, 24g-4b-2, lots E à H) :
 | Lunatite : Union sur n'importe quel monstre face recto ; le monstre équipé ignore les Magies de l'adversaire seulement | Metallizing Parasite - Lunatite |
 | Blast Held by a Tribute : seulement si l'attaquant a été Invoqué par Sacrifice (pas Posé puis retourné) | Blast Held by a Tribute |
 
+Bilan DCR (24g-6) : `DcrScriptCoverageTest` (toutes les cartes à effet ont un script) ; 50 duels de bots avec les 9 extensions
+(`LobDataAndBotTest`) et 150 duels aléatoires avec des decks 100 % DCR (`FocusFuzzTest`) sans erreur moteur. Deux bugs
+moteur trouvés et corrigés : une question posée par un effet adverse après le dé de protection d'un Archfiend (Bark of Dark
+Ruler), et un monstre déjà parti du Terrain pendant le combat (calcul de dommages). Liste conseillée : Skill Drain et
+Sasuke Samurai #2 limitées, Ojama Trio semi-limitée. Écarts DCR encore ouverts : D.D. Warrior Lady, Cyber Raider (ci-dessus).
