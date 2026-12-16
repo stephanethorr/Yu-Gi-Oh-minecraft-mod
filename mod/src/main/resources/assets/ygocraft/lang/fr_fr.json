@@ -842,5 +842,8 @@
   "ygocraft.select.vampire_declare": "Vampire Lord : déclarez un type de carte",
   "ygocraft.select.vampire_send": "Choisissez la carte de votre Deck à envoyer au Cimetière",
   "ygocraft.select.scorpion_peek": "Carte du dessus du Deck adverse",
-  "ygocraft.select.scorpion_peek_where": "Remettre cette carte sur…"
+  "ygocraft.select.scorpion_peek_where": "Remettre cette carte sur…",
+  "ygocraft.select.send_cost": "Choisissez le monstre à envoyer au Cimetière",
+  "ygocraft.select.return_deck_bottom": "Choisissez le Monstre Normal à mettre sous votre Deck",
+  "ygocraft.select.equip_from_graveyard": "Choisissez la Magie d'Équipement du Cimetière à équiper"
 }

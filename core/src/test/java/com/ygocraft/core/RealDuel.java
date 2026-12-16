@@ -192,7 +192,7 @@ final class RealDuel {
             if (there && (d instanceof PendingDecision.OpenGameState
                     || (d instanceof PendingDecision.RespondWindow w && w.player() == e.state().turnPlayer()))) return;
             if (d instanceof PendingDecision.OpenGameState) ok(e.state().turnPlayer(), new Action.NextPhase());
-            else if (d instanceof PendingDecision.DuelOver) fail("duel terminé avant le tour " + turn);
+            else if (d instanceof PendingDecision.DuelOver) fail("duel terminé avant le tour " + turn + " : " + d);
             else {
                 int before = log.size();
                 settleOne();
@@ -201,6 +201,8 @@ final class RealDuel {
         }
         fail("phase " + phase + " du tour " + turn + " jamais atteinte (tour " + e.state().turnNumber() + " " + e.state().phase() + ")");
     }
+
+    void settleOneForTest() { settleOne(); }
 
     private void settleOne() {
         PendingDecision d = e.pendingDecision();

@@ -842,5 +842,8 @@
   "ygocraft.select.vampire_declare": "Vampire Lord: declare a type of card",
   "ygocraft.select.vampire_send": "Choose the card to send from your Deck to the GY",
   "ygocraft.select.scorpion_peek": "Top card of your opponent's Deck",
-  "ygocraft.select.scorpion_peek_where": "Put that card back on…"
+  "ygocraft.select.scorpion_peek_where": "Put that card back on…",
+  "ygocraft.select.send_cost": "Choose the monster to send to the Graveyard",
+  "ygocraft.select.return_deck_bottom": "Choose the Normal Monster to put at the bottom of your Deck",
+  "ygocraft.select.equip_from_graveyard": "Choose the Equip Spell Card to equip from your Graveyard"
 }
