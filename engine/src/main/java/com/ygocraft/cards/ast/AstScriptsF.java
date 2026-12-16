@@ -62,7 +62,7 @@ public final class AstScriptsF {
 
         // Blowback Dragon — Once per turn: You can target 1 card your opponent controls; toss a coin 3 times and destroy that
         // target if at least 2 of the results are heads.
-        add(r, SimpleScript.of(25551951L, EffectDefinition.builder("blowback", EffectType.IGNITION).oncePerTurn().destroysTargets()
+        add(r, SimpleScript.of(25551951L, EffectDefinition.builder("blowback", EffectType.IGNITION).oncePerTurn().destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> faceUpOnField(ctx.source()))
                 .target(Targeting.exactly(1, (ctx, c) -> c.controller() == ctx.opponent() && c.zone().isOnField()))
                 .resolve(ctx -> {
@@ -83,7 +83,7 @@ public final class AstScriptsF {
                 }).build()));
 
         // Zaborg the Thunder Monarch — If this card is Tribute Summoned: Target 1 monster on the field; destroy that target.
-        add(r, SimpleScript.of(51945556L, EffectDefinition.builder("zaborg", EffectType.TRIGGER).destroysTargets()
+        add(r, SimpleScript.of(51945556L, EffectDefinition.builder("zaborg", EffectType.TRIGGER).destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                 .target(Targeting.exactly(1, Filters.monsterOnField()))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build()));

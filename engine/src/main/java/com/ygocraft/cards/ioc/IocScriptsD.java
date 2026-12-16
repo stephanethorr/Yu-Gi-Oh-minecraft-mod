@@ -89,7 +89,7 @@ public final class IocScriptsD {
                         all.addAll(ctx.state().player(p).spellTraps());
                     }
                     all.stream().filter(c -> c != ctx.source()).forEach(ctx::destroy);
-                }).build()));
+                }).threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER).destroysSpellTraps(ctx -> true).build()));
     }
 
     private static boolean isRitual(CardInstance c) {

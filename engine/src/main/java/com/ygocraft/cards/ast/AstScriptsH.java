@@ -83,7 +83,7 @@ public final class AstScriptsH {
         // Night Assailant — FLIP: Target 1 monster your opponent controls; destroy that target. When this card is sent from the hand
         // to the Graveyard: Target 1 Flip Effect Monster in your Graveyard, except this card; return that target to the hand.
         add(r, new SimpleScript(16226786L, List.of(
-                EffectDefinition.builder("flip", EffectType.FLIP).destroysTargets()
+                EffectDefinition.builder("flip", EffectType.FLIP).destroysTargets().threatensMonsters(MonsterThreat.ANY_MONSTER)
                         .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build(),
                 EffectDefinition.builder("discarded", EffectType.TRIGGER)

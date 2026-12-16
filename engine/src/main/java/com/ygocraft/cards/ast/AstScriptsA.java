@@ -168,7 +168,7 @@ public final class AstScriptsA {
                         int k = (int) Math.min(n, light.size());
                         if (k > 0) c2.select("ygocraft.select.add_to_hand", light, k, k).forEach(c2::returnToHand);
                     });
-                }));
+                }).makesDiscard("activate"));
     }
 
     // ------------------------------------------------------------------ aides
