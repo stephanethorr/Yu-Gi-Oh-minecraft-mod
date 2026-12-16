@@ -1,0 +1,1322 @@
+{
+  "format": 1,
+  "set": "SOD",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-16",
+  "cards": [
+    {
+      "id": 13179332,
+      "set_number": "SOD-EN001",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Charcoal Inpachi",
+        "fr": "Charbon d'Inpachi"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 1,
+      "atk": 100,
+      "def": 2100,
+      "text": {
+        "en": "A wicked wooden spirit that has burned out. The barbecue grilled with this charcoal is so awesome that everybody thinks it's priceless.",
+        "fr": "Incarnation d'un arbre géant qui a brûlé intégralement, tout barbecue réalisé avec ce charbon est si superbe qu'on le croirait précieux."
+      },
+      "image": {
+        "id": 13179332
+      }
+    },
+    {
+      "id": 49563947,
+      "set_number": "SOD-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Neo Aqua Madoor",
+        "fr": "Néo-Aqua Madoor"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 1200,
+      "def": 3000,
+      "text": {
+        "en": "The true nature of this wizard, who rules all water. It defends itself with a vast, impenetrable wall of ice.",
+        "fr": "L'image véritable d'un magicien qui possède la maîtrise de l'eau. Il se défend à l'aide d'un mur gigantesque fait d'une glace que l'on dit indestructible."
+      },
+      "image": {
+        "id": 49563947
+      }
+    },
+    {
+      "id": 86652646,
+      "set_number": "SOD-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Dog Marron",
+        "fr": "Chien-Crâne Marron"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1350,
+      "def": 2000,
+      "text": {
+        "en": "A lost dog that wandered off 1000 years ago. He's still waiting for his master to come for him.",
+        "fr": "Un pauvre chien égaré depuis plus de 1000 ans. Il attend toujours le retour de son maître."
+      },
+      "image": {
+        "id": 86652646
+      }
+    },
+    {
+      "id": 12057781,
+      "set_number": "SOD-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin Calligrapher",
+        "fr": "Gobelin du Faux"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "A Goblin who devotes himself to mastering perfect calligraphy of the word \"False\". He gives his all to each stroke.",
+        "fr": "Ce gobelin s'investit totalement pour maîtriser la parfaite calligraphie du mot \"Faux\". Son cœur et son esprit sont pleinement concentrés sur son instrument d'écriture."
+      },
+      "image": {
+        "id": 12057781
+      }
+    },
+    {
+      "id": 49441499,
+      "set_number": "SOD-EN005",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Ultimate Insect LV1",
+        "fr": "Insecte Ultime LV1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "While this card is on the field, it is unaffected by the effects of Spell Cards. During your Standby Phase, by sending this face-up card to the Graveyard, Special Summon 1 \"Ultimate Insect LV3\" from your hand or Deck. (You cannot activate this effect the turn this card is Normal Summoned, Special Summoned, or flipped face-up.)",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, elle n'est pas affectée par les effets des Cartes Magies. Durant la Standby Phase de votre tour, envoyez cette carte face recto au Cimetière pour faire l'Invocation Spéciale d'un \"Insecte Ultime LV3\" depuis votre main ou votre Deck (excepté le tour où cette carte est Invoquée par Invocation Normale, par Invocation Spéciale, ou est retournée face recto)."
+      },
+      "image": {
+        "id": 49441499
+      }
+    },
+    {
+      "id": 75830094,
+      "set_number": "SOD-EN006",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Horus the Black Flame Dragon LV4",
+        "fr": "Horus Dragon de la Flamme Noire LV4"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Control of this face-up card cannot switch. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 \"Horus the Black Flame Dragon LV6\" from your hand or Deck.",
+        "fr": "Le contrôle de cette carte face recto ne peut pas être échangé. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Horus Dragon de la Flamme Noire LV6\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 75830094
+      }
+    },
+    {
+      "id": 11224103,
+      "set_number": "SOD-EN007",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Horus the Black Flame Dragon LV6",
+        "fr": "Horus Dragon de la Flamme Noire LV6"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2300,
+      "def": 1600,
+      "text": {
+        "en": "This card is unaffected by Spell effects. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 \"Horus the Black Flame Dragon LV8\" from your hand or Deck.",
+        "fr": "Cette carte n'est pas affectée par les effets de Magie. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Horus Dragon de la Flamme Noire LV8\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 11224103
+      }
+    },
+    {
+      "id": 48229808,
+      "set_number": "SOD-EN008",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Horus the Black Flame Dragon LV8",
+        "fr": "Horus Dragon de la Flamme Noire LV8"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Horus the Black Flame Dragon LV6\", and cannot be Special Summoned by other ways. During either player's turn, when a Spell Card is activated: You can negate the activation, and if you do, destroy it. You must control this face-up card to activate and to resolve this effect.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement avec \"Horus Dragon de la Flamme Noire LV6\" et non Invocable Spécialement autrement. Durant le tour de chaque joueur, lorsqu'une Carte Magie est activée : vous pouvez annuler l'activation, et si vous le faites, détruisez-la. Vous devez contrôler cette carte face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 48229808
+      }
+    },
+    {
+      "id": 74713516,
+      "set_number": "SOD-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Mimic LV1",
+        "fr": "Imitateur des Ténèbres LV1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 100,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: Draw 1 card.\nOnce per turn, during your Standby Phase: You can send this card to the GY; Special Summon 1 \"Dark Mimic LV3\" from your hand or Deck.",
+        "fr": "FLIP : Piochez 1 carte.\nUne fois par tour, durant votre Standby Phase : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Imitateur des Ténèbres LV3\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 74713516
+      }
+    },
+    {
+      "id": 1102515,
+      "set_number": "SOD-EN010",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Dark Mimic LV3",
+        "fr": "Imitateur des Ténèbres LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Draw 1 card, but if this card was Special Summoned by the effect of \"Dark Mimic LV1\", draw 2 cards instead.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : piochez 1 carte, mais si cette carte a été Invoquée Spécialement par l'effet de \"Imitateur des Ténèbres LV1\", piochez 2 cartes à la place."
+      },
+      "image": {
+        "id": 1102515
+      }
+    },
+    {
+      "id": 47507260,
+      "set_number": "SOD-EN011",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Mystic Swordsman LV2",
+        "fr": "Spadassin Mystique LV2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 900,
+      "def": 0,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 \"Mystic Swordsman LV4\" from your hand or Deck.",
+        "fr": "Au début de la Damage Step, si cette carte a attaqué un monstre en Position de Défense face verso : détruisez le monstre. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Spadassin Mystique LV4\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 47507260
+      }
+    },
+    {
+      "id": 74591968,
+      "set_number": "SOD-EN012",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Mystic Swordsman LV4",
+        "fr": "Spadassin Mystique LV4"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1600,
+      "text": {
+        "en": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this face-up card to the Graveyard; Special Summon 1 \"Mystic Swordsman LV6\" from your hand or Deck.",
+        "fr": "Non Invocable Normalement (mais Posable Normalement). Au début de la Damage Step, si cette carte a attaqué un monstre en Position de Défense face verso : détruisez le monstre. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Spadassin Mystique LV6\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 74591968
+      }
+    },
+    {
+      "id": 980973,
+      "set_number": "SOD-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Dragon LV3",
+        "fr": "Dragon Armé LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "During your Standby Phase: You can send this card to the GY; Special Summon 1 \"Armed Dragon LV5\" from your hand or Deck.",
+        "fr": "Durant votre Standby Phase : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Dragon Armé LV5\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 980973
+      }
+    },
+    {
+      "id": 46384672,
+      "set_number": "SOD-EN014",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Armed Dragon LV5",
+        "fr": "Dragon Armé LV5"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2400,
+      "def": 1700,
+      "text": {
+        "en": "You can send 1 monster from your hand to the GY, then target 1 monster your opponent controls with ATK less than or equal to the sent monster's ATK; destroy that target. During the End Phase, if this card destroyed a monster by battle this turn: You can send this card to the GY; Special Summon 1 \"Armed Dragon LV7\" from your hand or Deck.",
+        "fr": "Vous pouvez envoyer 1 monstre depuis votre main au Cimetière, puis ciblez 1 monstre contrôlé par votre adversaire avec une ATK inférieure ou égale à l'ATK du monstre envoyé ; détruisez la cible. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Dragon Armé LV7\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 46384672
+      }
+    },
+    {
+      "id": 73879377,
+      "set_number": "SOD-EN015",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Armed Dragon LV7",
+        "fr": "Dragon Armé LV7"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Armed Dragon LV5\". You can send 1 monster from your hand to the GY; destroy all monsters your opponent controls with ATK less than or equal to that sent monster's ATK.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Dragon Armé LV5\". Vous pouvez envoyer 1 monstre depuis votre main au Cimetière ; détruisez tous les monstres contrôlés par votre adversaire avec une ATK inférieure ou égale à l'ATK du monstre envoyé."
+      },
+      "image": {
+        "id": 73879377
+      }
+    },
+    {
+      "id": 9264485,
+      "set_number": "SOD-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Horus' Servant",
+        "fr": "Serviteur d'Horus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "Your opponent cannot target face-up \"Horus the Black Flame Dragon\" monsters with Spells, Traps, or card effects.",
+        "fr": "Votre adversaire ne peut pas cibler des monstres \"Horus Dragon de la Flamme Noire\" face recto avec des Magies/Pièges ou effets de carte."
+      },
+      "image": {
+        "id": 9264485
+      }
+    },
+    {
+      "id": 36262024,
+      "set_number": "SOD-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Black Dragon's Chick",
+        "fr": "Poussin Dragon Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 1,
+      "atk": 800,
+      "def": 500,
+      "text": {
+        "en": "You can send this face-up card you control to the Graveyard; Special Summon 1 \"Red-Eyes B. Dragon\" from your hand.",
+        "fr": "Vous pouvez envoyer cette carte face recto que vous contrôlez au Cimetière ; Invoquez Spécialement 1 \"Dragon Noir aux Yeux Rouges\" depuis votre main."
+      },
+      "image": {
+        "id": 36262024
+      }
+    },
+    {
+      "id": 72657739,
+      "set_number": "SOD-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Malice Doll of Demise",
+        "fr": "Poupée Malicieuse Mortelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1700,
+      "text": {
+        "en": "During your next Standby Phase after this card was sent from the field to the Graveyard by the effect of a Continuous Spell Card: Special Summon this card from the Graveyard.",
+        "fr": "Durant votre prochaine Standby Phase après que cette carte a été envoyée depuis le Terrain au Cimetière par un effet de Carte Magie Continue : Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 72657739
+      }
+    },
+    {
+      "id": 4041838,
+      "set_number": "SOD-EN019",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Ninja Grandmaster Sasuke",
+        "fr": "Maestro Ninja Sasuke"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a face-up Defense Position monster: Destroy that monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face recto : détruisez le monstre."
+      },
+      "image": {
+        "id": 4041838
+      }
+    },
+    {
+      "id": 31440542,
+      "set_number": "SOD-EN020",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Rafflesia Seduction",
+        "fr": "Rafflesia Séductrice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 2,
+      "atk": 300,
+      "def": 900,
+      "text": {
+        "en": "FLIP: Take control of 1 face-up monster on your opponent's side of the field until the end of this turn.",
+        "fr": "FLIP : Jusqu'à la fin du tour, prenez le contrôle d'1 monstre face recto sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 31440542
+      }
+    },
+    {
+      "id": 67934141,
+      "set_number": "SOD-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Baseball Kid",
+        "fr": "Gosse Suprême du Base-ball"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1000,
+      "text": {
+        "en": "This card gains 1000 ATK for each face-up FIRE monster on the field, except this card. You can send 1 other face-up FIRE monster you control to the Graveyard; inflict 500 damage to your opponent.",
+        "fr": "Cette carte gagne 1000 ATK pour chaque monstre FEU face recto sur le Terrain (cette carte exclue). Vous pouvez envoyer 1 autre monstre FEU face recto que vous contrôlez au Cimetière ; infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 67934141
+      }
+    },
+    {
+      "id": 4929256,
+      "set_number": "SOD-EN022",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Mobius the Frost Monarch",
+        "fr": "Mobius le Monarque de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Tribute Summoned: You can target up to 2 Spell/Trap Cards on the field; destroy those targets.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice : vous pouvez cibler max. 2 Cartes Magie/Piège sur le Terrain ; détruisez les cibles."
+      },
+      "image": {
+        "id": 4929256
+      }
+    },
+    {
+      "id": 30314994,
+      "set_number": "SOD-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Element Dragon",
+        "fr": "Dragon Elémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "This monster gets the following effect(s) while there is a monster(s) with the following Attribute(s) on the field: ● FIRE: This card gains 500 ATK. ● WIND: If this card destroyed your opponent's monster by battle, it can attack once again in a row.",
+        "fr": "Ce monstre acquiert le (ou les) effet(s) suivant(s) tant qu'il y a un monstre ou plus avec l'Attribut suivant sur le Terrain :\n ●FEU : Augmentez l'ATK de cette carte de 500 points.\n ●VENT : Si cette carte détruit un monstre de votre adversaire à l'issue d'un combat, cette carte peut attaquer à nouveau immédiatement après."
+      },
+      "image": {
+        "id": 30314994
+      }
+    },
+    {
+      "id": 66712593,
+      "set_number": "SOD-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Element Soldier",
+        "fr": "Soldat Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "This monster gets the following effect(s) while there is a monster(s) with the following Attribute(s) on the field: ● WATER: Control of this card cannot switch. ● EARTH: Negate the effect of an Effect Monster that this card destroyed by battle.",
+        "fr": "Ce monstre acquiert le (ou les) effet(s) suivant(s) tant qu'il y a un monstre ou plus avec l'Attribut suivant sur le Terrain :\n ●EAU : Le contrôleur de cette carte ne peut pas changer.\n ●TERRE : L'effet du Monstre à Effet que cette carte détruit à l'issue d'un combat est annulé."
+      },
+      "image": {
+        "id": 66712593
+      }
+    },
+    {
+      "id": 93107608,
+      "set_number": "SOD-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Howling Insect",
+        "fr": "Insecte Rugissant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 Insect-Type monster with 1500 or less ATK from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Type Insecte avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 93107608
+      }
+    },
+    {
+      "id": 39191307,
+      "set_number": "SOD-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Masked Dragon",
+        "fr": "Dragon Masqué"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1400,
+      "def": 1100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 Dragon-Type monster with 1500 or less ATK from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre de Type Dragon avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 39191307
+      }
+    },
+    {
+      "id": 66690411,
+      "set_number": "SOD-EN027",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Mind on Air",
+        "fr": "Élévation de l'Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 1000,
+      "def": 1600,
+      "text": {
+        "en": "Your opponent must play with their hand revealed.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, votre adversaire doit continuer à révéler sa main."
+      },
+      "image": {
+        "id": 66690411
+      }
+    },
+    {
+      "id": 92084010,
+      "set_number": "SOD-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Unshaven Angler",
+        "fr": "Baudroie Barbue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "When Tribute Summoning a WATER monster, you can treat this 1 monster as 2 Tributes.",
+        "fr": "Si vous faites l'Invocation Sacrifice d'un monstre EAU, vous pouvez traiter cet unique monstre comme 2 Monstres Sacrifices pour l'Invocation Sacrifice."
+      },
+      "image": {
+        "id": 92084010
+      }
+    },
+    {
+      "id": 38479725,
+      "set_number": "SOD-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "The Trojan Horse",
+        "fr": "Le Cheval de Troie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "When Tribute Summoning an EARTH monster, you can treat this 1 monster as 2 Tributes.",
+        "fr": "Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre TERRE."
+      },
+      "image": {
+        "id": 38479725
+      }
+    },
+    {
+      "id": 65878864,
+      "set_number": "SOD-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Nobleman-Eater Bug",
+        "fr": "Insecte Mangeur de Noble"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 5,
+      "atk": 900,
+      "def": 1200,
+      "text": {
+        "en": "FLIP: Destroy 2 monsters on the field.",
+        "fr": "FLIP : Détruisez 2 monstres sur le Terrain."
+      },
+      "image": {
+        "id": 65878864
+      }
+    },
+    {
+      "id": 91862578,
+      "set_number": "SOD-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Enraged Muka Muka",
+        "fr": "Muka Muka Enragé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "This card gains 400 ATK and DEF for each card in your hand.",
+        "fr": "Augmentez l'ATK et la DEF de cette carte de 400 points pour chaque carte dans votre main."
+      },
+      "image": {
+        "id": 91862578
+      }
+    },
+    {
+      "id": 28357177,
+      "set_number": "SOD-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Hade-Hane",
+        "fr": "Hade-Hane"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 5,
+      "atk": 900,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: You can return up to 3 monsters on the field to the owner's hand.",
+        "fr": "FLIP : Vous pouvez renvoyer jusqu'à 3 monstres sur le Terrain dans la main de leur propriétaire."
+      },
+      "image": {
+        "id": 28357177
+      }
+    },
+    {
+      "id": 64751286,
+      "set_number": "SOD-EN033",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Penumbral Soldier Lady",
+        "fr": "Pénombre Femme Soldat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If this card battles a LIGHT monster, this card gains 1000 ATK during the Damage Step only.",
+        "fr": "Si cette carte combat un monstre LUMIÈRE, augmentez l'ATK de cette carte de 1000 points durant la Damage Step."
+      },
+      "image": {
+        "id": 64751286
+      }
+    },
+    {
+      "id": 90140980,
+      "set_number": "SOD-EN034",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Ojama King",
+        "fr": "Ojama Roi"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        12482652,
+        42941100,
+        79335209
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 6,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "\"Ojama Green\" + \"Ojama Yellow\" + \"Ojama Black\"\nSelect up to 3 of your opponent's Monster Card Zones. The selected zones cannot be used.",
+        "fr": "\"Ojama Vert\" + \"Ojama Jaune\" + \"Ojama Noir\"\nChoisissez max. 3 Zones Monstre inutilisées de votre adversaire. Ces zones ne peuvent pas être utilisées."
+      },
+      "image": {
+        "id": 90140980
+      }
+    },
+    {
+      "id": 27134689,
+      "set_number": "SOD-EN035",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Master of Oz",
+        "fr": "Maître d'Oz"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        42129512,
+        78613627
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 9,
+      "atk": 4200,
+      "def": 3700,
+      "text": {
+        "en": "\"Big Koala\" + \"Des Kangaroo\"",
+        "fr": "\"Koala Géant\" + \"Kangourou Des\""
+      },
+      "image": {
+        "id": 27134689
+      }
+    },
+    {
+      "id": 53539634,
+      "set_number": "SOD-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Sanwitch",
+        "fr": "Sanwitch"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        26202165,
+        78010363
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2100,
+      "def": 1800,
+      "text": {
+        "en": "\"Sangan\" + \"Witch of the Black Forest\"",
+        "fr": "\"Sangan\" + \"Sorcière de la Forêt Noire\""
+      },
+      "image": {
+        "id": 53539634
+      }
+    },
+    {
+      "id": 90928333,
+      "set_number": "SOD-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Factory of Mass Production",
+        "fr": "Usine de Production de Masse des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 Normal Monsters in your GY; add them to your hand.",
+        "fr": "Ciblez 2 Monstres Normaux dans votre Cimetière ; ajoutez-les à votre main."
+      },
+      "image": {
+        "id": 90928333
+      }
+    },
+    {
+      "id": 26412047,
+      "set_number": "SOD-EN038",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Hammer Shot",
+        "fr": "Coup du Marteau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy 1 face-up Attack Position monster with the highest ATK. (If it is a tie, you get to choose.)",
+        "fr": "Détruisez le monstre en Position d'Attaque sur le Terrain avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 26412047
+      }
+    },
+    {
+      "id": 52817046,
+      "set_number": "SOD-EN039",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mind Wipe",
+        "fr": "Mémoire Effacée"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only if your opponent has 3 or less cards in their hand. Your opponent adds their hand to the Deck and shuffles it, then draws the same number of cards they added to the Deck.",
+        "fr": "Vous pouvez activer cette carte si votre adversaire a 3 cartes ou moins dans sa main. Votre adversaire ajoute sa main à son Deck puis le mélange. Votre adversaire pioche alors un nombre de cartes égal au nombre de cartes qu'il/elle a ajouté de sa main à son Deck."
+      },
+      "image": {
+        "id": 52817046
+      }
+    },
+    {
+      "id": 89801755,
+      "set_number": "SOD-EN040",
+      "rarity": "short_print",
+      "name": {
+        "en": "Abyssal Designator",
+        "fr": "Concepteur des Abysses"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 Life Points. Declare a Type and an Attribute. Your opponent must send 1 monster with both the declared Type and Attribute from their hand or Deck to the Graveyard.",
+        "fr": "Payez 1000 Life Points. Déclarez un Type et un Attribut pour un monstre. Votre adversaire envoie 1 monstre avec le Type et l'Attribut déclarés depuis sa main ou son Deck au Cimetière."
+      },
+      "image": {
+        "id": 89801755
+      }
+    },
+    {
+      "id": 25290459,
+      "set_number": "SOD-EN041",
+      "rarity": "common",
+      "name": {
+        "en": "Level Up!",
+        "fr": "Montée de Niveau !"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 face-up \"LV\" monster you control to the GY; Special Summon 1 monster from your hand or Deck that is listed in the sent monster's text, ignoring its Summoning conditions.",
+        "fr": "Envoyez 1 monstre \"LV\" face recto que vous contrôlez au Cimetière ; Invoquez Spécialement 1 monstre depuis votre main ou Deck qui est listé dans le texte du monstre envoyé, en ignorant ses conditions d'Invocation."
+      },
+      "image": {
+        "id": 25290459
+      }
+    },
+    {
+      "id": 52684508,
+      "set_number": "SOD-EN042",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Inferno Fire Blast",
+        "fr": "Souffle du Feu de l'Enfer"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Red-Eyes B. Dragon\" in your Monster Zone; inflict damage to your opponent equal to its original ATK. \"Red-Eyes B. Dragon\" cannot attack the turn you activate this card.",
+        "fr": "Ciblez 1 \"Dragon Noir aux Yeux Rouges\" dans votre Zone Monstre ; infligez des dommages à votre adversaire égaux à l'ATK d'origine du \"Dragon Noir aux Yeux Rouges\". \"Dragon Noir aux Yeux Rouges\" ne peut pas attaquer le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 52684508
+      }
+    },
+    {
+      "id": 97342942,
+      "set_number": "SOD-EN043",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Ectoplasmer",
+        "fr": "Ectoplasmer"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during each player's End Phase: The turn player must Tribute 1 face-up monster, and if they do, inflict damage to their opponent equal to half the original ATK of the Tributed monster.",
+        "fr": "Une fois par tour, durant la End Phase de chaque joueur : le joueur du tour doit Sacrifier 1 monstre face recto, et s'il le fait, il doit infliger des dommages à son adversaire égaux à la moitié de l'ATK d'origine du monstre Sacrifié."
+      },
+      "image": {
+        "id": 97342942
+      }
+    },
+    {
+      "id": 88089103,
+      "set_number": "SOD-EN044",
+      "rarity": "short_print",
+      "name": {
+        "en": "The Graveyard in the Fourth Dimension",
+        "fr": "Le Cimetière de la Quatrième Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 2 \"LV\" monsters from your Graveyard to your Deck and shuffle it.",
+        "fr": "Ajoutez 2 monstres de votre Cimetière qui incluent \"LV\" dans leur nom de carte à votre Deck puis mélangez-le."
+      },
+      "image": {
+        "id": 88089103
+      }
+    },
+    {
+      "id": 25578802,
+      "set_number": "SOD-EN045",
+      "rarity": "short_print",
+      "name": {
+        "en": "Two-Man Cell Battle",
+        "fr": "Cellule de Combat à Deux Hommes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During each player's End Phase, the turn player can Special Summon 1 Level 4 Normal Monster from their hand.",
+        "fr": "Chaque joueur, seulement une fois durant la End Phase de son tour, peut faire l'Invocation Spéciale d'1 Monstre Normal de Niveau 4 de sa main."
+      },
+      "image": {
+        "id": 25578802
+      }
+    },
+    {
+      "id": 51562916,
+      "set_number": "SOD-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Big Wave Small Wave",
+        "fr": "Déferlante et Vaguelette"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all face-up WATER monsters you control, then you can Special Summon WATER monsters from your hand, up to the number of monsters destroyed by this effect.",
+        "fr": "Détruisez tous les monstres EAU face recto que vous contrôlez, puis vous pouvez Invoquer Spécialement un nombre de monstres EAU depuis votre main, inférieur ou égal au nombre de monstres détruits par cet effet."
+      },
+      "image": {
+        "id": 51562916
+      }
+    },
+    {
+      "id": 27967615,
+      "set_number": "SOD-EN047",
+      "rarity": "short_print",
+      "name": {
+        "en": "Fusion Weapon",
+        "fr": "Arme de Fusion"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Level 6 or lower Fusion Monster. The equipped monster gains 1500 ATK and DEF.",
+        "fr": "Équipable uniquement à un Monstre Fusion de max. Niveau 6. Il gagne 1500 ATK/DEF."
+      },
+      "image": {
+        "id": 27967615
+      }
+    },
+    {
+      "id": 54351224,
+      "set_number": "SOD-EN048",
+      "rarity": "short_print",
+      "name": {
+        "en": "Ritual Weapon",
+        "fr": "Arme Rituelle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Level 6 or lower Ritual Monster. It gains 1500 ATK and DEF.",
+        "fr": "Équipable uniquement à un Monstre Rituel de max. Niveau 6. Il gagne 1500 ATK/DEF."
+      },
+      "image": {
+        "id": 54351224
+      }
+    },
+    {
+      "id": 90740329,
+      "set_number": "SOD-EN049",
+      "rarity": "short_print",
+      "name": {
+        "en": "Taunt"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during your opponent's Main Phase 1; select 1 monster on your side of the field. While the selected card remains on the field, if your opponent attacks with a monster(s) this turn, they must select the selected monster as the attack target."
+      },
+      "image": {
+        "id": 90740329
+      }
+    },
+    {
+      "id": 27744077,
+      "set_number": "SOD-EN050",
+      "rarity": "short_print",
+      "name": {
+        "en": "Absolute End",
+        "fr": "Issue Terminale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during your opponent's turn. This turn, the attacks from your opponent's monsters become direct attacks.",
+        "fr": "Vous ne pouvez activer cette carte que durant le tour de votre adversaire. Ce tour, toutes les attaques des monstres de votre adversaire deviennent des attaques directes sur vos Life Points."
+      },
+      "image": {
+        "id": 27744077
+      }
+    },
+    {
+      "id": 53239672,
+      "set_number": "SOD-EN051",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Spirit Barrier",
+        "fr": "Barrière Spirituelle"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "While you control a monster, you take no battle damage.",
+        "fr": "Tant que vous contrôlez un monstre, vous ne recevez aucun dommage de combat."
+      },
+      "image": {
+        "id": 53239672
+      }
+    },
+    {
+      "id": 89628781,
+      "set_number": "SOD-EN052",
+      "rarity": "short_print",
+      "name": {
+        "en": "Ninjitsu Art of Decoy",
+        "fr": "Art de se Soustraire Ninjitsu"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Target 1 face-up \"Ninja\" monster you control; it cannot be destroyed by battle.",
+        "fr": "Ciblez 1 monstre \"Ninja\" face recto que vous contrôlez ; il ne peut pas être détruit au combat."
+      },
+      "image": {
+        "id": 89628781
+      }
+    },
+    {
+      "id": 26022485,
+      "set_number": "SOD-EN053",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Enervating Mist",
+        "fr": "Brouillard Érosif"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Your opponent's hand size limit becomes 5.",
+        "fr": "La limite de cartes de la main de votre adversaire devient de 5."
+      },
+      "image": {
+        "id": 26022485
+      }
+    },
+    {
+      "id": 52417194,
+      "set_number": "SOD-EN054",
+      "rarity": "short_print",
+      "name": {
+        "en": "Heavy Slump",
+        "fr": "Crac Boursier"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If your opponent has 8 or more cards in their hand: They shuffle their entire hand into the Deck, then draw 2 cards.",
+        "fr": "Si votre adversaire a min. 8 cartes dans sa main : il mélange toute sa main dans le Deck, puis pioche 2 cartes."
+      },
+      "image": {
+        "id": 52417194
+      }
+    },
+    {
+      "id": 89405199,
+      "set_number": "SOD-EN055",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Greed",
+        "fr": "Avidité"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a player draws cards because of a card effect, they take 500 damage during the End Phase for each card drawn by the card effect.",
+        "fr": "À chaque fois qu'un joueur pioche une (ou plusieurs) carte(s) par l'effet d'une carte, il reçoit 500 points de dommages durant la End Phase pour chaque carte piochée par l'effet d'une carte."
+      },
+      "image": {
+        "id": 89405199
+      }
+    },
+    {
+      "id": 15800838,
+      "set_number": "SOD-EN056",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mind Crush",
+        "fr": "Cohue Cérébrale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Declare 1 card name; if that card is in your opponent's hand, they must discard all copies of it, otherwise you discard 1 random card.",
+        "fr": "Déclarez 1 nom de carte ; si la carte est dans la main de votre adversaire, il doit en défausser tous les exemplaires, sinon vous défaussez 1 carte au hasard."
+      },
+      "image": {
+        "id": 15800838
+      }
+    },
+    {
+      "id": 80863132,
+      "set_number": "SOD-EN057",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Muko",
+        "fr": "Invalidité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when an effect of drawing card(s) is activated. Both players see the cards drawn by the effect and discard them all to the Graveyard.",
+        "fr": "Vous pouvez activer cette carte lorsqu'un effet de pioche de carte(s) est activé. Chaque joueur regarde la(les) carte(s) piochée(s) par l'effet et la(les) défausse au Cimetière."
+      },
+      "image": {
+        "id": 80863132
+      }
+    },
+    {
+      "id": 52648457,
+      "set_number": "SOD-EN058",
+      "rarity": "short_print",
+      "name": {
+        "en": "Gorgon's Eye",
+        "fr": "Œil de Gorgone"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until the end of this turn, all effects of Defense Position monsters are negated.",
+        "fr": "Jusqu'à la fin de la End Phase, tous les effets des monstres en Position de Défense sur le Terrain sont annulés."
+      },
+      "image": {
+        "id": 52648457
+      }
+    },
+    {
+      "id": 51394546,
+      "set_number": "SOD-EN059",
+      "rarity": "short_print",
+      "name": {
+        "en": "Cemetary Bomb",
+        "fr": "Bombe Tombale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 100 damage to your opponent for each card in their Graveyard.",
+        "fr": "Infligez aux Life Points de votre adversaire des dommages égaux au nombre de cartes dans son Cimetière x 100 points."
+      },
+      "image": {
+        "id": 51394546
+      }
+    },
+    {
+      "id": 88789641,
+      "set_number": "SOD-EN060",
+      "rarity": "ultimate_rare",
+      "name": {
+        "en": "Hallowed Life Barrier",
+        "fr": "Barrière Mystique de Vie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card from your hand. This turn, any damage you take from your opponent's cards and effects becomes 0.",
+        "fr": "Défaussez 1 carte ; vous ne recevez aucun dommage des cartes de votre adversaire ce tour, et aussi, vos monstres ne peuvent pas être détruits au combat ce tour."
+      },
+      "image": {
+        "id": 88789641
+      }
+    }
+  ]
+}
