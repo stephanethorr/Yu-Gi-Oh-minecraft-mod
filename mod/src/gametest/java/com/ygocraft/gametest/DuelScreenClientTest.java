@@ -1079,7 +1079,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             if (lob.isEmpty() || missing > 0) sb.append(" cartes LOB sous 3 exemplaires : ").append(missing).append(';');
             int total = profile.totalCards();
             server.getCommands().performPrefixedCommand(src, "ygo admin cards @a");
-            var all = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), null);
+            var all = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), null,
+                    com.ygocraft.mod.data.CardDataReloader.incompleteSets());
             if (all.stream().anyMatch(id -> profile.count(id) < 3)) sb.append(" toutes les cartes pas à 3;");
             if (profile.totalCards() <= total) sb.append(" rien ajouté par la commande générale;");
             System.out.println("[YGOCraft test] /ygo admin : " + all.size() + " cartes, collection " + profile.totalCards());
