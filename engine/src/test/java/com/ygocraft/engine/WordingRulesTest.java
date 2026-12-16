@@ -53,6 +53,9 @@ class WordingRulesTest {
     static final CardData TRIBUTE = CardData.spell(913L, "Sacrifice en coût", SpellType.NORMAL, "");
     static final CardData QUICK_DESTROY = CardData.spell(914L, "Détruit (rapide)", SpellType.QUICK_PLAY, "");
     static final CardData SEND_HAND = CardData.spell(915L, "Envoie la main", SpellType.NORMAL, "");
+    static final CardData THEN_GAIN = CardData.spell(916L, "Détruit puis gagne", SpellType.NORMAL, "");
+    static final CardData AND_GAIN = CardData.spell(917L, "Détruit et gagne", SpellType.NORMAL, "");
+    static final CardData THEN_NOTHING = CardData.spell(918L, "Détruit puis rien", SpellType.NORMAL, "");
     static final CardData SNAKE = mon(11324436L, "Electric Snake", 800);
     static final CardData CONFISCATION = CardData.spell(17375316L, "Confiscation", SpellType.NORMAL, "");
     static final CardData SWORDS = CardData.spell(72302403L, "Swords of Revealing Light", SpellType.NORMAL, "");
@@ -82,12 +85,15 @@ class WordingRulesTest {
         s.register(spell(910L, Targeting.exactly(1, Filters.monsterOnField()), null, ctx -> ctx.destroy(ctx.target(0))));
         s.register(spell(914L, Targeting.exactly(1, Filters.monsterOnField()), null, ctx -> ctx.destroy(ctx.target(0))));
         s.register(spell(911L, Targeting.NONE, null, ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)));
+        s.register(spell(916L, Targeting.NONE, null, ctx -> { ctx.state().monstersOnField().forEach(ctx::destroy); ctx.then(); ctx.gainLifePoints(ctx.controller(), 100); }));
+        s.register(spell(917L, Targeting.NONE, null, ctx -> { ctx.state().monstersOnField().forEach(ctx::destroy); ctx.gainLifePoints(ctx.controller(), 100); }));
+        s.register(spell(918L, Targeting.NONE, null, ctx -> { ctx.state().monstersOnField().forEach(ctx::destroy); ctx.then(); }));
         s.register(spell(912L, Targeting.NONE, null, ctx -> ctx.state().monstersOnField().forEach(ctx::sendToGraveyard)));
         s.register(spell(913L, Targeting.NONE, Cost.choose("k", ctx -> ctx.state().player(ctx.controller()).monsters(), 1,
                 (ctx, chosen) -> chosen.forEach(ctx::tribute)), ctx -> {}));
         s.register(spell(915L, Targeting.NONE, null, ctx -> List.copyOf(ctx.state().player(ctx.opponent()).hand()).forEach(ctx::sendToGraveyard)));
         DuelEngine e = new DuelEngine(mapRepo(SAFE, WHEN, IF, GAIA6, TARGET_DESTROY, DESTROY_ALL, SEND, TRIBUTE, QUICK_DESTROY, SEND_HAND, SNAKE,
-                CONFISCATION, SWORDS, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 31L);
+                CONFISCATION, SWORDS, THEN_GAIN, AND_GAIN, THEN_NOTHING, BEAVER_WARRIOR), s, DuelConfig.STANDARD, 31L);
         e.start(deckOf(BEAVER_WARRIOR, 40), deckOf(BEAVER_WARRIOR, 40), 0);
         return e;
     }
@@ -215,6 +221,21 @@ class WordingRulesTest {
                 else break;
             }
             assertEquals(data == IF, offered, data.name() + " sacrifié pour une Invocation");
+        }
+    }
+
+    /** « A, then B » (case 0a) : B fait manquer le « When » de A ; « and », ou un « then » dont B ne fait rien : non ; « If » : jamais. */
+    @Test
+    void thenStepMakesAWhenTriggerMissItsTiming() {
+        for (CardData spell : List.of(THEN_GAIN, AND_GAIN, THEN_NOTHING)) {
+            for (CardData data : List.of(WHEN, IF)) {
+                DuelEngine e = engine(null);
+                CardInstance c = put(e, data, 0, ZoneType.MONSTER_ZONE, 0);
+                List<Integer> seen = new ArrayList<>();
+                play(e, spell, List.of(), seen);
+                assertEquals(ZoneType.GRAVEYARD, c.zone());
+                assertEquals(!(spell == THEN_GAIN && data == WHEN), seen.contains(c.uid), data.name() + " détruit par " + spell.name());
+            }
         }
     }
 

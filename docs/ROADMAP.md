@@ -5,17 +5,8 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 
 ## À faire (dans l'ordre)
 
-Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les écarts sont à l'agent « fidélité » (branche `fidelity/travail`) ; la case 24 à l'agent « extensions » (`main`).
+Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDELITY.md` sont à l'agent « fidélité » (branche `fidelity/travail`) ; la case 24 à l'agent « extensions » (`main`).
 
-0a. [ ] **écart : « A, then B » dans un même effet** (CARD_FIDELITY, Vocabulaire) : le moteur traite « then » comme
-        « and » (simultanés) ; B devrait pouvoir faire manquer son moment à un « When … : you can » déclenché par A.
-        - [ ] `EffectContext.then()` : frontière d'étape dans les événements d'une résolution ;
-        - [ ] « manque son moment » calculé sur la dernière étape seulement (« and » : toutes) ;
-        - [ ] scripts dont le texte dit « then » passés à `then()`, vérifiés par `CardTextAuditTest`, tests RealDuel.
-0b. [ ] **écart : priorité du joueur du tour après sa propre déclaration d'attaque** (Spirit Ryu, LOD lot C) : la
-        réponse s'ouvre seulement à l'adversaire, d'où Spirit Ryu utilisable au début du Damage Step.
-        - [ ] fenêtre de réponse au joueur du tour d'abord après la déclaration d'attaque (Battle Step) ;
-        - [ ] Spirit Ryu sans `allowedInDamageStep` (EDOPro : effet rapide hors Damage Step), tests RealDuel + fuzz.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [ ] REPRISE (2026-12-16) : IOC terminée (102/102 cartes, lots A à D validés par la CI ; D', E, F, 6 dernières cartes et bilan 24h-6

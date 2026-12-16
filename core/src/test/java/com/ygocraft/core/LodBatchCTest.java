@@ -571,7 +571,6 @@ class LodBatchCTest {
         CardInstance foe = d.monster("Gemini Elf", 1);
         d.toBattle(3);
         d.ok(0, new Action.DeclareAttack(ryu.uid, foe.uid));
-        priorityInDamageStep(d, 0);
         d.activate(0, ryu, "ryu");
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, fodder.zone());

@@ -631,6 +631,7 @@ public final class LodScripts {
                 .resolve(ctx -> {
                     CardInstance first = ctx.target(0);
                     if (ctx.isStillValidTarget(first) && first.isFaceUp()) ctx.sendToDeckTop(first);
+                    ctx.then();
                     if (ctx.targets().size() < 2) return;
                     CardInstance second = ctx.target(1);
                     if (ctx.isStillValidTarget(second) && second.isFaceUp() && controlsFaceUp(ctx, MonsterRace.WARRIOR))
@@ -653,6 +654,7 @@ public final class LodScripts {
             }
             ctx.shuffleDeck(0);
             ctx.shuffleDeck(1);
+            ctx.then();
             ctx.draw(ctx.controller(), 5);
             ctx.draw(ctx.opponent(), 5);
         }).build()));
@@ -821,9 +823,7 @@ public final class LodScripts {
 
         // Spirit Ryu — During your Battle Step, if this card battles (Quick Effect): You can discard 1 Dragon monster to the
         // GY; this card gains 1000 ATK/DEF until the end of the Battle Phase.
-        // (le joueur du tour n'a pas la priorité juste après sa déclaration d'attaque dans ce moteur : l'effet est aussi
-        // utilisable au début du Damage Step, avant le calcul des dommages)
-        add(r, SimpleScript.of(67957315L, EffectDefinition.builder("ryu", EffectType.QUICK).allowedInDamageStep()
+        add(r, SimpleScript.of(67957315L, EffectDefinition.builder("ryu", EffectType.QUICK)
                 .condition(ctx -> ctx.state().turnPlayer() == ctx.controller() && ryuTiming(ctx)
                         && (ctx.attacker() == ctx.source() || ctx.attackTarget() == ctx.source()))
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", ctx -> ctx.state().player(ctx.controller()).hand().stream()
@@ -1195,10 +1195,7 @@ public final class LodScripts {
     }
 
     private static boolean ryuTiming(EffectContext ctx) {
-        var step = ctx.state().battleStep();
-        var t = ctx.state().damageTiming();
-        return step == com.ygocraft.engine.phase.BattleStep.BATTLE || (step == com.ygocraft.engine.phase.BattleStep.DAMAGE
-                && (t == com.ygocraft.engine.phase.DamageStepTiming.START || t == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION));
+        return ctx.state().battleStep() == com.ygocraft.engine.phase.BattleStep.BATTLE;     // pas dans le Damage Step (EDOPro)
     }
 
     private static boolean spiritMustReturn(EffectContext ctx) {

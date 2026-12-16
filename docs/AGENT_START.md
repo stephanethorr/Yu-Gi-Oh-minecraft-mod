@@ -51,6 +51,8 @@ Lis `CLAUDE.md` en entier (court).
 - « Invocation Spéciale en bannissant N du Cimetière » : `banishingProcedure(n, filtre)` ; « 1 X et 1 Y » : `banishingEachProcedure(f1, f2)` (modèle : `IocScriptsA`).
 - Test d'un déclencheur : OBLIGATOIRE (sans `.optional()`) = résolu tout seul, pas de `fire` ; `optional()` = `PgdBatchDTest.fire`. « Une fois par tour, 1 effet parmi 2 » :
   `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
+- « A, then B » dans un même effet : appeler `ctx.then()` entre A et B (un « When … : you can » déclenché par A manque alors son moment) ; test : `WordingRulesTest` (spells 916-918).
+- Duel de test : `d.ok(0, DeclareAttack)` ouvre d'abord une fenêtre au joueur du tour s'il peut activer (Spirit Ryu…), sinon à l'adversaire ; `FidPriorityTest` montrent le patron.
 - « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
 
 - Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire

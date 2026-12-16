@@ -388,6 +388,12 @@ public interface EffectContext {
      */
     void andThen(EffectParts.Resolution next);
 
+    /**
+     * « A, then B » dans un même effet : frontière d'étape. Ce qui se passe après n'est plus simultané avec ce qui précède, donc
+     * un « When … : you can » déclenché par A manque son moment si B fait quelque chose (« and » : ne pas l'appeler).
+     */
+    void then();
+
     /** Neko Mane King : dès la fin de la chaîne, le tour passe à l'End Phase. */
     void endPhaseNow();
 

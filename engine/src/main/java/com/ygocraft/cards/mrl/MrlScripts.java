@@ -72,6 +72,7 @@ public final class MrlScripts {
                     }
             }
             ctx.state().monstersOnField().forEach(ctx::destroy);
+            ctx.then();
             for (int p = 0; p < 2; p++) {
                 for (CardInstance c : tops.get(p)) ctx.reveal(c);
                 for (CardInstance c : tops.get(p)) {
@@ -796,6 +797,7 @@ public final class MrlScripts {
         // Upstart Goblin : Draw 1 card, then your opponent gains 1000 LP.
         add(r, spell(70368879L, ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(), Targeting.NONE, ctx -> {
             ctx.draw(ctx.controller(), 1);
+            ctx.then();
             ctx.gainLifePoints(ctx.opponent(), 1000);
         }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Mystical Space Typhoon : Target 1 Spell/Trap on the field; destroy that target. (Magie Jeu-Rapide)

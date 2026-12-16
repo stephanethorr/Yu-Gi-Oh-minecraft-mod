@@ -454,6 +454,7 @@ public final class LonScripts {
                     List<BattlePosition> positions = new ArrayList<>();
                     if (revive) for (CardInstance m : materials) positions.add(ctx.choosePosition(m));
                     ctx.returnToHand(fusion);                              // un Monstre Fusion retourne dans l'Extra Deck
+                    ctx.then();
                     if (!revive || fusion.zone() != ZoneType.EXTRA_DECK) return;
                     for (int i = 0; i < materials.size(); i++) ctx.specialSummon(materials.get(i), ctx.controller(), positions.get(i));
                 }).build()));

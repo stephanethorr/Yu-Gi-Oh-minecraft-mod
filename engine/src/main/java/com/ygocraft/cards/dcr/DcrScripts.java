@@ -205,6 +205,7 @@ public final class DcrScripts {
                     if (!mine.isEmpty())
                         chosen.addAll(ctx.selectRevealed(ctx.opponent(), "ygocraft.select.dragged_down", mine, 1, 1));
                     for (CardInstance c : chosen) if (c.zone() == ZoneType.HAND) ctx.discard(c);
+                    ctx.then();
                     ctx.draw(ctx.controller(), 1);
                     ctx.draw(ctx.opponent(), 1);
                 }).build()));
