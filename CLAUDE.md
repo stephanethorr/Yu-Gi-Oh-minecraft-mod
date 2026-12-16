@@ -27,3 +27,7 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
 14. **Docs courtes** : dès qu'un travail est fini et validé (CI verte), SUPPRIME-le des `.md` (cases, journal, rapports,
     « corrigé le … ») ; l'historique reste dans git. Garde : ces règles, l'architecture, les formats, les écarts encore
     ouverts et les tableaux « mécanique → cartes » de CARD_FIDELITY (ils servent à réutiliser les primitives).
+15. **Livrable = le .jar** : le propriétaire ne compile pas. À la fin de chaque session, une fois la CI de `main` verte, donne-lui
+    le lien direct https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/download/dernier-build/ygocraft.jar
+    (vérifie via `gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/tags/dernier-build` que le commit cité = ton dernier push)
+    et le texte à coller dans la prochaine conversation.
