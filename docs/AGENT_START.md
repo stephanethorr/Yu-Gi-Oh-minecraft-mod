@@ -29,12 +29,6 @@ Lis `CLAUDE.md` en entier (court).
 6. **Plusieurs lots d'affilée avant la CI** : tests ciblés à chaque lot, suite complète (`ygotest.sh`, ~25 min,
    en arrière-plan) puis push et CI une seule fois pour la série. Pas de sous-agents (trop coûteux).
 7. Fin de série : supprime des `.md` ce qui est fini et validé (CLAUDE.md règle 14).
-8. **OBLIGATOIRE à CHAQUE fin de session (consigne du propriétaire, 2026-12-16)** : ajoute au moins UNE amélioration qui
-   réduit les tokens de la création de cartes, tirée de ce que tu as compris ou réglé pendant la session, puis dis-la dans
-   le résumé final (« Amélioration : … »). Par ordre de préférence : (a) une primitive `EffectContext`/`Filters` ou une
-   aide de test (`RealDuel`, `d.settle()`…) qui évite de réécrire du code ; (b) un outil (`tools/ScriptWorklist` : meilleurs
-   regroupements, cartes proches) ; (c) un piège ou une astuce dans ce fichier (§5/§7). Fusionne ou supprime les lignes
-   devenues inutiles : ce fichier reste court (une ligne par astuce, pas d'historique).
 
 ## 3 bis. Pour chaque nouvelle carte
 
@@ -42,6 +36,25 @@ Lis `CLAUDE.md` en entier (court).
 2. Écris le script, puis un test de comportement par interaction (RealDuel).
 3. Relecture : `CardTextAuditTest` doit passer. Une exception `EXCEPTIONS` doit avoir une raison en une ligne.
 4. Ne relis pas les anciennes cartes : la relecture les couvre déjà à chaque lancement des tests.
+4. **OBLIGATOIRE à CHAQUE fin de session (consigne du propriétaire, 2026-12-16)** : ajoute au moins UNE amélioration qui
+   réduit les tokens de la création de cartes, tirée de ce que tu as compris ou réglé pendant la session, puis dis-la dans
+   le résumé final (« Amélioration : … »). Par ordre de préférence : (a) une primitive `EffectContext`/`Filters` ou une
+   aide de test (`RealDuel`, `d.settle()`…) qui évite de réécrire du code ; (b) un outil (`tools/ScriptWorklist` : meilleurs
+   regroupements, cartes proches) ; (c) une recette dans « Recettes de création de cartes » (§3 bis) ou un piège (§5). Fusionne ou supprime les lignes
+   devenues inutiles : ce fichier reste court (une ligne par astuce, pas d'historique).
+
+### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
+
+- Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
+  puis `git fetch origin 'refs/heads/import/*:refs/remotes/origin/import/*'` et `git checkout origin/import/<set>-<n> -- docs/worklists mod/src/main/resources/data`.
+- Nouvelle classe de scripts : `<Set>Scripts` (SCRIPTED + `registerAll`), à brancher dans `BuiltinCardScripts` ET `RealDuel` (SETS + registerAll).
+- « Invocation Spéciale en bannissant N du Cimetière » : `banishingProcedure(n, filtre)` ; « 1 X et 1 Y » : `banishingEachProcedure(f1, f2)` (modèle : `IocScriptsA`).
+- Test d'un déclencheur : OBLIGATOIRE (sans `.optional()`) = résolu tout seul, pas de `fire` ; `optional()` = `PgdBatchDTest.fire`. « Une fois par tour, 1 effet parmi 2 » :
+  `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
+- « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
+
+- Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire
+  doit déclarer `.makesDiscard()` (sinon le fuzz « défausse non déclarée » échoue) ; le fuzz le détecte seulement avec la carte dans un deck.
 
 ## 4. Vérifier avant de pousser
 
@@ -87,13 +100,3 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - Une nouvelle instance de carte (nouvelle incarnation) naît à chaque changement de zone : comparer des `CardInstance` mémorisées
   avant/après un déplacement ne marche pas ; relire `state().card(uid)` ou comparer les noms.
 - Un effet « Activate 1 of these effects » sur un DÉCLENCHEUR : une définition par option, clés `groupe#nom` (le moteur retire les autres).
-- Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
-  puis `git fetch origin 'refs/heads/import/*:refs/remotes/origin/import/*'` et `git checkout origin/import/<set>-<n> -- docs/worklists mod/src/main/resources/data`.
-- Nouvelle classe de scripts : `<Set>Scripts` (SCRIPTED + `registerAll`), à brancher dans `BuiltinCardScripts` ET `RealDuel` (SETS + registerAll).
-- « Invocation Spéciale en bannissant N du Cimetière » : `banishingProcedure(n, filtre)` ; « 1 X et 1 Y » : `banishingEachProcedure(f1, f2)` (modèle : `IocScriptsA`).
-- Test d'un déclencheur : OBLIGATOIRE (sans `.optional()`) = résolu tout seul, pas de `fire` ; `optional()` = `PgdBatchDTest.fire`. « Une fois par tour, 1 effet parmi 2 » :
-  `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
-- « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
-
-- Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire
-  doit déclarer `.makesDiscard()` (sinon le fuzz « défausse non déclarée » échoue) ; le fuzz le détecte seulement avec la carte dans un deck.
