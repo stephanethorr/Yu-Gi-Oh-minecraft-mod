@@ -19,7 +19,7 @@ final class CoinDiceArt {
     private static final int EYE_W = 18, EYE_H = 11;
     /** Visage « façon Creeper » 8×8 (dessin original), chaque case = 2×2 pixels. */
     private static final String[] CREEPER = {
-            "........", ".##..##.", ".##..##.", "...##...", "..####..", ".######.", ".#.##.#.", "........"};
+            "........", ".##..##.", ".##..##.", "........", "..####..", ".##..##.", ".#....#.", "........"};
 
     private static boolean inCoin(int x, int y, double r) {
         double dx = x - 15.5, dy = y - 15.5;
