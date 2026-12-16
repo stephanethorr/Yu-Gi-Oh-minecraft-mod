@@ -57,7 +57,10 @@ public final class IocScriptsC {
         add(r, SimpleScript.of(68007326L, EffectDefinition.builder("joan", EffectType.TRIGGER).recoversLp(EffectParts.DamageThreat.CONTROLLER)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.source().zone() == ZoneType.MONSTER_ZONE
                         && victim(ctx, d.uid()) != null)
-                .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), Math.max(0, ctx.originalAtk(victim(ctx, lastVictim(ctx)))))).build()));
+                .resolve(ctx -> {
+                    CardInstance v = victim(ctx, lastVictim(ctx));          // plus au Cimetière (banni en chaîne) : rien
+                    if (v != null) ctx.gainLifePoints(ctx.controller(), Math.max(0, ctx.originalAtk(v)));
+                }).build()));
 
         // Sasuke Samurai #3 — When this card inflicts Battle Damage to your opponent's Life Points, your opponent draws cards
         // until his/her hand has 7 cards.
