@@ -221,7 +221,7 @@ public final class MrdScripts {
         // Thunder Dragon : You can discard this card; add up to 2 "Thunder Dragon" from your Deck to your hand.
         add(r, SimpleScript.of(31786629L, EffectDefinition.builder("search", EffectType.IGNITION).fromHand()
                 .condition(ctx -> !namedInDeck(ctx, 31786629L).isEmpty())
-                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.discard(ctx.source())))
+                .cost(EffectParts.Cost.of(ctx -> !ctx.isRuleActive(EffectParts.RestrictionKind.NO_DISCARD_COSTS), ctx -> ctx.discard(ctx.source())))
                 .resolve(ctx -> {
                     List<CardInstance> found = namedInDeck(ctx, 31786629L);
                     ctx.select("ygocraft.select.search_deck", found, 1, Math.min(2, found.size())).forEach(ctx::returnToHand);
@@ -231,7 +231,7 @@ public final class MrdScripts {
         // you take no battle damage from that battle.
         add(r, SimpleScript.of(40640057L, EffectDefinition.builder("kuriboh", EffectType.QUICK).fromHand().allowedInDamageStep()
                 .condition(ctx -> duringDamageCalculation(ctx) && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
-                .cost(EffectParts.Cost.of(Condition.ALWAYS, ctx -> ctx.discard(ctx.source())))
+                .cost(EffectParts.Cost.of(ctx -> !ctx.isRuleActive(EffectParts.RestrictionKind.NO_DISCARD_COSTS), ctx -> ctx.discard(ctx.source())))
                 .resolve(ctx -> ctx.preventBattleDamage(ctx.controller())).build()));
         // Sanga of the Thunder / Kazejin / Suijin : During damage calculation in your opponent's turn, if this card is
         // being attacked: target the attacking monster; its ATK becomes 0 during damage calculation only.

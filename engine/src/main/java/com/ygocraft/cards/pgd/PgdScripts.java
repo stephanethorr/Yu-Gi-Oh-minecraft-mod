@@ -279,7 +279,7 @@ public final class PgdScripts {
         // Charm of Shabti — During either player's turn: You can discard this card; until the End Phase, "Gravekeeper's"
         // monsters you control cannot be destroyed by battle.
         add(r, SimpleScript.of(50412166L, EffectDefinition.builder("charm", EffectType.QUICK).fromHand()
-                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.discard(ctx.source())))
+                .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND && !ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS), ctx -> ctx.discard(ctx.source())))
                 .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE,
                         (c2, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == c2.controller() && isGravekeeper(c))).build()));
 

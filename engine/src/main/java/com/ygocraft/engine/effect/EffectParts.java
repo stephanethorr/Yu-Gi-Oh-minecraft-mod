@@ -75,11 +75,15 @@ public final class EffectParts {
                            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
                            int count,
                            java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
             java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
                     ? candidates : ctx -> candidates.apply(ctx).stream().filter(ctx::canBeTributed).toList();
             return new Cost() {
-                public boolean canPay(EffectContext ctx) { return cards.apply(ctx).size() >= count; }
+                public boolean canPay(EffectContext ctx) {
+                    if (discarding && ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS)) return false;   // Goblin of Greed
+                    return cards.apply(ctx).size() >= count;
+                }
                 public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
                 public boolean tributes() { return tributing; }
                 public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, cards.apply(ctx), count, count); }
@@ -227,6 +231,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT,
         /** … ne peuvent pas être détruites par un effet de Magie/Piège qui NE les cible PAS (Different Dimension Dragon) */
         CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP,
+        /** aucun joueur ne peut activer d'effet en défaussant de sa main (Goblin of Greed) ; filtre non utilisé */
+        NO_DISCARD_COSTS,
         /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */
         HALVE_ATK,
         /** les monstres ne peuvent être ni Posés ni retournés face verso (Light of Intervention) ; filtre non utilisé */

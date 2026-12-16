@@ -838,5 +838,9 @@
   "ygocraft.option.dice_keep_5": "Keep the 5",
   "ygocraft.option.dice_keep_6": "Keep the 6",
   "ygocraft.select.send_equip_cost": "Send 1 Equip Spell equipped to this card to the GY",
-  "ygocraft.admin.error.set_incomplete": "This set is not fully scripted yet: no cards given."
+  "ygocraft.admin.error.set_incomplete": "This set is not fully scripted yet: no cards given.",
+  "ygocraft.select.vampire_declare": "Vampire Lord: declare a type of card",
+  "ygocraft.select.vampire_send": "Choose the card to send from your Deck to the GY",
+  "ygocraft.select.scorpion_peek": "Top card of your opponent's Deck",
+  "ygocraft.select.scorpion_peek_where": "Put that card back on…"
 }

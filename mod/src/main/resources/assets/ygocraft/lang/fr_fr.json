@@ -838,5 +838,9 @@
   "ygocraft.option.dice_keep_5": "Garder le 5",
   "ygocraft.option.dice_keep_6": "Garder le 6",
   "ygocraft.select.send_equip_cost": "Envoyez 1 Magie d'Équipement équipée à cette carte au Cimetière",
-  "ygocraft.admin.error.set_incomplete": "Cette extension n'est pas encore entièrement scriptée : aucune carte donnée."
+  "ygocraft.admin.error.set_incomplete": "Cette extension n'est pas encore entièrement scriptée : aucune carte donnée.",
+  "ygocraft.select.vampire_declare": "Vampire Lord : déclarez un type de carte",
+  "ygocraft.select.vampire_send": "Choisissez la carte de votre Deck à envoyer au Cimetière",
+  "ygocraft.select.scorpion_peek": "Carte du dessus du Deck adverse",
+  "ygocraft.select.scorpion_peek_where": "Remettre cette carte sur…"
 }

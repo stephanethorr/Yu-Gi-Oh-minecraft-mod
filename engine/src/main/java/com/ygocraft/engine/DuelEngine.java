@@ -701,7 +701,8 @@ public final class DuelEngine {
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
         if (c.data.isTrap() && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return false;   // Jinzo
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
-        if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring
+        if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
+                && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegated(c) && !skillDrained(c)) return false;
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
@@ -809,7 +810,14 @@ public final class DuelEngine {
         }
         activationAnswers.clear();
 
-        if (isTrigger) pendingTriggers.poll();
+        if (isTrigger) {
+            pendingTriggers.poll();
+            int hash = e.key().indexOf('#');
+            if (hash > 0) {          // « Activate 1 of these effects » : une clé « groupe#nom » ; en choisir une retire les autres de la carte
+                String group = e.key().substring(0, hash + 1);
+                pendingTriggers.removeIf(t -> t.uid() == c.uid && t.key().startsWith(group));
+            }
+        }
 
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
         if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player);
