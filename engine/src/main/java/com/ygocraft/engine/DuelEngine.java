@@ -1385,6 +1385,13 @@ public final class DuelEngine {
             if (err != null) activationAnswers.clear();
             return err;
         }
+        if (pendingHook) {                                    // réponse à un effet d'avant-pioche sans chaîne (Maharaghi)
+            pendingHook = false;
+            hookAnswers.add(List.copyOf(uids));
+            int drawer = state.turnPlayer();
+            if (runPreDrawHooks(drawer) && !preDrawTriggers(drawer)) normalDraw();
+            return null;
+        }
         answers.add(List.copyOf(uids));
         continueResolving();
         return null;
@@ -2271,29 +2278,52 @@ public final class DuelEngine {
         normalDrawPending = !(state.turnNumber() == 1 && !config.firstPlayerDraws());
         // avant la pioche : effets « au lieu de piocher » (Freed the Matchless General) ; une fenêtre seulement s'il y en a
         if (normalDrawPending) {
-            for (Object[] d : List.copyOf(drawPhaseEffects)) {           // sans chaîne (Hino-Kagu-Tsuchi), d'abord
-                if ((int) d[0] != player || (int) d[1] >= state.turnNumber() || !(d[3] instanceof EffectParts.Resolution r)) continue;
-                drawPhaseEffects.remove(d);
-                r.resolve(new Ctx((CardInstance) d[2], (int) d[4], List.of()));
-            }
-            recentEvents = List.copyOf(events);
-            collectTriggers();
-            boolean scheduled = false;                                   // Maharaghi
-            for (Object[] d : List.copyOf(drawPhaseEffects)) {
-                if ((int) d[0] != player || (int) d[1] >= state.turnNumber()) continue;
-                drawPhaseEffects.remove(d);
-                pendingTriggers.add(new PendingTrigger(((CardInstance) d[2]).uid, (String) d[3], (int) d[4]));
-                scheduled = true;
-            }
-            if (scheduled) segoc();
-            if (!pendingTriggers.isEmpty()) {
-                responseWindow = "pre_draw";
-                windowPassesNeeded = 2;
-                flow = Flow.PRE_DRAW;
-                return;
-            }
+            if (!runPreDrawHooks(player)) return;                        // question en attente (Maharaghi) : reprise par select()
+            if (preDrawTriggers(player)) return;
         }
         normalDraw();
+    }
+
+    /**
+     * Effets d'avant-pioche appliqués sans chaîne (Hino-Kagu-Tsuchi, Maharaghi). Faux si l'un d'eux attend une réponse du
+     * joueur : il est rejoué avec ses réponses (comme un maillon) quand {@link #select} les reçoit.
+     */
+    private boolean runPreDrawHooks(int player) {
+        for (Object[] d : List.copyOf(drawPhaseEffects)) {
+            if ((int) d[0] != player || (int) d[1] >= state.turnNumber() || !(d[3] instanceof EffectParts.Resolution r)) continue;
+            try {
+                r.resolve(new Ctx((CardInstance) d[2], (int) d[4], List.of(), hookAnswers));
+            } catch (NeedSelection n) {
+                pendingSelect = n.request;
+                pendingHook = true;
+                return false;
+            }
+            drawPhaseEffects.remove(d);
+            hookAnswers.clear();
+        }
+        return true;
+    }
+
+    private boolean pendingHook;                                         // effet d'avant-pioche suspendu sur une question
+    private final List<List<Integer>> hookAnswers = new ArrayList<>();
+
+    /** Déclencheurs d'avant-pioche (chaîne) ; vrai si une fenêtre s'est ouverte. */
+    private boolean preDrawTriggers(int player) {
+        recentEvents = List.copyOf(events);
+        collectTriggers();
+        boolean scheduled = false;
+        for (Object[] d : List.copyOf(drawPhaseEffects)) {
+            if ((int) d[0] != player || (int) d[1] >= state.turnNumber()) continue;
+            drawPhaseEffects.remove(d);
+            pendingTriggers.add(new PendingTrigger(((CardInstance) d[2]).uid, (String) d[3], (int) d[4]));
+            scheduled = true;
+        }
+        if (scheduled) segoc();
+        if (pendingTriggers.isEmpty()) return false;
+        responseWindow = "pre_draw";
+        windowPassesNeeded = 2;
+        flow = Flow.PRE_DRAW;
+        return true;
     }
 
     /** Pioche normale de la Draw Phase (si elle n'a pas été remplacée), puis fenêtre de la Draw Phase. */
