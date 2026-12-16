@@ -225,6 +225,8 @@ public final class EffectParts {
         MAY_REDO_COIN_TOSSES,
         /** … ne peuvent pas être détruites par un effet qui les CIBLE (Heart of Clear Water) ; un effet qui ne cible pas les détruit */
         CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT,
+        /** … ne peuvent pas être détruites par un effet de Magie/Piège qui NE les cible PAS (Different Dimension Dragon) */
+        CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP,
         /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */
         HALVE_ATK,
         /** les monstres ne peuvent être ni Posés ni retournés face verso (Light of Intervention) ; filtre non utilisé */

@@ -3108,6 +3108,9 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
+            if (!targets.contains(c) && resolving != null && resolving.source() != null
+                    && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP)) return false;
             if (cardCounter(c, DESTRUCTION_SHIELD) > 0) {                // Magic Reflector : le compteur est retiré à la place
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
                 return false;
@@ -3571,6 +3574,16 @@ public final class DuelEngine {
         @Override public boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned) {
             int[] t = tributedFor.get(tributed.uid);
             return t != null && t[0] == tributed.incarnation() && t[1] == summoned.uid;
+        }
+
+        @Override public List<CardInstance> tributesOf(CardInstance summoned) {
+            List<CardInstance> out = new ArrayList<>();
+            for (Map.Entry<Integer, int[]> e : tributedFor.entrySet()) {
+                CardInstance t = state.card(e.getKey());
+                if (t != null && e.getValue()[1] == summoned.uid && e.getValue()[0] == t.incarnation()) out.add(t);
+            }
+            out.sort(java.util.Comparator.comparingInt(c -> c.uid));
+            return out;
         }
 
         @Override public void skipNormalDraw() { silentMutation = true; normalDrawPending = false; }

@@ -518,6 +518,8 @@ public interface EffectContext {
 
     /** {@code tributed} a été Sacrifié pour l'Invocation Sacrifice de {@code summoned} (Skull Knight #2). */
     boolean tributedForSummonOf(CardInstance tributed, CardInstance summoned);
+    /** Monstres Sacrifiés pour l'Invocation par Sacrifice de {@code summoned} (Maju Garzett), dans l'ordre des uid. */
+    List<CardInstance> tributesOf(CardInstance summoned);
 
     /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
     void skipNormalDraw();

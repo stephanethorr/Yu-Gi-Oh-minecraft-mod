@@ -63,6 +63,7 @@ public final class DcrScripts {
         registerBatchBBis(r);
         registerBatchC(r);
         registerBatchD(r);
+        DcrScriptsE.register(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
