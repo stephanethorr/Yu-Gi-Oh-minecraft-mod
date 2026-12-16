@@ -845,5 +845,10 @@
   "ygocraft.select.scorpion_peek_where": "Put that card back on…",
   "ygocraft.select.send_cost": "Choose the monster to send to the Graveyard",
   "ygocraft.select.return_deck_bottom": "Choose the Normal Monster to put at the bottom of your Deck",
-  "ygocraft.select.equip_from_graveyard": "Choose the Equip Spell Card to equip from your Graveyard"
+  "ygocraft.select.equip_from_graveyard": "Choose the Equip Spell Card to equip from your Graveyard",
+  "ygocraft.select.return_deck_bottom_card": "Choose the card to return to the bottom of your Deck",
+  "ygocraft.select.special_summon_banished": "Choose the banished monster to Special Summon",
+  "ygocraft.select.summon_from_hand": "Choose the monster to Special Summon from your hand",
+  "ygocraft.select.special_summon_any": "Choose the monster to Special Summon",
+  "ygocraft.select.top_of_deck": "Choose the card to place on top of your Deck"
 }

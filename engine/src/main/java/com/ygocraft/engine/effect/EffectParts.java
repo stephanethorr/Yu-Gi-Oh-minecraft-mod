@@ -328,6 +328,8 @@ public final class EffectParts {
         CANNOT_BE_ATTACK_TARGET,
         /** tout gain de LP de l'ADVERSAIRE du contrôleur devient des dommages du même montant (Bad Reaction to Simochi) ; filtre non utilisé */
         REVERSE_RECOVERY,
+        /** aucun joueur ne peut conduire sa Battle Phase tant que le filtre (évalué avec la carte source) est vrai (D.D. Borderline) */
+        NO_BATTLE_PHASE,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement (monstres Spirit) */
         CANNOT_BE_SPECIAL_SUMMONED,
         /**

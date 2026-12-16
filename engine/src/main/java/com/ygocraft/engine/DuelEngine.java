@@ -597,6 +597,8 @@ public final class DuelEngine {
 
     private boolean summonForbidden(boolean special, int player) {
         if (special && summonLocked(player)) return true;
+        for (Object[] f : floatingRestrictions)          // « You cannot Summon other monsters this turn » (Stray Lambs) : Poser reste permis
+            if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON && (int) f[4] == player && (int) f[0] >= state.turnNumber()) return true;
         for (CardInstance src : state.allCards())
             if (src != consideredGone && src.controller() == player && src.zone().isOnField() && src.isFaceUp()
                     && hasOwnRule(src, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON) && !effectsNegated(src)) return true;
@@ -1989,7 +1991,7 @@ public final class DuelEngine {
             return E_CHAIN_OPEN;
         switch (state.phase()) {
             case MAIN1 -> {
-                if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber()          // Thunder of Ruler
+                if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber() || battlePhaseBarred()   // Thunder of Ruler, D.D. Borderline
                         || skippedPhases.remove(player + ":" + Phase.BATTLE)) endTurn();   // Great Long Nose
                 else {
                     setPhase(Phase.BATTLE, BattleStep.START);
@@ -2214,7 +2216,7 @@ public final class DuelEngine {
     private void enterMainPhase1() {
         int tp = state.turnPlayer();
         if (!skippedPhases.remove(tp + ":" + Phase.MAIN1)) { setPhase(Phase.MAIN1, null); return; }
-        if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber()
+        if (state.turnNumber() == 1 || noBattlePhaseTurn == state.turnNumber() || battlePhaseBarred()
                 || skippedPhases.remove(tp + ":" + Phase.BATTLE)) { endTurn(); return; }
         setPhase(Phase.BATTLE, BattleStep.START);
         if (!openWindow("battle_start", tp, Flow.BATTLE_START)) setPhase(Phase.BATTLE, BattleStep.BATTLE);
@@ -2496,6 +2498,17 @@ public final class DuelEngine {
     private boolean faceDownForbidden() { return ruleActive(EffectParts.RestrictionKind.NO_FACE_DOWN_MONSTERS); }
 
     /** Une carte face recto non annulée impose cette règle à tout le duel (son filtre n'est pas utilisé). */
+    /** Une carte face recto dont la règle NO_BATTLE_PHASE est vraie interdit la Battle Phase aux deux joueurs. */
+    private boolean battlePhaseBarred() {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NO_BATTLE_PHASE
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) return true;
+        }
+        return false;
+    }
+
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;

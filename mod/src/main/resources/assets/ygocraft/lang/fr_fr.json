@@ -845,5 +845,10 @@
   "ygocraft.select.scorpion_peek_where": "Remettre cette carte sur…",
   "ygocraft.select.send_cost": "Choisissez le monstre à envoyer au Cimetière",
   "ygocraft.select.return_deck_bottom": "Choisissez le Monstre Normal à mettre sous votre Deck",
-  "ygocraft.select.equip_from_graveyard": "Choisissez la Magie d'Équipement du Cimetière à équiper"
+  "ygocraft.select.equip_from_graveyard": "Choisissez la Magie d'Équipement du Cimetière à équiper",
+  "ygocraft.select.return_deck_bottom_card": "Choisissez la carte à remettre sous votre Deck",
+  "ygocraft.select.special_summon_banished": "Choisissez le monstre banni à Invoquer Spécialement",
+  "ygocraft.select.summon_from_hand": "Choisissez le monstre de votre main à Invoquer Spécialement",
+  "ygocraft.select.special_summon_any": "Choisissez le monstre à Invoquer Spécialement",
+  "ygocraft.select.top_of_deck": "Choisissez la carte à placer sur votre Deck"
 }
