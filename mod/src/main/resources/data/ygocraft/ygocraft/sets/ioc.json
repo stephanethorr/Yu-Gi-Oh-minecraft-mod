@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "IOC",
+  "name": {
+    "en": "Invasion of Chaos"
+  },
+  "release_date": "2004-03-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 112,
+  "cards": "ygocraft:cards/ioc.json",
+  "boosters": [
+    "ygocraft:ioc_classic"
+  ],
+  "cover_card": 82301904
+}
