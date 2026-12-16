@@ -70,7 +70,7 @@ public final class DcrScriptsF {
                             ctx.inflictDamage(ctx.opponent(), Math.max(0, ctx.effectiveAtk(a)));
                             ctx.setCardCounter(ctx.source(), "bounder", ctx.state().turnNumber());
                         }).build(),
-                EffectDefinition.builder("bounder_end", EffectType.TRIGGER)
+                EffectDefinition.builder("bounder_end", EffectType.TRIGGER).threatensMonsters()
                         .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.AFTER_CALCULATION
                                 && ctx.cardCounter(ctx.source(), "bounder") == ctx.state().turnNumber()
                                 && ctx.source().zone() == ZoneType.MONSTER_ZONE)

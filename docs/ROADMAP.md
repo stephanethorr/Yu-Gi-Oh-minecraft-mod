@@ -417,13 +417,15 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                       d'Invocation SUMMON_REQUIRES, équiper une Magie d'Équipement sans l'activer), Little-Winguard
                 - [x] 24g-4b-1 : Gyaku-Gire Panda, Blindly Loyal Goblin (moteur : CONTROL_LOCKED), Despair from the Dark,
                       Fear from the Dark
-                - [ ] REPRISE (2026-12-16) : il reste 41 cartes DCR (+ Dark Flare Knight, non scripté, qui Invoque
-                      Mirage Knight). Commence par l'étape 1 de la méthode (AGENT_START §3) : tableau par mécanique.
-                      Travail moteur déjà fait pour Lunatite / Blast Held by a Tribute sur la branche `lot-H`
-                      (non testé) : à reprendre avec `git merge origin/lot-H`.
-                - [ ] 24g-4b-2 : Vampire Lord, Cyber Raider, Reflect Bounder, Different Dimension Dragon, Mirage Knight, Berserk
-                      Dragon (+ A Deal with Dark Ruler), Exodia Necross (+ Contract with Exodia)
-            - [ ] 24g-5 : lot D — les autres monstres à effet + tests
+                - [x] 24g-4b-2 : les 41 cartes DCR restantes + Dark Flare Knight, en 5 lots (E à H, sessions de chat, CI à vérifier
+                      par l'exécution suivante) : E = Mudora, Keldo, Kelbek, Zolga, Agido, Marron, Kaiser Glider, Different
+                      Dimension Dragon, Thousand Needles, Maju Garzett x2 ; F = Goblin of Greed, Sasuke Samurai #2, Tsukuyomi,
+                      Reflect Bounder, D.D. Warrior Lady, Cyber Raider, Dark Scorpion x3, Mefist, Vampire Lord ; G = Contract with
+                      Exodia / Exodia Necross, A Deal with Dark Ruler / Berserk Dragon, Dark Flare Knight / Mirage Knight, Lunatite,
+                      Blast Held by a Tribute (branche `lot-H` fusionnée) ; H = les 7 Archfiends, Pandemonium, Watchbear,
+                      Battle-Scarred, Falling Down, Checkmate. Il ne reste AUCUNE carte DCR non scriptée (voir le journal).
+            - [x] 24g-5 : lot D — les autres monstres à effet + tests (déjà tous faits : 24g-4b-2 a vidé la liste)
+            - [ ] REPRISE (2026-12-16) : vérifier d'abord la CI du push de 24g-4b-2 (corriger si rouge). Puis 24g-6 ci-dessous.
             - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-dcr.md` + config serveur), pré-version
         - [ ] 24h : Invasion of Chaos (IOC)
@@ -799,6 +801,14 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Moteur : règle CONTROL_LOCKED (contrôle impossible à changer, face recto sur le Terrain). Tests : `DcrBatchDTest` (6).
   Duel Disk : nouveau modèle 3D d'après les références du propriétaire (lame à plat courbée, boîtier en relief, anneau au
   poignet), 16 variantes de couleur ; tenu en main, il reste dessiné au poignet.
+- 2026-12-16 (session de chat) : 24g-4b-2 — les 41 dernières cartes DCR (+ Dark Flare Knight) en 5 lots d'affilée, une seule CI.
+  Moteur : `CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP` / `_BY_SPELL_TRAP` / `_BY_OPPONENT_EFFECT`, `NO_DISCARD_COSTS`
+  (Goblin of Greed, via `Cost.choose("ygocraft.select.discard_cost")`), `CANNOT_BE_ACTIVATED` étendu aux effets des Magies/Pièges
+  (Sasuke Samurai #2), `NORMAL_OR_FLIP_SUMMON_REQUIRES` (Terrorking), `DICE_NEGATES_3 / _2_5 / _1_3_6` (dé lancé à la résolution d'un
+  effet adverse qui cible un Archfiend), groupe d'effets exclusifs `groupe#nom` (« Activate 1 of these effects » des déclencheurs :
+  Dark Scorpion, Cyber Raider), `EffectContext.tributesOf`, `monstersSentToGraveyardThisTurn`, `payLifePointsOf` ; lot-H fusionnée
+  (Union sur filtre, `UNAFFECTED_BY_OPPONENT_SPELLS`, `wasTributeSummoned`). Tests : `DcrBatchETest` (17), `DcrBatchFTest` (22),
+  `DcrBatchGTest` (15), `DcrBatchHTest` (21). Écarts connus : voir CARD_FIDELITY (D.D. Warrior Lady, Cyber Raider).
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

@@ -939,3 +939,25 @@ Choix et écarts connus (DCR, lot C) :
 | +500 ATK par monstre adverse ; perforation | Gyaku-Gire Panda |
 | Face recto sur le Terrain : son contrôle ne peut pas changer (Change of Heart, etc.) | Blindly Loyal Goblin |
 | Envoyée de la main ou du Deck au Cimetière par un effet adverse : Invoquée Spécialement (position au choix) | Despair from the Dark, Fear from the Dark |
+
+Choix et écarts connus (DCR, 24g-4b-2, lots E à H) :
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Maju Garzett : l'ATK d'origine est fixée à l'Invocation par Sacrifice (somme des ATK d'origine des 2 Sacrifiés ; Great Maju : le double de l'ATK d'origine du Sacrifié) | Maju Garzett, Great Maju Garzett |
+| Different Dimension Dragon : indestructible par les effets de Magie/Piège qui ne le ciblent pas, et au combat contre un monstre d'ATK ≤ 1900 (ATK actuelle) | Different Dimension Dragon |
+| Un déclencheur « Activate 1 of these effects » = un déclencheur par option (clé `groupe#nom`) ; en activer un retire les autres de la carte | Dark Scorpion x3, Cyber Raider |
+| Cyber Raider : « Equip Card » = Magie d'Équipement face recto équipée à un monstre (les Unions équipées ne sont pas ciblables) | Cyber Raider |
+| D.D. Warrior Lady : le moteur détruit les monstres du combat avant de relever les déclencheurs ; le monstre adverse est retenu à la déclaration d'attaque et banni même s'il est déjà au Cimetière (Lady aussi si elle y est). Écart : les effets « envoyé au Cimetière par le combat » du monstre adverse ont pu se déclencher | D.D. Warrior Lady |
+| Reflect Bounder : déclencheur avant le calcul des dommages (monstre face recto en Attaque au moment de l'attaque), puis destruction après le calcul | Reflect Bounder |
+| Sasuke Samurai #2 : aucune Magie/Piège ne peut être activée (carte ou effet) jusqu'à l'End Phase ; les effets déjà sur le Terrain continuent | Sasuke Samurai #2 |
+| Goblin of Greed : bloque les coûts « défausser » déclarés par `Cost.choose("ygocraft.select.discard_cost")` et les 3 monstres qui se défaussent eux-mêmes ; un nouveau coût de défausse doit passer par là | Goblin of Greed |
+| Archfiends : LP payés à CHAQUE Standby Phase de leur contrôleur, obligatoire (aucun choix, la perte de LP peut faire perdre) ; supprimé par Pandemonium ; Skull Archfiend : payer 500 ou être détruit | 7 Archfiends, Pandemonium |
+| Dé de protection : lancé par le contrôleur de l'Archfiend à la résolution d'un effet adverse qui le CIBLE (une fois par maillon) ; sur le bon résultat l'effet est annulé et la carte adverse détruite | Archfiends |
+| Battle-Scarred : l'adversaire paie la même somme (table par nom) à la Standby Phase du contrôleur du monstre choisi | Battle-Scarred |
+| Checkmate : tous vos « Terrorking Archfiend » face recto peuvent attaquer directement ce tour-ci | Checkmate |
+| Vampire Lord : renaît à votre prochaine Standby Phase s'il a été détruit par un effet adverse (pas au combat) | Vampire Lord |
+| Dark Flare Knight / Mirage Knight, Berserk Dragon, Exodia Necross : Invocation Spéciale seulement par la carte « contrat » (jamais ressuscités) | Mirage Knight, Berserk Dragon, Exodia Necross |
+| Lunatite : Union sur n'importe quel monstre face recto ; le monstre équipé ignore les Magies de l'adversaire seulement | Metallizing Parasite - Lunatite |
+| Blast Held by a Tribute : seulement si l'attaquant a été Invoqué par Sacrifice (pas Posé puis retourné) | Blast Held by a Tribute |
+

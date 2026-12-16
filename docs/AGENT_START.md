@@ -64,3 +64,20 @@ Lis `CLAUDE.md` en entier (court).
 
 Une case finie = code poussé, case cochée, ligne ajoutée au journal, `CARD_FIDELITY.md` mis à jour pour les
 cartes concernées. Termine par un petit résumé en français : fait / pas fait / reste à faire.
+
+## 7. Astuces apprises (session 2026-12-16)
+
+- Session cloud sans Gradle ni Maven : `apt-get update && apt-get install -y openjdk-25-jdk-headless junit5`, puis `javac --release 25`
+  sur `engine/src/main` + `core/src/main` (Gson : `/opt/gradle-*/lib/gson-*.jar`), tests compilés avec
+  `/usr/share/java/junit-platform-console-standalone.jar` ; lancer depuis `core/` (chemins relatifs `../mod/...`).
+  `--select-class` pour un test, `--scan-classpath` pour tout (~15-25 min, en arrière-plan).
+- Les noms de cartes se vérifient dans `docs/worklists/<set>.md` (identifiant + texte) ; les cartes déjà scriptées se trouvent en
+  cherchant l'identifiant `123L` dans `engine/src/main/java/com/ygocraft/cards`.
+- Tests : `d.settle()` répond tout seul aux questions (min de cartes, 1er choix) et refuse les déclencheurs optionnels ; pour un
+  déclencheur optionnel ou une question à vraie réponse, utiliser `PgdBatchDTest.fire(d, carte, clé)` puis `d.passAll()`,
+  `LodBatchBTest.question(d)` / `PgdBatchATest.option(d, clé)`.
+- Les monstres sont détruits à la fin de `damageCalculation()` AVANT que les déclencheurs soient relevés : un déclencheur « après le
+  calcul » ne voit plus le Terrain du combat. Retenir ce qu'il faut (compteur posé à la déclaration d'attaque) ou lire les compteurs.
+- Une nouvelle instance de carte (nouvelle incarnation) naît à chaque changement de zone : comparer des `CardInstance` mémorisées
+  avant/après un déplacement ne marche pas ; relire `state().card(uid)` ou comparer les noms.
+- Un effet « Activate 1 of these effects » sur un DÉCLENCHEUR : une définition par option, clés `groupe#nom` (le moteur retire les autres).

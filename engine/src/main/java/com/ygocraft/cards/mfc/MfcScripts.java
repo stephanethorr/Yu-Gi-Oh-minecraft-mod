@@ -873,21 +873,6 @@ public final class MfcScripts {
     }
 
     /**
-     * Monstre Union : « Once per turn, you can either: Target 1 "X" you control; equip this card to that target, OR:
-     * Unequip this card and Special Summon it (in face-up Attack Position). » (position au choix pour le texte actuel,
-     * sans « Attack Position » : {@code exclusive} faux, comme le {@code oldrule} d'EDOPro). Les deux effets partagent le
-     * « once per turn » (même en passant de monstre à Équipement ; plus après avoir quitté le Terrain). Équipée par cet
-     * effet : le monstre équipé gagne {@code atk}/{@code def}, et s'il devait être détruit au combat (et aussi par un
-     * effet si {@code inBattleOnly} est faux), l'Union est détruite à sa place. {@code exclusive} : « 1 monster can only be equipped with 1 Union Monster at a time ». {@code more} : les
-     * autres effets de la carte, qui s'appliquent par {@link EffectContext#unionHolder}. Si la cible n'est plus correcte
-     * à la résolution, l'Union est envoyée au Cimetière (EDOPro, {@code aux.UnionOperation}).
-     */
-    public static List<EffectDefinition> union(java.util.Set<String> partners, int atk, int def, boolean inBattleOnly,
-                                               boolean exclusive, EffectDefinition... more) {
-        return union((ctx, c) -> partners.contains(c.data.name()), atk, def, inBattleOnly, exclusive, more);
-    }
-
-    /**
      * Même règle, mais le monstre à équiper est choisi par un filtre (ex. Metallizing Parasite - Lunatite : n'importe quel
      * monstre face recto que vous contrôlez, {@link EffectParts.CardFilter#ANY}).
      */
@@ -923,6 +908,21 @@ public final class MfcScripts {
                     .restriction(RestrictionKind.ONE_UNION_PER_MONSTER, EffectParts.CardFilter.ANY).build());
         out.addAll(List.of(more));
         return out;
+    }
+
+    /**
+     * Monstre Union : « Once per turn, you can either: Target 1 "X" you control; equip this card to that target, OR:
+     * Unequip this card and Special Summon it (in face-up Attack Position). » (position au choix pour le texte actuel,
+     * sans « Attack Position » : {@code exclusive} faux, comme le {@code oldrule} d'EDOPro). Les deux effets partagent le
+     * « once per turn » (même en passant de monstre à Équipement ; plus après avoir quitté le Terrain). Équipée par cet
+     * effet : le monstre équipé gagne {@code atk}/{@code def}, et s'il devait être détruit au combat (et aussi par un
+     * effet si {@code inBattleOnly} est faux), l'Union est détruite à sa place. {@code exclusive} : « 1 monster can only be equipped with 1 Union Monster at a time ». {@code more} : les
+     * autres effets de la carte, qui s'appliquent par {@link EffectContext#unionHolder}. Si la cible n'est plus correcte
+     * à la résolution, l'Union est envoyée au Cimetière (EDOPro, {@code aux.UnionOperation}).
+     */
+    public static List<EffectDefinition> union(java.util.Set<String> partners, int atk, int def, boolean inBattleOnly,
+                                               boolean exclusive, EffectDefinition... more) {
+        return union((ctx, c) -> partners.contains(c.data.name()), atk, def, inBattleOnly, exclusive, more);
     }
 
     /** Union : dommages perçants pour le monstre équipé. */

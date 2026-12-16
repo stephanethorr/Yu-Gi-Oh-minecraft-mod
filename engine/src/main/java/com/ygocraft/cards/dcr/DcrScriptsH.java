@@ -96,7 +96,7 @@ public final class DcrScriptsH {
         // or this card is destroyed. Before resolving an opponent's card effect that targets this card, roll a six-sided die,
         // negate the effect if you roll 1, 3, or 6, and if you do, destroy that card.
         add(r, new SimpleScript(61370518L, List.of(dice(RestrictionKind.DICE_NEGATES_1_3_6, Filters.self()),
-                EffectDefinition.builder("upkeep", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e))
+                EffectDefinition.builder("upkeep", EffectType.TRIGGER).threatensMonsters().when((ctx, e) -> standbyOf(ctx, e))
                         .resolve(ctx -> {
                             if (!onField(ctx.source())) return;
                             if (pandemoniumOnField(ctx)) return;
@@ -158,7 +158,7 @@ public final class DcrScriptsH {
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && onField(ctx.source()) && m.uid() == ctx.cardCounter(ctx.source(), "scarred")
                                 && m.from() == ZoneType.MONSTER_ZONE)
                         .resolve(ctx -> { if (onField(ctx.source())) ctx.destroy(ctx.source()); }).build(),
-                EffectDefinition.builder("card_left", EffectType.TRIGGER)
+                EffectDefinition.builder("card_left", EffectType.TRIGGER).threatensMonsters()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                                 && ctx.previousCardCounter(ctx.source(), "scarred") != 0)
                         .resolve(ctx -> {
@@ -210,7 +210,7 @@ public final class DcrScriptsH {
 
     /** « The controller of this card pays N Life Points during each of his/her Standby Phases (this is not optional). » */
     private static EffectDefinition upkeep(int lp) {
-        return EffectDefinition.builder("upkeep", EffectType.TRIGGER).when((ctx, e) -> standbyOf(ctx, e))
+        return EffectDefinition.builder("upkeep", EffectType.TRIGGER).threatensMonsters().when((ctx, e) -> standbyOf(ctx, e))
                 .resolve(ctx -> { if (onField(ctx.source()) && !pandemoniumOnField(ctx)) ctx.payLifePoints(lp); }).build();
     }
 
