@@ -412,7 +412,8 @@ class FocusFuzzTest {
             }
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
-                spellTrapsDestroyed.remove(x.uid());                 // la carte qui se détruit elle-même (fin de Swords of Revealing Light…)
+                spellTrapsDestroyed.remove(x.uid());
+                for (int n : negated) { Object[] nl = LINKS.get(n); if (nl != null) spellTrapsDestroyed.remove((int) nl[0]); }   // carte annulée puis détruite (My Body as a Shield, Magic Jammer…)                 // la carte qui se détruit elle-même (fin de Swords of Revealing Light…)
                 if (!spellTrapsDestroyed.isEmpty() && link != null && e.state().card(x.uid()) != null && e.state().card(x.uid()).data.isSpell() && !x.fizzled() && !negated.contains(x.number()) && !declares(e, link, x, d -> d.destroysSpellTraps() != null, false))
                     UNDECLARED_SPELLTRAP_DESTRUCTION.add(name(e, x.uid()) + " [" + link[1] + "]");
                 spellTrapsDestroyed.clear();
