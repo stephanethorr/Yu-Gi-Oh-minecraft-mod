@@ -27,8 +27,8 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /**
  * Scripts de Dark Crisis (DCR). Mêmes règles que les autres extensions : une carte n'est scriptée que si TOUT son texte
- * est géré, avec le vocabulaire de {@code docs/CARD_FIDELITY.md}. Liste de travail : {@code docs/worklists/dcr.md} (avec,
- * pour chaque carte, le lien du script de référence EDOPro, lu pour les cas limites, jamais copié).
+ * est géré, avec le vocabulaire de {@code docs/CARD_FIDELITY.md} (pour chaque carte, le
+ * script de référence EDOPro est lu pour les cas limites, jamais copié).
  *
  * <p>Lot A (24g-2) — 13 Magies : Precious Cards from Beyond (Continue) ; Butterfly Dagger - Elma, Shooting Star Bow -
  * Ceal, Gravity Axe - Grarl, Wicked-Breaking Flamberge - Baou, Rod of Silence - Kay'est, Twin Swords of Flashing Light -

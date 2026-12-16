@@ -115,6 +115,11 @@ public final class EffectParts {
                 public void pay(EffectContext ctx) { pay.accept(ctx); }
             };
         }
+
+        /** « Pay N Life Points » (il faut en avoir plus que N), à réutiliser au lieu d'un payLp privé par extension. */
+        static Cost payLp(int amount) {
+            return of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > amount, ctx -> ctx.payLifePoints(amount));
+        }
     }
 
     public record CostChoice(String promptKey, java.util.List<com.ygocraft.engine.state.CardInstance> candidates, int min, int max) {}
@@ -459,7 +464,15 @@ public final class EffectParts {
         /** règle du monstre porteur : il compte comme 2 Sacrifices pour l'Invocation par Sacrifice d'un monstre concerné (filtre testé sur ce monstre) (Double Coston) */
         DOUBLE_TRIBUTE,
         /** le monstre concerné (Jinzo) n'annule pas les Pièges de son contrôleur (Amplifier) ; filtre testé sur le monstre qui annule */
-        DOES_NOT_NEGATE_OWN_TRAPS
+        DOES_NOT_NEGATE_OWN_TRAPS,
+        /** l'adversaire du contrôleur a une limite de main de 5 (Enervating Mist) ; filtre non utilisé */
+        OPPONENT_HAND_LIMIT_FIVE,
+        /** le contrôleur ne subit pas les dommages de combat infligés par une carte concernée (Spirit Barrier) ; filtre testé sur la carte qui inflige */
+        CONTROLLER_TAKES_NO_BATTLE_DAMAGE,
+        /** le contrôleur ne subit aucun dommage (combat ou effet) infligé par une carte concernée (Hallowed Life Barrier) ; filtre testé sur la carte qui inflige */
+        CONTROLLER_TAKES_NO_DAMAGE_FROM,
+        /** effets des monstres concernés (face recto sur le Terrain) annulés comme par Skill Drain ; seulement via restrictThisTurn (Gorgon's Eye) */
+        NEGATE_EFFECTS_THIS_TURN
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

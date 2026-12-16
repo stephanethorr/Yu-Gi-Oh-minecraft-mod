@@ -902,9 +902,9 @@ Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitive
 - **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
 - **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
 
-### Soul of the Duelist — lots A à C (24j)
+### Soul of the Duelist — lots A à F (24j)
 
-33 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
+52 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
 un kill), `startOfDamageStepDestroy`, `quotedNames` (cartes « listées dans le texte ») ; moteur : `NO_NORMAL_SUMMON` porté par la carte
 elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
@@ -922,9 +922,23 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Effet tant qu'un Attribut est sur le Terrain (`SodScriptsC.attributeOnField`) ; `scalingAura` en Damage Step | Element Dragon, Element Soldier, Ultimate Baseball Kid, Penumbral Soldier Lady |
 | « Equip only to a Level 6 or lower X » + `DESTROYED_UNLESS` | Fusion Weapon, Ritual Weapon |
 | Piège Continu qui marque sa cible (`uid + 1`) puis la protège | Ninjitsu Art of Decoy |
+| Mélanger la main adverse puis repiocher (`SodScriptsD.reshuffleHand`) | Mind Wipe, Heavy Slump |
+| Pioches par effet du tour (`cardsDrawnByEffectThisTurn`, base retenue à l'activation) | Greed |
+| Limite de main adverse à 5 (`OPPONENT_HAND_LIMIT_FIVE`) ; main révélée (`HANDS_REVEALED`) | Enervating Mist, Mind on Air |
+| Dommages annulés pour le contrôleur, filtre sur la carte qui inflige (`CONTROLLER_TAKES_NO_BATTLE_DAMAGE`, `CONTROLLER_TAKES_NO_DAMAGE_FROM` via `restrictThisTurn`) | Spirit Barrier, Hallowed Life Barrier |
+| Carte dont l'effet a envoyé ce monstre du Terrain au Cimetière (`sentToGraveyardBy`) | Malice Doll of Demise |
+| « The turn player can/must » : maillon du contrôleur, choix par `select(joueurDuTour, …)` | Two-Man Cell Battle, Ectoplasmer |
+| `DOUBLE_TRIBUTE` filtré par Attribut | Unshaven Angler, The Trojan Horse |
+| Attaque imposée / attaques directes ce tour (`MUST_BE_ATTACKED`, `CANNOT_BE_ATTACKED` via `restrictThisTurn`) | Taunt, Absolute End |
+| Annulation « ce tour » filtrée (`NEGATE_EFFECTS_THIS_TURN`, comme Skill Drain) | Gorgon's Eye |
+| Protection d'un nom contre le ciblage adverse (`CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT`) | Horus' Servant |
 
 Écarts connus (SOD) :
 
 - **Ultimate Insect LV1, Mystic Swordsman LV4** : leurs LV suivants (Ultimate Insect LV3, Mystic Swordsman LV6) sortent dans une extension plus tardive ; l'évolution n'est proposée qu'une fois la carte présente.
 - **Level Up! / Graveyard in the Fourth Dimension** : un monstre « LV » = nom contenant « LV » (pas de vraie archétype dans le moteur).
+- **Muko** : pas de script. Il faudrait savoir qu'un maillon « pioche » (déclaration `drawsCards()` sur tous les effets de pioche, vérifiée par le fuzz) et remplacer sa résolution.
+- **Two-Man Cell Battle, Ectoplasmer** : le maillon appartient au contrôleur de la carte (EDOPro : effet des deux côtés) ; c'est bien le joueur du tour qui choisit.
+- **Big Wave Small Wave** : les monstres à Invoquer et leur position sont choisis avant la destruction (questions d'abord) ; on n'en garde pas plus que de monstres détruits.
+- **Abyssal Designator** : Type et Attribut déclarés à la résolution (EDOPro : à l'activation).
 

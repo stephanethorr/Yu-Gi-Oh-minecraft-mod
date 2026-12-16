@@ -17,6 +17,9 @@ public final class SodScripts {
         SodScriptsA.register(r);
         SodScriptsB.register(r);
         SodScriptsC.register(r);
+        SodScriptsD.register(r);
+        SodScriptsE.register(r);
+        SodScriptsF.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

@@ -76,6 +76,10 @@ Lis `CLAUDE.md` en entier (court).
 - Excavation : `ctx.excavate(joueur, n)` / `ctx.excavateUntil(joueur, filtre)` (montrent les cartes ; à appeler APRÈS les `select`, voir Monster Gate / Enchanting Fitting Room dans `AstScriptsK`).
 - Règles moteur à drapeau (une `RestrictionKind` par règle, jamais un test sur le nom d'une carte) : `DOUBLE_TRIBUTE`, `BATTLE_VICTIMS_SHUFFLED_INTO_DECK`, `NEGATE_GRAVEYARD_EFFECTS`, `DOES_NOT_NEGATE_OWN_TRAPS`, substitut de Fusion = `MaterialRules.substitute` (d'après le texte).
 - Nouvelle extension, fin de lot : vérifier avec `ids absents` : `grep -o '[0-9]\+L' docs/worklists/<set>.md | sort -u` contre `grep -rho '[0-9]\+L' engine/.../cards/<set>/`.
+- Coût « Pay N LP » : `EffectParts.Cost.payLp(n)` (ne plus recopier de `payLp` privé). « This turn, X » : `ctx.restrictThisTurn(kind, filtre)` (filtre testé avec le contexte de la carte source,
+  même partie) : dommages annulés (`CONTROLLER_TAKES_NO_DAMAGE_FROM`), attaques directes (`CANNOT_BE_ATTACKED` sur ses monstres), annulation (`NEGATE_EFFECTS_THIS_TURN`).
+- « The turn player can/must … » : maillon du contrôleur, mais `ctx.select(joueurDuTour, …)` / `chooseOption(joueurDuTour, …)` (modèle : `SodScriptsE` Two-Man Cell, `SodScriptsF` Ectoplasmer).
+  « Envoyé au Cimetière par l'effet d'une Magie Continue » : `ctx.sentToGraveyardBy(c)` (modèle : Malice Doll).
 
 ## 4. Vérifier avant de pousser
 
@@ -100,6 +104,8 @@ Lis `CLAUDE.md` en entier (court).
 - Fichiers de langue : ils contiennent des clés en double ; ajoute des lignes avant le `}` final, ne les reformate pas.
 - `ygotest.sh` accepte `YGO_ROOT` / `YGO_OUT` (autre copie du dépôt) et `--select-class <classe>` (tests ciblés).
 - Un test ne passe pas l'effet d'un monstre qui ne gagne pas son combat : vérifie les ATK/DEF des cartes de test.
+- `SodScriptsA.faceUp` = monstre face recto en Zone Monstre : pour une Magie/un Piège face recto, `c.zone().isOnField() && c.isFaceUp()`.
+- Le test client (CI seulement) plante sur une rareté inconnue des données : `RarityDataTest` le voit sans Minecraft (raretés de `cards/*.json`, emplacements de booster non vides).
 
 ## 6. Fin de session
 

@@ -179,6 +179,10 @@ public interface EffectContext {
     void banishUntilNextStandby(CardInstance c, int player);
     /** Cette pioche vient d'un effet (pas de la pioche normale de la Draw Phase). */
     boolean drawnByEffect(DuelEvent.CardDrawn e);
+    /** Nombre de cartes que {@code player} a piochées par un effet pendant ce tour (Greed). */
+    int cardsDrawnByEffectThisTurn(int player);
+    /** Carte dont l'effet (maillon en résolution) a envoyé {@code c} du Terrain à ce Cimetière, sinon null (Malice Doll of Demise). */
+    com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c);
     /** Ce monstre a été Invoqué Normalement (Sacrifice compris) ou par Flip ce tour-ci. */
     boolean normalOrFlipSummonedThisTurn(CardInstance c);
     /** Début de la Main Phase 1 : aucune action n'y a encore été faite. */

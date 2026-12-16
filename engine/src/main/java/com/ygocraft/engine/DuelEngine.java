@@ -236,7 +236,7 @@ public final class DuelEngine {
         }
         if (discardPending >= 0) {
             List<Integer> hand = state.player(discardPending).hand().stream().map(c -> c.uid).toList();
-            return new PendingDecision.DiscardExcess(discardPending, hand.size() - handLimit[discardPending], hand);
+            return new PendingDecision.DiscardExcess(discardPending, hand.size() - handLimit(discardPending), hand);
         }
         if (responseWindow != null || !state.chain().isEmpty()) {
             int p = state.priorityPlayer();
@@ -1943,6 +1943,7 @@ public final class DuelEngine {
     private void battleDamage(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
+        if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (pendingAttack != null && sourceUid == pendingAttack[0]
                 && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
@@ -2150,6 +2151,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> turnSummons = new HashMap<>(); // uid → {incarnation, tour, 1 si Spéciale}
     private final Map<DuelEvent, int[]> fieldToHand = new java.util.IdentityHashMap<>(); // → {auteur de l'effet, ancien contrôleur}
     private final Set<DuelEvent> effectDraws = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+    private final int[] effectDrawTurn = {-1, -1}, effectDrawCount = new int[2];   // pioches par effet du tour (Greed)
 
     private boolean spellTrapsLocked() {
         return spellTrapLockPlayer >= 0 && !(state.turnPlayer() == spellTrapLockPlayer && state.turnNumber() > spellTrapLockTurn);
@@ -2408,7 +2410,7 @@ public final class DuelEngine {
                 moveCard(c, ZoneType.GRAVEYARD, -1);
             }
         }
-        if (state.player(tp).hand().size() > handLimit[tp] && !ruleActive(EffectParts.RestrictionKind.NO_HAND_LIMIT)) {
+        if (state.player(tp).hand().size() > handLimit(tp) && !ruleActive(EffectParts.RestrictionKind.NO_HAND_LIMIT)) {
             discardPending = tp;
             return;
         }
@@ -2424,7 +2426,7 @@ public final class DuelEngine {
     private String discard(int player, List<Integer> uids) {
         if (discardPending < 0) return E_WRONG_PHASE;
         if (player != discardPending) return E_NOT_YOUR_TURN;
-        int excess = state.player(player).hand().size() - handLimit[player];
+        int excess = state.player(player).hand().size() - handLimit(player);
         if (uids.size() != excess || new HashSet<>(uids).size() != excess) return E_DISCARD;
         for (int uid : uids) {
             CardInstance c = state.card(uid);
@@ -2467,6 +2469,8 @@ public final class DuelEngine {
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
+        if (c.zone() == ZoneType.GRAVEYARD && from.isOnField() && resolving != null)          // Malice Doll of Demise
+            graveSenders.put(c.uid, new Object[]{c.incarnation(), resolving.source().data});
         if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, new Object[]{from, c.incarnation()});
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();
     }
@@ -2476,6 +2480,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> sentByEffect = new HashMap<>();  // uid → {incarnation, tour, joueur de l'effet}
     private final Map<Integer, int[]> sentFromFieldByEffect = new HashMap<>(); // envoi (sans destruction) : même format
     private final Map<Integer, Object[]> arrivedFrom = new HashMap<>(); // monstre du Terrain → {zone d'où il vient, incarnation}
+    private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
     private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 10 bits}
@@ -2645,6 +2650,30 @@ public final class DuelEngine {
     }
 
     /** Une carte face recto (non annulée) de l'ADVERSAIRE de {@code player} porte cette règle globale (Protector of the Sanctuary). */
+    /** Spirit Barrier / Hallowed Life Barrier : {@code player} ne subit pas ces dommages infligés par {@code src}. */
+    private boolean damageBlocked(int player, CardInstance src, boolean battle) {
+        if (src == null) return false;
+        for (Object[] f : floatingRestrictions)
+            if ((int) f[0] >= state.turnNumber() && (int) f[4] == player && blocksDamage((EffectParts.RestrictionKind) f[1], battle)
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], player, List.of()), src)) return true;
+        for (CardInstance s : state.allCards()) {
+            if (!s.zone().isOnField() || !s.isFaceUp() || s.controller() != player || effectsNegated(s)) continue;
+            for (EffectDefinition e : effectsOf(s))
+                if (e.restriction() != null && blocksDamage(e.restriction().kind(), battle)
+                        && e.restriction().affected().test(new Ctx(s, player, List.of()), src)) return true;
+        }
+        return false;
+    }
+
+    private static boolean blocksDamage(EffectParts.RestrictionKind k, boolean battle) {
+        return k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_FROM || battle && k == EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_BATTLE_DAMAGE;
+    }
+
+    /** Limite de main effective (Enervating Mist : 5 pour l'adversaire de son contrôleur). */
+    private int handLimit(int p) {
+        return ruleOfOpponentOf(p, EffectParts.RestrictionKind.OPPONENT_HAND_LIMIT_FIVE) ? Math.min(5, handLimit[p]) : handLimit[p];
+    }
+
     private boolean ruleOfOpponentOf(int player, EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
@@ -2913,6 +2942,8 @@ public final class DuelEngine {
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
         for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
+        if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
+        if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
         if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
         return out;
     }
@@ -3101,7 +3132,15 @@ public final class DuelEngine {
     /** Skill Drain : monstre face recto sur le Terrain dont les effets sont annulés. */
     private boolean skillDrained(CardInstance c) {
         return c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
-                && trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS);
+                && (trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS) || negatedThisTurnByFilter(c));
+    }
+
+    /** Gorgon's Eye : monstre concerné par une annulation « jusqu'à la fin de ce tour » (restrictThisTurn, filtre sur le monstre). */
+    private boolean negatedThisTurnByFilter(CardInstance c) {
+        for (Object[] f : floatingRestrictions)
+            if ((int) f[0] >= state.turnNumber() && f[1] == EffectParts.RestrictionKind.NEGATE_EFFECTS_THIS_TURN
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) return true;
+        return false;
     }
 
     /** Royal Command : les effets des monstres FLIP sont annulés, où qu'ils soient. */
@@ -4054,6 +4093,13 @@ public final class DuelEngine {
         }
 
         @Override public boolean drawnByEffect(DuelEvent.CardDrawn e) { return effectDraws.contains(e); }
+        @Override public com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c) {
+            Object[] v = graveSenders.get(c.uid);
+            return v != null && (int) v[0] == c.incarnation() && c.zone() == ZoneType.GRAVEYARD ? (com.ygocraft.engine.card.CardData) v[1] : null;
+        }
+        @Override public int cardsDrawnByEffectThisTurn(int player) {
+            return effectDrawTurn[player] == state.turnNumber() ? effectDrawCount[player] : 0;
+        }
 
         @Override public boolean normalOrFlipSummonedThisTurn(CardInstance c) {
             int[] s = turnSummons.get(c.uid);
@@ -4128,13 +4174,19 @@ public final class DuelEngine {
             for (int i = 0; i < count; i++) {
                 int from = events.size();
                 boolean drawn = DuelEngine.this.draw(player);
-                for (DuelEvent ev : events.subList(Math.min(from, events.size()), events.size())) if (ev instanceof DuelEvent.CardDrawn) effectDraws.add(ev);
+                for (DuelEvent ev : events.subList(Math.min(from, events.size()), events.size()))
+                    if (ev instanceof DuelEvent.CardDrawn cd) {
+                        effectDraws.add(ev);
+                        if (effectDrawTurn[cd.player()] != state.turnNumber()) { effectDrawTurn[cd.player()] = state.turnNumber(); effectDrawCount[cd.player()] = 0; }
+                        effectDrawCount[cd.player()]++;
+                    }
                 if (!drawn) return;
             }
         }
 
         @Override public void inflictDamage(int player, int amount) {
             if (amount <= 0) return;
+            if (damageBlocked(player, source, false)) return;                     // Hallowed Life Barrier
             if (resolving != null) {
                 Integer negated = damageNegations.get(resolving.number());           // Trap of Board Eraser
                 if (negated != null && negated == player) return;
