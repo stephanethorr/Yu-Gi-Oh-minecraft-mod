@@ -965,6 +965,7 @@ public final class DuelEngine {
     /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
+    private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur} (A Deal with Dark Ruler)
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
     private final Set<String> oncePerDuel = new HashSet<>();               // « joueur:clé »
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
@@ -1849,6 +1850,10 @@ public final class DuelEngine {
             else if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null
                     && state.card(cd.uid()).zone() == ZoneType.GRAVEYARD)
                 turnDestroyed.put(cd.uid(), new int[]{state.card(cd.uid()).incarnation(), state.turnNumber()});
+            else if (ev instanceof DuelEvent.CardMoved mv && mv.from() == ZoneType.MONSTER_ZONE && mv.to() == ZoneType.GRAVEYARD
+                    && state.card(mv.uid()) != null)
+                turnMonsterGraves.put(mv.uid(), new int[]{state.card(mv.uid()).incarnation(), state.turnNumber(),
+                        leftFieldController.getOrDefault(state.card(mv.uid()), state.card(mv.uid()).owner)});
             else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null) {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 if (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE) normalSummonCount[s.player()]++;
@@ -3132,6 +3137,8 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)) return false;
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
+            if (resolving != null && resolving.source() != null && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELL_TRAP)) return false;   // Exodia Necross
             if (!targets.contains(c) && resolving != null && resolving.source() != null
                     && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP)) return false;
@@ -3605,6 +3612,17 @@ public final class DuelEngine {
             for (Map.Entry<Integer, int[]> e : tributedFor.entrySet()) {
                 CardInstance t = state.card(e.getKey());
                 if (t != null && e.getValue()[1] == summoned.uid && e.getValue()[0] == t.incarnation()) out.add(t);
+            }
+            out.sort(java.util.Comparator.comparingInt(c -> c.uid));
+            return out;
+        }
+
+        @Override public List<CardInstance> monstersSentToGraveyardThisTurn(int player) {
+            List<CardInstance> out = new ArrayList<>();
+            for (Map.Entry<Integer, int[]> en : turnMonsterGraves.entrySet()) {
+                CardInstance c = state.card(en.getKey());
+                if (c != null && c.zone() == ZoneType.GRAVEYARD && c.incarnation() == en.getValue()[0]
+                        && en.getValue()[1] == state.turnNumber() && en.getValue()[2] == player) out.add(c);
             }
             out.sort(java.util.Comparator.comparingInt(c -> c.uid));
             return out;

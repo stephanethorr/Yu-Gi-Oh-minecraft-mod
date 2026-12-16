@@ -236,6 +236,8 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT,
         /** … ne peuvent pas être détruites par un effet de Magie/Piège qui NE les cible PAS (Different Dimension Dragon) */
         CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP,
+        /** … ne peuvent pas être détruites par un effet de Magie ou de Piège, ciblé ou non (Exodia Necross) */
+        CANNOT_BE_DESTROYED_BY_SPELL_TRAP,
         /** aucun joueur ne peut activer d'effet en défaussant de sa main (Goblin of Greed) ; filtre non utilisé */
         NO_DISCARD_COSTS,
         /** l'ATK des monstres concernés est divisée par 2, une fois par carte source (Mirror Wall) */

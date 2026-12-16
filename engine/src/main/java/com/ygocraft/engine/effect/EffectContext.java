@@ -527,6 +527,9 @@ public interface EffectContext {
      */
     boolean wasTributeSummoned(CardInstance c);
 
+    /** Monstres de {@code player} envoyés du Terrain au Cimetière ce tour-ci (et qui y sont encore) : A Deal with Dark Ruler. */
+    List<CardInstance> monstersSentToGraveyardThisTurn(int player);
+
     /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
     void skipNormalDraw();
 
