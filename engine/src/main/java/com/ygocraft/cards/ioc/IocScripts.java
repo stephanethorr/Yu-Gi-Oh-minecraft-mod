@@ -25,6 +25,7 @@ public final class IocScripts {
         IocScriptsD.register(r);
         IocScriptsD2.register(r);
         IocScriptsE.register(r);
+        IocScriptsF.register(r);
     }
 
     /** Enregistre le script et le déclare « fait » (couverture). */
