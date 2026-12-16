@@ -417,6 +417,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
                       d'Invocation SUMMON_REQUIRES, équiper une Magie d'Équipement sans l'activer), Little-Winguard
                 - [x] 24g-4b-1 : Gyaku-Gire Panda, Blindly Loyal Goblin (moteur : CONTROL_LOCKED), Despair from the Dark,
                       Fear from the Dark
+                - [ ] REPRISE (2026-12-16) : il reste 41 cartes DCR (+ Dark Flare Knight, non scripté, qui Invoque
+                      Mirage Knight). Commence par l'étape 1 de la méthode (AGENT_START §3) : tableau par mécanique.
+                      Travail moteur déjà fait pour Lunatite / Blast Held by a Tribute sur la branche `lot-H`
+                      (non testé) : à reprendre avec `git merge origin/lot-H`.
                 - [ ] 24g-4b-2 : Vampire Lord, Cyber Raider, Reflect Bounder, Different Dimension Dragon, Mirage Knight, Berserk
                       Dragon (+ A Deal with Dark Ruler), Exodia Necross (+ Contract with Exodia)
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests

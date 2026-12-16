@@ -8,13 +8,29 @@ Lis `CLAUDE.md` en entier (court).
 
 ## 2. Où est le travail
 
-- Lis `docs/ARCHITECTURE.md` EN ENTIER et `docs/CARD_FIDELITY.md` EN ENTIER avant toute carte.
-  Qualité avant tokens : ces lectures ne sont pas à sauter.
+- Lis `docs/ARCHITECTURE.md` une fois. `docs/CARD_FIDELITY.md` est long : cherche-y seulement ce qui touche tes cartes
+  (`grep -n`), ne le relis pas en entier.
 - Prochaine case : première case non cochée de `docs/ROADMAP.md` (section « À faire »).
 - Journal : les 20 dernières lignes (`tail -20 docs/ROADMAP.md`).
 - Worklist du set en cours : `docs/worklists/<set>.md`.
 
-## 3. Pour chaque nouvelle carte
+## 3. Méthode (consigne du propriétaire, 2026-12-16)
+
+1. **Classer avant de coder** : regroupe les cartes restantes par MÉCANIQUE manquante (remplacement, coût modifié,
+   restriction d'Invocation, chaîne, fenêtre de dommages…), pas par nom. Montre le tableau des groupes (nb de cartes).
+2. **Primitive générique** dès que 2-3 cartes partagent un comportement absent : une seule primitive moteur
+   (EffectContext / RestrictionKind / Builder), puis toutes les cartes du groupe branchées dessus. Script spécifique
+   seulement pour un comportement unique. Ne modifie pas une primitive existante qui passe déjà ses tests.
+3. **Une famille de mécaniques par lot**, fichiers touchés au strict minimum (nouvelle classe de scripts par lot).
+4. **Tests Java purs** (jamais Minecraft pour une règle) : un test par primitive et par carte, cas limites d'abord
+   (ordre de chaîne, ciblage, coûts, timing). Lot fini = tests verts.
+5. **Sobriété** : pas de réexplication de l'architecture ; plan court → diff → résultat des tests. Brancher une carte
+   sur une primitive existante : applique le modèle, sans nouvelle analyse.
+6. **Plusieurs lots d'affilée avant la CI** : tests ciblés à chaque lot, suite complète (`ygotest.sh`, ~25 min,
+   en arrière-plan) puis push et CI une seule fois pour la série. Pas de sous-agents (trop coûteux).
+7. Fin de série : améliore ce fichier si un piège ou une astuce ferait gagner des tokens à la prochaine session.
+
+## 3 bis. Pour chaque nouvelle carte
 
 1. Cherche une carte voisine déjà scriptée (même mécanique) dans `engine/src/main/java/com/ygocraft/cards/` et réutilise son style et ses aides.
 2. Écris le script, puis un test de comportement par interaction (RealDuel).
@@ -38,6 +54,11 @@ Lis `CLAUDE.md` en entier (court).
 - Une ligne de texte de lang trop longue fait échouer `EffectLabelsTest` (16 caractères max pour un libellé multi-effets).
 - Le quota d'artefacts GitHub peut être plein : son échec seul n'est pas un échec du mod (la CI ignore désormais ces étapes).
 - Un test client (`DuelScreenClientTest`) vérifie les débordements : un texte qui peut être long doit être raccourci.
+- `CardTextAuditTest` rattache à une carte le code qui suit la 1re apparition de son identifiant : n'écris JAMAIS
+  l'identifiant d'une AUTRE carte en littéral dans un script (passe par son nom).
+- Fichiers de langue : ils contiennent des clés en double ; ajoute des lignes avant le `}` final, ne les reformate pas.
+- `ygotest.sh` accepte `YGO_ROOT` / `YGO_OUT` (autre copie du dépôt) et `--select-class <classe>` (tests ciblés).
+- Un test ne passe pas l'effet d'un monstre qui ne gagne pas son combat : vérifie les ATK/DEF des cartes de test.
 
 ## 6. Fin de session
 
