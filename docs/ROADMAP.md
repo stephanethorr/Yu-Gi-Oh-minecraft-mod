@@ -18,7 +18,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
         - [ ] Spirit Ryu sans `allowedInDamageStep` (EDOPro : effet rapide hors Damage Step), tests RealDuel + fuzz.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : IOC lots A et B poussés (CI à vérifier : `gh run list`, corriger si rouge). Prochain : lot C ci-dessous.
+        - [ ] REPRISE (2026-12-16) : IOC lots A à D poussés (CI à vérifier : `gh run list`, corriger si rouge). Prochain : D', puis E (Magies) et F (Pièges).
               Méthode et recettes : `docs/AGENT_START.md` §3 bis ; agent « fidélité » en parallèle : `docs/FIDELITY_AGENT.md`.
         - [ ] 24h : Invasion of Chaos (IOC) — 112 cartes, 102 à scripter (`docs/worklists/ioc.md`), données importées ; lots :
             - [x] A (poussé, CI à vérifier) : 7 monstres « Invocation Spéciale en bannissant du Cimetière » (`IocScriptsA`, `IocBatchATest`)
@@ -28,8 +28,9 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
             - [x] C (poussé, CI à vérifier ; `IocScriptsC`, `IocBatchCTest`) : 11 monstres LP / Cimetière / comptes, dont Pinch Hopper, Thing in the Crater, Lord Poison.
             - [ ] C' : restent Balloon Lizard (compteurs ; le destructeur est inconnu), Strike Ninja (quick, bannie jusqu'à l'End Phase),
                   Freed the Brave Wanderer et Chaosrider Gustaph (coûts « bannir du Cimetière » avec choix), Insect Princess (force l'Attaque)
-            - [ ] D : Invocations / recherches / FLIP (Sacred Crane, Don Turtle, Pinch Hopper, Lord Poison, Thing in the Crater, Manju,
-                  Lekunga, Coach Goblin, Chopman, D.D. Scout Plane, Crimson Ninja, Gale Lizard, Witch Doctor of Chaos, Orca, Levia-Dragon)
+            - [x] D (poussé, CI à vérifier ; `IocScriptsD`, `IocBatchDTest`) : Sacred Crane, Crimson Ninja, Gale Lizard, Witch Doctor of Chaos, Don Turtle, Manju, Levia-Dragon.
+            - [ ] D' : restent Chopman the Desperate Outlaw, D.D. Scout Plane, Lekunga, Coach Goblin, Orca Mega-Fortress, Anti-Aircraft Flower, Spirit of the Pot of Greed,
+                  Molten Zombie et les autres monstres des lignes 56-60 du worklist non listées ci-dessus (relire `docs/worklists/ioc.md`, chercher les ids absents de `cards/ioc/`)
             - [ ] E : Magies (continues, équipement, normales, Rituel, Jeu-Rapide : liste dans le worklist, grouper par mécanique)
             - [ ] F : Pièges (continus, contre, normaux) ; puis bilan 24h-6 (couverture `IocScriptCoverageTest`, 50 duels, fuzz, CARD_FIDELITY, banlist)
         - [ ] 24i : Ancient Sanctuary (AST)

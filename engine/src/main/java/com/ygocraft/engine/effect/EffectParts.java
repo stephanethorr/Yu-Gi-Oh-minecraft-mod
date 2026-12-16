@@ -166,7 +166,21 @@ public final class EffectParts {
         }
 
         public boolean isSatisfiable(EffectContext ctx) {
-            return !required() || candidates(ctx).size() >= min;
+            if (!required()) return true;
+            List<CardInstance> cands = candidates(ctx);
+            return cands.size() >= min && (setRule == null || someSetAllowed(ctx, cands, min, 0, new java.util.ArrayList<>()));
+        }
+
+        /** Existe-t-il un ensemble de {@code size} cibles qui respecte la règle d'ensemble (Dark Cat : 1 à vous + 2 adverses) ? */
+        private boolean someSetAllowed(EffectContext ctx, List<CardInstance> cands, int size, int from, List<CardInstance> chosen) {
+            if (chosen.size() == size) return setAllowed(ctx, chosen);
+            for (int i = from; i < cands.size(); i++) {
+                chosen.add(cands.get(i));
+                boolean ok = someSetAllowed(ctx, cands, size, i + 1, chosen);
+                chosen.removeLast();
+                if (ok) return true;
+            }
+            return false;
         }
     }
 

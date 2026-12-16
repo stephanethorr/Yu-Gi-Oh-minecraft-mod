@@ -58,6 +58,9 @@ Lis `CLAUDE.md` en entier (court).
 - « À la fin de la Damage Step, si cette carte a combattu un monstre : … » : `IocScriptsB.afterBattle(id, clé, filtreAdversaire, action)` (retient l'adversaire à la déclaration d'attaque).
   Test : l'adversaire doit SURVIVRE au combat (monstre en Défense avec DEF > ATK de l'attaquant). Stats/races réelles : lire `cards/<set>.json` (race en minuscules), jamais de mémoire.
 - « Tant qu'Umi est face recto » : voir `IocScriptsB.umiFaceUp` ; restrictions de combat existantes : `PIERCING`, `CAN_ATTACK_DIRECTLY`, `SECOND_ATTACK`, `MUST_ATTACK`, `CANNOT_BE_ATTACKED`, `UNAFFECTED_BY_SPELLS`, `DESTROYED_UNLESS`.
+- Une question (`choosePosition`, `select`) doit être posée AVANT toute modification dans une résolution (sinon « chooseOption() after modifying the duel ») : poser la position une fois, puis boucler.
+- Un effet avec `withSetRule` doit pouvoir être satisfait : `Targeting.isSatisfiable` teste maintenant les ensembles (sinon le déclencheur obligatoire bloque le duel, vu par le fuzz).
+- Nouvelle extension, fin de lot : vérifier avec `ids absents` : `grep -o '[0-9]\+L' docs/worklists/<set>.md | sort -u` contre `grep -rho '[0-9]\+L' engine/.../cards/<set>/`.
 
 ## 4. Vérifier avant de pousser
 

@@ -15,5 +15,6 @@ public final class IocScripts {
         IocScriptsA.register(r);
         IocScriptsB.register(r);
         IocScriptsC.register(r);
+        IocScriptsD.register(r);
     }
 }
