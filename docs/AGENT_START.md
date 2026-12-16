@@ -114,6 +114,17 @@ Lis `CLAUDE.md` en entier (court).
 - `SodScriptsA.faceUp` = monstre face recto en Zone Monstre : pour une Magie/un Piège face recto, `c.zone().isOnField() && c.isFaceUp()`.
 - Le test client (CI seulement) plante sur une rareté inconnue des données : `RarityDataTest` le voit sans Minecraft (raretés de `cards/*.json`, emplacements de booster non vides).
 
+## 6 bis. Fin d'une extension entière : liste de cartes interdites / limitées (consigne du propriétaire, 2026-12-16)
+
+Seulement au bilan d'une extension (toutes ses cartes scriptées), pas après un lot. Relire TOUTES les cartes débloquées
+jusqu'à cette extension et refaire la liste conseillée : ce qui était interdit / limité / semi-limité à l'époque (listes TCG de
+la sortie de l'extension), ce qui le serait avec ce qu'on sait aujourd'hui, et ce que le pool de cartes du mod rend plus ou
+moins fort (moins de cartes : pioche, vol et retrait pèsent plus lourd). Mettre à jour ENSEMBLE :
+1. `mod/src/main/resources/ygocraft/banlist.recommended.json` (IDs + `_names`) : appliquée toute seule au lancement du serveur ;
+2. `docs/banlists/recommandee.md` : une ligne par carte avec sa raison (titre et « dernière relecture » à jour ; section
+   « Extensions relues sans changement » pour ce qui reste à 3) ;
+3. `ServerConfigTest` : une assertion par carte ajoutée ; `everyRecommendedCardIsExplainedInTheDoc` vérifie le reste.
+
 ## 6. Fin de session
 
 Une case finie = code poussé, case cochée, ligne ajoutée au journal, `CARD_FIDELITY.md` mis à jour pour les

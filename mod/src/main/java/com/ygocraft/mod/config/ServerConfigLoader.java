@@ -25,6 +25,8 @@ public final class ServerConfigLoader {
     private ServerConfigLoader() {}
 
     private static final String DEFAULT_RESOURCE = "/ygocraft/server.default.json";
+    /** Liste conseillée (raisons : docs/banlists/), ajoutée à celle de server.json sauf si banlist.use_recommended = false. */
+    private static final com.ygocraft.core.rules.Banlist RECOMMENDED = readResource("/ygocraft/banlist.recommended.json").banlist();
     private static volatile ServerConfig current = parseDefault();
 
     public static ServerConfig get() { return current; }
@@ -86,7 +88,7 @@ public final class ServerConfigLoader {
             }
             ServerConfigParser.Result r;
             try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-                r = ServerConfigParser.parse(reader);
+                r = ServerConfigParser.parse(reader, RECOMMENDED);
             }
             r.warnings().forEach(w -> YgoCraftMod.LOG.warn("server.json : {}", w));
             ServerConfig c = r.config();
@@ -99,11 +101,14 @@ public final class ServerConfigLoader {
         }
     }
 
-    private static ServerConfig parseDefault() {
-        try (InputStream in = ServerConfigLoader.class.getResourceAsStream(DEFAULT_RESOURCE)) {
-            return ServerConfigParser.parse(new StringReader(new String(in.readAllBytes(), StandardCharsets.UTF_8))).config();
+    private static ServerConfig parseDefault() { return readResource(DEFAULT_RESOURCE); }
+
+    private static ServerConfig readResource(String name) {
+        try (InputStream in = ServerConfigLoader.class.getResourceAsStream(name)) {
+            String json = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            return ServerConfigParser.parse(new StringReader(json), RECOMMENDED == null ? com.ygocraft.core.rules.Banlist.NONE : RECOMMENDED).config();
         } catch (Exception e) {
-            throw new IllegalStateException("Missing built-in default config", e);
+            throw new IllegalStateException("Missing built-in resource " + name, e);
         }
     }
 }

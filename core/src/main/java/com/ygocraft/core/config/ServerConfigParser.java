@@ -24,7 +24,13 @@ public final class ServerConfigParser {
 
     public record Result(ServerConfig config, List<String> warnings) {}
 
-    public static Result parse(Reader reader) {
+    public static Result parse(Reader reader) { return parse(reader, Banlist.NONE); }
+
+    /**
+     * {@code recommended} : liste conseillée livrée avec le mod, ajoutée aux listes du fichier sauf si
+     * {@code banlist.use_recommended} vaut false (absent = true : un serveur existant reçoit les mises à jour).
+     */
+    public static Result parse(Reader reader, Banlist recommended) {
         JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
         List<String> w = new ArrayList<>();
 
@@ -44,6 +50,7 @@ public final class ServerConfigParser {
 
         JsonObject b = obj(root, "banlist");
         Banlist banlist = new Banlist(ids(b, "forbidden", w), ids(b, "limited", w), ids(b, "semi_limited", w));
+        if (bool(b, "use_recommended", true)) banlist = banlist.merge(recommended);
 
         JsonObject d = obj(root, "deck_rules");
         DeckRules rules = new DeckRules(positive(d, "min_main", 40, w), positive(d, "max_main", 60, w),

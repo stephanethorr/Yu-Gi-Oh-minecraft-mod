@@ -35,4 +35,12 @@ public record Banlist(Set<Long> forbidden, Set<Long> limited, Set<Long> semiLimi
     }
 
     public boolean isEmpty() { return forbidden.isEmpty() && limited.isEmpty() && semiLimited.isEmpty(); }
+
+    /** Les deux listes réunies ; pour une carte présente dans les deux, le statut le plus strict l'emporte. */
+    public Banlist merge(Banlist other) {
+        Set<Long> f = new java.util.HashSet<>(forbidden); f.addAll(other.forbidden);
+        Set<Long> l = new java.util.HashSet<>(limited); l.addAll(other.limited); l.removeAll(f);
+        Set<Long> s = new java.util.HashSet<>(semiLimited); s.addAll(other.semiLimited); s.removeAll(f); s.removeAll(l);
+        return new Banlist(f, l, s);
+    }
 }

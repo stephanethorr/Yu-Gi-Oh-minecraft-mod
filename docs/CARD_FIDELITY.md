@@ -286,7 +286,7 @@ par `SetCompleteness` et se débloque à sa date comme les autres extensions. Ch
 en commentaire ; les tableaux ci-dessous listent ce qui est vérifié par un scénario `RealDuel` (`PgdBatchATest` à
 `PgdBatchDBisTest`, 140 scénarios). 50 duels de bots avec les 7 extensions et 1 200 duels aléatoires (fuzz : decks PGD
 et toutes cartes) se jouent sans anomalie ; le fuzz vérifie aussi les catégories déclarées (Invocation Spéciale,
-dommages, défausse). Liste de cartes interdites conseillée : `docs/banlists/after-dcr.md` (reprise dans la config par
+dommages, défausse). Liste de cartes interdites conseillée : `docs/banlists/recommandee.md` (reprise dans la config par
 défaut du serveur).
 
 Lot A (24e-2, les 23 Magies) : `PgdBatchATest` (27 scénarios). Mécaniques ajoutées : règle Necrovalley (aucun effet ne
@@ -404,7 +404,7 @@ verrouillée par `SetCompleteness` et se débloque à sa date comme les autres e
 la carte en commentaire) ; scripts de référence EDOPro relus pour les cas limites, jamais copiés. 50 duels de bots avec
 les 8 extensions (`LobDataAndBotTest.fiftyBotDuelsWithMfcRunWithoutEngineErrors`) et les fuzz ciblés (Unions, compteurs
 de Magie, lot E : 100 duels chacun) se jouent sans anomalie. Liste de cartes interdites conseillée :
-`docs/banlists/after-dcr.md` (reprise dans la config par défaut du serveur).
+`docs/banlists/recommandee.md` (reprise dans la config par défaut du serveur).
 
 Lot A (24f-2, 19 Magies + White Dragon Ritual et Paladin of White Dragon) : `MfcBatchATest` (23 scénarios `RealDuel`).
 

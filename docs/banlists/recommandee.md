@@ -1,9 +1,8 @@
-# Liste conseillée — jusqu'à Dark Crisis (LOB, MRD, MRL, PSV, LON, LOD, PGD, MFC, DCR)
+# Liste conseillée — jusqu'à Rise of Destiny (LOB → RDS, 13 extensions)
 
-Liste pour un serveur qui a débloqué les 9 premières extensions. Elle reprend l’ancienne liste conseillée (jusqu’à MFC)
-et y ajoute les cartes de Dark Crisis qui pèsent le plus. Elle part des listes officielles de
-2004-2005 et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque, donc chaque carte
-qui pioche, retire ou vole pèse plus lourd.
+Liste refaite à la fin de chaque extension terminée (dernière relecture : RDS). Elle part des listes officielles de l’époque
+(2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
+donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
 Les cartes interdites restent possédables et peuvent toujours sortir des boosters. Seuls les decks qui les jouent
 sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
@@ -28,6 +27,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Imperial Order | Annule toutes les Magies, alors que ce pool repose presque entièrement sur elles. Interdite en 2005. |
 | Mirage of Nightmare (PGD) | Remplit la main à 4 cartes à chaque tour adverse ; avec Emergency Provisions (LOD), on l'envoie au Cimetière avant de devoir défausser : pioche gratuite chaque tour. |
 | Magical Scientist (MFC) | Pour 1000 LP chacune, autant de Fusions que voulu depuis l'Extra Deck, sans matériel : avec Catapult Turtle, elle brûle l'adversaire en un tour. Interdite en 2005. |
+| Chaos Emperor Dragon - Envoy of the End (IOC) | Sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis du Cimetière) ; pour 1000 LP, envoie toutes les cartes des mains et du Terrain au Cimetière et inflige 300 par carte envoyée chez l'adversaire : une remise à zéro qui gagne souvent la partie. Interdite en 2005. |
+| Black Luster Soldier - Envoy of the Beginning (IOC) | 3000 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis du Cimetière) ; chaque tour, il bannit un monstre ciblé ou attaque une 2e fois après avoir détruit un monstre. Interdit en 2005. |
+| Self-Destruct Button (IOC) | Quand on a 7000 LP de retard ou plus, les LP des deux joueurs tombent à 0 : un match nul qui sert seulement à priver l'adversaire de sa victoire et de sa récompense. Interdite plus tard pour cette raison. |
 
 ## Limitées (1 exemplaire)
 
@@ -37,7 +39,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Dark Hole | Vide tout le Terrain des deux joueurs. |
 | Monster Reborn | Fait revenir le meilleur monstre de n'importe quel Cimetière. |
 | Mirror Force | Retourne une attaque contre tout le Terrain adverse. |
-| Call of the Haunted / Premature Burial | Font revenir un monstre ; limitées comme à l'époque. |
+| Call of the Haunted | Fait revenir un monstre de votre Cimetière ; limitée comme à l'époque. |
+| Premature Burial | Fait revenir un monstre pour 800 LP ; limitée comme à l'époque. |
 | Heavy Storm | Détruit toutes les Magies et Pièges. |
 | Mystical Space Typhoon | Retire une Magie ou un Piège sans perdre de carte (elle remplace celle visée). |
 | Swords of Revealing Light | Empêche l'adversaire d'attaquer pendant 3 tours. |
@@ -65,6 +68,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Tribe-Infecting Virus (MFC) | Détruit tous les monstres d'un Type contre une seule carte, autant de fois que l'on a de cartes à défausser. Limitée en 2005. |
 | Skill Drain (DCR) | Pour 1000 LP, annule les effets de tous les monstres face recto : un pool qui ne fait presque que de monstres à effet s'arrête, et la carte reste en jeu. |
 | Sasuke Samurai #2 (DCR) | Plus aucune Magie ni aucun Piège jusqu'à l'End Phase : à lui seul il coupe tout ce sur quoi ce pool repose. |
+| Chaos Sorcerer (IOC) | 2300 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis) ; chaque tour, il bannit un monstre face recto ciblé (sans attaquer ce tour-là). Limité en 2005. |
+| Dark Magician of Chaos (IOC) | Récupère une Magie du Cimetière le tour où il est Invoqué (Monster Reborn, Dark Hole…) et bannit les monstres qu'il détruit au combat. Limité à l'époque. |
+| Dimension Fusion (IOC) | Pour 2000 LP, Invoque d'un coup tous les monstres bannis des deux joueurs : avec les cartes Chaos et D.D. de ce pool, c'est une armée gratuite. Limitée puis interdite plus tard. |
 
 ## Semi-limitées (2 exemplaires)
 
@@ -84,22 +90,26 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Different Dimension Capsule (PGD) | Va chercher n'importe quelle carte du Deck, même avec deux tours de retard. |
 | Dice Jar (PGD) | Jusqu'à 6000 dommages sur un lancer de dé : laissée à 2 pour limiter les duels joués au hasard. |
 | Ojama Trio (DCR) | 3 Jetons gratuits chez l'adversaire : une bonne protection pour vous, mais 3 Sacrifices tout prêts pour lui, et laissée à 2 pour limiter les boucles. |
+| Enemy Controller (AST) | Jeu-Rapide : change la position d'un monstre adverse, ou en Sacrifiant un de vos monstres, prend son contrôle jusqu'à l'End Phase (pour attaquer ou Sacrifier). Un Change of Heart utilisable en réponse : laissée à 2. |
 
-## Bloc à coller dans `config/ygocraft/server.json`
+## Extensions relues sans changement
 
-```json
-"banlist": {
-  "enforce_in_duels": true,
-  "forbidden": [4031928, 12580477, 45986603, 42829885, 17375316, 74191942, 44763025, 3078576, 34124316, 78706415,
-                28566710, 57953380, 63519819, 61740673, 41482598, 34206604],
-  "limited": [55144522, 53129443, 83764718, 44095762, 97077563, 70828912, 19613556, 5318639, 72302403, 44656491,
-              77585513, 53582587, 62279055, 41420027, 36468556, 78010363, 26202165, 31560081, 74131780, 79575620,
-              70368879, 79106360, 11384280, 83555666, 37576645, 46411259, 23205979, 64697231, 102380, 71413901,
-              33184167, 82732705, 11760174],
-  "semi_limited": [71044499, 32807846, 2460565, 42703248, 60082869, 43586926, 29549364, 14087893, 58577036, 76922029,
-                   24317029, 11961740, 3549275, 29843091]
-}
-```
+- **Ancient Sanctuary (AST)**, sauf Enemy Controller (semi-limitée) : les Monarques (Zaborg), Monster Gate, Burst Stream of Destruction ou
+  Light of Judgment sont forts mais demandent un Sacrifice, un Dragon Blanc aux Yeux Bleus ou un Sanctuary : ils restent à 3.
+- **Soul of the Duelist (SOD)** : les monstres LV (Armed Dragon, Horus, Mystic Swordsman) mettent plusieurs tours à évoluer et
+  Mobius demande un Sacrifice. Mind Crush et Greed sont des réponses ponctuelles : rien à limiter.
+- **Rise of Destiny (RDS)** : Thestalos demande un Sacrifice, Fuh-Rin-Ka-Zan 3 Attributs différents, Rare Metalmorph et Serial Spell
+  sont lents. Aucune carte de RDS ne fait piocher gratuitement ni ne verrouille la partie.
 
-Tous les identifiants viennent des données du mod (`data/ygocraft/ygocraft/cards/*.json`). Après avoir modifié la
-config, tape `/ygo reloadconfig` : les joueurs dont le deck actif ne respecte plus la liste sont prévenus aussitôt.
+## Comment la liste s'applique (automatique)
+
+La liste est livrée DANS le mod (`mod/src/main/resources/ygocraft/banlist.recommended.json`, les mêmes cartes que ce fichier).
+Au lancement du serveur, elle est ajoutée aux listes de `config/ygocraft/server.json` tant que `banlist.use_recommended` vaut
+`true` (valeur par défaut, aussi pour un `server.json` créé par une ancienne version). Une nouvelle version du mod apporte
+donc la nouvelle liste sans rien recopier. Pour une carte présente dans les deux, le statut le plus strict l'emporte.
+
+- Ajouter des cartes à votre serveur : leurs ID dans `forbidden` / `limited` / `semi_limited` de `server.json`.
+- Ne pas utiliser cette liste : `"use_recommended": false` (seules vos listes comptent).
+- Après une modification : `/ygo reloadconfig` ; les joueurs dont le deck actif ne respecte plus la liste sont prévenus aussitôt.
+
+Tous les identifiants viennent des données du mod (`data/ygocraft/ygocraft/cards/*.json`).

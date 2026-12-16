@@ -15,8 +15,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ServerConfigTest {
 
+    static final Path RECOMMENDED = Path.of("..", "mod", "src", "main", "resources", "ygocraft", "banlist.recommended.json");
+
     static ServerConfigParser.Result parseFile(Path p) throws Exception {
-        try (Reader r = Files.newBufferedReader(p, StandardCharsets.UTF_8)) { return ServerConfigParser.parse(r); }
+        com.ygocraft.core.rules.Banlist rec;
+        try (Reader r = Files.newBufferedReader(RECOMMENDED, StandardCharsets.UTF_8)) { rec = ServerConfigParser.parse(r).config().banlist(); }
+        try (Reader r = Files.newBufferedReader(p, StandardCharsets.UTF_8)) { return ServerConfigParser.parse(r, rec); }
     }
 
     @Test
@@ -28,7 +32,7 @@ class ServerConfigTest {
             assertEquals(8000, r.config().duel().startingLp());
             assertEquals(500, r.config().economy().startingBalance());
         }
-        // liste conseillée jusqu'à DCR (docs/banlists/after-dcr.md), identique dans la config par défaut et l'exemple
+        // liste conseillée livrée avec le mod (docs/banlists/recommandee.md), appliquée par défaut et dans l'exemple
         for (Path p : new Path[]{Path.of("..", "mod", "src", "main", "resources", "ygocraft", "server.default.json"),
                 Path.of("..", "docs", "config", "server.example.json")}) {
             ServerConfig c = parseFile(p).config();
@@ -44,7 +48,35 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(33184167L, 3), "Tribe-Infecting Virus limitée (MFC)");
             assertEquals(1, c.banlist().maxCopies(82732705L, 3), "Skill Drain limitée (DCR)");
             assertEquals(2, c.banlist().maxCopies(29843091L, 3), "Ojama Trio semi-limitée (DCR)");
+            assertEquals(0, c.banlist().maxCopies(82301904L, 3), "Chaos Emperor Dragon interdit (IOC)");
+            assertEquals(1, c.banlist().maxCopies(23557835L, 3), "Dimension Fusion limitée (IOC)");
+            assertEquals(2, c.banlist().maxCopies(98045062L, 3), "Enemy Controller semi-limitée (AST)");
         }
+    }
+
+    /** Chaque carte de la liste livrée existe dans les données et a sa raison dans docs/banlists/recommandee.md. */
+    @Test
+    void everyRecommendedCardIsExplainedInTheDoc() throws Exception {
+        String doc = Files.readString(Path.of("..", "docs", "banlists", "recommandee.md"), StandardCharsets.UTF_8);
+        var b = parseFile(Path.of("..", "docs", "config", "server.example.json")).config().banlist();
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (var ids : java.util.List.of(b.forbidden(), b.limited(), b.semiLimited()))
+            for (long id : ids) {
+                var card = RealDuel.catalog().find(id);
+                if (card.isEmpty() || !doc.contains("| " + card.get().name())) missing.add(id + " " + card.map(c -> c.name()).orElse("(inconnue)"));
+            }
+        assertTrue(missing.isEmpty(), () -> "absentes des données ou sans ligne dans recommandee.md : " + missing);
+    }
+
+    @Test
+    void recommendedListIsAddedUnlessDisabledAndTheStricterStatusWins() {
+        var rec = new com.ygocraft.core.rules.Banlist(java.util.Set.of(1L), java.util.Set.of(2L), java.util.Set.of(3L));
+        ServerConfig on = ServerConfigParser.parse(new StringReader("{ \"banlist\": { \"semi_limited\": [1, 4] } }"), rec).config();
+        assertEquals(0, on.banlist().maxCopies(1L, 3), "interdite dans la liste conseillée : plus strict que semi-limitée");
+        assertEquals(1, on.banlist().maxCopies(2L, 3));
+        assertEquals(2, on.banlist().maxCopies(4L, 3), "ajout du serveur");
+        ServerConfig off = ServerConfigParser.parse(new StringReader("{ \"banlist\": { \"use_recommended\": false } }"), rec).config();
+        assertTrue(off.banlist().isEmpty());
     }
 
     @Test

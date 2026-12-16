@@ -205,6 +205,8 @@ Fichier `config/ygocraft/server.json` (exemple complet : `docs/config/server.exa
   Ordre d'application : `force_lock` > `force_unlock` > règle de date.
 * **Banlist** : `banlist.forbidden` / `limited` / `semi_limited` (IDs). Les cartes restent **possédables et
   obtenables** ; seules la validation de deck et l'entrée en duel les refusent.
+  `banlist.use_recommended` (vrai par défaut) y ajoute la liste conseillée livrée avec le mod
+  (`mod/src/main/resources/ygocraft/banlist.recommended.json`, raisons : `docs/banlists/recommandee.md`) ; le statut le plus strict l'emporte.
 * **Boosters classiques** : seuls les fichiers `boosters/*.json` avec `"category": "classic"` sont achetables ;
   `special`/`event` sont exclus du magasin standard. Chaque slot tire une rareté selon les poids de la
   table de rareté (`rarities/*.json`), puis une carte uniforme parmi les cartes **débloquées** de cette
