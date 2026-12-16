@@ -352,6 +352,8 @@ class LodBatchDTest {
         assertEquals(Phase.DRAW, d.e.state().phase());
         PendingDecision.SelectCards look = question(d);
         assertEquals("ygocraft.select.maharaghi", look.promptKey());
+        assertTrue(d.events(com.ygocraft.engine.event.DuelEvent.ChainLinkAdded.class).stream().noneMatch(c -> c.effectKey().equals("peek")),
+                "sans chaîne (EDOPro : PREDRAW)");
         assertEquals(List.of(top.uid), look.candidates());
         assertEquals(top.data.id(), look.shownIds().getFirst(), "vous voyez la carte");
         d.ok(0, new Action.Select(List.of(top.uid)));

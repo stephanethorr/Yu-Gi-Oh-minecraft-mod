@@ -963,9 +963,19 @@ public final class DuelEngine {
         if (dropped) afterTriggersPlaced(state.turnPlayer());
     }
 
+    /** Un déclencheur en attente peut encore être placé (voir {@link #dropImpossibleTriggers}). */
+    private boolean triggerPlaceable(PendingTrigger t) {
+        CardInstance c = state.card(t.uid());
+        EffectDefinition e = c == null ? null : effect(c, t.key());
+        if (e == null) return false;
+        Ctx ctx = new Ctx(c, t.player(), List.of());
+        return e.targeting().isSatisfiable(ctx) && payable(e, ctx);
+    }
+
     private void afterTriggersPlaced(int lastPlayer) {
         if (!pendingTriggers.isEmpty()) return;
         if (state.chain().isEmpty()) {
+            if (endPhaseNow) { finishChain(); return; }          // Neko Mane King : plus rien à placer, l'End Phase commence
             if (responseWindow == null) closeResponseWindow();
         } else {
             state.setPriority(DuelState.opponentOf(state.chain().top().controller()));
@@ -1305,6 +1315,12 @@ public final class DuelEngine {
             keepOnlyRace(player, raceOf(state.card(uids.getFirst())));
             return null;
         }
+        if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
+            unionChoice.put(pendingUnionVictim, uids.getFirst());
+            pendingUnionVictim = -1;
+            damageCalculation();
+            return null;
+        }
         if (pendingForcedAttacker >= 0) {                     // cible de l'attaque obligatoire (Diffusion Wave-Motion)
             int atk = pendingForcedAttacker;
             pendingForcedAttacker = -1;
@@ -1370,6 +1386,13 @@ public final class DuelEngine {
             if (err != null) activationAnswers.clear();
             return err;
         }
+        if (pendingHook) {                                    // réponse à un effet d'avant-pioche sans chaîne (Maharaghi)
+            pendingHook = false;
+            hookAnswers.add(List.copyOf(uids));
+            int drawer = state.turnPlayer();
+            if (runPreDrawHooks(drawer) && !preDrawTriggers(drawer)) normalDraw();
+            return null;
+        }
         answers.add(List.copyOf(uids));
         continueResolving();
         return null;
@@ -1397,7 +1420,9 @@ public final class DuelEngine {
         recentEvents = List.copyOf(events);
         checkStateBased();
         if (state.isOver()) { responseWindow = null; flow = Flow.NONE; return; }
-        if (endPhaseNow) {                                   // Neko Mane King : « It becomes the End Phase of this turn »
+        // Neko Mane King : « It becomes the End Phase of this turn » — après les déclencheurs nés de cette chaîne (EDOPro)
+        if (endPhaseNow) collectTriggers();
+        if (endPhaseNow && pendingTriggers.stream().noneMatch(this::triggerPlaceable)) {
             endPhaseNow = false;
             if (state.phase() != Phase.END) {
                 if (state.phase() == Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
@@ -1691,6 +1716,15 @@ public final class DuelEngine {
             backToBattleStep();
             return;
         }
+        // plusieurs Unions protègent un monstre qui va être détruit : son contrôleur choisit laquelle (avant toute modification)
+        for (CardInstance v : battleLosers(atk, def)) {
+            List<CardInstance> subs = equipSubstitutes(v, true);
+            if (subs.size() < 2 || unionChoice.containsKey(v.uid)) continue;
+            pendingUnionVictim = v.uid;
+            pendingSelect = new PendingDecision.SelectCards(v.controller(), "ygocraft.select.union_substitute",
+                    subs.stream().map(c -> c.uid).toList(), subs.stream().map(c -> c.data.id()).toList(), 1, 1);
+            return;
+        }
         setTiming(DamageStepTiming.CALCULATION);
         turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
         if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
@@ -1745,6 +1779,7 @@ public final class DuelEngine {
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
             runBattleDestructionWatches(c);
         }
+        unionChoice.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
         backToBattleStep();
@@ -1843,10 +1878,23 @@ public final class DuelEngine {
     /**
      * Monstre Union (« if the equipped monster would be destroyed …, destroy this card instead ») : la Carte d'Équipement
      * face recto, non annulée, qui serait détruite à la place de {@code m} (au combat si {@code battle}, sinon par un
-     * effet), ou null. Avec plusieurs Unions qui le protègent, la première trouvée ; jamais une carte détruite en même temps.
+     * effet), ou null. Avec plusieurs Unions qui le protègent, celle que le joueur a choisie ({@link #unionChoice}, sinon la
+     * première) ; jamais une carte détruite en même temps.
      */
     private CardInstance equipSubstitute(CardInstance m, boolean battle) {
-        if (m.zone() != ZoneType.MONSTER_ZONE) return null;
+        List<CardInstance> all = equipSubstitutes(m, battle);
+        Integer chosen = unionChoice.get(m.uid);
+        for (CardInstance c : all) if (chosen != null && c.uid == chosen) return c;
+        return all.isEmpty() ? null : all.getFirst();
+    }
+
+    private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
+    private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
+
+    /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
+    private List<CardInstance> equipSubstitutes(CardInstance m, boolean battle) {
+        List<CardInstance> out = new ArrayList<>();
+        if (m.zone() != ZoneType.MONSTER_ZONE) return out;
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
@@ -1855,10 +1903,21 @@ public final class DuelEngine {
                 if (e.restriction() == null) continue;
                 EffectParts.RestrictionKind k = e.restriction().kind();
                 if ((k == EffectParts.RestrictionKind.DESTROYED_INSTEAD || (battle && k == EffectParts.RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE))
-                        && e.restriction().affected().test(new Ctx(eq, eq.controller(), List.of()), m)) return eq;
+                        && e.restriction().affected().test(new Ctx(eq, eq.controller(), List.of()), m)) { out.add(eq); break; }
             }
         }
-        return null;
+        return out;
+    }
+
+    /** Monstres que le calcul de dommages va détruire (même règle que {@link #damageCalculation}, sans effet de bord). */
+    private List<CardInstance> battleLosers(CardInstance atk, CardInstance def) {
+        if (def == null) return List.of();
+        int a = effectiveAtk(atk);
+        if (def.position().isAttack()) {
+            int d = effectiveAtk(def);
+            return a > d ? List.of(def) : a < d ? List.of(atk) : a > 0 ? List.of(atk, def) : List.of();
+        }
+        return a > effectiveDef(def) ? List.of(def) : List.of();
     }
 
     /** Le joueur {@code p} contrôle l'un des deux monstres du combat en cours, porteur de cette règle (Amazoness). */
@@ -2220,29 +2279,52 @@ public final class DuelEngine {
         normalDrawPending = !(state.turnNumber() == 1 && !config.firstPlayerDraws());
         // avant la pioche : effets « au lieu de piocher » (Freed the Matchless General) ; une fenêtre seulement s'il y en a
         if (normalDrawPending) {
-            for (Object[] d : List.copyOf(drawPhaseEffects)) {           // sans chaîne (Hino-Kagu-Tsuchi), d'abord
-                if ((int) d[0] != player || (int) d[1] >= state.turnNumber() || !(d[3] instanceof EffectParts.Resolution r)) continue;
-                drawPhaseEffects.remove(d);
-                r.resolve(new Ctx((CardInstance) d[2], (int) d[4], List.of()));
-            }
-            recentEvents = List.copyOf(events);
-            collectTriggers();
-            boolean scheduled = false;                                   // Maharaghi
-            for (Object[] d : List.copyOf(drawPhaseEffects)) {
-                if ((int) d[0] != player || (int) d[1] >= state.turnNumber()) continue;
-                drawPhaseEffects.remove(d);
-                pendingTriggers.add(new PendingTrigger(((CardInstance) d[2]).uid, (String) d[3], (int) d[4]));
-                scheduled = true;
-            }
-            if (scheduled) segoc();
-            if (!pendingTriggers.isEmpty()) {
-                responseWindow = "pre_draw";
-                windowPassesNeeded = 2;
-                flow = Flow.PRE_DRAW;
-                return;
-            }
+            if (!runPreDrawHooks(player)) return;                        // question en attente (Maharaghi) : reprise par select()
+            if (preDrawTriggers(player)) return;
         }
         normalDraw();
+    }
+
+    /**
+     * Effets d'avant-pioche appliqués sans chaîne (Hino-Kagu-Tsuchi, Maharaghi). Faux si l'un d'eux attend une réponse du
+     * joueur : il est rejoué avec ses réponses (comme un maillon) quand {@link #select} les reçoit.
+     */
+    private boolean runPreDrawHooks(int player) {
+        for (Object[] d : List.copyOf(drawPhaseEffects)) {
+            if ((int) d[0] != player || (int) d[1] >= state.turnNumber() || !(d[3] instanceof EffectParts.Resolution r)) continue;
+            try {
+                r.resolve(new Ctx((CardInstance) d[2], (int) d[4], List.of(), hookAnswers));
+            } catch (NeedSelection n) {
+                pendingSelect = n.request;
+                pendingHook = true;
+                return false;
+            }
+            drawPhaseEffects.remove(d);
+            hookAnswers.clear();
+        }
+        return true;
+    }
+
+    private boolean pendingHook;                                         // effet d'avant-pioche suspendu sur une question
+    private final List<List<Integer>> hookAnswers = new ArrayList<>();
+
+    /** Déclencheurs d'avant-pioche (chaîne) ; vrai si une fenêtre s'est ouverte. */
+    private boolean preDrawTriggers(int player) {
+        recentEvents = List.copyOf(events);
+        collectTriggers();
+        boolean scheduled = false;
+        for (Object[] d : List.copyOf(drawPhaseEffects)) {
+            if ((int) d[0] != player || (int) d[1] >= state.turnNumber()) continue;
+            drawPhaseEffects.remove(d);
+            pendingTriggers.add(new PendingTrigger(((CardInstance) d[2]).uid, (String) d[3], (int) d[4]));
+            scheduled = true;
+        }
+        if (scheduled) segoc();
+        if (pendingTriggers.isEmpty()) return false;
+        responseWindow = "pre_draw";
+        windowPassesNeeded = 2;
+        flow = Flow.PRE_DRAW;
+        return true;
     }
 
     /** Pioche normale de la Draw Phase (si elle n'a pas été remplacée), puis fenêtre de la Draw Phase. */
@@ -3151,7 +3233,12 @@ public final class DuelEngine {
     /** Vue filtrée avec les stats effectives (auras incluses). */
     public DuelView viewFor(int viewer) {
         DuelView raw = state.viewFor(viewer);
+        // Question : « your opponent cannot check cards in the Graveyard while answering »
+        boolean answeringQuestion = pendingSelect != null && pendingSelect.player() == viewer
+                && "ygocraft.select.question".equals(pendingSelect.promptKey());
         List<CardView> cards = raw.cards().stream().map(v -> {
+            if (answeringQuestion && v.zone() == ZoneType.GRAVEYARD)
+                return new CardView(v.uid(), CardView.HIDDEN, v.controller(), v.zone(), v.sequence(), v.position(), v.faceUp(), 0, 0);
             // mains révélées (Ceremonial Bell : les deux ; Respect Play : celle du joueur du tour ; The Eye of Truth : l'adverse)
             if (v.hidden() && v.zone() == ZoneType.HAND && restricted(state.card(v.uid()), EffectParts.RestrictionKind.HANDS_REVEALED)) {
                 CardInstance h = state.card(v.uid());
@@ -3323,7 +3410,10 @@ public final class DuelEngine {
             }
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
-            CardInstance sub = equipSubstitute(c, false);              // Y-Dragon Head : l'Union est détruite à sa place
+            List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
+            boolean askUnion = subs.size() > 1 && answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
+            CardInstance sub = subs.isEmpty() ? null : askUnion
+                    ? select(c.controller(), "ygocraft.select.union_substitute", subs, 1, 1).getFirst() : subs.getFirst();
             if (sub != null) {
                 events.add(new DuelEvent.CardDestroyed(sub.uid, false));
                 moveCard(sub, ZoneType.GRAVEYARD, -1);

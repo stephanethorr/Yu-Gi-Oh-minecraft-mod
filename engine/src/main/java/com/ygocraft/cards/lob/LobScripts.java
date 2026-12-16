@@ -128,7 +128,7 @@ public final class LobScripts {
         // Armed Ninja — FLIP: Target 1 Spell on the field ; destroy it (si posée : révélée, détruite seulement si Magie).
         r.register(flip(9076207L, Targeting.exactly(1, Filters.setOrFaceUpSpell()), ctx -> {
             CardInstance t = ctx.target(0);
-            if (ctx.isStillValidTarget(t) && t.data.isSpell()) ctx.destroy(t);
+            if (ctx.isStillValidTarget(t) && ctx.isSpellCard(t)) ctx.destroy(t);
         }));
         // Reaper of the Cards — FLIP: Target 1 Trap on the field ; destroy it (même logique de révélation).
         r.register(SimpleScript.of(33066139L, EffectDefinition.builder("flip", EffectType.FLIP)

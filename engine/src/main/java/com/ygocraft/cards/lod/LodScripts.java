@@ -270,7 +270,7 @@ public final class LodScripts {
         // destroyed, remove the counter instead. (Référence EDOPro : pas elle-même ; destruction par un effet.)
         add(r, spell(61844784L, EffectParts.Condition.ALWAYS,
                 Targeting.exactly(1, (ctx, c) -> c != ctx.source() && c.controller() == ctx.controller() && c.isFaceUp()
-                        && c.data.isSpell() && (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE)),
+                        && ctx.isSpellCard(c) && (c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE)),
                 ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.addDestructionShield(ctx.target(0)); }));
 
         // Array of Revealing Light — Declare 1 Type of monster. Any monster of the declared Type cannot declare an attack
@@ -961,18 +961,17 @@ public final class LodScripts {
 
         // Maharaghi — If this card is Normal Summoned or flipped face-up, look at 1 card on the top of your Deck during your
         // next Draw Phase (before you draw), and return the card to the top or the bottom of your Deck.
+        // Sans chaîne, comme EDOPro (PREDRAW) : question posée hors maillon ; l effet reste acquis si Maharaghi quitte le Terrain.
         add(r, new SimpleScript(40695128L, spirit(
                 EffectDefinition.builder("omen", EffectType.TRIGGER).when(LodScripts::normalSummonedOrFlipped)
-                        .resolve(ctx -> ctx.atNextDrawPhase(ctx.controller(), "peek")).build(),
-                EffectDefinition.builder("peek", EffectType.TRIGGER).when((ctx, e) -> false)
-                        .resolve(ctx -> {
-                            List<CardInstance> deck = ctx.state().player(ctx.controller()).deck();
+                        .resolve(ctx -> ctx.beforeNextDraw(ctx.controller(), c2 -> {
+                            List<CardInstance> deck = c2.state().player(c2.controller()).deck();
                             if (deck.isEmpty()) return;
                             CardInstance top = deck.getFirst();
-                            ctx.selectRevealed("ygocraft.select.maharaghi", List.of(top), 1, 1);
-                            if (ctx.chooseOption(ctx.controller(), "ygocraft.select.maharaghi_where",
-                                    List.of("ygocraft.option.deck_top", "ygocraft.option.deck_bottom")) == 1) ctx.sendToDeckBottom(top);
-                        }).build())));
+                            c2.selectRevealed("ygocraft.select.maharaghi", List.of(top), 1, 1);
+                            if (c2.chooseOption(c2.controller(), "ygocraft.select.maharaghi_where",
+                                    List.of("ygocraft.option.deck_top", "ygocraft.option.deck_bottom")) == 1) c2.sendToDeckBottom(top);
+                        })).build())));
 
         // Inaba White Rabbit — This monster attacks your opponent's Life Points directly.
         add(r, new SimpleScript(77084837L, spirit(EffectDefinition.builder("hop", EffectType.CONTINUOUS)

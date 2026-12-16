@@ -57,8 +57,10 @@ Lis `CLAUDE.md` en entier (court).
 - Monstre « LV » : `SodScriptsA.lvUp(clé, "Nom LV suivant", LvTiming.OWN_STANDBY|END_AFTER_KILL, opt)` (+ condition / action sur l'Invoqué) ;
   « Must be Special Summoned by X » = `cannotNormalSummon()` + `SPECIAL_SUMMONED_ONLY_PROPERLY`, et X Invoque par `specialSummonProperly`.
 - Info d'une carte qui a changé de zone (« si elle avait été Invoquée par … ») : `setCardCounter` avant, `previousCardCounter` dans le déclencheur.
+- Une Magie qui peut détruire une Magie/un Piège doit déclarer `.destroysSpellTraps(ctx -> …)` (Judgment of Anubis) et un effet qui détruit un monstre `.threatensMonsters(…)` : le fuzz les vérifie. Contrôler qu'un correctif est causal : `git stash` le fichier moteur, relancer le test (il doit échouer), `git stash pop`.
 - « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
 
+- Question hors chaîne (effet « avant la pioche » sans maillon, comme Maharaghi) : `ctx.beforeNextDraw(joueur, c2 -> …)` ; `c2.select/chooseOption` y sont rejoués avec leurs réponses (`runPreDrawHooks`). Plusieurs Unions qui protègent : `equipSubstitutes` ; « Carte Magie » sur le Terrain : `ctx.isSpellCard(c)`, jamais `c.data.isSpell()`.
 - Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire
   doit déclarer `.makesDiscard()` (sinon le fuzz « défausse non déclarée » échoue) ; le fuzz le détecte seulement avec la carte dans un deck.
 - « À la fin de la Damage Step, si cette carte a combattu un monstre : … » : `IocScriptsB.afterBattle(id, clé, filtreAdversaire, action)` (retient l'adversaire à la déclaration d'attaque).

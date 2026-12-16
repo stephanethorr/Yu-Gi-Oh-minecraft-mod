@@ -165,6 +165,7 @@
   "ygocraft.option.discard_one": "Discard 1 card",
   "ygocraft.select.settle_discard": "Settle Machine: choose the card to discard",
   "ygocraft.select.tyrant_tribute": "Tyrant Dragon: choose the Dragon to Tribute",
+  "ygocraft.select.union_substitute": "Union Monsters: choose the Union that will be destroyed instead",
   "ygocraft.select.last_turn_keep": "Last Turn: choose the monster you keep",
   "ygocraft.select.last_turn_challenger": "Last Turn: choose the monster from your Deck that will attack",
   "ygocraft.select.soul_demolition": "Soul Demolition: choose 1 of your monsters to banish",

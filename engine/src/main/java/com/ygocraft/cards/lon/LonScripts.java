@@ -482,7 +482,7 @@ public final class LonScripts {
         // Phases. When the selected card is removed from the field, destroy this card.
         add(r, new SimpleScript(20765952L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.data.isSpell() && c != ctx.source()))
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && ctx.isSpellCard(c) && c != ctx.source()))
                         .resolve(ctx -> {
                             if (!faceUpOnField(ctx.source())) return;
                             boolean valid = ctx.isStillValidTarget(ctx.target(0)) && faceUpOnField(ctx.target(0));
