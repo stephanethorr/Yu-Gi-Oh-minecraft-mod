@@ -1846,6 +1846,17 @@ public final class DuelEngine {
                 || (d != null && d.zone() == ZoneType.MONSTER_ZONE && d.controller() == p && restricted(d, kind));
     }
 
+    /** Stone Statue of the Aztecs / Piranha Army : dommages de combat doublés (2) ou non (1) pour {@code player} dans l'attaque en cours. */
+    private int battleDamageFactor(int player, int sourceUid) {
+        CardInstance atk = state.card(pendingAttack[0]);
+        if (atk == null || player == atk.controller()) {
+            CardInstance tgt = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+            return atk != null && tgt != null && restricted(tgt, EffectParts.RestrictionKind.DOUBLE_DAMAGE_WHEN_ATTACKED) ? 2 : 1;
+        }
+        return sourceUid == pendingAttack[0] && pendingAttack[1] == Action.DeclareAttack.DIRECT
+                && restricted(atk, EffectParts.RestrictionKind.DOUBLE_DIRECT_ATTACK_DAMAGE) ? 2 : 1;
+    }
+
     private void battleDamage(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
@@ -1858,6 +1869,7 @@ public final class DuelEngine {
         if (src != null && player != src.controller() && restricted(src, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) amount = 1000;
         if (src != null && player != src.controller() && pendingAttack != null && pendingAttack[0] == sourceUid      // Dark Scorpion Combination
                 && pendingAttack[1] == Action.DeclareAttack.DIRECT && restricted(src, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400)) amount = 400;
+        if (pendingAttack != null) amount *= battleDamageFactor(player, sourceUid);
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
         if (victim == Action.DeclareAttack.DIRECT) victim = -1;
@@ -2767,6 +2779,8 @@ public final class DuelEngine {
         if (out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[defender] = 1000;
         if (def == null && out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400)) out[defender] = 400;
         if (def != null && out[attacker] > 0 && restricted(def, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[attacker] = 1000;
+        out[attacker] *= battleDamageFactor(attacker, atk.uid);
+        out[defender] *= battleDamageFactor(defender, atk.uid);
         for (int p = 0; p < 2; p++)
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter

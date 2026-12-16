@@ -24,6 +24,7 @@ public final class AstScripts {
         AstScriptsA.register(r);
         AstScriptsB.register(r);
         AstScriptsC.register(r);
+        AstScriptsD.register(r);
     }
 
     /** Enregistre le script et le déclare « fait » (couverture). */
@@ -72,5 +73,11 @@ public final class AstScripts {
     static boolean onlyOpponentCards(EffectContext ctx, java.util.function.Predicate<CardInstance> test) {
         List<CardInstance> cards = ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && c.controller() == ctx.opponent()).toList();
         return !cards.isEmpty() && cards.stream().allMatch(test);
+    }
+
+    /** « During your Standby / End Phase » : début de la phase {@code phase} du tour de {@code player}, cette carte étant face recto sur le Terrain. */
+    static boolean phaseOf(EffectContext ctx, DuelEvent e, com.ygocraft.engine.phase.Phase phase, int player) {
+        return ctx.source().zone().isOnField() && ctx.source().isFaceUp() && e instanceof DuelEvent.PhaseChanged p && p.phase() == phase
+                && ctx.state().turnPlayer() == player;
     }
 }
