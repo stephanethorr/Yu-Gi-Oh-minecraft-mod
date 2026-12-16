@@ -110,7 +110,7 @@ public final class IocScriptsB {
      * avant de relever les déclencheurs : l'adversaire de combat est donc retenu à la déclaration d'attaque, puis relu
      * (seulement s'il est encore sur le Terrain) à la fin du calcul des dommages.
      */
-    static SimpleScript afterBattle(long cardId, String key, BiPredicate<EffectContext, CardInstance> foeFilter,
+    public static SimpleScript afterBattle(long cardId, String key, BiPredicate<EffectContext, CardInstance> foeFilter,
                                     BiConsumer<EffectContext, CardInstance> action) {
         return new SimpleScript(cardId, List.of(
                 EffectDefinition.builder(key + "_track", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
