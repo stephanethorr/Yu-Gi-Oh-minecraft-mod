@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "AST",
+  "name": {
+    "en": "Ancient Sanctuary"
+  },
+  "release_date": "2004-06-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 112,
+  "cards": "ygocraft:cards/ast.json",
+  "boosters": [
+    "ygocraft:ast_classic"
+  ],
+  "cover_card": 65403020
+}

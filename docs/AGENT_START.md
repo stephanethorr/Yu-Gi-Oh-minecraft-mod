@@ -60,6 +60,9 @@ Lis `CLAUDE.md` en entier (court).
 - « Tant qu'Umi est face recto » : voir `IocScriptsB.umiFaceUp` ; restrictions de combat existantes : `PIERCING`, `CAN_ATTACK_DIRECTLY`, `SECOND_ATTACK`, `MUST_ATTACK`, `CANNOT_BE_ATTACKED`, `UNAFFECTED_BY_SPELLS`, `DESTROYED_UNLESS`.
 - Une question (`choosePosition`, `select`) doit être posée AVANT toute modification dans une résolution (sinon « chooseOption() after modifying the duel ») : poser la position une fois, puis boucler.
 - Un effet avec `withSetRule` doit pouvoir être satisfait : `Targeting.isSatisfiable` teste maintenant les ensembles (sinon le déclencheur obligatoire bloque le duel, vu par le fuzz).
+- Magie/Piège IOC : `IocScripts.spell(id, cond, ciblage, résolution)` ; coûts `IocScripts.tributeCost(filtre)` / `banishFromGraveyardCost(n, filtre)` ; `IocScripts.isEnd(ctx, e, joueur)` pour un déclencheur d'End Phase.
+  Test d'un déclencheur d'End/Standby : `advanceTo` REFUSE les déclencheurs optionnels ; avance à la main jusqu'à la phase puis `PgdBatchDTest.fire` (modèle : `IocBatchD2Test.toEnd`, `IocBatchETest.toTrigger`).
+  Une `Select` répond avec des UID de cartes (pas des index) ; l'ordre est : coût, `passAll()`, puis questions de résolution. Les decks de `RealDuel` sont pleins de Beaver Warrior (Bête-Guerrier) : désigne toujours la carte voulue.
 - Nouvelle extension, fin de lot : vérifier avec `ids absents` : `grep -o '[0-9]\+L' docs/worklists/<set>.md | sort -u` contre `grep -rho '[0-9]\+L' engine/.../cards/<set>/`.
 
 ## 4. Vérifier avant de pousser

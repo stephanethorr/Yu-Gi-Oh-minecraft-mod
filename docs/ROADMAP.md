@@ -18,21 +18,10 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
         - [ ] Spirit Ryu sans `allowedInDamageStep` (EDOPro : effet rapide hors Damage Step), tests RealDuel + fuzz.
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : IOC lots A à D poussés (CI à vérifier : `gh run list`, corriger si rouge). Prochain : D', puis E (Magies) et F (Pièges).
-              Méthode et recettes : `docs/AGENT_START.md` §3 bis ; agent « fidélité » en parallèle : `docs/FIDELITY_AGENT.md`.
-        - [ ] 24h : Invasion of Chaos (IOC) — 112 cartes, 102 à scripter (`docs/worklists/ioc.md`), données importées ; lots :
-            - [x] A (poussé, CI à vérifier) : 7 monstres « Invocation Spéciale en bannissant du Cimetière » (`IocScriptsA`, `IocBatchATest`)
-            - [x] B (poussé, CI à vérifier ; `IocScriptsB`, `IocBatchBTest`) : combat / restrictions de monstres (perforation, attaque directe, 2e attaque, Umi : Enraged Battle Ox, Dark Driceratops,
-                  Black Tyranno, Drillago, Amphibious Bugroth, Torpedo Fish, Cannonball Spear Shellfish, Mataza, Berserk Gorilla,
-                  Des Kangaroo, Getsu Fuhma, Ryu Kokki, Prickle Fairy, Insect Princess, Invader of Darkness, Hyper Hammerhead)
-            - [x] C (poussé, CI à vérifier ; `IocScriptsC`, `IocBatchCTest`) : 11 monstres LP / Cimetière / comptes, dont Pinch Hopper, Thing in the Crater, Lord Poison.
-            - [ ] C' : restent Balloon Lizard (compteurs ; le destructeur est inconnu), Strike Ninja (quick, bannie jusqu'à l'End Phase),
-                  Freed the Brave Wanderer et Chaosrider Gustaph (coûts « bannir du Cimetière » avec choix), Insect Princess (force l'Attaque)
-            - [x] D (poussé, CI à vérifier ; `IocScriptsD`, `IocBatchDTest`) : Sacred Crane, Crimson Ninja, Gale Lizard, Witch Doctor of Chaos, Don Turtle, Manju, Levia-Dragon.
-            - [ ] D' : restent Chopman the Desperate Outlaw, D.D. Scout Plane, Lekunga, Coach Goblin, Orca Mega-Fortress, Anti-Aircraft Flower, Spirit of the Pot of Greed,
-                  Molten Zombie et les autres monstres des lignes 56-60 du worklist non listées ci-dessus (relire `docs/worklists/ioc.md`, chercher les ids absents de `cards/ioc/`)
-            - [ ] E : Magies (continues, équipement, normales, Rituel, Jeu-Rapide : liste dans le worklist, grouper par mécanique)
-            - [ ] F : Pièges (continus, contre, normaux) ; puis bilan 24h-6 (couverture `IocScriptCoverageTest`, 50 duels, fuzz, CARD_FIDELITY, banlist)
+        - [ ] REPRISE (2026-12-16) : IOC terminée (102/102 cartes, lots A à D validés par la CI ; D', E, F, 6 dernières cartes et bilan 24h-6
+              poussés : CI à vérifier avec `gh run list`, corriger si rouge puis supprimer cette ligne). Prochain : 24i AST (données importées (import/ast-7),
+              worklist `docs/worklists/ast.md`), lots par mécanique comme IOC. Méthode et recettes : `docs/AGENT_START.md` §3 bis ;
+              agent « fidélité » en parallèle : `docs/FIDELITY_AGENT.md`.
         - [ ] 24i : Ancient Sanctuary (AST)
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
@@ -61,4 +50,5 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les cases 0a, 0b et les �
 ## Journal
 
 - 2026-12-16 : DCR 24g-4a et 24g-4b-1 faits ; docs nettoyées (cases finies supprimées, historique dans git).
+- 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
 - 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.

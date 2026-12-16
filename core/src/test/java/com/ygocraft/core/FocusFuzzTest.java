@@ -160,6 +160,18 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement de cartes de Invasion of Chaos (24h-6), Extra Deck compris. */
+    @Test
+    void randomPlayersWithIocCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();                                       // enregistre les scripts (remplit SCRIPTED)
+        var all = List.copyOf(com.ygocraft.cards.ioc.IocScripts.SCRIPTED);
+        run(Integer.getInteger("ygocraft.fuzz.ioc", 150), 900_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {
@@ -366,14 +378,16 @@ class FocusFuzzTest {
         boolean discarded = false;                               // défausse pendant cette action, avant la fin d'un maillon
         boolean monsterDestroyed = false;                        // monstre du Terrain détruit par un effet, idem
         java.util.Set<Integer> destroyedNow = new java.util.HashSet<>();
+        java.util.Set<Integer> negated = new java.util.HashSet<>();    // maillons annulés : la destruction de leur source est la punition (dé d'Archfiend), pas leur effet
         for (var ev : r.events()) {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded) discarded = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.ActivationNegated n) negated.add(n.chainLink());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed x && !x.byBattle()) destroyedNow.add(x.uid());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
                     && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid()))) monsterDestroyed = true;
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
-                if (monsterDestroyed && link != null && !x.fizzled() && !declares(e, link, x, d -> d.monsterThreat() != null, false))
+                if (monsterDestroyed && link != null && !x.fizzled() && !negated.contains(x.number()) && !declares(e, link, x, d -> d.monsterThreat() != null, false))
                     UNDECLARED_MONSTER_DESTRUCTION.add(name(e, x.uid()) + " [" + link[1] + "]");
                 monsterDestroyed = false;
                 destroyedNow.clear();

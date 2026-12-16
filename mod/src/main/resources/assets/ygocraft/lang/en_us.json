@@ -851,5 +851,7 @@
   "ygocraft.select.summon_from_hand": "Choose the monster to Special Summon from your hand",
   "ygocraft.select.special_summon_any": "Choose the monster to Special Summon",
   "ygocraft.select.top_of_deck": "Choose the card to place on top of your Deck",
-  "ygocraft.select.new_target": "Choose the new target"
+  "ygocraft.select.new_target": "Choose the new target",
+  "ygocraft.ui.action.activate.orca_monster": "Destroy monster",
+  "ygocraft.ui.action.activate.orca_spelltrap": "Destroy S/T"
 }

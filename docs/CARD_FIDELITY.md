@@ -920,3 +920,26 @@ Bilan DCR (24g-6) : `DcrScriptCoverageTest` (toutes les cartes à effet ont un s
 moteur trouvés et corrigés : une question posée par un effet adverse après le dé de protection d'un Archfiend (Bark of Dark
 Ruler), et un monstre déjà parti du Terrain pendant le combat (calcul de dommages). Liste conseillée : Skill Drain et
 Sasuke Samurai #2 limitées, Ojama Trio semi-limitée. Écarts DCR encore ouverts : D.D. Warrior Lady, Cyber Raider (ci-dessus).
+
+### Invasion of Chaos — lots D', E, F et bilan (24h-5 à 24h-7)
+
+Les 102 cartes à effet d'IOC ont un script (`IocScriptCoverageTest`). Primitives ajoutées : `RestrictionKind.NO_BATTLE_PHASE`
+(D.D. Borderline : filtre évalué avec la carte source, vrai = aucun joueur ne fait sa Battle Phase), `MAX_FIVE_CARDS_ON_FIELD`
+(Spatial Collapse : `PlayerState.setFieldCap`, bloque Invocations et pose de Magie/Piège au 6e), restriction flottante
+`CONTROLLER_CANNOT_SUMMON` (Stray Lambs : Poser reste permis), aides `IocScripts` (`spell`, `tributeCost`, `banishFromGraveyardCost`).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Coût « Sacrifier / bannir N du Cimetière » avec choix (`IocScripts.tributeCost`, `banishFromGraveyardCost`) | Anti-Aircraft Flower, Orca Mega-Fortress, Lekunga, Freed, Strike Ninja |
+| « Banni jusqu'à l'End Phase » : `banish` puis `atEndPhase(returnToField)` ; banni ce tour → Invocation à l'End Phase | Strike Ninja, D.D. Scout Plane |
+| Compteurs sur la carte (`setCardCounter`) lus après sa destruction avec `previousCardCounter` | Balloon Lizard |
+| Écoute de chaîne (`onEvent` : joueur retenu à `ChainLinkAdded`, effet à `ChainLinkResolved` non annulé) | Tower of Babel, Curse of Darkness, Spirit of the Pot of Greed |
+
+Écarts connus (IOC) :
+
+- **Balloon Lizard** : le destructeur n'est pas exposé par le moteur ; dommages à l'adversaire si détruite au combat ou par une carte adverse ce tour-ci, sinon à son contrôleur.
+- **Spirit of the Pot of Greed** : la pioche en plus est automatique (le texte dit « can »).
+- **Dark Magician of Chaos** : « leave the field » = « envoyée au Cimetière » (rebond en main non remplacé par un bannissement).
+- **Manticore of Darkness** : « sent to the GY » = envoyée du Terrain au Cimetière ce tour-ci (`monstersSentToGraveyardThisTurn`).
+- **Dimension Fusion** : Invocations en Attaque, sans choix de position.
+- **Gora Turtle of Illusion** : annule les Magies/Pièges qui la ciblent, de l'un ou l'autre joueur (le texte dit « de l'adversaire »).

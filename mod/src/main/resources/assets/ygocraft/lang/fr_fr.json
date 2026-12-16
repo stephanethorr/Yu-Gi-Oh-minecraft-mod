@@ -851,5 +851,7 @@
   "ygocraft.select.summon_from_hand": "Choisissez le monstre de votre main à Invoquer Spécialement",
   "ygocraft.select.special_summon_any": "Choisissez le monstre à Invoquer Spécialement",
   "ygocraft.select.top_of_deck": "Choisissez la carte à placer sur votre Deck",
-  "ygocraft.select.new_target": "Choisissez la nouvelle cible"
+  "ygocraft.select.new_target": "Choisissez la nouvelle cible",
+  "ygocraft.ui.action.activate.orca_monster": "Détruire monstre",
+  "ygocraft.ui.action.activate.orca_spelltrap": "Détruire Magie/Piège"
 }
