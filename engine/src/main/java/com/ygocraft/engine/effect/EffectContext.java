@@ -346,6 +346,8 @@ public interface EffectContext {
 
     /** Monstres dont l'Invocation est en cours de réponse (fenêtre de réponse à une Invocation), sinon vide. */
     List<CardInstance> beingSummoned();
+    /** {@code c} est-il en cours de réponse à son Invocation NORMALE (Sacrifice compris) ? (Eagle Eye : « Normal Summoned successfully ») */
+    boolean beingNormalSummoned(CardInstance c);
 
     /** Jusqu'à quand dure une modification temporaire. */
     enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN }

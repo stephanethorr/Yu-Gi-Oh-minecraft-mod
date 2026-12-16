@@ -4348,6 +4348,13 @@ public final class DuelEngine {
             return out;
         }
 
+        @Override public boolean beingNormalSummoned(CardInstance c) {
+            if (responseWindow == null || !responseWindow.startsWith("summon:") || c.zone() != ZoneType.MONSTER_ZONE) return false;
+            for (DuelEvent ev : recentEvents)
+                if (ev instanceof DuelEvent.Summoned s && s.uid() == c.uid && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)) return true;
+            return false;
+        }
+
         @Override public void modifyStatsUntil(CardInstance c, int atk, int def, Until until) {
             if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c)) return;
             silentMutation = true;

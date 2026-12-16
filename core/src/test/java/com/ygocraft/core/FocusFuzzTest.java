@@ -196,6 +196,18 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Rise of Destiny (24k). */
+    @Test
+    void randomPlayersWithRdsCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        var all = List.copyOf(com.ygocraft.cards.rds.RdsScripts.SCRIPTED);
+        run(Integer.getInteger("ygocraft.fuzz.rds", 150), 970_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {
