@@ -878,5 +878,6 @@
   "ygocraft.ui.action.activate.controller#control": "Prendre contrôle",
   "ygocraft.select.judgment": "Light of Judgment : choisis un effet",
   "ygocraft.option.judgment_hand": "Regarder la main de l'adversaire et en défausser 1 carte",
-  "ygocraft.option.judgment_field": "Envoyer 1 carte que l'adversaire contrôle au Cimetière"
+  "ygocraft.option.judgment_field": "Envoyer 1 carte que l'adversaire contrôle au Cimetière",
+  "ygocraft.select.shuffle_into_deck": "Choisissez la carte à mélanger dans votre Deck"
 }

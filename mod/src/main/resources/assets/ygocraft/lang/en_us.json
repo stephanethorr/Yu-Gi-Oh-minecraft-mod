@@ -878,5 +878,6 @@
   "ygocraft.ui.action.activate.controller#control": "Take control",
   "ygocraft.select.judgment": "Light of Judgment: choose an effect",
   "ygocraft.option.judgment_hand": "Look at your opponent's hand and discard 1 card",
-  "ygocraft.option.judgment_field": "Send 1 card your opponent controls to the GY"
+  "ygocraft.option.judgment_field": "Send 1 card your opponent controls to the GY",
+  "ygocraft.select.shuffle_into_deck": "Choose the card to shuffle into your Deck"
 }
