@@ -1150,7 +1150,7 @@ public final class DuelEngine {
             CardInstance m = state.card(en.getKey());
             int taker = en.getValue()[1];
             if (m != null && m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == en.getValue()[0] && m.controller() == m.owner
-                    && state.switchControl(m, taker))
+                    && !controlLocked(m) && state.switchControl(m, taker))
                 events.add(new DuelEvent.ControlChanged(m.uid, m.owner, taker));
         }
         brainwashClaims.clear();
@@ -1184,6 +1184,11 @@ public final class DuelEngine {
     private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED); }
 
     /** La carte elle-même porte cette règle, où qu'elle soit. */
+    /** Blindly Loyal Goblin : face recto sur le Terrain, son contrôle ne change pas. */
+    private boolean controlLocked(CardInstance c) {
+        return c.zone().isOnField() && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.CONTROL_LOCKED);
+    }
+
     /** Guardians : « Cannot be Summoned unless you control a face-up … » ({@code player} : celui qui l'Invoquerait). */
     public boolean summonConditionMet(CardInstance c, int player) {
         for (EffectDefinition e : effectsOf(c))
@@ -4005,7 +4010,7 @@ public final class DuelEngine {
 
 
         @Override public boolean takeControl(CardInstance c, Until until) {
-            if (shielded(c) || !controlCanChange()) return false;
+            if (shielded(c) || !controlCanChange() || controlLocked(c)) return false;
             int from = c.controller();
             if (!state.switchControl(c, controller)) return false;
             if (from != controller) events.add(new DuelEvent.ControlChanged(c.uid, from, controller));
@@ -4014,6 +4019,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean giveControl(CardInstance c, int player) {
+            if (player != c.controller() && controlLocked(c)) return false;          // Blindly Loyal Goblin
             if (player == c.owner) controlEnded(c);
             else if (!controlCanChange()) return false;
             int from = c.controller();

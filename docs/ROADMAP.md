@@ -415,9 +415,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
             - [ ] 24g-4 : (EN COURS dans une session de chat avec le propriétaire : NE PAS PRENDRE, passer à la case suivante libre) lot C — les monstres FLIP et la 1re moitié des monstres à effet + tests ; redécoupé le 2026-12-15 :
                 - [x] 24g-4a : Arsenal Summoner, Des Feral Imp, Iron Blacksmith Kotetsu, les 6 Guardians (moteur : condition
                       d'Invocation SUMMON_REQUIRES, équiper une Magie d'Équipement sans l'activer), Little-Winguard
-                - [ ] 24g-4b : Vampire Lord, Cyber Raider, Reflect Bounder, Different Dimension Dragon, Mirage Knight, Berserk
-                      Dragon (+ A Deal with Dark Ruler), Exodia Necross (+ Contract with Exodia), Gyaku-Gire Panda, Blindly
-                      Loyal Goblin, Despair from the Dark, Fear from the Dark
+                - [x] 24g-4b-1 : Gyaku-Gire Panda, Blindly Loyal Goblin (moteur : CONTROL_LOCKED), Despair from the Dark,
+                      Fear from the Dark
+                - [ ] 24g-4b-2 : Vampire Lord, Cyber Raider, Reflect Bounder, Different Dimension Dragon, Mirage Knight, Berserk
+                      Dragon (+ A Deal with Dark Ruler), Exodia Necross (+ Contract with Exodia)
             - [ ] 24g-5 : lot D — les autres monstres à effet + tests
             - [ ] 24g-6 : bilan DCR — couverture, 50 duels de bots, fuzz, CARD_FIDELITY, liste de cartes interdites
                   conseillée (`docs/banlists/after-dcr.md` + config serveur), pré-version
@@ -790,6 +791,10 @@ Tirée des TODO restants du code et de la demande d'origine (10 000+ cartes, dat
   Moteur : règle SUMMON_REQUIRES (« Cannot be Summoned unless… » : Normale, Flip et Spéciale ; la Pose reste permise,
   référence EDOPro), `equipWithoutActivating` (Magie d'Équipement équipée sans activation, via sa propre résolution).
   Audit de texte : « détruire, et si vous le faites, bannir » doit utiliser `destroyAndBanish`. Tests : `DcrBatchCTest` (13).
+- 2026-12-16 (6 h) : 24g-4b-1 — DCR, Gyaku-Gire Panda, Blindly Loyal Goblin, Despair / Fear from the Dark (session de chat).
+  Moteur : règle CONTROL_LOCKED (contrôle impossible à changer, face recto sur le Terrain). Tests : `DcrBatchDTest` (6).
+  Duel Disk : nouveau modèle 3D d'après les références du propriétaire (lame à plat courbée, boîtier en relief, anneau au
+  poignet), 16 variantes de couleur ; tenu en main, il reste dessiné au poignet.
 
 Référence : la demande d'origine (moteur fidèle aux règles, 10 000+ cartes, déblocages, boosters, collection, Classeur,
 decks, monnaie, échanges, datapacks/API, Table de duel, Duel Disks, interface dédiée, aides style Master Duel)

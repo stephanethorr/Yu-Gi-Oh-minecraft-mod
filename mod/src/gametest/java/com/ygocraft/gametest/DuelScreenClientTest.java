@@ -639,6 +639,17 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
             ctx.waitTicks(10);
             ctx.takeScreenshot("35_duel_disk_au_bras_dos");
+            // tenu en main secondaire : même rendu (au poignet), rien dans la main
+            world.getServer().runOnServer(server -> {
+                var red = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.DUEL_DISK);
+                red.set(net.minecraft.core.component.DataComponents.DYED_COLOR, new net.minecraft.world.item.component.DyedItemColor(0xB02E26));
+                server.getPlayerList().getPlayers().getFirst().setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, red);
+            });
+            ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+            ctx.waitTicks(20);
+            ctx.takeScreenshot("36_duel_disk_en_main_secondaire");
+            world.getServer().runOnServer(server -> server.getPlayerList().getPlayers().getFirst()
+                    .setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, net.minecraft.world.item.ItemStack.EMPTY));
             ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
             // ---------------------------------------------------------------- touche « Défier » : choix puis proposition en écran
             boolean keyBound = ctx.computeOnClient(mc -> com.ygocraft.mod.client.challenge.ChallengeKeys.challenge != null

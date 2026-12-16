@@ -62,6 +62,7 @@ public final class DcrScripts {
         registerBatchB(r);
         registerBatchBBis(r);
         registerBatchC(r);
+        registerBatchD(r);
     }
 
     static void registerBatchA(CardScriptRegistry r) {
@@ -736,6 +737,38 @@ public final class DcrScripts {
         for (CardInstance c : ctx.state().player(ctx.controller()).graveyard())
             if (c.data.isMonster() && ctx.tributedForSummonOf(c, ctx.source())) return c;
         return null;
+    }
+
+    /** 24g-4b-1 — Gyaku-Gire Panda, Blindly Loyal Goblin, Despair from the Dark, Fear from the Dark. */
+    static void registerBatchD(CardScriptRegistry r) {
+        // Gyaku-Gire Panda — Increase the ATK of this card by 500 points for each monster on your opponent's side of the
+        // field. When this card attacks with an ATK that is higher than the DEF of your opponent's Defense Position monster,
+        // inflict the difference as Battle Damage to your opponent's Life Points.
+        add(r, new SimpleScript(9817927L, List.of(
+                EffectDefinition.builder("atk", EffectType.CONTINUOUS).scalingAura(Filters.self(),
+                        ctx -> 500 * ctx.state().player(ctx.opponent()).monsters().size(), ctx -> 0).build(),
+                EffectDefinition.builder("pierce", EffectType.CONTINUOUS).restriction(RestrictionKind.PIERCING, Filters.self()).build())));
+        // Blindly Loyal Goblin — As long as this card remains face-up on the field, control of this card cannot switch.
+        add(r, SimpleScript.of(35215622L, EffectDefinition.builder("loyal", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.CONTROL_LOCKED, Filters.self()).build()));
+        // Despair from the Dark — If this card is sent from your hand or Deck to your GY by an opponent's card effect:
+        // Special Summon this card.
+        add(r, fromTheDark(71200730L));
+        // Fear from the Dark — When this card is sent from your hand or Deck to your Graveyard by an opponent's card effect:
+        // Special Summon this card.
+        add(r, fromTheDark(34193084L));
+    }
+
+    /** « sent from your hand or Deck to your GY by an opponent's card effect: Special Summon this card » (obligatoire). */
+    private static SimpleScript fromTheDark(long id) {
+        return SimpleScript.of(id, EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.SentByEffect s && s.uid() == ctx.source().uid
+                        && (s.from() == ZoneType.HAND || s.from() == ZoneType.DECK)
+                        && s.byPlayer() != ctx.source().owner && ctx.source().zone() == ZoneType.GRAVEYARD)
+                .resolve(ctx -> {
+                    if (ctx.source().zone() == ZoneType.GRAVEYARD)
+                        ctx.specialSummon(ctx.source(), ctx.source().owner, ctx.choosePosition(ctx.source()));
+                }).build());
     }
 
     // ------------------------------------------------------------------ aides

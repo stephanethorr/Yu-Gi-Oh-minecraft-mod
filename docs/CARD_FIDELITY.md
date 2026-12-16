@@ -931,3 +931,11 @@ Choix et écarts connus (DCR, lot B-bis) :
 Choix et écarts connus (DCR, lot C) :
 
 - **Arsenal Summoner** : « Guardian » = nom contenant « Guardian ».
+
+### Dark Crisis — lot D (24g-4b-1)
+
+| Règle particulière | Cartes testées |
+|---|---|
+| +500 ATK par monstre adverse ; perforation | Gyaku-Gire Panda |
+| Face recto sur le Terrain : son contrôle ne peut pas changer (Change of Heart, etc.) | Blindly Loyal Goblin |
+| Envoyée de la main ou du Deck au Cimetière par un effet adverse : Invoquée Spécialement (position au choix) | Despair from the Dark, Fear from the Dark |

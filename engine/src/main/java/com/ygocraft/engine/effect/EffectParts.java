@@ -298,6 +298,8 @@ public final class EffectParts {
          * le joueur qui l'Invoque comme contrôleur) ; la Pose reste permise (Guardians, référence EDOPro)
          */
         SUMMON_REQUIRES,
+        /** règle de la carte elle-même : tant qu'elle est face recto sur le Terrain, son contrôle ne peut pas changer (Blindly Loyal Goblin) */
+        CONTROL_LOCKED,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
         CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD,
         /** règle de la carte elle-même : Invoquée Spécialement depuis le Cimetière, il faut Sacrifier 1 Dragon (Tyrant Dragon) */

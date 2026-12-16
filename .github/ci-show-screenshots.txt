@@ -4,3 +4,4 @@
 33_duel_disks
 34_duel_disk
 35_duel_disk
+36_duel_disk
