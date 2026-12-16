@@ -15,6 +15,7 @@ public final class RdsScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         RdsScriptsA.register(r);
+        RdsScriptsB.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {
