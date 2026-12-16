@@ -11,7 +11,7 @@ Lis `CLAUDE.md` en entier (court).
 - Lis `docs/ARCHITECTURE.md` une fois. `docs/CARD_FIDELITY.md` est long : cherche-y seulement ce qui touche tes cartes
   (`grep -n`), ne le relis pas en entier.
 - Prochaine case : première case non cochée de `docs/ROADMAP.md` (section « À faire »).
-- Journal : les 20 dernières lignes (`tail -20 docs/ROADMAP.md`).
+- Journal : fin de `docs/ROADMAP.md` (10 lignes max).
 - Worklist du set en cours : `docs/worklists/<set>.md`.
 
 ## 3. Méthode (consigne du propriétaire, 2026-12-16)
@@ -28,7 +28,7 @@ Lis `CLAUDE.md` en entier (court).
    sur une primitive existante : applique le modèle, sans nouvelle analyse.
 6. **Plusieurs lots d'affilée avant la CI** : tests ciblés à chaque lot, suite complète (`ygotest.sh`, ~25 min,
    en arrière-plan) puis push et CI une seule fois pour la série. Pas de sous-agents (trop coûteux).
-7. Fin de série : améliore ce fichier si un piège ou une astuce ferait gagner des tokens à la prochaine session.
+7. Fin de série : supprime des `.md` ce qui est fini et validé (CLAUDE.md règle 14) et améliore ce fichier si un piège ou une astuce ferait gagner des tokens à la prochaine session.
 
 ## 3 bis. Pour chaque nouvelle carte
 

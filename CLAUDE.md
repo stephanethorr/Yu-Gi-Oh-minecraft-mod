@@ -21,3 +21,9 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
 12. **Longueur de conversation** : prévenir le propriétaire dès que la conversation devient longue (résumé automatique
     du contexte, beaucoup de lots ou de gros fichiers lus) : lui dire de changer de conversation, mettre à jour
     `docs/ROADMAP.md` (case « REPRISE ») et lui donner le message à coller dans la nouvelle conversation.
+13. **Skills ponytail** : `.claude/skills/` (copie de github.com/stephanethorr/claude-skills) se charge tout seul.
+    Active le skill `ponytail` au début de chaque conversation. S'il manque, ou pour le mettre à jour : cloner ce dépôt
+    et recopier son dossier `.claude/skills/` ici.
+14. **Docs courtes** : dès qu'un travail est fini et validé (CI verte), SUPPRIME-le des `.md` (cases, journal, rapports,
+    « corrigé le … ») ; l'historique reste dans git. Garde : ces règles, l'architecture, les formats, les écarts encore
+    ouverts et les tableaux « mécanique → cartes » de CARD_FIDELITY (ils servent à réutiliser les primitives).

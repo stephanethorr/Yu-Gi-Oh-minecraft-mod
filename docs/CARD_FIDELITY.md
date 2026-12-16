@@ -5,19 +5,6 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 `engine/src/test/.../CardFidelityTest.java` ; 50 duels entre bots avec LOB + MRD se jouent sans erreur moteur
 (`LobDataAndBotTest.fiftyBotDuelsWithLobAndMrdRunWithoutEngineErrors`).
 
-## Corrigé
-
-| Carte(s) | Avant | Maintenant |
-|---|---|---|
-| Blast Juggler | déclencheur au début de la Standby Phase | effet d'Ignition activable pendant **votre** Standby Phase |
-| Dark Elf | 1000 LP payés par un effet en chaîne | coût payé à la déclaration d'attaque, sans chaîne |
-| Electric Lizard, Steel Scorpion | appliqués à la déclaration d'attaque | appliqués après le combat (même si la carte est détruite) |
-| Fake Trap | répondait à n'importe quel effet adverse | seulement à un effet qui détruirait un de vos Pièges |
-| Monster Reborn | ressuscitait aussi Gate Guardian, Moths, Harpie Lady Sisters non Invoqués correctement ; toujours en Attaque | règle de résurrection respectée ; position Attaque ou Défense au choix |
-| Polymerization, Elegant Egotist | toujours en Attaque | position au choix ; Egotist = procédure correcte de Harpie Lady Sisters |
-| Heavy Storm | exigeait une autre Magie/Piège sur le Terrain | activable même seule |
-| The Immortal of Thunder | 5000 « dommages » | « perdez » 5000 LP |
-
 ## Écarts restants (connus)
 
 Aucun (étape 22f). Corrigés depuis l'audit :
@@ -167,39 +154,6 @@ Corrigé le 2026-12-09 (priorité 1) : `FidelityGapsTest`, `ReportedLonCardsTest
 - **Cartes d'Équipement réservées à un Type** (les 15 de LOB, Paralyzing Potion, Germ Infection, 7 Completed ; Murasame
   Blade et Cestus of Dagla l'étaient déjà) : détruites par la règle dès que le monstre équipé n'a plus le bon Type
   (`LobScripts.equipOnlyTo`).
-
-## Cartes LON signalées par le propriétaire (2026-12-01 → 02)
-
-Signalées « ne marchent pas » : Spirit Elimination (69832741), The Emperor's Holiday (68400115), Fairy Guardian
-(22419772), Jam Defender (21558682), Blind Destruction (32015116), Ekibyo Drakmord (69954399), Bait Doll (7165085).
-Vérifiées à trois niveaux : moteur (`ReportedLonCardsTest`, vraies données JSON), réseau (`WireDuelTest` : tout passe par
-le codec et chaque joueur ne décide qu'avec ce que reçoit son client) et joueurs aléatoires (`FocusFuzzTest`).
-Comparées aux scripts de référence EDOPro (ProjectIgnis). Corrigé :
-
-- **Ekibyo Drakmord** : le tour de l'activation compte comme 1er tour s'il est celui du contrôleur du monstre équipé
-  (son propre monstre équipé au tour 3 → détruit à la fin du tour 5, et non 7) ; la carte ne revient en main que si
-  le monstre a vraiment été détruit.
-- **Fairy Guardian** : cible la Magie à l'activation (on la clique dans le Cimetière) ; un envoi au Cimetière depuis le
-  Terrain SANS destruction par un effet adverse compte aussi.
-- **Spirit Elimination** : les monstres du Terrain qui remplacent ceux du Cimetière doivent remplir la même exigence
-  (Démons pour Dark Necrofear, TERRE pour The Rock Spirit…) et être face recto ; sans exigence (Bazoo, Skull Lair),
-  un monstre face verso convient.
-
-- **Spirit Elimination** (2026-12-09) : vaut aussi pour les effets qui bannissent des monstres du Cimetière de son
-  joueur (référence EDOPro, `aux.SpElimFilter`) : Soul Release cible ses monstres du Terrain à la place, et l'adversaire
-  les choisit avec Dimension Jar (`Filters.monsterInGraveyardOrSubstitute`, `EffectContext.fieldReplacesGraveyard`).
-  Gravedigger Ghoul, Kycoo et Book of Life ne peuvent pas la rencontrer (Magie Normale jouée pendant son propre tour,
-  effet pendant le tour de Kycoo).
-- **Bait Doll** (2026-12-09) : le Piège forcé se résout PENDANT la résolution de Bait Doll, sans chaîne (personne ne
-  peut y répondre) ; son contrôleur choisit ses cibles et son coût à ce moment (référence EDOPro).
-
-Conforme aux règles, mais peut sembler « ne pas marcher » en jeu :
-
-- **Jam Defender** : activée EN RÉPONSE à une déclaration d'attaque, elle ne transfère pas cette attaque-là (comme
-  EDOPro) ; il faut l'activer avant (ex. au début de la Battle Phase adverse), son effet est ensuite proposé à chaque
-  attaque sur un autre monstre.
-- **Blind Destruction** : le dé n'est lancé que pendant VOTRE Standby Phase (déclencheur obligatoire à valider).
-- **Spirit Elimination** : sans effet visible tant qu'on ne bannit pas de monstre de son Cimetière ce tour-ci.
 
 # Legacy of Darkness (LOD) — terminée (étape 24d)
 
