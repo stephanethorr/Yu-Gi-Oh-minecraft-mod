@@ -890,3 +890,29 @@ Les 102 cartes à effet d'IOC ont un script (`IocScriptCoverageTest`). Primitive
 - **Manticore of Darkness** : « sent to the GY » = envoyée du Terrain au Cimetière ce tour-ci (`monstersSentToGraveyardThisTurn`).
 - **Dimension Fusion** : Invocations en Attaque, sans choix de position.
 - **Gora Turtle of Illusion** : annule les Magies/Pièges qui la ciblent, de l'un ou l'autre joueur (le texte dit « de l'adversaire »).
+
+### Ancient Sanctuary — lots J à M et bilan (24i)
+
+Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitives ajoutées : `EffectContext.excavate / excavateUntil`,
+`RestrictionKind.DOUBLE_TRIBUTE`, `BATTLE_VICTIMS_SHUFFLED_INTO_DECK`, `NEGATE_GRAVEYARD_EFFECTS` (lieu d'ACTIVATION retenu avant le coût),
+`DOES_NOT_NEGATE_OWN_TRAPS`, `MaterialRules.substitute / fusionPossible` (substitut de Fusion d'après le texte).
+
+| Règle particulière | Cartes testées |
+|---|---|
+| Invocation Spéciale en Sacrifiant « Warrior of Zera » tant qu'une carte de Terrain est là ; effet lié au côté du Terrain | Archlord Zerato, Mazera DeVille |
+| Aura proportionnelle à l'écart de LP, conditionnée par « The Sanctuary in the Sky » | The Agent of Force - Mars, The Agent of Judgment - Saturn (coût : Sacrifice + pas de Battle Phase) |
+| Compteur posé à la End Phase adverse, lu au Standby suivant | The Agent of Wisdom - Mercury |
+| Excavation (jusqu'au 1er monstre / 4 cartes), rejet au Cimetière, mélange | Monster Gate, Enchanting Fitting Room, Human-Wave Tactics |
+| Lien « ce monstre meurt quand cette carte part » par compteur (`uid + 1`) | Ninjitsu Art of Transformation, Amplifier |
+| Option à la résolution (`chooseOption`), main adverse vue puis défausse | Light of Judgment |
+| Piège Normal gardé face recto jusqu'à la fin de votre prochain tour (`keepOnFieldWithCount` + `atEndOfTurn`) | Dora of Fate |
+
+Écarts connus (AST) :
+
+- **Double Coston** : le moteur accepte le Sacrifice unique, mais l'écran de duel du mod ne le propose pas encore (`DuelScreen` compte `tributesRequired`).
+- **King of the Swamp** : substitut seulement pour Polymerization et Fusion Gate (main + Terrain), pas depuis le Cimetière.
+- **Human-Wave Tactics** : un monstre mélangé dans le Deck par Grave Protector n'est plus compté (EDOPro le compte).
+- **Dora of Fate** : reste face recto jusqu'à la fin de votre tour suivant (EDOPro l'envoie tout de suite au Cimetière) ; les dommages sont un déclencheur obligatoire, pas un effet continu.
+- **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
+- **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
+

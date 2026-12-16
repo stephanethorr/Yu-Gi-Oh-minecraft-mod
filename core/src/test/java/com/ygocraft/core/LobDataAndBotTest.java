@@ -448,4 +448,44 @@ class LobDataAndBotTest {
         }
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
+
+    /** Ancient Sanctuary (AST) ajoutée : 50 duels entre bots avec les 11 extensions, sans erreur moteur (étape 24i). */
+    @Test
+    void fiftyBotDuelsWithAstRunWithoutEngineErrors() throws Exception {
+        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast");
+        CardScriptRegistry scripts = new CardScriptRegistry();
+        LobScripts.registerAll(scripts);
+        com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
+        com.ygocraft.cards.mrl.MrlScripts.registerAll(scripts);
+        com.ygocraft.cards.psv.PsvScripts.registerAll(scripts);
+        com.ygocraft.cards.lon.LonScripts.registerAll(scripts);
+        com.ygocraft.cards.lod.LodScripts.registerAll(scripts);
+        com.ygocraft.cards.pgd.PgdScripts.registerAll(scripts);
+        com.ygocraft.cards.mfc.MfcScripts.registerAll(scripts);
+        com.ygocraft.cards.dcr.DcrScripts.registerAll(scripts);
+        com.ygocraft.cards.ioc.IocScripts.registerAll(scripts);
+        com.ygocraft.cards.ast.AstScripts.registerAll(scripts);
+        int finished = 0;
+        for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
+            SplittableRandom rng = new SplittableRandom(seed);
+            DuelEngine engine = new DuelEngine(catalog, scripts, DuelConfig.STANDARD, seed);
+            engine.start(TestDecks.random(catalog, scripts, rng), TestDecks.random(catalog, scripts, rng), (int) (seed % 2));
+            int actions = 0;
+            try {
+                while (!engine.state().isOver() && actions < 6000) {
+                    int p = engine.pendingDecision().player();
+                    SubmitResult r = engine.submit(p, SimpleBot.choose(engine, p));
+                    if (!r.accepted()) r = engine.submit(p, new Action.NextPhase());
+                    if (!r.accepted()) r = engine.submit(p, new Action.Pass());
+                    assertTrue(r.accepted(), "le bot ne doit jamais rester bloqué (seed " + seed + ", " + engine.pendingDecision() + ")");
+                    actions++;
+                }
+            } catch (RuntimeException ex) {
+                throw new AssertionError("erreur moteur (seed " + seed + ", action " + actions + ") : " + ex + " @ "
+                        + java.util.Arrays.stream(ex.getStackTrace()).limit(6).map(Object::toString).toList(), ex);
+            }
+            if (engine.state().isOver()) finished++;
+        }
+        assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
+    }
 }

@@ -874,5 +874,8 @@
   "ygocraft.option.lp_10000": "10000 LP",
   "ygocraft.select.flip_face_down": "Choose a monster to flip face-down",
   "ygocraft.ui.action.activate.controller#position": "Change position",
-  "ygocraft.ui.action.activate.controller#control": "Take control"
+  "ygocraft.ui.action.activate.controller#control": "Take control",
+  "ygocraft.select.judgment": "Light of Judgment: choose an effect",
+  "ygocraft.option.judgment_hand": "Look at your opponent's hand and discard 1 card",
+  "ygocraft.option.judgment_field": "Send 1 card your opponent controls to the GY"
 }

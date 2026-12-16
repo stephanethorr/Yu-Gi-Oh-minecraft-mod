@@ -22,7 +22,30 @@ public final class MaterialRules {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         List<Long> named = fusion.monster().namedMaterials();
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
-        return multiset(named).equals(multiset(materials.stream().map(CardData::id).toList()));
+        // « substitute for any 1 Fusion Material » (King of the Swamp) : remplace n'importe quel nom, les autres matériels restent exacts
+        java.util.List<Long> need = new ArrayList<>(named);
+        int substitutes = 0, real = 0;
+        for (CardData m : materials) {
+            if (substitute(m)) substitutes++;
+            else if (need.remove(Long.valueOf(m.id()))) real++;
+            else return false;
+        }
+        return need.size() == substitutes && (substitutes == 0 || real > 0);
+    }
+
+    /** Ce monstre peut remplacer 1 Matériel Fusion nommé (texte « substitute for any 1 Fusion Material »). */
+    public static boolean substitute(CardData m) {
+        return m.isMonster() && m.text().contains("substitute for any 1 Fusion Material");
+    }
+
+    /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
+    public static boolean fusionPossible(CardData fusion, List<CardData> available) {
+        if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
+        List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
+        if (need.isEmpty()) return false;
+        int spare = 0;
+        for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c)) spare++;
+        return need.size() <= spare && need.size() < fusion.monster().namedMaterials().size();
     }
 
     /**

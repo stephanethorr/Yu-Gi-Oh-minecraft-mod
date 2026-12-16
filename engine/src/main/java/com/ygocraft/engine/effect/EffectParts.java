@@ -451,7 +451,15 @@ public final class EffectParts {
         /** son contrôleur ne paie pas de Life Points pour ACTIVER une Magie (Spell Economics) ; filtre non utilisé */
         SPELLS_FREE_OF_LP_COST,
         /** l'adversaire du contrôleur ne pioche que pendant les Draw Phases (Protector of the Sanctuary) ; filtre non utilisé */
-        OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE
+        OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE,
+        /** les monstres concernés détruits au combat sont mélangés dans le Deck de leur propriétaire au lieu d'aller au Cimetière (Grave Protector) */
+        BATTLE_VICTIMS_SHUFFLED_INTO_DECK,
+        /** les effets activés depuis le Cimetière, ou qui ciblent une carte du Cimetière, sont annulés à leur résolution (The End of Anubis) ; filtre non utilisé */
+        NEGATE_GRAVEYARD_EFFECTS,
+        /** règle du monstre porteur : il compte comme 2 Sacrifices pour l'Invocation par Sacrifice d'un monstre concerné (filtre testé sur ce monstre) (Double Coston) */
+        DOUBLE_TRIBUTE,
+        /** le monstre concerné (Jinzo) n'annule pas les Pièges de son contrôleur (Amplifier) ; filtre testé sur le monstre qui annule */
+        DOES_NOT_NEGATE_OWN_TRAPS
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

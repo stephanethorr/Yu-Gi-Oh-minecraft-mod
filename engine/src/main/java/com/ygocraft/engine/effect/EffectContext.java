@@ -193,6 +193,28 @@ public interface EffectContext {
 
     /** Montre une carte aux deux joueurs (information publique : événement {@code CardRevealed}). */
     void reveal(CardInstance c);
+
+    /**
+     * « Excavate the top N cards of your Deck » : les montre aux deux joueurs et les rend, dessus d'abord ; elles restent dans le
+     * Deck. Appeler AVANT toute mutation mais APRÈS les {@code select()} (montrer est une modification du duel).
+     */
+    default List<CardInstance> excavate(int player, int n) {
+        List<CardInstance> top = state().player(player).deck().stream().limit(n).toList();
+        top.forEach(this::reveal);
+        return top;
+    }
+
+    /**
+     * « Excavate cards from the top of your Deck until you excavate a card that {@code stop} accepts » : les cartes excavées, la
+     * dernière étant celle qui convient. Sans carte qui convienne : tout le Deck est montré et la liste est vide.
+     */
+    default List<CardInstance> excavateUntil(int player, java.util.function.Predicate<CardInstance> stop) {
+        List<CardInstance> deck = state().player(player).deck();
+        int hit = 0;
+        while (hit < deck.size() && !stop.test(deck.get(hit))) hit++;
+        if (hit == deck.size()) { deck.forEach(this::reveal); return List.of(); }
+        return excavate(player, hit + 1);
+    }
     void draw(int player, int count);
     void inflictDamage(int player, int amount);
     void gainLifePoints(int player, int amount);

@@ -874,5 +874,8 @@
   "ygocraft.option.lp_10000": "10000 PV",
   "ygocraft.select.flip_face_down": "Choisis un monstre à retourner face verso",
   "ygocraft.ui.action.activate.controller#position": "Changer position",
-  "ygocraft.ui.action.activate.controller#control": "Prendre contrôle"
+  "ygocraft.ui.action.activate.controller#control": "Prendre contrôle",
+  "ygocraft.select.judgment": "Light of Judgment : choisis un effet",
+  "ygocraft.option.judgment_hand": "Regarder la main de l'adversaire et en défausser 1 carte",
+  "ygocraft.option.judgment_field": "Envoyer 1 carte que l'adversaire contrôle au Cimetière"
 }

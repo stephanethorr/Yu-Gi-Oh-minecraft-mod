@@ -66,6 +66,10 @@ Lis `CLAUDE.md` en entier (court).
 - Magie/Piège IOC : `IocScripts.spell(id, cond, ciblage, résolution)` ; coûts `IocScripts.tributeCost(filtre)` / `banishFromGraveyardCost(n, filtre)` ; `IocScripts.isEnd(ctx, e, joueur)` pour un déclencheur d'End Phase.
   Test d'un déclencheur d'End/Standby : `advanceTo` REFUSE les déclencheurs optionnels ; avance à la main jusqu'à la phase puis `PgdBatchDTest.fire` (modèle : `IocBatchD2Test.toEnd`, `IocBatchETest.toTrigger`).
   Une `Select` répond avec des UID de cartes (pas des index) ; l'ordre est : coût, `passAll()`, puis questions de résolution. Les decks de `RealDuel` sont pleins de Beaver Warrior (Bête-Guerrier) : désigne toujours la carte voulue.
+- Trouver le type d'une carte avant de la tester : `kind`/`spell_type`/`trap_type` dans `cards/<set>.json` (Ninjitsu, Human-Wave = Pièges Continus → `d.setCard`, pas `d.hand`). Un Piège à jouer pendant le tour adverse : `d.toBattle(2)` + `DeclareAttack(x, DeclareAttack.DIRECT)` ouvre la fenêtre.
+- Carte qui doit détruire/retrouver « ce monstre-là » quand elle part : `ctx.setCardCounter(monstre, "clé", source.uid + 1)` à la résolution, puis un `TRIGGER` « source quitte le Terrain » qui cherche les monstres portant ce compteur (Ninjitsu, Amplifier ; `+ 1` car le compteur par défaut vaut 0).
+- Excavation : `ctx.excavate(joueur, n)` / `ctx.excavateUntil(joueur, filtre)` (montrent les cartes ; à appeler APRÈS les `select`, voir Monster Gate / Enchanting Fitting Room dans `AstScriptsK`).
+- Règles moteur à drapeau (une `RestrictionKind` par règle, jamais un test sur le nom d'une carte) : `DOUBLE_TRIBUTE`, `BATTLE_VICTIMS_SHUFFLED_INTO_DECK`, `NEGATE_GRAVEYARD_EFFECTS`, `DOES_NOT_NEGATE_OWN_TRAPS`, substitut de Fusion = `MaterialRules.substitute` (d'après le texte).
 - Nouvelle extension, fin de lot : vérifier avec `ids absents` : `grep -o '[0-9]\+L' docs/worklists/<set>.md | sort -u` contre `grep -rho '[0-9]\+L' engine/.../cards/<set>/`.
 
 ## 4. Vérifier avant de pousser
@@ -98,10 +102,7 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 
 ## 7. Astuces apprises (session 2026-12-16)
 
-- Session cloud sans Gradle ni Maven : `apt-get update && apt-get install -y openjdk-25-jdk-headless junit5`, puis `javac --release 25`
-  sur `engine/src/main` + `core/src/main` (Gson : `/opt/gradle-*/lib/gson-*.jar`), tests compilés avec
-  `/usr/share/java/junit-platform-console-standalone.jar` ; lancer depuis `core/` (chemins relatifs `../mod/...`).
-  `--select-class` pour un test, `--scan-classpath` pour tout (~15-25 min, en arrière-plan).
+- Session cloud sans Gradle ni Maven : `tools/local-test.sh --select-class <classe>` (voir l'en-tête du script : apt JDK 25 + junit5 ; ~9 s ; `--scan-classpath` = tout, ~25 min, en arrière-plan).
 - Les noms de cartes se vérifient dans `docs/worklists/<set>.md` (identifiant + texte) ; les cartes déjà scriptées se trouvent en
   cherchant l'identifiant `123L` dans `engine/src/main/java/com/ygocraft/cards`.
 - Tests : `d.settle()` répond tout seul aux questions (min de cartes, 1er choix) et refuse les déclencheurs optionnels ; pour un

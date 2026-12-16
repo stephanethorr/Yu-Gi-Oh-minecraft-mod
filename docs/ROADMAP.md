@@ -9,17 +9,14 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : 24i AST en cours — 80/101 cartes scriptées (lots A–I : `engine/.../cards/ast/AstScripts{A..I}.java`,
-              tests `AstBatch{A..I}Test`). Lot I (Talismans, Sanctuary in the Sky, Dust Barrier, Spell Economics, Protector) NON poussé
-              avant la CI : vérifier la CI de main. Reste 21 cartes (`docs/worklists/ast.md` moins `cards/ast/`) : Weapon Change, Blessings of
-              the Nile, « 7 », Amplifier, Monster Gate + Enchanting Fitting Room (excavation : primitive à créer), Ninjitsu Art of
-              Transformation, Human-Wave Tactics, Dora of Fate, Light of Judgment, The End of Anubis, The Unhappy Girl, Grave Protector
-              (primitive « détruit au combat → Deck »), Double Coston, King of the Swamp, The Kick Man, Agents Saturn/Mercury/Venus/Mars,
-              Archlord Zerato, Mazera DeVille. Ensuite : `AstScriptCoverageTest` (modèle `IocScriptCoverageTest`), fuzz AST dans
-              `FocusFuzzTest`, bots AST dans `LobDataAndBotTest`. Pièges : nouvelle clé de prompt/option/libellé multi-effet = ajouter
-              en_us + fr_fr ; tout effet détruisant/défaussant doit déclarer `threatensMonsters/destroysSpellTraps/makesDiscard` ;
+        - [ ] REPRISE (2026-12-16) : 24i AST FINI et poussé (101/101 cartes, lots A–M : `engine/.../cards/ast/AstScripts{A..M}.java`, tests
+              `AstBatch{A..M}Test`, `AstScriptCoverageTest`, fuzz et 50 duels de bots AST). Premier geste : vérifier la CI de main
+              (`gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/actions/runs?branch=main`) ; si elle est verte, SUPPRIMER `docs/worklists/ast.md`,
+              la ligne « 24i » ci-dessous et ce paragraphe, puis démarrer 24j (SOD : `gradle :tools:worklist --args="--set SOD --scaffold"`).
+              Si elle est rouge : corriger d'abord (le build de `mod/` n'existe qu'en CI). Pièges : nouvelle clé de prompt/option/libellé
+              multi-effet = ajouter en_us + fr_fr ; tout effet détruisant/défaussant doit déclarer `threatensMonsters/destroysSpellTraps/makesDiscard` ;
               un déclencheur de Magie/Piège teste `zone().isOnField()`. Méthode : `docs/AGENT_START.md` §3 bis.
-        - [ ] 24i : Ancient Sanctuary (AST)
+        - [ ] 24i : Ancient Sanctuary (AST), en attente de CI verte
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
         lots) avec les scripts existants les plus proches (`fichier:ligne`) et le lien du script de référence EDOPro
@@ -46,6 +43,6 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 ## Journal
 
-- 2026-12-16 : DCR 24g-4a et 24g-4b-1 faits ; docs nettoyées (cases finies supprimées, historique dans git).
 - 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
 - 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.
+- 2026-12-16 : AST lots I (CI verte) puis J à M : 22 dernières cartes, `AstScriptCoverageTest`, fuzz et bots AST ; nouvelles règles moteur (voir CARD_FIDELITY, section AST).

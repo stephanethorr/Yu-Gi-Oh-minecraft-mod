@@ -333,13 +333,17 @@ public final class DuelEngine {
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
-        if (tributeUids.size() != required || new HashSet<>(tributeUids).size() != required) return E_TRIBUTES;
+        if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
+        int worth = 0;
         for (int t : tributeUids) {
             CardInstance tc = state.card(t);
             if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player || cannotBeTributed(tc, true)) return E_TRIBUTES;
+            worth += tributeWorth(tc, c);
         }
+        if (worth < required) return E_TRIBUTES;
+        for (int t : tributeUids) if (worth - tributeWorth(state.card(t), c) >= required) return E_TRIBUTES;   // Sacrifice superflu
         if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
-        if (!ps.roomForMonster(required)) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
+        if (!ps.roomForMonster(tributeUids.size())) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
         // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
         if (ps.freeMonsterZone() < 0 && tributeUids.stream().map(state::card)
                 .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
@@ -377,6 +381,15 @@ public final class DuelEngine {
             openResponseWindow("summon:" + c.uid);
         }
         return null;
+    }
+
+    /** Nombre de Sacrifices que ce monstre vaut pour l'Invocation par Sacrifice de {@code summoned} (2 pour Double Coston). */
+    private int tributeWorth(CardInstance tribute, CardInstance summoned) {
+        if (!tribute.isFaceUp() || effectsNegated(tribute)) return 1;
+        for (EffectDefinition e : effectsOf(tribute))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DOUBLE_TRIBUTE
+                    && e.restriction().affected().test(new Ctx(tribute, tribute.controller(), List.of()), summoned)) return 2;
+        return 1;
     }
 
     private String flipSummon(int player, int uid) {
@@ -711,7 +724,7 @@ public final class DuelEngine {
     private boolean canActivate(int player, CardInstance c, EffectDefinition e) {
         if (!e.type().isActivated() || e.type().isTriggerLike()) return false; // déclencheurs : via pendingTriggers
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
-        if (c.data.isTrap() && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return false;   // Jinzo
+        if (c.data.isTrap() && jinzoNegates(c)) return false;   // Jinzo
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
@@ -853,6 +866,7 @@ public final class DuelEngine {
         if (e.hardOncePerTurn()) hardOptUsed.add(player + ":" + c.data.id() + ":" + e.key());
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
+        activatingFromGraveyard = c.zone() == ZoneType.GRAVEYARD;                      // The End of Anubis : lieu d'ACTIVATION
         Ctx payCtx = new Ctx(c, player, targets).paying();
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
@@ -881,6 +895,8 @@ public final class DuelEngine {
                           int costValue, int damageAfterUse, boolean isTrigger, List<DuelEvent> costEvents) {
         ChainLink link = new ChainLink(state.chain().nextNumber(), c, e, player, e.speedFor(c.data), targetUids, incarnations);
         costValues.put(link.number(), costValue);
+        if (activatingFromGraveyard) graveyardLinks.add(link.number());
+        activatingFromGraveyard = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
@@ -992,6 +1008,8 @@ public final class DuelEngine {
     private final List<List<Integer>> activationAnswers = new ArrayList<>();   // réponses déjà données (coût, déclaration)
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
+    private boolean activatingFromGraveyard;
+    private final Set<Integer> graveyardLinks = new HashSet<>();   // n° de maillons activés depuis le Cimetière
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
     private final boolean[] noBattleDamage = new boolean[2];
@@ -1039,6 +1057,7 @@ public final class DuelEngine {
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && monsterEffectTargetsProtected(link)) effectNegated = true;   // Chaos Command Magician
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
         if (!fizzled && !effectNegated) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
@@ -1369,6 +1388,7 @@ public final class DuelEngine {
         events.add(new DuelEvent.ChainResolved());
         negatedLinks.clear();
         negatedEffectLinks.clear();
+        graveyardLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
         damageNegations.clear();
@@ -1715,7 +1735,9 @@ public final class DuelEngine {
             boolean negated = killer != null && victimNegatedBy(c, killer);
             boolean banished = killer != null && restricted(killer, EffectParts.RestrictionKind.BANISH_BATTLE_VICTIMS);   // Lesser Fiend
             BattlePosition lastPosition = c.position();
-            moveCard(c, banished ? ZoneType.BANISHED : ZoneType.GRAVEYARD, -1);
+            boolean toDeck = !banished && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
+            moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
+            if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
                 battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
             if (negated && c.zone() != ZoneType.DECK) negatedVictims.put(c.uid, c.incarnation());
@@ -2714,6 +2736,18 @@ public final class DuelEngine {
                 && restricted(t, EffectParts.RestrictionKind.NEGATE_TARGETING_MONSTER_EFFECTS);
     }
 
+    /** The End of Anubis : l'effet a été activé depuis le Cimetière, ou cible une carte qui s'y trouve encore. */
+    private boolean graveyardEffectNegated(ChainLink link) {
+        if (!ruleActive(EffectParts.RestrictionKind.NEGATE_GRAVEYARD_EFFECTS)) return false;
+        if (graveyardLinks.contains(link.number())) return true;
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = state.card(link.targetUids().get(i));
+            boolean same = link.targetIncarnations().size() <= i || (t != null && t.incarnation() == link.targetIncarnations().get(i));
+            if (t != null && same && t.zone() == ZoneType.GRAVEYARD) return true;
+        }
+        return false;
+    }
+
     private boolean targetsProtectedCard(ChainLink link) {
         CardInstance src = link.source();
         if (src.data.isMonster() || link.targetUids().isEmpty()) return false;
@@ -2994,7 +3028,7 @@ public final class DuelEngine {
     }
 
     private boolean trapsNegated(CardInstance trap) {
-        if (cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return true;      // Jinzo
+        if (jinzoNegates(trap)) return true;      // Jinzo
         return trap.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS
                 && negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_TRAPS);     // Metal Detector
     }
@@ -3051,6 +3085,30 @@ public final class DuelEngine {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.MAY_REDO_COIN_TOSSES) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Un monstre face recto (Jinzo) annule ce Piège. Amplifier : le monstre équipé n'annule pas les Pièges de son contrôleur
+     * (vérifié sans passer par {@link #restricted}, qui évalue les Pièges annulés : récursion).
+     */
+    private boolean jinzoNegates(CardInstance trap) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS
+                        && !(src.controller() == trap.controller() && amplified(src))) return true;
+        }
+        return false;
+    }
+
+    private boolean amplified(CardInstance monster) {
+        for (CardInstance q : state.allCards()) {
+            if (!q.zone().isOnField() || !q.isFaceUp()) continue;
+            for (EffectDefinition e : effectsOf(q))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DOES_NOT_NEGATE_OWN_TRAPS
+                        && e.restriction().affected().test(new Ctx(q, q.controller(), List.of()), monster)) return true;
         }
         return false;
     }
@@ -3620,7 +3678,7 @@ public final class DuelEngine {
 
         private EffectDefinition forcedEffect(CardInstance trap) {
             if (!trap.data.isTrap() || trap.isFaceUp() || prohibited(trap) || spellTrapsLocked()
-                    || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_TRAPS)) return null;
+                    || jinzoNegates(trap)) return null;
             for (EffectDefinition e : effectsOf(trap)) {
                 if (e.type() != EffectType.CARD_ACTIVATION) continue;
                 Ctx tctx = new Ctx(trap, trap.controller(), List.of());
