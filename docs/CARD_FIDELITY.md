@@ -902,9 +902,9 @@ Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitive
 - **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
 - **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
 
-### Soul of the Duelist — lot A (24j)
+### Soul of the Duelist — lots A et B (24j)
 
-14 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
+25 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
 un kill), `startOfDamageStepDestroy`, `quotedNames` (cartes « listées dans le texte ») ; moteur : `NO_NORMAL_SUMMON` porté par la carte
 elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
@@ -915,6 +915,10 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Coût « envoyer 1 monstre de la main », valeur = ATK + 1 (0 = pas encore payé), cible après le coût | Armed Dragon LV5/LV7 |
 | Mémoire après changement de zone (`previousCardCounter`) | Dark Mimic LV3 (2 cartes si Invoqué par LV1) |
 | Début de Damage Step : détruire le défenseur face verso / face recto | Mystic Swordsman LV2/LV4, Ninja Grandmaster Sasuke |
+| Recruteur par Type (≤ 1500 ATK, `SodScriptsB.raceRecruiter`) | Masked Dragon, Howling Insect |
+| FLIP sans cible, choix à la résolution (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
+| Plus haute ATK en Attaque (égalité : au choix) | Hammer Shot |
+| « X cannot attack the turn you activate » = `restrictUntilEndOfTurn(CANNOT_ATTACK, …)` | Inferno Fire Blast |
 
 Écarts connus (SOD) :
 

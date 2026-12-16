@@ -91,6 +91,7 @@ Lis `CLAUDE.md` en entier (court).
 - Une carte qui reste sur le Terrain jusqu'à ce que son script la retire utilise `keepOnFieldWithCount` (compteur affiché juste), jamais un faux nombre de tours.
 - Les tests qui parcourent des fichiers doivent être indépendants de l'ordre de lecture (la CI ne lit pas dans le même ordre).
 - Les noms d'API Minecraft 26.3 ne se devinent pas : vérifie dans le dépôt.
+- Le nom d'une carte dans un texte n'est pas toujours celui des données (« Red-Eyes B. Dragon » = `Red-Eyes Black Dragon`) : vérifie dans `cards/*.json`.
 - Une ligne de texte de lang trop longue fait échouer `EffectLabelsTest` (16 caractères max pour un libellé multi-effets).
 - Le quota d'artefacts GitHub peut être plein : son échec seul n'est pas un échec du mod (la CI ignore désormais ces étapes).
 - Un test client (`DuelScreenClientTest`) vérifie les débordements : un texte qui peut être long doit être raccourci.

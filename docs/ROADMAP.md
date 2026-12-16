@@ -9,8 +9,8 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : 24j SOD lot A poussé (famille LV, 14/53). Premier geste : vérifier la CI de main, puis lot B
-              (worklist `docs/worklists/sod.md` ; groupes restants : stats continues, main/pioche, recrutement/Invocation, divers).
+        - [ ] REPRISE (2026-12-16) : 24j SOD lots A et B poussés (LV, recruteurs, FLIP, destructions : 25/53). Premier geste : vérifier la CI de main, puis lot B
+              (worklist `docs/worklists/sod.md` ; groupes restants : stats continues, main/pioche, Invocation (Malice Doll, Two-Man Cell, Big Wave, Angler/Trojan), Pièges divers).
               Baisser `SodScriptCoverageTest.STILL_TO_SCRIPT` à chaque lot. Local : `tools/local-test.sh` (Windows : voir son en-tête).
         - [ ] 24j : Soul of the Duelist (SOD)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
@@ -40,5 +40,5 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 - 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
 - 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.
-- 2026-12-16 : SOD importée ; lot A (LV, Sasuke, Level Up!, Graveyard 4th Dim.), fuzz et bots SOD ; pièce : Face = creeper du propriétaire.
+- 2026-12-16 : fusion de `fidelity/travail` dans main (1 conflit de doc). SOD importée ; lots A (LV, Sasuke, Level Up!, Graveyard 4th Dim.) et B (recruteurs, FLIP, Hammer Shot…), fuzz et bots SOD ; pièce : Face = creeper du propriétaire.
 - 2026-12-16 : AST lots I (CI verte) puis J à M : 22 dernières cartes, `AstScriptCoverageTest`, fuzz et bots AST ; nouvelles règles moteur (voir CARD_FIDELITY, section AST).
