@@ -35,6 +35,21 @@ public final class AdminGrants {
         return ids;
     }
 
+    /**
+     * Comme {@link #cards(CardCatalog, String)}, mais sans les extensions pas encore entièrement scriptées
+     * ({@code incompleteSets}) : aucune de leurs cartes, sauf celles réimprimées dans une extension finie. Une extension
+     * finie mais verrouillée par la date est donnée quand même. @return vide si l'extension demandée est incomplète
+     */
+    public static Set<Long> cards(CardCatalog catalog, String setCode, Set<String> incompleteSets) {
+        boolean one = setCode != null && !setCode.isBlank();
+        Set<Long> ids = new LinkedHashSet<>();
+        for (var s : catalog.sets()) {
+            if (incompleteSets.contains(s.code()) || (one && !s.code().equalsIgnoreCase(setCode.trim()))) continue;
+            catalog.printingsInSet(s.code()).stream().map(CardPrinting::cardId).forEach(ids::add);
+        }
+        return ids;
+    }
+
     /** Codes des extensions (auto-complétion de la commande), en majuscules. */
     public static java.util.List<String> setCodes(CardCatalog catalog) {
         return catalog.sets().stream().map(s -> s.code().toUpperCase(Locale.ROOT)).sorted().distinct().toList();

@@ -837,5 +837,6 @@
   "ygocraft.option.dice_keep_4": "Garder le 4",
   "ygocraft.option.dice_keep_5": "Garder le 5",
   "ygocraft.option.dice_keep_6": "Garder le 6",
-  "ygocraft.select.send_equip_cost": "Envoyez 1 Magie d'Équipement équipée à cette carte au Cimetière"
+  "ygocraft.select.send_equip_cost": "Envoyez 1 Magie d'Équipement équipée à cette carte au Cimetière",
+  "ygocraft.admin.error.set_incomplete": "Cette extension n'est pas encore entièrement scriptée : aucune carte donnée."
 }

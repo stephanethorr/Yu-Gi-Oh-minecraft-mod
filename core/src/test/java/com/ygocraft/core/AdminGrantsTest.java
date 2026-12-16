@@ -41,6 +41,15 @@ class AdminGrantsTest {
     }
 
     @Test
+    void unfinishedSetsGiveNothing() throws Exception {
+        InMemoryCardCatalog catalog = LobDataAndBotTest.loadLob();
+        assertEquals(AdminGrants.cards(catalog, null), AdminGrants.cards(catalog, null, Set.of()), "tout est fini : tout");
+        assertTrue(AdminGrants.cards(catalog, null, Set.of("LOB")).isEmpty(), "LOB pas finie : aucune de ses cartes");
+        assertTrue(AdminGrants.cards(catalog, "lob", Set.of("LOB")).isEmpty());
+        assertEquals(AdminGrants.cards(catalog, "lob"), AdminGrants.cards(catalog, "lob", Set.of("XYZ")), "une autre extension pas finie ne change rien");
+    }
+
+    @Test
     void aSingleSetCanBeTargetedAndCodesAreSuggested() throws Exception {
         InMemoryCardCatalog catalog = LobDataAndBotTest.loadLob();
         assertEquals(List.of("LOB"), AdminGrants.setCodes(catalog));

@@ -150,7 +150,10 @@ public final class YgoCommands {
     }
 
     private static int giveCards(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, String set) {
-        var ids = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), set);
+        var incomplete = com.ygocraft.mod.data.CardDataReloader.incompleteSets();
+        if (set != null && incomplete.stream().anyMatch(s -> s.equalsIgnoreCase(set.trim())))
+            return reply(src, "ygocraft.admin.error.set_incomplete");          // pas encore entièrement scriptée
+        var ids = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), set, incomplete);
         if (ids.isEmpty()) return reply(src, "ygocraft.admin.error.unknown_set");
         int done = 0;
         for (ServerPlayer target : targets) {
