@@ -871,5 +871,8 @@
   "ygocraft.option.lp_7000": "7000 LP",
   "ygocraft.option.lp_8000": "8000 LP",
   "ygocraft.option.lp_9000": "9000 LP",
-  "ygocraft.option.lp_10000": "10000 LP"
+  "ygocraft.option.lp_10000": "10000 LP",
+  "ygocraft.select.flip_face_down": "Choose a monster to flip face-down",
+  "ygocraft.ui.action.activate.controller#position": "Change position",
+  "ygocraft.ui.action.activate.controller#control": "Take control"
 }

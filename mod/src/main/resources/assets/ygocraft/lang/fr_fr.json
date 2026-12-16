@@ -871,5 +871,8 @@
   "ygocraft.option.lp_7000": "7000 PV",
   "ygocraft.option.lp_8000": "8000 PV",
   "ygocraft.option.lp_9000": "9000 PV",
-  "ygocraft.option.lp_10000": "10000 PV"
+  "ygocraft.option.lp_10000": "10000 PV",
+  "ygocraft.select.flip_face_down": "Choisis un monstre à retourner face verso",
+  "ygocraft.ui.action.activate.controller#position": "Changer position",
+  "ygocraft.ui.action.activate.controller#control": "Prendre contrôle"
 }
