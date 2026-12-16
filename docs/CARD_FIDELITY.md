@@ -811,7 +811,6 @@ Choix et écarts connus (DCR, lot B-bis) :
 
 - **Dice Re-Roll** : la relance n'est proposée que pour un dé lancé avant tout autre changement du Duel dans l'effet
   (le 2e dé de Dice Jar, par exemple, ne peut pas être relancé).
-- **Skill Drain** : un monstre aussi annulé pour une autre raison peut encore activer son effet.
 - **Judgment of Anubis** : seules les Magies déclarées `destroysSpellTraps` la déclenchent (Heavy Storm, Mystical Space
   Typhoon, A Wingbeat of Giant Dragon, Stamping Destruction, Nobleman of Extermination, Burning Land avec une Magie de
   Terrain, Remove Trap).
