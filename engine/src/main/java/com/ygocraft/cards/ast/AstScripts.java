@@ -28,6 +28,7 @@ public final class AstScripts {
         AstScriptsE.register(r);
         AstScriptsF.register(r);
         AstScriptsG.register(r);
+        AstScriptsH.register(r);
     }
 
     /** Enregistre le script et le déclare « fait » (couverture). */

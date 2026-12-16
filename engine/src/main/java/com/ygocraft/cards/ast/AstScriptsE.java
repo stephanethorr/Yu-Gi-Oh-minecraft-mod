@@ -118,7 +118,7 @@ public final class AstScriptsE {
     /** « 1000 », « 2000 », … jusqu'à ce que vos LP soient épuisés (au plus 10 000 : les décors des duels ne vont pas plus loin). */
     private static List<String> amounts(int lp) {
         List<String> l = new ArrayList<>();
-        for (int a = 1000; a < lp && a <= 10_000; a += 1000) l.add(String.valueOf(a));
+        for (int a = 1000; a < lp && a <= 10_000; a += 1000) l.add("ygocraft.option.lp_" + a);
         return l;
     }
 

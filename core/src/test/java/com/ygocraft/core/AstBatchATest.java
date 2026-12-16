@@ -188,7 +188,7 @@ class AstBatchATest {
         CardInstance c = d.hand("Mystik Wok", 0);
         started(d).activate(0, c);
         d.ok(0, new Action.Select(java.util.List.of(m.uid)));
-        PgdBatchATest.option(d, "def");
+        PgdBatchATest.option(d, "ygocraft.option.def");
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, m.zone());
         assertEquals(8000 + 2000, d.lp(0));

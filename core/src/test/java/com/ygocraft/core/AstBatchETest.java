@@ -52,7 +52,7 @@ class AstBatchETest {
         d.advanceTo(1, Phase.MAIN1);
         CardInstance wall = d.setCard("Wall of Revealing Light", 0);
         d.activate(0, wall);
-        PgdBatchATest.option(d, "2000");
+        PgdBatchATest.option(d, "ygocraft.option.lp_2000");
         d.settle();
         assertEquals(8000 - 2000, d.lp(0));
         d.advanceTo(2, Phase.MAIN1);

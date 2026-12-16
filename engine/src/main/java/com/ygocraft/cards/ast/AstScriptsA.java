@@ -121,7 +121,7 @@ public final class AstScriptsA {
                             ctx.setCardCounter(ctx.source(), "wok_atk", ctx.effectiveAtk(chosen.getFirst()));
                             ctx.setCardCounter(ctx.source(), "wok_def", ctx.effectiveDef(chosen.getFirst()));
                             ctx.tribute(chosen.getFirst());
-                        }), "ygocraft.select.atk_or_def", ctx -> List.of("atk", "def")))
+                        }), "ygocraft.select.atk_or_def", ctx -> List.of("ygocraft.option.atk", "ygocraft.option.def")))
                 .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), ctx.cardCounter(ctx.source(), ctx.costValue() == 0 ? "wok_atk" : "wok_def")))
                 .build()).recoversLp("activate", DamageThreat.CONTROLLER));
 
