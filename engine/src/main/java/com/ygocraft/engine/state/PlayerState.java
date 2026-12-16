@@ -103,7 +103,16 @@ public final class PlayerState {
     public void setMonsterCap(java.util.function.IntSupplier cap) { monsterCap = cap; }
 
     /** Ce joueur peut-il placer un monstre de plus sur son Terrain, {@code leaving} de ses monstres l'ayant quitté avant ? */
-    public boolean roomForMonster(int leaving) { return monsters().size() - leaving < monsterCap.getAsInt(); }
+    public boolean roomForMonster(int leaving) {
+        return monsters().size() - leaving < monsterCap.getAsInt() && cardsOnField() - leaving < fieldCap.getAsInt();
+    }
+
+    /** Nombre maximal de cartes (monstres + Magies/Pièges) que ce joueur peut avoir sur le Terrain (Spatial Collapse) ; posé par le moteur. */
+    private java.util.function.IntSupplier fieldCap = () -> Integer.MAX_VALUE;
+
+    public void setFieldCap(java.util.function.IntSupplier cap) { fieldCap = cap; }
+
+    public int cardsOnField() { return monsters().size() + spellTraps().size(); }
 
     /** Première zone Monstre PRINCIPALE libre (-1 si aucune, ou si ce joueur ne peut plus placer de monstre). */
     public int freeMonsterZone() { return roomForMonster(0) ? freeMonsterZoneUncapped() : -1; }
@@ -127,7 +136,7 @@ public final class PlayerState {
         return out;
     }
 
-    public int freeSpellTrapZone() { return firstNull(spellTrapZones); }
+    public int freeSpellTrapZone() { return cardsOnField() >= fieldCap.getAsInt() ? -1 : firstNull(spellTrapZones); }
 
     private static int firstNull(CardInstance[] zones) {
         for (int i = 0; i < zones.length; i++) if (zones[i] == null) return i;

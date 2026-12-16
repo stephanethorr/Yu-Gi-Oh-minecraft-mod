@@ -223,4 +223,85 @@ class IocBatchD2Test {
         assertEquals(ZoneType.MONSTER_ZONE, plane.zone());
         assertEquals(BattlePosition.FACE_UP_ATTACK, plane.position());
     }
+
+    @Test
+    void goraTurtleIgnoresSpellsThatTargetIt() {
+        RealDuel d = new RealDuel();
+        CardInstance gora = d.monster("Gora Turtle of Illusion", 0);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Block Attack", 1), gora);
+        d.settle();
+        assertEquals(BattlePosition.FACE_UP_ATTACK, gora.position(), "l'effet de la Magie est annulé");
+    }
+
+    @Test
+    void insectPrincessForcesOpposingInsectsToAttackPosition() {
+        RealDuel d = new RealDuel();
+        d.monster("Insect Princess", 0);
+        CardInstance bug = d.monster("Neo Bug", 1, BattlePosition.FACE_UP_DEFENSE);
+        d.advanceTo(1, Phase.MAIN1);
+        d.advanceTo(2, Phase.MAIN1);
+        assertEquals(BattlePosition.FACE_UP_ATTACK, bug.position());
+    }
+
+    @Test
+    void balloonLizardBurstsOnItsOwnControllerWhenHeDestroysIt() {
+        RealDuel d = new RealDuel();
+        d.monster("Balloon Lizard", 0);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        int lost = 8000 - d.lp(0);
+        assertTrue(lost >= 400 && lost % 400 == 0, "400 par compteur : " + lost);
+        assertEquals(8000, d.lp(1));
+    }
+
+    @Test
+    void spiritOfThePotOfGreedDrawsOneMoreCardForAnyPotOfGreed() {
+        RealDuel d = new RealDuel();
+        d.monster("Spirit of the Pot of Greed", 0);
+        CardInstance pot = d.hand("Pot of Greed", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        int hand = d.e.state().player(0).hand().size();
+        d.activate(0, pot);
+        d.settle();
+        assertEquals(hand - 1 + 3, d.e.state().player(0).hand().size(), "Pot of Greed : 2 + 1");
+    }
+
+    @Test
+    void darkMagicianOfChaosBanishesWhatItKillsAndItselfWhenDestroyed() {
+        RealDuel d = new RealDuel();
+        CardInstance dm = d.monster("Dark Magician of Chaos", 0);
+        CardInstance foe = d.monster("Beaver Warrior", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(dm.uid, foe.uid));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, foe.zone());
+        d.advanceTo(3, Phase.MAIN2);
+        d.activate(0, d.hand("Dark Hole", 0));
+        d.settle();
+        assertEquals(ZoneType.BANISHED, dm.zone());
+    }
+
+    @Test
+    void darkMagicianOfChaosRecoversASpellAtTheEndPhaseOfItsSummon() {
+        RealDuel d = new RealDuel();
+        CardInstance dark = d.monster("Dark Magician", 0);
+        CardInstance chaos = d.deck("Dark Magician of Chaos", 0);
+        CardInstance spell = d.grave("Raigeki", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, d.hand("Dedication through Light and Darkness", 0));
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, chaos.zone());
+        for (int i = 0; i < 100 && d.e.state().phase() != Phase.END; i++) {
+            if (d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.OpenGameState) d.ok(0, new Action.NextPhase());
+            else d.settleOneForTest();
+        }
+        CardInstance now = d.where(0, ZoneType.MONSTER_ZONE, c -> c.data.name().equals("Dark Magician of Chaos")).getFirst();
+        PgdBatchDTest.fire(d, now, "recover", d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().equals("Raigeki")).getFirst());
+        d.passAll();
+        d.settle();
+        assertEquals(1, d.where(0, ZoneType.HAND, c -> c.data.name().equals("Raigeki")).size());
+    }
 }

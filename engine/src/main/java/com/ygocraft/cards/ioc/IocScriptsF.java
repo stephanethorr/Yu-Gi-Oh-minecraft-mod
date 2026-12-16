@@ -77,6 +77,12 @@ public final class IocScriptsF {
                 EffectDefinition.builder("dna", EffectType.CONTINUOUS).restriction(RestrictionKind.BECOMES_DECLARED_ATTRIBUTE,
                         (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()).build())));
 
+        // Spatial Collapse — You can only activate this card if both you and your opponent each have 5 or less cards on the field.
+        // The maximum number of cards that each player can have on the field is 5.
+        add(r, new SimpleScript(20644748L, List.of(
+                act().condition(ctx -> ctx.state().player(0).cardsOnField() <= 5 && ctx.state().player(1).cardsOnField() <= 5).build(),
+                EffectDefinition.builder("cap", EffectType.CONTINUOUS).restriction(RestrictionKind.MAX_FIVE_CARDS_ON_FIELD, (ctx, c) -> false).build())));
+
         // Robbin' Zombie — If your monster inflicts battle damage to your opponent: Send the top card of their Deck to the GY.
         add(r, new SimpleScript(83258273L, List.of(act().build(),
                 EffectDefinition.builder("zombie", EffectType.TRIGGER)

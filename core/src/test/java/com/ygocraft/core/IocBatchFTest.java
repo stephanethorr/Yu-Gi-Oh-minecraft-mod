@@ -274,4 +274,17 @@ class IocBatchFTest {
         assertInstanceOf(PendingDecision.DuelOver.class, d.decision());
         assertEquals(2, ((PendingDecision.DuelOver) d.decision()).winner(), "match nul");
     }
+
+    @Test
+    void spatialCollapseCapsEachFieldAtFiveCards() {
+        RealDuel d = new RealDuel();
+        for (int i = 0; i < 4; i++) d.monster("Beaver Warrior", 0);
+        CardInstance extra = d.hand("Gemini Elf", 0);
+        CardInstance collapse = d.setCard("Spatial Collapse", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        assertTrue(d.canUse(0, collapse), "5 cartes chacun ou moins");
+        d.activate(0, collapse);
+        d.settle();
+        assertFalse(d.submit(0, new Action.NormalSummon(extra.uid, List.of())).accepted(), "6e carte refusée");
+    }
 }

@@ -140,13 +140,16 @@ public final class DuelEngine {
         this.config = config;
         this.state = new DuelState(config.startingLp());
         this.rng = new SplittableRandom(seed);
-        for (int p = 0; p < 2; p++) { int me = p; state.player(p).setMonsterCap(() -> monsterCap(me)); }
+        for (int p = 0; p < 2; p++) { int me = p; state.player(p).setMonsterCap(() -> monsterCap(me)); state.player(p).setFieldCap(this::fieldCap); }
     }
 
     /**
      * Kaiser Colosseum : nombre maximal de monstres de {@code player} après en avoir placé un — celui des monstres de
      * l'adversaire qui contrôle la carte face recto (non annulée), s'il en a au moins 1.
      */
+    /** Spatial Collapse : 5 cartes au plus par joueur sur le Terrain tant qu'une carte face recto (non annulée) porte la règle. */
+    private int fieldCap() { return ruleActive(EffectParts.RestrictionKind.MAX_FIVE_CARDS_ON_FIELD) ? 5 : Integer.MAX_VALUE; }
+
     private int monsterCap(int player) {
         PlayerState opp = state.player(DuelState.opponentOf(player));
         for (CardInstance src : opp.spellTraps()) {
