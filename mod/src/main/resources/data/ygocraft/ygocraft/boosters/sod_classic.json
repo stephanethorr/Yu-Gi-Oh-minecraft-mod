@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Soul of the Duelist — Booster"
+  },
+  "category": "classic",
+  "price": 100,
+  "sets": [
+    "SOD"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {}
+    }
+  ],
+  "cover_card": 13179332,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SOD.jpg"
+}

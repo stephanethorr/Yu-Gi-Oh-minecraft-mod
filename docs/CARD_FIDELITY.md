@@ -916,3 +916,22 @@ Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitive
 - **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
 - **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
 
+### Soul of the Duelist — lot A (24j)
+
+14 cartes sur 53 (`SodScriptCoverageTest.STILL_TO_SCRIPT`). Primitives : `SodScriptsA.lvUp` (évolution LV, Standby ou End Phase après
+un kill), `startOfDamageStepDestroy`, `quotedNames` (cartes « listées dans le texte ») ; moteur : `NO_NORMAL_SUMMON` porté par la carte
+elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
+
+| Mécanique | Cartes |
+|---|---|
+| Évolution LV au Standby / à l'End Phase après destruction au combat (Invocation correcte depuis main ou Deck) | Armed Dragon LV3/LV5, Horus LV4/LV6, Mystic Swordsman LV2/LV4, Dark Mimic LV1, Ultimate Insect LV1 |
+| « Must be Special Summoned by … » (`SPECIAL_SUMMONED_ONLY_PROPERLY`) ; Level Up! ignore les conditions | Horus LV8, Armed Dragon LV7 |
+| Coût « envoyer 1 monstre de la main », valeur = ATK + 1 (0 = pas encore payé), cible après le coût | Armed Dragon LV5/LV7 |
+| Mémoire après changement de zone (`previousCardCounter`) | Dark Mimic LV3 (2 cartes si Invoqué par LV1) |
+| Début de Damage Step : détruire le défenseur face verso / face recto | Mystic Swordsman LV2/LV4, Ninja Grandmaster Sasuke |
+
+Écarts connus (SOD) :
+
+- **Ultimate Insect LV1, Mystic Swordsman LV4** : leurs LV suivants (Ultimate Insect LV3, Mystic Swordsman LV6) sortent dans une extension plus tardive ; l'évolution n'est proposée qu'une fois la carte présente.
+- **Level Up! / Graveyard in the Fourth Dimension** : un monstre « LV » = nom contenant « LV » (pas de vraie archétype dans le moteur).
+

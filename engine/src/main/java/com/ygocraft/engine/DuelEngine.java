@@ -321,7 +321,8 @@ public final class DuelEngine {
         if (prohibited(c)) return E_PROHIBITED;
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
         if (summonLocked(player)) return E_SUMMON_FORBIDDEN;                     // Non Aggression Area (Pose comprise)
-        if (!set && restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)) return E_SUMMON_FORBIDDEN;   // Narrow Pass
+        if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
+                || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
         if (!set && !summonConditionMet(c, player)) return E_SUMMON_FORBIDDEN;     // Guardians (la Pose reste permise)
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())

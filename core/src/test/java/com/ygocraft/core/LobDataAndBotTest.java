@@ -449,10 +449,10 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Ancient Sanctuary (AST) ajoutée : 50 duels entre bots avec les 11 extensions, sans erreur moteur (étape 24i). */
+    /** Dernière extension ajoutée (SOD, 24j) : 50 duels entre bots avec les 12 extensions, sans erreur moteur. */
     @Test
-    void fiftyBotDuelsWithAstRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast");
+    void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
+        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod");
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -465,6 +465,7 @@ class LobDataAndBotTest {
         com.ygocraft.cards.dcr.DcrScripts.registerAll(scripts);
         com.ygocraft.cards.ioc.IocScripts.registerAll(scripts);
         com.ygocraft.cards.ast.AstScripts.registerAll(scripts);
+        com.ygocraft.cards.sod.SodScripts.registerAll(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
             SplittableRandom rng = new SplittableRandom(seed);
