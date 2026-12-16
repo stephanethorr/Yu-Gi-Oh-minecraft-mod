@@ -83,7 +83,7 @@ public final class AstScriptsJ {
                     if (e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && ctx.state().turnPlayer() == ctx.opponent())
                         ctx.setCardCounter(ctx.source(), "empty", ctx.state().player(ctx.controller()).hand().isEmpty() ? 1 : 0);
                 }).build(),
-                EffectDefinition.builder("wisdom", EffectType.TRIGGER)
+                EffectDefinition.builder("wisdom", EffectType.TRIGGER).drawsCards()
                         .when((ctx, e) -> phaseOf(ctx, e, Phase.STANDBY, ctx.controller()) && ctx.cardCounter(ctx.source(), "empty") == 1)
                         .resolve(ctx -> {
                             ctx.setCardCounter(ctx.source(), "empty", 0);

@@ -33,6 +33,12 @@ final class SodScriptsF {
     }
 
     static void register(CardScriptRegistry r) {
+        // Muko — Activate only when an effect of drawing card(s) is activated. Both players see the cards drawn by the effect
+        // and discard them all to the Graveyard.
+        add(r, SimpleScript.of(80863132L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.respondingTo() != null && ctx.respondingTo().effect().drawsCards())
+                .resolve(ctx -> { if (ctx.respondingTo() != null) ctx.discardDrawsOf(ctx.respondingTo()); }).build()));
+
         // Horus' Servant — Your opponent cannot target face-up "Horus the Black Flame Dragon" monsters with Spells, Traps, or
         // card effects.
         add(r, SimpleScript.of(9264485L, EffectDefinition.builder("servant", EffectType.CONTINUOUS)

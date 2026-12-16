@@ -247,7 +247,8 @@ class FocusFuzzTest {
         UNDECLARED_DISCARD.forEach(x -> sb.append("\n  défausse non déclarée (makesDiscard()) : ").append(x));
         UNDECLARED_MONSTER_DESTRUCTION.forEach(x -> sb.append("\n  destruction de monstre non déclarée (threatensMonsters()) : ").append(x));
         UNDECLARED_SPELLTRAP_DESTRUCTION.forEach(x -> sb.append("\n  destruction de Magie/Piège non déclarée (destroysSpellTraps()) : ").append(x));
-        assertTrue(UNDECLARED_SPELLTRAP_DESTRUCTION.isEmpty() && refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty()
+        UNDECLARED_DRAW.forEach(x -> sb.append("\n  pioche non déclarée (drawsCards()) : ").append(x));
+        assertTrue(UNDECLARED_DRAW.isEmpty() && UNDECLARED_SPELLTRAP_DESTRUCTION.isEmpty() && refused.isEmpty() && problems.isEmpty() && UNDECLARED_SPECIAL.isEmpty() && UNDECLARED_DAMAGE.isEmpty() && UNDECLARED_DISCARD.isEmpty()
                         && UNDECLARED_MONSTER_DESTRUCTION.isEmpty(),
                 "problèmes trouvés :" + sb);
         assertTrue(finished >= duels * 0.6, "duels terminés : " + finished + "/" + duels);
@@ -378,6 +379,9 @@ class FocusFuzzTest {
      */
     static final java.util.Set<String> UNDECLARED_DISCARD = new java.util.TreeSet<>();
 
+    /** Invariant de catégorie : un maillon dont la résolution fait piocher doit être déclaré {@code drawsCards()} (Muko). */
+    static final java.util.Set<String> UNDECLARED_DRAW = new java.util.TreeSet<>();
+
     /**
      * Invariant de catégorie : un maillon dont la résolution détruit un monstre du Terrain doit être déclaré
      * {@code threatensMonsters(…)} (sinon My Body as a Shield ne pourrait pas l'annuler). Ne comptent pas les monstres
@@ -408,12 +412,15 @@ class FocusFuzzTest {
         SubmitResult r = e.submit(p, a);
         if (!r.accepted()) return r;
         boolean discarded = false;                               // défausse pendant cette action, avant la fin d'un maillon
+        boolean drew = false;                                    // pioche pendant cette action, idem
         boolean monsterDestroyed = false;                        // monstre du Terrain détruit par un effet, idem
         java.util.Set<Integer> spellTrapsDestroyed = new java.util.HashSet<>();   // Magies / Pièges du Terrain détruits, idem
         java.util.Set<Integer> destroyedNow = new java.util.HashSet<>();
         java.util.Set<Integer> negated = new java.util.HashSet<>();    // maillons annulés : la destruction de leur source est la punition (dé d'Archfiend), pas leur effet
         for (var ev : r.events()) {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded) discarded = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDrawn) drew = true;
+            if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkAdded) drew = false;   // pioche normale avant la chaîne
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ActivationNegated n) negated.add(n.chainLink());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed x && !x.byBattle()) destroyedNow.add(x.uid());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
@@ -436,9 +443,13 @@ class FocusFuzzTest {
             }
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
-                if (discarded && link != null && !x.fizzled() && !declares(e, link, x, d -> d.makesDiscard(), true))
+                // une pioche défaussée par Muko est une défausse de ce maillon
+                if (discarded && link != null && !x.fizzled() && !declares(e, link, x, d -> d.makesDiscard() || d.drawsCards(), true))
                     UNDECLARED_DISCARD.add(name(e, x.uid()) + " [" + link[1] + "]");
                 discarded = false;
+                if (drew && link != null && !x.fizzled() && !declares(e, link, x, d -> d.drawsCards(), false))
+                    UNDECLARED_DRAW.add(name(e, x.uid()) + " [" + link[1] + "]");
+                drew = false;
             }
             switch (ev) {
                 case com.ygocraft.engine.event.DuelEvent.ChainLinkAdded x -> LINKS.put(x.number(), new Object[]{x.uid(), x.effectKey()});

@@ -685,6 +685,9 @@ public interface EffectContext {
     /** Trap of Board Eraser : {@code player} ne subit pas les dommages d'effet de ce maillon. */
     void negateDamage(com.ygocraft.engine.chain.ChainLink link, int player);
 
+    /** Muko : les cartes que ce maillon fera piocher sont montrées aux deux joueurs et défaussées. */
+    void discardDrawsOf(com.ygocraft.engine.chain.ChainLink link);
+
     /** Non Aggression Area : pendant son prochain tour, ce joueur ne peut ni Invoquer Normalement, ni Poser, ni Invoquer Spécialement. */
     void forbidSummonsDuringNextTurnOf(int player);
 

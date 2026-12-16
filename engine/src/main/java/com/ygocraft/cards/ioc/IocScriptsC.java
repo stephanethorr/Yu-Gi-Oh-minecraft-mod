@@ -64,7 +64,7 @@ public final class IocScriptsC {
 
         // Sasuke Samurai #3 — When this card inflicts Battle Damage to your opponent's Life Points, your opponent draws cards
         // until his/her hand has 7 cards.
-        add(r, SimpleScript.of(77379481L, EffectDefinition.builder("sasuke", EffectType.TRIGGER)
+        add(r, SimpleScript.of(77379481L, EffectDefinition.builder("sasuke", EffectType.TRIGGER).drawsCards()
                 .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
                 .resolve(ctx -> {
                     int missing = 7 - ctx.state().player(ctx.opponent()).hand().size();

@@ -119,9 +119,9 @@ public final class MrdScripts {
         // White Magical Hat : When this card inflicts Battle Damage to your opponent: they discard 1 random card.
         add(r, trigger(15150365L, MrdScripts::inflictsBattleDamage, ctx -> ctx.discardRandom(ctx.opponent(), 1)).makesDiscard("trigger"));
         // Masked Sorcerer : When this card inflicts Battle Damage to your opponent: draw 1 card.
-        add(r, trigger(10189126L, MrdScripts::inflictsBattleDamage, ctx -> ctx.draw(ctx.controller(), 1)));
+        add(r, trigger(10189126L, MrdScripts::inflictsBattleDamage, ctx -> ctx.draw(ctx.controller(), 1)).drawsCards("trigger"));
         // The Bistro Butcher : When this card inflicts Battle Damage to your opponent: your opponent draws 2 cards.
-        add(r, trigger(71107816L, MrdScripts::inflictsBattleDamage, ctx -> ctx.draw(ctx.opponent(), 2)));
+        add(r, trigger(71107816L, MrdScripts::inflictsBattleDamage, ctx -> ctx.draw(ctx.opponent(), 2)).drawsCards("trigger"));
         // Robbin' Goblin (Piège Continu) : Each time a monster you control inflicts Battle Damage to your opponent,
         // your opponent discards 1 random card.
         add(r, new SimpleScript(88279736L, List.of(

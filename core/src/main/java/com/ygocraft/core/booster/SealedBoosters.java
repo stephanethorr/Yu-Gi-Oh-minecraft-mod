@@ -41,7 +41,8 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dcr_classic", "Dark Crisis"),
             new Bundled("ygocraft:ioc_classic", "Invasion of Chaos"),
             new Bundled("ygocraft:ast_classic", "Ancient Sanctuary"),
-            new Bundled("ygocraft:sod_classic", "Soul of the Duelist"));
+            new Bundled("ygocraft:sod_classic", "Soul of the Duelist"),
+            new Bundled("ygocraft:rds_classic", "Rise of Destiny"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

@@ -28,7 +28,7 @@ public final class IocScriptsD {
         // Sacred Crane — If this card is Special Summoned: Draw 1 card.
         add(r, SimpleScript.of(30914564L, EffectDefinition.builder("crane", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.SPECIAL)
-                .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build()));
+                .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build()));
 
         // Crimson Ninja — FLIP: Target 1 Trap Card on the field; destroy that target. (Posée : révélée, détruite seulement si Piège.)
         add(r, SimpleScript.of(14618326L, EffectDefinition.builder("flip", EffectType.FLIP)

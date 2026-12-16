@@ -120,6 +120,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> trapShields = new HashMap<>();   // n° de maillon → joueur dont les Pièges sont protégés
     private final Map<Integer, Integer> damageRedirects = new HashMap<>(); // n° de maillon → joueur dont les dommages vont à l'adversaire (Barrel)
     private final Map<Integer, Integer> damageNegations = new HashMap<>(); // n° de maillon → joueur qui ne subit pas ses dommages (Board Eraser)
+    private final Set<Integer> drawDiscards = new HashSet<>();             // n° de maillon dont les pioches sont défaussées (Muko)
     private final List<int[]> summonLocks = new ArrayList<>();          // {joueur, tour d'activation, tour visé (-1 = pas commencé)}
     private final int[] normalSummonCount = new int[2];                 // Invocations Normales depuis le début du duel (Narrow Pass)
     private final Map<Integer, int[]> tempRaces = new HashMap<>();       // uid → {incarnation, Type, ordre, dernier tour} (D. Tribe)
@@ -1416,6 +1417,7 @@ public final class DuelEngine {
         trapShields.clear();
         damageRedirects.clear();
         damageNegations.clear();
+        drawDiscards.clear();
         costValues.clear();
         recentEvents = List.copyOf(events);
         checkStateBased();
@@ -4174,11 +4176,16 @@ public final class DuelEngine {
             for (int i = 0; i < count; i++) {
                 int from = events.size();
                 boolean drawn = DuelEngine.this.draw(player);
-                for (DuelEvent ev : events.subList(Math.min(from, events.size()), events.size()))
+                for (DuelEvent ev : List.copyOf(events.subList(Math.min(from, events.size()), events.size())))
                     if (ev instanceof DuelEvent.CardDrawn cd) {
                         effectDraws.add(ev);
                         if (effectDrawTurn[cd.player()] != state.turnNumber()) { effectDrawTurn[cd.player()] = state.turnNumber(); effectDrawCount[cd.player()] = 0; }
                         effectDrawCount[cd.player()]++;
+                        if (resolving != null && drawDiscards.contains(resolving.number())) {   // Muko
+                            CardInstance c = state.card(cd.uid());
+                            events.add(new DuelEvent.CardRevealed(cd.player(), c.uid, c.data.id()));
+                            discard(c);
+                        }
                     }
                 if (!drawn) return;
             }
@@ -4716,6 +4723,7 @@ public final class DuelEngine {
         @Override public void redirectDamage(ChainLink link, int player) { silentMutation = true; damageRedirects.put(link.number(), player); }
 
         @Override public void negateDamage(ChainLink link, int player) { silentMutation = true; damageNegations.put(link.number(), player); }
+        @Override public void discardDrawsOf(ChainLink link) { silentMutation = true; drawDiscards.add(link.number()); }
 
         @Override public void forbidSummonsDuringNextTurnOf(int player) {
             silentMutation = true;

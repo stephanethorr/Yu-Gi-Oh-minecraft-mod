@@ -242,7 +242,7 @@ public final class MrlScripts {
     static void registerBatchF(CardScriptRegistry r) {
         // Electric Snake : discarded from your hand to the GY by an effect of a card controlled by your opponent: draw 2.
         add(r, SimpleScript.of(11324436L, EffectDefinition.builder("snake", EffectType.TRIGGER)
-                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.draw(ctx.controller(), 2)).build()));
+                .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 2)).build()));
         // Minar : … : inflict 1000 damage to your opponent.
         add(r, SimpleScript.of(32539892L, EffectDefinition.builder("minar", EffectType.TRIGGER)
                 .when((ctx, e) -> sentByOpponent(ctx, e, ZoneType.HAND)).resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()).inflictsDamage("minar", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
@@ -413,7 +413,7 @@ public final class MrlScripts {
                         .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), MrlScripts::megamorphDelta, ctx -> 0).build())));
         // Hiro's Shadow Scout — FLIP: Your opponent draws 3 cards. Both players look at the cards. If there are any Spell
         // Cards among them, discard all those Spell Card(s) to the Graveyard.
-        add(r, SimpleScript.of(81863068L, EffectDefinition.builder("flip", EffectType.FLIP).makesDiscard().resolve(ctx -> {
+        add(r, SimpleScript.of(81863068L, EffectDefinition.builder("flip", EffectType.FLIP).makesDiscard().drawsCards().resolve(ctx -> {
             java.util.Set<CardInstance> before = new java.util.HashSet<>(opponentHand(ctx));
             ctx.draw(ctx.opponent(), 3);
             for (CardInstance c : opponentHand(ctx)) {
@@ -799,7 +799,7 @@ public final class MrlScripts {
             ctx.draw(ctx.controller(), 1);
             ctx.then();
             ctx.gainLifePoints(ctx.opponent(), 1000);
-        }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
+        }).drawsCards("activate").recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT));
         // Mystical Space Typhoon : Target 1 Spell/Trap on the field; destroy that target. (Magie Jeu-Rapide)
         add(r, SimpleScript.of(5318639L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.notSelf())))

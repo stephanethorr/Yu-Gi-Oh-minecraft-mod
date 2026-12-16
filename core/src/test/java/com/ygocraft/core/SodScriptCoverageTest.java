@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de SOD (Magies, Pièges, monstres à effet) ont un script. */
 class SodScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 1;    // Muko : il faudrait déclarer « pioche » sur tous les effets de pioche (voir CARD_FIDELITY)
+    static final int STILL_TO_SCRIPT = 0;
 
     @Test
     void everySodEffectCardHasAScript() throws Exception {
@@ -28,7 +28,7 @@ class SodScriptCoverageTest {
                 .filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION))
                 .filter(c -> !scripts.has(c.id()))
                 .map(c -> c.id() + " " + c.name()).toList();
-        // SOD en cours : nombre de cartes encore sans script, à baisser à chaque lot (0 = extension finie).
+        // 0 = extension finie.
         assertEquals(STILL_TO_SCRIPT, missing.size(), () -> "cartes SOD sans script : " + missing);
     }
 }

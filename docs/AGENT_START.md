@@ -80,6 +80,8 @@ Lis `CLAUDE.md` en entier (court).
   même partie) : dommages annulés (`CONTROLLER_TAKES_NO_DAMAGE_FROM`), attaques directes (`CANNOT_BE_ATTACKED` sur ses monstres), annulation (`NEGATE_EFFECTS_THIS_TURN`).
 - « The turn player can/must … » : maillon du contrôleur, mais `ctx.select(joueurDuTour, …)` / `chooseOption(joueurDuTour, …)` (modèle : `SodScriptsE` Two-Man Cell, `SodScriptsF` Ectoplasmer).
   « Envoyé au Cimetière par l'effet d'une Magie Continue » : `ctx.sentToGraveyardBy(c)` (modèle : Malice Doll).
+- Carte qui répond à une CATÉGORIE d'effet (Muko, Barrel, Watcher) : champ booléen dans `EffectDefinition` (+ `withX`, `Builder.x()`, `SimpleScript.x(clé)`), invariant dans `FocusFuzzTest.sub`, condition `ctx.respondingTo().effect().x()`, effet par n° de maillon (`discardDrawsOf`, `redirectDamage`). Tout effet de pioche déclare `.drawsCards()`.
+- Tests : `d.handSize(p)` / `d.graveSize(p)` / `d.lp(p)` au lieu de `d.e.state().player(p)…`.
 
 ## 4. Vérifier avant de pousser
 

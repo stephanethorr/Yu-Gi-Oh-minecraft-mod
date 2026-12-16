@@ -79,7 +79,7 @@ public final class DcrScripts {
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.Summoned s
                                 && s.type() == SummonType.TRIBUTE && s.player() == ctx.controller()
                                 && ctx.state().card(s.uid()) != null && ctx.tributesForSummon(ctx.state().card(s.uid())) >= 2)
-                        .resolve(ctx -> ctx.draw(ctx.controller(), 2)).build())));
+                        .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 2)).build())));
 
         // ------------------------------------------------------------------ Magies d'Équipement
 
@@ -193,7 +193,7 @@ public final class DcrScripts {
         // Dragged Down into the Grave — Both players reveal their hands, each chooses 1 card from their opponent's hand,
         // then you discard the chosen cards from both players' hands, then both players draw 1 card. (Activable si les deux
         // mains ont une carte ; vous choisissez d'abord.)
-        add(r, SimpleScript.of(16435215L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
+        add(r, SimpleScript.of(16435215L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard().drawsCards()
                 .condition(ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c != ctx.source())
                         && !ctx.state().player(ctx.opponent()).hand().isEmpty())
                 .resolve(ctx -> {

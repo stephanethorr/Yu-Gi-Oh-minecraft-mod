@@ -111,7 +111,7 @@ public final class AstScriptsK {
         // 7 — When there are 3 face-up "7" cards on your side of the field, draw 3 cards from your Deck. Then destroy all "7" cards.
         // When this card is sent directly from the field to your Graveyard, increase your Life Points by 700 points.
         add(r, new SimpleScript(67048711L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).destroysSpellTraps(ctx -> sevens(ctx, ctx.controller()) >= 3)
+                EffectDefinition.builder("activate", CARD_ACTIVATION).drawsCards().destroysSpellTraps(ctx -> sevens(ctx, ctx.controller()) >= 3)
                         .resolve(ctx -> {
                             if (!ctx.source().zone().isOnField() || sevens(ctx, ctx.controller()) != 3) return;
                             ctx.draw(ctx.controller(), 3);

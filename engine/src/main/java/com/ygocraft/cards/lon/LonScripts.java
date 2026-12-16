@@ -170,7 +170,7 @@ public final class LonScripts {
                 .when((ctx, e) -> ctx.source().zone() == ZoneType.GRAVEYARD && isStandby(ctx, e, ctx.controller()))
                 .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.gainLifePoints(ctx.controller(), 200); }).build()).recoversLp("mourning", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Jar of Greed — Draw 1 card.
-        add(r, spell(83968380L, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 1)));
+        add(r, spell(83968380L, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 1)).drawsCards("activate"));
         // Offerings to the Doomed — Target 1 face-up monster on the field; destroy that target, also skip your next Draw
         // Phase. (« also » : la Draw Phase est sautée même si la cible n'est plus là)
         add(r, spell(19230407L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
@@ -260,7 +260,7 @@ public final class LonScripts {
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.Summoned s && s.type().isSpecial()
                                 && ctx.state().card(s.uid()).owner == ctx.controller()
                                 && ctx.arrivedFrom(ctx.state().card(s.uid())) == ZoneType.GRAVEYARD)
-                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+                        .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
         // Zombyra the Dark — Cannot attack your opponent directly. If this card destroys a monster by battle: it loses 200 ATK.
         add(r, new SimpleScript(88472456L, List.of(
                 EffectDefinition.builder("indirect", EffectType.CONTINUOUS)

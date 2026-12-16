@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "RDS",
+  "name": {
+    "en": "Rise of Destiny"
+  },
+  "release_date": "2004-11-20",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/rds.json",
+  "boosters": [
+    "ygocraft:rds_classic"
+  ],
+  "cover_card": 61505339
+}

@@ -51,4 +51,10 @@ public record SimpleScript(long cardId, List<EffectDefinition> effects) implemen
         if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
         return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withDestroysSpellTraps(when) : e).toList());
     }
+
+    /** Le même script, l'effet {@code key} étant déclaré comme « effet qui fait piocher » (Muko). */
+    public SimpleScript drawsCards(String key) {
+        if (effects.stream().noneMatch(e -> e.key().equals(key))) throw new IllegalArgumentException(key);
+        return new SimpleScript(cardId, effects.stream().map(e -> e.key().equals(key) ? e.withDrawsCards() : e).toList());
+    }
 }

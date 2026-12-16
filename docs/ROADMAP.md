@@ -9,10 +9,21 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : 24j SOD lots A à F poussés (52/53). Premier geste : vérifier la CI de main. Reste : **Muko** (il faut une
-              déclaration `drawsCards()` sur tous les effets de pioche, vérifiée par le fuzz, puis remplacer la résolution du maillon : voir
-              CARD_FIDELITY, écarts SOD), puis bilan 24j (STILL_TO_SCRIPT = 0, fuzz, 50 duels), puis 24k. Local : `tools/local-test.sh` (Windows : voir son en-tête).
-        - [ ] 24j : Soul of the Duelist (SOD)
+        - [ ] REPRISE (2026-12-16) : 24j finie (Muko, 53/53) et données RDS importées (24k-1), poussées ensemble. Premier geste : vérifier
+              la CI de main ; si verte, supprimer la case 24j et 24k-1. Puis 24k-2 : classer les 54 cartes de `docs/worklists/rds.md` par
+              mécanique (AGENT_START §3), `RdsScriptsA`… (+ fuzz « RDS seulement » dès le 1er lot, modèle : SOD dans `FocusFuzzTest`).
+              Local : `tools/local-test.sh` (Windows : voir son en-tête).
+        - [x] 24j : Soul of the Duelist (SOD) — 53/53, fuzz et 50 duels verts en local (CI à confirmer)
+        - [ ] 24k : Rise of Destiny (RDS) — [x] 24k-1 données (booster, `RdsScripts` vide, `RdsScriptCoverageTest` = 54) ; [ ] 24k-2… lots de scripts ; [ ] bilan
+        - [ ] 24l : Flaming Eternity (FET)
+        - [ ] 24m : The Lost Millennium (TLM)
+        - [ ] 24n : Cybernetic Revolution (CRV)
+        - [ ] 24o : Elemental Energy (EEN)
+        - [ ] 24p : Shadow of Infinity (SOI)
+        - [ ] 24q : Enemy of Justice (EOJ)
+        - [ ] 24r : Power of the Duelist (POTD)
+        - [ ] 24s : Cyberdark Impact (CDIP)
+        - [ ] 24t : Strike of Neos (STON)
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
         lots) avec les scripts existants les plus proches (`fichier:ligne`) et le lien du script de référence EDOPro
         (ProjectIgnis, qui suit les décisions officielles : à LIRE pour timing, cibles, coûts, cas limites, jamais à
@@ -38,6 +49,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 ## Journal
 
+- 2026-12-16 : CI 8272d9d verte ; Muko (`drawsCards` sur ~40 effets de pioche + invariant fuzz, `discardDrawsOf`) : SOD 53/53 ; RDS importée (24k-1) ; aides `d.handSize/graveSize`.
 - 2026-12-16 : CI de main rouge (NPE Guardian Angel Joan, fuzz Tag) corrigée ; SOD lots D (main/pioche) E (dommages, Invocations) F (divers) : 19 cartes, 5 règles moteur ; Muko reportée.
 - 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
 - 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.

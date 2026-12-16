@@ -35,7 +35,7 @@ public final class AstScriptsF {
                 .condition(ctx -> faceUpOnField(ctx.source()))
                 .cost(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard", ctx -> ctx.state().player(ctx.controller()).hand().stream()
                         .filter(c -> c.data.name().equals("Pot of Greed")).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::sendToGraveyard)))
-                .resolve(ctx -> ctx.draw(ctx.controller(), 3)).build()));
+                .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 3)).build()));
 
         // Lady Ninja Yae — By discarding 1 WIND monster from your hand to the Graveyard, return all Spell and Trap Cards on your
         // opponent's side of the field to the owner's hand.
@@ -58,7 +58,7 @@ public final class AstScriptsF {
         add(r, SimpleScript.of(86988864L, EffectDefinition.builder("lacooda", EffectType.IGNITION)
                 .condition(ctx -> faceUpOnField(ctx.source()) && lacoodas(ctx).size() >= 3)
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", AstScriptsF::lacoodas, 2, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
-                .resolve(ctx -> ctx.draw(ctx.controller(), 3)).build()));
+                .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 3)).build()));
 
         // Blowback Dragon — Once per turn: You can target 1 card your opponent controls; toss a coin 3 times and destroy that
         // target if at least 2 of the results are heads.

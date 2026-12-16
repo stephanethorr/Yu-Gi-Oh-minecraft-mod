@@ -55,7 +55,7 @@ public final class IocScriptsE {
     private static void continuous(CardScriptRegistry r) {
         // Heart of the Underdog — During your Draw Phase, when you draw a Normal Monster(s): You can reveal it; draw 1 more card.
         add(r, new SimpleScript(35762283L, List.of(act().build(),
-                EffectDefinition.builder("underdog", EffectType.TRIGGER).optional()
+                EffectDefinition.builder("underdog", EffectType.TRIGGER).drawsCards().optional()
                         .when((ctx, e) -> onField(ctx.source()) && e instanceof DuelEvent.CardDrawn c && c.player() == ctx.controller()
                                 && ctx.state().turnPlayer() == ctx.controller() && !ctx.drawnByEffect(c) && normalMonster(ctx.state().card(c.uid())))
                         .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
@@ -151,7 +151,7 @@ public final class IocScriptsE {
         // are no cards in your Graveyard. Draw 2 cards from your Deck.
         add(r, spell(97439308L, ctx -> ctx.state().player(ctx.controller()).banished().size() >= 4
                         && ctx.state().player(ctx.controller()).graveyard().isEmpty() && ctx.state().player(ctx.controller()).deck().size() >= 2,
-                Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 2)));
+                Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 2)).drawsCards("activate"));
 
         // D.D. Designator — Declare 1 card name. Look at your opponent's hand, and if they have the declared card in their
         // hand, remove that 1 card from play. If they do not, remove 1 random card in your hand from play.
@@ -278,7 +278,7 @@ public final class IocScriptsE {
             hand.forEach(ctx::sendToDeckTop);
             ctx.shuffleDeck(ctx.controller());
             ctx.draw(ctx.controller(), hand.size());
-        }));
+        }).drawsCards("activate"));
 
         // Dedication through Light and Darkness (Jeu-Rapide) — Tribute 1 "Dark Magician"; Special Summon 1 "Dark Magician of
         // Chaos" from your hand, Deck, or Graveyard.

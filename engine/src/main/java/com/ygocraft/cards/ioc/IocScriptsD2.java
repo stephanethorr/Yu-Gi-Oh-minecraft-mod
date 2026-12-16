@@ -113,7 +113,7 @@ public final class IocScriptsD2 {
         add(r, SimpleScript.of(4732017L, EffectDefinition.builder("zombie", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.SPECIAL
                         && ctx.arrivedFrom(ctx.source()) == ZoneType.GRAVEYARD)
-                .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build()));
+                .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build()));
 
         // Stealth Bird — Once per turn: You can change this card to face-down Defense Position. When this card is Flip
         // Summoned: Inflict 1000 damage to your opponent.
@@ -143,7 +143,7 @@ public final class IocScriptsD2 {
 
         // Coach Goblin — While this card is face-up on your side of the field, you can return 1 Normal Monster Card in your
         // hand to the bottom of your Deck during your End Phase to draw 1 card. You can only use this effect once per turn.
-        add(r, SimpleScript.of(42541548L, EffectDefinition.builder("coach", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(42541548L, EffectDefinition.builder("coach", EffectType.TRIGGER).drawsCards().optional()
                 .when((ctx, e) -> faceUpOnField(ctx.source()) && isEnd(ctx, e, ctx.controller()))
                 .condition(ctx -> !normalsInHand(ctx).isEmpty() && ctx.state().player(ctx.controller()).deck().size() >= 1)
                 .resolve(ctx -> {

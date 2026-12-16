@@ -647,7 +647,7 @@ public final class LodScripts {
 
         // Fiber Jar — FLIP: Each player shuffles all cards from their hand, field, and Graveyard into the Deck, then draws 5
         // cards.
-        add(r, SimpleScript.of(78706415L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
+        add(r, SimpleScript.of(78706415L, EffectDefinition.builder("flip", EffectType.FLIP).drawsCards().resolve(ctx -> {
             for (CardInstance c : List.copyOf(ctx.state().allCards())) {
                 if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.GRAVEYARD && !c.zone().isOnField()) continue;
                 if (c.isToken()) ctx.sendToGraveyard(c); else ctx.shuffleIntoDeckOf(c, c.owner);
@@ -923,7 +923,7 @@ public final class LodScripts {
         add(r, new SimpleScript(18036057L, List.of(
                 EffectDefinition.builder("pierce", EffectType.CONTINUOUS).restriction(RestrictionKind.PIERCING, Filters.self()).build(),
                 EffectDefinition.builder("draw", EffectType.TRIGGER).when(LodScripts::inflictsBattleDamage)
-                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+                        .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
 
         // Twin-Headed Behemoth — During the End Phase, if this card is in the GY because it was destroyed on the field and
         // sent there this turn: You can Special Summon this card, but its ATK/DEF become 1000. You can only use this effect
@@ -982,7 +982,7 @@ public final class LodScripts {
                 .restriction(RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT, Filters.self()).build())));
 
         // Yamata Dragon — When this card inflicts Battle Damage to your opponent, draw cards until you have 5 cards in your hand.
-        add(r, new SimpleScript(76862289L, spirit(EffectDefinition.builder("greed", EffectType.TRIGGER).when(LodScripts::inflictsBattleDamage)
+        add(r, new SimpleScript(76862289L, spirit(EffectDefinition.builder("greed", EffectType.TRIGGER).drawsCards().when(LodScripts::inflictsBattleDamage)
                 .resolve(ctx -> {
                     int n = 5 - ctx.state().player(ctx.controller()).hand().size();
                     if (n > 0) ctx.draw(ctx.controller(), n);

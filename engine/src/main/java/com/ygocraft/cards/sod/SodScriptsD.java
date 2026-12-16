@@ -50,13 +50,13 @@ final class SodScriptsD {
         // Deck and shuffles it, then draws the same number of cards they added to the Deck.
         add(r, SimpleScript.of(52817046L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> handSize(ctx, ctx.opponent()) > 0 && handSize(ctx, ctx.opponent()) <= 3)
-                .resolve(ctx -> reshuffleHand(ctx, -1)).build()));
+                .drawsCards().resolve(ctx -> reshuffleHand(ctx, -1)).build()));
 
         // Heavy Slump — If your opponent has 8 or more cards in their hand: They shuffle their entire hand into the Deck,
         // then draw 2 cards.
         add(r, SimpleScript.of(52417194L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> handSize(ctx, ctx.opponent()) >= 8)
-                .resolve(ctx -> reshuffleHand(ctx, 2)).build()));
+                .drawsCards().resolve(ctx -> reshuffleHand(ctx, 2)).build()));
 
         // Greed — Each time a player draws cards because of a card effect, they take 500 damage during the End Phase for
         // each card drawn by the card effect.

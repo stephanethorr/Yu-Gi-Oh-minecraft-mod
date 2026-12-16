@@ -1,0 +1,1314 @@
+{
+  "format": 1,
+  "set": "RDS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-16",
+  "cards": [
+    {
+      "id": 35322812,
+      "set_number": "RDS-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Woodborg Inpachi",
+        "fr": "Inpachi Technobois"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 5,
+      "atk": 500,
+      "def": 2500,
+      "text": {
+        "en": "The new form of the enigmatic Inpachi, remodeled by cutting-edge Dark World technology. Maneuverability has been sacrificed for strong armor, which is considered more important.",
+        "fr": "Un nouvel avatar de l'énigmatique Inpachi, redessiné par une des plus récentes technologies du Monde des Ténèbres. La manœuvrabilité a été sacrifiée au profit d'une armure plus résistante, considérée comme vitale."
+      },
+      "image": {
+        "id": 35322812
+      }
+    },
+    {
+      "id": 62327910,
+      "set_number": "RDS-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Mighty Guard",
+        "fr": "Garde Puissant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 500,
+      "def": 1200,
+      "text": {
+        "en": "A machine soldier that was developed as a guard. It is made of rust-proof metal.",
+        "fr": "Une machine soldat conçue pour tenir un rôle de garde. Elle est totalement inoxydable."
+      },
+      "image": {
+        "id": 62327910
+      }
+    },
+    {
+      "id": 8715625,
+      "set_number": "RDS-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Bokoichi the Freightening Car",
+        "fr": "Bokoichi, le Wagon de Terreur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "A freight car that is exclusively for Dekoichi. It can transport anything, but most cargo arrives broken.",
+        "fr": "Un wagon terrifiant à l'usage exclusif de Dekoichi, capable de tout transporter, mais dont peu de marchandises arrivent indemnes."
+      },
+      "image": {
+        "id": 8715625
+      }
+    },
+    {
+      "id": 34100324,
+      "set_number": "RDS-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Girl",
+        "fr": "Fille Harpie"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "A Harpie chick who aspires to flit about beautifully and gorgeously, but attack sharply.",
+        "fr": "Cette fille Harpie fait tout pour se déplacer avec grâce et élégance, mais reste capable d'attaques fulgurantes."
+      },
+      "image": {
+        "id": 34100324
+      }
+    },
+    {
+      "id": 61505339,
+      "set_number": "RDS-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Creator",
+        "fr": "Le Créateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 8,
+      "atk": 2300,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned from the Graveyard. Once per turn: You can target 1 monster in your Graveyard; send 1 card from your hand to the Graveyard, and if you do, Special Summon that target.",
+        "fr": "Non Invocable Spécialement depuis le Cimetière. Une fois par tour : vous pouvez cibler 1 monstre dans votre Cimetière ; envoyez 1 carte depuis votre main au Cimetière, et si vous le faites, Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 61505339
+      }
+    },
+    {
+      "id": 97093037,
+      "set_number": "RDS-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "The Creator Incarnate",
+        "fr": "Le Créateur Incarné"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "You can Tribute this card; Special Summon 1 \"The Creator\" from your hand.",
+        "fr": "Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 \"Le Créateur\" depuis votre main."
+      },
+      "image": {
+        "id": 97093037
+      }
+    },
+    {
+      "id": 34088136,
+      "set_number": "RDS-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Ultimate Insect LV3",
+        "fr": "Insecte Ultime LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 3,
+      "atk": 1400,
+      "def": 900,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of \"Ultimate Insect LV1\", while it remains on the field all of your opponent's monsters lose 300 ATK. During your Standby Phase, by sending this face-up card to the Graveyard, Special Summon 1 \"Ultimate Insect LV5\" from your hand or Deck. (You cannot activate this effect the turn this card is Normal Summoned, Special Summoned, or flipped face-up.)",
+        "fr": "Si cette carte a été Invoquée par Invocation Spéciale par l'effet d'1 \"Insecte Ultime LV1\", tant que cette carte reste sur le Terrain, diminuez l'ATK de tous les monstres de votre adversaire de 300 points. Durant la Standby Phase de votre tour, envoyez cette carte face recto au Cimetière pour faire l'Invocation Spéciale d'un \"Insecte Ultime LV5\" depuis votre main ou votre Deck (excepté le tour où cette carte est Invoquée par Invocation Normale, par Invocation Spéciale, ou est retournée face recto)."
+      },
+      "image": {
+        "id": 34088136
+      }
+    },
+    {
+      "id": 60482781,
+      "set_number": "RDS-EN008",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mystic Swordsman LV6",
+        "fr": "Spadassin Mystique LV6"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2300,
+      "def": 1700,
+      "text": {
+        "en": "Cannot be Normal Summoned (but can be Normal Set). At the start of the Damage Step, if this card attacked a face-down Defense Position monster: Destroy that monster, and if you do, you can place it on top of your opponent's Deck instead of sending it to the Graveyard.",
+        "fr": "Non Invocable Normalement (mais Posable Normalement). Au début de la Damage Step, si cette carte a attaqué un monstre en Position de Défense face verso : détruisez le monstre, et si vous le faites, vous pouvez le placer au-dessus du Deck de votre adversaire au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 60482781
+      }
+    },
+    {
+      "id": 1995985,
+      "set_number": "RDS-EN009",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Silent Swordsman LV3",
+        "fr": "Spadassin Silencieux LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Negate your opponent's Spell effects that target this card. During your Standby Phase: You can send this face-up card to the Graveyard; Special Summon 1 \"Silent Swordsman LV5\" from your hand or Deck. You cannot activate this effect the turn this card is Summoned or flipped face-up.",
+        "fr": "Annulez les effets de Magie de votre adversaire qui ciblent cette carte. Durant votre Standby Phase : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Spadassin Silencieux LV5\" depuis votre main ou Deck. Vous ne pouvez pas activer cet effet le tour où cette carte est Invoquée ou retournée face recto."
+      },
+      "image": {
+        "id": 1995985
+      }
+    },
+    {
+      "id": 81306586,
+      "set_number": "RDS-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Nightmare Penguin",
+        "fr": "Pingouin de Cauchemar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 900,
+      "def": 1800,
+      "text": {
+        "en": "All face-up WATER monsters you control gain 200 ATK. When this card is flipped face-up: Target 1 card your opponent controls; return that target to the hand.",
+        "fr": "Tous les monstres EAU face recto que vous contrôlez gagnent 200 ATK. Lorsque cette carte est retournée face recto : ciblez 1 carte contrôlée par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 81306586
+      }
+    },
+    {
+      "id": 23265594,
+      "set_number": "RDS-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Mech Support Platform",
+        "fr": "Plateforme de Soutien des Engins Lourds"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 Machine monster you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 500 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre Machine que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 500 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 23265594
+      }
+    },
+    {
+      "id": 18891691,
+      "set_number": "RDS-EN012",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Perfect Machine King",
+        "fr": "Roi-Machine Parfait"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 2700,
+      "def": 1500,
+      "text": {
+        "en": "This card gains 500 ATK for each other Machine-Type monster on the field.",
+        "fr": "Augmentez l'ATK de cette carte de 500 points pour chaque monstre de Type Machine sur le Terrain autre que cette carte."
+      },
+      "image": {
+        "id": 18891691
+      }
+    },
+    {
+      "id": 65260293,
+      "set_number": "RDS-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Element Magician",
+        "fr": "Magicien Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "This monster gets the following effect(s) while there is a monster(s) with the following Attribute(s) on the field: ● WATER: Control of this card cannot switch. ● WIND: If this card destroyed your opponent's monster by battle, it can attack once again in a row.",
+        "fr": "Ce monstre acquiert le (ou les) effet(s) suivant(s) tant qu'il y a un monstre ou plus avec l'attribut suivant sur le Terrain :\n ● EAU : Le contrôleur de cette carte ne peut pas changer.\n ● VENT : Si cette carte détruit un monstre de votre adversaire à l'issue d'un combat, cette carte peut attaquer à nouveau immédiatement après."
+      },
+      "image": {
+        "id": 65260293
+      }
+    },
+    {
+      "id": 92755808,
+      "set_number": "RDS-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Element Saurus",
+        "fr": "Saurus Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "Gains the following effect(s) while there is a monster(s) with the following Attribute(s) on the field.\r\n● FIRE: This card gains 500 ATK.\r\n● EARTH: Negate the effects of Effect Monsters destroyed by battle with this card.",
+        "fr": "Gagne le ou les effets suivants tant qu'il y a un ou plusieurs monstres avec le ou les Attributs suivants sur le Terrain.\n●FEU : Cette carte gagne 500 ATK.\n●TERRE : Annulez les effets des Monstres à Effet détruits au combat avec cette carte."
+      },
+      "image": {
+        "id": 92755808
+      }
+    },
+    {
+      "id": 28143906,
+      "set_number": "RDS-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Roc from the Valley of Haze",
+        "fr": "Roc de la Vallée des Brumes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "When this card is sent directly from your hand to the Graveyard, add this card to the Deck and shuffle it.",
+        "fr": "Lorsque cette carte est envoyée de votre main au Cimetière, ajoutez cette carte au Deck et mélangez-le."
+      },
+      "image": {
+        "id": 28143906
+      }
+    },
+    {
+      "id": 64538655,
+      "set_number": "RDS-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Sasuke Samurai #4",
+        "fr": "Samouraï Sasuke N°4"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "If this card battles a monster, toss a coin and call heads or tails before damage calculation. If you call it right, destroy the opponent's monster with this effect.",
+        "fr": "Si cette carte combat, jouez à pile ou face avant le calcul des dommages. Si vous gagnez, détruisez le monstre de votre adversaire avec cet effet."
+      },
+      "image": {
+        "id": 64538655
+      }
+    },
+    {
+      "id": 91932350,
+      "set_number": "RDS-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady 1",
+        "fr": "Dame Harpie 1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)\nAll WIND monsters gain 300 ATK.",
+        "fr": "(Cette carte est toujours traitée comme \"Dame Harpie\".)\nTous les monstres VENT gagnent 300 ATK."
+      },
+      "image": {
+        "id": 91932350
+      }
+    },
+    {
+      "id": 27927359,
+      "set_number": "RDS-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady 2",
+        "fr": "Dame Harpie 2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)\nNegate the effects of Flip monsters this card destroys by battle.",
+        "fr": "(Cette carte est toujours traitée comme \"Dame Harpie\".)\nAnnulez les effets des monstres Flip que cette carte détruit au combat."
+      },
+      "image": {
+        "id": 27927359
+      }
+    },
+    {
+      "id": 54415063,
+      "set_number": "RDS-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady 3",
+        "fr": "Dame Harpie 3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)\nAn opponent's monster that battles this card cannot declare an attack during your opponent's next 2 turns.",
+        "fr": "(Cette carte est toujours traitée comme \"Dame Harpie\".)\nUn monstre de l'adversaire qui combat cette carte ne peut pas déclarer d'attaque durant les prochains 2 tours de votre adversaire."
+      },
+      "image": {
+        "id": 54415063
+      }
+    },
+    {
+      "id": 90810762,
+      "set_number": "RDS-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Raging Flame Sprite",
+        "fr": "Lutin du Brasier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 100,
+      "def": 200,
+      "text": {
+        "en": "This card can attack your opponent directly. If this card inflicts battle damage to your opponent by a direct attack: This card gains 1000 ATK.",
+        "fr": "Cette carte peut attaquer directement. Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : elle gagne 1000 ATK."
+      },
+      "image": {
+        "id": 90810762
+      }
+    },
+    {
+      "id": 26205777,
+      "set_number": "RDS-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Thestalos the Firestorm Monarch",
+        "fr": "Thestalos, le Monarque de la Tempête de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tribute Summoned: Discard 1 random card from your opponent's hand, then, if it was a Monster Card, inflict damage to your opponent equal to its original Level x 100.",
+        "fr": "Si cette carte est Invoquée par Sacrifice : défaussez 1 carte au hasard depuis la main de votre adversaire. Si c'est une Carte Monstre, infligez des dommages à votre adversaire égaux au Niveau d'origine de ce monstre x 100."
+      },
+      "image": {
+        "id": 26205777
+      }
+    },
+    {
+      "id": 53693416,
+      "set_number": "RDS-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Eagle Eye",
+        "fr": "Oeil d'Aigle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned successfully, no Trap Cards can be activated.",
+        "fr": "Lorsque cette carte est Invoquée par Invocation Normale avec succès, aucune Carte Piège ne peut être activée."
+      },
+      "image": {
+        "id": 53693416
+      }
+    },
+    {
+      "id": 89698120,
+      "set_number": "RDS-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Tactical Espionage Expert",
+        "fr": "Expert en Tactiques d'Espionnage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned successfully, no Trap Cards can be activated.",
+        "fr": "Lorsque cette carte est Invoquée par Invocation Normale avec succès, aucune Carte Piège ne peut être activée."
+      },
+      "image": {
+        "id": 89698120
+      }
+    },
+    {
+      "id": 26082229,
+      "set_number": "RDS-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Invasion of Flames",
+        "fr": "Invasion de Flammes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned successfully, no Trap Cards can be activated.",
+        "fr": "Lorsque cette carte est Invoquée par Invocation Normale avec succès, aucune Carte Piège ne peut être activée."
+      },
+      "image": {
+        "id": 26082229
+      }
+    },
+    {
+      "id": 52571838,
+      "set_number": "RDS-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Creeping Doom Manta",
+        "fr": "Manta de la Malediction Rampante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned successfully, no Trap Cards can be activated.",
+        "fr": "Lorsque cette carte est Invoquée par Invocation Normale avec succès, aucune Carte Piège ne peut être activée."
+      },
+      "image": {
+        "id": 52571838
+      }
+    },
+    {
+      "id": 88975532,
+      "set_number": "RDS-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Pitch-Black Warwolf",
+        "fr": "Loup de Guerre Noir-d'Encre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 600,
+      "text": {
+        "en": "Your opponent cannot activate Trap Cards during the Battle Phase.",
+        "fr": "Durant la Battle Phase, votre adversaire ne peut pas activer de Cartes Piège."
+      },
+      "image": {
+        "id": 88975532
+      }
+    },
+    {
+      "id": 15960641,
+      "set_number": "RDS-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Mirage Dragon",
+        "fr": "Dragon Mirage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1600,
+      "def": 600,
+      "text": {
+        "en": "Your opponent cannot activate Trap Cards during the Battle Phase.",
+        "fr": "Durant la Battle Phase, votre adversaire ne peut pas activer de Cartes Piège."
+      },
+      "image": {
+        "id": 15960641
+      }
+    },
+    {
+      "id": 51355346,
+      "set_number": "RDS-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Gaia Soul the Combustible Collective",
+        "fr": "Ame de Gaïa, le Combustible Collectif"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can Tribute up to 2 Pyro-Type monsters; this card gains 1000 ATK for each. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. During the End Phase: Destroy this card.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier max. 2 monstres de Type Pyro ; cette carte gagne 1000 ATK pour chacun d'eux. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Durant la End Phase : détruisez cette carte."
+      },
+      "image": {
+        "id": 51355346
+      }
+    },
+    {
+      "id": 88753985,
+      "set_number": "RDS-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Fox Fire",
+        "fr": "Renard Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "During the End Phase, if this card was destroyed by battle and sent to the Graveyard this turn and was face-up at the start of the Damage Step: Special Summon this card from the Graveyard. This face-up card cannot be Tributed for a Tribute Summon.",
+        "fr": "Durant la End Phase, si cette carte a été détruite au combat et envoyée au Cimetière ce tour et qu'elle était face recto au début de la Damage Step : Invoquez Spécialement cette carte depuis le Cimetière. Cette carte face recto ne peut pas être Sacrifiée pour une Invocation Sacrifice."
+      },
+      "image": {
+        "id": 88753985
+      }
+    },
+    {
+      "id": 14148099,
+      "set_number": "RDS-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "B.E.S. Big Core",
+        "fr": "B.E.S. Grand Vaisseau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 2300,
+      "def": 1100,
+      "text": {
+        "en": "If this card is Normal Summoned: Place 3 counters on it. Cannot be destroyed by battle. At the end of the Damage Step, if this card battled: Remove 1 counter from this card. If you cannot, destroy it.",
+        "fr": "Si cette carte est Invoquée Normalement : placez 3 Compteurs sur elle. Non destructible au combat. À la fin de la Damage Step, si cette carte a combattu : retirez 1 Compteur de cette carte. Si vous ne pouvez pas, détruisez-la."
+      },
+      "image": {
+        "id": 14148099
+      }
+    },
+    {
+      "id": 51632798,
+      "set_number": "RDS-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Fusilier Dragon, the Dual-Mode Beast",
+        "fr": "Dragon Fusilier, la Bête Bi-Modale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 7,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "You can Normal Summon/Set this card without Tributing, but its original ATK and DEF become halved.",
+        "fr": "Vous pouvez Invoquer Normalement ou Poser cette carte sans Sacrifier, mais son ATK et sa DEF d'origine deviennent divisées par deux."
+      },
+      "image": {
+        "id": 51632798
+      }
+    },
+    {
+      "id": 87621407,
+      "set_number": "RDS-EN032",
+      "rarity": "rare",
+      "name": {
+        "en": "Dekoichi the Battlechanted Locomotive",
+        "fr": "Dekoichi, la Locomotive de Guerre Enchantée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: Draw 1 card, then draw 1 additional card for each face-up \"Bokoichi the Freightening Car\" you control.",
+        "fr": "FLIP : Piochez 1 carte, puis piochez 1 carte supplémentaire pour chaque \"Bokoichi, le Wagon de Terreur\" face recto que vous contrôlez."
+      },
+      "image": {
+        "id": 87621407
+      }
+    },
+    {
+      "id": 13026402,
+      "set_number": "RDS-EN033",
+      "rarity": "rare",
+      "name": {
+        "en": "A-Team: Trap Disposal Unit",
+        "fr": "Équipe A : Unité de Désamorçage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 2,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "This effect can be used during either player's turn. When your opponent activates a Trap Card, Tribute this face-up card to negate the activation of the Trap Card and destroy it.",
+        "fr": "Vous pouvez aussi utiliser cet effet durant le tour de votre adversaire. Lorsque votre adversaire active une Carte Piège, sacrifiez cette carte face recto pour annuler l'activation de la Carte Piège et la détruire."
+      },
+      "image": {
+        "id": 13026402
+      }
+    },
+    {
+      "id": 40410110,
+      "set_number": "RDS-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Homunculus the Alchemic Being",
+        "fr": "Homunculus, l'Etre Alchimique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "plant",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn: You can change the Attribute of this card.",
+        "fr": "Une fois par tour : vous pouvez changer l'Attribut de cette carte."
+      },
+      "image": {
+        "id": 40410110
+      }
+    },
+    {
+      "id": 86805855,
+      "set_number": "RDS-EN035",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Blade the Dragon Knight",
+        "fr": "Lame des Ténèbres, le Dragon Chevalier"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        11321183,
+        47415292
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "\"Dark Blade\" + \"Pitch-Dark Dragon\"\nEach time this card inflicts Battle Damage to your opponent, you can select up to 3 Monster Cards from your opponent's Graveyard and remove them from play.",
+        "fr": "\"Sombrelame\" + \"Dragon Noirdencre\"\nA chaque fois que cette carte inflige des dommages de combat à votre adversaire, vous pouvez sélectionner jusqu'à 3 Cartes Monstre du Cimetière de votre adversaire et les retirer du jeu."
+      },
+      "image": {
+        "id": 86805855
+      }
+    },
+    {
+      "id": 13803864,
+      "set_number": "RDS-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Mokey Mokey King",
+        "fr": "Roi Mokey Mokey"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        27288416,
+        27288416,
+        27288416
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 300,
+      "def": 100,
+      "text": {
+        "en": "\"Mokey Mokey\" + \"Mokey Mokey\" + \"Mokey Mokey\"\nWhen this card is removed from the field, you can Special Summon as many \"Mokey Mokey\" as possible from your Graveyard.",
+        "fr": "\"Mokey Mokey\" + \"Mokey Mokey\" + \"Mokey Mokey\"\nLorsque cette carte est retirée du Terrain, vous pouvez faire l'Invocation Spéciale d'autant de \"Mokey Mokey\" que possible depuis votre Cimetière."
+      },
+      "image": {
+        "id": 13803864
+      }
+    },
+    {
+      "id": 49398568,
+      "set_number": "RDS-EN037",
+      "rarity": "rare",
+      "name": {
+        "en": "Serial Spell",
+        "fr": "Magie Séquentielle"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only when you activate one of your Normal Spell Cards. Discard all the cards in your hand to the Graveyard. The effect of this card becomes the same as the Normal Spell Card.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque vous activez une de vos Cartes Magie Normale. Défaussez toutes les cartes de votre main au Cimetière. L'effet de cette carte devient le même que celui de la Carte Magie Normale."
+      },
+      "image": {
+        "id": 49398568
+      }
+    },
+    {
+      "id": 75782277,
+      "set_number": "RDS-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Harpies' Hunting Ground",
+        "fr": "Terrain de Chasse des Harpies"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Winged Beast monsters gain 200 ATK/DEF. If any \"Harpie Lady\" or \"Harpie Lady Sisters\" is Normal or Special Summoned: The player who conducted the Summon targets 1 Spell/Trap on the field; that player destroys that target.",
+        "fr": "Tous les monstres Bête Ailée gagnent 200 ATK/DEF. Si \"Dame Harpie\" ou \"Sœurs de Harpie\" sont Invoqués Normalement ou Spécialement : le joueur qui a mené l'Invocation cible 1 Magie/Piège sur le Terrain ; le joueur détruit la cible."
+      },
+      "image": {
+        "id": 75782277
+      }
+    },
+    {
+      "id": 12181376,
+      "set_number": "RDS-EN039",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Triangle Ecstasy Spark",
+        "fr": "Étincelle d'Extase Triangulaire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Until the end of this turn, the ATK of all \"Harpie Lady Sisters\" currently on the field becomes 2700, your opponent cannot activate any Trap Cards, also negate all your opponent's Trap effects on the field.",
+        "fr": "Jusqu'à la fin de ce tour, l'ATK de tous les \"Sœurs de Harpie\" actuellement sur le Terrain devient 2700, votre adversaire ne peut pas activer de Cartes Piège, et aussi, annulez tous les effets de Piège de votre adversaire sur le Terrain."
+      },
+      "image": {
+        "id": 12181376
+      }
+    },
+    {
+      "id": 48576971,
+      "set_number": "RDS-EN040",
+      "rarity": "rare",
+      "name": {
+        "en": "Necklace of Command",
+        "fr": "Collier de Commandement"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "When a monster you control that's equipped with this card is destroyed by battle, and this card is sent to the Graveyard, you can either:\n● Draw 1 card. OR\n● Discard 1 random card from your opponent's hand.",
+        "fr": "Lorsqu'un monstre sur votre Terrain équipé avec cette carte est détruit à l'issue du combat, et que cette carte est envoyée au Cimetière, sélectionnez et activez 1 des effets suivants :\n ● Piochez 1 carte de votre Deck.\n ● Défaussez 1 carte au hasard de la main de votre adversaire au Cimetière."
+      },
+      "image": {
+        "id": 48576971
+      }
+    },
+    {
+      "id": 63995093,
+      "set_number": "RDS-EN041",
+      "rarity": "rare",
+      "name": {
+        "en": "Machine Duplication",
+        "fr": "Machine de Duplication"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Machine monster you control with 500 or less ATK; Special Summon up to 2 monsters from your Deck with the same name as that face-up monster.",
+        "fr": "Ciblez 1 monstre Machine que vous contrôlez avec max. 500 ATK ; Invoquez Spécialement max. 2 monstres du même nom que le monstre face recto depuis votre Deck."
+      },
+      "image": {
+        "id": 63995093
+      }
+    },
+    {
+      "id": 75560629,
+      "set_number": "RDS-EN042",
+      "rarity": "rare",
+      "name": {
+        "en": "Flint",
+        "fr": "Flint"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster loses 300 ATK and cannot change its battle position or declare an attack. If this card is destroyed because the equipped monster is destroyed: Target 1 monster on the field; equip this card to that monster.",
+        "fr": "Le monstre équipé perd 300 ATK et ne peut ni changer sa position de combat ni déclarer d'attaque. Si cette carte est détruite parce que le monstre équipé est détruit : ciblez 1 monstre sur le Terrain ; équipez cette carte au monstre."
+      },
+      "image": {
+        "id": 75560629
+      }
+    },
+    {
+      "id": 1965724,
+      "set_number": "RDS-EN043",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mokey Mokey Smackdown",
+        "fr": "Explosion de Mokey Mokey"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "While a face-up \"Mokey Mokey\" is on your side of the field, if a Fairy-Type monster on your side of the field is destroyed, the ATK of each \"Mokey Mokey\" on your side of the field becomes 3000 until the end of this turn.",
+        "fr": "Si un monstre Elfe face recto que vous contrôlez est détruit tant que vous contrôlez \"Mokey Mokey\", l'ATK de chaque \"Mokey Mokey\" que vous contrôlez va devenir 3000 jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 1965724
+      }
+    },
+    {
+      "id": 47453433,
+      "set_number": "RDS-EN044",
+      "rarity": "short_print",
+      "name": {
+        "en": "Back to Square One",
+        "fr": "Retour à la Case Départ"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster on the field; place that target on the top of the Deck.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre sur le Terrain ; placez la cible au-dessus du Deck."
+      },
+      "image": {
+        "id": 47453433
+      }
+    },
+    {
+      "id": 74848038,
+      "set_number": "RDS-EN045",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Monster Reincarnation",
+        "fr": "Réincarnation de Monstre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster in your GY; add it to your hand.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre dans votre Cimetière ; ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 74848038
+      }
+    },
+    {
+      "id": 242146,
+      "set_number": "RDS-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Ballista of Rampart Smashing",
+        "fr": "Baliste Brise-Murailles"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "If the equipped monster attacks a face-down Defense Position monster, it gains 1500 ATK during damage calculation only.",
+        "fr": "Si un monstre équipé de cette carte attaque un monstre en Position de Défense face verso, augmentez l'ATK du monstre équipé de 1500 points."
+      },
+      "image": {
+        "id": 242146
+      }
+    },
+    {
+      "id": 37231841,
+      "set_number": "RDS-EN047",
+      "rarity": "short_print",
+      "name": {
+        "en": "Lighten the Load",
+        "fr": "Allègement"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, you can add 1 Level 7 or higher monster from your hand to your Deck and shuffle it, then draw 1 card.",
+        "fr": "Ajoutez 1 monstre de Niveau 7 ou plus de votre main dans votre Deck et mélangez-le, puis piochez 1 carte. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 37231841
+      }
+    },
+    {
+      "id": 13626450,
+      "set_number": "RDS-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Malice Dispersion",
+        "fr": "Dispersion de Malveillance"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Discard 1 card from your hand. Destroy all face-up Continuous Trap Cards.",
+        "fr": "Défaussez 1 carte de votre main. Détruisez toutes les Cartes Piège Continu face recto sur le Terrain."
+      },
+      "image": {
+        "id": 13626450
+      }
+    },
+    {
+      "id": 35686188,
+      "set_number": "RDS-EN049",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Tragedy"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up Attack Position monster(s) your opponent controls is changed to face-up Defense Position: Destroy all Defense Position monsters your opponent controls."
+      },
+      "image": {
+        "id": 35686188
+      }
+    },
+    {
+      "id": 49010598,
+      "set_number": "RDS-EN050",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Divine Wrath",
+        "fr": "Colère Divine"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster effect is activated: Discard 1 card; negate the activation, and if you do, destroy that monster.",
+        "fr": "Lorsqu'un effet de monstre est activé : défaussez 1 carte ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 49010598
+      }
+    },
+    {
+      "id": 76515293,
+      "set_number": "RDS-EN051",
+      "rarity": "short_print",
+      "name": {
+        "en": "Xing Zhen Hu",
+        "fr": "Xing Zhen Hu"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate by selecting 2 Set Spell or Trap Cards on the field. The selected Spell or Trap Cards cannot be activated.",
+        "fr": "Activable en sélectionnant 2 Cartes Magie/Piège Posées sur le Terrain. Les Cartes Magie/Piège sélectionnées ne peuvent pas être activées."
+      },
+      "image": {
+        "id": 76515293
+      }
+    },
+    {
+      "id": 12503902,
+      "set_number": "RDS-EN052",
+      "rarity": "rare",
+      "name": {
+        "en": "Rare Metalmorph",
+        "fr": "Métalmorphe Rare"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Machine-Type monster on the field; it gains 500 ATK. Once, negate a Spell effect that targets that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre Machine sur le Terrain ; tant que cette carte est face recto sur le Terrain, le monstre Machine gagne 500 ATK, et aussi, annulez le premier effet de Magie qui cible le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 12503902
+      }
+    },
+    {
+      "id": 49998907,
+      "set_number": "RDS-EN053",
+      "rarity": "short_print",
+      "name": {
+        "en": "Fruits of Kozaky's Studies",
+        "fr": "Fruits des Etudes de Kozaky"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Look at the top 3 cards of your Deck and return those cards to the top of the Deck in any order.",
+        "fr": "Regardez les 3 cartes du dessus de votre Deck et remettez-les au dessus du Deck dans l'ordre de votre choix."
+      },
+      "image": {
+        "id": 49998907
+      }
+    },
+    {
+      "id": 75392615,
+      "set_number": "RDS-EN054",
+      "rarity": "short_print",
+      "name": {
+        "en": "Mind Haxorz",
+        "fr": "Piraterie Cérébrale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points. Look at your opponent's hand and all Set cards on their side of the field.",
+        "fr": "Payez 500 Life Points. Regardez la main de votre adversaire et toutes les cartes Posées sur son Terrain."
+      },
+      "image": {
+        "id": 75392615
+      }
+    },
+    {
+      "id": 1781310,
+      "set_number": "RDS-EN055",
+      "rarity": "short_print",
+      "name": {
+        "en": "Fuh-Rin-Ka-Zan",
+        "fr": "Fuh-Rin-Ka-Zan"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When there are face-up WIND, WATER, FIRE and EARTH monster(s) on the field: Apply 1 of these effects.\n● Destroy all monsters your opponent controls.\n● Destroy all Spell and Trap Cards your opponent controls.\n● Discard 2 random cards from your opponent's hand.\n● Draw 2 cards.",
+        "fr": "Lorsqu'il y a des monstres VENT, EAU, FEU et TERRE face recto sur le Terrain : appliquez 1 de ces effets.\n ●Détruisez tous les monstres contrôlés par votre adversaire.\n ●Détruisez toutes les Cartes Magie/Piège contrôlées par votre adversaire.\n ●Défaussez 2 cartes au hasard à votre adversaire.\n ●Piochez 2 cartes."
+      },
+      "image": {
+        "id": 1781310
+      }
+    },
+    {
+      "id": 48276469,
+      "set_number": "RDS-EN056",
+      "rarity": "rare",
+      "name": {
+        "en": "Chain Burst",
+        "fr": "Explosion en Chaîne"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a player activates a Trap Card, they take 1000 damage immediately after it resolves.",
+        "fr": "Infligez 1000 points de dommages à chaque joueur qui active une Carte Piège."
+      },
+      "image": {
+        "id": 48276469
+      }
+    },
+    {
+      "id": 74270067,
+      "set_number": "RDS-EN057",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Pikeru's Circle of Enchantment",
+        "fr": "Cercle d'Enchantement de Pikeru"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Damage to you from card effects becomes 0 until the end of this turn.",
+        "fr": "Jusqu'à la fin de ce tour, les dommages qui vous sont infligés par des effets de cartes deviennent 0."
+      },
+      "image": {
+        "id": 74270067
+      }
+    },
+    {
+      "id": 1669772,
+      "set_number": "RDS-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Purification",
+        "fr": "Purification de Magie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card from your hand. Destroy all face-up Continuous Spell Cards.",
+        "fr": "Défaussez 1 carte ; détruisez toutes les Magies Continues face recto sur le Terrain."
+      },
+      "image": {
+        "id": 1669772
+      }
+    },
+    {
+      "id": 37053871,
+      "set_number": "RDS-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Astral Barrier",
+        "fr": "Barrière Astrale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If your opponent's monster attacks a monster you control: You can make the attack a direct attack instead.",
+        "fr": "Si un monstre de votre adversaire attaque un monstre que vous contrôlez : vous pouvez changer l'attaque en attaque directe à la place."
+      },
+      "image": {
+        "id": 37053871
+      }
+    },
+    {
+      "id": 74458486,
+      "set_number": "RDS-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Covering Fire",
+        "fr": "Tir de Couverture"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the Damage Step, while an opponent's monster is attacking a monster you control: Target 1 other face-up monster you control; your attacked monster gains ATK equal to that target's ATK during the Damage Step only.",
+        "fr": "Durant la Damage Step, si un monstre de l'adversaire attaque votre monstre : ciblez 1 autre monstre face recto que vous contrôlez ; durant la Damage Step uniquement, votre monstre attaqué gagne une ATK égale à l'ATK de la cible."
+      },
+      "image": {
+        "id": 74458486
+      }
+    }
+  ]
+}

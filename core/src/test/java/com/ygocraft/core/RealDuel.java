@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * chaque action est vérifiée et tous les événements sont gardés.
  */
 final class RealDuel {
-    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod"};
+    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds"};
     private static InMemoryCardCatalog catalog;
     private static CardScriptRegistry scripts;
 
@@ -61,6 +61,7 @@ final class RealDuel {
             com.ygocraft.cards.ioc.IocScripts.registerAll(scripts);
             com.ygocraft.cards.ast.AstScripts.registerAll(scripts);
             com.ygocraft.cards.sod.SodScripts.registerAll(scripts);
+            com.ygocraft.cards.rds.RdsScripts.registerAll(scripts);
         }
         return scripts;
     }
@@ -243,6 +244,8 @@ final class RealDuel {
     // ------------------------------------------------------------------ lecture
 
     int lp(int p) { return e.state().player(p).lifePoints(); }
+    int handSize(int p) { return e.state().player(p).hand().size(); }
+    int graveSize(int p) { return e.state().player(p).graveyard().size(); }
 
     PendingDecision decision() { return e.pendingDecision(); }
 

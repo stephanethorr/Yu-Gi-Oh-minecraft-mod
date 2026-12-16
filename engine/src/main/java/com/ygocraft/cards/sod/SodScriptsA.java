@@ -171,7 +171,7 @@ final class SodScriptsA {
         // Dark Mimic LV1 — FLIP: Draw 1 card. Once per turn, during your Standby Phase: You can send this card to the GY;
         // Special Summon 1 "Dark Mimic LV3" from your hand or Deck.
         add(r, new SimpleScript(74713516L, List.of(
-                EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> ctx.draw(ctx.controller(), 1)).build(),
+                EffectDefinition.builder("flip", EffectType.FLIP).drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build(),
                 lvUp("lv", "Dark Mimic LV3", LvTiming.OWN_STANDBY, true, ctx -> true,
                         (ctx, m) -> ctx.setCardCounter(m, "by_lv1", 1)))));
 
@@ -180,7 +180,7 @@ final class SodScriptsA {
         add(r, SimpleScript.of(1102515L, EffectDefinition.builder("draw", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
                         && ctx.source().zone() == ZoneType.GRAVEYARD)
-                .resolve(ctx -> ctx.draw(ctx.controller(), ctx.previousCardCounter(ctx.source(), "by_lv1") > 0 ? 2 : 1)).build()));
+                .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), ctx.previousCardCounter(ctx.source(), "by_lv1") > 0 ? 2 : 1)).build()));
 
         // Mystic Swordsman LV2 — At the start of the Damage Step, if this card attacked a face-down Defense Position monster:
         // Destroy that monster. During the End Phase, if this card destroyed a monster by battle this turn: You can send this

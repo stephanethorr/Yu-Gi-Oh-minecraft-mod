@@ -313,7 +313,7 @@ public final class PsvScripts {
             } else {
                 ctx.skipNextTurn(ctx.controller());
             }
-        }));
+        }).drawsCards("activate"));
         // 7 Completed — Activate this card by choosing ATK or DEF; equip only to a Machine monster. It gains 700 ATK or
         // DEF, depending on the choice.
         add(r, new SimpleScript(86198326L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -410,7 +410,7 @@ public final class PsvScripts {
         // shuffle it and your entire hand into the Deck, also, after that, draw cards equal to the number of cards you
         // shuffled from your hand into the Deck by this effect. (You cannot activate this card if you have a card in your
         // hand that is owned by your opponent.)
-        add(r, SimpleScript.of(93108433L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(93108433L, EffectDefinition.builder("activate", CARD_ACTIVATION).drawsCards()
                 .condition(ctx -> ctx.state().player(ctx.controller()).hand().stream().allMatch(c -> c.owner == ctx.controller()))
                 .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByYou()).and(Filters.ownedByYou())))
                 .resolve(ctx -> {
@@ -667,7 +667,7 @@ public final class PsvScripts {
                         .condition(ctx -> ctx.recentEvents().stream().anyMatch(e -> opponentEffectDraw(ctx, e))).build(),
                 EffectDefinition.builder("draw", EffectType.TRIGGER)
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && opponentEffectDraw(ctx, e))
-                        .resolve(ctx -> ctx.draw(ctx.controller(), 2)).build())));
+                        .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 2)).build())));
         // Forced Requisition — You can activate this card when you discard from your hand. After that, each time you
         // discard from your hand, your opponent must also discard the same number of cards. (Piège Continu)
         add(r, new SimpleScript(74923978L, List.of(

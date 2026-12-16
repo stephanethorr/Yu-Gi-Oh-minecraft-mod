@@ -413,7 +413,7 @@ public final class MfcScripts {
                 EffectDefinition.builder("library", EffectType.IGNITION)
                         .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
                         .cost(removeOwnCounters(3))
-                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+                        .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
 
         // Magical Marionette — Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card
         // resolves. This card gains 200 ATK for each Spell Counter on it. You can remove 2 Spell Counters from this card,
@@ -785,7 +785,7 @@ public final class MfcScripts {
 
         // Helping Robo for Combat — If this card destroys an opponent's monster by battle: Draw 1 card, then return 1 card
         // from your hand to the bottom of the Deck.
-        add(r, SimpleScript.of(47025270L, EffectDefinition.builder("robo", EffectType.TRIGGER)
+        add(r, SimpleScript.of(47025270L, EffectDefinition.builder("robo", EffectType.TRIGGER).drawsCards()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && ctx.source().zone() == ZoneType.MONSTER_ZONE
                         && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid() && c.owner == ctx.opponent()))
                 .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
@@ -1434,7 +1434,7 @@ public final class MfcScripts {
 
         // Jar Robber — You can only activate this card when "Pot of Greed" is activated. Negate the effect of the "Pot of
         // Greed" and draw 1 card from your Deck. (L'activation n'est pas annulée : Pot of Greed va au Cimetière sans effet.)
-        add(r, SimpleScript.of(33784505L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(33784505L, EffectDefinition.builder("activate", CARD_ACTIVATION).drawsCards()
                 .condition(ctx -> {
                     var link = ctx.respondingTo();
                     return link != null && link.effect().type() == CARD_ACTIVATION && link.source().data.id() == POT_OF_GREED

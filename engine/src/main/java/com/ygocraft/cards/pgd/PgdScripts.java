@@ -183,7 +183,7 @@ public final class PgdScripts {
         // Summoned: Draw 1 card.
         add(r, new SimpleScript(2326738L, List.of(turnSelfFaceDown(),
                 EffectDefinition.builder("draw", EffectType.TRIGGER).when(PgdScripts::flipSummoned)
-                        .resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
+                        .drawsCards().resolve(ctx -> ctx.draw(ctx.controller(), 1)).build())));
 
         // Dark Jeroid — If this card is Summoned: Target 1 face-up monster on the field; it loses 800 ATK.
         add(r, SimpleScript.of(90980792L, EffectDefinition.builder("jeroid", EffectType.TRIGGER).when(PgdScripts::summonedSelf)
@@ -948,7 +948,7 @@ public final class PgdScripts {
             ctx.draw(ctx.controller(), 2);
             ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
             ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
-        }));
+        }).drawsCards("activate"));
 
         // Pharaoh's Treasure — Shuffle this card face-up into your Deck. If you draw this face-up card that was added to the
         // Deck by this effect: Send it to the GY, then target 1 card in your GY, except this card; add that target to your
@@ -998,7 +998,7 @@ public final class PgdScripts {
             ctx.shuffleDeck(ctx.opponent());
             ctx.then();
             ctx.draw(ctx.opponent(), returned);
-        }));
+        }).drawsCards("activate"));
 
         // Rite of Spirit — Target 1 "Gravekeeper's" monster in your GY; Special Summon that target. This card's activation
         // and effect are unaffected by "Necrovalley".
@@ -1051,7 +1051,7 @@ public final class PgdScripts {
         // drew (or your entire hand). (Le rejet n'a lieu que si la Magie est encore face recto : la détruire avant
         // évite de défausser, comme sur la carte réelle.)
         add(r, new SimpleScript(41482598L, List.of(activate(),
-                EffectDefinition.builder("mirage", EffectType.TRIGGER).oncePerTurn()
+                EffectDefinition.builder("mirage", EffectType.TRIGGER).drawsCards().oncePerTurn()
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent()) && handSize(ctx) < 4)
                         .resolve(ctx -> {
                             if (!faceUpOnField(ctx.source())) return;

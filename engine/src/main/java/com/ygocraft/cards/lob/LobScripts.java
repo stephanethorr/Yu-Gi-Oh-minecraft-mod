@@ -39,7 +39,7 @@ public final class LobScripts {
     public static void registerAll(CardScriptRegistry r) {
         // --- Magies : dommages / LP / pioche --------------------------------------------
         r.register(spell(55144522L, Condition.ALWAYS.and(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2),
-                Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 2)));                       // Pot of Greed
+                Targeting.NONE, ctx -> ctx.draw(ctx.controller(), 2)).drawsCards("activate"));                   // Pot of Greed
         r.register(burn(46130346L, 500));   // Hinotama
         r.register(burn(76103675L, 200));   // Sparks
         r.register(burn(73134081L, 600));   // Final Flame
