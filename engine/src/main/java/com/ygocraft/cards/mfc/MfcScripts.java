@@ -295,7 +295,8 @@ public final class MfcScripts {
             8034697L, Integer.MAX_VALUE,                       // Magical Marionette (sans maximum)
             71413901L, 1,                                      // Breaker the Magical Warrior
             PITCH_BLACK_POWER_STONE, 3,
-            60258960L, Integer.MAX_VALUE);                     // Legendary Flame Lord (DCR, sans maximum)
+            60258960L, Integer.MAX_VALUE,                      // Legendary Flame Lord (DCR, sans maximum)
+            21051146L, Integer.MAX_VALUE);                     // Blast Magician (FET, sans maximum)
 
     public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
 
@@ -310,7 +311,7 @@ public final class MfcScripts {
     }
 
     /** Retire {@code n} compteurs de {@code c} ; Pitch-Black Power Stone est détruite quand son dernier compteur part. */
-    static void removeSpellCounters(EffectContext ctx, CardInstance c, int n) {
+    public static void removeSpellCounters(EffectContext ctx, CardInstance c, int n) {
         int left = Math.max(0, spellCounters(ctx, c) - n);
         ctx.setCardCounter(c, SPELL_COUNTER, left);
         if (left == 0 && c.data.id() == PITCH_BLACK_POWER_STONE && c.zone().isOnField()) ctx.destroy(c);
