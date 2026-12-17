@@ -132,20 +132,7 @@ public final class MrlScripts {
         // card's ATK/DEF become equal to that equipped monster's. If this card would be destroyed by battle, destroy that
         // equipped monster instead. While equipped with it, battle damage you take from battles involving this card
         // inflicts equal effect damage to your opponent.
-        add(r, new SimpleScript(RELINQUISHED, List.of(
-                EffectDefinition.builder("absorb", EffectType.IGNITION).oncePerTurn()
-                        .condition(ctx -> relinquishedEquip(ctx) == null)
-                        .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
-                        .resolve(ctx -> {
-                            if (relinquishedEquip(ctx) != null || !ctx.isStillValidTarget(ctx.target(0))) return;
-                            if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
-                                ctx.equipMonster(ctx.target(0), ctx.source());
-                        }).build(),
-                EffectDefinition.builder("copy", EffectType.CONTINUOUS)
-                        .scalingAura(Filters.self(),
-                                ctx -> relinquishedEquip(ctx) == null ? 0 : relinquishedEquip(ctx).data.monster().atk() - ctx.source().data.monster().atk(),
-                                ctx -> relinquishedEquip(ctx) == null ? 0 : relinquishedEquip(ctx).data.monster().def() - ctx.source().data.monster().def())
-                        .battleSubstitute(MrlScripts::relinquishedEquip).build(),
+        add(r, new SimpleScript(RELINQUISHED, List.of(absorb(), copyEquipped(),
                 EffectDefinition.builder("mirror", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.player() == ctx.controller()
                                 && b.victimUid() == ctx.source().uid && relinquishedEquip(ctx) != null)
@@ -174,6 +161,27 @@ public final class MrlScripts {
                     "ygocraft.option.defense_set")) == 0 ? BattlePosition.FACE_UP_ATTACK : BattlePosition.FACE_DOWN_DEFENSE;
         }
         for (int p = 0; p < 2; p++) if (picks[p] != null) ctx.specialSummon(picks[p], p, pos[p]);
+    }
+
+    /** Relinquished, Thousand-Eyes Restrict : « Once per turn: target 1 monster your opponent controls; equip it to this card (max. 1) ». */
+    public static EffectDefinition absorb() {
+        return EffectDefinition.builder("absorb", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> relinquishedEquip(ctx) == null)
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> {
+                    if (relinquishedEquip(ctx) != null || !ctx.isStillValidTarget(ctx.target(0))) return;
+                    if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
+                        ctx.equipMonster(ctx.target(0), ctx.source());
+                }).build();
+    }
+
+    /** … « This card's ATK/DEF become equal to that equipped monster's. If this card would be destroyed by battle, destroy that equipped monster instead. » */
+    public static EffectDefinition copyEquipped() {
+        return EffectDefinition.builder("copy", EffectType.CONTINUOUS)
+                .scalingAura(Filters.self(),
+                        ctx -> relinquishedEquip(ctx) == null ? 0 : relinquishedEquip(ctx).data.monster().atk() - ctx.source().data.monster().atk(),
+                        ctx -> relinquishedEquip(ctx) == null ? 0 : relinquishedEquip(ctx).data.monster().def() - ctx.source().data.monster().def())
+                .battleSubstitute(MrlScripts::relinquishedEquip).build();
     }
 
     /** Monstre adverse équipé à ce Relinquished (Carte d'Équipement), ou null. */

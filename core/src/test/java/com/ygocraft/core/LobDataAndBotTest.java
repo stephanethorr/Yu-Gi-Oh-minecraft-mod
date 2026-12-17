@@ -470,6 +470,7 @@ class LobDataAndBotTest {
         com.ygocraft.cards.fet.FetScripts.registerAll(scripts);
         com.ygocraft.cards.tlm.TlmScripts.registerAll(scripts);
         com.ygocraft.cards.crv.CrvScripts.registerAll(scripts);
+        com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
             SplittableRandom rng = new SplittableRandom(seed);

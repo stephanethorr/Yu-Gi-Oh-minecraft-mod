@@ -38,6 +38,22 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
     public boolean isExtraDeck() { return isMonster() && monster.frame().isExtraDeck(); }
     public boolean isNormalMonster() { return isMonster() && monster.frame() == MonsterFrame.NORMAL; }
 
+    /**
+     * La carte demande un script : tout sauf les Monstres Normaux et les monstres d'Extra Deck (Fusion…) dont le texte
+     * ne contient que leurs matériels (ligne 1) et les règles d'Invocation déjà gérées par le moteur.
+     */
+    public boolean needsScript() {
+        if (isNormalMonster()) return false;
+        if (!isExtraDeck()) return true;
+        String[] lines = text.replace("\r", "").split("\n", 2);
+        String rest = lines.length < 2 ? "" : lines[1]
+                .replace("A Fusion Summon of this card can only be done with the above Fusion Materials.", "")
+                .replace("Must be Fusion Summoned.", "")
+                .replace("Must first be Fusion Summoned.", "")
+                .replaceAll("\\(This card is always treated as [^)]*\\)", "");
+        return !rest.isBlank();
+    }
+
     /** Vitesse d'activation « de la carte elle-même » (Magie/Piège). */
     public SpellSpeed activationSpeed() {
         if (isTrap()) return trapType == TrapType.COUNTER ? SpellSpeed.THREE : SpellSpeed.TWO;

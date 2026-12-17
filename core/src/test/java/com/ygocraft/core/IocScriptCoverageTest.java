@@ -5,7 +5,6 @@ import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.cards.mrl.MrlScripts;
 import com.ygocraft.core.catalog.CardJsonParser;
 import com.ygocraft.engine.card.CardData;
-import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +15,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Toutes les cartes à effet de Invasion of Chaos (IOC) (Magies, Pièges, monstres à effet) ont un script. */
+/** Toutes les cartes à effet de Invasion of Chaos (IOC) (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class IocScriptCoverageTest {
     @Test
     void everyIocEffectCardHasAScript() throws Exception {
@@ -37,11 +36,11 @@ class IocScriptCoverageTest {
         com.ygocraft.cards.ioc.IocScripts.registerAll(scripts);
         // Monstres Normaux et Fusions sans effet (le texte ne liste que les matériels) n'ont pas besoin de script.
         List<String> missing = cards.stream()
-                .filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION))
+                .filter(CardData::needsScript)
                 .filter(c -> !scripts.has(c.id()))
                 .map(c -> c.id() + " " + c.name()).toList();
         assertTrue(missing.isEmpty(), () -> "cartes IOC sans script : " + missing);
-        long effects = cards.stream().filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION)).count();
+        long effects = cards.stream().filter(CardData::needsScript).count();
         assertTrue(effects >= 100, "au moins 100 cartes à effet attendues, trouvées " + effects);
         assertTrue(com.ygocraft.cards.ioc.IocScripts.SCRIPTED.size() >= 100, "scripts IOC : " + com.ygocraft.cards.dcr.DcrScripts.SCRIPTED.size());
     }

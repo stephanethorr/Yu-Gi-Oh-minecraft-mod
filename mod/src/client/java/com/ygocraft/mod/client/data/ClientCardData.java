@@ -55,6 +55,9 @@ public final class ClientCardData {
     /** « Cannot be Normal Summoned (but can be Normal Set) » (Mystic Swordsman LV4) : seule la Pose est proposée. */
     public static synchronized boolean normalSetOnly(long id) { return englishText(id).contains("can be Normal Set"); }
 
+    /** Fusion « Special Summoned (from your Extra Deck) by banishing the above cards you control » (canons X-Y-Z), sans Polymerization. */
+    public static synchronized boolean contactFusion(long id) { return englishText(id).contains("by banishing the above cards you control"); }
+
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
     public static synchronized boolean tributeProcedure(long id) {
         String en = englishText(id);                       // Toon Mermaid : « Special Summoned (from your hand) », sans Sacrifice

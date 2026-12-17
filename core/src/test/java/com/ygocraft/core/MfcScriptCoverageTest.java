@@ -5,7 +5,6 @@ import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.cards.mrl.MrlScripts;
 import com.ygocraft.core.catalog.CardJsonParser;
 import com.ygocraft.engine.card.CardData;
-import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import org.junit.jupiter.api.Test;
 
@@ -16,7 +15,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Toutes les cartes à effet de Magician's Force (MFC) (Magies, Pièges, monstres à effet) ont un script. */
+/** Toutes les cartes à effet de Magician's Force (MFC) (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class MfcScriptCoverageTest {
     @Test
     void everyMfcEffectCardHasAScript() throws Exception {
@@ -33,13 +32,14 @@ class MfcScriptCoverageTest {
         com.ygocraft.cards.lod.LodScripts.registerAll(scripts);
         com.ygocraft.cards.pgd.PgdScripts.registerAll(scripts);
         com.ygocraft.cards.mfc.MfcScripts.registerAll(scripts);
+        com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         // Monstres Normaux et Fusions sans effet (le texte ne liste que les matériels) n'ont pas besoin de script.
         List<String> missing = cards.stream()
-                .filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION))
+                .filter(CardData::needsScript)
                 .filter(c -> !scripts.has(c.id()))
                 .map(c -> c.id() + " " + c.name()).toList();
         assertTrue(missing.isEmpty(), () -> "cartes MFC sans script : " + missing);
-        long effects = cards.stream().filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION)).count();
+        long effects = cards.stream().filter(CardData::needsScript).count();
         assertTrue(effects >= 90, "au moins 90 cartes à effet attendues, trouvées " + effects);
         assertTrue(com.ygocraft.cards.mfc.MfcScripts.SCRIPTED.size() >= 90, "scripts MFC : " + com.ygocraft.cards.mfc.MfcScripts.SCRIPTED.size());
     }

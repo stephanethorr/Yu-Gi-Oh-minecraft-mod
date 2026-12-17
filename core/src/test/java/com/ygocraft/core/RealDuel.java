@@ -65,6 +65,7 @@ final class RealDuel {
             com.ygocraft.cards.fet.FetScripts.registerAll(scripts);
             com.ygocraft.cards.tlm.TlmScripts.registerAll(scripts);
             com.ygocraft.cards.crv.CrvScripts.registerAll(scripts);
+            com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         }
         return scripts;
     }

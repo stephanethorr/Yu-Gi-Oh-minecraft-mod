@@ -73,10 +73,8 @@ public final class ScriptWorklist {
 
     // ------------------------------------------------------------------ analyse
 
-    /** Cartes de l'extension qui demandent un script (pas les Monstres Normaux ni les Fusions sans effet). */
-    static boolean needsScript(CardData c) {
-        return !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION);
-    }
+    /** Cartes de l'extension qui demandent un script (Fusions à effet comprises : voir CardData.needsScript). */
+    static boolean needsScript(CardData c) { return c.needsScript(); }
 
     /**
      * Script de la carte dans EDOPro (ProjectIgnis), qui suit les décisions officielles : sert à vérifier timing, cibles,
@@ -122,6 +120,7 @@ public final class ScriptWorklist {
         String t = c.text() == null ? "" : c.text().toUpperCase(Locale.ROOT);
         if (t.startsWith("FLIP")) return "Monstres FLIP";
         if (c.monster().frame() == MonsterFrame.RITUAL) return "Monstres Rituels";
+        if (c.isExtraDeck()) return "Monstres d'Extra Deck (" + c.monster().frame() + ")";
         return "Monstres à effet";
     }
 
@@ -253,7 +252,6 @@ public final class ScriptWorklist {
 
                     import com.ygocraft.core.catalog.CardJsonParser;
                     import com.ygocraft.engine.card.CardData;
-                    import com.ygocraft.engine.card.MonsterFrame;
                     import com.ygocraft.engine.effect.CardScriptRegistry;
                     import org.junit.jupiter.api.Test;
 
@@ -264,7 +262,7 @@ public final class ScriptWorklist {
 
                     import static org.junit.jupiter.api.Assertions.*;
 
-                    /** Toutes les cartes à effet de @CODE@ (Magies, Pièges, monstres à effet) ont un script. */
+                    /** Toutes les cartes à effet de @CODE@ (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
                     class @Name@ScriptCoverageTest {
                         @Test
                         void every@Name@EffectCardHasAScript() throws Exception {
@@ -276,7 +274,7 @@ public final class ScriptWorklist {
                             // TODO : enregistrer ici les scripts de TOUTES les extensions précédentes, puis :
                             com.ygocraft.cards.@set@.@Cls@.registerAll(scripts);
                             List<String> missing = cards.stream()
-                                    .filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION))
+                                    .filter(CardData::needsScript)
                                     .filter(c -> !scripts.has(c.id()))
                                     .map(c -> c.id() + " " + c.name()).toList();
                             assertTrue(missing.isEmpty(), () -> "cartes @CODE@ sans script : " + missing);

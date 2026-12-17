@@ -2,7 +2,6 @@ package com.ygocraft.core;
 
 import com.ygocraft.core.catalog.CardJsonParser;
 import com.ygocraft.engine.card.CardData;
-import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import org.junit.jupiter.api.Test;
 
@@ -13,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Toutes les cartes à effet de RDS (Magies, Pièges, monstres à effet) ont un script. */
+/** Toutes les cartes à effet de RDS (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class RdsScriptCoverageTest {
     static final int STILL_TO_SCRIPT = 0;    // à baisser à chaque lot (0 = extension finie)
 
@@ -25,7 +24,7 @@ class RdsScriptCoverageTest {
         }
         CardScriptRegistry scripts = RealDuel.scripts();          // toutes les extensions (réimpressions comprises)
         List<String> missing = cards.stream()
-                .filter(c -> !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION))
+                .filter(CardData::needsScript)
                 .filter(c -> !scripts.has(c.id()))
                 .map(c -> c.id() + " " + c.name()).toList();
         // 0 = extension finie.

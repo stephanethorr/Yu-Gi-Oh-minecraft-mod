@@ -519,6 +519,7 @@ public final class DuelEngine {
         if (prohibited(m)) return E_PROHIBITED;
         if (summonForbidden(true, player) || warlordsForbid(m, player)) return E_SUMMON_FORBIDDEN;
         com.ygocraft.engine.card.MonsterFrame frame = m.data.monster().frame();
+        if (frame == com.ygocraft.engine.card.MonsterFrame.FUSION) return contactFusion(player, m, materialUids, wantedZone);
         if (frame != com.ygocraft.engine.card.MonsterFrame.SYNCHRO && frame != com.ygocraft.engine.card.MonsterFrame.XYZ
                 && frame != com.ygocraft.engine.card.MonsterFrame.LINK) return E_INVALID_CARD;
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
@@ -566,6 +567,32 @@ public final class DuelEngine {
     }
 
 
+
+    /**
+     * « Must first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use
+     * "Polymerization".) » (XYZ-Dragon Cannon…) : procédure déclarée par le script ({@code summonProcedure}) ; les matériels
+     * sont bannis, la Fusion arrive Invoquée correctement (elle pourra ensuite revenir du Cimetière si ses règles le permettent).
+     */
+    private String contactFusion(int player, CardInstance m, List<Integer> materialUids, int wantedZone) {
+        EffectParts.SummonProcedure proc = summonProcedureOf(m.data);
+        if (proc == null || proc.materials() == null) return E_INVALID_CARD;
+        if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
+        Ctx ctx = new Ctx(m, player, List.of());
+        List<CardInstance> mats = new ArrayList<>();
+        for (int uid : materialUids) {
+            CardInstance c = state.card(uid);
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player) return E_MATERIALS;
+            mats.add(c);
+        }
+        if (!proc.materials().test(ctx, mats)) return E_MATERIALS;
+        List<Integer> zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(materialUids));
+        if (zones.isEmpty()) return E_NO_ZONE;
+        int zone = zones.contains(wantedZone) ? wantedZone : zones.getFirst();
+        for (CardInstance c : mats) moveCard(c, ZoneType.BANISHED, -1);
+        placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
+        askProcedurePosition(player, m);
+        return null;
+    }
 
     /** Après une Invocation par procédure : position Attaque / Défense au choix (Lien : toujours Attaque), puis fenêtre. */
     private void askProcedurePosition(int player, CardInstance m) {
@@ -3314,7 +3341,17 @@ public final class DuelEngine {
     /** Royal Command : les effets des monstres FLIP sont annulés, où qu'ils soient. */
     private boolean flipEffectsNegated(CardInstance c) {
         return c.data.isMonster() && c.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)
-                && trapRuleActive(EffectParts.RestrictionKind.NEGATE_FLIP_MONSTERS);
+                && (trapRuleActive(EffectParts.RestrictionKind.NEGATE_FLIP_MONSTERS) || monsterNegatesFlips());
+    }
+
+    /** Monstre face recto non FLIP qui annule les monstres FLIP (Fiend Skull Dragon) ; un FLIP n'est pas lu : pas de récursion. */
+    private boolean monsterNegatesFlips() {
+        for (CardInstance src : state.allCards()) {
+            if (src.zone() != ZoneType.MONSTER_ZONE || !src.isFaceUp() || src.data.monster().has(com.ygocraft.engine.card.MonsterAbility.FLIP)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_FLIP_MONSTERS && !effectsNegated(src)) return true;
+        }
+        return false;
     }
 
     private boolean trapsNegated(CardInstance trap) {
@@ -5076,6 +5113,7 @@ public final class DuelEngine {
         }
         @Override public boolean fusionSummon(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)) return false;
+            if (summonProcedureOf(fusion.data) != null) return false;   // « (You do not use "Polymerization".) » : XYZ-Dragon Cannon…
             if (!materialsUsable(materials, true)) return false;
             if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(m -> m.data).toList()))
                 return false;

@@ -1318,11 +1318,12 @@ public final class DuelScreen extends Screen {
         DuelView v = duel.view();
         CardView card = duel.card(extraUid);
         CardInfo info = card == null || card.hidden() ? null : info(card.cardId());
-        boolean procedure = info != null && java.util.Set.of("synchro", "xyz", "link").contains(info.subtype());
+        boolean contact = info != null && "fusion".equals(info.subtype()) && ClientCardData.contactFusion(card.cardId());   // XYZ-Dragon Cannon
+        boolean procedure = contact || info != null && java.util.Set.of("synchro", "xyz", "link").contains(info.subtype());
         if (!procedure || p == null || p.kind() != PromptKind.OPEN || !v.phase().startsWith("MAIN")) return;   // simple consultation
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer() && c.faceUp()) mine.add(c.uid());
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer() && (c.faceUp() || contact)) mine.add(c.uid());
         if (mine.isEmpty()) return;
         beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);

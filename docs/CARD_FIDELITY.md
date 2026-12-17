@@ -1084,3 +1084,23 @@ monstre remis face verso ni à une Invocation Spéciale face verso, que EDOPro a
 pendant tout le Battle Step de l'attaque (EDOPro : seulement la chaîne qui répond à la désignation) ; Dimension Wall ne survit
 pas à une attaque rejouée. Lot E : Tyranno Infinity a son ATK par une aura (comme Lost Guardian) ; Des Frog demande une
 seule position pour toutes les grenouilles Invoquées.
+
+### Fusions à effet oubliées (case 23) — 20/20
+
+`engine/.../cards/fusion/FusionScripts.java`, tests `FusionEffectsTest`. Primitives : Invocation « en bannissant les cartes
+ci-dessus que vous contrôlez » depuis l'Extra Deck (`DuelEngine.contactFusion`, script = `summonProcedure` ; Polymerization
+refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face recto ; `MrlScripts.absorb()` / `copyEquipped()`.
+
+| Mécanique | Cartes |
+|---|---|
+| Invocation sans Polymerization en bannissant ses matériels ; défausser 1 pour détruire (`FusionScripts.cannon`) | XY-Dragon Cannon, YZ-Tank Dragon, XZ-Tank Cannon, XYZ-Dragon Cannon |
+| Payer 1000 LP : annuler l'effet d'une Magie / d'un Piège Normal (`negateEffectFor1000`) | Dark Balter the Terrible, Ryu Senshi |
+| Équiper un monstre adverse, copier ses ATK/DEF (`MrlScripts.absorb/copyEquipped`) | Thousand-Eyes Restrict |
+| Se renvoyer dans l'Extra Deck pour Invoquer l'autre (`swapTo`) | Super Robolady, Super Roboyarou |
+
+Écarts connus (Fusions) :
+
+- **UFOroid Fighter** : ATK/DEF d'origine fixées par un déclencheur à l'Invocation Fusion (maillon de chaîne), pas par une règle sans chaîne.
+- **Ojama King** : bloque min(3, zones libres) zones choisies quand il est Invoqué, pas « jusqu'à 3 ».
+- **Canons X-Y-Z** : matériels face verso acceptés ; aucune vérification « ne peut pas être banni ».
+- **Gatling Dragon** : le contrôleur choisit les monstres après le lancer (étape suivante de la résolution).

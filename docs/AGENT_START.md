@@ -142,7 +142,8 @@ Lis `CLAUDE.md` en entier (court).
 - Un test ne passe pas l'effet d'un monstre qui ne gagne pas son combat : vérifie les ATK/DEF des cartes de test.
 - `SodScriptsA.faceUp` = monstre face recto en Zone Monstre : pour une Magie/un Piège face recto, `c.zone().isOnField() && c.isFaceUp()`.
 - Le test client (CI seulement) plante sur une rareté inconnue des données : `RarityDataTest` le voit sans Minecraft (raretés de `cards/*.json`, emplacements de booster non vides).
-- Les `<Set>ScriptCoverageTest` ignorent les Fusions : une Fusion à effet se compte dans `FusionEffectCoverageTest`. Un coût « Discard 1 card » d'une Magie jouée depuis la main exclut la carte elle-même (`MfcScripts.discardOne()` / `RdsScriptsB.DISCARD_1`).
+- Les cartes d'Extra Deck (Fusions…) à effet se scriptent comme les autres : `CardData.needsScript()` les met dans la worklist et dans `<Set>ScriptCoverageTest` ; seules les Fusions dont le texte n'a que leurs matériels sont exclues. Branchement : `r.register`, pas `add`. Un coût « Discard 1 card » d'une Magie jouée depuis la main exclut la carte elle-même (`MfcScripts.discardOne()` / `RdsScriptsB.DISCARD_1`).
+  Modèles : `cards/fusion/FusionScripts` (Invocation par bannissement des matériels = `summonProcedure` sur une Fusion, lue par `DuelEngine.contactFusion` ; le menu la propose si le texte contient « by banishing the above cards you control »).
 - « Cannot be Normal Summoned (but can be Normal Set) » : le client propose seulement « Poser » (`ClientCardData.normalSetOnly`).
 
 ## 6 bis. Fin d'une extension entière : liste de cartes interdites / limitées (consigne du propriétaire, 2026-12-16)
