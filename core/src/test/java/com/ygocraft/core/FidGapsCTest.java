@@ -203,4 +203,21 @@ class FidGapsCTest {
         d.settle();
         assertEquals(2700, d.atk(sisters), "« becomes 2700 » : le bonus du Terrain ne s'ajoute pas");
     }
+
+    // ================================================================== Diffusion Wave-Motion (EDOPro MUST_ATTACK : attaque directe imposée)
+
+    @Test
+    void aMonsterThatMustAttackAttacksDirectlyWhenNoMonsterIsLeft() {
+        RealDuel d = new RealDuel();
+        CardInstance dm = d.monster("Dark Magician", 0);
+        CardInstance foe = d.monster("Celtic Guardian", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Diffusion Wave-Motion", 0), dm);
+        d.settle();
+        d.e.state().moveCard(foe, ZoneType.GRAVEYARD, 1, -1);
+        d.toBattle(3);
+        d.ok(0, new com.ygocraft.engine.action.Action.NextPhase());
+        d.settle();
+        assertEquals(8000 - 2500, d.lp(1), "doit attaquer s'il le peut : attaque directe");
+    }
 }

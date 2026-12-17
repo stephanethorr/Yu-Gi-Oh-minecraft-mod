@@ -448,7 +448,7 @@ Lot A' (24f-2-bis, Kaiser Colosseum, Double Spell, Diffusion Wave-Motion) : `Mfc
 |---|---|
 | Nombre de monstres de l'adversaire limité à celui du contrôleur de la carte (s'il en a au moins 1) : `PlayerState.roomForMonster` / `freeMonsterZone`, vérifié par l'Invocation Normale / la Pose (Sacrifices comptés), l'Invocation Spéciale (effets, procédures, Extra Deck, Jetons, Pendule) et Magical Hats ; les monstres déjà là restent (`LIMITS_OPPONENT_MONSTERS`) | Kaiser Colosseum |
 | Magie du Cimetière adverse utilisée comme la sienne (`EffectContext.canUseAsOwnSpell` / `useAsOwnSpell`) : effet (un bouton par effet), cibles et coût choisis à la résolution, carte placée de votre côté du Terrain, puis son effet se résout juste après le maillon, sans nouvelle chaîne ; elle va ensuite au Cimetière de son propriétaire (ou reste, si c'est une Magie Continue / d'Équipement / de Terrain) | Double Spell |
-| Attaque obligatoire (`MUST_ATTACK`) : tant que le monstre a une cible, « Phase suivante » demande la cible de l'attaque au lieu de finir la Battle Phase | Diffusion Wave-Motion |
+| Attaque obligatoire (`MUST_ATTACK`) : tant que le monstre a une cible, « Phase suivante » demande la cible de l'attaque au lieu de finir la Battle Phase ; sans monstre attaquable, l'attaque directe est déclarée (EDOPro) | Diffusion Wave-Motion |
 
 | Règle particulière | Cartes testées |
 |---|---|
@@ -460,8 +460,6 @@ Choix et écarts connus (MFC, lot A') :
 
 - **Double Spell** : faute de zone Magie-Piège libre, une Magie Normale / Jeu-Rapide / Rituelle s'applique depuis le
   Cimetière adverse (comme EDOPro) ; le « 1 par tour » éventuel de la Magie copiée n'est pas compté.
-- **Diffusion Wave-Motion** : seules les attaques sur les monstres sont imposées ; si l'adversaire n'a plus de monstre,
-  l'attaque directe reste au choix du joueur.
 
 - **Double Spell** : un Double Spell copié ne peut pas lui-même en copier un autre (vérification non imbriquée).
 

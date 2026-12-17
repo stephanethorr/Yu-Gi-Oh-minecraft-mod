@@ -2208,10 +2208,13 @@ public final class DuelEngine {
         for (CardInstance atk : state.player(player).monsters()) {
             if (atk.position() != BattlePosition.FACE_UP_ATTACK || atk.attacksThisTurn() >= attacksAllowed(atk)
                     || !restricted(atk, EffectParts.RestrictionKind.MUST_ATTACK)) continue;
-            // shortcut: seule une attaque sur un monstre est imposée (l'attaque directe reste au choix du joueur)
             List<CardInstance> legal = state.player(DuelState.opponentOf(player)).monsters().stream()
                     .filter(m -> attackError(player, atk, m.uid) == null).toList();
-            if (legal.isEmpty()) continue;
+            if (legal.isEmpty()) {                              // EDOPro MUST_ATTACK : seule l'attaque directe reste, elle est imposée
+                if (attackError(player, atk, Action.DeclareAttack.DIRECT) == null
+                        && declareAttack(player, atk.uid, Action.DeclareAttack.DIRECT) == null) return true;
+                continue;
+            }
             pendingForcedAttacker = atk.uid;
             pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.must_attack", legal.stream().map(m -> m.uid).toList(),
                     legal.stream().map(m -> m.isFaceUp() ? m.data.id() : 0L).toList(), 1, 1);
