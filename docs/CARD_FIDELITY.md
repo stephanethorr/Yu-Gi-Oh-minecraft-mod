@@ -989,3 +989,34 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 - **Harpies' Hunting Ground** : la Magie/le Piège est choisi(e) à la résolution par le joueur qui a Invoqué, pas ciblé(e) à l'activation.
 - **Fox Fire** : reste non Sacrifiable s'il est remis face verso sans changer de zone.
 - **B.E.S. Big Core** : une attaque directe compte comme un combat.
+
+### Flaming Eternity — 54/54 (24l)
+
+54 cartes sur 54 (lots A-F, `FetBatchA…FTest`). Primitives : `Cost.chooseSet` (coût = un ensemble qui respecte une règle,
+vérifiée par `Cost.chosenAllowed`), `EXTRA_ATTACK_PER_EQUIP`, `MAY_TRIBUTE_ONE`, `ctx.watchDraws` (cartes piochées pendant N tours),
+substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.removeSpellCounters` public.
+
+| Mécanique | Cartes |
+|---|---|
+| Coût « Send 1 face-up X of each Attribute » (`Cost.chooseSet`) | Elemental Burst |
+| Pioche sautée / Magies-Pièges bloquées un tour (une définition par option, `beforeNextDraw` + `skipNormalDraw`) | Penalty Game! |
+| « Each time … is destroyed / a Spell resolves » (`FetScriptsC.gains500WhenDestroyed`, `afterEachSpellResolves`) | Maji-Gire Panda, Firebird, Spell Absorption, Poison Fangs |
+| Compteurs de Magie sans maximum | Blast Magician |
+| Équipement qui réanime une Fusion / un Rituel (`FetScriptsD.reviveAndEquip`) | Re-Fusion, Fulfillment of the Contract |
+| Attaques supplémentaires selon les Équipements ; déclencheur sur `Equipped` | Armed Samurai - Ben Kei, Gearfried the Swordmaster |
+| Invocation avec 1 seul Sacrifice ; doubles Sacrifices par Attribut | Behemoth, Whirlwind Prodigy, Flame Ruler |
+| Retour à la Standby suivante après une destruction (compteur `phoenix`) | Sacred Phoenix of Nephthys |
+| Fusion par Sacrifices du Terrain (substitut de tous les matériels) | Hex-Sealed Fusion (×3) |
+| Surveillance des pioches pendant 3 tours (`watchDraws`) | Deck Devastation Virus |
+| Monstre à ATK la plus haute non affecté par les Magies (garde-fou de récursion) | Pole Position |
+| Patrons Element (FET) | Element Valkyrie, Element Doom |
+
+Écarts connus (FET) :
+
+- **Catnipped Kitty** : la DEF passe à 0 par un modificateur jusqu'à la fin du tour, pas « devient 0 ».
+- **Blast Magician** : le coût retire le minimum de compteurs (ATK/700 arrondi au-dessus), sans choisir un nombre plus grand.
+- **Behemoth** : l'ATK réduite à 2000 est une aura, pas un remplacement de l'ATK d'origine.
+- **Centrifugal Field** : le propriétaire choisit le monstre à la résolution (pas de ciblage), en Attaque face recto.
+- **Hex-Sealed Fusion** : les Sacrifices sont choisis à la résolution (premier jeu de matériels valide) ; la Fusion n'a pas besoin d'avoir été Invoquée correctement.
+- **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
+- **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.

@@ -9,7 +9,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24l : Flaming Eternity (FET)
+        - [ ] 24l : Flaming Eternity (FET) — 54/54 scriptée et poussée ; REPRISE : vérifier la CI de main du dernier push ; verte → supprimer cette ligne et passer à 24m TLM, rouge → corriger d'abord.
         - [ ] 24m : The Lost Millennium (TLM)
         - [ ] 24n : Cybernetic Revolution (CRV)
         - [ ] 24o : Elemental Energy (EEN)
@@ -43,6 +43,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-17 : CI 5450e6f verte ; FET importée et scriptée 54/54 (lots A-F), fuzz FET, bots 14 extensions ; primitives `Cost.chooseSet`/`chosenAllowed`, `EXTRA_ATTACK_PER_EQUIP`, `MAY_TRIBUTE_ONE`, `ctx.watchDraws`, substitut « this card » ; liste conseillée relue (FET sans changement).
 - 2026-12-16 : CI b3d4197 verte ; RDS lots E (combat) F (dommages) G (Invocations, divers) : 54/54 ; primitives `NEGATE_TARGETING_SPELLS_KEEP`, `makeAttackDirect`, `destroyToDeckTop`, `copyResolution`, `MAY_SUMMON_WITHOUT_TRIBUTES`, `CONTROLLER_TAKES_NO_EFFECT_DAMAGE`, `Cost.tributeSelf()`.
 - 2026-12-16 : liste conseillée refaite jusqu'à RDS (+ CED, BLS, Self-Destruct Button interdits ; Chaos Sorcerer, DMoC, Dimension Fusion limités ; Enemy Controller semi), livrée dans le mod et appliquée seule (`use_recommended`) ; règle « fin d'extension » (AGENT_START §6 bis).
 - 2026-12-16 : CI 682bd1c verte ; RDS lots A (Pièges interdits) B (défausse en coût, annulations) C (auras, Element, LV3) D (main/pioche) : 28/54, fuzz RDS ; `beingNormalSummoned`, `Filters.hasName`, `d.atk/d.onField`.
@@ -51,4 +52,3 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 - 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
 - 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.
 - 2026-12-16 : fusion de `fidelity/travail` dans main (1 conflit de doc). SOD importée ; lots A (LV, Sasuke, Level Up!, Graveyard 4th Dim.) B (recruteurs, FLIP, Hammer Shot…) et C (stats, Weapons, Decoy), fuzz et bots SOD ; pièce : Face = creeper du propriétaire.
-- 2026-12-16 : AST lots I (CI verte) puis J à M : 22 dernières cartes, `AstScriptCoverageTest`, fuzz et bots AST ; nouvelles règles moteur (voir CARD_FIDELITY, section AST).

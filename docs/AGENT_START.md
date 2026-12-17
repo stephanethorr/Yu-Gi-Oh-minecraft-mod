@@ -91,6 +91,10 @@ Lis `CLAUDE.md` en entier (court).
   copier un maillon : `ctx.copyResolution(link)` ; détruit → dessus du Deck : `ctx.destroyToDeckTop` ; Invocation sans Sacrifice : `MAY_SUMMON_WITHOUT_TRIBUTES`.
   Test : `RdsBatchETest.toQuestion(d)` passe les fenêtres ET place les déclencheurs obligatoires jusqu'à la question (sinon `PlaceTrigger` au lieu de `SelectCards`).
   Déclencheur « après le calcul » : `attacker()`/`attackTarget()` y sont VIDES → retenir le combat sur `AttackDeclared` (modèle : Big Core, `RdsScriptsE`).
+- Aides FET : coût « un de chaque X » = `Cost.chooseSet(clé, candidats, n, peutPayer, règle, payer)` ; « chaque fois que » = `FetScriptsC.gains500WhenDestroyed` / `afterEachSpellResolves` ;
+  Équipement qui réanime = `FetScriptsD.reviveAndEquip` ; Fusion par Sacrifices = `FetScriptsE.hexSealed` ; « pendant N tours, quand il pioche » = `ctx.watchDraws` ;
+  fenêtre de réponse en test : `FetBatchATest.windowFor(d, p)`. Ressusciter une Fusion/un Rituel en test : `markProperlySummoned` d'abord (sinon refusé).
+  Filtre de restriction qui relit les ATK (Pole Position) : garde-fou `ThreadLocal`, sinon le fuzz tourne des heures (lancer le fuzz de l'extension SEUL d'abord, ~1 min).
 
 ## 4. Vérifier avant de pousser
 

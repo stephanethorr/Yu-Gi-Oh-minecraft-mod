@@ -3316,15 +3316,17 @@ public final class DuelEngine {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
-            if (ignoresSpell(src, src.controller(), target)) continue;
             if (effectsNegated(src)) continue;                    // ex. Magie de Terrain sous Imperial Order
+            int part = 0;
             for (EffectDefinition e : effectsOf(src)) {
                 Ctx actx = new Ctx(src, src.controller(), List.of());
                 if (e.aura() != null && e.aura().affected().test(actx, target))
-                    sum += atk ? e.aura().atk() : e.aura().def();
+                    part += atk ? e.aura().atk() : e.aura().def();
                 if (e.scalingAura() != null && e.scalingAura().affected().test(actx, target))
-                    sum += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
+                    part += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
             }
+            // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
+            if (part != 0 && !ignoresSpell(src, src.controller(), target)) sum += part;
         }
         return sum;
     }

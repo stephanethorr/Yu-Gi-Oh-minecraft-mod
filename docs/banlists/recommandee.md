@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Rise of Destiny (LOB → RDS, 13 extensions)
+# Liste conseillée — jusqu'à Flaming Eternity (LOB → FET, 14 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : RDS). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : FET). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -100,6 +100,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
   Mobius demande un Sacrifice. Mind Crush et Greed sont des réponses ponctuelles : rien à limiter.
 - **Rise of Destiny (RDS)** : Thestalos demande un Sacrifice, Fuh-Rin-Ka-Zan 3 Attributs différents, Rare Metalmorph et Serial Spell
   sont lents. Aucune carte de RDS ne fait piocher gratuitement ni ne verrouille la partie.
+- **Flaming Eternity (FET)** : Sacred Phoenix of Nephthys et Rescue Cat demandent un setup (Hand of Nephthys, Bêtes de Niveau 3) ;
+  Deck Devastation Virus et Elemental Burst coûtent des Sacrifices ; Penalty Game! ne bloque qu'un tour. Rien à limiter.
 
 ## Comment la liste s'applique (automatique)
 

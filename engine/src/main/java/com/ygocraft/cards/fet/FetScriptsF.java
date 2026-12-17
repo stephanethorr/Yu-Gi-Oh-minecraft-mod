@@ -42,8 +42,9 @@ final class FetScriptsF {
         RANKING.set(true);
         try {
             List<CardInstance> up = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
-            int max = up.stream().mapToInt(ctx::effectiveAtk).max().orElse(Integer.MIN_VALUE);
-            return up.stream().filter(c -> ctx.effectiveAtk(c) == max).toList();
+            int[] atk = up.stream().mapToInt(ctx::effectiveAtk).toArray();
+            int max = java.util.Arrays.stream(atk).max().orElse(Integer.MIN_VALUE);
+            return java.util.stream.IntStream.range(0, atk.length).filter(i -> atk[i] == max).mapToObj(up::get).toList();
         } finally {
             RANKING.set(false);
         }
