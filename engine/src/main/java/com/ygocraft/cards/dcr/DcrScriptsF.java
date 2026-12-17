@@ -31,6 +31,7 @@ public final class DcrScriptsF {
     private DcrScriptsF() {}
 
     static final long DON_ZALOOG = 76922029L;
+    private static final String VAMPIRE_TURN = "vampire_turn";   // Vampire Lord : tour de sa résurrection
 
     static void register(CardScriptRegistry r) {
         // Goblin of Greed — As long as this card remains face-up on your side of the field, neither player can activate an
@@ -181,12 +182,21 @@ public final class DcrScriptsF {
                             if (deck.isEmpty()) return;
                             ctx.select(ctx.opponent(), "ygocraft.select.vampire_send", deck, 1, 1).forEach(ctx::sendToGraveyard);
                         }).build(),
+                // destruction notée sans chaîne (n° du prochain tour du propriétaire), puis déclencheur à sa Standby Phase
+                // (EDOPro : maillon SPECIAL_SUMMON, que Royal Oppression peut annuler)
+                EffectDefinition.builder("marked", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.alsoJustSentToGraveyard((ctx, e) -> {
+                    CardInstance me = ctx.source();
+                    if (e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == me.uid
+                            && me.zone() == ZoneType.GRAVEYARD && ctx.sentToGraveyardByOpponentThisTurn(me))
+                        ctx.setCardCounter(me, VAMPIRE_TURN, ctx.state().turnNumber() + (ctx.state().turnPlayer() == me.owner ? 2 : 1));
+                })).build(),
                 EffectDefinition.builder("revive", EffectType.TRIGGER).specialSummons()
-                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && d.uid() == ctx.source().uid
-                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.sentToGraveyardByOpponentThisTurn(ctx.source()))
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
+                                && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.source().owner
+                                && ctx.cardCounter(ctx.source(), VAMPIRE_TURN) == ctx.state().turnNumber())
                         .resolve(ctx -> {
                             if (ctx.source().zone() == ZoneType.GRAVEYARD)
-                                ctx.specialSummonAtNextStandby(ctx.source(), ctx.source().owner, BattlePosition.FACE_UP_ATTACK);
+                                ctx.specialSummon(ctx.source(), ctx.source().owner, BattlePosition.FACE_UP_ATTACK);
                         }).build())));
     }
 

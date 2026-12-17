@@ -553,8 +553,8 @@ public final class LodScripts {
         // hands to their respective Graveyards. After that, your opponent selects and Special Summons 1 monster from their
         // Deck in face-up Attack Position and attacks your selected monster. (Any Battle Damage from this battle is treated
         // as 0.) The player whose monster remains alone on the field at the End Phase of this turn wins the Duel. Any other
-        // case results in a DRAW. (Le monstre du Deck est choisi avant l'envoi au Cimetière, qui ne change pas le Deck ;
-        // activée pendant l'End Phase : vérification à la suivante, comme EDOPro.)
+        // case results in a DRAW. (Activée pendant l'End Phase : vérification à la suivante, comme EDOPro ; shortcut: combat
+        // résolu sans fenêtre de réponse (EDOPro : ForceAttack), à faire si une carte peut vraiment y répondre.)
         add(r, SimpleScript.of(28566710L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(ctx -> lifePoints(ctx) <= 1000 && ctx.state().turnPlayer() == ctx.opponent()
                         && !ctx.state().player(ctx.controller()).monsters().isEmpty())
@@ -562,14 +562,16 @@ public final class LodScripts {
                     List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
                     if (mine.isEmpty()) return;
                     CardInstance kept = ctx.select("ygocraft.select.last_turn_keep", mine, 1, 1).getFirst();
-                    List<CardInstance> fromDeck = ctx.state().player(ctx.opponent()).deck().stream()
-                            .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
-                    CardInstance challenger = fromDeck.isEmpty() ? null
-                            : ctx.select(ctx.opponent(), "ygocraft.select.last_turn_challenger", fromDeck, 1, 1).getFirst();
                     for (CardInstance c : List.copyOf(ctx.state().allCards()))
                         if (c != kept && (c.zone() == ZoneType.HAND || c.zone().isOnField())) ctx.sendToGraveyard(c);
-                    if (challenger != null && ctx.specialSummon(challenger, ctx.opponent(), com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK))
-                        ctx.battleWithoutDamage(challenger, kept);
+                    ctx.andThen(next -> {                                 // monstre du Deck choisi APRÈS l'envoi (EDOPro)
+                        List<CardInstance> fromDeck = next.state().player(next.opponent()).deck().stream()
+                                .filter(c -> c.data.isMonster() && next.canBeSpecialSummoned(c)).toList();
+                        if (fromDeck.isEmpty()) return;
+                        CardInstance challenger = next.select(next.opponent(), "ygocraft.select.last_turn_challenger", fromDeck, 1, 1).getFirst();
+                        if (next.specialSummon(challenger, next.opponent(), com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK))
+                            next.battleWithoutDamage(challenger, kept);
+                    });
                     ctx.atNextEndPhase(end -> {
                         boolean m0 = !end.state().player(0).monsters().isEmpty(), m1 = !end.state().player(1).monsters().isEmpty();
                         end.decideDuel(m0 && !m1 ? 0 : m1 && !m0 ? 1 : 2, m0 != m1 ? "last_turn" : "last_turn_draw");

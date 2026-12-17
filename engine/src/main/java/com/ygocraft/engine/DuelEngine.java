@@ -1025,7 +1025,7 @@ public final class DuelEngine {
     private ChainLink resolving;                              // maillon en cours de résolution (suspendu sur un choix)
     private ChainLink continuation;                           // Double Spell : effet copié, résolu juste après son maillon
     private Runnable continuationCost;                        // … et son coût, payé juste avant
-    private boolean checkingCopy;                             // Double Spell : vérification en cours (pas d'imbrication)
+    private final Set<Integer> checkingCopies = new HashSet<>();   // Double Spell : Magies en cours de vérification (pas de boucle)
     private List<List<Integer>> answers = new ArrayList<>();  // choix déjà faits pour ce maillon (rejoués dans l'ordre)
     private PendingDecision.SelectCards pendingSelect;
     private int pendingPositionUid = -1;
@@ -3949,9 +3949,12 @@ public final class DuelEngine {
          */
         private int recordedDie(int roller) {
             int value = recordedTosses(1, 6).getFirst();
-            boolean canAsk = answers instanceof ArrayList && events.size() == eventsAtStart && !silentMutation;
+            // seuls des dés lancés avant (2e dé de Dice Jar) : la question reste possible, le rejeu relance les mêmes dés
+            List<DuelEvent> since = events.subList(eventsAtStart, events.size());
+            boolean canAsk = answers instanceof ArrayList && !silentMutation && since.stream().allMatch(ev -> ev instanceof DuelEvent.DiceRolled);
             for (int p = 0; p < 2 && canAsk; p++) {
                 if (diceRerollGranted[p] != state.turnNumber() || diceRerollUsed[p] == state.turnNumber()) continue;
+                if (answerIndex >= answers.size()) since.clear();          // question nouvelle : le script sera rejoué depuis le début
                 if (chooseOption(p, "ygocraft.select.dice_reroll", List.of("ygocraft.option.dice_keep_" + value, "ygocraft.option.dice_reroll")) == 1) {
                     diceRerollUsed[p] = state.turnNumber();
                     value = recordedTosses(1, 6).getFirst();
@@ -4571,10 +4574,14 @@ public final class DuelEngine {
         }
 
         @Override public List<CardInstance> beingSummoned() {
-            if (responseWindow == null || !responseWindow.startsWith("summon:")) return List.of();
+            // fenêtre de Standby Phase : Invocations différées faites sans chaîne en y entrant (Revival Jam ; EDOPro : EVENT_SPSUMMON)
+            boolean standby = "standby_phase".equals(responseWindow) && state.chain().isEmpty();
+            if (responseWindow == null || !responseWindow.startsWith("summon:") && !standby) return List.of();
             List<CardInstance> out = new ArrayList<>();
+            boolean afterStandby = !standby;
             for (DuelEvent ev : recentEvents)
-                if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null && state.card(s.uid()).zone() == ZoneType.MONSTER_ZONE)
+                if (ev instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY) afterStandby = true;
+                else if (afterStandby && ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null && state.card(s.uid()).zone() == ZoneType.MONSTER_ZONE)
                     out.add(state.card(s.uid()));
             return out;
         }
@@ -4733,10 +4740,9 @@ public final class DuelEngine {
         /** Effets d'activation de cette Magie du Cimetière utilisables maintenant par ce joueur (Double Spell). */
         private List<EffectDefinition> usableAsOwn(CardInstance spell) {
             if (spell == null || spell == source || !spell.data.isSpell() || spell.zone() != ZoneType.GRAVEYARD || prohibited(spell)) return List.of();
-            // shortcut: vérification non imbriquée — un Double Spell copié ne peut pas lui-même en copier un autre (pas de boucle)
-            if (checkingCopy) return List.of();
-            checkingCopy = true;
-            try { return usableAsOwnNow(spell); } finally { checkingCopy = false; }
+            // un Double Spell copié peut en copier un autre ; une Magie déjà en cours de vérification ne se revérifie pas
+            if (!checkingCopies.add(spell.uid)) return List.of();
+            try { return usableAsOwnNow(spell); } finally { checkingCopies.remove(spell.uid); }
         }
 
         private List<EffectDefinition> usableAsOwnNow(CardInstance spell) {

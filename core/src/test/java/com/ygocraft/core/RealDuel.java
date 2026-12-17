@@ -213,7 +213,9 @@ final class RealDuel {
     /** Règle le duel pas à pas (fenêtres passées, déclencheurs obligatoires placés) jusqu'à ce que {@code c} soit proposée à {@code p}
      *  (Piège « When … » : ne PAS appeler settle() avant, il passerait la fenêtre). */
     void untilOffered(int p, CardInstance c) {
-        for (int i = 0; i < 60 && !canUse(p, c); i++) settleOne();
+        for (int i = 0; i < 200 && !canUse(p, c); i++)                  // passe aussi les phases (Standby suivante…)
+            if (e.pendingDecision() instanceof PendingDecision.OpenGameState) ok(e.state().turnPlayer(), new Action.NextPhase());
+            else settleOne();
         assertTrue(canUse(p, c), "jamais proposée : " + c);
     }
 

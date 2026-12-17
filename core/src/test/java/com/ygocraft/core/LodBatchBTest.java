@@ -806,6 +806,7 @@ class LodBatchBTest {
         PendingDecision.SelectCards pick = question(d);
         assertEquals(1, pick.player());
         assertEquals("ygocraft.select.last_turn_challenger", pick.promptKey());
+        assertTrue(d.e.state().player(1).hand().isEmpty(), "choisi APRÈS l'envoi au Cimetière (EDOPro)");
         int choice = pick.candidates().getFirst();
         if (challengerName != null)
             choice = pick.candidates().stream().filter(u -> d.e.state().card(u).data.name().equals(challengerName)).findFirst().orElseThrow();
