@@ -102,6 +102,7 @@ public final class DuelEngine {
     public static final String E_PENDULUM_SCALES = "ygocraft.duel.error.pendulum_scales";
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
+    private final Map<Integer, int[]> finalAtk = new HashMap<>();     // uid → {incarnation, ATK finale, tour} (Triangle Ecstasy Spark)
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
     private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
@@ -3181,6 +3182,9 @@ public final class DuelEngine {
     // ---------------------------------------------------------------- stats continues
 
     public int effectiveAtk(CardInstance c) {
+        int[] fin = finalAtk.get(c.uid);                             // Triangle Ecstasy Spark : ATK finale, modificateurs ignorés
+        if (fin != null && fin[0] == c.incarnation() && fin[2] == state.turnNumber() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
+            return fin[1];
         int atk = Math.max(0, c.currentAtk() + catsEarDelta(c) + auraBonus(c, true) - negatedEquipBonus(c, true));
         if (c.zone() == ZoneType.MONSTER_ZONE)                       // Mirror Wall (arrondi au supérieur)
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
@@ -4542,6 +4546,11 @@ public final class DuelEngine {
         }
 
         @Override public int originalAtk(CardInstance c) { return DuelEngine.this.originalAtk(c); }
+
+        @Override public void setFinalAtkThisTurn(CardInstance c, int value) {
+            silentMutation = true;
+            finalAtk.put(c.uid, new int[]{c.incarnation(), value, state.turnNumber()});
+        }
 
         @Override public void setOriginalAtk(CardInstance c, int value, Until until) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;

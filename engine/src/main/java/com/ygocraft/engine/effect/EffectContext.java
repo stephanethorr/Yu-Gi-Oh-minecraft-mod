@@ -380,6 +380,9 @@ public interface EffectContext {
      */
     void setOriginalAtk(CardInstance c, int value, Until until);
 
+    /** L'ATK du monstre face recto VAUT {@code value} jusqu'à la fin du tour, modificateurs compris (EDOPro : SET_ATTACK_FINAL). */
+    void setFinalAtkThisTurn(CardInstance c, int value);
+
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);
 

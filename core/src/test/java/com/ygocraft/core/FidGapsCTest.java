@@ -187,4 +187,20 @@ class FidGapsCTest {
         assertEquals(ZoneType.GRAVEYARD, d.e.state().card(red.uid).zone(), "le Dragon choisi est Sacrifié");
         assertEquals(ZoneType.MONSTER_ZONE, blue.zone());
     }
+
+    // ================================================================== Triangle Ecstasy Spark (EDOPro : ATK finale 2700)
+
+    @Test
+    void triangleEcstasySparkSetsTheFinalAtkIgnoringBoosts() {
+        RealDuel d = new RealDuel();
+        d.monster("Harpie Lady Sisters", 0);
+        CardInstance sisters = d.onField(0, "Harpie Lady Sisters");
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, d.hand("Harpies' Hunting Ground", 0));
+        d.settle();
+        assertEquals(1950 + 200, d.atk(sisters));
+        d.activate(0, d.hand("Triangle Ecstasy Spark", 0));
+        d.settle();
+        assertEquals(2700, d.atk(sisters), "« becomes 2700 » : le bonus du Terrain ne s'ajoute pas");
+    }
 }

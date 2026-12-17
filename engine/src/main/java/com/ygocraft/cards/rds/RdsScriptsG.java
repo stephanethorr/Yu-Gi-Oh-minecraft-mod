@@ -149,7 +149,7 @@ final class RdsScriptsG {
         add(r, SimpleScript.of(12181376L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !sisters(ctx).isEmpty())
                 .resolve(ctx -> {
-                    sisters(ctx).forEach(m -> ctx.setOriginalAtk(m, 2700, EffectContext.Until.END_OF_TURN));
+                    sisters(ctx).forEach(m -> ctx.setFinalAtkThisTurn(m, 2700));          // EDOPro : SET_ATTACK_FINAL
                     EffectParts.CardFilter foeTraps = (c2, c) -> c.data.isTrap() && c.controller() == c2.opponent();
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_ACTIVATED, foeTraps);
                     ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN, foeTraps);
