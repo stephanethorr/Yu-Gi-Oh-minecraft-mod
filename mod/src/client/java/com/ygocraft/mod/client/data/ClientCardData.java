@@ -70,6 +70,11 @@ public final class ClientCardData {
         return englishText(id).contains("by Tributing 3 monsters");
     }
 
+    /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */
+    public static synchronized boolean mayTributeOne(long id) {
+        return englishText(id).contains("Normal Summoned or Set with 1 Tribute");
+    }
+
     /** Fusilier Dragon : peut être Invoqué / Posé Normalement sans Sacrifice (le serveur le revérifie). */
     public static synchronized boolean maySummonWithoutTributes(long id) {
         return englishText(id).contains("Normal Summon/Set this card without Tributing");

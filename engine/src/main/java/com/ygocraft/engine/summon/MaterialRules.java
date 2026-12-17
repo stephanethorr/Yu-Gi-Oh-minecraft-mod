@@ -35,7 +35,8 @@ public final class MaterialRules {
 
     /** Ce monstre peut remplacer 1 Matériel Fusion nommé (texte « substitute for any 1 Fusion Material »). */
     public static boolean substitute(CardData m) {
-        return m.isMonster() && m.text().contains("substitute for any 1 Fusion Material");
+        return m.isMonster() && (m.text().contains("substitute for any 1 Fusion Material")
+                || m.text().contains("substitute this card for any 1 Fusion Material"));   // Hex-Sealed Fusion
     }
 
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */

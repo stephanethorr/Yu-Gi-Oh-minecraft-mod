@@ -418,6 +418,8 @@ public final class EffectParts {
         FIELD_TREATED_AS_UMI,
         /** règle de la carte elle-même : elle peut être Invoquée par Sacrifice en Sacrifiant 3 monstres (Moisture Creature) */
         MAY_TRIBUTE_THREE,
+        /** règle de la carte elle-même : un monstre à 2 Sacrifices peut être Invoqué / Posé Normalement avec 1 seul (Behemoth) */
+        MAY_TRIBUTE_ONE,
         /** règle propre : ce monstre peut être Invoqué / Posé Normalement sans Sacrifice ; compteur « no_tribute » = 1 (Fusilier Dragon) */
         MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
