@@ -2479,8 +2479,17 @@ public final class DuelEngine {
         state.moveCard(top, ZoneType.HAND, player, -1);
         events.add(new DuelEvent.CardDrawn(player, top.uid));
         checkWinConditions();                                   // ex. Exodia : victoire dès la pioche
+        for (Object[] w : List.copyOf(drawWatchers)) {         // Deck Devastation Virus : chaque carte piochée
+            if ((int) w[0] != player) continue;
+            if ((int) w[1] < state.turnNumber()) { drawWatchers.remove(w); continue; }
+            @SuppressWarnings("unchecked") var f = (java.util.function.BiConsumer<EffectContext, CardInstance>) w[3];
+            f.accept(new Ctx((CardInstance) w[2], (int) w[4], List.of()), top);
+        }
         return true;
     }
+
+    /** {player, dernier tour, source, action, contrôleur} : voir {@link EffectContext#watchDraws}. */
+    private final List<Object[]> drawWatchers = new ArrayList<>();
 
     private void moveCard(CardInstance c, ZoneType to, int sequence) { moveCard(c, to, sequence, c.controller()); }
 
@@ -3940,6 +3949,11 @@ public final class DuelEngine {
         @Override public void atNextDrawPhase(int drawPlayer, String effectKey) {
             silentMutation = true;
             drawPhaseEffects.add(new Object[]{drawPlayer, state.turnNumber(), source, effectKey, controller});
+        }
+
+        @Override public void watchDraws(int player, int lastTurn, java.util.function.BiConsumer<EffectContext, CardInstance> onDraw) {
+            silentMutation = true;
+            drawWatchers.add(new Object[]{player, lastTurn, source, onDraw, controller});
         }
 
         @Override public void beforeNextDraw(int drawPlayer, EffectParts.Resolution r) {

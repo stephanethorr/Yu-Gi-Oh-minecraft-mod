@@ -629,6 +629,12 @@ public interface EffectContext {
      */
     void beforeNextDraw(int drawPlayer, EffectParts.Resolution r);
 
+    /**
+     * SANS chaîne : {@code onDraw} est appelé pour chaque carte que {@code player} pioche jusqu'à la fin du tour
+     * {@code lastTurn}, où que soit cette carte (Deck Devastation Virus ; EDOPro : effet enregistré sur le joueur). Pas de choix.
+     */
+    void watchDraws(int player, int lastTurn, java.util.function.BiConsumer<EffectContext, CardInstance> onDraw);
+
     /** Monstre de l'adversaire sélectionné pour l'Invocation par procédure de cette carte (Gradius' Option), ou null. */
     CardInstance procedureMaterial(CardInstance c);
 

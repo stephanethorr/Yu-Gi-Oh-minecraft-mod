@@ -887,5 +887,6 @@
   "ygocraft.ui.action.activate.fuh#discard": "Discard 2",
   "ygocraft.ui.action.activate.fuh#draw": "Draw 2",
   "ygocraft.ui.action.activate.pgame#nodraw": "No draw",
-  "ygocraft.ui.action.activate.pgame#nospell": "No Spell/Trap"
+  "ygocraft.ui.action.activate.pgame#nospell": "No Spell/Trap",
+  "ygocraft.select.discard_one": "Choose the card to discard"
 }
