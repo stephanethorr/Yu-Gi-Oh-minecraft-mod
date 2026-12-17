@@ -4,7 +4,6 @@ import com.ygocraft.core.catalog.CardCatalog;
 import com.ygocraft.core.catalog.CardPrinting;
 import com.ygocraft.core.catalog.CardSetInfo;
 import com.ygocraft.engine.card.CardData;
-import com.ygocraft.engine.card.MonsterFrame;
 
 import java.util.Set;
 import java.util.TreeMap;
@@ -20,10 +19,8 @@ import java.util.function.LongPredicate;
 public final class SetCompleteness {
     private SetCompleteness() {}
 
-    /** Cette carte a besoin d'un script (pas un monstre Normal, pas une Fusion dont le texte ne liste que les matériels). */
-    public static boolean needsScript(CardData c) {
-        return !c.isNormalMonster() && !(c.isMonster() && c.monster().frame() == MonsterFrame.FUSION);
-    }
+    /** Cette carte a besoin d'un script (même règle que la worklist et les tests de couverture). */
+    public static boolean needsScript(CardData c) { return c.needsScript(); }
 
     /** Extension → nombre de cartes à effet sans script, pour les extensions incomplètes seulement (triées par code). */
     public static TreeMap<String, Integer> missingScripts(CardCatalog catalog, LongPredicate hasScript) {
