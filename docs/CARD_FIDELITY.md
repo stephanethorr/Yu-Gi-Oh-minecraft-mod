@@ -97,15 +97,13 @@ Toutes les cartes à effet ont un script (`PsvScriptCoverageTest`) et des tests 
 | Zones Monstre inutilisables, visibles par les deux joueurs | Ground Collapse, Dimensionhole |
 | Carte dans la main ou le Deck d'un joueur qui n'en est pas propriétaire | Graverobber, Parasite Paracide |
 | Monstre devenu Carte d'Équipement dans la zone de son contrôleur, sans calcul de dommages | Kiseitai |
-| Magies/Pièges déguisés en Monstres Normaux et mélangés : nouveaux identifiants, l'adversaire ne peut pas suivre les cartes | Magical Hats |
+| Magies/Pièges déguisés en Monstres Normaux sans Attribut, Type ni Niveau (`null` / 0), Invoqués (réponse possible) et montrés à l'adversaire, puis mélangés : nouveaux identifiants, l'adversaire ne peut pas suivre les cartes (`FidGapsDTest`) | Magical Hats |
 
 Corrigé en chemin : Relinquished retient le montant des dommages à l'activation ; un Équipement dont le monstre
 retourne dans le Deck ne fait plus planter le duel.
 
 Écarts connus de PSV :
 
-- **Magical Hats** : les cartes cachées n'ont ni Type, ni Attribut, ni Niveau officiels ; le moteur leur donne
-  DARK / Magicien / Niveau 1. Leur Invocation n'ouvre pas de réponse à une Invocation.
 - **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck (EDOPro : `ReverseInDeck`, affichage seul) ;
   son Invocation passe par un effet déclenché auquel on peut répondre, comme EDOPro.
 - **Prohibition** : choix conforme — un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer
@@ -249,8 +247,9 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
 
 Écarts connus (LOD, lot C) :
 
-- **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
-  (pas de question).
+- **Tyrant Dragon** : un effet qui modifie le duel avant de le ressusciter doit appeler `ctx.prepareSpecialSummon(cible, joueur)`
+  avant la modification (fait : The Creator) ; sinon le Dragon Sacrifié est le premier de la liste. Reste : Manticore of
+  Darkness (IOC, zone de l'agent « extensions »).
 
 Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngineRulesTest`.
 
@@ -447,7 +446,7 @@ Lot A' (24f-2-bis, Kaiser Colosseum, Double Spell, Diffusion Wave-Motion) : `Mfc
 |---|---|
 | Nombre de monstres de l'adversaire limité à celui du contrôleur de la carte (s'il en a au moins 1) : `PlayerState.roomForMonster` / `freeMonsterZone`, vérifié par l'Invocation Normale / la Pose (Sacrifices comptés), l'Invocation Spéciale (effets, procédures, Extra Deck, Jetons, Pendule) et Magical Hats ; les monstres déjà là restent (`LIMITS_OPPONENT_MONSTERS`) | Kaiser Colosseum |
 | Magie du Cimetière adverse utilisée comme la sienne (`EffectContext.canUseAsOwnSpell` / `useAsOwnSpell`) : effet (un bouton par effet), cibles et coût choisis à la résolution, carte placée de votre côté du Terrain, puis son effet se résout juste après le maillon, sans nouvelle chaîne ; elle va ensuite au Cimetière de son propriétaire (ou reste, si c'est une Magie Continue / d'Équipement / de Terrain) | Double Spell |
-| Attaque obligatoire (`MUST_ATTACK`) : tant que le monstre a une cible, « Phase suivante » demande la cible de l'attaque au lieu de finir la Battle Phase | Diffusion Wave-Motion |
+| Attaque obligatoire (`MUST_ATTACK`) : tant que le monstre a une cible, « Phase suivante » demande la cible de l'attaque au lieu de finir la Battle Phase ; sans monstre attaquable, l'attaque directe est déclarée (EDOPro) | Diffusion Wave-Motion |
 
 | Règle particulière | Cartes testées |
 |---|---|
@@ -459,8 +458,6 @@ Choix et écarts connus (MFC, lot A') :
 
 - **Double Spell** : faute de zone Magie-Piège libre, une Magie Normale / Jeu-Rapide / Rituelle s'applique depuis le
   Cimetière adverse (comme EDOPro) ; le « 1 par tour » éventuel de la Magie copiée n'est pas compté.
-- **Diffusion Wave-Motion** : seules les attaques sur les monstres sont imposées ; si l'adversaire n'a plus de monstre,
-  l'attaque directe reste au choix du joueur.
 
 - **Double Spell** : un Double Spell copié ne peut pas lui-même en copier un autre (vérification non imbriquée).
 
@@ -499,12 +496,8 @@ Lot B (24f-3, 13 Pièges) : `MfcBatchBTest` (23 scénarios `RealDuel`) ; `MfcEng
 | Toutes les Cartes d'Équipement (Magies, monstres ou Pièges devenus Équipements) | Disarmament |
 | Monstres face verso retournés sans effet FLIP, puis 400 LP par Monstre à Effet face recto | The Spell Absorbing Life |
 
-Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
-
-- **Dramatic Rescue** : répond à toute activation (carte ou effet, de n'importe quel joueur) qui cible un « Amazoness »
-  face recto sur le Terrain ; s'il y en a plusieurs, le premier ciblé est renvoyé.
-- **Huge Revolution, Secret Barrel, Disarmament** : pas activables s'il n'y a rien à envoyer, détruire ou compter.
-- **Physical Double** : position du Jeton au choix.
+Référence EDOPro relue (`FidGapsCTest`) : **Dramatic Rescue** renvoie TOUS les « Amazoness » ciblés, ne s'active que si un
+monstre de la main peut être Invoqué, et n'Invoque que si un monstre est revenu dans la main.
 
 Écarts connus (MFC, lot B) — **Adhesion Trap Hole** corrigé le 2026-12-09 : l'ATK d'origine elle-même est remplacée
 (EDOPro : `EFFECT_SET_BASE_ATTACK`, `EffectContext.setOriginalAtk` / `originalAtk`), vue par Amazoness Spellcaster, Shield
@@ -562,10 +555,6 @@ Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `rando
 | Le monstre équipé détruit un monstre adverse au combat → « Wicked Plant Token » (position au choix) | Des Dendle |
 | Invoquée Normalement → Des Dendle de la main (optionnel, peut manquer le moment) | Vampiric Orchis |
 
-Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
-
-- **Des Dendle** : « destroys 1 of your opponent's monsters » = au combat.
-
 Unions (`FidGapsBTest`) : plusieurs Unions qui protègent le même monstre → son contrôleur choisit celle détruite à la place
 (`equipSubstitutes`, question avant le calcul de dommages ou au début de la résolution) ; une Union équipée est une « Carte
 Magie » pour les filtres (`EffectContext.isSpellCard`, utilisé par `Filters.setOrFaceUpSpell`, Armed Ninja, Mask of Dispel,
@@ -585,10 +574,6 @@ Scripts de référence EDOPro relus.
 | 1 fois par tour, Union de Niveau 4 ou moins de la main, face recto en position au choix | Frontline Base |
 | Un bouton par effet ; équiper : l'Union et le monstre approprié sont ciblés (dans n'importe quel ordre), l'Union est équipée « par son effet » sans utiliser son « once per turn » ; si les deux peuvent s'équiper l'une à l'autre (Burning / Freezing Beast), le joueur choisit ; libérer : Union équipée ciblée, Invoquée en Attaque | Formation Union |
 | Pendant une Battle Phase ; monstre (de l'un ou l'autre Terrain) qui a attaqué et porte une Union équipée « par son effet » ; ses Unions Invoquées Spécialement par leur contrôleur en Attaque ou en Défense ; bonus perdu | Combination Attack |
-
-Choix et écarts connus (MFC, 24f-4-bis) :
-
-- **Combination Attack** : l'Union de Union Rider ne compte pas (elle n'est pas équipée « par son effet »).
 
 Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; fuzz `randomPlayersWithSpellCountersNeverBreakTheEngine`
 (100 duels).
@@ -610,16 +595,13 @@ Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; 
 | FLIP : 1 compteur sur chaque carte face recto qui peut en recevoir, des deux côtés | Magical Plant Mandragola |
 | Pas d'attaque le tour de son Invocation ; à chaque Standby Phase, retirer 1 compteur de votre côté (au choix) ou être détruit | Armor Exe |
 | 10 compteurs retirés : toutes les cartes adverses détruites ; la Magie elle-même charge ensuite | Mega Ton Magical Cannon |
-| 3 compteurs à l'activation ; pendant votre tour, 1 fois par tour, passe 1 compteur à une autre carte | Pitch-Black Power Stone |
+| 3 compteurs à l'activation ; pendant votre tour (effet rapide), 1 fois par tour, passe 1 compteur à une autre carte | Pitch-Black Power Stone |
 | Contre l'activation d'une Magie ; 2 compteurs retirés | Anti-Spell |
 | Tous les compteurs retirés, des deux côtés (seulement s'il y en a) | Exhausting Spell |
 | 2 compteurs retirés ; Dark Magician / Buster Blader du Cimetière ciblé | Miracle Restoring |
 
-Choix faits (référence EDOPro lue de mémoire, non relue pendant cette exécution) :
-
-- **Armor Exe** : le joueur choisit de retirer un compteur ou de laisser détruire la carte ; sans compteur, elle est détruite.
-- **Breaker the Magical Warrior** : le compteur est placé par un effet déclenché (texte actuel).
-- **Pitch-Black Power Stone** : son effet est un effet d'Ignition (Main Phase de votre tour).
+Référence EDOPro relue : Armor Exe (retirer un compteur ou être détruite), Breaker (compteur par déclencheur) conformes ;
+**Pitch-Black Power Stone** = effet rapide pendant votre tour (Piège Continu), compteur retiré seulement si la cible peut le recevoir (`FidGapsCTest`).
 
 Écarts connus (MFC, compteurs de Magie) :
 
@@ -705,10 +687,8 @@ moteur. Scripts : `DcrScripts` (texte de la carte en commentaire).
 | Coût : 2 Magies de la main envoyées ; Magie de votre Cimetière ciblée en main | Spell Reproduction |
 | Mains révélées ; vous choisissez d'abord dans la main adverse, puis l'adversaire dans la vôtre ; les deux défaussées ; chacun pioche 1 | Dragged Down into the Grave |
 
-Choix et écarts connus (DCR, lot A) :
+Choix et écarts connus (DCR, lot A) (Elma détruite en même temps que son monstre revient : `leftTheFieldEquipped`, `FidGapsCTest`) :
 
-- **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
-  revient seulement si elle est traitée avant le monstre.
 - **Dragged Down into the Grave** : choix conforme — activable seulement si les deux mains ont une carte (en plus
   d'elle-même), comme la condition d'EDOPro.
 
@@ -815,10 +795,6 @@ Choix et écarts connus (DCR, lot B-bis) :
 | FLIP : recherche d'un « Guardian » sauf les 5 cartes nommées / ciblage d'une carte du Cimetière / recherche d'une Magie d'Équipement | Arsenal Summoner, Des Feral Imp, Iron Blacksmith Kotetsu |
 | Une fois par tour, pendant votre End Phase : change sa position | Little-Winguard |
 
-Choix et écarts connus (DCR, lot C) :
-
-- **Arsenal Summoner** : « Guardian » = nom contenant « Guardian ».
-
 ### Dark Crisis — lot D (24g-4b-1)
 
 | Règle particulière | Cartes testées |
@@ -918,6 +894,7 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Recruteur par Type (≤ 1500 ATK, `SodScriptsB.raceRecruiter`) | Masked Dragon, Howling Insect |
 | FLIP sans cible, choix à la résolution (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
 | Plus haute ATK en Attaque (égalité : au choix) | Hammer Shot |
+| Plusieurs déclarations à l'activation : `Cost.declaring` imbriqués, `costValue` = 1re + nb d'options × 2e | Abyssal Designator |
 | « X cannot attack the turn you activate » = `restrictUntilEndOfTurn(CANNOT_ATTACK, …)` | Inferno Fire Blast |
 | Effet tant qu'un Attribut est sur le Terrain (`SodScriptsC.attributeOnField`) ; `scalingAura` en Damage Step | Element Dragon, Element Soldier, Ultimate Baseball Kid, Penumbral Soldier Lady |
 | « Equip only to a Level 6 or lower X » + `DESTROYED_UNLESS` | Fusion Weapon, Ritual Weapon |
@@ -927,7 +904,7 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Limite de main adverse à 5 (`OPPONENT_HAND_LIMIT_FIVE`) ; main révélée (`HANDS_REVEALED`) | Enervating Mist, Mind on Air |
 | Dommages annulés pour le contrôleur, filtre sur la carte qui inflige (`CONTROLLER_TAKES_NO_BATTLE_DAMAGE`, `CONTROLLER_TAKES_NO_DAMAGE_FROM` via `restrictThisTurn`) | Spirit Barrier, Hallowed Life Barrier |
 | Carte dont l'effet a envoyé ce monstre du Terrain au Cimetière (`sentToGraveyardBy`) | Malice Doll of Demise |
-| « The turn player can/must » : maillon du contrôleur, choix par `select(joueurDuTour, …)` | Two-Man Cell Battle, Ectoplasmer |
+| « The turn player can/must » : maillon du contrôleur, choix par `select(joueurDuTour, …)` (Ectoplasmer) ; déclencheur activé par le joueur du tour (`TriggerWhen.by`, Two-Man Cell Battle) | Two-Man Cell Battle, Ectoplasmer |
 | `DOUBLE_TRIBUTE` filtré par Attribut | Unshaven Angler, The Trojan Horse |
 | Attaque imposée / attaques directes ce tour (`MUST_BE_ATTACKED`, `CANNOT_BE_ATTACKED` via `restrictThisTurn`) | Taunt, Absolute End |
 | Annulation « ce tour » filtrée (`NEGATE_EFFECTS_THIS_TURN`, comme Skill Drain) | Gorgon's Eye |
@@ -936,11 +913,6 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
 Écarts connus (SOD) :
 
-- **Level Up! / Graveyard in the Fourth Dimension** : un monstre « LV » = nom contenant « LV » (pas de vraie archétype dans le moteur).
-- **Muko** : ne voit pas (pas de maillon) la pioche en plus de Spirit of the Pot of Greed et la pioche différée de Super Rejuvenation.
-- **Two-Man Cell Battle, Ectoplasmer** : le maillon appartient au contrôleur de la carte (EDOPro : effet des deux côtés) ; c'est bien le joueur du tour qui choisit.
-- **Big Wave Small Wave** : les monstres à Invoquer et leur position sont choisis avant la destruction (questions d'abord) ; on n'en garde pas plus que de monstres détruits.
-- **Abyssal Designator** : Type et Attribut déclarés à la résolution (EDOPro : à l'activation).
 
 
 ### Rise of Destiny — 54/54 (24k)
@@ -951,7 +923,7 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 
 | Mécanique | Cartes |
 |---|---|
-| Aucun Piège en réponse à l'Invocation Normale, jusqu'à la fin de la chaîne (`CANNOT_BE_ACTIVATED` + `beingNormalSummoned`) | Eagle Eye, Tactical Espionage Expert, Invasion of Flames, Creeping Doom Manta |
+| Aucune carte Piège activée en réponse à l'Invocation Normale, jusqu'à la fin de la chaîne (`CARD_CANNOT_BE_ACTIVATED` + `beingNormalSummoned` ; les effets des Pièges face recto restent permis) | Eagle Eye, Tactical Espionage Expert, Invasion of Flames, Creeping Doom Manta |
 | Pas de Piège adverse pendant la Battle Phase (`CANNOT_BE_ACTIVATED` filtré par phase) | Pitch-Black Warwolf, Mirage Dragon |
 | Piège Continu qui retient 2 cibles (`uid + 1` / `incarnation + 1` sur lui-même) et les empêche d'être activées | Xing Zhen Hu |
 | Coût « Discard 1 card » puis destruction de masse / retour au Deck / récupération | Malice Dispersion, Spell Purification, Back to Square One, Monster Reincarnation |
@@ -978,17 +950,15 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 | Copie de la Magie Normale en dessous (`ctx.copyResolution(link)` : mêmes cibles, sans coût) | Serial Spell |
 | Pièges adverses verrouillés et annulés ce tour (`CANNOT_BE_ACTIVATED` + `NEGATE_EFFECTS_THIS_TURN`, filtre sur le Piège) ; « ATK devient X » (`setOriginalAtk`) | Triangle Ecstasy Spark, Mokey Mokey Smackdown |
 | Union (`MfcScripts.union`), coût « Tribute this card » (`EffectParts.Cost.tributeSelf()`) | Heavy Mech Support Platform, The Creator Incarnate |
-| Effet choisi par un autre joueur que le contrôleur (`select(joueur, …)`, joueur retenu par un écouteur) | Harpies' Hunting Ground |
+| Déclencheur activé et ciblé par un autre joueur que le contrôleur (`EffectParts.TriggerWhen.by(when, joueur)`, EDOPro EVENT_PLAYER / BOTH_SIDE) | Harpies' Hunting Ground, Two-Man Cell Battle |
 | « Apply 1 of these effects » sur une activation : une définition par option (`fuh#…`, libellés dans les langues) | Fuh-Rin-Ka-Zan |
 
 Écarts connus (RDS) :
 
-- **Eagle Eye & co.** : le verrou bloque aussi les effets des Pièges face recto, pas seulement leur activation.
-- **Fusilier Dragon** : la moitié est retirée par une aura, pas un vrai remplacement de l'ATK/DEF d'origine.
-- **Mokey Mokey Smackdown, Triangle Ecstasy Spark** : « l'ATK devient X » remplace l'ATK d'origine (les modificateurs s'ajoutent ensuite) ; Smackdown lit le propriétaire du Fée détruit, pas son contrôleur.
-- **Harpies' Hunting Ground** : la Magie/le Piège est choisi(e) à la résolution par le joueur qui a Invoqué, pas ciblé(e) à l'activation.
-- **Fox Fire** : reste non Sacrifiable s'il est remis face verso sans changer de zone.
-- **B.E.S. Big Core** : une attaque directe compte comme un combat.
+- **Fusilier Dragon** : ATK/DEF d'origine vraiment remplacées (`setOriginalAtk` / `setOriginalDef`, `FidGapsDTest`) ; reste : une
+  annulation APRÈS l'Invocation ne lui rend pas 2800/2000 (EDOPro : `RESET_DISABLE`).
+- **Mokey Mokey Smackdown** : effet continu sans chaîne (`FidGapsDTest`) ; reste : les modificateurs d'ATK posés AVANT restent
+  ajoutés à 3000 (EDOPro : `SET_ATTACK` de terrain les efface).
 
 ### Flaming Eternity — 54/54 (24l)
 

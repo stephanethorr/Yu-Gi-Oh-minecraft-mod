@@ -54,6 +54,12 @@ public final class EffectParts {
         /** Déclaration demandée à l'activation, après le choix du coût (null = aucune). Voir {@link #declaring}. */
         default Declaration declaration(EffectContext ctx) { return null; }
 
+        /** Toutes les déclarations, dans l'ordre (plusieurs {@link #declaring} imbriqués : Abyssal Designator). */
+        default java.util.List<Declaration> declarations(EffectContext ctx) {
+            Declaration d = declaration(ctx);
+            return d == null ? java.util.List.of() : java.util.List.of(d);
+        }
+
         /**
          * « …, then declare 1 Type / 1 card name ; … » : le joueur déclare à l'activation (l'adversaire le voit avant de
          * répondre) ; la résolution lit l'index choisi avec {@link EffectContext#costValue}.
@@ -66,6 +72,11 @@ public final class EffectParts {
                 public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
                 public Declaration declaration(EffectContext ctx) { return new Declaration(promptKey, options.apply(ctx)); }
+                public java.util.List<Declaration> declarations(EffectContext ctx) {
+                    java.util.List<Declaration> all = new java.util.ArrayList<>(inner.declarations(ctx));
+                    all.add(declaration(ctx));
+                    return all;
+                }
             };
         }
 
@@ -486,6 +497,8 @@ public final class EffectParts {
         ONE_UNION_PER_MONSTER,
         /** la carte concernée ne peut pas être activée (Fairy of the Spring : l'Équipement repris, ce tour-ci) */
         CANNOT_BE_ACTIVATED,
+        /** la CARTE concernée ne peut pas être activée ; les effets d'une carte déjà face recto restent permis (Eagle Eye, Pitch-Black Warwolf) */
+        CARD_CANNOT_BE_ACTIVATED,
         /** les dommages de combat qu'un monstre concerné inflige à l'adversaire de son contrôleur valent 1000 (Rod of the Mind's Eye) */
         BATTLE_DAMAGE_DEALT_IS_1000,
         /** les dommages de combat d'une attaque directe d'un monstre concerné valent 400 (Dark Scorpion Combination) */
@@ -530,7 +543,23 @@ public final class EffectParts {
      * Événement qui déclenche un effet de type TRIGGER (« Quand… », « Si… ») : {@code ctx.source()} = la carte qui porte
      * l'effet (là où elle est : Terrain, Cimetière…), {@code e} = un événement qui vient de se produire.
      */
-    public interface TriggerWhen { boolean test(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e); }
+    public interface TriggerWhen {
+        boolean test(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e);
+
+        /** Joueur qui active ce déclencheur (son maillon, ses cibles) : par défaut le contrôleur de la carte. */
+        default int player(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { return ctx.controller(); }
+
+        /**
+         * Déclencheur activé par un autre joueur que le contrôleur (EDOPro : EFFECT_FLAG_BOTH_SIDE / EVENT_PLAYER) :
+         * Harpies' Hunting Ground (le joueur qui a Invoqué), Two-Man Cell Battle (le joueur du tour).
+         */
+        static TriggerWhen by(TriggerWhen when, java.util.function.ToIntBiFunction<EffectContext, com.ygocraft.engine.event.DuelEvent> who) {
+            return new TriggerWhen() {
+                public boolean test(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { return when.test(ctx, e); }
+                public int player(EffectContext ctx, com.ygocraft.engine.event.DuelEvent e) { return who.applyAsInt(ctx, e); }
+            };
+        }
+    }
 
     /** Coût d'attaque d'une carte (« This card requires a cost of … to attack ») : payé à la déclaration, sans chaîne. */
     public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay) {}

@@ -43,10 +43,6 @@ final class RdsScriptsG {
                 && (c.data.isSpell() || c.data.isTrap())).toList();
     }
 
-    private static List<CardInstance> spellTrapsOnField(EffectContext ctx) {
-        return ctx.state().allCards().stream().filter(c -> c.zone().isOnField() && (c.data.isSpell() || c.data.isTrap())).toList();
-    }
-
     /** Équipement qui retient son monstre (uid + 1, relu par previousCardCounter une fois au Cimetière ; modèle : Flint). */
     private static EffectDefinition trackHolder(String key) {
         return EffectDefinition.builder(key + "_track", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
@@ -90,6 +86,7 @@ final class RdsScriptsG {
                             if (!ctx.isStillValidTarget(t) || hand.isEmpty()) return;
                             CardInstance sent = ctx.select("ygocraft.select.send_to_graveyard", hand, 1, 1).getFirst();
                             BattlePosition pos = ctx.choosePosition(t);
+                            ctx.prepareSpecialSummon(t, ctx.controller());     // Tyrant Dragon : le Dragon à Sacrifier, avant l'envoi
                             ctx.sendToGraveyard(sent);
                             if (ctx.state().card(sent.uid).zone() == ZoneType.GRAVEYARD && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                                 ctx.specialSummon(t, ctx.controller(), pos);
@@ -134,24 +131,28 @@ final class RdsScriptsG {
 
         // Mokey Mokey Smackdown — While a face-up "Mokey Mokey" is on your side of the field, if a Fairy-Type monster on your side
         // of the field is destroyed, the ATK of each "Mokey Mokey" on your side of the field becomes 3000 until the end of this
-        // turn. (shortcut: « devient 3000 » = ATK d'origine remplacée, les modificateurs s'ajoutent ; contrôleur au moment de la
-        // destruction approché par le propriétaire)
+        // turn. (EDOPro : effet continu sans chaîne, SET_ATTACK de terrain sur chaque Mokey Mokey face recto tant que la carte
+        // reste face recto ce tour-ci ; Fée face recto de VOTRE côté au moment de sa destruction. shortcut: l'aura remplace
+        // l'ATK imprimée (300) et garde tous les modificateurs, EDOPro efface ceux posés avant ; à revoir si une carte le demande)
         add(r, new SimpleScript(1965724L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("smackdown", EffectType.TRIGGER)
-                        .when((ctx, e) -> onFieldFaceUp(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && !mokeys(ctx).isEmpty()
-                                && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.isMonster()
-                                && ctx.state().card(d.uid()).owner == ctx.controller()
-                                && ctx.state().card(d.uid()).data.monster().race() == MonsterRace.FAIRY)
-                        .resolve(ctx -> {
-                            if (onFieldFaceUp(ctx.source())) mokeys(ctx).forEach(m -> ctx.setOriginalAtk(m, 3000, EffectContext.Until.END_OF_TURN));
-                        }).build())));
+                EffectDefinition.builder("smackdown", EffectType.CONTINUOUS)
+                        .onEvent((ctx, e) -> {
+                            if (e instanceof DuelEvent.CardDestroyed d && !mokeys(ctx).isEmpty()
+                                    && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.isMonster()
+                                    && ctx.controllerWhenItLeftTheField(ctx.state().card(d.uid())) == ctx.controller()
+                                    && ctx.wasFaceUpWhenItLeftTheField(ctx.state().card(d.uid()))
+                                    && ctx.state().card(d.uid()).data.monster().race() == MonsterRace.FAIRY)
+                                ctx.markUsedThisTurn("smackdown");
+                        })
+                        .scalingAura((ctx, c) -> c.controller() == ctx.controller() && c.isFaceUp() && Filters.hasName(c, "Mokey Mokey"),
+                                ctx -> ctx.usedThisTurn("smackdown") ? 3000 - 300 : 0, ctx -> 0).build())));
 
         // Triangle Ecstasy Spark — Until the end of this turn, the ATK of all "Harpie Lady Sisters" currently on the field becomes
         // 2700, your opponent cannot activate any Trap Cards, also negate all your opponent's Trap effects on the field.
         add(r, SimpleScript.of(12181376L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> !sisters(ctx).isEmpty())
                 .resolve(ctx -> {
-                    sisters(ctx).forEach(m -> ctx.setOriginalAtk(m, 2700, EffectContext.Until.END_OF_TURN));
+                    sisters(ctx).forEach(m -> ctx.setFinalAtkThisTurn(m, 2700));          // EDOPro : SET_ATTACK_FINAL
                     EffectParts.CardFilter foeTraps = (c2, c) -> c.data.isTrap() && c.controller() == c2.opponent();
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_ACTIVATED, foeTraps);
                     ctx.restrictThisTurn(RestrictionKind.NEGATE_EFFECTS_THIS_TURN, foeTraps);
@@ -167,22 +168,15 @@ final class RdsScriptsG {
 
         // Harpies' Hunting Ground — All Winged Beast monsters gain 200 ATK/DEF. If any "Harpie Lady" or "Harpie Lady Sisters" is
         // Normal or Special Summoned: The player who conducted the Summon targets 1 Spell/Trap on the field; that player destroys
-        // that target. (shortcut: la carte est choisie à la résolution, pas ciblée à l'activation)
+        // that target. (EDOPro : déclencheur obligatoire activé par le joueur qui a Invoqué, qui cible.)
         add(r, new SimpleScript(75782277L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("winged", EffectType.CONTINUOUS)
                         .aura(new EffectParts.StatAura((ctx, c) -> faceUp(c) && ctx.race(c) == MonsterRace.WINGED_BEAST, 200, 200)).build(),
-                EffectDefinition.builder("summoner", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
-                    if (e instanceof DuelEvent.Summoned s && harpieSummon(ctx, s)) ctx.setCardCounter(ctx.source(), "hunter", s.player() + 1);
-                }).build(),
                 EffectDefinition.builder("hunt", EffectType.TRIGGER).destroysSpellTraps(ctx -> true)
-                        .when((ctx, e) -> onFieldFaceUp(ctx.source()) && e instanceof DuelEvent.Summoned s && harpieSummon(ctx, s)
-                                && !spellTrapsOnField(ctx).isEmpty())
-                        .resolve(ctx -> {
-                            int by = ctx.cardCounter(ctx.source(), "hunter") - 1;
-                            List<CardInstance> st = spellTrapsOnField(ctx);
-                            if (by < 0 || st.isEmpty()) return;
-                            ctx.destroy(ctx.select(by, "ygocraft.select.destroy", st, 1, 1).getFirst());
-                        }).build())));
+                        .when(EffectParts.TriggerWhen.by((ctx, e) -> onFieldFaceUp(ctx.source()) && e instanceof DuelEvent.Summoned s
+                                && harpieSummon(ctx, s), (ctx, e) -> ((DuelEvent.Summoned) e).player()))
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
 
         // Necklace of Command — When a monster you control that's equipped with this card is destroyed by battle, and this card is
         // sent to the Graveyard, you can either: ● Draw 1 card. OR ● Discard 1 random card from your opponent's hand.

@@ -229,6 +229,12 @@ public interface EffectContext {
     void inflictDamage(int player, int amount);
     void gainLifePoints(int player, int amount);
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
+
+    /**
+     * Pose d'avance les questions de l'Invocation Spéciale de {@code c} par {@code controller} (Tyrant Dragon : le Dragon à
+     * Sacrifier), pour un effet qui modifie le duel avant d'Invoquer (The Creator). À appeler avant toute modification.
+     */
+    void prepareSpecialSummon(CardInstance c, int controller);
     void changePosition(CardInstance c, BattlePosition position);
 
     /** Catégories de cartes dont les effets peuvent être annulés « pendant ce tour ». */
@@ -373,6 +379,15 @@ public interface EffectContext {
      * s'ajoutent ensuite.
      */
     void setOriginalAtk(CardInstance c, int value, Until until);
+
+    /** DEF d'origine d'un monstre : la DEF imprimée, sauf si un effet l'a remplacée (Fusilier Dragon). */
+    int originalDef(CardInstance c);
+
+    /** La DEF d'origine du monstre face recto devient {@code value} tant qu'il reste face recto sur le Terrain (EDOPro : SET_BASE_DEFENSE). */
+    void setOriginalDef(CardInstance c, int value);
+
+    /** L'ATK du monstre face recto VAUT {@code value} jusqu'à la fin du tour, modificateurs compris (EDOPro : SET_ATTACK_FINAL). */
+    void setFinalAtkThisTurn(CardInstance c, int value);
 
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);
@@ -603,6 +618,9 @@ public interface EffectContext {
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);
+
+    /** Cette carte a quitté le Terrain encore équipée à son monstre (pas envoyée par la règle après le départ du monstre) (Elma). */
+    boolean leftTheFieldEquipped(CardInstance c);
 
     /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
     int controllerWhenItLeftTheField(CardInstance c);

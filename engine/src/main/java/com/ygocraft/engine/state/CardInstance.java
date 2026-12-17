@@ -35,6 +35,7 @@ public final class CardInstance {
     private int defModifier;
     /** ATK d'origine remplacées par des effets (Adhesion Trap Hole…) : la dernière l'emporte ; perdues avec l'incarnation. */
     private final List<int[]> originalAtk = new ArrayList<>();
+    private final List<int[]> originalDef = new ArrayList<>();
     private Integer equippedToUid;
     private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
     private int incarnation;
@@ -86,16 +87,17 @@ public final class CardInstance {
     /** ATK d'origine : l'ATK imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
     public int originalAtk() { return originalAtk.isEmpty() ? Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
 
-    public int currentDef() {
-        int base = data.monster().def();
-        return Math.max(0, Math.max(base, 0) + defModifier);
-    }
+    public int currentDef() { return Math.max(0, originalDef() + defModifier); }
+
+    /** DEF d'origine : la DEF imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
+    public int originalDef() { return originalDef.isEmpty() ? Math.max(0, data.monster().def()) : originalDef.getLast()[0]; }
 
     // ---- mutations (moteur uniquement) ----
     public void setPosition(BattlePosition p) {
         if (position != null && position.isFaceUp() && p != null && !p.isFaceUp()) {   // remise face verso : nouvelle carte
             incarnation++;
             originalAtk.clear();
+            originalDef.clear();
         }
         this.position = p;
     }
@@ -113,6 +115,7 @@ public final class CardInstance {
     /** Remplace l'ATK d'origine ; l'objet rendu permet de retirer ce remplacement à son échéance. */
     public int[] setOriginalAtk(int value) { int[] e = {Math.max(0, value)}; originalAtk.add(e); return e; }
     public void removeOriginalAtk(int[] entry) { originalAtk.remove(entry); }
+    public void setOriginalDef(int value) { originalDef.add(new int[]{Math.max(0, value)}); }
     /** Retournée face verso par un effet : les modifications d'ATK/DEF qui s'appliquaient à elle sont perdues. */
     public void clearStatModifiers() { atkModifier = 0; defModifier = 0; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }
@@ -123,7 +126,7 @@ public final class CardInstance {
     void place(ZoneType zone, int controller, int sequence) {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) data = printed;
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
-        if (this.zone != zone) { incarnation++; originalAtk.clear(); }   // changer de zone = devenir une « nouvelle » carte
+        if (this.zone != zone) { incarnation++; originalAtk.clear(); originalDef.clear(); }   // changer de zone = devenir une « nouvelle » carte
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;

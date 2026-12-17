@@ -506,14 +506,16 @@ public final class MfcScripts {
                         .resolve(ctx -> {
                             if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), SPELL_COUNTER, 3);
                         }).build(),
-                EffectDefinition.builder("power_stone", EffectType.IGNITION).oncePerTurn()
-                        .condition(ctx -> spellCounters(ctx, ctx.source()) > 0)
+                // effet d'un Piège Continu = vitesse 2 (EDOPro : QUICK_O pendant votre tour)
+                EffectDefinition.builder("power_stone", EffectType.QUICK).oncePerTurn()
+                        .condition(ctx -> ctx.state().turnPlayer() == ctx.controller() && spellCounters(ctx, ctx.source()) > 0)
                         .target(Targeting.exactly(1, Filters.notSelf().and((ctx, c) -> canTakeSpellCounter(ctx, c))))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
-                            if (!faceUpOnField(ctx.source()) || spellCounters(ctx, ctx.source()) == 0) return;
+                            if (!faceUpOnField(ctx.source()) || spellCounters(ctx, ctx.source()) == 0
+                                    || !ctx.isStillValidTarget(t) || !canTakeSpellCounter(ctx, t)) return;
                             removeSpellCounters(ctx, ctx.source(), 1);
-                            if (ctx.isStillValidTarget(t)) placeSpellCounter(ctx, t);
+                            placeSpellCounter(ctx, t);
                         }).build())));
 
         // Anti-Spell — Remove 2 Spell Counters on your side of the field to negate the activation of a Spell Card and
@@ -1104,18 +1106,23 @@ public final class MfcScripts {
         // monster to its owner's hand and Special Summon 1 other monster from your hand. (Une activation de carte ou d'effet
         // qui cible un « Amazoness » face recto sur le Terrain, de n'importe quel joueur.)
         add(r, SimpleScript.of(80193355L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                .condition(ctx -> rescued(ctx) != null)
+                .condition(ctx -> !rescued(ctx).isEmpty() && !summonableFromHand(ctx).isEmpty())
                 .resolve(ctx -> {
-                    CardInstance amazoness = rescued(ctx);
-                    if (amazoness == null) return;
-                    boolean room = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 || amazoness.controller() == ctx.controller();
-                    List<CardInstance> fromHand = room ? ctx.state().player(ctx.controller()).hand().stream()
-                            .filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList() : List.of();
+                    List<CardInstance> amazoness = rescued(ctx);           // EDOPro : tous les « Amazoness » ciblés
+                    if (amazoness.isEmpty()) return;
+                    boolean room = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
+                            || amazoness.stream().anyMatch(a -> a.controller() == ctx.controller());
+                    List<CardInstance> fromHand = room ? summonableFromHand(ctx) : List.of();
                     CardInstance m = fromHand.isEmpty() ? null
                             : ctx.select("ygocraft.select.special_summon_hand", fromHand, 1, 1).getFirst();
                     BattlePosition pos = m == null ? null : ctx.choosePosition(m);
-                    ctx.returnToHand(amazoness);
-                    if (m != null && m.zone() == ZoneType.HAND) ctx.specialSummon(m, ctx.controller(), pos);
+                    boolean back = false;                 // l'Invocation seulement si un monstre est revenu dans la main (EDOPro)
+                    for (CardInstance a : amazoness) {
+                        ctx.returnToHand(a);
+                        CardInstance now = ctx.state().card(a.uid);
+                        back |= now != null && now.zone() == ZoneType.HAND;
+                    }
+                    if (back && m != null && m.zone() == ZoneType.HAND) ctx.specialSummon(m, ctx.controller(), pos);
                 }).build()));
 
         // Hidden Spellbook — During your turn: Target 2 Spell Cards in your Graveyard; shuffle those targets into the Deck.
@@ -1563,16 +1570,22 @@ public final class MfcScripts {
         return false;
     }
 
-    /** Dramatic Rescue : l'« Amazoness » face recto ciblé par le maillon auquel on répond (le premier), sinon null. */
-    private static CardInstance rescued(EffectContext ctx) {
+    /** Dramatic Rescue : les « Amazoness » face recto ciblés par le maillon auquel on répond. */
+    private static List<CardInstance> rescued(EffectContext ctx) {
         var link = ctx.respondingTo();
-        if (link == null) return null;
+        List<CardInstance> out = new ArrayList<>();
+        if (link == null) return out;
         for (int i = 0; i < link.targetUids().size(); i++) {
             CardInstance t = ctx.state().card(link.targetUids().get(i));
             if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp() && isAmazoness(t)
-                    && (link.targetIncarnations().size() <= i || t.incarnation() == link.targetIncarnations().get(i))) return t;
+                    && (link.targetIncarnations().size() <= i || t.incarnation() == link.targetIncarnations().get(i))) out.add(t);
         }
-        return null;
+        return out;
+    }
+
+    /** Dramatic Rescue : monstres de votre main que vous pouvez Invoquer Spécialement. */
+    private static List<CardInstance> summonableFromHand(EffectContext ctx) {
+        return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster() && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     /** Disarmament : Cartes d'Équipement sur le Terrain (équipées à un monstre). */

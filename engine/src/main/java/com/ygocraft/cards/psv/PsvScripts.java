@@ -844,7 +844,7 @@ public final class PsvScripts {
             CardInstance monster = ctx.select("ygocraft.select.hats_monster", mainZoneMonsters(ctx), 1, 1).getFirst();
             List<CardInstance> hats = ctx.select("ygocraft.select.hats_cards", spellTrapsInDeck(ctx), 2, 2);
             ctx.hideAmong(monster, hats);
-        }));
+        }).specialSummons("activate"));
         // Parasite Paracide — FLIP: Put this card face-up in your opponent's Deck and shuffle it. When your opponent draws
         // this card, it is Special Summoned to their side of the field in face-up Defense Position, and inflicts 1000
         // damage to them. Then, while face-up, all monsters your opponent controls become Insect-Type.

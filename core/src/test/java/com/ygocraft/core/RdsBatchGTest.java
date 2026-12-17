@@ -133,8 +133,8 @@ class RdsBatchGTest {
         d.activate(0, ground);
         d.settle();
         d.ok(0, new Action.NormalSummon(harpie.uid, List.of()));
-        RdsBatchETest.toQuestion(d);
-        d.ok(0, new Action.Select(List.of(circle.uid)));
+        d.toTrigger(ground);
+        d.ok(0, new Action.Activate(ground.uid, "hunt", List.of(circle.uid)));     // ciblée à l'activation (EDOPro)
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, circle));
         assertEquals(1300 + 200, d.atk(harpie));

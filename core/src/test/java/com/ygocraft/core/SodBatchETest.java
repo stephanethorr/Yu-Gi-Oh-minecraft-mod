@@ -92,6 +92,9 @@ class SodBatchETest {
         CardInstance beaver = d.hand("Beaver Warrior", 1);
         d.advanceTo(2, Phase.MAIN2);
         d.ok(1, new Action.NextPhase());
+        d.toTrigger(cell);
+        assertEquals(1, ((PendingDecision.PlaceTrigger) d.decision()).player(), "déclencheur du joueur du tour (EDOPro : des deux côtés)");
+        PgdBatchDTest.fire(d, cell, "cell");
         PendingDecision.SelectCards pick = until(d, "ygocraft.select.special_summon_any");
         assertEquals(1, pick.player(), "c'est le joueur du tour qui choisit");
         d.ok(1, new Action.Select(List.of(beaver.uid)));
@@ -109,7 +112,8 @@ class SodBatchETest {
         d.advanceTo(1, Phase.MAIN1);
         d.activate(0, wave);
         PendingDecision.SelectCards pick = until(d, "ygocraft.select.special_summon_any");
-        assertEquals(1, pick.max(), "autant que de monstres WATER à détruire");
+        assertEquals(1, pick.max(), "autant que de monstres WATER détruits");
+        assertEquals(ZoneType.GRAVEYARD, d.e.state().card(angler.uid).zone(), "détruit avant le choix (EDOPro)");
         d.ok(0, new Action.Select(List.of(gogiga.uid)));
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, d.e.state().card(angler.uid).zone());
