@@ -245,19 +245,29 @@ public final class RdsScriptsE {
 
         // Fusilier Dragon, the Dual-Mode Beast — You can Normal Summon/Set this card without Tributing, but its original ATK and DEF
         // become halved. (EDOPro : SET_BASE_ATTACK 1400 / SET_BASE_DEFENSE 1000 posés par la procédure, aussi à l'Invocation Flip
-        // d'une Pose sans Sacrifice ; shortcut: une annulation APRÈS l'Invocation ne rend pas 2800/2000, si une carte le demande)
+        // d'une Pose sans Sacrifice ; RESET_DISABLE : ses effets annulés ENSUITE, il retrouve 2800/2000 pour de bon)
         add(r, new SimpleScript(51632798L, List.of(
                 EffectDefinition.builder("no_tribute", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES, (ctx, c) -> false).build(),
                 EffectDefinition.builder("halved", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
                     CardInstance me = ctx.source();
                     boolean summoned = e instanceof DuelEvent.Summoned s && s.uid() == me.uid;
                     boolean flipped = e instanceof DuelEvent.PositionChanged p && p.uid() == me.uid && p.from() != null && !p.from().isFaceUp();
+                    boolean negated = ctx.effectsNegated(me);
+                    int halved = ctx.cardCounter(me, HALVED);           // 1 : moitié posée, non annulé ; 2 : posée pendant une annulation
                     if ((summoned || flipped) && ctx.cardCounter(me, DuelEngine.NO_TRIBUTE_KEY) > 0) {
                         ctx.setOriginalAtk(me, me.data.monster().atk() / 2, null);
                         ctx.setOriginalDef(me, me.data.monster().def() / 2);
+                        ctx.setCardCounter(me, HALVED, negated ? 2 : 1);
+                    } else if (halved == 2 && !negated) ctx.setCardCounter(me, HALVED, 1);
+                    else if (halved == 1 && negated) {                  // annulé après coup : retour à 2800/2000
+                        ctx.setOriginalAtk(me, me.data.monster().atk(), null);
+                        ctx.setOriginalDef(me, me.data.monster().def());
+                        ctx.setCardCounter(me, HALVED, 0);
                     }
                 })).build())));
     }
+
+    private static final String HALVED = "fusilier_halved";
 
     private static List<CardInstance> defenders(EffectContext ctx) {
         return ctx.state().player(ctx.opponent()).monsters().stream().filter(m -> m.position().isDefense()).toList();

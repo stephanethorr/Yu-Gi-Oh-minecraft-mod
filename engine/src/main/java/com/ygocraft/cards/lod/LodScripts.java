@@ -392,9 +392,10 @@ public final class LodScripts {
 
         // Ominous Fortunetelling — During your Standby Phase, select 1 random card from your opponent's hand. Call the type
         // of card (Monster, Spell, or Trap). If you call it right, inflict 700 points of damage to your opponent's Life
-        // Points. You can use this effect only once per turn. (la carte est montrée aux deux joueurs)
+        // Points. You can use this effect only once per turn. (la carte est montrée aux deux joueurs ; obligatoire, comme
+        // EDOPro : TRIGGER_F)
         add(r, new SimpleScript(56995655L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("fortune", EffectType.TRIGGER).optional()
+                EffectDefinition.builder("fortune", EffectType.TRIGGER)
                         .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()))
                         .condition(ctx -> !ctx.state().player(ctx.opponent()).hand().isEmpty())
                         .resolve(ctx -> {

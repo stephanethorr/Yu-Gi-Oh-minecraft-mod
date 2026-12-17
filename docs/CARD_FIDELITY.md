@@ -104,8 +104,8 @@ retourne dans le Deck ne fait plus planter le duel.
 
 Écarts connus de PSV :
 
-- **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck (EDOPro : `ReverseInDeck`, affichage seul) ;
-  son Invocation passe par un effet déclenché auquel on peut répondre, comme EDOPro.
+- **Parasite Paracide** : face recto dans le Deck adverse, montrée aux deux joueurs quand elle est sur le dessus
+  (`shuffleFaceUpIntoDeckOf`, EDOPro : `ReverseInDeck`) ; son Invocation passe par un effet déclenché auquel on peut répondre, comme EDOPro.
 - **Prohibition** : choix conforme — un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer
   d'effet portant ce nom (EDOPro : seules les cartes restées sur le Terrain depuis l'activation échappent à l'interdiction).
 
@@ -210,12 +210,8 @@ Spirit's Invitation (monstres Spirit, 24d-4/5). Royal Oppression et Last Turn fa
 propriétaire pour un envoi simultané, comme EDOPro ; `FidelityGapsTest`) ; **The Dragon's Bead** aussi : l'EFFET du Piège
 est annulé (pas son activation), puis le Piège détruit (EDOPro : `NegateEffect`) :
 
-- **Ominous Fortunetelling** : choix conforme — proposée au début de votre Standby Phase, comme le déclencheur
-  d'EDOPro ; optionnelle (« You can use this effect »), alors qu'EDOPro la rend obligatoire.
-- **Royal Oppression** : un effet qui Invoque Spécialement plus tard (« à la prochaine Standby Phase ») n'est pas
-  concerné ; la catégorie est vérifiée par le fuzz seulement pour les effets que les duels aléatoires utilisent.
-- **Last Turn** : le combat a lieu sans fenêtre de réponse (personne n'a plus de carte en main ni sur le Terrain,
-  hormis les deux monstres) ; le monstre du Deck est choisi avant l'envoi au Cimetière (le Deck n'en dépend pas).
+- **Last Turn** : le combat a lieu sans fenêtre de réponse (EDOPro : `ForceAttack`, vraie attaque ; personne n'a plus de
+  carte en main ni sur le Terrain, hormis les deux monstres).
 
 
 Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scénarios), `LodEngineRulesTest`.
@@ -459,8 +455,6 @@ Choix et écarts connus (MFC, lot A') :
 - **Double Spell** : faute de zone Magie-Piège libre, une Magie Normale / Jeu-Rapide / Rituelle s'applique depuis le
   Cimetière adverse (comme EDOPro) ; le « 1 par tour » éventuel de la Magie copiée n'est pas compté.
 
-- **Double Spell** : un Double Spell copié ne peut pas lui-même en copier un autre (vérification non imbriquée).
-
 My Body as a Shield (24f-2-ter) : `MfcBatchATerTest` (6 scénarios `RealDuel`).
 
 | Mécanique ajoutée au moteur | Cartes |
@@ -503,8 +497,8 @@ monstre de la main peut être Invoqué, et n'Invoque que si un monstre est reven
 (EDOPro : `EFFECT_SET_BASE_ATTACK`, `EffectContext.setOriginalAtk` / `originalAtk`), vue par Amazoness Spellcaster, Shield
 & Sword, Karate Man, Megamorph, Ring of Destruction ; une 2e Adhesion Trap Hole divise encore par 2 (`FidelityGapsTest`) :
 
-- **Physical Double** : l'écran du client ne connaît pas le « Mirage Token » (nom, Type et Attribut non affichés) ; ses
-  ATK, DEF et Niveau sont bien affichés.
+- **Physical Double** : le Mirage Token est connu du client ; ses Niveau, Type, Attribut, ATK et DEF actuels arrivent par
+  `CardView` (`attribute`/`race` effectifs des monstres face recto, aussi DNA Surgery).
 
 
 Lot B' (24f-3-bis, Rivalry of Warlords et Remove Brainwashing) : `MfcBatchBBisTest` (9 scénarios `RealDuel`) ;
@@ -777,8 +771,6 @@ Choix et écarts connus (DCR, lot B) :
 
 Choix et écarts connus (DCR, lot B-bis) :
 
-- **Dice Re-Roll** : la relance n'est proposée que pour un dé lancé avant tout autre changement du Duel dans l'effet
-  (le 2e dé de Dice Jar, par exemple, ne peut pas être relancé).
 - **Judgment of Anubis** : ne répond qu'aux Magies déclarées `destroysSpellTraps` ; le fuzz (`UNDECLARED_SPELLTRAP_DESTRUCTION`) vérifie qu'une Magie qui détruit une Magie/un Piège le déclare (Final Destiny ajoutée).
 
 ### Dark Crisis — lot C (24g-4a)
@@ -955,10 +947,9 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 
 Écarts connus (RDS) :
 
-- **Fusilier Dragon** : ATK/DEF d'origine vraiment remplacées (`setOriginalAtk` / `setOriginalDef`, `FidGapsDTest`) ; reste : une
-  annulation APRÈS l'Invocation ne lui rend pas 2800/2000 (EDOPro : `RESET_DISABLE`).
-- **Mokey Mokey Smackdown** : effet continu sans chaîne (`FidGapsDTest`) ; reste : les modificateurs d'ATK posés AVANT restent
-  ajoutés à 3000 (EDOPro : `SET_ATTACK` de terrain les efface).
+- **Mokey Mokey Smackdown** : effet continu sans chaîne (`FidGapsDTest`) ; reste : les modificateurs d'ATK posés AVANT que la
+  carte soit face recto restent ajoutés à 3000 (EDOPro : `SET_ATTACK` de terrain les efface) ; le moteur additionne les
+  modificateurs sans date, il faudrait des modificateurs horodatés.
 
 ### Flaming Eternity — 54/54 (24l)
 

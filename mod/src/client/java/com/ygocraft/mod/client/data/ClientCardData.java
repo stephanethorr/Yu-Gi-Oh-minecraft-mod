@@ -137,10 +137,17 @@ public final class ClientCardData {
              "race":"plant","level":1,"atk":800,"def":800,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Des Dendle\\".","fr":"Invoqué Spécialement par l'effet de la carte « Dendle Des »."}}""";
 
+    /** Mirage Token (Physical Double) : Niveau, Type, Attribut, ATK et DEF copiés, envoyés par le serveur ({@code CardView}). */
+    private static final String MIRAGE_TOKEN = """
+            {"id":63442605,"name":{"en":"Mirage Token","fr":"Jeton Mirage"},"kind":"monster","frame":"normal","attribute":"",
+             "race":"","level":0,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Physical Double\\".","fr":"Invoqué Spécialement par l'effet de la carte « Clone Éphémère »."}}""";
+
     private static void load() {
         raw = new HashMap<>();
         raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
         raw.put(12965762L, com.google.gson.JsonParser.parseString(WICKED_PLANT_TOKEN).getAsJsonObject());
+        raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {

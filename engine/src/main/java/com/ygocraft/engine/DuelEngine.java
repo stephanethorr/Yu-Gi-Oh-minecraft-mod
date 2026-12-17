@@ -3461,7 +3461,7 @@ public final class DuelEngine {
                 return new CardView(v.uid(), v.cardId(), v.controller(), v.zone(), v.sequence(), v.position(), v.faceUp(), 0, 0, effectiveLevel(c));
             if (v.hidden() || v.zone() != ZoneType.MONSTER_ZONE) return v;
             return new CardView(v.uid(), v.cardId(), v.controller(), v.zone(), v.sequence(), v.position(),
-                    v.faceUp(), effectiveAtk(c), effectiveDef(c), effectiveLevel(c));
+                    v.faceUp(), effectiveAtk(c), effectiveDef(c), effectiveLevel(c), attributeOf(c), raceOf(c));   // Mirage Token, DNA Surgery
         }).toList();
         return new DuelView(raw.viewer(), raw.turnNumber(), raw.turnPlayer(), raw.phase(), raw.lifePoints(),
                 raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers(), raw.activeSeats(),
@@ -3651,6 +3651,8 @@ public final class DuelEngine {
             if (c.zone().isOnField()) setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) + 1);
         }
 
+        @Override public boolean effectsNegated(CardInstance c) { return DuelEngine.this.effectsNegated(c); }
+
         @Override public boolean negatesTraps(CardInstance c) {
             if (!c.zone().isOnField() || !c.isFaceUp()) return false;
             return effectsOf(c).stream().anyMatch(e -> e.restriction() != null
@@ -3741,6 +3743,12 @@ public final class DuelEngine {
             carryLeaveInfo(c, moved);                                                  // nouvelle instance dans le Deck
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
             state.shuffleDeck(player, rng);
+            return moved;
+        }
+
+        @Override public CardInstance shuffleFaceUpIntoDeckOf(CardInstance c, int player) {
+            CardInstance moved = shuffleIntoDeckOf(c, player);
+            if (moved != null) moved.setFaceUp(true);
             return moved;
         }
 

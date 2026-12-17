@@ -81,6 +81,8 @@ public interface EffectContext {
     /** Met la carte dans le Deck de {@code player} (même s'il n'en est pas propriétaire), puis le mélange. */
     /** @return la carte dans le Deck (une nouvelle instance : uid changé), ou null si elle n'y est pas allée */
     CardInstance shuffleIntoDeckOf(CardInstance c, int player);
+    /** Comme {@link #shuffleIntoDeckOf}, mais la carte est face recto dans le Deck (Parasite Paracide ; EDOPro : ReverseInDeck). */
+    CardInstance shuffleFaceUpIntoDeckOf(CardInstance c, int player);
     /** La carte source (un monstre) devient une Carte d'Équipement, dans VOTRE zone Magie/Piège, équipée à {@code holder}. */
     boolean equipSelfTo(CardInstance holder);
     /**
@@ -558,6 +560,9 @@ public interface EffectContext {
 
     /** Double Snare : cette carte face recto a un effet qui annule les effets des Pièges (Jinzo…). */
     boolean negatesTraps(CardInstance c);
+
+    /** Les effets de cette carte sont-ils annulés en ce moment (Skill Drain, Imperial Order…) ? (Fusilier Dragon : RESET_DISABLE) */
+    boolean effectsNegated(CardInstance c);
 
     /** After the Struggle : monstres encore sur le Terrain qui ont été l'attaquant ou la cible d'un calcul des dommages ce tour-ci. */
     List<CardInstance> involvedInDamageCalculationThisTurn();

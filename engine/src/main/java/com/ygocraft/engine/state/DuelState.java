@@ -324,9 +324,10 @@ public final class DuelState {
         List<CardView> cards = new ArrayList<>();
         for (CardInstance c : byUid.values()) {
             if (c.zone() == ZoneType.DECK) {                                              // taille seulement…
-                List<CardInstance> deck = players[c.owner].listFor(ZoneType.DECK, Math.min(c.seat, players[c.owner].seatCount() - 1));
-                if (decksFaceUp && !deck.isEmpty() && deck.getFirst() == c && c.seat == players[c.owner].activeSeat)   // … sauf le dessus des Decks retournés
-                    cards.add(new CardView(c.uid, c.data.id(), c.owner, ZoneType.DECK, 0, null, true, 0, 0));
+                PlayerState holder = players[c.controller()];                              // Deck où elle est (Parasite Paracide : l'adverse)
+                List<CardInstance> deck = holder.listFor(ZoneType.DECK, Math.min(c.seat, holder.seatCount() - 1));
+                if ((decksFaceUp || c.isFaceUp()) && !deck.isEmpty() && deck.getFirst() == c && c.seat == holder.activeSeat)   // … sauf le dessus des Decks retournés, ou une carte face recto
+                    cards.add(new CardView(c.uid, c.data.id(), c.controller(), ZoneType.DECK, 0, null, true, 0, 0));
                 continue;
             }
             // 2v2 : main / Extra Deck du partenaire non actif — l'Extra Deck n'est pas montré, la main seulement à son équipe

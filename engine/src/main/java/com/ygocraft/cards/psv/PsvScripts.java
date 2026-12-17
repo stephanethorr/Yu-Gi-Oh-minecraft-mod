@@ -841,7 +841,7 @@ public final class PsvScripts {
         // damage to them. Then, while face-up, all monsters your opponent controls become Insect-Type.
         add(r, new SimpleScript(PARASITE_PARACIDE, List.of(
                 EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-                    if (ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) ctx.shuffleIntoDeckOf(ctx.source(), ctx.opponent());
+                    if (ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) ctx.shuffleFaceUpIntoDeckOf(ctx.source(), ctx.opponent());
                 }).build(),
                 EffectDefinition.builder("drawn", EffectType.TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDrawn d && d.uid() == ctx.source().uid

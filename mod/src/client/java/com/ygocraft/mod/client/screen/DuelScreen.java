@@ -657,11 +657,17 @@ public final class DuelScreen extends Screen {
         } else {
             g.fill(p.x() + 4, top + 4, p.x() + p.w() - 4, top + 4 + artH, frameColor(info));   // repli pendant le téléchargement
         }
+        // monstre face recto sur le Terrain : valeurs actuelles (Mirage Token, DNA Surgery, Niveau modifié…)
+        CardView live = duel.view() == null ? null : duel.view().cards().stream()
+                .filter(c -> c.uid() == uid && c.zone() == ZoneType.MONSTER_ZONE && c.faceUp() && !c.hidden()).findFirst().orElse(null);
+        int shownAtk = live != null ? live.atk() : info.atk(), shownDef = live != null ? live.def() : info.def();
+        String shownAttribute = live != null && live.attribute() != null ? live.attribute().name() : info.attribute();
+        String shownRace = live != null && live.race() != null ? live.race().name().toLowerCase(java.util.Locale.ROOT) : info.race();
         if (info.isMonster()) {                                             // ATK / DEF en bandeau sur l'illustration : visibles sans défiler
             int by = top + 4 + artH - 12;
             g.fill(p.x() + 4, by, p.x() + p.w() - 4, by + 12, 0xD0000000);
-            Component stats = Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(String.valueOf(info.atk())).withColor(0xFFFFFF))
-                    .append(Component.literal("  DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(0xFFFFFF));
+            Component stats = Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(String.valueOf(shownAtk)).withColor(0xFFFFFF))
+                    .append(Component.literal("  DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(shownDef)).withColor(0xFFFFFF));
             float s = Math.min(1f, (p.w() - 14) / (float) Math.max(1, font.width(stats)));   // toujours dans le panneau
             g.pose().pushMatrix();
             g.pose().translate(p.x() + p.w() / 2f, by + 2 + (1 - s) * 4);
@@ -672,8 +678,8 @@ public final class DuelScreen extends Screen {
         int y = top + 8 + artH;
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
         Component type = info.isMonster()
-                ? Component.translatable("ygocraft.ui.level", info.level()).append(" " + info.attribute() + " "
-                        + info.race() + " [" + info.subtype() + "]")
+                ? Component.translatable("ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" " + shownAttribute + " "
+                        + shownRace + " [" + info.subtype() + "]")
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");
         y = wrap(g, type, p.x() + 4, y, textW, DIM) + 2;
         for (Component line : markerLines(uid)) y = wrap(g, line, p.x() + 4, y, textW, GOLD) + 1;   // tours restants, compteurs…

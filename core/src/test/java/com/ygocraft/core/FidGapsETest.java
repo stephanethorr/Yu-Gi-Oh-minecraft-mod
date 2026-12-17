@@ -13,7 +13,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Écarts de fidélité, lot E : Royal Oppression contre les Invocations différées, Dice Re-Roll sur un 2e dé, Last Turn,
- * Double Spell imbriqué (référence EDOPro). */
+ * Double Spell imbriqué, Fusilier Dragon annulé,
+ * Parasite Paracide face recto dans le Deck,
+ * Mirage Token affiché (référence EDOPro). */
 class FidGapsETest {
 
     static CardInstance faceUpOppression(RealDuel d, int p) {
@@ -145,5 +147,87 @@ class FidGapsETest {
         assertEquals(ZoneType.GRAVEYARD, pot.zone());
         assertEquals(ZoneType.GRAVEYARD, other.zone());
         assertEquals(1, pot.owner);
+    }
+
+    // ================================================================== Fusilier Dragon (EDOPro : RESET_DISABLE)
+
+    @Test
+    void fusilierNegatedAfterItsSummonGetsBack2800And2000ForGood() {
+        RealDuel d = new RealDuel();
+        CardInstance fus = d.hand(FidGapsDTest.FUSILIER, 0);
+        CardInstance drain = d.setCard("Skill Drain", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.ok(0, new Action.NormalSummon(fus.uid, List.of()));
+        d.settle();
+        CardInstance f = d.e.state().card(fus.uid);
+        assertEquals(1400, d.atk(f));
+        d.activate(0, drain);
+        d.settle();
+        assertEquals(2800, d.atk(f), "effets annulés : la moitié disparaît");
+        assertEquals(2000, d.e.effectiveDef(f));
+        d.e.state().moveCard(d.e.state().card(drain.uid), ZoneType.GRAVEYARD, 0, -1);
+        d.monster("Beaver Warrior", 0);                                   // un événement après le départ de Skill Drain
+        assertEquals(2800, d.atk(f), "pour de bon, même quand l'annulation s'arrête");
+    }
+
+    @Test
+    void fusilierSummonedUnderSkillDrainStaysHalvedWhileItLasts() {
+        RealDuel d = new RealDuel();
+        CardInstance fus = d.hand(FidGapsDTest.FUSILIER, 0);
+        CardInstance drain = d.setCard("Skill Drain", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, drain);
+        d.settle();
+        d.ok(0, new Action.NormalSummon(fus.uid, List.of()));
+        d.settle();
+        assertEquals(1400, d.atk(d.e.state().card(fus.uid)), "posée pendant l'annulation : pas de remise à zéro");
+    }
+
+    // ================================================================== Parasite Paracide (EDOPro : ReverseInDeck)
+
+    @Test
+    void parasiteParacideIsFaceUpInTheOpponentsDeckAndShownWhenOnTop() {
+        RealDuel d = new RealDuel();
+        CardInstance paracide = d.monster("Parasite Paracide", 0, BattlePosition.FACE_DOWN_DEFENSE);
+        d.advanceTo(3, Phase.MAIN1);
+        d.ok(0, new Action.FlipSummon(paracide.uid));
+        d.settle();
+        var deck = d.e.state().player(1).deck();
+        CardInstance hidden = deck.stream().filter(c -> c.data.name().equals("Parasite Paracide")).findFirst().orElseThrow();
+        assertTrue(hidden.isFaceUp(), "face recto dans le Deck adverse");
+        for (CardInstance c : deck.subList(0, deck.indexOf(hidden))) d.e.state().moveCard(c, ZoneType.GRAVEYARD, 0, -1);
+        assertSame(hidden, d.e.state().player(1).deck().getFirst());
+        for (int viewer = 0; viewer < 2; viewer++)
+            assertTrue(d.e.viewFor(viewer).cards().stream().anyMatch(v -> v.zone() == ZoneType.DECK && v.uid() == hidden.uid
+                    && v.cardId() == hidden.data.id()), "dessus du Deck montré au joueur " + viewer);
+        CardInstance other = d.e.state().player(0).deck().getFirst();
+        assertTrue(d.e.viewFor(1).cards().stream().noneMatch(v -> v.uid() == other.uid), "un Deck normal reste caché");
+    }
+
+    // ================================================================== Physical Double : Attribut / Type effectifs envoyés au client
+
+    @Test
+    void mirageTokenAttributeAndTypeReachTheClientThroughTheWire() {
+        RealDuel d = new RealDuel();
+        CardInstance elf = d.monster("Gemini Elf", 1);
+        CardInstance pd = d.setCard("Physical Double", 0);
+        d.advanceTo(2, Phase.MAIN1);
+        d.ok(1, new Action.NormalSummon(d.hand("Celtic Guardian", 1).uid, List.of()));
+        MfcBatchATerTest.windowFor(d, 0);
+        d.activate(0, pd, elf);
+        d.passAll();
+        PgdBatchATest.option(d, "ygocraft.option.attack");
+        d.settle();
+        CardInstance token = d.e.state().player(0).monsters().stream().filter(CardInstance::isToken).findFirst().orElseThrow();
+        var msg = new com.ygocraft.core.protocol.Message.DuelSnapshot("x", 1, d.e.viewFor(1), List.of());
+        var back = (com.ygocraft.core.protocol.Message.DuelSnapshot) com.ygocraft.core.protocol.ProtocolCodec.decode(
+                com.ygocraft.core.protocol.ProtocolCodec.encode(msg));
+        var v = back.view().cards().stream().filter(c -> c.uid() == token.uid).findFirst().orElseThrow();
+        assertEquals(com.ygocraft.engine.card.Attribute.EARTH, v.attribute());
+        assertEquals(com.ygocraft.engine.card.MonsterRace.SPELLCASTER, v.race());
+        assertEquals(4, v.level());
+        assertEquals(1900, v.atk());
+        var hand = back.view().cards().stream().filter(c -> c.zone() == ZoneType.HAND).findFirst().orElseThrow();
+        assertNull(hand.race(), "rien hors du Terrain");
     }
 }

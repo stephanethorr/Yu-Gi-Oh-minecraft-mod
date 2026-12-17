@@ -278,6 +278,7 @@ class LodBatchBTest {
         d.settle();
         PendingDecision.PlaceTrigger t = untilOptionalTrigger(d, fortune, "fortune", 3);
         assertNotNull(t, "proposé pendant votre Standby Phase");
+        assertFalse(t.optional(), "obligatoire (EDOPro : TRIGGER_F)");
         assertEquals(Phase.STANDBY, d.e.state().phase());
         assertEquals(3, d.e.state().turnNumber());
         int revealed = d.events(DuelEvent.CardRevealed.class).size();

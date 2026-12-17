@@ -6,7 +6,7 @@ Deux agents travaillent en même temps. Les règles ci-dessous évitent tout con
 
 | | Agent « extensions » | Agent « fidélité » (toi) |
 |---|---|---|
-| Branche | `main` | `fidelity/travail` (jamais `main`) |
+| Branche | `main` | `main` quand il travaille seul (consigne du propriétaire, 2026-12-17), sinon `fidelity/travail` |
 | Cartes | extensions NON finies (IOC, puis AST, SOD…) | extensions finies : LOB, MRD, MRL, PSV, LON, LOD, PGD, MFC, DCR |
 | Scripts | `engine/.../cards/ioc/**` (et les suivantes) | scripts des extensions finies (`cards/lob` … `cards/dcr`) |
 | Tests | `Ioc*Test`, tests de la nouvelle extension | `Fid*Test` (nouveaux fichiers) + tests existants des extensions finies |
@@ -24,7 +24,8 @@ Deux agents travaillent en même temps. Les règles ci-dessous évitent tout con
 
 ## Règles anti-conflit (obligatoires)
 
-- Crée ta branche depuis `main` à jour : `git fetch origin main && git checkout -b fidelity/travail origin/main`. Ne pousse JAMAIS sur `main`.
+- Seul agent (consigne du propriétaire) : travaille et pousse sur `main` (rebase sur `origin/main`, suite complète avant chaque push).
+  Sinon : branche depuis `main` à jour (`git fetch origin main && git checkout -b fidelity/travail origin/main`), jamais `main`.
 - Avant chaque push : `git fetch origin main && git rebase origin/main` ; résous les conflits tout de suite (petits et fréquents
   valent mieux qu'un gros à la fin). Pousse avec `git push -u origin fidelity/travail` (`--force-with-lease` après un rebase).
 - Fichiers moteur partagés (`DuelEngine.java`, `EffectContext.java`, `EffectParts.java`, `EffectDefinition.java`, fichiers de

@@ -111,6 +111,9 @@ Lis `CLAUDE.md` en entier (court).
   coût « autant que de compteurs » = `Cost.chooseCount(clé, candidats, ctx -> n, payer)` ; « exactement N cibles » = `new Targeting(1, max, f).withSetRule((ctx, s) -> s.size() == n)`
   (`isSatisfiable` essaie toutes les tailles) ; recruteur « 1500 ATK ou moins » d'un Type = `MrlScripts.recruiter(id, filtre)` ; « attaqué face verso puis détruit » =
   `PositionChanged` depuis face verso + `CardDestroyed(byBattle)` dans `ctx.recentEvents()` (Poison Draw Frog) ; changement de position d'Union = `MfcScripts.unionPositionChange()`.
+- Fidélité lot E : `d.untilOffered(p, carte)` passe aussi les phases (Standby suivante…) ; « effets annulés ? » = `ctx.effectsNegated(c)` (RESET_DISABLE, modèle Fusilier) ;
+  carte face recto dans un Deck = `ctx.shuffleFaceUpIntoDeckOf` ; Invocation hors chaîne au début de la Standby Phase = réponse possible (`beingSummoned`) ;
+  déclencheur « à votre prochaine Standby Phase » = observateur `alsoJustSentToGraveyard` qui note le tour + `TRIGGER` sur `PhaseChanged(STANDBY)` (Vampire Lord).
 - Amélioration : déclencheur résolu par un AUTRE joueur (« the turn player / the summoner can ») = `EffectParts.TriggerWhen.by(when, (ctx, e) -> joueur)` ; plusieurs déclarations à l'activation = `Cost.declaring(Cost.declaring(coût, …), …)` (index combiné dans `ctx.costValue()`) ; « les Pièges ne peuvent pas être activés » (cartes, pas effets) = `CARD_CANNOT_BE_ACTIVATED` ; ATK fixée « ce tour » = `ctx.setFinalAtkThisTurn` ; ATK/DEF d'origine remplacées = `ctx.setOriginalAtk` + `ctx.setOriginalDef` (posées à l'Invocation par un `onEvent`, modèle Fusilier Dragon ; à brancher sur Behemoth, Catnipped Kitty, Lost Guardian, Megarock Dragon) ; Équipement qui part AVEC son monstre = `ctx.leftTheFieldEquipped`. Archétype douteux : `setcode` dans `cards.cdb` (BabelCDB). `tools/local-test.sh` demande gson ≥ 2.11 (`YGO_GSON`).
 
 ## 4. Vérifier avant de pousser
