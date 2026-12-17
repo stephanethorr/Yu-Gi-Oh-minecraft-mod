@@ -889,5 +889,6 @@
   "ygocraft.ui.action.activate.pgame#nodraw": "Pas de pioche",
   "ygocraft.ui.action.activate.pgame#nospell": "Bloquer M/P",
   "ygocraft.select.discard_one": "Choisissez la carte à défausser",
-  "ygocraft.ui.action.activate.shift": "Réarranger"
+  "ygocraft.ui.action.activate.shift": "Réarranger",
+  "ygocraft.ui.action.activate.blast": "Changer position"
 }

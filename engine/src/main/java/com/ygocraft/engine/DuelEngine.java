@@ -3979,6 +3979,18 @@ public final class DuelEngine {
             return procedureSummon(fusion, materials, SummonType.FUSION, ZoneType.BANISHED);
         }
 
+        @Override public boolean fusionSummonBanishingFromFieldOrGraveyard(CardInstance fusion, List<CardInstance> materials) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)
+                    || materials.isEmpty() || new HashSet<>(materials).size() != materials.size()) return false;
+            for (CardInstance m : materials) {
+                boolean onField = m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller;
+                boolean inGrave = m.zone() == ZoneType.GRAVEYARD && m.owner == controller && canBanishFromGraveyard(controller);
+                if (!m.data.isMonster() || !onField && !inGrave) return false;
+            }
+            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(m -> m.data).toList())) return false;
+            return procedureSummon(fusion, materials, SummonType.FUSION, ZoneType.BANISHED);
+        }
+
         private EffectDefinition forcedEffect(CardInstance trap) {
             if (!trap.data.isTrap() || trap.isFaceUp() || prohibited(trap) || spellTrapsLocked()
                     || jinzoNegates(trap)) return null;

@@ -198,6 +198,11 @@ public final class EffectParts {
 
         public static Targeting exactly(int n, CardFilter f) { return new Targeting(n, n, f); }
         public static Targeting upTo(int n, CardFilter f) { return new Targeting(1, n, f); }
+        /** « Target 1 X and 1 Y » (Fusion Recovery, Wroughtweiler, Bubble Shuffle) : 2 cibles, une par filtre. */
+        public static Targeting oneEach(CardFilter a, CardFilter b) {
+            return exactly(2, a.or(b)).withSetRule((ctx, s) -> s.size() == 2
+                    && (a.test(ctx, s.get(0)) && b.test(ctx, s.get(1)) || a.test(ctx, s.get(1)) && b.test(ctx, s.get(0))));
+        }
 
         public boolean required() { return max > 0; }
 

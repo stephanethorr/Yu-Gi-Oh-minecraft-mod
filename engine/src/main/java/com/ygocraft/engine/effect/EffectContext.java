@@ -150,6 +150,8 @@ public interface EffectContext {
     boolean specialSummonToken(com.ygocraft.engine.card.CardData token, int player, BattlePosition position);
     /** Comme {@link #fusionSummon}, mais les Matériels sont bannis (Fusion Gate). */
     boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials);
+    /** Miracle Fusion, Dragon's Mirror : Matériels bannis depuis votre Terrain ou votre Cimetière (pas la main). */
+    boolean fusionSummonBanishingFromFieldOrGraveyard(CardInstance fusion, List<CardInstance> materials);
     /**
      * Bait Doll : si ce Piège Posé pourrait s'activer maintenant (condition, coût, cibles ; même Posé ce tour-ci), son
      * contrôleur choisit cibles et coût, il passe face recto et son effet se résout juste après ce maillon, sans chaîne.

@@ -240,7 +240,8 @@ class FocusFuzzTest {
         run(Integer.getInteger("ygocraft.fuzz.crv", 150), 995_001, rng -> {
             List<Long> ids = new ArrayList<>();
             while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id(),
+                    RealDuel.card("Cyber Twin Dragon").id(), RealDuel.card("Cyber End Dragon").id()));
         });
     }
 

@@ -64,6 +64,7 @@ Lis `CLAUDE.md` en entier (court).
   « give control to your opponent until the End Phase » : `ctx.giveControlUntilEndOfTurn`. Test : `d.onField(p, nom)` cherche par PROPRIÉTAIRE (carte volée : `onField(propriétaire)` puis `.controller()`) ;
   `d.settle()` répond aussi aux questions de résolution (1er choix) : pour choisir, `pick` (coût) → `d.passAll()` → `pick`.
 - « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
+- « Target 1 X and 1 Y » : `Targeting.oneEach(fX, fY)` ; « Fusion Summon 1 <Type/archétype> » (main+Terrain, ou bannis du Terrain+Cimetière) : `CrvScriptsC.fuse(ctx, filtre, terrainOuCimetière)` (renvoie le monstre Invoqué : Power Bond). Test : Extra Deck = `d.e.state().createCard(RealDuel.card(nom), p, ZoneType.EXTRA_DECK)`.
 
 - Question hors chaîne (effet « avant la pioche » sans maillon, comme Maharaghi) : `ctx.beforeNextDraw(joueur, c2 -> …)` ; `c2.select/chooseOption` y sont rejoués avec leurs réponses (`runPreDrawHooks`). Plusieurs Unions qui protègent : `equipSubstitutes` ; « Carte Magie » sur le Terrain : `ctx.isSpellCard(c)`, jamais `c.data.isSpell()`.
 - Un effet qui fait défausser l'adversaire
