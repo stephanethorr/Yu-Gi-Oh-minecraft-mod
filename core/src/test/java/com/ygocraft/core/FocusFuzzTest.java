@@ -325,8 +325,8 @@ class FocusFuzzTest {
                 if (c == null || v.cardId() == CardView.HIDDEN || c.controller() == viewer) continue;
                 boolean secret = c.zone() == ZoneType.HAND || c.zone() == ZoneType.DECK
                         || (c.zone().isOnField() && !c.isFaceUp()) || (c.zone() == ZoneType.BANISHED && !c.isFaceUp());
-                boolean deckTopShown = c.zone() == ZoneType.DECK && e.state().decksFaceUp()     // Convulsion of Nature
-                        && e.state().player(c.owner).deckOf(c.seat()).getFirst() == c;   // 2v2 : le Deck de chaque Duelliste
+                boolean deckTopShown = c.zone() == ZoneType.DECK && (e.state().decksFaceUp() || c.isFaceUp())   // Convulsion of Nature, Parasite Paracide
+                        && e.state().player(c.controller()).deckOf(c.seat()).getFirst() == c;   // 2v2 : le Deck de chaque Duelliste
                 if (secret && c.zone() != ZoneType.HAND && !deckTopShown)
                     problems.add("seed " + seed + " : carte cachée visible par " + viewer + " : " + c + " en " + c.zone());
             }
