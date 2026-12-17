@@ -24,8 +24,7 @@ public final class RdsScriptsB {
     private RdsScriptsB() {}
 
     /** Coût « Discard 1 card » (modèle : Magic Jammer). */
-    public static final EffectParts.Cost DISCARD_1 = EffectParts.Cost.choose("ygocraft.select.discard_cost",
-            ctx -> ctx.state().player(ctx.controller()).hand(), 1, (ctx, chosen) -> chosen.forEach(ctx::discard));
+    public static final EffectParts.Cost DISCARD_1 = com.ygocraft.cards.mfc.MfcScripts.discardOne();   // sans la carte qui s'active
 
     static boolean faceUpContinuousTrap(CardInstance c) {
         return c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.isTrap() && c.data.trapType() == TrapType.CONTINUOUS;

@@ -63,6 +63,15 @@ final class CrvScriptsA {
                 .handSpecialSummon((ctx, mats) -> mats.isEmpty() && ctx.state().player(ctx.controller()).monsters().isEmpty()
                         && !ctx.state().player(ctx.opponent()).monsters().isEmpty()).build()));
 
+        // Cyber Twin / Cyber End Dragon (Fusions : hors de SCRIPTED, qui fournit les decks principaux du fuzz).
+        // Cyber Twin Dragon — This card can make a second attack during each Battle Phase.
+        r.register(SimpleScript.of(74157028L, EffectDefinition.builder("twice", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.SECOND_ATTACK, Filters.self()).build()));
+
+        // Cyber End Dragon — If this card attacks a Defense Position monster, inflict piercing battle damage.
+        r.register(SimpleScript.of(1546123L, EffectDefinition.builder("pierce", EffectType.CONTINUOUS)
+                .restriction(RestrictionKind.PIERCING, Filters.self()).build()));
+
         // Elemental HERO Bubbleman — If this is the only card in your hand, you can Special Summon it (from your hand). When
         // this card is Summoned: You can draw 2 cards. You must control no other cards and have no cards in your hand to
         // activate and to resolve this effect.

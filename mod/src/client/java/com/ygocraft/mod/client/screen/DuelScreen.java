@@ -988,6 +988,9 @@ public final class DuelScreen extends Screen {
                 int tributes = SummonRules.tributesRequired(currentLevel(c, info));
                 acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), tributes, false)));
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
+            } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId())) {
+                int tributes = SummonRules.tributesRequired(currentLevel(c, info));   // « (but can be Normal Set) »
+                acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             }
             if (c.zone() == ZoneType.HAND && main && !info.isMonster())
                 acts.add(action("ygocraft.ui.action.set", () -> send(new Action.SetSpellTrap(c.uid()))));

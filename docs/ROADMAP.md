@@ -26,6 +26,10 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
         positions), un test par interaction particulière, 50 duels de bots sans erreur moteur avec les extensions
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
+25. [ ] **Fusions à effet jamais scriptées** (les tests `<Set>ScriptCoverageTest` ignorent les Fusions) : 20 restantes,
+        liste exacte = `FusionEffectCoverageTest` (Dark Paladin, Thousand-Eyes Restrict, XYZ/XY/YZ/XZ, Ojama King,
+        Gatling Dragon, King Dragun, Flame Wingman, Thunder Giant, Robolady/Roboyarou, Reaper on the Nightmare…).
+        Une Fusion se branche avec `r.register` (pas `add` : SCRIPTED fournit les Decks principaux du fuzz).
 
 ## Tests (comment tout vérifier)
 
@@ -41,6 +45,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-17 : retours de jeu : Lightning Vortex ne se défausse plus lui-même (`DISCARD_1` = `discardOne`), Mystic Swordsman LV4 peut être Posé (client), Cyber Twin Dragon attaque 2 fois et Cyber End Dragon perce ; 20 Fusions à effet sans script trouvées (case 25, `FusionEffectCoverageTest`).
 - 2026-12-17 : CI 6081506 verte ; CRV lot E (B.E.S. Crystal Core, Dark Catapulter, Batteryman C, Tyranno Infinity, Giant Kozaky, Doitsu, Ailin, Des Frog, T.A.D.P.O.L.E., Poison Draw Frog, UFOroid, D.D.M., Patroid) : 52/52 ; `Cost.chooseCount`, compteur visible `shown_counter`, `isSatisfiable` min..max, `MrlScripts.recruiter(id, filtre)` ; bilan CRV : Cyber Dragon semi-limitée.
 - 2026-12-17 : CI ace0bb3 verte ; CRV lot D (Steamroid, Skyscraper, Drillroid, Gyroid, Goblin Elite, Lei Lei, Jetroid, Dimension Wall, Prepare to Strike Back, D.D. Trap Hole) : 39/52 ; primitives `ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE`, `TRAPS_FROM_HAND_WHEN_ATTACKED`, `ctx.reflectBattleDamageThisBattle`, `PsvScripts.restAfterAttacking`.
 - 2026-12-17 : CI b186446 verte ; CRV lot C (Power Bond, Miracle Fusion, Dragon's Mirror, Fusion Recovery, Wroughtweiler, Bubble Shuffle, Transcendent Wings, Winged Kuriboh LV10, Spark Blaster) : 29/52 ; primitives `fusionSummonBanishingFromFieldOrGraveyard`, `Targeting.oneEach`, `CrvScriptsC.fuse`.
@@ -50,4 +55,3 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 - 2026-12-17 : CI fe60799 verte ; TLM lots E (Magies à coût) F (Pièges déclenchés) G (auras, Doriado) H (pioche adverse) I (face verso, D.D.) : 54/54 ; primitives `ctx.setLevelThisTurn`, `ctx.hasAttribute` + `ALSO_BASIC_ATTRIBUTES`, `FACE_DOWN_NEGATES_TARGETING_SPELL`, `d.untilOffered` ; Brain Control limitée.
 - 2026-12-17 : CI 58395b6 verte ; TLM lots C (Chu-Ske/Monk : Legendary Black Belt, Kaminote Blow, Lone Wolf) D (Rocks ×5) : 34/54 ; règles `UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS`, `DESTROYS_BATTLE_OPPONENTS`, `banishingAtLeastProcedure` + `ctx.banishedForSummon`.
 - 2026-12-17 : CI 080a2af verte ; TLM lot B (Ancient Gear ×3, Charmers ×4, Brain Control, Reshef + Final Ritual) : 26/54 ; primitive `ctx.takeControlWhileFaceUp` ; NPE `startDamageStep` (attaquant renvoyé dans le Deck pendant la fenêtre, fuzz Tag) corrigé.
-- 2026-12-17 : CI 5075307 verte (FET close) ; TLM importée et câblée (booster, bots 15 extensions, fuzz TLM) ; lot A 16/54 sur primitives existantes ; `local-test.sh` trouve seul les jars `~/.m2` sous Windows.
