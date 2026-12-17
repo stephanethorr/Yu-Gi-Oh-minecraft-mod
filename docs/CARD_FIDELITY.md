@@ -957,8 +957,10 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 
 Écarts connus (RDS) :
 
-- **Fusilier Dragon** : la moitié est retirée par une aura, pas un vrai remplacement de l'ATK/DEF d'origine.
-- **Mokey Mokey Smackdown** : « l'ATK devient 3000 » remplace l'ATK d'origine (les modificateurs s'ajoutent ensuite ; EDOPro : `SET_ATTACK`). Triangle Ecstasy Spark : ATK finale (`setFinalAtkThisTurn`).
+- **Fusilier Dragon** : ATK/DEF d'origine vraiment remplacées (`setOriginalAtk` / `setOriginalDef`, `FidGapsDTest`) ; reste : une
+  annulation APRÈS l'Invocation ne lui rend pas 2800/2000 (EDOPro : `RESET_DISABLE`).
+- **Mokey Mokey Smackdown** : effet continu sans chaîne (`FidGapsDTest`) ; reste : les modificateurs d'ATK posés AVANT restent
+  ajoutés à 3000 (EDOPro : `SET_ATTACK` de terrain les efface).
 
 ### Flaming Eternity — 54/54 (24l)
 

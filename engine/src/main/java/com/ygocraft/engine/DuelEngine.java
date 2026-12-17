@@ -4562,6 +4562,14 @@ public final class DuelEngine {
             if (until != null) tempMods.add(new Object[]{c, c.incarnation(), entry, 0, until, state.turnNumber()});
         }
 
+        @Override public int originalDef(CardInstance c) { return c.originalDef(); }
+
+        @Override public void setOriginalDef(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            c.setOriginalDef(value);
+        }
+
         @Override public void preventBattleDamage(int player) { silentMutation = true; noBattleDamage[player] = true; }
 
         @Override public boolean usedWhileFaceUp(String key) {

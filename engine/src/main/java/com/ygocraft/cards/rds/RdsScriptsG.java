@@ -131,18 +131,21 @@ final class RdsScriptsG {
 
         // Mokey Mokey Smackdown — While a face-up "Mokey Mokey" is on your side of the field, if a Fairy-Type monster on your side
         // of the field is destroyed, the ATK of each "Mokey Mokey" on your side of the field becomes 3000 until the end of this
-        // turn. (shortcut: « devient 3000 » = ATK d'origine remplacée, les modificateurs s'ajoutent ; EDOPro : Fée face recto
-        // de VOTRE côté au moment de sa destruction, son contrôleur d'alors, pas son propriétaire)
+        // turn. (EDOPro : effet continu sans chaîne, SET_ATTACK de terrain sur chaque Mokey Mokey face recto tant que la carte
+        // reste face recto ce tour-ci ; Fée face recto de VOTRE côté au moment de sa destruction. shortcut: l'aura remplace
+        // l'ATK imprimée (300) et garde tous les modificateurs, EDOPro efface ceux posés avant ; à revoir si une carte le demande)
         add(r, new SimpleScript(1965724L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("smackdown", EffectType.TRIGGER)
-                        .when((ctx, e) -> onFieldFaceUp(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && !mokeys(ctx).isEmpty()
-                                && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.isMonster()
-                                && ctx.controllerWhenItLeftTheField(ctx.state().card(d.uid())) == ctx.controller()
-                                && ctx.wasFaceUpWhenItLeftTheField(ctx.state().card(d.uid()))
-                                && ctx.state().card(d.uid()).data.monster().race() == MonsterRace.FAIRY)
-                        .resolve(ctx -> {
-                            if (onFieldFaceUp(ctx.source())) mokeys(ctx).forEach(m -> ctx.setOriginalAtk(m, 3000, EffectContext.Until.END_OF_TURN));
-                        }).build())));
+                EffectDefinition.builder("smackdown", EffectType.CONTINUOUS)
+                        .onEvent((ctx, e) -> {
+                            if (e instanceof DuelEvent.CardDestroyed d && !mokeys(ctx).isEmpty()
+                                    && ctx.state().card(d.uid()) != null && ctx.state().card(d.uid()).data.isMonster()
+                                    && ctx.controllerWhenItLeftTheField(ctx.state().card(d.uid())) == ctx.controller()
+                                    && ctx.wasFaceUpWhenItLeftTheField(ctx.state().card(d.uid()))
+                                    && ctx.state().card(d.uid()).data.monster().race() == MonsterRace.FAIRY)
+                                ctx.markUsedThisTurn("smackdown");
+                        })
+                        .scalingAura((ctx, c) -> c.controller() == ctx.controller() && c.isFaceUp() && Filters.hasName(c, "Mokey Mokey"),
+                                ctx -> ctx.usedThisTurn("smackdown") ? 3000 - 300 : 0, ctx -> 0).build())));
 
         // Triangle Ecstasy Spark — Until the end of this turn, the ATK of all "Harpie Lady Sisters" currently on the field becomes
         // 2700, your opponent cannot activate any Trap Cards, also negate all your opponent's Trap effects on the field.

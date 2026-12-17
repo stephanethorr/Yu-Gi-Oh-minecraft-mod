@@ -244,13 +244,19 @@ public final class RdsScriptsE {
                         }).build())));
 
         // Fusilier Dragon, the Dual-Mode Beast — You can Normal Summon/Set this card without Tributing, but its original ATK and DEF
-        // become halved. (shortcut: moitié retirée par une aura, pas un vrai remplacement de l'ATK d'origine ; à revoir si une
-        // carte lit l'ATK d'origine de Fusilier)
+        // become halved. (EDOPro : SET_BASE_ATTACK 1400 / SET_BASE_DEFENSE 1000 posés par la procédure, aussi à l'Invocation Flip
+        // d'une Pose sans Sacrifice ; shortcut: une annulation APRÈS l'Invocation ne rend pas 2800/2000, si une carte le demande)
         add(r, new SimpleScript(51632798L, List.of(
                 EffectDefinition.builder("no_tribute", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES, (ctx, c) -> false).build(),
-                EffectDefinition.builder("halved", EffectType.CONTINUOUS).scalingAura(Filters.self(),
-                        ctx -> ctx.cardCounter(ctx.source(), DuelEngine.NO_TRIBUTE_KEY) > 0 ? -ctx.source().data.monster().atk() / 2 : 0,
-                        ctx -> ctx.cardCounter(ctx.source(), DuelEngine.NO_TRIBUTE_KEY) > 0 ? -ctx.source().data.monster().def() / 2 : 0).build())));
+                EffectDefinition.builder("halved", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
+                    CardInstance me = ctx.source();
+                    boolean summoned = e instanceof DuelEvent.Summoned s && s.uid() == me.uid;
+                    boolean flipped = e instanceof DuelEvent.PositionChanged p && p.uid() == me.uid && p.from() != null && !p.from().isFaceUp();
+                    if ((summoned || flipped) && ctx.cardCounter(me, DuelEngine.NO_TRIBUTE_KEY) > 0) {
+                        ctx.setOriginalAtk(me, me.data.monster().atk() / 2, null);
+                        ctx.setOriginalDef(me, me.data.monster().def() / 2);
+                    }
+                })).build())));
     }
 
     private static List<CardInstance> defenders(EffectContext ctx) {

@@ -380,6 +380,12 @@ public interface EffectContext {
      */
     void setOriginalAtk(CardInstance c, int value, Until until);
 
+    /** DEF d'origine d'un monstre : la DEF imprimée, sauf si un effet l'a remplacée (Fusilier Dragon). */
+    int originalDef(CardInstance c);
+
+    /** La DEF d'origine du monstre face recto devient {@code value} tant qu'il reste face recto sur le Terrain (EDOPro : SET_BASE_DEFENSE). */
+    void setOriginalDef(CardInstance c, int value);
+
     /** L'ATK du monstre face recto VAUT {@code value} jusqu'à la fin du tour, modificateurs compris (EDOPro : SET_ATTACK_FINAL). */
     void setFinalAtkThisTurn(CardInstance c, int value);
 
