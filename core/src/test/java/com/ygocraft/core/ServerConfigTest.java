@@ -52,6 +52,7 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(23557835L, 3), "Dimension Fusion limitée (IOC)");
             assertEquals(2, c.banlist().maxCopies(98045062L, 3), "Enemy Controller semi-limitée (AST)");
             assertEquals(1, c.banlist().maxCopies(87910978L, 3), "Brain Control limitée (TLM)");
+            assertEquals(2, c.banlist().maxCopies(70095154L, 3), "Cyber Dragon semi-limitée (CRV)");
         }
     }
 

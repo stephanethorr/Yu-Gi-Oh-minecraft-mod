@@ -840,13 +840,14 @@ public final class MrlScripts {
     }
 
     /** Recruteur : déclencheur optionnel quand il est détruit au combat et envoyé au Cimetière. */
-    static SimpleScript recruiter(long id, Attribute attribute) {
+    /** « When destroyed by battle and sent to the GY: Special Summon 1 <kind> monster with 1500 or less ATK from your Deck in Attack Position » (UFOroid : Machine). */
+    public static SimpleScript recruiter(long id, EffectParts.CardFilter kind) {
         return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
-                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !recruits(ctx, attribute).isEmpty()   // « and sent to the GY »
+                .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !recruits(ctx, kind).isEmpty()   // « and sent to the GY »
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .resolve(ctx -> {
-                    List<CardInstance> options = recruits(ctx, attribute);
+                    List<CardInstance> options = recruits(ctx, kind);
                     if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
                     CardInstance chosen = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
                     ctx.specialSummon(chosen, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
@@ -854,9 +855,13 @@ public final class MrlScripts {
                 }).build());
     }
 
-    private static List<CardInstance> recruits(EffectContext ctx, Attribute attribute) {
+    static SimpleScript recruiter(long id, Attribute attribute) {
+        return recruiter(id, (ctx, c) -> c.data.monster().attribute() == attribute);
+    }
+
+    private static List<CardInstance> recruits(EffectContext ctx, EffectParts.CardFilter kind) {
         return ctx.state().player(ctx.controller()).deck().stream()
-                .filter(c -> c.data.isMonster() && c.data.monster().attribute() == attribute)
+                .filter(c -> c.data.isMonster() && kind.test(ctx, c))
                 .filter(c -> c.data.monster().atk() >= 0 && c.data.monster().atk() <= 1500)
                 .filter(ctx::canBeSpecialSummoned).toList();
     }

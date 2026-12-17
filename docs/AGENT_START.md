@@ -107,6 +107,10 @@ Lis `CLAUDE.md` en entier (court).
   fenêtre de réponse en test : `FetBatchATest.windowFor(d, p)`. Ressusciter une Fusion/un Rituel en test : `markProperlySummoned` d'abord (sinon refusé).
   Filtre de restriction qui relit les ATK (Pole Position) : garde-fou `ThreadLocal`, sinon le fuzz tourne des heures (lancer le fuzz de l'extension SEUL d'abord, ~1 min).
 - Combat (CRV lot D) : « une fois par tour non détruit au combat » = `ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE` ; Pièges depuis la main = `TRAPS_FROM_HAND_WHEN_ATTACKED` ; dommages de combat renvoyés « pour ce combat » = `ctx.reflectBattleDamageThisBattle(joueur)` ; « Défense en fin de BP + position figée » = `PsvScripts.restAfterAttacking()` ; « When opponent declares an attack » = `MrdScripts.opponentJustAttacked` ; monstre que l'adversaire vient de Poser = `PsvScripts.justSetByOpponent`. Aura qui COMPARE des ATK (Skyscraper) : garde `ThreadLocal` (`CrvScriptsD.COMPARING`), sinon récursion infinie. Test d'un Piège Continu déjà actif : `d.setCard(…).setFaceUp(true)` (un Piège Posé n'est pas proposé en Main Phase adverse sans fenêtre).
+- Compteurs (CRV lot E) : « put N counters » = `ctx.setCardCounter(c, CrvScriptsE.COUNTER, n)` (affiché « Compteurs : N », lu en test par `d.e.viewFor(p).markersOf(uid)`) ;
+  coût « autant que de compteurs » = `Cost.chooseCount(clé, candidats, ctx -> n, payer)` ; « exactement N cibles » = `new Targeting(1, max, f).withSetRule((ctx, s) -> s.size() == n)`
+  (`isSatisfiable` essaie toutes les tailles) ; recruteur « 1500 ATK ou moins » d'un Type = `MrlScripts.recruiter(id, filtre)` ; « attaqué face verso puis détruit » =
+  `PositionChanged` depuis face verso + `CardDestroyed(byBattle)` dans `ctx.recentEvents()` (Poison Draw Frog) ; changement de position d'Union = `MfcScripts.unionPositionChange()`.
 - Amélioration : déclencheur résolu par un AUTRE joueur (« the turn player / the summoner can ») = `EffectParts.TriggerWhen.by(when, (ctx, e) -> joueur)` ; plusieurs déclarations à l'activation = `Cost.declaring(Cost.declaring(coût, …), …)` (index combiné dans `ctx.costValue()`) ; « les Pièges ne peuvent pas être activés » (cartes, pas effets) = `CARD_CANNOT_BE_ACTIVATED` ; ATK fixée « ce tour » = `ctx.setFinalAtkThisTurn` ; ATK/DEF d'origine remplacées = `ctx.setOriginalAtk` + `ctx.setOriginalDef` (posées à l'Invocation par un `onEvent`, modèle Fusilier Dragon ; à brancher sur Behemoth, Catnipped Kitty, Lost Guardian, Megarock Dragon) ; Équipement qui part AVEC son monstre = `ctx.leftTheFieldEquipped`. Archétype douteux : `setcode` dans `cards.cdb` (BabelCDB). `tools/local-test.sh` demande gson ≥ 2.11 (`YGO_GSON`).
 
 ## 4. Vérifier avant de pousser
@@ -129,6 +133,7 @@ Lis `CLAUDE.md` en entier (court).
 - Un test client (`DuelScreenClientTest`) vérifie les débordements : un texte qui peut être long doit être raccourci.
 - `CardTextAuditTest` rattache à une carte le code qui suit la 1re apparition de son identifiant : n'écris JAMAIS
   l'identifiant d'une AUTRE carte en littéral dans un script (passe par son nom).
+- `CardTextAuditTest` suit le corps de la 1re définition d'une aide appelée par son nom : une surcharge qui délègue doit venir APRÈS la version complète.
 - Fichiers de langue : ils contiennent des clés en double ; ajoute des lignes avant le `}` final, ne les reformate pas.
 - `ygotest.sh` accepte `YGO_ROOT` / `YGO_OUT` (autre copie du dépôt) et `--select-class <classe>` (tests ciblés).
 - Un test ne passe pas l'effet d'un monstre qui ne gagne pas son combat : vérifie les ATK/DEF des cartes de test.

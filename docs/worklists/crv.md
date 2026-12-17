@@ -2,13 +2,7 @@
 
 52 carte(s) à scripter ; 0 déjà scriptée(s) (réimpressions).
 
-## Classement par mécanique (lots ; ★ = primitive probablement à créer)
-
-| Lot | Mécanique | Cartes | Nb |
-|---|---|---|---|
-| E | Compteurs, Unions, auras, Cimetière | B.E.S. Crystal Core, Dark Catapulter, Batteryman C, Tyranno Infinity, Giant Kozaky, Doitsu, Protective Soul Ailin (`MfcScripts.union`), Des Frog, T.A.D.P.O.L.E., Poison Draw Frog, UFOroid, D.D.M., Patroid (★ regarder une carte face verso) | 13 |
-
-Lots A (`CrvScriptsA`, fuzz CRV), B (`CrvScriptsB`), C (`CrvScriptsC`, Fusion) et D (`CrvScriptsD`, combat) faits.
+Extension finie (lots A-E : `CrvScriptsA`…`CrvScriptsE`, fuzz CRV).
 
 ## Magies EQUIP (1)
 

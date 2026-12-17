@@ -1054,7 +1054,7 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
 Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.
 
-### Cybernetic Revolution — 39/52 (24n)
+### Cybernetic Revolution — 52/52 (24n)
 
 | Mécanique | Cartes |
 |---|---|
@@ -1077,6 +1077,12 @@ Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement
 | Pièges depuis la main quand il est la cible d'une attaque adverse (`TRAPS_FROM_HAND_WHEN_ATTACKED`) | Jetroid |
 | Dommages de combat renvoyés pour ce combat (`ctx.reflectBattleDamageThisBattle`) ; pile ou face à chaque attaque sur un défenseur | Dimension Wall, Prepare to Strike Back |
 | « Pose exactement 1 monstre » (`PsvScripts.justSetByOpponent`, aucune `SpellTrapSet`) + `destroyAndBanish` | D.D. Trap Hole |
+| Compteurs visibles (`CrvScriptsE.COUNTER` = `shown_counter`, « Compteurs : N ») ; coût au nombre variable (`Cost.chooseCount`) ; exactement N cibles (`withSetRule`, `isSatisfiable` teste les tailles min..max) | B.E.S. Crystal Core, Dark Catapulter |
+| Aura sur un Type si tous les exemplaires partagent une position (chaque exemplaire applique la sienne, comme EDOPro) ; ATK = bannis × 1000 | Batteryman C, Tyranno Infinity |
+| `DESTROYED_UNLESS` sans « Kozaky » face recto + dommages au contrôleur d'avant (`controllerWhenItLeftTheField`) | Giant Kozaky |
+| Unions (`MfcScripts.union`, `MfcScripts.unionPositionChange`) | Doitsu, Protective Soul Ailin |
+| Invocation par Sacrifice → Invoque autant de « Des Frog » que de T.A.D.P.O.L.E. ; recherche de toutes les copies ; pioche si face recto (sauf retournée par l'attaque puis détruite : `PositionChanged` récent) | Des Frog, T.A.D.P.O.L.E., Poison Draw Frog |
+| Recruteur par filtre (`MrlScripts.recruiter(id, filtre)`) ; défausse d'une Magie → monstre banni ciblé ; regarder une carte face verso (`selectRevealed`) | UFOroid, D.D.M., Patroid |
 
 Écart connu (lot A) : Mechanical Hound bloque aussi les effets des Magies adverses face recto (comme `CANNOT_BE_ACTIVATED`
 partout), pas seulement leur activation. Lot B : Cybernetic Magician fixe l'ATK par un modificateur (un bonus appliqué
@@ -1085,4 +1091,5 @@ demandent la zone libérée par le Sacrifice (rare). Lot C : le compteur d'usage
 change de monstre sans quitter le Terrain (rare). Lot D : D.D. Trap Hole ne répond qu'à une Pose normale (pas à un
 monstre remis face verso ni à une Invocation Spéciale face verso, que EDOPro accepte) ; Jetroid ouvre les Pièges de la main
 pendant tout le Battle Step de l'attaque (EDOPro : seulement la chaîne qui répond à la désignation) ; Dimension Wall ne survit
-pas à une attaque rejouée.
+pas à une attaque rejouée. Lot E : Tyranno Infinity a son ATK par une aura (comme Lost Guardian) ; Des Frog demande une
+seule position pour toutes les grenouilles Invoquées.

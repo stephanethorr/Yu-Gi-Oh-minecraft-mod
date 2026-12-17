@@ -890,5 +890,6 @@
   "ygocraft.ui.action.activate.pgame#nospell": "Bloquer M/P",
   "ygocraft.select.discard_one": "Choisissez la carte à défausser",
   "ygocraft.ui.action.activate.shift": "Réarranger",
-  "ygocraft.ui.action.activate.blast": "Changer position"
+  "ygocraft.ui.action.activate.blast": "Changer position",
+  "ygocraft.ui.marker.shown_counter": "Compteurs : %s"
 }

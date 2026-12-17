@@ -890,5 +890,6 @@
   "ygocraft.ui.action.activate.pgame#nospell": "No Spell/Trap",
   "ygocraft.select.discard_one": "Choose the card to discard",
   "ygocraft.ui.action.activate.shift": "Rearrange",
-  "ygocraft.ui.action.activate.blast": "Change position"
+  "ygocraft.ui.action.activate.blast": "Change position",
+  "ygocraft.ui.marker.shown_counter": "Counters: %s"
 }

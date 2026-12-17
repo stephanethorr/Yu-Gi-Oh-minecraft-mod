@@ -157,13 +157,7 @@ public final class MfcScripts {
         // Second Goblin — … equip it to your "Giant Orc" … While equipped to a monster by this card's effect, you can change
         // the equipped monster's battle position once per turn. (1 monster can only be equipped with 1 Union Monster at a
         // time. If the equipped monster is destroyed as a result of battle, destroy this card instead.)
-        add(r, new SimpleScript(19086954L, union(java.util.Set.of("Giant Orc"), 0, 0, true, true,
-                EffectDefinition.builder("goblin_position", EffectType.IGNITION).oncePerTurn()
-                        .condition(ctx -> ctx.unionHolder(ctx.source()) != null)
-                        .resolve(ctx -> {
-                            CardInstance m = ctx.unionHolder(ctx.source());
-                            if (m != null) ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
-                        }).build())));
+        add(r, new SimpleScript(19086954L, union(java.util.Set.of("Giant Orc"), 0, 0, true, true, unionPositionChange())));
 
         // Des Dendle — … equip it to your "Vampiric Orchis" … While equipped to a monster by this card's effect, each time the
         // equipped monster destroys 1 of your opponent's monsters, Special Summon 1 "Wicked Plant Token" (Plant-Type/EARTH/
@@ -926,6 +920,16 @@ public final class MfcScripts {
     public static List<EffectDefinition> union(java.util.Set<String> partners, int atk, int def, boolean inBattleOnly,
                                                boolean exclusive, EffectDefinition... more) {
         return union((ctx, c) -> partners.contains(c.data.name()), atk, def, inBattleOnly, exclusive, more);
+    }
+
+    /** Union : « you can change the equipped monster's battle position once per turn » (Second Goblin, Protective Soul Ailin). */
+    public static EffectDefinition unionPositionChange() {
+        return EffectDefinition.builder("goblin_position", EffectType.IGNITION).oncePerTurn()
+                .condition(ctx -> ctx.unionHolder(ctx.source()) != null)
+                .resolve(ctx -> {
+                    CardInstance m = ctx.unionHolder(ctx.source());
+                    if (m != null) ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
+                }).build();
     }
 
     /** Union : dommages perçants pour le monstre équipé. */

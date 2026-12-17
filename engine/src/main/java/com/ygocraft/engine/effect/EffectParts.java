@@ -120,6 +120,20 @@ public final class EffectParts {
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
             };
         }
+        /** Comme {@link #choose}, mais le nombre dépend de l'état (Dark Catapulter : autant que de compteurs) ; impayable à 0. */
+        static Cost chooseCount(String promptKey,
+                                java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
+                                java.util.function.ToIntFunction<EffectContext> count,
+                                java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            return new Cost() {
+                Cost now(EffectContext ctx) { return choose(promptKey, candidates, count.applyAsInt(ctx), payWith); }
+                public boolean canPay(EffectContext ctx) { return count.applyAsInt(ctx) > 0 && now(ctx).canPay(ctx); }
+                public void pay(EffectContext ctx) { now(ctx).pay(ctx); }
+                public CostChoice choice(EffectContext ctx) { return now(ctx).choice(ctx); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
+            };
+        }
+
         /** Comme {@link #choose}, avec un nombre de cartes variable ; {@code max} est limité aux cartes disponibles. */
         static Cost chooseUpTo(String promptKey,
                                java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
@@ -213,7 +227,11 @@ public final class EffectParts {
         public boolean isSatisfiable(EffectContext ctx) {
             if (!required()) return true;
             List<CardInstance> cands = candidates(ctx);
-            return cands.size() >= min && (setRule == null || someSetAllowed(ctx, cands, min, 0, new java.util.ArrayList<>()));
+            if (cands.size() < min) return false;
+            if (setRule == null) return true;
+            for (int size = min; size <= Math.min(max, cands.size()); size++)     // Dark Catapulter : exactement N cibles, N > min
+                if (someSetAllowed(ctx, cands, size, 0, new java.util.ArrayList<>())) return true;
+            return false;
         }
 
         /** Existe-t-il un ensemble de {@code size} cibles qui respecte la règle d'ensemble (Dark Cat : 1 à vous + 2 adverses) ? */
