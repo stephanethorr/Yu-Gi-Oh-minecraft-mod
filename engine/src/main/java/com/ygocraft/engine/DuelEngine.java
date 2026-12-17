@@ -835,6 +835,7 @@ public final class DuelEngine {
                 if (choice.candidates().stream().noneMatch(x -> x.uid == uid)) { activationAnswers.clear(); return E_BAD_SELECTION; }
             }
             costChosen = activationAnswers.get(asked++).stream().map(state::card).toList();
+            if (!e.cost().chosenAllowed(targeted, costChosen)) { activationAnswers.clear(); return E_BAD_SELECTION; }
         }
         EffectParts.Declaration declaration = e.cost().declaration(targeted);
         int declared = -1;
@@ -3877,6 +3878,7 @@ public final class DuelEngine {
             EffectParts.CostChoice choice = e.cost().choice(new Ctx(trap, p, targets));
             List<CardInstance> costChosen = choice == null ? List.of()
                     : select(p, choice.promptKey(), choice.candidates(), choice.min(), choice.max());
+            if (choice != null && !e.cost().chosenAllowed(new Ctx(trap, p, targets), costChosen)) return false;
             silentMutation = true;
             trap.setFaceUp(true);
             faceUpClock.put(trap.uid, new int[]{trap.incarnation(), ++clock});
@@ -4562,6 +4564,7 @@ public final class DuelEngine {
             EffectParts.CostChoice choice = e.cost().choice(new Ctx(spell, controller, targets));
             List<CardInstance> costChosen = choice == null ? List.of()
                     : select(controller, choice.promptKey(), choice.candidates(), choice.min(), choice.max());
+            if (choice != null && !e.cost().chosenAllowed(new Ctx(spell, controller, targets), costChosen)) return false;
             // placée de votre côté du Terrain ; faute de zone, une Magie qui ne reste pas s'applique depuis le Cimetière (EDOPro)
             PlayerState ps = state.player(controller);
             if (spell.data.spellType() == SpellType.FIELD) {

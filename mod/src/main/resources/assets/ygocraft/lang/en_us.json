@@ -885,5 +885,7 @@
   "ygocraft.ui.action.activate.fuh#monsters": "Monsters",
   "ygocraft.ui.action.activate.fuh#spells": "Spells & Traps",
   "ygocraft.ui.action.activate.fuh#discard": "Discard 2",
-  "ygocraft.ui.action.activate.fuh#draw": "Draw 2"
+  "ygocraft.ui.action.activate.fuh#draw": "Draw 2",
+  "ygocraft.ui.action.activate.pgame#nodraw": "No draw",
+  "ygocraft.ui.action.activate.pgame#nospell": "No Spell/Trap"
 }

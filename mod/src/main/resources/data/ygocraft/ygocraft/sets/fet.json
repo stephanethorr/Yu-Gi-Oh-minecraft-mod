@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "FET",
+  "name": {
+    "en": "Flaming Eternity"
+  },
+  "release_date": "2005-03-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/fet.json",
+  "boosters": [
+    "ygocraft:fet_classic"
+  ],
+  "cover_card": 61441708
+}

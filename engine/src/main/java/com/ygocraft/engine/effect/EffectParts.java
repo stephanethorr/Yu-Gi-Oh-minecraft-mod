@@ -46,6 +46,8 @@ public final class EffectParts {
         /** Coût avec un choix (« Sacrifiez 1 monstre », « Défaussez 1 carte ») : demandé AVANT toute modification du duel. */
         default CostChoice choice(EffectContext ctx) { return null; }
 
+        /** Règle sur l'ensemble choisi pour un coût avec {@link #choice} (« Tribute 1 each of … ») ; refusé sinon. */
+        default boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return true; }
         /** Paiement avec les cartes choisies (pour un coût avec {@link #choice}). */
         default void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { pay(ctx); }
 
@@ -91,6 +93,22 @@ public final class EffectParts {
             };
         }
 
+        /** Comme {@link #choose}, avec une règle sur l'ensemble choisi (Elemental Burst) ; {@code canPay} : un ensemble valide existe. */
+        static Cost chooseSet(String promptKey,
+                              java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
+                              int count, Condition canPay,
+                              java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> rule,
+                              java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            Cost inner = choose(promptKey, candidates, count, payWith);
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return inner.canPay(ctx) && canPay.test(ctx); }
+                public void pay(EffectContext ctx) { inner.pay(ctx); }
+                public boolean tributes() { return inner.tributes(); }
+                public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return rule.test(ctx, chosen); }
+                public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
+            };
+        }
         /** Comme {@link #choose}, avec un nombre de cartes variable ; {@code max} est limité aux cartes disponibles. */
         static Cost chooseUpTo(String promptKey,
                                java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,

@@ -885,5 +885,7 @@
   "ygocraft.ui.action.activate.fuh#monsters": "Monstres",
   "ygocraft.ui.action.activate.fuh#spells": "Magies & Pièges",
   "ygocraft.ui.action.activate.fuh#discard": "Défausser 2",
-  "ygocraft.ui.action.activate.fuh#draw": "Piocher 2"
+  "ygocraft.ui.action.activate.fuh#draw": "Piocher 2",
+  "ygocraft.ui.action.activate.pgame#nodraw": "Pas de pioche",
+  "ygocraft.ui.action.activate.pgame#nospell": "Bloquer M/P"
 }

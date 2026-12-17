@@ -9,14 +9,6 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] REPRISE (2026-12-16) : RDS finie et poussée (lots E-G : 54/54, `STILL_TO_SCRIPT = 0`, fuzz RDS et 50 duels de bots
-              verts en local ; liste conseillée déjà refaite jusqu'à RDS). Premier geste : vérifier la CI de main (dernier push).
-              Verte → supprimer cette case et 24k, puis 24l FET : import (recette « Nouvelle extension » d'AGENT_START §3 bis),
-              classer par mécanique, lots `FetScriptsA`…, `FetScriptCoverageTest`, fuzz FET.
-              Rouge → corriger d'abord (le test client `DuelScreenClientTest` ne tourne qu'en CI : surveiller Fusilier Dragon,
-              Sacrifices minimum 0 dans `DuelScreen.summon`).
-              Local Windows : `YGO_GSON`/`YGO_JUNIT` (jars de `~/.m2`) puis `tools/local-test.sh`.
-        - [ ] 24k : Rise of Destiny (RDS) — 54/54 (lots A-G) et bilan faits ; à supprimer quand la CI est verte
         - [ ] 24l : Flaming Eternity (FET)
         - [ ] 24m : The Lost Millennium (TLM)
         - [ ] 24n : Cybernetic Revolution (CRV)
