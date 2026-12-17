@@ -220,6 +220,18 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de The Lost Millennium (24m). */
+    @Test
+    void randomPlayersWithTlmCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        var all = List.copyOf(com.ygocraft.cards.tlm.TlmScripts.SCRIPTED);
+        run(Integer.getInteger("ygocraft.fuzz.tlm", 150), 990_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

@@ -1020,3 +1020,14 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 - **Hex-Sealed Fusion** : les Sacrifices sont choisis à la résolution (premier jeu de matériels valide) ; la Fusion n'a pas besoin d'avoir été Invoquée correctement.
 - **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
 - **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
+
+### The Lost Millennium — 16/54 (24m, en cours)
+
+Lot A (`TlmBatchATest`) : uniquement des primitives existantes ; `TlmScriptsA.hide()` = « Once per turn, flip this card
+into face-down Defense Position » (Moai, Guardian Statue, Medusa Worm ; à réutiliser pour Mid Shield Gardna).
+
+| Mécanique | Cartes |
+|---|---|
+| Contre-Piège sur l'activation d'une carte Continue adverse (`TlmScriptsA.counterContinuous`) | Spell-Stopping Statute, Royal Surrender |
+| Aucun dommage de combat le reste du tour après destruction (`restrictThisTurn(CONTROLLER_TAKES_NO_BATTLE_DAMAGE)`) | Winged Kuriboh |
+| Invocation Spéciale seulement par Sacrifice d'un monstre nommé (`summonProcedure`) | Master Monk |

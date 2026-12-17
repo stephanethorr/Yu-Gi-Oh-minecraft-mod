@@ -141,7 +141,7 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 ## 7. Astuces apprises (session 2026-12-16)
 
 - Sans Gradle (cloud ou Windows) : `tools/local-test.sh --select-class <classe>` (en-tête du script : apt JDK 25 + junit5, ou sous Windows
-  `YGO_GSON`/`YGO_JUNIT` vers les jars de `~/.m2` ; ~10 s ; `--scan-classpath` = tout, ~25 min, en arrière-plan). Outil worklist sans Gradle :
+  rien à régler : jars de `~/.m2` trouvés seuls ; ~10 s ; `--scan-classpath` = tout, ~25 min, en arrière-plan). Outil worklist sans Gradle :
   compiler `tools/src` avec javac puis `java com.ygocraft.tools.ScriptWorklist --set XXX --scaffold`. Supprimer le bloc de commentaires du squelette.
 - Les noms de cartes se vérifient dans `docs/worklists/<set>.md` (identifiant + texte) ; les cartes déjà scriptées se trouvent en
   cherchant l'identifiant `123L` dans `engine/src/main/java/com/ygocraft/cards`.

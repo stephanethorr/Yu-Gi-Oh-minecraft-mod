@@ -1,11 +1,12 @@
 #!/bin/bash
 # Tests Java purs sans Gradle : JDK 25 + JUnit console, compile engine+core+tests (~10 s).
-# Linux (cloud) : apt-get install -y openjdk-25-jdk-headless junit5. Windows (Git Bash) : YGO_GSON=<gson.jar> YGO_JUNIT=<junit-platform-console-standalone.jar>
+# Linux (cloud) : apt-get install -y openjdk-25-jdk-headless junit5. Windows (Git Bash) : jars pris seuls dans ~/.m2 (sinon YGO_GSON / YGO_JUNIT)
 #   (mvn dependency:get -Dartifact=org.junit.platform:junit-platform-console-standalone:1.13.4 les met dans ~/.m2).
 # Usage : tools/local-test.sh --select-class com.ygocraft.core.AstBatchJTest [--details=tree]   (ou --scan-classpath : tout, ~15-25 min)
 R="$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; })"; O="${YGO_OUT:-$R/build/local-test}"
-G="${YGO_GSON:-$(ls /opt/gradle-*/lib/gson-*.jar 2>/dev/null | head -1)}"; J="${YGO_JUNIT:-/usr/share/java/junit-platform-console-standalone.jar}"
-S=':'; [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]] && S=';'
+M=~/.m2/repository; G="${YGO_GSON:-$(ls /opt/gradle-*/lib/gson-*.jar $M/com/google/code/gson/gson/*/gson-2*[0-9].jar 2>/dev/null | sort -V | tail -1)}"
+J="${YGO_JUNIT:-$(ls /usr/share/java/junit-platform-console-standalone.jar $M/org/junit/platform/junit-platform-console-standalone/*/*.jar 2>/dev/null | head -1)}"
+S=':'; [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]] && { S=';'; G=$(cygpath -m "$G"); J=$(cygpath -m "$J"); }
 rm -rf "$O"; mkdir -p "$O/main" "$O/test"
 find "$R"/engine/src/main "$R"/core/src/main -name '*.java' > "$O/main.txt"; find "$R"/engine/src/test "$R"/core/src/test -name '*.java' > "$O/test.txt"
 javac --release 25 -nowarn -encoding UTF-8 -cp "$G" -d "$O/main" @"$O/main.txt" 2>&1 | grep -v 'Picked\|^Note:'
