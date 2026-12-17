@@ -1,0 +1,1319 @@
+{
+  "format": 1,
+  "set": "TLM",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-17",
+  "cards": [
+    {
+      "id": 21844577,
+      "set_number": "TLM-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Avian",
+        "fr": "Avian, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "A winged Elemental HERO who wheels through the sky and manipulates the wind. His signature move, Featherbreak, gives villainy a blow from sky-high.",
+        "fr": "Un HÉROS Élémentaire ailé qui tournoie dans le ciel et manipule les vents. Son attaque spécifique, Fracas de Plume, fait voler l'infamie en morceaux."
+      },
+      "image": {
+        "id": 21844577
+      }
+    },
+    {
+      "id": 58932616,
+      "set_number": "TLM-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Burstinatrix",
+        "fr": "Burstinatrix, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A flame manipulator who was the first Elemental HERO woman. Her Burstfire burns away villainy.",
+        "fr": "Une manipulatrice de flammes qui était la première femme HÉROS Élémentaire. Son Explosion Flamboyante réduit en cendres l'infamie."
+      },
+      "image": {
+        "id": 58932616
+      }
+    },
+    {
+      "id": 84327329,
+      "set_number": "TLM-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Clayman",
+        "fr": "Clayman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "An Elemental HERO with a clay body built-to-last. He'll preserve his Elemental HERO colleagues at any cost.",
+        "fr": "Un HÉROS Élémentaire avec un corps d'argile conçu pour durer. Il protégera ses camarades HÉROS Élémentaires à n'importe quel prix."
+      },
+      "image": {
+        "id": 84327329
+      }
+    },
+    {
+      "id": 20721928,
+      "set_number": "TLM-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Sparkman"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "''An Elemental HERO and a warrior of light who proficiently wields many kinds of armaments. His Static Shockwave cuts off the path of villainy.''"
+      },
+      "image": {
+        "id": 20721928
+      }
+    },
+    {
+      "id": 57116034,
+      "set_number": "TLM-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Winged Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: For the rest of this turn, you take no battle damage."
+      },
+      "image": {
+        "id": 57116034
+      }
+    },
+    {
+      "id": 83104731,
+      "set_number": "TLM-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ancient Gear Golem",
+        "fr": "Golem Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned. If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Non Invocable Spécialement. Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 83104731
+      }
+    },
+    {
+      "id": 10509340,
+      "set_number": "TLM-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Ancient Gear Beast",
+        "fr": "Bête Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "atk": 2000,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Special Summoned. If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. Negate the effects of an opponent's monster destroyed by battle with this card (including in the Graveyard).",
+        "fr": "Non Invocable Spécialement. Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Annulez les effets d'un monstre de l'adversaire détruit au combat avec cette carte (y compris dans le Cimetière)."
+      },
+      "image": {
+        "id": 10509340
+      }
+    },
+    {
+      "id": 56094445,
+      "set_number": "TLM-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Gear Soldier",
+        "fr": "Soldat Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1300,
+      "def": 1300,
+      "text": {
+        "en": "If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step.",
+        "fr": "Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 56094445
+      }
+    },
+    {
+      "id": 82482194,
+      "set_number": "TLM-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Millennium Scorpion",
+        "fr": "Scorpion Millénaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 5,
+      "atk": 2000,
+      "def": 1800,
+      "text": {
+        "en": "Each time this card destroys 1 monster on your opponent's side of the field by battle and sends it to the Graveyard, this card gains 500 ATK.",
+        "fr": "A chaque fois que cette carte détruit 1 monstre sur le Terrain de votre adversaire à l'issue du combat et l'envoie au Cimetière, augmentez l'ATK de cette carte de 500 points."
+      },
+      "image": {
+        "id": 82482194
+      }
+    },
+    {
+      "id": 19877898,
+      "set_number": "TLM-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ultimate Insect LV7",
+        "fr": "Insecte Ultime LV7"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 7,
+      "atk": 2600,
+      "def": 1200,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of \"Ultimate Insect LV5\", while it remains on the field all your opponent's monsters lose 700 ATK and DEF.",
+        "fr": "Si cette carte a été Invoquée par Invocation Spéciale par l'effet d'un \"Insecte Ultime LV5\", tant que cette carte reste face recto sur votre Terrain, diminuez l'ATK et la DEF de tous les monstres de votre adversaire de 700 points."
+      },
+      "image": {
+        "id": 19877898
+      }
+    },
+    {
+      "id": 45871897,
+      "set_number": "TLM-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Lost Guardian",
+        "fr": "Gardien Oublié"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 100,
+      "def": -1,
+      "text": {
+        "en": "The original DEF of this card equals the number of your banished Rock-Type monsters × 700.",
+        "fr": "La DEF originale de cette carte est égale au nombre de vos monstres de Type Rocher bannis x 700."
+      },
+      "image": {
+        "id": 45871897
+      }
+    },
+    {
+      "id": 82260502,
+      "set_number": "TLM-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hieracosphinx",
+        "fr": "Hieracosphinx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "Your opponent cannot select a face-down Defense Position monster as an attack target.",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, votre adversaire ne peut pas sélectionner de monstre face verso en Position de Défense comme cible d'une attaque."
+      },
+      "image": {
+        "id": 82260502
+      }
+    },
+    {
+      "id": 18654201,
+      "set_number": "TLM-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Criosphinx",
+        "fr": "Criosphinx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 1200,
+      "def": 2400,
+      "text": {
+        "en": "When a monster is returned from the field to the owner's hand, the owner of the returned monster selects and sends 1 card in their hand to the Graveyard.",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, lorsqu'un monstre est renvoyé depuis le Terrain dans la main de son propriétaire, le propriétaire de la carte renvoyée sélectionne 1 carte de sa main et l'envoie au Cimetière."
+      },
+      "image": {
+        "id": 18654201
+      }
+    },
+    {
+      "id": 45159319,
+      "set_number": "TLM-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Moai Interceptor Cannons",
+        "fr": "Canons Intercepteurs Moai"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1100,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase."
+      },
+      "image": {
+        "id": 45159319
+      }
+    },
+    {
+      "id": 71544954,
+      "set_number": "TLM-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Megarock Dragon",
+        "fr": "Dragon Mégarock"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 7,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by removing from play a Rock-Type monster(s) in your Graveyard. The original ATK and DEF of this card become the number of Rock-Type monsters you removed from play when you Special Summoned this card x 700.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale excepté en retirant du jeu un ou plusieurs monstre(s) de Type Rocher depuis votre Cimetière. L'ATK et la DEF d'origine de cette carte deviennent le nombre de monstres de Type Rocher que vous avez retiré du jeu lorsque vous avez fait l'Invocation Spéciale de cette carte x 700 points."
+      },
+      "image": {
+        "id": 71544954
+      }
+    },
+    {
+      "id": 13532663,
+      "set_number": "TLM-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Dummy Golem",
+        "fr": "Golem Factice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "FLIP: Your opponent selects 1 monster they control. Switch control of the selected monster and this card.",
+        "fr": "FLIP : Votre adversaire sélectionne 1 monstre qu'il contrôle. Échangez le contrôle du monstre sélectionné et de cette carte."
+      },
+      "image": {
+        "id": 13532663
+      }
+    },
+    {
+      "id": 40937767,
+      "set_number": "TLM-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Grave Ohja",
+        "fr": "Ohja de la Tombe"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "While there is a face-down Defense Position monster(s) on your side of the field, no player can select this card as an attack target. Each time a monster on your side of the field is Flip Summoned, inflict 300 damage to your opponent.",
+        "fr": "Tant qu'un ou plusieurs monstre(s) en Position de Défense face verso restent sur votre Terrain, aucun joueur ne peut sélectionner cette carte comme cible d'une attaque. A chaque fois qu'un monstre sur votre Terrain est Invoqué par Invocation Flip, infligez 300 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 40937767
+      }
+    },
+    {
+      "id": 76321376,
+      "set_number": "TLM-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Mine Golem",
+        "fr": "Golem à Mines"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1000,
+      "def": 1900,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, inflict 500 damage to your opponent.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière à l'issue du combat, infligez 500 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 76321376
+      }
+    },
+    {
+      "id": 3810071,
+      "set_number": "TLM-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Monk Fighter",
+        "fr": "Moine Combattant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1300,
+      "def": 1000,
+      "text": {
+        "en": "Battle Damage to this card's controller from a battle involving this card becomes 0.",
+        "fr": "Les dommages de combat que le contrôleur de cette carte reçoit à l'issue d'un combat impliquant cette carte deviennent 0."
+      },
+      "image": {
+        "id": 3810071
+      }
+    },
+    {
+      "id": 49814180,
+      "set_number": "TLM-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Master Monk",
+        "fr": "Maître Moine"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1900,
+      "def": 1000,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by Tributing 1 \"Monk Fighter\". This card can attack twice during the same turn.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale excepté en Sacrifiant 1 \"Moine Combattant\" sur votre Terrain. Cette carte peut attaquer deux fois durant le même tour."
+      },
+      "image": {
+        "id": 49814180
+      }
+    },
+    {
+      "id": 75209824,
+      "set_number": "TLM-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Guardian Statue",
+        "fr": "Statue Gardien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 800,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card is Flip Summoned, return 1 monster on your opponent's side of the field to its owner's hand.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Lorsque cette carte est Invoquée avec succès par Invocation Flip, renvoyez 1 monstre sur le Terrain de votre adversaire dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 75209824
+      }
+    },
+    {
+      "id": 2694423,
+      "set_number": "TLM-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Medusa Worm",
+        "fr": "Ver Méduse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 500,
+      "def": 600,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card is Flip Summoned, destroy 1 monster on your opponent's side of the field.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Lorsque cette carte est Invoquée avec succès par Invocation Flip, détruisez 1 monstre sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 2694423
+      }
+    },
+    {
+      "id": 48092532,
+      "set_number": "TLM-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "D.D. Survivor",
+        "fr": "Survivant D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 200,
+      "text": {
+        "en": "During the End Phase, if this card was banished while face-up, on your side of the field, this turn: Special Summon this banished card. This effect can only activate once per turn.",
+        "fr": "Durant la End Phase, si cette carte a été bannie tant qu'elle était face recto sur votre Terrain ce tour : Invoquez Spécialement cette carte bannie. Cet effet ne peut être activé qu'une fois par tour."
+      },
+      "image": {
+        "id": 48092532
+      }
+    },
+    {
+      "id": 75487237,
+      "set_number": "TLM-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Mid Shield Gardna",
+        "fr": "Gardien Demi-Bouclier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 100,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. Negate the activation of any Spell Card that targets this 1 face-down monster. At that time, flip this card into face-up Defense Position.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Annulez l'activation d'une Carte Magie qui cible cet unique monstre face verso. A ce moment, retournez cette carte en Position de Défense face recto."
+      },
+      "image": {
+        "id": 75487237
+      }
+    },
+    {
+      "id": 1571945,
+      "set_number": "TLM-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "White Ninja",
+        "fr": "Ninja Blanc"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "FLIP: Target 1 Defense Position monster on the field; destroy that target.",
+        "fr": "FLIP : Ciblez 1 monstre en Position de Défense sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 1571945
+      }
+    },
+    {
+      "id": 37970940,
+      "set_number": "TLM-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Aussa the Earth Charmer",
+        "fr": "Aussa la Charmeuse de Terre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: While this card is face-up on the field, take control of 1 EARTH monster your opponent controls.",
+        "fr": "FLIP : Ciblez 1 monstre TERRE contrôlé par votre adversaire ; prenez le contrôle de la cible tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 37970940
+      }
+    },
+    {
+      "id": 74364659,
+      "set_number": "TLM-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Eria the Water Charmer",
+        "fr": "Eria la Charmeuse d'Eau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: Target 1 face-up WATER monster your opponent controls; take control of that target while this card is face-up on the field.",
+        "fr": "FLIP : Ciblez 1 monstre EAU contrôlé par votre adversaire ; prenez le contrôle de la cible tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 74364659
+      }
+    },
+    {
+      "id": 759393,
+      "set_number": "TLM-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Hiita the Fire Charmer",
+        "fr": "Hiita la Charmeuse de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: Target 1 face-up FIRE monster your opponent controls; take control of that target while this card is face-up on the field.",
+        "fr": "FLIP : Ciblez 1 monstre FEU contrôlé par votre adversaire ; prenez le contrôle de la cible tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 759393
+      }
+    },
+    {
+      "id": 37744402,
+      "set_number": "TLM-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Wynn the Wind Charmer",
+        "fr": "Wynn la Charmeuse de Vent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "FLIP: While this card is face-up on the field, take control of 1 WIND monster your opponent controls.",
+        "fr": "FLIP : Ciblez 1 monstre VENT contrôlé par votre adversaire ; prenez le contrôle de la cible tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 37744402
+      }
+    },
+    {
+      "id": 63142001,
+      "set_number": "TLM-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Batteryman AA",
+        "fr": "Homme-Batterie AA"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 3,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If all \"Batteryman AA\"(s) you control are in Attack Position, this card gains 1000 ATK for each. If all \"Batteryman AA\"(s) you control are in Defense Position, this card gains 1000 DEF for each.",
+        "fr": "Si tous les \"Homme-Batterie AA\" sur votre Terrain sont en Position d'Attaque, augmentez l'ATK de cette carte de 1000 points pour chaque \"Homme-Batterie AA\" sur votre Terrain. Si tous les \"Homme-Batterie AA\" sur votre Terrain sont en Position de Défense, augmentez la DEF de cette carte de 1000 points pour chaque \"Homme-Batterie AA\" sur votre Terrain."
+      },
+      "image": {
+        "id": 63142001
+      }
+    },
+    {
+      "id": 9637706,
+      "set_number": "TLM-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Des Wombat",
+        "fr": "Wombat Des"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1600,
+      "def": 300,
+      "text": {
+        "en": "Any damage to you from a card effect becomes 0.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, les dommages infligés au contrôleur de cette carte par un effet de carte deviennent 0."
+      },
+      "image": {
+        "id": 9637706
+      }
+    },
+    {
+      "id": 36021814,
+      "set_number": "TLM-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "King of the Skull Servants",
+        "fr": "Roi des Crânes Serviteurs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 1,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "The original ATK of this card is the combined number of \"King of the Skull Servants\" and \"Skull Servant\" in your GY x 1000. When this card is destroyed by battle and sent to the GY: You can banish 1 other \"King of the Skull Servants\" or 1 \"Skull Servant\" from your GY; Special Summon this card.",
+        "fr": "L'ATK d'origine de cette carte est égale à la somme des \"Roi des Crânes Serviteurs\" et \"Crâne Serviteur\" dans votre Cimetière x 1000. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez bannir 1 autre \"Roi des Crânes Serviteurs\" ou 1 \"Crâne Serviteur\" depuis votre Cimetière ; Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 36021814
+      }
+    },
+    {
+      "id": 62420419,
+      "set_number": "TLM-EN033",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Reshef the Dark Being",
+        "fr": "Reshef, l'Être des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "This card can only be Ritual Summoned with the Ritual Spell Card, \"Final Ritual of the Ancients\". Once per turn, by discarding 1 Spell Card from your hand, take control of 1 monster on your opponent's side of the field until the end of this turn.",
+        "fr": "Cette carte ne peut être Invoquée que par Invocation Rituelle avec la Carte Magie Rituelle, \"Ultime Rituel des Anciens\". Défaussez 1 Carte Magie de votre main. Prenez le contrôle d'1 monstre sur le Terrain de votre adversaire jusqu'à la End Phase. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 62420419
+      }
+    },
+    {
+      "id": 99414168,
+      "set_number": "TLM-EN034",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental Mistress Doriado",
+        "fr": "Doriado, Maîtresse Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "This card can only be Ritual Summoned with the Ritual Spell Card, \"Doriado's Blessing\". The Attribute of this card is also treated as WIND, WATER, FIRE, and EARTH while it is face-up on the field.",
+        "fr": "Cette carte ne peut être Invoquée que par Invocation Rituelle avec la Carte Magie Rituelle, \"Bénédiction de Doriado\". L'Attribut de cette carte est également traité comme étant VENT, EAU, FEU et TERRE."
+      },
+      "image": {
+        "id": 99414168
+      }
+    },
+    {
+      "id": 35809262,
+      "set_number": "TLM-EN035",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Flame Wingman",
+        "fr": "Homme-Oiseau de Feu, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        58932616
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Burstinatrix\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 35809262
+      }
+    },
+    {
+      "id": 61204971,
+      "set_number": "TLM-EN036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Thunder Giant",
+        "fr": "Géant du Tonnerre, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        20721928,
+        84327329
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Elemental HERO Sparkman\" + \"Elemental HERO Clayman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. Once per turn: You can discard 1 card to target 1 face-up monster on the field with original ATK less than the ATK of this card; destroy that target.",
+        "fr": "\"Sparkman, HÉROS Élémentaire\" + \"Clayman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre sur le Terrain avec une ATK d'origine inférieure à l'ATK de cette carte ; détruisez la cible."
+      },
+      "image": {
+        "id": 61204971
+      }
+    },
+    {
+      "id": 42664989,
+      "set_number": "TLM-EN037",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Card of Sanctity",
+        "fr": "Carte d'Inviolabilité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish all other cards you control and in your hand (min. 1 from each); draw until you have 2 cards in your hand.",
+        "fr": "Bannissez toutes les autres cartes que vous contrôlez et dans votre main (min. 1 de chaque) ; piochez jusqu'à avoir 2 cartes dans votre main."
+      },
+      "image": {
+        "id": 42664989
+      }
+    },
+    {
+      "id": 87910978,
+      "set_number": "TLM-EN038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Brain Control",
+        "fr": "Contrôle Cérébral"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 800 LP, then target 1 face-up monster your opponent controls that can be Normal Summoned/Set; take control of that target until the End Phase.",
+        "fr": "Payez 800 LP, puis ciblez 1 monstre face recto contrôlé par votre adversaire qui est Invocable/Posable Normalement ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 87910978
+      }
+    },
+    {
+      "id": 98792570,
+      "set_number": "TLM-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Gift of the Martyr",
+        "fr": "Don du Martyre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 monster on your side of the field to the Graveyard. Select 1 monster on your side of the field. The selected monster gains ATK equal to the ATK of the sent monster until the end of this turn.",
+        "fr": "Envoyez 1 monstre sur votre Terrain au Cimetière. Sélectionnez 1 monstre sur votre Terrain. Augmentez l'ATK du monstre sélectionné d'un montant égal à l'ATK du monstre envoyé jusqu'à la End Phase du tour où cette carte est activée."
+      },
+      "image": {
+        "id": 98792570
+      }
+    },
+    {
+      "id": 34187685,
+      "set_number": "TLM-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Double Attack",
+        "fr": "Double Attaque"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 Monster Card from your hand to the Graveyard. Select 1 monster on your side of the field with a lower Level than the discarded monster. The selected monster can attack twice this turn.",
+        "fr": "Défaussez 1 Carte Monstre de votre main au Cimetière. Sélectionnez 1 monstre sur votre Terrain avec un Niveau inférieur à celui du monstre défaussé. Le monstre sélectionné peut attaquer deux fois ce tour."
+      },
+      "image": {
+        "id": 34187685
+      }
+    },
+    {
+      "id": 61181383,
+      "set_number": "TLM-EN041",
+      "rarity": "common",
+      "name": {
+        "en": "Battery Charger",
+        "fr": "Chargeur de Batterie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points. Special Summon 1 \"Batteryman\" monster from your Graveyard.",
+        "fr": "Payez 500 Life Points. Faites l'Invocation Spéciale d'1 monstre de votre Cimetière qui inclut \"Homme-Batterie\" dans son nom de carte."
+      },
+      "image": {
+        "id": 61181383
+      }
+    },
+    {
+      "id": 97570038,
+      "set_number": "TLM-EN042",
+      "rarity": "common",
+      "name": {
+        "en": "Kaminote Blow",
+        "fr": "Frappe Kaminote"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Activate only if there is at least 1 face-up \"Chu-Ske the Mouse Fighter\", \"Monk Fighter\", or \"Master Monk\" on your side of the field. Destroy the monster(s) that battle with these monsters on your side of the field this turn, at the end of each Damage Step.",
+        "fr": "Vous ne pouvez activer cette carte que s'il y a au moins 1 \"Chu-Suke, Le Guerrier Rongeur\", \"Moine Combattant\" ou \"Maître Moine\" face recto sur votre Terrain. Détruisez le (ou les) monstre(s) qui combat(tent) contre ces monstres sur votre Terrain ce tour, à la fin de chaque Damage Step."
+      },
+      "image": {
+        "id": 97570038
+      }
+    },
+    {
+      "id": 23965037,
+      "set_number": "TLM-EN043",
+      "rarity": "common",
+      "name": {
+        "en": "Doriado's Blessing",
+        "fr": "Bénédiction de Doriado"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Elemental Mistress Doriado\". You must also Tribute monsters whose total Levels equal 3 or more from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire l'Invocation Rituelle de \"Doriado, Maîtresse Élémentaire\". Vous devez également Sacrifier un nombre de monstres dont le total de Niveaux est égal à 3 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 23965037
+      }
+    },
+    {
+      "id": 60369732,
+      "set_number": "TLM-EN044",
+      "rarity": "common",
+      "name": {
+        "en": "Final Ritual of the Ancients",
+        "fr": "Ultime Rituel des Anciens"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Reshef the Dark Being\". You must also Tribute monsters whose total Levels equal 8 or more from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire l'Invocation Rituelle de \"Reshef, l'Être des Ténèbres\". Vous devez également Sacrifier un nombre de monstres dont le total de Niveaux est égal à 8 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 60369732
+      }
+    },
+    {
+      "id": 96458440,
+      "set_number": "TLM-EN045",
+      "rarity": "rare",
+      "name": {
+        "en": "Legendary Black Belt",
+        "fr": "Ceinture Noire Légendaire"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Chu-Ske the Mouse Fighter\", \"Monk Fighter\", or \"Master Monk\". When the equipped monster destroys your opponent's monster by battle and sends it to the Graveyard, inflict damage to your opponent equal to the DEF of the destroyed monster.",
+        "fr": "Vous ne pouvez équiper cette carte qu'à \"Chu-Suke, Le Guerrier Rongeur\", à \"Moine Combattant\" ou à \"Maître Moine\". Lorsque le monstre équipé détruit un monstre de votre adversaire à l'issue du combat et l'envoie au Cimetière, infligez aux Life Points de votre adversaire des dommages égaux à la DEF du monstre détruit."
+      },
+      "image": {
+        "id": 96458440
+      }
+    },
+    {
+      "id": 23842445,
+      "set_number": "TLM-EN046",
+      "rarity": "rare",
+      "name": {
+        "en": "Nitro Unit",
+        "fr": "Unité Nitro"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a monster on your opponent's side of the field. When the equipped monster is destroyed by battle and sent to the Graveyard, inflict damage to your opponent equal to the ATK of the equipped monster.",
+        "fr": "Vous ne pouvez équiper cette carte qu'à un monstre sur le Terrain de votre adversaire. Lorsqu'un monstre détruit le monstre équipé à l'issue du combat et l'envoie au Cimetière, infligez aux Life Points de votre adversaire des dommages égaux à l'ATK du monstre équipé."
+      },
+      "image": {
+        "id": 23842445
+      }
+    },
+    {
+      "id": 59237154,
+      "set_number": "TLM-EN047",
+      "rarity": "common",
+      "name": {
+        "en": "Shifting Shadows",
+        "fr": "Ombres Mouvantes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, by paying 300 Life Points, rearrange the face-down Defense Position monsters in your Main Monster Zones, then return them in face-down Defense Position.",
+        "fr": "Payez 300 Life Points pour mélanger les monstres en Position de Défense face verso sur votre Terrain et les remettre en Position de Défense face verso. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 59237154
+      }
+    },
+    {
+      "id": 96631852,
+      "set_number": "TLM-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Impenetrable Formation",
+        "fr": "Formation Impénétrable"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Select 1 monster on your side of the field to activate this card. While you have 2 or more monsters on your side of the field, and all monsters on your side of the field are in Defense Position, the selected monster gains 700 DEF. When the selected monster is removed from the field, destroy this card.",
+        "fr": "Sélectionnez 1 monstre sur votre Terrain pour activer cette carte. Tant que vous avez 2 monstres ou plus sur votre Terrain et que tous les monstres sur votre Terrain sont en Position de Défense, augmentez la DEF du monstre sélectionné de 700 points. Lorsque le monstre sélectionné est retiré du Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 96631852
+      }
+    },
+    {
+      "id": 22020907,
+      "set_number": "TLM-EN049",
+      "rarity": "rare",
+      "name": {
+        "en": "Hero Signal",
+        "fr": "Signal du Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster you control is destroyed by battle and sent to the Graveyard: Special Summon 1 Level 4 or lower \"Elemental HERO\" monster from your hand or Deck.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit au combat et envoyé au Cimetière : Invoquez Spécialement 1 monstre \"HÉROS Élémentaire\" de max. Niveau 4 depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 22020907
+      }
+    },
+    {
+      "id": 58015506,
+      "set_number": "TLM-EN050",
+      "rarity": "common",
+      "name": {
+        "en": "Pikeru's Second Sight",
+        "fr": "Double Vue de Pikeru"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until your opponent's second End Phase, your opponent shows you all cards that they draw before adding them to their hand.",
+        "fr": "Jusqu'à la seconde End Phase de votre adversaire, celui-ci vous révèle toutes les cartes qu'il pioche puis les ajoute à sa main."
+      },
+      "image": {
+        "id": 58015506
+      }
+    },
+    {
+      "id": 85519211,
+      "set_number": "TLM-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "Minefield Eruption",
+        "fr": "Éruption du Champ de Mines"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 1000 damage to your opponent for each face-up \"Mine Golem\" on your side of the field. After that, destroy all face-up \"Mine Golem\"(s) on your side of the field.",
+        "fr": "Infligez 1000 points de dommages aux Life Points de votre adversaire pour chaque \"Golem à Mines\" face recto sur votre Terrain. Après cela, détruisez tous les \"Golem à Mines\" face recto sur votre Terrain."
+      },
+      "image": {
+        "id": 85519211
+      }
+    },
+    {
+      "id": 21908319,
+      "set_number": "TLM-EN052",
+      "rarity": "rare",
+      "name": {
+        "en": "Kozaky's Self-Destruct Button",
+        "fr": "Bouton d'Autodestruction de Kozaky"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 1000 damage to the player who destroyed this Set card.",
+        "fr": "Infligez 1000 points de dommages aux Life Points du joueur qui détruit cette carte Posée."
+      },
+      "image": {
+        "id": 21908319
+      }
+    },
+    {
+      "id": 58392024,
+      "set_number": "TLM-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Mispolymerization",
+        "fr": "Dépolymérisation"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a Fusion Monster is Special Summoned. Return all face-up Fusion Monsters to their respective Extra Decks.",
+        "fr": "Vous ne pouvez activer cette carte que lorsqu'un Monstre de Fusion est Invoqué par Invocation Spéciale. Renvoyez tous les Monstres de Fusion face recto sur le Terrain dans leur Extra Deck respectif."
+      },
+      "image": {
+        "id": 58392024
+      }
+    },
+    {
+      "id": 84397023,
+      "set_number": "TLM-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Level Conversion Lab",
+        "fr": "Laboratoire de Changement de Niveau"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 monster in your hand and show it to your opponent, then roll a six-sided die. If the result is 1, send the selected monster to the Graveyard. If the result is 2-6, the Level of the selected monster becomes equal to the result until the end of this turn.",
+        "fr": "Sélectionnez 1 monstre dans votre main et révélez-le à votre adversaire, puis lancez un dé à six faces. Si le résultat est 1, envoyez le monstre sélectionné au Cimetière. Si le résultat est entre 2 et 6, le Niveau du monstre sélectionné devient égal à ce résultat jusqu'à la End Phase de ce tour."
+      },
+      "image": {
+        "id": 84397023
+      }
+    },
+    {
+      "id": 20781762,
+      "set_number": "TLM-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Rock Bombardment",
+        "fr": "Bombardement de Rochers"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send 1 Rock monster from your Deck to the GY; inflict 500 damage to your opponent.",
+        "fr": "Envoyez 1 monstre Rocher depuis votre Deck au Cimetière ; infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 20781762
+      }
+    },
+    {
+      "id": 57270476,
+      "set_number": "TLM-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Grave Lure",
+        "fr": "Attraction de la Tombe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Turn the top card of your opponent's Deck face-up, then your opponent shuffles their Deck. When your opponent draws the face-up card, immediately send it to the Graveyard.",
+        "fr": "Tournez la carte du dessus du Deck de votre adversaire face recto et votre adversaire mélange son Deck. Lorsque votre adversaire pioche la carte face recto, envoyez-la immédiatement au Cimetière."
+      },
+      "image": {
+        "id": 57270476
+      }
+    },
+    {
+      "id": 83675475,
+      "set_number": "TLM-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Token Feastevil",
+        "fr": "Funeste Festin de Jetons"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Token(s) is Special Summoned: Destroy as many Tokens on the field as possible, and if you do, inflict 300 damage to your opponent for each Token destroyed.",
+        "fr": "Lorsqu'un ou plusieurs Jetons sont Invoqués Spécialement : détruisez autant de Jetons sur le Terrain que possible, et si vous le faites, infligez 300 points de dommages à votre adversaire pour chaque Jeton détruit."
+      },
+      "image": {
+        "id": 83675475
+      }
+    },
+    {
+      "id": 10069180,
+      "set_number": "TLM-EN058",
+      "rarity": "rare",
+      "name": {
+        "en": "Spell-Stopping Statute",
+        "fr": "Loi d'Interruption de Sort"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate only when your opponent activates a Continuous Spell Card. Negate the activation and the effect of the card and destroy it.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque votre adversaire active une Carte Magie Continue. Annulez l'activation et l'effet de la carte et détruisez-la."
+      },
+      "image": {
+        "id": 10069180
+      }
+    },
+    {
+      "id": 56058888,
+      "set_number": "TLM-EN059",
+      "rarity": "rare",
+      "name": {
+        "en": "Royal Surrender",
+        "fr": "Capitulation Royale"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate only when your opponent activates a Continuous Trap Card. Negate the activation and the effect of the card and destroy it.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque votre adversaire active une Carte Piège Continu. Annulez l'activation et l'effet de la carte et détruisez-la."
+      },
+      "image": {
+        "id": 56058888
+      }
+    },
+    {
+      "id": 82452993,
+      "set_number": "TLM-EN060",
+      "rarity": "common",
+      "name": {
+        "en": "Lone Wolf",
+        "fr": "Loup Solitaire"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate only if the 1 and only monster on your side of the field is \"Chu-Ske the Mouse Fighter\", \"Monk Fighter\", or \"Master Monk\". That monster cannot be destroyed as a result of battle, and is unaffected by any of your opponent's monster effects.",
+        "fr": "Vous ne pouvez activer cette carte que s'il n'y a qu'1 monstre sur votre Terrain et qu'il s'agit de \"Chu-Suke, Le Guerrier Rongeur\", de \"Moine Combattant\" ou de \"Maître Moine\". Ce monstre n'est pas détruit à l'issue du combat et n'est pas affecté par les effets des monstres de votre adversaire."
+      },
+      "image": {
+        "id": 82452993
+      }
+    }
+  ]
+}

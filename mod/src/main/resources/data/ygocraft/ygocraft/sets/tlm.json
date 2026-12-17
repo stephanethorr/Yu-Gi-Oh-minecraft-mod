@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "TLM",
+  "name": {
+    "en": "The Lost Millennium"
+  },
+  "release_date": "2005-06-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/tlm.json",
+  "boosters": [
+    "ygocraft:tlm_classic"
+  ],
+  "cover_card": 83104731
+}
