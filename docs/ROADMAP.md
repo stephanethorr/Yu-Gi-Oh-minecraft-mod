@@ -9,9 +9,8 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24m : The Lost Millennium (TLM) — 54/54 (`TlmScriptsA-I`), liste conseillée relue (+ Brain Control limitée).
-          Reste : CI verte de la série E-I, puis supprimer cette case.
-        - [ ] 24n : Cybernetic Revolution (CRV)
+        - [ ] 24n : Cybernetic Revolution (CRV) — importée et câblée, 0/52 ; lots A-E classés en tête de `docs/worklists/crv.md`.
+          Suivant : lot A (+ fuzz CRV dans `FocusFuzzTest`).
         - [ ] 24o : Elemental Energy (EEN)
         - [ ] 24p : Shadow of Infinity (SOI)
         - [ ] 24q : Enemy of Justice (EOJ)
@@ -43,6 +42,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-17 : CI 0bfc199 verte (TLM close, case 24m supprimée) ; CRV importée et câblée (`tools/wire-set.sh`), 52 cartes classées en 5 lots.
 - 2026-12-17 : CI fe60799 verte ; TLM lots E (Magies à coût) F (Pièges déclenchés) G (auras, Doriado) H (pioche adverse) I (face verso, D.D.) : 54/54 ; primitives `ctx.setLevelThisTurn`, `ctx.hasAttribute` + `ALSO_BASIC_ATTRIBUTES`, `FACE_DOWN_NEGATES_TARGETING_SPELL`, `d.untilOffered` ; Brain Control limitée.
 - 2026-12-17 : CI 58395b6 verte ; TLM lots C (Chu-Ske/Monk : Legendary Black Belt, Kaminote Blow, Lone Wolf) D (Rocks ×5) : 34/54 ; règles `UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS`, `DESTROYS_BATTLE_OPPONENTS`, `banishingAtLeastProcedure` + `ctx.banishedForSummon`.
 - 2026-12-17 : CI 080a2af verte ; TLM lot B (Ancient Gear ×3, Charmers ×4, Brain Control, Reshef + Final Ritual) : 26/54 ; primitive `ctx.takeControlWhileFaceUp` ; NPE `startDamageStep` (attaquant renvoyé dans le Deck pendant la fenêtre, fuzz Tag) corrigé.
@@ -52,4 +52,3 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 - 2026-12-16 : liste conseillée refaite jusqu'à RDS (+ CED, BLS, Self-Destruct Button interdits ; Chaos Sorcerer, DMoC, Dimension Fusion limités ; Enemy Controller semi), livrée dans le mod et appliquée seule (`use_recommended`) ; règle « fin d'extension » (AGENT_START §6 bis).
 - 2026-12-16 : CI 682bd1c verte ; RDS lots A (Pièges interdits) B (défausse en coût, annulations) C (auras, Element, LV3) D (main/pioche) : 28/54, fuzz RDS ; `beingNormalSummoned`, `Filters.hasName`, `d.atk/d.onField`.
 - 2026-12-16 : CI 8272d9d verte ; Muko (`drawsCards` sur ~40 effets de pioche + invariant fuzz, `discardDrawsOf`) : SOD 53/53 ; RDS importée (24k-1) ; aides `d.handSize/graveSize`.
-- 2026-12-16 : CI de main rouge (NPE Guardian Angel Joan, fuzz Tag) corrigée ; SOD lots D (main/pioche) E (dommages, Invocations) F (divers) : 19 cartes, 5 règles moteur ; Muko reportée.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CRV",
+  "name": {
+    "en": "Cybernetic Revolution"
+  },
+  "release_date": "2005-08-17",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/crv.json",
+  "boosters": [
+    "ygocraft:crv_classic"
+  ],
+  "cover_card": 98585345
+}

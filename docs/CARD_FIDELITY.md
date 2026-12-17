@@ -1021,7 +1021,7 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 - **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
 - **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
 
-### The Lost Millennium — 54/54 (24m)
+### The Lost Millennium — 54/54
 
 Lot A (`TlmBatchATest`) : uniquement des primitives existantes ; `TlmScriptsA.hide()` = « Once per turn, flip this card
 into face-down Defense Position » (Moai, Guardian Statue, Medusa Worm ; à réutiliser pour Mid Shield Gardna).

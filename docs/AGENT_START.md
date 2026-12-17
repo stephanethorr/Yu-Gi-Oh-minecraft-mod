@@ -47,7 +47,8 @@ Lis `CLAUDE.md` en entier (court).
 
 - Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
   puis `git fetch origin 'refs/heads/import/*:refs/remotes/origin/import/*'` et `git checkout origin/import/<set>-<n> -- docs/worklists mod/src/main/resources/data`.
-- Nouvelle classe de scripts : `<Set>Scripts` (SCRIPTED + `registerAll`), à brancher dans `BuiltinCardScripts` ET `RealDuel` (SETS + registerAll).
+- Câblage d'une extension importée : `tools/wire-set.sh crv tlm "Cybernetic Revolution" 52` (`<Set>Scripts`, booster, `RealDuel`, `BuiltinCardScripts`, bots, couverture) ;
+  un lot = `<Set>ScriptsX.register(r)` dans `<Set>Scripts.registerAll` ; fuzz de l'extension avec le 1er lot.
 - « Invocation Spéciale en bannissant N du Cimetière » : `banishingProcedure(n, filtre)` ; « 1 X et 1 Y » : `banishingEachProcedure(f1, f2)` (modèle : `IocScriptsA`).
 - Test d'un déclencheur : OBLIGATOIRE (sans `.optional()`) = résolu tout seul, pas de `fire` ; `optional()` = `PgdBatchDTest.fire`. « Une fois par tour, 1 effet parmi 2 » :
   `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
@@ -61,7 +62,7 @@ Lis `CLAUDE.md` en entier (court).
 - « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
 
 - Question hors chaîne (effet « avant la pioche » sans maillon, comme Maharaghi) : `ctx.beforeNextDraw(joueur, c2 -> …)` ; `c2.select/chooseOption` y sont rejoués avec leurs réponses (`runPreDrawHooks`). Plusieurs Unions qui protègent : `equipSubstitutes` ; « Carte Magie » sur le Terrain : `ctx.isSpellCard(c)`, jamais `c.data.isSpell()`.
-- Nouvelle extension : ajouter son booster à `SealedBoosters.BUNDLED` (sinon `RandomBoosterShopTest` échoue). Un effet qui fait défausser l'adversaire
+- Un effet qui fait défausser l'adversaire
   doit déclarer `.makesDiscard()` (sinon le fuzz « défausse non déclarée » échoue) ; le fuzz le détecte seulement avec la carte dans un deck.
 - « À la fin de la Damage Step, si cette carte a combattu un monstre : … » : `IocScriptsB.afterBattle(id, clé, filtreAdversaire, action)` (retient l'adversaire à la déclaration d'attaque).
   Test : l'adversaire doit SURVIVRE au combat (monstre en Défense avec DEF > ATK de l'attaquant). Stats/races réelles : lire `cards/<set>.json` (race en minuscules), jamais de mémoire.
