@@ -680,7 +680,7 @@ public final class MrdScripts {
     }
 
     /** Un monstre de l'adversaire vient de déclarer une attaque. */
-    private static boolean opponentJustAttacked(EffectContext ctx) {
+    public static boolean opponentJustAttacked(EffectContext ctx) {
         for (DuelEvent e : ctx.recentEvents()) {
             if (e instanceof DuelEvent.AttackDeclared a) {
                 CardInstance attacker = ctx.state().card(a.attackerUid());

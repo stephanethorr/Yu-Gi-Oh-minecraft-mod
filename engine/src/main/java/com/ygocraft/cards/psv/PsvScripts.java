@@ -160,16 +160,7 @@ public final class PsvScripts {
                 .restriction(EffectParts.RestrictionKind.SECOND_ATTACK, Filters.self()).build()));
         // Goblin Attack Force — If this card attacks, it is changed to Defense Position at the end of the Battle Phase,
         // and its battle position cannot be changed until the End Phase of your next turn.
-        add(r, SimpleScript.of(78658564L, EffectDefinition.builder("rest", EffectType.TRIGGER)
-                .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
-                        && p.phase() == com.ygocraft.engine.phase.Phase.BATTLE && p.step() == com.ygocraft.engine.phase.BattleStep.END
-                        && ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && ctx.source().attacksThisTurn() > 0)
-                .resolve(ctx -> {
-                    CardInstance me = ctx.source();
-                    if (me.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) return;
-                    if (me.isFaceUp()) ctx.changePosition(me, BattlePosition.FACE_UP_DEFENSE);
-                    ctx.lockPositionUntilTurn(me, ctx.state().turnNumber() + 2);     // jusqu'à la End Phase de votre prochain tour
-                }).build()));
+        add(r, SimpleScript.of(78658564L, restAfterAttacking()));
         // Enchanted Javelin — Select 1 attacking monster. Gain Life Points equal to its ATK. (pendant une attaque adverse)
         add(r, spell(96355986L, ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent(), Targeting.NONE, ctx -> {
             CardInstance a = ctx.attacker();
@@ -1032,8 +1023,22 @@ public final class PsvScripts {
         return out;
     }
 
+    /** « If this card attacks, it is changed to Defense Position at the end of the Battle Phase » + position figée jusqu'à la fin de votre prochain tour. */
+    public static EffectDefinition restAfterAttacking() {
+        return EffectDefinition.builder("rest", EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof com.ygocraft.engine.event.DuelEvent.PhaseChanged p
+                        && p.phase() == com.ygocraft.engine.phase.Phase.BATTLE && p.step() == com.ygocraft.engine.phase.BattleStep.END
+                        && ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE && ctx.source().attacksThisTurn() > 0)
+                .resolve(ctx -> {
+                    CardInstance me = ctx.source();
+                    if (me.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) return;
+                    if (me.isFaceUp()) ctx.changePosition(me, BattlePosition.FACE_UP_DEFENSE);
+                    ctx.lockPositionUntilTurn(me, ctx.state().turnNumber() + 2);     // jusqu'à la End Phase de votre prochain tour
+                }).build();
+    }
+
     /** Monstres que l'adversaire vient de Poser (toujours face verso sur le Terrain). */
-    private static List<CardInstance> justSetByOpponent(EffectContext ctx) {
+    public static List<CardInstance> justSetByOpponent(EffectContext ctx) {
         List<CardInstance> out = new ArrayList<>();
         for (var e : ctx.recentEvents())
             if (e instanceof com.ygocraft.engine.event.DuelEvent.MonsterSet ms && ms.player() == ctx.opponent()) {

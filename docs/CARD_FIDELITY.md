@@ -1054,7 +1054,7 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
 Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.
 
-### Cybernetic Revolution — 29/52 (24n)
+### Cybernetic Revolution — 39/52 (24n)
 
 | Mécanique | Cartes |
 |---|---|
@@ -1070,9 +1070,19 @@ Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement
 | « Target 1 X and 1 Y » (`Targeting.oneEach`) | Fusion Recovery, Wroughtweiler, Bubble Shuffle |
 | Coût « 1 sur le Terrain + 2 de la main » (`Cost.chooseSet`), Invocation correcte (`specialSummonProperly`) | Transcendent Wings, Winged Kuriboh LV10 |
 | Effet Rapide pendant la Battle Phase adverse, Sacrifice de soi ; Équipement à usages comptés (`setCardCounter`) | Winged Kuriboh LV10, Spark Blaster |
+| ATK pendant le Damage Step / le calcul (`scalingAura` + `battleStep()`/`damageTiming()` ; comparaison d'ATK sous garde `ThreadLocal`) | Steamroid, Skyscraper |
+| Déclencheur « avant le calcul » (`BEFORE_CALCULATION`) qui détruit le défenseur | Drillroid |
+| Une fois par tour non détruit au combat (`ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE`, usé seulement s'il sert) | Gyroid |
+| Défense en fin de Battle Phase + position figée (`PsvScripts.restAfterAttacking`) | Goblin Elite Attack Force, Indomitable Fighter Lei Lei |
+| Pièges depuis la main quand il est la cible d'une attaque adverse (`TRAPS_FROM_HAND_WHEN_ATTACKED`) | Jetroid |
+| Dommages de combat renvoyés pour ce combat (`ctx.reflectBattleDamageThisBattle`) ; pile ou face à chaque attaque sur un défenseur | Dimension Wall, Prepare to Strike Back |
+| « Pose exactement 1 monstre » (`PsvScripts.justSetByOpponent`, aucune `SpellTrapSet`) + `destroyAndBanish` | D.D. Trap Hole |
 
 Écart connu (lot A) : Mechanical Hound bloque aussi les effets des Magies adverses face recto (comme `CANNOT_BE_ACTIVATED`
 partout), pas seulement leur activation. Lot B : Cybernetic Magician fixe l'ATK par un modificateur (un bonus appliqué
 ensuite s'ajoute à 2000, comme Micro Ray) ; Kurogane n'est pas activable avec 5 monstres et seulement des cibles qui
 demandent la zone libérée par le Sacrifice (rare). Lot C : le compteur d'usages de Spark Blaster n'est pas remis à 0 si elle
-change de monstre sans quitter le Terrain (rare).
+change de monstre sans quitter le Terrain (rare). Lot D : D.D. Trap Hole ne répond qu'à une Pose normale (pas à un
+monstre remis face verso ni à une Invocation Spéciale face verso, que EDOPro accepte) ; Jetroid ouvre les Pièges de la main
+pendant tout le Battle Step de l'attaque (EDOPro : seulement la chaîne qui répond à la désignation) ; Dimension Wall ne survit
+pas à une attaque rejouée.

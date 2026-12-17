@@ -394,6 +394,9 @@ public interface EffectContext {
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);
 
+    /** Les dommages de combat que {@code player} subirait dans le combat en cours vont à son adversaire (Dimension Wall). */
+    void reflectBattleDamageThisBattle(int player);
+
     /** Valeur retenue par le coût (ex. ATK du monstre sacrifié), lue à la résolution. */
     void setCostValue(int value);
     int costValue();

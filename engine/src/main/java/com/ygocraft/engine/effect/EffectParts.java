@@ -291,6 +291,10 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_EFFECT,
         /** … ne peuvent pas être DÉTRUITES au combat (les dommages de combat sont quand même infligés) */
         CANNOT_BE_DESTROYED_BY_BATTLE,
+        /** … ne sont pas détruites au combat une fois par tour (Gyroid) */
+        ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE,
+        /** son contrôleur peut activer des Pièges de sa main quand le monstre concerné (face recto) est la cible d'une attaque adverse (Jetroid) */
+        TRAPS_FROM_HAND_WHEN_ATTACKED,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,
         /** les deux Decks sont retournés : la carte du dessus est visible et on pioche par l'autre bout (Convulsion of Nature) ; filtre non utilisé */

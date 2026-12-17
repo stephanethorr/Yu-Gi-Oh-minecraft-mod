@@ -6,10 +6,9 @@
 
 | Lot | Mécanique | Cartes | Nb |
 |---|---|---|---|
-| D | Combat / Damage Step | Steamroid, Skyscraper, Drillroid, Gyroid (★ 1 fois par tour non détruit au combat), Goblin Elite Attack Force, Indomitable Fighter Lei Lei (★ position verrouillée après attaque), Dimension Wall, Prepare to Strike Back, Jetroid (★ Pièges depuis la main), D.D. Trap Hole (★ « Pose exactement 1 monstre ») | 10 |
 | E | Compteurs, Unions, auras, Cimetière | B.E.S. Crystal Core, Dark Catapulter, Batteryman C, Tyranno Infinity, Giant Kozaky, Doitsu, Protective Soul Ailin (`MfcScripts.union`), Des Frog, T.A.D.P.O.L.E., Poison Draw Frog, UFOroid, D.D.M., Patroid (★ regarder une carte face verso) | 13 |
 
-Lots A (`CrvScriptsA`, fuzz CRV), B (`CrvScriptsB`) et C (`CrvScriptsC`, Fusion) faits.
+Lots A (`CrvScriptsA`, fuzz CRV), B (`CrvScriptsB`), C (`CrvScriptsC`, Fusion) et D (`CrvScriptsD`, combat) faits.
 
 ## Magies EQUIP (1)
 

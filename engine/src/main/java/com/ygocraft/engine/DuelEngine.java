@@ -135,6 +135,9 @@ public final class DuelEngine {
     /** Effets différés de ce tour : {n° de tour, "battle_end" | "end_phase", carte source, contrôleur, Resolution}. */
     private final List<Object[]> phaseHooks = new ArrayList<>();
     private final Map<Integer, int[]> positionLocks = new HashMap<>();  // uid → {incarnation, tour} : position figée ce tour
+    private final Map<Integer, int[]> battleShieldUsed = new HashMap<>();   // Gyroid : uid → {incarnation, tour} du bouclier utilisé
+    /** Dimension Wall : n° de l'attaque dont les dommages de combat de {@code reflectPlayer} sont renvoyés. */
+    private int attackSerial, reflectAttack = -1, reflectPlayer = -1;
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
@@ -772,7 +775,9 @@ public final class DuelEngine {
                 if (c.zone().isOnField() && c.isFaceUp()) return false;          // déjà activée
                 if (spellTrapsLocked()) return false;                            // Cold Wave
                 if (c.data.isTrap()) {
-                    if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.turnPlaced() >= state.turnNumber()) return false;
+                    if (c.zone() == ZoneType.HAND) {                                 // Jetroid
+                        if (!trapsFromHand(player) || state.player(player).freeSpellTrapZone() < 0) return false;
+                    } else if (c.zone() != ZoneType.SPELL_TRAP_ZONE || c.turnPlaced() >= state.turnNumber()) return false;
                 } else if (c.data.isSpell()) {
                     if (c.zone() == ZoneType.HAND) {
                         if (player != state.turnPlayer()) return false;
@@ -1622,6 +1627,7 @@ public final class DuelEngine {
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
+        attackSerial++;
         flow = Flow.ATTACK;
         openResponseWindow("attack:" + attackerUid);
         state.setPriority(player);                                       // EDOPro : le joueur du tour a la priorité d'abord (Spirit Ryu)
@@ -1800,7 +1806,7 @@ public final class DuelEngine {
         // FLIP d'un monstre retourné par l'attaque puis détruit : annulé par Twin-Headed Wolf / Dark Ruler Ha Des
         if (flipped && !(destroyed.contains(def) && victimNegatedBy(def, atk))) queueFlipTriggers(def);
         setTiming(DamageStepTiming.END);
-        destroyed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE));
+        destroyed.removeIf(this::survivesBattle);
         for (CardInstance c : destroyed) {
             if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
@@ -2013,6 +2019,7 @@ public final class DuelEngine {
 
     private void battleDamage(int player, int amount, int sourceUid) {
         if (battlerRule(player, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) player = DuelState.opponentOf(player);   // Amazoness Swords Woman
+        else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
@@ -2871,6 +2878,26 @@ public final class DuelEngine {
     /** Thunder of Ruler : tour sans Battle Phase (une Battle Phase « sautée » par Great Long Nose reste à sauter). */
     private int noBattlePhaseTurn = -1;
 
+    /** Non détruit au combat : toujours, ou une fois par tour (Gyroid : le bouclier n'est usé que s'il sert). */
+    private boolean survivesBattle(CardInstance c) {
+        if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE)) return true;
+        if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return false;
+        int[] u = battleShieldUsed.get(c.uid);
+        if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
+        battleShieldUsed.put(c.uid, new int[]{c.incarnation(), state.turnNumber()});
+        return true;
+    }
+
+    private boolean reflecting(int player) { return pendingAttack != null && reflectAttack == attackSerial && reflectPlayer == player; }
+
+    /** Jetroid : son contrôleur peut activer des Pièges de sa main tant qu'il est la cible de l'attaque adverse en cours (avant le Damage Step). */
+    private boolean trapsFromHand(int player) {
+        if (pendingAttack == null || state.battleStep() != BattleStep.BATTLE || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
+        CardInstance a = state.card(pendingAttack[0]), t = state.card(pendingAttack[1]);
+        return a != null && a.controller() != player && t != null && t.zone() == ZoneType.MONSTER_ZONE && t.controller() == player
+                && t.isFaceUp() && restricted(t, EffectParts.RestrictionKind.TRAPS_FROM_HAND_WHEN_ATTACKED);
+    }
+
     private boolean positionLocked(CardInstance c) {
         int[] l = positionLocks.get(c.uid);
         return l != null && l[0] == c.incarnation() && state.turnNumber() <= l[1];
@@ -3072,7 +3099,7 @@ public final class DuelEngine {
         out[attacker] *= battleDamageFactor(attacker, atk.uid);
         out[defender] *= battleDamageFactor(defender, atk.uid);
         for (int p = 0; p < 2; p++)
-            if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman
+            if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE) || reflecting(p)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman, Dimension Wall
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
         for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
@@ -4178,7 +4205,7 @@ public final class DuelEngine {
                 else if (a < d) destroyed.add(atk);
                 else if (a > 0) { destroyed.add(atk); destroyed.add(def); }
             } else if (a > effectiveDef(def)) destroyed.add(def);
-            destroyed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE));
+            destroyed.removeIf(DuelEngine.this::survivesBattle);
             for (CardInstance c : destroyed) {
                 events.add(new DuelEvent.CardDestroyed(c.uid, true));
                 moveCard(c, ZoneType.GRAVEYARD, -1);
@@ -4589,6 +4616,12 @@ public final class DuelEngine {
         }
 
         @Override public void preventBattleDamage(int player) { silentMutation = true; noBattleDamage[player] = true; }
+        @Override public void reflectBattleDamageThisBattle(int player) {
+            if (pendingAttack == null) return;
+            silentMutation = true;
+            reflectAttack = attackSerial;
+            reflectPlayer = player;
+        }
 
         @Override public boolean usedWhileFaceUp(String key) {
             return usedWhileFaceUp.contains(source.uid + ":" + source.incarnation() + ":" + key);
