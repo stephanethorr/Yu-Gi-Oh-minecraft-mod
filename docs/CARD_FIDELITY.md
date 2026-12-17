@@ -249,8 +249,9 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
 
 Écarts connus (LOD, lot C) :
 
-- **Tyrant Dragon** : si l'effet qui le ressuscite a déjà modifié le duel, le Dragon Sacrifié est le premier de la liste
-  (pas de question).
+- **Tyrant Dragon** : un effet qui modifie le duel avant de le ressusciter doit appeler `ctx.prepareSpecialSummon(cible, joueur)`
+  avant la modification (fait : The Creator) ; sinon le Dragon Sacrifié est le premier de la liste. Reste : Manticore of
+  Darkness (IOC, zone de l'agent « extensions »).
 
 Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngineRulesTest`.
 

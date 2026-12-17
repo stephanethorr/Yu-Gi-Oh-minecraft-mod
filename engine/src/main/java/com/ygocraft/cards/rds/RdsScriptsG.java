@@ -86,6 +86,7 @@ final class RdsScriptsG {
                             if (!ctx.isStillValidTarget(t) || hand.isEmpty()) return;
                             CardInstance sent = ctx.select("ygocraft.select.send_to_graveyard", hand, 1, 1).getFirst();
                             BattlePosition pos = ctx.choosePosition(t);
+                            ctx.prepareSpecialSummon(t, ctx.controller());     // Tyrant Dragon : le Dragon à Sacrifier, avant l'envoi
                             ctx.sendToGraveyard(sent);
                             if (ctx.state().card(sent.uid).zone() == ZoneType.GRAVEYARD && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                                 ctx.specialSummon(t, ctx.controller(), pos);

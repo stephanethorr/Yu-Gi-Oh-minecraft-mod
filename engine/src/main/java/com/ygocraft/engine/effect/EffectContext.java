@@ -229,6 +229,12 @@ public interface EffectContext {
     void inflictDamage(int player, int amount);
     void gainLifePoints(int player, int amount);
     boolean specialSummon(CardInstance c, int controller, BattlePosition position);
+
+    /**
+     * Pose d'avance les questions de l'Invocation Spéciale de {@code c} par {@code controller} (Tyrant Dragon : le Dragon à
+     * Sacrifier), pour un effet qui modifie le duel avant d'Invoquer (The Creator). À appeler avant toute modification.
+     */
+    void prepareSpecialSummon(CardInstance c, int controller);
     void changePosition(CardInstance c, BattlePosition position);
 
     /** Catégories de cartes dont les effets peuvent être annulés « pendant ce tour ». */

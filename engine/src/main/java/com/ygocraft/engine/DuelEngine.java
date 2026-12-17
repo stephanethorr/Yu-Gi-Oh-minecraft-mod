@@ -5133,6 +5133,14 @@ public final class DuelEngine {
                 c.setPosition(pos);
         }
 
+        private CardInstance preparedTribute;                  // Tyrant Dragon : Dragon choisi d'avance (prepareSpecialSummon)
+
+        @Override public void prepareSpecialSummon(CardInstance c, int ctrl) {
+            if (c.zone() != ZoneType.GRAVEYARD || !hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) return;
+            List<CardInstance> dragons = dragonsToTribute(ctrl);
+            if (dragons.size() > 1) preparedTribute = select(ctrl, "ygocraft.select.tyrant_tribute", dragons, 1, 1).getFirst();
+        }
+
         @Override public boolean specialSummon(CardInstance c, int ctrl, BattlePosition pos) {
             if (!canBeSpecialSummoned(c, pos) || necroLocked(c)) return false;
             if (c.zone() == ZoneType.GRAVEYARD && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)) {
@@ -5140,7 +5148,8 @@ public final class DuelEngine {
                 if (dragons.isEmpty()) return false;
                 // au rejeu, l'état « déjà modifié » est le même : la décision de demander est stable
                 boolean canAsk = dragons.size() > 1 && events.size() == eventsAtStart && !silentMutation;
-                CardInstance fodder = canAsk ? select(ctrl, "ygocraft.select.tyrant_tribute", dragons, 1, 1).getFirst() : dragons.getFirst();
+                CardInstance fodder = canAsk ? select(ctrl, "ygocraft.select.tyrant_tribute", dragons, 1, 1).getFirst()
+                        : dragons.contains(preparedTribute) ? preparedTribute : dragons.getFirst();
                 tribute(fodder);
             }
             if (c.zone() == ZoneType.HAND && !payHandTax(c.controller())) return false;            // Chain Energy

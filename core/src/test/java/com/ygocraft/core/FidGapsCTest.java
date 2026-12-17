@@ -165,4 +165,26 @@ class FidGapsCTest {
         assertEquals(ZoneType.GRAVEYARD, d.e.state().card(hidden.uid).zone());
         assertEquals(300, d.atk(m1), "Fée détruite face verso : rien (EDOPro : IsPreviousPosition(POS_FACEUP))");
     }
+
+    // ================================================================== Tyrant Dragon (le Dragon Sacrifié est choisi même après une modification)
+
+    @Test
+    void theCreatorLetsTheControllerChooseTheDragonTributedForTyrant() {
+        RealDuel d = new RealDuel();
+        CardInstance creator = d.monster("The Creator", 0);
+        CardInstance blue = d.monster("Blue-Eyes White Dragon", 0);
+        CardInstance red = d.monster("Red-Eyes Black Dragon", 0);
+        CardInstance tyrant = d.grave("Tyrant Dragon", 0);
+        d.advanceTo(1, Phase.MAIN1);
+        CardInstance fodder = d.hand("Beaver Warrior", 0);
+        d.activate(0, creator, "create", tyrant);
+        d.passAll();
+        pick(d, fodder);
+        option(d, "ygocraft.option.attack");
+        pick(d, red);                                                     // posée avant l'envoi au Cimetière
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, d.e.state().card(tyrant.uid).zone());
+        assertEquals(ZoneType.GRAVEYARD, d.e.state().card(red.uid).zone(), "le Dragon choisi est Sacrifié");
+        assertEquals(ZoneType.MONSTER_ZONE, blue.zone());
+    }
 }
