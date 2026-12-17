@@ -745,6 +745,7 @@ public final class DuelEngine {
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
+        if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
@@ -2116,11 +2117,15 @@ public final class DuelEngine {
                 if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
                 if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
+                int who = c.controller();
                 boolean fired = false;
-                for (int i = 0; i < happened.size() && !fired; i++)
+                for (int i = 0; i < happened.size() && !fired; i++) {
                     fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i, triggerScan - happened.size()));
+                    if (fired) who = e.triggerWhen().player(ctx, happened.get(i));     // Harpies' Hunting Ground : le joueur qui a Invoqué
+                }
+                if (who != c.controller()) ctx = new Ctx(c, who, List.of());
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
-                pendingTriggers.add(new PendingTrigger(c.uid, e.key(), c.controller()));
+                pendingTriggers.add(new PendingTrigger(c.uid, e.key(), who));
                 queued.add(c.uid + ":" + e.key());
                 added = true;
             }

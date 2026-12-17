@@ -907,7 +907,7 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Limite de main adverse à 5 (`OPPONENT_HAND_LIMIT_FIVE`) ; main révélée (`HANDS_REVEALED`) | Enervating Mist, Mind on Air |
 | Dommages annulés pour le contrôleur, filtre sur la carte qui inflige (`CONTROLLER_TAKES_NO_BATTLE_DAMAGE`, `CONTROLLER_TAKES_NO_DAMAGE_FROM` via `restrictThisTurn`) | Spirit Barrier, Hallowed Life Barrier |
 | Carte dont l'effet a envoyé ce monstre du Terrain au Cimetière (`sentToGraveyardBy`) | Malice Doll of Demise |
-| « The turn player can/must » : maillon du contrôleur, choix par `select(joueurDuTour, …)` | Two-Man Cell Battle, Ectoplasmer |
+| « The turn player can/must » : maillon du contrôleur, choix par `select(joueurDuTour, …)` (Ectoplasmer) ; déclencheur activé par le joueur du tour (`TriggerWhen.by`, Two-Man Cell Battle) | Two-Man Cell Battle, Ectoplasmer |
 | `DOUBLE_TRIBUTE` filtré par Attribut | Unshaven Angler, The Trojan Horse |
 | Attaque imposée / attaques directes ce tour (`MUST_BE_ATTACKED`, `CANNOT_BE_ATTACKED` via `restrictThisTurn`) | Taunt, Absolute End |
 | Annulation « ce tour » filtrée (`NEGATE_EFFECTS_THIS_TURN`, comme Skill Drain) | Gorgon's Eye |
@@ -916,9 +916,6 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
 Écarts connus (SOD) :
 
-- **Muko** : ne voit pas (pas de maillon) la pioche en plus de Spirit of the Pot of Greed et la pioche différée de Super Rejuvenation.
-- **Two-Man Cell Battle, Ectoplasmer** : le maillon appartient au contrôleur de la carte (EDOPro : effet des deux côtés) ; c'est bien le joueur du tour qui choisit.
-- **Big Wave Small Wave** : les monstres à Invoquer et leur position sont choisis avant la destruction (questions d'abord) ; on n'en garde pas plus que de monstres détruits.
 
 
 ### Rise of Destiny — 54/54 (24k)
@@ -929,7 +926,7 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 
 | Mécanique | Cartes |
 |---|---|
-| Aucun Piège en réponse à l'Invocation Normale, jusqu'à la fin de la chaîne (`CANNOT_BE_ACTIVATED` + `beingNormalSummoned`) | Eagle Eye, Tactical Espionage Expert, Invasion of Flames, Creeping Doom Manta |
+| Aucune carte Piège activée en réponse à l'Invocation Normale, jusqu'à la fin de la chaîne (`CARD_CANNOT_BE_ACTIVATED` + `beingNormalSummoned` ; les effets des Pièges face recto restent permis) | Eagle Eye, Tactical Espionage Expert, Invasion of Flames, Creeping Doom Manta |
 | Pas de Piège adverse pendant la Battle Phase (`CANNOT_BE_ACTIVATED` filtré par phase) | Pitch-Black Warwolf, Mirage Dragon |
 | Piège Continu qui retient 2 cibles (`uid + 1` / `incarnation + 1` sur lui-même) et les empêche d'être activées | Xing Zhen Hu |
 | Coût « Discard 1 card » puis destruction de masse / retour au Deck / récupération | Malice Dispersion, Spell Purification, Back to Square One, Monster Reincarnation |
@@ -956,17 +953,13 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 | Copie de la Magie Normale en dessous (`ctx.copyResolution(link)` : mêmes cibles, sans coût) | Serial Spell |
 | Pièges adverses verrouillés et annulés ce tour (`CANNOT_BE_ACTIVATED` + `NEGATE_EFFECTS_THIS_TURN`, filtre sur le Piège) ; « ATK devient X » (`setOriginalAtk`) | Triangle Ecstasy Spark, Mokey Mokey Smackdown |
 | Union (`MfcScripts.union`), coût « Tribute this card » (`EffectParts.Cost.tributeSelf()`) | Heavy Mech Support Platform, The Creator Incarnate |
-| Effet choisi par un autre joueur que le contrôleur (`select(joueur, …)`, joueur retenu par un écouteur) | Harpies' Hunting Ground |
+| Déclencheur activé et ciblé par un autre joueur que le contrôleur (`EffectParts.TriggerWhen.by(when, joueur)`, EDOPro EVENT_PLAYER / BOTH_SIDE) | Harpies' Hunting Ground, Two-Man Cell Battle |
 | « Apply 1 of these effects » sur une activation : une définition par option (`fuh#…`, libellés dans les langues) | Fuh-Rin-Ka-Zan |
 
 Écarts connus (RDS) :
 
-- **Eagle Eye & co.** : le verrou bloque aussi les effets des Pièges face recto, pas seulement leur activation.
 - **Fusilier Dragon** : la moitié est retirée par une aura, pas un vrai remplacement de l'ATK/DEF d'origine.
-- **Mokey Mokey Smackdown, Triangle Ecstasy Spark** : « l'ATK devient X » remplace l'ATK d'origine (les modificateurs s'ajoutent ensuite) ; Smackdown lit le propriétaire du Fée détruit, pas son contrôleur.
-- **Harpies' Hunting Ground** : la Magie/le Piège est choisi(e) à la résolution par le joueur qui a Invoqué, pas ciblé(e) à l'activation.
-- **Fox Fire** : reste non Sacrifiable s'il est remis face verso sans changer de zone.
-- **B.E.S. Big Core** : une attaque directe compte comme un combat.
+- **Mokey Mokey Smackdown, Triangle Ecstasy Spark** : « l'ATK devient X » remplace l'ATK d'origine (les modificateurs s'ajoutent ensuite ; EDOPro : `SET_ATTACK` / `SET_ATTACK_FINAL`).
 
 ### Flaming Eternity — 54/54 (24l)
 

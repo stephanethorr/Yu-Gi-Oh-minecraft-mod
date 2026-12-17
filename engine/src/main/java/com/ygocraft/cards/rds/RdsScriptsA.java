@@ -23,17 +23,16 @@ final class RdsScriptsA {
     /**
      * « When this card is Normal Summoned successfully, no Trap Cards can be activated » : aucun Piège en réponse à
      * l'Invocation, jusqu'à la fin de la chaîne qui y répond (EDOPro : SetChainLimitTillChainEnd).
-     * shortcut: bloque aussi les effets des Pièges face recto, pas seulement leur activation ; à affiner si une carte le demande.
      */
     static SimpleScript noTrapsOnNormalSummon(long id) {
         return SimpleScript.of(id, EffectDefinition.builder("no_traps", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.CANNOT_BE_ACTIVATED, (ctx, c) -> c.data.isTrap() && ctx.beingNormalSummoned(ctx.source())).build());
+                .restriction(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, (ctx, c) -> c.data.isTrap() && ctx.beingNormalSummoned(ctx.source())).build());
     }
 
     /** « Your opponent cannot activate Trap Cards during the Battle Phase. » */
     static SimpleScript noOpponentTrapsInBattle(long id) {
         return SimpleScript.of(id, EffectDefinition.builder("no_traps", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.CANNOT_BE_ACTIVATED, (ctx, c) -> c.data.isTrap() && c.controller() == ctx.opponent()
+                .restriction(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, (ctx, c) -> c.data.isTrap() && c.controller() == ctx.opponent()
                         && ctx.state().phase() == Phase.BATTLE).build());
     }
 
