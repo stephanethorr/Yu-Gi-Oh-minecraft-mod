@@ -4587,6 +4587,13 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean giveControlUntilEndOfTurn(CardInstance c, int player) {
+            int from = c.controller();
+            if (from == player || !giveControl(c, player)) return false;
+            controlReturns.add(new Object[]{c, c.incarnation(), from});
+            return true;
+        }
+
         @Override public void grantSecondBattlePhase(int player) {
             silentMutation = true;
             secondBattlePlayer = player;

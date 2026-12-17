@@ -6,12 +6,11 @@
 
 | Lot | Mécanique | Cartes | Nb |
 |---|---|---|---|
-| B | Coût Sacrifice/défausse + effet direct | Spiritual Arts ×4 (Kurogane, Aoi, Kurenai, Miyabi ★ bas du Deck), Rising Energy, Cybernetic Magician (★ ATK devient N jusqu'à la End Phase), Shien's Spy, A Rival Appears!, Conscription | 9 |
 | C | Fusion (`fusionSummon`, `fusionSummonBanishing`, `fusionMaterialsInGraveyard`) | Power Bond, Miracle Fusion, Dragon's Mirror, Fusion Recovery, Wroughtweiler, Bubble Shuffle, Transcendent Wings, Winged Kuriboh LV10, Spark Blaster | 9 |
 | D | Combat / Damage Step | Steamroid, Skyscraper, Drillroid, Gyroid (★ 1 fois par tour non détruit au combat), Goblin Elite Attack Force, Indomitable Fighter Lei Lei (★ position verrouillée après attaque), Dimension Wall, Prepare to Strike Back, Jetroid (★ Pièges depuis la main), D.D. Trap Hole (★ « Pose exactement 1 monstre ») | 10 |
 | E | Compteurs, Unions, auras, Cimetière | B.E.S. Crystal Core, Dark Catapulter, Batteryman C, Tyranno Infinity, Giant Kozaky, Doitsu, Protective Soul Ailin (`MfcScripts.union`), Des Frog, T.A.D.P.O.L.E., Poison Draw Frog, UFOroid, D.D.M., Patroid (★ regarder une carte face verso) | 13 |
 
-Lot A fait (`CrvScriptsA`, fuzz CRV).
+Lots A (`CrvScriptsA`, fuzz CRV) et B (`CrvScriptsB`) faits.
 
 ## Magies EQUIP (1)
 

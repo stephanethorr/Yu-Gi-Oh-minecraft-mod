@@ -9,8 +9,8 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24n : Cybernetic Revolution (CRV) — 11/52 (lot A fait, fuzz CRV) ; lots B-E classés en tête de `docs/worklists/crv.md`.
-          Suivant : lot B.
+        - [ ] 24n : Cybernetic Revolution (CRV) — 20/52 (lots A-B faits, fuzz CRV) ; lots C-E classés en tête de `docs/worklists/crv.md`.
+          Suivant : lot C (Fusion).
         - [ ] 24o : Elemental Energy (EEN)
         - [ ] 24p : Shadow of Infinity (SOI)
         - [ ] 24q : Enemy of Justice (EOJ)
@@ -42,6 +42,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-17 : CI cbb6bce verte ; fusion fidelity reportée (agent fidélité encore en cours) ; CRV lot B (Spiritual Arts ×4, Rising Energy, Cybernetic Magician, Shien's Spy, A Rival Appears!, Conscription) : 20/52 ; primitive `ctx.giveControlUntilEndOfTurn`.
 - 2026-12-17 : CI c2a3613 (tests) verte ; CRV lot A (main vide, Cyber Dragon, Archfiend, System Down, Des Croaking…) : 11/52 sur primitives existantes, fuzz CRV.
 - 2026-12-17 : CI 0bfc199 verte (TLM close, case 24m supprimée) ; CRV importée et câblée (`tools/wire-set.sh`), 52 cartes classées en 5 lots.
 - 2026-12-17 : CI fe60799 verte ; TLM lots E (Magies à coût) F (Pièges déclenchés) G (auras, Doriado) H (pioche adverse) I (face verso, D.D.) : 54/54 ; primitives `ctx.setLevelThisTurn`, `ctx.hasAttribute` + `ALSO_BASIC_ATTRIBUTES`, `FACE_DOWN_NEGATES_TARGETING_SPELL`, `d.untilOffered` ; Brain Control limitée.
@@ -51,4 +52,3 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 - 2026-12-17 : CI 5450e6f verte ; FET importée et scriptée 54/54 (lots A-F), fuzz FET, bots 14 extensions ; primitives `Cost.chooseSet`/`chosenAllowed`, `EXTRA_ATTACK_PER_EQUIP`, `MAY_TRIBUTE_ONE`, `ctx.watchDraws`, substitut « this card » ; liste conseillée relue (FET sans changement).
 - 2026-12-16 : CI b3d4197 verte ; RDS lots E (combat) F (dommages) G (Invocations, divers) : 54/54 ; primitives `NEGATE_TARGETING_SPELLS_KEEP`, `makeAttackDirect`, `destroyToDeckTop`, `copyResolution`, `MAY_SUMMON_WITHOUT_TRIBUTES`, `CONTROLLER_TAKES_NO_EFFECT_DAMAGE`, `Cost.tributeSelf()`.
 - 2026-12-16 : liste conseillée refaite jusqu'à RDS (+ CED, BLS, Self-Destruct Button interdits ; Chaos Sorcerer, DMoC, Dimension Fusion limités ; Enemy Controller semi), livrée dans le mod et appliquée seule (`use_recommended`) ; règle « fin d'extension » (AGENT_START §6 bis).
-- 2026-12-16 : CI 682bd1c verte ; RDS lots A (Pièges interdits) B (défausse en coût, annulations) C (auras, Element, LV3) D (main/pioche) : 28/54, fuzz RDS ; `beingNormalSummoned`, `Filters.hasName`, `d.atk/d.onField`.

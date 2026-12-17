@@ -407,6 +407,9 @@ public interface EffectContext {
     /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */
     boolean giveControl(CardInstance c, int player);
 
+    /** « Give control … to your opponent until the End Phase » (Shien's Spy) : le contrôle revient à la fin du tour. */
+    boolean giveControlUntilEndOfTurn(CardInstance c, int player);
+
     /** Le contrôle des monstres peut changer (false tant que Remove Brainwashing s'applique). */
     boolean controlCanChange();
 

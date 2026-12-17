@@ -15,6 +15,7 @@ public final class CrvScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         CrvScriptsA.register(r);
+        CrvScriptsB.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

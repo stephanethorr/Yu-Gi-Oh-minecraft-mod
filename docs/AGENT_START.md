@@ -60,6 +60,9 @@ Lis `CLAUDE.md` en entier (court).
 - Info d'une carte qui a changé de zone (« si elle avait été Invoquée par … ») : `setCardCounter` avant, `previousCardCounter` dans le déclencheur.
 - Une Magie qui peut détruire une Magie/un Piège doit déclarer `.destroysSpellTraps(ctx -> …)` (Judgment of Anubis) et un effet qui détruit un monstre `.threatensMonsters(…)` : le fuzz les vérifie. Contrôler qu'un correctif est causal : `git stash` le fichier moteur, relancer le test (il doit échouer), `git stash pop`.
 - « Au début de votre Draw Phase » (avant la pioche normale) : `TRIGGER` sur `PhaseChanged(DRAW)` du joueur du tour, relevé par `preDrawTriggers` (modèle : Cyber Archfiend, `CrvScriptsA`) ; « main vide » : `CrvScriptsA.emptyHand`.
+- « Tribute 1 <Attribut> monster » (+ info du Sacrifié : ATK d'origine, exclusion « except the Tributed monster ») : `CrvScriptsB.tributeAttribute(a, (ctx, m) -> …)` ;
+  « give control to your opponent until the End Phase » : `ctx.giveControlUntilEndOfTurn`. Test : `d.onField(p, nom)` cherche par PROPRIÉTAIRE (carte volée : `onField(propriétaire)` puis `.controller()`) ;
+  `d.settle()` répond aussi aux questions de résolution (1er choix) : pour choisir, `pick` (coût) → `d.passAll()` → `pick`.
 - « Tue un monstre au combat » : `ctx.destroyedByBattleThisTurn(ctx.source())` dans le `when` (le combat est déjà fini ; `attacker()` est vide).
 
 - Question hors chaîne (effet « avant la pioche » sans maillon, comme Maharaghi) : `ctx.beforeNextDraw(joueur, c2 -> …)` ; `c2.select/chooseOption` y sont rejoués avec leurs réponses (`runPreDrawHooks`). Plusieurs Unions qui protègent : `equipSubstitutes` ; « Carte Magie » sur le Terrain : `ctx.isSpellCard(c)`, jamais `c.data.isSpell()`.

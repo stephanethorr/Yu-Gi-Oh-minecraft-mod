@@ -1084,7 +1084,7 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
 Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.
 
-### Cybernetic Revolution — 11/52 (24n)
+### Cybernetic Revolution — 20/52 (24n)
 
 | Mécanique | Cartes |
 |---|---|
@@ -1092,6 +1092,12 @@ Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement
 | « Main vide » (`CrvScriptsA.emptyHand`) : aura, restriction `CANNOT_BE_ACTIVATED`, condition d'activation | Cybernetic Cyclopean, Mechanical Hound, Fire Darts, Magical Explosion |
 | Déclencheur au début de la Draw Phase, avant la pioche normale (`PhaseChanged(DRAW)`) | Cyber Archfiend |
 | Coût `payLp` + bannissement de masse (face recto seulement sur le Terrain) | System Down |
+| Sacrifice d'un Attribut en coût (`CrvScriptsB.tributeAttribute`, voit le monstre avant : `setCostValue` / marque exclue par `previousCardCounter`) | Spiritual Arts ×4 (Kurogane, Aoi, Kurenai, Miyabi) |
+| Défausse en coût puis ATK jusqu'à la End Phase (`modifyStatsUntil`, « devient N » = N − ATK actuelle) | Rising Energy, Cybernetic Magician |
+| Contrôle donné à l'adversaire jusqu'à la End Phase (`ctx.giveControlUntilEndOfTurn`) | Shien's Spy |
+| Excavation du Deck adverse (`excavate`) / même Niveau depuis la main | Conscription, A Rival Appears! |
 
 Écart connu (lot A) : Mechanical Hound bloque aussi les effets des Magies adverses face recto (comme `CANNOT_BE_ACTIVATED`
-partout), pas seulement leur activation.
+partout), pas seulement leur activation. Lot B : Cybernetic Magician fixe l'ATK par un modificateur (un bonus appliqué
+ensuite s'ajoute à 2000, comme Micro Ray) ; Kurogane n'est pas activable avec 5 monstres et seulement des cibles qui
+demandent la zone libérée par le Sacrifice (rare).
