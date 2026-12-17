@@ -499,12 +499,8 @@ Lot B (24f-3, 13 Pièges) : `MfcBatchBTest` (23 scénarios `RealDuel`) ; `MfcEng
 | Toutes les Cartes d'Équipement (Magies, monstres ou Pièges devenus Équipements) | Disarmament |
 | Monstres face verso retournés sans effet FLIP, puis 400 LP par Monstre à Effet face recto | The Spell Absorbing Life |
 
-Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
-
-- **Dramatic Rescue** : répond à toute activation (carte ou effet, de n'importe quel joueur) qui cible un « Amazoness »
-  face recto sur le Terrain ; s'il y en a plusieurs, le premier ciblé est renvoyé.
-- **Huge Revolution, Secret Barrel, Disarmament** : pas activables s'il n'y a rien à envoyer, détruire ou compter.
-- **Physical Double** : position du Jeton au choix.
+Référence EDOPro relue (`FidGapsCTest`) : **Dramatic Rescue** renvoie TOUS les « Amazoness » ciblés, ne s'active que si un
+monstre de la main peut être Invoqué, et n'Invoque que si un monstre est revenu dans la main.
 
 Écarts connus (MFC, lot B) — **Adhesion Trap Hole** corrigé le 2026-12-09 : l'ATK d'origine elle-même est remplacée
 (EDOPro : `EFFECT_SET_BASE_ATTACK`, `EffectContext.setOriginalAtk` / `originalAtk`), vue par Amazoness Spellcaster, Shield
@@ -562,10 +558,6 @@ Monstres Union (24f-4) : `MfcUnionTest` (12 scénarios `RealDuel`) ; fuzz `rando
 | Le monstre équipé détruit un monstre adverse au combat → « Wicked Plant Token » (position au choix) | Des Dendle |
 | Invoquée Normalement → Des Dendle de la main (optionnel, peut manquer le moment) | Vampiric Orchis |
 
-Choix faits sans pouvoir relire la référence EDOPro (non accessible pendant cette exécution) :
-
-- **Des Dendle** : « destroys 1 of your opponent's monsters » = au combat.
-
 Unions (`FidGapsBTest`) : plusieurs Unions qui protègent le même monstre → son contrôleur choisit celle détruite à la place
 (`equipSubstitutes`, question avant le calcul de dommages ou au début de la résolution) ; une Union équipée est une « Carte
 Magie » pour les filtres (`EffectContext.isSpellCard`, utilisé par `Filters.setOrFaceUpSpell`, Armed Ninja, Mask of Dispel,
@@ -585,10 +577,6 @@ Scripts de référence EDOPro relus.
 | 1 fois par tour, Union de Niveau 4 ou moins de la main, face recto en position au choix | Frontline Base |
 | Un bouton par effet ; équiper : l'Union et le monstre approprié sont ciblés (dans n'importe quel ordre), l'Union est équipée « par son effet » sans utiliser son « once per turn » ; si les deux peuvent s'équiper l'une à l'autre (Burning / Freezing Beast), le joueur choisit ; libérer : Union équipée ciblée, Invoquée en Attaque | Formation Union |
 | Pendant une Battle Phase ; monstre (de l'un ou l'autre Terrain) qui a attaqué et porte une Union équipée « par son effet » ; ses Unions Invoquées Spécialement par leur contrôleur en Attaque ou en Défense ; bonus perdu | Combination Attack |
-
-Choix et écarts connus (MFC, 24f-4-bis) :
-
-- **Combination Attack** : l'Union de Union Rider ne compte pas (elle n'est pas équipée « par son effet »).
 
 Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; fuzz `randomPlayersWithSpellCountersNeverBreakTheEngine`
 (100 duels).
@@ -610,16 +598,13 @@ Compteurs de Magie (24f-5) : `MfcSpellCounterTest` (14 scénarios `RealDuel`) ; 
 | FLIP : 1 compteur sur chaque carte face recto qui peut en recevoir, des deux côtés | Magical Plant Mandragola |
 | Pas d'attaque le tour de son Invocation ; à chaque Standby Phase, retirer 1 compteur de votre côté (au choix) ou être détruit | Armor Exe |
 | 10 compteurs retirés : toutes les cartes adverses détruites ; la Magie elle-même charge ensuite | Mega Ton Magical Cannon |
-| 3 compteurs à l'activation ; pendant votre tour, 1 fois par tour, passe 1 compteur à une autre carte | Pitch-Black Power Stone |
+| 3 compteurs à l'activation ; pendant votre tour (effet rapide), 1 fois par tour, passe 1 compteur à une autre carte | Pitch-Black Power Stone |
 | Contre l'activation d'une Magie ; 2 compteurs retirés | Anti-Spell |
 | Tous les compteurs retirés, des deux côtés (seulement s'il y en a) | Exhausting Spell |
 | 2 compteurs retirés ; Dark Magician / Buster Blader du Cimetière ciblé | Miracle Restoring |
 
-Choix faits (référence EDOPro lue de mémoire, non relue pendant cette exécution) :
-
-- **Armor Exe** : le joueur choisit de retirer un compteur ou de laisser détruire la carte ; sans compteur, elle est détruite.
-- **Breaker the Magical Warrior** : le compteur est placé par un effet déclenché (texte actuel).
-- **Pitch-Black Power Stone** : son effet est un effet d'Ignition (Main Phase de votre tour).
+Référence EDOPro relue : Armor Exe (retirer un compteur ou être détruite), Breaker (compteur par déclencheur) conformes ;
+**Pitch-Black Power Stone** = effet rapide pendant votre tour (Piège Continu), compteur retiré seulement si la cible peut le recevoir (`FidGapsCTest`).
 
 Écarts connus (MFC, compteurs de Magie) :
 
@@ -705,10 +690,8 @@ moteur. Scripts : `DcrScripts` (texte de la carte en commentaire).
 | Coût : 2 Magies de la main envoyées ; Magie de votre Cimetière ciblée en main | Spell Reproduction |
 | Mains révélées ; vous choisissez d'abord dans la main adverse, puis l'adversaire dans la vôtre ; les deux défaussées ; chacun pioche 1 | Dragged Down into the Grave |
 
-Choix et écarts connus (DCR, lot A) :
+Choix et écarts connus (DCR, lot A) (Elma détruite en même temps que son monstre revient : `leftTheFieldEquipped`, `FidGapsCTest`) :
 
-- **Butterfly Dagger - Elma** : détruite en même temps que son monstre (un même effet qui détruit les deux), elle
-  revient seulement si elle est traitée avant le monstre.
 - **Dragged Down into the Grave** : choix conforme — activable seulement si les deux mains ont une carte (en plus
   d'elle-même), comme la condition d'EDOPro.
 
@@ -815,10 +798,6 @@ Choix et écarts connus (DCR, lot B-bis) :
 | FLIP : recherche d'un « Guardian » sauf les 5 cartes nommées / ciblage d'une carte du Cimetière / recherche d'une Magie d'Équipement | Arsenal Summoner, Des Feral Imp, Iron Blacksmith Kotetsu |
 | Une fois par tour, pendant votre End Phase : change sa position | Little-Winguard |
 
-Choix et écarts connus (DCR, lot C) :
-
-- **Arsenal Summoner** : « Guardian » = nom contenant « Guardian ».
-
 ### Dark Crisis — lot D (24g-4b-1)
 
 | Règle particulière | Cartes testées |
@@ -918,6 +897,7 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Recruteur par Type (≤ 1500 ATK, `SodScriptsB.raceRecruiter`) | Masked Dragon, Howling Insect |
 | FLIP sans cible, choix à la résolution (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
 | Plus haute ATK en Attaque (égalité : au choix) | Hammer Shot |
+| Plusieurs déclarations à l'activation : `Cost.declaring` imbriqués, `costValue` = 1re + nb d'options × 2e | Abyssal Designator |
 | « X cannot attack the turn you activate » = `restrictUntilEndOfTurn(CANNOT_ATTACK, …)` | Inferno Fire Blast |
 | Effet tant qu'un Attribut est sur le Terrain (`SodScriptsC.attributeOnField`) ; `scalingAura` en Damage Step | Element Dragon, Element Soldier, Ultimate Baseball Kid, Penumbral Soldier Lady |
 | « Equip only to a Level 6 or lower X » + `DESTROYED_UNLESS` | Fusion Weapon, Ritual Weapon |
@@ -936,11 +916,9 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 
 Écarts connus (SOD) :
 
-- **Level Up! / Graveyard in the Fourth Dimension** : un monstre « LV » = nom contenant « LV » (pas de vraie archétype dans le moteur).
 - **Muko** : ne voit pas (pas de maillon) la pioche en plus de Spirit of the Pot of Greed et la pioche différée de Super Rejuvenation.
 - **Two-Man Cell Battle, Ectoplasmer** : le maillon appartient au contrôleur de la carte (EDOPro : effet des deux côtés) ; c'est bien le joueur du tour qui choisit.
 - **Big Wave Small Wave** : les monstres à Invoquer et leur position sont choisis avant la destruction (questions d'abord) ; on n'en garde pas plus que de monstres détruits.
-- **Abyssal Designator** : Type et Attribut déclarés à la résolution (EDOPro : à l'activation).
 
 
 ### Rise of Destiny — 54/54 (24k)

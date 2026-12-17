@@ -41,9 +41,9 @@ class SodBatchFTest {
         CardInstance dm = d.hand("Dark Magician", 1);
         d.advanceTo(1, Phase.MAIN1);
         d.activate(0, designator);
-        d.passAll();
-        option(d, "ygocraft.attribute.dark");
+        option(d, "ygocraft.attribute.dark");                     // déclarations à l'activation (EDOPro)
         option(d, "ygocraft.race.spellcaster");
+        d.passAll();
         var pick = until(d, "ygocraft.select.send_to_graveyard");
         assertEquals(1, pick.player());
         d.ok(1, new Action.Select(List.of(dm.uid)));

@@ -840,16 +840,22 @@ public final class DuelEngine {
             costChosen = activationAnswers.get(asked++).stream().map(state::card).toList();
             if (!e.cost().chosenAllowed(targeted, costChosen)) { activationAnswers.clear(); return E_BAD_SELECTION; }
         }
-        EffectParts.Declaration declaration = e.cost().declaration(targeted);
-        int declared = -1;
-        if (declaration != null && !declaration.optionKeys().isEmpty()) {
+        // déclarations (une ou plusieurs : Abyssal Designator) ; costValue = index de la 1re + nb d'options × index de la 2e…
+        List<EffectParts.Declaration> declarations = e.cost().declarations(targeted).stream().filter(d -> !d.optionKeys().isEmpty()).toList();
+        int declared = declarations.isEmpty() ? -1 : 0;
+        List<String> declaredKeys = new ArrayList<>();
+        for (int i = 0, radix = 1; i < declarations.size(); i++) {
+            EffectParts.Declaration declaration = declarations.get(i);
             if (activationAnswers.size() <= asked) {
                 pendingActivation = new Object[]{player, a};
                 pendingSelect = PendingDecision.SelectCards.option(player, declaration.promptKey(), declaration.optionKeys());
                 return null;
             }
-            declared = activationAnswers.get(asked).getFirst();
-            if (declared < 0 || declared >= declaration.optionKeys().size()) { activationAnswers.clear(); return E_BAD_SELECTION; }
+            int d = activationAnswers.get(asked++).getFirst();
+            if (d < 0 || d >= declaration.optionKeys().size()) { activationAnswers.clear(); return E_BAD_SELECTION; }
+            declared += d * radix;
+            radix *= declaration.optionKeys().size();
+            declaredKeys.add(declaration.optionKeys().get(d));
         }
         activationAnswers.clear();
 
@@ -890,7 +896,7 @@ public final class DuelEngine {
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
         if (declared >= 0) {
             payCtx.costValue = declared;
-            events.add(new DuelEvent.Declared(player, declaration.optionKeys().get(declared)));
+            for (String k : declaredKeys) events.add(new DuelEvent.Declared(player, k));
         }
         if (targetsAfterCost) {                               // coût payé : les cibles sont choisies maintenant
             List<CardInstance> cands = e.targeting().candidates(new Ctx(c, player, List.of()));
@@ -1020,6 +1026,9 @@ public final class DuelEngine {
     private final Map<CardInstance, Boolean> leftFieldFaceUp = new java.util.IdentityHashMap<>();   // Serpentine Princess
     /** Carte qui a quitté le Terrain en étant équipée → son contrôleur à ce moment (Morale Boost). */
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
+    /** Équipement envoyé par la règle après le départ de son monstre (EDOPro : REASON_LOST_TARGET, plus de cible) (Elma). */
+    private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+    private boolean lostTargetRule;
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
     private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur} (A Deal with Dark Ruler)
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
@@ -2774,6 +2783,7 @@ public final class DuelEngine {
     private void carryLeaveInfo(CardInstance c, CardInstance moved) {
         if (leftFieldFaceUp.containsKey(c)) leftFieldFaceUp.put(moved, leftFieldFaceUp.get(c));
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
+        if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
     }
 
@@ -2783,6 +2793,8 @@ public final class DuelEngine {
         leftFieldController.put(c, c.controller());
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
+        if (lostTargetRule) leftFieldLostTarget.add(c);
+        else leftFieldLostTarget.remove(c);
         releaseControl(c.uid);                                           // Dark Necrofear : le contrôle revient
         lingering.remove(c.uid);
         // un monstre Xyz qui quitte le terrain : ses unités de matériel vont au Cimetière
@@ -3104,7 +3116,8 @@ public final class DuelEngine {
             // m == null : le monstre est retourné dans le Deck (il a un nouvel uid)
             if (m == null || m.zone() != ZoneType.MONSTER_ZONE || !m.isFaceUp()) {   // détruit par la règle du jeu (pas par un effet)
                 events.add(new DuelEvent.CardDestroyed(en.getKey(), false));
-                moveCard(state.card(en.getKey()), ZoneType.GRAVEYARD, -1);
+                lostTargetRule = true;
+                try { moveCard(state.card(en.getKey()), ZoneType.GRAVEYARD, -1); } finally { lostTargetRule = false; }
             }
         }
         removeUnsupportedCards();
@@ -4019,6 +4032,7 @@ public final class DuelEngine {
         @Override public boolean wasFaceUpWhenItLeftTheField(CardInstance c) { return leftFieldFaceUp.getOrDefault(c, false); }
 
         @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
+        @Override public boolean leftTheFieldEquipped(CardInstance c) { return leftFieldEquipped.containsKey(c) && !leftFieldLostTarget.contains(c); }
         @Override public int controllerWhenItLeftTheField(CardInstance c) { return leftFieldController.getOrDefault(c, c.owner); }
 
         @Override public boolean destroyedOnFieldThisTurn(CardInstance c) {

@@ -92,14 +92,12 @@ public final class DcrScripts {
                             CardInstance t = ctx.target(0);
                             if (!faceUpOnField(ctx.source()) || !ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
                             ctx.equip(ctx.source(), t, 300, 0);
-                            remember(ctx, t);
                         }).build(),
-                followEquip(),
                 EffectDefinition.builder("return", EffectType.TRIGGER).optional().canMissTiming()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid
                                 && m.from() == ZoneType.SPELL_TRAP_ZONE && m.to() == ZoneType.GRAVEYARD
                                 && ctx.source().zone() == ZoneType.GRAVEYARD && ctx.destroyedOnFieldThisTurn(ctx.source())
-                                && remembered(ctx) != null)
+                                && ctx.leftTheFieldEquipped(ctx.source()))     // EDOPro : GetEquipTarget()~=nil (même détruite avec lui)
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.returnToHand(ctx.source()); }).build())));
 
         // Shooting Star Bow - Ceal — The equipped monster loses 1000 ATK, but it can attack your opponent directly.
@@ -917,29 +915,6 @@ public final class DcrScripts {
     }
 
     /** Suit le monstre équipé si la carte est déplacée sur un autre monstre (Tailor of the Fickle). */
-    private static EffectDefinition followEquip() {
-        return EffectDefinition.builder("follow", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
-            if (!(e instanceof DuelEvent.EquipMoved m) || m.equipUid() != ctx.source().uid) return;
-            CardInstance now = ctx.equippedMonster(ctx.source());
-            if (now != null) remember(ctx, now);
-        }).build();
-    }
-
-    /** Retient le monstre lié à cette carte (uid et incarnation). */
-    private static void remember(EffectContext ctx, CardInstance m) {
-        ctx.setCardCounter(ctx.source(), "linked", m.uid + 1);
-        ctx.setCardCounter(ctx.source(), "linked_inc", m.incarnation() + 1);
-    }
-
-    /** Le monstre retenu avant que cette carte quitte le Terrain, s'il est toujours le même sur le Terrain, sinon null. */
-    private static CardInstance remembered(EffectContext ctx) {
-        int uid = ctx.previousCardCounter(ctx.source(), "linked") - 1;
-        int inc = ctx.previousCardCounter(ctx.source(), "linked_inc") - 1;
-        if (uid < 0) return null;
-        CardInstance m = ctx.state().card(uid);
-        return m != null && m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == inc ? m : null;
-    }
-
     private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
 
     private static EffectDefinition activate() { return EffectDefinition.builder("activate", CARD_ACTIVATION).build(); }

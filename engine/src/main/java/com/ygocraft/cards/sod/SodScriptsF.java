@@ -46,15 +46,17 @@ final class SodScriptsF {
                         && c.isFaceUp() && c.data.name().startsWith("Horus the Black Flame Dragon")).build()));
 
         // Abyssal Designator — Pay 1000 Life Points. Declare a Type and an Attribute. Your opponent must send 1 monster with
-        // both the declared Type and Attribute from their hand or Deck to the Graveyard. (Déclarations à la résolution.)
-        add(r, SimpleScript.of(89801755L, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(EffectParts.Cost.payLp(1000))
+        // both the declared Type and Attribute from their hand or Deck to the Graveyard. (Déclarations à l'activation, comme
+        // EDOPro : costValue = Attribut + nb d'Attributs × Type.)
+        List<Attribute> atts = Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
+        List<MonsterRace> races = Arrays.asList(MonsterRace.values());
+        add(r, SimpleScript.of(89801755L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .cost(EffectParts.Cost.declaring(EffectParts.Cost.declaring(EffectParts.Cost.payLp(1000), "ygocraft.select.declare_attribute",
+                        ctx -> atts.stream().map(a -> "ygocraft.attribute." + a.name().toLowerCase(Locale.ROOT)).toList()),
+                        "ygocraft.select.declare_type", ctx -> races.stream().map(x -> "ygocraft.race." + x.name().toLowerCase(Locale.ROOT)).toList()))
                 .resolve(ctx -> {
-                    List<Attribute> atts = Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
-                    Attribute att = atts.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_attribute",
-                            atts.stream().map(a -> "ygocraft.attribute." + a.name().toLowerCase(Locale.ROOT)).toList()));
-                    List<MonsterRace> races = Arrays.asList(MonsterRace.values());
-                    MonsterRace race = races.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type",
-                            races.stream().map(x -> "ygocraft.race." + x.name().toLowerCase(Locale.ROOT)).toList()));
+                    Attribute att = atts.get(ctx.costValue() % atts.size());
+                    MonsterRace race = races.get(ctx.costValue() / atts.size());
                     int p = ctx.opponent();
                     List<CardInstance> pool = new ArrayList<>(ctx.state().player(p).hand());
                     pool.addAll(ctx.state().player(p).deck());

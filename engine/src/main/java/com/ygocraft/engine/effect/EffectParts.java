@@ -54,6 +54,12 @@ public final class EffectParts {
         /** Déclaration demandée à l'activation, après le choix du coût (null = aucune). Voir {@link #declaring}. */
         default Declaration declaration(EffectContext ctx) { return null; }
 
+        /** Toutes les déclarations, dans l'ordre (plusieurs {@link #declaring} imbriqués : Abyssal Designator). */
+        default java.util.List<Declaration> declarations(EffectContext ctx) {
+            Declaration d = declaration(ctx);
+            return d == null ? java.util.List.of() : java.util.List.of(d);
+        }
+
         /**
          * « …, then declare 1 Type / 1 card name ; … » : le joueur déclare à l'activation (l'adversaire le voit avant de
          * répondre) ; la résolution lit l'index choisi avec {@link EffectContext#costValue}.
@@ -66,6 +72,11 @@ public final class EffectParts {
                 public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
                 public Declaration declaration(EffectContext ctx) { return new Declaration(promptKey, options.apply(ctx)); }
+                public java.util.List<Declaration> declarations(EffectContext ctx) {
+                    java.util.List<Declaration> all = new java.util.ArrayList<>(inner.declarations(ctx));
+                    all.add(declaration(ctx));
+                    return all;
+                }
             };
         }
 

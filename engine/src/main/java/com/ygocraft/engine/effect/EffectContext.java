@@ -601,6 +601,9 @@ public interface EffectContext {
     /** Contrôleur de cette carte quand elle a quitté le Terrain si elle était alors équipée à un monstre, sinon -1 (Morale Boost). */
     int equipControllerWhenItLeftTheField(CardInstance c);
 
+    /** Cette carte a quitté le Terrain encore équipée à son monstre (pas envoyée par la règle après le départ du monstre) (Elma). */
+    boolean leftTheFieldEquipped(CardInstance c);
+
     /** Contrôleur de cette carte quand elle a quitté le Terrain pour la dernière fois (EDOPro {@code GetPreviousControler}). */
     int controllerWhenItLeftTheField(CardInstance c);
 
