@@ -252,6 +252,8 @@ public final class EffectParts {
         PIERCING,
         /** capacité : le monstre concerné peut attaquer deux fois pendant chaque Battle Phase (ex. Hayabusa Knight) */
         SECOND_ATTACK,
+        /** le monstre concerné a 1 attaque de plus par Carte d'Équipement face recto qui l'équipe (Armed Samurai - Ben Kei) */
+        EXTRA_ATTACK_PER_EQUIP,
         /** le monstre concerné n'est pas affecté par les effets de Magie (ex. Deepsea Warrior avec Umi) */
         UNAFFECTED_BY_SPELLS,
         /**

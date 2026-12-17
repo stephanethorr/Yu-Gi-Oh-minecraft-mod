@@ -17,6 +17,7 @@ public final class FetScripts {
         FetScriptsA.register(r);
         FetScriptsB.register(r);
         FetScriptsC.register(r);
+        FetScriptsD.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

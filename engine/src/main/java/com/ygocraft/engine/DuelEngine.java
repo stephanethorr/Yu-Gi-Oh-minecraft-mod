@@ -1873,6 +1873,9 @@ public final class DuelEngine {
             return Math.max(1, done.size() + (int) remaining);
         }
         int base = restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) ? 2 : 1;
+        if (restricted(atk, EffectParts.RestrictionKind.EXTRA_ATTACK_PER_EQUIP))   // Armed Samurai - Ben Kei
+            base += (int) equipBonus.entrySet().stream().filter(en -> en.getValue()[0] == atk.uid && state.card(en.getKey()) != null
+                    && state.card(en.getKey()).zone().isOnField() && state.card(en.getKey()).isFaceUp()).count();
         int[] x = extraAttacks.get(atk.uid);                                    // Combination Attack (pas cumulé, comme EDOPro)
         return x != null && x[0] == atk.incarnation() && x[1] == state.turnNumber() ? Math.max(base, 1 + x[2]) : base;
     }
