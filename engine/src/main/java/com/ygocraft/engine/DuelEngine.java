@@ -3745,13 +3745,19 @@ public final class DuelEngine {
             List<CardInstance> hidden = new ArrayList<>(List.of(monster));
             for (int i = 0; i < fromDeck.size(); i++) {
                 CardInstance hat = fromDeck.get(i);
+                // EDOPro : REMOVE_ATTRIBUTE / REMOVE_RACE / STATUS_NO_LEVEL → ni Attribut, ni Type (null), ni Niveau (0)
                 hat.disguise(CardData.monster(hat.data.id(), hat.data.name(), new com.ygocraft.engine.card.MonsterData(
-                        com.ygocraft.engine.card.MonsterFrame.NORMAL, Set.of(), com.ygocraft.engine.card.Attribute.DARK,
-                        MonsterRace.SPELLCASTER, 1, 0, 0), ""));
+                        com.ygocraft.engine.card.MonsterFrame.NORMAL, Set.of(), null, null, 0, 0, 0), ""));
                 state.moveCard(hat, ZoneType.MONSTER_ZONE, player, zones.get(i + 1));
                 hat.setPosition(BattlePosition.FACE_DOWN_DEFENSE);
                 hat.setTurnPlaced(state.turnNumber());
                 hidden.add(hat);
+            }
+            // EDOPro : Invoquées Spécialement (on peut répondre à l'Invocation) et montrées à l'adversaire, AVANT le mélange
+            for (int i = 1; i < hidden.size(); i++) {
+                CardInstance hat = hidden.get(i);
+                events.add(new DuelEvent.CardRevealed(player, hat.uid, hat.data.id()));
+                events.add(new DuelEvent.Summoned(hat.uid, player, SummonType.SPECIAL));
             }
             for (int i = zones.size() - 1; i > 0; i--) java.util.Collections.swap(zones, i, rng.nextInt(i + 1));
             boolean attacked = pendingAttack != null && pendingAttack[1] == monster.uid;

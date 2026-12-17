@@ -97,15 +97,13 @@ Toutes les cartes à effet ont un script (`PsvScriptCoverageTest`) et des tests 
 | Zones Monstre inutilisables, visibles par les deux joueurs | Ground Collapse, Dimensionhole |
 | Carte dans la main ou le Deck d'un joueur qui n'en est pas propriétaire | Graverobber, Parasite Paracide |
 | Monstre devenu Carte d'Équipement dans la zone de son contrôleur, sans calcul de dommages | Kiseitai |
-| Magies/Pièges déguisés en Monstres Normaux et mélangés : nouveaux identifiants, l'adversaire ne peut pas suivre les cartes | Magical Hats |
+| Magies/Pièges déguisés en Monstres Normaux sans Attribut, Type ni Niveau (`null` / 0), Invoqués (réponse possible) et montrés à l'adversaire, puis mélangés : nouveaux identifiants, l'adversaire ne peut pas suivre les cartes (`FidGapsDTest`) | Magical Hats |
 
 Corrigé en chemin : Relinquished retient le montant des dommages à l'activation ; un Équipement dont le monstre
 retourne dans le Deck ne fait plus planter le duel.
 
 Écarts connus de PSV :
 
-- **Magical Hats** : les cartes cachées n'ont ni Type, ni Attribut, ni Niveau officiels ; le moteur leur donne
-  DARK / Magicien / Niveau 1. Leur Invocation n'ouvre pas de réponse à une Invocation.
 - **Parasite Paracide** : la carte n'est pas montrée face recto dans le Deck (EDOPro : `ReverseInDeck`, affichage seul) ;
   son Invocation passe par un effet déclenché auquel on peut répondre, comme EDOPro.
 - **Prohibition** : choix conforme — un monstre déjà sur le Terrain puis envoyé au Cimetière ne peut plus y activer

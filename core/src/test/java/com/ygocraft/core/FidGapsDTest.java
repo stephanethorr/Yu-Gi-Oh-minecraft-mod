@@ -111,4 +111,43 @@ class FidGapsDTest {
         d2.advanceTo(3, Phase.MAIN1);
         assertEquals(300, d2.atk(m), "jusqu'à la fin du tour seulement");
     }
+
+    // ================================================================== Magical Hats (EDOPro : ni Attribut, ni Type, ni Niveau ; Invoquées)
+
+    /** Le joueur 1 attaque Celtic Guardian ; le joueur 0 répond avec Magical Hats (2 Pot of Greed du Deck), résolue. */
+    private static CardInstance hatsResolved(RealDuel d) {
+        CardInstance celtic = d.monster("Celtic Guardian", 0);
+        CardInstance hats = d.setCard("Magical Hats", 0);
+        CardInstance pot1 = d.deck("Pot of Greed", 0), pot2 = d.deck("Pot of Greed", 0);
+        CardInstance skull = d.monster("Summoned Skull", 1);
+        d.toBattle(2);
+        d.ok(1, new Action.DeclareAttack(skull.uid, celtic.uid));
+        MfcBatchATerTest.windowFor(d, 0);
+        d.activate(0, hats);
+        d.passAll();
+        MfcBatchATest.pick(d, celtic);
+        MfcBatchATest.pick(d, pot1, pot2);
+        return pot1;
+    }
+
+    @Test
+    void magicalHatsCardsHaveNoAttributeTypeOrLevelAndAreRevealed() {
+        RealDuel d = new RealDuel();
+        CardInstance pot = hatsResolved(d);
+        CardInstance hat = d.e.state().player(0).monsters().stream().filter(CardInstance::isDisguised).findFirst().orElseThrow();
+        assertNull(hat.data.monster().attribute(), "EDOPro : REMOVE_ATTRIBUTE");
+        assertNull(hat.data.monster().race(), "EDOPro : REMOVE_RACE");
+        assertEquals(0, hat.data.monster().level(), "EDOPro : STATUS_NO_LEVEL");
+        assertTrue(d.log.stream().anyMatch(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardRevealed r && r.cardId() == pot.data.id()),
+                "EDOPro : ConfirmCards à l'adversaire avant le mélange");
+    }
+
+    @Test
+    void torrentialTributeCanRespondToTheHatsSpecialSummon() {
+        RealDuel d = new RealDuel();
+        CardInstance torrential = d.setCard("Torrential Tribute", 1);
+        hatsResolved(d);
+        assertTrue(d.canUse(1, torrential), "EDOPro : EVENT_SPSUMMON_SUCCESS levé par l'Invocation des chapeaux");
+    }
 }
+
