@@ -82,7 +82,9 @@ Lis `CLAUDE.md` en entier (court).
 - « The turn player can/must … » : maillon du contrôleur, mais `ctx.select(joueurDuTour, …)` / `chooseOption(joueurDuTour, …)` (modèle : `SodScriptsE` Two-Man Cell, `SodScriptsF` Ectoplasmer).
   « Envoyé au Cimetière par l'effet d'une Magie Continue » : `ctx.sentToGraveyardBy(c)` (modèle : Malice Doll).
 - Carte qui répond à une CATÉGORIE d'effet (Muko, Barrel, Watcher) : champ booléen dans `EffectDefinition` (+ `withX`, `Builder.x()`, `SimpleScript.x(clé)`), invariant dans `FocusFuzzTest.sub`, condition `ctx.respondingTo().effect().x()`, effet par n° de maillon (`discardDrawsOf`, `redirectDamage`). Tout effet de pioche déclare `.drawsCards()`.
-- Tests : `d.handSize(p)` / `d.graveSize(p)` / `d.lp(p)` / `d.atk(c)` (auras comprises) / `d.onField(p, "Nom")` au lieu de `d.e.state()…`.
+- Tests : `d.handSize(p)` / `d.graveSize(p)` / `d.lp(p)` / `d.atk(c)` (auras comprises) / `d.onField(p, "Nom")` (renvoie la carte ou null : `assertNotNull`) au lieu de `d.e.state()…`.
+- Aides publiques réutilisables : Équipement ciblé `MrdScripts.equipActivation(filtre, atk, def)` (+ `LobScripts.equipOnlyTo`) ; Piège Continu lié à 1 monstre
+  `RdsScriptsE.bind(ctx, t)` / `RdsScriptsE::bound` (filtre de restriction) ; « bannir N ou plus » `banishingAtLeastProcedure` + `ctx.banishedForSummon(c)`.
   Une carte mélangée dans le Deck change d'uid : vérifier par le nom (`deck().stream().anyMatch(c -> c.data.name().equals(…))`).
 - Aides partagées entre extensions (publiques) : `SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attributeOnField`, `RdsScriptsB.DISCARD_1` (coût
   « Discard 1 card »), `RdsScriptsC.flippedFaceUp`. « Name always treated as "X" » : `Filters.hasName(c, "X")`, jamais `data.id() ==`.

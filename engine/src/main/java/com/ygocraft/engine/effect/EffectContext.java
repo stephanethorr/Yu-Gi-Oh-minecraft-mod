@@ -809,6 +809,9 @@ public interface EffectContext {
     /** Nombre de monstres Sacrifiés pour l'Invocation (ou la Pose) Normale de ce monstre, 0 sinon (Moisture Creature). */
     int tributesForSummon(CardInstance c);
 
+    /** Nombre de cartes bannies pour l'Invocation par procédure de ce monstre (même incarnation), 0 sinon (Megarock Dragon). */
+    int banishedForSummon(CardInstance c);
+
     /**
      * Wandering Mummy : les monstres face verso en Défense des zones Monstre principales de {@code player} sont mélangés
      * entre leurs zones et reçoivent de nouveaux identifiants (l'adversaire ne peut plus les suivre).

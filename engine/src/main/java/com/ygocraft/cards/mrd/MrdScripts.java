@@ -564,7 +564,7 @@ public final class MrdScripts {
     }
 
     /** Activation d'une Magie d'Équipement : cible 1 monstre, s'équipe et donne le bonus. */
-    private static EffectDefinition equipActivation(EffectParts.CardFilter target, int atk, int def) {
+    public static EffectDefinition equipActivation(EffectParts.CardFilter target, int atk, int def) {
         return EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, target))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

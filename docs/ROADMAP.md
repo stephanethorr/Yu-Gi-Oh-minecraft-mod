@@ -9,10 +9,9 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24m : The Lost Millennium (TLM) — importée, câblée ; lots A-B 26/54 (`TlmScriptsA/B`). Reste, par mécanique :
-          Chu-Ske/Monk (Legendary Black Belt, Kaminote Blow, Lone Wolf),
-          Rocks (Lost Guardian, Megarock Dragon, Criosphinx, Grave Ohja, Dummy Golem), Rituels ×3 (Final Ritual fait), et 19 cartes isolées
-          (voir `TlmScriptCoverageTest`).
+        - [ ] 24m : The Lost Millennium (TLM) — importée, câblée ; lots A-D 34/54 (`TlmScriptsA-D`). Reste 20 cartes
+          (liste : `TlmScriptCoverageTest`), à classer par mécanique (Ultimate Insect LV7, Elemental Mistress Doriado + Doriado's Blessing,
+          King of the Skull Servants, Card of Sanctity, Shifting Shadows…).
         - [ ] 24n : Cybernetic Revolution (CRV)
         - [ ] 24o : Elemental Energy (EEN)
         - [ ] 24p : Shadow of Infinity (SOI)
@@ -45,6 +44,7 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-17 : CI 58395b6 verte ; TLM lots C (Chu-Ske/Monk : Legendary Black Belt, Kaminote Blow, Lone Wolf) D (Rocks ×5) : 34/54 ; règles `UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS`, `DESTROYS_BATTLE_OPPONENTS`, `banishingAtLeastProcedure` + `ctx.banishedForSummon`.
 - 2026-12-17 : CI 080a2af verte ; TLM lot B (Ancient Gear ×3, Charmers ×4, Brain Control, Reshef + Final Ritual) : 26/54 ; primitive `ctx.takeControlWhileFaceUp` ; NPE `startDamageStep` (attaquant renvoyé dans le Deck pendant la fenêtre, fuzz Tag) corrigé.
 - 2026-12-17 : CI 5075307 verte (FET close) ; TLM importée et câblée (booster, bots 15 extensions, fuzz TLM) ; lot A 16/54 sur primitives existantes ; `local-test.sh` trouve seul les jars `~/.m2` sous Windows.
 - 2026-12-17 : CI 5450e6f verte ; FET importée et scriptée 54/54 (lots A-F), fuzz FET, bots 14 extensions ; primitives `Cost.chooseSet`/`chosenAllowed`, `EXTRA_ATTACK_PER_EQUIP`, `MAY_TRIBUTE_ONE`, `ctx.watchDraws`, substitut « this card » ; liste conseillée relue (FET sans changement).
@@ -54,4 +54,3 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 - 2026-12-16 : CI 8272d9d verte ; Muko (`drawsCards` sur ~40 effets de pioche + invariant fuzz, `discardDrawsOf`) : SOD 53/53 ; RDS importée (24k-1) ; aides `d.handSize/graveSize`.
 - 2026-12-16 : CI de main rouge (NPE Guardian Angel Joan, fuzz Tag) corrigée ; SOD lots D (main/pioche) E (dommages, Invocations) F (divers) : 19 cartes, 5 règles moteur ; Muko reportée.
 - 2026-12-16 : IOC lots D' à F + 6 dernières cartes + bilan 24h-6 (couverture, 50 duels, fuzz IOC) ; CI des lots A à D verte.
-- 2026-12-16 : DCR lots E à H + bilan 24g-6 (couverture, 50 duels, fuzz DCR, banlist after-dcr) ; CI du push précédent : test client corrigé.

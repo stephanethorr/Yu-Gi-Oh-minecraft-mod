@@ -30,7 +30,7 @@ import static com.ygocraft.cards.sod.SodScriptsA.faceUp;
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** RDS, lot E : combat (annulation de Magie sans destruction, attaque rendue directe, Invocation sans Sacrifice…). */
-final class RdsScriptsE {
+public final class RdsScriptsE {
     private RdsScriptsE() {}
 
     private static boolean onFieldFaceUp(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
@@ -44,12 +44,12 @@ final class RdsScriptsE {
     }
 
     /** Piège Continu lié à 1 monstre (modèle : Nightmare Wheel) : uid + incarnation retenus sur la carte source. */
-    private static void bind(EffectContext ctx, CardInstance t) {
+    public static void bind(EffectContext ctx, CardInstance t) {
         ctx.setCardCounter(ctx.source(), "bound", t.uid);
         ctx.setCardCounter(ctx.source(), "bound_inc", t.incarnation() + 1);
     }
 
-    private static boolean bound(EffectContext ctx, CardInstance c) {
+    public static boolean bound(EffectContext ctx, CardInstance c) {
         return onFieldFaceUp(ctx.source()) && c.zone() == ZoneType.MONSTER_ZONE && c.uid == ctx.cardCounter(ctx.source(), "bound")
                 && c.incarnation() + 1 == ctx.cardCounter(ctx.source(), "bound_inc");
     }

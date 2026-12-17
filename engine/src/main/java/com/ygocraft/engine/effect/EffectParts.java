@@ -261,6 +261,10 @@ public final class EffectParts {
          * (ex. monstre équipé de Metallizing Parasite - Lunatite) ; ses propres Magies l'affectent normalement
          */
         UNAFFECTED_BY_OPPONENT_SPELLS,
+        /** le monstre concerné n'est pas affecté par les effets des monstres de l'adversaire de son contrôleur (Lone Wolf) */
+        UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS,
+        /** à la fin de chaque Damage Step, le monstre qui a combattu un monstre concerné est détruit, sans chaîne (Kaminote Blow) */
+        DESTROYS_BATTLE_OPPONENTS,
         /** le monstre concerné ne peut pas être choisi comme cible d'une attaque (seul : l'attaque directe reste possible) */
         CANNOT_BE_ATTACKED,
         /** les cartes concernées ne peuvent pas être CIBLÉES par des effets (un effet qui ne cible pas les touche quand même) */
@@ -624,11 +628,11 @@ public final class EffectParts {
      */
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                   int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
-                                  List<CardFilter> banishEach) {
+                                  List<CardFilter> banishEach, boolean banishMore) {
         /** Sans exigence « un de chaque » ({@code banishEach} vide). */
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField) {
-            this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, toOpponentField, List.of());
+            this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, toOpponentField, List.of(), false);
         }
 
         /**
@@ -637,7 +641,7 @@ public final class EffectParts {
          */
         public static SummonProcedure banishingEach(CardFilter... filters) {
             CardFilter any = (ctx, c) -> { for (CardFilter f : filters) if (f.test(ctx, c)) return true; return false; };
-            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, filters.length, any, false, false, List.of(filters));
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, filters.length, any, false, false, List.of(filters), false);
         }
 
         /** Les cartes {@code chosen} peuvent-elles remplir chacune un filtre {@code banishEach} (un par carte) ? */
@@ -673,6 +677,11 @@ public final class EffectParts {
         /** « Special Summoned by selecting 1 face-up … » : le monstre choisi reste sur le Terrain (Gradius' Option). */
         public static SummonProcedure selecting(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials) {
             return new SummonProcedure(materials, false, 0, null, true);
+        }
+
+        /** « …by banishing any number of X from your GY » : {@code min} ou plus (nombre lu par {@code banishedForSummon}, Megarock Dragon). */
+        public static SummonProcedure banishingAtLeast(int min, CardFilter filter) {
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, min, filter, false, false, List.of(), true);
         }
 
         /** « Must be Special Summoned (from your hand) by banishing N … from your GY » : les cartes sont demandées ensuite. */

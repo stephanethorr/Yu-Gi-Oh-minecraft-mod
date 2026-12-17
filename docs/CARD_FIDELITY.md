@@ -1021,7 +1021,7 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 - **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
 - **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
 
-### The Lost Millennium — 26/54 (24m, en cours)
+### The Lost Millennium — 34/54 (24m, en cours)
 
 Lot A (`TlmBatchATest`) : uniquement des primitives existantes ; `TlmScriptsA.hide()` = « Once per turn, flip this card
 into face-down Defense Position » (Moai, Guardian Statue, Medusa Worm ; à réutiliser pour Mid Shield Gardna).
@@ -1043,3 +1043,20 @@ Lot B (`TlmBatchBTest`) :
 
 Écart connu (lot B) : `gearLock` bloque aussi les effets des Magies/Pièges déjà face recto (le texte ne vise que les
 activations de cartes).
+
+Lots C-D (`TlmBatchCTest`, `TlmBatchDTest`) :
+
+| Mécanique | Cartes |
+|---|---|
+| Insensible aux effets des monstres adverses (`UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS`, lu par `shielded`) ; Piège Continu lié à 1 monstre (`RdsScriptsE.bind/bound`) | Lone Wolf |
+| Fin de chaque Damage Step : détruit ce qui a combattu les monstres concernés (`restrictThisTurn(DESTROYS_BATTLE_OPPONENTS)`) | Kaminote Blow |
+| Équipement « Equip only to » (`MrdScripts.equipActivation` + `LobScripts.equipOnlyTo`) ; dommages = DEF de la victime au Cimetière | Legendary Black Belt |
+| Invocation en bannissant N ou plus du Cimetière (`banishingAtLeastProcedure`, nombre lu par `ctx.banishedForSummon`) | Megarock Dragon |
+| Stats = compte × 700 (`scalingAura`) | Lost Guardian, Megarock Dragon |
+| Échange de contrôle choisi par l'adversaire (`giveControl` ×2) | Dummy Golem |
+| Monstre renvoyé du Terrain en main : son propriétaire défausse (2 déclencheurs, 1 par propriétaire) | Criosphinx |
+| Pas ciblable par une attaque sous condition (`CANNOT_BE_ATTACKED`) ; 300 par Invocation Flip | Grave Ohja |
+
+Écarts connus (lots C-D) : Lost Guardian / Megarock Dragon ont leurs stats par une aura (pas une vraie ATK/DEF d'origine) ;
+Criosphinx fait défausser 2 fois si 2 monstres du même joueur reviennent ensemble (1 seule fois en officiel) ; Lone Wolf
+ne protège pas des auras des monstres adverses.

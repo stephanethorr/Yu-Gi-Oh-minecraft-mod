@@ -224,6 +224,9 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder banishingEachProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.banishingEach(filters); return this;
         }
+        public Builder banishingAtLeastProcedure(int min, EffectParts.CardFilter filter) {
+            this.summonProcedure = EffectParts.SummonProcedure.banishingAtLeast(min, filter); return this;
+        }
         public Builder banishingProcedure(int count, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
         }

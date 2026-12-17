@@ -623,7 +623,7 @@ public final class DuelEngine {
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
-                options.stream().map(c -> c.data.id()).toList(), proc.banishCount(), proc.banishCount());
+                options.stream().map(c -> c.data.id()).toList(), proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
 
@@ -1371,6 +1371,7 @@ public final class DuelEngine {
             payHandTax(player);
             for (int uid : uids) moveCard(state.card(uid), ZoneType.BANISHED, -1);
             placeProcedureMonster(m, state.player(player).freeMonsterZone(), player, SummonType.SPECIAL);
+            cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
             procedureSummons.put(m.uid, m.incarnation());
             askProcedurePosition(player, m);
             return null;
@@ -1805,6 +1806,7 @@ public final class DuelEngine {
         unionChoice.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
+        if (def != null) { destroyBattleOpponent(atk, def); destroyBattleOpponent(def, atk); }
         backToBattleStep();
         // après le combat (dommages subis, monstre détruit…) : fenêtre de réponse, ouverte seulement si un joueur peut
         // activer quelque chose (ex. Numinous Healer, Michizure)
@@ -1828,6 +1830,28 @@ public final class DuelEngine {
                 return;
             }
         }
+    }
+
+    /** Kaminote Blow : {@code foe}, encore sur le Terrain, a combattu {@code mine} concerné par DESTROYS_BATTLE_OPPONENTS : détruit. */
+    private void destroyBattleOpponent(CardInstance mine, CardInstance foe) {
+        if (foe.zone() != ZoneType.MONSTER_ZONE || state.isOver()) return;
+        Ctx k = restrictionSource(mine, EffectParts.RestrictionKind.DESTROYS_BATTLE_OPPONENTS);
+        if (k != null) k.destroy(foe);
+    }
+
+    /** Contexte de la 1re source (restriction « ce tour » ou carte face recto non annulée) dont {@code kind} concerne {@code target}. */
+    private Ctx restrictionSource(CardInstance target, EffectParts.RestrictionKind kind) {
+        for (Object[] f : floatingRestrictions) {
+            Ctx c = new Ctx((CardInstance) f[3], (int) f[4], List.of());
+            if ((int) f[0] >= state.turnNumber() && f[1] == kind && ((EffectParts.CardFilter) f[2]).test(c, target)) return c;
+        }
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            Ctx c = new Ctx(src, src.controller(), List.of());
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == kind && e.restriction().affected().test(c, target)) return c;
+        }
+        return null;
     }
 
     private final List<Object[]> battleWatches = new ArrayList<>();   // {carte, incarnation, source, contrôleur, effet} (Cobra Jar)
@@ -2664,7 +2688,7 @@ public final class DuelEngine {
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
 
     /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
-    static final String TRIBUTES_KEY = "~tributes";
+    static final String TRIBUTES_KEY = "~tributes", BANISHED_KEY = "~banished";
     /** Compteur posé sur un monstre Invoqué/Posé Normalement sans Sacrifice grâce à MAY_SUMMON_WITHOUT_TRIBUTES. */
     public static final String NO_TRIBUTE_KEY = "no_tribute";
     /** Compteur de carte : 1 si ce monstre a été Invoqué par Sacrifice (pas Posé), tant qu'il garde son incarnation. */
@@ -3491,7 +3515,10 @@ public final class DuelEngine {
          * Lunatite : Magies de l'adversaire seulement, d'après le joueur qui active ou applique l'effet).
          */
         private boolean shielded(CardInstance target) {
-            return !paying && source != null && target.zone() == ZoneType.MONSTER_ZONE && ignoresSpell(source, controller, target);
+            // shortcut: les auras de monstres adverses (sans Ctx de résolution) touchent encore un monstre UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS.
+            return !paying && source != null && target.zone() == ZoneType.MONSTER_ZONE && (ignoresSpell(source, controller, target)
+                    || source.data.isMonster() && source != target && controller != target.controller()
+                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS));   // Lone Wolf
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
@@ -5018,6 +5045,7 @@ public final class DuelEngine {
         }
 
         @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
+        @Override public int banishedForSummon(CardInstance c) { return cardCounter(c, BANISHED_KEY); }
 
         @Override public BattlePosition battleDestructionPosition(CardInstance c) {
             int[] g = battleGraves.get(c.uid);
