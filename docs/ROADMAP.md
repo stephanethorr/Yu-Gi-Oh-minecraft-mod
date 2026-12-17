@@ -10,12 +10,6 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
 script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent maintenant les Fusions à effet (`CardData.needsScript`).
 
-23. [ ] **Fusions à effet jamais scriptées** — 20/20 scriptées (`FusionScripts`, `FusionEffectsTest`) ; à supprimer quand la CI du push est verte :
-        MFC XY/YZ/XZ/XYZ (Invocation en bannissant, sans Polymerization) + Dark Paladin ; PSV Thousand-Eyes Restrict ;
-        LOD Dark Balter, Ryu Senshi, Fiend Skull Dragon, Super Robolady, Super Roboyarou ; PGD Reaper on the Nightmare ;
-        SOD Ojama King ; RDS Dark Blade the Dragon Knight, Mokey Mokey King ; FET Gatling Dragon, King Dragun ;
-        CRV UFOroid Fighter ; TLM Elemental HERO Flame Wingman, Thunder Giant.
-        Une Fusion se branche avec `r.register` (pas `add` : SCRIPTED fournit les Decks principaux du fuzz).
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [ ] 24n : Cybernetic Revolution (CRV) — 52/52 (lots A-E), bilan fait (Cyber Dragon semi-limitée). À supprimer quand la CI du push du lot E est verte.
