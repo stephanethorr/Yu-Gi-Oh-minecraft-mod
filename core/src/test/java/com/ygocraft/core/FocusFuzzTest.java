@@ -232,6 +232,18 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Cybernetic Revolution (24n). */
+    @Test
+    void randomPlayersWithCrvCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        var all = List.copyOf(com.ygocraft.cards.crv.CrvScripts.SCRIPTED);
+        run(Integer.getInteger("ygocraft.fuzz.crv", 150), 995_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

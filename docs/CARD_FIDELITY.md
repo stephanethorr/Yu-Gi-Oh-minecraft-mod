@@ -1083,3 +1083,15 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 Écarts connus (lots E-I) : King of the Skull Servants a son ATK par une aura ; Grave Lure montre la carte puis mélange (sa
 place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
 Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.
+
+### Cybernetic Revolution — 11/52 (24n)
+
+| Mécanique | Cartes |
+|---|---|
+| Invocation Spéciale depuis la main sous condition (`handSpecialSummon`) | Cyber Dragon, Elemental HERO Bubbleman |
+| « Main vide » (`CrvScriptsA.emptyHand`) : aura, restriction `CANNOT_BE_ACTIVATED`, condition d'activation | Cybernetic Cyclopean, Mechanical Hound, Fire Darts, Magical Explosion |
+| Déclencheur au début de la Draw Phase, avant la pioche normale (`PhaseChanged(DRAW)`) | Cyber Archfiend |
+| Coût `payLp` + bannissement de masse (face recto seulement sur le Terrain) | System Down |
+
+Écart connu (lot A) : Mechanical Hound bloque aussi les effets des Magies adverses face recto (comme `CANNOT_BE_ACTIVATED`
+partout), pas seulement leur activation.
