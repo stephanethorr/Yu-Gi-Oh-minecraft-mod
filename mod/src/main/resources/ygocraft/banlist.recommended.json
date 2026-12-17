@@ -2,14 +2,14 @@
   "_comment": "Liste conseillée livrée avec le mod, appliquée automatiquement (server.json : banlist.use_recommended). Raisons carte par carte : docs/banlists/recommandee.md. Refaite à la fin de chaque extension.",
   "banlist": {
     "_forbidden_names": "Change of Heart, Raigeki, Snatch Steal, The Forceful Sentry, Confiscation, Painful Choice, Delinquent Duo, Yata-Garasu, Cyber Jar, Fiber Jar, Last Turn, Card of Safe Return, Thousand-Eyes Restrict, Imperial Order, Mirage of Nightmare, Magical Scientist, Chaos Emperor Dragon - Envoy of the End, Black Luster Soldier - Envoy of the Beginning, Self-Destruct Button",
-    "_limited_names": "Pot of Greed, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Messenger of Peace, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier, Ring of Destruction, Reckless Greed, Metamorphosis, Spirit Reaper, Trap Dustshoot, Lava Golem, Breaker the Magical Warrior, Tribe-Infecting Virus, Skill Drain, Sasuke Samurai #2, Chaos Sorcerer, Dark Magician of Chaos, Dimension Fusion",
+    "_limited_names": "Pot of Greed, Dark Hole, Monster Reborn, Mirror Force, Call of the Haunted, Premature Burial, Heavy Storm, Mystical Space Typhoon, Swords of Revealing Light, Messenger of Peace, Jinzo, Torrential Tribute, Magic Cylinder, Solemn Judgment, Ceasefire, Witch of the Black Forest, Sangan, Magician of Faith, Exiled Force, Injection Fairy Lily, Upstart Goblin, Morphing Jar #2, Cannon Soldier, Ring of Destruction, Reckless Greed, Metamorphosis, Spirit Reaper, Trap Dustshoot, Lava Golem, Breaker the Magical Warrior, Tribe-Infecting Virus, Skill Drain, Sasuke Samurai #2, Chaos Sorcerer, Dark Magician of Chaos, Dimension Fusion, Brain Control",
     "_semi_limited_names": "Nobleman of Crossout, Reinforcement of the Army, Marauding Captain, Giant Trunade, Dust Tornado, Twin-Headed Behemoth, Mask of Restrict, Book of Moon, Reasoning, Don Zaloog, Gravekeeper's Spy, Different Dimension Capsule, Dice Jar, Ojama Trio, Enemy Controller",
     "forbidden": [4031928, 12580477, 45986603, 42829885, 17375316, 74191942, 44763025, 3078576, 34124316, 78706415,
                   28566710, 57953380, 63519819, 61740673, 41482598, 34206604, 82301904, 72989439, 57585212],
     "limited": [55144522, 53129443, 83764718, 44095762, 97077563, 70828912, 19613556, 5318639, 72302403, 44656491,
                 77585513, 53582587, 62279055, 41420027, 36468556, 78010363, 26202165, 31560081, 74131780, 79575620,
                 70368879, 79106360, 11384280, 83555666, 37576645, 46411259, 23205979, 64697231, 102380, 71413901,
-                33184167, 82732705, 11760174, 9596126, 40737112, 23557835],
+                33184167, 82732705, 11760174, 9596126, 40737112, 23557835, 87910978],
     "semi_limited": [71044499, 32807846, 2460565, 42703248, 60082869, 43586926, 29549364, 14087893, 58577036, 76922029,
                      24317029, 11961740, 3549275, 29843091, 98045062]
   }

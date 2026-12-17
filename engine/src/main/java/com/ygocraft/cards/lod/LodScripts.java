@@ -894,7 +894,7 @@ public final class LodScripts {
         // face recto : l'Attribut d'un monstre face verso n'est pas connu)
         add(r, SimpleScript.of(70797118L, EffectDefinition.builder("light_only", EffectType.CONTINUOUS)
                 .restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> ctx.state().player(ctx.controller()).monsters().stream()
-                        .noneMatch(m -> m.isFaceUp() && ctx.attribute(m) != com.ygocraft.engine.card.Attribute.LIGHT)).build()));
+                        .noneMatch(m -> m.isFaceUp() && !ctx.hasAttribute(m, com.ygocraft.engine.card.Attribute.LIGHT))).build()));
 
         // Gradius' Option — This card cannot be Normal Summoned or Set. This monster can only be Special Summoned by selecting
         // 1 face-up "Gradius" on your side of the field. The ATK and DEF of this card becomes the same as the ATK and DEF of
@@ -1040,11 +1040,11 @@ public final class LodScripts {
         add(r, new SimpleScript(295517L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("water", EffectType.CONTINUOUS)
                         .scalingAura((ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
-                                && ctx.attribute(c) == com.ygocraft.engine.card.Attribute.WATER, ctx -> 200, ctx -> 200).build(),
+                                && ctx.hasAttribute(c, com.ygocraft.engine.card.Attribute.WATER), ctx -> 200, ctx -> 200).build(),
                 EffectDefinition.builder("levels", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.LEVEL_MINUS_ONE, (ctx, c) -> c.data.isMonster()
                                 && (c.zone() == ZoneType.HAND || (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()))
-                                && ctx.attribute(c) == com.ygocraft.engine.card.Attribute.WATER).build())));
+                                && ctx.hasAttribute(c, com.ygocraft.engine.card.Attribute.WATER)).build())));
 
         // Convulsion of Nature — As long as this card remains face-up on the field, both players must turn their
         // respective Decks upside down and proceed with the current Duel. (La carte du dessus est visible par tous et

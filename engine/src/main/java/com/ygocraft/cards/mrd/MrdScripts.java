@@ -290,7 +290,7 @@ public final class MrdScripts {
                 ctx -> 300 * ctx.state().player(ctx.controller()).hand().size()));
         // Insect Soldiers of the Sky : If this card attacks a WIND monster, it gains 1000 ATK during the Damage Step only.
         add(r, selfScaling(7019529L, ctx -> ctx.attacker() == ctx.source() && ctx.attackTarget() != null
-                && ctx.attribute(ctx.attackTarget()) == Attribute.WIND
+                && ctx.hasAttribute(ctx.attackTarget(), Attribute.WIND)
                 && ctx.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE ? 1000 : 0, ctx -> 0));
 
         // --- Équipements ---------------------------------------------------------------------------------------------

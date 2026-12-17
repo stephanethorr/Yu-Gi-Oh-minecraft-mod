@@ -120,7 +120,7 @@ final class FetScriptsF {
         // monsters with 1500 or less ATK.
         add(r, SimpleScript.of(35027493L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                        .filter(c -> c.isFaceUp() && ctx.attribute(c) == Attribute.DARK && ctx.effectiveAtk(c) >= 2000).toList(),
+                        .filter(c -> c.isFaceUp() && ctx.hasAttribute(c, Attribute.DARK) && ctx.effectiveAtk(c) >= 2000).toList(),
                         1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                 .resolve(ctx -> {
                     int foe = ctx.opponent();

@@ -39,7 +39,7 @@ public final class RdsScriptsC {
     }
 
     private static boolean faceUpWith(EffectContext ctx, CardInstance c, Attribute a) {
-        return faceUp(c) && ctx.attribute(c) == a;
+        return faceUp(c) && ctx.hasAttribute(c, a);
     }
 
     static void register(CardScriptRegistry r) {

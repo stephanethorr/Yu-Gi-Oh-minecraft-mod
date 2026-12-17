@@ -18,6 +18,11 @@ public final class TlmScripts {
         TlmScriptsB.register(r);
         TlmScriptsC.register(r);
         TlmScriptsD.register(r);
+        TlmScriptsE.register(r);
+        TlmScriptsF.register(r);
+        TlmScriptsG.register(r);
+        TlmScriptsH.register(r);
+        TlmScriptsI.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

@@ -35,7 +35,7 @@ final class TlmScriptsB {
         return EffectDefinition.builder("no_special", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()).build();
     }
 
-    private static boolean faceUpOf(EffectContext ctx, CardInstance c, Attribute a) { return c.isFaceUp() && ctx.attribute(c) == a; }
+    private static boolean faceUpOf(EffectContext ctx, CardInstance c, Attribute a) { return c.isFaceUp() && ctx.hasAttribute(c, a); }
 
     /** « FLIP: While this card is face-up on the field, take control of 1 [a] monster your opponent controls. » (sans cible) */
     private static EffectDefinition charmer(Attribute a) {
@@ -50,7 +50,7 @@ final class TlmScriptsB {
     private static EffectDefinition targetingCharmer(Attribute a) {
         return EffectDefinition.builder("flip", EffectType.FLIP)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())
-                        .and((ctx, c) -> ctx.attribute(c) == a)))
+                        .and((ctx, c) -> ctx.hasAttribute(c, a))))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && faceUpOf(ctx, t, a)) ctx.takeControlWhileFaceUp(t);

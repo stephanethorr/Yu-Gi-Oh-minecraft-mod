@@ -888,5 +888,6 @@
   "ygocraft.ui.action.activate.fuh#draw": "Piocher 2",
   "ygocraft.ui.action.activate.pgame#nodraw": "Pas de pioche",
   "ygocraft.ui.action.activate.pgame#nospell": "Bloquer M/P",
-  "ygocraft.select.discard_one": "Choisissez la carte à défausser"
+  "ygocraft.select.discard_one": "Choisissez la carte à défausser",
+  "ygocraft.ui.action.activate.shift": "Réarranger"
 }

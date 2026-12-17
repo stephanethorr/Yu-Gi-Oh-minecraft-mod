@@ -1021,7 +1021,7 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 - **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
 - **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
 
-### The Lost Millennium — 34/54 (24m, en cours)
+### The Lost Millennium — 54/54 (24m)
 
 Lot A (`TlmBatchATest`) : uniquement des primitives existantes ; `TlmScriptsA.hide()` = « Once per turn, flip this card
 into face-down Defense Position » (Moai, Guardian Statue, Medusa Worm ; à réutiliser pour Mid Shield Gardna).
@@ -1060,3 +1060,26 @@ Lots C-D (`TlmBatchCTest`, `TlmBatchDTest`) :
 Écarts connus (lots C-D) : Lost Guardian / Megarock Dragon ont leurs stats par une aura (pas une vraie ATK/DEF d'origine) ;
 Criosphinx fait défausser 2 fois si 2 monstres du même joueur reviennent ensemble (1 seule fois en officiel) ; Lone Wolf
 ne protège pas des auras des monstres adverses.
+
+Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
+
+| Mécanique | Cartes |
+|---|---|
+| Coût choisi qui fixe la cible (`Cost.choose` + `setCostValue`, cible `chosenAfterCost`) | Double Attack (Niveau défaussé), Gift of the Martyr (ATK imprimée envoyée) |
+| Niveau qui devient N jusqu'à la fin du tour, en main puis Invoqué (`ctx.setLevelThisTurn`) ; dé | Level Conversion Lab |
+| Coût « bannir tout le reste » (`Cost.of`) puis pioche jusqu'à 2 | Card of Sanctity |
+| Piège sur un événement récent (`recentEvents` : destruction au combat, Invocation Spéciale de Fusion / de Jeton) | Hero Signal, Mispolymerization, Token Feastevil |
+| Détruite face verso → dommages à celui qui l'a détruite (`sentToGraveyardByOpponentThisTurn`) | Kozaky's Self-Destruct Button |
+| Équipement qui retient son monstre (`setCardCounter` → `previousCardCounter`) et brûle à sa mort au combat | Nitro Unit |
+| Bonus si tous les exemplaires sont dans la même position (`scalingAura`) | Batteryman AA |
+| ATK = Cimetière × 1000 (`scalingAura`) ; relance en bannissant un autre du Cimetière (coût `banishableGraveyardMonsters`) | King of the Skull Servants |
+| Magie Continue liée à 1 monstre (`RdsScriptsE.bind/bound`), détruite quand il part | Impenetrable Formation |
+| Attributs en plus (`ALSO_BASIC_ATTRIBUTES`, lu par `ctx.hasAttribute` : tout test d'Attribut doit passer par lui) | Elemental Mistress Doriado |
+| Pioche adverse surveillée (`ctx.watchDraws`) | Grave Lure, Pikeru's Second Sight |
+| Face verso, annule la Magie qui le cible seul et se retourne (`FACE_DOWN_NEGATES_TARGETING_SPELL`, lu face verso) | Mid Shield Gardna |
+| Mélange des monstres face verso (`shuffleFaceDownMonsters`) | Shifting Shadows |
+| Banni face recto → revient en End Phase (`atEndPhase`) | D.D. Survivor |
+
+Écarts connus (lots E-I) : King of the Skull Servants a son ATK par une aura ; Grave Lure montre la carte puis mélange (sa
+place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
+Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.

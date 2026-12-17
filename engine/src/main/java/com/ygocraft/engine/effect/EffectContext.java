@@ -134,6 +134,8 @@ public interface EffectContext {
     boolean summonedThisTurn(CardInstance c);
     /** Attribut actuel du monstre (Scroll of Bewitchment compris). */
     com.ygocraft.engine.card.Attribute attribute(CardInstance c);
+    /** « Also treated as … » compris (Elemental Mistress Doriado) : à utiliser pour tout test d'Attribut, jamais {@code attribute(c) ==}. */
+    boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a);
     /** La carte source retient cet Attribut, visible par les deux joueurs (voir BECOMES_DECLARED_ATTRIBUTE). */
     void declareAttribute(com.ygocraft.engine.card.Attribute attribute);
     /** Lance un dé à 6 faces (résultat montré aux deux joueurs). Aucun choix ne doit suivre. */
@@ -551,6 +553,9 @@ public interface EffectContext {
      * turn »). Le filtre est évalué avec cette carte source et ce contrôleur.
      */
     void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected);
+
+    /** « The Level of that monster becomes N until the end of this turn » (Level Conversion Lab) : en main et une fois Invoqué. */
+    void setLevelThisTurn(CardInstance c, int level);
 
     /** Effet différé au début de la prochaine End Phase (celle de CE tour, ou du tour suivant si on y est déjà : Last Turn). */
     void atNextEndPhase(EffectParts.Resolution r);

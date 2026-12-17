@@ -43,7 +43,7 @@ public final class AstScriptsA {
         // Solar Ray — Inflict 600 points of damage to your opponent's Life Points for each face-up LIGHT monster on your side of the field.
         add(r, spell(44472639L, ctx -> true, Targeting.NONE, ctx -> {
             long n = ctx.state().player(ctx.controller()).monsters().stream()
-                    .filter(m -> m.isFaceUp() && ctx.attribute(m) == com.ygocraft.engine.card.Attribute.LIGHT).count();
+                    .filter(m -> m.isFaceUp() && ctx.hasAttribute(m, com.ygocraft.engine.card.Attribute.LIGHT)).count();
             if (n > 0) ctx.inflictDamage(ctx.opponent(), (int) (600 * n));
         }).inflictsDamage("activate", DamageThreat.OPPONENT));
 

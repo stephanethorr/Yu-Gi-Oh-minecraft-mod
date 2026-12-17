@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Flaming Eternity (LOB → FET, 14 extensions)
+# Liste conseillée — jusqu'à The Lost Millennium (LOB → TLM, 15 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : FET). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : TLM). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -71,6 +71,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Chaos Sorcerer (IOC) | 2300 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis) ; chaque tour, il bannit un monstre face recto ciblé (sans attaquer ce tour-là). Limité en 2005. |
 | Dark Magician of Chaos (IOC) | Récupère une Magie du Cimetière le tour où il est Invoqué (Monster Reborn, Dark Hole…) et bannit les monstres qu'il détruit au combat. Limité à l'époque. |
 | Dimension Fusion (IOC) | Pour 2000 LP, Invoque d'un coup tous les monstres bannis des deux joueurs : avec les cartes Chaos et D.D. de ce pool, c'est une armée gratuite. Limitée puis interdite plus tard. |
+| Brain Control (TLM) | Pour 800 LP, prend le meilleur monstre adverse face recto pour attaquer ou Sacrifier : Change of Heart est interdite et Enemy Controller semi-limitée, il reste le seul vol simple. Limitée à l'époque. |
 
 ## Semi-limitées (2 exemplaires)
 
@@ -102,6 +103,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
   sont lents. Aucune carte de RDS ne fait piocher gratuitement ni ne verrouille la partie.
 - **Flaming Eternity (FET)** : Sacred Phoenix of Nephthys et Rescue Cat demandent un setup (Hand of Nephthys, Bêtes de Niveau 3) ;
   Deck Devastation Virus et Elemental Burst coûtent des Sacrifices ; Penalty Game! ne bloque qu'un tour. Rien à limiter.
+- **The Lost Millennium (TLM)**, sauf Brain Control (limitée) : Card of Sanctity a ici son texte corrigé (on bannit tout le reste
+  pour remonter à 2 cartes), Ancient Gear Golem demande 2 Sacrifices, les Charmers un retournement, Hero Signal un combat perdu.
 
 ## Comment la liste s'applique (automatique)
 

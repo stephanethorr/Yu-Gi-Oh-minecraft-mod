@@ -319,6 +319,10 @@ public final class EffectParts {
         NO_BATTLE_DAMAGE_FROM,
         /** les monstres face recto concernés ont l'Attribut déclaré par la carte source (Scroll of Bewitchment) */
         BECOMES_DECLARED_ATTRIBUTE,
+        /** les monstres face recto concernés ont aussi les Attributs VENT, EAU, FEU et TERRE (Elemental Mistress Doriado) */
+        ALSO_BASIC_ATTRIBUTES,
+        /** cette carte FACE VERSO ciblée seule par l'activation d'une Magie : activation annulée, carte retournée en Défense face recto (Mid Shield Gardna) */
+        FACE_DOWN_NEGATES_TARGETING_SPELL,
         /** le contrôleur de la carte ne peut Invoquer aucun monstre, sauf les Jetons qu'elle crée (Jam Breeding Machine) */
         CONTROLLER_CANNOT_SUMMON,
         /** aucune Invocation Spéciale (Jowgen the Spiritualist) ; filtre non utilisé */

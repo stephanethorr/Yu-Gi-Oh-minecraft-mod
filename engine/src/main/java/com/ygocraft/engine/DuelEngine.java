@@ -1073,7 +1073,9 @@ public final class DuelEngine {
         // se résout quand même (Dust Tornado détruit, il n'annule pas) ; une carte qui doit rester face recto
         // (Continue, Équipement, Terrain, Piège Continu) ne se résout pas
         boolean fizzled = negatedLinks.contains(link.number())                 // activation annulée (Contre-Piège)
-                || (isCardActivation && staysFaceUpType(src) && !(src.zone().isOnField() && src.isFaceUp()));
+                || (isCardActivation && staysFaceUpType(src) && !(src.zone().isOnField() && src.isFaceUp()))
+                // cible choisie après le coût, mais le coût a fait partir la seule cible (Charmer envoyé : son monstre volé est rendu)
+                || (e.targeting().afterCost() && e.targeting().min() > 0 && link.targetUids().isEmpty());
         // effet d'une Magie/d'un Piège annulé sur le Terrain (Imperial Order, Jinzo…) : il ne se résout pas
         boolean effectNegated = !fizzled && !cannotBeNegated(src) && (flipEffectsNegated(src) || (!src.data.isMonster() && effectsNegated(src))
                 || skillDrained(src)                                                  // monstre encore face recto sur le Terrain
@@ -1083,6 +1085,14 @@ public final class DuelEngine {
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
+        }
+        CardInstance gardna = fizzled || effectNegated || cannotBeNegated(src) ? null : faceDownSpellShield(link);
+        if (gardna != null) {                                                        // Mid Shield Gardna
+            effectNegated = true;
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
+            Ctx g = new Ctx(gardna, gardna.controller(), List.of());
+            if (src.zone().isOnField()) g.sendToGraveyard(src);
+            g.changePosition(gardna, BattlePosition.FACE_UP_DEFENSE);
         }
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && keptSpellNegated(link)) {   // Silent Swordsman LV3, Rare Metalmorph
             effectNegated = true;
@@ -2683,6 +2693,8 @@ public final class DuelEngine {
     private final int[] handLimit = {HAND_LIMIT, HAND_LIMIT};
     private final int[] lpPaidThisTurn = new int[2];                  // Life Absorbing Machine : LP payés pendant ce tour
     private final int[] lpPaidLastOwnTurn = new int[2];               // … et pendant le dernier tour de chaque joueur
+    // shortcut: niveau gardé si la carte revient en main le même tour (EDOPro le perd) ; rare.
+    private final Map<Integer, int[]> levelThisTurn = new HashMap<>();   // uid → {tour, Niveau} (Level Conversion Lab)
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
     private CardInstance consideredGone;                               // carte ignorée le temps d'une vérification (De-Fusion)
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
@@ -2924,6 +2936,18 @@ public final class DuelEngine {
             if (t != null && same && t.zone() == ZoneType.GRAVEYARD) return true;
         }
         return false;
+    }
+
+    /** Activation d'une Magie dont la seule cible est un monstre face verso portant FACE_DOWN_NEGATES_TARGETING_SPELL (lu face verso). */
+    private CardInstance faceDownSpellShield(ChainLink link) {
+        if (!link.source().data.isSpell() || link.effect().type() != EffectType.CARD_ACTIVATION || link.targetUids().size() != 1) return null;
+        CardInstance t = state.card(link.targetUids().getFirst());
+        if (t == null || t.zone() != ZoneType.MONSTER_ZONE || t.isFaceUp()
+                || (!link.targetIncarnations().isEmpty() && t.incarnation() != link.targetIncarnations().getFirst())) return null;
+        for (EffectDefinition e : effectsOf(t))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.FACE_DOWN_NEGATES_TARGETING_SPELL
+                    && e.restriction().affected().test(new Ctx(t, t.controller(), List.of()), t)) return t;
+        return null;
     }
 
     /** Magie qui cible une carte protégée par NEGATE_TARGETING_SPELLS_KEEP : annulée sans être détruite ; marque chaque protecteur. */
@@ -3277,6 +3301,8 @@ public final class DuelEngine {
         int base = c.data.monster().level();
         if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.MONSTER_ZONE) return base;
         if (c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()) return base;
+        int[] set = levelThisTurn.get(c.uid);
+        if (set != null && set[0] == state.turnNumber()) base = set[1];
         return Math.max(1, base - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
                 - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
     }
@@ -3843,6 +3869,15 @@ public final class DuelEngine {
 
         @Override public com.ygocraft.engine.card.Attribute attribute(CardInstance c) { return attributeOf(c); }
 
+        @Override public boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a) {
+            if (attributeOf(c) == a) return true;
+            return switch (a) {
+                case WIND, WATER, FIRE, EARTH -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                        && restrictions(c, EffectParts.RestrictionKind.ALSO_BASIC_ATTRIBUTES) > 0;
+                default -> false;
+            };
+        }
+
         @Override public void declareAttribute(com.ygocraft.engine.card.Attribute attribute) {
             setCardCounter(source, "shown_attribute", attribute.ordinal() + 1);
             attributeStamps.put(source.uid, new int[]{source.incarnation(), ++clock, attribute.ordinal()});
@@ -3960,6 +3995,11 @@ public final class DuelEngine {
 
         @Override public List<CardInstance> banishableGraveyardMonsters(EffectParts.CardFilter filter) {
             return banishableGraveyardMonstersOf(controller, filter);
+        }
+
+        @Override public void setLevelThisTurn(CardInstance c, int level) {
+            silentMutation = true;
+            levelThisTurn.put(c.uid, new int[]{state.turnNumber(), level});
         }
 
         @Override public boolean fieldReplacesGraveyard(int player) { return substituteTurn[player] == state.turnNumber(); }

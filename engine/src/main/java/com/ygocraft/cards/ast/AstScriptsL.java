@@ -41,7 +41,7 @@ public final class AstScriptsL {
 
         // Double Coston — This card can be treated as 2 Tributes for the Tribute Summon of a DARK monster.
         add(r, SimpleScript.of(44436472L, EffectDefinition.builder("double", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.attribute(summoned) == Attribute.DARK).build()));
+                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.hasAttribute(summoned, Attribute.DARK)).build()));
 
         // The Unhappy Girl — While in face-up Attack Position, this card is not destroyed by battle (damage is applied normally).
         // A monster that battled with this card cannot change its battle position (except by a card effect) or attack while this

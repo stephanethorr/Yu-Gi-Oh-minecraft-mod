@@ -209,6 +209,13 @@ final class RealDuel {
 
     void settleOneForTest() { settleOne(); }
 
+    /** Règle le duel pas à pas (fenêtres passées, déclencheurs obligatoires placés) jusqu'à ce que {@code c} soit proposée à {@code p}
+     *  (Piège « When … » : ne PAS appeler settle() avant, il passerait la fenêtre). */
+    void untilOffered(int p, CardInstance c) {
+        for (int i = 0; i < 60 && !canUse(p, c); i++) settleOne();
+        assertTrue(canUse(p, c), "jamais proposée : " + c);
+    }
+
     /** Avance (SANS refuser les déclencheurs optionnels, contrairement à {@link #advanceTo}) jusqu'à ce que {@code c} ait un déclencheur à placer. */
     void toTrigger(CardInstance c) {
         for (int i = 0; i < 400; i++) {

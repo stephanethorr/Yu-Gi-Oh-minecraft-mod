@@ -51,6 +51,7 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(82301904L, 3), "Chaos Emperor Dragon interdit (IOC)");
             assertEquals(1, c.banlist().maxCopies(23557835L, 3), "Dimension Fusion limitée (IOC)");
             assertEquals(2, c.banlist().maxCopies(98045062L, 3), "Enemy Controller semi-limitée (AST)");
+            assertEquals(1, c.banlist().maxCopies(87910978L, 3), "Brain Control limitée (TLM)");
         }
     }
 

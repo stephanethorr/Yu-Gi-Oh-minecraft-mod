@@ -40,7 +40,7 @@ final class SodScriptsE {
     }
 
     private static List<CardInstance> myFaceUpWater(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && ctx.attribute(m) == Attribute.WATER).toList();
+        return ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && ctx.hasAttribute(m, Attribute.WATER)).toList();
     }
 
     static void register(CardScriptRegistry r) {
@@ -96,7 +96,7 @@ final class SodScriptsE {
                     List<CardInstance> doomed = myFaceUpWater(ctx);
                     if (doomed.isEmpty()) return;
                     List<CardInstance> hand = ctx.state().player(ctx.controller()).hand().stream()
-                            .filter(c -> c.data.isMonster() && ctx.attribute(c) == Attribute.WATER && ctx.canBeSpecialSummoned(c)).toList();
+                            .filter(c -> c.data.isMonster() && ctx.hasAttribute(c, Attribute.WATER) && ctx.canBeSpecialSummoned(c)).toList();
                     List<CardInstance> chosen = ctx.select("ygocraft.select.special_summon_any", hand, 0, doomed.size());
                     BattlePosition pos = chosen.isEmpty() ? null : ctx.choosePosition(chosen.getFirst());
                     int destroyed = 0;
@@ -109,10 +109,10 @@ final class SodScriptsE {
 
         // Unshaven Angler — When Tribute Summoning a WATER monster, you can treat this 1 monster as 2 Tributes.
         add(r, SimpleScript.of(92084010L, EffectDefinition.builder("double", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.attribute(summoned) == Attribute.WATER).build()));
+                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.hasAttribute(summoned, Attribute.WATER)).build()));
 
         // The Trojan Horse — When Tribute Summoning an EARTH monster, you can treat this 1 monster as 2 Tributes.
         add(r, SimpleScript.of(38479725L, EffectDefinition.builder("double", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.attribute(summoned) == Attribute.EARTH).build()));
+                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.hasAttribute(summoned, Attribute.EARTH)).build()));
     }
 }

@@ -58,7 +58,7 @@ final class FetScriptsE {
 
     private static List<CardInstance> hexOptions(EffectContext ctx, Attribute attribute) {
         return ctx.state().player(ctx.controller()).extraDeck().stream()
-                .filter(f -> f.data.isMonster() && f.data.monster().frame() == MonsterFrame.FUSION && ctx.attribute(f) == attribute
+                .filter(f -> f.data.isMonster() && f.data.monster().frame() == MonsterFrame.FUSION && ctx.hasAttribute(f, attribute)
                         && hexMaterials(ctx, f.data) != null).toList();   // Invocation hors procédure : specialSummonFromExtra vérifie le reste
     }
 
@@ -80,11 +80,11 @@ final class FetScriptsE {
     static void register(CardScriptRegistry r) {
         // Whirlwind Prodigy — When Tribute Summoning a WIND monster, you can treat this 1 monster as 2 Tributes.
         add(r, SimpleScript.of(15090429L, EffectDefinition.builder("double", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.attribute(summoned) == Attribute.WIND).build()));
+                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.hasAttribute(summoned, Attribute.WIND)).build()));
 
         // Flame Ruler — This card can be treated as 2 Tributes for the Tribute Summon of a FIRE monster.
         add(r, SimpleScript.of(41089128L, EffectDefinition.builder("double", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.attribute(summoned) == Attribute.FIRE).build()));
+                .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.hasAttribute(summoned, Attribute.FIRE)).build()));
 
         // Behemoth the King of All Animals — This card can be Normal Summoned or Set with 1 Tribute. In that case, the original
         // ATK of this card becomes 2000. When this card is Tribute Summoned, you can return from your Graveyard to the owner's

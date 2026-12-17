@@ -58,7 +58,7 @@ final class SodScriptsF {
                     int p = ctx.opponent();
                     List<CardInstance> pool = new ArrayList<>(ctx.state().player(p).hand());
                     pool.addAll(ctx.state().player(p).deck());
-                    List<CardInstance> ok = pool.stream().filter(c -> c.data.isMonster() && ctx.attribute(c) == att && ctx.race(c) == race).toList();
+                    List<CardInstance> ok = pool.stream().filter(c -> c.data.isMonster() && ctx.hasAttribute(c, att) && ctx.race(c) == race).toList();
                     ctx.selectRevealed(p, "ygocraft.select.send_to_graveyard", ok, 1, 1).forEach(ctx::sendToGraveyard);
                 }).build()));
 

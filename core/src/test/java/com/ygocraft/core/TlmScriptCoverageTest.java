@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de TLM (Magies, Pièges, monstres à effet) ont un script. */
 class TlmScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 20;    // à baisser à chaque lot (0 = extension finie)
+    static final int STILL_TO_SCRIPT = 0;    // à baisser à chaque lot (0 = extension finie)
 
     @Test
     void everyTlmEffectCardHasAScript() throws Exception {

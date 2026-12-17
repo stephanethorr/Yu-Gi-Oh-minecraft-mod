@@ -92,7 +92,7 @@ final class FetScriptsA {
                 .cost(EffectParts.Cost.chooseSet("ygocraft.select.tribute",
                         ctx -> ctx.state().player(ctx.controller()).monsters().stream().filter(c -> BURST.contains(ctx.attribute(c))).toList(), 4,
                         ctx -> BURST.stream().allMatch(a -> ctx.state().player(ctx.controller()).monsters().stream()
-                                .anyMatch(c -> ctx.attribute(c) == a && ctx.canBeTributed(c))),
+                                .anyMatch(c -> ctx.hasAttribute(c, a) && ctx.canBeTributed(c))),
                         (ctx, chosen) -> chosen.stream().map(ctx::attribute).distinct().count() == 4,
                         (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                 .threatensMonsters(MonsterThreat.ANY_MONSTER).threatensTraps((ctx, p) -> p == ctx.opponent())

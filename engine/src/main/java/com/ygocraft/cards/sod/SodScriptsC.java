@@ -28,7 +28,7 @@ public final class SodScriptsC {
 
     /** Un monstre face recto de cet Attribut est sur le Terrain ({@code except} exclu). */
     public static boolean attributeOnField(EffectContext ctx, Attribute a, CardInstance except) {
-        return ctx.state().monstersOnField().stream().anyMatch(m -> m != except && m.isFaceUp() && ctx.attribute(m) == a);
+        return ctx.state().monstersOnField().stream().anyMatch(m -> m != except && m.isFaceUp() && ctx.hasAttribute(m, a));
     }
 
     /** Monstre adverse du combat en cours de {@code c}, sinon null. */
@@ -62,12 +62,12 @@ public final class SodScriptsC {
         add(r, new SimpleScript(67934141L, List.of(
                 EffectDefinition.builder("scaling", EffectType.CONTINUOUS).scalingAura(Filters.self(),
                         ctx -> 1000 * (int) ctx.state().monstersOnField().stream()
-                                .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.attribute(m) == Attribute.FIRE).count(), ctx -> 0).build(),
+                                .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.hasAttribute(m, Attribute.FIRE)).count(), ctx -> 0).build(),
                 EffectDefinition.builder("burn", EffectType.IGNITION).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
                         .condition(ctx -> faceUp(ctx.source()))
                         .cost(EffectParts.Cost.choose("ygocraft.select.send_to_graveyard",
                                 ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                                        .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.attribute(m) == Attribute.FIRE).toList(), 1,
+                                        .filter(m -> m != ctx.source() && m.isFaceUp() && ctx.hasAttribute(m, Attribute.FIRE)).toList(), 1,
                                 (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)).build())));
 
@@ -75,7 +75,7 @@ public final class SodScriptsC {
         add(r, SimpleScript.of(64751286L, EffectDefinition.builder("scaling", EffectType.CONTINUOUS)
                 .scalingAura(Filters.self(), ctx -> {
                     CardInstance foe = battleFoe(ctx, ctx.source());
-                    return foe != null && foe.isFaceUp() && ctx.attribute(foe) == Attribute.LIGHT
+                    return foe != null && foe.isFaceUp() && ctx.hasAttribute(foe, Attribute.LIGHT)
                             && ctx.state().battleStep() == BattleStep.DAMAGE ? 1000 : 0;
                 }, ctx -> 0).build()));
 
