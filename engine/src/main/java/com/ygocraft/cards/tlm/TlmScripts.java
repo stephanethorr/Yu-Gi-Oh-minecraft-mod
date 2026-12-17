@@ -15,6 +15,7 @@ public final class TlmScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         TlmScriptsA.register(r);
+        TlmScriptsB.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

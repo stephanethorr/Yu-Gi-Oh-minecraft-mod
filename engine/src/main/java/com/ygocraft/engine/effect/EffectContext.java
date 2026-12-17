@@ -120,6 +120,8 @@ public interface EffectContext {
     List<CardInstance> fusionMaterialsOf(CardInstance fusion);
     /** Prend le contrôle de {@code monster} tant que la carte source est sur le Terrain. */
     boolean takeControlWhileOnField(CardInstance monster);
+    /** Prend le contrôle de {@code monster} tant que la carte source est face recto sur le Terrain (Charmers). */
+    boolean takeControlWhileFaceUp(CardInstance monster);
     /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */
     boolean tributesAllowed();
     /** Ce monstre peut-il être Sacrifié par un coût ou un effet (Mask of Restrict, Archfiend's Roar) ? */

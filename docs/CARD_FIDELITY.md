@@ -1021,7 +1021,7 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 - **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
 - **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
 
-### The Lost Millennium — 16/54 (24m, en cours)
+### The Lost Millennium — 26/54 (24m, en cours)
 
 Lot A (`TlmBatchATest`) : uniquement des primitives existantes ; `TlmScriptsA.hide()` = « Once per turn, flip this card
 into face-down Defense Position » (Moai, Guardian Statue, Medusa Worm ; à réutiliser pour Mid Shield Gardna).
@@ -1031,3 +1031,15 @@ into face-down Defense Position » (Moai, Guardian Statue, Medusa Worm ; à réu
 | Contre-Piège sur l'activation d'une carte Continue adverse (`TlmScriptsA.counterContinuous`) | Spell-Stopping Statute, Royal Surrender |
 | Aucun dommage de combat le reste du tour après destruction (`restrictThisTurn(CONTROLLER_TAKES_NO_BATTLE_DAMAGE)`) | Winged Kuriboh |
 | Invocation Spéciale seulement par Sacrifice d'un monstre nommé (`summonProcedure`) | Master Monk |
+
+Lot B (`TlmBatchBTest`) :
+
+| Mécanique | Cartes |
+|---|---|
+| Contrôle tant que la source est face recto sur le Terrain (`ctx.takeControlWhileFaceUp`, rendu par `checkStateBased`) | Aussa, Wynn (sans cible), Eria, Hiita (ciblent) |
+| « If this card attacks », pas de Magie/Piège adverse jusqu'à la fin du Damage Step (`TlmScriptsB.gearLock`) | Ancient Gear Soldier, Ancient Gear Beast, Ancient Gear Golem |
+| Contrôle jusqu'à la End Phase (`takeControl(…, END_OF_TURN)`) ; cible « qui peut être Invoquée Normalement » (`ctx.canBeNormalSummonedOrSet`) | Brain Control, Reshef the Dark Being (coût : défausser 1 Magie) |
+| Effets annulés d'un monstre détruit par lui au combat (`NEGATE_BATTLE_VICTIMS`) | Ancient Gear Beast |
+
+Écart connu (lot B) : `gearLock` bloque aussi les effets des Magies/Pièges déjà face recto (le texte ne vise que les
+activations de cartes).

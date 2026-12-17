@@ -76,6 +76,7 @@ Lis `CLAUDE.md` en entier (court).
 - Excavation : `ctx.excavate(joueur, n)` / `ctx.excavateUntil(joueur, filtre)` (montrent les cartes ; à appeler APRÈS les `select`, voir Monster Gate / Enchanting Fitting Room dans `AstScriptsK`).
 - Règles moteur à drapeau (une `RestrictionKind` par règle, jamais un test sur le nom d'une carte) : `DOUBLE_TRIBUTE`, `BATTLE_VICTIMS_SHUFFLED_INTO_DECK`, `NEGATE_GRAVEYARD_EFFECTS`, `DOES_NOT_NEGATE_OWN_TRAPS`, substitut de Fusion = `MaterialRules.substitute` (d'après le texte).
 - Nouvelle extension, fin de lot : vérifier avec `ids absents` : `grep -o '[0-9]\+L' docs/worklists/<set>.md | sort -u` contre `grep -rho '[0-9]\+L' engine/.../cards/<set>/`.
+- Vol de monstre : `takeControl(m, Until.END_OF_TURN)` (jusqu'à la End Phase), `takeControlWhileOnField` (Équipement), `takeControlWhileFaceUp` (Charmers) ; « qui peut être Invoqué Normalement » : `ctx.canBeNormalSummonedOrSet`. « If this card attacks, no Spell/Trap » : `TlmScriptsB.gearLock()`.
 - Coût « Pay N LP » : `EffectParts.Cost.payLp(n)` (ne plus recopier de `payLp` privé). « This turn, X » : `ctx.restrictThisTurn(kind, filtre)` (filtre testé avec le contexte de la carte source,
   même partie) : dommages annulés (`CONTROLLER_TAKES_NO_DAMAGE_FROM`), attaques directes (`CANNOT_BE_ATTACKED` sur ses monstres), annulation (`NEGATE_EFFECTS_THIS_TURN`).
 - « The turn player can/must … » : maillon du contrôleur, mais `ctx.select(joueurDuTour, …)` / `chooseOption(joueurDuTour, …)` (modèle : `SodScriptsE` Two-Man Cell, `SodScriptsF` Ectoplasmer).
@@ -141,7 +142,8 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 ## 7. Astuces apprises (session 2026-12-16)
 
 - Sans Gradle (cloud ou Windows) : `tools/local-test.sh --select-class <classe>` (en-tête du script : apt JDK 25 + junit5, ou sous Windows
-  rien à régler : jars de `~/.m2` trouvés seuls ; ~10 s ; `--scan-classpath` = tout, ~25 min, en arrière-plan). Outil worklist sans Gradle :
+  rien à régler : jars de `~/.m2` trouvés seuls ; ~10 s ; `--scan-classpath` = tout, ~25 min, en arrière-plan).
+  Gson récent téléchargé seul dans `~/.m2` (celui de Gradle, 2.10, ne compile pas `RarityDataTest`). Outil worklist sans Gradle :
   compiler `tools/src` avec javac puis `java com.ygocraft.tools.ScriptWorklist --set XXX --scaffold`. Supprimer le bloc de commentaires du squelette.
 - Les noms de cartes se vérifient dans `docs/worklists/<set>.md` (identifiant + texte) ; les cartes déjà scriptées se trouvent en
   cherchant l'identifiant `123L` dans `engine/src/main/java/com/ygocraft/cards`.

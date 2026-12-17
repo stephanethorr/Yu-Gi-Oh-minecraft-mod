@@ -1693,13 +1693,14 @@ public final class DuelEngine {
         }
         int attackerUid = pendingAttack[0], targetUid = pendingAttack[1], oppCount = pendingAttack[2];
         CardInstance atk = state.card(attackerUid);
-        if (atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != state.turnPlayer() || !atk.position().isAttack()) {
-            backToBattleStep();                                          // l'attaquant n'est plus là : plus d'attaque
+        if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || atk.controller() != state.turnPlayer() || !atk.position().isAttack()) {
+            backToBattleStep();                                          // l'attaquant n'est plus là (null : renvoyé dans le Deck) : plus d'attaque
             return;
         }
         int now = state.player(DuelState.opponentOf(atk.controller())).monsters().size();
         CardInstance def = targetUid == Action.DeclareAttack.DIRECT ? null : state.card(targetUid);
-        boolean targetGone = def != null && (def.zone() != ZoneType.MONSTER_ZONE || def.controller() == atk.controller());
+        boolean targetGone = targetUid != Action.DeclareAttack.DIRECT
+                && (def == null || def.zone() != ZoneType.MONSTER_ZONE || def.controller() == atk.controller());
         if (now != oppCount || targetGone) {
             replayAttacker = attackerUid;
             events.add(new DuelEvent.AttackReplay(attackerUid));
@@ -2746,14 +2747,7 @@ public final class DuelEngine {
         leftFieldController.put(c, c.controller());
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
-        Object[] link = controlLinks.remove(c.uid);                      // Dark Necrofear : le contrôle revient
-        if (link != null) {
-            CardInstance m = (CardInstance) link[0];
-            controlEnded(m);
-            int was = m.controller();
-            if (m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == (int) link[1] && was != (int) link[2] && state.switchControl(m, (int) link[2]))
-                events.add(new DuelEvent.ControlChanged(m.uid, was, (int) link[2]));
-        }
+        releaseControl(c.uid);                                           // Dark Necrofear : le contrôle revient
         lingering.remove(c.uid);
         // un monstre Xyz qui quitte le terrain : ses unités de matériel vont au Cimetière
         for (CardInstance u : c.overlayUnits()) moveCard(u, ZoneType.GRAVEYARD, -1);
@@ -2762,6 +2756,17 @@ public final class DuelEngine {
             CardInstance m = state.card(eq[0]);
             if (m != null && m.zone() == ZoneType.MONSTER_ZONE) m.addStatModifier(-eq[1], -eq[2]);
         }
+    }
+
+    /** Fin d'un contrôle lié à la carte source {@code sourceUid} : le monstre revient à son ancien contrôleur. */
+    private void releaseControl(int sourceUid) {
+        Object[] link = controlLinks.remove(sourceUid);
+        if (link == null) return;
+        CardInstance m = (CardInstance) link[0];
+        controlEnded(m);
+        int was = m.controller();
+        if (m.zone() == ZoneType.MONSTER_ZONE && m.incarnation() == (int) link[1] && was != (int) link[2] && state.switchControl(m, (int) link[2]))
+            events.add(new DuelEvent.ControlChanged(m.uid, was, (int) link[2]));
     }
 
     private void changeLp(int player, int delta) {
@@ -3066,6 +3071,10 @@ public final class DuelEngine {
                     moveCard(m, ZoneType.GRAVEYARD, -1);
                 }
             }
+        }
+        for (Map.Entry<Integer, Object[]> en : List.copyOf(controlLinks.entrySet())) {     // Charmers : « while face-up »
+            CardInstance src = state.card(en.getKey());
+            if (en.getValue().length > 3 && (src == null || !src.zone().isOnField() || !src.isFaceUp())) releaseControl(en.getKey());
         }
         enforceBrainwashing();
         enforceRivalry();
@@ -3776,6 +3785,12 @@ public final class DuelEngine {
             int was = monster.controller();
             if (was == controller || !source.zone().isOnField() || !takeControl(monster, null)) return false;
             controlLinks.put(source.uid, new Object[]{monster, monster.incarnation(), was});
+            return true;
+        }
+
+        @Override public boolean takeControlWhileFaceUp(CardInstance monster) {
+            if (!source.isFaceUp() || !takeControlWhileOnField(monster)) return false;
+            controlLinks.put(source.uid, new Object[]{monster, monster.incarnation(), controlLinks.get(source.uid)[2], true});
             return true;
         }
 
