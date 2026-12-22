@@ -7,9 +7,9 @@
 - [x] Lot B : Monde Ténébreux, Water Dragon, Boss Rush, Magies / Pièges
 - [x] Lot C : Wildheart, Familiar-Possessed, Infernal Incinerator, Dark Deal… et les 7 Fusions
 - [x] `CARD_FIDELITY.md` (section à la fin), liste conseillée relue (Pot of Avarice semi-limitée)
-- [ ] CI verte sur `agent/een`
+- [x] CI verte sur `agent/een` (commit 217e1d1, run 51162966164)
 
-**Prêt à fusionner : PAS ENCORE (CI en attente).**
+**PRÊT À FUSIONNER** : 55 cartes sur 55, CI verte (seul ce fichier a changé depuis).
 
 ## À faire par l'agent chef à la fusion
 
