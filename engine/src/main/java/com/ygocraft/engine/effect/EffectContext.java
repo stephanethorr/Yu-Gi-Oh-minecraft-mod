@@ -436,6 +436,9 @@ public interface EffectContext {
      * et auras déjà en place sont effacées pour ce tour, celles appliquées ensuite s'ajoutent.
      */
     void setFinalAtkThisTurn(CardInstance c, int value);
+
+    /** Comme {@link #setFinalAtkThisTurn}, mais tant que la source reste face recto (Mokey Mokey Smackdown). */
+    void setFinalAtkWhileSourceFaceUp(CardInstance c, int value);
     /** Même chose pour la DEF (« DEF becomes 0 » : Micro Ray, Catnipped Kitty). */
     void setFinalDefThisTurn(CardInstance c, int value);
 

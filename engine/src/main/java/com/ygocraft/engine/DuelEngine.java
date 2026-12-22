@@ -103,7 +103,8 @@ public final class DuelEngine {
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     /** « ATK/DEF devient N ce tour » : ce qui s'appliquait déjà (modifications {@code mods}, auras {@code sources}) ne compte plus. */
-    private record FinalStat(int incarnation, int turn, int value, int permanent, Set<Object> mods, Set<List<Integer>> sources) {}
+    private record FinalStat(int incarnation, int turn, int value, int permanent, Set<Object> mods, Set<List<Integer>> sources,
+                             CardInstance anchor, int anchorIncarnation) {}
     private final Map<Integer, FinalStat> finalAtk = new HashMap<>(), finalDef = new HashMap<>();
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
@@ -3219,16 +3220,28 @@ public final class DuelEngine {
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
-                    && !ignoresTrapRule((CardInstance) f[3], target, kind)) n++;
+                    && !ignoresTrapRule((CardInstance) f[3], target, kind)
+                    && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != kind || effectsNegated(src)) continue;   // (annulation coûteuse : lue en dernier)
                 if (src.data.isTrap() && !PLAYER_PROTECTIONS.contains(kind) && ignoresTraps(target)) continue;     // Wildheart
-                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)) n++;
+                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)
+                        && !ignoresSpellRule(src, src.controller(), target, kind)) n++;
             }
         }
         return n;
+    }
+
+    private static final Set<EffectParts.RestrictionKind> IMMUNITIES = java.util.EnumSet.of(
+            EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS,
+            EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
+
+    /** Horus LV6… : la règle d'une Magie (Swords of Revealing Light…) ne concerne pas un monstre insensible aux Magies. */
+    private boolean ignoresSpellRule(CardInstance spell, int spellController, CardInstance target, EffectParts.RestrictionKind kind) {
+        return spell != null && spell.data.isSpell() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
+                && !IMMUNITIES.contains(kind) && !PLAYER_PROTECTIONS.contains(kind) && ignoresSpell(spell, spellController, target);
     }
 
     /** Tenkabito Shien : la règle d'un Piège (Gravity Bind…) ne concerne pas un monstre insensible aux Pièges. */
@@ -3548,7 +3561,8 @@ public final class DuelEngine {
     private FinalStat finalStat(CardInstance c, boolean atk) {
         FinalStat f = (atk ? finalAtk : finalDef).get(c.uid);
         return f != null && f.incarnation() == c.incarnation() && f.turn() == state.turnNumber()
-                && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() ? f : null;
+                && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
+                && (f.anchor() == null || f.anchor().incarnation() == f.anchorIncarnation() && f.anchor().zone().isOnField() && f.anchor().isFaceUp()) ? f : null;
     }
 
     private int withFinal(CardInstance c, FinalStat f, boolean atk) {
@@ -3566,13 +3580,15 @@ public final class DuelEngine {
         return sum;
     }
 
-    private void setFinal(CardInstance c, int value, boolean atk) {
+    private void setFinal(CardInstance c, int value, boolean atk) { setFinal(c, value, atk, null); }
+
+    private void setFinal(CardInstance c, int value, boolean atk, CardInstance anchor) {
         Set<Object> mods = new HashSet<>(tempMods);
         mods.addAll(equipBonus.values());
         Set<List<Integer>> sources = new HashSet<>();
         for (CardInstance s : state.allCards()) if (s.zone().isOnField() && s.isFaceUp()) sources.add(List.of(s.uid, s.incarnation()));
         (atk ? finalAtk : finalDef).put(c.uid, new FinalStat(c.incarnation(), state.turnNumber(), value,
-                (atk ? c.atkModifier() : c.defModifier()) - datedMods(c, atk, null), mods, sources));
+                (atk ? c.atkModifier() : c.defModifier()) - datedMods(c, atk, null), mods, sources, anchor, anchor == null ? 0 : anchor.incarnation()));
     }
 
     /** Cat's Ear Tribe : pendant le Damage Step du tour de {@code c}, son ATK d'origine vaut 200 contre ce monstre. */
@@ -5101,6 +5117,12 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
             setFinal(c, value, true);
+        }
+
+        @Override public void setFinalAtkWhileSourceFaceUp(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            setFinal(c, value, true, source());
         }
 
         @Override public void setFinalDefThisTurn(CardInstance c, int value) {

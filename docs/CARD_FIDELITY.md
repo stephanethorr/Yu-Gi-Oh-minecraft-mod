@@ -1127,7 +1127,4 @@ control ».
 - **D.D. Guide** : la carte à bannir est choisie à la résolution (EDOPro la cible).
 - **Disciple of the Forbidden Spell** : les Attributs déclarés ne sont pas affichés en permanence sur la carte.
 - **Silent Insect** l'emporte toujours sur Skill Drain, comme Jinzo ici ; EDOPro dépend de l'ordre d'arrivée.
-- **Tenkabito Shien** : les monstres insensibles aux **Magies** des extensions passées (Torpedo Fish…) subissent encore les
-  interdictions continues des Magies (Swords of Revealing Light) ; `ignoresTrapRule` montre comment l'étendre.
-- **Hero Kid** : une seule position pour toutes les copies Invoquées.
 - **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.

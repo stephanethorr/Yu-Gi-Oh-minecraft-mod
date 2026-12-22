@@ -132,8 +132,8 @@ final class RdsScriptsG {
         // Mokey Mokey Smackdown — While a face-up "Mokey Mokey" is on your side of the field, if a Fairy-Type monster on your side
         // of the field is destroyed, the ATK of each "Mokey Mokey" on your side of the field becomes 3000 until the end of this
         // turn. (EDOPro : effet continu sans chaîne, SET_ATTACK de terrain sur chaque Mokey Mokey face recto tant que la carte
-        // reste face recto ce tour-ci ; Fée face recto de VOTRE côté au moment de sa destruction. shortcut: l'aura remplace
-        // l'ATK imprimée (300) et garde tous les modificateurs, EDOPro efface ceux posés avant ; à revoir si une carte le demande)
+        // reste face recto ce tour-ci ; Fée face recto de VOTRE côté au moment de sa destruction. L'aura sert aux Mokey Mokey
+        // arrivés après.)
         add(r, new SimpleScript(1965724L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("smackdown", EffectType.CONTINUOUS)
                         .onEvent((ctx, e) -> {
@@ -142,7 +142,10 @@ final class RdsScriptsG {
                                     && ctx.controllerWhenItLeftTheField(ctx.state().card(d.uid())) == ctx.controller()
                                     && ctx.wasFaceUpWhenItLeftTheField(ctx.state().card(d.uid()))
                                     && ctx.state().card(d.uid()).data.monster().race() == MonsterRace.FAIRY)
-                                ctx.markUsedThisTurn("smackdown");
+                                {
+                                    ctx.markUsedThisTurn("smackdown");
+                                    mokeys(ctx).forEach(m -> ctx.setFinalAtkWhileSourceFaceUp(m, 3000));      // « becomes » : efface les modificateurs
+                                }
                         })
                         .scalingAura((ctx, c) -> c.controller() == ctx.controller() && c.isFaceUp() && Filters.hasName(c, "Mokey Mokey"),
                                 ctx -> ctx.usedThisTurn("smackdown") ? 3000 - 300 : 0, ctx -> 0).build())));
