@@ -15,6 +15,8 @@ public final class EenScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         EenScriptsA.register(r);
+        EenScriptsB.register(r);
+        EenScriptsC.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

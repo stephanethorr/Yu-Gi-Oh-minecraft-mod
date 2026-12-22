@@ -894,5 +894,8 @@
   "ygocraft.select.discard_one": "Choose the card to discard",
   "ygocraft.ui.action.activate.shift": "Rearrange",
   "ygocraft.ui.action.activate.blast": "Change position",
-  "ygocraft.ui.marker.shown_counter": "Counters: %s"
+  "ygocraft.ui.marker.shown_counter": "Counters: %s",
+  "ygocraft.select.union_holder": "Choose the monster to equip",
+  "ygocraft.select.possess_materials": "Choose the Charmer and the other monster to send to the Graveyard (none: give up)",
+  "ygocraft.ui.action.special_summon_deck": "From the Deck"
 }

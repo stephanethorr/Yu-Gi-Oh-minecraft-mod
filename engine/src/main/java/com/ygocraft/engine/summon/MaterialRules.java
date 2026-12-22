@@ -26,7 +26,7 @@ public final class MaterialRules {
         java.util.List<Long> need = new ArrayList<>(named);
         int substitutes = 0, real = 0;
         for (CardData m : materials) {
-            if (substitute(m)) substitutes++;
+            if (substitute(m, fusion)) substitutes++;
             else if (need.remove(Long.valueOf(m.id()))) real++;
             else return false;
         }
@@ -39,13 +39,18 @@ public final class MaterialRules {
                 || m.text().contains("substitute this card for any 1 Fusion Material"));   // Hex-Sealed Fusion
     }
 
+    /** … et {@code fusion} l'accepte : pas « can only be conducted / done with the above Fusion Material(s) » (Cyber Blader, Dark Balter). */
+    public static boolean substitute(CardData m, CardData fusion) {
+        return substitute(m) && !fusion.text().matches("(?s).*Fusion Summon of this (card|monster) can only be (conducted|done) with the above.*");
+    }
+
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (need.isEmpty()) return false;
         int spare = 0;
-        for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c)) spare++;
+        for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c, fusion)) spare++;
         return need.size() <= spare && need.size() < fusion.monster().namedMaterials().size();
     }
 

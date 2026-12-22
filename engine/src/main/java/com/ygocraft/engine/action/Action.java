@@ -77,6 +77,8 @@ public sealed interface Action {
      * contrôlés). La mécanique est déduite du cadre de la carte. {@code zone} = case voulue ou {@link #ANY_ZONE}.
      */
     record ProcedureSummon(int extraUid, List<Integer> materialUids, int zone) implements Action {
+        /** {@code extraUid} : « un monstre de mon Deck » (Familiar-Possessed) ; le moteur demande lequel, puis ses matériels. */
+        public static final int FROM_DECK = -1;
         public ProcedureSummon { materialUids = List.copyOf(materialUids); }
     }
 

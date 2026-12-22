@@ -998,6 +998,9 @@ public final class DuelScreen extends Screen {
                 if (c.position() == BattlePosition.FACE_DOWN_DEFENSE)
                     acts.add(action("ygocraft.ui.action.flip", () -> send(new Action.FlipSummon(c.uid()))));
                 else acts.add(action("ygocraft.ui.action.position", () -> send(new Action.ChangePosition(c.uid()))));
+                if (c.faceUp() && ClientCardData.charmer(c.cardId()))        // Familiar-Possessed du Deck : le serveur demande lequel
+                    acts.add(action("ygocraft.ui.action.special_summon_deck",
+                            () -> send(new Action.ProcedureSummon(Action.ProcedureSummon.FROM_DECK, List.of(), Action.ANY_ZONE))));
             }
             if (c.zone() == ZoneType.MONSTER_ZONE && phase.startsWith("BATTLE") && c.position() == BattlePosition.FACE_UP_ATTACK)
                 acts.add(action("ygocraft.ui.action.attack", () -> beginAttack(c.uid(), v, me)));
@@ -1323,7 +1326,9 @@ public final class DuelScreen extends Screen {
         if (!procedure || p == null || p.kind() != PromptKind.OPEN || !v.phase().startsWith("MAIN")) return;   // simple consultation
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer() && (c.faceUp() || contact)) mine.add(c.uid());
+            if (c.controller() == duel.bottomPlayer() && (c.zone() == ZoneType.MONSTER_ZONE && (c.faceUp() || contact)
+                    || contact && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp() && info(c.cardId()) != null && info(c.cardId()).isMonster()))
+                mine.add(c.uid());                                          // une Union équipée compte (W-Wing Catapult)
         if (mine.isEmpty()) return;
         beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);

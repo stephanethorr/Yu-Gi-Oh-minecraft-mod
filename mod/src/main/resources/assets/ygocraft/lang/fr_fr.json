@@ -894,5 +894,8 @@
   "ygocraft.select.discard_one": "Choisissez la carte à défausser",
   "ygocraft.ui.action.activate.shift": "Réarranger",
   "ygocraft.ui.action.activate.blast": "Changer position",
-  "ygocraft.ui.marker.shown_counter": "Compteurs : %s"
+  "ygocraft.ui.marker.shown_counter": "Compteurs : %s",
+  "ygocraft.select.union_holder": "Choisissez le monstre à équiper",
+  "ygocraft.select.possess_materials": "Choisissez la Charmeuse et l'autre monstre à envoyer au Cimetière (aucun : renoncer)",
+  "ygocraft.ui.action.special_summon_deck": "Depuis le Deck"
 }

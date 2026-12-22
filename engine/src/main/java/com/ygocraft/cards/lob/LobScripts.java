@@ -220,7 +220,7 @@ public final class LobScripts {
         if (options.isEmpty()) return;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         List<CardInstance> pool = materialPool(ctx).stream()
-                .filter(c -> fusion.data.monster().namedMaterials().contains(c.data.id()) || com.ygocraft.engine.summon.MaterialRules.substitute(c.data)).toList();
+                .filter(c -> fusion.data.monster().namedMaterials().contains(c.data.id()) || com.ygocraft.engine.summon.MaterialRules.substitute(c.data, fusion.data)).toList();
         int n = fusion.data.monster().namedMaterials().size();
         List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
@@ -230,6 +230,7 @@ public final class LobScripts {
 
     /** Monstres Fusion de l'Extra Deck dont les matériels nommés sont tous disponibles (main + Terrain). */
     private static List<CardInstance> fusionOptions(EffectContext ctx) {
+        if (ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return List.of();   // Non-Fusion Area
         List<CardInstance> pool = materialPool(ctx);
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {

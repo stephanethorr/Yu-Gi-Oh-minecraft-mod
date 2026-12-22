@@ -444,6 +444,21 @@ public interface EffectContext {
      */
     void allowAttackAgain(CardInstance c);
 
+    /** Ce monstre peut attaquer {@code times} fois en tout pendant ce tour (Feather Shot). */
+    void allowAttacks(CardInstance c, int times);
+
+    /** La prochaine attaque déclarée ce tour-ci est annulée (Hero Barrier). */
+    void negateNextAttackThisTurn();
+
+    /** L'effet de {@code link} devient {@code effect}, sans cible, résolu avec le contrôleur de ce maillon (Dark Deal). */
+    void replaceEffect(com.ygocraft.engine.chain.ChainLink link, EffectParts.Resolution effect);
+
+    /** {@code material}, dans votre Cimetière, a servi à l'Invocation Fusion de {@code fusion}, qui vient de quitter le Terrain (Branch!). */
+    boolean wasFusionMaterialOf(CardInstance material, CardInstance fusion);
+
+    /** Ce joueur a déjà Invoqué un monstre ce tour-ci, de n'importe quelle façon (pas une Pose). */
+    boolean hasSummonedThisTurn(int player);
+
     /**
      * « A, then B » quand B demande un choix qui dépend de A (Helping Robo for Combat : piocher, puis remettre une carte de
      * la main) : {@code next} est résolu juste après cette résolution, comme sa suite (ses choix sont posés à ce moment).
@@ -498,6 +513,9 @@ public interface EffectContext {
 
     /** {@code holder} peut-il recevoir cette Union maintenant (face recto, même contrôleur, règle « 1 Union par monstre ») ? */
     boolean canUnionEquipTo(CardInstance union, CardInstance holder);
+
+    /** {@code holder} serait une cible correcte de l'effet d'équipement de cette Union, où qu'elle soit (Roll Out!). */
+    boolean unionAccepts(CardInstance union, CardInstance holder);
 
     /** Carte équipée par son effet d'Union (ou par Formation Union) et toujours équipée ? */
     boolean isUnionEquipped(CardInstance c);

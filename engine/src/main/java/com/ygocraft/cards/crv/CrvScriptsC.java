@@ -45,6 +45,7 @@ public final class CrvScriptsC {
 
     /** Monstres Fusion de l'Extra Deck du filtre {@code kind} dont les Matériels nommés sont disponibles. */
     private static List<CardInstance> fusionOptions(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
+        if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();                 // Non-Fusion Area
         List<com.ygocraft.engine.card.CardData> pool = materialPool(ctx, fieldOrGrave).stream().map(c -> c.data).toList();
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && MaterialRules.fusionPossible(f.data, pool)).toList();
@@ -60,7 +61,7 @@ public final class CrvScriptsC {
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         List<Long> named = fusion.data.monster().namedMaterials();
         List<CardInstance> pool = materialPool(ctx, fieldOrGrave).stream()
-                .filter(c -> named.contains(c.data.id()) || MaterialRules.substitute(c.data)).toList();
+                .filter(c -> named.contains(c.data.id()) || MaterialRules.substitute(c.data, fusion.data)).toList();
         List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, named.size(), named.size());
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         boolean ok = fieldOrGrave ? ctx.fusionSummonBanishingFromFieldOrGraveyard(fusion, mats) : ctx.fusionSummon(fusion, mats);
