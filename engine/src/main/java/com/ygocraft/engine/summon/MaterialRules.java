@@ -24,12 +24,12 @@ public final class MaterialRules {
         List<Long> named = fusion.monster().namedMaterials();
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         MonsterRace any = genericRace(fusion);
-        if (any == null) return namedFusion(named, materials, false);
+        if (any == null) return namedFusion(fusion, materials, false);
         for (int i = 0; i < materials.size(); i++) {               // le matériel générique : chaque monstre du Type est essayé
             if (materials.get(i).monster().race() != any) continue;
             List<CardData> others = new ArrayList<>(materials);
             others.remove(i);
-            if (namedFusion(named, others, true)) return true;
+            if (namedFusion(fusion, others, true)) return true;
         }
         return false;
     }
@@ -49,15 +49,15 @@ public final class MaterialRules {
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
-        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m) || m.monster().race() == genericRace(fusion));
+        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m) && !exactMaterials(fusion) || m.monster().race() == genericRace(fusion));
     }
 
-    private static boolean namedFusion(List<Long> named, List<CardData> materials, boolean generic) {
+    private static boolean namedFusion(CardData fusion, List<CardData> materials, boolean generic) {
         // « substitute for any 1 Fusion Material » (King of the Swamp) : remplace n'importe quel nom, les autres matériels restent exacts
-        java.util.List<Long> need = new ArrayList<>(named);
+        java.util.List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         int substitutes = 0, real = 0;
         for (CardData m : materials) {
-            if (substitute(m)) substitutes++;
+            if (substitute(m) && !exactMaterials(fusion)) substitutes++;
             else if (need.remove(Long.valueOf(m.id()))) real++;
             else return false;
         }
@@ -70,6 +70,9 @@ public final class MaterialRules {
                 || m.text().contains("substitute this card for any 1 Fusion Material"));   // Hex-Sealed Fusion
     }
 
+    /** « can only be conducted / done with the above Fusion Material Monsters » : aucun substitut (Cyber End Dragon, D.3.S. Frog). */
+    private static boolean exactMaterials(CardData fusion) { return fusion.text().contains("with the above Fusion Material"); }
+
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
@@ -80,7 +83,7 @@ public final class MaterialRules {
             return false;
         }
         int spare = 0;
-        for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c)) spare++;
+        for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c) && !exactMaterials(fusion)) spare++;
         return need.size() <= spare && need.size() < fusion.monster().namedMaterials().size();
     }
 

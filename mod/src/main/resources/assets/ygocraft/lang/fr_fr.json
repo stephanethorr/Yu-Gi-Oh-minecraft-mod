@@ -901,5 +901,6 @@
   "ygocraft.ui.action.activate.blast": "Changer position",
   "ygocraft.ui.marker.shown_counter": "Compteurs : %s",
   "ygocraft.shop.tab.sets": "Extensions",
-  "ygocraft.shop.tab.special": "Spéciales"
+  "ygocraft.shop.tab.special": "Spéciales",
+  "ygocraft.ui.action.activate.princess": "Princesse"
 }

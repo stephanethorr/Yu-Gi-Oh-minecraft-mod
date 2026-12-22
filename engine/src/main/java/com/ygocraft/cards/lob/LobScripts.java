@@ -220,7 +220,7 @@ public final class LobScripts {
         if (options.isEmpty()) return;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
         List<CardInstance> pool = materialPool(ctx).stream()
-                .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, c.data)).toList();
+                .filter(c -> com.ygocraft.engine.summon.MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         int n = com.ygocraft.engine.summon.MaterialRules.fusionCount(fusion.data);
         List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
@@ -234,7 +234,7 @@ public final class LobScripts {
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
             if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION) continue;
-            if (com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, pool.stream().map(c -> c.data).toList())) out.add(f);
+            if (com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, pool.stream().map(ctx::materialData).toList())) out.add(f);
         }
         return out;
     }

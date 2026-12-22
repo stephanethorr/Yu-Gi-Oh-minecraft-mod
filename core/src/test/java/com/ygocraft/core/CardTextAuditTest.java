@@ -134,7 +134,7 @@ class CardTextAuditTest {
         if (!Files.isDirectory(root)) root = Path.of("engine", "src", "main", "java", "com", "ygocraft", "cards");
         List<String> sources = new ArrayList<>();
         try (Stream<Path> s = Files.walk(root)) {
-            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java")).sorted().toList())   // ordre stable (CI)
+            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java") || p.toString().contains("SoiScripts")).sorted().toList())   // ordre stable (CI)
                 sources.add(Files.readString(f).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", ""));
         }
         String all = String.join("\n", sources);
@@ -142,6 +142,8 @@ class CardTextAuditTest {
         Pattern constant = Pattern.compile("\\b([A-Z][A-Z0-9_]+)\\s*=\\s*$");
         for (String src : sources) {
             Matcher m = ID.matcher(src);
+            String scope = src + "\n" + all;                    // aide du même fichier d'abord
+            Map<String, String> bodies = new LinkedHashMap<>();  // aides déjà cherchées pour ce fichier (test 10 fois plus rapide)
             List<Integer> spots = new ArrayList<>();
             List<Long> ids = new ArrayList<>();
             while (m.find()) {                                  // un id comparé dans un script (« id() == 50045299L ») ne coupe pas
@@ -163,35 +165,40 @@ class CardTextAuditTest {
                     }
                     block = sb.toString();
                 }
-                out.merge(ids.get(i), block + expandHelpers(block, src + "\n" + all, 3), String::concat);   // aide du même fichier d'abord
+                out.merge(ids.get(i), block + expandHelpers(block, scope, 3, bodies), String::concat);
             }
         }
         return out;
     }
 
     /** Ajoute le corps des aides appelées par le code (récursivement), pour lire « destroyIfValid » comme une destruction. */
-    private static String expandHelpers(String code, String all, int depth) {
+    private static String expandHelpers(String code, String all, int depth, Map<String, String> bodies) {
         if (depth == 0) return "";
         StringBuilder sb = new StringBuilder();
         Matcher constant = Pattern.compile("\\b([A-Z][A-Z0-9_]{2,})\\b").matcher(code);   // jetons, montants nommés
         java.util.Set<String> consts = new java.util.HashSet<>();
         while (constant.find()) {
             if (!consts.add(constant.group(1))) continue;
-            Matcher decl = Pattern.compile("\\b" + constant.group(1) + "\\s*=[^;]*;").matcher(all);
-            if (decl.find()) sb.append('\n').append(decl.group());
+            sb.append(bodies.computeIfAbsent(constant.group(1), n -> {
+                Matcher decl = Pattern.compile("\\b" + n + "\\s*=[^;]*;").matcher(all);
+                return decl.find() ? "\n" + decl.group() : "";
+            }));
         }
         Matcher call = Pattern.compile("\\b([a-z]\\w*)\\(|::([a-z]\\w*)").matcher(code);
         java.util.Set<String> seen = new java.util.HashSet<>();
         while (call.find()) {
             String name = call.group(1) != null ? call.group(1) : call.group(2);
             if (!seen.add(name)) continue;
-            Matcher def = Pattern.compile("static [\\w<>\\[\\], .?]*\\b" + name + "\\(").matcher(all);
-            if (!def.find()) continue;
-            int bodyEnd = all.indexOf("\n    }", def.start());
-            if (bodyEnd < 0) continue;
-            String body = all.substring(def.start(), bodyEnd);
-            sb.append('\n').append(body).append(expandHelpers(body, all, depth - 1));
+            String body = bodies.computeIfAbsent(name, n -> helperBody(n, all));
+            if (!body.isEmpty()) sb.append('\n').append(body).append(expandHelpers(body, all, depth - 1, bodies));
         }
         return sb.toString();
+    }
+
+    private static String helperBody(String name, String all) {
+        Matcher def = Pattern.compile("static [\\w<>\\[\\], .?]*\\b" + name + "\\(").matcher(all);
+        if (!def.find()) return "";
+        int bodyEnd = all.indexOf("\n    }", def.start());
+        return bodyEnd < 0 ? "" : all.substring(def.start(), bodyEnd);
     }
 }

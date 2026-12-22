@@ -80,9 +80,21 @@ public final class Filters {
                 || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
     }
 
+    private static final java.util.regex.Pattern FIELD_NAME = java.util.regex.Pattern.compile("name (?:becomes|is treated as) \"([^\"]+)\" while");
+
+    /**
+     * Nom actuel : celui de la carte ou, face recto sur le Terrain, celui que son texte lui donne (« This card's name becomes
+     * "Cyber Dragon" while on the field »). shortcut: vaut aussi sous Skill Drain, à revoir si une carte en dépend.
+     */
+    public static String nameOf(com.ygocraft.engine.state.CardInstance c) {
+        if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || !c.data.text().contains("\" while ")) return c.data.name();
+        java.util.regex.Matcher m = FIELD_NAME.matcher(c.data.text());
+        return m.find() ? m.group(1) : c.data.name();
+    }
+
     /** Nom exact, ou « This card's name is always treated as "X" » (Harpie Lady 1/2/3). */
     public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
-        return c.data.name().equals(name) || c.data.text().contains("name is always treated as \"" + name + "\"");
+        return c.data.name().equals(name) || c.data.text().contains("name is always treated as \"" + name + "\"") || nameOf(c).equalsIgnoreCase(name);
     }
 
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }

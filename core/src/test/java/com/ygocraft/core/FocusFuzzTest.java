@@ -258,6 +258,21 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Shadow of Infinity (24p), avec de quoi les Invoquer. */
+    @Test
+    void randomPlayersWithSoiCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.soi.SoiScripts.SCRIPTED);
+        for (String helper : List.of("Cyber Dragon", "Des Frog", "Polymerization", "Ojama Trio", "White Magician Pikeru",
+                "Elemental HERO Bubbleman", "Metamorphosis", "Ancient Gear Golem", "Ancient Gear Soldier")) all.add(RealDuel.card(helper).id());
+        run(Integer.getInteger("ygocraft.fuzz.soi", 150), 1_001_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Cyber Twin Dragon").id(),
+                    RealDuel.card("D.3.S. Frog").id()));
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

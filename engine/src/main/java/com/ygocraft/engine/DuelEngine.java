@@ -1855,6 +1855,8 @@ public final class DuelEngine {
         damageCalculation();
     }
 
+    private List<Integer> lastBattle = List.of();                        // uid des monstres du dernier calcul des dommages
+
     private void damageCalculation() {
         CardInstance atk = state.card(pendingAttack[0]);
         CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
@@ -1873,6 +1875,7 @@ public final class DuelEngine {
             return;
         }
         setTiming(DamageStepTiming.CALCULATION);
+        lastBattle = def == null ? List.of(atk.uid) : List.of(atk.uid, def.uid);
         turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
         if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
         boolean weaker = def != null && def.position().isDefense() && effectiveAtk(atk) < effectiveDef(def);   // Destruction Punch
@@ -3833,6 +3836,8 @@ public final class DuelEngine {
                     && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS);
         }
 
+        @Override public boolean foughtInLastBattle(CardInstance c) { return lastBattle.contains(c.uid); }
+
         @Override public List<CardInstance> involvedInDamageCalculationThisTurn() {
             List<CardInstance> out = new ArrayList<>();
             for (Map.Entry<Integer, int[]> en : turnBattlers.entrySet()) {
@@ -4188,7 +4193,7 @@ public final class DuelEngine {
 
         @Override public boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || !materialsUsable(materials, true)
-                    || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(m -> m.data).toList())) return false;
+                    || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
             return procedureSummon(fusion, materials, SummonType.FUSION, ZoneType.BANISHED);
         }
 
@@ -4200,7 +4205,7 @@ public final class DuelEngine {
                 boolean inGrave = m.zone() == ZoneType.GRAVEYARD && m.owner == controller && canBanishFromGraveyard(controller);
                 if (!m.data.isMonster() || !onField && !inGrave) return false;
             }
-            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(m -> m.data).toList())) return false;
+            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
             return procedureSummon(fusion, materials, SummonType.FUSION, ZoneType.BANISHED);
         }
 
@@ -5279,7 +5284,7 @@ public final class DuelEngine {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)) return false;
             if (summonProcedureOf(fusion.data) != null) return false;   // « (You do not use "Polymerization".) » : XYZ-Dragon Cannon…
             if (!materialsUsable(materials, true)) return false;
-            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(m -> m.data).toList()))
+            if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList()))
                 return false;
             return procedureSummon(fusion, materials, SummonType.FUSION);
         }
