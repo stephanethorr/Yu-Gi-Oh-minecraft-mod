@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SOI",
+  "name": {
+    "en": "Shadow of Infinity"
+  },
+  "release_date": "2006-02-18",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/soi.json",
+  "boosters": [
+    "ygocraft:soi_classic"
+  ],
+  "cover_card": 6007213
+}
