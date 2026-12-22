@@ -596,7 +596,21 @@ public final class EffectParts {
         /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
-        PROCEDURE_ALSO_FROM_DECK
+        PROCEDURE_ALSO_FROM_DECK,
+        /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
+        EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD,
+        /** les effets de toutes les Magies Continues et de tous les Pièges Continus face recto sont annulés (Silent Insect) ; filtre non utilisé */
+        NEGATE_CONTINUOUS_SPELLS_TRAPS,
+        /** cette Magie / ce Piège face recto peut être sacrifié à la place des Sacrifices requis pour Invoquer face recto le monstre concerné (Ancient Gear Castle) */
+        TRIBUTED_INSTEAD,
+        /** les monstres sacrifiés pour une Invocation Rituelle sont mélangés dans le Deck de leur propriétaire (Samsara) ; filtre non utilisé */
+        RITUAL_TRIBUTES_TO_DECK,
+        /** une fois par tour, l'attaque suivante de l'adversaire est annulée, sans chaîne (Cyber Barrier Dragon) ; filtre testé sur la carte porteuse */
+        NEGATES_NEXT_ATTACK,
+        /** ce monstre de la main, s'il est Invoqué Normalement, l'est sans Sacrifice ; seulement via restrictThisTurn (Ancient Gear Factory) */
+        NORMAL_SUMMONED_WITHOUT_TRIBUTES,
+        /** aucun joueur ne peut activer de Carte Magie / Piège en réponse à l'activation d'un effet de cette carte (Uria) ; filtre non utilisé */
+        NO_CARD_ACTIVATIONS_IN_RESPONSE
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -729,7 +743,19 @@ public final class EffectParts {
      */
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                   int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
-                                  List<CardFilter> banishEach, boolean banishMore) {
+                                  List<CardFilter> banishEach, boolean banishMore, boolean sends, boolean attackOnly) {
+        public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
+                               int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
+                               List<CardFilter> banishEach, boolean banishMore) {
+            this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, toOpponentField, banishEach, banishMore, false, false);
+        }
+
+        /** « …by sending A and B (you control / in your hand) to the GY » : une carte de son Terrain ou de sa main par filtre (Uria, Hamon). */
+        public static SummonProcedure sendingEach(CardFilter... filters) {
+            SummonProcedure p = banishingEach(filters);
+            return new SummonProcedure(p.materials, false, p.banishCount, p.banishFilter, false, false, p.banishEach, false, true, false);
+        }
+
         /** Sans exigence « un de chaque » ({@code banishEach} vide). */
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField) {

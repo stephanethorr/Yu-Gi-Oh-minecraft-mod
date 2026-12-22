@@ -150,7 +150,7 @@ final class SoiScriptsA {
         return grave.stream().filter(c -> c.data.isMonster() && named(grave, c.data.name()) >= 3).toList();
     }
 
-    private static EffectDefinition.Builder act() { return EffectDefinition.builder("activate", CARD_ACTIVATION); }
+    static EffectDefinition.Builder act() { return EffectDefinition.builder("activate", CARD_ACTIVATION); }
 
     // ------------------------------------------------------------------ cartes
 

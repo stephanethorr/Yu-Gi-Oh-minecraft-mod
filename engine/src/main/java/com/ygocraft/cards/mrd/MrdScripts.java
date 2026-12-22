@@ -598,7 +598,7 @@ public final class MrdScripts {
     }
 
     /** Le maillon auquel on répondrait est l'activation d'une Magie ({@code spell}) / d'un Piège ({@code trap}). */
-    private static boolean cardActivationBelow(EffectContext ctx, boolean spell, boolean trap) {
+    public static boolean cardActivationBelow(EffectContext ctx, boolean spell, boolean trap) {
         var link = ctx.respondingTo();
         if (link == null || link.effect().type() != EffectType.CARD_ACTIVATION) return false;
         return (spell && link.source().data.isSpell()) || (trap && link.source().data.isTrap());
