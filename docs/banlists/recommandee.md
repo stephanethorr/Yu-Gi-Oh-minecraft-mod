@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Cybernetic Revolution (LOB → CRV, 16 extensions)
+# Liste conseillée — jusqu'à Elemental Energy (LOB → EEN, 17 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : CRV). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : EEN). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -93,6 +93,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Ojama Trio (DCR) | 3 Jetons gratuits chez l'adversaire : une bonne protection pour vous, mais 3 Sacrifices tout prêts pour lui, et laissée à 2 pour limiter les boucles. |
 | Enemy Controller (AST) | Jeu-Rapide : change la position d'un monstre adverse, ou en Sacrifiant un de vos monstres, prend son contrôle jusqu'à l'End Phase (pour attaquer ou Sacrifier). Un Change of Heart utilisable en réponse : laissée à 2. |
 | Cyber Dragon (CRV) | 2100 d'ATK Invoqué gratuitement dès que l'adversaire a un monstre : un 2e monstre fort chaque tour sans perte de carte, et le matériel de Cyber Twin/End Dragon pour l'OTK de Power Bond. Limitée plus tard. |
+| Pot of Avarice (EEN) | +1 carte, et 5 monstres remis dans le Deck pour être réutilisés : facile à activer en milieu de partie, dans un pool où Pot of Greed est limitée. Laissée à 2. |
 
 ## Extensions relues sans changement
 
@@ -110,6 +111,10 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 - **Cybernetic Revolution (CRV)**, sauf Cyber Dragon (semi-limitée) : Power Bond reste à 3 (il faut une Fusion Machine et le tour
   se paie en LP), les Spiritual Arts coûtent un Sacrifice, D.D.M. une Magie défaussée, Conscription et A Rival Appears! sont aléatoires
   ou conditionnels.
+
+- **Elemental Energy (EEN)**, sauf Pot of Avarice (semi-limitée) : les monstres « Dark World » ne rapportent que si un effet les
+  défausse (Delinquent Duo, Confiscation et The Forceful Sentry sont interdites), Water Dragon demande 3 monstres précis, Dark Deal
+  coûte 1000 LP et 1 carte, et les Fusions Elemental HERO et VWXYZ demandent leurs matériels exacts.
 
 ## Comment la liste s'applique (automatique)
 

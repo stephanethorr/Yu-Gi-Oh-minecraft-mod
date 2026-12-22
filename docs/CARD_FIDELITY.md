@@ -1104,3 +1104,35 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
 - **Ojama King** : bloque min(3, zones libres) zones choisies quand il est Invoqué, pas « jusqu'à 3 ».
 - **Canons X-Y-Z** : matériels face verso acceptés ; aucune vérification « ne peut pas être banni ».
 - **Gatling Dragon** : le contrôleur choisit les monstres après le lancer (étape suivante de la résolution).
+
+### Elemental Energy (EEN, case 24o) — 55 cartes, Extra Deck compris
+
+`engine/.../cards/een/EenScriptsA/B/C.java`, tests `EenBatchATest`, `EenBatchBTest`, `EenBatchCTest`. Référence : textes de la
+base et scripts EDOPro.
+
+| Mécanique ajoutée au moteur | Cartes |
+|---|---|
+| `UNAFFECTED_BY_TRAPS` (effets, auras, Skill Drain, annulation d'attaque) | Elemental HERO Wildheart |
+| `PROCEDURE_ALSO_FROM_DECK`, `ProcedureSummon.FROM_DECK` : matériels ENVOYÉS (pas un Sacrifice), depuis la main ou le Deck ; le serveur demande le monstre puis les 2 matériels | Familiar-Possessed ×4 |
+| `NORMAL_SUMMON_DISCARDS_HAND` : 1 Sacrifice de 2000+ ATK et le reste de la main | Infernal Incinerator |
+| `ATK_BECOMES_ZERO`, `DOUBLE_ATK` | Water Dragon ; Cyber Blader |
+| `NEGATE_OPPONENT_ACTIVATIONS` : effets activés annulés à leur résolution | Cyber Blader |
+| `CAN_ATTACK_IN_DEFENSE` (attaque directe seulement) | Elemental HERO Rampart Blaster |
+| `NO_FUSION_SUMMONS` (les Fusions sans Polymerization restent permises) | Non-Fusion Area |
+| `CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET` | Boss Rush |
+| `MONSTER_EFFECTS_CANNOT_BE_ACTIVATED` | Level Modulation |
+| `replaceEffect` (l'effet d'un maillon est remplacé) | Dark Deal |
+| `negateNextAttackThisTurn` ; `allowAttacks` ; `hasSummonedThisTurn` ; `wasFusionMaterialOf` ; `unionAccepts` et `unionEquip` depuis le Cimetière | Hero Barrier ; Feather Shot ; Gateway to Dark World ; Branch! ; Roll Out! |
+
+Corrigé au passage pour d'anciennes cartes : un substitut de Matériel (King of the Swamp…) est refusé par les Fusions dont le texte
+dit « can only be conducted / done with the above Fusion Materials » (Dark Balter, Ryu Senshi, Fiend Skull Dragon, Cyber Twin/End
+Dragon, UFOroid Fighter, Cyber Blader) ; une Union équipée compte comme matériel d'une Fusion « by banishing the above cards you
+control ».
+
+Écarts connus (EEN) :
+
+- **Monstres « Dark World »** : « discarded by a card effect » = envoyée de la main au Cimetière par un effet (convention des autres extensions).
+- **Cyber Blader** (3 monstres adverses) : annule les effets ACTIVÉS de l'adversaire à leur résolution ; ses effets continus restent actifs.
+- **Feather Shot** : l'attaque directe n'est interdite à Avian que s'il gagne des attaques (2 monstres ou plus), comme EDOPro ; jouable seulement en Main Phase 1.
+- **Boss Rush** : seul un B.E.S. / Big Core que vous contrôliez compte, comme EDOPro.
+- **Roll Out!** : l'Union équipée peut se déséquiper le même tour.
