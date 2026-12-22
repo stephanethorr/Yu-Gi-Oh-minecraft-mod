@@ -245,6 +245,23 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Elemental Energy (24o), Fusions comprises. */
+    @Test
+    void randomPlayersWithEenCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        var all = List.copyOf(com.ygocraft.cards.een.EenScripts.SCRIPTED);
+        List<Long> materials = java.util.stream.Stream.of("Polymerization", "Elemental HERO Avian", "Elemental HERO Burstinatrix", "Elemental HERO Clayman",
+                "Elemental HERO Bubbleman", "Elemental HERO Sparkman", "Queen's Knight", "V-Tiger Jet", "X-Head Cannon", "Y-Dragon Head",
+                "Z-Metal Tank", "Blade Skater").map(n -> RealDuel.card(n).id()).toList();
+        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
+                && c.name().matches("VW.*|Cyber Blader|Elemental HERO.*|XYZ.*")).map(c -> c.id()).limit(15).toList();
+        run(Integer.getInteger("ygocraft.fuzz.een", 150), 996_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(rng.nextInt(3) == 0 ? materials.get(rng.nextInt(materials.size())) : all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

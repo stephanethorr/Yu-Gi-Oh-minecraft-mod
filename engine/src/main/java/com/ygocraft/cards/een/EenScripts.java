@@ -14,6 +14,7 @@ public final class EenScripts {
     public static final java.util.Set<Long> SCRIPTED = new java.util.LinkedHashSet<>();
 
     public static void registerAll(CardScriptRegistry r) {
+        EenScriptsA.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

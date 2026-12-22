@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de EEN (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class EenScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 55;     // à baisser à chaque lot (0 = extension finie)
+    static final int STILL_TO_SCRIPT = 34;     // à baisser à chaque lot (0 = extension finie)
 
     @Test
     void everyEenEffectCardHasAScript() throws Exception {
