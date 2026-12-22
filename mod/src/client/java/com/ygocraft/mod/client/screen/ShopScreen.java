@@ -43,6 +43,7 @@ public final class ShopScreen extends Screen {
     private Rect catalogArea = new Rect(0, 0, 0, 0);
     private final java.util.Map<String, Rect> tileRects = new java.util.HashMap<>();   // tuiles (position à l'écran), tests
     private boolean draggingBar;
+    private boolean specialTab;                            // onglet « Spéciales » (sinon « Extensions »)
 
     public ShopScreen(Message.ShopState state) {
         super(Component.translatable("ygocraft.shop.title"));
@@ -125,24 +126,29 @@ public final class ShopScreen extends Screen {
     }
 
     private void drawCatalog(GuiGraphicsExtractor g) {
-        if (!state.errorKey().isEmpty())
-            g.text(font, Component.translatable(state.errorKey()), 12, 26, RED, true);
-        if (state.items().isEmpty()) {
+        tab(g, 12, "ygocraft.shop.tab.sets", false);
+        tab(g, 12 + TAB_W + 4, "ygocraft.shop.tab.special", true);
+        boolean error = !state.errorKey().isEmpty();
+        if (error) g.text(font, Component.translatable(state.errorKey()), 12, 44, RED, true);
+        List<Message.ShopItem> items = state.items().stream().filter(it -> it.special() == specialTab).toList();
+        if (items.isEmpty()) {
+            catalogMaxScroll = 0;
+            tileRects.clear();
             g.centeredText(font, Component.translatable("ygocraft.shop.empty"), width / 2, height / 2, DIM);
             return;
         }
         // zone défilante : toutes les tuiles restent atteignables quelle que soit la taille de l'interface
-        int barW = 6, areaTop = 40, areaBottom = height - 6;
+        int barW = 6, areaTop = error ? 56 : 42, areaBottom = height - 6;
         int tileW = Math.min(300, width - 24 - barW - 4), tileH = 128;
         int perRow = Math.max(1, (width - 24 - barW - 4 + 10) / (tileW + 10));
-        int rows = (state.items().size() + perRow - 1) / perRow;
+        int rows = (items.size() + perRow - 1) / perRow;
         catalogArea = new Rect(12, areaTop, width - 24, areaBottom - areaTop);
         catalogMaxScroll = Math.max(0, rows * (tileH + 10) - 10 + 2 - catalogArea.h());
         catalogScroll = Math.clamp(catalogScroll, 0, catalogMaxScroll);
         tileRects.clear();
         g.enableScissor(catalogArea.x(), catalogArea.y(), catalogArea.x() + catalogArea.w(), catalogArea.y() + catalogArea.h());
-        for (int idx = 0; idx < state.items().size(); idx++) {
-            Message.ShopItem item = state.items().get(idx);
+        for (int idx = 0; idx < items.size(); idx++) {
+            Message.ShopItem item = items.get(idx);
             int x = 12 + (idx % perRow) * (tileW + 10), y = areaTop + 2 + (idx / perRow) * (tileH + 10) - catalogScroll;
             Rect t = new Rect(x, y, tileW, tileH);
             tileRects.put(item.id(), t);
@@ -188,6 +194,15 @@ public final class ShopScreen extends Screen {
             boolean hot = draggingBar || thumb.contains(mouseX, mouseY);
             g.fill(thumb.x(), thumb.y(), thumb.x() + thumb.w(), thumb.y() + thumb.h(), hot ? GOLD : 0xFF6A7FA8);
         }
+    }
+
+    private static final int TAB_W = 76;
+
+    /** Onglet de la boutique ; l'onglet ouvert est souligné. */
+    private void tab(GuiGraphicsExtractor g, int x, String key, boolean special) {
+        buttons.add(new UiButton(new Rect(x, 22, TAB_W, 16), Component.translatable(key), true,
+                () -> { specialTab = special; catalogScroll = 0; }));
+        if (specialTab == special) g.fill(x, 38, x + TAB_W, 40, GOLD);
     }
 
     private Rect scrollBar() { return new Rect(width - 12 - 6, catalogArea.y(), 6, catalogArea.h()); }
@@ -258,7 +273,7 @@ public final class ShopScreen extends Screen {
      * tout est montré d'un coup, sans son.
      */
     private void drawOpening(GuiGraphicsExtractor g) {
-        if (opening.packs() > 1) { drawBulkOpening(g); return; }
+        if (opening.packs() > 1 || opening.cards().size() > 18) { drawBulkOpening(g); return; }
         List<Message.OpenedCard> cards = opening.cards();
         boolean fx = ClientFx.on();
         long now = System.currentTimeMillis();
@@ -633,6 +648,8 @@ public final class ShopScreen extends Screen {
     public Message.BoosterOpened opening() { return opening; }
 
     public void testBuy(String boosterId) { buy(boosterId); }
+
+    public void testTab(boolean special) { specialTab = special; catalogScroll = 0; }
 
     /** Tests client : fait défiler la liste des paquets (borné), {@code px} depuis le haut. */
     public void testScrollCatalog(int px) { catalogScroll = Math.max(0, Math.min(catalogMaxScroll, px)); }

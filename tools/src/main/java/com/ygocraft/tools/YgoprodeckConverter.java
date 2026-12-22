@@ -127,7 +127,7 @@ public final class YgoprodeckConverter {
         JsonObject out = new JsonObject();
         out.addProperty("id", id);
         out.addProperty("set_number", printing.get("set_code").getAsString());
-        out.addProperty("rarity", rarity(printing.get("set_rarity").getAsString()));
+        out.addProperty("rarity", known(rarity(printing.get("set_rarity").getAsString())));
         out.add("name", localized(api, langs, "name"));
         if (frame.equals("spell") || frame.equals("trap")) {
             out.addProperty("kind", frame);
@@ -198,14 +198,25 @@ public final class YgoprodeckConverter {
     /** Impression de la carte dans CETTE extension (la plus rare si plusieurs). */
     static JsonObject printing(JsonObject api, String setName, String setCode, List<String> warnings) {
         JsonObject best = null;
+        List<JsonObject> all = new ArrayList<>(), named = new ArrayList<>();
         if (api.has("card_sets")) for (JsonElement e : api.getAsJsonArray("card_sets")) {
             JsonObject p = e.getAsJsonObject();
-            boolean same = setName.equalsIgnoreCase(str(p, "set_name", "")) || str(p, "set_code", "").startsWith(setCode + "-");
-            if (!same) continue;
+            if (setName.equalsIgnoreCase(str(p, "set_name", ""))) named.add(p);
+            else if (str(p, "set_code", "").startsWith(setCode + "-")) all.add(p);
+        }
+        for (JsonObject p : named.isEmpty() ? all : named) {          // le nom d'abord : un code peut servir à plusieurs produits (JMP, SP1)
             if (best == null || rank(rarity(str(p, "set_rarity", "Common"))) > rank(rarity(str(best, "set_rarity", "Common")))) best = p;
         }
         if (best == null) warnings.add("pas d'impression dans " + setCode + " : " + api.get("name").getAsString());
         return best;
+    }
+
+    /** Rareté absente de la table du mod (Ultimate, Prismatic Secret, Parallel…) → la plus proche qui y est. */
+    static String known(String rarity) {
+        if (Set.of("common", "short_print", "super_short_print", "rare", "super_rare", "ultra_rare", "secret_rare").contains(rarity)) return rarity;
+        for (String r : List.of("secret", "ultra", "super")) if (rarity.contains(r)) return r + "_rare";
+        return rarity.contains("ultimate") || rarity.contains("ghost") || rarity.contains("starlight") ? "ultra_rare"
+                : rarity.contains("rare") ? "rare" : "common";
     }
 
     /** "Super Rare" → super_rare ; "Short Print" → short_print. */
@@ -225,6 +236,61 @@ public final class YgoprodeckConverter {
             if (!v.isEmpty()) o.addProperty(l.getKey(), v);
         }
         return o;
+    }
+
+    /**
+     * Transforme le résultat d'un import en produit spécial (onglet « Spéciales ») : catégorie {@code special}, code unique
+     * dans le mod, fichier {@code boosters/<code>_special.json}.
+     *
+     * @param code    code du mod (différent de celui de l'API si plusieurs produits le partagent)
+     * @param perPack cartes tirées par paquet (tournoi : 3, pochette surprise de promos : 1) ; 0 = contenu fixe (toute la liste)
+     * @param image   URL de l'image du paquet, vide = paquet dessiné par le client
+     */
+    public static Result special(Result r, String code, int perPack, long price, String image) {
+        String lower = code.toLowerCase(Locale.ROOT);
+        r.cardsFile().addProperty("set", code);
+        r.setFile().addProperty("code", code);
+        r.setFile().addProperty("category", "special");
+        r.setFile().addProperty("cards", "ygocraft:cards/" + lower + ".json");
+        JsonArray ids = new JsonArray();
+        ids.add("ygocraft:" + lower + "_special");
+        r.setFile().add("boosters", ids);
+        JsonObject b = r.boosterFile();
+        b.add("name", r.setFile().get("name").deepCopy());
+        b.addProperty("category", "special");
+        b.addProperty("price", price);
+        JsonArray sets = new JsonArray();
+        sets.add(code);
+        b.add("sets", sets);
+        JsonArray slots = new JsonArray();
+        if (perPack > 0) {
+            Set<String> present = new java.util.HashSet<>();
+            for (JsonElement c : r.cardsFile().getAsJsonArray("cards")) present.add(c.getAsJsonObject().get("rarity").getAsString());
+            if (present.remove("short_print") | present.remove("super_short_print")) present.add("common");
+            boolean commons = perPack > 1 && present.size() > 1 && present.remove("common");
+            if (commons) slots.add(slot(perPack - 1, Map.of("common", 1)));
+            Map<String, Integer> weights = new LinkedHashMap<>();
+            Map<String, Integer> all = new LinkedHashMap<>();
+            all.put("common", 26);
+            all.put("rare", 26);
+            all.put("super_rare", 6);
+            all.put("ultra_rare", 3);
+            all.put("secret_rare", 1);
+            all.forEach((k, v) -> { if (present.contains(k)) weights.put(k, v); });
+            slots.add(slot(commons ? 1 : perPack, weights));
+        }
+        b.add("slots", slots);
+        if (image.isEmpty()) b.remove("image_url"); else b.addProperty("image_url", image);
+        return r;
+    }
+
+    private static JsonObject slot(int count, Map<String, Integer> weights) {
+        JsonObject s = new JsonObject();
+        s.addProperty("count", count);
+        JsonObject w = new JsonObject();
+        weights.forEach(w::addProperty);
+        s.add("weights", w);
+        return s;
     }
 
     /** Booster classique : 8 communes + 1 rare ou mieux (poids 26/6/3/1 selon les raretés présentes). */

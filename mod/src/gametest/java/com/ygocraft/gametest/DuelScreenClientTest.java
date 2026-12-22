@@ -1770,7 +1770,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
     private static void shopScrollSection(ClientGameTestContext ctx, com.ygocraft.core.protocol.Message.ShopState shopState) {
         ctx.getInput().resizeWindow(854, 480);
         ctx.waitTicks(10);
-        String lastId = shopState.items().getLast().id();
+        String lastId = shopState.items().stream().filter(it -> !it.special()).toList().getLast().id();
         int maxScroll = ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testCatalogMaxScroll());
         if (maxScroll <= 0) throw new AssertionError("À petite taille, la liste des " + shopState.items().size() + " paquets devrait défiler");
         if (ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testTileVisible(lastId)))

@@ -77,6 +77,7 @@ public final class BoosterOpener {
         TreeMap<Integer, List<CardPrinting>> pool = pool(def);
         if (pool.isEmpty()) throw new IllegalStateException("Booster " + def.id() + " has no unlocked card");
         List<CardPrinting> out = new ArrayList<>();
+        if (def.isFixed()) { pool.values().forEach(out::addAll); return out; }   // deck de démarrage : toute la liste
         for (BoosterDefinition.Slot slot : def.slots()) {
             for (int i = 0; i < slot.count(); i++) {
                 RarityDefinition r = rarity(luck > 0 ? pickLucky(slot.weights(), rng) : pickWeighted(slot.weights(), rng));

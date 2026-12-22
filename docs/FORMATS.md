@@ -35,8 +35,11 @@ Deux définitions **différentes** pour le même `id` = erreur de chargement.
 `sort` (ordre de rareté, sert au repli), `pull_as` (slot de tirage), `card_weight` (poids d'une carte dans son slot), `color`, `name`.
 
 ## `boosters/<id>.json`
-`category` (seul `classic` est vendu par défaut), `price`, `sets` (pool), `rarity_table`,
+`category` (`classic` = onglet « Extensions », vendu par défaut ; `special` = onglet « Spéciales », toujours vendu, sauf
+`boosters.disabled`), `price`, `sets` (pool), `rarity_table`,
 `slots: [{ count, weights: { rareté: poids } }]`. Plus un poids est petit, plus la rareté est rare.
+`slots: []` = contenu fixe : on reçoit toute la liste (deck de démarrage ou de structure). Un produit spécial ne sort ni des
+coffres ni du Booster aléatoire.
 
 ## Config serveur
 Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.
@@ -54,6 +57,10 @@ Outil Java hors jeu qui interroge l'API publique YGOPRODeck v7 et écrit les tro
 gradle :tools:run --args="--set MRD"                       # nom + date lus dans cardsets.php
 gradle :tools:run --args="--set MRD --langs fr,de --out mod/src/main/resources/data/ygocraft/ygocraft"
 ```
+
+Produit spécial : `--special fixed` (toute la liste) ou `--special N` (N cartes tirées par paquet ; 1 = pochette surprise),
+`--price`, et `--code` (code unique dans le mod) avec `--name` quand plusieurs produits partagent le même code (JMP, SP1…).
+Le fichier s'appelle alors `boosters/<code>_special.json`.
 
 * `cards/<set>.json` : une entrée par carte (la plus rare si plusieurs impressions dans l'extension), noms et textes
   dans chaque langue demandée, Rang / Note Lien + flèches / Échelle, matériels nommés des Fusions (y compris ceux

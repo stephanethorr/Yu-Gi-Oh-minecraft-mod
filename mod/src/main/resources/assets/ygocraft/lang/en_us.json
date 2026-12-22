@@ -894,5 +894,7 @@
   "ygocraft.select.discard_one": "Choose the card to discard",
   "ygocraft.ui.action.activate.shift": "Rearrange",
   "ygocraft.ui.action.activate.blast": "Change position",
-  "ygocraft.ui.marker.shown_counter": "Counters: %s"
+  "ygocraft.ui.marker.shown_counter": "Counters: %s",
+  "ygocraft.shop.tab.sets": "Expansions",
+  "ygocraft.shop.tab.special": "Special"
 }

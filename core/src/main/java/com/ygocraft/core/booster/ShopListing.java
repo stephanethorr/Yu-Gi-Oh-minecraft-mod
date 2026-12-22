@@ -14,7 +14,8 @@ import java.util.TreeMap;
 /**
  * Ce que la boutique affiche : les boosters des catégories autorisées (par défaut « classic ») et non désactivés.
  * Ceux dont l'extension n'est pas encore débloquée sont listés avec {@code locked} (grisés, cadenas, pas achetables).
- * En tête : le Booster aléatoire (toutes les extensions débloquées mélangées), à moitié prix.
+ * Les produits spéciaux (deuxième onglet, {@code special}) viennent après les extensions, quelles que soient les
+ * catégories autorisées. En tête : le Booster aléatoire (toutes les extensions débloquées mélangées), à moitié prix.
  * Calcul pur (testable sans Minecraft).
  */
 public final class ShopListing {
@@ -24,19 +25,20 @@ public final class ShopListing {
                                                 Set<String> allowedCategories, Set<String> disabled) {
         List<Message.ShopItem> out = new ArrayList<>();
         for (BoosterDefinition def : boosters) {
-            if (!allowedCategories.contains(def.category()) || disabled.contains(def.id())) continue;
+            if (!def.isSoldWith(allowedCategories) || disabled.contains(def.id())) continue;
             TreeMap<Integer, List<CardPrinting>> pool = opener.pool(def);
             boolean locked = pool.isEmpty();                            // extension pas encore débloquée : grisé + cadenas
             if (locked) pool = opener.poolIgnoringUnlock(def);
             if (pool.isEmpty()) continue;                              // aucune carte connue : rien à montrer
             long cover = pool.lastEntry().getValue().getFirst().cardId();   // une carte de la plus haute rareté
-            int perPack = def.slots().stream().mapToInt(BoosterDefinition.Slot::count).sum();
+            int perPack = def.isFixed() ? pool.values().stream().mapToInt(List::size).sum()
+                    : def.slots().stream().mapToInt(BoosterDefinition.Slot::count).sum();
             out.add(new Message.ShopItem(def.id(), def.name(), def.price(), cover, perPack, odds(def), def.imageUrl(),
-                    def.sets().isEmpty() ? "" : def.sets().getFirst(), locked));
+                    def.sets().isEmpty() ? "" : def.sets().getFirst(), locked, def.isSpecial()));
         }
         Map<String, java.time.LocalDate> released = new java.util.HashMap<>();
         for (BoosterDefinition def : boosters) released.put(def.id(), opener.releaseDate(def));
-        out.sort(Comparator.comparing((Message.ShopItem i) -> released.get(i.id())).thenComparing(Message.ShopItem::name));  // ordre de sortie
+        out.sort(Comparator.comparing(Message.ShopItem::special).thenComparing(i -> released.get(i.id())).thenComparing(Message.ShopItem::name));  // ordre de sortie
         randomBooster(boosters, opener, allowedCategories, disabled).ifPresent(random -> {   // en tête, à moitié prix
             TreeMap<Integer, List<CardPrinting>> pool = opener.pool(random);
             if (pool.isEmpty()) return;
@@ -52,7 +54,7 @@ public final class ShopListing {
      */
     public static List<BoosterDefinition> forSale(Collection<BoosterDefinition> boosters, BoosterOpener opener,
                                                   Set<String> allowedCategories, Set<String> disabled) {
-        return SealedBoosters.available(boosters.stream().filter(d -> allowedCategories.contains(d.category())).toList(),
+        return SealedBoosters.available(boosters.stream().filter(d -> d.isSoldWith(allowedCategories)).toList(),
                 opener, disabled);
     }
 
