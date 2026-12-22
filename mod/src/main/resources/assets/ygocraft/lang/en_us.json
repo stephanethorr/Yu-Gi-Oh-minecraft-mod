@@ -52,7 +52,7 @@
   "ygocraft.disk.duel_row_tag": "2v2: %s · turn %s",
   "ygocraft.ui.view_partner_hand": "Show partner's hand",
   "ygocraft.ui.view_my_hand": "Show my hand",
-  "ygocraft.ui.action.activate.black_metal": "Black Metal Dragon",
+  "ygocraft.ui.action.activate.black_metal": "Black Metal",
   "ygocraft.ui.action.activate.shuffle": "Shuffle (300 LP)",
   "ygocraft.ui.action.activate.mummy": "Summon Zombie",
   "ygocraft.select.shuffle_deck": "Which Deck to shuffle?",
