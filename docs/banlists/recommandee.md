@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Cybernetic Revolution (LOB → CRV, 16 extensions)
+# Liste conseillée — jusqu'à Shadow of Infinity (LOB → CRV et SOI, 17 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : CRV). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : SOI). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -72,6 +72,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Dark Magician of Chaos (IOC) | Récupère une Magie du Cimetière le tour où il est Invoqué (Monster Reborn, Dark Hole…) et bannit les monstres qu'il détruit au combat. Limité à l'époque. |
 | Dimension Fusion (IOC) | Pour 2000 LP, Invoque d'un coup tous les monstres bannis des deux joueurs : avec les cartes Chaos et D.D. de ce pool, c'est une armée gratuite. Limitée puis interdite plus tard. |
 | Brain Control (TLM) | Pour 800 LP, prend le meilleur monstre adverse face recto pour attaquer ou Sacrifier : Change of Heart est interdite et Enemy Controller semi-limitée, il reste le seul vol simple. Limitée à l'époque. |
+| Treeborn Frog (SOI) | Revient du Cimetière gratuitement à chaque Standby Phase si vous n'avez ni Magie ni Piège : un Sacrifice par tour pour toujours (Monarques, Jinzo) et un bloqueur sans fin. Limitée plus tard. |
 
 ## Semi-limitées (2 exemplaires)
 
@@ -110,6 +111,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 - **Cybernetic Revolution (CRV)**, sauf Cyber Dragon (semi-limitée) : Power Bond reste à 3 (il faut une Fusion Machine et le tour
   se paie en LP), les Spiritual Arts coûtent un Sacrifice, D.D.M. une Magie défaussée, Conscription et A Rival Appears! sont aléatoires
   ou conditionnels.
+- **Shadow of Infinity (SOI)**, sauf Treeborn Frog (limitée) : Uria, Hamon et Raviel coûtent 3 cartes du Terrain ; Demise détruit tout
+  pour 2000 LP, mais son Rituel demande un total de Niveaux exact, sans carte qui l'accélère dans le mod (à revoir si Advanced
+  Ritual Art arrive) ; Doom Dozer bannit 2 Insectes ; Cyber Laser et Barrier Dragon demandent un ou deux Cyber Dragon.
 
 ## Comment la liste s'applique (automatique)
 

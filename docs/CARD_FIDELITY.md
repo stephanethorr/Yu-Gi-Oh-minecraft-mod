@@ -1109,3 +1109,37 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
   Deux Soul Exchange le même tour : seul le dernier monstre ciblé compte.
 - **Ultimate Offering** : l'Invocation ne peut être annulée que si l'effet est le maillon 1 de la chaîne.
 - **The Stern Mystic** : les cartes face verso sont montrées aux deux joueurs.
+
+### Shadow of Infinity — 60/60 (24p)
+
+`engine/.../cards/soi/SoiScriptsA.java` (32 cartes) et `SoiScriptsB.java` (28), tests `SoiBatchATest`, `SoiBatchBTest`,
+`SoiScriptCoverageTest`, fuzz `FocusFuzzTest.randomPlayersWithSoiCardsOnlyNeverBreakTheEngine`. Règles relues sur EDOPro (sans copie).
+
+| Mécanique | Cartes |
+|---|---|
+| Invocation « en envoyant » des cartes du Terrain ou de la main (`sendingEachProcedure`, une carte par filtre) | Uria, Hamon, Elemental HERO Neo Bubbleman, Anteatereatingant |
+| Nom donné par le texte sur le Terrain (`Filters.nameOf`) | Proto-Cyber Dragon, Elemental HERO Neo Bubbleman |
+| « …with the above Fusion Materials » : aucun substitut (`MaterialRules.exactMaterials`) | D.3.S. Frog (et Cyber Twin/End Dragon) |
+| Invoqué seulement par une carte (`SoiScriptsA.onlyProperly`, `summonsProperly`) | Princess Pikeru / Curran, Cyber Laser Dragon, Cyber Barrier Dragon |
+| Aucune Carte Magie/Piège en réponse (`NO_CARD_ACTIVATIONS_IN_RESPONSE`) | Uria |
+| Insensible aux Pièges, restrictions et Skill Drain compris (`UNAFFECTED_BY_TRAPS`) | Tenkabito Shien |
+| Magies et Pièges Continus annulés (`NEGATE_CONTINUOUS_SPELLS_TRAPS`) | Silent Insect |
+| Attaque suivante annulée sans chaîne (`NEGATES_NEXT_ATTACK`) ; attaques en plus par copie (`EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD`) | Cyber Barrier Dragon ; Chain Thrasher |
+| Carte sacrifiée à la place des Sacrifices (`TRIBUTED_INSTEAD`) ; Invocation Normale sans Sacrifice ce tour (`NORMAL_SUMMONED_WITHOUT_TRIBUTES`, marqueur `no_tribute` pour le joueur seul) | Ancient Gear Castle ; Ancient Gear Factory |
+| Sacrifices de Rituel mélangés dans le Deck (`RITUAL_TRIBUTES_TO_DECK`) | Samsara |
+| Activation annulée sans destruction (`negateActivationOnly`, `activatedFromHand`, `setFaceDownAgain`) | Goblin Out of the Frying Pan, Malfunction |
+| Combat imposé entre deux monstres, puis fin de la Battle Phase (`battleInsteadThenEndBattlePhase`) | Super Junior Confrontation |
+| Pose d'une Magie du Deck (`setFromHand` accepte le Deck) ; Invocation de la main en Attaque seulement (`handSpecialSummonInAttack`) | Ancient Gear Drill ; Ancient Gear |
+| A combattu dans le dernier calcul (`foughtInLastBattle`) | B.E.S. Covered Core |
+
+Écarts connus (SOI) :
+
+- **Super Junior Confrontation** : le combat imposé est une Damage Step normale (réponses possibles), EDOPro calcule tout de suite.
+- **Cyber Barrier Dragon** : l'attaque est annulée avant toute réponse à sa déclaration.
+- **D.D. Guide** : la carte à bannir est choisie à la résolution (EDOPro la cible).
+- **Disciple of the Forbidden Spell** : les Attributs déclarés ne sont pas affichés en permanence sur la carte.
+- **Silent Insect** l'emporte toujours sur Skill Drain, comme Jinzo ici ; EDOPro dépend de l'ordre d'arrivée.
+- **Tenkabito Shien** : les monstres insensibles aux **Magies** des extensions passées (Torpedo Fish…) subissent encore les
+  interdictions continues des Magies (Swords of Revealing Light) ; `ignoresTrapRule` montre comment l'étendre.
+- **Hero Kid** : une seule position pour toutes les copies Invoquées.
+- **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.
