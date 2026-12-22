@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shadow of Infinity — Booster"
+  },
+  "category": "classic",
+  "price": 100,
+  "sets": [
+    "SOI"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 6007213,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SOI.jpg"
+}
