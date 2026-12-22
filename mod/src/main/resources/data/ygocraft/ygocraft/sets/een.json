@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "EEN",
+  "name": {
+    "en": "Elemental Energy"
+  },
+  "release_date": "2005-11-16",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/een.json",
+  "boosters": [
+    "ygocraft:een_classic"
+  ],
+  "cover_card": 47737087
+}

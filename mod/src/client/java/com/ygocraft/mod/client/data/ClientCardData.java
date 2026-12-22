@@ -102,7 +102,18 @@ public final class ClientCardData {
     public static synchronized boolean selfSpecialFromHand(long id) {
         String en = englishText(id);
         return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
+                || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
                 || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
+    }
+
+    /** Familiar-Possessed : s'Invoque depuis la main ou le Deck. */
+    private static boolean possessed(long id) { return englishText(id).contains("Special Summon this card (from your hand or Deck)"); }
+
+    /** Charmer (Aussa, Eria, Hiita, Wynn) : matériel d'un Familiar-Possessed, qui peut venir du Deck (le serveur le revérifie). */
+    public static synchronized boolean charmer(long id) {
+        if (raw == null) load();
+        JsonObject c = raw.get(id);
+        return c != null && c.getAsJsonObject("name").get("en").getAsString().matches("(Aussa|Eria|Hiita|Wynn) the \\w+ Charmer");
     }
 
     private static String englishText(long id) {

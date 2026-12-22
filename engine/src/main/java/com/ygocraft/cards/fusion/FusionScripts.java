@@ -137,14 +137,7 @@ public final class FusionScripts {
         // the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.
         r.register(new SimpleScript(35809262L, List.of(
                 EffectDefinition.builder("only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
-                EffectDefinition.builder("skydive", TRIGGER).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && faceUp(ctx.source())
-                                && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
-                                        && ctx.state().card(c.uid) != null && ctx.state().card(c.uid).zone() == ZoneType.GRAVEYARD))
-                        .resolve(ctx -> ctx.destroyedByBattleThisTurn(ctx.source()).stream()
-                                .map(c -> ctx.state().card(c.uid)).filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD)
-                                .reduce((a, b) -> b)                                    // le dernier détruit
-                                .ifPresent(c -> ctx.inflictDamage(ctx.opponent(), Math.max(0, c.data.monster().atk())))).build())));
+                skydive())));
 
         // King Dragun — Your opponent cannot target Dragon monsters with card effects. Once per turn: You can Special Summon 1
         // Dragon monster from your hand.
@@ -173,6 +166,18 @@ public final class FusionScripts {
                         .resolve(ctx -> { if (faceUp(ctx.source())) ctx.negateActivation(ctx.respondingTo()); }).build(),
                 EffectDefinition.builder("dragons", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> 500 * (int) dragonsOnFieldAndInGraveyards(ctx).count(), ctx -> 0).build())));
+    }
+
+    /** « When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard. » */
+    public static EffectDefinition skydive() {
+        return EffectDefinition.builder("skydive", TRIGGER).inflictsDamage(EffectParts.DamageThreat.OPPONENT)
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && faceUp(ctx.source())
+                        && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()
+                                && ctx.state().card(c.uid) != null && ctx.state().card(c.uid).zone() == ZoneType.GRAVEYARD))
+                .resolve(ctx -> ctx.destroyedByBattleThisTurn(ctx.source()).stream()
+                        .map(c -> ctx.state().card(c.uid)).filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD)
+                        .reduce((a, b) -> b)                                    // le dernier détruit
+                        .ifPresent(c -> ctx.inflictDamage(ctx.opponent(), Math.max(0, c.data.monster().atk())))).build();
     }
 
     static void registerSummonRules(CardScriptRegistry r) {

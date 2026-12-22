@@ -34,7 +34,7 @@ class FidGapsGTest {
         assertFalse(MaterialRules.fusion(fighter, List.of(ufo, beaver)), "Bête-Guerrier");
         assertFalse(MaterialRules.fusion(fighter, List.of(ufo, ufo)));
         assertFalse(MaterialRules.fusion(fighter, List.of(celtic, celtic)));
-        assertTrue(MaterialRules.fusion(fighter, List.of(swamp, celtic)), "King of the Swamp remplace UFOroid");
+        assertFalse(MaterialRules.fusion(fighter, List.of(swamp, celtic)), "« only (…) with the above Fusion Material Monsters » : aucun substitut");
         assertFalse(MaterialRules.fusion(fighter, List.of(swamp, ufo)), "mais pas le Guerrier générique");
         assertFalse(MaterialRules.fusionPossible(fighter, List.of(ufo, beaver)));
         assertTrue(MaterialRules.fusionPossible(fighter, List.of(beaver, celtic, ufo)));

@@ -28,11 +28,11 @@ import java.util.Set;
 import static com.ygocraft.cards.crv.CrvScripts.add;
 
 /** CRV, lot E : compteurs, Unions, auras, Cimetière, regarder une carte face verso. */
-final class CrvScriptsE {
+public final class CrvScriptsE {
     private CrvScriptsE() {}
 
     /** Compteur générique affiché aux joueurs (« put N counters on this card »). */
-    static final String COUNTER = "shown_counter";
+    public static final String COUNTER = "shown_counter";
 
     private static int counters(EffectContext ctx) { return ctx.cardCounter(ctx.source(), COUNTER); }
 
@@ -63,12 +63,9 @@ final class CrvScriptsE {
                 && ev.stream().anyMatch(x -> x instanceof DuelEvent.PositionChanged p && p.uid() == uid && p.from() != null && !p.from().isFaceUp());
     }
 
-    static void register(CardScriptRegistry r) {
-        // B.E.S. Crystal Core — When this card is Normal Summoned, put 3 counters on it. This card cannot be destroyed by battle.
-        // If this card attacks or is attacked, remove 1 counter from this card at the end of the Damage Step. If you cannot,
-        // destroy it. Once per turn, during your Main Phase, you can change 1 face-up Attack Position monster your opponent
-        // controls to face-up Defense Position. (Combat retenu à la déclaration d'attaque ; cible, comme EDOPro.)
-        add(r, new SimpleScript(22790789L, List.of(
+    /** B.E.S. (Crystal Core, Tetran) : 3 compteurs à l'Invocation Normale, indestructible au combat, -1 par combat, puis l'effet propre {@code own}. */
+    public static List<EffectDefinition> besAnd(EffectDefinition own) {
+        return List.of(
                 EffectDefinition.builder("core_charge", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE))
@@ -89,6 +86,15 @@ final class CrvScriptsE {
                             if (counters(ctx) > 0) ctx.setCardCounter(ctx.source(), COUNTER, counters(ctx) - 1);
                             else ctx.destroy(ctx.source());
                         }).build(),
+                own);
+    }
+
+    static void register(CardScriptRegistry r) {
+        // B.E.S. Crystal Core — When this card is Normal Summoned, put 3 counters on it. This card cannot be destroyed by battle.
+        // If this card attacks or is attacked, remove 1 counter from this card at the end of the Damage Step. If you cannot,
+        // destroy it. Once per turn, during your Main Phase, you can change 1 face-up Attack Position monster your opponent
+        // controls to face-up Defense Position. (Combat retenu à la déclaration d'attaque ; cible, comme EDOPro.)
+        add(r, new SimpleScript(22790789L, besAnd(
                 EffectDefinition.builder("core_position", EffectType.IGNITION).oncePerTurn()
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.opponent()
                                 && c.position() == BattlePosition.FACE_UP_ATTACK))

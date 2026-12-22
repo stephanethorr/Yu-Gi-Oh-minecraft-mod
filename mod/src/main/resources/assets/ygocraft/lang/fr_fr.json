@@ -902,5 +902,8 @@
   "ygocraft.ui.action.activate.blast": "Changer position",
   "ygocraft.ui.marker.shown_counter": "Compteurs : %s",
   "ygocraft.shop.tab.sets": "Extensions",
-  "ygocraft.shop.tab.special": "Spéciales"
+  "ygocraft.shop.tab.special": "Spéciales",
+  "ygocraft.select.union_holder": "Choisissez le monstre à équiper",
+  "ygocraft.select.possess_materials": "Choisissez la Charmeuse et l'autre monstre à envoyer au Cimetière (aucun : renoncer)",
+  "ygocraft.ui.action.special_summon_deck": "Depuis le Deck"
 }

@@ -1,0 +1,1330 @@
+{
+  "format": 1,
+  "set": "EEN",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-22",
+  "cards": [
+    {
+      "id": 7459013,
+      "set_number": "EEN-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Zure, Knight of Dark World",
+        "fr": "Zure, Chevalier du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "The name of this illustrious knight is known by all residents of Dark World. He never oppresses the commoners.",
+        "fr": "Le nom de cet illustre chevalier est connu dans tout le Monde Ténébreux. Il ne pense jamais à opprimer le commun des mortels."
+      },
+      "image": {
+        "id": 7459013
+      }
+    },
+    {
+      "id": 51638941,
+      "set_number": "EEN-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "V-Tiger Jet",
+        "fr": "Tigre Jet V"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "This ace fighter is unbeatable in a dogfight. It combines with other monsters to launch an array of encircling attacks.",
+        "fr": "Ce combattant hors pair est imbattable en combat rapproché. Il s'allie à d'autres monstres pour générer un déploiement d'attaques encerclantes."
+      },
+      "image": {
+        "id": 51638941
+      }
+    },
+    {
+      "id": 97023549,
+      "set_number": "EEN-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Blade Skater",
+        "fr": "Patineuse à Lame"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1500,
+      "text": {
+        "en": "An image of beauty on the ice, this gorgeous warrior rips her opponents into pieces with her stylish Accel Slicer attack.",
+        "fr": "Image de la beauté sur la glace, cette superbe guerrière taille ses adversaires en pièces avec son élégante attaque de l'Axel Trancheur."
+      },
+      "image": {
+        "id": 97023549
+      }
+    },
+    {
+      "id": 25652259,
+      "set_number": "EEN-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Queen's Knight",
+        "fr": "Chevalier de la Reine"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "This knight catches her opponents off guard, dominating them with swift yet graceful attacks.",
+        "fr": "Cette femme chevalier prend ses adversaires au dépourvu, les dominant de ses attaques aussi gracieuses que rapides."
+      },
+      "image": {
+        "id": 25652259
+      }
+    },
+    {
+      "id": 90876561,
+      "set_number": "EEN-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Jack's Knight",
+        "fr": "Chevalier du Valet"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1900,
+      "def": 1000,
+      "text": {
+        "en": "A strong master swordsman. His loyalty is to justice, his duty to protect the weak.",
+        "fr": "Un maître épéiste doué. Sa loyauté va à la justice, son devoir va à la protection des faibles."
+      },
+      "image": {
+        "id": 90876561
+      }
+    },
+    {
+      "id": 64788463,
+      "set_number": "EEN-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "King's Knight",
+        "fr": "Chevalier du Roi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Normal Summoned while you control \"Queen's Knight\": You can Special Summon 1 \"Jack's Knight\" from your Deck.",
+        "fr": "Lorsque cette carte est Invoquée Normalement tant que vous contrôlez \"Chevalier de la Reine\" : vous pouvez Invoquer Spécialement 1 \"Chevalier du Valet\" depuis votre Deck."
+      },
+      "image": {
+        "id": 64788463
+      }
+    },
+    {
+      "id": 59793705,
+      "set_number": "EEN-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Elemental HERO Bladedge",
+        "fr": "Tranchant, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 59793705
+      }
+    },
+    {
+      "id": 86188410,
+      "set_number": "EEN-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Wildheart",
+        "fr": "Cœur Farouche, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "This card is unaffected by Trap effects.",
+        "fr": "Non affectée par des effets de Piège."
+      },
+      "image": {
+        "id": 86188410
+      }
+    },
+    {
+      "id": 23421244,
+      "set_number": "EEN-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Reborn Zombie",
+        "fr": "Zombie réincarné"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1000,
+      "def": 1600,
+      "text": {
+        "en": "While you have no cards in your hand and this card is in Attack Position, it cannot be destroyed by battle.",
+        "fr": "Tant que vous n'avez aucune carte dans votre main et que cette carte est en Position d'Attaque, elle ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 23421244
+      }
+    },
+    {
+      "id": 50916353,
+      "set_number": "EEN-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Chthonian Soldier",
+        "fr": "Soldat Chthonien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by an opponent's attacking monster and sent to the Graveyard, the Battle Damage you took from this battle is also inflicted to your opponent.",
+        "fr": "Lorsque cette carte est détruite par un monstre attaquant de votre adversaire et envoyée au Cimetière, infligez les dommages de combat que vous avez reçu durant ce combat également aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 50916353
+      }
+    },
+    {
+      "id": 96300057,
+      "set_number": "EEN-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "W-Wing Catapult",
+        "fr": "Catapulte à Vent W"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1300,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"V-Tiger Jet\" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 400 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Tigre Jet V\" que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place. Le monstre équipé gagne 400 ATK/DEF."
+      },
+      "image": {
+        "id": 96300057
+      }
+    },
+    {
+      "id": 23309606,
+      "set_number": "EEN-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Infernal Incinerator",
+        "fr": "Incinérateur Infernal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "This card can only be Normal Summoned or Set by discarding all other card(s) in your hand and Tributing 1 card you control with 2000 or more ATK. This card gains 200 ATK for each monster your opponent controls. This card loses 500 ATK for each other monster you control.",
+        "fr": "Cette carte ne peut être Invoquée par Invocation Normale ou Posée qu'en défaussant toutes les cartes de votre main au Cimetière, exceptée cette carte, ainsi qu'en sacrifiant 1 monstre avec une ATK de 2000 ou plus de votre Terrain. Augmentez l'ATK de ce monstre de 200 points pour chaque monstre sur le Terrain de votre adversaire. Diminuez l'ATK de ce monstre de 500 points pour chaque monstre sur votre terrain, exceptée cette carte."
+      },
+      "image": {
+        "id": 23309606
+      }
+    },
+    {
+      "id": 22587018,
+      "set_number": "EEN-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Hydrogeddon",
+        "fr": "Hydrogeddon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the GY: You can Special Summon 1 \"Hydrogeddon\" from your Deck.",
+        "fr": "Lorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement 1 \"Hydrogeddon\" depuis votre Deck."
+      },
+      "image": {
+        "id": 22587018
+      }
+    },
+    {
+      "id": 58071123,
+      "set_number": "EEN-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Oxygeddon",
+        "fr": "Oxygeddon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "If this card is destroyed by battle with a Pyro monster and sent to the GY: Each player takes 800 damage.",
+        "fr": "Si cette carte est détruite au combat avec un monstre Pyro et envoyée au Cimetière : chaque joueur reçoit 800 points de dommages."
+      },
+      "image": {
+        "id": 58071123
+      }
+    },
+    {
+      "id": 85066822,
+      "set_number": "EEN-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Water Dragon",
+        "fr": "Dragon de l'Eau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Bonding - H2O\". The ATK of FIRE monsters and Pyro monsters on the field becomes 0. When this card is destroyed and sent to the GY: You can target 2 \"Hydrogeddon\" and 1 \"Oxygeddon\" in your GY; Special Summon them.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Liaison - H2O\". L'ATK de tous les monstres FEU et monstres Pyro sur le Terrain devient 0. Lorsque cette carte est détruite et envoyée au Cimetière : vous pouvez cibler 2 \"Hydrogeddon\" et 1 \"Oxygeddon\" dans votre Cimetière ; Invoquez-les Spécialement."
+      },
+      "image": {
+        "id": 85066822
+      }
+    },
+    {
+      "id": 11460577,
+      "set_number": "EEN-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Etoile Cyber",
+        "fr": "Cyber, Danseuse Étoile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "If this card attacks your opponent directly, it gains 500 ATK during the Damage Step only.",
+        "fr": "Si cette carte attaque directement, elle gagne 500 ATK durant la Damage Step uniquement."
+      },
+      "image": {
+        "id": 11460577
+      }
+    },
+    {
+      "id": 44954628,
+      "set_number": "EEN-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "B.E.S. Tetran",
+        "fr": "Tetran B.E.S."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 6,
+      "atk": 1800,
+      "def": 2300,
+      "text": {
+        "en": "When this card is Normal Summoned, put 3 counters on it. This card cannot be destroyed by battle. If this card attacks or is attacked, remove 1 counter from this card at the end of the Damage Step. If you cannot, destroy it. Once per turn, you can remove 1 counter on this card to destroy 1 Spell or Trap Card on the field.",
+        "fr": "Mettez 3 compteurs sur cette carte lorsque vous en faites l'Invocation Normale. Cette carte n'est pas détruite à l'issue d'un combat. Si cette carte combat un monstre, retirez 1 compteur de cette carte à la fin de la Damage Step. Si cette carte combat sans compteur, détruisez cette carte à la fin de la Damage Step. De plus, en retirant 1 compteur de cette carte, détruisez 1 Carte Magie ou Piège sur le Terrain. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 44954628
+      }
+    },
+    {
+      "id": 70948327,
+      "set_number": "EEN-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Nanobreaker",
+        "fr": "Nano Casseur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "If this card attacks a face-up Level 3 or lower monster, destroy the monster immediately with this card's effect without applying damage calculation.",
+        "fr": "Si cette carte attaque un monstre face recto de Niveau 3 ou moins, détruisez ce monstre par l'effet de cette carte sans appliquer de calcul des dommages."
+      },
+      "image": {
+        "id": 70948327
+      }
+    },
+    {
+      "id": 6337436,
+      "set_number": "EEN-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Rapid-Fire Magician",
+        "fr": "Magicien à Rafales"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "Inflict 400 damage to your opponent each time you activate a Normal Spell Card.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, infligez 400 points de dommages aux Life Points de votre adversaire à chaque fois que vous activez 1 Carte Magie Normale."
+      },
+      "image": {
+        "id": 6337436
+      }
+    },
+    {
+      "id": 33731070,
+      "set_number": "EEN-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Beiige, Vanguard of Dark World",
+        "fr": "Beiige, Avant-garde du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1300,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Special Summon it from the Graveyard.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : Invoquez-la Spécialement depuis le Cimetière."
+      },
+      "image": {
+        "id": 33731070
+      }
+    },
+    {
+      "id": 79126789,
+      "set_number": "EEN-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Broww, Huntsman of Dark World",
+        "fr": "Broww, Chasseur du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Draw 1 card, plus another card if this card was discarded from your hand to your Graveyard by an opponent's card effect.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : piochez 1 carte, et si cette carte a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, piochez 1 autre carte."
+      },
+      "image": {
+        "id": 79126789
+      }
+    },
+    {
+      "id": 6214884,
+      "set_number": "EEN-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Brron, Mad King of Dark World",
+        "fr": "Brron, Roi Fou du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can discard 1 card.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez défausser 1 carte."
+      },
+      "image": {
+        "id": 6214884
+      }
+    },
+    {
+      "id": 32619583,
+      "set_number": "EEN-EN023",
+      "rarity": "rare",
+      "name": {
+        "en": "Sillva, Warlord of Dark World",
+        "fr": "Sillva, Seigneur de Guerre du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Special Summon it from the Graveyard, then, if this card was discarded from your hand to your Graveyard by an opponent's card effect, your opponent returns exactly 2 cards from their hand to the bottom of their Deck, in any order.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : Invoquez-la Spécialement depuis le Cimetière, puis, si cette carte a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, votre adversaire renvoie exactement 2 cartes depuis sa main au-dessous de son Deck dans l'ordre de son choix."
+      },
+      "image": {
+        "id": 32619583
+      }
+    },
+    {
+      "id": 78004197,
+      "set_number": "EEN-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Goldd, Wu-Lord of Dark World",
+        "fr": "Goldd, Wu-Lord du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: If it was discarded from your hand to your Graveyard by an opponent's card effect, you can target up to 2 cards your opponent controls; Special Summon this card from the Graveyard, then destroy those targets (if any).",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : si elle a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, vous pouvez cibler max. 2 cartes contrôlées par votre adversaire ; Invoquez Spécialement cette carte depuis le Cimetière, puis détruisez les cibles (s'il y en a)."
+      },
+      "image": {
+        "id": 78004197
+      }
+    },
+    {
+      "id": 5498296,
+      "set_number": "EEN-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Scarr, Scout of Dark World",
+        "fr": "Scarr, Éclaireur du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Add 1 Level 4 or lower \"Dark World\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : ajoutez 1 monstre \"Monde Ténébreux\" de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 5498296
+      }
+    },
+    {
+      "id": 31887905,
+      "set_number": "EEN-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Familiar-Possessed - Aussa",
+        "fr": "Aussa - Familier Possédé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1850,
+      "def": 1500,
+      "text": {
+        "en": "You can Special Summon this card (from your hand or Deck) by sending 1 face-up \"Aussa the Earth Charmer\" and 1 face-up EARTH monster you control to the GY. If this card Special Summoned by its own effect attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main ou Deck) en envoyant 1 \"Aussa la Charmeuse de Terre\" face recto et 1 monstre TERRE face recto que vous contrôlez au Cimetière. Si cette carte Invoquée Spécialement par son propre effet attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 31887905
+      }
+    },
+    {
+      "id": 68881650,
+      "set_number": "EEN-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Familiar-Possessed - Eria"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1850,
+      "def": 1500,
+      "text": {
+        "en": "You can Special Summon this card (from your hand or Deck) by sending 1 face-up \"Eria the Water Charmer\" and 1 face-up WATER monster you control to the GY. If this card Special Summoned by its own effect attacks a Defense Position monster, inflict piercing battle damage."
+      },
+      "image": {
+        "id": 68881650
+      }
+    },
+    {
+      "id": 4376659,
+      "set_number": "EEN-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Familiar-Possessed - Hiita",
+        "fr": "Hiita - Familier Possédé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1850,
+      "def": 1500,
+      "text": {
+        "en": "You can Special Summon this card (from your hand or Deck) by sending 1 face-up \"Hiita the Fire Charmer\" and 1 face-up FIRE monster you control to the GY. If this card Special Summoned by its own effect attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main ou Deck) en envoyant 1 \"Hiita la Charmeuse de Feu\" face recto et 1 monstre FEU face recto que vous contrôlez au Cimetière. Si cette carte Invoquée Spécialement par son propre effet attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 4376659
+      }
+    },
+    {
+      "id": 31764354,
+      "set_number": "EEN-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Familiar-Possessed - Wynn"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1850,
+      "def": 1500,
+      "text": {
+        "en": "You can Special Summon this card (from your hand or Deck) by sending 1 face-up \"Wynn the Wind Charmer\" and 1 face-up WIND monster you control to the GY. If this card Special Summoned by its own effect attacks a Defense Position monster, inflict piercing battle damage."
+      },
+      "image": {
+        "id": 31764354
+      }
+    },
+    {
+      "id": 58859575,
+      "set_number": "EEN-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "VW-Tiger Catapult",
+        "fr": "Tigre Catapulte VW"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        51638941,
+        96300057
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 6,
+      "atk": 2000,
+      "def": 2100,
+      "text": {
+        "en": "\"V-Tiger Jet\" + \"W-Wing Catapult\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) You can discard 1 card, then target 1 monster your opponent controls; change that target's battle position. (Flip Effects are not activated.)",
+        "fr": "\"Tigre Jet V\" + \"Catapulte à Vent W\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. Vous pouvez défausser 1 carte, puis ciblez 1 monstre contrôlé par votre adversaire ; changez la position de combat de la cible. (Les effets Flip ne sont pas activés.)"
+      },
+      "image": {
+        "id": 58859575
+      }
+    },
+    {
+      "id": 84243274,
+      "set_number": "EEN-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "VWXYZ-Dragon Catapult Cannon",
+        "fr": "Canon Dragon Catapulte VWXYZ"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        58859575,
+        91998119
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 2800,
+      "text": {
+        "en": "\"VW-Tiger Catapult\" + \"XYZ-Dragon Cannon\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) Once per turn: You can target 1 card your opponent controls; banish that target. When this card declares an attack on an opponent's monster: You can target the attack target; change that attack target's battle position. (Flip Effects are not activated.)",
+        "fr": "\"Tigre Catapulte VW\" + \"Canon Dragon-XYZ\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. Une fois par tour : vous pouvez cibler 1 carte contrôlée par votre adversaire ; bannissez la cible. Lorsque cette carte déclare une attaque sur un monstre de l'adversaire : vous pouvez cibler la cible de l'attaque ; changez la position de combat de la cible de l'attaque. (Les effets Flip ne sont pas activés.)"
+      },
+      "image": {
+        "id": 84243274
+      }
+    },
+    {
+      "id": 10248389,
+      "set_number": "EEN-EN032",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cyber Blader",
+        "fr": "Cyber Trancheuse"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        11460577,
+        97023549
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "\"Etoile Cyber\" + \"Blade Skater\"\nA Fusion Summon of this card can only be conducted with the above Fusion Material Monsters. While your opponent controls only 1 monster, this card cannot be destroyed by battle. While your opponent controls only 2 monsters, double this card's ATK. While your opponent controls only 3 monsters, negate the effects of your opponent's Spell, Trap, and Effect Monster Cards.",
+        "fr": "\"Cyber, Danseuse Étoile\" + \"Patineuse à Lame\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Cette carte gagne l'effet suivant, selon le nombre de monstres contrôlés par votre adversaire.\n●1 : Non destructible au combat.\n●2 : L'ATK de cette carte est doublée.\n●3 : Les effets de carte activés de votre adversaire sont annulés."
+      },
+      "image": {
+        "id": 10248389
+      }
+    },
+    {
+      "id": 47737087,
+      "set_number": "EEN-EN033",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Rampart Blaster",
+        "fr": "Artilleur du Rempart, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        84327329,
+        58932615
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 2500,
+      "text": {
+        "en": "\"Elemental HERO Clayman\" + \"Elemental HERO Burstinatrix\"\r\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card can attack while in face-up Defense Position, but only if your opponent controls no monsters, and if it does, this card's ATK is halved during damage calculation only.",
+        "fr": "\"Clayman, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Cette carte peut attaquer directement tant qu'elle est en Position de Défense. Si elle le fait, appliquez son ATK pour le calcul des dommages, et son ATK est divisée par deux durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 47737087
+      }
+    },
+    {
+      "id": 83121692,
+      "set_number": "EEN-EN034",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Tempest",
+        "fr": "Tempête, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844576,
+        20721928,
+        79979666
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2800,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Sparkman\" + \"Elemental HERO Bubbleman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. You can send 1 other card you control to the Graveyard to target 1 monster you control; while this card is face-up on the field, that monster cannot be destroyed by battle.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Sparkman, HÉROS Élémentaire\" + \"Bubbleman, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. En envoyant 1 carte (exceptée cette carte) de votre Terrain au Cimetière, sélectionnez 1 monstre sur votre Terrain. Tant que cette carte est face recto sur le Terrain, le monstre sélectionné n'est pas détruite à l'issue d'un combat. (Le calcul des dommages est appliqué normalement.)"
+      },
+      "image": {
+        "id": 83121692
+      }
+    },
+    {
+      "id": 10526791,
+      "set_number": "EEN-EN035",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Wildedge",
+        "fr": "Tranchant Sauvage, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        86188410,
+        59793705
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2600,
+      "def": 2300,
+      "text": {
+        "en": "\"Elemental HERO Wildheart\" + \"Elemental HERO Bladedge\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card can attack every monster your opponent controls (one attack on each monster per Battle Phase).",
+        "fr": "\"Cœur Farouche, HÉROS Élémentaire\" + \"Tranchant, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. Cette carte peut attaquer tous les monstres contrôlés par votre adversaire une fois chacun."
+      },
+      "image": {
+        "id": 10526791
+      }
+    },
+    {
+      "id": 25366484,
+      "set_number": "EEN-EN036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Shining Flare Wingman",
+        "fr": "Homme-Oiseau à l'Éclat Lumineux, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        35809262,
+        20721928
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "\"Elemental HERO Flame Wingman\" + \"Elemental HERO Sparkman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card gains 300 ATK for each \"Elemental HERO\" card in your Graveyard. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "\"Homme-Oiseau de Feu, HÉROS Élémentaire\" + \"Sparkman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Gagne 300 ATK pour chaque carte \"HÉROS Élémentaire\" dans votre Cimetière. Si cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre dans le Cimetière."
+      },
+      "image": {
+        "id": 25366484
+      }
+    },
+    {
+      "id": 67169062,
+      "set_number": "EEN-EN037",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Pot of Avarice",
+        "fr": "Pot d'Avarice"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 5 monsters in your GY; shuffle all 5 into the Deck, then draw 2 cards.",
+        "fr": "Ciblez 5 monstres dans votre Cimetière ; mélangez-les tous les 5 dans le Deck, puis piochez 2 cartes."
+      },
+      "image": {
+        "id": 67169062
+      }
+    },
+    {
+      "id": 93554166,
+      "set_number": "EEN-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Dark World Lightning",
+        "fr": "Foudre du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Set card on the field; destroy that target, then discard 1 card.",
+        "fr": "Ciblez 1 carte Posée sur le Terrain ; détruisez la cible, puis défaussez 1 carte."
+      },
+      "image": {
+        "id": 93554166
+      }
+    },
+    {
+      "id": 61850482,
+      "set_number": "EEN-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Level Modulation",
+        "fr": "Modulation de Niveau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Your opponent draws 2 cards. Special Summon 1 \"LV\" monster from your Graveyard, ignoring the Summoning conditions. The monster that was Special Summoned by this effect cannot attack, nor activate or apply its effect this turn.",
+        "fr": "Votre adversaire pioche 2 cartes. Faites l'Invocation Spéciale d'1 monstre de votre Cimetière qui inclut \"LV\" dans son nom de carte, sans tenir compte des conditions de l'Invocation. Le monstre qui a été Invoqué par Invocation Spéciale par cet effet ne peut ni attaquer, ni activer ou appliquer ses effets ce tour-ci."
+      },
+      "image": {
+        "id": 61850482
+      }
+    },
+    {
+      "id": 24643836,
+      "set_number": "EEN-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Ojamagic",
+        "fr": "Ojamagic"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If this card is sent from the hand or field to the GY: Add 1 each of \"Ojama Green\", \"Ojama Yellow\" and \"Ojama Black\" from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée depuis la main ou Terrain au Cimetière : ajoutez 1 \"Ojama Vert\", 1 \"Ojama Jaune\" et 1 \"Ojama Noir\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 24643836
+      }
+    },
+    {
+      "id": 98259197,
+      "set_number": "EEN-EN041",
+      "rarity": "common",
+      "name": {
+        "en": "Ojamuscle",
+        "fr": "Ojamuscle"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "(This card is always treated as a \"Ojama\" card.)\r\nSelect 1 face-up \"Ojama King\". Destroy all \"Ojama\" monsters on the field, except the selected \"Ojama King\". It gains 1000 ATK for each monster destroyed this way.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Ojama\".)\nSélectionnez 1 \"Ojama Roi\" face recto sur le Terrain. Détruisez chaque monstre sur le Terrain qui inclut \"Ojama\" dans son nom de carte, excepté l' \"Ojama Roi\" sélectionné. Augmentez l'ATK de l' \"Ojama Roi\" sélectionné de 1000 points pour chaque monstre détruit."
+      },
+      "image": {
+        "id": 98259197
+      }
+    },
+    {
+      "id": 19394153,
+      "set_number": "EEN-EN042",
+      "rarity": "rare",
+      "name": {
+        "en": "Feather Shot",
+        "fr": "Lancer de Plume"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up \"Elemental HERO Avian\" you control; during this turn, that target can attack a number of times equal to the number of monsters you control when this card resolves, but cannot attack directly, and other monsters you control cannot attack this turn.",
+        "fr": "Sélectionnez 1 \"Avian, HÉROS Élémentaire\" face recto sur votre Terrain pour activer cette carte. Ce tour, la carte sélectionnée peut attaquer autant de fois que le nombre de monstre(s) sur votre Terrain lorsque cette carte se résout. Dans ce cas, elle ne peut pas attaquer directement les Life Points de votre adversaire et vos autres monstres ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 19394153
+      }
+    },
+    {
+      "id": 45898858,
+      "set_number": "EEN-EN043",
+      "rarity": "common",
+      "name": {
+        "en": "Bonding - H2O",
+        "fr": "Liaison - H2O"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 2 \"Hydrogeddon\" and 1 \"Oxygeddon\"; Special Summon 1 \"Water Dragon\" from your hand, Deck, or GY.",
+        "fr": "Sacrifiez 2 \"Hydrogeddon\" et 1 \"Oxygeddon\" ; Invoquez Spécialement 1 \"Dragon de l'Eau\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 45898858
+      }
+    },
+    {
+      "id": 46910446,
+      "set_number": "EEN-EN044",
+      "rarity": "rare",
+      "name": {
+        "en": "Chthonian Alliance",
+        "fr": "Alliance Chthonienne"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 800 ATK for each other face-up monster on the field that has the same name it does.",
+        "fr": "Augmentez l'ATK du monstre équipé de 800 points pour chaque autre monstre face recto sur le Terrain avec le même nom de carte que le monstre équipé."
+      },
+      "image": {
+        "id": 46910446
+      }
+    },
+    {
+      "id": 90374791,
+      "set_number": "EEN-EN045",
+      "rarity": "rare",
+      "name": {
+        "en": "Armed Changer",
+        "fr": "Changeur de Bras"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Send 1 Equip Spell Card from your hand to the Graveyard to activate this card. If the equipped monster destroys a monster by battle, the controller of this Equip Card can add 1 monster with ATK equal to or less than the equipped monster from their Graveyard to their hand.",
+        "fr": "Envoyez 1 Carte Magie d'Équipement de votre main au Cimetière pour activer cette carte. Si le monstre équipé détruit un monstre à l'issue d'un combat, le contrôleur de cette Carte d'Équipement peut ajouter 1 monstre avec une ATK inférieure ou égale à celle du monstre équipé de son Cimetière à sa main."
+      },
+      "image": {
+        "id": 90374791
+      }
+    },
+    {
+      "id": 30548775,
+      "set_number": "EEN-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Branch!",
+        "fr": "Division!"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a Fusion Monster(s) on the field is destroyed by battle or card effect and sent to the Graveyard: You can target 1 of the Fusion Materials in your Graveyard that was used for its Fusion Summon; Special Summon it.",
+        "fr": "Lorsqu'un ou plusieurs Monstres de Fusion sur le Terrain sont détruits au combat ou par un effet de carte, et envoyés au Cimetière : vous pouvez cibler 1 des Matériels de Fusion dans votre Cimetière qui ont été utilisés pour son Invocation Fusion ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 30548775
+      }
+    },
+    {
+      "id": 66947414,
+      "set_number": "EEN-EN047",
+      "rarity": "common",
+      "name": {
+        "en": "Boss Rush",
+        "fr": "Campagne de Recrutement"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You cannot Normal Summon or Set. During the End Phase of the turn that a \"B.E.S.\" monster or a \"Big Core\" is destroyed and sent to the Graveyard, you can Special Summon 1 \"B.E.S.\" monster or 1 \"Big Core\" from your Deck.",
+        "fr": "Le contrôleur de cette carte ne peut ni faire d'Invocation Normale ni Poser. Durant la End Phase du tour où un monstre sur votre Terrain qui inclut \"B.E.S.\" dans son nom de carte ou dont le nom de carte est \"Grand Vaisseau\" est détruit et envoyé au Cimetière, vous pouvez faire l'Invocation Spéciale depuis votre Deck d'1 monstre qui inclut \"B.E.S.\" dans son nom de carte ou dont le nom de carte est \"Grand Vaisseau\"."
+      },
+      "image": {
+        "id": 66947414
+      }
+    },
+    {
+      "id": 93431518,
+      "set_number": "EEN-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Gateway to Dark World",
+        "fr": "Passage vers le Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"Dark World\" monster in your Graveyard; Special Summon that target. You cannot Summon other monsters the turn you activate this card (but you can Set).",
+        "fr": "Ciblez 1 monstre \"Monde Ténébreux\" dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser)."
+      },
+      "image": {
+        "id": 93431518
+      }
+    },
+    {
+      "id": 44676200,
+      "set_number": "EEN-EN049",
+      "rarity": "rare",
+      "name": {
+        "en": "Hero Barrier",
+        "fr": "Barrière Héroïque"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Negate 1 attack from an opponent's monster. You must control a face-up \"Elemental HERO\" monster to resolve this effect.",
+        "fr": "Si vous contrôlez un monstre \"HÉROS Élémentaire\" face recto, annulez 1 attaque d'un monstre contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 44676200
+      }
+    },
+    {
+      "id": 18271561,
+      "set_number": "EEN-EN050",
+      "rarity": "rare",
+      "name": {
+        "en": "Chthonian Blast",
+        "fr": "Explosion Chthonienne"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up monster you control is destroyed and sent to the Graveyard: Destroy the 1 face-up monster on the field that has the lowest ATK (your choice, if tied), and if you do, inflict damage to both players equal to half of that monster's ATK.",
+        "fr": "Lorsqu'un monstre face recto que vous contrôlez est détruit et envoyé au Cimetière : détruisez le monstre face recto sur le Terrain avec la plus faible ATK (en cas d'égalité, vous choisissez), et si vous le faites, infligez des dommages à chaque joueur égaux à la moitié de l'ATK du monstre."
+      },
+      "image": {
+        "id": 18271561
+      }
+    },
+    {
+      "id": 29826127,
+      "set_number": "EEN-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "The Forces of Darkness",
+        "fr": "Les Forces des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 \"Dark World\" monsters in your Graveyard; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres \"Monde Ténébreux\" dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 29826127
+      }
+    },
+    {
+      "id": 65824822,
+      "set_number": "EEN-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Deal",
+        "fr": "Échange Ténébreux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent activates a Normal Spell Card: Pay 1000 Life Points; the effect of that Normal Spell Card becomes \"Your opponent discards 1 random card\".",
+        "fr": "Lorsque votre adversaire active une Carte Magie Normale : payez 1000 Life Points ; l'effet de la Carte Magie Normale devient \"Votre adversaire défausse 1 carte au hasard\"."
+      },
+      "image": {
+        "id": 65824822
+      }
+    },
+    {
+      "id": 92219931,
+      "set_number": "EEN-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Simultaneous Loss",
+        "fr": "Perte Simultanée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Each player sends the top card of their Deck to the Graveyard.",
+        "fr": "Chaque joueur envoie la carte du dessus de son Deck au Cimetière."
+      },
+      "image": {
+        "id": 92219931
+      }
+    },
+    {
+      "id": 28604635,
+      "set_number": "EEN-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Weed Out",
+        "fr": "Expulsion"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points. Destroy all face-up Attack Position Level 3 monsters.",
+        "fr": "Payez 500 Life Points. Détruisez tous les monstres de Niveau 3 face recto en Position d'Attaque sur le Terrain."
+      },
+      "image": {
+        "id": 28604635
+      }
+    },
+    {
+      "id": 55008284,
+      "set_number": "EEN-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "The League of Uniform Nomenclature",
+        "fr": "La Ligue de la Nomenclature Uniforme"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 face-up Level 2 or lower Normal Monster you control to activate this card. Special Summon as many cards as possible from your Deck with the same name as the selected monster.",
+        "fr": "Sélectionnez 1 monstre Normal de Niveau 2 ou moins face recto sur votre Terrain pour activer cette carte. Faites l'Invocation Spéciale depuis votre Deck sur votre Terrain d'autant de monstres que possible avec le même nom que le monstre sélectionné."
+      },
+      "image": {
+        "id": 55008284
+      }
+    },
+    {
+      "id": 91597389,
+      "set_number": "EEN-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Roll Out!",
+        "fr": "Lancement !"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Union monster in your Graveyard; equip that target to a monster you control that would be an appropriate target for that Union monster's effect.",
+        "fr": "Ciblez 1 monstre Union dans votre Cimetière ; équipez la cible à un monstre approprié que vous contrôlez pour l'effet du monstre Union."
+      },
+      "image": {
+        "id": 91597389
+      }
+    },
+    {
+      "id": 72287557,
+      "set_number": "EEN-EN057",
+      "rarity": "common",
+      "name": {
+        "en": "Chthonian Polymer",
+        "fr": "Polymère Chthonien"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent Fusion Summons a Fusion Monster. Tribute 1 monster to take control of that Fusion Monster.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque votre adversaire fait l'Invocation Fusion d'un Monstre de Fusion. Sacrifiez 1 monstre sur votre Terrain pour prendre le contrôle de ce Monstre de Fusion."
+      },
+      "image": {
+        "id": 72287557
+      }
+    },
+    {
+      "id": 71060915,
+      "set_number": "EEN-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Feather Wind",
+        "fr": "Vent Duveteux"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card is activated while you control a face-up \"Elemental HERO Avian\": Negate the activation and destroy it.",
+        "fr": "Vous ne pouvez activer cette carte que s'il y a un \"Avian, HÉROS Élémentaire\" face recto sur votre Terrain. Annulez l'activation d'une Carte Magie ou Piège et détruisez-la."
+      },
+      "image": {
+        "id": 71060915
+      }
+    },
+    {
+      "id": 27581098,
+      "set_number": "EEN-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Non-Fusion Area",
+        "fr": "Zone de Non Fusion"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can Fusion Summon.",
+        "fr": "Aucun joueur ne peut faire d'Invocation Fusion."
+      },
+      "image": {
+        "id": 27581098
+      }
+    },
+    {
+      "id": 54976796,
+      "set_number": "EEN-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Level Limit - Area A",
+        "fr": "Limite de Niveau - Zone A"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Change all face-up Level 3 or lower monsters to Attack Position.",
+        "fr": "Changez tous les monstres de max. Niveau 3 face recto en Position d'Attaque."
+      },
+      "image": {
+        "id": 54976796
+      }
+    }
+  ]
+}

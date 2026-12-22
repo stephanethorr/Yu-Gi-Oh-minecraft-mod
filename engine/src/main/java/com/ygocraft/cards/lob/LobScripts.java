@@ -230,6 +230,7 @@ public final class LobScripts {
 
     /** Monstres Fusion de l'Extra Deck dont les matériels nommés sont tous disponibles (main + Terrain). */
     private static List<CardInstance> fusionOptions(EffectContext ctx) {
+        if (ctx.isRuleActive(com.ygocraft.engine.effect.EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return List.of();   // Non-Fusion Area
         List<CardInstance> pool = materialPool(ctx);
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {

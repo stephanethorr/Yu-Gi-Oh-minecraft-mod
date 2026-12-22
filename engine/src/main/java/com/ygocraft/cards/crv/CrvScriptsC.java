@@ -45,6 +45,7 @@ public final class CrvScriptsC {
 
     /** Monstres Fusion de l'Extra Deck du filtre {@code kind} dont les Matériels nommés sont disponibles. */
     private static List<CardInstance> fusionOptions(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
+        if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return List.of();                 // Non-Fusion Area
         List<com.ygocraft.engine.card.CardData> pool = materialPool(ctx, fieldOrGrave).stream().map(c -> c.data).toList();
         return ctx.state().player(ctx.controller()).extraDeck().stream()
                 .filter(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f) && MaterialRules.fusionPossible(f.data, pool)).toList();

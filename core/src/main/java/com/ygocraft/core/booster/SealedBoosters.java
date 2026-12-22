@@ -46,6 +46,7 @@ public final class SealedBoosters {
             new Bundled("ygocraft:fet_classic", "Flaming Eternity"),
             new Bundled("ygocraft:tlm_classic", "The Lost Millennium"),
             new Bundled("ygocraft:crv_classic", "Cybernetic Revolution"),
+            new Bundled("ygocraft:een_classic", "Elemental Energy"),
             new Bundled("ygocraft:sdk_special", "Starter Deck: Kaiba"),
             new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"));
 

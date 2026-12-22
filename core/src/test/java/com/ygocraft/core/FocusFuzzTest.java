@@ -258,6 +258,23 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Elemental Energy (24o), Fusions comprises. */
+    @Test
+    void randomPlayersWithEenCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        var all = List.copyOf(com.ygocraft.cards.een.EenScripts.SCRIPTED);
+        List<Long> materials = java.util.stream.Stream.of("Polymerization", "Elemental HERO Avian", "Elemental HERO Burstinatrix", "Elemental HERO Clayman",
+                "Elemental HERO Bubbleman", "Elemental HERO Sparkman", "Queen's Knight", "V-Tiger Jet", "X-Head Cannon", "Y-Dragon Head",
+                "Z-Metal Tank", "Blade Skater", "Aussa the Earth Charmer", "Hiita the Fire Charmer").map(n -> RealDuel.card(n).id()).toList();
+        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
+                && c.name().matches("VW.*|Cyber Blader|Elemental HERO.*|XYZ.*")).map(c -> c.id()).limit(15).toList();
+        run(Integer.getInteger("ygocraft.fuzz.een", 150), 996_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(rng.nextInt(3) == 0 ? materials.get(rng.nextInt(materials.size())) : all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {
@@ -394,6 +411,8 @@ class FocusFuzzTest {
                         moves.add(new Action.ProcedureSummon(h.uid, List.of(), Action.ANY_ZONE));
                     } else moves.add(new Action.SetSpellTrap(h.uid));
                 }
+                if (e.state().player(p).deck().stream().anyMatch(c -> c.data.name().startsWith("Familiar-Possessed")))
+                    moves.add(new Action.ProcedureSummon(Action.ProcedureSummon.FROM_DECK, List.of(), Action.ANY_ZONE));
                 for (CardInstance m : mine) {
                     if (m.position() == BattlePosition.FACE_DOWN_DEFENSE) moves.add(new Action.FlipSummon(m.uid));
                     else moves.add(new Action.ChangePosition(m.uid));
@@ -506,7 +525,9 @@ class FocusFuzzTest {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ChainLinkResolved x) {
                 Object[] link = LINKS.get(x.number());
                 // une pioche défaussée par Muko est une défausse de ce maillon
-                if (discarded && link != null && !x.fizzled() && !declares(e, link, x, d -> d.makesDiscard() || d.drawsCards(), true))
+                Object[] above = LINKS.get(x.number() + 1);                 // Dark Deal a remplacé l'effet de cette Magie par une défausse
+                boolean dealt = above != null && name(e, (int) above[0]).equals("Dark Deal");
+                if (discarded && link != null && !x.fizzled() && !dealt && !declares(e, link, x, d -> d.makesDiscard() || d.drawsCards(), true))
                     UNDECLARED_DISCARD.add(name(e, x.uid()) + " [" + link[1] + "]");
                 discarded = false;
                 if (drew && link != null && !x.fizzled() && !declares(e, link, x, d -> d.drawsCards(), false))

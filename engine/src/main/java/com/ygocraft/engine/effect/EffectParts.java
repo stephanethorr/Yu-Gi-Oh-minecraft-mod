@@ -576,7 +576,27 @@ public final class EffectParts {
         /** effets des monstres concernés (face recto sur le Terrain) annulés comme par Skill Drain ; seulement via restrictThisTurn (Gorgon's Eye) */
         NEGATE_EFFECTS_THIS_TURN,
         /** ce qui s'ajoute à l'ATK / DEF des monstres se soustrait, et inversement ; seulement via restrictThisTurn, filtre non utilisé (Reverse Trap) */
-        STAT_CHANGES_REVERSED
+        STAT_CHANGES_REVERSED,
+        /** les effets de monstre des cartes concernées ne peuvent pas être activés (Level Modulation) */
+        MONSTER_EFFECTS_CANNOT_BE_ACTIVATED,
+        /** règle du monstre porteur : face recto, il n'est pas affecté par les effets des Pièges (Elemental HERO Wildheart) */
+        UNAFFECTED_BY_TRAPS,
+        /** l'ATK des monstres concernés devient 0 (Water Dragon) */
+        ATK_BECOMES_ZERO,
+        /** l'ATK des monstres concernés est doublée (Cyber Blader) */
+        DOUBLE_ATK,
+        /** aucune Invocation Fusion ; les Fusions « sans Polymerization » restent permises (Non-Fusion Area) ; filtre non utilisé */
+        NO_FUSION_SUMMONS,
+        /** le contrôleur de la carte ne peut ni Invoquer Normalement ni Poser de monstre (Boss Rush) ; filtre non utilisé */
+        CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET,
+        /** les effets activés par l'adversaire sont annulés à leur résolution tant que le filtre, testé sur la carte source, est vrai (Cyber Blader) */
+        NEGATE_OPPONENT_ACTIVATIONS,
+        /** le monstre concerné peut attaquer en Défense face recto, seulement si l'adversaire n'a aucun monstre (Rampart Blaster) */
+        CAN_ATTACK_IN_DEFENSE,
+        /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
+        NORMAL_SUMMON_DISCARDS_HAND,
+        /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
+        PROCEDURE_ALSO_FROM_DECK
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
