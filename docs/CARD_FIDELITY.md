@@ -1119,7 +1119,7 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
 |---|---|
 | Invocation « en envoyant » des cartes du Terrain ou de la main (`sendingEachProcedure`, une carte par filtre) | Uria, Hamon, Elemental HERO Neo Bubbleman, Anteatereatingant |
 | Nom donné par le texte sur le Terrain (`Filters.nameOf`) | Proto-Cyber Dragon, Elemental HERO Neo Bubbleman |
-| « …with the above Fusion Materials » : aucun substitut (`MaterialRules.exactMaterials`) | D.3.S. Frog (et Cyber Twin/End Dragon) |
+| « …with the above Fusion Materials » : aucun substitut (`MaterialRules.exactMaterials`) | D.3.S. Frog (et Cyber Twin/End Dragon, UFOroid Fighter, Dark Balter, Ryu Senshi, Fiend Skull Dragon) |
 | Invoqué seulement par une carte (`SoiScriptsA.onlyProperly`, `summonsProperly`) | Princess Pikeru / Curran, Cyber Laser Dragon, Cyber Barrier Dragon |
 | Aucune Carte Magie/Piège en réponse (`NO_CARD_ACTIVATIONS_IN_RESPONSE`) | Uria |
 | Insensible aux Pièges, restrictions et Skill Drain compris (`UNAFFECTED_BY_TRAPS`) | Tenkabito Shien |
