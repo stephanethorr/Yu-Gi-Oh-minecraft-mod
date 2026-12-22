@@ -67,6 +67,13 @@ class SpecialSetsTest {
     }
 
     @Test
+    void specialProductsAreListedByReleaseDateEvenWhenLocked() throws Exception {
+        BoosterDefinition older = new BoosterDefinition("t:z", "Z promo", "special", 150, List.of("EXT"), List.of(BoosterDefinition.Slot.fixed(1, "common")));
+        for (LocalDate today : List.of(LocalDate.MAX, LocalDate.of(2002, 3, 10)))
+            assertEquals(List.of("t:z", "t:deck"), ShopListing.items(List.of(DECK, older), opener(today), CLASSIC, Set.of()).stream().map(Message.ShopItem::id).toList());
+    }
+
+    @Test
     void aFixedDeckGivesItsWholeListOnce() throws Exception {
         PlayerProfile p = new PlayerProfile(UUID.randomUUID());
         p.setWallet(700);

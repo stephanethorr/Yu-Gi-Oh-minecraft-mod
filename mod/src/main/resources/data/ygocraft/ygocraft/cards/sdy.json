@@ -1,0 +1,1087 @@
+{
+  "format": 1,
+  "set": "SDY",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-22",
+  "cards": [
+    {
+      "id": 15025844,
+      "set_number": "SDY-001",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Elf",
+        "fr": "Elfe Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A delicate elf that lacks offense, but has a terrific defense backed by mystical power.",
+        "fr": "Une délicate elfe qui manque d'offensive, mais dont la fantastique défense est renforcée par un pouvoir mystique."
+      },
+      "image": {
+        "id": 15025844
+      }
+    },
+    {
+      "id": 41392891,
+      "set_number": "SDY-002",
+      "rarity": "common",
+      "name": {
+        "en": "Feral Imp",
+        "fr": "Lutin Sauvage"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "A playful little fiend that lurks in the dark, waiting to attack an unwary enemy.",
+        "fr": "Petit démon joueur qui se tapit dans la pénombre, attendant d'attaquer un ennemi imprudent."
+      },
+      "image": {
+        "id": 41392891
+      }
+    },
+    {
+      "id": 87796900,
+      "set_number": "SDY-003",
+      "rarity": "common",
+      "name": {
+        "en": "Winged Dragon, Guardian of the Fortress #1",
+        "fr": "Dragon Ailé, Gardien de la Forteresse N°1"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "A dragon commonly found guarding mountain fortresses. Its signature attack is a sweeping dive from out of the blue.",
+        "fr": "Dragon que l'on trouve généralement gardant les forteresses de montagne. On le reconnaît à son attaque sous forme de plongeon profond venu de nulle part."
+      },
+      "image": {
+        "id": 87796900
+      }
+    },
+    {
+      "id": 32452818,
+      "set_number": "SDY-005",
+      "rarity": "common",
+      "name": {
+        "en": "Beaver Warrior",
+        "fr": "Guerrier Castor"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "What this creature lacks in size it makes up for in defense when battling in the prairie.",
+        "fr": "Cette créature compense sa petite taille par une excellente méthode défensive dans les batailles en plaine."
+      },
+      "image": {
+        "id": 32452818
+      }
+    },
+    {
+      "id": 36996508,
+      "set_number": "SDY-006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    },
+    {
+      "id": 6368038,
+      "set_number": "SDY-007",
+      "rarity": "common",
+      "name": {
+        "en": "Gaia The Fierce Knight",
+        "fr": "Gaïa le Chevalier Implacable"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2300,
+      "def": 2100,
+      "text": {
+        "en": "''A knight whose horse travels faster than the wind. His battle-charge is a force to be reckoned with.''",
+        "fr": "Chevalier dont le destrier voyage plus vite que le vent. Sa charge de bataille est une force à ne pas sous-estimer."
+      },
+      "image": {
+        "id": 6368038
+      }
+    },
+    {
+      "id": 28279543,
+      "set_number": "SDY-008",
+      "rarity": "common",
+      "name": {
+        "en": "Curse of Dragon",
+        "fr": "Malédiction du Dragon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1500,
+      "text": {
+        "en": "A wicked dragon that taps into dark forces to execute a powerful attack.",
+        "fr": "Dragon malfaisant qui exploite les forces des ténèbres pour exécuter une attaque puissante."
+      },
+      "image": {
+        "id": 28279543
+      }
+    },
+    {
+      "id": 91152256,
+      "set_number": "SDY-009",
+      "rarity": "common",
+      "name": {
+        "en": "Celtic Guardian",
+        "fr": "Gardien Celte"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "An elf who learned to wield a sword, he baffles enemies with lightning-swift attacks.",
+        "fr": "Cet elfe qui a appris à manier l'épée déroute l'ennemi par des attaques éclair."
+      },
+      "image": {
+        "id": 91152256
+      }
+    },
+    {
+      "id": 40374923,
+      "set_number": "SDY-010",
+      "rarity": "common",
+      "name": {
+        "en": "Mammoth Graveyard",
+        "fr": "Cimetière de Mammouth"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A mammoth that protects the graves of its pack and is absolutely merciless when facing grave-robbers.",
+        "fr": "Mammouth qui protège les tombes des siens et qui est absolument sans pitié face aux déterreurs de cadavres."
+      },
+      "image": {
+        "id": 40374923
+      }
+    },
+    {
+      "id": 13429800,
+      "set_number": "SDY-011",
+      "rarity": "common",
+      "name": {
+        "en": "Great White",
+        "fr": "Grand Blanc"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "A giant white shark with razor-sharp teeth.",
+        "fr": "Requin blanc géant doté de dents acérées comme des lames de rasoir."
+      },
+      "image": {
+        "id": 13429800
+      }
+    },
+    {
+      "id": 90357090,
+      "set_number": "SDY-012",
+      "rarity": "common",
+      "name": {
+        "en": "Silver Fang",
+        "fr": "Croc Argenté"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A snow wolf that's beautiful to the eye, but absolutely vicious in battle.",
+        "fr": "Un loup des neiges magnifique, mais terriblement violent au combat."
+      },
+      "image": {
+        "id": 90357090
+      }
+    },
+    {
+      "id": 13039848,
+      "set_number": "SDY-013",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Soldier of Stone",
+        "fr": "Soldat Géant de Pierre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1300,
+      "def": 2000,
+      "text": {
+        "en": "A giant warrior made of stone. A punch from this creature has earth-shaking results.",
+        "fr": "Guerrier géant en pierre. Un coup de poing de cette créature est capable de faire trembler la terre."
+      },
+      "image": {
+        "id": 13039848
+      }
+    },
+    {
+      "id": 66672569,
+      "set_number": "SDY-014",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Zombie",
+        "fr": "Dragon Zombie"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "A dragon revived by sorcery. Its breath is highly corrosive.",
+        "fr": "Dragon ranimé par sorcellerie. Son souffle est extrêmement corrosif."
+      },
+      "image": {
+        "id": 66672569
+      }
+    },
+    {
+      "id": 16972957,
+      "set_number": "SDY-015",
+      "rarity": "common",
+      "name": {
+        "en": "Doma The Angel of Silence",
+        "fr": "Doma l'Ange du Silence"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "This fairy rules over the end of existence.",
+        "fr": "Cette fée règne sur la fin de l'existence."
+      },
+      "image": {
+        "id": 16972957
+      }
+    },
+    {
+      "id": 48365709,
+      "set_number": "SDY-016",
+      "rarity": "common",
+      "name": {
+        "en": "Ansatsu",
+        "fr": "Ansatsu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "A silent and deadly warrior specializing in assassinations.",
+        "fr": "Guerrier meurtrier et silencieux spécialisé dans les assassinats."
+      },
+      "image": {
+        "id": 48365709
+      }
+    },
+    {
+      "id": 36304921,
+      "set_number": "SDY-017",
+      "rarity": "common",
+      "name": {
+        "en": "Witty Phantom",
+        "fr": "Fantôme Spirituel"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1400,
+      "def": 1300,
+      "text": {
+        "en": "Dressed in a night-black tuxedo, this creature presides over the darkness.",
+        "fr": "Vêtue d'un smoking noir, cette créature préside les ténèbres."
+      },
+      "image": {
+        "id": 36304921
+      }
+    },
+    {
+      "id": 41218256,
+      "set_number": "SDY-018",
+      "rarity": "common",
+      "name": {
+        "en": "Claw Reacher",
+        "fr": "Pince Saisissante"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "Stretching arms and razor-sharp claws make this monster a formidable opponent.",
+        "fr": "Des bras qui s'allongent et ses pinces acérées comme des lames de rasoir font de ce monstre un adversaire redoutable."
+      },
+      "image": {
+        "id": 41218256
+      }
+    },
+    {
+      "id": 47060154,
+      "set_number": "SDY-019",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Clown",
+        "fr": "Clown Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "Nothing can stop the mad attack of this powerful creature.",
+        "fr": "Rien ne peut arrêter l'attaque folle de cette créature puissante."
+      },
+      "image": {
+        "id": 47060154
+      }
+    },
+    {
+      "id": 37120512,
+      "set_number": "SDY-020",
+      "rarity": "common",
+      "name": {
+        "en": "Sword of Dark Destruction",
+        "fr": "Épée de la Noire Destruction"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a DARK monster. It gains 400 ATK and loses 200 DEF.",
+        "fr": "Équipable uniquement à un monstre TÉNÈBRES. Il gagne 400 ATK et perd 200 DEF."
+      },
+      "image": {
+        "id": 37120512
+      }
+    },
+    {
+      "id": 91595718,
+      "set_number": "SDY-021",
+      "rarity": "common",
+      "name": {
+        "en": "Book of Secret Arts",
+        "fr": "Livre d'Arts Secrets"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Spellcaster-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Magicien équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 91595718
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "SDY-022",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 84257639,
+      "set_number": "SDY-023",
+      "rarity": "common",
+      "name": {
+        "en": "Dian Keto the Cure Master",
+        "fr": "Dian Keto le Maître Guérisseur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 1000 points.",
+        "fr": "Augmente vos Life Points de 1000 points."
+      },
+      "image": {
+        "id": 84257639
+      }
+    },
+    {
+      "id": 93221206,
+      "set_number": "SDY-024",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Elf",
+        "fr": "Elfe Ancien"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1450,
+      "def": 1200,
+      "text": {
+        "en": "This elf is rumored to have lived for thousands of years. He leads an army of spirits against his enemies.",
+        "fr": "On dit de cet elfe qu'il vit depuis des milliers d'années. Il mène une armée d'esprits contre ses ennemis."
+      },
+      "image": {
+        "id": 93221206
+      }
+    },
+    {
+      "id": 46474915,
+      "set_number": "SDY-025",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Ghost",
+        "fr": "Fantôme Magique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "This creature casts a spell of terror and confusion just before attacking its enemies.",
+        "fr": "Cette créature lance un sort de terreur et de confusion juste avant d'attaquer ses ennemis."
+      },
+      "image": {
+        "id": 46474915
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "SDY-026",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "SDY-027",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 83887306,
+      "set_number": "SDY-028",
+      "rarity": "common",
+      "name": {
+        "en": "Two-Pronged Attack",
+        "fr": "Attaque en Double Fourche"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 monsters you control and 1 monster your opponent controls; destroy them.",
+        "fr": "Ciblez 2 monstres que vous contrôlez et 1 monstre contrôlé par votre adversaire ; détruisez-les."
+      },
+      "image": {
+        "id": 83887306
+      }
+    },
+    {
+      "id": 19159413,
+      "set_number": "SDY-029",
+      "rarity": "common",
+      "name": {
+        "en": "De-Spell",
+        "fr": "Exorcisme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell, or 1 Set Spell/Trap, on the field; destroy that target if it is a Spell. (If the target is Set, reveal it.)",
+        "fr": "Ciblez 1 Magie face recto ou 1 Magie/Piège Posé sur le Terrain ; détruisez la cible si c'est une Magie. (Si la cible est Posée, révélez-la.)"
+      },
+      "image": {
+        "id": 19159413
+      }
+    },
+    {
+      "id": 83764718,
+      "set_number": "SDY-030",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reborn",
+        "fr": "Monster Reborn"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster in either GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 83764718
+      }
+    },
+    {
+      "id": 17814387,
+      "set_number": "SDY-031",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcements",
+        "fr": "Renforts"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 500 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 500 ATK."
+      },
+      "image": {
+        "id": 17814387
+      }
+    },
+    {
+      "id": 4031928,
+      "set_number": "SDY-032",
+      "rarity": "common",
+      "name": {
+        "en": "Change of Heart",
+        "fr": "Changement de Cœur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; take control of it until the End Phase.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; jusqu'à la End Phase, prenez son contrôle."
+      },
+      "image": {
+        "id": 4031928
+      }
+    },
+    {
+      "id": 87557188,
+      "set_number": "SDY-033",
+      "rarity": "common",
+      "name": {
+        "en": "The Stern Mystic",
+        "fr": "Le Verso Mystique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "FLIP: Reveal all face-down cards on the field (Flip Effects are not activated), then return them to their original positions.",
+        "fr": "FLIP : Révélez toutes les cartes face verso sur le Terrain (les Effets Flip ne sont pas activés), puis renvoyez-les dans leur position d'origine."
+      },
+      "image": {
+        "id": 87557188
+      }
+    },
+    {
+      "id": 13945283,
+      "set_number": "SDY-034",
+      "rarity": "common",
+      "name": {
+        "en": "Wall of Illusion",
+        "fr": "Mur des Illusions"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1000,
+      "def": 1850,
+      "text": {
+        "en": "If this card is attacked by a monster, after damage calculation: Return that monster to the hand.",
+        "fr": "Si cette carte est attaquée par un monstre, après le calcul des dommages : renvoyez le monstre à la main."
+      },
+      "image": {
+        "id": 13945283
+      }
+    },
+    {
+      "id": 50930991,
+      "set_number": "SDY-035",
+      "rarity": "common",
+      "name": {
+        "en": "Neo the Magic Swordsman",
+        "fr": "Néo le Spadassin Magique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "A dimensional drifter who not only practices sorcery, but is also a sword and martial arts master.",
+        "fr": "Voyageur dimensionnel qui non seulement pratique la sorcellerie, mais qui est aussi maître en arts martiaux et au maniement de l'épée."
+      },
+      "image": {
+        "id": 50930991
+      }
+    },
+    {
+      "id": 86325596,
+      "set_number": "SDY-036",
+      "rarity": "common",
+      "name": {
+        "en": "Baron of the Fiend Sword",
+        "fr": "Baron de l'Épée Infernale"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1550,
+      "def": 800,
+      "text": {
+        "en": "An aristocrat who wields a sword possessed by a malicious spirit that preys on the weak.",
+        "fr": "Aristocrate maniant une épée possédée par un esprit malveillant qui s'attaque aux faibles."
+      },
+      "image": {
+        "id": 86325596
+      }
+    },
+    {
+      "id": 13723605,
+      "set_number": "SDY-037",
+      "rarity": "common",
+      "name": {
+        "en": "Man-Eating Treasure Chest",
+        "fr": "Coffre Mangeur d'Hommes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "A monster disguised as a treasure chest that is known to attack the unwary adventurer.",
+        "fr": "Monstre déguisé en coffre à trésors réputé pour s'abattre sur l'aventurier imprudent."
+      },
+      "image": {
+        "id": 13723605
+      }
+    },
+    {
+      "id": 49218300,
+      "set_number": "SDY-038",
+      "rarity": "common",
+      "name": {
+        "en": "Sorcerer of the Doomed",
+        "fr": "Sorcier des Damnés"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1450,
+      "def": 1200,
+      "text": {
+        "en": "A slave of the dark arts, this sorcerer is a master of life-extinguishing spells.",
+        "fr": "Esclave des arts ténébreux, ce sorcier est passé maître dans les sorts d'anéantissement de la vie."
+      },
+      "image": {
+        "id": 49218300
+      }
+    },
+    {
+      "id": 85602018,
+      "set_number": "SDY-039",
+      "rarity": "common",
+      "name": {
+        "en": "Last Will",
+        "fr": "Dernière Volonté"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If a monster on your side of the field was sent to your Graveyard this turn, you can Special Summon 1 monster with an ATK of 1500 points or less from your Deck once during this turn. Then shuffle your Deck.",
+        "fr": "Durant ce tour, si un monstre de votre Terrain est envoyé dans votre Cimetière, vous pouvez faire une Invocation Spéciale d'1 monstre avec un ATK de 1500 points ou moins de votre Deck. Après avoir fait cette Invocation Spéciale, mélangez votre Deck. Vous ne pouvez utiliser cette carte à Effet qu'une seule fois par tour."
+      },
+      "image": {
+        "id": 85602018
+      }
+    },
+    {
+      "id": 12607053,
+      "set_number": "SDY-040",
+      "rarity": "common",
+      "name": {
+        "en": "Waboku",
+        "fr": "Waboku"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You take no battle damage from your opponent's monsters this turn. Your monsters cannot be destroyed by battle this turn.",
+        "fr": "Ce tour, vous ne recevez aucun dommage de combat. Ce tour, vos monstres ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 12607053
+      }
+    },
+    {
+      "id": 68005187,
+      "set_number": "SDY-041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul Exchange",
+        "fr": "Bourse des Âmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; this turn, if you Tribute a monster, you must Tribute that target, as if you controlled it. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier la cible comme si vous le contrôliez. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68005187
+      }
+    },
+    {
+      "id": 72892473,
+      "set_number": "SDY-042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Card Destruction",
+        "fr": "Destruction de Carte"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players discard as many cards as possible from their hands, then each player draws the same number of cards they discarded.",
+        "fr": "Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche le même nombre de cartes qu'il a défaussées."
+      },
+      "image": {
+        "id": 72892473
+      }
+    },
+    {
+      "id": 46461247,
+      "set_number": "SDY-043",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Master",
+        "fr": "Maître des Pièges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1100,
+      "text": {
+        "en": "FLIP: Select 1 Trap Card on the field and destroy it. If the selected card is Set, pick up and see the card. If it is a Trap Card, it is destroyed. If it is a Spell Card, return it to its original position.",
+        "fr": "FLIP : Détruit 1 Carte Piège sur le Terrain. Si la cible de cette carte est face verso, retournez-la face recto. S'il s'agit d'une Carte Piège, elle est détruite. Sinon, retournez-la dans sa position face verso. La carte retournée n'est pas activée."
+      },
+      "image": {
+        "id": 46461247
+      }
+    },
+    {
+      "id": 50045299,
+      "set_number": "SDY-044",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Capture Jar",
+        "fr": "Jarre de Capture du Dragon"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Change all face-up Dragon-Type monsters on the field to Defense Position, also they cannot change their battle positions.",
+        "fr": "Changez tous les monstres de Type Dragon face recto sur le Terrain en Position de Défense, et aussi, ils ne peuvent pas changer leur position de combat."
+      },
+      "image": {
+        "id": 50045299
+      }
+    },
+    {
+      "id": 59197169,
+      "set_number": "SDY-045",
+      "rarity": "common",
+      "name": {
+        "en": "Yami",
+        "fr": "Yami"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Fiend and Spellcaster monsters on the field gain 200 ATK/DEF, also all Fairy monsters on the field lose 200 ATK/DEF.",
+        "fr": "Tous les monstres Démon et Magicien sur le Terrain gagnent 200 ATK/DEF, et aussi, tous les monstres Elfe sur le Terrain perdent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 59197169
+      }
+    },
+    {
+      "id": 54652250,
+      "set_number": "SDY-046",
+      "rarity": "common",
+      "name": {
+        "en": "Man-Eater Bug",
+        "fr": "Insecte Mangeur d'Hommes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 2,
+      "atk": 450,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Target 1 monster on the field; destroy it.",
+        "fr": "FLIP : Ciblez 1 monstre sur le Terrain ; détruisez-le."
+      },
+      "image": {
+        "id": 54652250
+      }
+    },
+    {
+      "id": 77622396,
+      "set_number": "SDY-047",
+      "rarity": "common",
+      "name": {
+        "en": "Reverse Trap",
+        "fr": "Piège Inversé"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until the End Phase, all effects that add or subtract ATK or DEF are reversed. (Additions now subtract, and subtractions now add, instead. Multiplications and divisions, including halving/doubling, are not affected.)",
+        "fr": "Jusqu'à la End Phase, tous les effets additionnant ou soustrayant de l'ATK/DEF sont inversés. (Les additions deviennent des soustractions, les soustractions deviennent des additions. Les multiplications et divisions, doubler/diviser par deux inclus, ne sont pas affectées.)"
+      },
+      "image": {
+        "id": 77622396
+      }
+    },
+    {
+      "id": 51482758,
+      "set_number": "SDY-048",
+      "rarity": "common",
+      "name": {
+        "en": "Remove Trap",
+        "fr": "Piège Supprimé"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up Trap Card on the field and destroy it.",
+        "fr": "Détruit 1 Carte Piège face recto sur le Terrain."
+      },
+      "image": {
+        "id": 51482758
+      }
+    },
+    {
+      "id": 44209392,
+      "set_number": "SDY-049",
+      "rarity": "common",
+      "name": {
+        "en": "Castle Walls",
+        "fr": "Enceinte de Château"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Increase the DEF of 1 face-up monster on the field by 500 points until the end of this turn.",
+        "fr": "Augmentez la DEF d'1 monstre sélectionné de 500 points durant le tour où cette carte est activée."
+      },
+      "image": {
+        "id": 44209392
+      }
+    },
+    {
+      "id": 80604091,
+      "set_number": "SDY-050",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Offering",
+        "fr": "Offrande Suprême"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Main Phase or your opponent's Battle Phase: You can pay 500 Life Points; immediately after this effect resolves, Normal Summon/Set 1 monster.",
+        "fr": "Durant votre Main Phase ou la Battle Phase de votre adversaire : vous pouvez payer 500 Life Points ; Invoquez Normalement ou Posez 1 monstre supplémentaire."
+      },
+      "image": {
+        "id": 80604091
+      }
+    },
+    {
+      "id": 70781052,
+      "set_number": "SDY-E004",
+      "rarity": "common",
+      "name": {
+        "en": "Summoned Skull",
+        "fr": "Crâne Invoqué"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "A fiend with dark powers for confusing the enemy. Among the Fiend-Type monsters, this monster boasts considerable force.\n\n(This card is always treated as an \"Archfiend\" card.)",
+        "fr": "Démon dont les pouvoirs diaboliques désorientent l'ennemi. Parmi les monstres de Type Démon, ce monstre a une force considérable.\n\n(Cette carte est toujours traitée comme une carte \"Archdémon\".)"
+      },
+      "image": {
+        "id": 70781052
+      }
+    }
+  ]
+}

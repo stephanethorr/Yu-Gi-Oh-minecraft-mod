@@ -87,6 +87,8 @@ public final class CardInstance {
     /** ATK d'origine : l'ATK imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
     public int originalAtk() { return originalAtk.isEmpty() ? Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
 
+    public int atkModifier() { return atkModifier; }
+    public int defModifier() { return defModifier; }
     public int currentDef() { return Math.max(0, originalDef() + defModifier); }
 
     /** DEF d'origine : la DEF imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */

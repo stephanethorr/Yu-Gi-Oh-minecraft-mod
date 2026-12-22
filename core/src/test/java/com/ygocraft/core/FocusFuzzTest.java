@@ -245,6 +245,19 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes à effet des produits spéciaux (SDK, SDY…). */
+    @Test
+    void randomPlayersWithSpecialCardsOnlyNeverBreakTheEngine() {
+        var catalog = RealDuel.catalog();
+        var all = catalog.sets().stream().filter(s -> s.category().equals("special")).flatMap(s -> catalog.printingsInSet(s.code()).stream())
+                .map(p -> p.cardId()).distinct().filter(id -> !catalog.find(id).orElseThrow().isExtraDeck()).toList();
+        run(Integer.getInteger("ygocraft.fuzz.special", 150), 997_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

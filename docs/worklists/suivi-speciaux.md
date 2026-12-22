@@ -2,12 +2,14 @@
 
 | Morceau | État |
 |---|---|
-| 23a socle (onglets, vente, contenu fixe, import) | codé, tests ciblés verts, CI à vérifier |
-| 23b SDK + SDY | en cours |
+| 23a socle (onglets, vente, contenu fixe, import) | **prêt à fusionner** (3f15885 après rebase, CI verte sur 058a306 : run 51154726840) |
+| 23b SDK + SDY (22 cartes, boutique triée par date, prix du propriétaire) | codé, tests ciblés verts, CI à vérifier |
 
 ## Choix faits (à confirmer par le propriétaire)
 
-- Prix : deck de démarrage 300 (les 50 cartes, un exemplaire de chaque). Promos : « pochette surprise » d'une carte (100).
+- Prix (décidés par le propriétaire le 2026-12-22, `price` dans `boosters/*_special.json`) : deck de démarrage ou de structure
+  1000 (contenu fixe, deck entier), pack de tournoi 80 (3 cartes au hasard), promo 150 (1 carte au hasard du lot).
+- Onglet « Spéciales » : tri par date de sortie, cadenas avant la sortie, aperçu du contenu avant achat.
 - Un produit spécial ne sort ni des coffres ni du Booster aléatoire ; `boosters.disabled` le retire de la vente.
 - Decks de structure : un exemplaire de chaque carte pour l'instant (l'API ne donne pas les doubles).
 
@@ -16,3 +18,9 @@
 - Un produit spécial n'a presque pas de câblage : `SetImporter --special …`, une ligne dans `SealedBoosters.BUNDLED`, et les
   scripts dans `cards/special`. `RealDuel`, les bots, l'audit et `SpecialSetsTest` (scripts complets, produit ouvrable) prennent
   tout seuls chaque `sets/*.json` de catégorie `special`.
+- `CardTextAuditTest` et les fuzz prennent plusieurs minutes : compiler une fois, puis une JVM par classe en parallèle (4) au lieu
+  d'une seule JVM pour tout.
+- Une réimpression doit avoir exactement le même texte que dans son extension (sinon « Card id conflict ») : Two-Pronged Attack est
+  corrigé à la main dans `lob.json`, à recopier à chaque import.
+- `markUsedThisTurn` est oublié quand la carte change de zone ; pour un effet « plus tard ce tour » d'une Magie, utiliser
+  `markUsedOncePerDuel` avec le numéro du tour (Last Will).

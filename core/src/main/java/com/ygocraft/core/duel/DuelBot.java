@@ -118,7 +118,7 @@ public final class DuelBot {
     private Action beginnerMain(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
         PlayerState me = s.player(seat);
         if (!me.normalSummonUsed() && rng.nextBoolean()) {
-            List<CardInstance> field = me.monsters().stream().filter(m -> !engine.cannotBeTributed(m, true)).toList();   // Jetons Ojama
+            List<CardInstance> field = tributable(engine, me, seat);
             List<CardInstance> ok = me.hand().stream().filter(c -> SummonRules.canBeNormalSummoned(c.data) && engine.summonConditionMet(c, seat)).filter(c -> {
                 int t = SummonRules.tributesRequired(c.data.monster().level());
                 return t == 0 ? me.freeMonsterZone() >= 0 : field.size() >= t;
@@ -127,7 +127,7 @@ public final class DuelBot {
                 CardInstance c = ok.get(rng.nextInt(ok.size()));
                 int t = SummonRules.tributesRequired(c.data.monster().level());
                 List<Integer> tributes = new ArrayList<>(field.stream().map(m -> m.uid).toList());
-                java.util.Collections.shuffle(tributes, new java.util.Random(rng.nextLong()));
+                if (engine.borrowedTribute(seat) == null) java.util.Collections.shuffle(tributes, new java.util.Random(rng.nextLong()));
                 return new Action.NormalSummon(c.uid, tributes.subList(0, t));
             }
         }
@@ -168,11 +168,21 @@ public final class DuelBot {
                 .filter(m -> m.position().isAttack()).mapToInt(engine::effectiveAtk).max().orElse(0);
     }
 
+    /** Sacrifices possibles, du plus faible au plus fort (Jetons Ojama exclus) ; Soul Exchange : le monstre adverse imposé d'abord. */
+    private static List<CardInstance> tributable(DuelEngine engine, PlayerState me, int seat) {
+        List<CardInstance> out = new ArrayList<>(me.monsters().stream().filter(m -> !engine.cannotBeTributed(m, true)).toList());
+        out.sort(Comparator.comparingInt(engine::effectiveAtk));
+        CardInstance lent = engine.borrowedTribute(seat);
+        if (lent == null || engine.cannotBeTributed(lent, true)) return out;
+        if (me.freeMonsterZone() < 0) return new ArrayList<>();            // ce Sacrifice ne libère aucune de nos zones
+        out.addFirst(lent);
+        return out;
+    }
+
     private Optional<Action> bestSummon(DuelEngine engine, DuelState s, int seat) {
         PlayerState me = s.player(seat);
         if (me.normalSummonUsed()) return Optional.empty();
-        List<CardInstance> fieldByAtk = new ArrayList<>(me.monsters().stream().filter(m -> !engine.cannotBeTributed(m, true)).toList());
-        fieldByAtk.sort(Comparator.comparingInt(engine::effectiveAtk));
+        List<CardInstance> fieldByAtk = tributable(engine, me, seat);
         Optional<CardInstance> best = me.hand().stream()
                 .filter(c -> SummonRules.canBeNormalSummoned(c.data) && engine.summonConditionMet(c, seat))
                 .filter(c -> {
@@ -181,7 +191,7 @@ public final class DuelBot {
                     if (fieldByAtk.size() < t) return false;
                     if (!level.atLeast(BotDifficulty.EXPERT)) return true;
                     // Expert : on ne sacrifie que si le nouveau monstre vaut plus que ce qu'on perd
-                    int lost = fieldByAtk.subList(0, t).stream().mapToInt(engine::effectiveAtk).sum();
+                    int lost = fieldByAtk.subList(0, t).stream().filter(m -> m.controller() == seat).mapToInt(engine::effectiveAtk).sum();
                     return c.data.monster().atk() > lost;
                 })
                 .max(Comparator.comparingInt(c -> c.data.monster().atk()));

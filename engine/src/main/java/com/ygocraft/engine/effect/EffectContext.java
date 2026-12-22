@@ -255,6 +255,18 @@ public interface EffectContext {
     /** Il n'y a pas de Battle Phase pendant CE tour (Thunder of Ruler) ; une Battle Phase à sauter reste à sauter. */
     void noBattlePhaseThisTurn();
 
+    /** Ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier ce monstre adverse comme si vous le contrôliez (Soul Exchange). */
+    void borrowForTribute(CardInstance c);
+    /** Monstre adverse à Sacrifier d'abord ce tour (Soul Exchange), sinon null. */
+    CardInstance borrowedTribute();
+    /** Évalue {@code s} en comptant {@link #borrowedTribute()} parmi vos monstres. */
+    <T> T countingBorrowedTribute(java.util.function.Supplier<T> s);
+
+    /** Monstres de votre main que vous pourriez Invoquer Normalement ou Poser maintenant, sans compter la limite d'un par tour. */
+    List<CardInstance> normalSummonableNow();
+    /** « Immediately after this effect resolves, Normal Summon/Set 1 monster » : choix (monstre, face, Sacrifices) puis Invocation ; à appeler avant toute mutation. */
+    boolean normalSummonNow();
+
     /** Le joueur saute son prochain tour (Gamble) : l'adversaire joue deux tours de suite. */
     void skipNextTurn(int player);
 
@@ -616,6 +628,8 @@ public interface EffectContext {
 
     /** Monstres de {@code player} envoyés du Terrain au Cimetière ce tour-ci (et qui y sont encore) : A Deal with Dark Ruler. */
     List<CardInstance> monstersSentToGraveyardThisTurn(int player);
+    /** Un monstre de votre Terrain est allé dans votre Cimetière ce tour, même s'il n'y est plus (Last Will). */
+    boolean ownMonsterSentToGraveyardThisTurn();
 
     /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
     void skipNormalDraw();

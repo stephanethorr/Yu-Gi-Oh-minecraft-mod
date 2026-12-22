@@ -355,6 +355,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
             case DuelView.Marker.WIN_AT_END_OF -> "\u231BT" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
+            case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case "shown_type" -> "Type";
             case "shown_attribute" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();
@@ -1044,8 +1045,13 @@ public final class DuelScreen extends Screen {
     private void summon(int handUid, int tributes, boolean set, int zone) {
         if (tributes == 0) { send(set ? new Action.SetMonster(handUid, List.of(), zone) : new Action.NormalSummon(handUid, List.of(), zone)); return; }
         Set<Integer> mine = new HashSet<>();
-        for (CardView c : duel.view().cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && c.controller() == duel.bottomPlayer()) mine.add(c.uid());
+        for (CardView c : duel.view().cards()) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) continue;
+            boolean lent = c.controller() != duel.bottomPlayer()                    // Soul Exchange : ce monstre adverse est imposé
+                    && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_TRIBUTE));
+            if (lent && tributes == 1) { mine.clear(); mine.add(c.uid()); break; }
+            if (lent || c.controller() == duel.bottomPlayer()) mine.add(c.uid());
+        }
         CardView card = duel.card(handUid);
         int min = card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
                 : card != null && !card.hidden() && ClientCardData.mayTributeOne(card.cardId()) ? Math.min(1, tributes) : tributes;

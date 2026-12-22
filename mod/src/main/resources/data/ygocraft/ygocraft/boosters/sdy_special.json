@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Yugi"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDY"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 36996508,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDY.jpg"
+}

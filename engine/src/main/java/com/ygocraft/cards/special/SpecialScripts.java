@@ -10,5 +10,6 @@ public final class SpecialScripts {
     private SpecialScripts() {}
 
     public static void registerAll(CardScriptRegistry r) {
+        SpecialScriptsA.register(r);
     }
 }

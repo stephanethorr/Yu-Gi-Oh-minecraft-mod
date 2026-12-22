@@ -31,10 +31,11 @@ import java.util.Map;
  * <pre>
  *   gradle :tools:run --args="--set MRD"
  *   gradle :tools:run --args="--set MRD --langs fr,de --out mod/src/main/resources/data/ygocraft/ygocraft"
- *   gradle :tools:run --args="--set SDK --special fixed --price 300"                       # contenu fixe
- *   gradle :tools:run --args="--set TP1 --special 3 --price 50"                            # 3 cartes tirées par paquet
+ *   gradle :tools:run --args="--set SDK --special fixed"                       # contenu fixe
+ *   gradle :tools:run --args="--set TP1 --special 3"                            # 3 cartes tirées par paquet
  *   gradle :tools:run --args="--set JMP --code JMP2 --name \"Shonen Jump Vol. 2, …\" --special 1"
  * </pre>
+ * Prix par défaut : contenu fixe 1000, pochette d'une carte (promo) 150, pack de tournoi 80 ; {@code --price} pour un autre.
  * {@code --special} : produit spécial ({@code boosters/<code>_special.json}) ; {@code --code} : code unique dans le mod quand
  * plusieurs produits partagent celui de l'API (préciser alors {@code --name}).
  * Nom et date de sortie sont lus dans {@code cardsets.php} (sinon {@code --name "…" --date yyyy-MM-dd}).
@@ -103,7 +104,7 @@ public final class SetImporter {
         if (opt.containsKey("special")) {
             code = opt.getOrDefault("code", code).toUpperCase(Locale.ROOT);
             String n = opt.get("special");
-            r = YgoprodeckConverter.special(r, code, n.equals("fixed") ? 0 : Integer.parseInt(n), Long.parseLong(opt.getOrDefault("price", "100")), image);
+            r = YgoprodeckConverter.special(r, code, n.equals("fixed") ? 0 : Integer.parseInt(n), Long.parseLong(opt.getOrDefault("price", n.equals("fixed") ? "1000" : n.equals("1") ? "150" : "80")), image);
             booster = "_special";
         }
         int scripted = validate(r.cardsFile());
