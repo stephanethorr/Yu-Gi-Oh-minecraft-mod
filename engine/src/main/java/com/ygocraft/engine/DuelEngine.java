@@ -102,7 +102,9 @@ public final class DuelEngine {
     public static final String E_PENDULUM_SCALES = "ygocraft.duel.error.pendulum_scales";
     private final Deque<PendingTrigger> pendingTriggers = new ArrayDeque<>();
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
-    private final Map<Integer, int[]> finalAtk = new HashMap<>();     // uid → {incarnation, ATK finale, tour} (Triangle Ecstasy Spark)
+    /** « ATK/DEF devient N ce tour » : ce qui s'appliquait déjà (modifications {@code mods}, auras {@code sources}) ne compte plus. */
+    private record FinalStat(int incarnation, int turn, int value, int permanent, Set<Object> mods, Set<List<Integer>> sources) {}
+    private final Map<Integer, FinalStat> finalAtk = new HashMap<>(), finalDef = new HashMap<>();
     private final Map<Integer, Integer> unionState = new HashMap<>();  // Union équipée par son effet : uid → incarnation
     private boolean endPhaseNow;                                       // Neko Mane King : fin de la chaîne → End Phase
     private final Map<Integer, int[]> extraAttacks = new HashMap<>();  // Combination Attack : uid → {incarnation, tour, attaques en plus}
@@ -1064,6 +1066,8 @@ public final class DuelEngine {
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
+    private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
+    private final Map<Integer, int[]> destroyers = new HashMap<>();   // uid → {incarnation après la destruction, joueur} (Balloon Lizard)
     private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur} (A Deal with Dark Ruler)
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
     private final Set<String> oncePerDuel = new HashSet<>();               // « joueur:clé »
@@ -1853,6 +1857,7 @@ public final class DuelEngine {
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
                 battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
+            destroyers.put(c.uid, new int[]{c.incarnation(), DuelState.opponentOf(leftFieldController.getOrDefault(c, c.owner))});
             if (negated && c.zone() != ZoneType.DECK) negatedVictims.put(c.uid, c.incarnation());
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
             runBattleDestructionWatches(c);
@@ -2086,7 +2091,7 @@ public final class DuelEngine {
             if (m[4] != until || (until == EffectContext.Until.END_OF_NEXT_TURN && (int) m[5] >= state.turnNumber())) continue;
             tempMods.remove(m);
             CardInstance c = (CardInstance) m[0];
-            if (m[2] instanceof int[] entry) c.removeOriginalAtk(entry);   // ATK d'origine remplacée (Amazoness Spellcaster)
+            if (m[2] instanceof int[] entry) c.removeOriginal(entry);   // ATK d'origine remplacée (Amazoness Spellcaster)
             else if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
         }
     }
@@ -2110,6 +2115,8 @@ public final class DuelEngine {
             else if (ev instanceof DuelEvent.CardDestroyed cd && state.card(cd.uid()) != null
                     && state.card(cd.uid()).zone() == ZoneType.GRAVEYARD)
                 turnDestroyed.put(cd.uid(), new int[]{state.card(cd.uid()).incarnation(), state.turnNumber()});
+            else if (ev instanceof DuelEvent.CardMoved mv && mv.to() == ZoneType.GRAVEYARD && mv.from() != ZoneType.MONSTER_ZONE && state.card(mv.uid()) != null)
+                turnOtherGraves.put(mv.uid(), new int[]{state.card(mv.uid()).incarnation(), state.turnNumber()});
             else if (ev instanceof DuelEvent.CardMoved mv && mv.from() == ZoneType.MONSTER_ZONE && mv.to() == ZoneType.GRAVEYARD
                     && state.card(mv.uid()) != null)
                 turnMonsterGraves.put(mv.uid(), new int[]{state.card(mv.uid()).incarnation(), state.turnNumber(),
@@ -2578,13 +2585,20 @@ public final class DuelEngine {
     /** {player, dernier tour, source, action, contrôleur} : voir {@link EffectContext#watchDraws}. */
     private final List<Object[]> drawWatchers = new ArrayList<>();
 
+    /** « If this face-up card would leave the field, banish it instead » (EDOPro : LEAVE_FIELD_REDIRECT, même effets annulés). */
+    private boolean banishedIfItLeaves(CardInstance c, ZoneType to) {
+        return c.zone().isOnField() && !to.isOnField() && c.isFaceUp() && effectsOf(c).stream()
+                .anyMatch(e -> e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.BANISHED_WHEN_IT_LEAVES);
+    }
+
     private void moveCard(CardInstance c, ZoneType to, int sequence) { moveCard(c, to, sequence, c.controller()); }
 
     private void moveCard(CardInstance c, ZoneType to, int sequence, int controller) {
         ZoneType from = c.zone();
         // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
         if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
-        if (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD)) to = ZoneType.BANISHED;   // Banisher of the Light
+        if (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to))
+            to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos
         // une carte de l'Extra Deck (Fusion…) qui serait renvoyée dans la main ou le Deck retourne dans l'Extra Deck
         if ((to == ZoneType.HAND || to == ZoneType.DECK) && c.data.isExtraDeck()) to = ZoneType.EXTRA_DECK;
         if (from.isOnField() && !to.isOnField()) onLeaveField(c);
@@ -3055,7 +3069,8 @@ public final class DuelEngine {
         for (int i = 0; i < link.targetUids().size(); i++) {
             CardInstance t = state.card(link.targetUids().get(i));
             boolean same = link.targetIncarnations().size() <= i || (t != null && t.incarnation() == link.targetIncarnations().get(i));
-            if (t != null && same && t.zone().isOnField() && t.isFaceUp() && restricted(t, kind)) return true;
+            if (t != null && same && t.zone().isOnField() && t.isFaceUp() && (restricted(t, kind) || link.controller() != t.controller()
+                    && restricted(t, EffectParts.RestrictionKind.NEGATE_TARGETING_OPPONENT_SPELL_TRAPS))) return true;
         }
         return false;
     }
@@ -3239,16 +3254,56 @@ public final class DuelEngine {
     // ---------------------------------------------------------------- stats continues
 
     public int effectiveAtk(CardInstance c) {
-        int[] fin = finalAtk.get(c.uid);                             // Triangle Ecstasy Spark : ATK finale, modificateurs ignorés
-        if (fin != null && fin[0] == c.incarnation() && fin[2] == state.turnNumber() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
-            return fin[1];
-        int atk = Math.max(0, c.currentAtk() + catsEarDelta(c) + auraBonus(c, true) - negatedEquipBonus(c, true));
+        FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
+        if (fin != null) return withFinal(c, fin, true);
+        int atk = Math.max(0, Math.max(0, originalAtk(c) + c.atkModifier()) + auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of()));
         if (c.zone() == ZoneType.MONSTER_ZONE)                       // Mirror Wall (arrondi au supérieur)
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
         return atk;
     }
     /** ATK d'origine pour les effets : remplacée par un effet (Adhesion Trap Hole…), ou 200 contre Cat's Ear Tribe. */
-    public int originalAtk(CardInstance c) { return c.originalAtk() + catsEarDelta(c); }
+    public int originalAtk(CardInstance c) { return originalStat(c, true) + catsEarDelta(c); }
+
+    /** ATK/DEF d'origine : posée par un effet (la dernière), sinon la règle continue de la carte (Lost Guardian), sinon imprimée. */
+    private int originalStat(CardInstance c, boolean atk) {
+        if (!c.originalReplaced(atk) && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
+            for (EffectDefinition e : effectsOf(c)) {
+                if (e.scalingAura() == null || !e.scalingAura().original()) continue;
+                var fn = atk ? e.scalingAura().atk() : e.scalingAura().def();
+                if (fn != null && !effectsNegated(c)) return Math.max(0, fn.applyAsInt(new Ctx(c, c.controller(), List.of())));
+            }
+        return atk ? c.originalAtk() : c.originalDef();
+    }
+
+    private FinalStat finalStat(CardInstance c, boolean atk) {
+        FinalStat f = (atk ? finalAtk : finalDef).get(c.uid);
+        return f != null && f.incarnation() == c.incarnation() && f.turn() == state.turnNumber()
+                && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() ? f : null;
+    }
+
+    private int withFinal(CardInstance c, FinalStat f, boolean atk) {
+        int later = (atk ? c.atkModifier() : c.defModifier()) - f.permanent() - datedMods(c, atk, f.mods());
+        return Math.max(0, f.value() + later + auraBonus(c, atk, f.sources()) - negatedEquipBonus(c, atk, f.mods()));
+    }
+
+    /** Somme des modifications temporaires et des bonus d'Équipement de {@code c} qui sont dans {@code among} ({@code null} = tous). */
+    private int datedMods(CardInstance c, boolean atk, Set<Object> among) {
+        int sum = 0;
+        for (Object[] m : tempMods)
+            if (m[0] == c && !(m[2] instanceof int[]) && (Integer) m[1] == c.incarnation() && (among == null || among.contains(m))) sum += (Integer) m[atk ? 2 : 3];
+        for (int[] eq : equipBonus.values())
+            if (eq[0] == c.uid && (among == null || among.contains(eq))) sum += eq[atk ? 1 : 2];
+        return sum;
+    }
+
+    private void setFinal(CardInstance c, int value, boolean atk) {
+        Set<Object> mods = new HashSet<>(tempMods);
+        mods.addAll(equipBonus.values());
+        Set<List<Integer>> sources = new HashSet<>();
+        for (CardInstance s : state.allCards()) if (s.zone().isOnField() && s.isFaceUp()) sources.add(List.of(s.uid, s.incarnation()));
+        (atk ? finalAtk : finalDef).put(c.uid, new FinalStat(c.incarnation(), state.turnNumber(), value,
+                (atk ? c.atkModifier() : c.defModifier()) - datedMods(c, atk, null), mods, sources));
+    }
 
     /** Cat's Ear Tribe : pendant le Damage Step du tour de {@code c}, son ATK d'origine vaut 200 contre ce monstre. */
     private int catsEarDelta(CardInstance c) {
@@ -3258,19 +3313,23 @@ public final class DuelEngine {
         CardInstance o = other < 0 || other == Action.DeclareAttack.DIRECT ? null : state.card(other);
         if (o == null || o.zone() != ZoneType.MONSTER_ZONE || !o.isFaceUp() || o.controller() == c.controller()
                 || !restricted(o, EffectParts.RestrictionKind.BATTLER_ORIGINAL_ATK_200)) return 0;
-        return 200 - c.originalAtk();
+        return 200 - originalStat(c, true);
     }
 
-    public int effectiveDef(CardInstance c) { return Math.max(0, c.currentDef() + auraBonus(c, false) - negatedEquipBonus(c, false)); }
+    public int effectiveDef(CardInstance c) {
+        FinalStat fin = finalStat(c, false);
+        if (fin != null) return withFinal(c, fin, false);
+        return Math.max(0, Math.max(0, originalStat(c, false) + c.defModifier()) + auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of()));
+    }
 
     /**
      * Bonus d'Équipements dont les effets sont annulés (Imperial Order, Armored Glass…), ou de Magies d'Équipement sur un
      * monstre insensible aux Magies : retirés des stats affichées.
      */
-    private int negatedEquipBonus(CardInstance monster, boolean atk) {
+    private int negatedEquipBonus(CardInstance monster, boolean atk, Set<Object> except) {
         int sum = 0;
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
-            if (en.getValue()[0] != monster.uid) continue;
+            if (en.getValue()[0] != monster.uid || except.contains(en.getValue())) continue;
             CardInstance eq = state.card(en.getKey());
             if (eq != null && eq.zone().isOnField() && (effectsNegated(eq)        // ou monstre insensible aux Magies (Non-Spellcasting Area)
                     || ignoresSpell(eq, eq.controller(), monster)))
@@ -3460,10 +3519,10 @@ public final class DuelEngine {
         return false;
     }
 
-    private int auraBonus(CardInstance target, boolean atk) {
+    private int auraBonus(CardInstance target, boolean atk, Set<List<Integer>> except) {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || !except.isEmpty() && except.contains(List.of(src.uid, src.incarnation()))) continue;
             if (effectsNegated(src)) continue;                    // ex. Magie de Terrain sous Imperial Order
             int part = 0;
             for (EffectDefinition e : effectsOf(src)) {
@@ -3677,6 +3736,7 @@ public final class DuelEngine {
             ZoneType from = c.zone();
             if (destination == ZoneType.DECK) moveCard(c, ZoneType.DECK, 0, c.owner);   // 0 = dessus du Deck de son propriétaire
             else moveCard(c, destination, -1);
+            destroyers.put(c.uid, new int[]{c.incarnation(), controller});
             // « détruite et envoyée du Terrain au Cimetière par un effet de carte contrôlé par … » (Gust, Driving Snow)
             if (c.zone() == ZoneType.GRAVEYARD) events.add(new DuelEvent.SentByEffect(c.uid, from, controller));
             return true;
@@ -3774,6 +3834,7 @@ public final class DuelEngine {
 
         @Override public CardInstance shuffleIntoDeckOf(CardInstance c, int player) {
             if (necroLocked(c)) return null;
+            if (banishedIfItLeaves(c, ZoneType.DECK)) { moveCard(c, ZoneType.BANISHED, -1); return null; }
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.lend(c, ZoneType.DECK, player);
@@ -4193,6 +4254,17 @@ public final class DuelEngine {
             return out;
         }
 
+        @Override public boolean sentToGraveyardThisTurn(CardInstance c) {
+            for (int[] g : new int[][]{turnOtherGraves.get(c.uid), turnMonsterGraves.get(c.uid)})
+                if (g != null && g[0] == c.incarnation() && g[1] == state.turnNumber() && c.zone() == ZoneType.GRAVEYARD) return true;
+            return false;
+        }
+
+        @Override public int destroyedBy(CardInstance c) {
+            int[] d = destroyers.get(c.uid);
+            return d != null && d[0] == c.incarnation() ? d[1] : controllerWhenItLeftTheField(c);
+        }
+
         @Override public List<CardInstance> monstersSentToGraveyardThisTurn(int player) {
             List<CardInstance> out = new ArrayList<>();
             for (Map.Entry<Integer, int[]> en : turnMonsterGraves.entrySet()) {
@@ -4503,6 +4575,7 @@ public final class DuelEngine {
 
         @Override public void sendToDeckBottom(CardInstance c) {
             if (necroLocked(c)) return;
+            if (banishedIfItLeaves(c, ZoneType.DECK)) { moveCard(c, ZoneType.BANISHED, -1); return; }
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, -1);       // -1 = dessous du deck
@@ -4648,8 +4721,15 @@ public final class DuelEngine {
         @Override public int originalAtk(CardInstance c) { return DuelEngine.this.originalAtk(c); }
 
         @Override public void setFinalAtkThisTurn(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
-            finalAtk.put(c.uid, new int[]{c.incarnation(), value, state.turnNumber()});
+            setFinal(c, value, true);
+        }
+
+        @Override public void setFinalDefThisTurn(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            setFinal(c, value, false);
         }
 
         @Override public void setOriginalAtk(CardInstance c, int value, Until until) {
@@ -4659,12 +4739,13 @@ public final class DuelEngine {
             if (until != null) tempMods.add(new Object[]{c, c.incarnation(), entry, 0, until, state.turnNumber()});
         }
 
-        @Override public int originalDef(CardInstance c) { return c.originalDef(); }
+        @Override public int originalDef(CardInstance c) { return originalStat(c, false); }
 
-        @Override public void setOriginalDef(CardInstance c, int value) {
+        @Override public void setOriginalDef(CardInstance c, int value, Until until) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
-            c.setOriginalDef(value);
+            int[] entry = c.setOriginalDef(value);
+            if (until != null) tempMods.add(new Object[]{c, c.incarnation(), entry, 0, until, state.turnNumber()});
         }
 
         @Override public void preventBattleDamage(int player) { silentMutation = true; noBattleDamage[player] = true; }
@@ -4702,6 +4783,7 @@ public final class DuelEngine {
 
         @Override public void sendToDeckTop(CardInstance c) {
             if (necroLocked(c)) return;
+            if (banishedIfItLeaves(c, ZoneType.DECK)) { moveCard(c, ZoneType.BANISHED, -1); return; }
             ZoneType from = c.zone();
             if (from.isOnField()) onLeaveField(c);
             CardInstance moved = state.moveCard(c, ZoneType.DECK, c.owner, 0);          // 0 = dessus du deck

@@ -53,11 +53,10 @@ final class TlmScriptsG {
         // King of the Skull Servants — The original ATK of this card is the combined number of "King of the Skull Servants" and
         // "Skull Servant" in your GY x 1000. When this card is destroyed by battle and sent to the GY: You can banish 1 other
         // "King of the Skull Servants" or 1 "Skull Servant" from your GY; Special Summon this card.
-        // shortcut: ATK par une aura (comme Lost Guardian), pas une vraie ATK d'origine ; à revoir si un effet relit l'ATK d'origine.
         add(r, new SimpleScript(36021814L, List.of(
-                EffectDefinition.builder("atk", EffectType.CONTINUOUS).scalingAura(Filters.self(),
+                EffectDefinition.builder("atk", EffectType.CONTINUOUS).originalStats(
                         ctx -> 1000 * (int) ctx.state().player(ctx.controller()).graveyard().stream().filter(TlmScriptsG::skull).count(),
-                        ctx -> 0).build(),
+                        null).build(),
                 EffectDefinition.builder("revive", EffectType.TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> TlmScriptsA.destroyedToGraveyard(ctx, e, true))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source()))

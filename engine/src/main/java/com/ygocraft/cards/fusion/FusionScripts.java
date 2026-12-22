@@ -219,14 +219,11 @@ public final class FusionScripts {
                 EffectDefinition.builder("boost", EffectType.CONTINUOUS).scalingAura(Filters.self(), ctx -> ctx.state().battleStep() == com.ygocraft.engine.phase.BattleStep.DAMAGE
                         && ctx.attacker() == ctx.source() && ctx.attackTarget() == null ? 1000 : 0, ctx -> 0).build())));
 
-        r.register(SimpleScript.of(32752319L, EffectDefinition.builder("combine", TRIGGER)
-                .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == com.ygocraft.engine.summon.SummonType.FUSION)
-                .resolve(ctx -> {
-                    int sum = ctx.fusionMaterialsOf(ctx.source()).stream().mapToInt(m -> Math.max(0, m.data.monster().atk())).sum();
-                    if (!faceUp(ctx.source())) return;
-                    ctx.setOriginalAtk(ctx.source(), sum, null);
-                    ctx.setOriginalDef(ctx.source(), sum);
-                }).build()));
+        // (EDOPro : sans chaîne, dès l'Invocation Fusion)
+        java.util.function.ToIntFunction<EffectContext> combined = ctx -> ctx.fusionMaterialsOf(ctx.source()).stream()
+                .mapToInt(m -> Math.max(0, m.data.monster().atk())).sum();
+        r.register(SimpleScript.of(32752319L, com.ygocraft.cards.rds.RdsScriptsE.originalStatsSetBySummon("combine",
+                ctx -> !ctx.fusionMaterialsOf(ctx.source()).isEmpty(), combined, combined)));
     }
 
     /** Super Robolady / Super Roboyarou : se renvoie dans l'Extra Deck pour Invoquer Spécialement l'autre (pas le tour où il a été Invoqué Spécialement). */

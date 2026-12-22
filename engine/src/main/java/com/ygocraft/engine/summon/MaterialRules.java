@@ -3,6 +3,7 @@ package com.ygocraft.engine.summon;
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.card.MonsterData;
 import com.ygocraft.engine.card.MonsterFrame;
+import com.ygocraft.engine.card.MonsterRace;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -22,6 +23,36 @@ public final class MaterialRules {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         List<Long> named = fusion.monster().namedMaterials();
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
+        MonsterRace any = genericRace(fusion);
+        if (any == null) return namedFusion(named, materials, false);
+        for (int i = 0; i < materials.size(); i++) {               // le matériel générique : chaque monstre du Type est essayé
+            if (materials.get(i).monster().race() != any) continue;
+            List<CardData> others = new ArrayList<>(materials);
+            others.remove(i);
+            if (namedFusion(named, others, true)) return true;
+        }
+        return false;
+    }
+
+    private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 ([A-Za-z -]+?)-Type monster");
+
+    /** « "X" + 1 &lt;Type&gt;-Type monster » (UFOroid Fighter) : Type du matériel générique en plus des nommés, sinon {@code null}. */
+    private static MonsterRace genericRace(CardData fusion) {
+        var m = GENERIC.matcher(fusion.text());
+        return m.find() ? MonsterRace.parse(m.group(1)) : null;
+    }
+
+    /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris). */
+    public static int fusionCount(CardData fusion) {
+        return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
+    }
+
+    /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
+    public static boolean fusionMaterial(CardData fusion, CardData m) {
+        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m) || m.monster().race() == genericRace(fusion));
+    }
+
+    private static boolean namedFusion(List<Long> named, List<CardData> materials, boolean generic) {
         // « substitute for any 1 Fusion Material » (King of the Swamp) : remplace n'importe quel nom, les autres matériels restent exacts
         java.util.List<Long> need = new ArrayList<>(named);
         int substitutes = 0, real = 0;
@@ -30,7 +61,7 @@ public final class MaterialRules {
             else if (need.remove(Long.valueOf(m.id()))) real++;
             else return false;
         }
-        return need.size() == substitutes && (substitutes == 0 || real > 0);
+        return need.size() == substitutes && (substitutes == 0 || real > 0 || generic);
     }
 
     /** Ce monstre peut remplacer 1 Matériel Fusion nommé (texte « substitute for any 1 Fusion Material »). */
@@ -44,6 +75,10 @@ public final class MaterialRules {
         if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (need.isEmpty()) return false;
+        if (genericRace(fusion) != null) {                         // 1 matériel nommé (ou substitut) + 1 autre monstre du Type
+            for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
+            return false;
+        }
         int spare = 0;
         for (CardData c : available) if (!need.remove(Long.valueOf(c.id())) && substitute(c)) spare++;
         return need.size() <= spare && need.size() < fusion.monster().namedMaterials().size();

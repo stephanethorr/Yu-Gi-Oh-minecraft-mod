@@ -87,6 +87,11 @@ public final class CardInstance {
     /** ATK d'origine : l'ATK imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
     public int originalAtk() { return originalAtk.isEmpty() ? Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
 
+    public int atkModifier() { return atkModifier; }
+    public int defModifier() { return defModifier; }
+    /** Une ATK (DEF) d'origine posée par un effet remplace l'ATK imprimée. */
+    public boolean originalReplaced(boolean atk) { return !(atk ? originalAtk : originalDef).isEmpty(); }
+
     public int currentDef() { return Math.max(0, originalDef() + defModifier); }
 
     /** DEF d'origine : la DEF imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
@@ -114,8 +119,8 @@ public final class CardInstance {
     public void addStatModifier(int atk, int def) { atkModifier += atk; defModifier += def; }
     /** Remplace l'ATK d'origine ; l'objet rendu permet de retirer ce remplacement à son échéance. */
     public int[] setOriginalAtk(int value) { int[] e = {Math.max(0, value)}; originalAtk.add(e); return e; }
-    public void removeOriginalAtk(int[] entry) { originalAtk.remove(entry); }
-    public void setOriginalDef(int value) { originalDef.add(new int[]{Math.max(0, value)}); }
+    public void removeOriginal(int[] entry) { originalAtk.remove(entry); originalDef.remove(entry); }
+    public int[] setOriginalDef(int value) { int[] e = {Math.max(0, value)}; originalDef.add(e); return e; }
     /** Retournée face verso par un effet : les modifications d'ATK/DEF qui s'appliquaient à elle sont perdues. */
     public void clearStatModifiers() { atkModifier = 0; defModifier = 0; }
     public void setEquippedTo(Integer uid) { this.equippedToUid = uid; }

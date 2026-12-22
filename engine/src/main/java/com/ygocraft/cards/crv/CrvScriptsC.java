@@ -58,10 +58,9 @@ public final class CrvScriptsC {
         List<CardInstance> options = fusionOptions(ctx, kind, fieldOrGrave);
         if (options.isEmpty()) return null;
         CardInstance fusion = ctx.select("ygocraft.select.fusion_monster", options, 1, 1).getFirst();
-        List<Long> named = fusion.data.monster().namedMaterials();
         List<CardInstance> pool = materialPool(ctx, fieldOrGrave).stream()
-                .filter(c -> named.contains(c.data.id()) || MaterialRules.substitute(c.data)).toList();
-        List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, named.size(), named.size());
+                .filter(c -> MaterialRules.fusionMaterial(fusion.data, c.data)).toList();
+        List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, MaterialRules.fusionCount(fusion.data), MaterialRules.fusionCount(fusion.data));
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         boolean ok = fieldOrGrave ? ctx.fusionSummonBanishingFromFieldOrGraveyard(fusion, mats) : ctx.fusionSummon(fusion, mats);
         if (!ok) return null;

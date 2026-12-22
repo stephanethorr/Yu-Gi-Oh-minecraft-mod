@@ -430,9 +430,9 @@ public final class MrdScripts {
                 ctx -> {
                     for (CardInstance m : ctx.state().monstersOnField()) {
                         if (!m.isFaceUp()) continue;
-                        int a = ctx.originalAtk(m), d = Math.max(0, m.data.monster().def());
+                        int a = ctx.originalAtk(m), d = ctx.originalDef(m);
                         ctx.setOriginalAtk(m, d, EffectContext.Until.END_OF_TURN);
-                        ctx.modifyStatsUntil(m, 0, a - d, EffectContext.Until.END_OF_TURN);
+                        ctx.setOriginalDef(m, a, EffectContext.Until.END_OF_TURN);
                     }
                 }));
     }

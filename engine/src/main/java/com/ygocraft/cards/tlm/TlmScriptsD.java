@@ -43,20 +43,19 @@ final class TlmScriptsD {
 
     static void register(CardScriptRegistry r) {
         // Lost Guardian — The original DEF of this card equals the number of your banished Rock-Type monsters × 700.
-        // shortcut: DEF par une aura (comme Gren Maju Da Eiza), pas une vraie DEF d'origine ; à revoir si un effet relit la DEF d'origine.
-        add(r, SimpleScript.of(45871897L, EffectDefinition.builder("def", EffectType.CONTINUOUS).scalingAura(Filters.self(), ctx -> 0,
+        add(r, SimpleScript.of(45871897L, EffectDefinition.builder("def", EffectType.CONTINUOUS).originalStats(null,
                 ctx -> 700 * (int) ctx.state().player(ctx.controller()).banished().stream()
                         .filter(c -> c.isFaceUp() && c.data.isMonster() && ctx.race(c) == MonsterRace.ROCK).count()).build()));
 
         // Megarock Dragon — This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by removing
         // from play a Rock-Type monster(s) in your Graveyard. The original ATK and DEF of this card become the number of
         // Rock-Type monsters you removed from play when you Special Summoned this card x 700.
-        // shortcut: ATK/DEF par une aura (même limite que Lost Guardian).
+        // (EDOPro : SET_BASE posé par la procédure, perdu si la carte est annulée ou retournée face verso)
         EffectParts.CardFilter rock = (ctx, c) -> ctx.race(c) == MonsterRace.ROCK;
         add(r, new SimpleScript(71544954L, List.of(
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS).banishingAtLeastProcedure(1, rock).build(),
-                EffectDefinition.builder("stats", EffectType.CONTINUOUS).scalingAura(Filters.self(),
-                        ctx -> 700 * ctx.banishedForSummon(ctx.source()), ctx -> 700 * ctx.banishedForSummon(ctx.source())).build())));
+                com.ygocraft.cards.rds.RdsScriptsE.originalStatsSetBySummon("stats", ctx -> ctx.banishedForSummon(ctx.source()) > 0,
+                        ctx -> 700 * ctx.banishedForSummon(ctx.source()), ctx -> 700 * ctx.banishedForSummon(ctx.source())))));
 
         // Criosphinx — When a monster is returned from the field to the owner's hand, the owner of the returned monster selects
         // and sends 1 card in their hand to the Graveyard.

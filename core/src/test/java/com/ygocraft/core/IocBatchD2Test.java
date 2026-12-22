@@ -174,9 +174,8 @@ class IocBatchD2Test {
         assertEquals(ZoneType.GRAVEYARD, manticore.zone());
         toEnd(d);
         PgdBatchDTest.fire(d, manticore, "manticore");
-        d.passAll();
-        d.ok(0, new Action.Select(java.util.List.of(0)));   // position : Attaque
-        d.ok(0, new Action.Select(java.util.List.of(beast.uid)));
+        d.ok(0, new Action.Select(java.util.List.of(beast.uid)));   // coût : payé à l'activation
+        assertEquals(ZoneType.GRAVEYARD, beast.zone());
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, manticore.zone());
         assertEquals(ZoneType.GRAVEYARD, beast.zone());
@@ -259,11 +258,12 @@ class IocBatchD2Test {
     @Test
     void spiritOfThePotOfGreedDrawsOneMoreCardForAnyPotOfGreed() {
         RealDuel d = new RealDuel();
-        d.monster("Spirit of the Pot of Greed", 0);
+        CardInstance spirit = d.monster("Spirit of the Pot of Greed", 0);
         CardInstance pot = d.hand("Pot of Greed", 0);
         d.advanceTo(1, Phase.MAIN1);
         int hand = d.e.state().player(0).hand().size();
         d.activate(0, pot);
+        PgdBatchDTest.fire(d, spirit, "spirit");
         d.settle();
         assertEquals(hand - 1 + 3, d.e.state().player(0).hand().size(), "Pot of Greed : 2 + 1");
     }

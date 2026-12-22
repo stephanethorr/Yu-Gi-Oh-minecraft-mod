@@ -126,10 +126,9 @@ final class CrvScriptsE {
                         ctx -> batteryBonus(ctx, true), ctx -> batteryBonus(ctx, false)).build()));
 
         // Tyranno Infinity — The original ATK of this card is the number of your banished Dinosaur-Type monsters x 1000.
-        // shortcut: ATK par une aura (comme Lost Guardian), pas une vraie ATK d'origine ; à revoir si un effet relit l'ATK d'origine.
-        add(r, SimpleScript.of(83235263L, EffectDefinition.builder("atk", EffectType.CONTINUOUS).scalingAura(Filters.self(),
+        add(r, SimpleScript.of(83235263L, EffectDefinition.builder("atk", EffectType.CONTINUOUS).originalStats(
                 ctx -> 1000 * (int) ctx.state().player(ctx.controller()).banished().stream()
-                        .filter(c -> c.isFaceUp() && c.data.isMonster() && ctx.race(c) == MonsterRace.DINOSAUR).count(), ctx -> 0).build()));
+                        .filter(c -> c.isFaceUp() && c.data.isMonster() && ctx.race(c) == MonsterRace.DINOSAUR).count(), null).build()));
 
         // Giant Kozaky — If there is no face-up "Kozaky" on the field, destroy this card. If this face-up card is destroyed,
         // inflict damage equal to the original ATK of this card to its current controller.

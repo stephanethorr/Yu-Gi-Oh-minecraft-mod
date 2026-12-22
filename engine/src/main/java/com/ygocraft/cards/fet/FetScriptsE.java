@@ -64,7 +64,7 @@ final class FetScriptsE {
 
     /** Monstres de votre Terrain, cette carte comprise, qui forment exactement les matériels de {@code fusion} (null sinon). */
     private static List<CardInstance> hexMaterials(EffectContext ctx, CardData fusion) {
-        int n = fusion.monster().namedMaterials().size();
+        int n = MaterialRules.fusionCount(fusion);
         List<CardInstance> others = ctx.state().player(ctx.controller()).monsters().stream()
                 .filter(m -> m != ctx.source() && ctx.canBeTributed(m)).toList();
         if (n < 2 || n - 1 > others.size()) return null;
@@ -89,11 +89,10 @@ final class FetScriptsE {
         // Behemoth the King of All Animals — This card can be Normal Summoned or Set with 1 Tribute. In that case, the original
         // ATK of this card becomes 2000. When this card is Tribute Summoned, you can return from your Graveyard to the owner's
         // hand a number of Beast-Type monsters equal to the number of Tributed monsters.
-        // (shortcut: ATK d'origine 2000 par une aura, comme Fusilier Dragon ; monstres choisis à la résolution, sans ciblage)
+        // (shortcut: monstres choisis à la résolution, sans ciblage)
         add(r, new SimpleScript(22996376L, List.of(
                 EffectDefinition.builder("one", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_TRIBUTE_ONE, (ctx, c) -> false).build(),
-                EffectDefinition.builder("weaker", EffectType.CONTINUOUS).scalingAura(Filters.self(),
-                        ctx -> ctx.tributesForSummon(ctx.source()) == 1 ? 2000 - ctx.source().data.monster().atk() : 0, ctx -> 0).build(),
+                com.ygocraft.cards.rds.RdsScriptsE.originalStatsSetBySummon("weaker", ctx -> ctx.tributesForSummon(ctx.source()) == 1, ctx -> 2000, null),
                 EffectDefinition.builder("return", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                         .condition(ctx -> graveBeasts(ctx).size() >= ctx.tributesOf(ctx.source()).size() && !ctx.tributesOf(ctx.source()).isEmpty())

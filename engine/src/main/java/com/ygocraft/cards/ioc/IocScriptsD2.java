@@ -130,15 +130,12 @@ public final class IocScriptsD2 {
         // Summon this card from your Graveyard.
         add(r, SimpleScript.of(77121851L, EffectDefinition.builder("manticore", EffectType.TRIGGER).optional().specialSummons()
                 .when((ctx, e) -> isEnd(ctx, e, ctx.state().turnPlayer()) && ctx.source().zone() == ZoneType.GRAVEYARD
-                        && ctx.monstersSentToGraveyardThisTurn(ctx.source().owner).contains(ctx.source()))
-                .condition(ctx -> !manticoreFodder(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
-                        && ctx.canBeSpecialSummoned(ctx.source()))
+                        && ctx.sentToGraveyardThisTurn(ctx.source()))
+                .condition(ctx -> ctx.canBeSpecialSummoned(ctx.source()))
+                .cost(EffectParts.Cost.choose("ygocraft.select.send_cost", IocScriptsD2::manticoreFodder, 1,
+                        (ctx, chosen) -> ctx.sendToGraveyard(chosen.getFirst())))
                 .resolve(ctx -> {
-                    List<CardInstance> fodder = manticoreFodder(ctx);
-                    if (fodder.isEmpty() || ctx.source().zone() != ZoneType.GRAVEYARD) return;
-                    var pos = ctx.choosePosition(ctx.source());
-                    ctx.sendToGraveyard(ctx.select("ygocraft.select.send_cost", fodder, 1, 1).getFirst());
-                    ctx.specialSummon(ctx.source(), ctx.controller(), pos);
+                    if (ctx.source().zone() == ZoneType.GRAVEYARD) ctx.specialSummon(ctx.source(), ctx.controller(), ctx.choosePosition(ctx.source()));
                 }).build()));
 
         // Coach Goblin — While this card is face-up on your side of the field, you can return 1 Normal Monster Card in your
@@ -178,8 +175,7 @@ public final class IocScriptsD2 {
     static void registerMore(CardScriptRegistry r) {
         // Gora Turtle of Illusion — Negate the effect of Spell and Trap Cards controlled by your opponent that target this face-up card.
         add(r, new SimpleScript(42868711L, List.of(
-                EffectDefinition.builder("gora_spell", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, Filters.self()).build(),
-                EffectDefinition.builder("gora_trap", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_TRAPS, Filters.self()).build())));
+                EffectDefinition.builder("gora", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_OPPONENT_SPELL_TRAPS, Filters.self()).build())));
 
         // Insect Princess — All Insect monsters your opponent controls are changed to Attack Position. If this card destroys an
         // Insect monster by battle: This card gains 500 ATK.
@@ -193,41 +189,29 @@ public final class IocScriptsD2 {
 
         // Balloon Lizard — Put 1 counter on this card during each of your Standby Phases. When this card is destroyed, inflict
         // damage to the controller of the card that destroyed it equal to the number of counters X 400 points.
-        // shortcut: le destructeur est déduit (combat ou effet adverse = l'adversaire, sinon soi), à affiner si le moteur expose la source.
         add(r, new SimpleScript(39892082L, List.of(
                 EffectDefinition.builder("inflate", EffectType.TRIGGER)
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.PhaseChanged p
                                 && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "balloon", ctx.cardCounter(ctx.source(), "balloon") + 1); }).build(),
                 EffectDefinition.builder("pop", EffectType.TRIGGER).inflictsDamage(EffectParts.DamageThreat.BOTH)
-                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && ctx.source().zone() == ZoneType.GRAVEYARD)
+                        .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid)
                         .resolve(ctx -> {
                             int n = ctx.previousCardCounter(ctx.source(), "balloon");
-                            if (n <= 0) return;
-                            boolean byOpponent = ctx.destroyedOnFieldByOpponentThisTurn(ctx.source()) || ctx.recentEvents().stream()
-                                    .anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle());
-                            ctx.inflictDamage(byOpponent ? 1 - ctx.source().owner : ctx.source().owner, 400 * n);
+                            if (n > 0) ctx.inflictDamage(ctx.destroyedBy(ctx.source()), 400 * n);
                         }).build())));
 
         // Spirit of the Pot of Greed — While this card is in face-up Attack Position on the field, if a player activates "Pot of
-        // Greed", they can draw 1 more card. (shortcut : la pioche en plus est automatique, sans choix.)
-        add(r, new SimpleScript(4896788L, List.of(EffectDefinition.builder("spirit", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
-            if (!faceUpOnField(ctx.source()) || ctx.source().position() != BattlePosition.FACE_UP_ATTACK) return;
-            if (e instanceof DuelEvent.ChainLinkAdded a) {
-                CardInstance c = ctx.state().card(a.uid());
-                ctx.setCardCounter(ctx.source(), "pot_" + a.number(), c != null && c.data.name().equals("Pot of Greed") ? 1 + a.player() : 0);
-            } else if (e instanceof DuelEvent.ChainLinkResolved res) {
-                int by = ctx.cardCounter(ctx.source(), "pot_" + res.number());
-                if (by == 0) return;
-                ctx.setCardCounter(ctx.source(), "pot_" + res.number(), 0);
-                if (!res.fizzled() && !ctx.state().player(by - 1).deck().isEmpty()) ctx.draw(by - 1, 1);
-            }
-        }).build())));
+        // Greed", they can draw 1 more card. (EDOPro : maillon du joueur qui a activé Pot of Greed ; il peut refuser.)
+        add(r, SimpleScript.of(4896788L, EffectDefinition.builder("spirit", EffectType.TRIGGER).optional().drawsCards()
+                .when(EffectParts.TriggerWhen.by((ctx, e) -> ctx.source().position() == BattlePosition.FACE_UP_ATTACK && potOfGreedBy(ctx, e) >= 0,
+                        IocScriptsD2::potOfGreedBy))
+                .resolve(ctx -> { if (ctx.source().position() == BattlePosition.FACE_UP_ATTACK) ctx.draw(ctx.controller(), 1); }).build()));
 
         // Dark Magician of Chaos — During the End Phase, if this card was Normal or Special Summoned this turn: You can target 1
         // Spell in your GY; add it to your hand. You can only use this effect once per turn. If this card destroys an opponent's
         // monster by battle, after damage calculation: Banish that opponent's monster. If this face-up card would leave the
-        // field, banish it instead. (shortcut : « leave the field » = envoyée au Cimetière.)
+        // field, banish it instead.
         add(r, new SimpleScript(40737112L, List.of(
                 EffectDefinition.builder("recover", EffectType.TRIGGER).optional().hardOncePerTurn()
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && isEnd(ctx, e, ctx.state().turnPlayer()) && ctx.summonedThisTurn(ctx.source()))
@@ -237,7 +221,13 @@ public final class IocScriptsD2 {
                         .when((ctx, e) -> faceUpOnField(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && d.byBattle() && victim(ctx, d.uid()) != null)
                         .resolve(ctx -> ctx.recentEvents().stream().filter(e -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && victim(ctx, d.uid()) != null)
                                 .map(e -> victim(ctx, ((DuelEvent.CardDestroyed) e).uid())).forEach(v -> { if (v.zone() == ZoneType.GRAVEYARD) ctx.banish(v); })).build(),
-                EffectDefinition.builder("leave", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISH_INSTEAD, Filters.self()).build())));
+                EffectDefinition.builder("leave", EffectType.CONTINUOUS).restriction(RestrictionKind.BANISHED_WHEN_IT_LEAVES, Filters.self()).build())));
+    }
+
+    /** Joueur qui vient d'activer « Pot of Greed » (cet événement), sinon -1. */
+    private static int potOfGreedBy(EffectContext ctx, DuelEvent e) {
+        return e instanceof DuelEvent.ChainLinkAdded a && ctx.state().card(a.uid()) != null
+                && ctx.state().card(a.uid()).data.name().equals("Pot of Greed") ? a.player() : -1;
     }
 
     /** Monstre adverse détruit au combat par cette carte (uid donné), sinon null. */
@@ -251,7 +241,8 @@ public final class IocScriptsD2 {
 
     private static List<CardInstance> manticoreFodder(EffectContext ctx) {
         var p = ctx.state().player(ctx.controller());
-        return java.util.stream.Stream.concat(p.hand().stream(), p.monsters().stream())
+        boolean room = p.freeMonsterZone() >= 0;                   // Terrain plein : seulement un monstre du Terrain
+        return java.util.stream.Stream.concat(room ? p.hand().stream() : java.util.stream.Stream.empty(), p.monsters().stream())
                 .filter(c -> c.data.isMonster() && (c.zone() == ZoneType.HAND || c.isFaceUp())
                         && (ctx.race(c) == MonsterRace.BEAST || ctx.race(c) == MonsterRace.BEAST_WARRIOR || ctx.race(c) == MonsterRace.WINGED_BEAST)).toList();
     }

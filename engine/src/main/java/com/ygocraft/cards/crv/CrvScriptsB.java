@@ -87,7 +87,7 @@ final class CrvScriptsB {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp())
-                        ctx.modifyStatsUntil(t, 2000 - ctx.effectiveAtk(t), 0, EffectContext.Until.END_OF_TURN);
+                        ctx.setFinalAtkThisTurn(t, 2000);
                 }).build()));
 
         // Shien's Spy — Select 1 face-up monster you control to activate this card. Give control of the selected monster to your
