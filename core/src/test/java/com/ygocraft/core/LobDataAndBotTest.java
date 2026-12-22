@@ -117,6 +117,16 @@ class LobDataAndBotTest {
     /** LOB + MRD : catalogue complet des deux extensions (étape 22d-3). */
     static InMemoryCardCatalog loadLobAndMrd() throws Exception { return loadSets("lob", "mrd"); }
 
+    /** Ces extensions + tous les produits spéciaux fournis ({@code "category": "special"} dans {@code sets/}). */
+    static String[] withSpecials(String... sets) throws Exception {
+        java.util.List<String> all = new java.util.ArrayList<>(java.util.List.of(sets));
+        try (var files = Files.list(DATA.resolve("sets"))) {
+            for (var f : files.sorted().toList())
+                if (Files.readString(f).contains("\"category\": \"special\"")) all.add(f.getFileName().toString().replace(".json", ""));
+        }
+        return all.toArray(String[]::new);
+    }
+
     static InMemoryCardCatalog loadSets(String... sets) throws Exception {
         InMemoryCardCatalog.Builder b = InMemoryCardCatalog.builder();
         for (String set : sets) {
@@ -452,7 +462,7 @@ class LobDataAndBotTest {
     /** Dernière extension ajoutée (CRV) : 50 duels entre bots avec les 16 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv");
+        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv"));
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -471,6 +481,7 @@ class LobDataAndBotTest {
         com.ygocraft.cards.tlm.TlmScripts.registerAll(scripts);
         com.ygocraft.cards.crv.CrvScripts.registerAll(scripts);
         com.ygocraft.cards.fusion.FusionScripts.register(scripts);
+        com.ygocraft.cards.special.SpecialScripts.registerAll(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
             SplittableRandom rng = new SplittableRandom(seed);

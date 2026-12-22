@@ -13,6 +13,6 @@ reg="com.ygocraft.cards.$p.${Pc}Scripts.registerAll"
 sed -i "s|\"$p\"};|\"$p\", \"$n\"};|; s|\(\s*\)$reg(scripts);|&\n\1com.ygocraft.cards.$n.${Nc}Scripts.registerAll(scripts);|" $T/RealDuel.java
 sed -i "s|\(\s*\)$reg(registry);|&\n\1com.ygocraft.cards.$n.${Nc}Scripts.registerAll(registry);|" mod/src/main/java/com/ygocraft/mod/builtin/BuiltinCardScripts.java
 k=$(grep -o "($P[^)]*) : 50 duels entre bots avec les [0-9]*" $T/LobDataAndBotTest.java | grep -o '[0-9]*$')
-sed -i "s|\"$p\");|\"$p\", \"$n\");|; s|\(\s*\)$reg(scripts);|&\n\1com.ygocraft.cards.$n.${Nc}Scripts.registerAll(scripts);|; s|($P[^)]*) : 50 duels entre bots avec les \([0-9]*\) extensions|($N) : 50 duels entre bots avec les $((k + 1)) extensions|" $T/LobDataAndBotTest.java
+sed -i "s|\"$p\"));|\"$p\", \"$n\"));|; s|\(\s*\)$reg(scripts);|&\n\1com.ygocraft.cards.$n.${Nc}Scripts.registerAll(scripts);|; s|($P[^)]*) : 50 duels entre bots avec les \([0-9]*\) extensions|($N) : 50 duels entre bots avec les $((k + 1)) extensions|" $T/LobDataAndBotTest.java
 sed "s/$p/$n/g; s/$P/$N/g; s/$Pc/$Nc/g; s/STILL_TO_SCRIPT = [0-9]*/STILL_TO_SCRIPT = $todo/" $T/${Pc}ScriptCoverageTest.java > $T/${Nc}ScriptCoverageTest.java
 git diff --stat; git status --short | grep '^??'

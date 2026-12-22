@@ -109,4 +109,19 @@ class YgoprodeckConverterTest {
         JsonObject rareSlot = r.boosterFile().getAsJsonArray("slots").get(1).getAsJsonObject().getAsJsonObject("weights");
         assertEquals(Set.of("rare", "super_rare", "ultra_rare", "secret_rare"), rareSlot.keySet(), "raretés présentes seulement");
     }
+
+    @Test
+    void specialProductHasItsOwnCodeCategoryAndContents() throws Exception {
+        YgoprodeckConverter.Result fixed = YgoprodeckConverter.special(convert(), "SDX", 0, 300, "");
+        assertEquals("SDX", fixed.cardsFile().get("set").getAsString());
+        assertEquals("special", fixed.setFile().get("category").getAsString());
+        assertEquals("ygocraft:sdx_special", fixed.setFile().getAsJsonArray("boosters").get(0).getAsString());
+        assertTrue(fixed.boosterFile().getAsJsonArray("slots").isEmpty(), "contenu fixe");
+        assertFalse(fixed.boosterFile().has("image_url"));
+        var slots = YgoprodeckConverter.special(convert(), "TPX", 3, 50, "").boosterFile().getAsJsonArray("slots");
+        assertEquals(3, slots.asList().stream().mapToInt(e -> e.getAsJsonObject().get("count").getAsInt()).sum());
+        assertEquals("secret_rare", YgoprodeckConverter.known("prismatic_secret_rare"));
+        assertEquals("ultra_rare", YgoprodeckConverter.known("ultimate_rare"));
+        assertEquals("short_print", YgoprodeckConverter.known("short_print"));
+    }
 }

@@ -79,8 +79,13 @@ public final class PlayerState {
     public List<CardInstance> monsters() {
         List<CardInstance> out = new ArrayList<>();
         for (CardInstance c : monsterZones) if (c != null) out.add(c);
+        if (borrowedMonster != null) out.add(borrowedMonster);
         return out;
     }
+
+    private CardInstance borrowedMonster;
+    /** Compte {@code c} (monstre adverse) parmi vos monstres, le temps d'évaluer un coût de Sacrifice (Soul Exchange) ; null = fin. */
+    public void setBorrowedMonster(CardInstance c) { borrowedMonster = c; }
 
     public List<CardInstance> spellTraps() {
         List<CardInstance> out = new ArrayList<>();

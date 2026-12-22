@@ -91,17 +91,32 @@ public final class EffectParts {
             boolean discarding = promptKey.equals("ygocraft.select.discard_cost");
             boolean tributing = promptKey.startsWith("ygocraft.select.tribute");   // par convention, tous les choix de Sacrifice
             java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> cards = !tributing
-                    ? candidates : ctx -> candidates.apply(ctx).stream().filter(ctx::canBeTributed).toList();
+                    ? candidates : ctx -> tributable(ctx, candidates, count);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) {
                     if (discarding && ctx.isRuleActive(RestrictionKind.NO_DISCARD_COSTS)) return false;   // Goblin of Greed
                     return cards.apply(ctx).size() >= count;
+                }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) {
+                    var lent = tributing ? ctx.borrowedTribute() : null;
+                    return lent == null || chosen.contains(lent) || !cards.apply(ctx).contains(lent);
                 }
                 public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
                 public boolean tributes() { return tributing; }
                 public CostChoice choice(EffectContext ctx) { return new CostChoice(promptKey, cards.apply(ctx), count, count); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
             };
+        }
+
+        /** Sacrifices possibles pour un coût ; Soul Exchange : le monstre adverse compte comme le vôtre et passe avant les autres. */
+        private static java.util.List<com.ygocraft.engine.state.CardInstance> tributable(EffectContext ctx,
+                java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates, int count) {
+            var lent = ctx.borrowedTribute();
+            var all = new java.util.ArrayList<>(ctx.countingBorrowedTribute(() -> candidates.apply(ctx)).stream().filter(ctx::canBeTributed).toList());
+            if (lent == null || !all.remove(lent)) return all;
+            if (count == 1) return java.util.List.of(lent);
+            all.addFirst(lent);
+            return all;
         }
 
         /** Comme {@link #choose}, avec une règle sur l'ensemble choisi (Elemental Burst) ; {@code canPay} : un ensemble valide existe. */
@@ -116,7 +131,7 @@ public final class EffectParts {
                 public void pay(EffectContext ctx) { inner.pay(ctx); }
                 public boolean tributes() { return inner.tributes(); }
                 public CostChoice choice(EffectContext ctx) { return inner.choice(ctx); }
-                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return rule.test(ctx, chosen); }
+                public boolean chosenAllowed(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { return inner.chosenAllowed(ctx, chosen) && rule.test(ctx, chosen); }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { inner.pay(ctx, chosen); }
             };
         }
@@ -559,7 +574,9 @@ public final class EffectParts {
         /** le contrôleur ne subit aucun dommage d'EFFET infligé par une carte concernée (Pikeru's Circle of Enchantment) ; filtre testé sur la carte qui inflige */
         CONTROLLER_TAKES_NO_EFFECT_DAMAGE,
         /** effets des monstres concernés (face recto sur le Terrain) annulés comme par Skill Drain ; seulement via restrictThisTurn (Gorgon's Eye) */
-        NEGATE_EFFECTS_THIS_TURN
+        NEGATE_EFFECTS_THIS_TURN,
+        /** ce qui s'ajoute à l'ATK / DEF des monstres se soustrait, et inversement ; seulement via restrictThisTurn, filtre non utilisé (Reverse Trap) */
+        STAT_CHANGES_REVERSED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

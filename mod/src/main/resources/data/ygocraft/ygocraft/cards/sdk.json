@@ -1,0 +1,1097 @@
+{
+  "format": 1,
+  "set": "SDK",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-22",
+  "cards": [
+    {
+      "id": 89631139,
+      "set_number": "SDK-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 76184692,
+      "set_number": "SDK-002",
+      "rarity": "common",
+      "name": {
+        "en": "Hitotsu-Me Giant",
+        "fr": "Géant Hitotsu-Me"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A one-eyed behemoth with thick, powerful arms made for delivering punishing blows.",
+        "fr": "Cyclope dont les bras puissants ont pour mission d'asséner des coups impitoyables."
+      },
+      "image": {
+        "id": 76184692
+      }
+    },
+    {
+      "id": 15303296,
+      "set_number": "SDK-003",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu-Kishin",
+        "fr": "Ryu-Kishin"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "A very elusive creature that looks like a harmless statue until it attacks.",
+        "fr": "Créature insaisissable qui ressemble à une statue inoffensive jusqu'à ce qu'elle attaque."
+      },
+      "image": {
+        "id": 15303296
+      }
+    },
+    {
+      "id": 6285791,
+      "set_number": "SDK-004",
+      "rarity": "common",
+      "name": {
+        "en": "The Wicked Worm Beast",
+        "fr": "Le Ver Malfaisant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1400,
+      "def": 700,
+      "text": {
+        "en": "This face-up card on the field is returned to the owner's hand during the End Phase of your turn.",
+        "fr": "Cette carte face recto sur le Terrain est renvoyée dans la main de son propriétaire durant la End Phase de votre tour."
+      },
+      "image": {
+        "id": 6285791
+      }
+    },
+    {
+      "id": 5053103,
+      "set_number": "SDK-005",
+      "rarity": "common",
+      "name": {
+        "en": "Battle Ox",
+        "fr": "Bœuf de Combat"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "A monster with tremendous power, it destroys enemies with a swing of its axe.",
+        "fr": "Monstre à la puissance foudroyante qui détruit ses ennemis d'un simple coup de hache."
+      },
+      "image": {
+        "id": 5053103
+      }
+    },
+    {
+      "id": 67724379,
+      "set_number": "SDK-006",
+      "rarity": "common",
+      "name": {
+        "en": "Koumori Dragon",
+        "fr": "Dragon Koumori"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A vicious, fire-breathing dragon whose wicked flame corrupts the souls of its victims.",
+        "fr": "Dragon haineux dont les flammes diaboliques pervertissent les âmes de leurs victimes."
+      },
+      "image": {
+        "id": 67724379
+      }
+    },
+    {
+      "id": 30113682,
+      "set_number": "SDK-007",
+      "rarity": "common",
+      "name": {
+        "en": "Judge Man",
+        "fr": "Juge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "This club-wielding warrior battles to the end and will never surrender.",
+        "fr": "Ce guerrier au gourdin implacable se bat jusqu'au bout et ne se rend jamais."
+      },
+      "image": {
+        "id": 30113682
+      }
+    },
+    {
+      "id": 91939608,
+      "set_number": "SDK-008",
+      "rarity": "common",
+      "name": {
+        "en": "Rogue Doll",
+        "fr": "Poupée Brigande"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "A deadly doll gifted with mystical power, it is particularly powerful when attacking against dark forces.",
+        "fr": "Poupée meurtrière dotée de pouvoirs mystérieux. Elle est tout particulièrement puissante lorsqu'elle s'attaque aux forces du mal."
+      },
+      "image": {
+        "id": 91939608
+      }
+    },
+    {
+      "id": 1184620,
+      "set_number": "SDK-009",
+      "rarity": "common",
+      "name": {
+        "en": "Kojikocy",
+        "fr": "Kojikocy"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A man-hunter with powerful arms that can crush boulders.",
+        "fr": "Chasseur d'hommes aux bras puissants capables de broyer des pierres."
+      },
+      "image": {
+        "id": 1184620
+      }
+    },
+    {
+      "id": 1784619,
+      "set_number": "SDK-010",
+      "rarity": "common",
+      "name": {
+        "en": "Uraby",
+        "fr": "Uraby"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "Fast on its feet, this dinosaur rips enemies to shreds with its sharp claws.",
+        "fr": "Rapide sur ses pattes, ce dinosaure lacère ses ennemis avec ses griffes acérées."
+      },
+      "image": {
+        "id": 1784619
+      }
+    },
+    {
+      "id": 31122090,
+      "set_number": "SDK-011",
+      "rarity": "common",
+      "name": {
+        "en": "Gyakutenno Megami",
+        "fr": "Gyakutenno Mégami"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 1800,
+      "def": 2000,
+      "text": {
+        "en": "This fairy uses her mystical power to protect the weak and provide spiritual support.",
+        "fr": "Cette fée se sert de son pouvoir mystique pour protéger les faibles et leur offrir un soutien spirituel."
+      },
+      "image": {
+        "id": 31122090
+      }
+    },
+    {
+      "id": 68516705,
+      "set_number": "SDK-012",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Horseman",
+        "fr": "Cavalier Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1550,
+      "text": {
+        "en": "Half man and half horse, this monster is known for its extreme speed.",
+        "fr": "Mi-homme mi-cheval, ce monstre est réputé pour son extrême rapidité."
+      },
+      "image": {
+        "id": 68516705
+      }
+    },
+    {
+      "id": 63308047,
+      "set_number": "SDK-013",
+      "rarity": "common",
+      "name": {
+        "en": "Terra the Terrible",
+        "fr": "Terra le Terrible"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "Known as a swamp dweller, this creature is a minion of the dark forces.",
+        "fr": "Cette créature qui vit dans les marais est un serviteur des forces du mal."
+      },
+      "image": {
+        "id": 63308047
+      }
+    },
+    {
+      "id": 89494469,
+      "set_number": "SDK-014",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Titan of Terror",
+        "fr": "Titan Noir de la Terreur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1300,
+      "def": 1100,
+      "text": {
+        "en": "A fiend said to dwell in the world of dreams, it attacks enemies in their sleep.",
+        "fr": "Ce démon réputé pour vivre dans le monde des rêves attaque ses ennemis dans leur sommeil."
+      },
+      "image": {
+        "id": 89494469
+      }
+    },
+    {
+      "id": 41949033,
+      "set_number": "SDK-015",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Assailant",
+        "fr": "Assaillant des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "Armed with the Psycho Sword, this sinister assassin rules the bad land.",
+        "fr": "Armé de l'Épée Psycho, ce sinistre assassin règne sur les terres du mal."
+      },
+      "image": {
+        "id": 41949033
+      }
+    },
+    {
+      "id": 75499502,
+      "set_number": "SDK-016",
+      "rarity": "common",
+      "name": {
+        "en": "Master & Expert",
+        "fr": "Maître et Expert"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A deadly duo consisting of a beast master and its loyal servant.",
+        "fr": "Duo mortel composé d'un maître monstrueux et de son loyal serviteur."
+      },
+      "image": {
+        "id": 75499502
+      }
+    },
+    {
+      "id": 97360116,
+      "set_number": "SDK-017",
+      "rarity": "common",
+      "name": {
+        "en": "Unknown Warrior of Fiend",
+        "fr": "Guerrier Inconnu du Démon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "The speed of this warrior creates an intense vacuum that can slice through a monster's hide.",
+        "fr": "La rapidité de ce guerrier crée un vide intense capable de pénétrer la cachette d'un monstre."
+      },
+      "image": {
+        "id": 97360116
+      }
+    },
+    {
+      "id": 47060154,
+      "set_number": "SDK-018",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Clown",
+        "fr": "Clown Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "Nothing can stop the mad attack of this powerful creature.",
+        "fr": "Rien ne peut arrêter l'attaque folle de cette créature puissante."
+      },
+      "image": {
+        "id": 47060154
+      }
+    },
+    {
+      "id": 45121025,
+      "set_number": "SDK-019",
+      "rarity": "common",
+      "name": {
+        "en": "Ogre of the Black Shadow",
+        "fr": "Ogre de l'Ombre Noire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "An ogre possessed by the powers of the dark. Few can withstand its rapid charge.",
+        "fr": "Rares sont ceux qui sont capables de résister à la charge ultra-rapide de cet ogre possédé par les forces des ténèbres."
+      },
+      "image": {
+        "id": 45121025
+      }
+    },
+    {
+      "id": 4614116,
+      "set_number": "SDK-020",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Energy",
+        "fr": "Énergie Sombre"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Increase the ATK and DEF of a Fiend-Type monster equipped with this card by 300 points.",
+        "fr": "Un monstre de Type Démon équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 4614116
+      }
+    },
+    {
+      "id": 98374133,
+      "set_number": "SDK-021",
+      "rarity": "common",
+      "name": {
+        "en": "Invigoration",
+        "fr": "Fortification"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "An EARTH monster equipped with this card increases its ATK by 400 points and decreases its DEF by 200 points.",
+        "fr": "Un monstre TERRE équipé de cette carte augmente son ATK de 400 points et diminue sa DEF de 200 points."
+      },
+      "image": {
+        "id": 98374133
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "SDK-022",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 19523799,
+      "set_number": "SDK-023",
+      "rarity": "common",
+      "name": {
+        "en": "Ookazi",
+        "fr": "Ookazi"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 800 damage to your opponent.",
+        "fr": "Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 19523799
+      }
+    },
+    {
+      "id": 24611934,
+      "set_number": "SDK-024",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu-Kishin Powered",
+        "fr": "Ryu-Kishin le Puissant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "A gargoyle enhanced by the powers of darkness. Very sharp talons make it a worthy opponent.",
+        "fr": "Gargouille dotée de pouvoirs démoniaques. Ses serres très acérées en font un adversaire de taille."
+      },
+      "image": {
+        "id": 24611934
+      }
+    },
+    {
+      "id": 50005633,
+      "set_number": "SDK-025",
+      "rarity": "common",
+      "name": {
+        "en": "Swordstalker",
+        "fr": "Spadassin Vengeur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "A monster formed by the vengeful souls of those who passed away in battle.",
+        "fr": "Un monstre constitué des âmes vengeresses de ceux tombés au champ d'honneur."
+      },
+      "image": {
+        "id": 50005633
+      }
+    },
+    {
+      "id": 97590747,
+      "set_number": "SDK-026",
+      "rarity": "common",
+      "name": {
+        "en": "La Jinn the Mystical Genie of the Lamp",
+        "fr": "La Jinn le Génie Mystique de la Lampe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "A genie of the lamp that is at the beck and call of its master.",
+        "fr": "Génie de la lampe à l'entière disposition de son maître."
+      },
+      "image": {
+        "id": 97590747
+      }
+    },
+    {
+      "id": 26378150,
+      "set_number": "SDK-027",
+      "rarity": "common",
+      "name": {
+        "en": "Rude Kaiser",
+        "fr": "Kaiser Insolent"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "With an axe in each hand, this monster delivers heavy damage.",
+        "fr": "Avec une hache dans chaque main, ce monstre inflige de sérieux dégâts."
+      },
+      "image": {
+        "id": 26378150
+      }
+    },
+    {
+      "id": 73481154,
+      "set_number": "SDK-028",
+      "rarity": "common",
+      "name": {
+        "en": "Destroyer Golem",
+        "fr": "Golem Destructeur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "A golem with a massive right hand for crushing its victims.",
+        "fr": "Un golem dont l'énorme main droite écrase ses victimes."
+      },
+      "image": {
+        "id": 73481154
+      }
+    },
+    {
+      "id": 10202894,
+      "set_number": "SDK-029",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Red Bird",
+        "fr": "Oiseau au Crâne Rouge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1550,
+      "def": 1200,
+      "text": {
+        "en": "This monster swoops down and attacks with a rain of knives stored in its wings.",
+        "fr": "Ce monstre attaque en piqué avec une pluie de couteaux cachés sous ses ailes."
+      },
+      "image": {
+        "id": 10202894
+      }
+    },
+    {
+      "id": 81057959,
+      "set_number": "SDK-030",
+      "rarity": "common",
+      "name": {
+        "en": "D. Human",
+        "fr": "Humain des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1300,
+      "def": 1100,
+      "text": {
+        "en": "Gifted with the power of dragons, this warrior wields a sword created from a dragon's fang.",
+        "fr": "Doté de la puissance des dragons, ce guerrier manie une épée fabriquée à partir d'un croc de dragon."
+      },
+      "image": {
+        "id": 81057959
+      }
+    },
+    {
+      "id": 21263083,
+      "set_number": "SDK-031",
+      "rarity": "common",
+      "name": {
+        "en": "Pale Beast",
+        "fr": "Monstre Pâle"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "With skin tinged a bluish-white, this strange creature is a fearsome sight to behold.",
+        "fr": "On a des frissons dans le dos à la vue de cette étrange créature à la peau bleutée."
+      },
+      "image": {
+        "id": 21263083
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "SDK-032",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "SDK-033",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 83887306,
+      "set_number": "SDK-034",
+      "rarity": "common",
+      "name": {
+        "en": "Two-Pronged Attack",
+        "fr": "Attaque en Double Fourche"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 monsters you control and 1 monster your opponent controls; destroy them.",
+        "fr": "Ciblez 2 monstres que vous contrôlez et 1 monstre contrôlé par votre adversaire ; détruisez-les."
+      },
+      "image": {
+        "id": 83887306
+      }
+    },
+    {
+      "id": 19159413,
+      "set_number": "SDK-035",
+      "rarity": "common",
+      "name": {
+        "en": "De-Spell",
+        "fr": "Exorcisme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell, or 1 Set Spell/Trap, on the field; destroy that target if it is a Spell. (If the target is Set, reveal it.)",
+        "fr": "Ciblez 1 Magie face recto ou 1 Magie/Piège Posé sur le Terrain ; détruisez la cible si c'est une Magie. (Si la cible est Posée, révélez-la.)"
+      },
+      "image": {
+        "id": 19159413
+      }
+    },
+    {
+      "id": 83764718,
+      "set_number": "SDK-036",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reborn",
+        "fr": "Monster Reborn"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster in either GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 83764718
+      }
+    },
+    {
+      "id": 81820689,
+      "set_number": "SDK-037",
+      "rarity": "common",
+      "name": {
+        "en": "The Inexperienced Spy",
+        "fr": "L'Espion Novice"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select and see 1 card in your opponent's hand.",
+        "fr": "Sélectionnez et regardez 1 carte dans la main de votre adversaire."
+      },
+      "image": {
+        "id": 81820689
+      }
+    },
+    {
+      "id": 17814387,
+      "set_number": "SDK-038",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcements",
+        "fr": "Renforts"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 500 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 500 ATK."
+      },
+      "image": {
+        "id": 17814387
+      }
+    },
+    {
+      "id": 17092736,
+      "set_number": "SDK-039",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Telescope",
+        "fr": "Télescope Ancien"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "See the top 5 cards of your opponent's Deck. Return the cards to the Deck in the same order.",
+        "fr": "Regardez les 5 cartes du dessus du Deck de votre adversaire. Replacez les cartes sur le Deck dans le même ordre."
+      },
+      "image": {
+        "id": 17092736
+      }
+    },
+    {
+      "id": 24068492,
+      "set_number": "SDK-040",
+      "rarity": "common",
+      "name": {
+        "en": "Just Desserts",
+        "fr": "Desserts Seuls"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 500 damage to your opponent for each monster they control.",
+        "fr": "Infligez 500 points de dommages à votre adversaire pour chaque monstre qu'il contrôle."
+      },
+      "image": {
+        "id": 24068492
+      }
+    },
+    {
+      "id": 17985575,
+      "set_number": "SDK-041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lord of D.",
+        "fr": "Seigneur des D"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 1100,
+      "text": {
+        "en": "Neither player can target Dragon monsters on the field with card effects.",
+        "fr": "Aucun joueur ne peut cibler de monstres Dragon sur le Terrain avec des effets de carte."
+      },
+      "image": {
+        "id": 17985575
+      }
+    },
+    {
+      "id": 43973174,
+      "set_number": "SDK-042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Flute of Summoning Dragon",
+        "fr": "La Flûte d'Invocation du Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon up to 2 Dragon monsters from your hand. \"Lord of D.\" must be on the field to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement max. 2 monstres Dragon depuis votre main. \"Seigneur des D\" doit être sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 43973174
+      }
+    },
+    {
+      "id": 54098121,
+      "set_number": "SDK-043",
+      "rarity": "common",
+      "name": {
+        "en": "Mysterious Puppeteer",
+        "fr": "Marionnettiste Mystérieux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "Each time you or your opponent Normal Summons or Flip Summons a monster, increase your Life Points by 500 points.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, les Life Points du contrôleur de cette carte augmentent de 500 points pour chaque monstre additionnel Invoqué (incluant les monstres de votre adversaire mais excluant les Invocations Spéciales)."
+      },
+      "image": {
+        "id": 54098121
+      }
+    },
+    {
+      "id": 46461247,
+      "set_number": "SDK-044",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Master",
+        "fr": "Maître des Pièges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1100,
+      "text": {
+        "en": "FLIP: Select 1 Trap Card on the field and destroy it. If the selected card is Set, pick up and see the card. If it is a Trap Card, it is destroyed. If it is a Spell Card, return it to its original position.",
+        "fr": "FLIP : Détruit 1 Carte Piège sur le Terrain. Si la cible de cette carte est face verso, retournez-la face recto. S'il s'agit d'une Carte Piège, elle est détruite. Sinon, retournez-la dans sa position face verso. La carte retournée n'est pas activée."
+      },
+      "image": {
+        "id": 46461247
+      }
+    },
+    {
+      "id": 86318356,
+      "set_number": "SDK-045",
+      "rarity": "common",
+      "name": {
+        "en": "Sogen",
+        "fr": "Sogen"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Warrior and Beast-Warrior monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Guerrier et Bête-Guerrier sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 86318356
+      }
+    },
+    {
+      "id": 7089711,
+      "set_number": "SDK-046",
+      "rarity": "common",
+      "name": {
+        "en": "Hane-Hane",
+        "fr": "Hane-Hane"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+        "fr": "FLIP : Renvoyez 1 monstre sur le Terrain dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 7089711
+      }
+    },
+    {
+      "id": 77622396,
+      "set_number": "SDK-047",
+      "rarity": "common",
+      "name": {
+        "en": "Reverse Trap",
+        "fr": "Piège Inversé"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until the End Phase, all effects that add or subtract ATK or DEF are reversed. (Additions now subtract, and subtractions now add, instead. Multiplications and divisions, including halving/doubling, are not affected.)",
+        "fr": "Jusqu'à la End Phase, tous les effets additionnant ou soustrayant de l'ATK/DEF sont inversés. (Les additions deviennent des soustractions, les soustractions deviennent des additions. Les multiplications et divisions, doubler/diviser par deux inclus, ne sont pas affectées.)"
+      },
+      "image": {
+        "id": 77622396
+      }
+    },
+    {
+      "id": 51482758,
+      "set_number": "SDK-048",
+      "rarity": "common",
+      "name": {
+        "en": "Remove Trap",
+        "fr": "Piège Supprimé"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up Trap Card on the field and destroy it.",
+        "fr": "Détruit 1 Carte Piège face recto sur le Terrain."
+      },
+      "image": {
+        "id": 51482758
+      }
+    },
+    {
+      "id": 44209392,
+      "set_number": "SDK-049",
+      "rarity": "common",
+      "name": {
+        "en": "Castle Walls",
+        "fr": "Enceinte de Château"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Increase the DEF of 1 face-up monster on the field by 500 points until the end of this turn.",
+        "fr": "Augmentez la DEF d'1 monstre sélectionné de 500 points durant le tour où cette carte est activée."
+      },
+      "image": {
+        "id": 44209392
+      }
+    },
+    {
+      "id": 80604091,
+      "set_number": "SDK-050",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Offering",
+        "fr": "Offrande Suprême"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Main Phase or your opponent's Battle Phase: You can pay 500 Life Points; immediately after this effect resolves, Normal Summon/Set 1 monster.",
+        "fr": "Durant votre Main Phase ou la Battle Phase de votre adversaire : vous pouvez payer 500 Life Points ; Invoquez Normalement ou Posez 1 monstre supplémentaire."
+      },
+      "image": {
+        "id": 80604091
+      }
+    }
+  ]
+}

@@ -31,7 +31,13 @@ import java.util.Map;
  * <pre>
  *   gradle :tools:run --args="--set MRD"
  *   gradle :tools:run --args="--set MRD --langs fr,de --out mod/src/main/resources/data/ygocraft/ygocraft"
+ *   gradle :tools:run --args="--set SDK --special fixed"                       # contenu fixe
+ *   gradle :tools:run --args="--set TP1 --special 3"                            # 3 cartes tirées par paquet
+ *   gradle :tools:run --args="--set JMP --code JMP2 --name \"Shonen Jump Vol. 2, …\" --special 1"
  * </pre>
+ * Prix par défaut : contenu fixe 1000, pochette d'une carte (promo) 150, pack de tournoi 80 ; {@code --price} pour un autre.
+ * {@code --special} : produit spécial ({@code boosters/<code>_special.json}) ; {@code --code} : code unique dans le mod quand
+ * plusieurs produits partagent celui de l'API (préciser alors {@code --name}).
  * Nom et date de sortie sont lus dans {@code cardsets.php} (sinon {@code --name "…" --date yyyy-MM-dd}).
  * Chaque carte produite est relue par {@link CardJsonParser} : un fichier invalide n'est jamais écrit.
  * Les scripts des cartes à effet restent à écrire en Java (le fichier liste celles qui en ont besoin).
@@ -54,13 +60,14 @@ public final class SetImporter {
         List<String> langs = List.of(opt.getOrDefault("langs", "fr").split(","));
         HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
 
-        String name = opt.get("name"), date = opt.get("date");
-        if (name == null || date == null) {
+        String name = opt.get("name"), date = opt.get("date"), image = "";
+        if (name == null || date == null || opt.containsKey("special")) {
             for (JsonElement e : JsonParser.parseString(get(http, API + "cardsets.php")).getAsJsonArray()) {
                 JsonObject s = e.getAsJsonObject();
-                if (code.equalsIgnoreCase(s.get("set_code").getAsString())) {
+                if (name != null ? name.equals(s.get("set_name").getAsString()) : code.equalsIgnoreCase(s.get("set_code").getAsString())) {
                     if (name == null) name = s.get("set_name").getAsString();
                     if (date == null && s.has("tcg_date")) date = s.get("tcg_date").getAsString();
+                    if (s.has("set_image")) image = s.get("set_image").getAsString();
                     break;
                 }
             }
@@ -93,11 +100,18 @@ public final class SetImporter {
 
         YgoprodeckConverter.Result r = YgoprodeckConverter.convert(code, name, date, english, localized, outside,
                 "YGOPRODeck API v7 (db.ygoprodeck.com), importe le " + LocalDate.now());
+        String booster = "_classic";
+        if (opt.containsKey("special")) {
+            code = opt.getOrDefault("code", code).toUpperCase(Locale.ROOT);
+            String n = opt.get("special");
+            r = YgoprodeckConverter.special(r, code, n.equals("fixed") ? 0 : Integer.parseInt(n), Long.parseLong(opt.getOrDefault("price", n.equals("fixed") ? "1000" : n.equals("1") ? "150" : "80")), image);
+            booster = "_special";
+        }
         int scripted = validate(r.cardsFile());
         String lower = code.toLowerCase(Locale.ROOT);
         write(out.resolve("cards").resolve(lower + ".json"), r.cardsFile());
         write(out.resolve("sets").resolve(lower + ".json"), r.setFile());
-        write(out.resolve("boosters").resolve(lower + "_classic.json"), r.boosterFile());
+        write(out.resolve("boosters").resolve(lower + booster + ".json"), r.boosterFile());
         r.warnings().forEach(w -> System.out.println("  ! " + w));
         System.out.printf("%s (%s) : %d cartes écrites dans %s ; %d cartes à effet à scripter en Java.%n",
                 name, code, r.cardsFile().getAsJsonArray("cards").size(), out, scripted);

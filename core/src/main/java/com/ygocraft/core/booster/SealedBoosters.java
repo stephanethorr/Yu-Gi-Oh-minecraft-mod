@@ -45,7 +45,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:rds_classic", "Rise of Destiny"),
             new Bundled("ygocraft:fet_classic", "Flaming Eternity"),
             new Bundled("ygocraft:tlm_classic", "The Lost Millennium"),
-            new Bundled("ygocraft:crv_classic", "Cybernetic Revolution"));
+            new Bundled("ygocraft:crv_classic", "Cybernetic Revolution"),
+            new Bundled("ygocraft:sdk_special", "Starter Deck: Kaiba"),
+            new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
@@ -63,6 +65,7 @@ public final class SealedBoosters {
      * et le tirage filtre encore chaque carte par {@link BoosterOpener#pool}. Vide si aucun booster n'est disponible.
      */
     public static Optional<BoosterDefinition> randomBooster(List<BoosterDefinition> available) {
+        available = available.stream().filter(d -> !d.isSpecial()).toList();   // extensions seulement, jamais un produit spécial
         if (available.isEmpty()) return Optional.empty();
         BoosterDefinition model = available.stream().filter(BoosterDefinition::isClassic).findFirst().orElse(available.getFirst());
         Set<String> sets = new LinkedHashSet<>();
@@ -82,6 +85,7 @@ public final class SealedBoosters {
      * disponibles et le Booster aléatoire ; sinon (ou si rien n'est disponible) aucun.
      */
     public static Optional<String> pickForChest(List<BoosterDefinition> available, double chance, RandomGenerator rng) {
+        available = available.stream().filter(d -> !d.isSpecial()).toList();   // un deck complet ne se trouve pas dans un coffre
         if (available.isEmpty() || rng.nextDouble() >= chance) return Optional.empty();
         int i = rng.nextInt(available.size() + 1);
         return Optional.of(i == available.size() ? RANDOM_ID : available.get(i).id());

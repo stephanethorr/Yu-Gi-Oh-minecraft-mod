@@ -51,6 +51,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String DIRECT_ATTACK = "direct_attack";
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */
         public static final String WIN_AT_END_OF = "win_at_end_of";
+        /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */
+        public static final String BORROWED_TRIBUTE = "borrowed_tribute";
     }
 
     /** Marqueurs d'une carte (vide si aucun). */

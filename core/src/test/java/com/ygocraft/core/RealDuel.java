@@ -38,7 +38,7 @@ final class RealDuel {
     static synchronized InMemoryCardCatalog catalog() {
         if (catalog == null) {
             try {
-                catalog = LobDataAndBotTest.loadSets(SETS);
+                catalog = LobDataAndBotTest.loadSets(LobDataAndBotTest.withSpecials(SETS));
             } catch (Exception ex) {
                 throw new IllegalStateException(ex);
             }
@@ -66,6 +66,7 @@ final class RealDuel {
             com.ygocraft.cards.tlm.TlmScripts.registerAll(scripts);
             com.ygocraft.cards.crv.CrvScripts.registerAll(scripts);
             com.ygocraft.cards.fusion.FusionScripts.register(scripts);
+            com.ygocraft.cards.special.SpecialScripts.registerAll(scripts);
         }
         return scripts;
     }

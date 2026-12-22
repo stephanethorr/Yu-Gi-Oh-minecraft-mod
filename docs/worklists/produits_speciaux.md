@@ -9,8 +9,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
 | 2002-03-19 | DDS | Yu-Gi-Oh! Dark Duel Stories promotional cards | 6 | 5 | Acid Trap Hole, Blue-Eyes White Dragon, Dark Magician, Salamandra, Seiyaryu |
-| 2002-03-29 | SDK | Starter Deck: Kaiba | 50 | 30 | Ancient Telescope, Battle Ox, Castle Walls, D. Human, Dark Assailant… |
-| 2002-03-29 | SDY | Starter Deck: Yugi | 50 | 15 | Ansatsu, Baron of the Fiend Sword, Card Destruction, Claw Reacher, Dian Keto the Cure Master… |
 | 2002-09-01 | TP1 | Tournament Pack: 1st Season | 30 | 30 | Axe Raider, Bean Soldier, Beastking of the Swamps, Blue Medicine, Burning Spear… |
 | 2002-09-16 | SRL | Spell Ruler | 104 | 0 |  |
 | 2002-10-01 | TP2 | Tournament Pack: 2nd Season | 30 | 30 | Beautiful Headhuntress, Call of the Grave, Crawling Dragon #2, Dancing Elf, Dharma Cannon… |

@@ -1,0 +1,15 @@
+package com.ygocraft.cards.special;
+
+import com.ygocraft.engine.effect.CardScriptRegistry;
+
+/**
+ * Scripts des cartes sorties d'abord dans un produit spécial (decks de démarrage et de structure, packs de tournoi,
+ * promos), un fichier par lot de produits, dans l'ordre de sortie ({@code docs/worklists/produits_speciaux.md}).
+ */
+public final class SpecialScripts {
+    private SpecialScripts() {}
+
+    public static void registerAll(CardScriptRegistry r) {
+        SpecialScriptsA.register(r);
+    }
+}

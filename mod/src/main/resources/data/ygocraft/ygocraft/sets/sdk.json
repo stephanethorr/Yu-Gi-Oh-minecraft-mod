@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDK",
+  "name": {
+    "en": "Starter Deck: Kaiba"
+  },
+  "release_date": "2002-03-29",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 50,
+  "cards": "ygocraft:cards/sdk.json",
+  "boosters": [
+    "ygocraft:sdk_special"
+  ],
+  "cover_card": 89631139
+}

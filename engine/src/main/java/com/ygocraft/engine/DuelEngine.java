@@ -322,6 +322,15 @@ public final class DuelEngine {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance c = state.card(handUid);
+        err = normalSummonError(player, c, tributeUids, set, false);
+        return err != null ? err : placeNormalSummon(player, c, tributeUids, set, wantedZone, false);
+    }
+
+    /**
+     * Pourquoi ce monstre de la main ne peut pas être Invoqué Normalement / Posé avec ces Sacrifices (null = possible).
+     * {@code byEffect} : Invocation supplémentaire donnée par un effet (Ultimate Offering), hors de la limite d'une par tour.
+     */
+    private String normalSummonError(int player, CardInstance c, List<Integer> tributeUids, boolean set, boolean byEffect) {
         if (c == null || c.zone() != ZoneType.HAND || c.controller() != player || !SummonRules.canBeNormalSummoned(c.data)
                 || cannotNormalSummon(c.data))
             return E_INVALID_CARD;
@@ -334,39 +343,56 @@ public final class DuelEngine {
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
-        if (ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
+        if (!byEffect && ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
         if (!set && uniqueCopyControlled(c, player)) return E_INVALID_CARD;       // Gravekeeper's Chief
         if (!set && warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;         // Rivalry of Warlords
+        int required = tributesNeeded(c, tributeUids);
+        CardInstance lent = borrowedTribute(player);                              // Soul Exchange : ce monstre adverse d'abord
+        if (required > 0 && lent != null && !cannotBeTributed(lent, true) && !tributeUids.contains(lent.uid)) return E_TRIBUTES;
+        if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
+        if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
+        int worth = 0;
+        for (int t : tributeUids) {
+            CardInstance tc = state.card(t);
+            if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player && tc != lent || cannotBeTributed(tc, true)) return E_TRIBUTES;
+            worth += tributeWorth(tc, c);
+        }
+        if (worth < required) return E_TRIBUTES;
+        for (int t : tributeUids) if (worth - tributeWorth(state.card(t), c) >= required) return E_TRIBUTES;   // Sacrifice superflu
+        if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
+        List<CardInstance> own = tributeUids.stream().map(state::card).filter(t -> t != lent).toList();   // seuls vos monstres libèrent vos zones
+        if (!ps.roomForMonster(own.size())) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
+        // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
+        if (ps.freeMonsterZone() < 0 && own.stream()
+                .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
+        return canPayHandTax(player) ? null : E_HAND_TAX;                       // Chain Energy
+    }
+
+    /** Sacrifices que cette Invocation demande, avec ceux que le joueur propose (certains monstres en acceptent plus, moins ou aucun). */
+    private int tributesNeeded(CardInstance c, List<Integer> tributeUids) {
         int required = SummonRules.tributesRequired(effectiveLevel(c));
+        if (required == 0) return 0;
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
         // Behemoth : Invocation / Pose avec 1 seul Sacrifice (qui ne vaut pas déjà 2) ; compteur TRIBUTES_KEY = 1
         if (required == 2 && tributeUids.size() == 1 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE)
                 && state.card(tributeUids.getFirst()) != null && tributeWorth(state.card(tributeUids.getFirst()), c) < 2) required = 1;
         // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
-        boolean noTribute = required > 0 && tributeUids.isEmpty() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES);
-        if (noTribute) required = 0;
-        if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
-        if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
-        int worth = 0;
-        for (int t : tributeUids) {
-            CardInstance tc = state.card(t);
-            if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player || cannotBeTributed(tc, true)) return E_TRIBUTES;
-            worth += tributeWorth(tc, c);
-        }
-        if (worth < required) return E_TRIBUTES;
-        for (int t : tributeUids) if (worth - tributeWorth(state.card(t), c) >= required) return E_TRIBUTES;   // Sacrifice superflu
-        if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
-        if (!ps.roomForMonster(tributeUids.size())) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
-        // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
-        if (ps.freeMonsterZone() < 0 && tributeUids.stream().map(state::card)
-                .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
-        if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
+        if (tributeUids.isEmpty() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
+        return required;
+    }
+
+    /** Invocation Normale / Pose déjà vérifiée par {@link #normalSummonError}. */
+    private String placeNormalSummon(int player, CardInstance c, List<Integer> tributeUids, boolean set, int wantedZone, boolean byEffect) {
+        PlayerState ps = state.player(player);
+        int required = tributesNeeded(c, tributeUids);
+        boolean noTribute = required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0;
+        payHandTax(player);
 
         for (int t : tributeUids) {
             recordTribute(state.card(t), player);
             moveCard(state.card(t), ZoneType.GRAVEYARD, -1);
-            tributedFor.put(t, new int[]{state.card(t).incarnation(), handUid});      // Skull Knight #2
+            tributedFor.put(t, new int[]{state.card(t).incarnation(), c.uid});      // Skull Knight #2
         }
         // zone choisie par le joueur (glisser-déposer) si elle est libre après les sacrifices, sinon la première libre
         // sans la limite de Kaiser Colosseum : vérifiée avant les Sacrifices, elle peut revenir avec eux (Spell Canceller sacrifié)
@@ -378,11 +404,13 @@ public final class DuelEngine {
         c.setPosition(faceUpDefense ? BattlePosition.FACE_UP_DEFENSE : set ? BattlePosition.FACE_DOWN_DEFENSE : BattlePosition.FACE_UP_ATTACK);
         c.setTurnPlaced(state.turnNumber());
         c.markSummonedThisTurn();
-        ps.setNormalSummonUsed(true);
+        if (!byEffect) ps.setNormalSummonUsed(true);
+        else if (state.chain().isEmpty()) summonedByEffect = c;     // maillon 1 : l'adversaire pourra répondre à l'Invocation
         if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature
         if (noTribute) cardCounters.put(c.uid + ":" + NO_TRIBUTE_KEY, new int[]{c.incarnation(), 1});
         if (set) {
             events.add(new DuelEvent.MonsterSet(c.uid, player));
+            if (byEffect) return null;
             // l'adversaire peut répondre à la Pose (ex. Shadow of Eyes) : fenêtre ouverte seulement s'il a de quoi répondre
             openResponseWindow("set:" + c.uid);
             if (activatable(DuelState.opponentOf(player)).isEmpty()) {
@@ -394,9 +422,35 @@ public final class DuelEngine {
             SummonType type = required > 0 ? SummonType.TRIBUTE : SummonType.NORMAL;
             if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTE_SUMMONED_KEY, new int[]{c.incarnation(), 1});   // Blast Held by a Tribute
             events.add(new DuelEvent.Summoned(c.uid, player, type));
-            openResponseWindow("summon:" + c.uid);
+            if (!byEffect) openResponseWindow("summon:" + c.uid);
         }
         return null;
+    }
+
+    private CardInstance summonedByEffect;                 // Ultimate Offering : fenêtre de réponse à ouvrir après la chaîne
+    private Object[] lentMonster;                             // Soul Exchange : {monstre, incarnation, joueur, tour}
+
+    /** Monstre adverse que {@code player} doit Sacrifier ce tour comme s'il le contrôlait (Soul Exchange), sinon null. */
+    // shortcut: un seul monstre à la fois (le dernier ciblé), faire une liste si deux Soul Exchange le même tour doivent compter
+    public CardInstance borrowedTribute(int player) {
+        if (lentMonster == null || (int) lentMonster[2] != player || (int) lentMonster[3] != state.turnNumber()) return null;
+        CardInstance c = (CardInstance) lentMonster[0];
+        return c.incarnation() == (int) lentMonster[1] && c.zone() == ZoneType.MONSTER_ZONE && c.controller() != player ? c : null;
+    }
+
+    /** Ensembles de Sacrifices permis (vide = aucun possible ; une liste vide dedans = sans Sacrifice) pour cette Invocation par un effet. */
+    private List<List<Integer>> legalTributes(int player, CardInstance c, boolean set) {
+        List<Integer> pool = new ArrayList<>(state.player(player).monsters().stream().map(m -> m.uid).toList());
+        if (borrowedTribute(player) != null) pool.add(borrowedTribute(player).uid);
+        int max = Math.min(3, c.data.isMonster() && SummonRules.tributesRequired(effectiveLevel(c)) == 0 ? 0 : pool.size());
+        List<List<Integer>> legal = new ArrayList<>();
+        for (int mask = 0; mask < 1 << pool.size(); mask++) {
+            if (Integer.bitCount(mask) > max) continue;
+            List<Integer> uids = new ArrayList<>();
+            for (int i = 0; i < pool.size(); i++) if ((mask >> i & 1) == 1) uids.add(pool.get(i));
+            if (normalSummonError(player, c, uids, set, true) == null) legal.add(uids);
+        }
+        return legal;
     }
 
     /** Nombre de Sacrifices que ce monstre vaut pour l'Invocation par Sacrifice de {@code summoned} (2 pour Double Coston). */
@@ -1514,6 +1568,17 @@ public final class DuelEngine {
                 endTurn();
                 return;
             }
+        }
+        CardInstance summoned = summonedByEffect;
+        summonedByEffect = null;
+        if (summoned != null && summoned.zone() == ZoneType.MONSTER_ZONE) {        // comme une Invocation Normale : l'adversaire répond
+            String before = responseWindow;
+            responseWindow = (summoned.isFaceUp() ? "summon:" : "set:") + summoned.uid;
+            windowPassesNeeded = flow == Flow.NONE || flow == Flow.ATTACK ? 1 : 2;
+            state.setPriority(DuelState.opponentOf(summoned.controller()));
+            state.setConsecutivePasses(0);
+            if (!activatable(state.priorityPlayer()).isEmpty()) return;
+            responseWindow = before;
         }
         // chaîne résolue pendant une fenêtre de phase / de Damage Step : on reste dans la même étape,
         // le joueur du tour reprend la priorité (la fenêtre se rouvre si quelqu'un peut encore répondre)
@@ -3256,7 +3321,8 @@ public final class DuelEngine {
     public int effectiveAtk(CardInstance c) {
         FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
         if (fin != null) return withFinal(c, fin, true);
-        int atk = Math.max(0, Math.max(0, originalAtk(c) + c.atkModifier()) + auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of()));
+        int added = auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of());
+        int atk = Math.max(0, statsReversed() ? originalAtk(c) - c.atkModifier() - added : Math.max(0, originalAtk(c) + c.atkModifier()) + added);
         if (c.zone() == ZoneType.MONSTER_ZONE)                       // Mirror Wall (arrondi au supérieur)
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
         return atk;
@@ -3319,7 +3385,16 @@ public final class DuelEngine {
     public int effectiveDef(CardInstance c) {
         FinalStat fin = finalStat(c, false);
         if (fin != null) return withFinal(c, fin, false);
-        return Math.max(0, Math.max(0, originalStat(c, false) + c.defModifier()) + auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of()));
+        int added = auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of());
+        int def = originalStat(c, false);
+        return Math.max(0, statsReversed() ? def - c.defModifier() - added : Math.max(0, def + c.defModifier()) + added);
+    }
+
+    /** Reverse Trap ce tour : ce qui s'ajoute à l'ATK / DEF se soustrait, et inversement. */
+    private boolean statsReversed() {
+        for (Object[] f : floatingRestrictions)
+            if (f[1] == EffectParts.RestrictionKind.STAT_CHANGES_REVERSED && (int) f[0] >= state.turnNumber()) return true;
+        return false;
     }
 
     /**
@@ -3589,6 +3664,8 @@ public final class DuelEngine {
                 if (e.getKey().startsWith(prefix) && e.getValue()[0] == c.incarnation() && e.getValue()[1] != 0)
                     out.add(new DuelView.Marker(c.uid, e.getKey().substring(prefix.length() - SHOWN_COUNTER.length()), e.getValue()[1]));
         }
+        for (int p = 0; p < 2; p++)
+            if (borrowedTribute(p) != null) out.add(new DuelView.Marker(borrowedTribute(p).uid, DuelView.Marker.BORROWED_TRIBUTE, 1));
         for (Object[] b : zoneBlocks)
             if (blockActive(b)) out.add(new DuelView.Marker(((CardInstance) b[0]).uid, DuelView.BLOCKED_ZONES, (int) b[2]));
         for (Object[] h : phaseHooks) {                                  // Final Countdown : seulement une carte visible de tous
@@ -4263,6 +4340,11 @@ public final class DuelEngine {
         @Override public int destroyedBy(CardInstance c) {
             int[] d = destroyers.get(c.uid);
             return d != null && d[0] == c.incarnation() ? d[1] : controllerWhenItLeftTheField(c);
+        }
+
+        @Override public boolean ownMonsterSentToGraveyardThisTurn() {
+            return turnMonsterGraves.entrySet().stream().anyMatch(en -> en.getValue()[1] == state.turnNumber() && en.getValue()[2] == controller
+                    && state.card(en.getKey()).owner == controller);
         }
 
         @Override public List<CardInstance> monstersSentToGraveyardThisTurn(int player) {
@@ -5204,7 +5286,8 @@ public final class DuelEngine {
 
         @Override public boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels) {
             if (ritual.zone() != ZoneType.HAND || ritual.controller() != controller || tributes.contains(ritual) || prohibited(ritual)) return false;
-            if (!materialsUsable(tributes, true) || tributes.stream().anyMatch(t -> cannotBeTributed(t, false))) return false;
+            List<CardInstance> own = tributes.stream().filter(t -> t != borrowedTribute()).toList();
+            if (!own.isEmpty() && !materialsUsable(own, true) || tributes.stream().anyMatch(t -> cannotBeTributed(t, false))) return false;
             if (!com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(m -> m.data).toList(), exactLevels,
                     effectiveLevel(ritual), tributes.stream().map(DuelEngine.this::effectiveLevel).toList()))
                 return false;
@@ -5234,7 +5317,7 @@ public final class DuelEngine {
             if (monster.zone() == ZoneType.HAND) payHandTax(controller);
             PlayerState ps = state.player(controller);
             boolean fromExtra = monster.zone() == ZoneType.EXTRA_DECK;
-            boolean freesZone = materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE);
+            boolean freesZone = materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller);
             boolean roomNow = fromExtra
                     ? !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, monster.data, false).isEmpty()
                     : ps.freeMonsterZone() >= 0;
@@ -5390,6 +5473,45 @@ public final class DuelEngine {
         }
 
         @Override public void skipNextPhase(int player, Phase phase) { silentMutation = true; skippedPhases.add(player + ":" + phase); }
+
+        @Override public void borrowForTribute(CardInstance c) {
+            silentMutation = true;
+            lentMonster = new Object[]{c, c.incarnation(), controller, state.turnNumber()};
+        }
+
+        @Override public CardInstance borrowedTribute() { return DuelEngine.this.borrowedTribute(controller); }
+
+        @Override public <T> T countingBorrowedTribute(java.util.function.Supplier<T> s) {
+            PlayerState ps = state.player(controller);
+            ps.setBorrowedMonster(borrowedTribute());
+            try { return s.get(); } finally { ps.setBorrowedMonster(null); }
+        }
+
+        @Override public List<CardInstance> normalSummonableNow() {
+            return state.player(controller).hand().stream().filter(c -> !legalTributes(controller, c, false).isEmpty()
+                    || !legalTributes(controller, c, true).isEmpty()).toList();
+        }
+
+        @Override public boolean normalSummonNow() {
+            List<CardInstance> can = normalSummonableNow();
+            if (can.isEmpty()) return false;
+            CardInstance c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
+            List<List<Integer>> up = legalTributes(controller, c, false), down = legalTributes(controller, c, true);
+            boolean set = up.isEmpty() || !down.isEmpty() && chooseOption(controller, "ygocraft.select.summon_or_set",
+                    List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
+            List<List<Integer>> legal = set ? down : up;
+            List<Integer> tributes = legal.getFirst();
+            if (legal.size() > 1) {
+                List<CardInstance> pool = legal.stream().flatMap(List::stream).distinct().map(state::card).toList();
+                int min = legal.stream().mapToInt(List::size).min().getAsInt(), max = legal.stream().mapToInt(List::size).max().getAsInt();
+                for (int attempt = 0; attempt < 8; attempt++) {             // redemandé tant que le choix n'est pas permis
+                    Set<Integer> picked = new HashSet<>(select("ygocraft.select.tribute", pool, min, max).stream().map(t -> t.uid).toList());
+                    var match = legal.stream().filter(l -> picked.equals(new HashSet<>(l))).findFirst();
+                    if (match.isPresent()) { tributes = match.get(); break; }
+                }
+            }
+            return placeNormalSummon(controller, c, tributes, set, -1, true) == null;
+        }
 
         @Override public void noBattlePhaseThisTurn() { silentMutation = true; noBattlePhaseTurn = state.turnNumber(); }
 

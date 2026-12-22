@@ -1097,3 +1097,15 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
 - **Ojama King** : bloque min(3, zones libres) zones choisies quand il est Invoqué, pas « jusqu'à 3 ».
 - **Canons X-Y-Z** : matériels face verso acceptés ; aucune vérification « ne peut pas être banni ».
 - **Gatling Dragon** : le contrôleur choisit les monstres après le lancer (étape suivante de la résolution).
+
+## Produits spéciaux : Starter Deck Kaiba (SDK) et Yugi (SDY)
+
+22 cartes scriptées (`cards/special/SpecialScriptsA.java`), un test par carte dans `SpecialBatchATest`. Écarts connus :
+
+- **Last Will** : si aucun monstre n'est encore allé au Cimetière (ou si vous refusez), l'Invocation est proposée à chaque nouvel
+  envoi du tour, sous forme de déclencheur (l'adversaire peut répondre), et non à n'importe quel moment.
+- **Soul Exchange** : le monstre ciblé est imposé pour les Invocations par Sacrifice, les coûts de Sacrifice au choix et les Rituels.
+  Il ne l'est pas pour les Sacrifices faits pendant la résolution d'un effet, ni pour un coût « autant de Sacrifices que vous voulez ».
+  Deux Soul Exchange le même tour : seul le dernier monstre ciblé compte.
+- **Ultimate Offering** : l'Invocation ne peut être annulée que si l'effet est le maillon 1 de la chaîne.
+- **The Stern Mystic** : les cartes face verso sont montrées aux deux joueurs.
