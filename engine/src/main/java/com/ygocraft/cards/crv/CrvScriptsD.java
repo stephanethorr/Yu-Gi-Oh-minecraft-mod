@@ -31,6 +31,17 @@ final class CrvScriptsD {
     /** Skyscraper : la comparaison des ATK relit les auras ; pendant ce calcul, Skyscraper ne s'applique pas (EDOPro : s[0]). */
     private static final ThreadLocal<Boolean> COMPARING = ThreadLocal.withInitial(() -> false);
 
+    /** Monstres que l'adversaire vient de Poser, de retourner face verso ou d'Invoquer Spécialement face verso (D.D. Trap Hole). */
+    private static List<CardInstance> justHidden(EffectContext ctx) {
+        return ctx.recentEvents().stream().map(e -> switch (e) {
+            case DuelEvent.MonsterSet s when s.player() == ctx.opponent() -> ctx.state().card(s.uid());
+            case DuelEvent.Summoned s when s.player() == ctx.opponent() -> ctx.state().card(s.uid());
+            case DuelEvent.PositionChanged p when !p.position().isFaceUp() && ctx.state().card(p.uid()) != null
+                    && ctx.turnedFaceDownBy(ctx.state().card(p.uid())) == ctx.opponent() -> ctx.state().card(p.uid());
+            default -> null;
+        }).filter(c -> c != null && c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()).distinct().toList();
+    }
+
     private static boolean faceUpOnField(CardInstance c) { return c != null && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp(); }
 
     /** Cible d'attaque adverse face recto en Défense (Prepare to Strike Back), sinon null. */
@@ -113,12 +124,15 @@ final class CrvScriptsD {
         // D.D. Trap Hole — When your opponent Sets exactly 1 monster (and no other cards): Target that Set monster and 1 monster you
         // control; destroy those targets, and if you do, banish them.
         add(r, SimpleScript.of(5606466L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.TARGETED_MONSTER)
-                .condition(ctx -> PsvScripts.justSetByOpponent(ctx).size() == 1
+                .condition(ctx -> justHidden(ctx).size() == 1
                         && ctx.recentEvents().stream().noneMatch(e -> e instanceof DuelEvent.SpellTrapSet))
-                .target(Targeting.oneEach((ctx, c) -> PsvScripts.justSetByOpponent(ctx).contains(c),
+                .target(Targeting.oneEach((ctx, c) -> justHidden(ctx).contains(c),
                         (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()))
                 .resolve(ctx -> {
-                    for (CardInstance t : ctx.targets()) if (ctx.isStillValidTarget(t)) ctx.destroyAndBanish(t);
+                    // les deux ou rien, et le monstre visé d'abord doit être encore face verso
+                    if (!ctx.targets().stream().allMatch(ctx::isStillValidTarget) || ctx.targets().stream().noneMatch(t -> !t.isFaceUp()
+                            && (t.controller() == ctx.opponent() || ctx.turnedFaceDownBy(t) == ctx.opponent()))) return;
+                    ctx.targets().forEach(ctx::destroyAndBanish);
                 }).build()));
     }
 }

@@ -139,7 +139,7 @@ public final class DuelEngine {
     private final Map<Integer, int[]> positionLocks = new HashMap<>();  // uid → {incarnation, tour} : position figée ce tour
     private final Map<Integer, int[]> battleShieldUsed = new HashMap<>();   // Gyroid : uid → {incarnation, tour} du bouclier utilisé
     /** Dimension Wall : n° de l'attaque dont les dommages de combat de {@code reflectPlayer} sont renvoyés. */
-    private int attackSerial, reflectAttack = -1, reflectPlayer = -1;
+    private int attackSerial, reflectAttack = -1, reflectPlayer = -1, answeredAttack = -1;
     private final Map<Integer, int[]> attackBans = new HashMap<>();     // uid → {incarnation, dernier tour sans attaque}
 
     public DuelEngine(CardRepository cards, CardScriptRegistry scripts, DuelConfig config, long seed) {
@@ -960,6 +960,8 @@ public final class DuelEngine {
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
+        CardInstance gardna = faceDownSpellShield(link);
+        if (gardna != null) shieldedLinks.put(link.number(), gardna);
 
         if (pendingTriggers.isEmpty()) {
             state.setPriority(DuelState.opponentOf(player));
@@ -1133,7 +1135,7 @@ public final class DuelEngine {
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
             if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
         }
-        CardInstance gardna = fizzled || effectNegated || cannotBeNegated(src) ? null : faceDownSpellShield(link);
+        CardInstance gardna = fizzled || effectNegated || cannotBeNegated(src) ? null : shieldedLinks.get(link.number());
         if (gardna != null) {                                                        // Mid Shield Gardna
             effectNegated = true;
             events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
@@ -1489,6 +1491,8 @@ public final class DuelEngine {
 
     private void finishChain() {
         events.add(new DuelEvent.ChainResolved());
+        if (pendingAttack != null) answeredAttack = attackSerial;
+        shieldedLinks.clear();
         negatedLinks.clear();
         negatedEffectLinks.clear();
         graveyardLinks.clear();
@@ -1655,6 +1659,7 @@ public final class DuelEngine {
                 if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()).paying());
             for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()).paying());
         }
+        if (replay && reflectAttack == attackSerial) reflectAttack++;    // attaque rejouée : Dimension Wall s'applique encore
         replayAttacker = -1;
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
@@ -2582,6 +2587,9 @@ public final class DuelEngine {
         return true;
     }
 
+    /** Monstre retourné face verso par un effet : uid → {incarnation, joueur de l'effet} (D.D. Trap Hole). */
+    private final Map<Integer, int[]> hiders = new HashMap<>();
+
     /** {player, dernier tour, source, action, contrôleur} : voir {@link EffectContext#watchDraws}. */
     private final List<Object[]> drawWatchers = new ArrayList<>();
 
@@ -2931,9 +2939,9 @@ public final class DuelEngine {
 
     private boolean reflecting(int player) { return pendingAttack != null && reflectAttack == attackSerial && reflectPlayer == player; }
 
-    /** Jetroid : son contrôleur peut activer des Pièges de sa main tant qu'il est la cible de l'attaque adverse en cours (avant le Damage Step). */
+    /** Jetroid : son contrôleur peut activer des Pièges de sa main dans la chaîne qui répond à l'attaque adverse qui le vise. */
     private boolean trapsFromHand(int player) {
-        if (pendingAttack == null || state.battleStep() != BattleStep.BATTLE || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
+        if (pendingAttack == null || answeredAttack == attackSerial || state.battleStep() != BattleStep.BATTLE || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
         CardInstance a = state.card(pendingAttack[0]), t = state.card(pendingAttack[1]);
         return a != null && a.controller() != player && t != null && t.zone() == ZoneType.MONSTER_ZONE && t.controller() == player
                 && t.isFaceUp() && restricted(t, EffectParts.RestrictionKind.TRAPS_FROM_HAND_WHEN_ATTACKED);
@@ -3027,7 +3035,10 @@ public final class DuelEngine {
         return false;
     }
 
-    /** Activation d'une Magie dont la seule cible est un monstre face verso portant FACE_DOWN_NEGATES_TARGETING_SPELL (lu face verso). */
+    /** Maillons annulés par Mid Shield Gardna : numéro → Gardna. */
+    private final Map<Integer, CardInstance> shieldedLinks = new HashMap<>();
+
+    /** Activation d'une Magie dont la seule cible est un monstre face verso portant FACE_DOWN_NEGATES_TARGETING_SPELL (lu face verso), à l'activation. */
     private CardInstance faceDownSpellShield(ChainLink link) {
         if (!link.source().data.isSpell() || link.effect().type() != EffectType.CARD_ACTIVATION || link.targetUids().size() != 1) return null;
         CardInstance t = state.card(link.targetUids().getFirst());
@@ -3350,6 +3361,12 @@ public final class DuelEngine {
                 || restrictedBySourceOpponent(monster, spellController, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
     }
 
+    /** Lone Wolf : le monstre ignore les effets des monstres de l'adversaire de son contrôleur. */
+    private boolean ignoresMonster(CardInstance source, int sourceController, CardInstance target) {
+        return source.data.isMonster() && source != target && sourceController != target.controller()
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS);
+    }
+
     /** Une carte face recto (non annulée) contrôlée par l'ADVERSAIRE de {@code player} protège {@code target} avec cette règle (Dust Barrier). */
     private boolean restrictedBySourceOpponent(CardInstance target, int player, EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
@@ -3533,7 +3550,7 @@ public final class DuelEngine {
                     part += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
             }
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
-            if (part != 0 && !ignoresSpell(src, src.controller(), target)) sum += part;
+            if (part != 0 && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
         }
         return sum;
     }
@@ -3689,10 +3706,9 @@ public final class DuelEngine {
          * Lunatite : Magies de l'adversaire seulement, d'après le joueur qui active ou applique l'effet).
          */
         private boolean shielded(CardInstance target) {
-            // shortcut: les auras de monstres adverses (sans Ctx de résolution) touchent encore un monstre UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS.
+            // shortcut: les restrictions continues de monstres adverses (pas leurs auras d'ATK/DEF) touchent encore ce monstre ; à revoir si une carte du pool le montre.
             return !paying && source != null && target.zone() == ZoneType.MONSTER_ZONE && (ignoresSpell(source, controller, target)
-                    || source.data.isMonster() && source != target && controller != target.controller()
-                    && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS));   // Lone Wolf
+                    || ignoresMonster(source, controller, target));
         }
 
         @Override public boolean destroy(CardInstance c) { return destroyTo(c, ZoneType.GRAVEYARD); }
@@ -4258,6 +4274,17 @@ public final class DuelEngine {
             for (int[] g : new int[][]{turnOtherGraves.get(c.uid), turnMonsterGraves.get(c.uid)})
                 if (g != null && g[0] == c.incarnation() && g[1] == state.turnNumber() && c.zone() == ZoneType.GRAVEYARD) return true;
             return false;
+        }
+
+        @Override public int turnedFaceDownBy(CardInstance c) {
+            int[] h = hiders.get(c.uid);
+            return h != null && h[0] == c.incarnation() && !c.isFaceUp() ? h[1] : -1;
+        }
+
+        @Override public void turnFaceUpInDeck(CardInstance c) {
+            if (c.zone() != ZoneType.DECK) return;
+            silentMutation = true;
+            c.setFaceUp(true);
         }
 
         @Override public int destroyedBy(CardInstance c) {
@@ -5428,6 +5455,7 @@ public final class DuelEngine {
             if (old.isFaceUp() && !pos.isFaceUp()) turnFaceDown(c);   // Ready for Intercepting : effets qui s'appliquaient perdus
             c.setPosition(pos);
             events.add(new DuelEvent.PositionChanged(c.uid, pos, old));
+            if (!pos.isFaceUp()) hiders.put(c.uid, new int[]{c.incarnation(), controller});
             if (flipped) queueFlipTriggers(c);          // retourné face recto par un effet : son effet FLIP se déclenche
         }
 

@@ -24,10 +24,9 @@ final class TlmScriptsB {
     private TlmScriptsB() {}
 
     /** « If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. » */
-    // shortcut: CANNOT_BE_ACTIVATED bloque aussi les effets des Magies/Pièges déjà face recto (le texte ne vise que les activations de cartes).
     static EffectDefinition gearLock() {
         return EffectDefinition.builder("gear_lock", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.CANNOT_BE_ACTIVATED, (ctx, c) -> c.controller() == ctx.opponent()
+                .restriction(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, (ctx, c) -> c.controller() == ctx.opponent()
                         && (c.data.isSpell() || c.data.isTrap()) && ctx.attacker() != null && ctx.attacker().uid == ctx.source().uid).build();
     }
 

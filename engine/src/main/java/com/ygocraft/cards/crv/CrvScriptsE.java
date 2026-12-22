@@ -154,7 +154,7 @@ final class CrvScriptsE {
                 MfcScripts.unionPositionChange())));
 
         // Des Frog — When this card is Tribute Summoned, you can Special Summon "Des Frog"(s) from your hand or Deck up to the
-        // number of "T.A.D.P.O.L.E."(s) in your Graveyard. (Une position pour tous.)
+        // number of "T.A.D.P.O.L.E."(s) in your Graveyard.
         add(r, SimpleScript.of(84451804L, EffectDefinition.builder("frogs", EffectType.TRIGGER).optional().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !desFrogs(ctx).isEmpty()
@@ -165,9 +165,9 @@ final class CrvScriptsE {
                     List<CardInstance> frogs = desFrogs(ctx);
                     if (n <= 0 || frogs.isEmpty()) return;
                     List<CardInstance> chosen = ctx.select("ygocraft.select.special_summon", frogs, 1, Math.min(n, frogs.size()));
-                    BattlePosition pos = ctx.choosePosition(chosen.getFirst());
+                    List<BattlePosition> pos = chosen.stream().map(ctx::choosePosition).toList();   // choix avant d'Invoquer
                     boolean fromDeck = chosen.stream().anyMatch(c -> c.zone() == ZoneType.DECK);
-                    for (CardInstance f : chosen) ctx.specialSummon(f, ctx.controller(), pos);
+                    for (int i = 0; i < chosen.size(); i++) ctx.specialSummon(chosen.get(i), ctx.controller(), pos.get(i));
                     if (fromDeck) ctx.shuffleDeck(ctx.controller());
                 }).build()));
 
