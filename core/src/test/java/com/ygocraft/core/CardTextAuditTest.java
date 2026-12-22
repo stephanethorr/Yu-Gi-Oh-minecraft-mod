@@ -134,7 +134,7 @@ class CardTextAuditTest {
         if (!Files.isDirectory(root)) root = Path.of("engine", "src", "main", "java", "com", "ygocraft", "cards");
         List<String> sources = new ArrayList<>();
         try (Stream<Path> s = Files.walk(root)) {
-            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java")).sorted().toList())   // ordre stable (CI)
+            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java") || p.toString().contains("SoiScripts")).sorted().toList())   // ordre stable (CI)
                 sources.add(Files.readString(f).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", ""));
         }
         String all = String.join("\n", sources);

@@ -905,5 +905,6 @@
   "ygocraft.shop.tab.special": "Special",
   "ygocraft.select.union_holder": "Choose the monster to equip",
   "ygocraft.select.possess_materials": "Choose the Charmer and the other monster to send to the Graveyard (none: give up)",
-  "ygocraft.ui.action.special_summon_deck": "From the Deck"
+  "ygocraft.ui.action.special_summon_deck": "From the Deck",
+  "ygocraft.ui.action.activate.princess": "Become Princess"
 }

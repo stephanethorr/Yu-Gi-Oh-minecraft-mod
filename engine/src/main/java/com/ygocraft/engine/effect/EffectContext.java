@@ -827,6 +827,16 @@ public interface EffectContext {
     /** Lance un dé pour ce joueur (Dice Jar : chaque joueur lance le sien). */
     int rollDieFor(int player);
 
+    /** Données de ce monstre comme Matériel Fusion : celles de la carte dont il porte le nom sur le Terrain (Proto-Cyber Dragon). */
+    default com.ygocraft.engine.card.CardData materialData(CardInstance c) {
+        String name = Filters.nameOf(c);
+        return name.equals(c.data.name()) ? c.data
+                : allCardNames().stream().filter(d -> d.name().equalsIgnoreCase(name)).findFirst().orElse(c.data);
+    }
+
+    /** Cette carte a attaqué ou été attaquée lors du dernier calcul des dommages (même détruite depuis) ; à lire à la fin du Damage Step. */
+    boolean foughtInLastBattle(CardInstance c);
+
     /** Pyro Clock of Destiny : les cartes dont un compte de tours est en cours (une entrée par compte). */
     List<CardInstance> turnCountHolders();
 
