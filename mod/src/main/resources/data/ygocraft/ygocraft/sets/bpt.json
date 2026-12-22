@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "BPT",
+  "name": {
+    "en": "Booster Pack Collectors Tins 2002"
+  },
+  "release_date": "2002-10-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/bpt.json",
+  "boosters": [
+    "ygocraft:bpt_special"
+  ],
+  "cover_card": 36996508
+}

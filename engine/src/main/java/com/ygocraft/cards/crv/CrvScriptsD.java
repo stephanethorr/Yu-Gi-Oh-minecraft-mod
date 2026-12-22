@@ -80,7 +80,7 @@ final class CrvScriptsD {
         add(r, SimpleScript.of(71218746L, EffectDefinition.builder("drill", EffectType.TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.BEFORE_CALCULATION
                         && ctx.attacker() == ctx.source() && ctx.attackTarget() != null && ctx.attackTarget().position() != null
-                        && ctx.attackTarget().position().isDefense())
+                        && ctx.attackTarget().zone() == ZoneType.MONSTER_ZONE && ctx.attackTarget().position().isDefense())
                 .resolve(ctx -> {
                     CardInstance t = ctx.attackTarget();
                     if (t != null && t.zone() == ZoneType.MONSTER_ZONE && t.position().isDefense()) ctx.destroy(t);

@@ -112,7 +112,7 @@ public final class RdsScriptsC {
                         .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), ctx -> {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             return m != null && ctx.state().damageTiming() == DamageStepTiming.CALCULATION && ctx.attacker() == m
-                                    && ctx.attackTarget() != null && ctx.attackTargetWasFaceDown() && ctx.attackTarget().position().isDefense() ? 1500 : 0;
+                                    && ctx.attackTarget() != null && ctx.attackTargetWasFaceDown() && ctx.attackTarget().zone() == ZoneType.MONSTER_ZONE && ctx.attackTarget().position().isDefense() ? 1500 : 0;
                         }, ctx -> 0).build())));
 
         // Ultimate Insect LV3 — If this card was Special Summoned by the effect of "Ultimate Insect LV1", while it remains on the

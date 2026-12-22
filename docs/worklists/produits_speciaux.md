@@ -8,14 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2002-10-01 | TP2 | Tournament Pack: 2nd Season | 30 | 30 | Beautiful Headhuntress, Call of the Grave, Crawling Dragon #2, Dancing Elf, Dharma Cannon… |
-| 2002-10-04 | BPT | Booster Pack Collectors Tins 2002 | 6 | 3 | Dark Magician, Red-Eyes Black Dragon, Summoned Skull |
-| 2002-10-15 | EDS | Yu-Gi-Oh! The Eternal Duelist Soul promotional cards | 3 | 3 | Exchange, Graceful Dice, Skull Dice |
-| 2002-11-25 | FMR | Yu-Gi-Oh! Forbidden Memories promotional cards | 3 | 3 | Harpie's Pet Dragon, Metalmorph, Red-Eyes Black Metal Dragon |
-| 2002-11-26 | JMP | Shonen Jump Vol. 1, Issue 1 promotional card | 1 | 0 |  |
-| 2002-12-20 | MP1 | McDonald's Promotional Cards | 15 | 14 | Cosmo Queen, Dark-Piercing Light, Fairy's Gift, Flying Penguin, Goddess of Whim… |
-| 2003-01-01 | DL1 | Duelist League Series 1 participation cards | 4 | 0 |  |
-| 2003-02-16 | DOR | Yu-Gi-Oh! The Duelists of the Roses promotional cards | 3 | 3 | Alpha The Magnet Warrior, Beta The Magnet Warrior, Gamma the Magnet Warrior |
 | 2003-03-01 | TP3 | Tournament Pack: 3rd Season | 20 | 3 | Anti Raigeki, Final Flame, Needle Worm |
 | 2003-03-30 | SDJ | Starter Deck: Joey | 50 | 7 | Dian Keto the Cure Master, Flame Swordsman, Penguin Soldier, Polymerization, Red-Eyes Black Dragon, Scapegoat, Thousand Dragon |
 | 2003-03-30 | SDP | Starter Deck: Pegasus | 50 | 5 | Graceful Charity, Gryphon Wing, Monster Reborn, Toon Alligator, Ultimate Offering |

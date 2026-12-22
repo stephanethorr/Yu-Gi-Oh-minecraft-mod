@@ -1,0 +1,359 @@
+{
+  "format": 1,
+  "set": "MP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 32012841,
+      "set_number": "MP1-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Millennium Shield",
+        "fr": "Bouclier Millénaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 5,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "A famous shield said to belong to an ancient Egyptian Pharaoh. Legends tell of its power to block any strong attack.",
+        "fr": "Un bouclier légendaire dont la rumeur raconte qu'il provient d'un ancien pharaon égyptien. Il est réputé bloquer les attaques puissantes."
+      },
+      "image": {
+        "id": 32012841
+      }
+    },
+    {
+      "id": 38999506,
+      "set_number": "MP1-002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cosmo Queen",
+        "fr": "Cosmoreine"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 2900,
+      "def": 2450,
+      "text": {
+        "en": "Queen of the galaxies and mistress of the stars.",
+        "fr": "Reine des galaxies et maître des étoiles."
+      },
+      "image": {
+        "id": 38999506
+      }
+    },
+    {
+      "id": 67959180,
+      "set_number": "MP1-003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Goddess of Whim",
+        "fr": "Déesse des Caprices"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 950,
+      "def": 700,
+      "text": {
+        "en": "Once per turn: You can toss a coin and call Heads or Tails. If you call it right, double this card's ATK during this turn. If you call it wrong, halve its ATK during this turn.",
+        "fr": "Une fois par tour : vous pouvez jouer à pile ou face. Si vous gagnez, doublez l'ATK de cette carte durant ce tour. Si vous perdez, divisez par deux son ATK durant ce tour."
+      },
+      "image": {
+        "id": 67959180
+      }
+    },
+    {
+      "id": 68638985,
+      "set_number": "MP1-004",
+      "rarity": "common",
+      "name": {
+        "en": "Slime Toad",
+        "fr": "Crapaud Slime"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "A slime with the head of a frog, it attacks by croaking terribly.",
+        "fr": "Dépôt visqueux à tête de grenouille, cette créature attaque dans un horrible croassement."
+      },
+      "image": {
+        "id": 68638985
+      }
+    },
+    {
+      "id": 71280811,
+      "set_number": "MP1-005",
+      "rarity": "common",
+      "name": {
+        "en": "Yaranzo",
+        "fr": "Yaranzo"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1300,
+      "def": 1500,
+      "text": {
+        "en": "A treasure box containing a monster that attacks any unwary bandit.",
+        "fr": "Un coffre au trésor contenant un monstre qui attaque les bandits imprudents."
+      },
+      "image": {
+        "id": 71280811
+      }
+    },
+    {
+      "id": 44073668,
+      "set_number": "MP1-006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Takriminos",
+        "fr": "Takriminos"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A member of a race of sea serpents that freely travels through the sea.",
+        "fr": "Le membre d'une race de serpents des mers qui voyage librement à travers les mers."
+      },
+      "image": {
+        "id": 44073668
+      }
+    },
+    {
+      "id": 71068263,
+      "set_number": "MP1-007",
+      "rarity": "common",
+      "name": {
+        "en": "Stuffed Animal",
+        "fr": "Animal en peluche"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "It may look like a harmless stuffed animal, but its zipper mouth deals a deadly bite.",
+        "fr": "Il ressemble à une peluche inoffensive mais sa fermeture éclair cache une redoutable machoire."
+      },
+      "image": {
+        "id": 71068263
+      }
+    },
+    {
+      "id": 7562372,
+      "set_number": "MP1-008",
+      "rarity": "common",
+      "name": {
+        "en": "Megasonic Eye",
+        "fr": "Œil Mégasonique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 5,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "Made of mysterious metal, this monster is a doomsday machine from the edge of the universe.",
+        "fr": "Constitué d'un métal mystérieux, ce monstre est une machine infernale venue de l'extrémité de l'univers."
+      },
+      "image": {
+        "id": 7562372
+      }
+    },
+    {
+      "id": 70345785,
+      "set_number": "MP1-009",
+      "rarity": "common",
+      "name": {
+        "en": "Yamadron",
+        "fr": "Yamadron"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "This monster has three fire-breathing heads and can form a sea of blazing flames.",
+        "fr": "Ce monstre a trois têtes crachant du feu et peut ainsi cracher une vague de flammes ardentes."
+      },
+      "image": {
+        "id": 70345785
+      }
+    },
+    {
+      "id": 33734439,
+      "set_number": "MP1-010",
+      "rarity": "common",
+      "name": {
+        "en": "Three-Legged Zombies",
+        "fr": "Zombies à Trois Jambes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1100,
+      "def": 800,
+      "text": {
+        "en": "A pair of friendly skeletons, lean and fat, that travel with extreme difficulty.",
+        "fr": "Une paire de gentils squelettes, mince et gros, qui se déplace très difficilement."
+      },
+      "image": {
+        "id": 33734439
+      }
+    },
+    {
+      "id": 5628232,
+      "set_number": "MP1-011",
+      "rarity": "common",
+      "name": {
+        "en": "Flying Penguin",
+        "fr": "Pingouin Volant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A very rare penguin that takes to the air with ears shaped like wings.",
+        "fr": "''Pingouin très rare qui s'envole grâce à des oreilles en forme d'ailes.''\n"
+      },
+      "image": {
+        "id": 5628232
+      }
+    },
+    {
+      "id": 68401546,
+      "set_number": "MP1-012",
+      "rarity": "common",
+      "name": {
+        "en": "Fairy's Gift",
+        "fr": "Cadeau de Fée"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "This flying monster is known for delivering happiness to all.",
+        "fr": "Ce monstre volant est reconnu pour répandre le bonheur autour de lui."
+      },
+      "image": {
+        "id": 68401546
+      }
+    },
+    {
+      "id": 48649353,
+      "set_number": "MP1-013",
+      "rarity": "common",
+      "name": {
+        "en": "Ushi Oni",
+        "fr": "Ushi Oni"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2150,
+      "def": 1950,
+      "text": {
+        "en": "A bull fiend restored by the dark arts, this monster appears out of a jar.",
+        "fr": "''Un démon-taureau ressuscité par la magie noire. Ce monstre sort toujours d'une jarre.''\n"
+      },
+      "image": {
+        "id": 48649353
+      }
+    },
+    {
+      "id": 72929454,
+      "set_number": "MP1-014",
+      "rarity": "common",
+      "name": {
+        "en": "Turtle Bird"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 6,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "An unusual turtle that not only swims at tremendous speeds, but can also sail across the skies."
+      },
+      "image": {
+        "id": 72929454
+      }
+    },
+    {
+      "id": 45895206,
+      "set_number": "MP1-015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark-Piercing Light",
+        "fr": "Lumière Perce-Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Flip all face-down monsters on your opponent's side of the field face-up.",
+        "fr": "Retournez face recto tous les monstres face verso de votre adversaire sur le Terrain."
+      },
+      "image": {
+        "id": 45895206
+      }
+    }
+  ]
+}

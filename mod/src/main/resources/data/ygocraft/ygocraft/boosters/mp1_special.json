@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": {
+    "en": "McDonald's Promotional Cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "MP1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 32012841,
+  "image_url": "https://images.ygoprodeck.com/images/sets/MP1.jpg"
+}

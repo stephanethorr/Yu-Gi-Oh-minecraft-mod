@@ -555,7 +555,7 @@ public final class LonScripts {
         // Position monster you control, destroy the attacker at the end of the Damage Step.
         add(r, SimpleScript.of(5616412L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent() && ctx.attackTarget() != null
-                        && ctx.attackTarget().position().isDefense() && ctx.effectiveAtk(ctx.attacker()) < ctx.effectiveDef(ctx.attackTarget()))
+                        && ctx.attackTarget().zone() == ZoneType.MONSTER_ZONE && ctx.attackTarget().position().isDefense() && ctx.effectiveAtk(ctx.attacker()) < ctx.effectiveDef(ctx.attackTarget()))
                 .resolve(EffectContext::destroyWeakerAttackerAfterBattle).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Blind Destruction — Once per turn, during your Standby Phase: roll a die. 1-5: destroy all monsters with that
         // Level; 6: destroy all Level 6 or higher monsters. (monstres face recto : un Niveau face verso n'est pas connu)

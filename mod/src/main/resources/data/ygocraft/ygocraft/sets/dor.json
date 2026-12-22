@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DOR",
+  "name": {
+    "en": "Yu-Gi-Oh! The Duelists of the Roses promotional cards"
+  },
+  "release_date": "2003-02-16",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/dor.json",
+  "boosters": [
+    "ygocraft:dor_special"
+  ],
+  "cover_card": 99785935
+}

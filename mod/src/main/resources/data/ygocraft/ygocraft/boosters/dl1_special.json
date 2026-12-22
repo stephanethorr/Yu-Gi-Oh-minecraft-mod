@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist League Series 1 participation cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DL1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 63519819,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DL1.jpg"
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Booster Pack Collectors Tins 2002"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "BPT"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 36996508,
+  "image_url": "https://images.ygoprodeck.com/images/sets/BPT.jpg"
+}
