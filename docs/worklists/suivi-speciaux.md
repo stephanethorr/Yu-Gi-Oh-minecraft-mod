@@ -3,7 +3,8 @@
 | Morceau | État |
 |---|---|
 | 23a socle (onglets, vente, contenu fixe, import) | **prêt à fusionner** (3f15885 après rebase, CI verte sur 058a306 : run 51154726840) |
-| 23b SDK + SDY (22 cartes, boutique triée par date, prix du propriétaire) | codé, tests ciblés verts, CI à vérifier |
+| 23b SDK + SDY (22 cartes, boutique triée par date, prix du propriétaire) | **prêt à fusionner** (CI verte : run 51161180421) |
+| 23b suite : DDS (2002-03-19), exemplaire SDY du 2001-01-01, puis TP1, SRL, TP2… | à faire |
 
 ## Choix faits (à confirmer par le propriétaire)
 
