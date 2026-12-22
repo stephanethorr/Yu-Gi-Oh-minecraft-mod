@@ -81,6 +81,14 @@ public final class ClientCardData {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute");
     }
 
+    /** Ancient Gear Castle ({@code id}) : peut être sacrifiée à la place, pour Invoquer face recto {@code summoned} (compteurs vérifiés à part). */
+    public static synchronized boolean tributedInstead(long id, long summoned) {
+        var m = java.util.regex.Pattern.compile("Tribute Summon an \"([^\"]+)\" monster face-up, you can Tribute this card instead").matcher(englishText(id));
+        if (!m.find()) return false;
+        JsonObject c = raw.get(summoned);
+        return c != null && c.getAsJsonObject("name").get("en").getAsString().contains(m.group(1));
+    }
+
     /** Fusilier Dragon : peut être Invoqué / Posé Normalement sans Sacrifice (le serveur le revérifie). */
     public static synchronized boolean maySummonWithoutTributes(long id) {
         return englishText(id).contains("Normal Summon/Set this card without Tributing");
@@ -89,7 +97,8 @@ public final class ClientCardData {
     /** … ou en bannissant des cartes de son Cimetière (esprits de LON, Dark Necrofear) : le serveur demande lesquelles. */
     public static synchronized boolean banishingProcedure(long id) {
         String en = englishText(id);
-        return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play"));
+        return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
+                || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending"));   // Uria, Neo Bubbleman
     }
 
     /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */
@@ -143,6 +152,15 @@ public final class ClientCardData {
              "race":"plant","level":1,"atk":800,"def":800,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Des Dendle\\".","fr":"Invoqué Spécialement par l'effet de la carte « Dendle Des »."}}""";
 
+    private static final String PHANTASM_TOKEN = """
+            {"id":69890968,"name":{"en":"Phantasm Token","fr":"Jeton Fantasme"},"kind":"monster","frame":"normal","attribute":"DARK",
+             "race":"fiend","level":1,"atk":1000,"def":1000,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Raviel, Lord of Phantasms\\".","fr":"Invoqué Spécialement par l'effet de la carte « Raviel, Seigneur des Fantasmes »."}}""";
+    private static final String MARTYR_TOKEN = """
+            {"id":93224849,"name":{"en":"Phantasmal Martyr Token","fr":"Jeton Martyr Fantasme"},"kind":"monster","frame":"normal","attribute":"DARK",
+             "race":"fiend","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Phantasmal Martyrs\\".","fr":"Invoqué Spécialement par l'effet de la carte « Martyrs Fantasmes »."}}""";
+
     /** Mirage Token (Physical Double) : Niveau, Type, Attribut, ATK et DEF copiés, envoyés par le serveur ({@code CardView}). */
     private static final String MIRAGE_TOKEN = """
             {"id":63442605,"name":{"en":"Mirage Token","fr":"Jeton Mirage"},"kind":"monster","frame":"normal","attribute":"",
@@ -153,6 +171,8 @@ public final class ClientCardData {
         raw = new HashMap<>();
         raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
         raw.put(12965762L, com.google.gson.JsonParser.parseString(WICKED_PLANT_TOKEN).getAsJsonObject());
+        raw.put(69890968L, com.google.gson.JsonParser.parseString(PHANTASM_TOKEN).getAsJsonObject());
+        raw.put(93224849L, com.google.gson.JsonParser.parseString(MARTYR_TOKEN).getAsJsonObject());
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))

@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de SOI (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class SoiScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 28;     // à baisser à chaque lot (0 = extension finie)
+    static final int STILL_TO_SCRIPT = 0;     // à baisser à chaque lot (0 = extension finie)
 
     @Test
     void everySoiEffectCardHasAScript() throws Exception {

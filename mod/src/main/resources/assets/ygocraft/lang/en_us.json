@@ -902,5 +902,14 @@
   "ygocraft.ui.marker.shown_counter": "Counters: %s",
   "ygocraft.shop.tab.sets": "Expansions",
   "ygocraft.shop.tab.special": "Special",
-  "ygocraft.ui.action.activate.princess": "Become Princess"
+  "ygocraft.ui.action.activate.princess": "Become Princess",
+  "ygocraft.select.reveal_gear": "Choose the \"Ancient Gear\" monster to reveal",
+  "ygocraft.select.banish_opponent_card": "Choose a card in your opponent's Graveyard to banish",
+  "ygocraft.select.excelion": "Which effect does this card gain?",
+  "ygocraft.option.excelion_atk": "+1000 ATK",
+  "ygocraft.option.excelion_again": "Attack once again",
+  "ygocraft.option.excelion_burn": "Damage equal to the destroyed monster's ATK",
+  "ygocraft.select.junior_attacker": "Choose the attacking monster (lowest ATK)",
+  "ygocraft.select.junior_defender": "Choose the monster that is attacked (lowest DEF)",
+  "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing"
 }

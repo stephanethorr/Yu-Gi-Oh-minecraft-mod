@@ -346,21 +346,22 @@ public final class DuelEngine {
         if (!byEffect && ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
         if (!set && uniqueCopyControlled(c, player)) return E_INVALID_CARD;       // Gravekeeper's Chief
         if (!set && warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;         // Rivalry of Warlords
-        int required = tributesNeeded(c, tributeUids);
+        int required = tributesNeeded(c, tributeUids, set);
+        boolean castle = !set && required > 0 && tributeUids.size() == 1 && tributedInstead(state.card(tributeUids.getFirst()), c, player);
         CardInstance lent = borrowedTribute(player);                              // Soul Exchange : ce monstre adverse d'abord
         if (required > 0 && lent != null && !cannotBeTributed(lent, true) && !tributeUids.contains(lent.uid)) return E_TRIBUTES;
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
         if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
-        int worth = 0;
-        for (int t : tributeUids) {
+        int worth = castle ? required : 0;
+        if (!castle) for (int t : tributeUids) {
             CardInstance tc = state.card(t);
             if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player && tc != lent || cannotBeTributed(tc, true)) return E_TRIBUTES;
             worth += tributeWorth(tc, c);
         }
         if (worth < required) return E_TRIBUTES;
-        for (int t : tributeUids) if (worth - tributeWorth(state.card(t), c) >= required) return E_TRIBUTES;   // Sacrifice superflu
+        if (!castle) for (int t : tributeUids) if (worth - tributeWorth(state.card(t), c) >= required) return E_TRIBUTES;   // Sacrifice superflu
         if (required == 0 && ps.freeMonsterZone() < 0) return E_NO_ZONE;
-        List<CardInstance> own = tributeUids.stream().map(state::card).filter(t -> t != lent).toList();   // seuls vos monstres libèrent vos zones
+        List<CardInstance> own = tributeUids.stream().map(state::card).filter(t -> t != lent && !castle).toList();   // seuls vos monstres libèrent vos zones
         if (!ps.roomForMonster(own.size())) return E_NO_ZONE;                          // Kaiser Colosseum, Sacrifices compris
         // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
         if (ps.freeMonsterZone() < 0 && own.stream()
@@ -369,7 +370,7 @@ public final class DuelEngine {
     }
 
     /** Sacrifices que cette Invocation demande, avec ceux que le joueur propose (certains monstres en acceptent plus, moins ou aucun). */
-    private int tributesNeeded(CardInstance c, List<Integer> tributeUids) {
+    private int tributesNeeded(CardInstance c, List<Integer> tributeUids, boolean set) {
         int required = SummonRules.tributesRequired(effectiveLevel(c));
         if (required == 0) return 0;
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
@@ -379,14 +380,15 @@ public final class DuelEngine {
                 && state.card(tributeUids.getFirst()) != null && tributeWorth(state.card(tributeUids.getFirst()), c) < 2) required = 1;
         // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
         if (tributeUids.isEmpty() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
+        if (!set && restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)) required = 0;   // Ancient Gear Factory
         return required;
     }
 
     /** Invocation Normale / Pose déjà vérifiée par {@link #normalSummonError}. */
     private String placeNormalSummon(int player, CardInstance c, List<Integer> tributeUids, boolean set, int wantedZone, boolean byEffect) {
         PlayerState ps = state.player(player);
-        int required = tributesNeeded(c, tributeUids);
-        boolean noTribute = required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0;
+        int required = tributesNeeded(c, tributeUids, set);
+        boolean noTribute = required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES);
         payHandTax(player);
 
         for (int t : tributeUids) {
@@ -442,6 +444,7 @@ public final class DuelEngine {
     private List<List<Integer>> legalTributes(int player, CardInstance c, boolean set) {
         List<Integer> pool = new ArrayList<>(state.player(player).monsters().stream().map(m -> m.uid).toList());
         if (borrowedTribute(player) != null) pool.add(borrowedTribute(player).uid);
+        if (!set) state.player(player).spellTraps().stream().filter(t -> tributedInstead(t, c, player)).forEach(t -> pool.add(t.uid));   // Ancient Gear Castle
         int max = Math.min(3, c.data.isMonster() && SummonRules.tributesRequired(effectiveLevel(c)) == 0 ? 0 : pool.size());
         List<List<Integer>> legal = new ArrayList<>();
         for (int mask = 0; mask < 1 << pool.size(); mask++) {
@@ -451,6 +454,15 @@ public final class DuelEngine {
             if (normalSummonError(player, c, uids, set, true) == null) legal.add(uids);
         }
         return legal;
+    }
+
+    /** Ancient Gear Castle : cette Magie face recto peut être sacrifiée à la place des Sacrifices requis pour {@code summoned}. */
+    private boolean tributedInstead(CardInstance t, CardInstance summoned, int player) {
+        if (t == null || t.zone() != ZoneType.SPELL_TRAP_ZONE || t.controller() != player || !t.isFaceUp() || effectsNegated(t)) return false;
+        for (EffectDefinition e : effectsOf(t))
+            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.TRIBUTED_INSTEAD
+                    && e.restriction().affected().test(new Ctx(t, player, List.of()), summoned)) return true;
+        return false;
     }
 
     /** Nombre de Sacrifices que ce monstre vaut pour l'Invocation par Sacrifice de {@code summoned} (2 pour Double Coston). */
@@ -652,7 +664,8 @@ public final class DuelEngine {
 
     /** Après une Invocation par procédure : position Attaque / Défense au choix (Lien : toujours Attaque), puis fenêtre. */
     private void askProcedurePosition(int player, CardInstance m) {
-        if (m.data.monster().isLink()) { openResponseWindow("summon:" + m.uid); return; }
+        EffectParts.SummonProcedure proc = summonProcedureOf(m.data);
+        if (m.data.monster().isLink() || proc != null && proc.attackOnly()) { openResponseWindow("summon:" + m.uid); return; }
         pendingPositionUid = m.uid;
         // la fenêtre de réponse s'ouvrira après le choix de la position (autre action) : l'Invocation doit rester « ce qui
         // vient de se passer » (Solemn Judgment, Horn of Heaven, Royal Oppression)
@@ -702,14 +715,15 @@ public final class DuelEngine {
     /** Invocation en bannissant des cartes de son Cimetière : le joueur choisit lesquelles (rien n'est modifié avant). */
     private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc) {
         Ctx ctx = new Ctx(m, player, List.of());
-        List<CardInstance> options = ctx.banishableGraveyardMonsters(proc.banishFilter());
+        List<CardInstance> options = !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
+                .filter(c -> c != m && c.controller() == player && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
         if (options.size() < proc.banishCount()) return E_MATERIALS;
         // (avec Spirit Elimination, les monstres bannis du Terrain libèrent leur zone)
         if (state.player(player).freeMonsterZone() < 0 && options.stream().noneMatch(c -> c.zone() == ZoneType.MONSTER_ZONE)) return E_NO_ZONE;
         if (!canPayHandTax(player)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
-        pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
+        pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
@@ -857,6 +871,7 @@ public final class DuelEngine {
             case CARD_ACTIVATION -> {
                 if (c.zone().isOnField() && c.isFaceUp()) return false;          // déjà activée
                 if (spellTrapsLocked()) return false;                            // Cold Wave
+                if (!state.chain().isEmpty() && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_CARD_ACTIVATIONS_IN_RESPONSE)) return false;   // Uria
                 if (c.data.isTrap()) {
                     if (c.zone() == ZoneType.HAND) {                                 // Jetroid
                         if (!trapsFromHand(player) || state.player(player).freeSpellTrapZone() < 0) return false;
@@ -965,6 +980,7 @@ public final class DuelEngine {
         if (e.type() == EffectType.CARD_ACTIVATION) {
             PlayerState ps = state.player(player);
             if (c.zone() == ZoneType.HAND) {
+                activatingFromHand = true;
                 if (c.data.spellType() == SpellType.FIELD) {
                     if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
                     moveCard(c, ZoneType.FIELD_ZONE, 0, player);
@@ -1011,6 +1027,8 @@ public final class DuelEngine {
         costValues.put(link.number(), costValue);
         if (activatingFromGraveyard) graveyardLinks.add(link.number());
         activatingFromGraveyard = false;
+        if (activatingFromHand) handLinks.add(link.number());
+        activatingFromHand = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         events.add(new DuelEvent.ChainLinkAdded(link.number(), c.uid, e.key(), player));
@@ -1138,6 +1156,8 @@ public final class DuelEngine {
     private final Map<Integer, Integer> costValues = new HashMap<>();    // n° de maillon → valeur retenue par le coût
     private final Set<Integer> negatedLinks = new HashSet<>();         // n° de maillons annulés (Contre-Pièges)
     private boolean activatingFromGraveyard;
+    private final Set<Integer> handLinks = new HashSet<>();        // n° de maillons : cartes activées depuis la main
+    private boolean activatingFromHand;
     private final Set<Integer> graveyardLinks = new HashSet<>();   // n° de maillons activés depuis le Cimetière
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
@@ -1223,7 +1243,7 @@ public final class DuelEngine {
         }
         if (!fizzled && !effectNegated) destroyFragileTargets(link);
         events.add(new DuelEvent.ChainLinkResolved(link.number(), src.uid, fizzled));
-        if (isCardActivation && src.zone().isOnField() && !staysOnField(src)) {
+        if (isCardActivation && src.zone().isOnField() && src.isFaceUp() && !staysOnField(src)) {   // face verso : Malfunction
             moveCard(src, ZoneType.GRAVEYARD, -1);
         }
         Integer useDamage = linkDamage.remove(link.number());
@@ -1477,12 +1497,16 @@ public final class DuelEngine {
         if (pendingBanishProcedureUid >= 0) {                 // cartes bannies pour Invoquer ce monstre depuis la main
             CardInstance m = state.card(pendingBanishProcedureUid);
             var proc = summonProcedureOf(m.data);
-            if (!proc.eachMatched(new Ctx(m, player, List.of()), uids.stream().map(state::card).toList())) { pendingSelect = s; return E_BAD_SELECTION; }
+            if (!proc.eachMatched(new Ctx(m, player, List.of()), uids.stream().map(state::card).toList())
+                    || state.player(player).freeMonsterZone() < 0 && uids.stream().noneMatch(u -> state.card(u).zone() == ZoneType.MONSTER_ZONE)) {
+                pendingSelect = s;
+                return E_BAD_SELECTION;
+            }
             pendingBanishProcedureUid = -1;
             payHandTax(player);
-            for (int uid : uids) moveCard(state.card(uid), ZoneType.BANISHED, -1);
+            for (int uid : uids) moveCard(state.card(uid), proc.sends() ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
             placeProcedureMonster(m, state.player(player).freeMonsterZone(), player, SummonType.SPECIAL);
-            cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
+            if (!proc.sends()) cardCounters.put(m.uid + ":" + BANISHED_KEY, new int[]{m.incarnation(), uids.size()});
             procedureSummons.put(m.uid, m.incarnation());
             askProcedurePosition(player, m);
             return null;
@@ -1546,6 +1570,7 @@ public final class DuelEngine {
         negatedLinks.clear();
         negatedEffectLinks.clear();
         graveyardLinks.clear();
+        handLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
         damageNegations.clear();
@@ -1724,12 +1749,30 @@ public final class DuelEngine {
         events.add(new DuelEvent.AttackDeclared(attackerUid, targetUid));
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
         attackSerial++;
+        forcedBattle = false;
+        if (!replay && attackNegatedByRule(atk)) { backToBattleStep(); return null; }                     // Cyber Barrier Dragon
         flow = Flow.ATTACK;
         openResponseWindow("attack:" + attackerUid);
         state.setPriority(player);                                       // EDOPro : le joueur du tour a la priorité d'abord (Spirit Ryu)
         if (activatable(player).isEmpty()) state.setPriority(DuelState.opponentOf(player));
         else windowPassesNeeded = 2;                                     // lui, puis l'adversaire
         return null;
+    }
+
+    /** Une carte adverse annule cette attaque sans chaîne (NEGATES_NEXT_ATTACK, une fois par tour et par carte). */
+    private boolean attackNegatedByRule(CardInstance atk) {
+        for (CardInstance src : state.player(DuelState.opponentOf(atk.controller())).monsters()) {
+            if (!src.isFaceUp() || softOptUsed.contains(src.uid + ":next_attack") || !hasOwnRule(src, EffectParts.RestrictionKind.NEGATES_NEXT_ATTACK)
+                    || effectsNegated(src)) continue;
+            Ctx ctx = new Ctx(src, src.controller(), List.of());
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATES_NEXT_ATTACK
+                        && e.restriction().affected().test(ctx, src) && !ctx.shielded(atk)) {
+                    softOptUsed.add(src.uid + ":next_attack");
+                    return true;
+                }
+        }
+        return false;
     }
 
     /** Cet attaquant (en état d'attaquer) peut-il viser cette cible ? Ne modifie rien. @return l'erreur, ou null si légal */
@@ -1783,6 +1826,8 @@ public final class DuelEngine {
     /** Monstre qui peut redéclarer son attaque après un rejeu (-1 = aucun) : pour l'UI et les tests. */
     public int replayAttacker() { return replayAttacker; }
 
+    private boolean forcedBattle;                                        // Super Junior Confrontation : ni rejeu, ni autre attaque ensuite
+
     /** Retour à l'Étape de Combat (fin d'une attaque, avec ou sans calcul des dommages). */
     private void backToBattleStep() {
         if (pendingAttack != null && state.battleStep() == BattleStep.DAMAGE) {      // Spear Dragon : fin du Damage Step
@@ -1803,6 +1848,11 @@ public final class DuelEngine {
         state.setBattleStep(BattleStep.BATTLE);
         events.add(new DuelEvent.PhaseChanged(Phase.BATTLE, BattleStep.BATTLE, null));
         checkStateBased();
+        if (forcedBattle && !state.isOver()) {
+            setPhase(Phase.BATTLE, BattleStep.END);
+            setPhase(Phase.MAIN2, null);
+        }
+        forcedBattle = false;
     }
 
     /**
@@ -1825,7 +1875,8 @@ public final class DuelEngine {
         CardInstance def = targetUid == Action.DeclareAttack.DIRECT ? null : state.card(targetUid);
         boolean targetGone = targetUid != Action.DeclareAttack.DIRECT
                 && (def == null || def.zone() != ZoneType.MONSTER_ZONE || def.controller() == atk.controller());
-        if (now != oppCount || targetGone) {
+        if (targetGone && forcedBattle) { backToBattleStep(); return; }
+        if (now != oppCount && !forcedBattle || targetGone) {
             replayAttacker = attackerUid;
             events.add(new DuelEvent.AttackReplay(attackerUid));
             backToBattleStep();
@@ -2031,6 +2082,8 @@ public final class DuelEngine {
         if (restricted(atk, EffectParts.RestrictionKind.EXTRA_ATTACK_PER_EQUIP))   // Armed Samurai - Ben Kei
             base += (int) equipBonus.entrySet().stream().filter(en -> en.getValue()[0] == atk.uid && state.card(en.getKey()) != null
                     && state.card(en.getKey()).zone().isOnField() && state.card(en.getKey()).isFaceUp()).count();
+        if (restricted(atk, EffectParts.RestrictionKind.EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD))   // Chain Thrasher
+            base += (int) state.player(atk.controller()).graveyard().stream().filter(g -> g.data.name().equals(atk.data.name())).count();
         int[] x = extraAttacks.get(atk.uid);                                    // Combination Attack (pas cumulé, comme EDOPro)
         return x != null && x[0] == atk.incarnation() && x[1] == state.turnNumber() ? Math.max(base, 1 + x[2]) : base;
     }
@@ -3032,15 +3085,23 @@ public final class DuelEngine {
         int n = 0;
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind
-                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)) n++;
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
+                    && !ignoresTrapRule((CardInstance) f[3], target, kind)) n++;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != kind) continue;
-                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)) n++;
+                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target) && !ignoresTrapRule(src, target, kind)) n++;
             }
         }
         return n;
+    }
+
+    /** Tenkabito Shien : la règle d'un Piège (Gravity Bind…) ne concerne pas un monstre insensible aux Pièges. */
+    private boolean ignoresTrapRule(CardInstance trap, CardInstance target, EffectParts.RestrictionKind kind) {
+        return trap != null && trap != target && trap.data.isTrap() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
+                && kind != EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS && hasOwnRule(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
+                && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);
     }
 
     /**
@@ -3422,6 +3483,7 @@ public final class DuelEngine {
      * (Metallizing Parasite - Lunatite).
      */
     private boolean ignoresSpell(CardInstance spell, int spellController, CardInstance monster) {
+        if (spell.data.isTrap() && spell != monster) return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS);   // Tenkabito Shien
         if (!spell.data.isSpell() || spell == monster) return false;
         return restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS)
                 || spellController != monster.controller() && restricted(monster, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS)
@@ -3464,7 +3526,8 @@ public final class DuelEngine {
     /** Skill Drain : monstre face recto sur le Terrain dont les effets sont annulés. */
     private boolean skillDrained(CardInstance c) {
         return c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
-                && (trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS) || negatedThisTurnByFilter(c));
+                && (!hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS) && trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS)
+                || negatedThisTurnByFilter(c));
     }
 
     /** Gorgon's Eye : monstre concerné par une annulation « jusqu'à la fin de ce tour » (restrictThisTurn, filtre sur le monstre). */
@@ -3495,12 +3558,14 @@ public final class DuelEngine {
         if (jinzoNegates(trap)) return true;      // Jinzo
         if (negatedThisTurnByFilter(trap)) return true;   // Triangle Ecstasy Spark (NEGATE_EFFECTS_THIS_TURN, filtre sur le Piège)
         return trap.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS
-                && negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_TRAPS);     // Metal Detector
+                && (negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_TRAPS)
+                || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_CONTINUOUS_SPELLS_TRAPS));     // Metal Detector
     }
 
     private boolean spellNegatedThisTurn(CardInstance spell) {
         return switch (spell.data.spellType()) {
-            case CONTINUOUS -> negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_SPELLS);
+            case CONTINUOUS -> negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_SPELLS)
+                    || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_CONTINUOUS_SPELLS_TRAPS);
             case FIELD -> negatedCategoryThisTurn(EffectContext.NegatedCategory.FIELD_SPELLS);
             case EQUIP -> negatedCategoryThisTurn(EffectContext.NegatedCategory.EQUIP_CARDS);
             default -> false;
@@ -3587,7 +3652,8 @@ public final class DuelEngine {
                 // Jinzo l'emporte sur Skill Drain (un Piège) : ne pas le vérifier pour NEGATE_TRAPS évite aussi la boucle ;
                 // skillDrained (coûteux) seulement pour une carte qui porte la règle
                 if (e.restriction() != null && e.restriction().kind() == kind
-                        && (kind == EffectParts.RestrictionKind.NEGATE_TRAPS || !skillDrained(src))) return true;
+                        && (kind == EffectParts.RestrictionKind.NEGATE_TRAPS || kind == EffectParts.RestrictionKind.NEGATE_CONTINUOUS_SPELLS_TRAPS
+                        || !skillDrained(src))) return true;
         }
         return false;
     }
@@ -3638,7 +3704,7 @@ public final class DuelEngine {
                     v.faceUp(), effectiveAtk(c), effectiveDef(c), effectiveLevel(c), attributeOf(c), raceOf(c));   // Mirage Token, DNA Surgery
         }).toList();
         return new DuelView(raw.viewer(), raw.turnNumber(), raw.turnPlayer(), raw.phase(), raw.lifePoints(),
-                raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers(), raw.activeSeats(),
+                raw.handSizes(), raw.deckSizes(), raw.extraSizes(), cards, raw.chain(), publicMarkers(raw.viewer()), raw.activeSeats(),
                 raw.partnerHandSizes());
     }
 
@@ -3649,8 +3715,13 @@ public final class DuelEngine {
      * Informations publiques des cartes face recto du Terrain : tours restants (Swords of Revealing Light…),
      * interdiction d'attaquer et destruction différée (effets résolus devant les deux joueurs), compteurs visibles.
      */
-    private List<DuelView.Marker> publicMarkers() {
+    private List<DuelView.Marker> publicMarkers(int viewer) {
         List<DuelView.Marker> out = new ArrayList<>();
+        for (Object[] f : floatingRestrictions)                          // Ancient Gear Factory : dit seulement au joueur de la main
+            if (f[1] == EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES && (int) f[4] == viewer && (int) f[0] >= state.turnNumber())
+                for (CardInstance h : state.player(viewer).hand())
+                    if (((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], viewer, List.of()), h))
+                        out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
@@ -3770,7 +3841,7 @@ public final class DuelEngine {
          */
         private boolean shielded(CardInstance target) {
             // shortcut: les auras de monstres adverses (sans Ctx de résolution) touchent encore un monstre UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS.
-            return !paying && source != null && target.zone() == ZoneType.MONSTER_ZONE && (ignoresSpell(source, controller, target)
+            return !paying && !negatingSummon && source != null && target.zone() == ZoneType.MONSTER_ZONE && (ignoresSpell(source, controller, target)
                     || source.data.isMonster() && source != target && controller != target.controller()
                     && restricted(target, EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS));   // Lone Wolf
         }
@@ -3862,6 +3933,7 @@ public final class DuelEngine {
             phaseHooks.add(new Object[]{state.turnNumber(), "end_phase", source, controller, r});
         }
 
+        private boolean negatingSummon;                         // Invocation annulée : le monstre n'est pas encore protégé
         private boolean paying;                                 // paiement d'un coût : ce n'est PAS un effet
 
         Ctx paying() { paying = true; return this; }
@@ -4096,7 +4168,7 @@ public final class DuelEngine {
         @Override public boolean tributesAllowed() { return !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES); }
 
         @Override public boolean negateAttack() {
-            if (pendingAttack == null) return false;
+            if (pendingAttack == null || shielded(state.card(pendingAttack[0]))) return false;
             silentMutation = true;
             recordAttackEnd();
             pendingAttack = null;
@@ -4760,6 +4832,32 @@ public final class DuelEngine {
             if (link.source().zone().isOnField()) destroy(link.source());
         }
 
+        @Override public boolean negateActivationOnly(ChainLink link) {
+            if (link == null || cannotBeNegated(link.source())) return false;
+            negatedLinks.add(link.number());
+            events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid));
+            return true;
+        }
+
+        @Override public boolean activatedFromHand(ChainLink link) { return handLinks.contains(link.number()); }
+
+        @Override public void setFaceDownAgain(CardInstance c) {
+            if (c.zone() != ZoneType.SPELL_TRAP_ZONE || !c.isFaceUp()) return;
+            c.setFaceUp(false);                                  // tour de Pose inchangé : la carte reste activable
+            events.add(new DuelEvent.SpellTrapSet(c.uid, c.controller()));
+        }
+
+        @Override public boolean battleInsteadThenEndBattlePhase(CardInstance attacker, CardInstance target) {
+            if (pendingAttack == null || attacker.zone() != ZoneType.MONSTER_ZONE || !attacker.position().isAttack() || !attacker.isFaceUp()
+                    || attacker.controller() != state.turnPlayer() || target.zone() != ZoneType.MONSTER_ZONE || target.controller() == attacker.controller()
+                    || shielded(attacker) || shielded(target) || restricted(attacker, EffectParts.RestrictionKind.CANNOT_ATTACK)) return false;
+            silentMutation = true;
+            recordAttackEnd();
+            pendingAttack = new int[]{attacker.uid, target.uid, state.player(target.controller()).monsters().size()};
+            forcedBattle = true;
+            return true;
+        }
+
         @Override public boolean negateEffect(ChainLink link) {
             if (link == null || cannotBeNegated(link.source())) return false;
             silentMutation = true;
@@ -4775,7 +4873,9 @@ public final class DuelEngine {
         @Override public void negateSummon(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
             events.add(new DuelEvent.SummonNegated(monster.uid));
+            negatingSummon = true;
             destroy(monster);
+            negatingSummon = false;
         }
 
         @Override public List<CardInstance> beingSummoned() {
@@ -5328,7 +5428,11 @@ public final class DuelEngine {
                     : ps.freeMonsterZone() >= 0;
             if (!roomNow && !freesZone) return false;
             if (type == SummonType.RITUAL) for (CardInstance m : materials) recordTribute(m, controller);
-            for (CardInstance m : materials) moveCard(m, materialsTo, -1);
+            if (type == SummonType.RITUAL && ruleActive(EffectParts.RestrictionKind.RITUAL_TRIBUTES_TO_DECK)) {     // Samsara
+                for (CardInstance m : materials) if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
+                shuffleDeck(0);
+                shuffleDeck(1);
+            } else for (CardInstance m : materials) moveCard(m, materialsTo, -1);
             // depuis l'Extra Deck : zones de la Master Rule 5 (principale de préférence, sinon zone Monstre Extra)
             int zone;
             if (fromExtra) {
@@ -5523,7 +5627,7 @@ public final class DuelEngine {
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
         @Override public boolean setFromHand(CardInstance c) {
-            if (c.zone() != ZoneType.HAND || c.data.isMonster() || spellTrapsLocked() || prohibited(c)
+            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK || c.data.isMonster() || spellTrapsLocked() || prohibited(c)
                     || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
             PlayerState ps = state.player(c.controller());
             int player = c.controller();

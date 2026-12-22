@@ -15,6 +15,7 @@ public final class SoiScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         SoiScriptsA.register(r);
+        SoiScriptsB.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

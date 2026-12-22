@@ -285,6 +285,7 @@ class FocusFuzzTest {
     }
 
     static void run(int duels, long firstSeed, java.util.function.Function<SplittableRandom, DuelDeck> decks, boolean tag) {
+        firstSeed += Long.getLong("ygocraft.fuzz.skip", 0);                       // découper un long fuzz en morceaux lancés en parallèle
         Map<String, Integer> refused = new TreeMap<>();
         List<String> problems = new ArrayList<>();
         int finished = 0;

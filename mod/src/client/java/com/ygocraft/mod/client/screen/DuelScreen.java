@@ -1044,16 +1044,25 @@ public final class DuelScreen extends Screen {
     /** @param zone case choisie par glisser-déposer, ou {@link Action#ANY_ZONE} */
     private void summon(int handUid, int tributes, boolean set, int zone) {
         if (tributes == 0) { send(set ? new Action.SetMonster(handUid, List.of(), zone) : new Action.NormalSummon(handUid, List.of(), zone)); return; }
-        Set<Integer> mine = new HashSet<>();
-        for (CardView c : duel.view().cards()) {
-            if (c.zone() != ZoneType.MONSTER_ZONE) continue;
-            boolean lent = c.controller() != duel.bottomPlayer()                    // Soul Exchange : ce monstre adverse est imposé
-                    && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_TRIBUTE));
-            if (lent && tributes == 1) { mine.clear(); mine.add(c.uid()); break; }
-            if (lent || c.controller() == duel.bottomPlayer()) mine.add(c.uid());
+        if (!set && duel.view().markersOf(handUid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.NO_TRIBUTE))) {   // Ancient Gear Factory
+            send(new Action.NormalSummon(handUid, List.of(), zone));
+            return;
         }
+        Set<Integer> mine = new HashSet<>();
         CardView card = duel.card(handUid);
-        int min = card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
+        boolean instead = false;                                 // Ancient Gear Castle : 1 seule carte à la place des Sacrifices
+        for (CardView c : duel.view().cards()) {
+            boolean lent = c.zone() == ZoneType.MONSTER_ZONE && c.controller() != duel.bottomPlayer()   // Soul Exchange : ce monstre adverse est imposé
+                    && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_TRIBUTE));
+            if (lent && tributes == 1) { mine.clear(); mine.add(c.uid()); instead = false; break; }
+            if (lent) mine.add(c.uid());
+            if (c.controller() != duel.bottomPlayer()) continue;
+            if (c.zone() == ZoneType.MONSTER_ZONE) mine.add(c.uid());
+            else if (!set && card != null && !card.hidden() && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp()
+                    && ClientCardData.tributedInstead(c.cardId(), card.cardId()) && duel.view().markersOf(c.uid()).stream()
+                    .anyMatch(m -> m.key().equals("shown_counter") && m.value() >= tributes)) instead |= mine.add(c.uid());
+        }
+        int min = instead ? 1 : card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
                 : card != null && !card.hidden() && ClientCardData.mayTributeOne(card.cardId()) ? Math.min(1, tributes) : tributes;
         beginPick(mine, min, maxTributes(card, tributes), chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
                 : new Action.NormalSummon(handUid, chosen, zone)), Mode.TRIBUTES);
