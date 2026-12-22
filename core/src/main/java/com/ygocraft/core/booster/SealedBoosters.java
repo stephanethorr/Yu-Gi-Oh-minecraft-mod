@@ -45,7 +45,8 @@ public final class SealedBoosters {
             new Bundled("ygocraft:rds_classic", "Rise of Destiny"),
             new Bundled("ygocraft:fet_classic", "Flaming Eternity"),
             new Bundled("ygocraft:tlm_classic", "The Lost Millennium"),
-            new Bundled("ygocraft:crv_classic", "Cybernetic Revolution"));
+            new Bundled("ygocraft:crv_classic", "Cybernetic Revolution"),
+            new Bundled("ygocraft:een_classic", "Elemental Energy"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

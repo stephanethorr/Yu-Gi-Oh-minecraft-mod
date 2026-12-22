@@ -449,10 +449,10 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Dernière extension ajoutée (CRV) : 50 duels entre bots avec les 16 extensions, sans erreur moteur. */
+    /** Dernière extension ajoutée (EEN) : 50 duels entre bots avec les 17 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv");
+        InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een");
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -470,6 +470,7 @@ class LobDataAndBotTest {
         com.ygocraft.cards.fet.FetScripts.registerAll(scripts);
         com.ygocraft.cards.tlm.TlmScripts.registerAll(scripts);
         com.ygocraft.cards.crv.CrvScripts.registerAll(scripts);
+        com.ygocraft.cards.een.EenScripts.registerAll(scripts);
         com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
