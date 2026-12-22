@@ -1,4 +1,7 @@
 {
+  "ygocraft.admin.card.done": "%s a reçu la carte %s.",
+  "ygocraft.admin.card.received": "Vous avez reçu la carte %s.",
+  "ygocraft.admin.error.unknown_card": "Aucune carte avec cet ID dans le mod.",
   "ygocraft.select.tribute": "Coût : choisissez le monstre à sacrifier",
   "ygocraft.settings.custom_back": "Image de dos personnalisée",
   "ygocraft.settings.custom_back.hint": "Votre propre image (vous seul la voyez) : card_back.png dans le dossier YGOCraft, ou un lien https.",

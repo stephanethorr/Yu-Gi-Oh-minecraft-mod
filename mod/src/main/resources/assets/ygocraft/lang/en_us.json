@@ -1,4 +1,7 @@
 {
+  "ygocraft.admin.card.done": "%s received the card %s.",
+  "ygocraft.admin.card.received": "You received the card %s.",
+  "ygocraft.admin.error.unknown_card": "No card with this ID in the mod.",
   "ygocraft.select.tribute": "Cost: choose the monster to Tribute",
   "ygocraft.settings.custom_back": "Custom card back image",
   "ygocraft.settings.custom_back.hint": "Your own image (only you see it): card_back.png in the YGOCraft folder, or an https link.",

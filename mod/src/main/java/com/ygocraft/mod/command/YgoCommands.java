@@ -123,6 +123,7 @@ public final class YgoCommands {
      * <ul>
      *   <li>{@code /ygo admin cards <joueurs> [extension]} : chaque carte (de tout le catalogue, ou d'une extension,
      *       débloquée ou non) complétée à 3 exemplaires ;</li>
+     *   <li>{@code /ygo admin card <joueurs> <id>} : un exemplaire d'une carte précise ;</li>
      *   <li>{@code /ygo admin points <joueurs> <montant>} : crédite la monnaie des boosters (solde plafonné par la config) ;</li>
      *   <li>{@code /ygo admin images download} : copie de secours de toutes les images sur le serveur.</li>
      * </ul>
@@ -139,6 +140,11 @@ public final class YgoCommands {
                                 .then(Commands.argument("set", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests(sets)
                                         .executes(ctx -> giveCards(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
                                                 com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "set"))))))
+                .then(Commands.literal("card")
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .then(Commands.argument("id", com.mojang.brigadier.arguments.LongArgumentType.longArg(1))
+                                        .executes(ctx -> giveCard(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"),
+                                                com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "id"))))))
                 .then(Commands.literal("points")
                         .then(Commands.argument("targets", EntityArgument.players())
                                 .then(Commands.argument("amount", com.mojang.brigadier.arguments.LongArgumentType.longArg(1,
@@ -168,6 +174,27 @@ public final class YgoCommands {
             src.sendSuccess(() -> Component.translatable("ygocraft.admin.cards.done", target.getDisplayName(), ids.size(), added), true);
             if (target != src.getPlayer())
                 target.sendSystemMessage(Component.translatable("ygocraft.admin.cards.received", ids.size(), added));
+            done++;
+        }
+        return done;
+    }
+
+    private static int giveCard(CommandSourceStack src, java.util.Collection<ServerPlayer> targets, long id) {
+        var card = com.ygocraft.mod.data.CardDataReloader.catalog().find(id).orElse(null);
+        if (card == null) return reply(src, "ygocraft.admin.error.unknown_card");
+        int done = 0;
+        for (ServerPlayer target : targets) {
+            var profile = com.ygocraft.mod.profile.ProfileManager.get().online(target.getUUID()).orElse(null);
+            if (profile == null) {
+                src.sendFailure(Component.translatable("ygocraft.admin.error.profile_loading", target.getDisplayName()));
+                continue;
+            }
+            profile.lock().lock();
+            try { profile.addCards(id, 1); } finally { profile.lock().unlock(); }
+            com.ygocraft.mod.YgoCraftMod.LOG.info("Admin {}: card {} to {}", src.getTextName(), id, target.getName().getString());
+            src.sendSuccess(() -> Component.translatable("ygocraft.admin.card.done", target.getDisplayName(), card.name()), true);
+            if (target != src.getPlayer())
+                target.sendSystemMessage(Component.translatable("ygocraft.admin.card.received", card.name()));
             done++;
         }
         return done;
