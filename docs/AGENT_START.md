@@ -178,3 +178,16 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - Une nouvelle instance de carte (nouvelle incarnation) naît à chaque changement de zone : comparer des `CardInstance` mémorisées
   avant/après un déplacement ne marche pas ; relire `state().card(uid)` ou comparer les noms.
 - Un effet « Activate 1 of these effects » sur un DÉCLENCHEUR : une définition par option, clés `groupe#nom` (le moteur retire les autres).
+
+## 8. Fusion de branches et tests (session « chef »)
+
+- Windows : ni `gradlew` ni Python. Suite complète = `tools/local-test.sh --scan-classpath` (~25 min, en arrière-plan) ;
+  plus rapide : compiler une fois puis une JVM par classe en parallèle sur `build/local-test/{main,test}`.
+- `gh workflow run build.yml --ref <branche> -R stephanethorr/Yu-Gi-Oh-minecraft-mod` fonctionne.
+- Fusion de deux extensions : garder les DEUX lignes (`RealDuel`, `BuiltinCardScripts`, `SealedBoosters`, `LobDataAndBotTest`,
+  `RestrictionKind`, langues, banlist) ; chercher une règle ajoutée deux fois sous le même nom (`UNAFFECTED_BY_TRAPS`).
+- Un produit spécial n'a presque pas de câblage : `SetImporter --special …`, une ligne dans `SealedBoosters.BUNDLED`,
+  les scripts dans `cards/special` (`SpecialSetsTest` vérifie le reste). Une réimpression garde exactement le même texte.
+- Une Fusion sans `materials` dans `cards/<set>.json` est impossible à Invoquer (`FidGapsGTest` le signale).
+- `markUsedThisTurn` est oublié quand la carte change de zone ; « plus tard ce tour » = `markUsedOncePerDuel` avec le numéro du tour.
+- Long fuzz : `-Dygocraft.fuzz.soi=30 -Dygocraft.fuzz.skip=0`, puis 30, 60… dans plusieurs JVM.
