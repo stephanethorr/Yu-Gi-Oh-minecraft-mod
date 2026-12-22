@@ -9,7 +9,7 @@
 - [x] Interface : procédures « en envoyant », Castle, Factory, jetons Phantasm et Phantasmal Martyr
 - [x] Banlist conseillée relue : Treeborn Frog limitée
 - [x] `CARD_FIDELITY.md` : section à la fin
-- [ ] CI verte sur `agent/soi` après le rebase sur 5d117d6 (la précédente, 51166272847, était verte avant)
+- [ ] CI verte sur `agent/soi` après le rebase sur ace9968 (vertes avant : 51166272847, 51170592703)
 
 **État : PAS ENCORE prêt à fusionner (CI en attente).**
 
