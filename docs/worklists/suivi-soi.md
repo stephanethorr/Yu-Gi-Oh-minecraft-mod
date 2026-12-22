@@ -9,15 +9,18 @@
 - [x] Interface : procédures « en envoyant », Castle, Factory, jetons Phantasm et Phantasmal Martyr
 - [x] Banlist conseillée relue : Treeborn Frog limitée
 - [x] `CARD_FIDELITY.md` : section à la fin
-- [x] CI verte sur `agent/soi` (run 51166272847, commit 392e54c)
+- [ ] CI verte sur `agent/soi` après le rebase sur 5d117d6 (la précédente, 51166272847, était verte avant)
 
-**État : PRÊT À FUSIONNER** (seul ce fichier a changé depuis le commit 392e54c).
+**État : PAS ENCORE prêt à fusionner (CI en attente).**
 
 ## Pour la fusion
 
 Conflits attendus avec `agent/een` (les deux extensions ajoutent une ligne au même endroit ; garder les deux) :
 `RealDuel`, `SealedBoostersTest`, `LobDataAndBotTest`, `BuiltinCardScripts`, et peut-être `FocusFuzzTest`, `CardTextAuditTest`,
 `EffectParts.RestrictionKind` (fin de l'énumération), les fichiers de langue, `CARD_FIDELITY.md` et la banlist conseillée.
+Changement d'un test de `main` : `FidGapsGTest` attendait que King of the Swamp remplace UFOroid pour UFOroid Fighter ; son texte
+(« only (…) with the above Fusion Material Monsters ») et EDOPro (`sub=false`) l'interdisent, l'attente est inversée.
+
 À cocher par l'agent chef : case 24p de `ROADMAP.md`.
 
 Pas vérifié en jeu : l'interface (boutons d'Invocation Spéciale, Sacrifice du Castle) compile en CI mais n'a pas été essayée à la main.
