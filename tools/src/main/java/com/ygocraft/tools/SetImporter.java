@@ -107,6 +107,7 @@ public final class SetImporter {
             r = YgoprodeckConverter.special(r, code, n.equals("fixed") ? 0 : Integer.parseInt(n), Long.parseLong(opt.getOrDefault("price", n.equals("fixed") ? "1000" : n.equals("1") ? "150" : "80")), image);
             booster = "_special";
         }
+        reuseKnownCards(r, out.resolve("cards"), code.toLowerCase(Locale.ROOT) + ".json");
         int scripted = validate(r.cardsFile());
         String lower = code.toLowerCase(Locale.ROOT);
         write(out.resolve("cards").resolve(lower + ".json"), r.cardsFile());
@@ -117,6 +118,30 @@ public final class SetImporter {
                 name, code, r.cardsFile().getAsJsonArray("cards").size(), out, scripted);
     }
 
+    /**
+     * Réimpression : une carte dont le nom existe déjà dans une autre extension reprend sa fiche (même ID, même texte),
+     * seuls {@code set_number} et {@code rarity} restent ceux du produit. Sinon une illustration alternative crée un doublon.
+     */
+    static void reuseKnownCards(YgoprodeckConverter.Result r, Path cardsDir, String ownFile) throws IOException {
+        Map<String, JsonObject> known = new LinkedHashMap<>();
+        try (var files = Files.list(cardsDir)) {
+            for (Path f : files.filter(f -> f.toString().endsWith(".json") && !f.getFileName().toString().equals(ownFile)).sorted().toList())
+                for (JsonElement e : JsonParser.parseString(Files.readString(f)).getAsJsonObject().getAsJsonArray("cards"))
+                    known.putIfAbsent(e.getAsJsonObject().getAsJsonObject("name").get("en").getAsString(), e.getAsJsonObject());
+        }
+        JsonArray cards = r.cardsFile().getAsJsonArray("cards");
+        for (int i = 0; i < cards.size(); i++) {
+            JsonObject mine = cards.get(i).getAsJsonObject(), old = known.get(mine.getAsJsonObject("name").get("en").getAsString());
+            if (old == null) continue;
+            JsonObject copy = old.deepCopy();
+            copy.add("set_number", mine.get("set_number"));
+            copy.add("rarity", mine.get("rarity"));
+            for (JsonObject file : List.of(r.boosterFile(), r.setFile()))
+                if (file.has("cover_card") && file.get("cover_card").getAsLong() == mine.get("id").getAsLong()) file.add("cover_card", copy.get("id"));
+            cards.set(i, copy);
+        }
+    }
+    
     /** Relit chaque carte avec le parseur du mod ; renvoie le nombre de cartes à effet (à scripter). */
     static int validate(JsonObject cardsFile) {
         int effects = 0;

@@ -11,5 +11,6 @@ public final class SpecialScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         SpecialScriptsA.register(r);
+        SpecialScriptsB.register(r);
     }
 }

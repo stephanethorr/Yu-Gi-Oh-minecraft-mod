@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Starter Deck: Kaiba (SDK) et Starter Deck: Yugi (SDY) : un test par carte, plus les règles ajoutées au moteur. */
 class SpecialBatchATest {
-    private static RealDuel main() {
+    static RealDuel main() {
         RealDuel d = new RealDuel();
         d.advanceTo(1, Phase.MAIN1);
         return d;

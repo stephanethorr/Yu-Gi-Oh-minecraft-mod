@@ -48,6 +48,7 @@ public final class SealedBoosters {
             new Bundled("ygocraft:crv_classic", "Cybernetic Revolution"),
             new Bundled("ygocraft:een_classic", "Elemental Energy"),
             new Bundled("ygocraft:soi_classic", "Shadow of Infinity"),
+            new Bundled("ygocraft:dds_special", "Yu-Gi-Oh! Dark Duel Stories promotional cards"),
             new Bundled("ygocraft:sdk_special", "Starter Deck: Kaiba"),
             new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"));
 

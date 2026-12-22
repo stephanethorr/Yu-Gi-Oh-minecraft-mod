@@ -1,0 +1,137 @@
+{
+  "format": 1,
+  "set": "DDS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-22",
+  "cards": [
+    {
+      "id": 89631139,
+      "set_number": "DDS-001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 36996508,
+      "set_number": "DDS-002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    },
+    {
+      "id": 33396948,
+      "set_number": "DDS-003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Exodia the Forbidden One",
+        "fr": "Éxodia l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If you have \"Right Leg of the Forbidden One\", \"Left Leg of the Forbidden One\", \"Right Arm of the Forbidden One\" and \"Left Arm of the Forbidden One\" in addition to this card in your hand, you win the Duel.",
+        "fr": "Si vous avez \"Jambe Droite de l'Interdit\", \"Jambe Gauche de l'Interdit\", \"Bras Droit de l'Interdit\" et \"Bras Gauche de l'Interdit\" en plus de cette carte dans votre main, vous gagnez le Duel."
+      },
+      "image": {
+        "id": 33396948
+      }
+    },
+    {
+      "id": 6740720,
+      "set_number": "DDS-004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Seiyaryu",
+        "fr": "Seiyaryu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2500,
+      "def": 2300,
+      "text": {
+        "en": "A mystical dragon that burns away the unworthy with its mystic flames.",
+        "fr": "Dragon qui consume les forces du mal avec ses flammes mystiques."
+      },
+      "image": {
+        "id": 6740720
+      }
+    },
+    {
+      "id": 41356845,
+      "set_number": "DDS-005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Acid Trap Hole"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-down Defense Position monster on the field; flip it face-up, then destroy it if its DEF is 2000 or less, or return it face-down if its DEF is more than 2000."
+      },
+      "image": {
+        "id": 41356845
+      }
+    },
+    {
+      "id": 32268901,
+      "set_number": "DDS-006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Salamandra",
+        "fr": "Salamandra"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a FIRE monster. It gains 700 ATK.",
+        "fr": "Équipable uniquement à un monstre FEU. Il gagne 700 ATK."
+      },
+      "image": {
+        "id": 32268901
+      }
+    }
+  ]
+}
