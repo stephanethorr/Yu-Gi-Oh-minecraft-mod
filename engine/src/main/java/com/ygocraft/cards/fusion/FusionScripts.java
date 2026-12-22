@@ -183,7 +183,8 @@ public final class FusionScripts {
                 .resolve(ctx -> {
                     List<Integer> free = new java.util.ArrayList<>(opponentFreeZones(ctx));
                     List<Integer> chosen = new java.util.ArrayList<>();
-                    for (int n = Math.min(3, free.size()); n > 0; n--)
+                    for (int n = Math.min(3, free.size()); n > 0 && (chosen.isEmpty() || ctx.chooseOption(ctx.controller(),
+                            "ygocraft.select.block_another_zone", List.of("ygocraft.option.yes", "ygocraft.option.no")) == 0); n--)
                         chosen.add(free.remove(ctx.chooseOption(ctx.controller(), "ygocraft.select.block_zone",
                                 free.stream().map(z -> "ygocraft.option.zone.theirs." + (z % 5 + 1)).toList())));
                     if (faceUp(ctx.source())) ctx.blockMonsterZones(ctx.source(), chosen);

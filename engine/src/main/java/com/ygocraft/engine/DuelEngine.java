@@ -1946,8 +1946,23 @@ public final class DuelEngine {
                 || ((CardInstance) w[0]).incarnation() != (int) w[1]);       // parti autrement : oublié
     }
 
+    private List<DuelEvent> happening;                               // événements que collectTriggers examine, sinon null
+
+    /** {dernier tour, source, contrôleur, action} : voir {@link EffectContext#watchEvents}. */
+    private final List<Object[]> eventWatches = new ArrayList<>();
+
+    @SuppressWarnings("unchecked")
+    private void runEventWatches(List<DuelEvent> happened) {
+        eventWatches.removeIf(w -> (int) w[0] < state.turnNumber());
+        for (Object[] w : List.copyOf(eventWatches)) {
+            Ctx ctx = new Ctx((CardInstance) w[1], (int) w[2], List.of());
+            if (happened.stream().anyMatch(ev -> ((java.util.function.BiPredicate<EffectContext, DuelEvent>) w[3]).test(ctx, ev))) eventWatches.remove(w);
+        }
+    }
+
     /** Effets « quand ce monstre est détruit au combat » posés par une autre carte : appliqués tout de suite, sans chaîne. */
     private void runBattleDestructionWatches(CardInstance c) {
+        battleLosses.add(new Object[]{c, leftFieldController.getOrDefault(c, c.owner)});
         for (Object[] w : List.copyOf(battleWatches)) {
             if (w[0] != c) continue;
             battleWatches.remove(w);
@@ -2135,6 +2150,7 @@ public final class DuelEngine {
                 turnTributesAndDiscards.add(new int[]{state.turnNumber(), d.player(), c.data.isMonster() ? c.data.monster().race().ordinal() : -1, 0});
             }
         runDestructionWatches(happened);
+        runEventWatches(happened);
         // observateurs sans chaîne (Great Dezard, Mucus Yolk) : cartes face recto sur le Terrain, non annulées ; aussi celles
         // qui viennent d'aller du Terrain au Cimetière, pour les observateurs qui le demandent (Different Dimension Gate)
         Set<Integer> justToGrave = new HashSet<>();
@@ -2154,6 +2170,7 @@ public final class DuelEngine {
         Set<String> queued = new HashSet<>();
         for (PendingTrigger t : pendingTriggers) queued.add(t.uid() + ":" + t.key());
         boolean added = false;
+        happening = happened;
         Set<Integer> justToDeck = new HashSet<>();                     // Serpentine Princess : renvoyée dans le Deck
         for (DuelEvent ev : happened) if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.DECK) justToDeck.add(m.uid());
         for (CardInstance c : state.allCards()) {
@@ -2177,6 +2194,7 @@ public final class DuelEngine {
                 added = true;
             }
         }
+        happening = null;
         if (added) {
             recentEvents = happened;
             segoc();
@@ -2374,8 +2392,12 @@ public final class DuelEngine {
     /** Monstres envoyés au Cimetière par une destruction au combat : uid → {incarnation au Cimetière, position au combat}. */
     private final Map<Integer, int[]> battleGraves = new HashMap<>();
 
+    /** {monstre, contrôleur} de chaque monstre détruit au combat ce tour-ci, où qu'il soit maintenant (Human-Wave Tactics). */
+    private final List<Object[]> battleLosses = new ArrayList<>();
+
     private void startTurn(int player) {
         battleKills.clear();
+        battleLosses.clear();
         attackedTargets.clear();
         if (skippedTurns.remove(player)) {                    // « skip your next turn » : l'adversaire rejoue
             events.add(new DuelEvent.TurnSkipped(player));
@@ -3921,6 +3943,10 @@ public final class DuelEngine {
                     .filter(c -> c != null && c.owner == controller && c.zone() == ZoneType.GRAVEYARD).toList();
         }
 
+        @Override public List<CardInstance> battleLossesThisTurn() {
+            return battleLosses.stream().filter(l -> (int) l[1] == controller).map(l -> (CardInstance) l[0]).toList();
+        }
+
         @Override public boolean sentToGraveyardByOpponentThisTurn(CardInstance c) {
             if (c.zone() != ZoneType.GRAVEYARD || c.owner != controller) return false;
             for (int[] s : new int[][]{sentByEffect.get(c.uid), sentFromFieldByEffect.get(c.uid)})
@@ -4229,6 +4255,13 @@ public final class DuelEngine {
         @Override public void atNextDrawPhase(int drawPlayer, String effectKey) {
             silentMutation = true;
             drawPhaseEffects.add(new Object[]{drawPlayer, state.turnNumber(), source, effectKey, controller});
+        }
+
+        @Override public List<DuelEvent> triggerEvents() { return happening != null ? happening : recentEvents; }
+
+        @Override public void watchEvents(int lastTurn, java.util.function.BiPredicate<EffectContext, DuelEvent> onEvent) {
+            silentMutation = true;
+            eventWatches.add(new Object[]{lastTurn, source, controller, onEvent});
         }
 
         @Override public void watchDraws(int player, int lastTurn, java.util.function.BiConsumer<EffectContext, CardInstance> onDraw) {

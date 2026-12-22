@@ -856,16 +856,9 @@ Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitive
 | Excavation (jusqu'au 1er monstre / 4 cartes), rejet au Cimetière, mélange | Monster Gate, Enchanting Fitting Room, Human-Wave Tactics |
 | Lien « ce monstre meurt quand cette carte part » par compteur (`uid + 1`) | Ninjitsu Art of Transformation, Amplifier |
 | Option à la résolution (`chooseOption`), main adverse vue puis défausse | Light of Judgment |
-| Piège Normal gardé face recto jusqu'à la fin de votre prochain tour (`keepOnFieldWithCount` + `atEndOfTurn`) | Dora of Fate |
+| Effet qui attend un événement sans la carte, sans chaîne (`ctx.watchEvents`) | Dora of Fate |
 
-Écarts connus (AST) :
-
-- **Double Coston** : le moteur accepte le Sacrifice unique, mais l'écran de duel du mod ne le propose pas encore (`DuelScreen` compte `tributesRequired`).
-- **King of the Swamp** : substitut seulement pour Polymerization et Fusion Gate (main + Terrain), pas depuis le Cimetière.
-- **Human-Wave Tactics** : un monstre mélangé dans le Deck par Grave Protector n'est plus compté (EDOPro le compte).
-- **Dora of Fate** : reste face recto jusqu'à la fin de votre tour suivant (EDOPro l'envoie tout de suite au Cimetière) ; les dommages sont un déclencheur obligatoire, pas un effet continu.
-- **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
-- **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
+Choix (AST) : **Mazera DeVille** suit le texte, « Pandemonium sur votre côté » (EDOPro regarde n'importe quel côté).
 
 ### Soul of the Duelist — terminée (24j)
 
@@ -899,10 +892,6 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Annulation « ce tour » filtrée (`NEGATE_EFFECTS_THIS_TURN`, comme Skill Drain) | Gorgon's Eye |
 | Protection d'un nom contre le ciblage adverse (`CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT`) | Horus' Servant |
 | Catégorie « effet qui fait piocher » (`drawsCards`, vérifiée par le fuzz) ; pioches d'un maillon défaussées (`discardDrawsOf(link)`, comme `redirectDamage`) | Muko |
-
-Écarts connus (SOD) :
-
-
 
 ### Rise of Destiny — 54/54 (24k)
 
@@ -964,18 +953,10 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 | Attaques supplémentaires selon les Équipements ; déclencheur sur `Equipped` | Armed Samurai - Ben Kei, Gearfried the Swordmaster |
 | Invocation avec 1 seul Sacrifice ; doubles Sacrifices par Attribut | Behemoth, Whirlwind Prodigy, Flame Ruler |
 | Retour à la Standby suivante après une destruction (compteur `phoenix`) | Sacred Phoenix of Nephthys |
-| Fusion par Sacrifices du Terrain (substitut de tous les matériels) | Hex-Sealed Fusion (×3) |
+| Fusion par Sacrifices du Terrain (substitut de tous les matériels), en coût (`FetScriptsE.hexCost`) | Hex-Sealed Fusion (×3) |
 | Surveillance des pioches pendant 3 tours (`watchDraws`) | Deck Devastation Virus |
 | Monstre à ATK la plus haute non affecté par les Magies (garde-fou de récursion) | Pole Position |
 | Patrons Element (FET) | Element Valkyrie, Element Doom |
-
-Écarts connus (FET) :
-
-- **Blast Magician** : le coût retire le minimum de compteurs (ATK/700 arrondi au-dessus), sans choisir un nombre plus grand.
-- **Centrifugal Field** : le propriétaire choisit le monstre à la résolution (pas de ciblage), en Attaque face recto.
-- **Hex-Sealed Fusion** : les Sacrifices sont choisis à la résolution (premier jeu de matériels valide) ; la Fusion n'a pas besoin d'avoir été Invoquée correctement.
-- **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
-- **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
 
 ### The Lost Millennium — 54/54
 
@@ -1072,9 +1053,3 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
 | Payer 1000 LP : annuler l'effet d'une Magie / d'un Piège Normal (`negateEffectFor1000`) | Dark Balter the Terrible, Ryu Senshi |
 | Équiper un monstre adverse, copier ses ATK/DEF (`MrlScripts.absorb/copyEquipped`) | Thousand-Eyes Restrict |
 | Se renvoyer dans l'Extra Deck pour Invoquer l'autre (`swapTo`) | Super Robolady, Super Roboyarou |
-
-Écarts connus (Fusions) :
-
-- **Ojama King** : bloque min(3, zones libres) zones choisies quand il est Invoqué, pas « jusqu'à 3 ».
-- **Canons X-Y-Z** : matériels face verso acceptés ; aucune vérification « ne peut pas être banni ».
-- **Gatling Dragon** : le contrôleur choisit les monstres après le lancer (étape suivante de la résolution).

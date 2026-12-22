@@ -156,11 +156,12 @@ final class FetScriptsF {
         // Spiral Spear Strike — If "Gaia The Fierce Knight", "Swift Gaia the Fierce Knight", or "Gaia the Dragon Champion" you
         // control attacks a Defense Position monster, inflict piercing battle damage to your opponent. If "Gaia the Dragon
         // Champion" inflicts battle damage with this effect: Draw 2 cards, then discard 1 card.
-        // (shortcut: « en Défense » lu à la déclaration d'attaque)
         add(r, new SimpleScript(49328340L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("pierce", EffectType.CONTINUOUS).restriction(RestrictionKind.PIERCING,
                         (ctx, c) -> c.controller() == ctx.controller() && GAIAS.stream().anyMatch(n -> Filters.hasName(c, n))).build(),
                 EffectDefinition.builder("track", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
+                    if (e instanceof DuelEvent.PositionChanged p && ctx.attackTarget() != null && ctx.attackTarget().uid == p.uid())
+                        ctx.setCardCounter(ctx.source(), "def_target", p.position().isDefense() ? ctx.attacker().uid + 1 : 0);
                     if (!(e instanceof DuelEvent.AttackDeclared a)) return;
                     CardInstance t = a.targetUid() < 0 ? null : ctx.state().card(a.targetUid());
                     ctx.setCardCounter(ctx.source(), "def_target", t != null && t.position().isDefense() ? a.attackerUid() + 1 : 0);

@@ -8,6 +8,7 @@ import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts;
+import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.Filters;
@@ -38,22 +39,49 @@ final class FetScriptsE {
     }
 
     /** « You can Tribute Fusion Material Monsters on the field, including this face-up card; Special Summon 1 corresponding
-     *  &lt;attribute&gt; Fusion Monster from your Extra Deck. » (shortcut: Sacrifices faits à la résolution, pas en coût ; s'il y a
-     *  plusieurs jeux de matériels possibles, le premier trouvé est pris) */
+     *  &lt;attribute&gt; Fusion Monster from your Extra Deck. » La Fusion est choisie à la résolution parmi
+     *  celles que les Sacrifices forment (costValue : bits = places dans l'Extra Deck). */
     static SimpleScript hexSealed(long id, Attribute attribute) {
         return SimpleScript.of(id, EffectDefinition.builder("hex", EffectType.IGNITION).specialSummons()
-                .condition(ctx -> faceUp(ctx.source()) && ctx.tributesAllowed() && ctx.canBeTributed(ctx.source())
-                        && !hexOptions(ctx, attribute).isEmpty())
+                .condition(ctx -> faceUp(ctx.source()) && ctx.tributesAllowed() && ctx.canBeTributed(ctx.source()))
+                .cost(hexCost(attribute))
                 .resolve(ctx -> {
-                    List<CardInstance> options = hexOptions(ctx, attribute);
-                    if (options.isEmpty() || !faceUp(ctx.source())) return;
+                    List<CardInstance> extra = ctx.state().player(ctx.controller()).extraDeck();
+                    List<CardInstance> options = extra.stream().filter(f -> (ctx.costValue() >> extra.indexOf(f) & 1) != 0 && ctx.hasAttribute(f, attribute)).toList();
+                    if (options.isEmpty()) return;
                     CardInstance fusion = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
-                    BattlePosition pos = ctx.choosePosition(fusion);
-                    List<CardInstance> mats = hexMaterials(ctx, fusion.data);
-                    if (mats == null) return;
-                    mats.forEach(ctx::tribute);
-                    ctx.specialSummonFromExtra(fusion, pos);
+                    ctx.specialSummonFromExtra(fusion, ctx.choosePosition(fusion));
                 }).build());
+    }
+
+    private static EffectParts.Cost hexCost(Attribute attribute) {
+        return new EffectParts.Cost() {
+            public boolean canPay(EffectContext ctx) { return !hexOptions(ctx, attribute).isEmpty(); }
+            public void pay(EffectContext ctx) { throw new IllegalStateException("choice cost paid without a choice"); }
+            public boolean tributes() { return true; }
+            public EffectParts.CostChoice choice(EffectContext ctx) {
+                List<CardData> fusions = hexOptions(ctx, attribute).stream().map(f -> f.data)
+                        .sorted(java.util.Comparator.comparingInt(MaterialRules::fusionCount)).toList();
+                java.util.Set<CardInstance> cards = new java.util.LinkedHashSet<>(hexMaterials(ctx, fusions.getFirst()));   // un choix valide d'abord
+                for (CardInstance m : ctx.state().player(ctx.controller()).monsters()) if (ctx.canBeTributed(m)) cards.add(m);
+                return new EffectParts.CostChoice("ygocraft.select.tribute", List.copyOf(cards),
+                        MaterialRules.fusionCount(fusions.getFirst()), MaterialRules.fusionCount(fusions.getLast()));
+            }
+            public boolean chosenAllowed(EffectContext ctx, List<CardInstance> chosen) {
+                return chosen.contains(ctx.source()) && hexOptions(ctx, attribute).stream().anyMatch(f -> formed(f, chosen));
+            }
+            public void pay(EffectContext ctx, List<CardInstance> chosen) {
+                List<CardInstance> extra = ctx.state().player(ctx.controller()).extraDeck();
+                int bits = 0;
+                for (CardInstance f : hexOptions(ctx, attribute)) if (formed(f, chosen)) bits |= 1 << extra.indexOf(f);
+                chosen.forEach(ctx::tribute);
+                ctx.setCostValue(bits);
+            }
+        };
+    }
+
+    private static boolean formed(CardInstance fusion, List<CardInstance> mats) {
+        return MaterialRules.fusion(fusion.data, mats.stream().map(c -> c.data).toList());
     }
 
     private static List<CardInstance> hexOptions(EffectContext ctx, Attribute attribute) {
@@ -169,23 +197,22 @@ final class FetScriptsE {
 
         // Centrifugal Field — When a Fusion Monster(s) is destroyed by a card effect and sent to the Graveyard: Its owner targets
         // 1 Fusion Material Monster in their Graveyard that is listed on that Fusion Monster; that player Special Summons that target.
-        // (shortcut: le propriétaire choisit à la résolution, sans ciblage, en Attaque face recto)
-        add(r, new SimpleScript(1801154L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("spin", TRIGGER).specialSummons()
-                        .when((ctx, e) -> ctx.source().zone() == ZoneType.FIELD_ZONE && ctx.source().isFaceUp()
-                                && e instanceof DuelEvent.CardDestroyed d && !d.byBattle() && spun(ctx, d.uid()) != null)
-                        .resolve(ctx -> {
-                            for (DuelEvent e : ctx.recentEvents()) {
-                                if (!(e instanceof DuelEvent.CardDestroyed d) || d.byBattle()) continue;
-                                CardInstance fusion = spun(ctx, d.uid());
-                                if (fusion == null) continue;
-                                int owner = fusion.owner;
-                                List<CardInstance> mats = listedMaterials(ctx, fusion);
-                                if (mats.isEmpty() || ctx.state().player(owner).freeMonsterZone() < 0) continue;
-                                CardInstance m = ctx.select(owner, "ygocraft.select.special_summon", mats, 1, 1).getFirst();
-                                ctx.specialSummon(m, owner, BattlePosition.FACE_UP_ATTACK);
-                            }
-                        }).build())));
+        // (Un déclencheur par Fusion détruite, comme EDOPro ; shortcut: 5 au plus à la fois.)
+        List<EffectDefinition> field = new ArrayList<>(List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build()));
+        for (int i = 0; i < 5; i++) {
+            int n = i;
+            field.add(EffectDefinition.builder("spin" + n, TRIGGER).specialSummons()
+                    .when(EffectParts.TriggerWhen.by((ctx, e) -> ctx.source().zone() == ZoneType.FIELD_ZONE && ctx.source().isFaceUp()
+                                    && e instanceof DuelEvent.CardDestroyed d && spun(ctx).size() > n && spun(ctx).get(n).uid == d.uid(),
+                            (ctx, e) -> spun(ctx).get(n).owner))
+                    .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                    .target(Targeting.exactly(1, (ctx, c) -> spun(ctx).size() > n && listedMaterials(ctx, spun(ctx).get(n)).contains(c)))
+                    .resolve(ctx -> {
+                        CardInstance t = ctx.target(0);
+                        if (ctx.isStillValidTarget(t)) ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
+                    }).build());
+        }
+        add(r, new SimpleScript(1801154L, field));
 
         // The Light / Dark / Earth - Hex-Sealed Fusion — substitut (MaterialRules.substitute, d'après le texte) ; Sacrifice des
         // matériels du Terrain, cette carte comprise : Invoque 1 monstre Fusion LIGHT / DARK / EARTH correspondant.
@@ -213,9 +240,10 @@ final class FetScriptsE {
     }
 
     /** Monstre Fusion détruit par un effet et envoyé au Cimetière (uid de l'événement), sinon null. */
-    private static CardInstance spun(EffectContext ctx, int uid) {
-        CardInstance c = ctx.state().card(uid);
-        return c != null && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION ? c : null;
+    private static List<CardInstance> spun(EffectContext ctx) {
+        return ctx.triggerEvents().stream().filter(e -> e instanceof DuelEvent.CardDestroyed d && !d.byBattle())
+                .map(e -> ctx.state().card(((DuelEvent.CardDestroyed) e).uid()))
+                .filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION).toList();
     }
 
     private static List<CardInstance> listedMaterials(EffectContext ctx, CardInstance fusion) {

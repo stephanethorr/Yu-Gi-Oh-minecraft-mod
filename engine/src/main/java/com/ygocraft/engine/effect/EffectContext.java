@@ -96,6 +96,15 @@ public interface EffectContext {
     boolean faceDownAllowed();
     /** Vos monstres détruits au combat ce tour-ci et toujours dans votre Cimetière. */
     List<CardInstance> myMonstersDestroyedByBattleThisTurn();
+    /** Le lot d'événements qui déclenche (condition, cibles et résolution d'un TRIGGER) : {@link #recentEvents} n'est à jour qu'ensuite. */
+    List<com.ygocraft.engine.event.DuelEvent> triggerEvents();
+    /** Monstres que vous contrôliez, détruits au combat ce tour-ci, où qu'ils soient maintenant (à lire seulement : Human-Wave Tactics). */
+    List<CardInstance> battleLossesThisTurn();
+    /**
+     * Effet qui attend un événement jusqu'à la fin du tour {@code lastTurn}, sans chaîne et sans que la source reste sur le Terrain ;
+     * {@code onEvent} renvoie true quand il a servi (Dora of Fate).
+     */
+    void watchEvents(int lastTurn, java.util.function.BiPredicate<EffectContext, com.ygocraft.engine.event.DuelEvent> onEvent);
     /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
     boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
     /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */

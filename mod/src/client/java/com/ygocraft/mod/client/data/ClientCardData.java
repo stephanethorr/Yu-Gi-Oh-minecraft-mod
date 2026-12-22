@@ -76,6 +76,12 @@ public final class ClientCardData {
         return englishText(id).contains("by Tributing 3 monsters");
     }
 
+    /** Attribut des monstres pour lesquels cette carte vaut 2 Sacrifices (Double Coston, Whirlwind Prodigy…), ou null (le serveur le revérifie). */
+    public static synchronized String doubleTributeFor(long id) {
+        var m = java.util.regex.Pattern.compile("Tribute Summon(?:ing| of) an? (\\w+) monster").matcher(englishText(id));
+        return englishText(id).contains("as 2 Tributes") && m.find() ? m.group(1) : null;
+    }
+
     /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */
     public static synchronized boolean mayTributeOne(long id) {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute");
