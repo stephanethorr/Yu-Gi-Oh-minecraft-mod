@@ -185,7 +185,7 @@ public final class CrvScriptsC {
 
         // Spark Blaster — Equip only to "Elemental HERO Sparkman". During your Main Phase: You can target 1 face-up monster;
         // change the battle position of that target. After you use this effect 3 times, destroy this card.
-        // shortcut: le compteur d'usages n'est pas remis à 0 si la carte change de monstre équipé sans quitter le Terrain.
+        // Le compte continue si la carte change de monstre équipé sans quitter le Terrain (EDOPro).
         CardFilter sparkman = (ctx, c) -> Filters.hasName(c, "Elemental HERO Sparkman");
         add(r, new SimpleScript(97362768L, List.of(MrdScripts.equipActivation(Filters.faceUpMonster().and(sparkman), 0, 0),
                 LobScripts.equipOnlyTo(sparkman),

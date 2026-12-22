@@ -73,7 +73,7 @@ final class FetScriptsC {
         // Blast Magician — Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card resolves.
         // You can remove any number of Spell Counters from this card, then target 1 face-up monster on the field with ATK less
         // than or equal to the number of counters you removed x 700; destroy that target.
-        // (shortcut: retire juste assez de compteurs pour l'ATK de la cible, comme le minimum d'EDOPro)
+        // (Retire juste assez de compteurs pour l'ATK de la cible, comme EDOPro.)
         add(r, new SimpleScript(21051146L, List.of(MfcScripts.spellCounterCharger(),
                 EffectDefinition.builder("blast", EffectType.IGNITION).destroysTargets().threatensMonsters(MonsterThreat.TARGETED_MONSTER)
                         .condition(ctx -> FetScriptsB.faceUp(ctx.source()))

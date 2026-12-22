@@ -856,16 +856,9 @@ Les 101 cartes à effet d'AST ont un script (`AstScriptCoverageTest`). Primitive
 | Excavation (jusqu'au 1er monstre / 4 cartes), rejet au Cimetière, mélange | Monster Gate, Enchanting Fitting Room, Human-Wave Tactics |
 | Lien « ce monstre meurt quand cette carte part » par compteur (`uid + 1`) | Ninjitsu Art of Transformation, Amplifier |
 | Option à la résolution (`chooseOption`), main adverse vue puis défausse | Light of Judgment |
-| Piège Normal gardé face recto jusqu'à la fin de votre prochain tour (`keepOnFieldWithCount` + `atEndOfTurn`) | Dora of Fate |
+| Effet qui attend un événement sans la carte, sans chaîne (`ctx.watchEvents`) | Dora of Fate |
 
-Écarts connus (AST) :
-
-- **Double Coston** : le moteur accepte le Sacrifice unique, mais l'écran de duel du mod ne le propose pas encore (`DuelScreen` compte `tributesRequired`).
-- **King of the Swamp** : substitut seulement pour Polymerization et Fusion Gate (main + Terrain), pas depuis le Cimetière.
-- **Human-Wave Tactics** : un monstre mélangé dans le Deck par Grave Protector n'est plus compté (EDOPro le compte).
-- **Dora of Fate** : reste face recto jusqu'à la fin de votre tour suivant (EDOPro l'envoie tout de suite au Cimetière) ; les dommages sont un déclencheur obligatoire, pas un effet continu.
-- **Mazera DeVille** : « Pandemonium sur votre côté » comme le texte (EDOPro regarde n'importe quel côté).
-- **The Unhappy Girl** : la restriction s'applique dès que l'adversaire a participé au calcul des dommages contre elle (attaque annulée : aucun effet).
+Choix (AST) : **Mazera DeVille** suit le texte, « Pandemonium sur votre côté » (EDOPro regarde n'importe quel côté).
 
 ### Soul of the Duelist — terminée (24j)
 
@@ -899,10 +892,6 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Annulation « ce tour » filtrée (`NEGATE_EFFECTS_THIS_TURN`, comme Skill Drain) | Gorgon's Eye |
 | Protection d'un nom contre le ciblage adverse (`CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT`) | Horus' Servant |
 | Catégorie « effet qui fait piocher » (`drawsCards`, vérifiée par le fuzz) ; pioches d'un maillon défaussées (`discardDrawsOf(link)`, comme `redirectDamage`) | Muko |
-
-Écarts connus (SOD) :
-
-
 
 ### Rise of Destiny — 54/54 (24k)
 
@@ -964,18 +953,10 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 | Attaques supplémentaires selon les Équipements ; déclencheur sur `Equipped` | Armed Samurai - Ben Kei, Gearfried the Swordmaster |
 | Invocation avec 1 seul Sacrifice ; doubles Sacrifices par Attribut | Behemoth, Whirlwind Prodigy, Flame Ruler |
 | Retour à la Standby suivante après une destruction (compteur `phoenix`) | Sacred Phoenix of Nephthys |
-| Fusion par Sacrifices du Terrain (substitut de tous les matériels) | Hex-Sealed Fusion (×3) |
+| Fusion par Sacrifices du Terrain (substitut de tous les matériels), en coût (`FetScriptsE.hexCost`) | Hex-Sealed Fusion (×3) |
 | Surveillance des pioches pendant 3 tours (`watchDraws`) | Deck Devastation Virus |
 | Monstre à ATK la plus haute non affecté par les Magies (garde-fou de récursion) | Pole Position |
 | Patrons Element (FET) | Element Valkyrie, Element Doom |
-
-Écarts connus (FET) :
-
-- **Blast Magician** : le coût retire le minimum de compteurs (ATK/700 arrondi au-dessus), sans choisir un nombre plus grand.
-- **Centrifugal Field** : le propriétaire choisit le monstre à la résolution (pas de ciblage), en Attaque face recto.
-- **Hex-Sealed Fusion** : les Sacrifices sont choisis à la résolution (premier jeu de matériels valide) ; la Fusion n'a pas besoin d'avoir été Invoquée correctement.
-- **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
-- **Spiral Spear Strike** : la défense est lue à la déclaration d'attaque.
 
 ### The Lost Millennium — 54/54
 
@@ -997,9 +978,6 @@ Lot B (`TlmBatchBTest`) :
 | Contrôle jusqu'à la End Phase (`takeControl(…, END_OF_TURN)`) ; cible « qui peut être Invoquée Normalement » (`ctx.canBeNormalSummonedOrSet`) | Brain Control, Reshef the Dark Being (coût : défausser 1 Magie) |
 | Effets annulés d'un monstre détruit par lui au combat (`NEGATE_BATTLE_VICTIMS`) | Ancient Gear Beast |
 
-Écart connu (lot B) : `gearLock` bloque aussi les effets des Magies/Pièges déjà face recto (le texte ne vise que les
-activations de cartes).
-
 Lots C-D (`TlmBatchCTest`, `TlmBatchDTest`) :
 
 | Mécanique | Cartes |
@@ -1014,9 +992,6 @@ Lots C-D (`TlmBatchCTest`, `TlmBatchDTest`) :
 | Monstre renvoyé du Terrain en main : son propriétaire défausse (2 déclencheurs, 1 par propriétaire) | Criosphinx |
 | Pas ciblable par une attaque sous condition (`CANNOT_BE_ATTACKED`) ; 300 par Invocation Flip | Grave Ohja |
 
-Écarts connus (lots C-D) : Criosphinx fait défausser 2 fois si 2 monstres du même joueur reviennent ensemble (1 seule fois en officiel) ; Lone Wolf
-ne protège pas des auras des monstres adverses.
-
 Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 
 | Mécanique | Cartes |
@@ -1025,27 +1000,23 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 | Niveau qui devient N jusqu'à la fin du tour, en main puis Invoqué (`ctx.setLevelThisTurn`) ; dé | Level Conversion Lab |
 | Coût « bannir tout le reste » (`Cost.of`) puis pioche jusqu'à 2 | Card of Sanctity |
 | Piège sur un événement récent (`recentEvents` : destruction au combat, Invocation Spéciale de Fusion / de Jeton) | Hero Signal, Mispolymerization, Token Feastevil |
-| Détruite face verso → dommages à celui qui l'a détruite (`sentToGraveyardByOpponentThisTurn`) | Kozaky's Self-Destruct Button |
+| Détruite face verso → dommages à celui qui l'a détruite (`CardDestroyed` + `destroyedBy`) | Kozaky's Self-Destruct Button |
 | Équipement qui retient son monstre (`setCardCounter` → `previousCardCounter`) et brûle à sa mort au combat | Nitro Unit |
 | Bonus si tous les exemplaires sont dans la même position (`scalingAura`) | Batteryman AA |
 | ATK d'origine = Cimetière × 1000 (`originalStats`) ; relance en bannissant un autre du Cimetière (coût `banishableGraveyardMonsters`) | King of the Skull Servants |
 | Magie Continue liée à 1 monstre (`RdsScriptsE.bind/bound`), détruite quand il part | Impenetrable Formation |
 | Attributs en plus (`ALSO_BASIC_ATTRIBUTES`, lu par `ctx.hasAttribute` : tout test d'Attribut doit passer par lui) | Elemental Mistress Doriado |
-| Pioche adverse surveillée (`ctx.watchDraws`) | Grave Lure, Pikeru's Second Sight |
-| Face verso, annule la Magie qui le cible seul et se retourne (`FACE_DOWN_NEGATES_TARGETING_SPELL`, lu face verso) | Mid Shield Gardna |
+| Pioche adverse surveillée (`ctx.watchDraws`) ; carte face recto dans le Deck (`ctx.turnFaceUpInDeck`) | Grave Lure, Pikeru's Second Sight |
+| Face verso, annule la Magie qui le cible seul et se retourne (`FACE_DOWN_NEGATES_TARGETING_SPELL`, décidé à l'activation de la Magie) | Mid Shield Gardna |
 | Mélange des monstres face verso (`shuffleFaceDownMonsters`) | Shifting Shadows |
 | Banni face recto → revient en End Phase (`atEndPhase`) | D.D. Survivor |
-
-Écarts connus (lots E-I) : Grave Lure montre la carte puis mélange (sa
-place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
-Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.
 
 ### Cybernetic Revolution — 52/52 (24n)
 
 | Mécanique | Cartes |
 |---|---|
 | Invocation Spéciale depuis la main sous condition (`handSpecialSummon`) | Cyber Dragon, Elemental HERO Bubbleman |
-| « Main vide » (`CrvScriptsA.emptyHand`) : aura, restriction `CANNOT_BE_ACTIVATED`, condition d'activation | Cybernetic Cyclopean, Mechanical Hound, Fire Darts, Magical Explosion |
+| « Main vide » (`CrvScriptsA.emptyHand`) : aura, restriction `CARD_CANNOT_BE_ACTIVATED`, condition d'activation | Cybernetic Cyclopean, Mechanical Hound, Fire Darts, Magical Explosion |
 | Déclencheur au début de la Draw Phase, avant la pioche normale (`PhaseChanged(DRAW)`) | Cyber Archfiend |
 | Coût `payLp` + bannissement de masse (face recto seulement sur le Terrain) | System Down |
 | Sacrifice d'un Attribut en coût (`CrvScriptsB.tributeAttribute`, voit le monstre avant : `setCostValue` / marque exclue par `previousCardCounter`) | Spiritual Arts ×4 (Kurogane, Aoi, Kurenai, Miyabi) |
@@ -1062,22 +1033,13 @@ Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement
 | Défense en fin de Battle Phase + position figée (`PsvScripts.restAfterAttacking`) | Goblin Elite Attack Force, Indomitable Fighter Lei Lei |
 | Pièges depuis la main quand il est la cible d'une attaque adverse (`TRAPS_FROM_HAND_WHEN_ATTACKED`) | Jetroid |
 | Dommages de combat renvoyés pour ce combat (`ctx.reflectBattleDamageThisBattle`) ; pile ou face à chaque attaque sur un défenseur | Dimension Wall, Prepare to Strike Back |
-| « Pose exactement 1 monstre » (`PsvScripts.justSetByOpponent`, aucune `SpellTrapSet`) + `destroyAndBanish` | D.D. Trap Hole |
+| 1 seul monstre Posé, retourné (`ctx.turnedFaceDownBy`) ou Invoqué face verso par l'adversaire (`CrvScriptsD.justHidden`) + `destroyAndBanish` | D.D. Trap Hole |
 | Compteurs visibles (`CrvScriptsE.COUNTER` = `shown_counter`, « Compteurs : N ») ; coût au nombre variable (`Cost.chooseCount`) ; exactement N cibles (`withSetRule`, `isSatisfiable` teste les tailles min..max) | B.E.S. Crystal Core, Dark Catapulter |
 | Aura sur un Type si tous les exemplaires partagent une position (chaque exemplaire applique la sienne, comme EDOPro) ; ATK = bannis × 1000 | Batteryman C, Tyranno Infinity |
 | `DESTROYED_UNLESS` sans « Kozaky » face recto + dommages au contrôleur d'avant (`controllerWhenItLeftTheField`) | Giant Kozaky |
 | Unions (`MfcScripts.union`, `MfcScripts.unionPositionChange`) | Doitsu, Protective Soul Ailin |
 | Invocation par Sacrifice → Invoque autant de « Des Frog » que de T.A.D.P.O.L.E. ; recherche de toutes les copies ; pioche si face recto (sauf retournée par l'attaque puis détruite : `PositionChanged` récent) | Des Frog, T.A.D.P.O.L.E., Poison Draw Frog |
 | Recruteur par filtre (`MrlScripts.recruiter(id, filtre)`) ; défausse d'une Magie → monstre banni ciblé ; regarder une carte face verso (`selectRevealed`) | UFOroid, D.D.M., Patroid |
-
-Écart connu (lot A) : Mechanical Hound bloque aussi les effets des Magies adverses face recto (comme `CANNOT_BE_ACTIVATED`
-partout), pas seulement leur activation. Lot B : Kurogane n'est pas activable avec 5 monstres et seulement des cibles qui
-demandent la zone libérée par le Sacrifice (rare). Lot C : le compteur d'usages de Spark Blaster n'est pas remis à 0 si elle
-change de monstre sans quitter le Terrain (rare). Lot D : D.D. Trap Hole ne répond qu'à une Pose normale (pas à un
-monstre remis face verso ni à une Invocation Spéciale face verso, que EDOPro accepte) ; Jetroid ouvre les Pièges de la main
-pendant tout le Battle Step de l'attaque (EDOPro : seulement la chaîne qui répond à la désignation) ; Dimension Wall ne survit
-pas à une attaque rejouée. Lot E : Des Frog demande une
-seule position pour toutes les grenouilles Invoquées.
 
 ### Fusions à effet oubliées (case 23) — 20/20
 
@@ -1091,12 +1053,6 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
 | Payer 1000 LP : annuler l'effet d'une Magie / d'un Piège Normal (`negateEffectFor1000`) | Dark Balter the Terrible, Ryu Senshi |
 | Équiper un monstre adverse, copier ses ATK/DEF (`MrlScripts.absorb/copyEquipped`) | Thousand-Eyes Restrict |
 | Se renvoyer dans l'Extra Deck pour Invoquer l'autre (`swapTo`) | Super Robolady, Super Roboyarou |
-
-Écarts connus (Fusions) :
-
-- **Ojama King** : bloque min(3, zones libres) zones choisies quand il est Invoqué, pas « jusqu'à 3 ».
-- **Canons X-Y-Z** : matériels face verso acceptés ; aucune vérification « ne peut pas être banni ».
-- **Gatling Dragon** : le contrôleur choisit les monstres après le lancer (étape suivante de la résolution).
 
 ## Produits spéciaux : Starter Deck Kaiba (SDK) et Yugi (SDY)
 

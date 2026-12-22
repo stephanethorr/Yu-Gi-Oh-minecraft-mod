@@ -328,7 +328,7 @@ public final class EffectParts {
         CANNOT_BE_DESTROYED_BY_BATTLE,
         /** … ne sont pas détruites au combat une fois par tour (Gyroid) */
         ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE,
-        /** son contrôleur peut activer des Pièges de sa main quand le monstre concerné (face recto) est la cible d'une attaque adverse (Jetroid) */
+        /** son contrôleur peut activer des Pièges de sa main quand le monstre concerné (face recto) est la cible d'une attaque adverse, dans la chaîne qui y répond (Jetroid) */
         TRAPS_FROM_HAND_WHEN_ATTACKED,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,

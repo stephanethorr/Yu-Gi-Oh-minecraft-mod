@@ -83,6 +83,8 @@ public interface EffectContext {
     CardInstance shuffleIntoDeckOf(CardInstance c, int player);
     /** Comme {@link #shuffleIntoDeckOf}, mais la carte est face recto dans le Deck (Parasite Paracide ; EDOPro : ReverseInDeck). */
     CardInstance shuffleFaceUpIntoDeckOf(CardInstance c, int player);
+    /** Retourne face recto une carte du Deck, sans la déplacer : visible des deux joueurs jusqu'à ce qu'elle quitte le Deck (Grave Lure). */
+    void turnFaceUpInDeck(CardInstance c);
     /** La carte source (un monstre) devient une Carte d'Équipement, dans VOTRE zone Magie/Piège, équipée à {@code holder}. */
     boolean equipSelfTo(CardInstance holder);
     /**
@@ -94,6 +96,15 @@ public interface EffectContext {
     boolean faceDownAllowed();
     /** Vos monstres détruits au combat ce tour-ci et toujours dans votre Cimetière. */
     List<CardInstance> myMonstersDestroyedByBattleThisTurn();
+    /** Le lot d'événements qui déclenche (condition, cibles et résolution d'un TRIGGER) : {@link #recentEvents} n'est à jour qu'ensuite. */
+    List<com.ygocraft.engine.event.DuelEvent> triggerEvents();
+    /** Monstres que vous contrôliez, détruits au combat ce tour-ci, où qu'ils soient maintenant (à lire seulement : Human-Wave Tactics). */
+    List<CardInstance> battleLossesThisTurn();
+    /**
+     * Effet qui attend un événement jusqu'à la fin du tour {@code lastTurn}, sans chaîne et sans que la source reste sur le Terrain ;
+     * {@code onEvent} renvoie true quand il a servi (Dora of Fate).
+     */
+    void watchEvents(int lastTurn, java.util.function.BiPredicate<EffectContext, com.ygocraft.engine.event.DuelEvent> onEvent);
     /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
     boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
     /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */
@@ -642,6 +653,9 @@ public interface EffectContext {
 
     /** Joueur dont la carte a détruit {@code c} (effet ou combat) ; détruite par une règle : son contrôleur (Balloon Lizard). */
     int destroyedBy(CardInstance c);
+
+    /** Joueur dont l'effet a retourné face verso ce monstre (encore face verso), ou -1 (D.D. Trap Hole). */
+    int turnedFaceDownBy(CardInstance c);
 
     /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
     void skipNormalDraw();

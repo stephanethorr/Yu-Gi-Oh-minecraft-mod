@@ -131,7 +131,7 @@ public final class AstScriptsK {
 
     /** Vos monstres Normaux de Niveau 2 ou moins détruits au combat pendant ce tour. */
     private static List<CardInstance> fallenSmall(EffectContext ctx) {
-        return ctx.myMonstersDestroyedByBattleThisTurn().stream().filter(c -> c.data.isNormalMonster() && c.data.monster().level() <= 2).toList();
+        return ctx.battleLossesThisTurn().stream().filter(c -> c.data.isNormalMonster() && c.data.monster().level() <= 2).toList();
     }
 
     private static boolean ninja(EffectContext ctx, CardInstance c) {

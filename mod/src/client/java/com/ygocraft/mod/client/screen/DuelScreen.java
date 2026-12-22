@@ -1055,6 +1055,9 @@ public final class DuelScreen extends Screen {
         CardView card = duel.card(handUid);
         int min = card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
                 : card != null && !card.hidden() && ClientCardData.mayTributeOne(card.cardId()) ? Math.min(1, tributes) : tributes;
+        CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
+        if (min == 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
+                && summoned.attribute().equalsIgnoreCase(ClientCardData.doubleTributeFor(c.cardId())))) min = 1;   // Double Coston
         beginPick(mine, min, maxTributes(card, tributes), chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
                 : new Action.NormalSummon(handUid, chosen, zone)), Mode.TRIBUTES);
     }

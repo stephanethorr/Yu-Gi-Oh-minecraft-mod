@@ -141,6 +141,8 @@ class CardTextAuditTest {
         Map<Long, String> out = new LinkedHashMap<>();
         Pattern constant = Pattern.compile("\\b([A-Z][A-Z0-9_]+)\\s*=\\s*$");
         for (String src : sources) {
+            String scope = src + "\n" + all;                    // aide du même fichier d'abord
+            Map<String, String> found = new java.util.HashMap<>();
             Matcher m = ID.matcher(src);
             List<Integer> spots = new ArrayList<>();
             List<Long> ids = new ArrayList<>();
@@ -163,34 +165,36 @@ class CardTextAuditTest {
                     }
                     block = sb.toString();
                 }
-                out.merge(ids.get(i), block + expandHelpers(block, src + "\n" + all, 3), String::concat);   // aide du même fichier d'abord
+                out.merge(ids.get(i), block + expandHelpers(block, scope, 3, found), String::concat);
             }
         }
         return out;
     }
 
     /** Ajoute le corps des aides appelées par le code (récursivement), pour lire « destroyIfValid » comme une destruction. */
-    private static String expandHelpers(String code, String all, int depth) {
+    private static String expandHelpers(String code, String all, int depth, Map<String, String> found) {   // found : recherches déjà faites (« all » est énorme)
         if (depth == 0) return "";
         StringBuilder sb = new StringBuilder();
         Matcher constant = Pattern.compile("\\b([A-Z][A-Z0-9_]{2,})\\b").matcher(code);   // jetons, montants nommés
         java.util.Set<String> consts = new java.util.HashSet<>();
         while (constant.find()) {
             if (!consts.add(constant.group(1))) continue;
-            Matcher decl = Pattern.compile("\\b" + constant.group(1) + "\\s*=[^;]*;").matcher(all);
-            if (decl.find()) sb.append('\n').append(decl.group());
+            sb.append(found.computeIfAbsent(constant.group(1), k -> {
+                Matcher decl = Pattern.compile("\\b" + k + "\\s*=[^;]*;").matcher(all);
+                return decl.find() ? "\n" + decl.group() : "";
+            }));
         }
         Matcher call = Pattern.compile("\\b([a-z]\\w*)\\(|::([a-z]\\w*)").matcher(code);
         java.util.Set<String> seen = new java.util.HashSet<>();
         while (call.find()) {
             String name = call.group(1) != null ? call.group(1) : call.group(2);
             if (!seen.add(name)) continue;
-            Matcher def = Pattern.compile("static [\\w<>\\[\\], .?]*\\b" + name + "\\(").matcher(all);
-            if (!def.find()) continue;
-            int bodyEnd = all.indexOf("\n    }", def.start());
-            if (bodyEnd < 0) continue;
-            String body = all.substring(def.start(), bodyEnd);
-            sb.append('\n').append(body).append(expandHelpers(body, all, depth - 1));
+            String body = found.computeIfAbsent(name + "(", k -> {
+                Matcher def = Pattern.compile("static [\\w<>\\[\\], .?]*\\b" + name + "\\(").matcher(all);
+                int bodyEnd = def.find() ? all.indexOf("\n    }", def.start()) : -1;
+                return bodyEnd < 0 ? "" : all.substring(def.start(), bodyEnd);
+            });
+            if (!body.isEmpty()) sb.append('\n').append(body).append(expandHelpers(body, all, depth - 1, found));
         }
         return sb.toString();
     }

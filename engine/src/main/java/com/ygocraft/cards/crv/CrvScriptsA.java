@@ -89,7 +89,7 @@ final class CrvScriptsA {
 
         // Mechanical Hound — While you have no cards in your hand, your opponent cannot activate Spell Cards.
         add(r, SimpleScript.of(22512237L, EffectDefinition.builder("hound", EffectType.CONTINUOUS)
-                .restriction(RestrictionKind.CANNOT_BE_ACTIVATED, (ctx, c) -> c.data.isSpell() && c.controller() == ctx.opponent()
+                .restriction(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, (ctx, c) -> c.data.isSpell() && c.controller() == ctx.opponent()
                         && emptyHand(ctx)).build()));
 
         // Cyber Archfiend — At the beginning of your Draw Phase, if you have no cards in your hand, draw 1 more card in

@@ -71,33 +71,22 @@ public final class AstScriptsM {
                 }).build()));
 
         // Dora of Fate — Only during your opponent's turn. Select 1 face-up monster your opponent controls. When you Normal Summon a
-        // monster 1 Level lower than it during your next turn, inflict damage equal to its Level x 500. (La carte reste sur le Terrain
-        // jusqu'à la fin de ce tour, puis va au Cimetière : EDOPro enregistre l'effet sans la garder.)
-        add(r, new SimpleScript(67464807L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .condition(ctx -> ctx.state().turnPlayer() == ctx.opponent())
-                        .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> ctx.level(c) > 1)))
-                        .resolve(ctx -> {
-                            CardInstance t = ctx.target(0);
-                            if (!ctx.source().zone().isOnField() || !ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.level(t) <= 1) return;
-                            ctx.setCardCounter(ctx.source(), "lv", ctx.level(t));
-                            ctx.keepOnFieldWithCount(ctx.source(), 1);
-                            ctx.atEndOfTurn(ctx.state().turnNumber() + 1, end -> {
-                                if (ctx.source().zone().isOnField()) end.sendToGraveyard(ctx.source());
-                            });
-                        }).build(),
-                EffectDefinition.builder("doom", EffectType.TRIGGER).inflictsDamage(DamageThreat.OPPONENT)
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && ctx.source().zone().isOnField() && ctx.source().isFaceUp()
-                                && ctx.cardCounter(ctx.source(), "lv") > 0 && s.player() == ctx.controller() && ctx.state().turnPlayer() == ctx.controller()
-                                && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)
-                                && ctx.state().card(s.uid()) != null && ctx.level(ctx.state().card(s.uid())) == ctx.cardCounter(ctx.source(), "lv") - 1)
-                        .resolve(ctx -> {
-                            int lv = ctx.cardCounter(ctx.source(), "lv");
-                            if (lv <= 0) return;
-                            ctx.setCardCounter(ctx.source(), "lv", 0);
-                            ctx.inflictDamage(ctx.opponent(), lv * 500);
-                            if (ctx.source().zone().isOnField()) ctx.sendToGraveyard(ctx.source());
-                        }).build())));
+        // monster 1 Level lower than it during your next turn, inflict damage equal to its Level x 500. (Sans chaîne, comme EDOPro.)
+        add(r, SimpleScript.of(67464807L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> ctx.state().turnPlayer() == ctx.opponent())
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and((ctx, c) -> ctx.level(c) > 1)))
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || ctx.level(t) <= 1) return;
+                    int lv = ctx.level(t);
+                    ctx.watchEvents(ctx.state().turnNumber() + 1, (c2, e) -> {
+                        if (!(e instanceof DuelEvent.Summoned s) || s.player() != c2.controller() || c2.state().turnPlayer() != c2.controller()
+                                || s.type() != SummonType.NORMAL && s.type() != SummonType.TRIBUTE
+                                || c2.state().card(s.uid()) == null || c2.level(c2.state().card(s.uid())) != lv - 1) return false;
+                        c2.inflictDamage(c2.opponent(), lv * 500);
+                        return true;
+                    });
+                }).build()));
     }
 
     private static boolean ownedGraveyardCard(EffectContext ctx, int uid) {

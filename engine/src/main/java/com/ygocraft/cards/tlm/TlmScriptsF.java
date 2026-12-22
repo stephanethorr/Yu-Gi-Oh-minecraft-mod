@@ -82,16 +82,11 @@ final class TlmScriptsF {
                 }).build()));
 
         // Kozaky's Self-Destruct Button — Inflict 1000 damage to the player who destroyed this Set card.
-        // shortcut: seule la destruction envoyée au Cimetière est vue ; « détruite par » = par un effet adverse, sinon par vous.
         add(r, SimpleScript.of(21908319L, EffectDefinition.builder("button", EffectType.TRIGGER)
                 .inflictsDamage(EffectParts.DamageThreat.BOTH)
-                .when((ctx, e) -> {
-                    CardInstance self = ctx.source();
-                    return e instanceof DuelEvent.CardMoved m && m.uid() == self.uid && m.to() == ZoneType.GRAVEYARD
-                            && m.from() == ZoneType.SPELL_TRAP_ZONE && self.zone() == ZoneType.GRAVEYARD
-                            && ctx.destroyedOnFieldThisTurn(self) && !ctx.wasFaceUpWhenItLeftTheField(self);
-                })
-                .resolve(ctx -> ctx.inflictDamage(ctx.sentToGraveyardByOpponentThisTurn(ctx.source()) ? ctx.opponent() : ctx.controller(), 1000))
+                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
+                        && !ctx.source().zone().isOnField() && !ctx.wasFaceUpWhenItLeftTheField(ctx.source()))
+                .resolve(ctx -> ctx.inflictDamage(ctx.destroyedBy(ctx.source()), 1000))
                 .build()));
 
         // Nitro Unit — Equip only to a monster on your opponent's side of the field. When the equipped monster is destroyed by

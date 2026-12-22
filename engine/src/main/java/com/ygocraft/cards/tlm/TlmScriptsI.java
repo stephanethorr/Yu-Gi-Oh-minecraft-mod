@@ -37,7 +37,7 @@ final class TlmScriptsI {
 
         // Mid Shield Gardna — Once per turn, you can flip this card into face-down Defense Position. Negate the activation of any
         // Spell Card that targets this 1 face-down monster. At that time, flip this card into face-up Defense Position.
-        // shortcut: annulée quand la Magie se résout (EDOPro : dès son activation) ; même résultat sauf si Gardna change entre-temps.
+        // shortcut: décidé à l'activation de la Magie, sans maillon visible (EDOPro : effet rapide obligatoire en chaîne).
         add(r, new SimpleScript(75487237L, List.of(TlmScriptsA.hide(),
                 EffectDefinition.builder("shield", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.FACE_DOWN_NEGATES_TARGETING_SPELL, Filters.self()).build())));

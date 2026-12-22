@@ -600,6 +600,7 @@
   "ygocraft.ui.marker.blocked_zones": "Blocked Monster Zones: %s",
   "ygocraft.select.declare_name": "Declare a card name",
   "ygocraft.select.block_zone": "Choose a Monster Zone to block",
+  "ygocraft.select.block_another_zone": "Block another Monster Zone?",
   "ygocraft.option.pay_2000": "Pay 2000 LP",
   "ygocraft.duel.error.prohibited": "Prohibition: this card cannot be used.",
   "ygocraft.option.zone.mine.1": "Your Monster Zone 1",
