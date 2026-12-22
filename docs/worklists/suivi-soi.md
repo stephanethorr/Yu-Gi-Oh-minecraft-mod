@@ -18,6 +18,9 @@
 EEN et SDK/SDY sont déjà intégrées. Doublons retirés au profit des versions de `main` : `UNAFFECTED_BY_TRAPS`, Fusions sans substitut,
 audit de texte accéléré.
 
+Deux vieux bugs trouvés par le fuzz en équipes et corrigés (aucun ne vient de SOI) : Bait Doll copiée par Serial Spell laissait un double dans
+le Deck (`DuelState.move`) ; Sacrifier un leurre de Magical Hats plantait (`recordTribute`).
+
 À cocher par l'agent chef : case 24p de `ROADMAP.md`.
 
 Pas vérifié en jeu : l'interface (boutons d'Invocation Spéciale, Sacrifice du Castle) compile en CI mais n'a pas été essayée à la main.

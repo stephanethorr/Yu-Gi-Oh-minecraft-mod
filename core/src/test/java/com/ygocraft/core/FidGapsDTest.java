@@ -131,6 +131,22 @@ class FidGapsDTest {
     }
 
     @Test
+    void magicalHatsDecoyCanBeTributed() {
+        RealDuel d = new RealDuel();
+        CardInstance axe = d.hand("Axe of Despair", 0), wall = d.monster("Mystical Elf", 1), typhoon = d.hand("Mystical Space Typhoon", 1);
+        d.advanceTo(1, Phase.MAIN1);
+        d.activate(0, axe, wall);
+        d.settle();
+        hatsResolved(d);
+        d.activate(1, typhoon, axe);
+        PgdBatchDTest.fire(d, axe, "return");
+        CardInstance hat = d.e.state().player(0).monsters().stream().filter(CardInstance::isDisguised).findFirst().orElseThrow();
+        d.ok(0, new Action.Select(List.of(hat.uid)));
+        d.passAll();
+        assertEquals(1, d.where(0, ZoneType.DECK, x -> x.data.name().equals("Axe of Despair")).size());
+    }
+
+    @Test
     void magicalHatsCardsHaveNoAttributeTypeOrLevelAndAreRevealed() {
         RealDuel d = new RealDuel();
         CardInstance pot = hatsResolved(d);

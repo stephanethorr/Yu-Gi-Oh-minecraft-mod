@@ -135,6 +135,7 @@ public final class DuelState {
     }
 
     private CardInstance move(CardInstance c, ZoneType to, int controller, int sequence, int home) {
+        if (byUid.get(c.uid) != c) return c;                  // déjà partie dans le Deck (Bait Doll résolue 2 fois par Serial Spell) : pas de double
         detach(c);
         if (c.isToken() && to != ZoneType.MONSTER_ZONE) {     // un Jeton qui quitte le Terrain cesse d'exister
             byUid.remove(c.uid);

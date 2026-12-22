@@ -2913,7 +2913,7 @@ public final class DuelEngine {
     private void recordTribute(CardInstance c, int player) {
         if (c == null || !c.data.isMonster()) return;
         MonsterRace race = c.zone() == ZoneType.MONSTER_ZONE ? raceOf(c) : c.data.monster().race();
-        turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), 1});
+        turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race == null ? -1 : race.ordinal(), 1});   // sans Type : leurre de Magical Hats
     }
 
     /** Effets différés de CE tour (After the Struggle, Super Rejuvenation) : appliqués une seule fois, sans chaîne. */

@@ -124,6 +124,21 @@ class RdsBatchGTest {
     }
 
     @Test
+    void baitDollCopiedBySerialSpellIsShuffledOnlyOnce() {
+        RealDuel d = new RealDuel();
+        CardInstance doll = d.hand("Bait Doll", 0), serial = d.hand("Serial Spell", 0), set = d.setCard("Pot of Greed", 1);
+        d.advanceTo(1, Phase.MAIN1);
+        int total = d.e.state().allCards().size();
+        d.activate(0, doll, set);
+        for (int i = 0; i < 5 && d.offer(0, serial).isEmpty() && d.decision() instanceof PendingDecision.RespondWindow w; i++)
+            d.ok(w.player(), new Action.Pass());
+        d.activate(0, serial);
+        d.settle();
+        assertEquals(1, d.where(0, ZoneType.DECK, c -> c.data.name().equals("Bait Doll")).size());
+        assertEquals(total, d.e.state().allCards().size());
+    }
+
+    @Test
     void harpiesHuntingGroundMakesTheSummonerDestroyASpellOrTrap() {
         RealDuel d = new RealDuel();
         CardInstance ground = d.hand("Harpies' Hunting Ground", 0);
