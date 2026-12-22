@@ -170,7 +170,7 @@ final class SpecialScriptsA {
                         .resolve(ctx -> { if (ctx.source().zone().isOnField() && ctx.source().isFaceUp()) ctx.normalSummonNow(); }).build())));
     }
 
-    private static SimpleScript equip(long id, Attribute a) {
+    static SimpleScript equip(long id, Attribute a) {
         EffectParts.CardFilter bearer = Filters.faceUpMonster().and((ctx, c) -> ctx.hasAttribute(c, a));
         return new SimpleScript(id, List.of(MrdScripts.equipActivation(bearer, 400, -200), LobScripts.equipOnlyTo(bearer)));
     }

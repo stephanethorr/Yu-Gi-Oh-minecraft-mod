@@ -589,6 +589,7 @@
   "ygocraft.ui.marker.borrowed_tribute": "Son adversaire doit Sacrifier ce monstre en premier ce tour",
   "ygocraft.select.normal_summon": "Choisissez le monstre à Invoquer Normalement ou à Poser",
   "ygocraft.select.opponent_hand": "Choisissez la carte de la main adverse à regarder",
+  "ygocraft.select.opponent_set": "Choisissez la carte Posée de l'adversaire à regarder",
   "ygocraft.ui.action.activate.offering": "Invoquer",
   "ygocraft.select.summon_or_set": "Invoquer ou Poser ce monstre ?",
   "ygocraft.ui.marker.direct_attack": "Peut attaquer directement les LP adverses",

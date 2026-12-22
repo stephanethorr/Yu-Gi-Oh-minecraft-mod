@@ -50,7 +50,8 @@ public final class SealedBoosters {
             new Bundled("ygocraft:soi_classic", "Shadow of Infinity"),
             new Bundled("ygocraft:dds_special", "Yu-Gi-Oh! Dark Duel Stories promotional cards"),
             new Bundled("ygocraft:sdk_special", "Starter Deck: Kaiba"),
-            new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"));
+            new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"),
+            new Bundled("ygocraft:tp1_special", "Tournament Pack: 1st Season"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

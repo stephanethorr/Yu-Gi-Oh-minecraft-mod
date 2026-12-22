@@ -253,12 +253,12 @@ public final class LobScripts {
                 .condition(cond).target(targeting).resolve(res).build());
     }
 
-    private static SimpleScript burn(long id, int amount) {
+    public static SimpleScript burn(long id, int amount) {
         return spell(id, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.inflictDamage(ctx.opponent(), amount))
                 .inflictsDamage("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.OPPONENT);
     }
 
-    private static SimpleScript heal(long id, int amount) {
+    public static SimpleScript heal(long id, int amount) {
         return spell(id, Condition.ALWAYS, Targeting.NONE, ctx -> ctx.gainLifePoints(ctx.controller(), amount))
                 .recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER);
     }

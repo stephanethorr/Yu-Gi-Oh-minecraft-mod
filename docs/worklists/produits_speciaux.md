@@ -8,9 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2002-03-19 | DDS | Yu-Gi-Oh! Dark Duel Stories promotional cards | 6 | 5 | Acid Trap Hole, Blue-Eyes White Dragon, Dark Magician, Salamandra, Seiyaryu |
-| 2002-09-01 | TP1 | Tournament Pack: 1st Season | 30 | 30 | Axe Raider, Bean Soldier, Beastking of the Swamps, Blue Medicine, Burning Spear… |
-| 2002-09-16 | SRL | Spell Ruler | 104 | 0 |  |
 | 2002-10-01 | TP2 | Tournament Pack: 2nd Season | 30 | 30 | Beautiful Headhuntress, Call of the Grave, Crawling Dragon #2, Dancing Elf, Dharma Cannon… |
 | 2002-10-04 | BPT | Booster Pack Collectors Tins 2002 | 6 | 3 | Dark Magician, Red-Eyes Black Dragon, Summoned Skull |
 | 2002-10-15 | EDS | Yu-Gi-Oh! The Eternal Duelist Soul promotional cards | 3 | 3 | Exchange, Graceful Dice, Skull Dice |

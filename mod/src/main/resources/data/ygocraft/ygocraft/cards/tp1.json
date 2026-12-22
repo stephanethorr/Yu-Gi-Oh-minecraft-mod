@@ -1,0 +1,689 @@
+{
+  "format": 1,
+  "set": "TP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 7359741,
+      "set_number": "TP1-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mechanicalchaser",
+        "fr": "Chasseur Mécanique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1850,
+      "def": 800,
+      "text": {
+        "en": "A hunter that relentlessly pursues its target by order of the Machine King.",
+        "fr": "Aux ordres du Roi des Machines, ce chasseur poursuit implacablement sa cible."
+      },
+      "image": {
+        "id": 7359741
+      }
+    },
+    {
+      "id": 48305365,
+      "set_number": "TP1-002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Axe Raider",
+        "fr": "Axe Raider"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1150,
+      "text": {
+        "en": "An axe-wielding monster of tremendous strength and agility.",
+        "fr": "Ce monstre extrêmement fort et agile est armé d'une hache."
+      },
+      "image": {
+        "id": 48305365
+      }
+    },
+    {
+      "id": 95144193,
+      "set_number": "TP1-003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kwagar Hercules",
+        "fr": "Hercule Kwagar"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        60802233,
+        52584282
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 6,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "\"Kuwagata α\" + \"Hercules Beetle\"",
+        "fr": "\"Kuwagata α\" + \"Scarabée Hercule\""
+      },
+      "image": {
+        "id": 95144193
+      }
+    },
+    {
+      "id": 76775123,
+      "set_number": "TP1-004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Patrol Robo",
+        "fr": "Robot Patrouilleur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1100,
+      "def": 900,
+      "text": {
+        "en": "During your Standby Phase, you can look at 1 face-down card that's been Set by your opponent as long as this card remains face-up on the field.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, durant votre Standby Phase, vous pouvez regarder 1 carte Posée sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 76775123
+      }
+    },
+    {
+      "id": 43487744,
+      "set_number": "TP1-005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "White Hole",
+        "fr": "Trappe Blanche"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent activates \"Dark Hole\": Monsters you control cannot be destroyed by that \"Dark Hole's\" effect.",
+        "fr": "Lorsque votre adversaire active \"Trou Noir\" : les monstres que vous contrôlez ne peuvent pas être détruits par l'effet de ce \"Trou Noir\"."
+      },
+      "image": {
+        "id": 43487744
+      }
+    },
+    {
+      "id": 39897277,
+      "set_number": "TP1-006",
+      "rarity": "rare",
+      "name": {
+        "en": "Elf's Light",
+        "fr": "Lumière de l'Elfe"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A LIGHT monster equipped with this card increases its ATK by 400 points and decreases its DEF by 200 points.",
+        "fr": "Un monstre LUMIÈRE équipé de cette carte augmente son ATK de 400 points et diminue sa DEF de 200 points."
+      },
+      "image": {
+        "id": 39897277
+      }
+    },
+    {
+      "id": 2370081,
+      "set_number": "TP1-007",
+      "rarity": "rare",
+      "name": {
+        "en": "Steel Shell",
+        "fr": "Carapace d'Acier"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A WATER monster equipped with this card increases its ATK by 400 points and decreases its DEF by 200 points.",
+        "fr": "Un monstre EAU équipé de cette carte augmente son ATK de 400 points et diminue sa DEF de 200 points."
+      },
+      "image": {
+        "id": 2370081
+      }
+    },
+    {
+      "id": 20871001,
+      "set_number": "TP1-008",
+      "rarity": "rare",
+      "name": {
+        "en": "Blue Medicine",
+        "fr": "Médicament Bleu"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 400 points.",
+        "fr": "Augmente vos Life Points de 400 points."
+      },
+      "image": {
+        "id": 20871001
+      }
+    },
+    {
+      "id": 56260110,
+      "set_number": "TP1-009",
+      "rarity": "rare",
+      "name": {
+        "en": "Raimei",
+        "fr": "Raimei"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Decrease your opponent's Life Points by 300 points.",
+        "fr": "Inflige 300 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 56260110
+      }
+    },
+    {
+      "id": 18937875,
+      "set_number": "TP1-010",
+      "rarity": "rare",
+      "name": {
+        "en": "Burning Spear",
+        "fr": "Lance Embrasée"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A FIRE monster equipped with this card increases its ATK by 400 points and decreases its DEF by 200 points.",
+        "fr": "Un monstre FEU équipé de cette carte augmente son ATK de 400 points et diminue sa DEF de 200 points."
+      },
+      "image": {
+        "id": 18937875
+      }
+    },
+    {
+      "id": 55321970,
+      "set_number": "TP1-011",
+      "rarity": "rare",
+      "name": {
+        "en": "Gust Fan",
+        "fr": "Éventail des Rafales"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A WIND monster equipped with this card increases its ATK by 400 points and decreases its DEF by 200 points.",
+        "fr": "Un monstre VENT équipé de cette carte augmente son ATK de 400 points et diminue sa DEF de 200 points."
+      },
+      "image": {
+        "id": 55321970
+      }
+    },
+    {
+      "id": 49791928,
+      "set_number": "TP1-012",
+      "rarity": "rare",
+      "name": {
+        "en": "Tiger Axe",
+        "fr": "Tigre à la Hache"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1300,
+      "def": 1100,
+      "text": {
+        "en": "A fast and powerful axe-wielding beast-warrior.",
+        "fr": "Cette bête-guerrier rapide et puissante est munie d'une hache."
+      },
+      "image": {
+        "id": 49791928
+      }
+    },
+    {
+      "id": 53493204,
+      "set_number": "TP1-013",
+      "rarity": "rare",
+      "name": {
+        "en": "Goddess with the Third Eye",
+        "fr": "Déesse au 3ème Œil"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Cette carte peut être utilisée comme substitut pour 1 Matériel Fusion dont le nom est mentionné sur la Carte Monstre Fusion, mais les autres Matériels doivent être corrects."
+      },
+      "image": {
+        "id": 53493204
+      }
+    },
+    {
+      "id": 99426834,
+      "set_number": "TP1-014",
+      "rarity": "rare",
+      "name": {
+        "en": "Beastking of the Swamps",
+        "fr": "Roi-Bête des Marais"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1000,
+      "def": 1100,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte à 1 Monstre-Matériel de Fusion. Lorsque vous le faites, le ou les autres Monstres-Matériel de Fusion doivent correspondre à ceux listés sur la carte."
+      },
+      "image": {
+        "id": 99426834
+      }
+    },
+    {
+      "id": 50259460,
+      "set_number": "TP1-015",
+      "rarity": "rare",
+      "name": {
+        "en": "Versago the Destroyer",
+        "fr": "Versago, le Destructeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1100,
+      "def": 900,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte à 1 Monstre-Matériel de Fusion. Lorsque vous le faites, le ou les autres Monstres-Matériel de Fusion doivent correspondre à ceux listés sur la carte."
+      },
+      "image": {
+        "id": 50259460
+      }
+    },
+    {
+      "id": 27324313,
+      "set_number": "TP1-016",
+      "rarity": "common",
+      "name": {
+        "en": "Wattkid",
+        "fr": "Électro-Gamin"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "A creature that electrocutes opponents with bolts of lightning.",
+        "fr": "Cette créature électrocute ses adversaires à coup d'éclairs."
+      },
+      "image": {
+        "id": 27324313
+      }
+    },
+    {
+      "id": 41762634,
+      "set_number": "TP1-017",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Flea",
+        "fr": "Puce Géante"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A massive flea that feeds on the blood of its enemies.",
+        "fr": "Une énorme puce qui se nourrit du sang de ses ennemis."
+      },
+      "image": {
+        "id": 41762634
+      }
+    },
+    {
+      "id": 84990171,
+      "set_number": "TP1-018",
+      "rarity": "common",
+      "name": {
+        "en": "Bean Soldier",
+        "fr": "Soldat Haricot"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 4,
+      "atk": 1400,
+      "def": 1300,
+      "text": {
+        "en": "A plant-warrior that attacks with seeds and sword.",
+        "fr": "Cette plante guerrière attaque à coup de graines et d'épée."
+      },
+      "image": {
+        "id": 84990171
+      }
+    },
+    {
+      "id": 10262698,
+      "set_number": "TP1-019",
+      "rarity": "common",
+      "name": {
+        "en": "The Statue of Easter Island",
+        "fr": "Statue de l'Île de Pâques"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1100,
+      "def": 1400,
+      "text": {
+        "en": "A stone monument from Easter Island that launches laser blasts from its rock-hewn lips.",
+        "fr": "Ce monument de pierre de l'île de Pâques crache des rayons laser en forme d'anneaux."
+      },
+      "image": {
+        "id": 10262698
+      }
+    },
+    {
+      "id": 34290067,
+      "set_number": "TP1-020",
+      "rarity": "common",
+      "name": {
+        "en": "Corroding Shark",
+        "fr": "Requin Putride"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1100,
+      "def": 700,
+      "text": {
+        "en": "A zombie shark that can deliver its lethal curse with a spell.",
+        "fr": "Ce requin zombie est capable de lancer une malédiction mortelle avec un sort puissant."
+      },
+      "image": {
+        "id": 34290067
+      }
+    },
+    {
+      "id": 69750536,
+      "set_number": "TP1-021",
+      "rarity": "common",
+      "name": {
+        "en": "Wow Warrior",
+        "fr": "Guerrier Ouah"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1250,
+      "def": 900,
+      "text": {
+        "en": "A fish with arms, legs, and some very sharp teeth.",
+        "fr": "Ce poisson est muni de bras, de jambes et de dents très acérées."
+      },
+      "image": {
+        "id": 69750536
+      }
+    },
+    {
+      "id": 57405307,
+      "set_number": "TP1-022",
+      "rarity": "common",
+      "name": {
+        "en": "Winged Dragon, Guardian of the Fortress #2",
+        "fr": "Dragon Ailé, Gardien de la Forteresse N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "This monster's wings are capable of generating tornadoes.",
+        "fr": "Les ailes de ce monstre sont capables de générer des tornades."
+      },
+      "image": {
+        "id": 57405307
+      }
+    },
+    {
+      "id": 82065276,
+      "set_number": "TP1-023",
+      "rarity": "common",
+      "name": {
+        "en": "Oscillo Hero",
+        "fr": "Héros Oscillo"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1250,
+      "def": 700,
+      "text": {
+        "en": "A strange warrior from another dimension.",
+        "fr": "Cet étrange guerrier vient d'une autre dimension."
+      },
+      "image": {
+        "id": 82065276
+      }
+    },
+    {
+      "id": 82085619,
+      "set_number": "TP1-024",
+      "rarity": "common",
+      "name": {
+        "en": "Shining Friendship",
+        "fr": "Amitié Scintillante"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1300,
+      "def": 1100,
+      "text": {
+        "en": "The peacemaker among monsters.",
+        "fr": "Le conciliateur des monstres."
+      },
+      "image": {
+        "id": 82085619
+      }
+    },
+    {
+      "id": 52584282,
+      "set_number": "TP1-025",
+      "rarity": "common",
+      "name": {
+        "en": "Hercules Beetle",
+        "fr": "Scarabée Hercule"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 5,
+      "atk": 1500,
+      "def": 2000,
+      "text": {
+        "en": "A massive beetle with a tough carapace and a dangerous horn.",
+        "fr": "Énorme scarabée avec une carapace épaisse et une corne redoutable."
+      },
+      "image": {
+        "id": 52584282
+      }
+    },
+    {
+      "id": 28003512,
+      "set_number": "TP1-026",
+      "rarity": "common",
+      "name": {
+        "en": "The Judgement Hand",
+        "fr": "La Main du Jugement"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1400,
+      "def": 700,
+      "text": {
+        "en": "An all-powerful hand that delivers ruthless attacks.",
+        "fr": "Cette main toute puissante inflige d'impitoyables attaques."
+      },
+      "image": {
+        "id": 28003512
+      }
+    },
+    {
+      "id": 42883273,
+      "set_number": "TP1-027",
+      "rarity": "common",
+      "name": {
+        "en": "Wodan the Resident of the Forest",
+        "fr": "Wodan, le Résident de la Forêt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 900,
+      "def": 1200,
+      "text": {
+        "en": "Increase this card's ATK by 100 points for every Plant-Type monster that is face-up on the field.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, augmentez l'ATK de cette carte de 100 points pour chaque monstre de Type Plante face recto sur le Terrain."
+      },
+      "image": {
+        "id": 42883273
+      }
+    },
+    {
+      "id": 75559356,
+      "set_number": "TP1-028",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Soldier of Darkworld",
+        "fr": "Cybersoldat des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "A mechanical soldier that won't stop attacking until all life readings have been extinguished from its sensors.",
+        "fr": "Ce soldat mécanique n'arrêtera pas d'attaquer tant qu'il détectera des signes de vie autour de lui.\n\n(Cette carte n'est pas traitée comme une carte \"Cyber\".)"
+      },
+      "image": {
+        "id": 75559356
+      }
+    },
+    {
+      "id": 33413638,
+      "set_number": "TP1-029",
+      "rarity": "common",
+      "name": {
+        "en": "Cockroach Knight",
+        "fr": "Chevalier-Cafard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 3,
+      "atk": 800,
+      "def": 900,
+      "text": {
+        "en": "When this card is sent to the Graveyard, it is returned to the top of the Deck.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière, elle est renvoyée sur le dessus de votre Deck."
+      },
+      "image": {
+        "id": 33413638
+      }
+    },
+    {
+      "id": 60802233,
+      "set_number": "TP1-030",
+      "rarity": "common",
+      "name": {
+        "en": "Kuwagata α",
+        "fr": "Kuwagata α"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 4,
+      "atk": 1250,
+      "def": 1000,
+      "text": {
+        "en": "A very vicious stag beetle that goes for the head.",
+        "fr": "Ce scarabée volant, vicieux au possible, attaque ses ennemis à la tête."
+      },
+      "image": {
+        "id": 60802233
+      }
+    }
+  ]
+}

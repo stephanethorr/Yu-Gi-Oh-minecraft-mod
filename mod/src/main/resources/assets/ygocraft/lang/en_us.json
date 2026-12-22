@@ -589,6 +589,7 @@
   "ygocraft.ui.marker.borrowed_tribute": "Its opponent must Tribute this monster first this turn",
   "ygocraft.select.normal_summon": "Choose the monster to Normal Summon or Set",
   "ygocraft.select.opponent_hand": "Choose the card in your opponent's hand to look at",
+  "ygocraft.select.opponent_set": "Choose the opponent's Set card to look at",
   "ygocraft.ui.action.activate.offering": "Summon",
   "ygocraft.select.summon_or_set": "Summon or Set this monster?",
   "ygocraft.ui.marker.direct_attack": "Can attack your opponent's LP directly",
