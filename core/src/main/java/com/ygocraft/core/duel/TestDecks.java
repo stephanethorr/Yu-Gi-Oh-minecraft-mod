@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.random.RandomGenerator;
 
 /**
@@ -23,9 +24,20 @@ public final class TestDecks {
         return random(catalog, scripts, rng, set -> true);
     }
 
+    /** Comme ci-dessous, sans les cartes interdites par le serveur. */
+    public static DuelDeck random(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
+                                  java.util.function.Predicate<com.ygocraft.core.catalog.CardSetInfo> setFilter, Set<Long> banned) {
+        return random(allowed(catalog, scripts, setFilter, banned), rng);
+    }
+
     /** @param setFilter extensions autorisées (ex. seulement celles débloquées sur le serveur) */
     public static DuelDeck random(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
                                   java.util.function.Predicate<com.ygocraft.core.catalog.CardSetInfo> setFilter) {
+        return random(allowed(catalog, scripts, setFilter, Set.of()), rng);
+    }
+
+    private static List<Long> allowed(CardCatalog catalog, CardScriptRegistry scripts,
+                                      java.util.function.Predicate<com.ygocraft.core.catalog.CardSetInfo> setFilter, Set<Long> banned) {
         List<Long> pool = new ArrayList<>();
         for (var set : catalog.sets()) {
             if (!setFilter.test(set)) continue;
@@ -34,7 +46,14 @@ public final class TestDecks {
                 if (!c.isExtraDeck() && (c.isNormalMonster() || scripts.has(c.id())) && !pool.contains(c.id())) pool.add(c.id());
             }
         }
+        // shortcut: si les interdictions ne laissent pas 14 cartes, le deck de prêt les ignore plutôt que de planter
+        List<Long> legal = pool.stream().filter(id -> !banned.contains(id)).toList();
+        if (legal.size() >= 14) return legal;
         if (pool.size() < 14) throw new IllegalStateException("Not enough playable cards for a test deck: " + pool.size());
+        return pool;
+    }
+
+    private static DuelDeck random(List<Long> pool, RandomGenerator rng) {
         Map<Long, Integer> copies = new HashMap<>();
         List<Long> main = new ArrayList<>();
         while (main.size() < 40) {

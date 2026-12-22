@@ -14,6 +14,6 @@ public final class BanlistSync {
     private BanlistSync() {}
 
     public static void send(ServerPlayer player) {
-        YgoNetworking.send(player, new Message.BanlistState(ServerConfigLoader.get().effectiveBanlist()));
+        YgoNetworking.send(player, new Message.BanlistState(ServerConfigLoader.get().effectiveBanlist(com.ygocraft.mod.data.CardDataReloader.catalog())));
     }
 }

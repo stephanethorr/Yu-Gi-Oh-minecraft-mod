@@ -437,13 +437,17 @@ public final class DuelManager {
     private DuelDeck botDeck(SplittableRandom rng, BotDifficulty level) {
         var unlock = com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy();
         return com.ygocraft.core.duel.BotDecks.build(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng,
-                unlock::isSetUnlocked, level).deck();
+                unlock::isSetUnlocked, level, bannedCards()).deck();
     }
 
     private DuelDeck randomDeck(SplittableRandom rng) {
         // deck de prêt / du bot : seulement des cartes des extensions débloquées sur ce serveur
         var unlock = com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy();
-        return TestDecks.random(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng, unlock::isSetUnlocked);
+        return TestDecks.random(CardDataReloader.catalog(), YgoCraftMod.SCRIPTS, rng, unlock::isSetUnlocked, bannedCards());
+    }
+
+    private static java.util.Set<Long> bannedCards() {
+        return com.ygocraft.mod.config.ServerConfigLoader.get().effectiveBanlist(CardDataReloader.catalog()).forbidden();
     }
 
     // ------------------------------------------------------------------ messages & ticks

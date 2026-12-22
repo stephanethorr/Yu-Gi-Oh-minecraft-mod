@@ -14,7 +14,8 @@ import java.util.Set;
  * Configuration serveur ({@code config/ygocraft/server.json}), immuable. Rechargée à chaud par
  * {@code /ygo reloadconfig} : les nouveaux objets remplacent les anciens d'un bloc.
  */
-public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlistInDuels, DeckRules deckRules,
+public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlistInDuels,
+                           java.util.List<com.ygocraft.core.rules.BanRule> banRules, DeckRules deckRules,
                            Economy economy, Boosters boosters, Duel duel, Images images, String downloadUrl,
                            boolean requireClientMod, com.ygocraft.core.duelist.DuelistSpawnRules.Settings duelists) {
 
@@ -25,9 +26,17 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     /** Liste réellement appliquée aux decks (vide si {@code enforce_in_duels} est désactivé) : c'est aussi celle montrée aux joueurs. */
     public Banlist effectiveBanlist() { return enforceBanlistInDuels ? banlist : Banlist.NONE; }
 
+    /** {@link #effectiveBanlist()} plus les cartes du catalogue interdites par une règle de {@code banlist.ban_rules}. */
+    public Banlist effectiveBanlist(com.ygocraft.core.catalog.CardCatalog catalog) {
+        if (!enforceBanlistInDuels || banRules.isEmpty()) return effectiveBanlist();
+        Set<Long> banned = catalog.all().stream().filter(c -> banRules.stream().anyMatch(r -> r.matches(c)))
+                .map(com.ygocraft.engine.card.CardData::id).collect(java.util.stream.Collectors.toSet());
+        return banlist.merge(new Banlist(banned, Set.of(), Set.of()));
+    }
+
     /** Même config avec une autre liste de cartes interdites / limitées. */
     public ServerConfig withBanlist(Banlist newBanlist, boolean enforce) {
-        return new ServerConfig(unlock, newBanlist, enforce, deckRules, economy, boosters, duel, images, downloadUrl,
+        return new ServerConfig(unlock, newBanlist, enforce, banRules, deckRules, economy, boosters, duel, images, downloadUrl,
                 requireClientMod, duelists);
     }
 

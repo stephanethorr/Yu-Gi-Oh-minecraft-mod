@@ -42,10 +42,18 @@ public final class BotDecks {
 
     public static Built build(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
                               Predicate<CardSetInfo> setFilter, BotDifficulty level) {
-        List<CardData> pool = pool(catalog, scripts, setFilter);
+        return build(catalog, scripts, rng, setFilter, level, java.util.Set.of());
+    }
+
+    /** @param banned cartes interdites sur le serveur : absentes du deck */
+    public static Built build(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
+                              Predicate<CardSetInfo> setFilter, BotDifficulty level, java.util.Set<Long> banned) {
+        List<CardData> all = pool(catalog, scripts, setFilter);
+        List<CardData> legal = all.stream().filter(c -> !banned.contains(c.id())).toList();
+        List<CardData> pool = legal.size() >= 14 ? legal : all;
         return switch (level) {
             case BEGINNER -> new Built(weak(pool, rng), null);
-            case CONFIRMED -> new Built(TestDecks.random(catalog, scripts, rng, setFilter), null);
+            case CONFIRMED -> new Built(TestDecks.random(catalog, scripts, rng, setFilter, banned), null);
             case EXPERT, MASTER -> themed(pool, rng, level == BotDifficulty.MASTER);
         };
     }

@@ -35,7 +35,7 @@ public final class DeckService {
     /** Validateur pour ce joueur : les règles ajoutées par d'autres mods (événement DECK_VALIDATE) s'appliquent. */
     public static DeckValidator validator(java.util.UUID player) {
         ServerConfig cfg = ServerConfigLoader.get();
-        Banlist banlist = cfg.effectiveBanlist();
+        Banlist banlist = cfg.effectiveBanlist(CardDataReloader.catalog());
         return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(),
                 (deck, problems) -> com.ygocraft.mod.api.YgoEvents.DECK_VALIDATE.invoker().validate(player, deck, problems));
     }

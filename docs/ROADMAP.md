@@ -10,6 +10,19 @@ Deux agents en parallèle (`docs/FIDELITY_AGENT.md`) : les écarts de `CARD_FIDE
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
 script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent maintenant les Fusions à effet (`CardData.needsScript`).
 
+23. [ ] **Produits spéciaux (consigne du propriétaire, 2026-12-22 ; AVANT la case 24o)** : decks de démarrage et de
+        structure, packs de tournoi, promos, boîtes… tout ce qui n'est pas une extension classique. Liste complète dans
+        l'ordre de sortie : `docs/worklists/produits_speciaux.md` (67 produits jusqu'à CRV, 253 cartes manquantes).
+        - [ ] 23a : socle : `category: "special"` dans `sets/` et `boosters/` ; boutique avec deux onglets « Extensions » et
+          « Spéciales » ; `special` vendu même sur un serveur dont `server.json` dit `allowed_categories: ["classic"]` ;
+          produit à contenu fixe (deck de démarrage / structure : on reçoit toute la liste) ; import par `tools/`
+          (codes en double rendus uniques).
+          À trancher avec le propriétaire si le doute persiste : promos vendues en « pochette surprise » d'une carte.
+        - [ ] 23b : rattrapage dans l'ordre chronologique (SDK et SDY d'abord), mêmes exigences qu'une extension
+          (scripts, `ScriptCoverageTest`, audit, bots).
+        - [ ] 23c : ensuite, ordre chronologique unique : un produit spécial sorti entre deux extensions se fait entre
+          les deux (compléter la liste avec les produits sortis après CRV avant de continuer en 24o).
+
 24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
         déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
         - [ ] 24n : Cybernetic Revolution (CRV) — 52/52 (lots A-E), bilan fait (Cyber Dragon semi-limitée). À supprimer quand la CI du push du lot E est verte.
@@ -44,6 +57,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-22 : consigne du propriétaire : produits spéciaux (case 23, avant EEN) ; `banlist.ban_rules` (bannissement par type, attribut, ATK/DEF/Niveau…, exemples dans `server.default.json`).
 - 2026-12-17 : consigne du propriétaire : plus aucune extension tant qu'une carte importée n'a pas de script ; `CardData.needsScript` remet les Fusions à effet dans la worklist et les tests de couverture ; 20 Fusions scriptées (canons X-Y-Z par bannissement via `contactFusion`, Dark Paladin, TER, Reaper, Robos…) ; `NEGATE_FLIP_MONSTERS` sur monstre.
 - 2026-12-17 : retours de jeu : Lightning Vortex ne se défausse plus lui-même (`DISCARD_1` = `discardOne`), Mystic Swordsman LV4 peut être Posé (client), Cyber Twin Dragon attaque 2 fois et Cyber End Dragon perce ; 20 Fusions à effet sans script trouvées (case 23 prioritaire ; `CardData.needsScript` les remet dans les tests de couverture et la worklist).
 - 2026-12-17 : CI 6081506 verte ; CRV lot E (B.E.S. Crystal Core, Dark Catapulter, Batteryman C, Tyranno Infinity, Giant Kozaky, Doitsu, Ailin, Des Frog, T.A.D.P.O.L.E., Poison Draw Frog, UFOroid, D.D.M., Patroid) : 52/52 ; `Cost.chooseCount`, compteur visible `shown_counter`, `isSatisfiable` min..max, `MrlScripts.recruiter(id, filtre)` ; bilan CRV : Cyber Dragon semi-limitée.
@@ -53,4 +67,3 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - 2026-12-17 : CI c2a3613 (tests) verte ; CRV lot A (main vide, Cyber Dragon, Archfiend, System Down, Des Croaking…) : 11/52 sur primitives existantes, fuzz CRV.
 - 2026-12-17 : CI 0bfc199 verte (TLM close, case 24m supprimée) ; CRV importée et câblée (`tools/wire-set.sh`), 52 cartes classées en 5 lots.
 - 2026-12-17 : CI fe60799 verte ; TLM lots E (Magies à coût) F (Pièges déclenchés) G (auras, Doriado) H (pioche adverse) I (face verso, D.D.) : 54/54 ; primitives `ctx.setLevelThisTurn`, `ctx.hasAttribute` + `ALSO_BASIC_ATTRIBUTES`, `FACE_DOWN_NEGATES_TARGETING_SPELL`, `d.untilOffered` ; Brain Control limitée.
-- 2026-12-17 : CI 58395b6 verte ; TLM lots C (Chu-Ske/Monk : Legendary Black Belt, Kaminote Blow, Lone Wolf) D (Rocks ×5) : 34/54 ; règles `UNAFFECTED_BY_OPPONENT_MONSTER_EFFECTS`, `DESTROYS_BATTLE_OPPONENTS`, `banishingAtLeastProcedure` + `ctx.banishedForSummon`.

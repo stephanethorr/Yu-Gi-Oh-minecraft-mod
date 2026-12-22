@@ -16,7 +16,31 @@
     "enforce_in_duels": true,
     "forbidden": [],
     "limited": [],
-    "semi_limited": []
+    "semi_limited": [],
+    "_exemple_ids": "Interdire une carte précise : \"forbidden\": [12580477]  (Raigeki). 1 exemplaire : \"limited\" ; 2 : \"semi_limited\". L'ID est le numéro à 8 chiffres en bas à gauche de la carte.",
+    "_comment_ban_rules": "ban_rules : interdit des catégories entières. Chaque { } est une règle ; une carte est interdite si elle remplit TOUS les critères d'UNE règle. Une liste [ ] = l'une des valeurs. Copiez des règles de _exemples_ban_rules dans ban_rules, puis /ygo reloadconfig. Une règle avec une faute est ignorée en entier (voir la console).",
+    "ban_rules": [],
+    "_exemples_ban_rules": [
+      { "_": "tous les monstres Synchro et Xyz", "frame": ["synchro", "xyz"] },
+      { "_": "Fusion, Rituel, Lien, Pendule : normal, effect, ritual, fusion, synchro, xyz, pendulum, link", "frame": "link" },
+      { "_": "tous les Dragons (aqua, beast, beast_warrior, dinosaur, dragon, fairy, fiend, fish, insect, machine, plant, pyro, reptile, rock, sea_serpent, spellcaster, thunder, warrior, winged_beast, zombie…)", "race": "dragon" },
+      { "_": "Attributs : light, dark, earth, water, fire, wind, divine", "attribute": ["light", "dark"] },
+      { "_": "capacités : flip, toon, spirit, union, gemini, tuner, pendulum", "ability": ["toon", "spirit"] },
+      { "_": "ATK de 3000 ou plus (ATK « ? » jamais concernée)", "atk_min": 3000 },
+      { "_": "ATK de 500 ou moins", "atk_max": 500 },
+      { "_": "DEF de 2500 ou plus", "def_min": 2500 },
+      { "_": "DEF de 200 ou moins", "def_max": 200 },
+      { "_": "7 étoiles ou plus", "level_min": 7 },
+      { "_": "1 ou 2 étoiles", "level_max": 2 },
+      { "_": "Xyz de Rang 4 à 6 : rank_min / rank_max", "rank_min": 4, "rank_max": 6 },
+      { "_": "Lien-3 ou plus : link_min / link_max", "link_min": 3 },
+      { "_": "toutes les Magies (monster, spell, trap)", "kind": "spell" },
+      { "_": "Magies : normal, quick_play, continuous, equip, field, ritual", "spell_type": ["field", "equip"] },
+      { "_": "Pièges : normal, continuous, counter", "trap_type": "counter" },
+      { "_": "cartes dont le nom ANGLAIS contient ce texte", "name_contains": "Toon" },
+      { "_": "quelques cartes précises", "ids": [12580477, 53129443] },
+      { "_": "combiné : les Dragons LUMIÈRE de 2000 ATK ou plus seulement", "race": "dragon", "attribute": "light", "atk_min": 2000 }
+    ]
   },
 
 

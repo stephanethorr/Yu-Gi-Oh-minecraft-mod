@@ -76,9 +76,12 @@ public final class WireReader {
         return e;
     }
 
-    public <T> List<T> list(Function<WireReader, T> each) {
+    public <T> List<T> list(Function<WireReader, T> each) { return list(each, MAX_LIST); }
+
+    /** Liste dont la taille normale peut dépasser {@link #MAX_LIST} ({@code max} reste borné par {@link #MAX_BYTES}). */
+    public <T> List<T> list(Function<WireReader, T> each, int max) {
         int n = varInt();
-        if (n < 0 || n > MAX_LIST) throw new ProtocolException("bad list size " + n);
+        if (n < 0 || n > max) throw new ProtocolException("bad list size " + n);
         List<T> out = new ArrayList<>(n);
         for (int i = 0; i < n; i++) out.add(each.apply(this));
         return List.copyOf(out);

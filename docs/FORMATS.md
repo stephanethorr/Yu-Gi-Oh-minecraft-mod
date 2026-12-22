@@ -41,6 +41,11 @@ Deux définitions **différentes** pour le même `id` = erreur de chargement.
 ## Config serveur
 Voir [`config/server.example.json`](config/server.example.json) → copiée dans `config/ygocraft/server.json`.
 
+### Bannir des catégories : `banlist.ban_rules`
+Liste de règles ; une carte est interdite si elle remplit tous les critères d'une règle. Critères : `kind`, `frame`,
+`ability`, `attribute`, `race`, `spell_type`, `trap_type`, `name_contains`, `ids`, `atk_min/max`, `def_min/max`,
+`level_min/max`, `rank_min/max`, `link_min/max`. Un exemple de chacun : `_exemples_ban_rules` du fichier exemple.
+
 ## Importer une extension (`tools/`, étape 13)
 
 Outil Java hors jeu qui interroge l'API publique YGOPRODeck v7 et écrit les trois fichiers du datapack :

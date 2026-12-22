@@ -52,6 +52,17 @@ public final class ServerConfigParser {
         Banlist banlist = new Banlist(ids(b, "forbidden", w), ids(b, "limited", w), ids(b, "semi_limited", w));
         if (bool(b, "use_recommended", true)) banlist = banlist.merge(recommended);
 
+        List<com.ygocraft.core.rules.BanRule> banRules = new ArrayList<>();
+        JsonElement rulesJson = b.get("ban_rules");
+        if (rulesJson != null) {
+            if (!rulesJson.isJsonArray()) w.add("banlist.ban_rules doit être une liste [ {…}, {…} ] : ignoré");
+            else for (JsonElement r : rulesJson.getAsJsonArray()) {
+                if (!r.isJsonObject()) { w.add("banlist.ban_rules : chaque règle est un objet {…} : " + r); continue; }
+                var rule = com.ygocraft.core.rules.BanRule.parse(r.getAsJsonObject(), w);
+                if (rule != null) banRules.add(rule);
+            }
+        }
+
         JsonObject d = obj(root, "deck_rules");
         DeckRules rules = new DeckRules(positive(d, "min_main", 40, w), positive(d, "max_main", 60, w),
                 nonNegative(d, "max_extra", 15, w), nonNegative(d, "max_side", 15, w), positive(d, "max_copies", 3, w),
@@ -95,7 +106,7 @@ public final class ServerConfigParser {
         String download = str(obj(root, "client_requirement"), "download_url",
                 "https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases");
 
-        return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), rules, economy,
+        return new Result(new ServerConfig(unlock, banlist, bool(b, "enforce_in_duels", true), List.copyOf(banRules), rules, economy,
                 boosters, duel, images, download, bool(obj(root, "client_requirement"), "required", true), duelists(obj(root, "duelists"), w)),
                 List.copyOf(w));
     }

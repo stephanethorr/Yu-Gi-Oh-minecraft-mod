@@ -186,8 +186,8 @@ public final class ProtocolCodec {
                     r.list(rr -> new Message.DiskDuel(rr.string(), rr.list(WireReader::string), rr.bool(), rr.varInt())));
             case LOBBY_STATE -> new Message.LobbyState(r.bool(), r.bool(),
                     r.list(rr -> new Message.LobbyMember(rr.string(), rr.varInt(), rr.bool())), r.varInt(), r.string());
-            case BANLIST_STATE -> new Message.BanlistState(new com.ygocraft.core.rules.Banlist(Set.copyOf(r.list(WireReader::varLong)),
-                    Set.copyOf(r.list(WireReader::varLong)), Set.copyOf(r.list(WireReader::varLong))));
+            case BANLIST_STATE -> new Message.BanlistState(new com.ygocraft.core.rules.Banlist(Set.copyOf(r.list(WireReader::varLong, 100_000)),
+                    Set.copyOf(r.list(WireReader::varLong, 100_000)), Set.copyOf(r.list(WireReader::varLong, 100_000))));
             case SURPLUS_SOLD -> new Message.SurplusSold(r.varInt(), r.varLong(), r.string());
             case DUEL_SLEEVES -> new Message.DuelSleeves(r.string(), r.string(), r.string());
             case CHALLENGE_ANSWER -> new Message.ChallengeAnswer(r.enumValue(Message.ChallengeKind.class), r.bool());
