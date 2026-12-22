@@ -17,7 +17,7 @@ Tous les fichiers vivent dans `data/<namespace>/ygocraft/…` d'un datapack ou d
 | `rank` | int | monstres Xyz (leur `level` est absent ou 0) |
 | `link_rating`, `link_arrows` | int, [string] | monstres Lien : `top_left`, `top`, `top_right`, `left`, `right`, `bottom_left`, `bottom`, `bottom_right` (autant de flèches que la Note) ; pas de `def` |
 | `scale` | int | Échelle Pendule (cadre `pendulum` ou capacité `pendulum`) |
-| `materials` | [long] | matériels nommés (un ID par exemplaire, ex. Fusion « A + B ») ; absent = matériels génériques vérifiés par le script |
+| `materials` | [long] | matériels nommés (un ID par exemplaire, ex. Fusion « A + B ») ; « "X" + 1 <Type>-Type monster » : seulement X, le Type est lu dans le texte ; absent = matériels génériques vérifiés par le script |
 | `material_count` | int | nombre de matériels (Xyz « 2 monstres » → 2, Lien « 2+ » → 2) ; défaut selon la mécanique |
 | `spell_type` | `normal` \| `quick_play` \| `continuous` \| `equip` \| `field` \| `ritual` | magies |
 | `trap_type` | `normal` \| `continuous` \| `counter` | pièges |

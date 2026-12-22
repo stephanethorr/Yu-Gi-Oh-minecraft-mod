@@ -259,7 +259,7 @@ public final class EffectParts {
 
     /** Aura dont le montant dépend de l'état du duel (ex. +500 par « Lava Battleguard » contrôlé). */
     public record ScalingAura(CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
-                              java.util.function.ToIntFunction<EffectContext> def) {}
+                              java.util.function.ToIntFunction<EffectContext> def, boolean original) {}
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
@@ -280,6 +280,8 @@ public final class EffectParts {
         CANNOT_CHANGE_POSITION,
         /** toute carte concernée qui irait au Cimetière est bannie à la place (ex. Banisher of the Light) */
         BANISH_INSTEAD,
+        /** « si cette carte face recto devait quitter le Terrain, bannissez-la à la place » (cette carte, où qu'elle aille ; jamais annulé) */
+        BANISHED_WHEN_IT_LEAVES,
         /** la main des joueurs dont une carte passe le filtre est révélée (Ceremonial Bell : les deux, Respect Play, The Eye of Truth) */
         HANDS_REVEALED,
         /** capacité : le monstre concerné inflige des dommages perçants quand il attaque un monstre en Défense */
@@ -442,6 +444,8 @@ public final class EffectParts {
         NEGATE_TARGETING_SPELLS,
         /** l'effet d'un Piège qui cible une carte concernée est annulé et le Piège détruit (Tyrant Dragon) */
         NEGATE_TARGETING_TRAPS,
+        /** … d'une Magie ou d'un Piège de l'adversaire du contrôleur de la carte ciblée (Gora Turtle of Illusion) */
+        NEGATE_TARGETING_OPPONENT_SPELL_TRAPS,
         /** l'effet d'une Magie qui cible une carte concernée est annulé SANS détruire la Magie ; chaque carte qui protège reçoit
          *  +1 au compteur « spell_negated » (« Once » : Rare Metalmorph) ; la Magie = {@code ctx.resolvingLink()} (Silent Swordsman LV3) */
         NEGATE_TARGETING_SPELLS_KEEP,

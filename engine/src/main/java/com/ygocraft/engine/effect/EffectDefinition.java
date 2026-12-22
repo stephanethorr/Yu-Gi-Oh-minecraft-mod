@@ -250,7 +250,12 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder fromHand() { this.fromHand = true; return this; }
         public Builder scalingAura(EffectParts.CardFilter affected, java.util.function.ToIntFunction<EffectContext> atk,
                                    java.util.function.ToIntFunction<EffectContext> def) {
-            this.scalingAura = new EffectParts.ScalingAura(affected, atk, def);
+            this.scalingAura = new EffectParts.ScalingAura(affected, atk, def, false);
+            return this;
+        }
+        /** « The original ATK/DEF of this card is … » (continu, cette carte seulement) ; {@code null} = stat imprimée (EDOPro : SET_BASE_ATTACK). */
+        public Builder originalStats(java.util.function.ToIntFunction<EffectContext> atk, java.util.function.ToIntFunction<EffectContext> def) {
+            this.scalingAura = new EffectParts.ScalingAura((ctx, c) -> false, atk, def, true);   // jamais ajoutée comme bonus
             return this;
         }
         /** « The turn player can … » : utilisable aussi par l'adversaire du contrôleur (Fusion Gate). */

@@ -244,8 +244,7 @@ Lot C (24d-4, Spirits, FLIP et 19 monstres à effet) : `LodBatchCTest` (35 scén
 Écarts connus (LOD, lot C) :
 
 - **Tyrant Dragon** : un effet qui modifie le duel avant de le ressusciter doit appeler `ctx.prepareSpecialSummon(cible, joueur)`
-  avant la modification (fait : The Creator) ; sinon le Dragon Sacrifié est le premier de la liste. Reste : Manticore of
-  Darkness (IOC, zone de l'agent « extensions »).
+  avant la modification (fait : The Creator) ; sinon le Dragon Sacrifié est le premier de la liste.
 
 Lot D (24d-5, 19 derniers monstres) : `LodBatchDTest` (19 scénarios), `LodEngineRulesTest`.
 
@@ -836,14 +835,12 @@ Les 102 cartes à effet d'IOC ont un script (`IocScriptCoverageTest`). Primitive
 | Compteurs sur la carte (`setCardCounter`) lus après sa destruction avec `previousCardCounter` | Balloon Lizard |
 | Écoute de chaîne (`onEvent` : joueur retenu à `ChainLinkAdded`, effet à `ChainLinkResolved` non annulé) | Tower of Babel, Curse of Darkness, Spirit of the Pot of Greed |
 
-Écarts connus (IOC) :
+| Joueur dont la carte a détruit celle-ci (`ctx.destroyedBy`) | Balloon Lizard |
+| Bannie où qu'elle aille en quittant le Terrain (`BANISHED_WHEN_IT_LEAVES`) ; envoyée au Cimetière ce tour, d'où que ce soit (`ctx.sentToGraveyardThisTurn`) | Dark Magician of Chaos ; Manticore of Darkness |
+| Magies/Pièges de l'adversaire seulement (`NEGATE_TARGETING_OPPONENT_SPELL_TRAPS`) | Gora Turtle of Illusion |
+| Position choisie par un autre joueur (`ctx.choosePosition(joueur, c)`) | Dimension Fusion |
 
-- **Balloon Lizard** : le destructeur n'est pas exposé par le moteur ; dommages à l'adversaire si détruite au combat ou par une carte adverse ce tour-ci, sinon à son contrôleur.
-- **Spirit of the Pot of Greed** : la pioche en plus est automatique (le texte dit « can »).
-- **Dark Magician of Chaos** : « leave the field » = « envoyée au Cimetière » (rebond en main non remplacé par un bannissement).
-- **Manticore of Darkness** : « sent to the GY » = envoyée du Terrain au Cimetière ce tour-ci (`monstersSentToGraveyardThisTurn`).
-- **Dimension Fusion** : Invocations en Attaque, sans choix de position.
-- **Gora Turtle of Illusion** : annule les Magies/Pièges qui la ciblent, de l'un ou l'autre joueur (le texte dit « de l'adversaire »).
+Écarts connus (IOC) : aucun (`FidGapsGTest`).
 
 ### Ancient Sanctuary — lots J à M et bilan (24i)
 
@@ -974,9 +971,7 @@ substitut de Fusion « substitute this card » (`MaterialRules`), `MfcScripts.re
 
 Écarts connus (FET) :
 
-- **Catnipped Kitty** : la DEF passe à 0 par un modificateur jusqu'à la fin du tour, pas « devient 0 ».
 - **Blast Magician** : le coût retire le minimum de compteurs (ATK/700 arrondi au-dessus), sans choisir un nombre plus grand.
-- **Behemoth** : l'ATK réduite à 2000 est une aura, pas un remplacement de l'ATK d'origine.
 - **Centrifugal Field** : le propriétaire choisit le monstre à la résolution (pas de ciblage), en Attaque face recto.
 - **Hex-Sealed Fusion** : les Sacrifices sont choisis à la résolution (premier jeu de matériels valide) ; la Fusion n'a pas besoin d'avoir été Invoquée correctement.
 - **Kangaroo Champ** : l'adversaire est retenu à la déclaration d'attaque (`afterBattle`).
@@ -1013,13 +1008,13 @@ Lots C-D (`TlmBatchCTest`, `TlmBatchDTest`) :
 | Fin de chaque Damage Step : détruit ce qui a combattu les monstres concernés (`restrictThisTurn(DESTROYS_BATTLE_OPPONENTS)`) | Kaminote Blow |
 | Équipement « Equip only to » (`MrdScripts.equipActivation` + `LobScripts.equipOnlyTo`) ; dommages = DEF de la victime au Cimetière | Legendary Black Belt |
 | Invocation en bannissant N ou plus du Cimetière (`banishingAtLeastProcedure`, nombre lu par `ctx.banishedForSummon`) | Megarock Dragon |
-| Stats = compte × 700 (`scalingAura`) | Lost Guardian, Megarock Dragon |
+| « The original ATK/DEF is … » continue (`Builder.originalStats`) ; fixée à l'Invocation, perdue si annulée (`RdsScriptsE.originalStatsSetBySummon`) | Lost Guardian, King of the Skull Servants, Tyranno Infinity ; Megarock Dragon, Behemoth, Fusilier Dragon, UFOroid Fighter |
+| « ATK/DEF devient N ce tour » : efface seulement ce qui s'appliquait avant (`ctx.setFinalAtkThisTurn` / `setFinalDefThisTurn`) | Cybernetic Magician, Triangle Ecstasy Spark ; Micro Ray, Catnipped Kitty |
 | Échange de contrôle choisi par l'adversaire (`giveControl` ×2) | Dummy Golem |
 | Monstre renvoyé du Terrain en main : son propriétaire défausse (2 déclencheurs, 1 par propriétaire) | Criosphinx |
 | Pas ciblable par une attaque sous condition (`CANNOT_BE_ATTACKED`) ; 300 par Invocation Flip | Grave Ohja |
 
-Écarts connus (lots C-D) : Lost Guardian / Megarock Dragon ont leurs stats par une aura (pas une vraie ATK/DEF d'origine) ;
-Criosphinx fait défausser 2 fois si 2 monstres du même joueur reviennent ensemble (1 seule fois en officiel) ; Lone Wolf
+Écarts connus (lots C-D) : Criosphinx fait défausser 2 fois si 2 monstres du même joueur reviennent ensemble (1 seule fois en officiel) ; Lone Wolf
 ne protège pas des auras des monstres adverses.
 
 Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
@@ -1033,7 +1028,7 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 | Détruite face verso → dommages à celui qui l'a détruite (`sentToGraveyardByOpponentThisTurn`) | Kozaky's Self-Destruct Button |
 | Équipement qui retient son monstre (`setCardCounter` → `previousCardCounter`) et brûle à sa mort au combat | Nitro Unit |
 | Bonus si tous les exemplaires sont dans la même position (`scalingAura`) | Batteryman AA |
-| ATK = Cimetière × 1000 (`scalingAura`) ; relance en bannissant un autre du Cimetière (coût `banishableGraveyardMonsters`) | King of the Skull Servants |
+| ATK d'origine = Cimetière × 1000 (`originalStats`) ; relance en bannissant un autre du Cimetière (coût `banishableGraveyardMonsters`) | King of the Skull Servants |
 | Magie Continue liée à 1 monstre (`RdsScriptsE.bind/bound`), détruite quand il part | Impenetrable Formation |
 | Attributs en plus (`ALSO_BASIC_ATTRIBUTES`, lu par `ctx.hasAttribute` : tout test d'Attribut doit passer par lui) | Elemental Mistress Doriado |
 | Pioche adverse surveillée (`ctx.watchDraws`) | Grave Lure, Pikeru's Second Sight |
@@ -1041,7 +1036,7 @@ Lots E-I (`TlmBatchETest` … `TlmBatchITest`) :
 | Mélange des monstres face verso (`shuffleFaceDownMonsters`) | Shifting Shadows |
 | Banni face recto → revient en End Phase (`atEndPhase`) | D.D. Survivor |
 
-Écarts connus (lots E-I) : King of the Skull Servants a son ATK par une aura ; Grave Lure montre la carte puis mélange (sa
+Écarts connus (lots E-I) : Grave Lure montre la carte puis mélange (sa
 place dans le Deck n'est pas visible) ; Mid Shield Gardna annule à la résolution de la Magie (EDOPro : dès l'activation) ;
 Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement avec Doriado's Blessing » non vérifié.
 
@@ -1076,13 +1071,12 @@ Kozaky's Button ne voit que la destruction envoyée au Cimetière ; « seulement
 | Recruteur par filtre (`MrlScripts.recruiter(id, filtre)`) ; défausse d'une Magie → monstre banni ciblé ; regarder une carte face verso (`selectRevealed`) | UFOroid, D.D.M., Patroid |
 
 Écart connu (lot A) : Mechanical Hound bloque aussi les effets des Magies adverses face recto (comme `CANNOT_BE_ACTIVATED`
-partout), pas seulement leur activation. Lot B : Cybernetic Magician fixe l'ATK par un modificateur (un bonus appliqué
-ensuite s'ajoute à 2000, comme Micro Ray) ; Kurogane n'est pas activable avec 5 monstres et seulement des cibles qui
+partout), pas seulement leur activation. Lot B : Kurogane n'est pas activable avec 5 monstres et seulement des cibles qui
 demandent la zone libérée par le Sacrifice (rare). Lot C : le compteur d'usages de Spark Blaster n'est pas remis à 0 si elle
 change de monstre sans quitter le Terrain (rare). Lot D : D.D. Trap Hole ne répond qu'à une Pose normale (pas à un
 monstre remis face verso ni à une Invocation Spéciale face verso, que EDOPro accepte) ; Jetroid ouvre les Pièges de la main
 pendant tout le Battle Step de l'attaque (EDOPro : seulement la chaîne qui répond à la désignation) ; Dimension Wall ne survit
-pas à une attaque rejouée. Lot E : Tyranno Infinity a son ATK par une aura (comme Lost Guardian) ; Des Frog demande une
+pas à une attaque rejouée. Lot E : Des Frog demande une
 seule position pour toutes les grenouilles Invoquées.
 
 ### Fusions à effet oubliées (case 23) — 20/20
@@ -1100,7 +1094,6 @@ refusée pour ces Fusions) ; `NEGATE_FLIP_MONSTERS` lu aussi sur un monstre face
 
 Écarts connus (Fusions) :
 
-- **UFOroid Fighter** : ATK/DEF d'origine fixées par un déclencheur à l'Invocation Fusion (maillon de chaîne), pas par une règle sans chaîne.
 - **Ojama King** : bloque min(3, zones libres) zones choisies quand il est Invoqué, pas « jusqu'à 3 ».
 - **Canons X-Y-Z** : matériels face verso acceptés ; aucune vérification « ne peut pas être banni ».
 - **Gatling Dragon** : le contrôleur choisit les monstres après le lancer (étape suivante de la résolution).

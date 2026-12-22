@@ -859,6 +859,10 @@
       },
       "kind": "monster",
       "frame": "fusion",
+      "materials": [
+        17985575,
+        62113340
+      ],
       "abilities": [],
       "attribute": "DARK",
       "race": "dragon",

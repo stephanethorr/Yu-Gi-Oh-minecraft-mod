@@ -248,26 +248,37 @@ public final class RdsScriptsE {
         // d'une Pose sans Sacrifice ; RESET_DISABLE : ses effets annulés ENSUITE, il retrouve 2800/2000 pour de bon)
         add(r, new SimpleScript(51632798L, List.of(
                 EffectDefinition.builder("no_tribute", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES, (ctx, c) -> false).build(),
-                EffectDefinition.builder("halved", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
-                    CardInstance me = ctx.source();
-                    boolean summoned = e instanceof DuelEvent.Summoned s && s.uid() == me.uid;
-                    boolean flipped = e instanceof DuelEvent.PositionChanged p && p.uid() == me.uid && p.from() != null && !p.from().isFaceUp();
-                    boolean negated = ctx.effectsNegated(me);
-                    int halved = ctx.cardCounter(me, HALVED);           // 1 : moitié posée, non annulé ; 2 : posée pendant une annulation
-                    if ((summoned || flipped) && ctx.cardCounter(me, DuelEngine.NO_TRIBUTE_KEY) > 0) {
-                        ctx.setOriginalAtk(me, me.data.monster().atk() / 2, null);
-                        ctx.setOriginalDef(me, me.data.monster().def() / 2);
-                        ctx.setCardCounter(me, HALVED, negated ? 2 : 1);
-                    } else if (halved == 2 && !negated) ctx.setCardCounter(me, HALVED, 1);
-                    else if (halved == 1 && negated) {                  // annulé après coup : retour à 2800/2000
-                        ctx.setOriginalAtk(me, me.data.monster().atk(), null);
-                        ctx.setOriginalDef(me, me.data.monster().def());
-                        ctx.setCardCounter(me, HALVED, 0);
-                    }
-                })).build())));
+                originalStatsSetBySummon("halved", ctx -> ctx.cardCounter(ctx.source(), DuelEngine.NO_TRIBUTE_KEY) > 0,
+                        ctx -> ctx.source().data.monster().atk() / 2, ctx -> ctx.source().data.monster().def() / 2))));
     }
 
-    private static final String HALVED = "fusilier_halved";
+    /**
+     * ATK/DEF d'origine fixées sans chaîne quand la carte est Invoquée ou retournée face recto et que {@code applies}
+     * ({@code def} null = DEF imprimée). RESET_DISABLE d'EDOPro : effets annulés ENSUITE, elle retrouve ses stats imprimées pour de bon.
+     */
+    public static EffectDefinition originalStatsSetBySummon(String key, java.util.function.Predicate<EffectContext> applies,
+                                                            java.util.function.ToIntFunction<EffectContext> atk,
+                                                            java.util.function.ToIntFunction<EffectContext> def) {
+        return EffectDefinition.builder(key, EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
+            CardInstance me = ctx.source();
+            boolean summoned = e instanceof DuelEvent.Summoned s && s.uid() == me.uid;
+            boolean flipped = e instanceof DuelEvent.PositionChanged p && p.uid() == me.uid && p.from() != null && !p.from().isFaceUp();
+            boolean negated = ctx.effectsNegated(me);
+            int set = ctx.cardCounter(me, STATS_SET);           // 1 : posées, non annulé ; 2 : posées pendant une annulation
+            if ((summoned || flipped) && applies.test(ctx)) {
+                ctx.setOriginalAtk(me, atk.applyAsInt(ctx), null);
+                if (def != null) ctx.setOriginalDef(me, def.applyAsInt(ctx));
+                ctx.setCardCounter(me, STATS_SET, negated ? 2 : 1);
+            } else if (set == 2 && !negated) ctx.setCardCounter(me, STATS_SET, 1);
+            else if (set == 1 && negated) {                     // annulé après coup : retour aux stats imprimées
+                ctx.setOriginalAtk(me, me.data.monster().atk(), null);
+                if (def != null) ctx.setOriginalDef(me, me.data.monster().def());
+                ctx.setCardCounter(me, STATS_SET, 0);
+            }
+        })).build();
+    }
+
+    private static final String STATS_SET = "original_stats_set";
 
     private static List<CardInstance> defenders(EffectContext ctx) {
         return ctx.state().player(ctx.opponent()).monsters().stream().filter(m -> m.position().isDefense()).toList();

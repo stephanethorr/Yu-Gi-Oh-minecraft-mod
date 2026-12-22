@@ -388,10 +388,16 @@ public interface EffectContext {
     int originalDef(CardInstance c);
 
     /** La DEF d'origine du monstre face recto devient {@code value} tant qu'il reste face recto sur le Terrain (EDOPro : SET_BASE_DEFENSE). */
-    void setOriginalDef(CardInstance c, int value);
+    default void setOriginalDef(CardInstance c, int value) { setOriginalDef(c, value, null); }
+    void setOriginalDef(CardInstance c, int value, Until until);
 
-    /** L'ATK du monstre face recto VAUT {@code value} jusqu'à la fin du tour, modificateurs compris (EDOPro : SET_ATTACK_FINAL). */
+    /**
+     * L'ATK du monstre face recto DEVIENT {@code value} jusqu'à la fin du tour (EDOPro : SET_ATTACK_FINAL) : les modifications
+     * et auras déjà en place sont effacées pour ce tour, celles appliquées ensuite s'ajoutent.
+     */
     void setFinalAtkThisTurn(CardInstance c, int value);
+    /** Même chose pour la DEF (« DEF becomes 0 » : Micro Ray, Catnipped Kitty). */
+    void setFinalDefThisTurn(CardInstance c, int value);
 
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);
@@ -617,6 +623,12 @@ public interface EffectContext {
     /** Monstres de {@code player} envoyés du Terrain au Cimetière ce tour-ci (et qui y sont encore) : A Deal with Dark Ruler. */
     List<CardInstance> monstersSentToGraveyardThisTurn(int player);
 
+    /** Cette carte du Cimetière y a été envoyée ce tour-ci, d'où qu'elle vienne (Manticore of Darkness). */
+    boolean sentToGraveyardThisTurn(CardInstance c);
+
+    /** Joueur dont la carte a détruit {@code c} (effet ou combat) ; détruite par une règle : son contrôleur (Balloon Lizard). */
+    int destroyedBy(CardInstance c);
+
     /** Freed the Matchless General : la pioche normale de ce tour n'a pas lieu (« instead of conducting your normal draw »). */
     void skipNormalDraw();
 
@@ -781,9 +793,11 @@ public interface EffectContext {
      * Position d'Invocation Spéciale choisie par {@link #controller()} (boutons Attaque / Défense face recto ; le bot
      * choisit l'Attaque). Un monstre Lien est toujours en Attaque.
      */
-    default com.ygocraft.engine.state.BattlePosition choosePosition(CardInstance c) {
+    default com.ygocraft.engine.state.BattlePosition choosePosition(CardInstance c) { return choosePosition(controller(), c); }
+    /** … choisie par {@code player} (Dimension Fusion : chacun pour ses monstres). */
+    default com.ygocraft.engine.state.BattlePosition choosePosition(int player, CardInstance c) {
         if (c.data.isMonster() && c.data.monster().isLink()) return com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK;
-        return chooseOption(controller(), "ygocraft.select.position", List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1
+        return chooseOption(player, "ygocraft.select.position", List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1
                 ? com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE : com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK;
     }
 

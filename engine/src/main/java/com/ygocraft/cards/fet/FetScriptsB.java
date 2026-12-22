@@ -102,7 +102,6 @@ final class FetScriptsB {
 
         // Catnipped Kitty — This card cannot be attacked if there is another Beast-Type monster on your side of the field. Once
         // per turn, you can make the DEF of 1 monster on your opponent's side of the field 0 until the end of this turn.
-        // (shortcut: « DEF devient 0 » = moins sa DEF actuelle, jusqu'à la fin du tour ; à revoir si un gain de DEF suit)
         add(r, new SimpleScript(96501677L, List.of(
                 EffectDefinition.builder("hide", EffectType.CONTINUOUS).restriction(RestrictionKind.CANNOT_BE_ATTACKED,
                         (ctx, c) -> c == ctx.source() && ctx.state().player(ctx.controller()).monsters().stream()
@@ -112,7 +111,7 @@ final class FetScriptsB {
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && t.isFaceUp())
-                                ctx.modifyStatsUntil(t, 0, -ctx.effectiveDef(t), EffectContext.Until.END_OF_TURN);
+                                ctx.setFinalDefThisTurn(t, 0);
                         }).build())));
 
         // Chiron the Mage — Once per turn: You can discard 1 Spell Card, then target 1 Spell/Trap Card your opponent controls;

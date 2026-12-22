@@ -225,11 +225,15 @@ public final class IocScriptsE {
         add(r, SimpleScript.of(23557835L, act().specialSummons()
                 .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 2000, ctx -> ctx.payLifePoints(2000)))
                 .resolve(ctx -> {
-                    for (int p : new int[]{ctx.controller(), ctx.opponent()})
-                        for (CardInstance m : banishedMonsters(ctx, p)) {
-                            if (ctx.state().player(p).freeMonsterZone() < 0) break;
-                            ctx.specialSummon(m, p, BattlePosition.FACE_UP_ATTACK);
-                        }
+                    List<CardInstance> chosen = new java.util.ArrayList<>();
+                    for (int p : new int[]{ctx.controller(), ctx.opponent()}) {        // chacun choisit les siens s'il manque de zones
+                        var side = ctx.state().player(p);
+                        List<CardInstance> options = banishedMonsters(ctx, p);
+                        int n = Math.min(options.size(), (int) java.util.stream.IntStream.range(0, 5).filter(side::monsterZoneUsable).count());
+                        if (n > 0) chosen.addAll(ctx.select(p, "ygocraft.select.special_summon", options, n, n));
+                    }
+                    List<BattlePosition> pos = chosen.stream().map(m -> ctx.choosePosition(m.owner, m)).toList();
+                    for (int i = 0; i < chosen.size(); i++) ctx.specialSummon(chosen.get(i), chosen.get(i).owner, pos.get(i));
                 }).build()));
 
         // Salvage — Target 2 WATER monsters with 1500 or less ATK in your Graveyard; add those targets to your hand.
