@@ -54,7 +54,7 @@ public final class MaterialRules {
 
     private static boolean namedFusion(CardData fusion, List<Long> named, List<CardData> materials, boolean generic) {
         // « substitute for any 1 Fusion Material » (King of the Swamp) : remplace n'importe quel nom, les autres matériels restent exacts
-        java.util.List<Long> need = new ArrayList<>(named);
+        java.util.List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         int substitutes = 0, real = 0;
         for (CardData m : materials) {
             if (substitute(m, fusion)) substitutes++;
@@ -70,10 +70,10 @@ public final class MaterialRules {
                 || m.text().contains("substitute this card for any 1 Fusion Material"));   // Hex-Sealed Fusion
     }
 
-    /** … et {@code fusion} l'accepte : pas « can only be conducted / done with the above Fusion Material(s) » (Cyber Blader, Dark Balter). */
-    public static boolean substitute(CardData m, CardData fusion) {
-        return substitute(m) && !fusion.text().matches("(?s).*Fusion Summon of this (card|monster) can only be (conducted|done) with the above.*");
-    }
+    /** « can only be conducted / done with the above Fusion Material Monsters » : aucun substitut (Cyber End Dragon, D.3.S. Frog). */
+    private static boolean exactMaterials(CardData fusion) { return fusion.text().contains("with the above Fusion Material"); }
+    /** … et {@code fusion} l'accepte. */
+    public static boolean substitute(CardData m, CardData fusion) { return substitute(m) && !exactMaterials(fusion); }
 
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {

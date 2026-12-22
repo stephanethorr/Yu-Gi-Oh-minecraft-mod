@@ -281,7 +281,7 @@ public interface EffectContext {
     /** Le joueur saute son prochain tour (Gamble) : l'adversaire joue deux tours de suite. */
     void skipNextTurn(int player);
 
-    /** Pose face verso une Magie/un Piège de la main (ex. Dust Tornado). @return false si aucune zone libre */
+    /** Pose face verso une Magie/un Piège de la main (ex. Dust Tornado) ou du Deck (Ancient Gear Drill). @return false si aucune zone libre */
     boolean setFromHand(CardInstance c);
 
     /** Change la position SANS activer l'effet FLIP d'un monstre retourné (« Flip Effects are not activated »). */
@@ -370,6 +370,21 @@ public interface EffectContext {
 
     /** Annule l'activation de ce maillon et détruit la carte (Contre-Pièges). */
     void negateActivation(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Annule l'activation sans détruire la carte (Goblin Out of the Frying Pan, Malfunction). @return false si elle ne peut pas être annulée */
+    boolean negateActivationOnly(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Cette carte a été activée depuis la main (et non depuis le Terrain où elle était Posée). */
+    boolean activatedFromHand(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Remet face verso à sa place une Magie / un Piège face recto dont l'activation est annulée : réactivable ce tour (Malfunction). */
+    void setFaceDownAgain(CardInstance c);
+
+    /**
+     * L'attaque en cours est remplacée par un combat entre ces deux monstres (Damage Step normale, sans déclaration ni
+     * rejeu), puis la Battle Phase se termine (Super Junior Confrontation). @return false si ce combat est impossible
+     */
+    boolean battleInsteadThenEndBattlePhase(CardInstance attacker, CardInstance target);
 
     /**
      * Annule l'EFFET de ce maillon (pas son activation) : il ne se résout pas, la carte n'est pas détruite et va au
@@ -826,6 +841,16 @@ public interface EffectContext {
 
     /** Lance un dé pour ce joueur (Dice Jar : chaque joueur lance le sien). */
     int rollDieFor(int player);
+
+    /** Données de ce monstre comme Matériel Fusion : celles de la carte dont il porte le nom sur le Terrain (Proto-Cyber Dragon). */
+    default com.ygocraft.engine.card.CardData materialData(CardInstance c) {
+        String name = Filters.nameOf(c);
+        return name.equals(c.data.name()) ? c.data
+                : allCardNames().stream().filter(d -> d.name().equalsIgnoreCase(name)).findFirst().orElse(c.data);
+    }
+
+    /** Cette carte a attaqué ou été attaquée lors du dernier calcul des dommages (même détruite depuis) ; à lire à la fin du Damage Step. */
+    boolean foughtInLastBattle(CardInstance c);
 
     /** Pyro Clock of Destiny : les cartes dont un compte de tours est en cours (une entrée par compte). */
     List<CardInstance> turnCountHolders();

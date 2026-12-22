@@ -100,7 +100,7 @@ final class FetScriptsE {
             if (Integer.bitCount(mask) != n - 1) continue;
             List<CardInstance> set = new ArrayList<>(List.of(ctx.source()));
             for (int i = 0; i < others.size(); i++) if ((mask & 1 << i) != 0) set.add(others.get(i));
-            if (MaterialRules.fusion(fusion, set.stream().map(c -> c.data).toList())) return set;
+            if (MaterialRules.fusion(fusion, set.stream().map(ctx::materialData).toList())) return set;
         }
         return null;
     }

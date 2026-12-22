@@ -224,6 +224,16 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder banishingEachProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.banishingEach(filters); return this;
         }
+        /** « …by sending 1 X and 1 Y to the GY » (Terrain ou main) : une carte par filtre ; N cartes pareilles : N fois le filtre. */
+        public Builder sendingEachProcedure(EffectParts.CardFilter... filters) {
+            this.summonProcedure = EffectParts.SummonProcedure.sendingEach(filters); return this;
+        }
+        /** Comme {@link #handSpecialSummon} sans matériel, mais toujours en Attaque face recto (Ancient Gear). */
+        public Builder handSpecialSummonInAttack(EffectParts.Condition condition) {
+            this.summonProcedure = new EffectParts.SummonProcedure((ctx, mats) -> mats.isEmpty() && condition.test(ctx), true, 0, null, false, false,
+                    java.util.List.of(), false, false, true);
+            return this;
+        }
         public Builder banishingAtLeastProcedure(int min, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishingAtLeast(min, filter); return this;
         }

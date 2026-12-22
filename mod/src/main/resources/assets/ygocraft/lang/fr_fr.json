@@ -905,5 +905,15 @@
   "ygocraft.shop.tab.special": "Spéciales",
   "ygocraft.select.union_holder": "Choisissez le monstre à équiper",
   "ygocraft.select.possess_materials": "Choisissez la Charmeuse et l'autre monstre à envoyer au Cimetière (aucun : renoncer)",
-  "ygocraft.ui.action.special_summon_deck": "Depuis le Deck"
+  "ygocraft.ui.action.special_summon_deck": "Depuis le Deck",
+  "ygocraft.ui.action.activate.princess": "Princesse",
+  "ygocraft.select.reveal_gear": "Choisissez le monstre « Rouages Ancients » à révéler",
+  "ygocraft.select.banish_opponent_card": "Choisissez une carte du Cimetière adverse à bannir",
+  "ygocraft.select.excelion": "Quel effet cette carte gagne-t-elle ?",
+  "ygocraft.option.excelion_atk": "+1000 ATK",
+  "ygocraft.option.excelion_again": "Attaquer à nouveau",
+  "ygocraft.option.excelion_burn": "Dommages égaux à l'ATK du monstre détruit",
+  "ygocraft.select.junior_attacker": "Choisissez le monstre qui attaque (ATK la plus faible)",
+  "ygocraft.select.junior_defender": "Choisissez le monstre attaqué (DEF la plus faible)",
+  "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice"
 }
