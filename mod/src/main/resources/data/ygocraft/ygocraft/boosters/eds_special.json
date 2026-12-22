@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! The Eternal Duelist Soul promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "EDS"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 5556668
+}

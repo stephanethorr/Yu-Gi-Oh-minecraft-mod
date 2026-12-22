@@ -78,6 +78,8 @@ public interface EffectContext {
     boolean myMonsterReturnedByOpponent(DuelEvent.CardMoved e);
     /** Votre main reçoit cette carte jusqu'à la fin du tour ; si vous la jouez, vous subissez {@code damage} dommages. */
     void borrowToHand(CardInstance c, int damage);
+    /** La carte passe pour de bon dans la main de {@code player} (Exchange) ; son propriétaire ne change pas. */
+    void giveToHandOf(CardInstance c, int player);
     /** Met la carte dans le Deck de {@code player} (même s'il n'en est pas propriétaire), puis le mélange. */
     /** @return la carte dans le Deck (une nouvelle instance : uid changé), ou null si elle n'y est pas allée */
     CardInstance shuffleIntoDeckOf(CardInstance c, int player);

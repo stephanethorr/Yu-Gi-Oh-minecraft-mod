@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "set": "FMR",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 64335804,
+      "set_number": "FMR-001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Red-Eyes Black Metal Dragon",
+        "fr": "Dragon de Métal Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 2800,
+      "def": 2400,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your Deck) by Tributing \"Red-Eyes B. Dragon\" equipped with \"Metalmorph\".",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre Deck) en Sacrifiant \"Dragon Noir aux Yeux Rouges\" équipé avec \"Métalmorphe\"."
+      },
+      "image": {
+        "id": 64335804
+      }
+    },
+    {
+      "id": 52040216,
+      "set_number": "FMR-002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Harpie's Pet Dragon",
+        "fr": "Dragon de harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2000,
+      "def": 2500,
+      "text": {
+        "en": "Gains 300 ATK/DEF for each \"Harpie Lady\" on the field.",
+        "fr": "Gagne 300 ATK/DEF pour chaque \"Dame Harpie\" sur le Terrain."
+      },
+      "image": {
+        "id": 52040216
+      }
+    },
+    {
+      "id": 68540058,
+      "set_number": "FMR-003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Metalmorph",
+        "fr": "Métalmorphe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; equip this card to that target. It gains 300 ATK/DEF. If it attacks, it gains ATK equal to half the ATK of the attack target, during damage calculation only.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; équipez cette carte à la cible. Il gagne 300 ATK/DEF. S'il attaque, il gagne une ATK égale à la moitié de l'ATK de la cible de l'attaque durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 68540058
+      }
+    }
+  ]
+}

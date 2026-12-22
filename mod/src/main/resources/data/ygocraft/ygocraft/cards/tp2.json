@@ -1,0 +1,703 @@
+{
+  "format": 1,
+  "set": "TP2",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 33508719,
+      "set_number": "TP2-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Morphing Jar",
+        "fr": "Morphojarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 700,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Both players discard as many cards as possible from their hands, then each player draws 5 cards.",
+        "fr": "FLIP : Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche 5 cartes."
+      },
+      "image": {
+        "id": 33508719
+      }
+    },
+    {
+      "id": 28563545,
+      "set_number": "TP2-002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dragon Seeker",
+        "fr": "Chercheur de Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2000,
+      "def": 2100,
+      "text": {
+        "en": "When this card is Normal Summoned or Flip Summoned, destroy 1 face-up Dragon-Type monster on the field.",
+        "fr": "Lorsque cette carte est Invoquée par Invocation Normale ou Flip, détruisez 1 monstre de Type Dragon face recto sur le Terrain."
+      },
+      "image": {
+        "id": 28563545
+      }
+    },
+    {
+      "id": 58831685,
+      "set_number": "TP2-003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Giant Red Seasnake",
+        "fr": "Serpent Rouge Géant de Mer"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "A sea-dwelling snake that attacks passing enemies with its sharp teeth.",
+        "fr": "Ce serpent de mer attaque les ennemis de passage de ses dents acérées."
+      },
+      "image": {
+        "id": 58831685
+      }
+    },
+    {
+      "id": 26725158,
+      "set_number": "TP2-004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Exile of the Wicked",
+        "fr": "L'Exile de l'Être Malfaisant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Fiend monsters on the field.",
+        "fr": "Détruisez tous les monstres Démon sur le Terrain."
+      },
+      "image": {
+        "id": 26725158
+      }
+    },
+    {
+      "id": 16970158,
+      "set_number": "TP2-005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Call of the Grave",
+        "fr": "Appel de la Tombe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent activates \"Monster Reborn\": Negate the effect of that \"Monster Reborn\".",
+        "fr": "Lorsque votre adversaire active \"Monster Reborn\" : annulez l'effet de ce \"Monster Reborn\"."
+      },
+      "image": {
+        "id": 16970158
+      }
+    },
+    {
+      "id": 38277918,
+      "set_number": "TP2-006",
+      "rarity": "rare",
+      "name": {
+        "en": "Mikazukinoyaiba",
+        "fr": "Mikazukinoyaiba"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2200,
+      "def": 2350,
+      "text": {
+        "en": "A dragon warrior of the moon armed with a crescent sword.",
+        "fr": "Un dragon-guerrier lunaire armé d'une épée courbe."
+      },
+      "image": {
+        "id": 38277918
+      }
+    },
+    {
+      "id": 3627449,
+      "set_number": "TP2-007",
+      "rarity": "rare",
+      "name": {
+        "en": "Skull Guardian",
+        "fr": "Gardien du Crâne"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2050,
+      "def": 2500,
+      "text": {
+        "en": "This monster can only be Ritual Summoned with the Ritual Spell Card, \"Novox's Prayer\". You must also offer monsters whose total Level Stars equal 7 or more as a Tribute from the field or your hand.",
+        "fr": "Ce monstre ne peut être Invoqué que par Invocation Rituelle avec la Carte Magie Rituelle, \"La Prière de Novox\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 7 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 3627449
+      }
+    },
+    {
+      "id": 43694075,
+      "set_number": "TP2-008",
+      "rarity": "rare",
+      "name": {
+        "en": "Novox's Prayer",
+        "fr": "La Prière de Novox"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Skull Guardian\". You must also offer monsters whose total Level Stars equal 7 or more as a Tribute from the field or your hand.",
+        "fr": "Cette carte est utilisée pour faire une Invocation Rituelle de \"Gardien du Crâne\". Vous devez également sacrifier des monstres dont le total des Niveaux est égal à 7 ou plus du Terrain ou de votre main."
+      },
+      "image": {
+        "id": 43694075
+      }
+    },
+    {
+      "id": 99721536,
+      "set_number": "TP2-009",
+      "rarity": "rare",
+      "name": {
+        "en": "Dokurorider",
+        "fr": "Dokurorider"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 1900,
+      "def": 1850,
+      "text": {
+        "en": "This monster can only be Ritual Summoned with the Ritual Spell Card, \"Revival of Dokurorider\". You must also offer monsters whose total Level Stars equal 6 or more as a Tribute from the field or your hand.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Résurrection de Dokurorider\"."
+      },
+      "image": {
+        "id": 99721536
+      }
+    },
+    {
+      "id": 31066283,
+      "set_number": "TP2-010",
+      "rarity": "rare",
+      "name": {
+        "en": "Revival of Dokurorider",
+        "fr": "Résurrection de Dokurorider"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Dokurorider\". You must also offer monsters whose total Level Stars equal 6 or more as a Tribute from the field or your hand.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Dokurorider\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 6."
+      },
+      "image": {
+        "id": 31066283
+      }
+    },
+    {
+      "id": 16899564,
+      "set_number": "TP2-011",
+      "rarity": "rare",
+      "name": {
+        "en": "Beautiful Headhuntress",
+        "fr": "La Belle Chasseur de Prime"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "A vicious creature that has decapitated numerous enemy monsters.",
+        "fr": "Une créature vicieuse qui a décapitée plus d'un ennemi."
+      },
+      "image": {
+        "id": 16899564
+      }
+    },
+    {
+      "id": 38942059,
+      "set_number": "TP2-012",
+      "rarity": "rare",
+      "name": {
+        "en": "Sonic Maid",
+        "fr": "La Demoiselle Sonique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "A maiden that uses sound to her advantage, she wields a scythe that's shaped like a musical note.",
+        "fr": "Avec le son comme arme, cette fille manipule une faux aiguisée comme une note de musique."
+      },
+      "image": {
+        "id": 38942059
+      }
+    },
+    {
+      "id": 30451366,
+      "set_number": "TP2-013",
+      "rarity": "rare",
+      "name": {
+        "en": "Mystical Sheep #1",
+        "fr": "Mouton Mystique N°1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1150,
+      "def": 900,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion-Material Monster. When you do this, the other Fusion-Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte par n'importe quel Monstre-Matériel de Fusion. Lorsque vous faites ainsi, le ou les autres Monstres-Matériel de Fusion doivent être corrects."
+      },
+      "image": {
+        "id": 30451366
+      }
+    },
+    {
+      "id": 56413937,
+      "set_number": "TP2-014",
+      "rarity": "rare",
+      "name": {
+        "en": "Warrior of Tradition",
+        "fr": "Guerrier de la Tradition"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        38942059,
+        16899564
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "\"Sonic Maid\" + \"Beautiful Headhuntress\"",
+        "fr": "\"La Demoiselle Sonique\" + \"La Belle Chasseur de Prime\""
+      },
+      "image": {
+        "id": 56413937
+      }
+    },
+    {
+      "id": 47852924,
+      "set_number": "TP2-015",
+      "rarity": "rare",
+      "name": {
+        "en": "Soul of the Pure",
+        "fr": "L'Âme de Pureté"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 800 points.",
+        "fr": "Augmente vos Life Points de 800 points."
+      },
+      "image": {
+        "id": 47852924
+      }
+    },
+    {
+      "id": 59983499,
+      "set_number": "TP2-016",
+      "rarity": "common",
+      "name": {
+        "en": "Dancing Elf",
+        "fr": "Elfe Dansante"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "An elf that dances across the sky with wings of razor-sharp blades.",
+        "fr": "Cet elfe aux ailes tranchantes comme des lames de rasoir danse dans le ciel."
+      },
+      "image": {
+        "id": 59983499
+      }
+    },
+    {
+      "id": 59053232,
+      "set_number": "TP2-017",
+      "rarity": "common",
+      "name": {
+        "en": "Turu-Purun",
+        "fr": "Turu-Purun"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "text": {
+        "en": "A strange, one-eyed monster that can fell an enemy with a single stab of its spear.",
+        "fr": "Monstre étrange à un œil capable de transpercer son enemi d'un seul coup de lance."
+      },
+      "image": {
+        "id": 59053232
+      }
+    },
+    {
+      "id": 96967123,
+      "set_number": "TP2-018",
+      "rarity": "common",
+      "name": {
+        "en": "Dharma Cannon",
+        "fr": "Canon Dharma"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 2,
+      "atk": 900,
+      "def": 500,
+      "text": {
+        "en": "A monstrous creature whose body is lined with cannons that never miss their targets.",
+        "fr": "Créature monstrueuse dont le corp couvert de canon ne rate jamais sa cible."
+      },
+      "image": {
+        "id": 96967123
+      }
+    },
+    {
+      "id": 71068263,
+      "set_number": "TP2-019",
+      "rarity": "common",
+      "name": {
+        "en": "Stuffed Animal",
+        "fr": "Animal en peluche"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "It may look like a harmless stuffed animal, but its zipper mouth deals a deadly bite.",
+        "fr": "Il ressemble à une peluche inoffensive mais sa fermeture éclair cache une redoutable machoire."
+      },
+      "image": {
+        "id": 71068263
+      }
+    },
+    {
+      "id": 14037717,
+      "set_number": "TP2-020",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit of the Books",
+        "fr": "L'Esprit des Livres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "This wise spirit dwells in books, using its accumulated knowledge to defeat enemies.",
+        "fr": "Cet esprit érudit vit dans ses livres et utilise son savoir pour vaincre ses ennemis."
+      },
+      "image": {
+        "id": 14037717
+      }
+    },
+    {
+      "id": 75582395,
+      "set_number": "TP2-021",
+      "rarity": "common",
+      "name": {
+        "en": "Faith Bird",
+        "fr": "Oiseau de la Foi"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1100,
+      "text": {
+        "en": "This long-tailed bird blinds its enemies with mystical light.",
+        "fr": "Cet oiseau à la queue gigantesque aveugle ses ennemis d'une lumière mystique."
+      },
+      "image": {
+        "id": 75582395
+      }
+    },
+    {
+      "id": 3170832,
+      "set_number": "TP2-022",
+      "rarity": "common",
+      "name": {
+        "en": "Takuhee",
+        "fr": "Takuhee"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1450,
+      "def": 1000,
+      "text": {
+        "en": "This bird is known far and wide as a harbinger of doom.",
+        "fr": "Cet oiseau est réputé pour être un présage funeste."
+      },
+      "image": {
+        "id": 3170832
+      }
+    },
+    {
+      "id": 79629370,
+      "set_number": "TP2-023",
+      "rarity": "common",
+      "name": {
+        "en": "Maiden of the Moonlight",
+        "fr": "Vierge de la Lumière de Lune"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "A sorcerer blessed by lunar light with powers far beyond mortal comprehension.",
+        "fr": "Cette sorcière bénie par la lumière lunaire posséde un pouvoir dépassant l'entendement des mortels."
+      },
+      "image": {
+        "id": 79629370
+      }
+    },
+    {
+      "id": 4179849,
+      "set_number": "TP2-024",
+      "rarity": "common",
+      "name": {
+        "en": "Queen of Autumn Leaves",
+        "fr": "Reine des Feuilles de l'Automne"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 5,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "Queen of the Emerald Forest and wife of the Spirit King, she lives surrounded by vivid red leaves.",
+        "fr": "Reine de la forêt d'émeraude et femme du roi des esprits, elle vit entourée d'un feuillage ardent."
+      },
+      "image": {
+        "id": 4179849
+      }
+    },
+    {
+      "id": 94119974,
+      "set_number": "TP2-025",
+      "rarity": "common",
+      "name": {
+        "en": "Two-Headed King Rex",
+        "fr": "Roi Rex à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "A powerful monster whose two heads attack as one.",
+        "fr": "Monstre puissant dont les deux têtes attaquent simultanément."
+      },
+      "image": {
+        "id": 94119974
+      }
+    },
+    {
+      "id": 14977074,
+      "set_number": "TP2-026",
+      "rarity": "common",
+      "name": {
+        "en": "Garoozis",
+        "fr": "Garoozis"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "An axe-swinging beast-warrior with the head of a dragon.",
+        "fr": "Cette bête-guerrier à tête de dragon est munie d'une hache dévastatrice."
+      },
+      "image": {
+        "id": 14977074
+      }
+    },
+    {
+      "id": 38289717,
+      "set_number": "TP2-027",
+      "rarity": "common",
+      "name": {
+        "en": "Crawling Dragon #2",
+        "fr": "Dragon Rampant N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "A powerful dragon with teeth that can grind almost anything to dust.",
+        "fr": "Puissant dragon dont les dents peuvent réduire presque tout en poussière."
+      },
+      "image": {
+        "id": 38289717
+      }
+    },
+    {
+      "id": 62762898,
+      "set_number": "TP2-028",
+      "rarity": "common",
+      "name": {
+        "en": "Parrot Dragon",
+        "fr": "Dragon Perroquet"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1300,
+      "text": {
+        "en": "A dragon from the cartoons that's more dangerous than it appears to be.",
+        "fr": "Ce dragon de dessin animé est plus dangereux qu'il n'en a l'air."
+      },
+      "image": {
+        "id": 62762898
+      }
+    },
+    {
+      "id": 95288024,
+      "set_number": "TP2-029",
+      "rarity": "common",
+      "name": {
+        "en": "Sky Dragon",
+        "fr": "Dragon Céleste"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 6,
+      "atk": 1900,
+      "def": 1800,
+      "text": {
+        "en": "A flying dragon with four wings housing some very dangerous blades.",
+        "fr": "De dangereuses lames se cachent sous les quatres ailes de ce dragon volant."
+      },
+      "image": {
+        "id": 95288024
+      }
+    },
+    {
+      "id": 93343894,
+      "set_number": "TP2-030",
+      "rarity": "common",
+      "name": {
+        "en": "Water Magician",
+        "fr": "Le Magicien d'Eau"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "This monster swamps an opponent with an almost endless supply of water.",
+        "fr": "Ce monstre engloutit ses ennemis sous des trombes d'eau."
+      },
+      "image": {
+        "id": 93343894
+      }
+    }
+  ]
+}

@@ -4131,6 +4131,12 @@ public final class DuelEngine {
             return who != null && who[0] == 1 - controller && who[1] == controller;
         }
 
+        @Override public void giveToHandOf(CardInstance c, int player) {
+            ZoneType from = c.zone();
+            state.lend(c, ZoneType.HAND, player);
+            events.add(new DuelEvent.CardMoved(c.uid, from, ZoneType.HAND));
+        }
+
         @Override public void borrowToHand(CardInstance c, int damage) {
             ZoneType from = c.zone();
             state.lend(c, ZoneType.HAND, controller);

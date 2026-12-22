@@ -52,6 +52,7 @@
   "ygocraft.disk.duel_row_tag": "2v2 : %s · tour %s",
   "ygocraft.ui.view_partner_hand": "Voir la main du partenaire",
   "ygocraft.ui.view_my_hand": "Revoir ma main",
+  "ygocraft.ui.action.activate.black_metal": "Dragon Métal Noir",
   "ygocraft.ui.action.activate.shuffle": "Mélanger -300 LP",
   "ygocraft.ui.action.activate.mummy": "Invoquer Zombie",
   "ygocraft.select.shuffle_deck": "Quel Deck mélanger ?",

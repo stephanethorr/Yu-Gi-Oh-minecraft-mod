@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "TP2",
+  "name": {
+    "en": "Tournament Pack: 2nd Season"
+  },
+  "release_date": "2002-10-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 30,
+  "cards": "ygocraft:cards/tp2.json",
+  "boosters": [
+    "ygocraft:tp2_special"
+  ],
+  "cover_card": 33508719
+}

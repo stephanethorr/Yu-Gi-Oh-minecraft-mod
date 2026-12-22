@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "set": "EDS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 5556668,
+      "set_number": "EDS-001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Exchange",
+        "fr": "Échange"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players reveal their hands and add 1 card from each other's hand to their hand.",
+        "fr": "Chaque joueur révèle sa main et ajoute 1 carte de la main de son adversaire à sa main."
+      },
+      "image": {
+        "id": 5556668
+      }
+    },
+    {
+      "id": 74137509,
+      "set_number": "EDS-002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Graceful Dice",
+        "fr": "Dé gracieux"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Roll a six-sided die. All monsters you currently control gain ATK/DEF equal to the result x 100, until the end of this turn.",
+        "fr": "Lancez un dé à six faces. Jusqu'à la fin de ce tour, tous les monstres que vous contrôlez actuellement gagnent une ATK/DEF égales au résultat x 100."
+      },
+      "image": {
+        "id": 74137509
+      }
+    },
+    {
+      "id": 126218,
+      "set_number": "EDS-003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Skull Dice",
+        "fr": "Dé-crâne"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Roll a six-sided die. All monsters your opponent currently controls lose ATK/DEF equal to the result x 100, until the end of this turn.",
+        "fr": "Lancez un dé à six faces. Jusqu'à la fin de ce tour, tous les monstres actuellement contrôlés par votre adversaire perdent une ATK/DEF égales au résultat x 100."
+      },
+      "image": {
+        "id": 126218
+      }
+    }
+  ]
+}

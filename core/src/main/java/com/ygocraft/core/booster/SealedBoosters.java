@@ -51,7 +51,10 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dds_special", "Yu-Gi-Oh! Dark Duel Stories promotional cards"),
             new Bundled("ygocraft:sdk_special", "Starter Deck: Kaiba"),
             new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"),
-            new Bundled("ygocraft:tp1_special", "Tournament Pack: 1st Season"));
+            new Bundled("ygocraft:tp1_special", "Tournament Pack: 1st Season"),
+            new Bundled("ygocraft:tp2_special", "Tournament Pack: 2nd Season"),
+            new Bundled("ygocraft:eds_special", "Yu-Gi-Oh! The Eternal Duelist Soul promotional cards"),
+            new Bundled("ygocraft:fmr_special", "Yu-Gi-Oh! Forbidden Memories promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
