@@ -34,7 +34,9 @@ public final class ShopListing {
             out.add(new Message.ShopItem(def.id(), def.name(), def.price(), cover, perPack, odds(def), def.imageUrl(),
                     def.sets().isEmpty() ? "" : def.sets().getFirst(), locked));
         }
-        out.sort(Comparator.comparing(Message.ShopItem::locked).thenComparing(Message.ShopItem::name));  // achetables d'abord
+        Map<String, java.time.LocalDate> released = new java.util.HashMap<>();
+        for (BoosterDefinition def : boosters) released.put(def.id(), opener.releaseDate(def));
+        out.sort(Comparator.comparing((Message.ShopItem i) -> released.get(i.id())).thenComparing(Message.ShopItem::name));  // ordre de sortie
         randomBooster(boosters, opener, allowedCategories, disabled).ifPresent(random -> {   // en tête, à moitié prix
             TreeMap<Integer, List<CardPrinting>> pool = opener.pool(random);
             if (pool.isEmpty()) return;

@@ -54,6 +54,12 @@ public final class BoosterOpener {
      */
     public TreeMap<Integer, List<CardPrinting>> poolIgnoringUnlock(BoosterDefinition def) { return pool(def, false); }
 
+    /** Sortie de la plus ancienne extension du booster (ordre de la boutique). */
+    java.time.LocalDate releaseDate(BoosterDefinition def) {
+        return def.sets().stream().flatMap(c -> catalog.set(c).stream()).map(com.ygocraft.core.catalog.CardSetInfo::releaseDate)
+                .min(java.util.Comparator.naturalOrder()).orElse(java.time.LocalDate.MAX);
+    }
+
     private TreeMap<Integer, List<CardPrinting>> pool(BoosterDefinition def, boolean respectUnlock) {
         TreeMap<Integer, List<CardPrinting>> bySlot = new TreeMap<>();
         for (String setCode : def.sets()) {
