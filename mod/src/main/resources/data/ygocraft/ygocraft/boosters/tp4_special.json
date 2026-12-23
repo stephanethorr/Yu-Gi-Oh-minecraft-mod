@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Tournament Pack 4"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "TP4"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 2,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 51452091,
+  "image_url": "https://images.ygoprodeck.com/images/sets/TP4.jpg"
+}

@@ -1,0 +1,1067 @@
+{
+  "format": 1,
+  "set": "SDJ",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 74677422,
+      "set_number": "SDJ-001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Red-Eyes Black Dragon",
+        "fr": "Dragon Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "''A ferocious dragon with a deadly attack.''",
+        "fr": "Dragon féroce à l'attaque meurtrière."
+      },
+      "image": {
+        "id": 74677422
+      }
+    },
+    {
+      "id": 3573512,
+      "set_number": "SDJ-002",
+      "rarity": "common",
+      "name": {
+        "en": "Swordsman of Landstar",
+        "fr": "Le Spadassin de Landstar"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1200,
+      "text": {
+        "en": "An amateur with a sword, this fairy warrior relies on its mysterious powers.",
+        "fr": "Loin d'être brillant à l'épée, ce guerrier féerique compte surtout sur ses mystérieux pouvoirs."
+      },
+      "image": {
+        "id": 3573512
+      }
+    },
+    {
+      "id": 88819587,
+      "set_number": "SDJ-003",
+      "rarity": "common",
+      "name": {
+        "en": "Baby Dragon",
+        "fr": "Bébé Dragon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1200,
+      "def": 700,
+      "text": {
+        "en": "Much more than just a child, this dragon is gifted with untapped power.",
+        "fr": "Un pouvoir immense sommeille dans ce bébé dragon."
+      },
+      "image": {
+        "id": 88819587
+      }
+    },
+    {
+      "id": 80770678,
+      "set_number": "SDJ-004",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit of the Harp",
+        "fr": "Esprit de la Harpe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "A spirit that soothes the soul with the music of its heavenly harp.",
+        "fr": "Esprit qui apaise l'âme grâce à la musique de sa harpe divine."
+      },
+      "image": {
+        "id": 80770678
+      }
+    },
+    {
+      "id": 4042268,
+      "set_number": "SDJ-005",
+      "rarity": "common",
+      "name": {
+        "en": "Island Turtle",
+        "fr": "Tortue Île"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1100,
+      "def": 2000,
+      "text": {
+        "en": "A huge turtle that is often mistaken for an island.",
+        "fr": "Énorme tortue que l'on confond souvent avec une île."
+      },
+      "image": {
+        "id": 4042268
+      }
+    },
+    {
+      "id": 34460851,
+      "set_number": "SDJ-006",
+      "rarity": "common",
+      "name": {
+        "en": "Flame Manipulator",
+        "fr": "Manipulateur de Flammes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 900,
+      "def": 1000,
+      "text": {
+        "en": "This Spellcaster attacks enemies with fire-related spells such as \"Sea of Flames\" and \"Wall of Fire\".",
+        "fr": "Ce magicien attaque ses ennemis à l'aide de sorts liés au feu, tels que \"Mer de Flammes\" et \"Mur de Feu\"."
+      },
+      "image": {
+        "id": 34460851
+      }
+    },
+    {
+      "id": 44287299,
+      "set_number": "SDJ-007",
+      "rarity": "common",
+      "name": {
+        "en": "Masaki the Legendary Swordsman",
+        "fr": "Masaki le Spadassin Légendaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1100,
+      "def": 1100,
+      "text": {
+        "en": "Legendary swordmaster Masaki is a veteran of over 100 battles.",
+        "fr": "Masaki, maître légendaire de l'épée, a survécu à plus de 100 batailles."
+      },
+      "image": {
+        "id": 44287299
+      }
+    },
+    {
+      "id": 23771716,
+      "set_number": "SDJ-008",
+      "rarity": "common",
+      "name": {
+        "en": "7 Colored Fish",
+        "fr": "Poisson aux 7 Couleurs"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "A rare rainbow fish that has never been caught by mortal man.",
+        "fr": "Aucun mortel n'a jamais réussi à capturer ce poisson arc-en-ciel très rare."
+      },
+      "image": {
+        "id": 23771716
+      }
+    },
+    {
+      "id": 15480588,
+      "set_number": "SDJ-009",
+      "rarity": "common",
+      "name": {
+        "en": "Armored Lizard",
+        "fr": "Lézard Cuirassé"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A lizard with a very tough hide and a vicious bite.",
+        "fr": "Un lézard à la carapace épaisse et à la morsure dangereuse."
+      },
+      "image": {
+        "id": 15480588
+      }
+    },
+    {
+      "id": 5388481,
+      "set_number": "SDJ-010",
+      "rarity": "common",
+      "name": {
+        "en": "Darkfire Soldier #1",
+        "fr": "Soldat du Feu Noir N°1"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1700,
+      "def": 1150,
+      "text": {
+        "en": "An explosive expert from a special elite force.",
+        "fr": "Expert en explosifs des forces d'élites spéciales."
+      },
+      "image": {
+        "id": 5388481
+      }
+    },
+    {
+      "id": 30532390,
+      "set_number": "SDJ-011",
+      "rarity": "common",
+      "name": {
+        "en": "Sky Scout",
+        "fr": "Éclaireur du Ciel"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 600,
+      "text": {
+        "en": "With eyes like a hawk and a flying speed exceeding Mach 5, this monster is a master of the sky.",
+        "fr": "Grâce à ses yeux perçants et sa vitesse de vol dépassant Mach 5, ce monstre est le maître du ciel."
+      },
+      "image": {
+        "id": 30532390
+      }
+    },
+    {
+      "id": 423705,
+      "set_number": "SDJ-012",
+      "rarity": "common",
+      "name": {
+        "en": "Gearfried the Iron Knight",
+        "fr": "Gearfried le Chevalier de Fer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "If either player equips an Equip Card(s) to this card: Destroy that Equip Card(s).",
+        "fr": "Si un joueur équipe une ou plusieurs Cartes d'Équipement à cette carte : détruisez ces Cartes d'Équipement."
+      },
+      "image": {
+        "id": 423705
+      }
+    },
+    {
+      "id": 23289281,
+      "set_number": "SDJ-013",
+      "rarity": "common",
+      "name": {
+        "en": "Karate Man",
+        "fr": "Karatéka"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can double the original ATK of this card once per turn. If you used this effect, destroy this card during the End Phase.",
+        "fr": "Une fois par tour, l'ATK d'origine de cette carte peut être doublée. Lorsque cet effet est appliqué, la carte est détruite à la fin du tour."
+      },
+      "image": {
+        "id": 23289281
+      }
+    },
+    {
+      "id": 7489323,
+      "set_number": "SDJ-014",
+      "rarity": "common",
+      "name": {
+        "en": "Milus Radiant",
+        "fr": "Milus Radieux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 1,
+      "atk": 300,
+      "def": 250,
+      "text": {
+        "en": "As long as this card remains face-up on the field, increase the ATK of all EARTH monsters by 500 points and decrease the ATK of all WIND monsters by 400 points.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, augmentez l'ATK de tous les monstres TERRE de 500 points et diminuez l'ATK des monstres VENT de 400 points."
+      },
+      "image": {
+        "id": 7489323
+      }
+    },
+    {
+      "id": 71625222,
+      "set_number": "SDJ-015",
+      "rarity": "common",
+      "name": {
+        "en": "Time Wizard",
+        "fr": "Magicien du Temps"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 500,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can toss a coin and call it. If you call it right, destroy all monsters your opponent controls. If you call it wrong, destroy as many monsters you control as possible, and if you do, take damage equal to half the total ATK those destroyed monsters had while face-up on the field.",
+        "fr": "Une fois par tour : vous pouvez jouer à pile ou face. Si vous gagnez, détruisez tous les monstres contrôlés par votre adversaire. Si vous perdez, détruisez autant de monstres que vous contrôlez que possible, et si vous le faites, recevez des dommages égaux à la moitié de la somme des ATK que ces monstres détruits avaient tant qu'ils étaient face recto sur le Terrain."
+      },
+      "image": {
+        "id": 71625222
+      }
+    },
+    {
+      "id": 93013676,
+      "set_number": "SDJ-016",
+      "rarity": "common",
+      "name": {
+        "en": "Maha Vailo",
+        "fr": "Maha Vailo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1550,
+      "def": 1400,
+      "text": {
+        "en": "This card gains 500 ATK for each Equip Card equipped to this card.",
+        "fr": "Gagne 500 ATK pour chaque Carte d'Équipement équipée à cette carte."
+      },
+      "image": {
+        "id": 93013676
+      }
+    },
+    {
+      "id": 31560081,
+      "set_number": "SDJ-017",
+      "rarity": "common",
+      "name": {
+        "en": "Magician of Faith",
+        "fr": "Magicien de la Foi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "FLIP: Target 1 Spell in your GY; add that target to your hand.",
+        "fr": "FLIP : Ciblez 1 Magie dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 31560081
+      }
+    },
+    {
+      "id": 16768387,
+      "set_number": "SDJ-018",
+      "rarity": "common",
+      "name": {
+        "en": "Big Eye",
+        "fr": "Gros Œil"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: Look at up to 5 cards from the top of your Deck, then place them on the top of the Deck in any order.",
+        "fr": "FLIP : Regardez max. 5 cartes du dessus de votre Deck, puis placez-les au-dessus du Deck dans l'ordre de votre choix."
+      },
+      "image": {
+        "id": 16768387
+      }
+    },
+    {
+      "id": 26202165,
+      "set_number": "SDJ-019",
+      "rarity": "common",
+      "name": {
+        "en": "Sangan",
+        "fr": "Sangan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 600,
+      "text": {
+        "en": "If this card is sent from the field to the GY: Add 1 monster with 1500 or less ATK from your Deck to your hand, but you cannot activate cards, or the effects of cards, with that name for the rest of this turn. You can only use this effect of \"Sangan\" once per turn.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : ajoutez 1 monstre avec max. 1500 ATK depuis votre Deck à votre main, mais vous ne pouvez activer ni de cartes ni d'effets de carte de ce nom le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Sangan\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 26202165
+      }
+    },
+    {
+      "id": 51371017,
+      "set_number": "SDJ-020",
+      "rarity": "common",
+      "name": {
+        "en": "Princess of Tsurugi",
+        "fr": "Princesse de Tsurugi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 900,
+      "def": 700,
+      "text": {
+        "en": "FLIP: Inflict 500 damage to your opponent for each Spell and Trap Card on your opponent's side of the field.",
+        "fr": "FLIP : Infligez 500 points de dommages à votre adversaire pour chaque Carte Magie et Piège sur le Terrain."
+      },
+      "image": {
+        "id": 51371017
+      }
+    },
+    {
+      "id": 15150365,
+      "set_number": "SDJ-021",
+      "rarity": "common",
+      "name": {
+        "en": "White Magical Hat",
+        "fr": "Chapeau Magique Blanc"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 700,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent's Life Points, your opponent discards 1 card randomly from his/her hand.",
+        "fr": "Lorsque cette carte inflige des dommages de combat aux Life Points de votre adversaire, votre adversaire défausse 1 carte au hasard de sa main."
+      },
+      "image": {
+        "id": 15150365
+      }
+    },
+    {
+      "id": 93920745,
+      "set_number": "SDJ-022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Penguin Soldier",
+        "fr": "Soldat Pingouin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "text": {
+        "en": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+        "fr": "FLIP : Vous pouvez cibler max. 2 monstres sur le Terrain ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 93920745
+      }
+    },
+    {
+      "id": 41462083,
+      "set_number": "SDJ-023",
+      "rarity": "common",
+      "name": {
+        "en": "Thousand Dragon",
+        "fr": "Dragon Millénaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        71625222,
+        88819587
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "\"Time Wizard\" + \"Baby Dragon\"",
+        "fr": "\"Magicien du Temps\" + \"Bébé Dragon\""
+      },
+      "image": {
+        "id": 41462083
+      }
+    },
+    {
+      "id": 45231177,
+      "set_number": "SDJ-024",
+      "rarity": "common",
+      "name": {
+        "en": "Flame Swordsman",
+        "fr": "Spadassin des Flammes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        34460851,
+        44287299
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "\"Flame Manipulator\" + \"Masaki the Legendary Swordsman\"",
+        "fr": "\"Manipulateur de Flammes\" + \"Masaki le Spadassin Légendaire\""
+      },
+      "image": {
+        "id": 45231177
+      }
+    },
+    {
+      "id": 99597615,
+      "set_number": "SDJ-025",
+      "rarity": "common",
+      "name": {
+        "en": "Malevolent Nuzzler",
+        "fr": "Nuzzler Maléfique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 700 ATK. When this card is sent from the field to the Graveyard: You can pay 500 LP; place this card on the top of your Deck.",
+        "fr": "Le monstre équipé gagne 700 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez payer 500 LP ; placez cette carte au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 99597615
+      }
+    },
+    {
+      "id": 53129443,
+      "set_number": "SDJ-026",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Hole",
+        "fr": "Trou Noir"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters on the field.",
+        "fr": "Détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53129443
+      }
+    },
+    {
+      "id": 84257639,
+      "set_number": "SDJ-027",
+      "rarity": "common",
+      "name": {
+        "en": "Dian Keto the Cure Master",
+        "fr": "Dian Keto le Maître Guérisseur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 1000 points.",
+        "fr": "Augmente vos Life Points de 1000 points."
+      },
+      "image": {
+        "id": 84257639
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "SDJ-028",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 19159413,
+      "set_number": "SDJ-029",
+      "rarity": "common",
+      "name": {
+        "en": "De-Spell",
+        "fr": "Exorcisme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell, or 1 Set Spell/Trap, on the field; destroy that target if it is a Spell. (If the target is Set, reveal it.)",
+        "fr": "Ciblez 1 Magie face recto ou 1 Magie/Piège Posé sur le Terrain ; détruisez la cible si c'est une Magie. (Si la cible est Posée, révélez-la.)"
+      },
+      "image": {
+        "id": 19159413
+      }
+    },
+    {
+      "id": 4031928,
+      "set_number": "SDJ-030",
+      "rarity": "common",
+      "name": {
+        "en": "Change of Heart",
+        "fr": "Changement de Cœur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; take control of it until the End Phase.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; jusqu'à la End Phase, prenez son contrôle."
+      },
+      "image": {
+        "id": 4031928
+      }
+    },
+    {
+      "id": 25880422,
+      "set_number": "SDJ-031",
+      "rarity": "common",
+      "name": {
+        "en": "Block Attack",
+        "fr": "Blocage d'Attaque"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Attack Position monster your opponent controls; change that target to face-up Defense Position.",
+        "fr": "Ciblez 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire ; changez la cible en Position de Défense face recto."
+      },
+      "image": {
+        "id": 25880422
+      }
+    },
+    {
+      "id": 42703248,
+      "set_number": "SDJ-032",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Trunade",
+        "fr": "Tornade Géante"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Return all Spell and Trap Cards on the field to the hand.",
+        "fr": "Renvoyez toutes les Cartes Magie/Piège sur le Terrain à la main."
+      },
+      "image": {
+        "id": 42703248
+      }
+    },
+    {
+      "id": 16430187,
+      "set_number": "SDJ-033",
+      "rarity": "common",
+      "name": {
+        "en": "The Reliable Guardian",
+        "fr": "Le Gardien Fiable"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Increase 1 face-up monster's DEF by 700 points until the end of this turn.",
+        "fr": "Augmente la DEF d'1 monstre de 700 points durant le tour où cette carte est Activée."
+      },
+      "image": {
+        "id": 16430187
+      }
+    },
+    {
+      "id": 51482758,
+      "set_number": "SDJ-034",
+      "rarity": "common",
+      "name": {
+        "en": "Remove Trap",
+        "fr": "Piège Supprimé"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up Trap Card on the field and destroy it.",
+        "fr": "Détruit 1 Carte Piège face recto sur le Terrain."
+      },
+      "image": {
+        "id": 51482758
+      }
+    },
+    {
+      "id": 83764718,
+      "set_number": "SDJ-035",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reborn",
+        "fr": "Monster Reborn"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster in either GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 83764718
+      }
+    },
+    {
+      "id": 24094653,
+      "set_number": "SDJ-036",
+      "rarity": "common",
+      "name": {
+        "en": "Polymerization",
+        "fr": "Polymérisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion."
+      },
+      "image": {
+        "id": 24094653
+      }
+    },
+    {
+      "id": 50913601,
+      "set_number": "SDJ-037",
+      "rarity": "common",
+      "name": {
+        "en": "Mountain",
+        "fr": "Montagne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Dragon, Winged Beast, and Thunder monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Dragon, Bête Ailée et Tonnerre sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 50913601
+      }
+    },
+    {
+      "id": 1435851,
+      "set_number": "SDJ-038",
+      "rarity": "common",
+      "name": {
+        "en": "Dragon Treasure",
+        "fr": "Trésor de Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "A Dragon-Type monster equipped with this card increases its ATK and DEF by 300 points.",
+        "fr": "Un monstre de Type Dragon équipé de cette carte augmente son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 1435851
+      }
+    },
+    {
+      "id": 95051344,
+      "set_number": "SDJ-039",
+      "rarity": "common",
+      "name": {
+        "en": "Eternal Rest",
+        "fr": "Repos Éternel"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all monsters equipped with Equip Cards.",
+        "fr": "Détruisez tous les monstres équipés avec des Cartes d'Équipement."
+      },
+      "image": {
+        "id": 95051344
+      }
+    },
+    {
+      "id": 52097679,
+      "set_number": "SDJ-040",
+      "rarity": "common",
+      "name": {
+        "en": "Shield & Sword",
+        "fr": "Bouclier et Épée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Switch the original ATK and DEF of all face-up monsters currently on the field, until the end of this turn.",
+        "fr": "Jusqu'à la fin de ce tour, échangez l'ATK/DEF d'origine de tous les monstres face recto actuellement sur le Terrain."
+      },
+      "image": {
+        "id": 52097679
+      }
+    },
+    {
+      "id": 73915051,
+      "set_number": "SDJ-041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Scapegoat",
+        "fr": "Bouc Émissaire"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Special Summon 4 \"Sheep Tokens\" (Beast/EARTH/Level 1/ATK 0/DEF 0) in Defense Position. They cannot be Tributed for a Tribute Summon. You cannot Summon other monsters the turn you activate this card (but you can Normal Set).",
+        "fr": "Invoquez Spécialement 4 \"Jeton Mouton\" (Bête/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser Normalement)."
+      },
+      "image": {
+        "id": 73915051
+      }
+    },
+    {
+      "id": 24068492,
+      "set_number": "SDJ-042",
+      "rarity": "common",
+      "name": {
+        "en": "Just Desserts",
+        "fr": "Desserts Seuls"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 500 damage to your opponent for each monster they control.",
+        "fr": "Infligez 500 points de dommages à votre adversaire pour chaque monstre qu'il contrôle."
+      },
+      "image": {
+        "id": 24068492
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "SDJ-043",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 17814387,
+      "set_number": "SDJ-044",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcements",
+        "fr": "Renforts"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 500 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 500 ATK."
+      },
+      "image": {
+        "id": 17814387
+      }
+    },
+    {
+      "id": 44209392,
+      "set_number": "SDJ-045",
+      "rarity": "common",
+      "name": {
+        "en": "Castle Walls",
+        "fr": "Enceinte de Château"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Increase the DEF of 1 face-up monster on the field by 500 points until the end of this turn.",
+        "fr": "Augmentez la DEF d'1 monstre sélectionné de 500 points durant le tour où cette carte est activée."
+      },
+      "image": {
+        "id": 44209392
+      }
+    },
+    {
+      "id": 12607053,
+      "set_number": "SDJ-046",
+      "rarity": "common",
+      "name": {
+        "en": "Waboku",
+        "fr": "Waboku"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You take no battle damage from your opponent's monsters this turn. Your monsters cannot be destroyed by battle this turn.",
+        "fr": "Ce tour, vous ne recevez aucun dommage de combat. Ce tour, vos monstres ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 12607053
+      }
+    },
+    {
+      "id": 80604091,
+      "set_number": "SDJ-047",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Offering",
+        "fr": "Offrande Suprême"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Main Phase or your opponent's Battle Phase: You can pay 500 Life Points; immediately after this effect resolves, Normal Summon/Set 1 monster.",
+        "fr": "Durant votre Main Phase ou la Battle Phase de votre adversaire : vous pouvez payer 500 Life Points ; Invoquez Normalement ou Posez 1 monstre supplémentaire."
+      },
+      "image": {
+        "id": 80604091
+      }
+    },
+    {
+      "id": 3819470,
+      "set_number": "SDJ-048",
+      "rarity": "common",
+      "name": {
+        "en": "Seven Tools of the Bandit",
+        "fr": "Sept Outils du Bandit"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Trap Card is activated: Pay 1000 LP; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Piège est activée : payez 1000 LP ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 3819470
+      }
+    },
+    {
+      "id": 3027001,
+      "set_number": "SDJ-049",
+      "rarity": "common",
+      "name": {
+        "en": "Fake Trap",
+        "fr": "Piège Truqué"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent activates a Spell, Trap, or Effect Monster's effect that would destroy a Trap Card(s) you control. Destroy this card instead. (If the cards that would have been destroyed are face-down, you can look at them to confirm.)",
+        "fr": "Vous pouvez Activer cette carte lorsque votre adversaire utilise une Carte Magie, Piège ou Monstre à Effet qui détruit une ou des Cartes Piège sur votre Terrain. Détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 3027001
+      }
+    },
+    {
+      "id": 77622396,
+      "set_number": "SDJ-050",
+      "rarity": "common",
+      "name": {
+        "en": "Reverse Trap",
+        "fr": "Piège Inversé"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until the End Phase, all effects that add or subtract ATK or DEF are reversed. (Additions now subtract, and subtractions now add, instead. Multiplications and divisions, including halving/doubling, are not affected.)",
+        "fr": "Jusqu'à la End Phase, tous les effets additionnant ou soustrayant de l'ATK/DEF sont inversés. (Les additions deviennent des soustractions, les soustractions deviennent des additions. Les multiplications et divisions, doubler/diviser par deux inclus, ne sont pas affectées.)"
+      },
+      "image": {
+        "id": 77622396
+      }
+    }
+  ]
+}

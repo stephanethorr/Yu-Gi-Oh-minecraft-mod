@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDD",
+  "name": {
+    "en": "Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel promotional cards"
+  },
+  "release_date": "2003-04-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/sdd.json",
+  "boosters": [
+    "ygocraft:sdd_special"
+  ],
+  "cover_card": 75347539
+}

@@ -15,5 +15,6 @@ public final class SpecialScripts {
         SpecialScriptsC.register(r);
         SpecialScriptsD.register(r);
         SpecialScriptsE.register(r);
+        SpecialScriptsF.register(r);
     }
 }

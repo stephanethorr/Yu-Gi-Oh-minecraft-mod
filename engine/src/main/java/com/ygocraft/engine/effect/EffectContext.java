@@ -640,6 +640,9 @@ public interface EffectContext {
     /** Effet différé, appliqué une fois au début de l'End Phase de CE tour (prévu pendant l'End Phase : à sa fin). */
     void atEndPhase(EffectParts.Resolution r);
 
+    /** Comme {@link #atEndPhase}, mais à l'End Phase du tour {@code turnNumber}. */
+    void atEndPhaseOfTurn(int turnNumber, EffectParts.Resolution r);
+
     /**
      * Restriction flottante jusqu'à la fin de CE tour, même si la carte source quitte le Terrain (A Feint Plan : « this
      * turn »). Le filtre est évalué avec cette carte source et ce contrôleur.

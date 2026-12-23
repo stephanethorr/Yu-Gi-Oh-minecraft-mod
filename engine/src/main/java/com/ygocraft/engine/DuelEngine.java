@@ -3708,7 +3708,7 @@ public final class DuelEngine {
     }
 
     private boolean trapsNegated(CardInstance trap) {
-        if (jinzoNegates(trap)) return true;      // Jinzo
+        if (jinzoNegates(trap) || decreeNegates(trap)) return true;      // Jinzo, Royal Decree
         if (negatedThisTurnByFilter(trap)) return true;   // Triangle Ecstasy Spark (NEGATE_EFFECTS_THIS_TURN, filtre sur le Piège)
         return trap.data.trapType() == com.ygocraft.engine.card.TrapType.CONTINUOUS
                 && (negatedCategoryThisTurn(EffectContext.NegatedCategory.CONTINUOUS_TRAPS)
@@ -3785,6 +3785,14 @@ public final class DuelEngine {
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS
                         && !(src.controller() == trap.controller() && amplified(src))) return true;
         }
+        return false;
+    }
+
+    /** Royal Decree : annule les autres Pièges (sans empêcher de les activer). Deux Décrets ne s'annulent pas entre eux. */
+    private boolean decreeNegates(CardInstance trap) {
+        if (hasOwnRule(trap, EffectParts.RestrictionKind.NEGATE_OTHER_TRAPS)) return false;
+        for (CardInstance src : state.allCards())
+            if (src.zone().isOnField() && src.isFaceUp() && hasOwnRule(src, EffectParts.RestrictionKind.NEGATE_OTHER_TRAPS) && !jinzoNegates(src)) return true;
         return false;
     }
 
@@ -4079,6 +4087,10 @@ public final class DuelEngine {
 
         @Override public void atEndOfBattlePhase(EffectParts.Resolution r) {
             phaseHooks.add(new Object[]{state.turnNumber(), "battle_end", source, controller, r});
+        }
+
+        @Override public void atEndPhaseOfTurn(int turnNumber, EffectParts.Resolution r) {
+            phaseHooks.add(new Object[]{turnNumber, "end_phase", source, controller, r});
         }
 
         @Override public void atEndPhase(EffectParts.Resolution r) {

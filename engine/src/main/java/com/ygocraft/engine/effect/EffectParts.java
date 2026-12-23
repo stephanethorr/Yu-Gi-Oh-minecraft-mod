@@ -392,6 +392,8 @@ public final class EffectParts {
         NECROVALLEY,
         /** aucun joueur ne peut Sacrifier (Mask of Restrict) ; filtre non utilisé */
         NO_TRIBUTES,
+        /** Royal Decree : les effets des autres Pièges sont annulés ; filtre non utilisé */
+        NEGATE_OTHER_TRAPS,
         /** Piège : effets des monstres FLIP annulés et non activables (Royal Command) ; filtre non utilisé */
         NEGATE_FLIP_MONSTERS,
         /**

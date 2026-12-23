@@ -59,7 +59,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:jmp_special", "Shonen Jump Vol. 1, Issue 1 promotional card"),
             new Bundled("ygocraft:mp1_special", "McDonald's Promotional Cards"),
             new Bundled("ygocraft:dl1_special", "Duelist League Series 1 participation cards"),
-            new Bundled("ygocraft:dor_special", "Yu-Gi-Oh! The Duelists of the Roses promotional cards"));
+            new Bundled("ygocraft:dor_special", "Yu-Gi-Oh! The Duelists of the Roses promotional cards"),
+            new Bundled("ygocraft:tp3_special", "Tournament Pack: 3rd Season"),
+            new Bundled("ygocraft:sdj_special", "Starter Deck: Joey"),
+            new Bundled("ygocraft:sdp_special", "Starter Deck: Pegasus"),
+            new Bundled("ygocraft:sdd_special", "Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel promotional cards"),
+            new Bundled("ygocraft:tp4_special", "Tournament Pack 4"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
