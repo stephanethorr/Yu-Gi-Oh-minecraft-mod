@@ -59,16 +59,25 @@ public final class DeckValidator {
                     .ifPresent(c -> problems.add(DeckProblem.card(Code.MAIN_DECK_CARD_IN_EXTRA, id, 0, 1)));
         }
 
-        for (Map.Entry<Long, Integer> e : deck.copiesById().entrySet()) {
+        // 3 exemplaires et banlist : toutes les illustrations d'une carte ensemble ; possession : version par version
+        Map<Long, Integer> byCard = new java.util.HashMap<>();
+        deck.copiesById().forEach((id, n) -> byCard.merge(catalog.ruleId(id), n, Integer::sum));
+        for (Map.Entry<Long, Integer> e : byCard.entrySet()) {
             long id = e.getKey();
             int copies = e.getValue();
-            Optional<CardData> card = catalog.find(id);
-            if (card.isEmpty()) { problems.add(DeckProblem.card(Code.UNKNOWN_CARD, id, 0, copies)); continue; }
+            if (catalog.find(id).isEmpty()) continue;                            // signalée ci-dessous
             if (copies > rules.maxCopies())
                 problems.add(DeckProblem.card(Code.TOO_MANY_COPIES, id, rules.maxCopies(), copies));
             int banMax = banlist.maxCopies(id, rules.maxCopies());
             if (banMax == 0) problems.add(DeckProblem.card(Code.FORBIDDEN, id, 0, copies));
             else if (copies > banMax) problems.add(DeckProblem.card(Code.BANLIST_LIMIT_EXCEEDED, id, banMax, copies));
+        }
+
+        for (Map.Entry<Long, Integer> e : deck.copiesById().entrySet()) {
+            long id = e.getKey();
+            int copies = e.getValue();
+            Optional<CardData> card = catalog.find(id);
+            if (card.isEmpty()) { problems.add(DeckProblem.card(Code.UNKNOWN_CARD, id, 0, copies)); continue; }
             int have = owned.applyAsInt(id);
             if (copies > have) problems.add(DeckProblem.card(Code.NOT_ENOUGH_OWNED, id, have, copies));
             if (rules.requireUnlocked() && !unlock.isCardUnlocked(id, catalog))

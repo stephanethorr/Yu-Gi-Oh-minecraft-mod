@@ -7,6 +7,7 @@ Tous les fichiers vivent dans `data/<namespace>/ygocraft/…` d'un datapack ou d
 | Champ | Type | Notes |
 |---|---|---|
 | `id` | long | Passcode officiel (8 chiffres). **Clé globale unique** ; sert aussi à l'illustration. |
+| `alias` | long | Facultatif. Illustration alternative : `id` de la carte d'origine. La version a son propre `id` (image, collection, boosters) et recopie texte et stats ; scripts, Matériels, « une fois par tour », limite de 3 et banlist voient la carte d'origine. Deux `id` pour un même nom sans `alias` = test rouge. |
 | `set_number` | string | `LOB-001` |
 | `rarity` | string | ID défini dans `rarities/*.json` (`common`, `short_print`, `rare`, `super_rare`, `ultra_rare`, `secret_rare`…) |
 | `name` | {lang: string} | `en` obligatoire, autres langues optionnelles (repli sur `en`) |

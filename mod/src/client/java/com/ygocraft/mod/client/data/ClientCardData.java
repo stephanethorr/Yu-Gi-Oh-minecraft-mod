@@ -143,6 +143,13 @@ public final class ClientCardData {
         return c != null && c.getAsJsonObject("name").get("en").getAsString().matches("(Aussa|Eria|Hiita|Wynn) the \\w+ Charmer");
     }
 
+    /** Carte d'origine d'une illustration alternative (la banlist s'écrit sur elle). */
+    public static synchronized long ruleId(long id) {
+        if (raw == null) load();
+        JsonObject c = raw.get(id);
+        return c != null && c.has("alias") ? c.get("alias").getAsLong() : id;
+    }
+
     private static String englishText(long id) {
         if (raw == null) load();
         JsonObject c = raw.get(id);

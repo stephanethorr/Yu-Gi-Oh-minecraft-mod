@@ -134,6 +134,10 @@ public final class SetImporter {
             JsonObject mine = cards.get(i).getAsJsonObject(), old = known.get(mine.getAsJsonObject("name").get("en").getAsString());
             if (old == null) continue;
             JsonObject copy = old.deepCopy();
+            // l'API peut renvoyer le numéro d'une autre illustration sans dire si le produit l'a imprimée : à vérifier à la main
+            if (!mine.get("id").equals(copy.get("id")) && !copy.has("alias"))
+                r.warnings().add("illustration à vérifier : " + mine.getAsJsonObject("name").get("en").getAsString()
+                        + " (API " + mine.get("id") + ", mod " + copy.get("id") + ") ; autre image imprimée : nouvelle entrée avec alias");
             copy.add("set_number", mine.get("set_number"));
             copy.add("rarity", mine.get("rarity"));
             for (JsonObject file : List.of(r.boosterFile(), r.setFile()))

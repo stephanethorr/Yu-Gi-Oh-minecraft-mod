@@ -327,7 +327,7 @@ public final class DuelState {
                 PlayerState holder = players[c.controller()];                              // Deck où elle est (Parasite Paracide : l'adverse)
                 List<CardInstance> deck = holder.listFor(ZoneType.DECK, Math.min(c.seat, holder.seatCount() - 1));
                 if ((decksFaceUp || c.isFaceUp()) && !deck.isEmpty() && deck.getFirst() == c && c.seat == holder.activeSeat)   // … sauf le dessus des Decks retournés, ou une carte face recto
-                    cards.add(new CardView(c.uid, c.data.id(), c.controller(), ZoneType.DECK, 0, null, true, 0, 0));
+                    cards.add(new CardView(c.uid, c.data.art(), c.controller(), ZoneType.DECK, 0, null, true, 0, 0));
                 continue;
             }
             // 2v2 : main / Extra Deck du partenaire non actif — l'Extra Deck n'est pas montré, la main seulement à son équipe
@@ -335,7 +335,7 @@ public final class DuelState {
                     && (c.zone() == ZoneType.HAND || c.zone() == ZoneType.EXTRA_DECK);
             if (partnerCard && (c.zone() == ZoneType.EXTRA_DECK || viewer != c.controller())) continue;
             if (partnerCard) {
-                cards.add(new CardView(c.uid, c.data.id(), c.controller(), ZoneType.HAND, CardView.PARTNER_HAND, null, false, 0, 0));
+                cards.add(new CardView(c.uid, c.data.art(), c.controller(), ZoneType.HAND, CardView.PARTNER_HAND, null, false, 0, 0));
                 continue;
             }
             // Extra Deck : son propriétaire le voit ; les autres ne voient que les Pendules face recto
@@ -344,7 +344,7 @@ public final class DuelState {
                     && (c.zone() == ZoneType.HAND || c.zone().isOnField() || c.zone() == ZoneType.EXTRA_DECK);
             boolean visible = ownSecret || (c.isFaceUp() && c.zone() != ZoneType.HAND);
             boolean monster = c.zone() == ZoneType.MONSTER_ZONE;
-            cards.add(new CardView(c.uid, visible ? c.data.id() : CardView.HIDDEN, c.controller(), c.zone(),
+            cards.add(new CardView(c.uid, visible ? c.data.art() : CardView.HIDDEN, c.controller(), c.zone(),
                     pileIndex(c), c.position(), c.isFaceUp(),
                     visible && monster ? c.currentAtk() : 0,
                     visible && monster ? c.currentDef() : 0));

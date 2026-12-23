@@ -209,7 +209,7 @@ public final class CollectionQuery {
             }
             if (catalog != null && (!sets.isEmpty() || !rarities.isEmpty())) {
                 boolean ok = false;
-                for (CardPrinting p : catalog.printings(c.id()))
+                for (CardPrinting p : catalog.printings(c.art()))
                     if ((sets.isEmpty() || sets.contains(p.setCode())) && (rarities.isEmpty() || rarities.contains(p.rarity()))) ok = true;
                 if (!ok) return false;
             }
@@ -253,14 +253,14 @@ public final class CollectionQuery {
                 races.add(c.get().monster().race());
                 levels.add(c.get().monster().level());
             }
-            for (CardPrinting p : catalog.printings(c.get().id())) { sets.add(p.setCode()); rarities.add(p.rarity()); }
+            for (CardPrinting p : catalog.printings(c.get().art())) { sets.add(p.setCode()); rarities.add(p.rarity()); }
             if (filter.matches(c.get(), catalog, e.getValue())) matching.add(c.get());
         }
         matching.sort(comparator(filter.sort(), filter.descending(), collection));
         int pageCount = Math.max(1, (matching.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         int p = Math.clamp(page, 0, pageCount - 1);
         List<Entry> entries = matching.subList(p * PAGE_SIZE, Math.min(matching.size(), (p + 1) * PAGE_SIZE)).stream()
-                .map(c -> new Entry(c.id(), collection.get(c.id()))).toList();
+                .map(c -> new Entry(c.art(), collection.get(c.art()))).toList();
         int total = collection.values().stream().mapToInt(Integer::intValue).sum();
         return new Page(p, pageCount, matching.size(), total, collection.size(), entries,
                 Set.copyOf(attrs), Set.copyOf(races), Set.copyOf(levels), Set.copyOf(sets), Set.copyOf(rarities));
@@ -268,11 +268,11 @@ public final class CollectionQuery {
 
     static Comparator<CardData> comparator(SortKey key, boolean desc, Map<Long, Integer> collection) {
         Comparator<CardData> byName = Comparator.comparing(CardData::name, String.CASE_INSENSITIVE_ORDER)
-                .thenComparingLong(CardData::id);
+                .thenComparingLong(CardData::art);
         Comparator<CardData> primary = switch (key) {
             case TYPE -> Comparator.comparingInt(CollectionQuery::typeRank);
             case NAME -> byName;
-            case COUNT -> Comparator.comparingInt(c -> collection.getOrDefault(c.id(), 0));
+            case COUNT -> Comparator.comparingInt(c -> collection.getOrDefault(c.art(), 0));
             case LEVEL -> Comparator.comparingInt(c -> c.monster().level());
             case ATK -> Comparator.comparingInt(c -> c.monster().atk());
             case DEF -> Comparator.comparingInt(c -> c.monster().def());

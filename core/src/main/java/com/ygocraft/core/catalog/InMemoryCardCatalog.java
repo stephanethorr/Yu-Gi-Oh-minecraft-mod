@@ -65,9 +65,9 @@ public final class InMemoryCardCatalog implements CardCatalog {
 
         /** Conflit d'ID = erreur explicite (deux datapacks définissent la même carte différemment). */
         public Builder card(CardData data) {
-            CardData prev = cards.putIfAbsent(data.id(), data);
+            CardData prev = cards.putIfAbsent(data.art(), data);
             if (prev != null && !prev.equals(data))
-                throw new IllegalStateException("Card id conflict: " + data.id() + " (" + prev.name() + " / " + data.name() + ")");
+                throw new IllegalStateException("Card id conflict: " + data.art() + " (" + prev.name() + " / " + data.name() + ")");
             return this;
         }
 

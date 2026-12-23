@@ -7,7 +7,18 @@ import java.util.Objects;
  * {@code id} = passcode officiel à 8 chiffres (clé globale unique, aussi utilisée pour l'illustration).
  */
 public record CardData(long id, String name, CardKind kind, MonsterData monster,
-                       SpellType spellType, TrapType trapType, String text) {
+                       SpellType spellType, TrapType trapType, String text, long art) {
+
+    /** Carte dans son illustration d'origine. */
+    public CardData(long id, String name, CardKind kind, MonsterData monster, SpellType spellType, TrapType trapType, String text) {
+        this(id, name, kind, monster, spellType, trapType, text, id);
+    }
+
+    /**
+     * Même carte, autre illustration (champ {@code alias} des données) : {@code id} reste celui de la carte d'origine
+     * (scripts, Matériels, limites de deck), {@code art} est le numéro de cette version (image, collection).
+     */
+    public CardData withArt(long version) { return new CardData(id, name, kind, monster, spellType, trapType, text, version); }
 
     public CardData {
         Objects.requireNonNull(name);
@@ -35,7 +46,7 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
     /** Un Piège-Monstre (Embodiment of Apophis) est à la fois un monstre et un Piège : voir {@link #asTrapMonster}. */
     public boolean isMonster() { return kind == CardKind.MONSTER || monster != null; }
     /** Ce Piège une fois Invoqué comme monstre (« This card is also still a Trap Card. »). */
-    public CardData asTrapMonster(MonsterData as) { return new CardData(id, name, kind, as, spellType, trapType, text); }
+    public CardData asTrapMonster(MonsterData as) { return new CardData(id, name, kind, as, spellType, trapType, text, art); }
     public boolean isSpell() { return kind == CardKind.SPELL; }
     public boolean isTrap() { return kind == CardKind.TRAP; }
     public boolean isExtraDeck() { return isMonster() && monster.frame().isExtraDeck(); }

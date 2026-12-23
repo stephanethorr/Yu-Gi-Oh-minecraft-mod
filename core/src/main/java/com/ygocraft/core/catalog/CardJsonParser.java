@@ -69,7 +69,12 @@ public final class CardJsonParser {
     }
 
     public static CardData parseCard(JsonObject c) {
-        long id = c.get("id").getAsLong();
+        long version = c.get("id").getAsLong();
+        if (!c.has("alias")) return parse(c, version);
+        return parse(c, c.get("alias").getAsLong()).withArt(version);
+    }
+
+    private static CardData parse(JsonObject c, long id) {
         String name = c.getAsJsonObject("name").get("en").getAsString();
         String text = c.getAsJsonObject("text").get("en").getAsString();
         return switch (c.get("kind").getAsString()) {

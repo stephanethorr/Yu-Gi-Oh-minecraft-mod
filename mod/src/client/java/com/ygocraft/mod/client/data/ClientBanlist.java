@@ -16,5 +16,5 @@ public final class ClientBanlist {
     public static void set(Banlist banlist) { current = banlist == null ? Banlist.NONE : banlist; }
 
     /** 0 = interdite, 1 = limitée, 2 = semi-limitée, -1 = pas d'icône. */
-    public static int limit(long cardId) { return current.listedLimit(cardId); }
+    public static int limit(long cardId) { return current.listedLimit(ClientCardData.ruleId(cardId)); }
 }

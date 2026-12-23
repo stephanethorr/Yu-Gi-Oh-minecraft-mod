@@ -27,7 +27,7 @@ public final class AdminGrants {
     public static Set<Long> cards(CardCatalog catalog, String setCode) {
         Set<Long> ids = new LinkedHashSet<>();
         if (setCode == null || setCode.isBlank()) {
-            catalog.all().forEach(c -> ids.add(c.id()));
+            catalog.sets().forEach(e -> catalog.printingsInSet(e.code()).forEach(p -> ids.add(p.cardId())));   // toutes les illustrations
             return ids;
         }
         catalog.sets().stream().filter(s -> s.code().equalsIgnoreCase(setCode.trim())).findFirst()

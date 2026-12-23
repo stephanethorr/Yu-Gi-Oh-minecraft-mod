@@ -106,7 +106,9 @@ public final class DeckEditor {
             return ImportResult.error("ygocraft.deck.error.section_full");
         java.util.Map<Long, Integer> copies = new java.util.TreeMap<>();
         for (long id : concat(main, extra, side)) copies.merge(id, 1, Integer::sum);
-        if (copies.values().stream().anyMatch(c -> c > rules.maxCopies())) return ImportResult.error("ygocraft.deck.error.max_copies");
+        java.util.Map<Long, Integer> byCard = new java.util.HashMap<>();
+        copies.forEach((id, n) -> byCard.merge(catalog.ruleId(id), n, Integer::sum));
+        if (byCard.values().stream().anyMatch(c -> c > rules.maxCopies())) return ImportResult.error("ygocraft.deck.error.max_copies");
         p.lock().lock();
         try {
             List<Missing> missing = new ArrayList<>();
@@ -198,7 +200,8 @@ public final class DeckEditor {
             if (d == null) return "ygocraft.deck.error.unknown";
             int copies = d.copiesById().getOrDefault(cardId, 0);
             if (copies >= p.count(cardId)) return "ygocraft.deck.error.not_owned";
-            if (copies >= rules.maxCopies()) return "ygocraft.deck.error.max_copies";
+            if (d.copiesById().entrySet().stream().filter(e -> catalog.ruleId(e.getKey()) == card.get().id())
+                    .mapToInt(java.util.Map.Entry::getValue).sum() >= rules.maxCopies()) return "ygocraft.deck.error.max_copies";
             List<Long> main = new ArrayList<>(d.main()), extra = new ArrayList<>(d.extra()), side = new ArrayList<>(d.side());
             List<Long> list = switch (target) { case MAIN -> main; case EXTRA -> extra; case SIDE -> side; };
             int max = switch (target) { case MAIN -> rules.maxMain(); case EXTRA -> rules.maxExtra(); case SIDE -> rules.maxSide(); };
