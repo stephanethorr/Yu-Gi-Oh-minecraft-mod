@@ -13,6 +13,17 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 23. [ ] **Écarts restants des produits spéciaux** : `.allowedInDamageStep()` sur Shadow Spell (`SpecialScriptsH`) et Aqua Chorus
         (`SpecialScriptsI`), Goblin Fan (`SpecialScriptsG`), Metalmorph (`SpecialScriptsD`) ; voir CARD_FIDELITY.
 
+25. [ ] **Illustrations alternatives (consigne du propriétaire, 2026-12-23 ; AVANT de continuer la case 24)** : champ facultatif `alias` dans
+        `cards/<set>.json` = `id` de la carte d'origine. Aujourd'hui `SetImporter` remplace une autre illustration par la carte d'origine
+        et l'image est perdue. À faire :
+        - données : `CardJsonParser` / catalogue prennent texte, stats et script de l'origine ; `SetImporter` écrit `alias` au lieu de remplacer ;
+        - compter par carte d'origine (main + extra + side) : `DeckValidator`, `DeckEditor` (ajout et import), `DeckReconciler`, `BotDecks`,
+          `TestDecks` ; `Banlist` et son icône lisent aussi l'origine ; les exemplaires POSSÉDÉS restent comptés par version ;
+        - moteur : script, Matériels de Fusion et comparaisons par `id` passent par l'origine ;
+        - tests : 2 + 2 Dark Magician d'illustrations différentes refusés, 2 + 1 acceptés, version alternative d'une carte interdite refusée,
+          Fusion avec la version alternative ; deux `id` pour un même nom sans `alias` = test rouge ; `docs/FORMATS.md` ;
+        - puis reprendre les illustrations alternatives des produits déjà importés.
+
 24. [ ] **Suite chronologique unique, extensions classiques ET produits spéciaux mélangés** : prendre la première ligne de
         `docs/worklists/ordre_chronologique.md`. D'abord les produits spéciaux sortis entre CRV et POTD, puis tout dans l'ordre
         de sortie (CDIP, STON… à leur date, parmi les produits spéciaux). Pour chaque ligne : données via `tools/`, déblocage

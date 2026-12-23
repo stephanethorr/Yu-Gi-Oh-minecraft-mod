@@ -41,3 +41,9 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     Onglet « Spéciales » ; jamais dans les coffres ni dans le Booster aléatoire ; code unique dans le mod ; une réimpression garde
     exactement le même texte que dans son extension. Produit d'un type nouveau : prends le prix du type le plus proche et
     signale-le au propriétaire.
+17. **Réimpressions et illustrations différentes** : une carte déjà dans le mod n'est JAMAIS recodée. Même effet = même script, mêmes
+    textes et mêmes données ; seuls changent le numéro, la rareté et, s'il y en a une, la nouvelle illustration.
+    - Même illustration : même `id`, on ajoute seulement la ligne dans le nouveau produit.
+    - Illustration différente : une version à part, avec sa propre image, liée à la carte d'origine (champ `alias`, ROADMAP case 25).
+    - Toutes les versions d'une carte comptent ENSEMBLE : 3 exemplaires au total dans un deck (jamais 3 Dark Magician d'une illustration
+      + 3 d'une autre), et la banlist, les Matériels et les « une fois par tour » les voient comme une seule et même carte.
