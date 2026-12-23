@@ -47,6 +47,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-23 : CT03, SD9, PT02, JUMP, CDIPP, CP01, UE02, CDIP (60/60), GX02→GX03 fusionnés (5 sessions) ; règle 19 (Tyler interdite). REPRISE : première ligne de `ordre_chronologique.md` (SD10, confié à un 2e chef).
 - 2026-12-23 : JUMP06, SJC06, SP2E, SD7, WCPS06, SD8, UBP1, SP02P (3 sessions en parallèle puis fusion ; TKN1 = jetons seuls, non ajouté) ; fiches client des Jetons. REPRISE : première ligne de `ordre_chronologique.md` (CT03).
 - 2026-12-23 : produits spéciaux SD6, DP1, DP2 puis SP2→TP8 (28 scripts, `SpecialScriptsR/S`) ; REPRISE : première ligne de `ordre_chronologique.md` (JUMP mai 2006).
 - 2026-12-23 : POTD fusionnée (58/58, 24r), Future Fusion limitée ; plus qu'un seul agent, liste unique `ordre_chronologique.md`, à partir du 2005-08-20.
@@ -56,4 +57,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1) : 21 cartes nouvelles ; `tools/local-test.sh --parallel` ; suite : DB1, DBT, JMP suédois, TP5, CMC…
 - 2026-12-22 : fusionnés sur `main` : produits spéciaux (onglet « Spéciales », SDK, SDY), fidélité lots F à I, EEN (55/55), SOI (60/60) ; suite : produits spéciaux, dans l'ordre chronologique, avant EOJ.
 - 2026-12-22 : consigne du propriétaire : produits spéciaux (case 23, avant EEN) ; `banlist.ban_rules` (bannissement par type, attribut, ATK/DEF/Niveau…, exemples dans `server.default.json`).
-- 2026-12-17 : consigne du propriétaire : plus aucune extension tant qu'une carte importée n'a pas de script ; `CardData.needsScript` remet les Fusions à effet dans la worklist et les tests de couverture ; 20 Fusions scriptées (canons X-Y-Z par bannissement via `contactFusion`, Dark Paladin, TER, Reaper, Robos…) ; `NEGATE_FLIP_MONSTERS` sur monstre.
