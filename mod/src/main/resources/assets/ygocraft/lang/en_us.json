@@ -925,7 +925,7 @@
   "ygocraft.select.junior_defender": "Choose the monster that is attacked (lowest DEF)",
   "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
   "ygocraft.select.banish_field": "Choose the monsters you control to banish",
-  "ygocraft.ui.action.activate.grave_recover": "Graveyard: banish 2 Warriors, return to hand",
+  "ygocraft.ui.action.activate.grave_recover": "Take back",
   "ygocraft.ui.action.activate_from_gy": "GY: %s",
   "ygocraft.select.viper_effect": "Victory Viper XX03: which effect?",
   "ygocraft.option.viper_atk": "This card gains 400 ATK",
