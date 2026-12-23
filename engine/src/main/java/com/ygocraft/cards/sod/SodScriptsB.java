@@ -80,7 +80,7 @@ final class SodScriptsB {
 
         // Mobius the Frost Monarch — When this card is Tribute Summoned: You can target up to 2 Spell/Trap Cards on the field;
         // destroy those targets.
-        add(r, SimpleScript.of(4929256L, EffectDefinition.builder("mobius", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(4929256L, EffectDefinition.builder("mobius", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                 .target(Targeting.upTo(2, (ctx, c) -> isSpellTrapOnField(c)))
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::destroy)).build()));

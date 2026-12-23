@@ -768,7 +768,7 @@ public final class LodScripts {
                 EffectDefinition.builder("captain", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c != ctx.source() && mine(ctx, c)
                                 && ctx.race(c) == MonsterRace.WARRIOR).build(),
-                EffectDefinition.builder("call", EffectType.TRIGGER).optional().specialSummons()
+                EffectDefinition.builder("call", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
                         .condition(ctx -> !smallInHand(ctx).isEmpty())
@@ -990,7 +990,7 @@ public final class LodScripts {
 
         // Otohime — When this card is Normal Summoned or flipped face-up: You can target 1 face-up monster your opponent
         // controls; change that target's battle position.
-        add(r, new SimpleScript(39751093L, spirit(EffectDefinition.builder("charm", EffectType.TRIGGER).optional()
+        add(r, new SimpleScript(39751093L, spirit(EffectDefinition.builder("charm", EffectType.TRIGGER).optional().canMissTiming()
                 .when(LodScripts::normalSummonedOrFlipped)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
                 .resolve(ctx -> {

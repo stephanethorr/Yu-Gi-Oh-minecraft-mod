@@ -120,7 +120,7 @@ final class FetScriptsE {
         add(r, new SimpleScript(22996376L, List.of(
                 EffectDefinition.builder("one", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_TRIBUTE_ONE, (ctx, c) -> false).build(),
                 com.ygocraft.cards.rds.RdsScriptsE.originalStatsSetBySummon("weaker", ctx -> ctx.tributesForSummon(ctx.source()) == 1, ctx -> 2000, null),
-                EffectDefinition.builder("return", TRIGGER).optional()
+                EffectDefinition.builder("return", TRIGGER).optional().canMissTiming()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                         .target(new Targeting(1, 2, (ctx, c) -> graveBeasts(ctx).contains(c)).withSetRule((ctx, s) -> s.size() == ctx.tributesOf(ctx.source()).size()))
                         .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build())));

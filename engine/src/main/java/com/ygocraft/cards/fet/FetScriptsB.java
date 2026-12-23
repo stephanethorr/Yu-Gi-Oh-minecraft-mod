@@ -137,7 +137,7 @@ final class FetScriptsB {
 
         // Hyena — When this card is destroyed by battle and sent to the Graveyard: You can Special Summon any number of
         // "Hyenas" from your Deck.
-        add(r, SimpleScript.of(22873798L, EffectDefinition.builder("hyena", TRIGGER).optional().specialSummons()
+        add(r, SimpleScript.of(22873798L, EffectDefinition.builder("hyena", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> destroyedToGraveyard(ctx, e, true))
                 .condition(ctx -> !hyenas(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .resolve(ctx -> {

@@ -50,7 +50,7 @@ public final class IocScriptsD {
 
         // Don Turtle — When this card is Normal Summoned or Flip Summoned, you can Special Summon any number of "Don Turtle"(s)
         // from your hand.
-        add(r, SimpleScript.of(3493978L, EffectDefinition.builder("turtles", EffectType.TRIGGER).optional().specialSummons()
+        add(r, SimpleScript.of(3493978L, EffectDefinition.builder("turtles", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && (s.type() == SummonType.NORMAL || s.type() == SummonType.FLIP))
                 .resolve(ctx -> {
@@ -66,7 +66,7 @@ public final class IocScriptsD {
 
         // Manju of the Ten Thousand Hands — When this card is Normal or Flip Summoned: You can add 1 Ritual Monster or
         // 1 Ritual Spell from your Deck to your hand.
-        add(r, SimpleScript.of(95492061L, EffectDefinition.builder("manju", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(95492061L, EffectDefinition.builder("manju", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                         && (s.type() == SummonType.NORMAL || s.type() == SummonType.FLIP))
                 .resolve(ctx -> {

@@ -145,7 +145,7 @@ public final class IocScriptsD2 {
                 }).build()));
 
         // Chopman the Desperate Outlaw — When this card is Flip Summoned, you can equip 1 Equip Spell Card in your Graveyard to this card.
-        add(r, SimpleScript.of(40884383L, EffectDefinition.builder("chopman", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(40884383L, EffectDefinition.builder("chopman", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.FLIP)
                 .target(Targeting.exactly(1, (ctx, c) -> equipsInGraveyard(ctx).contains(c)))
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && faceUpOnField(ctx.source())) ctx.equipWithoutActivating(ctx.target(0), ctx.source()); }).build()));

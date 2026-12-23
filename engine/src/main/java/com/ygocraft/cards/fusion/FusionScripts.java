@@ -99,7 +99,7 @@ public final class FusionScripts {
 
         // Mokey Mokey King — When this card is removed from the field, you can Special Summon as many "Mokey Mokey" as
         // possible from your Graveyard.
-        r.register(SimpleScript.of(13803864L, EffectDefinition.builder("mokeys", TRIGGER).optional().specialSummons()
+        r.register(SimpleScript.of(13803864L, EffectDefinition.builder("mokeys", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.MONSTER_ZONE
                         && !m.to().isOnField() && !mokeys(ctx).isEmpty())
                 .resolve(ctx -> {

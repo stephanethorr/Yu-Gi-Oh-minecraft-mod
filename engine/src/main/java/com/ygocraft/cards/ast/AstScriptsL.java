@@ -66,7 +66,7 @@ public final class AstScriptsL {
                 }).build()));
 
         // The Kick Man — When this card is Special Summoned, you can equip 1 appropriate Equip Spell Card from your Graveyard to it.
-        add(r, SimpleScript.of(90407382L, EffectDefinition.builder("equip", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(90407382L, EffectDefinition.builder("equip", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.SPECIAL)
                 .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou())
                         .and((ctx, c) -> c.data.isSpell() && c.data.spellType() == SpellType.EQUIP && ctx.canEquipTo(c, ctx.source())

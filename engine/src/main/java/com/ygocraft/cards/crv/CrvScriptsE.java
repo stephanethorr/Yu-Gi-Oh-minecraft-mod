@@ -161,7 +161,7 @@ public final class CrvScriptsE {
 
         // Des Frog — When this card is Tribute Summoned, you can Special Summon "Des Frog"(s) from your hand or Deck up to the
         // number of "T.A.D.P.O.L.E."(s) in your Graveyard.
-        add(r, SimpleScript.of(84451804L, EffectDefinition.builder("frogs", EffectType.TRIGGER).optional().specialSummons()
+        add(r, SimpleScript.of(84451804L, EffectDefinition.builder("frogs", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                 .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && !desFrogs(ctx).isEmpty()
                         && !named(ctx.state().player(ctx.controller()).graveyard(), "T.A.D.P.O.L.E.").isEmpty())
@@ -192,7 +192,7 @@ public final class CrvScriptsE {
 
         // Poison Draw Frog — When this face-up card on the field is sent to the Graveyard (unless it was attacked while face-down
         // and destroyed by battle), you can draw 1 card.
-        add(r, SimpleScript.of(56840658L, EffectDefinition.builder("draw", EffectType.TRIGGER).optional().drawsCards().allowedInDamageStep()
+        add(r, SimpleScript.of(56840658L, EffectDefinition.builder("draw", EffectType.TRIGGER).optional().canMissTiming().drawsCards().allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField()
                         && m.to() == ZoneType.GRAVEYARD && ctx.wasFaceUpWhenItLeftTheField(ctx.source())
                         && !flippedByAttackAndDestroyed(ctx, m.uid()))

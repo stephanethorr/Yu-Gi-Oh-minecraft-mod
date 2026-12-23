@@ -55,7 +55,7 @@ public final class IocScriptsE {
     private static void continuous(CardScriptRegistry r) {
         // Heart of the Underdog — During your Draw Phase, when you draw a Normal Monster(s): You can reveal it; draw 1 more card.
         add(r, new SimpleScript(35762283L, List.of(act().build(),
-                EffectDefinition.builder("underdog", EffectType.TRIGGER).drawsCards().optional()
+                EffectDefinition.builder("underdog", EffectType.TRIGGER).drawsCards().optional().canMissTiming()
                         .when((ctx, e) -> onField(ctx.source()) && e instanceof DuelEvent.CardDrawn c && c.player() == ctx.controller()
                                 && ctx.state().turnPlayer() == ctx.controller() && !ctx.drawnByEffect(c) && normalMonster(ctx.state().card(c.uid())))
                         .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
