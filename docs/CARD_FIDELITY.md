@@ -1238,4 +1238,25 @@ control ».
 - Thunder-Pegasus : seul le monstre attaqué est protégé, pas celui qui attaque.
 - Zone Eater : le compte à rebours part à la déclaration d'attaque, même si l'attaque est annulée ensuite.
 - Victory Dragon : « gagne le Match » n'a pas d'effet (un duel du mod se joue seul).
-- Green Gadget et Zanji : « Red Gadget » et les autres « Six Samurai » ne sont pas encore dans le mod.
+- Green Gadget : « Red Gadget » n'est pas encore dans le mod.
+
+### Strike of Neos (STON, avec Sneak Peek et Special Edition)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Un autre « Six Samurai » détruit à sa place | `DESTROYS_INSTEAD_OF_SELF` | les Six Samurai, Great Shogun Shien |
+| L'équipement détruit à la place du porteur | `DESTROYED_INSTEAD` | Legendary Ebon Steed |
+| 1 seule Magie/Piège par tour pour l'adversaire | `CARD_CANNOT_BE_ACTIVATED` + compteur sur `ChainLinkAdded` | Great Shogun Shien |
+| Interdiction au tour suivant | `restrictUntilEndOfTurn` + test du numéro de tour | Sage of Silence / Stillness |
+| « Détruit au combat » retenu au Cimetière | compteur moteur `destroyed_by_battle` | Skyscraper 2 - Hero City |
+| Fusion contact de Neos | `PotdScriptsC.neos` | Air / Grand / Glow Neos |
+| Après chaque Contre-Piège résolu | `EojScriptsB.afterEachCounterTrapResolves` | Meltiel |
+| Rituel payé depuis le Deck | `specialSummonProperly` après envoi des Normaux | Advanced Ritual Art |
+
+Écarts ouverts :
+
+- Great Shogun Shien : une Magie/Piège activée avant que Shien soit face recto n'est pas comptée.
+- Six Samurai : le remplacement est appliqué d'office (comme Zanji).
+- Flashbang : activable juste après le combat (le moteur n'ouvre pas de fenêtre après le calcul des dommages).
+- Alien Psychic, Cu Chulainn, "A" Cell Scatter Burst : comportement du texte, pas de cas de rulings particuliers vérifiés.
+

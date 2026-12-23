@@ -300,6 +300,32 @@
         "Summoned Skull": 3,
         "Fissure": 3
       }
+    },
+    {
+      "name": "Test C - Strike of Neos",
+      "try": [
+        "Advanced Ritual Art : choisis Cu Chulainn, puis des Monstres Normaux du Deck dont les Niveaux font 4 ; il doit arriver sur le Terrain.",
+        "Cu Chulainn : son bouton fait bannir un Monstre Normal du Cimetière ; son ATK doit monter jusqu'à ta prochaine Standby Phase.",
+        "Skyscraper 2 - Hero City : après qu'un « Elemental HERO » est détruit au combat, le bouton « Ranimer HÉROS » doit le proposer.",
+        "D.D. Crow : activable depuis la main pour bannir une carte du Cimetière adverse.",
+        "Grandmaster of the Six Samurai : avec Zanji sur le Terrain, il doit être proposé en Invocation Spéciale depuis la main."
+      ],
+      "cards": {
+        "Advanced Ritual Art": 3,
+        "Cu Chulainn the Awakened": 3,
+        "Beaver Warrior": 3,
+        "Mystical Elf": 3,
+        "Skyscraper 2 - Hero City": 3,
+        "Elemental HERO Clayman": 3,
+        "D.D. Crow": 3,
+        "Grandmaster of the Six Samurai": 3,
+        "The Six Samurai - Zanji": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Dark World Dealings": 3,
+        "Gene-Warped Warwolf": 1
+      }
     }
   ]
 }

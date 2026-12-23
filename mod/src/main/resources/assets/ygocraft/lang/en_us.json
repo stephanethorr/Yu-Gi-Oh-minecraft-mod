@@ -963,5 +963,13 @@
   "ygocraft.option.spell_zone.theirs.5": "Opponent's Spell & Trap Zone 5",
   "ygocraft.select.flute": "The Flute of Summoning Kuriboh: what to do with it?",
   "ygocraft.option.add_to_hand": "To hand",
-  "ygocraft.option.special_summon": "Special Summon"
+  "ygocraft.option.special_summon": "Special Summon",
+  "ygocraft.select.reign_wipe": "Destroy which cards?",
+  "ygocraft.select.glow_direct": "Attack directly instead?",
+  "ygocraft.select.banish_cost": "Choose the card to banish",
+  "ygocraft.option.monsters": "Monsters",
+  "ygocraft.option.spells_traps": "Spells/Traps",
+  "ygocraft.option.attack_directly": "Attack directly",
+  "ygocraft.option.keep_attack": "Keep the target",
+  "ygocraft.ui.action.activate.city": "Revive HERO"
 }

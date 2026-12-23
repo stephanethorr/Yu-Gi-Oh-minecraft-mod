@@ -195,7 +195,10 @@ public final class SealedBoosters {
             new Bundled("ygocraft:hl5e_special", "Hobby League 5 participation card E"),
             new Bundled("ygocraft:hl5f_special", "Hobby League 5 participation card F"),
             new Bundled("ygocraft:j501_special", "Shonen Jump Vol. 5, Issue 1 promotional card"),
-            new Bundled("ygocraft:gx03_special", "Yu-Gi-Oh! GX Spirit Caller promotional cards"));
+            new Bundled("ygocraft:gx03_special", "Yu-Gi-Oh! GX Spirit Caller promotional cards"),
+            new Bundled("ygocraft:sp1n_special", "Strike of Neos Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ston_classic", "Strike of Neos"),
+            new Bundled("ygocraft:stonse_special", "Strike of Neos: Special Edition"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

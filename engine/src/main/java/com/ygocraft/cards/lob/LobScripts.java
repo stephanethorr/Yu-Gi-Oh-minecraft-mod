@@ -49,10 +49,10 @@ public final class LobScripts {
         // --- Magies : destruction ---------------------------------------------------------
         // Dark Hole : Destroy all monsters on the field.
         r.register(spell(53129443L, ctx -> !ctx.state().monstersOnField().isEmpty(), Targeting.NONE,
-                ctx -> ctx.state().monstersOnField().forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
+                ctx -> ctx.destroyAll(ctx.state().monstersOnField())).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Raigeki : Destroy all monsters your opponent controls.
         r.register(spell(12580477L, ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty(), Targeting.NONE,
-                ctx -> ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy)).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
+                ctx -> ctx.destroyAll(List.copyOf(ctx.state().player(ctx.opponent()).monsters()))).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
         // Fissure : Destroy the 1 face-up monster your opponent controls that has the lowest ATK.
         r.register(spell(66788016L, ctx -> !opponentFaceUpMonsters(ctx).isEmpty(), Targeting.NONE,
                 ctx -> {

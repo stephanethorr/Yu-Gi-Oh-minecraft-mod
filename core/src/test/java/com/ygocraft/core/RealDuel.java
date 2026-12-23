@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * chaque action est vérifiée et tous les événements sont gardés.
  */
 final class RealDuel {
-    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd"};
+    static final String[] SETS = {"lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "ston"};
     private static InMemoryCardCatalog catalog;
     private static CardScriptRegistry scripts;
 
@@ -69,6 +69,7 @@ final class RealDuel {
             com.ygocraft.cards.soi.SoiScripts.registerAll(scripts);
             com.ygocraft.cards.eoj.EojScripts.registerAll(scripts);
             com.ygocraft.cards.potd.PotdScripts.registerAll(scripts);
+            com.ygocraft.cards.ston.StonScripts.registerAll(scripts);
             com.ygocraft.cards.fusion.FusionScripts.register(scripts);
             com.ygocraft.cards.special.SpecialScripts.registerAll(scripts);
         }

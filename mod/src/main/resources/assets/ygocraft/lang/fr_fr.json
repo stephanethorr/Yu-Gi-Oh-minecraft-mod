@@ -963,5 +963,13 @@
   "ygocraft.option.spell_zone.theirs.5": "Zone Magie/Piège adverse 5",
   "ygocraft.select.flute": "Flûte d'Invocation de Kuriboh : que faire ?",
   "ygocraft.option.add_to_hand": "Ajouter en main",
-  "ygocraft.option.special_summon": "Invoquer"
+  "ygocraft.option.special_summon": "Invoquer",
+  "ygocraft.select.reign_wipe": "Détruire quelles cartes ?",
+  "ygocraft.select.glow_direct": "Attaquer directement à la place ?",
+  "ygocraft.select.banish_cost": "Choisissez la carte à bannir",
+  "ygocraft.option.monsters": "Monstres",
+  "ygocraft.option.spells_traps": "Magies/Pièges",
+  "ygocraft.option.attack_directly": "Attaque directe",
+  "ygocraft.option.keep_attack": "Garder la cible",
+  "ygocraft.ui.action.activate.city": "Ranimer HÉROS"
 }

@@ -2251,6 +2251,8 @@ public final class DuelEngine {
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
                 battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
+            if (c.zone() == ZoneType.GRAVEYARD)                  // « détruit au combat » retenu au Cimetière (Skyscraper 2 - Hero City)
+                cardCounters.put(c.uid + ":destroyed_by_battle", new int[]{c.incarnation(), 1});
             destroyers.put(c.uid, new int[]{c.incarnation(), DuelState.opponentOf(leftFieldController.getOrDefault(c, c.owner))});
             if (negated && c.zone() != ZoneType.DECK) negatedVictims.put(c.uid, c.incarnation());
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
