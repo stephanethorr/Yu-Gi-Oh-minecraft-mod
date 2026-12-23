@@ -716,13 +716,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         world.getServer().runOnServer(server -> {
             com.ygocraft.mod.api.YgoEvents.PROFILE_READY.register(p -> events.add("ready " + p.getUUID()));
             com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.register((id, winner, reason) -> events.add("ended " + winner + " " + reason));
-            var me = server.getPlayerList().getPlayers().getFirst();
-            var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
-                    new com.mojang.authlib.GameProfile(rivalId, "Rival"), false);
-            var rival = new net.minecraft.server.level.ServerPlayer(server, me.level(), cookie.gameProfile(), cookie.clientInformation());
-            var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
-            new io.netty.channel.embedded.EmbeddedChannel(connection);
-            server.getPlayerList().placeNewPlayer(connection, rival, cookie);
+            joinMockPlayer(server, rivalId, "Rival");
         });
         world.getServer().waitFor(server -> events.contains("ready " + rivalId), 20 * 20);
 
@@ -814,7 +808,75 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             expect("non possédée, liste ignorée", api.validateDeck(rivalId, notOwned, true).isEmpty(), false);
         });
         ctx.waitTicks(10);
+        organizedTagDuelSection(ctx, world, events, rivalId, decks[0]);
         world.getServer().runOnServer(server -> server.getPlayerList().remove(server.getPlayerList().getPlayer(rivalId)));
+    }
+
+    private static void joinMockPlayer(net.minecraft.server.MinecraftServer server, java.util.UUID id, String name) {
+        var me = server.getPlayerList().getPlayers().getFirst();
+        var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
+                new com.mojang.authlib.GameProfile(id, name), false);
+        var player = new net.minecraft.server.level.ServerPlayer(server, me.level(), cookie.gameProfile(), cookie.clientInformation());
+        var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+        new io.netty.channel.embedded.EmbeddedChannel(connection);
+        server.getPlayerList().placeNewPlayer(connection, player, cookie);
+    }
+
+    /** Duel organisé 2 contre 2 : le joueur, « Rival » et deux autres joueurs simulés. */
+    private static void organizedTagDuelSection(ClientGameTestContext ctx, TestSingleplayerContext world,
+                                                java.util.List<String> events, java.util.UUID rivalId,
+                                                com.ygocraft.core.deck.Deck deck) {
+        var third = java.util.UUID.randomUUID();
+        var fourth = java.util.UUID.randomUUID();
+        world.getServer().runOnServer(server -> {
+            joinMockPlayer(server, third, "Trois");
+            joinMockPlayer(server, fourth, "Quatre");
+        });
+        world.getServer().waitFor(server -> events.contains("ready " + third) && events.contains("ready " + fourth), 20 * 20);
+        String duelId = world.getServer().computeOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst().getUUID();
+            var cards = deck.main().stream().collect(java.util.stream.Collectors.toMap(id -> id, id -> 1));
+            for (var id : java.util.List.of(third, fourth))
+                expect("don 2v2", api.grantOnce(id, "test-1", 0, cards, java.util.Map.of(), "test"),
+                        com.ygocraft.mod.api.YgoApi.GrantResult.APPLIED);
+            var two = java.util.List.of(deck, deck);
+            var team0 = java.util.List.of(rivalId, me);
+            var team1 = java.util.List.of(third, fourth);
+            var twice = api.startTagDuel(new com.ygocraft.mod.api.YgoApi.TagDuelRequest(team0,
+                    java.util.List.of(third, me), two, two, 0, -1, false, "test"), false);
+            expect("joueur en double", twice.errorKey(), "ygocraft.command.error.self");
+            var bad = api.startTagDuel(new com.ygocraft.mod.api.YgoApi.TagDuelRequest(team0, team1, two,
+                    java.util.List.of(deck, com.ygocraft.core.deck.Deck.empty("e", "E")), 0, -1, false, "test"), false);
+            expect("deck vide 2v2", bad.duelId(), null);
+            expect("deck vide 2v2 : joueur", bad.problems().keySet(), java.util.Set.of(fourth));
+            events.clear();
+            var start = api.startTagDuel(new com.ygocraft.mod.api.YgoApi.TagDuelRequest(team0, team1, two, two,
+                    2345, 0, false, "test"), false);
+            if (start.duelId() == null) throw new AssertionError("startTagDuel refusé : " + start);
+            for (var id : java.util.List.of(rivalId, me, third, fourth))
+                expect("duelOf 2v2", api.duelOf(id).orElse(null), start.duelId());
+            var summary = DuelManager.get().running().stream().filter(d -> d.id().equals(start.duelId())).findFirst().orElseThrow();
+            expect("LP 2v2", summary.lifePoints0() + "/" + summary.lifePoints1(), "2345/2345");
+            expect("annulation 2v2", api.cancelDuel(start.duelId(), "test"), true);
+            for (var id : java.util.List.of(rivalId, me, third, fourth)) expect("libre", api.isDueling(id), false);
+            expect("DUEL_ENDED annulé", events, java.util.List.of("ended null cancelled"));
+            events.clear();
+            var again = api.startTagDuel(new com.ygocraft.mod.api.YgoApi.TagDuelRequest(team0, team1, two, two,
+                    0, 1, false, "test"), false);
+            if (again.duelId() == null) throw new AssertionError("2e startTagDuel refusé : " + again);
+            // abandon du 2e joueur de l'équipe 1 : le vainqueur annoncé est le 1er de l'équipe 0
+            DuelManager.get().forfeit(server.getPlayerList().getPlayer(fourth));
+            return again.duelId();
+        });
+        world.getServer().waitFor(server -> events.contains("ended " + rivalId + " surrender"), 20 * 20);
+        ctx.waitTicks(10);
+        ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> {
+            expect("fini", DuelManager.get().isRunning(duelId), false);
+            server.getPlayerList().remove(server.getPlayerList().getPlayer(third));
+            server.getPlayerList().remove(server.getPlayerList().getPlayer(fourth));
+        });
     }
 
     private static com.ygocraft.core.deck.Deck withFirstCard(com.ygocraft.core.deck.Deck deck, long cardId) {

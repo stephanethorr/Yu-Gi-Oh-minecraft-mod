@@ -48,6 +48,13 @@ public interface YgoApi {
     /** Réussi : duelId non null. Refusé : errorKey = clé de traduction, problems0 / problems1 = problèmes des decks. */
     record DuelStart(String duelId, String errorKey, List<DeckProblem> problems0, List<DeckProblem> problems1) {}
 
+    /** 2v2 : 2 joueurs par équipe dans l'ordre de jeu, decks0.get(i) = deck de team0.get(i) ; reste comme {@link DuelRequest}. */
+    record TagDuelRequest(List<UUID> team0, List<UUID> team1, List<Deck> decks0, List<Deck> decks1, int startingLp,
+                          int firstTeam, boolean normalRewards, String tag) {}
+
+    /** Réussi : duelId non null. Refusé : errorKey = clé de traduction, problems = joueurs dont le deck est invalide. */
+    record TagDuelStart(String duelId, String errorKey, Map<UUID, List<DeckProblem>> problems) {}
+
     enum GrantResult { APPLIED, ALREADY_APPLIED, NOT_READY, REFUSED }
 
     /** Duel organisé entre deux joueurs connectés, avec ces decks (revérifiés), sans contrainte de distance. */
@@ -58,6 +65,12 @@ public interface YgoApi {
      * semi-limitées et ban_rules) ne s'applique pas à ce duel. Tout le reste est revérifié.
      */
     DuelStart startDuel(DuelRequest request, boolean ignoreBanlist);
+
+    /**
+     * Comme {@link #startDuel(DuelRequest, boolean)}, en 2 contre 2 (LP par équipe). Le {@code winner} de
+     * {@code DUEL_ENDED} est alors le premier joueur de l'équipe gagnante ({@code null} : nul ou annulé).
+     */
+    TagDuelStart startTagDuel(TagDuelRequest request, boolean ignoreBanlist);
 
     /** Arrête le duel sans vainqueur ni récompense. false si ce duel n'existe pas ou est fini. */
     boolean cancelDuel(String duelId, String reason);
