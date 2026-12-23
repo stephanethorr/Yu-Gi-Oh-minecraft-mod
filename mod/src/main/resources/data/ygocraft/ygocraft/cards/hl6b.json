@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL6B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 23171610,
+      "set_number": "HL06-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Limiter Removal",
+        "fr": "Limiter Removal"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Double the ATK of all Machine monsters you currently control, until the end of this turn. During the End Phase of this turn, destroy those monsters.",
+        "fr": "Jusqu'à la fin de ce tour, doublez l'ATK de tous les monstres Machine que vous contrôlez actuellement. Durant la End Phase de ce tour, détruisez ces monstres."
+      },
+      "image": {
+        "id": 23171610
+      }
+    }
+  ]
+}

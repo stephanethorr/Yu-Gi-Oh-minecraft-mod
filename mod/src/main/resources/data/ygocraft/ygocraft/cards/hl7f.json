@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL7F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 13839120,
+      "set_number": "HL07-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Yellow Gadget",
+        "fr": "Gadget Jaune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Green Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Vert\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 13839120
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "DPCT",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 26701483,
+      "set_number": "DPCT-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Card Ejector",
+        "fr": "Éjecte Carte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "Once per turn: You can target 1 card in your opponent's Graveyard; banish that target.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 carte dans le Cimetière de votre adversaire ; bannissez la cible."
+      },
+      "image": {
+        "id": 26701483
+      }
+    }
+  ]
+}

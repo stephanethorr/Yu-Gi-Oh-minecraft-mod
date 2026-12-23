@@ -327,6 +327,8 @@ public final class EffectParts {
         BANISH_INSTEAD,
         /** « si cette carte face recto devait quitter le Terrain, bannissez-la à la place » (cette carte, où qu'elle aille ; jamais annulé) */
         BANISHED_WHEN_IT_LEAVES,
+        /** la procédure d'Invocation depuis la main mélange tous les monstres de votre Cimetière dans le Deck (Exodius) */
+        PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS,
         /** la main des joueurs dont une carte passe le filtre est révélée (Ceremonial Bell : les deux, Respect Play, The Eye of Truth) */
         HANDS_REVEALED,
         /** capacité : le monstre concerné inflige des dommages perçants quand il attaque un monstre en Défense */
@@ -529,6 +531,10 @@ public final class EffectParts {
         MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
         SPECIAL_SUMMONED_ONLY_PROPERLY,
+        /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
+        HALVE_DEF,
+        /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
+        CANNOT_BE_DESTROYED_BY_SPELLS,
         /** les dommages de combat infligés par un monstre concerné sont traités comme des dommages d'effet (Gravekeeper's Vassal) */
         BATTLE_DAMAGE_IS_EFFECT_DAMAGE,
         /** règle de la carte elle-même : détruite après la résolution d'un effet qui la cible face recto (Spirit Reaper) */
@@ -701,6 +707,22 @@ public final class EffectParts {
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
         PLACED_AS_SPELL_WHEN_DESTROYED,
+        /** Wicked Gods : Invocation Normale ou Pose seulement avec 3 Sacrifices. */
+        NEEDS_THREE_TRIBUTES,
+        /** Felgrand Dragon : Invocation Spéciale seulement si le filtre (testé sur la carte elle-même) est vrai. */
+        SPECIAL_SUMMON_REQUIRES,
+        /** The Wicked Avatar : son ATK/DEF « d'origine » calculée écrase toute autre modification. */
+        STATS_FIXED,
+        /** Destiny HERO - Plasma : effets des monstres face recto adverses annulés. */
+        NEGATES_OPPONENT_MONSTERS,
+        /** règle de la carte elle-même : face recto, elle est aussi d'Attribut TÉNÈBRES (Light and Darkness Dragon) */
+        ALSO_DARK,
+        /** règle de la carte elle-même : son effet Rapide est OBLIGATOIRE, il s'active tout seul dès qu'une carte ou un effet est activé */
+        MANDATORY_CHAIN_RESPONSE,
+        /** règle de la carte elle-même : détruite au combat, elle retire 1 de ses compteurs à la place (Des Mosquito) */
+        COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION,
+        /** … même chose pour une destruction par un effet de carte (Metal Shooter) */
+        COUNTER_INSTEAD_OF_EFFECT_DESTRUCTION,
         /** cartes concernées : les monstres {@link #LURED} qui attaquent doivent viser l'un d'eux (Terra Firma Gravity) */
         LURE,
         /** les attaquants concernés ne peuvent attaquer qu'un monstre {@link #LURE}, s'il y en a un (Terra Firma Gravity) */

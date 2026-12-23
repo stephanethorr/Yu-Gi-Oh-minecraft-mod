@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL7B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 80344569,
+      "set_number": "HL07-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Neo-Spacian Grand Mole",
+        "fr": "Taupe Géante Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 300,
+      "text": {
+        "en": "At the start of the Damage Step, if this card battles an opponent's monster: You can return both the opponent's monster and this card to the hand.",
+        "fr": "Au début de la Damage Step, si cette carte combat un monstre de l'adversaire : vous pouvez renvoyer le monstre de l'adversaire ainsi que cette carte à la main."
+      },
+      "image": {
+        "id": 80344569
+      }
+    }
+  ]
+}

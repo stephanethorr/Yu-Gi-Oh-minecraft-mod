@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! Elemental Hero Collection 2"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "EHC2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 20721928
+}

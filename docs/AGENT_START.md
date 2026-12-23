@@ -130,6 +130,8 @@ Lis `CLAUDE.md` en entier (court).
 - Monstre rangé en Zone Magie/Piège : `ctx.placeAsSpell` ; « Magie/Piège Continu » (ces monstres compris) : `FotbScripts.continuous` ; « a été Sacrifié » : `ctx.tributedThisTurn`. Lancer le fuzz de l'extension dès les scripts compilés (~40 s) : il liste tous les `inflictsDamage` / `threatensMonsters` / `drawsCards` oubliés.
 - Tests en cloud : `apt-get install -y openjdk-25-jdk-headless junit5`, `PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH`, `tools/local-test.sh --parallel` en arrière-plan.
 
+- Import en cloud : Gson = `/opt/apache-maven-*/lib/gson-2.13*.jar` (le copier dans `~/.m2/.../2.13.1/`) ; codes JUMP du dépôt = `J509`, `J511`. Une règle « annule des monstres » doit aussi couvrir Jinzo (`cardRestrictionActive`, `jinzoNegates`).
+
 ## 4. Vérifier avant de pousser
 
 - Tests locaux : `/home/claude/bin/ygotest.sh`.

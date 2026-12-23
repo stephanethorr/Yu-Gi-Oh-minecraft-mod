@@ -998,5 +998,18 @@
   "ygocraft.ui.action.activate.firewall": "Stop attack",
   "ygocraft.ui.action.activate.blaze": "Destroy",
   "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500",
-  "ygocraft.ui.action.activate.hall": "Summon a Fairy"
+  "ygocraft.ui.action.activate.hall": "Summon a Fairy",
+  "ygocraft.select.equip_target": "Choose the monster to equip",
+  "ygocraft.select.banish": "Choose the card to banish",
+  "ygocraft.select.how_many": "How many Tokens?",
+  "ygocraft.option.count_1": "1",
+  "ygocraft.option.count_2": "2",
+  "ygocraft.option.count_3": "3",
+  "ygocraft.option.count_4": "4",
+  "ygocraft.option.count_5": "5",
+  "ygocraft.ui.action.activate.harvest": "Harvest",
+  "ygocraft.select.deck_top": "Choose a monster to place on top of your Deck",
+  "ygocraft.select.reveal_fusion": "Choose the Fusion Monster to reveal",
+  "ygocraft.duel.end.exodius": "Exodius: all 5 \"Forbidden One\" pieces are in the Graveyard, its player wins!",
+  "ygocraft.ui.action.activate.decree": "Negate effect"
 }

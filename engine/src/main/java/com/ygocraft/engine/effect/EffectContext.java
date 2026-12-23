@@ -144,6 +144,8 @@ public interface EffectContext {
     List<CardInstance> fusionMaterialsOf(CardInstance fusion);
     /** Prend le contrôle de {@code monster} tant que la carte source est sur le Terrain. */
     boolean takeControlWhileOnField(CardInstance monster);
+    /** Équipe {@code card} (depuis n'importe quelle zone, sans être une Magie d'Équipement) et fait changer {@code monster} de camp tant qu'elle reste là (The Mask of Remnants). */
+    boolean equipSwitchingControl(CardInstance card, CardInstance monster);
     /** Prend le contrôle de {@code monster} tant que la carte source est face recto sur le Terrain (Charmers). */
     boolean takeControlWhileFaceUp(CardInstance monster);
     /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */
@@ -343,6 +345,9 @@ public interface EffectContext {
      */
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
+    /** « Special Summoned with "Dark Fusion" » : matériels (Terrain, main, ou Cimetière si bannis) envoyés vers {@code materialsTo}. */
+    boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, com.ygocraft.engine.state.ZoneType materialsTo);
+
     boolean fusionSummonWithSent(CardInstance fusion, List<CardInstance> sent);
     /** Nombre de Matériels de l'Invocation Fusion de ce monstre, 0 s'il n'a pas été Invoqué par Fusion (Chimeratech Overdragon). */
     int fusionMaterialCount(CardInstance fusion);
@@ -368,6 +373,12 @@ public interface EffectContext {
     /** La carte reste sur le Terrain jusqu'à ce que son propre script la retire (Different Dimension Capsule) ;
      *  {@code shownCount} = compteur affiché au joueur (ex. Standby Phases restantes). */
     void keepOnFieldWithCount(CardInstance card, int shownCount);
+
+    /** « This card's name becomes "X" until the End Phase » (Elemental HERO Prisma) : perdu s'il quitte la zone Monstre ou est retourné face verso. */
+    void renameThisTurn(CardInstance c, String name);
+
+    /** Ce maillon est un effet déclenché par une Invocation Normale (ou Sacrifice) : By Order of the Emperor. */
+    boolean activatedOnNormalSummon(com.ygocraft.engine.chain.ChainLink link);
 
     // ---- actions ajoutées pour Metal Raiders (lot B) ----
 

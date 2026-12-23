@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J603",
+  "name": {
+    "en": "Shonen Jump Vol. 6, Issue 3 promotional card"
+  },
+  "release_date": "2008-02-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j603.json",
+  "boosters": [
+    "ygocraft:j603_special"
+  ],
+  "cover_card": 24857466
+}

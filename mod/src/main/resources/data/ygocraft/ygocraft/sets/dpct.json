@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DPCT",
+  "name": {
+    "en": "Duelist Pack Collection Tin 2008"
+  },
+  "release_date": "2008-03-11",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dpct.json",
+  "boosters": [
+    "ygocraft:dpct_special"
+  ],
+  "cover_card": 26701483
+}

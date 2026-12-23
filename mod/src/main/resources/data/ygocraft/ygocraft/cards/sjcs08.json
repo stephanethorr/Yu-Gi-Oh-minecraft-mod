@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SJCS08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 78700060,
+      "set_number": "SJCS-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Doomcaliber Knight",
+        "fr": "Cavalier Squelette Deathcalibur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Special Summoned. If a monster effect is activated (Quick Effect): Tribute this face-up card; negate the activation, and if you do, destroy that monster.",
+        "fr": "Non Invocable Spécialement. Si un effet de monstre est activé (Effet Rapide) : Sacrifiez cette carte face recto ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 78700060
+      }
+    }
+  ]
+}

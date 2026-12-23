@@ -106,12 +106,18 @@ public final class CardInstance {
     /** DEF d'origine : la DEF imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
     public int originalDef() { return originalDef.isEmpty() ? Math.max(0, data.monster().def()) : originalDef.getLast()[0]; }
 
+    private String nameOverride;
+    /** Nom donné par un effet jusqu'à la fin du tour (Elemental HERO Prisma), ou null. */
+    public String nameOverride() { return nameOverride; }
+
     // ---- mutations (moteur uniquement) ----
+    public void setNameOverride(String name) { this.nameOverride = name; }
     public void setPosition(BattlePosition p) {
         if (position != null && position.isFaceUp() && p != null && !p.isFaceUp()) {   // remise face verso : nouvelle carte
             incarnation++;
             originalAtk.clear();
             originalDef.clear();
+            nameOverride = null;
             endCopy();
         }
         this.position = p;
@@ -141,7 +147,7 @@ public final class CardInstance {
     void place(ZoneType zone, int controller, int sequence) {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) { data = printed; copying = false; }
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
-        if (this.zone != zone) { incarnation++; originalAtk.clear(); originalDef.clear(); }   // changer de zone = devenir une « nouvelle » carte
+        if (this.zone != zone) { incarnation++; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;

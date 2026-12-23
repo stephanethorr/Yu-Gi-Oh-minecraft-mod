@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "The Dark Emperor Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDDE08"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 9748752,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDDE.jpg"
+}

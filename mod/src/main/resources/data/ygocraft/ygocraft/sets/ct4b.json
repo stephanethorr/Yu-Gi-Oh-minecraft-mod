@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CT4B",
+  "name": {
+    "en": "Collectible Tins 2007 Wave 2"
+  },
+  "release_date": "2007-11-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ct4b.json",
+  "boosters": [
+    "ygocraft:ct4b_special"
+  ],
+  "cover_card": 32543380
+}

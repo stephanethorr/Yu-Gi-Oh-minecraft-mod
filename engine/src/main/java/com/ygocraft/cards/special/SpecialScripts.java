@@ -39,6 +39,11 @@ public final class SpecialScripts {
         SpecialScriptsZ.register(r);
         SpecialScriptsAA.register(r);
         SpecialScriptsAB.register(r);
+        SpecialScriptsLot01.register(r);
+        SpecialScriptsLot03.register(r);
+        SpecialScriptsLot06.register(r);
+        SpecialScriptsLot05.register(r);
+        SpecialScriptsLot08.register(r);
         SpecialScriptsLot10.register(r);
     }
 }
