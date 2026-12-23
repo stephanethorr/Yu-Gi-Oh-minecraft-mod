@@ -1,10 +1,16 @@
 package com.ygocraft.mod.api;
 
+import com.ygocraft.core.booster.BoosterDefinition;
 import com.ygocraft.core.booster.BoosterShop;
+import com.ygocraft.core.deck.Deck;
+import com.ygocraft.core.deck.DeckProblem;
 import com.ygocraft.core.catalog.CardCatalog;
 import com.ygocraft.core.profile.PlayerProfile;
 import com.ygocraft.engine.effect.CardScriptRegistry;
+import net.minecraft.server.level.ServerPlayer;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,7 +23,7 @@ import java.util.UUID;
  */
 public interface YgoApi {
     /** Version de l'API (incrémentée à chaque changement incompatible). */
-    int API_VERSION = 1;
+    int API_VERSION = 2;
 
     static YgoApi get() { return Holder.instance(); }
 
@@ -32,6 +38,48 @@ public interface YgoApi {
     boolean addCurrency(UUID player, long delta, String reason);
 
     BoosterShop shop();
+
+    // ------------------------------------------------------------------ version 2 (thread serveur)
+
+    /** startingLp 0 = valeur de server.json ; firstPlayer 0, 1, ou -1 = tirage au sort ; tag = texte libre de l'add-on. */
+    record DuelRequest(UUID player0, UUID player1, Deck deck0, Deck deck1, int startingLp, int firstPlayer,
+                       boolean normalRewards, String tag) {}
+
+    /** Réussi : duelId non null. Refusé : errorKey = clé de traduction, problems0 / problems1 = problèmes des decks. */
+    record DuelStart(String duelId, String errorKey, List<DeckProblem> problems0, List<DeckProblem> problems1) {}
+
+    enum GrantResult { APPLIED, ALREADY_APPLIED, NOT_READY, REFUSED }
+
+    /** Duel organisé entre deux joueurs connectés, avec ces decks (revérifiés), sans contrainte de distance. */
+    DuelStart startDuel(DuelRequest request);
+
+    /** Arrête le duel sans vainqueur ni récompense. false si ce duel n'existe pas ou est fini. */
+    boolean cancelDuel(String duelId, String reason);
+
+    /** true si le joueur joue (pas seulement spectateur), délai de reconnexion compris. */
+    boolean isDueling(UUID player);
+
+    /** Identifiant du duel qu'il joue. */
+    Optional<String> duelOf(UUID player);
+
+    /** Boosters que l'on peut donner maintenant (extension débloquée, non désactivé), Booster aléatoire compris. */
+    List<BoosterDefinition> giveableBoosters();
+
+    /** Met count boosters scellés dans l'inventaire (au sol à ses pieds si plein). false si hors ligne ou booster indisponible. */
+    boolean giveSealedBooster(ServerPlayer player, String boosterId, int count);
+
+    /**
+     * Applique tout le don, ou rien, une seule fois par grantId. currency peut être négatif (le solde s'arrête à 0).
+     * Les boosters sont remis en objets scellés dès que la sauvegarde est faite et que l'inventaire a de la place.
+     */
+    GrantResult grantOnce(UUID player, String grantId, long currency, Map<Long, Integer> cards,
+                          Map<String, Integer> boosters, String source);
+
+    /** Problèmes de ce deck pour ce joueur connecté (vide = valide). IllegalStateException s'il n'est pas connecté. */
+    List<DeckProblem> validateDeck(UUID player, Deck deck);
+
+    /** Deck actif du joueur connecté ; vide s'il n'en a pas (jamais de deck de prêt). */
+    Optional<Deck> activeDeck(UUID player);
 
     final class Holder {
         private static volatile YgoApi instance;

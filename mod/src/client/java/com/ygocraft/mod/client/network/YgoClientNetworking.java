@@ -1,5 +1,6 @@
 package com.ygocraft.mod.client.network;
 
+import com.ygocraft.core.duel.DuelSession;
 import com.ygocraft.core.protocol.Message;
 import com.ygocraft.core.protocol.ProtocolCodec;
 import com.ygocraft.core.protocol.ProtocolException;
@@ -117,7 +118,15 @@ public final class YgoClientNetworking {
                 return;
             }
             if (msg instanceof Message.S2C s2c) {
-                DUEL.apply(s2c);
+                boolean applied = DUEL.apply(s2c);
+                // Duel annulé (API) : on ferme l'écran, sans écran de résultat.
+                if (s2c instanceof Message.DuelClosed c && c.reasonKey().equals("ygocraft.duel.end." + DuelSession.REASON_CANCELLED)) {
+                    if (applied) {
+                        com.ygocraft.mod.client.screen.DuelAwayHud.reset();
+                        if (context.client().gui.screen() instanceof DuelScreen) context.client().gui.setScreen(null);
+                    }
+                    return;
+                }
                 // Ouvre l'écran au début du duel, et le rouvre si le joueur l'a fermé (Échap) mais doit agir.
                 boolean mustAct = s2c instanceof Message.DuelPrompt p && p.kind() != Message.PromptKind.WAIT
                         && p.kind() != Message.PromptKind.OVER && !DUEL.isSpectator();

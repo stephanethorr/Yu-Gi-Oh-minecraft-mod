@@ -63,6 +63,7 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.data.CardDataReloader.register();
         com.ygocraft.mod.config.ServerConfigLoader.init();
         com.ygocraft.mod.profile.ProfileManager.init();
+        com.ygocraft.mod.profile.BoosterDelivery.init();
         com.ygocraft.mod.command.YgoCommands.init();
         com.ygocraft.mod.api.YgoApiImpl.init();
         com.ygocraft.mod.trade.TradeManager.init();

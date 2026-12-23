@@ -67,6 +67,16 @@ public final class ProfileCodec {
                 decks.add(o);
             }
             root.add("decks", decks);
+            if (!p.grants().isEmpty()) {                             // absents des anciens profils
+                JsonArray grants = new JsonArray();
+                p.grants().forEach(grants::add);
+                root.add("grants", grants);
+            }
+            if (!p.boostersOwed().isEmpty()) {
+                JsonObject owed = new JsonObject();
+                p.boostersOwed().forEach(owed::addProperty);
+                root.add("boosters_owed", owed);
+            }
             return GSON.toJson(root);
         } finally {
             p.lock().unlock();
@@ -107,6 +117,10 @@ public final class ProfileCodec {
             p.setMillenniumMasks(mil.has("claimed") ? mil.get("claimed").getAsInt() : 0,
                     mil.has("equipped") ? mil.get("equipped").getAsInt() : 0, mil.has("hidden") ? mil.get("hidden").getAsInt() : 0);
         }
+        if (root.has("grants")) for (JsonElement g : root.getAsJsonArray("grants")) p.addGrant(g.getAsString());
+        if (root.has("boosters_owed"))
+            for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("boosters_owed").entrySet())
+                if (e.getValue().getAsInt() > 0) p.addBoostersOwed(e.getKey(), e.getValue().getAsInt());
         p.clearDirty();
         return p;
     }

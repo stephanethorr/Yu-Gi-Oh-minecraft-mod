@@ -943,5 +943,9 @@
   "ygocraft.ui.see_field": "View field",
   "ygocraft.ui.back_to_choice": "Back to choice",
   "ygocraft.ui.pile.extra": "Your Extra Deck (%s)",
-  "ygocraft.ui.pile.hint_extra": "Hover = details"
+  "ygocraft.ui.pile.hint_extra": "Hover = details",
+  "ygocraft.duel.end.cancelled": "Cancelled.",
+  "ygocraft.api.error.player_offline": "Player is offline.",
+  "ygocraft.api.error.no_deck": "A deck is missing.",
+  "ygocraft.api.error.bad_request": "Invalid duel request."
 }

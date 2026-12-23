@@ -38,6 +38,7 @@ public final class DuelSession {
     /** 2v2 : seul le Duelliste actif de chaque équipe agit (règle Tag Duel OCG). */
     public static final String E_PARTNER_ACTIVE = "ygocraft.duel.error.partner_active";
     public static final String REASON_TIMEOUT = "timeout";
+    public static final String REASON_CANCELLED = "cancelled";
 
     public record Outbound(UUID to, Message.S2C message) {}
 
@@ -192,6 +193,17 @@ public final class DuelSession {
         return broadcast(engine.submit(seat, new Action.Surrender()).events(), nowTick);
     }
 
+    /** Duel arrêté sans vainqueur (API {@code cancelDuel}) : les écrans se ferment, le moteur n'est plus sollicité. */
+    public List<Outbound> cancel() {
+        if (closed) return List.of();
+        closed = true;
+        DuelClosed msg = new DuelClosed(id, -1, "ygocraft.duel.end." + REASON_CANCELLED);
+        List<Outbound> out = new ArrayList<>();
+        for (UUID u : duelists()) out.add(new Outbound(u, msg));
+        for (UUID u : spectators) out.add(new Outbound(u, msg));
+        return out;
+    }
+
     // ------------------------------------------------------------------ actions
 
     public List<Outbound> handle(UUID from, DuelActionMsg msg, long nowTick) {
@@ -272,6 +284,7 @@ public final class DuelSession {
     private List<Outbound> broadcast(List<DuelEvent> rawEvents, long nowTick) {
         List<DuelEvent> events = autoPass(rawEvents);
         if (!events.isEmpty()) eventListener.accept(events);
+        if (closed) return List.of();                             // annulé par un écouteur : plus rien à envoyer
         seq++;
         PendingDecision decision = engine.pendingDecision();
         deadlineTick = nowTick + (decision instanceof PendingDecision.OpenGameState ? timeouts.turnTicks() : timeouts.responseTicks());

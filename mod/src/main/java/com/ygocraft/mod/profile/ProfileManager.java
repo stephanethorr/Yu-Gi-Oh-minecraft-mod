@@ -55,6 +55,12 @@ public final class ProfileManager {
     /** Profil d'un joueur connecté (vide pendant le chargement, quelques millisecondes après la connexion). */
     public Optional<PlayerProfile> online(UUID player) { return Optional.ofNullable(online.get(player)); }
 
+    /** Sauvegarde immédiate (hors thread serveur) ; le résultat se termine quand le fichier est écrit. */
+    public java.util.concurrent.CompletableFuture<Void> save(PlayerProfile profile) {
+        return store == null ? java.util.concurrent.CompletableFuture.failedFuture(new IllegalStateException("server stopped"))
+                : store.save(profile);
+    }
+
     private void onStarted(MinecraftServer server) {
         this.server = server;
         store = new FileProfileStore(server.getWorldPath(LevelResource.ROOT).resolve("ygocraft").resolve("players"));
@@ -84,6 +90,10 @@ public final class ProfileManager {
             }
             com.ygocraft.mod.collection.BanlistSync.send(player);      // icônes interdite / limitée du Classeur
             com.ygocraft.mod.collection.BanlistNotice.check(player);   // la liste a pu changer depuis la dernière visite
+            if (!player.hasDisconnected()) {
+                BoosterDelivery.deliver(player);                       // boosters d'un don pas encore remis
+                com.ygocraft.mod.api.YgoEvents.PROFILE_READY.invoker().onReady(player);
+            }
         }));
     }
 

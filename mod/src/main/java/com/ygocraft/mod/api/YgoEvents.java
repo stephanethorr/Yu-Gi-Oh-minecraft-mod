@@ -7,6 +7,7 @@ import com.ygocraft.core.trade.TradeOffer;
 import com.ygocraft.engine.event.DuelEvent;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 import java.util.UUID;
@@ -29,6 +30,11 @@ public final class YgoEvents {
     /** Ajoute des problèmes de deck (formats personnalisés, règles d'événement…). */
     @FunctionalInterface public interface DeckValidate { void validate(UUID player, Deck deck, List<DeckProblem> problems); }
 
+    /** À chaque connexion, quand le profil du joueur est chargé. */
+    @FunctionalInterface public interface ProfileReady { void onReady(ServerPlayer player); }
+
+    public static final Event<ProfileReady> PROFILE_READY = EventFactory.createArrayBacked(ProfileReady.class,
+            ls -> player -> { for (ProfileReady l : ls) l.onReady(player); });
     public static final Event<DuelStarted> DUEL_STARTED = EventFactory.createArrayBacked(DuelStarted.class,
             ls -> (id, a, b) -> { for (DuelStarted l : ls) l.onStart(id, a, b); });
     public static final Event<DuelEnded> DUEL_ENDED = EventFactory.createArrayBacked(DuelEnded.class,

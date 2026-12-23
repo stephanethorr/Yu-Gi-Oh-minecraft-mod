@@ -700,7 +700,106 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             deckShareSection(world);
             // ---------------------------------------------------------------- commandes d'administration (en dernier : remplit la collection)
             adminCommandsSection(world);
+            // ---------------------------------------------------------------- API des add-ons (2e joueur simulé)
+            organizedDuelSection(ctx, world);
         }
+    }
+
+    /**
+     * API version 2 : don à numéro unique (boosters remis une seule fois), duel organisé avec des LP choisis entre le
+     * joueur et un 2e joueur simulé (comme {@code GameTestHelper.makeMockServerPlayerInLevel}), refus, annulation.
+     */
+    private static void organizedDuelSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        java.util.List<String> events = new java.util.concurrent.CopyOnWriteArrayList<>();
+        var rivalId = java.util.UUID.randomUUID();
+        world.getServer().runOnServer(server -> {
+            com.ygocraft.mod.api.YgoEvents.PROFILE_READY.register(p -> events.add("ready " + p.getUUID()));
+            com.ygocraft.mod.api.YgoEvents.DUEL_ENDED.register((id, winner, reason) -> events.add("ended " + winner + " " + reason));
+            var me = server.getPlayerList().getPlayers().getFirst();
+            var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
+                    new com.mojang.authlib.GameProfile(rivalId, "Rival"), false);
+            var rival = new net.minecraft.server.level.ServerPlayer(server, me.level(), cookie.gameProfile(), cookie.clientInformation());
+            var connection = new net.minecraft.network.Connection(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);
+            new io.netty.channel.embedded.EmbeddedChannel(connection);
+            server.getPlayerList().placeNewPlayer(connection, rival, cookie);
+        });
+        world.getServer().waitFor(server -> events.contains("ready " + rivalId), 20 * 20);
+
+        int before = world.getServer().computeOnServer(server -> sealedCount(server.getPlayerList().getPlayers().getFirst()));
+        com.ygocraft.core.deck.Deck[] decks = new com.ygocraft.core.deck.Deck[1];
+        world.getServer().runOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst();
+            me.getInventory().clearContent();                       // de la place pour les boosters du don
+            // 40 monstres normaux de LOB (sans script, jamais interdits) pour les deux joueurs
+            java.util.List<Long> ids = api.cards().printingsInSet("LOB").stream().map(c -> c.cardId()).distinct()
+                    .filter(id -> api.cards().find(id).map(c -> !c.needsScript() && !c.isExtraDeck()).orElse(false))
+                    .limit(40).toList();
+            decks[0] = new com.ygocraft.core.deck.Deck("api", "API", ids, java.util.List.of(), java.util.List.of());
+            var cards = ids.stream().collect(java.util.stream.Collectors.toMap(id -> id, id -> 1));
+            var boosters = java.util.Map.of(com.ygocraft.core.booster.SealedBoosters.RANDOM_ID, 2);
+            expect("don", api.grantOnce(me.getUUID(), "test-1", 0, cards, boosters, "test"),
+                    com.ygocraft.mod.api.YgoApi.GrantResult.APPLIED);
+            expect("même don", api.grantOnce(me.getUUID(), "test-1", 0, cards, boosters, "test"),
+                    com.ygocraft.mod.api.YgoApi.GrantResult.ALREADY_APPLIED);
+            expect("don au rival", api.grantOnce(rivalId, "test-1", 0, cards, java.util.Map.of(), "test"),
+                    com.ygocraft.mod.api.YgoApi.GrantResult.APPLIED);
+            var noDeck = api.startDuel(new com.ygocraft.mod.api.YgoApi.DuelRequest(me.getUUID(), rivalId, decks[0], null,
+                    0, -1, false, "test"));
+            expect("sans deck", noDeck.duelId(), null);
+            expect("sans deck : clé", noDeck.errorKey(), "ygocraft.api.error.no_deck");
+            var empty = api.startDuel(new com.ygocraft.mod.api.YgoApi.DuelRequest(me.getUUID(), rivalId, decks[0],
+                    com.ygocraft.core.deck.Deck.empty("e", "E"), 0, -1, false, "test"));
+            if (empty.duelId() != null || empty.problems1().isEmpty() || !empty.problems0().isEmpty())
+                throw new AssertionError("Deck vide : " + empty);
+        });
+        world.getServer().waitFor(server -> sealedCount(server.getPlayerList().getPlayers().getFirst()) == 2, 20 * 20);
+        ctx.waitTicks(120);                                          // au-delà d'un nouvel essai de remise (5 s)
+        int after = world.getServer().computeOnServer(server -> sealedCount(server.getPlayerList().getPlayers().getFirst()));
+        expect("boosters remis une seule fois (avant : " + before + ")", after, 2);
+
+        String duelId = world.getServer().computeOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst().getUUID();
+            api.duelOf(me).ifPresent(id -> api.cancelDuel(id, "test précédent"));
+            events.clear();
+            var start = api.startDuel(new com.ygocraft.mod.api.YgoApi.DuelRequest(me, rivalId, decks[0], decks[0],
+                    1234, 0, false, "test"));
+            if (start.duelId() == null) throw new AssertionError("startDuel refusé : " + start);
+            if (!api.isDueling(me) || !api.isDueling(rivalId) || !api.duelOf(rivalId).orElse("").equals(start.duelId()))
+                throw new AssertionError("Les deux joueurs doivent être en duel");
+            var summary = DuelManager.get().running().stream().filter(d -> d.id().equals(start.duelId())).findFirst().orElseThrow();
+            expect("LP", summary.lifePoints0() + "/" + summary.lifePoints1(), "1234/1234");
+            return start.duelId();
+        });
+        ctx.waitForScreen(DuelScreen.class);
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("50_duel_organise");
+        world.getServer().runOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            expect("annulation", api.cancelDuel(duelId, "test"), true);
+            expect("deuxième annulation", api.cancelDuel(duelId, "test"), false);
+            expect("plus en duel", api.isDueling(rivalId), false);
+            expect("DUEL_ENDED", events, java.util.List.of("ended null cancelled"));
+        });
+        ctx.waitTicks(10);
+        if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof DuelScreen))
+            throw new AssertionError("cancelDuel doit fermer l'écran de duel");
+        world.getServer().runOnServer(server -> server.getPlayerList().remove(server.getPlayerList().getPlayer(rivalId)));
+    }
+
+    private static int sealedCount(net.minecraft.server.level.ServerPlayer player) {
+        int n = 0;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            var stack = player.getInventory().getItem(i);
+            if (stack.getItem() == com.ygocraft.mod.item.YgoItems.SEALED_BOOSTER) n += stack.getCount();
+        }
+        return n;
+    }
+
+    private static void expect(String what, Object actual, Object wanted) {
+        if (!java.util.Objects.equals(actual, wanted)) throw new AssertionError(what + " : " + actual + " au lieu de " + wanted);
     }
 
     /**

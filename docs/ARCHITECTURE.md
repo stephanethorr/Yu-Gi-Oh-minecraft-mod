@@ -267,6 +267,12 @@ Toute modification passe par `EconomyService` (journalisée).
     `BOOSTER_OPENED`, `CARD_GRANTED`, `TRADE_PRE` (annulable), `TRADE_POST`, `DECK_VALIDATE`
     (ajout de règles de format perso).
   * Entrypoint `ygocraft:card_scripts` (interface `CardScriptProvider`) pour fournir des scripts d'effets.
+* **Version 2** (`com.ygocraft.mod.api`, thread serveur) :
+  * Duel organisé `startDuel(DuelRequest)` / `cancelDuel` / `isDueling` / `duelOf` ; `validateDeck`, `activeDeck`.
+  * Boosters scellés `giveableBoosters` / `giveSealedBooster` ; événement `PROFILE_READY`.
+  * `grantOnce` : le profil garde les numéros de don et le total de boosters dus ; le total déjà remis est une pièce
+    jointe du joueur, écrite avec son inventaire (ni perte ni doublon après un arrêt).
+  * Client : `com.ygocraft.mod.client.api.YgoClientApi` (`drawCard`, `cardName`).
 
 ---
 

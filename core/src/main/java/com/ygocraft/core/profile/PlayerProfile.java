@@ -33,6 +33,10 @@ public final class PlayerProfile {
     private final long[] millenniumStats = new long[com.ygocraft.core.millennium.Millennium.Stat.values().length];
     private int millenniumClaimed, millenniumEquipped, millenniumHidden;
     private int millenniumCharged;                       // activés avec 1 Orichalque (une fois par objet)
+    // dons à numéro unique (API grantOnce) : numéros déjà appliqués, et total des boosters scellés dus depuis toujours
+    // shortcut: les numéros ne sont jamais purgés (au moins 90 jours demandés), purger par date si un profil devient gros
+    private final java.util.Set<String> grants = new java.util.LinkedHashSet<>();
+    private final Map<String, Integer> boostersOwed = new LinkedHashMap<>();
     private volatile boolean dirty;
     private final ReentrantLock lock = new ReentrantLock();
 
@@ -59,6 +63,17 @@ public final class PlayerProfile {
 
     /** Nombre total de cartes possédées (tous exemplaires). */
     public int totalCards() { return collection.values().stream().mapToInt(Integer::intValue).sum(); }
+
+    public java.util.Set<String> grants() { return Collections.unmodifiableSet(grants); }
+    public Map<String, Integer> boostersOwed() { return Collections.unmodifiableMap(boostersOwed); }
+    /** À appeler sous {@link #lock()}. */
+    public void addGrant(String grantId) { if (grants.add(grantId)) touch(); }
+    /** À appeler sous {@link #lock()}. */
+    public void addBoostersOwed(String boosterId, int n) {
+        if (n <= 0) throw new IllegalArgumentException("n=" + n);
+        boostersOwed.merge(boosterId, n, Math::addExact);
+        touch();
+    }
 
     public int count(long cardId) { return collection.getOrDefault(cardId, 0); }
     public Map<Long, Integer> collectionView() { return Collections.unmodifiableMap(collection); }

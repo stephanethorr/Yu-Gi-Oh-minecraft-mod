@@ -42,6 +42,22 @@ public final class SealedBoosterItem extends Item {
         return stack;
     }
 
+    /**
+     * Ajoute jusqu'à {@code count} boosters à l'inventaire, un par un tant qu'il y a de la place ({@code add} détruit le
+     * surplus en mode créatif ; un joueur mort perdrait son inventaire). @return nombre réellement ajouté
+     */
+    public static int addToInventory(net.minecraft.server.level.ServerPlayer player, BoosterDefinition def, int count) {
+        var inventory = player.getInventory();
+        int added = 0;
+        while (player.isAlive() && added < count) {
+            ItemStack one = create(def);
+            if (inventory.getSlotWithRemainingSpace(one) < 0 && inventory.getFreeSlot() < 0) break;
+            inventory.add(one);
+            added++;
+        }
+        return added;
+    }
+
     public static String boosterId(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getStringOr(BOOSTER_KEY, "");
     }
