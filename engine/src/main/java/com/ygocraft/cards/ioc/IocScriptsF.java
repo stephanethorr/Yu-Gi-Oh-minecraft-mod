@@ -181,11 +181,9 @@ public final class IocScriptsF {
 
         // Fiend's Hand Mirror — Switch the opponent's Spell Card effect that targets 1 Spell or Trap Card to another correct target.
         add(r, SimpleScript.of(58607704L, act()
-                .condition(ctx -> !otherTargets(ctx).isEmpty())
+                .target(Targeting.exactly(1, (ctx, c) -> otherTargets(ctx).contains(c)))
                 .resolve(ctx -> {
-                    List<CardInstance> options = otherTargets(ctx);
-                    if (options.isEmpty() || ctx.respondingTo() == null) return;
-                    ctx.retarget(ctx.respondingTo(), ctx.select("ygocraft.select.new_target", options, 1, 1).getFirst());
+                    if (ctx.respondingTo() != null && ctx.isStillValidTarget(ctx.target(0))) ctx.retarget(ctx.respondingTo(), ctx.target(0));
                 }).build()));
 
         // Compulsory Evacuation Device — Target 1 monster on the field; return that target to the hand.

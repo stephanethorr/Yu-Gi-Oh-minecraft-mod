@@ -239,7 +239,7 @@ public final class DuelEngine {
             PendingTrigger t = pendingTriggers.peek();
             CardInstance c = state.card(t.uid());
             EffectDefinition e = effect(c, t.key());
-            return new PendingDecision.PlaceTrigger(t.player(), describe(c, e, t.player()), e.optional());
+            return new PendingDecision.PlaceTrigger(t.player(), describe(c, e, t.player()), skippable(t, e));
         }
         if (discardPending >= 0) {
             List<Integer> hand = state.player(discardPending).hand().stream().map(c -> c.uid).toList();
@@ -1082,11 +1082,13 @@ public final class DuelEngine {
             for (String k : declaredKeys) events.add(new DuelEvent.Declared(player, k));
         }
         if (targetsAfterCost) {                               // coût payé : les cibles sont choisies maintenant
-            List<CardInstance> cands = e.targeting().candidates(new Ctx(c, player, List.of()));
-            if (cands.size() >= e.targeting().min()) {
+            Ctx after = new Ctx(c, player, List.of());
+            EffectParts.Targeting targeting = e.targeting().now(after);
+            List<CardInstance> cands = targeting.candidates(after);
+            if (targeting.required() && cands.size() >= targeting.min()) {
                 pendingAfterCost = new Object[]{c, e, payCtx.costValue, damageAfterUse, isTrigger, List.copyOf(events)};
                 pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.target", cands.stream().map(x -> x.uid).toList(),
-                        cands.stream().map(x -> visibleTo(player, x) ? x.data.id() : 0L).toList(), e.targeting().min(), e.targeting().max());
+                        cands.stream().map(x -> visibleTo(player, x) ? x.data.id() : 0L).toList(), targeting.min(), targeting.max());
                 return null;
             }
         }
@@ -1126,11 +1128,18 @@ public final class DuelEngine {
         }
     }
 
+    /** Un déclencheur facultatif ; ou une option d'un « Activate 1 of these effects » obligatoire tant qu'il en reste une autre (Cyber Raider). */
+    private boolean skippable(PendingTrigger t, EffectDefinition e) {
+        int hash = e.key().indexOf('#');
+        return e.optional() || hash > 0 && pendingTriggers.stream().anyMatch(o -> o != t && o.uid() == t.uid()
+                && o.key().startsWith(e.key().substring(0, hash + 1)));
+    }
+
     private String pass(int player) {
         if (!pendingTriggers.isEmpty()) {
             PendingTrigger t = pendingTriggers.peek();
             if (t.player() != player) return E_NO_PRIORITY;
-            if (!effect(state.card(t.uid()), t.key()).optional()) return E_CANNOT_ACTIVATE;
+            if (!skippable(t, effect(state.card(t.uid()), t.key()))) return E_CANNOT_ACTIVATE;
             pendingTriggers.poll();
             afterTriggersPlaced(player);
             return null;
@@ -1635,7 +1644,8 @@ public final class DuelEngine {
             CardInstance c = (CardInstance) pa[0];
             EffectDefinition e = (EffectDefinition) pa[1];
             List<CardInstance> chosen = uids.stream().map(state::card).toList();
-            if (!e.targeting().setAllowed(new Ctx(c, player, List.of()), chosen)) { pendingSelect = s; return E_BAD_SELECTION; }
+            Ctx after = new Ctx(c, player, List.of());
+            if (!e.targeting().now(after).setAllowed(after, chosen)) { pendingSelect = s; return E_BAD_SELECTION; }
             pendingAfterCost = null;
             pushLink(player, c, e, List.copyOf(uids), chosen.stream().map(CardInstance::incarnation).toList(), (int) pa[2],
                     (int) pa[3], (boolean) pa[4], (List<DuelEvent>) pa[5]);
@@ -5378,9 +5388,11 @@ public final class DuelEngine {
 
         @Override public boolean copyResolution(ChainLink link) {
             if (link == null || resolving == null) return false;
+            boolean targets = link.effect().targeting().required();             // ses propres cibles, choisies à l'activation
+            if (targets && resolving.targetUids().size() < link.effect().targeting().min()) return false;
             silentMutation = true;
             continuation = new ChainLink(resolving.number(), link.source(), link.effect(), controller, link.speed(),
-                    link.targetUids(), link.targetIncarnations());
+                    targets ? resolving.targetUids() : List.of(), targets ? resolving.targetIncarnations() : List.of());
             return true;
         }
 

@@ -164,6 +164,7 @@ final class RdsScriptsG {
                 .condition(ctx -> ownNormalSpellBelow(ctx) != null)
                 .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).hand().stream().anyMatch(c -> c != ctx.source()),
                         ctx -> List.copyOf(ctx.state().player(ctx.controller()).hand()).stream().filter(c -> c != ctx.source()).forEach(ctx::discard)))
+                .target(Targeting.copying(ctx -> ownNormalSpellBelow(ctx) == null ? Targeting.NONE : ownNormalSpellBelow(ctx).effect().targeting()))
                 .resolve(ctx -> ctx.copyResolution(ownNormalSpellBelow(ctx))).build()));
 
         // Harpies' Hunting Ground — All Winged Beast monsters gain 200 ATK/DEF. If any "Harpie Lady" or "Harpie Lady Sisters" is

@@ -104,11 +104,11 @@ public final class DcrScriptsF {
         // that target. ● Target 1 Equip Card on the field; equip that target to this card. (« Equip Card » : Magie
         // d'Équipement face recto équipée à un monstre, ou Union équipée.)
         add(r, new SimpleScript(39978267L, List.of(
-                EffectDefinition.builder("raider#destroy", EffectType.TRIGGER).optional().destroysTargets()
+                EffectDefinition.builder("raider#destroy", EffectType.TRIGGER).destroysTargets()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
                         .target(Targeting.exactly(1, (ctx, c) -> equipOnField(ctx, c)))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build(),
-                EffectDefinition.builder("raider#equip", EffectType.TRIGGER).optional()
+                EffectDefinition.builder("raider#equip", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
                         .target(Targeting.exactly(1, (ctx, c) -> equipOnField(ctx, c) && ctx.equippedMonster(c) != ctx.source()
                                 && ctx.canEquipTo(c, ctx.source())))

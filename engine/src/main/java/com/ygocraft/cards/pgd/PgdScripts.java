@@ -409,10 +409,7 @@ public final class PgdScripts {
                             && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()))
                         ctx.setCardCounter(ctx.source(), "dezard", ctx.cardCounter(ctx.source(), "dezard") + 1);
                 }).build(),
-                EffectDefinition.builder("one_spells", EffectType.CONTINUOUS)
-                        .restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, (ctx, c) -> c == ctx.source() && dezardWins(ctx) >= 1).build(),
-                EffectDefinition.builder("one_traps", EffectType.CONTINUOUS)
-                        .restriction(RestrictionKind.NEGATE_TARGETING_TRAPS, (ctx, c) -> c == ctx.source() && dezardWins(ctx) >= 1).build(),
+                negatesCardsTargetingIt("one", ctx -> dezardWins(ctx) >= 1),
                 EffectDefinition.builder("two", EffectType.IGNITION).specialSummons()
                         .condition(ctx -> dezardWins(ctx) >= 2 && !richies(ctx).isEmpty())
                         .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
@@ -436,8 +433,7 @@ public final class PgdScripts {
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build(),
                 EffectDefinition.builder("only", EffectType.CONTINUOUS).restriction(RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false).build(),
                 turnSelfFaceDown(),
-                EffectDefinition.builder("richie_spells", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_SPELLS, Filters.self()).build(),
-                EffectDefinition.builder("richie_traps", EffectType.CONTINUOUS).restriction(RestrictionKind.NEGATE_TARGETING_TRAPS, Filters.self()).build(),
+                negatesCardsTargetingIt("richie", Condition.ALWAYS),
                 EffectDefinition.builder("rise", EffectType.FLIP).optional().specialSummons()
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou())
@@ -447,6 +443,19 @@ public final class PgdScripts {
                             if (ctx.isStillValidTarget(t) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                                 ctx.specialSummon(t, ctx.controller(), ctx.choosePosition(t));
                         }).build())));
+    }
+
+    /** « negate the activation … of all Spell and Trap Cards that target this card and destroy them » : maillon obligatoire, juste au-dessus (EDOPro). */
+    private static EffectDefinition negatesCardsTargetingIt(String key, Condition active) {
+        return EffectDefinition.builder(key, EffectType.TRIGGER)
+                .when((ctx, e) -> e instanceof DuelEvent.ChainLinkAdded a && ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp()
+                        && active.test(ctx) && ctx.respondingTo() != null && ctx.respondingTo().number() == a.number() && targetsSource(ctx))
+                .resolve(ctx -> { if (targetsSource(ctx)) ctx.negateActivation(ctx.respondingTo()); }).build();
+    }
+
+    private static boolean targetsSource(EffectContext ctx) {
+        var link = ctx.respondingTo();
+        return link != null && link.effect().type() == CARD_ACTIVATION && !link.source().data.isMonster() && link.targetUids().contains(ctx.source().uid);
     }
 
     /** Great Dezard : monstres qu'il a détruits au combat depuis qu'il est face recto sur le Terrain. */

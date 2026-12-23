@@ -62,11 +62,13 @@ public final class DcrScriptsH {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && ctx.source().zone() == ZoneType.HAND
                                 && terrorking(ctx, d.uid()) != null)
                         .cost(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.HAND, ctx -> ctx.sendToGraveyard(ctx.source())))
+                        .target(Targeting.exactly(1, (ctx, c) -> ctx.canBeSpecialSummoned(c) && ctx.recentEvents().stream()
+                                .anyMatch(e -> e instanceof DuelEvent.CardDestroyed d && d.uid() == c.uid && terrorking(ctx, c.uid) != null)))
+                        .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .resolve(ctx -> {
-                            CardInstance king = ctx.recentEvents().stream().filter(e -> e instanceof DuelEvent.CardDestroyed)
-                                    .map(e -> terrorking(ctx, ((DuelEvent.CardDestroyed) e).uid())).filter(c -> c != null).findFirst().orElse(null);
-                            if (king != null && king.zone() == ZoneType.GRAVEYARD && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0
-                                    && ctx.canBeSpecialSummoned(king)) ctx.specialSummon(king, ctx.controller(), ctx.choosePosition(king));
+                            CardInstance king = ctx.target(0);
+                            if (ctx.isStillValidTarget(king) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                                ctx.specialSummon(king, ctx.controller(), ctx.choosePosition(king));
                         }).build())));
 
         // Infernalqueen Archfiend — … pays 500 LP … When this card is targeted …, roll a die. If the result is 2 or 5, negate the
