@@ -287,6 +287,7 @@ public final class MfcScripts {
     static final java.util.Map<Long, Integer> SPELL_COUNTER_CAP = java.util.Map.ofEntries(
             java.util.Map.entry(46363422L, 3), java.util.Map.entry(73752131L, 3), java.util.Map.entry(70791313L, 3),   // Skilled White / Dark Magician, Royal Magical Library
             java.util.Map.entry(8034697L, Integer.MAX_VALUE),   // Magical Marionette (sans maximum)
+            java.util.Map.entry(62154416L, 1),   // Frequency Magician (5DS1)
             java.util.Map.entry(71413901L, 1),   // Breaker the Magical Warrior
             java.util.Map.entry(73665146L, 5),   // Silent Magician LV4
             java.util.Map.entry(PITCH_BLACK_POWER_STONE, 3),

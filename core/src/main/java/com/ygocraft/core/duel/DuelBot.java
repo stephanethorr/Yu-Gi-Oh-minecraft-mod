@@ -82,11 +82,13 @@ public final class DuelBot {
     private Action openState(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
         PlayerState me = s.player(seat);
         if (s.phase() == Phase.MAIN1) {
-            if (level == BotDifficulty.BEGINNER) return beginnerMain(engine, s, seat, options);
+            if (level == BotDifficulty.BEGINNER) return synchro(engine, s, seat).orElseGet(() -> beginnerMain(engine, s, seat, options));
             if (level.atLeast(BotDifficulty.MASTER)) {
                 Optional<Action> flip = flip(engine, s, seat);
                 if (flip.isPresent()) return flip.get();
             }
+            Optional<Action> synchro = synchro(engine, s, seat);
+            if (synchro.isPresent()) return synchro.get();
             Optional<Action> summon = bestSummon(engine, s, seat);
             if (summon.isPresent()) return summon.get();
             for (ActivatableEffect e : options) {
@@ -178,6 +180,13 @@ public final class DuelBot {
         if (me.freeMonsterZone() < 0) return new ArrayList<>();            // ce Sacrifice ne libère aucune de nos zones
         out.addFirst(lent);
         return out;
+    }
+
+    /** Invocation Synchro la plus forte, si le Synchro bat chacun de ses matériels (le Débutant aussi). */
+    static Optional<Action> synchro(DuelEngine engine, DuelState s, int seat) {
+        return engine.synchroOptions(seat).stream()
+                .filter(o -> o.materialUids().stream().allMatch(u -> engine.effectiveAtk(s.card(u)) <= s.card(o.extraUid()).data.monster().atk()))
+                .max(Comparator.comparingInt(o -> s.card(o.extraUid()).data.monster().atk())).map(o -> (Action) o);
     }
 
     private Optional<Action> bestSummon(DuelEngine engine, DuelState s, int seat) {

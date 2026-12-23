@@ -340,7 +340,7 @@
   "ygocraft.settings.file": "Saved in config/ygocraft/%s",
   "ygocraft.settings.done": "Done",
   "ygocraft.ui.action.pendulum": "Pendulum Summon",
-  "ygocraft.ui.pick.materials": "Materials: %s / %s (at least 1)",
+  "ygocraft.ui.pick.materials": "Materials: %s / %s",
   "ygocraft.ui.pick.pendulum": "Monsters to Pendulum Summon: %s / %s",
   "ygocraft.ui.extra_deck": "Your Extra Deck (Synchro / Xyz / Link: pick one, then its materials)",
   "ygocraft.ui.marker.turns_left": "Stays on the field for %s more opponent turn(s)",
@@ -1082,5 +1082,6 @@
   "ygocraft.ui.action.activate.honest": "Boost (discard)",
   "ygocraft.ui.action.activate.lucky": "Call the coin",
   "ygocraft.ui.action.activate.return": "Back to hand",
-  "ygocraft.ui.action.activate.zap": "Destroy"
+  "ygocraft.ui.action.activate.zap": "Destroy",
+  "ygocraft.ui.action.synchro": "Synchro Summon"
 }

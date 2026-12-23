@@ -362,6 +362,8 @@ public final class EffectParts {
         ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE,
         /** son contrôleur peut activer des Pièges de sa main quand le monstre concerné (face recto) est la cible d'une attaque adverse, dans la chaîne qui y répond (Jetroid) */
         TRAPS_FROM_HAND_WHEN_ATTACKED,
+        /** les cartes concernées (monstres en main ou sur le Terrain) gagnent 1 Niveau (Synchro Boost) */
+        LEVEL_PLUS_ONE,
         /** les cartes concernées (monstres en main ou sur le Terrain) perdent 1 Niveau, minimum 1 (A Legendary Ocean) */
         LEVEL_MINUS_ONE,
         /** les deux Decks sont retournés : la carte du dessus est visible et on pioche par l'autre bout (Convulsion of Nature) ; filtre non utilisé */

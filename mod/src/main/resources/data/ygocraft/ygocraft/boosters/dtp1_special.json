@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duel Terminal - Preview Wave 1"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "DTP1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 3,
+      "weights": {
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 89631139
+}

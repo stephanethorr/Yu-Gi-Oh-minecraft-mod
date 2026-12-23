@@ -40,6 +40,7 @@ Mécaniques ajoutées au moteur pour MRL :
 | Déplacer une Carte d'Équipement / changer la cible d'une Magie | Tailor of the Fickle, Fairy's Hand Mirror |
 | Monstre utilisé comme Carte d'Équipement, destruction de substitution, dommages renvoyés | Relinquished |
 | Magies Rituelles (Sacrifices redemandés tant qu'ils sont invalides) | Black Illusion Ritual, Commencement Dance, Hamburger Recipe, Turtle Oath |
+| Invocation Synchro (Niveaux actuels, Syntoniseur nommé), Niveau +1 / -1 sur le Terrain, « Posée de nouveau » | Junk Warrior, Synchro Boost, Miniaturize, Scrap-Iron Scarecrow |
 
 Corrigé en chemin : un déclencheur optionnel dont le coût est impayable (ex. Axe of Despair sans monstre à Sacrifier)
 n'est plus proposé.

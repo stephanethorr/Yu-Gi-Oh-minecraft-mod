@@ -159,6 +159,8 @@ public final class CardInstance {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) { data = printed; copying = false; }
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
         if (this.zone != zone) { incarnation++; geminiUnlocked = false; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
+        // revenu dans l'Extra Deck ou la main : il faut de nouveau l'Invoquer correctement (Synchro, Fusion, Rituel)
+        if ((zone == ZoneType.EXTRA_DECK || zone == ZoneType.HAND) && this.zone != zone) properlySummoned = false;
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;

@@ -237,11 +237,20 @@ public final class MaterialRules {
 
     /** Synchro : exactement 1 Syntoniseur + au moins 1 non-Syntoniseur, somme des Niveaux = Niveau du Synchro. */
     public static boolean synchro(CardData synchro, List<CardData> materials) {
+        return synchro(synchro, materials, materials.stream().map(m -> m.isMonster() ? m.monster().level() : 0).toList());
+    }
+
+    private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
+
+    /** Même règle avec les Niveaux actuels des matériels ; « "Junk Synchron" + 1 or more non-Tuner monsters » : Syntoniseur nommé. */
+    public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels) {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = materials.stream().filter(m -> m.monster().isTuner()).count();
         if (tuners != 1) return false;
-        return materials.stream().mapToInt(m -> m.monster().level()).sum() == synchro.monster().level();
+        var named = NAMED_TUNER.matcher(synchro.text());
+        if (named.find() && materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1)))) return false;
+        return levels.stream().mapToInt(Integer::intValue).sum() == synchro.monster().level();
     }
 
     /** Xyz : N monstres (2 par défaut) dont le Niveau = Rang du monstre Xyz (les Xyz/Lien, sans Niveau, sont exclus). */

@@ -1,0 +1,417 @@
+{
+  "format": 1,
+  "set": "DTP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 89631139,
+      "set_number": "DTP1-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 36996508,
+      "set_number": "DTP1-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    },
+    {
+      "id": 74677422,
+      "set_number": "DTP1-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Red-Eyes Black Dragon",
+        "fr": "Dragon Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "''A ferocious dragon with a deadly attack.''",
+        "fr": "Dragon féroce à l'attaque meurtrière."
+      },
+      "image": {
+        "id": 74677422
+      }
+    },
+    {
+      "id": 42941100,
+      "set_number": "DTP1-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Ojama Yellow",
+        "fr": "Ojama Jaune"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "He's one of the Ojama Trio. It's said that he butts in by any means necessary. It's also said that when the three are together, something happens.",
+        "fr": "Un membre du trio Ojama, qui a la réputation de se mêler de tout et par tous les moyens. Il est dit également que lorsque les trois sont réunis, il se passe toujours quelque chose."
+      },
+      "image": {
+        "id": 42941100
+      }
+    },
+    {
+      "id": 89943724,
+      "set_number": "DTP1-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Neos"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "''A new Elemental HERO has arrived from Neo-Space! When he initiates a Contact Fusion with a Neo-Spacian his unknown powers are unleashed.''"
+      },
+      "image": {
+        "id": 89943724
+      }
+    },
+    {
+      "id": 78193831,
+      "set_number": "DTP1-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Buster Blader",
+        "fr": "Buster Blader"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2600,
+      "def": 2300,
+      "text": {
+        "en": "Gains 500 ATK for each Dragon monster your opponent controls or is in their GY.",
+        "fr": "Gagne 500 ATK pour chaque monstre Dragon contrôlé par votre adversaire ou dans son Cimetière."
+      },
+      "image": {
+        "id": 78193831
+      }
+    },
+    {
+      "id": 40640057,
+      "set_number": "DTP1-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Kuriboh",
+        "fr": "Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "During damage calculation, if your opponent's monster attacks (Quick Effect): You can discard this card; you take no battle damage from that battle.",
+        "fr": "Durant le calcul des dommages, si un monstre de votre adversaire attaque (Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 40640057
+      }
+    },
+    {
+      "id": 57116034,
+      "set_number": "DTP1-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Winged Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: For the rest of this turn, you take no battle damage."
+      },
+      "image": {
+        "id": 57116034
+      }
+    },
+    {
+      "id": 70095154,
+      "set_number": "DTP1-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Dragon",
+        "fr": "Cyber Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand).",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 70095154
+      }
+    },
+    {
+      "id": 68005187,
+      "set_number": "DTP1-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Soul Exchange",
+        "fr": "Bourse des Âmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; this turn, if you Tribute a monster, you must Tribute that target, as if you controlled it. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier la cible comme si vous le contrôliez. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68005187
+      }
+    },
+    {
+      "id": 99597615,
+      "set_number": "DTP1-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Malevolent Nuzzler",
+        "fr": "Nuzzler Maléfique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 700 ATK. When this card is sent from the field to the Graveyard: You can pay 500 LP; place this card on the top of your Deck.",
+        "fr": "Le monstre équipé gagne 700 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez payer 500 LP ; placez cette carte au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 99597615
+      }
+    },
+    {
+      "id": 17449108,
+      "set_number": "DTP1-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Nobleman of Extermination",
+        "fr": "Seigneur de l'Extermination"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select, destroy, and remove from play 1 face-down Spell or Trap Card. If it was a Trap Card, both players must remove from play all copies of that card from their Decks.",
+        "fr": "Ciblez 1 Magie/Piège face verso sur le Terrain ; détruisez la cible, et si vous le faites, bannissez-la, puis, si c'était un Piège, chaque joueur révèle son Main Deck, puis en bannit toutes les cartes du nom de la carte."
+      },
+      "image": {
+        "id": 17449108
+      }
+    },
+    {
+      "id": 17655904,
+      "set_number": "DTP1-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Burst Stream of Destruction",
+        "fr": "Flot Rugissant de Destruction"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Blue-Eyes White Dragon\": Destroy all monsters your opponent controls. \"Blue-Eyes White Dragon\" you control cannot attack the turn you activate this card.",
+        "fr": "Si vous contrôlez \"Dragon Blanc aux Yeux Bleus\" : détruisez tous les monstres contrôlés par votre adversaire. \"Dragon Blanc aux Yeux Bleus\" que vous contrôlez ne peut pas attaquer le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 17655904
+      }
+    },
+    {
+      "id": 2314238,
+      "set_number": "DTP1-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Magic Attack",
+        "fr": "Attaque de Magie Noire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Dark Magician\": Destroy all Spells and Traps your opponent controls.",
+        "fr": "Si vous contrôlez \"Magicien Sombre\" : détruisez toutes les Magies/Pièges contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 2314238
+      }
+    },
+    {
+      "id": 52684508,
+      "set_number": "DTP1-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Inferno Fire Blast",
+        "fr": "Souffle du Feu de l'Enfer"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Red-Eyes B. Dragon\" in your Monster Zone; inflict damage to your opponent equal to its original ATK. \"Red-Eyes B. Dragon\" cannot attack the turn you activate this card.",
+        "fr": "Ciblez 1 \"Dragon Noir aux Yeux Rouges\" dans votre Zone Monstre ; infligez des dommages à votre adversaire égaux à l'ATK d'origine du \"Dragon Noir aux Yeux Rouges\". \"Dragon Noir aux Yeux Rouges\" ne peut pas attaquer le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 52684508
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "DTP1-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 57882509,
+      "set_number": "DTP1-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Mask of Weakness",
+        "fr": "Masque de Faiblesse"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 attacking monster; that target loses 700 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre attaquant ; jusqu'à la fin de ce tour, la cible perd 700 ATK."
+      },
+      "image": {
+        "id": 57882509
+      }
+    },
+    {
+      "id": 77414722,
+      "set_number": "DTP1-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Magic Jammer",
+        "fr": "Brouilleur Magique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card is activated: Discard 1 card; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie est activée : défaussez 1 carte ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 77414722
+      }
+    },
+    {
+      "id": 17814387,
+      "set_number": "DTP1-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Reinforcements",
+        "fr": "Renforts"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 500 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 500 ATK."
+      },
+      "image": {
+        "id": 17814387
+      }
+    },
+    {
+      "id": 14315573,
+      "set_number": "DTP1-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Negate Attack",
+        "fr": "Annulation d'Attaque"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, then end the Battle Phase.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, puis terminez la Battle Phase."
+      },
+      "image": {
+        "id": 14315573
+      }
+    }
+  ]
+}

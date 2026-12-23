@@ -700,6 +700,14 @@
         "Beaver Warrior": 3,
         "Sabersaurus": 2
       }
-    }
+    },
+    {"name": "Test - Synchro (5DS1)", "try": [
+      "Avec un Syntoniseur et un autre monstre face recto, le bouton « Invocation Synchro » apparaît : choisis le Synchro dans l'Extra Deck, puis les matériels.",
+      "La fiche d'un Syntoniseur affiche « Syntoniseur » ; un Synchro a un cadre blanc.",
+      "Junk Synchron puis Junk Warrior : Invocation Normale de Junk Synchron, ranime un Niveau 2 ou moins, puis Synchro.",
+      "Synchro Boost : le Niveau du monstre équipé affiche +1 et compte pour la Synchro."],
+     "cards": {"Junk Synchron": 3, "Speed Warrior": 3, "Frequency Magician": 3, "Water Spirit": 3, "Tune Warrior": 3, "Sonic Chick": 3,
+       "Beaver Warrior": 3, "Axe Raider": 3, "Synchro Boost": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Monster Reborn": 3, "Dark Hole": 1,
+       "Junk Warrior": 3, "Gaia Knight, the Force of Earth": 3, "Colossal Fighter": 3}}
   ]
 }

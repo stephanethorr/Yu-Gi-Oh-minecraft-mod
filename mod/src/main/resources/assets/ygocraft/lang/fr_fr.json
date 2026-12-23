@@ -340,7 +340,7 @@
   "ygocraft.settings.file": "Enregistré dans config/ygocraft/%s",
   "ygocraft.settings.done": "Terminé",
   "ygocraft.ui.action.pendulum": "Invocation Pendule",
-  "ygocraft.ui.pick.materials": "Matériels : %s / %s (au moins 1)",
+  "ygocraft.ui.pick.materials": "Matériels : %s / %s",
   "ygocraft.ui.pick.pendulum": "Monstres à Invoquer par Pendule : %s / %s",
   "ygocraft.ui.extra_deck": "Votre Extra Deck (Synchro / Xyz / Lien : choisissez-en un puis ses matériels)",
   "ygocraft.ui.marker.turns_left": "Reste sur le Terrain encore %s tour(s) adverse(s)",
@@ -1082,5 +1082,6 @@
   "ygocraft.ui.action.activate.honest": "Boost (défausse)",
   "ygocraft.ui.action.activate.lucky": "Deviner pièce",
   "ygocraft.ui.action.activate.return": "Retour main",
-  "ygocraft.ui.action.activate.zap": "Détruire"
+  "ygocraft.ui.action.activate.zap": "Détruire",
+  "ygocraft.ui.action.synchro": "Invocation Synchro"
 }

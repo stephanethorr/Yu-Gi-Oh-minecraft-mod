@@ -44,7 +44,8 @@ final class CardDetailPanel {
                     .append(Component.literal("DEF ").withColor(0x6CB8FF)).append(Component.literal(String.valueOf(info.def())).withColor(0xFFFFFF)),
                     x, y, w, TEXT) + 2;
             y = wrap(g, font, Component.translatable("ygocraft.ui.level", info.level()).append(" " + info.attribute() + " " + info.race()
-                    + " [" + info.subtype() + "]"), x, y, w, DIM) + 2;
+                    + " [" + info.subtype() + "]").append(info.tuner()
+                    ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty()), x, y, w, DIM) + 2;
         } else {
             y = wrap(g, font, Component.literal(info.kind() + " (" + info.subtype() + ")"), x, y, w, DIM) + 2;
         }

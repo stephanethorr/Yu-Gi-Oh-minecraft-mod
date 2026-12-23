@@ -277,7 +277,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:cp06_special", "Champion Pack: Game Six"),
             new Bundled("ygocraft:lodtse_special", "Light of Destruction: Special Edition"),
             new Bundled("ygocraft:rp01_special", "Retro Pack"),
-            new Bundled("ygocraft:pp02_special", "Premium Pack 2 (TCG)"));
+            new Bundled("ygocraft:pp02_special", "Premium Pack 2 (TCG)"),
+            new Bundled("ygocraft:dtp1_special", "Duel Terminal - Preview Wave 1"),
+            new Bundled("ygocraft:5ds1_special", "Starter Deck: Yu-Gi-Oh! 5D's"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

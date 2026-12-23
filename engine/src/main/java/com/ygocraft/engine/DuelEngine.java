@@ -735,7 +735,7 @@ public final class DuelEngine {
         }
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
-            case SYNCHRO -> com.ygocraft.engine.summon.MaterialRules.synchro(m.data, data);
+            case SYNCHRO -> synchroFits(m, mats);
             case XYZ -> com.ygocraft.engine.summon.MaterialRules.xyz(m.data, data);
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
@@ -771,6 +771,31 @@ public final class DuelEngine {
     }
 
 
+
+    private boolean synchroFits(CardInstance m, List<CardInstance> mats) {
+        return com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data).toList(),
+                mats.stream().map(this::effectiveLevel).toList());
+    }
+
+    /** Invocations Synchro possibles maintenant (bots, tests) : un choix de matériels par ligne ; rien est modifié. */
+    public List<Action.ProcedureSummon> synchroOptions(int player) {
+        List<Action.ProcedureSummon> out = new ArrayList<>();
+        if (requireOpenMainPhase(player) != null) return out;
+        List<CardInstance> field = state.player(player).monsters().stream().filter(CardInstance::isFaceUp).toList();
+        for (CardInstance m : state.player(player).extraDeck()) {
+            if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.SYNCHRO
+                    || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)) continue;
+            for (int mask = 3; mask < 1 << field.size(); mask++) {
+                List<CardInstance> mats = new ArrayList<>();
+                for (int i = 0; i < field.size(); i++) if ((mask & 1 << i) != 0) mats.add(field.get(i));
+                if (mats.size() < 2 || !synchroFits(m, mats)) continue;
+                List<Integer> uids = mats.stream().map(c -> c.uid).toList();
+                if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(uids)).isEmpty())
+                    out.add(new Action.ProcedureSummon(m.uid, uids, Action.ANY_ZONE));
+            }
+        }
+        return out;
+    }
 
     /**
      * « Must first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use
@@ -4317,7 +4342,8 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()) return base;
         int[] set = levelThisTurn.get(c.uid);
         if (set != null && set[0] == state.turnNumber()) base = set[1];
-        return Math.max(1, base - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
+        return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE)
+                - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
                 - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
     }
 
@@ -5852,6 +5878,11 @@ public final class DuelEngine {
             events.add(new DuelEvent.SpellTrapSet(c.uid, c.controller()));
         }
 
+        @Override public void setAgain(CardInstance c) {
+            setFaceDownAgain(c);
+            c.setTurnPlaced(state.turnNumber());
+        }
+
         @Override public boolean swapForThisBattle(CardInstance attacker, CardInstance target) {
             int a = attacker.controller(), t = target.controller();
             if (pendingAttack == null || a == t || attacker.zone() != ZoneType.MONSTER_ZONE || target.zone() != ZoneType.MONSTER_ZONE
@@ -5895,12 +5926,14 @@ public final class DuelEngine {
             negatingSummon = true;
             destroy(monster);
             negatingSummon = false;
+            monster.clearProperlySummoned();                    // Invocation annulée : jamais « Invoqué correctement »
         }
 
         @Override public void negateSummonToHand(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
             events.add(new DuelEvent.SummonNegated(monster.uid));
             returnToHand(monster);
+            monster.clearProperlySummoned();
         }
 
         @Override public List<CardInstance> beingSummoned() {

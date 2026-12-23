@@ -465,6 +465,9 @@ public interface EffectContext {
     /** Remet face verso à sa place une Magie / un Piège face recto dont l'activation est annulée : réactivable ce tour (Malfunction). */
     void setFaceDownAgain(CardInstance c);
 
+    /** « Set this card face-down instead of sending it to the GY » : reposée ce tour, donc inactivable avant le suivant. */
+    void setAgain(CardInstance c);
+
     /**
      * L'attaque en cours est remplacée par un combat entre ces deux monstres (Damage Step normale, sans déclaration ni
      * rejeu), puis la Battle Phase se termine (Super Junior Confrontation). @return false si ce combat est impossible

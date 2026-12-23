@@ -695,7 +695,8 @@ public final class DuelScreen extends Screen {
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
         Component type = asMonster
                 ? Component.translatable("ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" " + shownAttribute + " "
-                        + shownRace + " [" + info.subtype() + "]")
+                        + shownRace + " [" + info.subtype() + "]").append(info.tuner()
+                        ? Component.literal(" ").append(Component.translatable("ygocraft.ability.tuner")) : Component.empty())
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");
         y = wrap(g, type, p.x() + 4, y, textW, DIM) + 2;
         for (Component line : markerLines(uid)) y = wrap(g, line, p.x() + 4, y, textW, GOLD) + 1;   // tours restants, compteurs…
@@ -988,6 +989,8 @@ public final class DuelScreen extends Screen {
         // actions globales : Invocation Pendule (2 Échelles en place), Extra Deck
         if (myOpenTurn && phase.startsWith("MAIN") && pendulumScales(v, me) == 2)
             acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
+        if (myOpenTurn && phase.startsWith("MAIN") && maySynchro(v, me))
+            acts.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
             CardInfo known = spell == null || spell.hidden() || spell.zone() != ZoneType.GRAVEYARD ? null : info(spell.cardId());
@@ -1357,6 +1360,19 @@ public final class DuelScreen extends Screen {
         return n;
     }
 
+    /** Un Syntoniseur face recto et un Synchro dans l'Extra Deck : le bouton s'affiche (le serveur reste seul juge). */
+    private boolean maySynchro(DuelView v, int me) {
+        boolean tuner = false, synchro = false;
+        for (CardView c : v.cards()) {
+            if (c.controller() != me || c.hidden()) continue;
+            CardInfo info = info(c.cardId());
+            if (info == null) continue;
+            tuner |= c.zone() == ZoneType.MONSTER_ZONE && c.faceUp() && info.tuner();
+            synchro |= c.zone() == ZoneType.EXTRA_DECK && "synchro".equals(info.subtype());
+        }
+        return tuner && synchro;
+    }
+
     /** Invocation Pendule : choisir les monstres de la main (le serveur vérifie les Niveaux et les zones). */
     private void beginPendulum(DuelView v, int me) {
         Set<Integer> hand = new HashSet<>();
@@ -1402,7 +1418,9 @@ public final class DuelScreen extends Screen {
                     || contact && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp() && info(c.cardId()) != null && info(c.cardId()).isMonster()))
                 mine.add(c.uid());                                          // une Union équipée compte (W-Wing Catapult)
         if (mine.isEmpty()) return;
-        beginPick(mine, 1, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
+        int min = "synchro".equals(info.subtype()) ? 2 : 1;
+        if (mine.size() < min) return;
+        beginPick(mine, min, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(extraUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
     }
 
@@ -2057,6 +2075,7 @@ public final class DuelScreen extends Screen {
             default -> switch (info.subtype()) {
                 case "normal" -> 0xFFFDE68A;
                 case "fusion" -> 0xFFA086B7;
+                case "synchro" -> 0xFFE8E8E8;
                 case "ritual" -> 0xFF9DB5CC;
                 default -> 0xFFFF8B53;
             };

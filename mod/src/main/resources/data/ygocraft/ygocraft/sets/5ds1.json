@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "5DS1",
+  "name": {
+    "en": "Starter Deck: Yu-Gi-Oh! 5D's"
+  },
+  "release_date": "2008-08-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 43,
+  "cards": "ygocraft:cards/5ds1.json",
+  "boosters": [
+    "ygocraft:5ds1_special"
+  ],
+  "cover_card": 60800381
+}

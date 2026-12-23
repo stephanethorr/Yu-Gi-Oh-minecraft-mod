@@ -147,6 +147,22 @@ class WireDuelTest {
 
     @ParameterizedTest
     @ValueSource(booleans = {false, true})
+    void synchroSummonOverTheWire(boolean autoPass) {
+        Wire w = new Wire(autoPass);
+        CardInstance tuner = w.setup.monster("Frequency Magician", 0), beaver = w.setup.monster("Beaver Warrior", 0);
+        CardInstance gaia = w.engine.state().createCard(RealDuel.card("Gaia Knight, the Force of Earth"), 0, ZoneType.EXTRA_DECK);
+        w.refresh();
+        assertTrue(w.view[1].cards().stream().noneMatch(c -> c.uid() == gaia.uid), "Extra Deck absent de la vue adverse");
+        w.send(0, new Action.ProcedureSummon(gaia.uid, List.of(tuner.uid, beaver.uid), Action.ANY_ZONE));
+        w.send(0, new Action.Select(List.of(0)));
+        w.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, w.seen(1, gaia.uid).zone());
+        assertFalse(w.seen(1, gaia.uid).hidden());
+        assertTrue(w.seenEvents(1, DuelEvent.Summoned.class).stream().anyMatch(e -> e.type() == com.ygocraft.engine.summon.SummonType.SYNCHRO));
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
     void emperorsHolidayOverTheWire(boolean autoPass) {
         Wire w = new Wire(autoPass);
         CardInstance beaver = w.setup.monster("Beaver Warrior", 0);

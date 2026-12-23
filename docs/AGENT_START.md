@@ -133,6 +133,8 @@ Lis `CLAUDE.md` en entier (court).
 - Gemini : le moteur ignore les effets d'un Gemini pas encore réveillé (rien à tester dans le script) ; « Monstre Normal » = `c.isNormalMonster()`, jamais `c.data.…` ; test : `c.unlockGemini()`.
 - Import en cloud : Gson = `/opt/apache-maven-*/lib/gson-2.13*.jar` (le copier dans `~/.m2/.../2.13.1/`) ; codes JUMP du dépôt = `J509`, `J511`. Une règle « annule des monstres » doit aussi couvrir Jinzo (`cardRestrictionActive`, `jinzoNegates`).
 
+- Synchro : `d.e.synchroOptions(joueur)` (bots, fuzz) ; test = `SynchroTest.synchro(d, extra(d, nom), matériels…)` ; Niveau modifié = `LEVEL_PLUS_ONE` / `LEVEL_MINUS_ONE` ; « Set this card again » = `ctx.setAgain`.
+
 ## 4. Vérifier avant de pousser
 
 - Tests locaux : `/home/claude/bin/ygotest.sh`.
