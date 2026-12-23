@@ -25,7 +25,7 @@ public final class ShopListing {
                                                 Set<String> allowedCategories, Set<String> disabled) {
         List<Message.ShopItem> out = new ArrayList<>();
         for (BoosterDefinition def : boosters) {
-            if (!def.isSoldWith(allowedCategories) || disabled.contains(def.id())) continue;
+            if (!def.isSoldWith(allowedCategories) || disabled.contains(def.id()) || opener.isRetired(def)) continue;
             TreeMap<Integer, List<CardPrinting>> pool = opener.pool(def);
             boolean locked = pool.isEmpty();                            // extension pas encore débloquée : grisé + cadenas
             if (locked) pool = opener.poolIgnoringUnlock(def);

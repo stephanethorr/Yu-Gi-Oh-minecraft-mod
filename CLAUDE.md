@@ -31,7 +31,10 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     le lien direct https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/download/dernier-build/ygocraft.jar
     (vérifie via `gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/tags/dernier-build` que le commit cité = ton dernier push)
     et le texte à coller dans la prochaine conversation.
-16. **Produits spéciaux** (decks de démarrage et de structure, packs de tournoi, promos, tins…) : mêmes exigences qu'une
+16. **Produits spéciaux** (decks de démarrage et de structure, packs de tournoi, promos, tins…) : on n'en crée un QUE s'il
+    apporte au moins une carte introuvable dans les extensions classiques et produits spéciaux déjà sortis (autre
+    illustration = même carte ; les sorties futures ne comptent pas). Ceux déjà créés sans carte nouvelle sont retirés de
+    la boutique automatiquement (`BoosterOpener.isRetired`), pas supprimés. Sinon, mêmes exigences qu'une
     extension normale (tous les scripts, un test par carte, audit, bots, déblocage par date). Seuls changent le prix et le contenu :
     - deck de démarrage ou de structure : 1000, deck entier ;
     - pack de tournoi et petit pack du même genre : 80 (3 cartes au hasard pour un pack de tournoi) ;
