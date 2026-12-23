@@ -114,7 +114,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:tyl_special", "Make-A-Wish Foundation promotional card"),
             new Bundled("ygocraft:wcs5_special", "Yu-Gi-Oh! World Championship 2005 prize cards"),
             new Bundled("ygocraft:sp1c_special", "Cybernetic Revolution Sneak Peek Participation Card"),
-            new Bundled("ygocraft:sdys_special", "Summoned Skull Sample promotional card"));
+            new Bundled("ygocraft:sdys_special", "Summoned Skull Sample promotional card"),
+            new Bundled("ygocraft:sjc5_special", "Shonen Jump Championship 2005 Prize Card"),
+            new Bundled("ygocraft:ntr_special", "Yu-Gi-Oh! Nightmare Troubadour promotional cards"),
+            new Bundled("ygocraft:ct2_special", "Collectible Tins 2005"),
+            new Bundled("ygocraft:fl1_special", "Forbidden Legacy"),
+            new Bundled("ygocraft:mc2_special", "Master Collection Volume 2"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "set": "CT2",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 36354007,
+      "set_number": "CT2-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gilford the Lightning",
+        "fr": "Gilford, L'Éclair"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 1400,
+      "text": {
+        "en": "You can Tribute 3 monsters to Tribute Summon (but not Set) this card. If Summoned this way: Destroy all monsters your opponent controls.",
+        "fr": "Vous pouvez Sacrifier 3 monstres pour Invoquer par Sacrifice (mais pas Poser) cette carte. Si elle est Invoquée de cette façon : détruisez tous les monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 36354007
+      }
+    },
+    {
+      "id": 63749102,
+      "set_number": "CT2-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Exarion Universe",
+        "fr": "Univers Éxarion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1900,
+      "text": {
+        "en": "During your Battle Step, if this card attacks a Defense Position monster: You can make this card lose exactly 400 ATK, and if it does, it will inflict piercing battle damage. These effects last until the end of this turn.",
+        "fr": "Durant votre Battle Step, si cette carte attaque un monstre en Position de Défense : vous pouvez faire perdre exactement 400 ATK à cette carte, et si elle le fait, elle infligera des dommages de combat perçants. Ces effets durent jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 63749102
+      }
+    },
+    {
+      "id": 14898066,
+      "set_number": "CT2-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Vorse Raider",
+        "fr": "Marauseur Vorse"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "This wicked Beast-Warrior does every horrid thing imaginable, and loves it! His axe bears the marks of his countless victims.",
+        "fr": "Cette Bête-Guerrier maléfique est capable des pires méfaits et elle aime ça ! Sa hache porte les marques de ses innombrables victimes."
+      },
+      "image": {
+        "id": 14898066
+      }
+    },
+    {
+      "id": 38033121,
+      "set_number": "CT2-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dark Magician Girl",
+        "fr": "Magicienne des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2000,
+      "def": 1700,
+      "text": {
+        "en": "Gains 300 ATK for every \"Dark Magician\" or \"Magician of Black Chaos\" in the GY.",
+        "fr": "Gagne 300 ATK pour chaque \"Magicien Sombre\" ou \"Magicien du Chaos Sombre\" dans les Cimetières."
+      },
+      "image": {
+        "id": 38033121
+      }
+    },
+    {
+      "id": 30860696,
+      "set_number": "CT2-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Rocket Warrior",
+        "fr": "Guerrier Roquette"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "During your Battle Phase, this card cannot be destroyed by battle and you take no battle damage from attacks involving this card. If this card attacks a monster, after damage calculation: That attack target loses 500 ATK until the end of this turn.",
+        "fr": "Durant votre Battle Phase, cette carte ne peut pas être détruite au combat et vous ne recevez aucun dommage de combat d'attaques impliquant cette carte. Si cette carte attaque un monstre, après le calcul des dommages : jusqu'à la fin de ce tour, la cible de l'attaque perd 500 ATK."
+      },
+      "image": {
+        "id": 30860696
+      }
+    },
+    {
+      "id": 42035044,
+      "set_number": "CT2-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Panther Warrior",
+        "fr": "Guerrier Panthère"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot declare an attack unless you Tribute 1 monster.",
+        "fr": "Cette carte ne peut pas déclarer d'attaque sauf si vous Sacrifiez 1 monstre."
+      },
+      "image": {
+        "id": 42035044
+      }
+    }
+  ]
+}

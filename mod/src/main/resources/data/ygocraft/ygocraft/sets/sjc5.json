@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SJC5",
+  "name": {
+    "en": "Shonen Jump Championship 2005 Prize Card"
+  },
+  "release_date": "2005-08-20",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sjc5.json",
+  "boosters": [
+    "ygocraft:sjc5_special"
+  ],
+  "cover_card": 81059524
+}

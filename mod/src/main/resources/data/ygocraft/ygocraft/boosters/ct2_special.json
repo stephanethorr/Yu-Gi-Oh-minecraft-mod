@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2005"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 36354007,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT2.jpg"
+}

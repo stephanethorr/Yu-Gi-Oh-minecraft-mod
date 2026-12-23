@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "set": "NTR",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 73665146,
+      "set_number": "NTR-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Silent Magician LV4",
+        "fr": "Magicien Silencieux LV4"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Each time your opponent draws a card(s), place 1 Spell Counter on this card (max. 5). This card gains 500 ATK for each Spell Counter on it. During the Standby Phase of your next turn after the 5th Spell Counter is placed on this card: You can send this face-up card with 5 Spell Counters on it to the Graveyard; Special Summon 1 \"Silent Magician LV8\" from your hand or Deck.",
+        "fr": "Chaque fois que votre adversaire pioche une ou plusieurs cartes, placez 1 Compteur Magie sur cette carte (max. 5). Cette carte gagne 500 ATK pour chaque Compteur Magie sur elle. Durant la Standby Phase de votre prochain tour après que le 5e Compteur Magie a été placé sur cette carte : vous pouvez envoyer cette carte face recto avec 5 Compteurs Magie sur elle au Cimetière ; Invoquez Spécialement 1 \"Magicien Silencieux LV8\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 73665146
+      }
+    },
+    {
+      "id": 72443568,
+      "set_number": "NTR-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Silent Magician LV8",
+        "fr": "Magicien Silencieux LV8"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 8,
+      "atk": 3500,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Silent Magician LV4\" and cannot be Special Summoned by other ways. Unaffected by your opponent's Spell effects.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Magicien Silencieux LV4\" et non Invocable Spécialement autrement. Non affectée par les effets de Magie de votre adversaire."
+      },
+      "image": {
+        "id": 72443568
+      }
+    },
+    {
+      "id": 50755,
+      "set_number": "NTR-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magician's Circle",
+        "fr": "Cercle du Magicien"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Spellcaster monster declares an attack: Each player Special Summons 1 Spellcaster monster with 2000 or less ATK from their Deck in Attack Position.",
+        "fr": "Lorsqu'un monstre Magicien déclare une attaque : chaque joueur Invoque Spécialement 1 monstre Magicien avec max. 2000 ATK depuis son Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 50755
+      }
+    }
+  ]
+}

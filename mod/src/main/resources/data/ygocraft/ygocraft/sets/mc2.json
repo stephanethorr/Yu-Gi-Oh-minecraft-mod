@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MC2",
+  "name": {
+    "en": "Master Collection Volume 2"
+  },
+  "release_date": "2005-10-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/mc2.json",
+  "boosters": [
+    "ygocraft:mc2_special"
+  ],
+  "cover_card": 40659562
+}

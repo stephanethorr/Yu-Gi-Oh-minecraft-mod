@@ -288,6 +288,7 @@ public final class MfcScripts {
             46363422L, 3, 73752131L, 3, 70791313L, 3,      // Skilled White / Dark Magician, Royal Magical Library
             8034697L, Integer.MAX_VALUE,                       // Magical Marionette (sans maximum)
             71413901L, 1,                                      // Breaker the Magical Warrior
+            73665146L, 5,                                      // Silent Magician LV4
             PITCH_BLACK_POWER_STONE, 3,
             60258960L, Integer.MAX_VALUE,                      // Legendary Flame Lord (DCR, sans maximum)
             21051146L, Integer.MAX_VALUE);                     // Blast Magician (FET, sans maximum)
@@ -300,7 +301,7 @@ public final class MfcScripts {
         return cap != null && c.zone().isOnField() && c.isFaceUp() && spellCounters(ctx, c) < cap;
     }
 
-    static void placeSpellCounter(EffectContext ctx, CardInstance c) {
+    public static void placeSpellCounter(EffectContext ctx, CardInstance c) {
         if (canTakeSpellCounter(ctx, c)) ctx.setCardCounter(c, SPELL_COUNTER, spellCounters(ctx, c) + 1);
     }
 

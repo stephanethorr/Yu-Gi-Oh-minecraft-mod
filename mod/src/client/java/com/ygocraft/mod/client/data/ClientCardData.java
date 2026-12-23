@@ -77,7 +77,7 @@ public final class ClientCardData {
 
     /** Moisture Creature : peut être Invoqué par Sacrifice avec 3 monstres au lieu de 2 (le serveur le revérifie). */
     public static synchronized boolean mayTributeThree(long id) {
-        return englishText(id).contains("by Tributing 3 monsters");
+        return englishText(id).contains("by Tributing 3 monsters") || englishText(id).contains("You can Tribute 3 monsters to Tribute Summon");   // Gilford
     }
 
     /** Ulevo, Meteo the Matchless, Xexex, Eternia : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "FL1",
+  "name": {
+    "en": "Forbidden Legacy"
+  },
+  "release_date": "2005-10-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/fl1.json",
+  "boosters": [
+    "ygocraft:fl1_special"
+  ],
+  "cover_card": 89631139
+}
