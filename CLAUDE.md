@@ -56,3 +56,7 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
       corrige-la et laisse-la ;
     - 40 cartes par deck, peu de decks, avec de la pioche pour voir vite les cartes à tester (`ManualTestDecksTest` vérifie) ;
     - à la fin de la session, rappelle au propriétaire la commande et ce qui a changé dans la liste.
+19. **Cartes non autorisées en vrai** (consigne du propriétaire) : une carte physique qu'on ne pouvait pas jouer en tournoi
+    (exemplaire unique offert à une personne, carte non officielle ou « non légale ») reste dans le mod mais est INTERDITE dans la
+    liste conseillée. À vérifier à chaque produit ajouté (`cardinfo.php?misc=yes`, champ `formats`, pas toujours fiable : Yugipedia
+    « Not Legal » en cas de doute).

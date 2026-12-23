@@ -32,6 +32,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Self-Destruct Button (IOC) | Quand on a 7000 LP de retard ou plus, les LP des deux joueurs tombent à 0 : un match nul qui sert seulement à priver l'adversaire de sa victoire et de sa récompense. Interdite plus tard pour cette raison. |
 | Butterfly Dagger - Elma (DCR) | Avec Gearfried the Iron Knight, elle revient en main à chaque fois ; avec Royal Magical Library, on pioche tout son Deck en un tour (vérifié dans le moteur), donc Exodia. Un seul exemplaire suffit. |
 | Cyber-Stein (SJC) | 5000 LP pour n'importe quelle Fusion sans Matériel ; avec les LP ainsi perdus, Megamorph double son ATK d'origine : victoire en une attaque. |
+| Tyler the Great Warrior (TYL) | Jamais autorisée en vrai : exemplaire unique offert par Make-A-Wish (CLAUDE.md, règle 19). |
 
 ## Limitées (1 exemplaire)
 
