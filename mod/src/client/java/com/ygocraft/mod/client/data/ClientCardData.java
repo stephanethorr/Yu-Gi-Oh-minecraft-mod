@@ -136,11 +136,11 @@ public final class ClientCardData {
     /** Familiar-Possessed : s'Invoque depuis la main ou le Deck. */
     private static boolean possessed(long id) { return englishText(id).contains("Special Summon this card (from your hand or Deck)"); }
 
-    /** Charmer (Aussa, Eria, Hiita, Wynn) : matériel d'un Familiar-Possessed, qui peut venir du Deck (le serveur le revérifie). */
+    /** Matériel d'un monstre Invoqué depuis le Deck : Charmers (Familiar-Possessed), Red-Eyes / Zoa (formes métal) ; le serveur revérifie. */
     public static synchronized boolean charmer(long id) {
         if (raw == null) load();
         JsonObject c = raw.get(id);
-        return c != null && c.getAsJsonObject("name").get("en").getAsString().matches("(Aussa|Eria|Hiita|Wynn) the \\w+ Charmer");
+        return c != null && c.getAsJsonObject("name").get("en").getAsString().matches("(Aussa|Eria|Hiita|Wynn) the \\w+ Charmer|Red-Eyes Black Dragon|Zoa");
     }
 
     /** Carte d'origine d'une illustration alternative (la banlist s'écrit sur elle). */

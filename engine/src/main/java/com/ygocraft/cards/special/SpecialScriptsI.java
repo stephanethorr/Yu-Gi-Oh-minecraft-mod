@@ -48,7 +48,8 @@ final class SpecialScriptsI {
                     ctx.destroy(tied.size() == 1 ? tied.getFirst() : ctx.select("ygocraft.select.destroy", tied, 1, 1).getFirst());
                 }).build()));
         // Aqua Chorus — les monstres qui partagent leur nom gagnent 500 ATK/DEF.
-        r.register(new SimpleScript(95132338L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
+        r.register(new SimpleScript(95132338L, List.of(
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().condition(EffectContext::damageNotYetCalculated).build(),
                 EffectDefinition.builder("chorus", EffectType.CONTINUOUS).scalingAura((ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                         && ctx.state().monstersOnField().stream().anyMatch(o -> o != c && o.isFaceUp() && o.data.name().equals(c.data.name())),
                         ctx -> 500, ctx -> 500).build())));

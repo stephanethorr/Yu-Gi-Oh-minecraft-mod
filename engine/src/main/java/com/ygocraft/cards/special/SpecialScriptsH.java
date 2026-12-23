@@ -32,7 +32,7 @@ final class SpecialScriptsH {
                 .restriction(RestrictionKind.DOUBLE_TRIBUTE, (ctx, summoned) -> ctx.hasAttribute(summoned, Attribute.LIGHT)).build()));
         // Shadow Spell — le monstre adverse visé perd 700 ATK, ne peut ni attaquer ni changer de position.
         r.register(new SimpleScript(29267084L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().condition(EffectContext::damageNotYetCalculated)
                         .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
                         .resolve(ctx -> {
                             if (!ctx.isStillValidTarget(ctx.target(0))) return;

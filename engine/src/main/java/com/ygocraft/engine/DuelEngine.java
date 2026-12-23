@@ -526,9 +526,27 @@ public final class DuelEngine {
         c.markPositionChanged();
         events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_DOWN_DEFENSE));
         events.add(new DuelEvent.Summoned(uid, player, SummonType.FLIP));
-        queueFlipTriggers(c);
+        if (!destroyOnFlipSummon(c)) queueFlipTriggers(c);
         if (pendingTriggers.isEmpty()) openResponseWindow("summon:" + uid);
         return null;
+    }
+
+    private final Set<Integer> silencedFlipSummons = new HashSet<>();
+
+    /** Goblin Fan : détruit le monstre qui vient d'être Invoqué par Flip ; ses effets ne s'activent pas à ce moment. */
+    private boolean destroyOnFlipSummon(CardInstance monster) {
+        for (CardInstance src : List.copyOf(state.allCards())) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            Ctx ctx = new Ctx(src, src.controller(), List.of());
+            if (effectsOf(src).stream().anyMatch(e -> e.restriction() != null
+                    && e.restriction().kind() == EffectParts.RestrictionKind.DESTROYED_WHEN_FLIP_SUMMONED
+                    && e.restriction().affected().test(ctx, monster))) {
+                silencedFlipSummons.add(monster.uid);
+                ctx.destroy(monster);
+                return true;
+            }
+        }
+        return false;
     }
 
     private String changePosition(int player, int uid) {
@@ -723,7 +741,9 @@ public final class DuelEngine {
         if (!summonConditionMet(m, player)) return E_SUMMON_FORBIDDEN;           // Guardian Grarl
         if (proc.banishCount() > 0) return banishingProcedure(player, m, proc);
         boolean sends = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK), fromDeck = m.zone() == ZoneType.DECK;
-        if (sends && materialUids.isEmpty()) return askProcedurePair(player, m);
+        boolean deckOnly = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK);
+        if (deckOnly && !fromDeck) return E_INVALID_CARD;
+        if ((sends || deckOnly) && materialUids.isEmpty()) return askProcedurePair(player, m);
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
         int side = proc.toOpponentField() ? DuelState.opponentOf(player) : player;   // Lava Golem : Terrain adverse
         if (warlordsForbid(m, side)) return E_SUMMON_FORBIDDEN;                  // Rivalry of Warlords
@@ -762,8 +782,9 @@ public final class DuelEngine {
         List<CardInstance> mats = procedurePairs(player, m);
         if (mats.isEmpty()) return E_MATERIALS;
         pendingDeckProcedure = m.uid;
-        pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.possess_materials", mats.stream().map(c -> c.uid).toList(),
-                mats.stream().map(c -> c.data.id()).toList(), 0, 2);
+        boolean one = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK);
+        pendingSelect = new PendingDecision.SelectCards(player, one ? "ygocraft.select.tribute" : "ygocraft.select.possess_materials",
+                mats.stream().map(c -> c.uid).toList(), mats.stream().map(c -> c.data.id()).toList(), 0, one ? 1 : 2);
         return null;
     }
 
@@ -772,7 +793,8 @@ public final class DuelEngine {
         if (summonForbidden(true, player)) return E_SUMMON_FORBIDDEN;
         Map<Long, CardInstance> options = new java.util.LinkedHashMap<>();
         for (CardInstance c : state.player(player).deck())
-            if (hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK) && !prohibited(c) && !warlordsForbid(c, player)
+            if ((hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
+                    || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) && !prohibited(c) && !warlordsForbid(c, player)
                     && !procedurePairs(player, c).isEmpty()) options.putIfAbsent(c.data.id(), c);
         if (options.isEmpty()) return E_MATERIALS;
         pendingDeckProcedure = CHOOSE_FAMILIAR;
@@ -781,12 +803,13 @@ public final class DuelEngine {
         return null;
     }
 
-    /** Monstres de {@code player} qui font partie d'au moins une paire acceptée par la procédure de {@code m}. */
+    /** Monstres de {@code player} acceptés, seuls ou en paire, par la procédure de {@code m}. */
     private List<CardInstance> procedurePairs(int player, CardInstance m) {
         EffectParts.SummonProcedure proc = summonProcedureOf(m.data);
         Ctx ctx = new Ctx(m, player, List.of());
         List<CardInstance> mine = state.player(player).monsters();
-        return mine.stream().filter(a -> mine.stream().anyMatch(b -> a != b && proc.materials().test(ctx, List.of(a, b)))).toList();
+        return mine.stream().filter(a -> proc.materials().test(ctx, List.of(a))
+                || mine.stream().anyMatch(b -> a != b && proc.materials().test(ctx, List.of(a, b)))).toList();
     }
 
     private final Map<Integer, Integer> procedureSummons = new HashMap<>();       // uid → incarnation (procédure depuis la main)
@@ -2520,6 +2543,8 @@ public final class DuelEngine {
                 int who = c.controller();
                 boolean fired = false;
                 for (int i = 0; i < happened.size() && !fired; i++) {
+                    if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
+                            || happened.get(i) instanceof DuelEvent.PositionChanged p && p.uid() == c.uid)) continue;
                     fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i, triggerScan - happened.size()));
                     if (fired) who = e.triggerWhen().player(ctx, happened.get(i));     // Harpies' Hunting Ground : le joueur qui a Invoqué
                 }
@@ -2531,6 +2556,7 @@ public final class DuelEngine {
             }
         }
         happening = null;
+        silencedFlipSummons.clear();
         if (added) {
             recentEvents = happened;
             segoc();

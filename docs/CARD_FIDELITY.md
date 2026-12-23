@@ -1131,7 +1131,6 @@ control ».
 - **Hero Kid** : une seule position pour toutes les copies Invoquées.
 - **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.
 
-- **Goblin Fan** (TFK) : le monstre retourné est détruit, mais son effet FLIP se déclenche encore. **Metalmorph** : Black Metal Dragon / Metalzoa sortent du Deck par un effet activé (avec Chaîne), pas par une procédure.
 - **Dark Sage** (DOD) : déclencheur juste après un Time Wizard réussi, porté par Time Wizard (qui doit être encore sur le Terrain) ; la Magie est ajoutée dans le même maillon (EDOPro : déclencheur séparé).
 
 ### Produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1)
@@ -1169,8 +1168,13 @@ control ».
 - **Makyura the Destructor** : un seul Piège de la main par tour, consommé même si son activation est annulée.
 - **Big Shield Gardna** annule sans maillon visible, comme Mid Shield Gardna.
 - **King of Destruction - Xexex, Queen of Fate - Eternia** : « gagne le Match » = gagne le duel, comme Ulevo.
-- **Shadow Spell**, **Aqua Chorus** : pas encore activables en Damage Step (EDOPro : oui).
 - Decks de démarrage et de structure : un exemplaire de chaque carte (l'API ne donne pas les doubles).
+
+| Mécanique | Cartes |
+|---|---|
+| Modifie ATK/DEF en Damage Step (`.allowedInDamageStep()` + condition `EffectContext::damageNotYetCalculated`) | Shadow Spell, Aqua Chorus, Metalmorph |
+| Détruit à l'Invocation Flip, sans Chaîne, effets tus (`DESTROYED_WHEN_FLIP_SUMMONED`) | Goblin Fan |
+| Procédure depuis le Deck seulement (`PROCEDURE_ONLY_FROM_DECK` + `handSpecialSummon`, `ctx.isEquippedWith`) ; bouton client = `ClientCardData.charmer` | Red-Eyes Black Metal Dragon, Metalzoa |
 
 ### Enemy of Justice — 60/60 (24q)
 

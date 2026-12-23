@@ -1,5 +1,7 @@
 package com.ygocraft.core;
 
+import java.util.List;
+import com.ygocraft.engine.action.Action;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 import org.junit.jupiter.api.Test;
@@ -57,10 +59,11 @@ class SpecialBatchDTest {
         d.passAll();
         d.settle();
         assertEquals(2700, d.atk(red));
-        d.activate(0, morph);
-        d.passAll();
-        d.settle();
-        assertEquals(ZoneType.MONSTER_ZONE, metal.zone());
+        // procédure d'Invocation depuis le Deck : pas de Chaîne
+        d.ok(0, new Action.ProcedureSummon(Action.ProcedureSummon.FROM_DECK, List.of(), Action.ANY_ZONE));
+        d.ok(0, new Action.Select(List.of(metal.uid)));
+        d.ok(0, new Action.Select(List.of(red.uid)));
+        assertTrue(d.e.state().chain().isEmpty());
         assertEquals(ZoneType.GRAVEYARD, red.zone());
         assertEquals(ZoneType.GRAVEYARD, morph.zone());
     }
