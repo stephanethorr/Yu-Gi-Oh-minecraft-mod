@@ -79,6 +79,7 @@ final class SpecialScriptsP {
 
         // Fortress Whale's Oath
         r.register(MrlScripts.ritualSpell(77454922L, 62337487L));
+        r.register(new SimpleScript(62337487L, List.of()));
 
         // Exchange of the Spirit — 15 cartes ou plus dans les deux Cimetières, 1000 LP : chacun échange Cimetière et Deck.
         // Une seule activation par Duel.

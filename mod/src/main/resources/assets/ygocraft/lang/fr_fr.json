@@ -925,6 +925,7 @@
   "ygocraft.select.junior_defender": "Choisissez le monstre attaqué (DEF la plus faible)",
   "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",
   "ygocraft.select.banish_field": "Choisissez vos monstres du Terrain à bannir",
+  "ygocraft.ui.action.activate.grave_recover": "Cimetière : bannir 2 Guerriers, reprendre en main",
   "ygocraft.ui.action.activate_from_gy": "Cimetière : %s",
   "ygocraft.select.viper_effect": "Victory Viper XX03 : quel effet ?",
   "ygocraft.option.viper_atk": "Cette carte gagne 400 ATK",
