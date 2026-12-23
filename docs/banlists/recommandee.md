@@ -30,6 +30,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Chaos Emperor Dragon - Envoy of the End (IOC) | Sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis du Cimetière) ; pour 1000 LP, envoie toutes les cartes des mains et du Terrain au Cimetière et inflige 300 par carte envoyée chez l'adversaire : une remise à zéro qui gagne souvent la partie. Interdite en 2005. |
 | Black Luster Soldier - Envoy of the Beginning (IOC) | 3000 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis du Cimetière) ; chaque tour, il bannit un monstre ciblé ou attaque une 2e fois après avoir détruit un monstre. Interdit en 2005. |
 | Self-Destruct Button (IOC) | Quand on a 7000 LP de retard ou plus, les LP des deux joueurs tombent à 0 : un match nul qui sert seulement à priver l'adversaire de sa victoire et de sa récompense. Interdite plus tard pour cette raison. |
+| Butterfly Dagger - Elma (DCR) | Avec Gearfried the Iron Knight, elle revient en main à chaque fois ; avec Royal Magical Library, on pioche tout son Deck en un tour (vérifié dans le moteur), donc Exodia. Un seul exemplaire suffit. |
+| Cyber-Stein (SJC) | 5000 LP pour n'importe quelle Fusion sans Matériel ; avec les LP ainsi perdus, Megamorph double son ATK d'origine : victoire en une attaque. |
 
 ## Limitées (1 exemplaire)
 
@@ -71,6 +73,14 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Chaos Sorcerer (IOC) | 2300 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis) ; chaque tour, il bannit un monstre face recto ciblé (sans attaquer ce tour-là). Limité en 2005. |
 | Dark Magician of Chaos (IOC) | Récupère une Magie du Cimetière le tour où il est Invoqué (Monster Reborn, Dark Hole…) et bannit les monstres qu'il détruit au combat. Limité à l'époque. |
 | Dimension Fusion (IOC) | Pour 2000 LP, Invoque d'un coup tous les monstres bannis des deux joueurs : avec les cartes Chaos et D.D. de ce pool, c'est une armée gratuite. Limitée puis interdite plus tard. |
+| Graceful Charity (SDP) | Pioche 3 cartes et remplit le Cimetière ; limitée comme à l'époque. |
+| Card Destruction (SDY) | Renouvelle toute la main, casse celle de l'adversaire et accélère Exodia ; limitée comme à l'époque. |
+| Limiter Removal (PSV) | Double l'ATK des Machines : Cyber Twin Dragon, Cyber End Dragon ou Chimeratech Overdragon gagnent en une attaque. |
+| Last Will (SDY) | Invoque depuis le Deck n'importe quel monstre de 1500 ATK ou moins, sans coût. |
+| Royal Oppression (LOD) | Bloque toutes les Invocations Spéciales pour 800 LP ; un joueur qui n'en fait pas n'en souffre pas. |
+| Time Seal (PSV) | L'adversaire saute sa pioche ; plusieurs à la suite l'empêchent de jouer. |
+| Drop Off (LOD) | Défausse la carte que l'adversaire vient de piocher : même problème que Time Seal. |
+| Exodia et ses 4 membres (1 de chaque) (LOB) | Victoire immédiate : 3 exemplaires de chaque pièce rendaient la main gagnante trop facile. Limitées comme à l'époque. |
 | Future Fusion (POTD) | Envoie d'un coup au Cimetière tous les Matériels voulus depuis le Deck, puis donne la Fusion gratuitement ; avec Overload Fusion et Chimeratech Overdragon, un seul exemplaire suffit à gagner. |
 | Brain Control (TLM) | Pour 800 LP, prend le meilleur monstre adverse face recto pour attaquer ou Sacrifier : Change of Heart est interdite et Enemy Controller semi-limitée, il reste le seul vol simple. Limitée à l'époque. |
 | Treeborn Frog (SOI) | Revient du Cimetière gratuitement à chaque Standby Phase si vous n'avez ni Magie ni Piège : un Sacrifice par tour pour toujours (Monarques, Jinzo) et un bloqueur sans fin. Limitée plus tard. |
@@ -126,6 +136,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Power of the Duelist (POTD)**, sauf Future Fusion (limitée) : à surveiller, Chimeratech Overdragon avec Overload Fusion. Les Fusions
   de Neos retournent dans l'Extra Deck à la fin du tour, Destiny HERO - Dogma coûte 3 Sacrifices.
+
+- **Produits spéciaux jusqu'à CRV** : Makyura the Destructor (texte corrigé : un seul Piège par tour) et Mind Control (le monstre volé ne peut ni
+  attaquer ni être Sacrifié) restent à 3.
 
 ## Comment la liste s'applique (automatique)
 

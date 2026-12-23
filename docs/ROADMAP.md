@@ -12,7 +12,6 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 23. [ ] **Écarts restants des produits spéciaux** : `.allowedInDamageStep()` sur Shadow Spell (`SpecialScriptsH`) et Aqua Chorus
         (`SpecialScriptsI`), Goblin Fan (`SpecialScriptsG`), Metalmorph (`SpecialScriptsD`) ; voir CARD_FIDELITY.
-        Banlist conseillée : juger Cyber-Stein, Makyura the Destructor et Mind Control (produits spéciaux, jamais relus).
 
 24. [ ] **Suite chronologique unique, extensions classiques ET produits spéciaux mélangés** : prendre la première ligne de
         `docs/worklists/ordre_chronologique.md`. D'abord les produits spéciaux sortis entre CRV et POTD, puis tout dans l'ordre
