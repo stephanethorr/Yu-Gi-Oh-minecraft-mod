@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "EM1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 46700124,
+      "set_number": "EM1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Machine King",
+        "fr": "Roi Machine"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "atk": 2200,
+      "def": 2000,
+      "text": {
+        "en": "This card gains 100 ATK for each Machine-Type monster on the field.",
+        "fr": "Cette carte gagne 100 ATK pour chaque monstre de Type Machine sur le Terrain."
+      },
+      "image": {
+        "id": 46700124
+      }
+    }
+  ]
+}

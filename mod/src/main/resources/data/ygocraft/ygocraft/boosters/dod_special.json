@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! The Dawn of Destiny promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DOD"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 48642904
+}

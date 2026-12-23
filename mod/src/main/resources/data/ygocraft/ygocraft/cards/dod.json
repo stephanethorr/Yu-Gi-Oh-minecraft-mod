@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "DOD",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 48642904,
+      "set_number": "DOD-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mesmeric Control",
+        "fr": "Côntrole Hypnotique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "During your opponent's next turn after you activate this card, your opponent cannot change the battle positions of monsters, except with a card effect.",
+        "fr": "Durant le prochain tour de votre adversaire après l'activation de cette carte, votre adversaire ne peut pas changer la position de combat de ses monstres, excepté par l'effet d'une carte."
+      },
+      "image": {
+        "id": 48642904
+      }
+    },
+    {
+      "id": 92377303,
+      "set_number": "DOD-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Sage",
+        "fr": "Sage des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 9,
+      "atk": 2800,
+      "def": 3200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand or Deck) by Tributing 1 \"Dark Magician\" immediately after applying the effect of \"Time Wizard\" in which you called the coin toss right. When Special Summoned this way: Add 1 Spell Card from your Deck to your hand.",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre main ou Deck) en Sacrifiant 1 \"Magicien Sombre\" immédiatement après avoir appliqué l'effet de \"Magicien du Temps\" où vous avez gagné à pile ou face. Lorsqu'elle est Invoquée Spécialement de cette façon : ajoutez 1 Carte Magie depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 92377303
+      }
+    },
+    {
+      "id": 77754944,
+      "set_number": "DOD-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Widespread Ruin",
+        "fr": "Ruines Étendues"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy the Attack Position monster your opponent controls with the highest ATK (your choice, if tied).",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez le monstre en Position d'Attaque contrôlé par votre adversaire avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 77754944
+      }
+    }
+  ]
+}

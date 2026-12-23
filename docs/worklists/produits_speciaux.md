@@ -8,12 +8,7 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2004-03-23 | DOD | Yu-Gi-Oh! The Dawn of Destiny promotional cards | 3 | 3 | Dark Sage, Mesmeric Control, Widespread Ruin |
-| 2004-04-06 | PCK | Yu-Gi-Oh! Power of Chaos: Kaiba the Revenge promotional cards | 3 | 2 | Aqua Chorus, Seal of the Ancients |
 | 2004-05-15 | EP1 | Kids WB Duel of Destiny promotional card | 1 | 0 |  |
-| 2004-06-19 | EM1 | Yu-Gi-Oh! Trading Card Game Tour 2004 promotional card | 1 | 1 | Machine King |
-| 2004-06-29 | PCJ | Yu-Gi-Oh! Power of Chaos: Joey the Passion promotional cards | 3 | 2 | Sebek's Blessing, Sword of Dragon's Soul |
-| 2004-06-29 | ROD | Yu-Gi-Oh! Reshef of Destruction promotional cards | 3 | 3 | Dark Magician Knight, Knight's Title, Sage's Stone |
 | 2004-07-25 | EP1 | Exclusive Pack | 8 | 8 | Andro Sphinx, Familiar Knight, Inferno Tempest, Peten the Dark Clown, Rare Metal Dragon, Return from the Different Dimension, Sphinx Teleia, Theinen the Great Sphinx |
 | 2004-07-25 | WCS | Yu-Gi-Oh! World Championship 2004 prize cards | 3 | 3 | Meteo the Matchless, Sengenjin, Ulevo |
 | 2004-08-13 | MOV | Movie Pack | 4 | 4 | Blue-Eyes Shining Dragon, Pyramid of Light, Sorcerer of Dark Magic, Watapon |

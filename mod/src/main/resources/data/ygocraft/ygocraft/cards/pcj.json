@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "PCJ",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 74677422,
+      "set_number": "PCJ-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Red-Eyes Black Dragon",
+        "fr": "Dragon Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "''A ferocious dragon with a deadly attack.''",
+        "fr": "Dragon féroce à l'attaque meurtrière."
+      },
+      "image": {
+        "id": 74677422
+      }
+    },
+    {
+      "id": 22537443,
+      "set_number": "PCJ-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Sebek's Blessing",
+        "fr": "Bénédiction de Sebek"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "If your monster inflicts battle damage to your opponent by a direct attack: Gain the same amount of LP.",
+        "fr": "Si votre monstre inflige des dommages de combat à votre adversaire par une attaque directe : gagnez le même montant de LP."
+      },
+      "image": {
+        "id": 22537443
+      }
+    },
+    {
+      "id": 61405855,
+      "set_number": "PCJ-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Sword of Dragon's Soul",
+        "fr": "Épée de l'Âme du Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Warrior monster. It gains 700 ATK. After damage calculation, if the equipped monster battled a Dragon monster: Destroy that monster at the end of that Battle Phase.",
+        "fr": "Équipable uniquement à un monstre Guerrier. Il gagne 700 ATK. Après le calcul des dommages, si le monstre équipé a combattu un monstre Dragon : détruisez le monstre à la fin de la Battle Phase."
+      },
+      "image": {
+        "id": 61405855
+      }
+    }
+  ]
+}

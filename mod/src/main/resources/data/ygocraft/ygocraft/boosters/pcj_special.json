@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! Power of Chaos: Joey the Passion promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "PCJ"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 74677422,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PCJ.jpg"
+}
