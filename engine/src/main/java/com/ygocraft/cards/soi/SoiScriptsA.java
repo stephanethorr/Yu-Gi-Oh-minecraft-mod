@@ -376,7 +376,7 @@ final class SoiScriptsA {
 
         // Miracle Kids — Target 1 monster your opponent controls; that target loses 400 ATK for each "Hero Kid" in your
         // Graveyard, until the End Phase.
-        add(r, SimpleScript.of(55985014L, act()
+        add(r, SimpleScript.of(55985014L, act().allowedInDamageStep()
                 .condition(ctx -> named(me(ctx).graveyard(), "Hero Kid") > 0)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
                 .resolve(ctx -> {

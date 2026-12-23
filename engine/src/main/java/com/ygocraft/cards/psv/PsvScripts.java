@@ -111,12 +111,13 @@ public final class PsvScripts {
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).forEach(ctx::returnToHand)).build()));
         // Limiter Removal — Double the ATK of all Machine monsters you currently control, until the end of this turn.
         // During the End Phase of this turn, destroy those monsters. (Magie Jeu-Rapide)
-        add(r, spell(23171610L, ctx -> !myFaceUpMachines(ctx).isEmpty(), Targeting.NONE, ctx -> {
+        add(r, SimpleScript.of(23171610L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> !myFaceUpMachines(ctx).isEmpty()).resolve(ctx -> {
             for (CardInstance m : myFaceUpMachines(ctx)) {
                 ctx.modifyStatsUntil(m, ctx.effectiveAtk(m), 0, EffectContext.Until.END_OF_TURN);
                 ctx.destroyAtEndPhaseOfTurn(m, ctx.state().turnNumber());
             }
-        }));
+        }).build()));
         // Bubonic Vermin — FLIP: You can Special Summon 1 "Bubonic Vermin" from your Deck in face-down Defense Position.
         // Then shuffle your Deck.
         add(r, SimpleScript.of(BUBONIC_VERMIN, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().optional()

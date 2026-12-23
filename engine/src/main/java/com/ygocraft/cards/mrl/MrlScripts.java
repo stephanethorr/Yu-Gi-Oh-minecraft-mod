@@ -709,20 +709,23 @@ public final class MrlScripts {
         // UFO Turtle : recruteur FIRE.
         add(r, recruiter(60806437L, Attribute.FIRE));
         // Rush Recklessly : Target 1 face-up monster on the field; it gains 700 ATK until the end of this turn.
-        add(r, spell(70046172L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
+        add(r, SimpleScript.of(70046172L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster())).resolve(ctx -> {
             if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp())
                 ctx.modifyStatsUntil(ctx.target(0), 700, 0, EffectContext.Until.END_OF_TURN);
-        }));
+        }).build()));
         // The Reliable Guardian : Increase 1 face-up monster's DEF by 700 points until the end of this turn.
-        add(r, spell(16430187L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
+        add(r, SimpleScript.of(16430187L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster())).resolve(ctx -> {
             if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp())
                 ctx.modifyStatsUntil(ctx.target(0), 0, 700, EffectContext.Until.END_OF_TURN);
-        }));
+        }).build()));
         // Snake Fang (Piège) : Decrease 1 selected monster's DEF by 500 points during the turn this card is activated.
-        add(r, spell(596051L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
+        add(r, SimpleScript.of(596051L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster())).resolve(ctx -> {
             if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp())
                 ctx.modifyStatsUntil(ctx.target(0), 0, -500, EffectContext.Until.END_OF_TURN);
-        }));
+        }).build()));
         // Confiscation : Pay 1000 LP. Look at your opponent's hand, select 1 card in it and discard that card.
         add(r, SimpleScript.of(17375316L, EffectDefinition.builder("activate", CARD_ACTIVATION).makesDiscard()
                 .condition(ctx -> !opponentHand(ctx).isEmpty())

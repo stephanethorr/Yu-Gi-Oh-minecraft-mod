@@ -117,7 +117,7 @@ final class FetScriptsA {
 
         // The Big March of Animals — Until the end of this turn, all face-up Beast-Type monsters on your side of the field gain
         // 200 ATK for each Beast-Type monster on your side of the field.
-        add(r, SimpleScript.of(1689516L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        add(r, SimpleScript.of(1689516L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> !beasts(ctx).isEmpty())
                 .resolve(ctx -> {
                     List<CardInstance> beasts = beasts(ctx);

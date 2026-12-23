@@ -160,12 +160,13 @@ public final class IocScriptsF {
 
         // Energy Drain — Target 1 face-up monster you control; it gains 200 ATK/DEF for each card your opponent currently has in
         // their hand, until the end of this turn.
-        add(r, spell(56916805L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())), ctx -> {
+        add(r, SimpleScript.of(56916805L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()))).resolve(ctx -> {
             CardInstance t = ctx.target(0);
             if (!ctx.isStillValidTarget(t)) return;
             int n = 200 * ctx.state().player(ctx.opponent()).hand().size();
             ctx.modifyStatsUntil(t, n, n, EffectContext.Until.END_OF_TURN);
-        }));
+        }).build()));
 
         // Destruction Ring — Destroy 1 face-up monster on your side of the field to inflict 1000 points of damage to both
         // players' Life Points.
