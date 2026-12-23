@@ -272,7 +272,7 @@ final class GlasScriptsC {
         add(r, SimpleScript.of(64262809L,                                                             // Dragon Ice
                 rule("alone", RestrictionKind.SUMMON_REQUIRES, (ctx, c) -> ctx.state().monstersOnField().stream()
                         .noneMatch(m -> m != ctx.source() && m.isFaceUp() && Filters.hasName(m, "Dragon Ice"))),
-                EffectDefinition.builder("thaw", TRIGGER).optional().specialSummons().fromHand()
+                EffectDefinition.builder("thaw", TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.type() == SummonType.SPECIAL && s.player() == ctx.opponent()
                                 && (ctx.source().zone() == ZoneType.HAND || ctx.source().zone() == ZoneType.GRAVEYARD))
                         .condition(ctx -> !me(ctx).hand().stream().filter(c -> c != ctx.source()).toList().isEmpty()

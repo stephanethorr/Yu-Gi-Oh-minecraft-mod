@@ -253,7 +253,7 @@ final class GlasScriptsD {
                         }).build()));
 
         add(r, SimpleScript.of(21007444L, act().specialSummons().inflictsDamage(DamageThreat.CONTROLLER)   // Double-Edged Sword Technique
-                .condition(ctx -> me(ctx).freeMonsterZone() >= 1 && samuraiInGraves(ctx, true).size() >= 2)
+                .condition(ctx -> me(ctx).freeMonsterZone() >= 0 && samuraiInGraves(ctx, true).size() >= 2)
                 .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && samurai(c)
                         && ctx.canBeSpecialSummoned(c)))
                 .resolve(ctx -> {
@@ -261,11 +261,11 @@ final class GlasScriptsD {
                     for (CardInstance m : ctx.targets())
                         if (ctx.isStillValidTarget(m) && ctx.specialSummon(m, ctx.controller(), BattlePosition.FACE_UP_ATTACK)) back.add(m);
                     ctx.atEndPhase(c2 -> {
-                        int damage = 0;
-                        for (CardInstance m : back) {
-                            int atk = c2.effectiveAtk(m);
-                            if (m.zone() == ZoneType.MONSTER_ZONE && c2.destroy(m)) damage += atk;
-                        }
+                        List<CardInstance> there = back.stream().filter(m -> m.zone() == ZoneType.MONSTER_ZONE).toList();
+                        java.util.Map<CardInstance, Integer> atk = new java.util.HashMap<>();
+                        there.forEach(m -> atk.put(m, c2.effectiveAtk(m)));
+                        c2.destroyAll(there);                               // ensemble : « détruit à sa place » ne les sauve pas
+                        int damage = there.stream().filter(m -> m.zone() != ZoneType.MONSTER_ZONE).mapToInt(atk::get).sum();
                         if (damage > 0) c2.inflictDamage(c2.controller(), damage);
                     });
                 }).build()));

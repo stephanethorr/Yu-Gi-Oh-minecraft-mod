@@ -363,9 +363,15 @@ class GlasMonsterTest {
             CardInstance g = d.monster("Gambler of Legend", 0);
             d.monster("Blue-Eyes White Dragon", 1);
             d.advanceTo(1, Phase.MAIN1);
+            int foeHand = d.handSize(1), hand = d.handSize(0);
             d.activate(0, g);
             d.passAll();
             d.settle();
+            long heads = d.events(com.ygocraft.engine.event.DuelEvent.CoinTossed.class).stream().filter(com.ygocraft.engine.event.DuelEvent.CoinTossed::heads).count();
+            if (heads == 3) assertTrue(d.e.state().player(1).monsters().isEmpty());
+            else if (heads == 2) assertEquals(foeHand - 1, d.handSize(1));
+            else if (heads == 1) assertEquals(ZoneType.GRAVEYARD, zone(d, g));
+            else assertEquals(0, d.handSize(0), "main de " + hand);
         }
     }
 
@@ -373,13 +379,17 @@ class GlasMonsterTest {
     void dragonIceAnswersASpecialSummonAndIsUnique() {
         RealDuel d = new RealDuel();
         CardInstance ice = d.grave("Dragon Ice", 0);
-        CardInstance revive = d.setCard("Foolish Revival", 1);
-        d.grave("Summoned Skull", 0);
-        d.advanceTo(1, Phase.MAIN1);
+        CardInstance doom = d.hand("Silent Doom", 1), skull = d.grave("Summoned Skull", 1);
         d.advanceTo(2, Phase.MAIN1);
-        d.activate(1, revive, d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().equals("Summoned Skull")).getFirst());
+        d.activate(1, doom, skull);
         d.passAll();
-        assertNotNull(d.onField(0, "Summoned Skull"));
+        d.toTrigger(ice);
+        PgdBatchDTest.fire(d, ice, "thaw");
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, ice));
+        assertFalse(d.e.activatable(0).stream().anyMatch(x -> x.uid() == ice.uid));
+        CardInstance second = d.hand("Dragon Ice", 0);
+        assertFalse(d.canUse(0, second), "un seul « Dragon Ice »");
     }
 
     @Test

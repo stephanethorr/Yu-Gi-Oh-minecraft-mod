@@ -122,6 +122,24 @@ class GlasGladiatorTest {
     }
 
     @Test
+    void lightMirrorNegatesTheEffectOfASummonedOctavius() {
+        RealDuel d = new RealDuel();
+        d.deck("Gladiator Beast Octavius", 0);
+        CardInstance mirror = d.setCard("Light-Imprisoning Mirror", 1), set = d.setCard("No Entry!!", 1);
+        CardInstance m = fight(d, "Gladiator Beast Laquari");
+        mirror.setFaceUp(true);
+        endBattle(d);
+        d.toTrigger(m);
+        PgdBatchDTest.fire(d, m, "swap");
+        d.passAll();
+        pickFirst(d);
+        CardInstance oct = onlyOnField(d, "Gladiator Beast Octavius");
+        PgdBatchDTest.fire(d, oct, "break", set);
+        d.settle();
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, set), "effet annulé");
+    }
+
+    @Test
     void secutorCallsTwoAndToraxDraws() {
         RealDuel d = new RealDuel();
         d.deck("Gladiator Beast Secutor", 0);
