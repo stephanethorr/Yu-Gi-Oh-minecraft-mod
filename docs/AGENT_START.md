@@ -46,6 +46,7 @@ Lis `CLAUDE.md` en entier (court).
 
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
+- Import en local (plus rapide que le workflow) : `javac` sur `tools/src/main core/src/main engine/src/main` (classpath Gson) puis `java com.ygocraft.tools.SetImporter --set XXX …` ; une carte nouvelle = son nom absent de `cards/*.json`.
 - Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
   puis `git fetch origin 'refs/heads/import/*:refs/remotes/origin/import/*'` et `git checkout origin/import/<set>-<n> -- docs/worklists mod/src/main/resources/data`.
 - Câblage d'une extension importée : `tools/wire-set.sh crv tlm "Cybernetic Revolution" 52` (`<Set>Scripts`, booster, `RealDuel`, `BuiltinCardScripts`, bots, couverture) ;
