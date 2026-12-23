@@ -5,7 +5,7 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 
 ## À faire (dans l'ordre)
 
-UN SEUL agent travaille (consigne du propriétaire, 2026-12-23) : plus d'agent chef ni de branches `agent/*`, il pousse sur `main`.
+Lots parallèles (consigne du propriétaire, 2026-12-23) : un chef, jusqu'à 10 sessions, une branche/des fichiers/des codes par lot ; le chef fusionne, reteste tout et pousse sur `main`.
 
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
 script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent maintenant les Fusions à effet (`CardData.needsScript`).
