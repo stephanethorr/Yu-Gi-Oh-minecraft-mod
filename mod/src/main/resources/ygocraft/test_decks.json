@@ -300,6 +300,30 @@
         "Summoned Skull": 3,
         "Fissure": 3
       }
+    },
+    {
+      "name": "Test D - HERO et Spell Striker",
+      "try": [
+        "Stratos avec un autre HERO et une Magie/Piège sur le Terrain : le jeu doit proposer les deux effets (détruire ou chercher), un seul au choix.",
+        "Spell Striker : avec une Magie au Cimetière, Invoque-le depuis la main en la bannissant ; le jeu doit te demander quelle Magie.",
+        "Return Soul : Pose-le, fais détruire un monstre, puis active-le en End Phase (le jeu doit te laisser la fenêtre)."
+      ],
+      "cards": {
+        "Elemental HERO Stratos": 3,
+        "Elemental HERO Ocean": 3,
+        "Spell Striker": 3,
+        "Exploder Dragon": 3,
+        "Return Soul": 3,
+        "E - Emergency Call": 3,
+        "Reinforcement of the Army": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Trap Hole": 3,
+        "Smashing Ground": 3,
+        "Swords of Revealing Light": 3,
+        "Dark Hole": 1
+      }
     }
   ]
 }

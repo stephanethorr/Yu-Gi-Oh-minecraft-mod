@@ -1,0 +1,441 @@
+{
+  "format": 1,
+  "set": "CP03",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 36045450,
+      "set_number": "CP03-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Magicians Unite",
+        "fr": "Unité des Magiciens"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control 2 or more Attack Position Spellcaster monsters: Target 1 of them; its ATK becomes 3000 until the end of this turn, also for the rest of this turn after this card resolves, other Spellcaster monsters you control cannot attack.",
+        "fr": "Si vous contrôlez min. 2 monstres Magicien en Position d'Attaque : ciblez-en 1 ; son ATK devient 3000 jusqu'à la fin de ce tour, et aussi, le reste de ce tour après la résolution de cette carte, les autres monstres Magicien que vous contrôlez ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 36045450
+      }
+    },
+    {
+      "id": 23205979,
+      "set_number": "CP03-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spirit Reaper",
+        "fr": "Moissonneur d'Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Cannot be destroyed by battle. After resolving a card effect that targets this face-up card, destroy this card. When this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from their hand.",
+        "fr": "Non destructible au combat. Après la résolution d'un effet de carte qui cible cette carte face recto, détruisez cette carte. Lorsque cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez-lui 1 carte au hasard."
+      },
+      "image": {
+        "id": 23205979
+      }
+    },
+    {
+      "id": 24317029,
+      "set_number": "CP03-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gravekeeper's Spy",
+        "fr": "Espion des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Gravekeeper's\" monster with 1500 or less ATK from your Deck.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre \"Protecteurs du Tombeau\" avec max. 1500 ATK depuis votre Deck."
+      },
+      "image": {
+        "id": 24317029
+      }
+    },
+    {
+      "id": 84290642,
+      "set_number": "CP03-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Snipe Hunter",
+        "fr": "Chasseur de Précision"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 600,
+      "text": {
+        "en": "You can discard 1 card, then target 1 card on the field; roll a six-sided die, and destroy that target unless you roll a 1 or 6.",
+        "fr": "Vous pouvez défausser 1 carte, puis ciblez 1 carte sur le Terrain ; lancez un dé à six faces, et détruisez la cible sauf si le résultat est 1 ou 6."
+      },
+      "image": {
+        "id": 84290642
+      }
+    },
+    {
+      "id": 93554166,
+      "set_number": "CP03-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark World Lightning",
+        "fr": "Foudre du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Set card on the field; destroy that target, then discard 1 card.",
+        "fr": "Ciblez 1 carte Posée sur le Terrain ; détruisez la cible, puis défaussez 1 carte."
+      },
+      "image": {
+        "id": 93554166
+      }
+    },
+    {
+      "id": 70074904,
+      "set_number": "CP03-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "D.D. Assailant",
+        "fr": "Assaillant D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "After damage calculation, when this card is destroyed by battle with an opponent's monster: Banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte est détruite au combat avec un monstre de votre adversaire : bannissez le monstre, et bannissez aussi cette carte."
+      },
+      "image": {
+        "id": 70074904
+      }
+    },
+    {
+      "id": 78004197,
+      "set_number": "CP03-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Goldd, Wu-Lord of Dark World",
+        "fr": "Goldd, Wu-Lord du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: If it was discarded from your hand to your Graveyard by an opponent's card effect, you can target up to 2 cards your opponent controls; Special Summon this card from the Graveyard, then destroy those targets (if any).",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : si elle a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, vous pouvez cibler max. 2 cartes contrôlées par votre adversaire ; Invoquez Spécialement cette carte depuis le Cimetière, puis détruisez les cibles (s'il y en a)."
+      },
+      "image": {
+        "id": 78004197
+      }
+    },
+    {
+      "id": 77121851,
+      "set_number": "CP03-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Manticore of Darkness",
+        "fr": "Manticore des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 6,
+      "atk": 2300,
+      "def": 1000,
+      "text": {
+        "en": "During the End Phase of the turn this card was sent to the Graveyard: You can send to the Graveyard 1 Beast, Beast-Warrior, or Winged Beast-Type monster from your hand or your side of the field; Special Summon this card from your Graveyard.",
+        "fr": "Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle y a été envoyée ce tour : vous pouvez envoyer 1 monstre Bête, Bête-Guerrier ou Bête Ailée depuis votre main ou Terrain face recto au Cimetière ; Invoquez Spécialement cette carte depuis votre Cimetière."
+      },
+      "image": {
+        "id": 77121851
+      }
+    },
+    {
+      "id": 91345518,
+      "set_number": "CP03-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "The Agent of Judgment - Saturn",
+        "fr": "Saturne, Agent du Jugement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2400,
+      "def": 0,
+      "text": {
+        "en": "While your Life Points are higher than your opponent's, you can Tribute this card to inflict damage to your opponent equal to the difference. If you do not control a face-up \"The Sanctuary in the Sky\", this effect is not applied. You cannot conduct your Battle Phase the turn you activate this effect.",
+        "fr": "Tant que vos LP sont supérieurs à ceux de votre adversaire : vous pouvez Sacrifier cette carte ; infligez des dommages à votre adversaire égaux à la différence. Vous devez contrôler \"Le Sanctuaire Céleste\" pour activer et résoudre cet effet. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 91345518
+      }
+    },
+    {
+      "id": 74270067,
+      "set_number": "CP03-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Pikeru's Circle of Enchantment",
+        "fr": "Cercle d'Enchantement de Pikeru"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Damage to you from card effects becomes 0 until the end of this turn.",
+        "fr": "Jusqu'à la fin de ce tour, les dommages qui vous sont infligés par des effets de cartes deviennent 0."
+      },
+      "image": {
+        "id": 74270067
+      }
+    },
+    {
+      "id": 77754944,
+      "set_number": "CP03-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Widespread Ruin",
+        "fr": "Ruines Étendues"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy the Attack Position monster your opponent controls with the highest ATK (your choice, if tied).",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez le monstre en Position d'Attaque contrôlé par votre adversaire avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 77754944
+      }
+    },
+    {
+      "id": 20315854,
+      "set_number": "CP03-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Fairy Dragon",
+        "fr": "Dragon Féérique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1100,
+      "def": 1200,
+      "text": {
+        "en": "This beautiful Dragon spirit harbors hidden strength.",
+        "fr": "L'esprit de ce magnifique Dragon héberge une puissance cachée."
+      },
+      "image": {
+        "id": 20315854
+      }
+    },
+    {
+      "id": 16956455,
+      "set_number": "CP03-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Chiron the Mage",
+        "fr": "Chiron le Mage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can discard 1 Spell Card, then target 1 Spell/Trap Card your opponent controls; destroy that target.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 Magie, puis ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 16956455
+      }
+    },
+    {
+      "id": 34627841,
+      "set_number": "CP03-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Kaibaman",
+        "fr": "Kaibaman"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 700,
+      "text": {
+        "en": "You can Tribute this card; Special Summon 1 \"Blue-Eyes White Dragon\" from your hand.",
+        "fr": "Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre main."
+      },
+      "image": {
+        "id": 34627841
+      }
+    },
+    {
+      "id": 22790789,
+      "set_number": "CP03-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "B.E.S. Crystal Core",
+        "fr": "B.E.S. Cœur Cristallin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal Summoned, put 3 counters on it. This card cannot be destroyed by battle. If this card attacks or is attacked, remove 1 counter from this card at the end of the Damage Step. If you cannot, destroy it. Once per turn, during your Main Phase, you can change 1 face-up Attack Position monster your opponent controls to face-up Defense Position.",
+        "fr": "Mettez 3 compteurs sur cette carte lorsque vous en faites l'Invocation Normale. Cette carte ne peut pas être détruite à l'issue d'un combat. Si cette carte combat un monstre, retirez 1 compteur de cette carte à la fin de la Damage Step. Si cette carte combat sans compteur, détruisez cette carte à la fin de la Damage Step. Une fois par tour, durant votre Main Phase, vous pouvez changer 1 monstre en Position d'Attaque face recto sur le Terrain de votre adversaire en Position de Défense face recto."
+      },
+      "image": {
+        "id": 22790789
+      }
+    },
+    {
+      "id": 62473983,
+      "set_number": "CP03-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Gravekeeper's Chief",
+        "fr": "Chef des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 5,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can only control 1 face-up \"Gravekeeper's Chief\". Your GY is unaffected by \"Necrovalley\". When this card is Tribute Summoned: You can target 1 \"Gravekeeper's\" monster in your GY; Special Summon that target.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Chef des Protecteurs du Tombeau\" face recto. Votre Cimetière n'est pas affecté par \"Vallée Mortuaire\". Lorsque cette carte est Invoquée par Sacrifice : vous pouvez cibler 1 monstre \"Protecteurs du Tombeau\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 62473983
+      }
+    },
+    {
+      "id": 61166988,
+      "set_number": "CP03-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Wild Nature's Release",
+        "fr": "Libération de la Nature Sauvage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Beast or Beast-Warrior-Type monster; it gains ATK equal to its current DEF until the End Phase. During the End Phase, destroy it.",
+        "fr": "Ciblez 1 monstre Bête ou Bête-Guerrier ; il gagne une ATK égale à sa DEF actuelle (jusqu'à la End Phase), et s'il le fait, il est détruit durant la End Phase."
+      },
+      "image": {
+        "id": 61166988
+      }
+    },
+    {
+      "id": 49140998,
+      "set_number": "CP03-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "A Feather of the Phoenix",
+        "fr": "Une Plume de Phœnix"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 card in your GY; return that target to the top of your Deck.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 carte dans votre Cimetière ; renvoyez la cible au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 49140998
+      }
+    },
+    {
+      "id": 69035382,
+      "set_number": "CP03-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Contract with the Abyss",
+        "fr": "Contrat avec les Abysses"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card can be used to Ritual Summon any DARK Ritual Monster. You must also Tribute monsters from your hand or field whose total Levels exactly equal the Level of the Ritual Monster you Ritual Summon.",
+        "fr": "Cette carte peut être utilisée pour Invoquer Rituellement un Monstre Rituel TÉNÈBRES. Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est exactement égal au Niveau du Monstre Rituel que vous Invoquez Rituellement."
+      },
+      "image": {
+        "id": 69035382
+      }
+    },
+    {
+      "id": 47355498,
+      "set_number": "CP03-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Necrovalley",
+        "fr": "Vallée Mortuaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Gravekeeper's\" monsters gain 500 ATK and DEF. Cards in the Graveyard cannot be banished. Negate any card effect that would move a card in the Graveyard to a different place. Negate any card effect that changes Types or Attributes in the Graveyard.",
+        "fr": "Tous les monstres \"Protecteurs du Tombeau\" gagnent 500 ATK/DEF. Les cartes dans le Cimetière ne peuvent pas être bannies. Annulez les effets de carte qui vont déplacer une carte dans le Cimetière à un autre endroit. Annulez les effets de carte qui changent les Types ou Attributs dans le Cimetière."
+      },
+      "image": {
+        "id": 47355498
+      }
+    }
+  ]
+}

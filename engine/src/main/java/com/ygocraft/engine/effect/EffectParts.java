@@ -469,6 +469,10 @@ public final class EffectParts {
         CONTROL_LOCKED,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
         CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD,
+        /** règle de la carte : pas d'Invocation Spéciale depuis le Cimetière le tour où elle y est envoyée (Disk Commander) */
+        NOT_REVIVED_THE_TURN_SENT,
+        /** règle de la carte : son Invocation par bannissement prend des cartes de tout type du Cimetière, pas des monstres (Spell Striker) */
+        PROCEDURE_BANISHES_ANY_CARD,
         /** règle de la carte elle-même : Invoquée Spécialement depuis le Cimetière, il faut Sacrifier 1 Dragon (Tyrant Dragon) */
         SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON,
         /** règle de la carte elle-même : pas d'Invocation (ni de Pose) Normale si son joueur contrôle un monstre (Cave Dragon) */
