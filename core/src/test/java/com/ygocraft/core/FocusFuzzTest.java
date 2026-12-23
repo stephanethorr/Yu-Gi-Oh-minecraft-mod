@@ -622,7 +622,8 @@ class FocusFuzzTest {
         CardInstance card = e.state().card(x.uid());
         var script = card == null ? null : RealDuel.scripts().get(card.data.id());
         if (script == null) return true;
-        if (e.state().card((int) link[0]) == card) {                     // même carte, même si son uid a changé entre-temps var def = script.effect((String) link[1]); return def == null || category.test(def); }
+        // même carte, même si son uid a changé entre-temps
+        if (e.state().card((int) link[0]) == card) { var def = script.effect((String) link[1]); return def == null || category.test(def); }
         return script.effects().stream().filter(d -> d.type() == com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION)
                 .anyMatch(d -> category.test(d) || (costCounts && d.cost() != com.ygocraft.engine.effect.EffectParts.Cost.NONE));
     }
