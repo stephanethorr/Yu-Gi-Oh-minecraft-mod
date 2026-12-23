@@ -7,7 +7,7 @@
   "release_date": "2008-01-26",
   "region": "TCG",
   "category": "special",
-  "card_count": 14,
+  "card_count": 25,
   "cards": "ygocraft:cards/dp06.json",
   "boosters": [
     "ygocraft:dp06_special"

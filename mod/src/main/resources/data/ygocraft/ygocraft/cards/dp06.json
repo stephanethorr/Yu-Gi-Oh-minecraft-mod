@@ -100,6 +100,80 @@
       }
     },
     {
+      "id": 69884162,
+      "set_number": "DP06-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Neos Alius",
+        "fr": "Nouveau Néos, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the GY. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\r\n● This card's name becomes \"Elemental HERO Neos\" while on the field.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Le nom de cette carte devient \"Néos, HÉROS Élémentaire\" tant qu'elle est sur le Terrain."
+      },
+      "image": {
+        "id": 69884162
+      }
+    },
+    {
+      "id": 58554959,
+      "set_number": "DP06-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evil HERO Malicious Edge",
+        "fr": "Lame Malveillante, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If your opponent controls a monster, you can Tribute Summon this card face-up with 1 Tribute. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Si votre adversaire contrôle un monstre, vous pouvez Invoquer par Sacrifice cette carte face recto avec 1 Sacrifice. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 58554959
+      }
+    },
+    {
+      "id": 95943058,
+      "set_number": "DP06-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Evil HERO Infernal Gainer",
+        "fr": "Champion de l'Enfer, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "During your Main Phase 1: You can banish this card from the field, then target 1 Fiend monster you control; that target can make a second attack during each Battle Phase while you control it face-up. Once per turn, during your second Standby Phase after this card was banished to activate this effect: Special Summon this card in Attack Position.",
+        "fr": "Durant votre Main Phase 1 : vous pouvez bannir cette carte depuis le Terrain, puis ciblez 1 monstre Démon que vous contrôlez ; la cible peut faire une seconde attaque durant chaque Battle Phase tant que vous la contrôlez face recto. Une fois par tour, durant votre seconde Standby Phase après que cette carte a été bannie pour activer cet effet : Invoquez Spécialement cette carte en Position d'Attaque."
+      },
+      "image": {
+        "id": 95943058
+      }
+    },
+    {
       "id": 50304345,
       "set_number": "DP06-EN008",
       "rarity": "super_rare",
@@ -147,6 +221,30 @@
       },
       "image": {
         "id": 87798440
+      }
+    },
+    {
+      "id": 58332301,
+      "set_number": "DP06-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Evil HERO Dark Gaia",
+        "fr": "Gaia Sombre, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 8,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "1 Fiend-Type monster + 1 Rock-Type monster\nMust be Special Summoned with \"Dark Fusion\" and cannot be Special Summoned by other ways. The original ATK of this card is equal to the combined original ATK of the Fusion Material Monsters used to Fusion Summon it. When this card declares an attack: You can change all Defense Position monsters your opponent controls to face-up Attack Position. (Flip Effects are not activated at this time.)",
+        "fr": "1 monstre Démon + 1 monstre Rocher\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". L'ATK d'origine de cette carte devient la somme des ATK d'origine des Matériels utilisés pour son Invocation Fusion. Lorsque cette carte déclare une attaque : vous pouvez changer tous les monstres en Position de Défense contrôlés par votre adversaire en Position d'Attaque face recto. (Les effets Flip ne sont pas activés à ce moment.)"
+      },
+      "image": {
+        "id": 58332301
       }
     },
     {
@@ -251,6 +349,78 @@
       }
     },
     {
+      "id": 18302224,
+      "set_number": "DP06-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Reverse of Neos",
+        "fr": "Retour de Néos"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only when a face-up \"Neos\" Fusion Monster you control is destroyed. Special Summon 1 \"Elemental Hero Neos\" from your Deck in Attack Position. It gains 1000 ATK and is destroyed during the End Phase of this turn.",
+        "fr": "Activable uniquement lorsqu'un Monstre de Fusion \"Néos\" face recto que vous contrôlez est détruit. Invoquez Spécialement 1 \"Néos, HÉROS Élémentaire\" depuis votre Deck en Position d'Attaque. Celui-ci gagne 1000 points d'ATK et est détruit durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 18302224
+      }
+    },
+    {
+      "id": 82639107,
+      "set_number": "DP06-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Convert Contact",
+        "fr": "Contact Conversion"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control no monsters: Send 2 \"Neo-Spacian\" monsters (1 from your hand and 1 from your Deck) to the GY, then draw 2 cards.",
+        "fr": "Si vous ne contrôlez aucun monstre : envoyez 2 monstres \"Néo-Spacien\" (1 depuis votre main et 1 depuis votre Deck) au Cimetière, puis piochez 2 cartes."
+      },
+      "image": {
+        "id": 82639107
+      }
+    },
+    {
+      "id": 96765646,
+      "set_number": "DP06-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Swing of Memories",
+        "fr": "Balançoire des Souvenirs"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Normal Monster in your GY; Special Summon it, but destroy it during the End Phase of this turn.",
+        "fr": "Ciblez 1 Monstre Normal dans votre Cimetière ; Invoquez-le Spécialement, mais détruisez-le durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 96765646
+      }
+    },
+    {
+      "id": 94820406,
+      "set_number": "DP06-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Fusion",
+        "fr": "Fusion des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fiend Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material. Your opponent cannot target it with card effects this turn.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion Démon depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion. Ce tour, votre adversaire ne peut pas le cibler avec des effets de carte."
+      },
+      "image": {
+        "id": 94820406
+      }
+    },
+    {
       "id": 12071500,
       "set_number": "DP06-EN019",
       "rarity": "rare",
@@ -302,6 +472,60 @@
       },
       "image": {
         "id": 10489311
+      }
+    },
+    {
+      "id": 43452193,
+      "set_number": "DP06-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Mirror Gate",
+        "fr": "Porte du Tunnel Miroir Extra-Dimensionnel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack targeting a face-up \"Elemental HERO\" monster you control: Switch control of the opponent's attacking monster with the targeted monster you control, then calculate damage. Control of both monsters switches back during the End Phase.",
+        "fr": "Activable uniquement lorsque le monstre de votre adversaire déclare une attaque ciblant un monstre \"HÉROS Élémentaire\" face recto que vous contrôlez. Échangez le contrôle du monstre adverse attaquant avec le monstre ciblé que vous contrôlez, puis calculez les dommages. Rendez le contrôle des monstres à leur propriétaire durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 43452193
+      }
+    },
+    {
+      "id": 19024706,
+      "set_number": "DP06-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Counterattack",
+        "fr": "Contre-attaque des Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an \"Elemental HERO\" monster you control is destroyed by battle: Your opponent chooses and reveals 1 random card from your hand, then, if it is an \"Elemental HERO\" monster, you destroy 1 monster your opponent controls and Special Summon the chosen monster.",
+        "fr": "Activable uniquement lorsqu'un monstre \"HÉROS Élémentaire\" que vous contrôlez est détruit au combat. Votre adversaire sélectionne 1 carte de votre main au hasard. Si cette carte est un monstre \"HÉROS Élémentaire\", détruisez 1 monstre contrôlé par votre adversaire, puis Invoquez Spécialement la carte sélectionnée."
+      },
+      "image": {
+        "id": 19024706
+      }
+    },
+    {
+      "id": 23282832,
+      "set_number": "DP06-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Over Limit",
+        "fr": "Limite Dépassée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points. Special Summon from both players' Graveyards as many Normal Monsters as possible with 1000 or less ATK that were destroyed by battle this turn.",
+        "fr": "Payez 500 Life Points. Invoquez Spécialement depuis le Cimetière de chaque joueur autant de Monstres Normaux que possible avec une ATK de 1000 points ou moins qui ont été détruits au combat ce tour."
+      },
+      "image": {
+        "id": 23282832
       }
     },
     {
