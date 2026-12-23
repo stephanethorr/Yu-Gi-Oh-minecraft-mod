@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "FOTBSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 70969517,
+      "set_number": "FOTB-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Phantom Beast Rock-Lizard",
+        "fr": "Bête Fantôme Lézard-Rocher"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 7,
+      "atk": 2200,
+      "def": 2000,
+      "text": {
+        "en": "If you're Tributing a \"Phantom Beast\" monster or \"Gazelle the King of Mythical Beasts\", this card can be Normal Summoned with 1 Tribute. When this card destroys a monster by battle, inflict 500 damage to your opponent. When this card is destroyed and sent to the Graveyard by an opponent's card effect, inflict 2000 damage to your opponent.",
+        "fr": "Si vous Sacrifiez un monstre \"Bête Fantôme\" ou \"Gazelle, Roi des Bêtes Mythiques\", cette carte peut être Invoquée Normalement avec 1 Sacrifice. Lorsque cette carte détruit un monstre au combat, infligez 500 points de dommages à votre adversaire. Lorsque cette carte est détruite et envoyée au Cimetière par l'effet d'une carte de votre adversaire, infligez 2000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 70969517
+      }
+    },
+    {
+      "id": 18430390,
+      "set_number": "FOTB-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Winged Rhynos",
+        "fr": "Rhyno Ailé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 500,
+      "text": {
+        "en": "During either player's turn, when a Trap Card is activated (except during the Damage Step): You can return this face-up card from the field to the hand.",
+        "fr": "Durant le tour de chaque joueur, lorsqu'une Carte Piège est activée (sauf durant la Damage Step) : vous pouvez renvoyer cette carte face recto depuis le Terrain à la main."
+      },
+      "image": {
+        "id": 18430390
+      }
+    }
+  ]
+}

@@ -1,0 +1,1465 @@
+{
+  "format": 1,
+  "set": "FOTB",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 76459806,
+      "set_number": "FOTB-EN000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Volcanic Rocket",
+        "fr": "Fusée Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1900,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Summoned: You can add 1 \"Blaze Accelerator\" card from your Deck or Graveyard to your hand.",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez ajouter 1 carte \"Accélérateur de Flammes\" depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 76459806
+      }
+    },
+    {
+      "id": 32710364,
+      "set_number": "FOTB-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Ruby Carbuncle",
+        "fr": "Bête Cristalline : Escarboucle de Rubis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "When this card is Special Summoned: You can Special Summon as many \"Crystal Beast\" Monster Cards as possible from your Spell & Trap Zones. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement : vous pouvez Invoquer Spécialement autant de Cartes Monstre \"Bête Cristalline\" que possible depuis vos Zones Magie & Piège. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 32710364
+      }
+    },
+    {
+      "id": 32933942,
+      "set_number": "FOTB-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Amethyst Cat",
+        "fr": "Bête Cristalline : Chat d'Améthyste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "This card can attack your opponent directly, but when it uses this effect, any Battle Damage it inflicts to your opponent is halved. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Cette carte peut attaquer directement votre adversaire, mais lorsqu'elle utilise cet effet, les dommages de combat qu'elle inflige à votre adversaire sont divisés par deux. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 32933942
+      }
+    },
+    {
+      "id": 68215963,
+      "set_number": "FOTB-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Emerald Tortoise",
+        "fr": "Bête Cristalline : Tortue d'Émeraude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 600,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn: You can target 1 monster you control that attacked this turn; change that target to Defense Position. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre que vous contrôlez qui a attaqué ce tour ; changez la cible en Position de Défense. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 68215963
+      }
+    },
+    {
+      "id": 95600067,
+      "set_number": "FOTB-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Crystal Beast Topaz Tiger",
+        "fr": "Bête Cristalline : Tigre de Topaze"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks an opponent's monster, it gains 400 ATK during the Damage Step only. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Si cette carte attaque un monstre de l'adversaire, elle gagne 400 ATK durant la Damage Step uniquement. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 95600067
+      }
+    },
+    {
+      "id": 69937550,
+      "set_number": "FOTB-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Amber Mammoth",
+        "fr": "Bête Cristalline : Mammouth d'Ambre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "When another face-up \"Crystal Beast\" monster you control is targeted for an attack: You can make this card the attack target instead. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Lorsqu'un autre monstre \"Bête Cristalline\" que vous contrôlez est ciblé par une attaque : vous pouvez transférer la cible de l'attaque sur cette carte. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 69937550
+      }
+    },
+    {
+      "id": 21698716,
+      "set_number": "FOTB-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Cobalt Eagle",
+        "fr": "Bête Cristalline : Aigle de Cobalt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up \"Crystal Beast\" card you control; return that target to the top of the Deck. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 carte \"Bête Cristalline\" que vous contrôlez ; placez la cible au-dessus du Deck. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 21698716
+      }
+    },
+    {
+      "id": 7093411,
+      "set_number": "FOTB-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Crystal Beast Sapphire Pegasus",
+        "fr": "Bête Cristalline : Pégase de Saphir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Summoned: You can place 1 \"Crystal Beast\" monster from your hand, Deck, or GY, face-up in your Spell & Trap Zone as a Continuous Spell. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY.",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez placer 1 monstre \"Bête Cristalline\" depuis votre main, Deck ou Cimetière, face recto dans votre Zone Magie & Piège comme Magie Continue. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 7093411
+      }
+    },
+    {
+      "id": 32543380,
+      "set_number": "FOTB-EN008",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Volcanic Doomfire",
+        "fr": "Feu Grégois Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 8,
+      "atk": 3000,
+      "def": 1800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by sending a face-up \"Tri-Blaze Accelerator\" you control to the Graveyard. During your opponent's Battle Phase, your opponent must attack this monster with any Attack Position monsters they control. When this card destroys a monster and sends it to the Graveyard, destroy all monsters your opponent controls and inflict 500 damage to your opponent for each monster destroyed by this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en envoyant 1 \"Accélérateur Tri-Flammes\" que vous contrôlez au Cimetière. Durant la Battle Phase de votre adversaire, les monstres en Position d'Attaque contrôlés par votre adversaire doivent attaquer cette carte, si possible. Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : détruisez autant de monstres contrôlés par votre adversaire que possible, et si vous le faites, infligez 500 points de dommages à votre adversaire pour chaque monstre détruit par cet effet."
+      },
+      "image": {
+        "id": 32543380
+      }
+    },
+    {
+      "id": 33365932,
+      "set_number": "FOTB-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Volcanic Shell",
+        "fr": "Obus Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 1,
+      "atk": 100,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can pay 500 LP; add 1 \"Volcanic Shell\" from your Deck to your hand. This card must be in the GY to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez payer 500 LP ; ajoutez 1 \"Obus Volcanique\" depuis votre Deck à votre main. Cette carte doit être dans le Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 33365932
+      }
+    },
+    {
+      "id": 69750546,
+      "set_number": "FOTB-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Volcanic Scattershot",
+        "fr": "Cartouche de Chasse Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 2,
+      "atk": 500,
+      "def": 0,
+      "text": {
+        "en": "If this card is sent to the Graveyard: Inflict 500 damage to your opponent. If this card is sent to the Graveyard by the effect of a \"Blaze Accelerator\" card: You can send 2 \"Volcanic Scattershots\" from your hand and/or Deck to the Graveyard; destroy all monsters your opponent controls.",
+        "fr": "Si cette carte est envoyée au Cimetière : infligez 500 points de dommages à votre adversaire. Si cette carte est envoyée au Cimetière par l'effet d'une carte \"Accélérateur de Flammes\" : vous pouvez envoyer au Cimetière 2 \"Cartouche de Chasse Volcanique\" depuis votre main et/ou Deck ; détruisez tous les monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 69750546
+      }
+    },
+    {
+      "id": 81020140,
+      "set_number": "FOTB-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Volcanic Blaster",
+        "fr": "Blaster Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "When this card is destroyed and sent to the Graveyard by battle, you can place 1 \"Volcanic\" monster in your Deck on top of your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez placer 1 monstre \"Volcanique\" depuis votre Deck au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 81020140
+      }
+    },
+    {
+      "id": 17415895,
+      "set_number": "FOTB-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Volcanic Slicer",
+        "fr": "Trancheur Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, you can inflict 500 damage to your opponent. If you activate this effect, this card cannot attack during this turn.",
+        "fr": "Une fois par tour, vous pouvez infliger 500 points de dommages à votre adversaire. Si vous activez cet effet, cette carte ne peut pas attaquer durant ce tour."
+      },
+      "image": {
+        "id": 17415895
+      }
+    },
+    {
+      "id": 54514594,
+      "set_number": "FOTB-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Volcanic Hammerer",
+        "fr": "Marteleur Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 5,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, you can inflict damage to your opponent equal to the number of \"Volcanic\" monsters in your Graveyard x 200. If you activate this effect, this card cannot attack during this turn.",
+        "fr": "Une fois par tour, durant votre Main Phase : vous pouvez infliger des dommages à votre adversaire égaux au nombre de monstres \"Volcanique\" dans votre Cimetière x 200. Cette carte ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 54514594
+      }
+    },
+    {
+      "id": 80908502,
+      "set_number": "FOTB-EN014",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Captain Gold",
+        "fr": "Capitaine Doré, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"Skyscraper\" from your Deck to your hand. If \"Skyscraper\" is not face-up on the field, destroy this card.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière pour ajouter à votre main 1 \"Gratte-Ciel\" de votre Deck. Si cette carte est sur le Terrain et que \"Gratte-Ciel\" n'y est pas, détruisez cette carte."
+      },
+      "image": {
+        "id": 80908502
+      }
+    },
+    {
+      "id": 17393207,
+      "set_number": "FOTB-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Gravekeeper's Commandant",
+        "fr": "Commandant des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"Necrovalley\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Vallée Mortuaire\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 17393207
+      }
+    },
+    {
+      "id": 43797906,
+      "set_number": "FOTB-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Warrior of Atlantis",
+        "fr": "Guerrier de l'Atlantide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"A Legendary Ocean\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Océan Légendaire\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 43797906
+      }
+    },
+    {
+      "id": 80186010,
+      "set_number": "FOTB-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Destroyersaurus",
+        "fr": "Destructosaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1800,
+      "def": 1100,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"Jurassic World\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Monde Jurassique\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 80186010
+      }
+    },
+    {
+      "id": 12171659,
+      "set_number": "FOTB-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Zeradias, Herald of Heaven",
+        "fr": "Zéradias, Héraut du Paradis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can discard this card to the GY; add 1 \"The Sanctuary in the Sky\" from your Deck to your hand. If \"The Sanctuary in the Sky\" is not on the field, destroy this card.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Le Sanctuaire Céleste\" depuis votre Deck à votre main. Si \"Le Sanctuaire Céleste\" n'est pas sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 12171659
+      }
+    },
+    {
+      "id": 48675364,
+      "set_number": "FOTB-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Archfiend General",
+        "fr": "Général Archdémon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can discard this card to the Graveyard to add 1 \"Pandemonium\" from your Deck to your hand. If this card is on the field but \"Pandemonium\" is not on the field, destroy this card.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière pour ajouter à votre main 1 \"Pandémonium\" de votre Deck. Si cette carte est sur le Terrain mais si \"Pandémonium\" n'y est pas, détruisez cette carte."
+      },
+      "image": {
+        "id": 48675364
+      }
+    },
+    {
+      "id": 75064463,
+      "set_number": "FOTB-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Harpie Queen",
+        "fr": "Reine Harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "This card's name becomes \"Harpie Lady\" while on the field or in the GY. You can discard this card to the GY; add 1 \"Harpies' Hunting Ground\" from your Deck to your hand.",
+        "fr": "Le nom de cette carte devient \"Dame Harpie\" tant qu'elle est sur le Terrain ou dans le Cimetière. Vous pouvez défausser cette carte au Cimetière ; ajoutez 1 \"Terrain de Chasse des Harpies\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 75064463
+      }
+    },
+    {
+      "id": 11458071,
+      "set_number": "FOTB-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sky Scourge Enrise",
+        "fr": "Djinn Céleste Enrise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by removing from play 3 LIGHT Fairy-Type monsters and 1 DARK Fiend monster in your Graveyard. Once per turn, you can remove from play 1 face-up monster on the field. If you activate this effect, this card cannot attack during this turn.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale excepté en retirant du jeu 3 monstres LUMIÈRE de Type Elfe et 1 monstre TÉNÈBRES de Type Démon de votre Cimetière. Une fois par tour, vous pouvez retirer du jeu 1 monstre face recto sur le Terrain. Si vous activez cet effet, cette carte ne peut pas attaquer durant ce tour."
+      },
+      "image": {
+        "id": 11458071
+      }
+    },
+    {
+      "id": 48453776,
+      "set_number": "FOTB-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sky Scourge Norleras",
+        "fr": "Djinn Céleste Norleras"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by removing from play 1 LIGHT Fairy-Type monster and 3 DARK Fiend-Type monsters in your Graveyard. You can pay 1000 Life Points to send all cards on the field and in both players' hands to the Graveyard, then you draw 1 card.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale excepté en retirant du jeu 1 monstre LUMIÈRE de Type Elfe et 3 monstres TÉNÈBRES de Type Démon de votre Cimetière. Vous pouvez payer 1000 Life Points pour envoyer au Cimetière toutes les cartes sur le Terrain et dans la main de chaque joueur, puis vous piochez 1 carte."
+      },
+      "image": {
+        "id": 48453776
+      }
+    },
+    {
+      "id": 74841885,
+      "set_number": "FOTB-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sky Scourge Invicil",
+        "fr": "Djinn Céleste Invicil"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2200,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Special Summoned. If you Tribute Summon this card by Tributing 1 of the following monsters, this card gets the appropriate effect:\n● LIGHT Fairy-Type monster: Negate the effects of all Spell Cards.\n● DARK Fiend-Type monster: Negate the effects of all Trap Cards.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Si vous faites l'Invocation Sacrifice de cette carte en Sacrifiant 1 des monstres suivants, cette carte obtient l'effet approprié :\n ● Monstre LUMIÈRE de Type Elfe : Annulez les effets de toutes les Cartes Magie.\n ● Monstre TÉNÈBRES de Type Démon : Annulez les effets de toutes les Cartes Piège."
+      },
+      "image": {
+        "id": 74841885
+      }
+    },
+    {
+      "id": 10236520,
+      "set_number": "FOTB-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Goe Goe the Gallant Ninja",
+        "fr": "Goe Goe, le Ninja Courageux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1000,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent: Your opponent must discard 2 random cards. Your opponent must have at least 5 cards in their hand for you to activate and to resolve this effect.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : votre adversaire doit défausser 2 cartes au hasard. Votre adversaire doit avoir min. 5 cartes dans sa main pour résoudre et activer cet effet."
+      },
+      "image": {
+        "id": 10236520
+      }
+    },
+    {
+      "id": 47731128,
+      "set_number": "FOTB-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Mei-Kou, Master of Barriers",
+        "fr": "Mei-Kou, Maître des Barrières"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 600,
+      "text": {
+        "en": "You can Tribute this card, then target 1 face-up Continuous Spell or Continuous Trap Card on the field; destroy that target.",
+        "fr": "Vous pouvez Sacrifier cette carte pour détruire 1 Carte Magie Continue ou Piège Continu face recto sur le Terrain."
+      },
+      "image": {
+        "id": 47731128
+      }
+    },
+    {
+      "id": 73125233,
+      "set_number": "FOTB-EN026",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Raiza the Storm Monarch",
+        "fr": "Raiza, le Monarque de la Tempête"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tribute Summoned: Target 1 card on the field; place that target on the top of the Deck.",
+        "fr": "Si cette carte est Invoquée par Sacrifice : ciblez 1 carte sur le Terrain ; placez la cible au-dessus du Deck."
+      },
+      "image": {
+        "id": 73125233
+      }
+    },
+    {
+      "id": 114932,
+      "set_number": "FOTB-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Seismic Crasher",
+        "fr": "Fracasseur Sismique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1400,
+      "def": 300,
+      "text": {
+        "en": "Twice per turn, you can send 1 face-up Continuous Spell or Continuous Trap Card you control to the Graveyard to inflict 500 damage to your opponent.",
+        "fr": "Deux fois par tour, vous pouvez envoyer au Cimetière 1 Carte Magie Continue ou Piège Continu face recto que vous contrôlez pour infliger 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 114932
+      }
+    },
+    {
+      "id": 46508640,
+      "set_number": "FOTB-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Dweller in the Depths",
+        "fr": "Résident des Profondeurs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1500,
+      "def": 700,
+      "text": {
+        "en": "Gains 300 ATK for each Continuous Spell in your Spell & Trap Zone.",
+        "fr": "Gagne 300 ATK pour chaque Magie Continue dans votre Zone Magie & Piège."
+      },
+      "image": {
+        "id": 46508640
+      }
+    },
+    {
+      "id": 72903645,
+      "set_number": "FOTB-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Magna-Slash Dragon",
+        "fr": "Dragon Tranche Magma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "You can send 1 face-up Continuous Spell Card you control to the Graveyard to destroy 1 Spell or Trap Card your opponent controls.",
+        "fr": "Vous pouvez envoyer au Cimetière 1 Carte Magie Continue face recto que vous contrôlez pour détruire 1 Carte Magie ou Piège contrôlée par votre adversaire."
+      },
+      "image": {
+        "id": 72903645
+      }
+    },
+    {
+      "id": 9391354,
+      "set_number": "FOTB-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Gravi-Crush Dragon",
+        "fr": "Dragon Gravibroyeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "You can send 1 face-up Continuous Spell Card you control to the Graveyard, then target 1 monster your opponent controls; destroy that target.",
+        "fr": "Vous pouvez envoyer au cimetière 1 Carte Magie Continue face recto que vous contrôlez pour détruire 1 monstre contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 9391354
+      }
+    },
+    {
+      "id": 95026693,
+      "set_number": "FOTB-EN031",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul of Fire",
+        "fr": "Âme de Feu"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Your opponent draws 1 card. Select 1 Pyro-Type monster from your Deck and remove it from play. Inflict damage to your opponent equal to half the ATK of the removed monster. If you activate this card, you cannot declare an attack this turn.",
+        "fr": "Votre adversaire pioche 1 carte. Sélectionnez 1 monstre de Type Pyro de votre Deck et retirez-le du jeu. Infligez à votre adversaire des dommages égaux à la moitié de l'ATK du monstre retiré du jeu. Si vous activez cette carte, vous ne pouvez pas déclarer d'attaque ce tour."
+      },
+      "image": {
+        "id": 95026693
+      }
+    },
+    {
+      "id": 95326659,
+      "set_number": "FOTB-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beacon",
+        "fr": "Balise de Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Crystal Beast\" monster from your Deck. You must have 2 or more \"Crystal Beast\" cards in your Spell & Trap Card Zone to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement 1 monstre \"Bête Cristalline\" depuis votre Deck. Vous devez avoir min. 2 cartes \"Bête Cristalline\" dans votre Zone Magie & Piège pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 95326659
+      }
+    },
+    {
+      "id": 60876124,
+      "set_number": "FOTB-EN033",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Rare Value",
+        "fr": "Grande Valeur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control 2 or more \"Crystal Beast\" cards in your Spell & Trap Zone: Your opponent chooses 1 \"Crystal Beast\" card in your Spell & Trap Zone, you send it to the GY, and if you do, you draw 2 cards.",
+        "fr": "Si vous contrôlez min. 2 cartes \"Bête Cristalline\" dans votre Zone Magie & Piège : votre adversaire choisit 1 carte \"Bête Cristalline\" dans votre Zone Magie & Piège, vous l'envoyez au Cimetière, et si vous le faites, vous piochez 2 cartes."
+      },
+      "image": {
+        "id": 60876124
+      }
+    },
+    {
+      "id": 35486099,
+      "set_number": "FOTB-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Blessing",
+        "fr": "Bénédiction du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target up to 2 \"Crystal Beast\" monsters in your Graveyard; place those targets face-up in your Spell & Trap Card Zone as Continuous Spell Cards.",
+        "fr": "Ciblez max. 2 monstres \"Bête Cristalline\" dans votre Cimetière ; placez les cibles face recto dans votre Zone Magie & Piège comme Magies Continues."
+      },
+      "image": {
+        "id": 35486099
+      }
+    },
+    {
+      "id": 72881007,
+      "set_number": "FOTB-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Abundance",
+        "fr": "Abondance du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 4 \"Crystal Beast\" cards from your Spell & Trap Card Zone to the Graveyard; send all cards on the field to the Graveyard, then Special Summon as many \"Crystal Beast\" monsters as possible from your Graveyard, up to the number of cards your opponent controlled that were sent to the Graveyard by this card's effect.",
+        "fr": "Envoyez 4 cartes \"Bête Cristalline\" depuis votre Zone Magie & Piège au Cimetière ; envoyez autant de cartes sur le Terrain que possible au Cimetière, puis Invoquez Spécialement autant de monstres \"Bête Cristalline\" que possible depuis votre Cimetière, inférieur ou égal au nombre de cartes envoyées depuis le Terrain de votre adversaire au Cimetière par l'effet de cette carte."
+      },
+      "image": {
+        "id": 72881007
+      }
+    },
+    {
+      "id": 8275702,
+      "set_number": "FOTB-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Promise",
+        "fr": "Promesse du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Crystal Beast\" card in your Spell & Trap Card Zone; Special Summon that target.",
+        "fr": "Ciblez 1 carte \"Bête Cristalline\" dans votre Zone Magie & Piège ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 8275702
+      }
+    },
+    {
+      "id": 34664411,
+      "set_number": "FOTB-EN037",
+      "rarity": "rare",
+      "name": {
+        "en": "Lucky Iron Axe",
+        "fr": "Hache de Fer Porte-Bonheur"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK. If this face-up card you control is destroyed by your opponent's card effect and sent to your Graveyard: Draw 1 card.",
+        "fr": "Le monstre équipé gagne 500 ATK. Si cette carte face recto que vous contrôlez est détruite par un effet de carte de votre adversaire et envoyée à votre Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 34664411
+      }
+    },
+    {
+      "id": 61068510,
+      "set_number": "FOTB-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Tornado",
+        "fr": "Tornade"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only when there are 3 or more cards in your opponent's Spell & Trap Card Zone. Destroy 1 card in your opponent's Spell & Trap Card Zone.",
+        "fr": "Activable uniquement lorsqu'il y a 3 cartes ou plus dans la Zone Carte Magie & Piège de votre adversaire. Détruisez 1 carte dans la Zone Carte Magie & Piège de votre adversaire."
+      },
+      "image": {
+        "id": 61068510
+      }
+    },
+    {
+      "id": 68815401,
+      "set_number": "FOTB-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Wild Fire",
+        "fr": "Feu Sauvage"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Pay 500 Life Points. Destroy a face-up \"Blaze Accelerator\" card you control and destroy all monsters on the field. Then, Special Summon 1 \"Wild Fire Token\" (Pyro-Type/FIRE/Level 3/ATK 1000/DEF 1000) in Attack Position. Also, you cannot declare an attack this turn.",
+        "fr": "Payez 500 LP ; détruisez toutes les cartes \"Accélérateur de Flammes\" que vous contrôlez, et si vous le faites, détruisez autant de monstres sur le Terrain que possible, puis, Invoquez Spécialement 1 \"Jeton Feu Sauvage\" (Pyro/FEU/Niveau 3/ATK 1000/DEF 1000) en Position d'Attaque. Vos monstres ne peuvent pas attaquer le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68815401
+      }
+    },
+    {
+      "id": 69537999,
+      "set_number": "FOTB-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Blaze Accelerator",
+        "fr": "Accélérateur de Flammes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You can target 1 monster your opponent controls; send 1 Pyro-Type monster with 500 or less ATK from your hand to the Graveyard, and if you do, destroy that target. You cannot declare an attack during the turn you activate this effect.",
+        "fr": "Vous pouvez cibler 1 monstre contrôlé par votre adversaire ; envoyez 1 monstre Pyro avec max. 500 ATK depuis votre main au Cimetière, et si vous le faites, détruisez la cible. Vos monstres ne peuvent pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 69537999
+      }
+    },
+    {
+      "id": 21420702,
+      "set_number": "FOTB-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Tri-Blaze Accelerator",
+        "fr": "Accélérateur Tri-Flammes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate only by sending 1 face-up \"Blaze Accelerator\" on your side of the field to the Graveyard. You can send 1 Pyro-Type monster from your hand to the Graveyard to destroy 1 monster your opponent controls and inflict 500 damage to your opponent, but you cannot declare an attack during this turn if you do.",
+        "fr": "(Cette carte est toujours aussi traitée comme une carte \"Accélérateur de Flammes\".)\nActivez cette carte en envoyant 1 \"Accélérateur de Flammes\" face recto que vous contrôlez au Cimetière. Durant votre Main Phase : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; envoyez 1 monstre Pyro depuis votre main au Cimetière, et si vous le faites, détruisez la cible, et si vous faites ça, infligez 500 points de dommages à votre adversaire. Vos monstres ne peuvent pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 21420702
+      }
+    },
+    {
+      "id": 7153114,
+      "set_number": "FOTB-EN042",
+      "rarity": "common",
+      "name": {
+        "en": "Field Barrier",
+        "fr": "Barrière de Terrain"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Field Spell Cards on the field cannot be destroyed. Neither player can activate a new Field Spell Card. You can only control 1 \"Field Barrier\".",
+        "fr": "Les Magies de Terrain sur le Terrain ne peuvent pas être détruites. Aucun joueur ne peut activer de nouvelles Cartes Magie de Terrain. Vous ne pouvez contrôler qu'1 \"Barrière de Terrain\"."
+      },
+      "image": {
+        "id": 7153114
+      }
+    },
+    {
+      "id": 34541863,
+      "set_number": "FOTB-EN043",
+      "rarity": "common",
+      "name": {
+        "en": "\"A\" Cell Breeding Device",
+        "fr": "Incubateur Cellule \"A\""
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During each of your Standby Phases, put 1 A-Counter on 1 face-up monster your opponent controls.",
+        "fr": "Durant chacune de vos Standby Phases, mettez un Compteur-A sur 1 monstre face recto contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 34541863
+      }
+    },
+    {
+      "id": 60946968,
+      "set_number": "FOTB-EN044",
+      "rarity": "common",
+      "name": {
+        "en": "Otherworld - The \"A\" Zone",
+        "fr": "La Zone \"A\" - Autre Monde"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If your opponent's monster battles an \"Alien\" monster you control, the opponent's monster loses 300 ATK and DEF during damage calculation only.",
+        "fr": "Si un monstre de votre adversaire combat un monstre \"Alien\" que vous contrôlez, le monstre adverse perd 300 points d'ATK et de DEF durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 60946968
+      }
+    },
+    {
+      "id": 34487429,
+      "set_number": "FOTB-EN045",
+      "rarity": "rare",
+      "name": {
+        "en": "Ancient City - Rainbow Ruins",
+        "fr": "Ruines Arc-en-ciel, la Cité Ancienne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "You must have this many \"Crystal Beast\" cards in your Spell & Trap Card Zone to activate and to resolve these effects. ● 1+: This card cannot be destroyed by card effects. ● 2+: Once per turn (including the opponent's) you can halve the Battle Damage you take. ● 3+: During either player's turn, when a Spell/Trap Card is activated: You can send 1 \"Crystal Beast\" monster you control to the Graveyard; negate the activation, and if you do, destroy it. ● 4+: Once per turn, during your Main Phase: You can draw 1 card. ● 5: Once per turn, during your Main Phase: You can target 1 \"Crystal Beast\" card in your Spell & Trap Card Zone; Special Summon that target.",
+        "fr": "Vous devez avoir autant de cartes \"Bête Cristalline\" dans votre Zone Magie & Piège pour activer et résoudre ces effets.\n●1+ : Cette carte ne peut pas être détruite par des effets de carte.\n●2+ : Une fois par tour (celui de l'adversaire inclus), vous pouvez diviser par deux les dommages de combat que vous recevez.\n●3+ : Lorsqu'une Carte Magie/Piège est activée : vous pouvez envoyer 1 monstre \"Bête Cristalline\" que vous contrôlez au Cimetière ; annulez l'activation, et si vous le faites, détruisez-le.\n●4+ : Une fois par tour, durant votre Main Phase : vous pouvez piocher 1 carte.\n●5 : Une fois par tour, durant votre Main Phase : vous pouvez cibler 1 carte \"Bête Cristalline\" dans votre Zone Magie & Piège ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 34487429
+      }
+    },
+    {
+      "id": 96148285,
+      "set_number": "FOTB-EN046",
+      "rarity": "rare",
+      "name": {
+        "en": "Triggered Summon",
+        "fr": "Invocation Déclenchée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a monster is Special Summoned to your opponent's side of the field. Each player can Special Summon 1 Level 4 or lower monster from their hand.",
+        "fr": "Activable uniquement lorsqu'un monstre est Invoqué Spécialement sur le Terrain de votre adversaire. Chaque joueur peut Invoquer Spécialement 1 monstre de Niveau 4 ou moins depuis sa main."
+      },
+      "image": {
+        "id": 96148285
+      }
+    },
+    {
+      "id": 97970833,
+      "set_number": "FOTB-EN047",
+      "rarity": "common",
+      "name": {
+        "en": "Last Resort",
+        "fr": "En Dernier Recours"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent's monster declares an attack. You can select 1 \"Ancient City - Rainbow Ruins\" from your Deck and activate it. If your opponent had an active Field Spell Card when this card was activated, they can draw 1 card.",
+        "fr": "Activable uniquement lorsque votre adversaire déclare une attaque. Vous pouvez sélectionner 1 \"Ruines Arc-en-ciel, la Cité Ancienne\" depuis votre Deck et l'activer. Si votre adversaire avait une Carte Magie de Terrain active lorsque cette carte a été activée, il peut piocher 1 carte."
+      },
+      "image": {
+        "id": 97970833
+      }
+    },
+    {
+      "id": 96331676,
+      "set_number": "FOTB-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Raigeki",
+        "fr": "Cristal Raigeki"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send 1 \"Crystal Beast\" card from your Spell & Trap Card Zone to the Graveyard to target 1 card your opponent controls; destroy that target.",
+        "fr": "Envoyez 1 carte \"Bête Cristalline\" depuis votre Zone Magie & Piège au Cimetière, puis ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 96331676
+      }
+    },
+    {
+      "id": 33725271,
+      "set_number": "FOTB-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Volcanic Recharge",
+        "fr": "Recharge Volcanique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Return up to 3 \"Volcanic\" Monster Cards from your Graveyard to your Deck.",
+        "fr": "Retournez dans votre Deck jusqu'à 3 monstres \"Volcanique\" depuis votre Cimetière."
+      },
+      "image": {
+        "id": 33725271
+      }
+    },
+    {
+      "id": 69724380,
+      "set_number": "FOTB-EN050",
+      "rarity": "common",
+      "name": {
+        "en": "Terrible Deal",
+        "fr": "Échange Terrible"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only by paying 1000 Life Points when your opponent activates a Spell Card. Your opponent discards 1 random card.",
+        "fr": "Activable uniquement en payant 1000 Life Points lorsque votre adversaire active une Carte Magie. Votre adversaire défausse 1 carte au hasard."
+      },
+      "image": {
+        "id": 69724380
+      }
+    },
+    {
+      "id": 96218085,
+      "set_number": "FOTB-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "Breakthrough!",
+        "fr": "Percée !"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 \"Six Samurai\" monster you control. If the selected monster destroys an opponent's monster by battle, \"Great Shogun Shien\" and all \"Six Samurai\" monsters you control can attack your opponent directly during the Battle Phase of this turn.",
+        "fr": "Sélectionnez 1 monstre \"Six Samouraïs\" que vous contrôlez. Si le monstre sélectionné détruit un monstre de l'adversaire au combat, \"Grand Shogun Shien\" et tous les monstres \"Six Samouraïs\" que vous contrôlez peuvent attaquer directement votre adversaire durant la Battle Phase de ce tour."
+      },
+      "image": {
+        "id": 96218085
+      }
+    },
+    {
+      "id": 32603633,
+      "set_number": "FOTB-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Backs to the Wall",
+        "fr": "Dos au Mur"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay LP so that you only have 100 left; Special Summon as many \"Six Samurai\" monsters with different names from your GY as possible. You cannot Special Summon a monster with the same name as a monster you already control.",
+        "fr": "Payez des LP jusqu'à n'en avoir plus que 100 ; Invoquez Spécialement autant de monstres \"Six Samouraïs\" de noms différents depuis votre Cimetière que possible. Vous ne pouvez pas Invoquer Spécialement de monstres du même nom qu'un monstre que vous contrôlez déjà."
+      },
+      "image": {
+        "id": 32603633
+      }
+    },
+    {
+      "id": 69091732,
+      "set_number": "FOTB-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Introduction to Gallantry",
+        "fr": "Introduction à la Bravoure"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent has 5 or more cards in their hand. Your opponent discards 1 random card.",
+        "fr": "Activable uniquement lorsque votre adversaire a 5 cartes ou plus dans sa main. Votre adversaire défausse 1 carte au hasard."
+      },
+      "image": {
+        "id": 69091732
+      }
+    },
+    {
+      "id": 95096437,
+      "set_number": "FOTB-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Secrets of the Gallant",
+        "fr": "Les Secrets de la Bravoure"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 Normal Monster you control. When the selected monster inflicts Battle Damage to your opponent this turn, your opponent discards 2 random cards.",
+        "fr": "Sélectionnez 1 Monstre Normal que vous contrôlez. Lorsque le monstre sélectionné inflige des dommages de combat à votre adversaire ce tour, votre adversaire défausse 2 cartes au hasard."
+      },
+      "image": {
+        "id": 95096437
+      }
+    },
+    {
+      "id": 21481146,
+      "set_number": "FOTB-EN055",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Radiant Mirror Force",
+        "fr": "Force du Miroir Radieux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack while they control 3 or more Attack Position monsters: Destroy all Attack Position monsters your opponent controls.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque tant qu'il contrôle min. 3 monstres en Position d'Attaque : détruisez tous les monstres en Position d'Attaque contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 21481146
+      }
+    },
+    {
+      "id": 68875140,
+      "set_number": "FOTB-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Hard-sellin' Goblin",
+        "fr": "Vendeur Gobelin Agressif"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a monster you control inflicts Battle Damage to your opponent, return 1 card in your opponent's Spell & Trap Card Zone to its owner's hand.",
+        "fr": "À chaque fois qu'un monstre que vous contrôlez inflige des dommages de combat à votre adversaire, retournez 1 carte de la Zone Carte Magie & Piège de votre adversaire dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 68875140
+      }
+    },
+    {
+      "id": 94374859,
+      "set_number": "FOTB-EN057",
+      "rarity": "common",
+      "name": {
+        "en": "Hard-sellin' Zombie",
+        "fr": "Vendeur Zombie Agressif"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a monster you control inflicts Battle Damage to your opponent, select 1 card from your opponent's Graveyard and return it to the bottom of their Deck.",
+        "fr": "À chaque fois qu'un monstre que vous contrôlez inflige des dommages de combat à votre adversaire, sélectionnez 1 carte du Cimetière de votre adversaire et retournez-la au-dessus de son Deck."
+      },
+      "image": {
+        "id": 94374859
+      }
+    },
+    {
+      "id": 21768554,
+      "set_number": "FOTB-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Mass Hypnosis",
+        "fr": "Hypnose de Masse"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate only while you control an \"Alien\" monster. Select and take control of up to 3 of your opponent's monsters that each have an A-Counter(s) on them. This card is destroyed during the End Phase of the turn it is activated.",
+        "fr": "Activable uniquement lorsque vous contrôlez un monstre \"Alien\". Sélectionnez et prenez le contrôle d'un maximum de 3 monstres de votre adversaire avec des Compteurs-A sur eux. Cette carte est détruite durant la End Phase du tour où elle est activée."
+      },
+      "image": {
+        "id": 21768554
+      }
+    },
+    {
+      "id": 57753602,
+      "set_number": "FOTB-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Gem Flash Energy",
+        "fr": "Énergie Flash de la Gemme"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During each of your Standby Phases, inflict damage to your opponent equal to the number of face-up Continuous Spell Cards on the field x 300.",
+        "fr": "Durant chacune de vos Standby Phases, infligez des dommages à votre adversaire égaux au nombre de Cartes Magie Continue face recto sur le Terrain x 300."
+      },
+      "image": {
+        "id": 57753602
+      }
+    },
+    {
+      "id": 94804055,
+      "set_number": "FOTB-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Firewall",
+        "fr": "Mur de Feu"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When your opponent declares a direct attack, you can negate that monster's attack by removing from play 1 Pyro-Type monster in your Graveyard. Pay 500 Life Points during each of your Standby Phases. If you do not, destroy this card.",
+        "fr": "Lorsque votre adversaire déclare une attaque directe : vous pouvez bannir 1 monstre Pyro dans votre Cimetière ; annulez l'attaque. Une fois par tour, durant votre Standby Phase, payez 500 LP ou détruisez cette carte."
+      },
+      "image": {
+        "id": 94804055
+      }
+    },
+    {
+      "id": 29424328,
+      "set_number": "FOTB-EN061",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Diabolos, King of the Abyss",
+        "fr": "Diabolos, Roi des Abysses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Special Summoned. If you Tribute Summon this card, the Tributes must be DARK. Cannot be Tributed by card effects while face-up on the field. Once per turn, during your opponent's Draw Phase, before their normal draw: Look at the top card of your opponent's Deck, and if you do, place that card on either the top or bottom of their Deck.",
+        "fr": "Non Invocable Spécialement. Si vous Invoquez par Sacrifice cette carte, les Sacrifices doivent être TÉNÈBRES. Non Sacrifiable par des effets de carte tant qu'elle est face recto sur le Terrain. Une fois par tour, durant la Draw Phase de votre adversaire, avant sa pioche normale : regardez la carte du dessus du Deck de votre adversaire, et si vous le faites, placez la carte soit au-dessus soit au-dessous de son Deck."
+      },
+      "image": {
+        "id": 29424328
+      }
+    },
+    {
+      "id": 55818463,
+      "set_number": "FOTB-EN062",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Lich Lord, King of the Underworld",
+        "fr": "Seigneur Liche, Roi des Enfers"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "If you Tribute Summon this card, the Tribute must be DARK. If this card is Tributed by a card effect and sent to the GY: Add this card from your GY to your hand.",
+        "fr": "Si vous Invoquez par Sacrifice cette carte, le Sacrifice doit être TÉNÈBRES. Si cette carte est Sacrifiée par un effet de carte et envoyée au Cimetière : ajoutez cette carte depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 55818463
+      }
+    },
+    {
+      "id": 82213171,
+      "set_number": "FOTB-EN063",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Prometheus, King of the Shadows",
+        "fr": "Prométhée, Roi des Ombres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned: Banish 1 or more DARK monsters from your GY, and if you do, this card gains 400 ATK for each, until the end of this turn.",
+        "fr": "Si cette carte est Invoquée Normalement : bannissez min. 1 monstre TÉNÈBRES depuis votre Cimetière, et si vous le faites, cette carte gagne 400 ATK pour chacun d'eux jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 82213171
+      }
+    },
+    {
+      "id": 28601770,
+      "set_number": "FOTB-EN064",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mist Archfiend",
+        "fr": "Archdémon de la Brume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2400,
+      "def": 0,
+      "text": {
+        "en": "You can Normal Summon this card without Tributing. Once per turn, during the End Phase, if this card was Summoned this way: Destroy this card, and if you do, take 1000 damage.",
+        "fr": "Vous pouvez Invoquer Normalement cette carte sans Sacrifice. Une fois par tour, durant la End Phase, si cette carte a été Invoquée de cette façon : détruisez cette carte, et si vous le faites, recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 28601770
+      }
+    },
+    {
+      "id": 55696885,
+      "set_number": "FOTB-EN065",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Plague Wolf",
+        "fr": "Loup de la Peste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can make this card's ATK become double its original ATK until the end of this turn. Once per turn, during the End Phase, if this effect was activated: Destroy this card.",
+        "fr": "Une fois par tour : jusqu'à la fin de ce tour, vous pouvez faire devenir l'ATK de cette carte le double de son ATK d'origine. Une fois par tour, durant la End Phase, si cet effet a été activé : détruisez cette carte."
+      },
+      "image": {
+        "id": 55696885
+      }
+    },
+    {
+      "id": 81191584,
+      "set_number": "FOTB-EN066",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Recurring Nightmare",
+        "fr": "Cauchemar Récurrent"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 DARK monsters with 0 DEF in your GY; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres TÉNÈBRES avec 0 DEF dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 81191584
+      }
+    },
+    {
+      "id": 17589298,
+      "set_number": "FOTB-EN067",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Sword of Dark Rites",
+        "fr": "Épée des Rites Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a DARK monster. It gains 400 ATK. When the equipped monster is Tributed and this card is sent to the Graveyard, return this card to your hand.",
+        "fr": "Équipable uniquement à un monstre TÉNÈBRES. Il gagne 400 ATK. Lorsque le monstre équipé est Sacrifié et cette carte est envoyée au Cimetière, renvoyez cette carte à votre main."
+      },
+      "image": {
+        "id": 17589298
+      }
+    },
+    {
+      "id": 54974237,
+      "set_number": "FOTB-EN068",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Eradicator Epidemic Virus",
+        "fr": "Virus Épidémique d'Éradication"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 2500 or more ATK, and declare 1 type of card (Spell or Trap); look at your opponent's hand, all Spells/Traps they control, and all cards they draw until the end of their 3rd turn after this card's activation, and destroy all cards of that declared type.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec min. 2500 ATK, et déclarez 1 type de carte (Magie ou Piège) ; regardez la main de votre adversaire, tous les Magies/Pièges qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après activation de cette carte, et détruisez toutes les cartes du type déclaré."
+      },
+      "image": {
+        "id": 54974237
+      }
+    }
+  ]
+}

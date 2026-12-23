@@ -686,6 +686,8 @@ public final class EffectParts {
         /** « si cette carte devait être détruite » : un monstre qui passe le filtre est détruit à sa place (The Six Samurai - Zanji) */
         DESTROYS_INSTEAD_OF_SELF,
         /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
+        /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
+        CANNOT_BE_TRIBUTED_BY_EFFECTS,
         PLACED_AS_SPELL_WHEN_DESTROYED
     }
 

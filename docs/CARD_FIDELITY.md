@@ -1239,3 +1239,21 @@ control ».
 - Zone Eater : le compte à rebours part à la déclaration d'attaque, même si l'attaque est annulée ensuite.
 - Victory Dragon : « gagne le Match » n'a pas d'effet (un duel du mod se joue seul).
 - Green Gadget et Zanji : « Red Gadget » et les autres « Six Samurai » ne sont pas encore dans le mod.
+
+### Force of the Breaker (FOTB, Sneak Peek, Special Edition)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Monstre mis en Magie Continue (main, Deck, Cimetière, Terrain) | `ctx.placeAsSpell` ; prédicats `FotbScripts.continuousSpell` / `continuous` | Sapphire Pegasus, Crystal Blessing |
+| Activer une Magie de Terrain depuis le Deck | `ctx.activateFieldSpell` | Last Resort |
+| Dommages de combat divisés par deux pour ce combat | `ctx.halveBattleDamage` | Ancient City - Rainbow Ruins |
+| Ne peut pas être Sacrifié par un effet | `CANNOT_BE_TRIBUTED_BY_EFFECTS` | Diabolos, King of the Abyss |
+| « A été Sacrifié » (par un effet seulement, ou de toute façon) | `ctx.tributedThisTurn` | Lich Lord, Sword of Dark Rites |
+| Invoqué en envoyant une Magie du Terrain | `sendingEachProcedure` | Volcanic Doomfire |
+| Envoyé par « Blaze Accelerator » | compteur `blazed` posé par l'Accélérateur | Volcanic Scattershot |
+
+Écarts ouverts :
+
+- Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
+- Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
+

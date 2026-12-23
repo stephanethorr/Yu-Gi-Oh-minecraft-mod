@@ -323,6 +323,20 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes de Force of the Breaker, avec de quoi les activer. */
+    @Test
+    void randomPlayersWithFotbCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.fotb.FotbScripts.SCRIPTED);
+        for (String helper : List.of("Crystal Beast Ruby Carbuncle", "Crystal Beacon", "Volcanic Shell", "Solemn Judgment", "Mystical Space Typhoon",
+                "The Six Samurai - Zanji", "Alien Grey", "Cyber Dragon")) all.add(RealDuel.card(helper).id());
+        run(Integer.getInteger("ygocraft.fuzz.fotb", 150), 1_004_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {
