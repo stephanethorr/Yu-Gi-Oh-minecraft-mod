@@ -46,5 +46,6 @@ public final class SpecialScripts {
         SpecialScriptsLot05.register(r);
         SpecialScriptsLot08.register(r);
         SpecialScriptsLot02.register(r);
+        SpecialScriptsLot10.register(r);
     }
 }

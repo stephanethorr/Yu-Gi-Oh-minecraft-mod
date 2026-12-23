@@ -774,7 +774,13 @@ public final class EffectParts {
         /** règle de la carte elle-même : détruite par un effet, elle perd 2 Compteurs « shine » à la place (Realm of Light) */
         SHINE_COUNTERS_INSTEAD,
         /** les monstres concernés ne sont pas affectés par les Pièges, protection donnée par une autre carte (The Lady in Wight) */
-        UNAFFECTED_BY_TRAPS_AURA
+        UNAFFECTED_BY_TRAPS_AURA,
+        /** cartes concernées : les monstres {@link #LURED} qui attaquent doivent viser l'un d'eux (Terra Firma Gravity) */
+        LURE,
+        /** les attaquants concernés ne peuvent attaquer qu'un monstre {@link #LURE}, s'il y en a un (Terra Firma Gravity) */
+        LURED,
+        /** règle propre : la procédure bannit TOUS les monstres acceptés de son Terrain ET de son Cimetière (Evil Dragon Ananta) */
+        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "set": "LODTSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 57666212,
+      "set_number": "LODT-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kuraz the Light Monarch",
+        "fr": "Kuraz le Monarque de la Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can target up to 2 cards on the field; destroy those targets, and if you do, each player can draw 1 card for each of the cards they controlled that was destroyed by this effect. This card cannot attack during the turn it is Normal or Special Summoned.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez cibler max. 2 cartes sur le Terrain ; détruisez les cibles, et si vous le faites, chaque joueur peut piocher 1 carte pour chaque carte qu'il contrôlait détruite par cet effet. Cette carte ne peut pas attaquer durant le tour où elle a été Invoquée Normalement ou Spécialement."
+      },
+      "image": {
+        "id": 57666212
+      }
+    },
+    {
+      "id": 37383714,
+      "set_number": "LODT-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Soul Rope",
+        "fr": "Lien Spirituel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster you control is destroyed by a card effect and sent to the Graveyard (except during the Damage Step): Pay 1000 LP; Special Summon 1 Level 4 monster from your Deck.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit par un effet de carte et envoyé au Cimetière (sauf durant la Damage Step) : payez 1000 LP ; Invoquez Spécialement 1 monstre de Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 37383714
+      }
+    }
+  ]
+}

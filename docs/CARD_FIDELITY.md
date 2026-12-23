@@ -1423,3 +1423,12 @@ choix en l'envoyant au Cimetière comme coût.
 Écarts ouverts : Gyzarus n'a pas son Matériel « Bestiari » avant GLAS ; Rainbow Gravity et Golden Bamboo Sword attendent leurs
 cartes cibles ; Raging Cloudian reste activable jusqu'à la fin du tour de la destruction ; Tualatin vérifie « Terrain vide » au
 lieu des monstres présents au début de la Battle Phase.
+
+### Lot 10 (CP06, LODT Special Edition, Retro Pack, PP02)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Attaquants forcés de viser un monstre précis | `LURE` / `LURED` + `MUST_ATTACK` | Terra Firma Gravity |
+| Bannir TOUS les monstres acceptés du Terrain et du Cimetière | `PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD` | Evil Dragon Ananta |
+| « Ramené par Monster Reborn » | compteur `LobScripts.RESTORED_BY_REBORN` | Call of Darkness |
+

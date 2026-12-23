@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CP06",
+  "name": {
+    "en": "Champion Pack: Game Six"
+  },
+  "release_date": "2008-05-12",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 20,
+  "cards": "ygocraft:cards/cp06.json",
+  "boosters": [
+    "ygocraft:cp06_special"
+  ],
+  "cover_card": 39180960
+}

@@ -273,7 +273,11 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ptdnp_special", "Phantom Darkness Sneak Peek Participation Card"),
             new Bundled("ygocraft:ptdnse_special", "Phantom Darkness: Special Edition"),
             new Bundled("ygocraft:lodtp_special", "Light of Destruction Sneak Peek Participation Card"),
-            new Bundled("ygocraft:lodt_classic", "Light of Destruction"));
+            new Bundled("ygocraft:lodt_classic", "Light of Destruction"),
+            new Bundled("ygocraft:cp06_special", "Champion Pack: Game Six"),
+            new Bundled("ygocraft:lodtse_special", "Light of Destruction: Special Edition"),
+            new Bundled("ygocraft:rp01_special", "Retro Pack"),
+            new Bundled("ygocraft:pp02_special", "Premium Pack 2 (TCG)"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

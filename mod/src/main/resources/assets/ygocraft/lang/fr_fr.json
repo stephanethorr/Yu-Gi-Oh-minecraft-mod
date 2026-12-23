@@ -1008,6 +1008,7 @@
   "ygocraft.ui.action.activate.storm#small": "-1000 ATK",
   "ygocraft.ui.action.activate.storm#big": "-2000 ATK",
   "ygocraft.ui.action.activate.call": "Invoquer",
+  "ygocraft.ui.action.activate.hall": "Invoquer Fée",
   "ygocraft.select.equip_target": "Choisissez le monstre à équiper",
   "ygocraft.select.banish": "Choisissez la carte à bannir",
   "ygocraft.select.how_many": "Combien de Jetons ?",

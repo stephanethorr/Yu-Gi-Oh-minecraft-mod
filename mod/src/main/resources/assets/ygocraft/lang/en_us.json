@@ -1008,6 +1008,7 @@
   "ygocraft.ui.action.activate.storm#small": "-1000 ATK",
   "ygocraft.ui.action.activate.storm#big": "-2000 ATK",
   "ygocraft.ui.action.activate.call": "Summon",
+  "ygocraft.ui.action.activate.hall": "Summon a Fairy",
   "ygocraft.select.equip_target": "Choose the monster to equip",
   "ygocraft.select.banish": "Choose the card to banish",
   "ygocraft.select.how_many": "How many Tokens?",

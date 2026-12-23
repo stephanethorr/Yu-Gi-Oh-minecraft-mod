@@ -675,6 +675,31 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test lot 10 - 2008",
+      "try": [
+        "Evil Dragon Ananta : Invoque-la avec des Reptiles sur le Terrain et au Cimetière : ils doivent tous être demandés et bannis (600 ATK chacun).",
+        "Cloning : à l'Invocation Normale adverse, crée le Jeton Clone ; il doit s'afficher et disparaître quand le monstre copié est détruit.",
+        "Kuraz : choisis jusqu'à 2 cartes ; chaque joueur concerné répond à « Piocher ? ».",
+        "Hecatrice puis Valhalla : cherche Valhalla, pose-la et utilise son bouton pour Invoquer une Fée."
+      ],
+      "cards": {
+        "Evil Dragon Ananta": 3,
+        "Armored Lizard": 3,
+        "Kuraz the Light Monarch": 3,
+        "Cloning": 3,
+        "Valhalla, Hall of the Fallen": 3,
+        "Hecatrice": 3,
+        "Athena": 2,
+        "Shining Angel": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Smashing Ground": 3,
+        "Beaver Warrior": 3,
+        "Sabersaurus": 2
+      }
     }
   ]
 }
