@@ -87,7 +87,7 @@ public final class Filters {
      * "Cyber Dragon" while on the field »). shortcut: vaut aussi sous Skill Drain, à revoir si une carte en dépend.
      */
     public static String nameOf(com.ygocraft.engine.state.CardInstance c) {
-        if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || !c.data.text().contains("\" while ")) return c.data.name();
+        if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || c.isDormantGemini() || !c.data.text().contains("\" while ")) return c.data.name();
         java.util.regex.Matcher m = FIELD_NAME.matcher(c.data.text());
         return m.find() ? m.group(1) : c.data.name();
     }

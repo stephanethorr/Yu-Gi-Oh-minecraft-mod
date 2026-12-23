@@ -38,6 +38,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 | Carte | Pourquoi |
 |---|---|
+| Dark Armed Dragon (PTDN) | Sans Sacrifice, détruit une carte par monstre TÉNÈBRES banni : dès qu'on a 3 TÉNÈBRES au Cimetière, il vide le Terrain adverse. Limité en 2008. |
+| Allure of Darkness (PTDN) | Pioche 2 pour 1 TÉNÈBRES banni : presque une Pot of Greed dans un deck TÉNÈBRES. Limitée plus tard pour cette raison. |
 | Pot of Greed | +1 carte gratuit. Limitée comme à l'époque (interdite plus tard, quand la pioche est devenue plus forte). |
 | Dark Hole | Vide tout le Terrain des deux joueurs. |
 | Monster Reborn | Fait revenir le meilleur monstre de n'importe quel Cimetière. |
@@ -152,6 +154,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Force of the Breaker (FOTB)** : rien à limiter. À surveiller : Eradicator Epidemic Virus (demande un monstre TÉNÈBRES de 2500 ATK
   ou plus), Raiza the Storm Monarch (un Sacrifice), les Crystal Beast et les Volcanic.
+
+- **Phantom Darkness (PTDN)** : Dark Armed Dragon et Allure of Darkness limités. À surveiller : Super Polymerization, les Gladiator Beast
+  avec Double Tag Team, Chain Material (Matériels depuis le Deck).
 
 - **Produits spéciaux jusqu'à CRV** : Makyura the Destructor (texte corrigé : un seul Piège par tour) et Mind Control (le monstre volé ne peut ni
   attaquer ni être Sacrifié) restent à 3.

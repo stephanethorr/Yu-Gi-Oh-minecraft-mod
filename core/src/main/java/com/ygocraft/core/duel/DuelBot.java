@@ -118,6 +118,7 @@ public final class DuelBot {
     private Action beginnerMain(DuelEngine engine, DuelState s, int seat, List<ActivatableEffect> options) {
         PlayerState me = s.player(seat);
         if (!me.normalSummonUsed() && rng.nextBoolean()) {
+            for (CardInstance g : me.monsters()) if (engine.canGeminiSummon(seat, g)) return new Action.NormalSummon(g.uid, List.of());
             List<CardInstance> field = tributable(engine, me, seat);
             List<CardInstance> ok = me.hand().stream().filter(c -> SummonRules.canBeNormalSummoned(c.data) && engine.summonConditionMet(c, seat)).filter(c -> {
                 int t = SummonRules.tributesRequired(c.data.monster().level());
@@ -182,6 +183,7 @@ public final class DuelBot {
     private Optional<Action> bestSummon(DuelEngine engine, DuelState s, int seat) {
         PlayerState me = s.player(seat);
         if (me.normalSummonUsed()) return Optional.empty();
+        for (CardInstance g : me.monsters()) if (engine.canGeminiSummon(seat, g)) return Optional.of(new Action.NormalSummon(g.uid, List.of()));
         List<CardInstance> fieldByAtk = tributable(engine, me, seat);
         Optional<CardInstance> best = me.hand().stream()
                 .filter(c -> SummonRules.canBeNormalSummoned(c.data) && engine.summonConditionMet(c, seat))

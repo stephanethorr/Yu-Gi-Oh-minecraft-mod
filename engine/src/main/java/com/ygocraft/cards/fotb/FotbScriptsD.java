@@ -189,7 +189,7 @@ final class FotbScriptsD {
                 .resolve(ctx -> ctx.discardRandom(ctx.opponent(), 1)).build()));
         // Secrets of the Gallant : le monstre Normal choisi fait défausser 2 cartes quand il inflige des dommages ce tour.
         add(r, SimpleScript.of(95096437L, act().makesDiscard()
-                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()).and((ctx, c) -> c.data.isNormalMonster())))
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()).and((ctx, c) -> c.isNormalMonster())))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;

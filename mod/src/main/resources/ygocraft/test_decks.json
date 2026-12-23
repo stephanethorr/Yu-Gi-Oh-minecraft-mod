@@ -451,6 +451,33 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test PTDN - boutons et Fusions",
+      "try": [
+        "Super Polymerization : défausse une carte, choisis un de tes monstres ET un monstre adverse comme Matériels ; l'adversaire ne peut pas répondre.",
+        "Cyber Valley : deux boutons (Piocher 2, Sur le Deck) ; attaqué, il propose de terminer la Battle Phase.",
+        "Spell Chronicle : le compteur monte avec les Magies adverses ; le bouton « Reprendre » fait choisir l'adversaire.",
+        "Chain Material puis Polymerization : les Matériels du Deck et du Cimetière sont proposés.",
+        "Metal Reflect Slime : devient un monstre à 3000 de DEF qui ne peut pas attaquer."
+      ],
+      "cards": {
+        "Super Polymerization": 3,
+        "Cyber Valley": 3,
+        "Spell Chronicle": 3,
+        "Chain Material": 3,
+        "Polymerization": 3,
+        "Metal Reflect Slime": 3,
+        "Elemental HERO Avian": 3,
+        "Elemental HERO Burstinatrix": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Mystical Elf": 3,
+        "Dark Crusader": 3,
+        "Allure of Darkness": 1,
+        "Elemental HERO Flame Wingman": 2
+      }
     }
   ]
 }

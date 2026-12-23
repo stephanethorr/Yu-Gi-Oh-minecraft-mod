@@ -1295,3 +1295,14 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+## Primitives ajoutées avec PTDN (mécanique → cartes)
+
+| Mécanique | Cartes |
+|---|---|
+| `CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS` | Belial |
+| `PROCEDURE_DISTINCT_NAMES` / `TRIBUTABLE_ONLY_FOR` | Rainbow Dark Dragon / Jetons Doomsday, The Immortal Bushi |
+| `EFFECT_DAMAGE_TO_RECOVERY` / `DAMAGE_BECOMES_LP` (ce tour) | Prime Material Dragon / Rainbow Life |
+| `DEPARTED_BANISH` / `GRAVEYARD_TO_DECK_BANISHED` / `SHUFFLE_ON_LEAVE` (compteur) | Destiny HERO - Departed / Transmigration Break / Gladiator Beast Darius |
+| `RETURNS_TO_HAND_AS_SUBSTITUTE` | Vicious Claw |
+| `fusionSummonFromEitherField` / `CHAIN_MATERIAL` / `allowNormalSummonsThisTurn` | Super Polymerization / Chain Material / Chain Summoning |
+

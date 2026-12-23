@@ -34,6 +34,7 @@ public final class PtdnScripts {
         PtdnScriptsB.register(r);
         PtdnScriptsC.register(r);
         PtdnScriptsD.register(r);
+        PtdnScriptsE.register(r);
     }
 
     static PlayerState me(EffectContext ctx) { return ctx.state().player(ctx.controller()); }

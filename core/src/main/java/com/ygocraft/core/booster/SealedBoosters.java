@@ -212,8 +212,13 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j506_special", "Shonen Jump Vol. 5, Issue 6 promotional card"),
             new Bundled("ygocraft:fotbp_special", "Force of the Breaker Sneak Peek Participation Card"),
             new Bundled("ygocraft:fotb_classic", "Force of the Breaker"),
-            new Bundled("ygocraft:ptdn_classic", "Phantom Darkness"),
             new Bundled("ygocraft:fotbse_special", "Force of the Breaker: Special Edition"),
+            new Bundled("ygocraft:pp01_special", "Premium Pack (TCG)"),
+            new Bundled("ygocraft:wcps07_special", "Yu-Gi-Oh! World Championship 2007 prize cards"),
+            new Bundled("ygocraft:hl4d_special", "Hobby League 4 participation card D"),
+            new Bundled("ygocraft:taevp_special", "Tactical Evolution Sneak Peek Participation Card"),
+            new Bundled("ygocraft:taev_classic", "Tactical Evolution"),
+            new Bundled("ygocraft:ptdn_classic", "Phantom Darkness"),
             new Bundled("ygocraft:ptdnp_special", "Phantom Darkness Sneak Peek Participation Card"),
             new Bundled("ygocraft:ptdnse_special", "Phantom Darkness: Special Edition"));
 

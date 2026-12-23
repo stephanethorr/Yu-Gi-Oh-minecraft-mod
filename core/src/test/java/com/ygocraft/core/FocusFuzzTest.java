@@ -387,6 +387,25 @@ class FocusFuzzTest {
         });
     }
 
+    @Test
+    void randomPlayersWithTaevCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.taev.TaevScripts.SCRIPTED);
+        for (String helper : List.of("Neo Space", "Neo-Spacian Aqua Dolphin", "Neo-Spacian Flare Scarab", "Neo-Spacian Grand Mole",
+                "Elemental HERO Neos", "Elemental HERO Sparkman", "Flint", "Solemn Judgment", "Mystical Space Typhoon", "Raigeki", "Monster Reborn",
+                "Marshmallon", "Gemini Imps", "Shield Crush", "Black Magic Ritual", "Magician of Black Chaos",
+                "Dark Magic Curtain", "Dark Magician", "Get Your Game On!", "Legacy of Yata-Garasu", "Return Zombie", "Marshmallon Glasses"))
+            all.add(RealDuel.card(helper).id());
+        run(Integer.getInteger("ygocraft.fuzz.taev", 150), 1_102_001, rng -> {
+            List<Long> ids = new ArrayList<>(), extra = new ArrayList<>();
+            while (ids.size() < 40) {
+                long id = all.get(rng.nextInt(all.size()));
+                (RealDuel.catalog().find(id).orElseThrow().isExtraDeck() ? extra : ids).add(id);
+            }
+            return new DuelDeck(ids, extra.size() > 15 ? extra.subList(0, 15) : extra);
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

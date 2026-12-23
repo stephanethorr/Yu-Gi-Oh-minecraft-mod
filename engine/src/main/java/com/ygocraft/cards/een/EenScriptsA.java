@@ -272,7 +272,7 @@ final class EenScriptsA {
         // Special Summon as many cards as possible from your Deck with the same name as the selected monster.
         add(r, SimpleScript.of(55008284L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .condition(EenScriptsA::hasZone)
-                .target(Targeting.exactly(1, (ctx, c) -> faceUp(c) && c.controller() == ctx.controller() && c.data.isNormalMonster()
+                .target(Targeting.exactly(1, (ctx, c) -> faceUp(c) && c.controller() == ctx.controller() && c.isNormalMonster()
                         && ctx.level(c) <= 2 && !namesakesInDeck(ctx, c).isEmpty()))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

@@ -86,7 +86,7 @@ public final class AstScriptsE {
         // Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.
         add(r, new SimpleScript(92924317L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
-                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.data.isNormalMonster()
+                        .target(Targeting.exactly(1, Filters.monsterInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> c.isNormalMonster()
                                 && ctx.canBeSpecialSummoned(c, BattlePosition.FACE_UP_DEFENSE))))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .resolve(ctx -> {
