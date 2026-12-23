@@ -700,7 +700,13 @@ public final class EffectParts {
         /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
-        PLACED_AS_SPELL_WHEN_DESTROYED
+        PLACED_AS_SPELL_WHEN_DESTROYED,
+        /** cartes concernées : les monstres {@link #LURED} qui attaquent doivent viser l'un d'eux (Terra Firma Gravity) */
+        LURE,
+        /** les attaquants concernés ne peuvent attaquer qu'un monstre {@link #LURE}, s'il y en a un (Terra Firma Gravity) */
+        LURED,
+        /** règle propre : la procédure bannit TOUS les monstres acceptés de son Terrain ET de son Cimetière (Evil Dragon Ananta) */
+        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

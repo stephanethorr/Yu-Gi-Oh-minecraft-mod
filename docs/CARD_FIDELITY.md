@@ -1295,3 +1295,12 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+### Lot 10 (CP06, LODT Special Edition, Retro Pack, PP02)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Attaquants forcés de viser un monstre précis | `LURE` / `LURED` + `MUST_ATTACK` | Terra Firma Gravity |
+| Bannir TOUS les monstres acceptés du Terrain et du Cimetière | `PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD` | Evil Dragon Ananta |
+| « Ramené par Monster Reborn » | compteur `LobScripts.RESTORED_BY_REBORN` | Call of Darkness |
+| Jeton copie qui part avec son modèle | `specialSummonToken` + `watchEvents` | Cloning |
+

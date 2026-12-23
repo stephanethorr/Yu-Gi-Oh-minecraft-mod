@@ -36,6 +36,9 @@ import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 public final class LobScripts {
     private LobScripts() {}
 
+    /** Compteur posé sur un monstre ramené par Monster Reborn (Call of Darkness). */
+    public static final String RESTORED_BY_REBORN = "reborn";
+
     public static void registerAll(CardScriptRegistry r) {
         // --- Magies : dommages / LP / pioche --------------------------------------------
         r.register(spell(55144522L, Condition.ALWAYS.and(ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2),
@@ -79,7 +82,7 @@ public final class LobScripts {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;
                     BattlePosition pos = ctx.choosePosition(t);                // Attaque ou Défense, au choix du joueur
-                    ctx.specialSummon(t, ctx.controller(), pos);
+                    if (ctx.specialSummon(t, ctx.controller(), pos)) ctx.setCardCounter(t, RESTORED_BY_REBORN, 1);   // Call of Darkness
                 }));
         // Stop Defense : Target 1 Defense Position monster your opponent controls ; change it to Attack Position.
         r.register(spell(63102017L, Condition.ALWAYS,

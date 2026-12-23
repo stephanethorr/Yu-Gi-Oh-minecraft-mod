@@ -997,5 +997,6 @@
   "ygocraft.ui.action.activate.ruins_call": "Ramener",
   "ygocraft.ui.action.activate.firewall": "Bloquer attaque",
   "ygocraft.ui.action.activate.blaze": "Détruire",
-  "ygocraft.ui.action.activate.tri_blaze": "Détruire + 500"
+  "ygocraft.ui.action.activate.tri_blaze": "Détruire + 500",
+  "ygocraft.ui.action.activate.hall": "Invoquer Fée"
 }

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Light of Destruction: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "LODTSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 57666212,
+  "image_url": "https://images.ygoprodeck.com/images/sets/LODT.jpg"
+}

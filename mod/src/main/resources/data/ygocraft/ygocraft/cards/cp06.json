@@ -1,0 +1,443 @@
+{
+  "format": 1,
+  "set": "CP06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 39180960,
+      "set_number": "CP06-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Rigorous Reaver",
+        "fr": "Pillard Rigoureux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "FIRE",
+      "race": "plant",
+      "level": 3,
+      "atk": 1600,
+      "def": 100,
+      "text": {
+        "en": "FLIP: Each player discards 1 card.\nIf this card is destroyed by battle: The monster that destroyed it loses 500 ATK and DEF.",
+        "fr": "FLIP : Chaque joueur défausse 1 carte.\nSi cette carte est détruite au combat : le monstre qui l'a détruite perd 500 ATK/DEF."
+      },
+      "image": {
+        "id": 39180960
+      }
+    },
+    {
+      "id": 80744121,
+      "set_number": "CP06-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Destiny HERO - Fear Monger",
+        "fr": "Marchand de Peur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During your Standby Phase, if this card is in your Graveyard because it was destroyed by battle and sent there since your last Standby Phase: Target 1 \"Destiny HERO\" monster in your Graveyard, except a \"Destiny HERO - Fear Monger\"; Special Summon that target.",
+        "fr": "Durant votre Standby Phase, si cette carte est dans votre Cimetière parce qu'elle a été détruite au combat et y a été envoyée depuis votre dernière Standby Phase : ciblez 1 monstre \"HÉROS de la Destinée\" (\"Marchand de Peur - HÉROS de la Destinée\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 80744121
+      }
+    },
+    {
+      "id": 45141844,
+      "set_number": "CP06-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Old Vindictive Magician",
+        "fr": "Vieux Magicien Vindicatif"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 450,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Target 1 monster your opponent controls; destroy that target.",
+        "fr": "FLIP : Ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 45141844
+      }
+    },
+    {
+      "id": 63356631,
+      "set_number": "CP06-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Phoenix Wing Wind Blast",
+        "fr": "Un Souffle d'Aile de Phœnix"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 card your opponent controls; place that target on the top of the Deck.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 carte contrôlée par votre adversaire ; placez la cible au-dessus du Deck."
+      },
+      "image": {
+        "id": 63356631
+      }
+    },
+    {
+      "id": 69537999,
+      "set_number": "CP06-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blaze Accelerator",
+        "fr": "Accélérateur de Flammes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You can target 1 monster your opponent controls; send 1 Pyro-Type monster with 500 or less ATK from your hand to the Graveyard, and if you do, destroy that target. You cannot declare an attack during the turn you activate this effect.",
+        "fr": "Vous pouvez cibler 1 monstre contrôlé par votre adversaire ; envoyez 1 monstre Pyro avec max. 500 ATK depuis votre main au Cimetière, et si vous le faites, détruisez la cible. Vos monstres ne peuvent pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 69537999
+      }
+    },
+    {
+      "id": 78637313,
+      "set_number": "CP06-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Call of Darkness",
+        "fr": "Appel des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "All monsters restored with \"Monster Reborn\" are sent to the Graveyard. \"Monster Reborn\" also cannot be played as long as this card remains on the field.",
+        "fr": "Tous les monstres renés grâce à \"Monster Reborn\" sont envoyés au cimetière. \"Monster Reborn\" ne peut pas être joué tant que cette carte est sur le terrain."
+      },
+      "image": {
+        "id": 78637313
+      }
+    },
+    {
+      "id": 39507162,
+      "set_number": "CP06-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Blade Knight",
+        "fr": "Chevalier Épée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Gains 400 ATK while you have 1 or less cards in your hand. If you control no other monsters, the effects of Flip monsters destroyed by battle with this card are negated.",
+        "fr": "Gagne 400 ATK tant que vous avez max. 1 carte dans votre main. Si vous ne contrôlez aucun autre monstre, les effets des monstres Flip détruits au combat avec cette carte sont annulés."
+      },
+      "image": {
+        "id": 39507162
+      }
+    },
+    {
+      "id": 20529766,
+      "set_number": "CP06-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Super-Electromagnetic Voltech Dragon",
+        "fr": "Dragon Voltaïque Super-Électromagnétique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 5,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If you Tribute Summon this card by Tributing 1 of the following monsters, it gains the appropriate effect:\n● Batteryman D: Negate the effect of a Spell or Trap Card that targets this 1 card.\n● Batteryman C: During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent.\n● Batteryman AA: This card gains 1000 ATK.",
+        "fr": "Si vous faites l'Invocation Sacrifice de cette carte en sacrifiant 1 des monstres suivants, cette carte acquiert l'effet approprié :\n ● Homme-Batterie D: Annulez l'effet d'une Carte Magie ou Piège qui cible cette 1 carte.\n ● Homme-Batterie C: Durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK de cette carte, infligez la différence en dommages de combat aux Life Points de votre adversaire.\n ● Homme-Batterie AA: Augmentez l'ATK de cette carte de 1000 points."
+      },
+      "image": {
+        "id": 20529766
+      }
+    },
+    {
+      "id": 40044918,
+      "set_number": "CP06-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Stratos",
+        "fr": "Airman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 300,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can activate 1 of these effects.\r\n● Destroy Spells/Traps on the field, up to the number of \"HERO\" monsters you control, except this card.\r\n● Add 1 \"HERO\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez activer 1 de ces effets.\n●Détruisez un nombre de votre choix de Magies/Pièges sur le Terrain, inférieur ou égal au nombre de monstres \"HÉROS\" que vous contrôlez (cette carte exclue).\n●Ajoutez 1 monstre \"HÉROS\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 40044918
+      }
+    },
+    {
+      "id": 80887952,
+      "set_number": "CP06-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Helios Duo Megistus",
+        "fr": "Duo Hélios Megistus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "pyro",
+      "level": 6,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "You can Special Summon this card by Tributing 1 \"Helios - The Primordial Sun\". This card's ATK and DEF are equal to the number of removed from play monsters x 200. If this card is destroyed by battle and sent to the Graveyard, Special Summon it during the End Phase, and it gains 300 ATK and DEF.",
+        "fr": "Cette carte peut être Invoquée par Invocation Spéciale en sacrifiant 1 \"Hélios, le Soleil Primordial\" sur votre Terrain. L'ATK et la DEF de cette carte deviennent le nombre de monstres retirés du jeu x 200 points. Si cette carte est détruite à l'issue d'un combat et envoyée au Cimetière, cette carte sera Invoquée par Invocation Spéciale durant la End Phase, en augmentant son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 80887952
+      }
+    },
+    {
+      "id": 83746708,
+      "set_number": "CP06-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Mage Power",
+        "fr": "Puissance du Mage"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK and DEF for each Spell/Trap Card you control.",
+        "fr": "Le monstre équipé gagne 500 ATK/DEF pour chaque Magie/Piège que vous contrôlez."
+      },
+      "image": {
+        "id": 83746708
+      }
+    },
+    {
+      "id": 85448931,
+      "set_number": "CP06-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Sentinel of the Seas",
+        "fr": "Sentinelle des Mers"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1300,
+      "def": 1000,
+      "text": {
+        "en": "A merman warrior that relentlessly attacks those who pollute the seas with their presence.",
+        "fr": "Triton qui attaque implacablement ceux qui polluent les mers de leur présence."
+      },
+      "image": {
+        "id": 85448931
+      }
+    },
+    {
+      "id": 63142001,
+      "set_number": "CP06-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Batteryman AA",
+        "fr": "Homme-Batterie AA"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 3,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If all \"Batteryman AA\"(s) you control are in Attack Position, this card gains 1000 ATK for each. If all \"Batteryman AA\"(s) you control are in Defense Position, this card gains 1000 DEF for each.",
+        "fr": "Si tous les \"Homme-Batterie AA\" sur votre Terrain sont en Position d'Attaque, augmentez l'ATK de cette carte de 1000 points pour chaque \"Homme-Batterie AA\" sur votre Terrain. Si tous les \"Homme-Batterie AA\" sur votre Terrain sont en Position de Défense, augmentez la DEF de cette carte de 1000 points pour chaque \"Homme-Batterie AA\" sur votre Terrain."
+      },
+      "image": {
+        "id": 63142001
+      }
+    },
+    {
+      "id": 51838385,
+      "set_number": "CP06-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Theban Nightmare",
+        "fr": "Cauchemar de Thèbes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 500,
+      "text": {
+        "en": "Gains 1500 ATK while you have no cards in your hand nor in your Spell & Trap Zones.",
+        "fr": "Gagne 1500 ATK tant que vous ne contrôlez aucune carte ni dans votre main ni dans vos Zones Magie & Piège."
+      },
+      "image": {
+        "id": 51838385
+      }
+    },
+    {
+      "id": 69303178,
+      "set_number": "CP06-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Majestic Mech - Ohka",
+        "fr": "Ohka - Méca Majestueux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "You can Normal Summon this card without Tributing. If you do, during the End Phase: Send it to the Graveyard.",
+        "fr": "Vous pouvez Invoquer Normalement cette carte sans Sacrifice. Si vous le faites, durant la End Phase : envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 69303178
+      }
+    },
+    {
+      "id": 77527210,
+      "set_number": "CP06-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Soul of Purity and Light",
+        "fr": "Âme de Pureté et de Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2000,
+      "def": 1800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 2 LIGHT monsters in your Graveyard. All monsters your opponent controls lose 300 ATK during their Battle Phase only.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut être Invoquée Spécialement qu'en retirant du jeu 2 monstres LUMIÈRE dans votre Cimetière. Les monstres contrôlés par votre adversaire perdent 300 ATK durant sa Battle Phase uniquement."
+      },
+      "image": {
+        "id": 77527210
+      }
+    },
+    {
+      "id": 303660,
+      "set_number": "CP06-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Amplifier",
+        "fr": "Amplificateur"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Jinzo\". While this card is equipped, the equipped monster's effect does not negate the effects of its controller's Trap Cards. When this card is removed from the field, destroy the equipped monster. This card's activation and effect cannot be negated.",
+        "fr": "Équipable uniquement à \"Jinzo\". L'activation et l'effet de cette carte ne peuvent pas être annulés. L'effet du monstre équipé \"Les Cartes Piège, et leurs effets sur le Terrain, ne peuvent pas être activés. Annulez tous les effets de Piège sur le Terrain.\" devient \"Votre adversaire ne peut activer ni de Cartes Piège ni leurs effets sur le Terrain. Annulez tous les effets de Piège contrôlé par votre adversaire.\" Lorsque cette carte quitte le Terrain, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 303660
+      }
+    },
+    {
+      "id": 60682203,
+      "set_number": "CP06-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Cold Wave",
+        "fr": "Onde Glacée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "This card can only be activated at the start of Main Phase 1. Until your next turn, you and your opponent cannot play or Set any Spell or Trap Cards.",
+        "fr": "Cette carte peut uniquement être activée au début de la Main Phase 1. Jusqu'à votre prochain tour, vous et votre adversaire ne pouvez pas jouer ni Poser de Cartes Magie ou Piège."
+      },
+      "image": {
+        "id": 60682203
+      }
+    },
+    {
+      "id": 81210420,
+      "set_number": "CP06-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Hats",
+        "fr": "Chapeaux Magiques"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's Battle Phase: Choose 2 Spell/Trap Cards from your Deck and 1 monster in your Main Monster Zone. Special Summon them as Normal Monsters (ATK 0/DEF 0) in face-down Defense Position, Set the chosen monster if it is face-up, and shuffle them on the field. The 2 cards chosen from your Deck are destroyed at the end of the Battle Phase, and cannot remain on the field except during this Battle Phase.",
+        "fr": "Durant la Battle Phase de votre adversaire : choisissez 2 Magies/Pièges depuis votre Deck et 1 monstre dans votre Zone Monstre Main. Invoquez-les Spécialement comme des Monstres Normaux (ATK 0/DEF 0) en Position de Défense face verso, Posez le monstre choisi s'il est face recto, et mélangez-les sur le Terrain. Les 2 cartes choisies depuis votre Deck sont détruites à la fin de la Battle Phase, et elles ne peuvent pas rester sur le Terrain sauf durant cette Battle Phase."
+      },
+      "image": {
+        "id": 81210420
+      }
+    },
+    {
+      "id": 67095270,
+      "set_number": "CP06-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Dimension Wall",
+        "fr": "Mur Dimensionnel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when an opponent's monster declares an attack. Instead of you, your opponent takes the Battle Damage you would have taken from this battle.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque votre adversaire déclare une attaque avec un monstre. Votre adversaire reçoit à votre place les dommages de combat que vous auriez dû recevoir à l'issue du combat."
+      },
+      "image": {
+        "id": 67095270
+      }
+    }
+  ]
+}

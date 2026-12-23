@@ -849,7 +849,10 @@ public final class DuelEngine {
     private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc) {
         Ctx ctx = new Ctx(m, player, List.of());
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
-        List<CardInstance> options = fromField ? state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
+        boolean all = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD);   // Ananta
+        List<CardInstance> options = all ? java.util.stream.Stream.concat(state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)),
+                        ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
+                : fromField ? state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
                 : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
                         : state.player(player).graveyard().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList())
                 : !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
@@ -861,7 +864,7 @@ public final class DuelEngine {
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
-                options.stream().map(c -> c.data.id()).toList(), proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
+                options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
 
@@ -2102,6 +2105,10 @@ public final class DuelEngine {
         List<CardInstance> mustTarget = oppMonsters.stream()
                 .filter(m -> restricted(m, EffectParts.RestrictionKind.MUST_BE_ATTACKED)).toList();
         if (!mustTarget.isEmpty() && mustTarget.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
+        if (restricted(atk, EffectParts.RestrictionKind.LURED)) {                              // Terra Firma Gravity
+            List<CardInstance> lures = attackable.stream().filter(m -> restricted(m, EffectParts.RestrictionKind.LURE)).toList();
+            if (!lures.isEmpty() && lures.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
+        }
         for (Object[] t : attackTaxes(atk))
             if (!((EffectParts.AttackTax) t[1]).canPay().test(new Ctx((CardInstance) t[0], player, List.of()))) return E_CANNOT_ATTACK;
         return null;
