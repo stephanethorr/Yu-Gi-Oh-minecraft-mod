@@ -10,6 +10,8 @@ Lots parallèles (consigne du propriétaire, 2026-12-23) : un chef, jusqu'à 10 
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
 script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent maintenant les Fusions à effet (`CardData.needsScript`).
 
+26. [ ] **Synchros (moteur, interface, bots), AVANT les produits de 2008-08 et suivants** : un seul agent ; puis DTP1 et 5DS1.
+
 25. [ ] **Illustrations alternatives : reprendre les produits déjà importés.** Le champ `alias` est en place (`docs/FORMATS.md`,
         `AlternateArtTest`). L'API ne dit PAS quelle illustration un produit a imprimée (`SetImporter` signale « illustration à
         vérifier » sans créer d'alias) : il faut une autre source (Yugipedia…) ou la liste du propriétaire ; ensuite, une entrée
@@ -47,6 +49,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-23 : 10 lots parallèles (JUMP07 → PP02 : TAEV, GLAS, PTDN, LODT) fusionnés, CI verte ; REPRISE : case 26 (Synchros).
 - 2026-12-23 : SD10 → FOTB Special Edition (dont STON et FOTB ; 5 sessions), banlist relue jusqu'à FOTB. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 2007-07-15).
 - 2026-12-23 : CT03, SD9, PT02, JUMP, CDIPP, CP01, UE02, CDIP (60/60), GX02→GX03 fusionnés (5 sessions) ; règle 19 (Tyler interdite). REPRISE : première ligne de `ordre_chronologique.md` (SD10, confié à un 2e chef).
 - 2026-12-23 : JUMP06, SJC06, SP2E, SD7, WCPS06, SD8, UBP1, SP02P (3 sessions en parallèle puis fusion ; TKN1 = jetons seuls, non ajouté) ; fiches client des Jetons. REPRISE : première ligne de `ordre_chronologique.md` (CT03).
@@ -56,4 +59,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : produits spéciaux DB1 à SP1C et exemplaire SDY fusionnés (27 produits, 34 cartes), Piège-Monstre ; Dark Beginning et Dark Revelation à 100, 9 cartes ; `SpecialSetsTest` vérifie les prix de la règle 16.
 - 2026-12-23 : fidélité lots J à P fusionnés (cibles choisies à l'activation, « When … : you can » manqués, Damage Step, insensibles aux Magies) ; matériels de 5 Fusions corrigés (Dark Paladin, Dark Flare Knight, Gatling Dragon, Tempest, Rampart Blaster), vérifiés par `FidGapsGTest` ; règle 16 « Produits spéciaux » dans `CLAUDE.md`.
 - 2026-12-23 : produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1) : 21 cartes nouvelles ; `tools/local-test.sh --parallel` ; suite : DB1, DBT, JMP suédois, TP5, CMC…
-- 2026-12-22 : fusionnés sur `main` : produits spéciaux (onglet « Spéciales », SDK, SDY), fidélité lots F à I, EEN (55/55), SOI (60/60) ; suite : produits spéciaux, dans l'ordre chronologique, avant EOJ.
