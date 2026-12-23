@@ -112,6 +112,8 @@ public final class DuelEngine {
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
+    private final Set<String> normalSummonTriggers = new HashSet<>();  // « uid:effet » déclenchés par une Invocation Normale
+    private final Set<Integer> normalSummonLinks = new HashSet<>();    // maillons de ces effets
     /** Valeur de {@code lingering} au-delà de laquelle la carte ne s'use pas toute seule (seul son script la retire). */
     private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
@@ -833,6 +835,11 @@ public final class DuelEngine {
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
         if (!fromDeck && !payHandTax(player)) return E_HAND_TAX;             // Chain Energy
         if (!proc.selectsMaterials()) for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS)) {                 // Exodius
+            Ctx paying = new Ctx(m, player, List.of()).paying();
+            state.player(player).graveyard().stream().filter(c -> c.data.isMonster()).toList().forEach(paying::sendToDeckBottom);
+            paying.shuffleDeck(player);
+        }
         // Lava Golem placé chez l'adversaire : Kaiser Colosseum ne limite que l'adversaire de son contrôleur (EDOPro)
         int zone = side == player ? state.player(side).freeMonsterZone() : state.player(side).freeMonsterZoneUncapped();
         if (zone < 0) return E_NO_ZONE;
@@ -1261,6 +1268,8 @@ public final class DuelEngine {
         if (activatingFromGraveyard) graveyardLinks.add(link.number());
         activatingFromGraveyard = false;
         if (activatingFromHand) handLinks.add(link.number());
+        if (isTrigger && normalSummonTriggers.remove(c.uid + ":" + e.key())) normalSummonLinks.add(link.number());
+        else normalSummonLinks.remove(link.number());                      // numéro réutilisé par une nouvelle chaîne
         activatingFromHand = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
@@ -1284,6 +1293,7 @@ public final class DuelEngine {
                 }
             }
         }
+        chainMandatoryResponses();
     }
 
     /** Un déclencheur facultatif ; ou une option d'un « Activate 1 of these effects » obligatoire tant qu'il en reste une autre (Cyber Raider). */
@@ -2319,6 +2329,7 @@ public final class DuelEngine {
         destroyed.removeIf(this::survivesBattle);
         for (CardInstance c : destroyed) {
             if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
+            if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
             if (sub == null) sub = equipSubstitute(c, true);     // monstre Union : l'Union est détruite à sa place
             if (sub != null && hasOwnRule(sub, EffectParts.RestrictionKind.RETURNS_TO_HAND_AS_SUBSTITUTE)) {   // Vicious Claw
@@ -2513,6 +2524,32 @@ public final class DuelEngine {
     private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
 
+    /** « If this card would be destroyed, remove 1 of its counters instead » : retire le compteur et renvoie vrai. */
+    private boolean spendsCounterInstead(CardInstance c, EffectParts.RestrictionKind rule) {
+        if (!c.isFaceUp() || effectsNegated(c) || !hasOwnRule(c, rule)) return false;
+        Ctx ctx = new Ctx(c, c.controller(), List.of());
+        int n = ctx.cardCounter(c, "shown_counter");                 // CrvScriptsE.COUNTER
+        if (n <= 0) return false;
+        ctx.setCardCounter(c, "shown_counter", n - 1);
+        return true;
+    }
+
+    /** Light and Darkness Dragon : effet Rapide obligatoire, ajouté tout de suite sur le maillon qui vient d'être activé. */
+    private void chainMandatoryResponses() {
+        if (!pendingTriggers.isEmpty()) return;
+        for (CardInstance c : state.allCards()) {
+            if (!c.zone().isOnField() || !c.isFaceUp() || effectsNegated(c)
+                    || !hasOwnRule(c, EffectParts.RestrictionKind.MANDATORY_CHAIN_RESPONSE)) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.type() == EffectType.QUICK && state.chain().accepts(e.speedFor(c.data))
+                        && (state.battleStep() != BattleStep.DAMAGE || e.allowedInDamageStep())
+                        && e.condition().test(new Ctx(c, c.controller(), List.of()))) {
+                    pushLink(c.controller(), c, e, List.of(), List.of(), 0, 0, false, List.of());
+                    return;
+                }
+        }
+    }
+
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
     private List<CardInstance> equipSubstitutes(CardInstance m, boolean battle) {
         List<CardInstance> out = new ArrayList<>();
@@ -2691,11 +2728,14 @@ public final class DuelEngine {
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 int who = c.controller();
                 boolean fired = false;
+                normalSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
                     if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
                             || happened.get(i) instanceof DuelEvent.PositionChanged p && p.uid() == c.uid)) continue;
                     fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i, triggerScan - happened.size()));
                     if (fired) who = e.triggerWhen().player(ctx, happened.get(i));     // Harpies' Hunting Ground : le joueur qui a Invoqué
+                    if (fired && happened.get(i) instanceof DuelEvent.Summoned s           // By Order of the Emperor
+                            && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)) normalSummonTriggers.add(c.uid + ":" + e.key());
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
@@ -2926,6 +2966,7 @@ public final class DuelEngine {
         floatingRestrictions.removeIf(f -> (int) f[0] < state.turnNumber() + 1);
         state.startNewTurn(player);
         softOptUsed.clear();
+        state.allCards().forEach(c -> c.setNameOverride(null));       // Elemental HERO Prisma
         hardOptUsed.clear();
         lockedNames.clear();
         replayAttacker = -1;
@@ -4513,6 +4554,7 @@ public final class DuelEngine {
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
                 return false;
             }
+            if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_EFFECT_DESTRUCTION)) return false;   // Metal Shooter
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
@@ -4923,6 +4965,8 @@ public final class DuelEngine {
         @Override public boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a) {
             if (attributeOf(c) == a) return true;
             return switch (a) {
+                case DARK -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !effectsNegated(c)
+                        && hasOwnRule(c, EffectParts.RestrictionKind.ALSO_DARK);      // Light and Darkness Dragon
                 case WIND, WATER, FIRE, EARTH -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                         && restrictions(c, EffectParts.RestrictionKind.ALSO_BASIC_ATTRIBUTES) > 0;
                 default -> false;
@@ -6502,6 +6546,10 @@ public final class DuelEngine {
         }
 
         @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
+        @Override public void renameThisTurn(CardInstance c, String name) { c.setNameOverride(name); }
+
+        @Override public boolean activatedOnNormalSummon(com.ygocraft.engine.chain.ChainLink link) { return normalSummonLinks.contains(link.number()); }
+
         @Override public int banishedForSummon(CardInstance c) { return cardCounter(c, BANISHED_KEY); }
 
         @Override public BattlePosition battleDestructionPosition(CardInstance c) {

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "GX05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 67316075,
+      "set_number": "GX05-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Darklord Nurse Reficule",
+        "fr": "Infirmière Réficule, Ange Déchue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "Any effect that would make your opponent gain LP inflicts the same amount of damage to them, instead.",
+        "fr": "Les effets qui vont faire gagner des LP à votre adversaire lui infligent des dommages du même montant à la place."
+      },
+      "image": {
+        "id": 67316075
+      }
+    },
+    {
+      "id": 3701074,
+      "set_number": "GX05-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Cure",
+        "fr": "Guérison Obscure"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When your opponent Summons a monster(s), they gain Life Points equal to half the ATK of 1 of the Summoned monsters of your choice.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres, il(s) gagne(nt) un nombre de Life Points égal à la moitié de l'ATK d'1 des monstres Invoqué de votre choix."
+      },
+      "image": {
+        "id": 3701074
+      }
+    },
+    {
+      "id": 30155789,
+      "set_number": "GX05-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Brutal Potion",
+        "fr": "Potion de Brutalité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "This card becomes an Equip Card, and equips to 1 monster you control. Once per turn, when you inflict damage to your opponent with a card effect, the equipped monster gains 1000 ATK until the End Phase.",
+        "fr": "Cette carte devient une Carte Équipement et équipe 1 monstre que vous contrôlez. Une fois par tour, lorsque vous infligez des dommages à votre adversaire par l'effet d'une carte, augmentez l'ATK du monstre équipé de 1000 points jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 30155789
+      }
+    }
+  ]
+}

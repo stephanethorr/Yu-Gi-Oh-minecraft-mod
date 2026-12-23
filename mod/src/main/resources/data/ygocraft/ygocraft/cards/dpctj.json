@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "DPCTJ",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 89312388,
+      "set_number": "DPCT-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Prisma",
+        "fr": "Prisme, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1100,
+      "text": {
+        "en": "Once per turn: You can reveal 1 Fusion Monster from your Extra Deck, then send 1 of the Fusion Materials whose name is specifically listed on that card from your Deck to the Graveyard; this card's name becomes the sent monster's until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez révéler 1 Monstre de Fusion depuis votre Extra Deck, puis envoyez 1 des Matériels de Fusion dont le nom est listé précisément sur la carte depuis votre Deck au Cimetière ; jusqu'à la End Phase, le nom de cette carte devient celui du monstre envoyé."
+      },
+      "image": {
+        "id": 89312388
+      }
+    }
+  ]
+}
