@@ -1,3 +1,5 @@
+PRÊT À FUSIONNER : b972e3e, SP1C et SDYS (SpecialScriptsN), mécanique Piège-Monstre, prix DB1/DB2/DR1 100 pour 9 cartes ; client : stats d'un Piège-Monstre (DuelScreen, non compilé ici), tests passés : SpecialBatchNTest 6/6, M 9/9, L 12/12, K 18/18, J 20/20, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1, RarityDataTest 1/1, EffectLabelsTest 2/2
+
 PRÊT À FUSIONNER : cbef67f, produits TP6, DL8, DB2, TYL, WCS5 (SpecialScriptsM) ; client : 3 Sacrifices pour Xexex et Eternia (non compilé ici), tests passés : SpecialBatchMTest 9/9, L 12/12, K 18/18, J 20/20, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1, RarityDataTest 1/1, EffectLabelsTest 2/2
 
 PRÊT À FUSIONNER : 41cbdf4, produits SDDE, SD1, SD2, WC5, SP1F, DR1, DL7, SD3, SD4, SP1L (10 cartes nouvelles, SpecialScriptsL ; + PROCEDURE_BANISHES_FROM_FIELD, forbidTributeThisTurn, NEGATE_SPELLS porté par un monstre), tests passés : SpecialBatchLTest 12/12, SpecialBatchKTest 18/18, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1
