@@ -220,6 +220,24 @@ public final class ClientCardData {
              "race":"insect","level":1,"atk":100,"def":100,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Insect Queen\\".","fr":"Invoqué Spécialement par l'effet de la carte « Reine Insecte »."}}""";
 
+    private static void token(long id, String en, String fr, String attribute, String race, int level, int atk, int def) {
+        JsonObject source = raw.get(id - 1);
+        JsonObject c = JsonParser.parseString("{\"kind\":\"monster\",\"frame\":\"normal\",\"rarity\":\"common\",\"name\":{},\"text\":{}}").getAsJsonObject();
+        c.addProperty("id", id);
+        c.addProperty("attribute", attribute);
+        c.addProperty("race", race);
+        c.addProperty("level", level);
+        c.addProperty("atk", atk);
+        c.addProperty("def", def);
+        c.getAsJsonObject("name").addProperty("en", en);
+        c.getAsJsonObject("name").addProperty("fr", fr);
+        if (source != null) {
+            c.getAsJsonObject("text").addProperty("en", "Special Summoned by the effect of \"" + localized(source, "name", "en") + "\".");
+            c.getAsJsonObject("text").addProperty("fr", "Invoqué Spécialement par l'effet de la carte « " + localized(source, "name", "fr") + " ».");
+        }
+        raw.put(id, c);
+    }
+
     private static void load() {
         raw = new HashMap<>();
         raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
@@ -238,6 +256,17 @@ public final class ClientCardData {
                         com.ygocraft.mod.YgoCraftMod.LOG.error("Could not read built-in card data", e);
                     }
                 });
+        // Après les fichiers de cartes : le texte cite la carte qui crée le Jeton (identifiant du Jeton - 1).
+        token(29843092L, "Ojama Token", "Jeton Ojama", "LIGHT", "beast", 2, 0, 1000);
+        token(73915052L, "Sheep Token", "Jeton Mouton", "EARTH", "beast", 1, 0, 0);
+        token(48115278L, "Block Token", "Jeton Bloc", "EARTH", "rock", 4, 1000, 1500);
+        token(28355719L, "Double Dude Token", "Jeton Double Mec", "DARK", "warrior", 4, 1000, 1000);
+        token(16946850L, "Synthetic Seraphim Token", "Jeton Séraphin Synthétique", "LIGHT", "fairy", 1, 300, 300);
+        token(62543394L, "Lekunga Token", "Jeton Lekunga", "WATER", "plant", 2, 700, 700);
+        token(60764582L, "Lamb Token", "Jeton Agneau", "EARTH", "beast", 1, 0, 0);
+        token(22493812L, "Army Ant Token", "Jeton Fourmi Soldat", "EARTH", "insect", 4, 500, 1200);
+        token(86801872L, "Poisonous Snake Token", "Jeton Serpent Venimeux", "EARTH", "reptile", 3, 1200, 1200);
+        token(65810490L, "Wicked Token", "Jeton Malveillant", "DARK", "fiend", 4, 1000, 1000);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */
