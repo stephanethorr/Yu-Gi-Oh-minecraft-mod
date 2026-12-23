@@ -872,8 +872,45 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         world.getServer().waitFor(server -> events.contains("ended " + rivalId + " surrender"), 20 * 20);
         ctx.waitTicks(10);
         ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> expect("fini", DuelManager.get().isRunning(duelId), false));
+        // observation à distance : les deux duellistes sont loin, le joueur reste spectateur jusqu'à la fermeture de l'écran
+        String watched = world.getServer().computeOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst();
+            expect("personne à regarder", api.spectate(me, third), "ygocraft.command.error.not_in_duel");
+            for (var id : java.util.List.of(third, fourth)) {
+                var p = server.getPlayerList().getPlayer(id);
+                p.setPos(p.getX() + 10_000, p.getY(), p.getZ());
+            }
+            var start = api.startDuel(new com.ygocraft.mod.api.YgoApi.DuelRequest(third, fourth, deck, deck, 0, 0, false, "test"));
+            if (start.duelId() == null) throw new AssertionError("duel à regarder refusé : " + start);
+            expect("observer", api.spectate(me, third), null);
+            expect("observer deux fois", api.spectate(me, fourth), null);
+            expect("spectateur, pas duelliste", api.isDueling(me.getUUID()), false);
+            return start.duelId();
+        });
+        ctx.waitForScreen(DuelScreen.class);
+        ctx.waitTicks(60);                                           // le contrôle de portée passe chaque seconde
+        world.getServer().runOnServer(server -> expect("toujours spectateur",
+                DuelManager.get().duelIdOf(server.getPlayerList().getPlayers().getFirst().getUUID()), watched));
+        ctx.runOnClient(mc -> mc.gui.screen().onClose());
+        world.getServer().waitFor(server ->
+                DuelManager.get().duelIdOf(server.getPlayerList().getPlayers().getFirst().getUUID()) == null, 20 * 20);
         world.getServer().runOnServer(server -> {
-            expect("fini", DuelManager.get().isRunning(duelId), false);
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst();
+            expect("observer à nouveau", api.spectate(me, third), null);
+            var own = api.startDuel(new com.ygocraft.mod.api.YgoApi.DuelRequest(me.getUUID(), rivalId, deck, deck,
+                    0, 0, false, "test"));
+            if (own.duelId() == null) throw new AssertionError("un spectateur à distance doit pouvoir jouer : " + own);
+            expect("son duel", api.duelOf(me.getUUID()).orElse(null), own.duelId());
+            expect("duelliste ne regarde pas", api.spectate(me, third), "ygocraft.command.error.busy");
+            expect("annulation", api.cancelDuel(own.duelId(), "test"), true);
+            expect("annulation", api.cancelDuel(watched, "test"), true);
+        });
+        ctx.waitTicks(10);
+        ctx.setScreen(() -> null);
+        world.getServer().runOnServer(server -> {
             server.getPlayerList().remove(server.getPlayerList().getPlayer(third));
             server.getPlayerList().remove(server.getPlayerList().getPlayer(fourth));
         });
