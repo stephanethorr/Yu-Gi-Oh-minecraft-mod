@@ -6247,11 +6247,9 @@ public final class DuelEngine {
             if (c.data.isMonster() && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED)       // Spirit
                     || (c.zone() == ZoneType.GRAVEYARD && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD)
                     || (hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)
-                    && dragonsToTribute(controller).isEmpty()))))) return false;
-            return c.data.isMonster() && !prohibited(c) && !summonForbidden(true, controller) && !summonBlocked(c, controller) && (!needsProcedure || c.properlySummoned());
                     && dragonsToTribute(controller).isEmpty())))
                     || (hasOwnRule(c, EffectParts.RestrictionKind.NOT_REVIVED_THE_TURN_SENT) && sentToGraveyardThisTurn(c)))) return false;
-            return c.data.isMonster() && !prohibited(c) && !summonForbidden(true, controller) && (!needsProcedure || c.properlySummoned());
+            return c.data.isMonster() && !prohibited(c) && !summonForbidden(true, controller) && !summonBlocked(c, controller) && (!needsProcedure || c.properlySummoned());
         }
 
         /** Tyrant Dragon : Dragons que ce joueur peut Sacrifier (aucun sous Mask of Restrict). */

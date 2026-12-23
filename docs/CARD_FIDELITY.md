@@ -1238,7 +1238,6 @@ control ».
 - Thunder-Pegasus : seul le monstre attaqué est protégé, pas celui qui attaque.
 - Zone Eater : le compte à rebours part à la déclaration d'attaque, même si l'attaque est annulée ensuite.
 - Victory Dragon : « gagne le Match » n'a pas d'effet (un duel du mod se joue seul).
-- Green Gadget et Zanji : « Red Gadget » et les autres « Six Samurai » ne sont pas encore dans le mod.
 
 ### Cyberdark Impact — 60/60
 
@@ -1259,7 +1258,6 @@ control ».
 - Cyber Shadow Gardna : l'ATK/DEF copiée reste jusqu'à son départ ou sa prochaine copie (repart à 0 quand elle se Pose).
 - Blast Asmodian : 500 dommages par Magie/Piège enchaînée, au moment de l'activation.
 - Un Piège-Monstre banni temporairement reste banni au lieu de revenir.
-- Green Gadget : « Red Gadget » n'est pas encore dans le mod.
 
 ### Strike of Neos (STON, avec Sneak Peek et Special Edition)
 

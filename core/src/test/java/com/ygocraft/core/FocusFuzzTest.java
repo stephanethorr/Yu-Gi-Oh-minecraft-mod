@@ -354,6 +354,9 @@ class FocusFuzzTest {
             List<Long> ids = new ArrayList<>();
             while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
             return new DuelDeck(ids, extra);
+        });
+    }
+
     /** Decks faits uniquement des cartes de Force of the Breaker, avec de quoi les activer. */
     @Test
     void randomPlayersWithFotbCardsOnlyNeverBreakTheEngine() {

@@ -54,6 +54,9 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(87910978L, 3), "Brain Control limitée (TLM)");
             assertEquals(2, c.banlist().maxCopies(70095154L, 3), "Cyber Dragon semi-limitée (CRV)");
             assertEquals(2, c.banlist().maxCopies(67169062L, 3), "Pot of Avarice semi-limitée (EEN)");
+            assertEquals(1, c.banlist().maxCopies(57728570L, 3), "Crush Card Virus limitée (SJCS)");
+            assertEquals(1, c.banlist().maxCopies(40044918L, 3), "Elemental HERO Stratos limité (JUMP)");
+            assertEquals(2, c.banlist().maxCopies(85087012L, 3), "Card Trooper semi-limité (DP03)");
             assertEquals(1, c.banlist().maxCopies(12538374L, 3), "Treeborn Frog limitée (SOI)");
             assertEquals(0, c.banlist().maxCopies(68811206L, 3), "Tyler the Great Warrior interdite (jamais autorisée en vrai)");
         }
