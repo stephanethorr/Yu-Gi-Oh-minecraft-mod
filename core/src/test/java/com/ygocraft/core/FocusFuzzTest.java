@@ -290,6 +290,23 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Enemy of Justice (24q), avec de quoi les Invoquer. */
+    @Test
+    void randomPlayersWithEojCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.eoj.EojScripts.SCRIPTED);
+        for (String helper : List.of("Polymerization", "Elemental HERO Avian", "Elemental HERO Burstinatrix", "Elemental HERO Sparkman",
+                "Elemental HERO Bubbleman", "Elemental HERO Wildheart", "King of the Swamp", "Batteryman C", "Batteryman AA",
+                "Harpie Lady", "Solemn Judgment")) all.add(RealDuel.card(helper).id());
+        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
+                && c.name().matches("Elemental HERO.*(Enforcer|Mariner|Wingman|Shaman)")).map(c -> c.id()).limit(15).toList();
+        run(Integer.getInteger("ygocraft.fuzz.eoj", 150), 1_002_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

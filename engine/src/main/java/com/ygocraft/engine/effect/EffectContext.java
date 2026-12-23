@@ -405,6 +405,9 @@ public interface EffectContext {
     /** Annule l'Invocation de ce monstre (il est détruit ; il n'a pas été Invoqué). */
     void negateSummon(CardInstance monster);
 
+    /** Annule l'Invocation et renvoie le monstre dans la main de son propriétaire, sans le détruire (Forced Back). */
+    void negateSummonToHand(CardInstance monster);
+
     /** Monstres dont l'Invocation est en cours de réponse (fenêtre de réponse à une Invocation), sinon vide. */
     List<CardInstance> beingSummoned();
     /** {@code c} est-il en cours de réponse à son Invocation NORMALE (Sacrifice compris) ? (Eagle Eye : « Normal Summoned successfully ») */
@@ -924,6 +927,9 @@ public interface EffectContext {
 
     /** Les deux joueurs échangent leurs LP (Reversal Quiz) : ni dommage ni gain. */
     void exchangeLifePoints();
+
+    /** Les Life Points de ce joueur deviennent {@code value} (ni dommages, ni gain : Life Equalizer). */
+    void setLifePoints(int player, int value);
 
     /** Necrovalley est face recto sur le Terrain (Cimetières intouchables par les effets). */
     boolean graveyardLocked();

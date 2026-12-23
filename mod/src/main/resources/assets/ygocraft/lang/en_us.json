@@ -921,5 +921,6 @@
   "ygocraft.select.junior_attacker": "Choose the attacking monster (lowest ATK)",
   "ygocraft.select.junior_defender": "Choose the monster that is attacked (lowest DEF)",
   "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
-  "ygocraft.select.banish_field": "Choose the monsters you control to banish"
+  "ygocraft.select.banish_field": "Choose the monsters you control to banish",
+  "ygocraft.select.banish_from_hand": "Choose a monster in your hand to banish"
 }

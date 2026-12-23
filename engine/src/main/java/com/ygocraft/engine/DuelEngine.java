@@ -4805,6 +4805,12 @@ public final class DuelEngine {
             handLimit[player] = limit;
         }
 
+        @Override public void setLifePoints(int player, int value) {
+            int old = state.player(player).lifePoints();
+            state.setLifePoints(player, value);
+            events.add(new DuelEvent.LifePointsChanged(player, old, value));
+        }
+
         @Override public void exchangeLifePoints() {
             int a = state.player(0).lifePoints(), b = state.player(1).lifePoints();
             state.setLifePoints(0, b);
@@ -5173,6 +5179,12 @@ public final class DuelEngine {
             negatingSummon = true;
             destroy(monster);
             negatingSummon = false;
+        }
+
+        @Override public void negateSummonToHand(CardInstance monster) {
+            if (monster.zone() != ZoneType.MONSTER_ZONE) return;
+            events.add(new DuelEvent.SummonNegated(monster.uid));
+            returnToHand(monster);
         }
 
         @Override public List<CardInstance> beingSummoned() {
