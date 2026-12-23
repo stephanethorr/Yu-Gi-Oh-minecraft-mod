@@ -111,6 +111,8 @@ public final class DuelEngine {
     private final Set<String> softOptUsed = new HashSet<>();
     private final Set<String> hardOptUsed = new HashSet<>();
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
+    private final Set<String> normalSummonTriggers = new HashSet<>();  // « uid:effet » déclenchés par une Invocation Normale
+    private final Set<Integer> normalSummonLinks = new HashSet<>();    // maillons de ces effets
     /** Valeur de {@code lingering} au-delà de laquelle la carte ne s'use pas toute seule (seul son script la retire). */
     private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
@@ -791,6 +793,11 @@ public final class DuelEngine {
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
         if (!fromDeck && !payHandTax(player)) return E_HAND_TAX;             // Chain Energy
         if (!proc.selectsMaterials()) for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS)) {                 // Exodius
+            Ctx paying = new Ctx(m, player, List.of()).paying();
+            state.player(player).graveyard().stream().filter(c -> c.data.isMonster()).toList().forEach(paying::sendToDeckBottom);
+            paying.shuffleDeck(player);
+        }
         // Lava Golem placé chez l'adversaire : Kaiser Colosseum ne limite que l'adversaire de son contrôleur (EDOPro)
         int zone = side == player ? state.player(side).freeMonsterZone() : state.player(side).freeMonsterZoneUncapped();
         if (zone < 0) return E_NO_ZONE;
@@ -1217,6 +1224,8 @@ public final class DuelEngine {
         if (activatingFromGraveyard) graveyardLinks.add(link.number());
         activatingFromGraveyard = false;
         if (activatingFromHand) handLinks.add(link.number());
+        if (isTrigger && normalSummonTriggers.remove(c.uid + ":" + e.key())) normalSummonLinks.add(link.number());
+        else normalSummonLinks.remove(link.number());                      // numéro réutilisé par une nouvelle chaîne
         activatingFromHand = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
@@ -2665,11 +2674,14 @@ public final class DuelEngine {
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 int who = c.controller();
                 boolean fired = false;
+                normalSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
                     if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
                             || happened.get(i) instanceof DuelEvent.PositionChanged p && p.uid() == c.uid)) continue;
                     fired = e.triggerWhen().test(ctx, happened.get(i)) && !(e.optional() && e.canMissTiming() && missedTiming(happened, i, triggerScan - happened.size()));
                     if (fired) who = e.triggerWhen().player(ctx, happened.get(i));     // Harpies' Hunting Ground : le joueur qui a Invoqué
+                    if (fired && happened.get(i) instanceof DuelEvent.Summoned s           // By Order of the Emperor
+                            && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)) normalSummonTriggers.add(c.uid + ":" + e.key());
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
@@ -2900,6 +2912,7 @@ public final class DuelEngine {
         floatingRestrictions.removeIf(f -> (int) f[0] < state.turnNumber() + 1);
         state.startNewTurn(player);
         softOptUsed.clear();
+        state.allCards().forEach(c -> c.setNameOverride(null));       // Elemental HERO Prisma
         hardOptUsed.clear();
         lockedNames.clear();
         replayAttacker = -1;
@@ -6378,6 +6391,10 @@ public final class DuelEngine {
         }
 
         @Override public int tributesForSummon(CardInstance c) { return cardCounter(c, TRIBUTES_KEY); }
+        @Override public void renameThisTurn(CardInstance c, String name) { c.setNameOverride(name); }
+
+        @Override public boolean activatedOnNormalSummon(com.ygocraft.engine.chain.ChainLink link) { return normalSummonLinks.contains(link.number()); }
+
         @Override public int banishedForSummon(CardInstance c) { return cardCounter(c, BANISHED_KEY); }
 
         @Override public BattlePosition battleDestructionPosition(CardInstance c) {

@@ -1337,3 +1337,15 @@ choix en l'envoyant au Cimetière comme coût.
 | Aussi d'Attribut TÉNÈBRES | `ALSO_DARK` | Light and Darkness Dragon |
 | Compteur retiré à la place de la destruction (compteur affiché `CrvScriptsE.COUNTER`) | `COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION` / `_EFFECT_` | Des Mosquito, Metal Shooter |
 | Gains de LP adverses changés en dommages | `REVERSE_RECOVERY` | Darklord Nurse Reficule |
+
+### SJCS 2008, DPCT, GLD1, SDDE, promos Jump 2008 (lot 08)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Procédure qui mélange tous les monstres du Cimetière | `PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS` | Exodius the Ultimate Forbidden Lord |
+| Nom changé jusqu'à la End Phase | `ctx.renameThisTurn` | Elemental HERO Prisma |
+| Effet déclenché par une Invocation Normale | `ctx.activatedOnNormalSummon(link)` | By Order of the Emperor |
+
+Écarts ouverts :
+
+- By Order of the Emperor : la pioche suit toujours l'annulation.

@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Gold Series"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "GLD1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 77585513,
+  "image_url": "https://images.ygoprodeck.com/images/sets/GLD1.jpg"
+}

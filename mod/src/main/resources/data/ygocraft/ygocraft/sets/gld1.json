@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "GLD1",
+  "name": {
+    "en": "Gold Series"
+  },
+  "release_date": "2008-04-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 45,
+  "cards": "ygocraft:cards/gld1.json",
+  "boosters": [
+    "ygocraft:gld1_special"
+  ],
+  "cover_card": 77585513
+}

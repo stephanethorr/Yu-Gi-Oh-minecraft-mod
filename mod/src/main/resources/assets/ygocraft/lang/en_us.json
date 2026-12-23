@@ -1007,5 +1007,8 @@
   "ygocraft.option.count_4": "4",
   "ygocraft.option.count_5": "5",
   "ygocraft.ui.action.activate.harvest": "Harvest",
-  "ygocraft.select.deck_top": "Choose a monster to place on top of your Deck"
+  "ygocraft.select.deck_top": "Choose a monster to place on top of your Deck",
+  "ygocraft.select.reveal_fusion": "Choose the Fusion Monster to reveal",
+  "ygocraft.duel.end.exodius": "Exodius: all 5 \"Forbidden One\" pieces are in the Graveyard, its player wins!",
+  "ygocraft.ui.action.activate.decree": "Negate effect"
 }

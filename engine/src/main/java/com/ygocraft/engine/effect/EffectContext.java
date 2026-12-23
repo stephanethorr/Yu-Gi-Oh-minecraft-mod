@@ -374,6 +374,12 @@ public interface EffectContext {
      *  {@code shownCount} = compteur affiché au joueur (ex. Standby Phases restantes). */
     void keepOnFieldWithCount(CardInstance card, int shownCount);
 
+    /** « This card's name becomes "X" until the End Phase » (Elemental HERO Prisma) : perdu s'il quitte la zone Monstre ou est retourné face verso. */
+    void renameThisTurn(CardInstance c, String name);
+
+    /** Ce maillon est un effet déclenché par une Invocation Normale (ou Sacrifice) : By Order of the Emperor. */
+    boolean activatedOnNormalSummon(com.ygocraft.engine.chain.ChainLink link);
+
     // ---- actions ajoutées pour Metal Raiders (lot B) ----
 
     /** Le joueur défausse {@code count} carte(s) au hasard de sa main. */
