@@ -85,9 +85,9 @@ final class SpecialScriptsLot08 {
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t)) return;
-                    boolean monster = t.zone() == ZoneType.MONSTER_ZONE, dark = ctx.hasAttribute(t, Attribute.DARK);
+                    boolean dark = t.zone() == ZoneType.MONSTER_ZONE && ctx.hasAttribute(t, Attribute.DARK);
                     ctx.banish(t);
-                    if (t.zone() == ZoneType.BANISHED && monster && dark) ctx.inflictDamage(ctx.opponent(), 1000);
+                    if (t.zone() == ZoneType.BANISHED && dark) ctx.inflictDamage(ctx.opponent(), 1000);
                 }).build()));
 
         // Dimensional Alchemist — une fois par tour : bannissez le dessus du Deck, +500 ATK jusqu'à la fin du tour. Détruit et
@@ -193,7 +193,7 @@ final class SpecialScriptsLot08 {
         // l'activation, puis son joueur pioche 1 carte. (La carte peut être retournée à ce moment-là.)
         r.register(SimpleScript.of(35011819L,
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("decree", CARD_ACTIVATION).drawsCards().threatensMonsters(MonsterThreat.NEGATED_MONSTER)
+                EffectDefinition.builder("decree", CARD_ACTIVATION).drawsCards()
                         .condition(SpecialScriptsLot08::onNormalSummonEffect).resolve(SpecialScriptsLot08::decree).build(),
                 EffectDefinition.builder("negate", QUICK).drawsCards()
                         .condition(ctx -> ctx.source().zone().isOnField() && ctx.source().isFaceUp() && onNormalSummonEffect(ctx))
@@ -208,7 +208,7 @@ final class SpecialScriptsLot08 {
     private static void decree(EffectContext ctx) {
         var link = ctx.respondingTo();
         if (link == null) return;
-        ctx.negateActivation(link);
+        if (!ctx.negateActivationOnly(link)) return;                  // « negate the activation » : rien n'est détruit
         ctx.then();
         ctx.draw(link.controller(), 1);
     }

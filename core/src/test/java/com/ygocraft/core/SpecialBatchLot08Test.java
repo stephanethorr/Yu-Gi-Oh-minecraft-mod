@@ -139,6 +139,16 @@ class SpecialBatchLot08Test {
     }
 
     @Test
+    void caiusCanBanishASpellWithoutDamage() {
+        RealDuel d = main();
+        CardInstance set = d.setCard("Pot of Greed", 1);
+        int lp = d.lp(1);
+        tributeSummonCaius(d, d.monster("Beaver Warrior", 0), set);
+        assertEquals(ZoneType.BANISHED, zone(d, set));
+        assertEquals(lp, d.lp(1));
+    }
+
+    @Test
     void samsaraKaiserReturnsWhenTributed() {
         RealDuel d = main();
         CardInstance kaiser = d.monster("Samsara Kaiser", 0);
@@ -295,6 +305,7 @@ class SpecialBatchLot08Test {
         d.untilOffered(1, order);
         d.activate(1, order, "decree");
         d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, breaker), "annulé, pas détruit");
         assertEquals(1600, d.atk(breaker), "pas de compteur");
         assertEquals(hand + 1, d.handSize(0));
     }
