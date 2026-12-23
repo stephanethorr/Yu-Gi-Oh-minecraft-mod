@@ -309,7 +309,7 @@ public final class PsvScripts {
         // 7 Completed — Activate this card by choosing ATK or DEF; equip only to a Machine monster. It gains 700 ATK or
         // DEF, depending on the choice.
         add(r, new SimpleScript(86198326L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .cost(declare("ygocraft.select.seven_completed", ctx -> List.of("ygocraft.option.atk", "ygocraft.option.def")))
+                .cost(EffectParts.Cost.declaring("ygocraft.select.seven_completed", ctx -> List.of("ygocraft.option.atk", "ygocraft.option.def")))
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(MonsterRace.MACHINE))))
                 .resolve(ctx -> {
                     int choice = ctx.costValue();                  // choisi à l'activation
@@ -676,7 +676,7 @@ public final class PsvScripts {
         // monster from your side of the field during each of your Standby Phases. If you do not, this card is destroyed.
         add(r, new SimpleScript(296499L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .cost(declare("ygocraft.select.declare_type", ctx -> raceKeys()))        // déclaré à l'activation
+                        .cost(EffectParts.Cost.declaring("ygocraft.select.declare_type", ctx -> raceKeys()))        // déclaré à l'activation
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[ctx.costValue()]); }).build(),
                 EffectDefinition.builder("regulation", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
@@ -735,7 +735,7 @@ public final class PsvScripts {
         // DNA Surgery — Activate this card by declaring 1 Monster Type. All face-up monsters on the field become that Type.
         add(r, new SimpleScript(74701381L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .cost(declare("ygocraft.select.declare_type", ctx -> raceKeys()))        // déclaré à l'activation
+                        .cost(EffectParts.Cost.declaring("ygocraft.select.declare_type", ctx -> raceKeys()))        // déclaré à l'activation
                         .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[ctx.costValue()]); }).build(),
                 EffectDefinition.builder("surgery", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> true).build())));
@@ -749,7 +749,7 @@ public final class PsvScripts {
         // already on the field are not affected (including face-down cards).
         add(r, new SimpleScript(43711255L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).condition(ctx -> !ctx.allCardNames().isEmpty())
-                        .cost(declare("ygocraft.select.declare_name",
+                        .cost(EffectParts.Cost.declaring("ygocraft.select.declare_name",
                                 ctx -> ctx.allCardNames().stream().map(c -> "card:" + c.id()).toList()))
                         .resolve(ctx -> {
                             List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
@@ -877,10 +877,6 @@ public final class PsvScripts {
     private static int myDiscards(EffectContext ctx) {
         return (int) ctx.recentEvents().stream().filter(e -> e instanceof com.ygocraft.engine.event.DuelEvent.CardDiscarded d
                 && d.player() == ctx.controller()).count();
-    }
-
-    private static EffectParts.Cost declare(String prompt, java.util.function.Function<EffectContext, List<String>> options) {
-        return EffectParts.Cost.declaring(EffectParts.Cost.of(Condition.ALWAYS, ctx -> { }), prompt, options);
     }
 
     private static List<String> raceKeys() {

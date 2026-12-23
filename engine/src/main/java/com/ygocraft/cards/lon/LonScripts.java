@@ -499,8 +499,8 @@ public final class LonScripts {
         List<Attribute> attributes = java.util.Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
         add(r, new SimpleScript(10352095L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
-                        .cost(EffectParts.Cost.declaring(EffectParts.Cost.of(Condition.ALWAYS, ctx -> { }),   // déclaré à l'activation
-                                "ygocraft.select.declare_attribute", ctx -> attributes.stream()
+                        .cost(EffectParts.Cost.declaring("ygocraft.select.declare_attribute",
+                                ctx -> attributes.stream()
                                         .map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);

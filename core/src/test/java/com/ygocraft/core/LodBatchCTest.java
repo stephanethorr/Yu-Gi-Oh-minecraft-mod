@@ -463,12 +463,10 @@ class LodBatchCTest {
         d.ok(1, new Action.DeclareAttack(tyrant.uid, skull.uid));
         priorityInDamageStep(d, 0);
         d.activate(0, trap, tyrant);
-        d.passAll();
-        assertTrue(d.decision() instanceof PendingDecision.RespondWindow || d.decision() instanceof PendingDecision.OpenGameState,
-                "Bark annulé avant de demander un montant : " + d.decision());
+        d.ok(0, new Action.Select(java.util.List.of(0)));                  // 100 LP annoncés et payés à l'activation
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, trap.zone());
-        assertEquals(8000 - 400, d.lp(0), "rien payé pour Bark, seulement les dommages de combat");
+        assertEquals(8000 - 100 - 400, d.lp(0), "coût payé même si l'effet est annulé, puis dommages de combat");
         assertEquals(ZoneType.GRAVEYARD, skull.zone(), "2900 contre 2500");
     }
 

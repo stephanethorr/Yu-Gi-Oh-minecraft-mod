@@ -276,10 +276,11 @@ public final class LodScripts {
         // Array of Revealing Light — Declare 1 Type of monster. Any monster of the declared Type cannot declare an attack
         // during the turn it is Normal Summoned, Flip Summoned or Special Summoned. (Magie de Terrain ; Type actuel.)
         add(r, new SimpleScript(69296555L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
-                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
-                    if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[race]);
-                }).build(),
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .cost(EffectParts.Cost.declaring("ygocraft.select.declare_type", ctx -> raceKeys()))
+                        .resolve(ctx -> {
+                            if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[ctx.costValue()]);
+                        }).build(),
                 EffectDefinition.builder("array", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                                 && ctx.declaredType(ctx.source()) != null && ctx.race(c) == ctx.declaredType(ctx.source())
@@ -415,15 +416,13 @@ public final class LodScripts {
         add(r, SimpleScript.of(41925941L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                 .condition(ctx -> barkTarget(ctx) != null && barkMax(ctx, barkTarget(ctx)) >= 100)
                 .target(Targeting.exactly(1, (ctx, c) -> c == barkTarget(ctx)))
+                // le montant est annoncé et payé à l'activation (coût), avant toute réponse
+                .cost(EffectParts.Cost.declaring(EffectParts.Cost.of(ctx -> lifePoints(ctx) >= 100,
+                        ctx -> ctx.payLifePoints(100 * (ctx.costValue() + 1))), "ygocraft.select.bark_amount", LodScripts::barkAmounts))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || t.zone() != ZoneType.MONSTER_ZONE) return;
-                    int max = barkMax(ctx, t);
-                    if (max < 100) return;
-                    List<String> amounts = new ArrayList<>();
-                    for (int v = 100; v <= max; v += 100) amounts.add("number:" + v);
-                    int paid = 100 * (ctx.chooseOption(ctx.controller(), "ygocraft.select.bark_amount", amounts) + 1);
-                    ctx.payLifePoints(paid);
+                    int paid = 100 * (ctx.costValue() + 1);
                     ctx.modifyStatsUntil(t, -paid, -paid, EffectContext.Until.END_OF_TURN);
                 }).build()));
 
@@ -795,10 +794,10 @@ public final class LodScripts {
                 EffectDefinition.builder("declare", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
+                        .cost(EffectParts.Cost.declaring("ygocraft.select.declare_type", ctx -> raceKeys()))
                         .resolve(ctx -> {
-                            int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
                             if (ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp())
-                                ctx.declareType(MonsterRace.values()[race]);
+                                ctx.declareType(MonsterRace.values()[ctx.costValue()]);
                         }).build(),
                 EffectDefinition.builder("hunt", EffectType.CONTINUOUS)
                         .scalingAura(Filters.self(), ctx -> huntingTarget(ctx) ? 1000 : 0, ctx -> 0).build())));
@@ -1108,6 +1107,13 @@ public final class LodScripts {
         int stat = Math.max(ctx.effectiveAtk(t), ctx.effectiveDef(t));
         int cap = Math.min(Math.min(lifePoints(ctx), 5000), (stat + 99) / 100 * 100);
         return cap / 100 * 100;
+    }
+
+    private static List<String> barkAmounts(EffectContext ctx) {
+        CardInstance t = barkTarget(ctx);
+        List<String> amounts = new ArrayList<>();
+        for (int v = 100; t != null && v <= barkMax(ctx, t); v += 100) amounts.add("number:" + v);
+        return amounts;
     }
 
     private static List<CardInstance> faceUpMonsters(EffectContext ctx) {

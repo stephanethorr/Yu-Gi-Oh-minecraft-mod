@@ -64,6 +64,10 @@ public final class EffectParts {
          * « …, then declare 1 Type / 1 card name ; … » : le joueur déclare à l'activation (l'adversaire le voit avant de
          * répondre) ; la résolution lit l'index choisi avec {@link EffectContext#costValue}.
          */
+        static Cost declaring(String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {
+            return declaring(of(Condition.ALWAYS, ctx -> { }), promptKey, options);   // déclaration seule, rien à payer
+        }
+
         static Cost declaring(Cost inner, String promptKey, java.util.function.Function<EffectContext, java.util.List<String>> options) {
             return new Cost() {
                 public boolean canPay(EffectContext ctx) { return inner.canPay(ctx); }
