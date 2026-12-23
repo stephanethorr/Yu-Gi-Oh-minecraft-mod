@@ -1196,15 +1196,17 @@ public final class PgdScripts {
 
         // Dark Designator — Declare 1 Monster Card name. If the declared card is in your opponent's Deck, add 1 of that
         // card to your opponent's hand.
-        add(r, spell(78053598L, ctx -> !monsterNames(ctx).isEmpty(), Targeting.NONE, ctx -> {
-            List<com.ygocraft.engine.card.CardData> names = monsterNames(ctx);
-            long declared = names.get(ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name",
-                    names.stream().map(c -> "card:" + c.id()).toList())).id();
-            List<CardInstance> copies = ctx.state().player(ctx.opponent()).deck().stream().filter(c -> c.data.id() == declared).toList();
-            if (copies.isEmpty()) return;
-            ctx.returnToHand(copies.getFirst());
-            ctx.shuffleDeck(ctx.opponent());
-        }));
+        add(r, SimpleScript.of(78053598L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !monsterNames(ctx).isEmpty())
+                .cost(EffectParts.Cost.declaring("ygocraft.select.declare_name",      // nom déclaré à l'activation
+                        ctx -> monsterNames(ctx).stream().map(c -> "card:" + c.id()).toList()))
+                .resolve(ctx -> {
+                    long declared = monsterNames(ctx).get(ctx.costValue()).id();
+                    List<CardInstance> copies = ctx.state().player(ctx.opponent()).deck().stream().filter(c -> c.data.id() == declared).toList();
+                    if (copies.isEmpty()) return;
+                    ctx.returnToHand(copies.getFirst());
+                    ctx.shuffleDeck(ctx.opponent());
+                }).build()));
 
         // Reasoning — Your opponent declares a monster Level from 1 to 12. Excavate cards from the top of your Deck until
         // you excavate a monster that can be Normal Summoned/Set, then, if that monster is the same Level as the one
@@ -1331,9 +1333,11 @@ public final class PgdScripts {
         }));
 
         // Pyramid Energy — Choose 1 : all face-up monsters you control gain 200 ATK until the End Phase, or 500 DEF.
-        add(r, SimpleScript.of(76754619L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().resolve(ctx -> {
-            int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.pyramid_energy",
-                    List.of("ygocraft.option.pyramid_atk", "ygocraft.option.pyramid_def"));
+        add(r, SimpleScript.of(76754619L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .cost(EffectParts.Cost.declaring("ygocraft.select.pyramid_energy",      // « select and activate 1 »
+                        ctx -> List.of("ygocraft.option.pyramid_atk", "ygocraft.option.pyramid_def")))
+                .resolve(ctx -> {
+            int choice = ctx.costValue();
             for (CardInstance m : List.copyOf(ctx.state().player(ctx.controller()).monsters()))
                 if (m.isFaceUp()) ctx.modifyStatsUntil(m, choice == 0 ? 200 : 0, choice == 0 ? 0 : 500, EffectContext.Until.END_OF_TURN);
         }).build()));
