@@ -451,6 +451,36 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test GLAS - Gladiateurs et nuages",
+      "try": [
+        "Gemini (Infinity Dark, Magical Reflect Slime) : un monstre Gemini sur le Terrain propose le bouton « Réinvoquer » ; il coûte ton Invocation Normale du tour.",
+        "Cloudian - Nimbusman : Sacrifie plusieurs monstres EAU ; il reçoit 1 compteur Brouillard par monstre (affiché ×N) et +500 ATK chacun.",
+        "Gladiator Beast Laquari : après son attaque, à la fin de la Battle Phase, renvoie-le au Deck pour appeler un autre Gladiator Beast.",
+        "Gaiodiaz : avec Spartacus et un Gladiator Beast sur le Terrain, clique sur ton Extra Deck (sans Polymérisation).",
+        "Dark Fusion : invoque Evil HERO Inferno Wing avec Avian + Burstinatrix (main ou Terrain)."
+      ],
+      "cards": {
+        "Infinity Dark": 3,
+        "Magical Reflect Slime": 2,
+        "Cloudian - Nimbusman": 2,
+        "Cloudian - Smoke Ball": 3,
+        "Gladiator Beast Laquari": 3,
+        "Gladiator Beast Spartacus": 2,
+        "Gladiator Beast Hoplomus": 3,
+        "Gladiator Beast Murmillo": 2,
+        "Test Tiger": 2,
+        "Elemental HERO Avian": 2,
+        "Elemental HERO Burstinatrix": 2,
+        "Dark Fusion": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "E - Emergency Call": 2,
+        "Evil HERO Inferno Wing": 1,
+        "Gladiator Beast Gaiodiaz": 1
+      }
     }
   ]
 }

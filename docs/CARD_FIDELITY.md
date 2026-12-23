@@ -1295,3 +1295,21 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+
+### Gladiator's Assault (GLAS, 95 cartes, Sneak Peek et Special Edition)
+
+| Mécanique | Primitive | Cartes |
+|---|---|---|
+| Gemini (2e Invocation Normale) | bouton `gemini_summon`, `isGeminiActive`, `geminiSummon`, `GEMINI_MONSTERS_HAVE_EFFECTS` | Infinity Dark, Slime, Ancient Gear Knight, Alien Hypno, Raptinus, Super Double Summon |
+| Sacrifices en plus / Jetons réservés | `MAY_TRIBUTE_ANY_NUMBER_OF`, `restrictTributeToArchetype` | Nimbusman, Sheep Cloud |
+| Compteurs Brouillard | `FOG_COUNTER` | « Cloudian », Fog Control, Updraft, Diamond-Dust Cyclone |
+| Invoqué par un Gladiator Beast, échange en fin de BP | compteur `by_gladiator`, `GlasScriptsB.swap` | tous les « Gladiator Beast » |
+| Effets activés annulés | `NEGATE_ACTIVATED_MONSTER_EFFECTS` | Light/Shadow-Imprisoning Mirror |
+| Dommages absorbés | `absorbDamage` | Energy-Absorbing Monolith |
+| Retrait de Compteurs A | `GAINS_A_COUNTER_ON_REMOVAL` | "A" Cell Incubator |
+| Protection par défausse d'une copie | `DISCARD_COPY_TO_SURVIVE` | Colosseum |
+| Fusions génériques / Dark Fusion | `MaterialRules` (texte), `darkFusionOnly` | Raptinus, Evil HERO |
+
+Écarts ouverts : Colosseum défausse sa copie sans demander ; Soul Devouring Bamboo Sword n'a encore aucune « Bamboo Sword » à viser ;
+Over Limit rend chaque monstre à son propriétaire ; Phantom of Chaos vérifie « Effect Monster » hors Extra Deck seulement ; les monstres
+Gemini au Cimetière ne comptent comme Normaux que pour les cartes GLAS.

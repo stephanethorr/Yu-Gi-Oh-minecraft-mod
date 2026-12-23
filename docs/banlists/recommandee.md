@@ -153,6 +153,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 - **Force of the Breaker (FOTB)** : rien à limiter. À surveiller : Eradicator Epidemic Virus (demande un monstre TÉNÈBRES de 2500 ATK
   ou plus), Raiza the Storm Monarch (un Sacrifice), les Crystal Beast et les Volcanic.
 
+- **Gladiator's Assault (GLAS, Sneak Peek, Special Edition)** : rien à limiter. À surveiller : Gladiator Beast Heraklinos (annule
+  Magies et Pièges, mais demande 3 « Gladiator Beast »), Necroface, les « Cloudian » (lents).
+
 - **Produits spéciaux jusqu'à CRV** : Makyura the Destructor (texte corrigé : un seul Piège par tour) et Mind Control (le monstre volé ne peut ni
   attaquer ni être Sacrifié) restent à 3.
 
