@@ -82,7 +82,6 @@ public final class YgoCommands {
                 .then(Commands.literal("binder").executes(ctx -> {        // obtenir un (nouveau) Classeur
                     ServerPlayer p = ctx.getSource().getPlayerOrException();
                     var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);
-                    com.ygocraft.mod.item.BinderItem.bind(binder, p);
                     p.getInventory().add(binder);
                     return 1;
                 }))

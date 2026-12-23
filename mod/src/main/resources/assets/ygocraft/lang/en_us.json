@@ -412,7 +412,6 @@
   "ygocraft.binder.shop": "Shop",
   "item.ygocraft.binder": "Binder",
   "item.ygocraft.binder.owned": "%s's Binder",
-  "ygocraft.binder.not_yours": "This binder belongs to %s.",
   "ygocraft.binder.title": "Binder",
   "ygocraft.binder.heading": "%s's Binder",
   "ygocraft.binder.stats": "Cards: %s (%s unique) · Balance: %s",

@@ -227,10 +227,10 @@ PlayerProfile { uuid, collection: Map<cardId, count>, decks: Map<deckId, Deck>, 
   **Table de duel** et éventuellement des items « Booster » scellés.
 
 ### 5.2 Classeur (item)
-* Composant de données `ygocraft:owner` (UUID) attribué au premier usage → le Classeur est **lié** au joueur.
+* Objet ordinaire, lié à personne : aucune carte dedans, il ouvre la collection de celui qui clique.
 * Clic droit → le serveur envoie une **page** de la collection (ids + quantités, 60 cartes/page, filtres
   serveur : extension, type, rareté, recherche texte) → écran client `BinderScreen` qui affiche les
-  miniatures via `ImageCache`. Un autre joueur qui l'utilise reçoit « Ce classeur appartient à X ».
+  miniatures via `ImageCache`.
 * Onglet **Decks** dans le même écran : créer / renommer / dupliquer / supprimer / éditer (glisser depuis la collection).
 
 ### 5.3 Règles de deck (`DeckRules`, configurables)
