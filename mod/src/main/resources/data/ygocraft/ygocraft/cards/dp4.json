@@ -1,0 +1,648 @@
+{
+  "format": 1,
+  "set": "DP4",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 70095154,
+      "set_number": "DP04-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Dragon",
+        "fr": "Cyber Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand).",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 70095154
+      }
+    },
+    {
+      "id": 68774379,
+      "set_number": "DP04-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Barrier Dragon",
+        "fr": "Dragon Cyber Barrière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 6,
+      "atk": 800,
+      "def": 2800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except with \"Attack Reflector Unit\". Once per turn, while this card is in Attack Position, your opponent's next attack is negated.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale, excepté par \"Unité Réflective d'Attaque\". Tant que cette carte est en Position d'Attaque, la première attaque de chaque tour de votre adversaire est annulée."
+      },
+      "image": {
+        "id": 68774379
+      }
+    },
+    {
+      "id": 4162088,
+      "set_number": "DP04-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Laser Dragon",
+        "fr": "Dragon Cyber Laser"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 7,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except with \"Photon Generator Unit\". Once per turn, you can destroy 1 monster with ATK or DEF equal to or higher than the ATK of this card.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale, excepté par \"Unité de Génération Photonique\". Une fois par tour, vous pouvez détruire 1 monstre avec une ATK ou une DEF supérieure ou égale à l'ATK de cette carte."
+      },
+      "image": {
+        "id": 4162088
+      }
+    },
+    {
+      "id": 26439287,
+      "set_number": "DP04-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Proto-Cyber Dragon",
+        "fr": "Cyber Dragon Proto"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 3,
+      "atk": 1100,
+      "def": 600,
+      "text": {
+        "en": "This card's name becomes \"Cyber Dragon\" while on the field.",
+        "fr": "Le nom de cette carte devient \"Cyber Dragon\" tant qu'elle est sur le Terrain."
+      },
+      "image": {
+        "id": 26439287
+      }
+    },
+    {
+      "id": 76986005,
+      "set_number": "DP04-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Kirin",
+        "fr": "Cyber Kirin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 3,
+      "atk": 300,
+      "def": 800,
+      "text": {
+        "en": "You can Tribute this card to make any effect damage you take this turn 0.",
+        "fr": "En sacrifiant cette carte, tous les dommages qui vous sont infligés par des effets ce tour deviennent 0."
+      },
+      "image": {
+        "id": 76986005
+      }
+    },
+    {
+      "id": 3370104,
+      "set_number": "DP04-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Phoenix",
+        "fr": "Cyber Phœnix"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1600,
+      "text": {
+        "en": "While this card is in Attack Position, negate any Spell/Trap effects that target 1 Machine monster you control (and no other cards). When this card is destroyed by battle and sent to the GY: You can draw 1 card.",
+        "fr": "Tant que cette carte est en Position d'Attaque, annulez les effets de Magie/Piège qui ciblent 1 monstre Machine que vous contrôlez (et aucune autre carte). Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 3370104
+      }
+    },
+    {
+      "id": 41230939,
+      "set_number": "DP04-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Cyberdark Horn",
+        "fr": "Corne Cyberténébreuse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned: Target 1 Level 3 or lower Dragon monster in your GY; equip that Dragon monster to this card. Gains ATK equal to the original ATK of the monster equipped to it by this effect. If this card attacks a Defense Position monster, inflict piercing battle damage. If this card would be destroyed by battle, destroy the monster equipped to it by its effect, instead.",
+        "fr": "Si cette carte est Invoquée Normalement : ciblez 1 monstre Dragon de max. Niveau 3 dans votre Cimetière ; équipez le monstre Dragon à cette carte. Gagne une ATK égale à l'ATK d'origine du monstre qui lui est équipé par cet effet. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte va être détruite au combat, détruisez le monstre équipé à la place."
+      },
+      "image": {
+        "id": 41230939
+      }
+    },
+    {
+      "id": 77625948,
+      "set_number": "DP04-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Cyberdark Edge",
+        "fr": "Tranchant Cyberténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned: Target 1 Level 3 or lower Dragon monster in your GY; equip that Dragon monster to this card. Gains ATK equal to the original ATK of the monster equipped to it by this effect. This card can attack directly. If it does using this effect, its ATK is halved during damage calculation only. If this card would be destroyed by battle, destroy the monster equipped to it by its effect, instead.",
+        "fr": "Si cette carte est Invoquée Normalement : ciblez 1 monstre Dragon de max. Niveau 3 dans votre Cimetière ; équipez le monstre Dragon à cette carte. Gagne une ATK égale à l'ATK d'origine du monstre qui lui est équipé par cet effet. Cette carte peut attaquer directement. Si elle le fait en utilisant cet effet, son ATK est divisée par deux durant le calcul des dommages uniquement. Si cette carte va être détruite au combat, détruisez le monstre équipé à la place."
+      },
+      "image": {
+        "id": 77625948
+      }
+    },
+    {
+      "id": 3019642,
+      "set_number": "DP04-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Cyberdark Keel",
+        "fr": "Queue Cyberténébreuse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is Normal Summoned: Target 1 Level 3 or lower Dragon monster in your GY; equip that Dragon monster to this card. Gains ATK equal to the original ATK of the monster equipped to it by this effect. If this card destroys an opponent's monster by battle: Inflict 300 damage to your opponent. If this card would be destroyed by battle, destroy the monster equipped to it by its effect, instead.",
+        "fr": "Si cette carte est Invoquée Normalement : ciblez 1 monstre Dragon de max. Niveau 3 dans votre Cimetière ; équipez le monstre Dragon à cette carte. Gagne une ATK égale à l'ATK d'origine du monstre qui lui est équipé par cet effet. Si cette carte détruit un monstre de l'adversaire au combat : infligez 300 points de dommages à votre adversaire. Si cette carte va être détruite au combat, détruisez le monstre équipé à la place."
+      },
+      "image": {
+        "id": 3019642
+      }
+    },
+    {
+      "id": 47754278,
+      "set_number": "DP04-EN010",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Infernal Dragon",
+        "fr": "Dragon Abominable"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 2000,
+      "def": 0,
+      "text": {
+        "en": "Once per turn, during the End Phase, if this card attacked this turn: Destroy this card. When this card on the field is destroyed and sent to the GY: You can Tribute 1 monster; Special Summon this card from the GY.",
+        "fr": "Une fois par tour, durant la End Phase, si cette carte a attaqué ce tour : détruisez cette carte. Lorsque cette carte sur le Terrain est détruite et envoyée au Cimetière : vous pouvez Sacrifier 1 monstre ; Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 47754278
+      }
+    },
+    {
+      "id": 74157028,
+      "set_number": "DP04-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Twin Dragon",
+        "fr": "Dragon Cyber Jumelé"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        70095154,
+        70095154
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 8,
+      "atk": 2800,
+      "def": 2100,
+      "text": {
+        "en": "\"Cyber Dragon\" + \"Cyber Dragon\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. This card can make a second attack during each Battle Phase.",
+        "fr": "\"Cyber Dragon\" + \"Cyber Dragon\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Cette carte peut faire une seconde attaque durant chaque Battle Phase."
+      },
+      "image": {
+        "id": 74157028
+      }
+    },
+    {
+      "id": 1546123,
+      "set_number": "DP04-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber End Dragon",
+        "fr": "Dragon Cyber Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        70095154,
+        70095154,
+        70095154
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 10,
+      "atk": 4000,
+      "def": 2800,
+      "text": {
+        "en": "\"Cyber Dragon\" + \"Cyber Dragon\" + \"Cyber Dragon\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "\"Cyber Dragon\" + \"Cyber Dragon\" + \"Cyber Dragon\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 1546123
+      }
+    },
+    {
+      "id": 64599569,
+      "set_number": "DP04-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Chimeratech Overdragon",
+        "fr": "Chimeratech Over-Dragon"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        70095154
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 9,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "\"Cyber Dragon\" + 1+ Machine monsters\r\nMust be Fusion Summoned. If this card is Fusion Summoned: Send all other cards you control to the GY. The original ATK/DEF of this card each become equal to the number of Fusion Materials used for its Fusion Summon x 800. Each turn, this card can attack your opponent's monsters a number of times equal to the number of Fusion Materials used for its Fusion Summon.",
+        "fr": "\"Cyber Dragon\" + 1+ monstre Machine\nUniquement Invocable par Fusion. Si cette carte est Invoquée par Fusion : envoyez toutes les autres cartes que vous contrôlez au Cimetière. L'ATK/DEF d'origine de cette carte deviennent chacune égales au nombre de Matériels Fusion utilisés pour son Invocation Fusion x 800. Chaque Battle Phase, cette carte peut attaquer les monstres de votre adversaire, un nombre de fois inférieur ou égal au nombre de Matériels Fusion utilisés pour son Invocation Fusion."
+      },
+      "image": {
+        "id": 64599569
+      }
+    },
+    {
+      "id": 40418351,
+      "set_number": "DP04-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cyberdark Dragon",
+        "fr": "Dragon Cyberténébreux"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        41230939,
+        77625948,
+        3019642
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "\"Cyberdark Horn\" + \"Cyberdark Edge\" + \"Cyberdark Keel\"\r\nThis monster cannot be Special Summoned except by Fusion Summon. When this monster is Special Summoned, select 1 Dragon-Type monster in your Graveyard and equip it to this card. This card gains ATK equal to the equipped card's ATK. This card gains 100 ATK for each Monster Card in your Graveyard. If this card would be destroyed by battle, the equipped monster is destroyed instead.",
+        "fr": "\"Corne Cyberténébreuse\" + \"Tranchant Cyberténébreux\" + \"Queue Cyberténébreuse\"\nUniquement Invocable par Fusion. Si cette carte est Invoquée Spécialement : ciblez 1 monstre Dragon dans votre Cimetière ; équipez la cible à cette carte. Gagne une ATK égale à l'ATK d'origine du monstre qui lui est équipé par cet effet. Gagne 100 ATK pour chaque monstre dans votre Cimetière. Si cette carte va être détruite au combat, détruisez le monstre équipé à la place."
+      },
+      "image": {
+        "id": 40418351
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "DP04-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 23171610,
+      "set_number": "DP04-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Limiter Removal",
+        "fr": "Limiter Removal"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Double the ATK of all Machine monsters you currently control, until the end of this turn. During the End Phase of this turn, destroy those monsters.",
+        "fr": "Jusqu'à la fin de ce tour, doublez l'ATK de tous les monstres Machine que vous contrôlez actuellement. Durant la End Phase de ce tour, détruisez ces monstres."
+      },
+      "image": {
+        "id": 23171610
+      }
+    },
+    {
+      "id": 95286165,
+      "set_number": "DP04-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "De-Fusion",
+        "fr": "Dé-Fusion"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Fusion Monster on the field; return that target to the Extra Deck, then, if all the Fusion Materials that were used for its Fusion Summon are in your GY, you can Special Summon all of them.",
+        "fr": "Ciblez 1 Monstre Fusion sur le Terrain ; renvoyez la cible à l'Extra Deck, puis, si tous les Matériels qui ont été utilisés pour son Invocation Fusion sont dans votre Cimetière, vous pouvez tous les Invoquer Spécialement."
+      },
+      "image": {
+        "id": 95286165
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "DP04-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 11961740,
+      "set_number": "DP04-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Different Dimension Capsule",
+        "fr": "Capsule d'une Autre Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 card from your Deck and remove it from play face-down. During your 2nd Standby Phase after activation, destroy this card and add the removed card to your hand.",
+        "fr": "Bannissez face verso 1 carte depuis votre Deck. Après activation de cette carte, elle reste sur le Terrain. Détruisez cette carte durant votre 2e Standby Phase après avoir activé cette carte, et si vous le faites, ajoutez la carte bannie à la main."
+      },
+      "image": {
+        "id": 11961740
+      }
+    },
+    {
+      "id": 37630732,
+      "set_number": "DP04-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Power Bond",
+        "fr": "Lien de Puissance"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Machine Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material, and it gains ATK equal to its original ATK. During the End Phase of the turn this card is activated, you take damage equal to the amount of ATK gained from this effect at the time of the Summon.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion Machine depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion, et il gagne une ATK égale à son ATK d'origine. Durant la End Phase du tour où cette carte est activée, vous recevez des dommages égaux au montant d'ATK gagné par cet effet au moment de l'Invocation."
+      },
+      "image": {
+        "id": 37630732
+      }
+    },
+    {
+      "id": 66607691,
+      "set_number": "DP04-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Photon Generator Unit",
+        "fr": "Unité de Génération Photonique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Tribute 2 \"Cyber Dragons\". Special Summon 1 \"Cyber Laser Dragon\" from your hand, Deck, or Graveyard.",
+        "fr": "Sacrifiez 2 \"Cyber Dragon\". Faites l'Invocation Spéciale d'1 \"Dragon Cyber Laser\" depuis votre main, votre Deck ou votre Cimetière."
+      },
+      "image": {
+        "id": 66607691
+      }
+    },
+    {
+      "id": 3659803,
+      "set_number": "DP04-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Overload Fusion",
+        "fr": "Fusion en Surcharge"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 DARK Machine Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from your field or GY.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion TÉNÈBRES Machine depuis votre Extra Deck, en bannissant les Matériels Fusion listés sur celui-ci depuis votre Terrain ou Cimetière."
+      },
+      "image": {
+        "id": 3659803
+      }
+    },
+    {
+      "id": 77565204,
+      "set_number": "DP04-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Future Fusion",
+        "fr": "Fusion du Futur"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your 1st Standby Phase after this card's activation: Show 1 Fusion Monster in your Extra Deck and send the Fusion Materials listed on it from your Main Deck to the GY. During your 2nd Standby Phase after this card's activation: Fusion Summon 1 Fusion Monster from your Extra Deck with the same name as the monster you showed, and target it with this card. When this card leaves the field, destroy that target. When that target is destroyed, destroy this card.",
+        "fr": "Durant votre 1re Standby Phase après activation de cette carte : montrez 1 Monstre Fusion dans votre Extra Deck et envoyez les Matériels Fusion listés sur celui-ci depuis votre Main Deck au Cimetière. Durant votre 2e Standby Phase après activation de cette carte : Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck du même nom que le monstre que vous avez montré, et ciblez-le avec cette carte. Lorsque cette carte quitte le Terrain, détruisez la cible. Lorsque la cible est détruite, détruisez cette carte."
+      },
+      "image": {
+        "id": 77565204
+      }
+    },
+    {
+      "id": 73148972,
+      "set_number": "DP04-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ruthless Denial",
+        "fr": "Refus Catégorique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 monster you control and send it to the Graveyard, and send 1 random card in your opponent's hand to the Graveyard.",
+        "fr": "Sélectionnez 1 monstre que vous contrôlez et envoyez-le au Cimetière, envoyez également 1 carte au hasard de la main de votre adversaire au Cimetière."
+      },
+      "image": {
+        "id": 73148972
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "DP04-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 19252988,
+      "set_number": "DP04-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Jammer",
+        "fr": "Brouilleur de Piège"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Trap Card during the Battle Phase: Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Piège durant la Battle Phase : annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 19252988
+      }
+    },
+    {
+      "id": 91989718,
+      "set_number": "DP04-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Attack Reflector Unit",
+        "fr": "Unité Réflective d'Attaque"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 \"Cyber Dragon\". Special Summon 1 \"Cyber Barrier Dragon\" from your hand or Deck.",
+        "fr": "Sacrifiez 1 \"Cyber Dragon\". Faites l'Invocation Spéciale d'1 \"Dragon Cyber Barrière\" depuis votre main ou votre Deck."
+      },
+      "image": {
+        "id": 91989718
+      }
+    },
+    {
+      "id": 10537981,
+      "set_number": "DP04-EN028",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Return Soul",
+        "fr": "Retourne Âme"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during the End Phase. You can return up to 3 monsters destroyed this turn from the Graveyard to their owners' Decks.",
+        "fr": "Activable uniquement durant la End Phase. Vous pouvez renvoyer jusqu'à 3 monstres détruits ce tour depuis le Cimetière dans le Deck de leur propriétaire."
+      },
+      "image": {
+        "id": 10537981
+      }
+    },
+    {
+      "id": 46031686,
+      "set_number": "DP04-EN029",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Damage Polarizer",
+        "fr": "Polarisateur de Dommages"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate only when an effect that inflicts damage is activated. Negate its activation and effect, and each player draws 1 card.",
+        "fr": "Activable uniquement lorsqu'un effet qui inflige des dommages est activé. Annulez son activation et l'effet, et chaque joueur pioche 1 carte."
+      },
+      "image": {
+        "id": 46031686
+      }
+    },
+    {
+      "id": 73026394,
+      "set_number": "DP04-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fusion Guard",
+        "fr": "Garde de Fusion"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate only when an effect that inflicts damage is activated. Negate its activation and effect, and randomly send 1 Fusion Monster from your Extra Deck to the Graveyard.",
+        "fr": "Activable uniquement lorsqu'un effet qui inflige des dommages est activé. Annulez son activation et l'effet, et envoyez 1 Monstre de Fusion au hasard depuis votre Extra Deck au Cimetière."
+      },
+      "image": {
+        "id": 73026394
+      }
+    }
+  ]
+}

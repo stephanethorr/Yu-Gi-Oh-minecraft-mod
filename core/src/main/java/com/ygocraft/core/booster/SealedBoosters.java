@@ -204,7 +204,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dp05_special", "Duelist Pack: Aster Phoenix"),
             new Bundled("ygocraft:sp1n_special", "Strike of Neos Sneak Peek Participation Card"),
             new Bundled("ygocraft:ston_classic", "Strike of Neos"),
-            new Bundled("ygocraft:stonse_special", "Strike of Neos: Special Edition"));
+            new Bundled("ygocraft:stonse_special", "Strike of Neos: Special Edition"),
+            new Bundled("ygocraft:dp4_special", "Duelist Pack: Zane Truesdale"),
+            new Bundled("ygocraft:wc7_special", "Yu-Gi-Oh! World Championship 2007 promotional cards"),
+            new Bundled("ygocraft:j504_special", "Shonen Jump Vol. 5, Issue 4 promotional card"),
+            new Bundled("ygocraft:cp03_special", "Champion Pack: Game Three"),
+            new Bundled("ygocraft:j506_special", "Shonen Jump Vol. 5, Issue 6 promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

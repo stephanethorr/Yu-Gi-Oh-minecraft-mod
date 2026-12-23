@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "WC7",
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship 2007 promotional cards"
+  },
+  "release_date": "2007-03-20",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/wc7.json",
+  "boosters": [
+    "ygocraft:wc7_special"
+  ],
+  "cover_card": 93187568
+}

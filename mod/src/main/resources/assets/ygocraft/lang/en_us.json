@@ -982,5 +982,7 @@
   "ygocraft.option.spells_traps": "Spells/Traps",
   "ygocraft.option.attack_directly": "Attack directly",
   "ygocraft.option.keep_attack": "Keep the target",
-  "ygocraft.ui.action.activate.city": "Revive HERO"
+  "ygocraft.ui.action.activate.city": "Revive HERO",
+  "ygocraft.ui.action.activate.stratos#destroy": "Destroy S/T",
+  "ygocraft.ui.action.activate.stratos#search": "Search HERO"
 }

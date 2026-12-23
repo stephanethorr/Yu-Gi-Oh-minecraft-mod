@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J504",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 40044918,
+      "set_number": "JUMP-EN012",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Stratos",
+        "fr": "Airman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 300,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can activate 1 of these effects.\r\n● Destroy Spells/Traps on the field, up to the number of \"HERO\" monsters you control, except this card.\r\n● Add 1 \"HERO\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez activer 1 de ces effets.\n●Détruisez un nombre de votre choix de Magies/Pièges sur le Terrain, inférieur ou égal au nombre de monstres \"HÉROS\" que vous contrôlez (cette carte exclue).\n●Ajoutez 1 monstre \"HÉROS\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 40044918
+      }
+    }
+  ]
+}
