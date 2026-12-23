@@ -119,6 +119,8 @@ Lis `CLAUDE.md` en entier (court).
 - Un marqueur de `publicMarkers(viewer)` doit supporter `DuelView.SPECTATOR` (-1) : pas de `state.player(viewer)` sans garde.
 - Amélioration : déclencheur résolu par un AUTRE joueur (« the turn player / the summoner can ») = `EffectParts.TriggerWhen.by(when, (ctx, e) -> joueur)` ; plusieurs déclarations à l'activation = `Cost.declaring(Cost.declaring(coût, …), …)` (index combiné dans `ctx.costValue()`) ; « les Pièges ne peuvent pas être activés » (cartes, pas effets) = `CARD_CANNOT_BE_ACTIVATED` ; ATK fixée « ce tour » = `ctx.setFinalAtkThisTurn` ; ATK/DEF d'origine remplacées = `ctx.setOriginalAtk` + `ctx.setOriginalDef` (posées à l'Invocation par un `onEvent`, modèle Fusilier Dragon ; à brancher sur Behemoth, Catnipped Kitty, Lost Guardian, Megarock Dragon) ; Équipement qui part AVEC son monstre = `ctx.leftTheFieldEquipped`. Archétype douteux : `setcode` dans `cards.cdb` (BabelCDB). `tools/local-test.sh` demande gson ≥ 2.11 (`YGO_GSON`).
 
+- Amélioration : effet activé depuis le Cimetière = effet `IGNITION` à clé `grave_…` avec condition `zone() == GRAVEYARD` (modèle Phoenix Blade, `SpecialScriptsP`) ; libellé de bouton ≤ 16 caractères (`EffectLabelsTest`) ; mémoire d'un monstre détruit au combat = `ctx.previousCardCounter`.
+
 ## 4. Vérifier avant de pousser
 
 - Tests locaux : `/home/claude/bin/ygotest.sh`.

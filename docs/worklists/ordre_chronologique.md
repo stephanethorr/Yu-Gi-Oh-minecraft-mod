@@ -12,13 +12,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## 1. Rattrapage : produits spéciaux de CRV à POTD
 
-- [ ] 2005-10-20 · DR2 · Dark Revelation Volume 2 (228)
-- [ ] 2005-10-28 · SD5 · Structure Deck: Warrior's Triumph (36)
-- [ ] 2005-11-01 · JMP (code à rendre unique) · Swedish Shonen Jump 2005, Issue 12 promotional card (1)
-- [ ] 2005-11-01 · TP7 · Tournament Pack 7 (20)
-- [ ] 2005-11-05 · SP1 · Elemental Energy Sneak Peek Participation Card (1)
-- [ ] 2005-11-30 · EEN (code à rendre unique) · Elemental Energy: Special Edition (4)
-- [ ] 2005-12-17 · PT1 · Pharaoh Tour 2005 promotional cards (2)
 - [ ] 2006-01-01 · HL03 (code à rendre unique) · Hobby League 3 participation card A (1)
 - [ ] 2006-01-01 · HL03 (code à rendre unique) · Hobby League 3 participation card B (1)
 - [ ] 2006-01-01 · HL03 (code à rendre unique) · Hobby League 3 participation card C (1)
