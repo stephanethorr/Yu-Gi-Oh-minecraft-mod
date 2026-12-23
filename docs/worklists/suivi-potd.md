@@ -1,4 +1,4 @@
-**PRÊT À FUSIONNER : f7f0dbe, POTD complète (58/58 cartes à effet scriptées, Extra Deck compris, données, booster, câblage), tests passés : Potd* (58), PotdScriptCoverageTest, CardTextAuditTest, EffectLabelsTest, LobDataAndBotTest (14), fuzz POTD, et 70 classes voisines (CRV, FET, EEN, SOI, SOD, TLM, RDS, MRL, spéciaux, Fid*). Pas faits : suite complète, compilation du client Minecraft**
+**PRÊT À FUSIONNER : 0d3f347, POTD complète (58/58 cartes à effet scriptées, Extra Deck compris, données, booster, câblage), tests passés : Potd* (58), PotdScriptCoverageTest, CardTextAuditTest, EffectLabelsTest, LobDataAndBotTest (14), fuzz POTD, et 76 classes voisines (CRV, FET, EEN, SOI, SOD, TLM, RDS, MRL, spéciaux, Fid*). Pas faits : suite complète, compilation du client Minecraft**
 
 # Suivi POTD (case 24r, branche `agent/potd`)
 
@@ -20,3 +20,4 @@
 - Client modifié sans compilation possible ici (Fabric bloqué par le réseau) : `ClientCardData` (Fusions contact au Deck, Alien Skull, Gangi'el) et une ligne de `DuelScreen`. À vérifier par la CI.
 - Recette (AGENT_START, §3 bis) : pour vérifier un lot en moins d'une minute, compiler une fois avec `tools/local-test.sh`, puis lancer une JVM par classe en parallèle sur `build/local-test` (tests du lot, `CardTextAuditTest`, `EffectLabelsTest`, `LobDataAndBotTest`, fuzz de l'extension). Monstre lié à une carte (« when this card leaves the field, destroy it ») : `PotdScriptsB.link` + `leftDestroysLinked()` + `linkedDestroysThis()`.
 - Banlist : à surveiller, Future Fusion et Chimeratech Overdragon (avec Overload Fusion) ; Future Fusion à 1 exemplaire est le choix prudent.
+- Fusion avec `agent/eoj` : conflits attendus dans `SealedBoosters`, `FocusFuzzTest`, `LobDataAndBotTest`, `RealDuel`, `BuiltinCardScripts` et les deux fichiers de langue (lignes ajoutées au même endroit) : garder les deux côtés.
