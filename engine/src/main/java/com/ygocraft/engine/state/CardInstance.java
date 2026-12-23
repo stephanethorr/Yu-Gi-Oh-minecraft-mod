@@ -18,6 +18,8 @@ public final class CardInstance {
     public int uid;
     /** Carte actuelle : celle imprimée, ou son déguisement de monstre (Magical Hats) tant qu'elle est en zone Monstre. */
     public CardData data;
+    /** Nom imposé jusqu'à la End Phase (Hero Mask) ; lu par {@code Filters.nameOf}. */
+    public String nameOverride;
     private final CardData printed;
     private boolean token;
     private boolean copying;              // nom et effets d'une autre carte (copy)

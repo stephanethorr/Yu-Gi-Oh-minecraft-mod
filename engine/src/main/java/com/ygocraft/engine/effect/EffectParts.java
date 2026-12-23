@@ -700,7 +700,23 @@ public final class EffectParts {
         /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
-        PLACED_AS_SPELL_WHEN_DESTROYED
+        PLACED_AS_SPELL_WHEN_DESTROYED,
+        /** l'effet de VOS cartes qui cible la carte concernée est annulé et sa carte détruite (Arcana Force 0, Face) */
+        NEGATE_OWN_EFFECTS_TARGETING,
+        /** l'effet des cartes de l'ADVERSAIRE qui cible la carte concernée est annulé et sa carte détruite (Arcana Force 0, Pile) */
+        NEGATE_OPPONENT_EFFECTS_TARGETING,
+        /** le contrôleur ne peut pas Invoquer par Sacrifice les monstres concernés (Arcana Force VI, Pile) */
+        CONTROLLER_CANNOT_TRIBUTE_SUMMON,
+        /** les monstres concernés demandent 1 Sacrifice de moins à l'Invocation par Sacrifice, pour les deux joueurs (Simorgh) */
+        ONE_FEWER_TRIBUTE,
+        /** chaque joueur Invoque au plus 2 fois par tour (Summon Limit) ; filtre non utilisé */
+        SUMMON_LIMIT_TWO,
+        /** les cartes ne vont en main depuis le Deck que par la pioche, aucune Invocation Spéciale depuis le Deck (Deck Lockdown) ; filtre non utilisé */
+        DECK_LOCKED,
+        /** règle de la carte elle-même : détruite par un effet, elle perd 2 Compteurs « shine » à la place (Realm of Light) */
+        SHINE_COUNTERS_INSTEAD,
+        /** les monstres concernés ne sont pas affectés par les Pièges, protection donnée par une autre carte (The Lady in Wight) */
+        UNAFFECTED_BY_TRAPS_AURA
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -839,6 +839,18 @@ public interface EffectContext {
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);
 
+    /** Consomme l'Invocation Normale du tour (Gemini ré-Invoqué). */
+    void useNormalSummon();
+
+    /** Cette carte du Cimetière a été détruite ce tour par SA PROPRE règle (les « Cloudian » en Défense). */
+    boolean destroyedByOwnRuleThisTurn(CardInstance c);
+
+    /** Pas d'Invocation Normale (ni Pose / Flip selon les drapeaux) pour ce joueur du tour {@code firstTurn} au tour {@code lastTurn}. */
+    void banNormalSummons(int player, int firstTurn, int lastTurn, boolean alsoSet, boolean alsoFlip);
+
+    /** « That target's name becomes X until the End Phase » (Hero Mask). */
+    void setNameThisTurn(CardInstance c, String name);
+
     /**
      * Dommages de combat que {@code player} subirait si le calcul des dommages de l'attaque en cours avait lieu maintenant
      * (Nutrient Z) ; 0 hors d'une attaque.

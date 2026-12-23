@@ -1,0 +1,2185 @@
+{
+  "format": 1,
+  "set": "LODT",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 71799173,
+      "set_number": "LODT-EN000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Guardian of Order",
+        "fr": "Gardien de l'Ordre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "If you control 2 or more LIGHT monsters, you can Special Summon this card (from your hand). You can only control 1 \"Guardian of Order\".",
+        "fr": "Si vous contrôlez min. 2 monstres LUMIÈRE, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez contrôler qu'1 \"Gardien de l'Ordre\"."
+      },
+      "image": {
+        "id": 71799173
+      }
+    },
+    {
+      "id": 37742478,
+      "set_number": "LODT-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Honest",
+        "fr": "Ange de Loyauté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "During your Main Phase: You can return this face-up card from the field to the hand. During the Damage Step, when a LIGHT monster you control battles (Quick Effect): You can send this card from your hand to the GY; that monster gains ATK equal to the ATK of the opponent's monster it is battling, until the end of this turn.",
+        "fr": "Durant votre Main Phase : vous pouvez renvoyer cette carte face recto depuis le Terrain à la main. Durant la Damage Step, lorsqu'un monstre LUMIÈRE que vous contrôlez combat (Effet Rapide) : vous pouvez envoyer cette carte depuis votre main au Cimetière ; jusqu'à la fin de ce tour, le monstre gagne une ATK égale à l'ATK du monstre de l'adversaire qu'il combat."
+      },
+      "image": {
+        "id": 37742478
+      }
+    },
+    {
+      "id": 73146473,
+      "set_number": "LODT-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Cross Porter",
+        "fr": "Traverseur de Dimension"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 2,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "You can send 1 monster you control to the Graveyard and Special Summon 1 \"Neo-Spacian\" monster from your hand. When this card is sent to the Graveyard, you can add 1 \"Neo-Spacian\" monster from your Deck to your hand.",
+        "fr": "Vous pouvez envoyer 1 monstre que vous contrôlez au Cimetière et Invoquer Spécialement 1 monstre \"Néo-Spacien\" depuis votre main. Lorsque cette carte est envoyée au Cimetière, vous pouvez ajouter 1 monstre \"Néo-Spacien\" de votre Deck à votre main."
+      },
+      "image": {
+        "id": 73146473
+      }
+    },
+    {
+      "id": 131182,
+      "set_number": "LODT-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Miracle Flipper",
+        "fr": "Magicien Miracle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "If you control a \"Miracle Flipper\", you cannot Summon this card. Your opponent cannot select another face-up monster as an attack target. If this card is destroyed by battle, Special Summon it to your opponent's side of the field at the end of the Battle Phase. If this card is destroyed by the effect of a Spell or Trap Card, destroy 1 monster your opponent controls.",
+        "fr": "Si vous contrôlez un \"Magicien Miracle\", vous ne pouvez pas Invoquer cette carte. Votre adversaire ne peut pas sélectionner un autre monstre face recto comme cible d'une attaque. Si cette carte est détruite au combat, Invoquez-la Spécialement sur le Terrain de votre adversaire à la fin de la Battle Phase. Si cette carte est détruite par l'effet d'une Carte Magie ou Piège, détruisez 1 monstre contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 131182
+      }
+    },
+    {
+      "id": 36625827,
+      "set_number": "LODT-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Dread Servant",
+        "fr": "Servant de l'Effroi - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 400,
+      "def": 700,
+      "text": {
+        "en": "If this card is Normal Summoned: Place 1 Clock Counter on each \"Clock Tower Prison\". When this card is destroyed by battle and sent to the GY: You can target 1 Spell/Trap you control; destroy that target.",
+        "fr": "Si cette carte est Invoquée Normalement : placez 1 Compteur Horloge sur chaque \"Prison de la Tour de l'Horloge\". Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez cibler 1 Magie/Piège que vous contrôlez ; détruisez la cible."
+      },
+      "image": {
+        "id": 36625827
+      }
+    },
+    {
+      "id": 63014935,
+      "set_number": "LODT-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Volcanic Queen",
+        "fr": "Reine Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned from your hand to your opponent's side of the field by Tributing 1 monster your opponent controls. If you Special Summon this card, you cannot Normal Summon or Set this turn.\nOnce per turn, you can send 1 other card you control to the Graveyard to inflict 1000 damage to your opponent. During your End Phase, either Tribute 1 other monster or take 1000 damage.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut être Invoquée Spécialement que depuis votre main sur le Terrain de votre adversaire en Sacrifiant 1 monstre contrôlé par votre adversaire. Si vous Invoquez Spécialement cette carte, vous ne pouvez pas Invoquer Normalement ou Poser pendant ce tour. Une fois par tour, vous pouvez envoyer 1 autre carte que vous contrôlez au Cimetière pour infliger 1000 points de dommage à votre adversaire. Durant votre End Phase, Sacrifiez 1 autre monstre ou recevez 1000 points de dommage."
+      },
+      "image": {
+        "id": 63014935
+      }
+    },
+    {
+      "id": 9418534,
+      "set_number": "LODT-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Jinzo - Returner",
+        "fr": "Résurrecteur Jinzo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 3,
+      "atk": 600,
+      "def": 1400,
+      "text": {
+        "en": "This card can attack your opponent directly. When this card is sent to the Graveyard, you can Special Summon 1 \"Jinzo\" from your Graveyard. Destroy it during your End Phase.",
+        "fr": "Cette carte peut attaquer directement. Lorsque cette carte est envoyée au Cimetière : vous pouvez cibler 1 \"Jinzo\" dans votre Cimetière ; Invoquez-le Spécialement, mais détruisez-le durant votre End Phase."
+      },
+      "image": {
+        "id": 9418534
+      }
+    },
+    {
+      "id": 35803249,
+      "set_number": "LODT-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Jinzo - Lord",
+        "fr": "Seigneur Jinzo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 2600,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by sending 1 face-up \"Jinzo\" you control to the Graveyard. Trap Cards cannot be activated and the effects of all Trap Cards on the field are negated. Once per turn, you can destroy all face-up Trap Cards. Inflict 300 damage to your opponent for each card destroyed by this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 1 \"Jinzo\" face recto que vous contrôlez au Cimetière. Les Cartes Piège, et leurs effets sur le Terrain, ne peuvent pas être activés. Annulez tous les effets de Piège sur le Terrain. Une fois par tour : vous pouvez détruire autant de Pièges face recto sur le Terrain que possible, et si vous le faites, infligez 300 points de dommages à votre adversaire pour chaque carte détruite."
+      },
+      "image": {
+        "id": 35803249
+      }
+    },
+    {
+      "id": 62892347,
+      "set_number": "LODT-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force 0 - The Fool",
+        "fr": "Force Arcane 0 - L'Arlequin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be destroyed by battle. This card cannot be changed to Defense Position, except with a card effect. When this card is Summoned: Toss a coin and gain the appropriate effect. ● Heads: Negate your card effects that target this card, and destroy them. ● Tails: Negate your opponent's card effects that target this card, and destroy them.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Cette carte ne peut pas être changée en Position de Défense, excepté par l'effet d'une carte. Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Annulez les effets de vos Cartes Magie, Piège et Monstre à Effet qui ciblent cette carte et détruisez-les.\n ●Pile : Annulez les effets des Cartes Magie, Piège et Monstre à Effet de votre adversaire qui ciblent cette carte et détruisez-les."
+      },
+      "image": {
+        "id": 62892347
+      }
+    },
+    {
+      "id": 8396952,
+      "set_number": "LODT-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force I - The Magician",
+        "fr": "Force Arcane I - Le Magicien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1100,
+      "def": 1100,
+      "text": {
+        "en": "When this card is Summoned, toss a coin:\n● Heads: When a Spell Card is activated, this card's ATK becomes double its original ATK until the End Phase of that turn.\n● Tails: When a Spell Card is activated, your opponent gains 500 Life Points.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Lorsqu'une Carte Magie est activée, l'ATK de cette carte devient le double de son ATK d'origine jusqu'à la End Phase de ce tour.\n ●Pile : Lorsqu'une Carte Magie est activée, votre adversaire augmente ses Life Points de 500 points."
+      },
+      "image": {
+        "id": 8396952
+      }
+    },
+    {
+      "id": 35781051,
+      "set_number": "LODT-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force III - The Empress",
+        "fr": "Force Arcane III - L'Impératrice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1300,
+      "def": 1300,
+      "text": {
+        "en": "When this card is Summoned, toss a coin: ● Heads: Each time your opponent Normal Summons or Sets a monster, you can Special Summon 1 \"Arcana Force\" monster from your hand. ● Tails: Each time your opponent Normal Summons or Sets a monster, send 1 card from your hand to the Graveyard.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Chaque fois que votre adversaire Invoque Normalement ou Pose un monstre, vous pouvez Invoquer Spécialement 1 monstre \"Force Arcane\" depuis votre main.\n ●Pile : Chaque fois que votre adversaire Invoque Normalement ou Pose un monstre, envoyez 1 carte depuis votre main au Cimetière."
+      },
+      "image": {
+        "id": 35781051
+      }
+    },
+    {
+      "id": 61175706,
+      "set_number": "LODT-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force IV - The Emperor",
+        "fr": "Force Arcane IV - L'Empereur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Summoned, toss a coin: ● Heads: All \"Arcana Force\" monsters you control gain 500 ATK. ● Tails: All \"Arcana Force\" monsters you control lose 500 ATK.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Tous les monstres \"Force Arcane\" que vous contrôlez gagnent 500 points d'ATK.\n ●Pile : Tous les monstres \"Force Arcane\" que vous contrôlez perdent 500 points d'ATK."
+      },
+      "image": {
+        "id": 61175706
+      }
+    },
+    {
+      "id": 97574404,
+      "set_number": "LODT-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force VI - The Lovers",
+        "fr": "Force Arcane VI - L'Amoureux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "When this card is Summoned, toss a coin: ● Heads: This card can be treated as 2 Tributes for the Tribute Summon of an \"Arcana Force\" monster. ● Tails: You cannot Tribute Summon \"Arcana Force\" monsters.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Cette carte peut être traitée comme 2 Sacrifices pour faire l'Invocation Sacrifice d'un monstre \"Force Arcane\".\n ●Pile : Vous ne pouvez pas Invoquer par Sacrifice les monstres \"Force Arcane\"."
+      },
+      "image": {
+        "id": 97574404
+      }
+    },
+    {
+      "id": 34568403,
+      "set_number": "LODT-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force VII - The Chariot",
+        "fr": "Force Arcane VII - Le Chariot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 1700,
+      "text": {
+        "en": "When this card is Summoned, toss a coin:\n● Heads: If this card destroys an opponent's monster by battle, you can Special Summon that monster to your side of the field.\n● Tails: Your opponent gains control of this card.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Si cette carte détruit un monstre de l'adversaire au combat, vous pouvez Invoquer Spécialement ce monstre sur votre Terrain.\n ●Pile : Votre adversaire gagne le contrôle de cette carte."
+      },
+      "image": {
+        "id": 34568403
+      }
+    },
+    {
+      "id": 60953118,
+      "set_number": "LODT-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Arcana Force XIV - Temperance",
+        "fr": "Force Arcane XIV - La Tempérance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 2400,
+      "def": 2400,
+      "text": {
+        "en": "During damage calculation, in either player's turn: You can discard this card; you take no Battle Damage from that battle. When this card is Summoned: Toss a coin and apply this effect. The effect lasts while this card is face-up on the field.\n● Heads: Halve all Battle Damage you take.\n● Tails: Halve all Battle Damage your opponent takes.",
+        "fr": "Durant le calcul des dommages du tour de chaque joueur : vous pouvez défausser cette carte ; vous ne recevez aucun dommage de combat de ce combat. Lorsque cette carte est Invoquée : jouez à pile ou face et appliquez cet effet. L'effet dure tant que cette carte est face recto sur le Terrain.\n ●Face : Divisez par deux tous les dommages de combat que vous recevez.\n ●Pile : Divisez par deux tous les dommages de combat que votre adversaire reçoit."
+      },
+      "image": {
+        "id": 60953118
+      }
+    },
+    {
+      "id": 97452817,
+      "set_number": "LODT-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Force XVIII - The Moon",
+        "fr": "Force Arcane XVIII - La Lune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 7,
+      "atk": 2800,
+      "def": 2800,
+      "text": {
+        "en": "When this card is Summoned, toss a coin: ● Heads: During your Standby Phase, you can Special Summon 1 \"Moon Token\" (Fairy-Type/LIGHT/Level 1/ATK 0/DEF 0). ● Tails: During each of your End Phases, select 1 monster you control and give control of it to your opponent.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Durant votre Standby Phase, vous pouvez Invoquer Spécialement 1 \"Jeton Lune\" (Type Elfe/LUMIÈRE/Niveau 1/ATK 0/DEF 0).\n ●Pile : Durant chacune de vos End Phases, sélectionnez 1 monstre que vous contrôlez et donnez-en le contrôle à votre adversaire."
+      },
+      "image": {
+        "id": 97452817
+      }
+    },
+    {
+      "id": 23846921,
+      "set_number": "LODT-EN016",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Arcana Force XXI - The World",
+        "fr": "Force Arcane XXI - Le Monde"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 3100,
+      "def": 3100,
+      "text": {
+        "en": "When this card is Summoned, toss a coin: ● Heads: During your End Phase, you can send 2 monsters you control to the Graveyard to skip your opponent's next turn. ● Tails: During your opponent's Draw Phase, add the top card of their Graveyard to their hand.",
+        "fr": "Lorsque cette carte est Invoquée, lancez une pièce :\n ●Face : Durant votre End Phase, vous pouvez envoyer 2 monstres que vous contrôlez au Cimetière pour passer le prochain tour de votre adversaire.\n ●Pile : Durant la Draw Phase de votre adversaire, ajoutez la carte du dessus de son Cimetière à sa main."
+      },
+      "image": {
+        "id": 23846921
+      }
+    },
+    {
+      "id": 69831560,
+      "set_number": "LODT-EN017",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Arcana Force EX - The Dark Ruler",
+        "fr": "Force Arcane EX - Le Maître des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 monsters you control to the Graveyard, and cannot be Special Summoned by other ways. When this card is Special Summoned: Toss a coin and gain the appropriate effect.\n● Heads: This card can make a second attack during each Battle Phase, but if it does so using this effect, change it to Defense Position at the end of the Battle Phase. Its battle position cannot be changed until the end of your next turn.\n● Tails: If this card is destroyed, destroy all cards on the field.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 monstres que vous contrôlez au Cimetière, et non Invocable Spécialement autrement. Lorsque cette carte est Invoquée Spécialement : lancez une pièce et gagnez l'effet approprié.\n ●Face : Durant chaque Battle Phase, cette carte peut attaquer une seconde fois, mais si elle le fait en utilisant cet effet, à la fin de la Battle Phase, changez-la en Position de Défense. Jusqu'à la fin de votre prochain tour, sa position de combat ne peut pas être changée.\n ●Pile : Si cette carte est détruite, détruisez toutes les cartes sur le Terrain."
+      },
+      "image": {
+        "id": 69831560
+      }
+    },
+    {
+      "id": 96235275,
+      "set_number": "LODT-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Jain, Lightsworn Paladin",
+        "fr": "Jeanne la Paladine, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "If this card attacks an opponent's monster, it gains 300 ATK during the Damage Step only. Once per turn, during your End Phase: Send the top 2 cards of your Deck to the Graveyard.",
+        "fr": "Si cette carte attaque un monstre de votre adversaire, durant la Damage Step uniquement, elle gagne 300 ATK. Une fois par tour, durant votre End Phase : envoyez les 2 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 96235275
+      }
+    },
+    {
+      "id": 22624373,
+      "set_number": "LODT-EN019",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lyla, Lightsworn Sorceress",
+        "fr": "Lyla la Magicienne, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 200,
+      "text": {
+        "en": "You can target 1 Spell/Trap your opponent controls; this card's battle position cannot be changed until the end of your next turn, also change this card you control from face-up Attack Position to face-up Defense Position, and if you do, destroy that target. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the GY.",
+        "fr": "Vous pouvez cibler 1 Magie/Piège contrôlé par votre adversaire ; la position de combat de cette carte ne peut pas être changée jusqu'à la fin de votre prochain tour, et aussi, changez cette carte en Position d'Attaque face recto que vous contrôlez en Position de Défense face recto, et si vous le faites, détruisez la cible. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 22624373
+      }
+    },
+    {
+      "id": 59019082,
+      "set_number": "LODT-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Garoth, Lightsworn Warrior",
+        "fr": "Garoth le Guerrier, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1850,
+      "def": 1300,
+      "text": {
+        "en": "Each time a card(s) is sent from your Deck to the GY by the effect of a \"Lightsworn\" monster you control, except \"Garoth, Lightsworn Warrior\": Send the top 2 cards of your Deck to the GY, then draw 1 card for each \"Lightsworn\" monster sent to the GY by this effect.",
+        "fr": "Chaque fois qu'une ou plusieurs cartes sont envoyées depuis votre Deck au Cimetière par l'effet d'un monstre \"Seigneur Lumière\" que vous contrôlez (\"Garoth le Guerrier, Seigneur Lumière\" exclu) : envoyez les 2 cartes du dessus de votre Deck au Cimetière, puis piochez 1 carte pour chaque monstre \"Seigneur Lumière\" envoyé au Cimetière par cet effet."
+      },
+      "image": {
+        "id": 59019082
+      }
+    },
+    {
+      "id": 95503687,
+      "set_number": "LODT-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Lumina, Lightsworn Summoner",
+        "fr": "Lumina l'Invocatrice, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can discard 1 card, then target 1 Level 4 or lower \"Lightsworn\" monster in your GY; Special Summon that target. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the GY.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre \"Seigneur Lumière\" de max. Niveau 4 dans votre Cimetière ; Invoquez-le Spécialement. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 95503687
+      }
+    },
+    {
+      "id": 21502796,
+      "set_number": "LODT-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ryko, Lightsworn Hunter",
+        "fr": "Ryko le Chasseur, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 200,
+      "def": 100,
+      "text": {
+        "en": "FLIP: Apply these effects (simultaneously).\r\n● You can destroy 1 card on the field.\r\n● Send the top 3 cards of your Deck to the GY.",
+        "fr": "FLIP : Appliquez ces effets (simultanément).\n●Vous pouvez détruire 1 carte sur le Terrain.\n●Envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 21502796
+      }
+    },
+    {
+      "id": 58996430,
+      "set_number": "LODT-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wulf, Lightsworn Beast",
+        "fr": "Wulf la Bête, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 2100,
+      "def": 300,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect. If this card is sent from your Deck to the GY: Special Summon it.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement par un effet de carte. Si cette carte est envoyée depuis votre Deck au Cimetière : Invoquez-la Spécialement."
+      },
+      "image": {
+        "id": 58996430
+      }
+    },
+    {
+      "id": 94381039,
+      "set_number": "LODT-EN024",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Celestia, Lightsworn Angel",
+        "fr": "Celestia l'Ange, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2300,
+      "def": 200,
+      "text": {
+        "en": "When you Tribute Summon this card by Tributing a \"Lightsworn\" monster: You can send the top 4 cards of your Deck to the GY, then target up to 2 cards your opponent controls; destroy those targets.",
+        "fr": "Lorsque vous Invoquez par Sacrifice cette carte en Sacrifiant un monstre \"Seigneur Lumière\" : vous pouvez envoyer les 4 cartes du dessus de votre Deck au Cimetière, puis ciblez max. 2 cartes contrôlées par votre adversaire ; détruisez les cibles."
+      },
+      "image": {
+        "id": 94381039
+      }
+    },
+    {
+      "id": 21785144,
+      "set_number": "LODT-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Gragonith, Lightsworn Dragon",
+        "fr": "Gragonith le Dragon, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "This card gains 300 ATK and DEF for each \"Lightsworn\" monster with a different name in your Graveyard. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. During each of your End Phases: Send the top 3 cards of your Deck to the Graveyard.",
+        "fr": "Cette carte gagne 300 ATK/DEF pour chaque monstre \"Seigneur Lumière\" de noms différents dans votre Cimetière. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Durant chacune de vos End Phases : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 21785144
+      }
+    },
+    {
+      "id": 57774843,
+      "set_number": "LODT-EN026",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Judgment Dragon",
+        "fr": "Dragon du Jugement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2600,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by having 4 or more \"Lightsworn\" monsters with different names in your GY. You can pay 1000 LP; destroy all other cards on the field. Once per turn, during your End Phase: Send the top 4 cards of your Deck to the GY.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en ayant min. 4 monstres \"Seigneur Lumière\" de noms différents dans votre Cimetière. Vous pouvez payer 1000 LP ; détruisez toutes les autres cartes sur le Terrain. Une fois par tour, durant votre End Phase : envoyez les 4 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 57774843
+      }
+    },
+    {
+      "id": 83269557,
+      "set_number": "LODT-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Valkyria",
+        "fr": "Valkyrie des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1800,
+      "def": 1050,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● Once, while this card is face-up on the field: You can place 1 Spell Counter on it. This card gains 300 ATK for each Spell Counter on it. You can remove 1 Spell Counter from this card, then target 1 monster on the field; destroy that target.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Une fois, tant que cette carte est face recto sur le Terrain : vous pouvez placer 1 Compteur Magie sur elle. Cette carte gagne 300 ATK pour chaque Compteur Magie sur elle. Vous pouvez retirer 1 Compteur Magie de cette carte, puis ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 83269557
+      }
+    },
+    {
+      "id": 20663556,
+      "set_number": "LODT-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Substitoad",
+        "fr": "Crapaud de Permutation"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 1,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "You can Tribute 1 monster to Special Summon 1 \"Frog\" monster from your Deck, except \"Frog the Jam\". \"Frog\" monsters, except \"Frog the Jam\", cannot be destroyed by battle.",
+        "fr": "Vous pouvez Sacrifier 1 monstre pour Invoquer Spécialement 1 monstre \"Grenouille\" ou \"Rainette\" depuis votre Deck, excepté \"Grenouille, la Bave\". Les monstres \"Grenouille\" ou \"Rainette\", excepté \"Grenouille, la Bave\", ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 20663556
+      }
+    },
+    {
+      "id": 56052205,
+      "set_number": "LODT-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Unifrog",
+        "fr": "Grenouille Licorne"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "This card can attack your opponent directly. When this card successfully attacks directly, if you control a \"Frog\" monster other than \"Frog the Jam\" or \"Unifrog\", you can destroy 1 Spell or Trap your opponent controls.",
+        "fr": "Cette carte peut attaquer directement votre adversaire. Lorsque cette carte attaque directement avec succès, si vous contrôlez un monstre \"Grenouille\" ou \"Rainette\" autre que \"Grenouille, la Bave\" ou \"Grenouille Licorne\", vous pouvez détruire 1 Carte Magie ou Piège contrôlée par votre adversaire."
+      },
+      "image": {
+        "id": 56052205
+      }
+    },
+    {
+      "id": 83446909,
+      "set_number": "LODT-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Batteryman Charger",
+        "fr": "Chargeur Homme-Batterie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 5,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned, you can Special Summon 1 \"Batteryman\" monster, except \"Batteryman Charger\", from your hand or Deck. This card gains 300 ATK and DEF for each Thunder-Type monster you control.",
+        "fr": "Lorsque cette carte est Invoquée Normalement, vous pouvez Invoquer Spécialement 1 monstre \"Homme-Batterie\", excepté \"Chargeur Homme-Batterie\", depuis votre main ou votre Deck. Cette carte gagne 300 points d'ATK et de DEF pour chaque monstre de Type Tonnerre que vous contrôlez."
+      },
+      "image": {
+        "id": 83446909
+      }
+    },
+    {
+      "id": 19441018,
+      "set_number": "LODT-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Batteryman Industrial Strength",
+        "fr": "Dynamo Industriel Homme-Batterie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 8,
+      "atk": 2600,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by removing from play 2 \"Batteryman\" monsters from your Graveyard. Once per turn, you can remove from play 1 Thunder-Type monster from your Graveyard to destroy 1 monster and 1 Spell or Trap Card on the field.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, excepté en retirant du jeu 2 monstres \"Homme-Batterie\" depuis votre Cimetière. Une fois par tour, vous pouvez retirer du jeu 1 monstre de Type Tonnerre depuis votre Cimetière pour détruire 1 monstre et 1 Carte Magie ou Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19441018
+      }
+    },
+    {
+      "id": 56839613,
+      "set_number": "LODT-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Batteryman Micro-Cell",
+        "fr": "Pile Bouton Homme-Batterie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "FLIP: Special Summon 1 Level 4 or lower \"Batteryman\" monster from your Deck, except \"Batteryman Micro-Cell\". After this card has been flipped face-up, when it is destroyed by battle and sent to the Graveyard, draw 1 card.",
+        "fr": "FLIP : Invoquez Spécialement 1 monstre \"Homme-Batterie\" de Niveau 4 ou moins depuis votre Deck, excepté \"Pile Bouton Homme-Batterie\". Après que cette carte soit retournée, lorsqu'elle est détruite au combat et envoyée au Cimetière, piochez 1 carte."
+      },
+      "image": {
+        "id": 56839613
+      }
+    },
+    {
+      "id": 82324312,
+      "set_number": "LODT-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin Recon Squad",
+        "fr": "Troupe de Reconnaissance Gobeline"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 0,
+      "text": {
+        "en": "If this card successfully attacks directly, you can look at 1 random card in your opponent's hand. If it is a Spell Card, send it to the Graveyard. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. This card's battle position cannot be changed until the end of your next turn, except with a card effect.",
+        "fr": "Si cette carte attaque directement votre adversaire avec succès, vous pouvez regarder 1 carte au hasard dans la main de votre adversaire. Si c'est une Carte Magie, envoyez-la au Cimetière. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase. La position de combat de cette carte ne peut pas être changée jusqu'à la fin de votre prochain tour, excepté par l'effet d'une carte."
+      },
+      "image": {
+        "id": 82324312
+      }
+    },
+    {
+      "id": 14729426,
+      "set_number": "LODT-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Interplanetary Invader \"A\"",
+        "fr": "Envahisseur Interplanétaire \"A\""
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 1,
+      "atk": 0,
+      "def": 500,
+      "text": {
+        "en": "Gain control of a monster that attacks this face-up Attack Position card, at the end of the Battle Phase.",
+        "fr": "Gagnez le contrôle d'un monstre qui attaque cette carte en Position d'Attaque face recto à la fin de la Battle Phase."
+      },
+      "image": {
+        "id": 14729426
+      }
+    },
+    {
+      "id": 41113025,
+      "set_number": "LODT-EN035",
+      "rarity": "rare",
+      "name": {
+        "en": "Diskblade Rider",
+        "fr": "Motard Vibrolame"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn: You can target 1 Normal Trap Card in your Graveyard; banish that target, and if you do, this card gains 500 ATK until the end of your opponent's turn.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 Carte Piège Normal dans votre Cimetière ; bannissez la cible, et si vous le faites, jusqu'à la fin du tour de votre adversaire, cette carte gagne 500 ATK."
+      },
+      "image": {
+        "id": 41113025
+      }
+    },
+    {
+      "id": 87102774,
+      "set_number": "LODT-EN036",
+      "rarity": "rare",
+      "name": {
+        "en": "Golden Ladybug",
+        "fr": "Coccinelle d'Or"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "insect",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "During your Standby Phase: You can reveal this card in your hand, and it will remain revealed until the end of this turn; gain 500 LP.",
+        "fr": "Durant votre Standby Phase : vous pouvez révéler cette carte dans votre main, et elle restera révélée jusqu'à la fin de ce tour ; gagnez 500 LP."
+      },
+      "image": {
+        "id": 87102774
+      }
+    },
+    {
+      "id": 14506878,
+      "set_number": "LODT-EN037",
+      "rarity": "super_rare",
+      "name": {
+        "en": "DUCKER Mobile Cannon",
+        "fr": "Canon Mobile Bipède"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Target 1 Level 4 monster in your Graveyard; add that target to your hand.",
+        "fr": "FLIP : Ciblez 1 monstre de Niveau 4 dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 14506878
+      }
+    },
+    {
+      "id": 40991587,
+      "set_number": "LODT-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "The Lady in Wight",
+        "fr": "Veuve du Crâne Serviteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 0,
+      "def": 2200,
+      "text": {
+        "en": "Face-up Level 3 or lower Zombie-Type monsters on the field, except \"The Lady in Wight\", cannot be destroyed by battle and are unaffected by Spell/Trap effects. This card's name becomes \"Skull Servant\" while it is in the Graveyard.",
+        "fr": "Les monstres Zombie de max. Niveau 3 face recto sur le Terrain (\"Veuve du Crâne Serviteur\" exclu) ne peuvent pas être détruits au combat, et aussi, ils ne sont pas affectés par des Cartes Magie/Piège et effets Magie/Piège. Le nom de cette carte devient \"Crâne Serviteur\" tant qu'elle est dans le Cimetière."
+      },
+      "image": {
+        "id": 40991587
+      }
+    },
+    {
+      "id": 86489182,
+      "set_number": "LODT-EN039",
+      "rarity": "rare",
+      "name": {
+        "en": "Simorgh, Bird of Ancestry",
+        "fr": "Simurgh l'Oiseau Ancestral"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 8,
+      "atk": 2900,
+      "def": 2000,
+      "text": {
+        "en": "Both players Tribute Summon WIND monsters with 1 less Tribute than required. If you Tribute Summon this card by Tributing only WIND monsters, return up to 2 cards your opponent controls to their owner's hand. This card is treated as a Normal Monster while in your hand.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, les deux joueurs peuvent Invoquer par Sacrifice des monstres VENT en Sacrifiant 1 monstre de moins que requis. Si vous Invoquez par Invocation Sacrifice cette carte en Sacrifiant seulement des monstres VENT, renvoyez jusqu'à 2 cartes contrôlées par votre adversaire dans la main de son propriétaire. Cette carte est traitée comme un Monstre Normal lorsqu'elle est dans votre main."
+      },
+      "image": {
+        "id": 86489182
+      }
+    },
+    {
+      "id": 13474291,
+      "set_number": "LODT-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian - Storm Dragon",
+        "fr": "Nuagien - Dragon de l'Orage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1000,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 1 \"Cloudian\" monster from your Graveyard. This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. Once per turn, you can place 1 Fog Counter on 1 monster on the field.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut être Invoquée Spécialement qu'en retirant du jeu 1 monstre \"Nuagien\" depuis votre Cimetière. Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto, détruisez-la. Une fois par tour, vous pouvez placer 1 Compteur Brume sur 1 monstre sur le Terrain."
+      },
+      "image": {
+        "id": 13474291
+      }
+    },
+    {
+      "id": 49879995,
+      "set_number": "LODT-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Phantom Dragon",
+        "fr": "Dragon Fantôme"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2300,
+      "def": 2200,
+      "text": {
+        "en": "When your opponent Special Summons a monster (except during the Damage Step): You can Special Summon this card from your hand. 2 of your Monster Card Zones cannot be used.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un monstre (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main. 2 de vos Zones Carte Monstre ne peuvent pas être utilisées."
+      },
+      "image": {
+        "id": 49879995
+      }
+    },
+    {
+      "id": 76263644,
+      "set_number": "LODT-EN042",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Destiny End Dragoon",
+        "fr": "Soldat Dragon de l'Ultime Destinée"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        83965310,
+        17132130
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 10,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "\"Destiny HERO - Plasma\" + \"Destiny HERO - Dogma\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. Once per turn: You can target 1 monster your opponent controls; destroy that target, and if it was face-up, inflict damage to your opponent equal to the ATK it had on the field. You cannot conduct your Battle Phase the turn you activate this effect. Once per turn, during your Standby Phase, if this card is in your GY: You can banish 1 \"Destiny HERO\" card from your GY; Special Summon this card.",
+        "fr": "\"Plasma - HÉROS de la Destinée\" + \"Dogma - HÉROS de la Destinée\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; détruisez la cible, et si elle était face recto, infligez des dommages à votre adversaire égaux à l'ATK qu'elle avait sur le Terrain. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Une fois par tour, durant votre Standby Phase, si cette carte est dans votre Cimetière : vous pouvez bannir 1 carte \"HÉROS de la Destinée\" depuis votre Cimetière ; Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 76263644
+      }
+    },
+    {
+      "id": 12652643,
+      "set_number": "LODT-EN043",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ultimate Ancient Gear Golem",
+        "fr": "Golem Rouages Ancients Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        83104731
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 4400,
+      "def": 3400,
+      "text": {
+        "en": "\"Ancient Gear Golem\" + 2 \"Ancient Gear\" monsters\r\nMust be Fusion Summoned. If this card attacks a Defense Position monster, inflict piercing battle damage. If this card attacks, your opponent cannot activate Spell/Trap Cards until the end of the Damage Step. If this card is destroyed: You can target 1 \"Ancient Gear Golem\" in your GY; Special Summon it, ignoring its Summoning conditions.",
+        "fr": "\"Golem Rouages Ancients\" + 2 monstres \"Rouages Ancients\"\nUniquement Invocable par Fusion. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Si cette carte est détruite : vous pouvez cibler 1 \"Golem Rouages Ancients\" dans votre Cimetière ; Invoquez-le Spécialement, en ignorant ses conditions d'Invocation."
+      },
+      "image": {
+        "id": 12652643
+      }
+    },
+    {
+      "id": 48156348,
+      "set_number": "LODT-EN044",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gladiator Beast Gyzarus",
+        "fr": "Gyzarus, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Gladiator Beast Bestiari\" + 1 \"Gladiator Beast\" monster\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) When this card is Special Summoned: You can target up to 2 cards on the field; destroy those targets. At the end of the Battle Phase, if this card battled: You can return it to the Extra Deck; Special Summon 2 \"Gladiator Beast\" monsters from your Deck, except \"Gladiator Beast Bestiari\".",
+        "fr": "\"Bestiari, Bête Gladiateur\" + 1 monstre \"Bête Gladiateur\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en mélangeant les cartes ci-dessus que vous contrôlez dans le Deck. (N'utilisez pas \"Polymérisation\".) Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler max. 2 cartes sur le Terrain ; détruisez les cibles. À la fin de la Battle Phase, si cette carte a combattu : vous pouvez la mélanger dans l'Extra Deck ; Invoquez Spécialement 2 monstres \"Bête Gladiateur\" (\"Bestiari, Bête Gladiateur\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 48156348
+      },
+      "materials": [
+        41470137
+      ]
+    },
+    {
+      "id": 75141056,
+      "set_number": "LODT-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Mask",
+        "fr": "Masque du Héros"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; send 1 \"Elemental HERO\" monster from your Deck to the Graveyard, and if you do, that target's name becomes the sent monster's name, until the End Phase.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; envoyez 1 monstre \"HÉROS Élémentaire\" depuis votre Deck au Cimetière, et si vous le faites, le nom de la cible devient le nom du monstre envoyé jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 75141056
+      }
+    },
+    {
+      "id": 1539051,
+      "set_number": "LODT-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Space Gift",
+        "fr": "Cadeau Spatial"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 1 card for each different \"Neo-Spacian\" name on the monsters you control.",
+        "fr": "Piochez 1 carte pour chaque monstre \"Néo-Spacien\" de nom différent que vous contrôlez."
+      },
+      "image": {
+        "id": 1539051
+      }
+    },
+    {
+      "id": 48934760,
+      "set_number": "LODT-EN047",
+      "rarity": "common",
+      "name": {
+        "en": "Demise of the Land",
+        "fr": "Terre du Jugement Dernier"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only when your opponent Special Summons a monster. Select 1 Field Spell Card from your Deck and activate it.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un ou plusieurs monstres : activez 1 Carte Magie de Terrain directement depuis votre Deck."
+      },
+      "image": {
+        "id": 48934760
+      }
+    },
+    {
+      "id": 74329404,
+      "set_number": "LODT-EN048",
+      "rarity": "common",
+      "name": {
+        "en": "D - Formation",
+        "fr": "Formation D"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a face-up \"Destiny HERO\" monster(s) you control is destroyed, place 1 D Counter on this card for each of those monsters. When you Normal or Special Summon a monster during your Main Phase: You can send this card with 2 or more D Counters to the Graveyard; add up to 2 cards from your Deck and/or Graveyard to your hand, with the same name as that monster.",
+        "fr": "Lorsqu'un (ou plusieurs) monstre(s) \"HÉROS de la Destinée\" face recto est (sont) détruit(s), placez 1 Compteur D sur cette carte pour chacun de ces monstres. Lorsque vous Invoquez Normalement ou Spécialement un monstre durant votre Main Phase, vous pouvez envoyer cette carte avec 2 Compteurs D ou plus au Cimetière pour ajouter jusqu'à 2 cartes avec le même nom que ce monstre depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 74329404
+      }
+    },
+    {
+      "id": 313513,
+      "set_number": "LODT-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Gear",
+        "fr": "Rouage Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 3 \"Ancient Gear\" cards you control to the Graveyard. You can Special Summon up to 1 \"Ancient Gear Golem\" from your hand and 1 from your Deck, ignoring the Summoning conditions. Then, destroy all monsters you control except \"Ancient Gear Golems\". You cannot Normal Summon or Set until the end of your next turn.",
+        "fr": "Envoyez 3 cartes \"Rouages Ancients\" que vous contrôlez au Cimetière. Vous pouvez Invoquer Spécialement jusqu'à 1 \"Golem Rouages Ancients\" depuis votre main et 1 depuis votre Deck, sans tenir compte des conditions d'Invocation. Puis, détruisez tous les monstres que vous contrôlez excepté \"Golem Rouages Ancients\". Vous ne pouvez pas Invoquer Normalement ou Poser jusqu'à la fin de votre prochain tour."
+      },
+      "image": {
+        "id": 313513
+      }
+    },
+    {
+      "id": 37812118,
+      "set_number": "LODT-EN050",
+      "rarity": "common",
+      "name": {
+        "en": "Cup of Ace",
+        "fr": "Coupe des As"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Toss a coin: ● Heads: Draw 2 cards. ● Tails: Your opponent draws 2 cards.",
+        "fr": "Lancez une pièce :\n ●Face : Piochez 2 cartes.\n ●Pile : Votre adversaire pioche 2 cartes."
+      },
+      "image": {
+        "id": 37812118
+      }
+    },
+    {
+      "id": 73206827,
+      "set_number": "LODT-EN051",
+      "rarity": "rare",
+      "name": {
+        "en": "Light Barrier",
+        "fr": "Barrière de Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "During your Standby Phase, toss a coin. If the result is Tails, the following effects are negated until your next Standby Phase:\n● When you Summon an \"Arcana Force\" monster, choose which effect to apply without tossing a coin. If an \"Arcana Force\" monster destroys an opponent's monster by battle, you gain Life Points equal to the destroyed monster's original ATK.",
+        "fr": "Durant votre Standby Phase, lancez une pièce. Si le résultat est pile, les effets suivants sont annulés jusqu'à votre prochaine Standby Phase :\n ●Lorsque vous Invoquez un monstre \"Force Arcane\", choisissez l'effet à appliquer sans lancer de pièce. Si un monstre \"Force Arcane\" détruit un monstre de l'adversaire au combat, vous gagnez des Life Points équivalents à l'ATK d'origine du monstre détruit."
+      },
+      "image": {
+        "id": 73206827
+      }
+    },
+    {
+      "id": 691925,
+      "set_number": "LODT-EN052",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Solar Recharge",
+        "fr": "Échange Solaire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 \"Lightsworn\" monster; draw 2 cards, then send the top 2 cards of your Deck to the GY.",
+        "fr": "Défaussez 1 monstre \"Seigneur Lumière\" ; piochez 2 cartes, puis envoyez les 2 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 691925
+      }
+    },
+    {
+      "id": 36099620,
+      "set_number": "LODT-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Realm of Light",
+        "fr": "Royaume de Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Each time a card(s) is sent from your Deck to the Graveyard, place 1 Shine Counter on this card. All \"Lightsworn\" monsters gain 100 ATK for each Shine Counter on this card. If this card would be destroyed by a card effect, remove 2 Shine Counters from this card instead.",
+        "fr": "Chaque fois qu'une ou plusieurs cartes sont envoyées depuis votre Deck au Cimetière, placez 1 Compteur Soleil sur cette carte. Tous les monstres \"Seigneur Lumière\" gagnent 100 ATK pour chaque Compteur Soleil sur cette carte. Si cette carte va être détruite par un effet de carte, retirez 2 Compteurs Soleil de cette carte à la place."
+      },
+      "image": {
+        "id": 36099620
+      }
+    },
+    {
+      "id": 2084239,
+      "set_number": "LODT-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Wetlands",
+        "fr": "Plaines Marécageuses"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Aqua-Type/WATER/Level 2 or lower monsters gain 1200 ATK.",
+        "fr": "Tous les monstres Type Aqua/EAU/Niveau 2 ou moins gagnent 1200 points d'ATK."
+      },
+      "image": {
+        "id": 2084239
+      }
+    },
+    {
+      "id": 49479374,
+      "set_number": "LODT-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Quick Charger",
+        "fr": "Chargeur Rapide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Add 2 Level 4 or lower \"Batteryman\" monsters from your Graveyard to your hand.",
+        "fr": "Ajoutez 2 monstres \"Homme-Batterie\" de Niveau 4 ou moins depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 49479374
+      }
+    },
+    {
+      "id": 75967082,
+      "set_number": "LODT-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Short Circuit",
+        "fr": "Court-Circuit"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Activate only if you control 3 or more \"Batteryman\" monsters. Destroy all cards your opponent controls.",
+        "fr": "Activable uniquement si vous contrôlez 3 monstres \"Homme-Batterie\" ou plus. Détruisez toutes les cartes contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 75967082
+      }
+    },
+    {
+      "id": 2362787,
+      "set_number": "LODT-EN057",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Light of Redemption",
+        "fr": "Lumière de Rédemption"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 800 Life Points, then target 1 of your banished LIGHT monsters; add that target to your hand.",
+        "fr": "Payez 800 Life Points, puis ciblez 1 de vos monstres LUMIÈRE bannis ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 2362787
+      }
+    },
+    {
+      "id": 48356796,
+      "set_number": "LODT-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Cards of Light",
+        "fr": "Cartes Mystiques de Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You cannot use 1 of your Spell & Trap Card Zones. During your Draw Phase, if you control another \"Mystical Cards of Light\", you can draw 2 cards instead of 1 for your normal draw.",
+        "fr": "Vous ne pouvez pas utiliser 1 de vos Zones Cartes Magie & Piège. Durant votre Draw Phase, si vous contrôlez une autre \"Cartes Mystiques de Lumière\", vous pouvez piocher 2 cartes au lieu d'1 pour votre pioche normale."
+      },
+      "image": {
+        "id": 48356796
+      }
+    },
+    {
+      "id": 74741494,
+      "set_number": "LODT-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Level Tuning",
+        "fr": "Réglage de Niveau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Reduce the Level of all face-up monsters you control by 1, until the End Phase.",
+        "fr": "Réduisez le Niveau de tous les monstres face recto que vous contrôlez de 1, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 74741494
+      }
+    },
+    {
+      "id": 1149109,
+      "set_number": "LODT-EN060",
+      "rarity": "rare",
+      "name": {
+        "en": "Deck Lockdown",
+        "fr": "Verrouillage de Deck"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Neither player can add cards from the Deck to their hand except by drawing them. Monsters cannot be Special Summoned from the Main Deck. Destroy this card during your 2nd Standby Phase after activation.",
+        "fr": "Aucun joueur ne peut ajouter de cartes depuis le Deck à sa main, sauf en les piochant. Les monstres ne peuvent pas être Invoqués Spécialement depuis le Main Deck. Durant votre 2e Standby Phase après activation, détruisez cette carte."
+      },
+      "image": {
+        "id": 1149109
+      }
+    },
+    {
+      "id": 37534148,
+      "set_number": "LODT-EN061",
+      "rarity": "rare",
+      "name": {
+        "en": "Ribbon of Rebirth",
+        "fr": "Ruban de Résurrection"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "During the End Phase, if the equipped monster was destroyed by battle and sent to the Graveyard this turn: Special Summon it from the Graveyard to your side of the field.",
+        "fr": "Durant la End Phase, si le monstre équipé a été détruit au combat et envoyé au Cimetière ce tour : Invoquez-le Spécialement depuis le Cimetière sur votre Terrain."
+      },
+      "image": {
+        "id": 37534148
+      }
+    },
+    {
+      "id": 74029853,
+      "set_number": "LODT-EN062",
+      "rarity": "common",
+      "name": {
+        "en": "Golden Bamboo Sword",
+        "fr": "Épée de Bambou d'Or"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a \"Bamboo Sword\" Equip Spell: Draw 2 cards.",
+        "fr": "Si vous contrôlez une Magie d'Équipement \"Épée de Bambou\" : piochez 2 cartes."
+      },
+      "image": {
+        "id": 74029853
+      }
+    },
+    {
+      "id": 27551,
+      "set_number": "LODT-EN063",
+      "rarity": "common",
+      "name": {
+        "en": "Limit Reverse",
+        "fr": "Inverseur de Limite"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Target 1 monster with 1000 or less ATK in your Graveyard; Special Summon it in Attack Position. If the target is changed to Defense Position, destroy it and this card. When this card leaves the field, destroy the target. When the target is destroyed, destroy this card.",
+        "fr": "Ciblez 1 monstre avec max. 1000 ATK dans votre Cimetière ; Invoquez-le Spécialement en Position d'Attaque. Si la cible est changée en Position de Défense, détruisez-la ainsi que cette carte. Lorsque cette carte quitte le Terrain, détruisez la cible. Lorsque la cible est détruite, détruisez cette carte."
+      },
+      "image": {
+        "id": 27551
+      }
+    },
+    {
+      "id": 37412656,
+      "set_number": "LODT-EN064",
+      "rarity": "rare",
+      "name": {
+        "en": "Hero Blast",
+        "fr": "Explosion Héroïque"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Elemental HERO\" Normal Monster in your Graveyard; add that target to your hand, then if your opponent controls any monsters with ATK less than or equal to that target's ATK, destroy 1 of them.",
+        "fr": "Ciblez 1 Monstre Normal \"HÉROS Élémentaire\" dans votre Cimetière ; ajoutez la cible à votre main, puis si votre adversaire contrôle des monstres avec une ATK inférieure ou égale à l'ATK de la cible, détruisez-en 1."
+      },
+      "image": {
+        "id": 37412656
+      }
+    },
+    {
+      "id": 63806265,
+      "set_number": "LODT-EN065",
+      "rarity": "common",
+      "name": {
+        "en": "Rainbow Gravity",
+        "fr": "Gravité Arc-en-Ciel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you have 7 \"Crystal Beast\" cards with different names on the field or in your Graveyard: Special Summon 1 \"Ultimate Crystal\" monster from your Deck or Graveyard, ignoring the Summoning conditions.",
+        "fr": "Si vous avez 7 cartes \"Bête Cristalline\" de noms différents sur votre Terrain et/ou dans votre Cimetière : Invoquez Spécialement 1 monstre \"Cristal Ultime\" depuis votre Deck ou Cimetière, en ignorant ses conditions d'Invocation."
+      },
+      "image": {
+        "id": 63806265
+      }
+    },
+    {
+      "id": 9201964,
+      "set_number": "LODT-EN066",
+      "rarity": "common",
+      "name": {
+        "en": "D - Fortune",
+        "fr": "Fortune D"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent declares a direct attack: Banish 1 \"Destiny HERO\" monster from your Graveyard; end the Battle Phase.",
+        "fr": "Activable uniquement lorsque votre adversaire déclare une attaque directe en retirant du jeu 1 monstre \"HÉROS de la Destinée\" depuis votre Cimetière. Terminez la Battle Phase."
+      },
+      "image": {
+        "id": 9201964
+      }
+    },
+    {
+      "id": 36690018,
+      "set_number": "LODT-EN067",
+      "rarity": "common",
+      "name": {
+        "en": "Reversal of Fate",
+        "fr": "Revirement du Destin"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 \"Arcana Force\" monster you control. That monster's effect is now treated as the opposite coin toss result.",
+        "fr": "Sélectionnez 1 monstre \"Force Arcane\" que vous contrôlez. L'effet de ce monstre est maintenant traité comme le résultat inverse d'un lancer de pièce."
+      },
+      "image": {
+        "id": 36690018
+      }
+    },
+    {
+      "id": 62784717,
+      "set_number": "LODT-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "Tour of Doom",
+        "fr": "Visite de la Faucheuse"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your opponent's Standby Phase, toss a coin. ● Heads: Your opponent cannot Normal Summon or Flip Summon until the End Phase. ● Tails: You cannot Normal Summon or Flip Summon during your next turn.",
+        "fr": "Durant la Standby Phase de votre adversaire, lancez une pièce :\n ●Face : Votre adversaire ne peut pas faire d'Invocation Normale ni d'Invocation Flip jusqu'à la End Phase.\n ●Pile : Vous ne pouvez pas faire d'Invocation Normale ni d'Invocation Flip durant votre prochain tour."
+      },
+      "image": {
+        "id": 62784717
+      }
+    },
+    {
+      "id": 99189322,
+      "set_number": "LODT-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Arcana Call",
+        "fr": "Appel de l'Arcane"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 \"Arcana Force\" monster you control. Remove from play 1 \"Arcana Force\" monster from either player's Graveyard. Until the End Phase, the selected monster's effect becomes the removed monster's effect for the same coin toss result.",
+        "fr": "Sélectionnez 1 monstre \"Force Arcane\" que vous contrôlez. Retirez du jeu 1 monstre \"Force Arcane\" depuis un des Cimetières. Jusqu'à la End Phase, l'effet du monstre sélectionné devient l'effet du monstre retiré pour le même résultat d'un lancer de pièce."
+      },
+      "image": {
+        "id": 99189322
+      }
+    },
+    {
+      "id": 35577420,
+      "set_number": "LODT-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Light Spiral",
+        "fr": "Spirale de Lumière"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a card(s) is sent from your Deck to the Graveyard by the effect of a \"Lightsworn\" monster, remove from play the top card of your opponent's Deck.",
+        "fr": "Chaque fois qu'une carte est envoyée depuis votre Deck au Cimetière par l'effet d'un monstre \"Seigneur Lumière\", retirez du jeu la carte du dessus du Deck de votre adversaire."
+      },
+      "image": {
+        "id": 35577420
+      }
+    },
+    {
+      "id": 61962135,
+      "set_number": "LODT-EN071",
+      "rarity": "rare",
+      "name": {
+        "en": "Glorious Illusion",
+        "fr": "Illusion Glorieuse"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 \"Lightsworn\" monster in your Graveyard; Special Summon that target in face-up Attack Position. During each of your End Phases: Send the top 2 cards of your Deck to the Graveyard. When this card leaves the field, destroy that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre \"Seigneur Lumière\" dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque face recto. Durant chacune de vos End Phases : envoyez les 2 cartes du dessus de votre Deck au Cimetière. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 61962135
+      }
+    },
+    {
+      "id": 98956134,
+      "set_number": "LODT-EN072",
+      "rarity": "rare",
+      "name": {
+        "en": "Destruction Jammer",
+        "fr": "Brouilleur de Destruction"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Discard 1 card. Negate the activation of a Spell Card, Trap Card, or Effect Monster's effect that destroys a monster(s) on the field, and destroy that card.",
+        "fr": "Défaussez 1 carte. Annulez l'activation d'une Carte Magie, Carte Piège ou effet d'un Monstre à Effet qui détruit un ou plusieurs monstres sur le Terrain et détruisez cette carte."
+      },
+      "image": {
+        "id": 98956134
+      }
+    },
+    {
+      "id": 34351849,
+      "set_number": "LODT-EN073",
+      "rarity": "rare",
+      "name": {
+        "en": "Froggy Forcefield",
+        "fr": "Barrière de Force Grenouille"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a face-up \"Frog\" monster you control, except \"Frog the Jam\", is selected as an attack target. Destroy all Attack Position monsters your opponent controls.",
+        "fr": "Activable uniquement lorsqu'un monstre \"Grenouille\" ou \"Rainette\" face recto que vous contrôlez, excepté \"Grenouille, la Bave\", est sélectionné comme cible d'une attaque. Détruisez tous les monstres en Position d'Attaque contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 34351849
+      }
+    },
+    {
+      "id": 61840587,
+      "set_number": "LODT-EN074",
+      "rarity": "common",
+      "name": {
+        "en": "Portable Battery Pack",
+        "fr": "Batterie Portable"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Select 2 \"Batteryman\" monsters from your Graveyard and Special Summon them in Attack Position. When this card is removed from the field, destroy those monsters. When both of those monsters have been removed from the field, destroy this card.",
+        "fr": "Sélectionnez 2 monstres \"Homme-Batterie\" depuis votre Cimetière et Invoquez-les Spécialement en Position d'Attaque. Lorsque cette carte est retirée du Terrain, détruisez ces monstres. Lorsque ces deux monstres ont été retirés du Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 61840587
+      }
+    },
+    {
+      "id": 97234686,
+      "set_number": "LODT-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Lash",
+        "fr": "Fouet du Gladiateur"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when you Special Summon a \"Gladiator Beast\" monster. Your opponent discards 1 card of their choice.",
+        "fr": "Activable uniquement lorsque vous Invoquez Spécialement un monstre \"Bête Gladiateur\". Votre adversaire défausse 1 carte de son choix."
+      },
+      "image": {
+        "id": 97234686
+      }
+    },
+    {
+      "id": 23639291,
+      "set_number": "LODT-EN076",
+      "rarity": "common",
+      "name": {
+        "en": "Raging Cloudian",
+        "fr": "Colère du Nuagien"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a \"Cloudian\" monster(s) you control is destroyed by its own effect and sent to the Graveyard. Special Summon 1 of those monsters from your Graveyard in Attack Position and place 1 Fog Counter on it. It cannot be changed to Defense Position by a card effect.",
+        "fr": "Activable uniquement lorsqu'un (ou plusieurs) monstre(s) \"Nuagien\" que vous contrôlez est (sont) détruit(s) par son (leur) propre effet et envoyé(s) au Cimetière. Invoquez Spécialement 1 de ces monstres depuis votre Cimetière en Position d'Attaque et placez 1 Compteur Brume dessus. Il ne peut pas être changé en Position de Défense par l'effet d'une carte."
+      },
+      "image": {
+        "id": 23639291
+      }
+    },
+    {
+      "id": 60627999,
+      "set_number": "LODT-EN077",
+      "rarity": "common",
+      "name": {
+        "en": "Sanguine Swamp",
+        "fr": "Marais de Sang"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If you control any other Spell or Trap Cards, destroy this card. Face-down Spell and Trap Cards cannot be activated. Destroy this card during your 2nd Standby Phase after activation.",
+        "fr": "Si vous contrôlez une autre Carte Magie ou Piège, détruisez cette carte. Les Cartes Magie et Piège face verso ne peuvent pas être activées. Détruisez cette carte durant votre 2ème Standby Phase après l'activation."
+      },
+      "image": {
+        "id": 60627999
+      }
+    },
+    {
+      "id": 96012004,
+      "set_number": "LODT-EN078",
+      "rarity": "common",
+      "name": {
+        "en": "Lucky Chance",
+        "fr": "Coup de Chance"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Once per Chain, if a monster effect is activated that tosses a coin once: Call heads or tails. If your call matches the coin toss for that monster effect, draw 1 card immediately after that effect resolves.",
+        "fr": "Une fois par Chaîne, si un effet de monstre est activé qui lance une pièce une fois : jouez à pile ou face. Si vous gagnez au lancer de pièce de l'effet du monstre, piochez 1 carte immédiatement après la résolution de l'effet."
+      },
+      "image": {
+        "id": 96012004
+      }
+    },
+    {
+      "id": 23516703,
+      "set_number": "LODT-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Summon Limit",
+        "fr": "Limiteur d'Invocation"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can Summon more than two times per turn. (Negated Summons count toward this limit. Negated cards/effects that would Summon do not count.)",
+        "fr": "Aucun joueur ne peut Invoquer plus de deux fois par tour. (Les Invocations annulées comptent dans le calcul de cette limite. Les cartes/effets annulés qui vont Invoquer ne comptent pas.)"
+      },
+      "image": {
+        "id": 23516703
+      }
+    },
+    {
+      "id": 59905358,
+      "set_number": "LODT-EN080",
+      "rarity": "common",
+      "name": {
+        "en": "Dice Try!",
+        "fr": "Dé Explosif"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell/Trap Card, or monster effect, that requires a dice roll: Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège ou un effet de monstre qui nécessite un lancer de dé : annulez l'activation, et si vous le faites, détruisez-la/le."
+      },
+      "image": {
+        "id": 59905358
+      }
+    },
+    {
+      "id": 7183277,
+      "set_number": "LODT-EN081",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Aurkus, Lightsworn Druid",
+        "fr": "Aurkus le Druide, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 1800,
+      "text": {
+        "en": "Neither player can target \"Lightsworn\" monsters (anywhere) with card effects. During each of your End Phases: Send the top 2 cards of your Deck to the Graveyard.",
+        "fr": "Aucun joueur ne peut cibler de monstres \"Seigneur Lumière\" (où qu'ils soient) avec des effets de carte. Durant chacune de vos End Phases : envoyez les 2 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 7183277
+      }
+    },
+    {
+      "id": 44178886,
+      "set_number": "LODT-EN082",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ehren, Lightsworn Monk",
+        "fr": "Ehren le Moine, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, before damage calculation: Shuffle that monster into the Deck. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the Graveyard.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, avant le calcul des dommages : mélangez le monstre dans le Deck. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 44178886
+      }
+    },
+    {
+      "id": 70676581,
+      "set_number": "LODT-EN083",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dark General Freed",
+        "fr": "Freed le Général des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2300,
+      "def": 1700,
+      "text": {
+        "en": "Cannot be Special Summoned. Negate any Spell effects that target a face-up DARK monster(s) you control, and if you do, destroy that Spell Card. During your Draw Phase, instead of conducting your normal draw: You can add 1 Level 4 DARK monster from your Deck to your hand. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Non Invocable Spécialement. Annulez les effets de Magie qui ciblent un ou plusieurs monstres TÉNÈBRES face recto que vous contrôlez, et si vous le faites, détruisez la Carte Magie. Durant votre Draw Phase, au lieu de mener votre pioche normale : vous pouvez ajouter 1 monstre TÉNÈBRES de Niveau 4 depuis votre Deck à votre main. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 70676581
+      }
+    },
+    {
+      "id": 6061630,
+      "set_number": "LODT-EN084",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magical Exemplar",
+        "fr": "Canalisateur de Magie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 1400,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 2 Spell Counters on this card when that Spell resolves. Once per turn: You can remove any number of Spell Counters from this card; Special Summon 1 Spellcaster monster from your hand or GY whose Level is equal to the number of Spell Counters you removed.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 2 Compteurs Magie sur cette carte lorsque la Magie est résolue. Une fois par tour : vous pouvez retirer un nombre de votre choix de Compteurs Magie de cette carte ; Invoquez Spécialement 1 monstre Magicien depuis votre main ou Cimetière dont le Niveau est égal au nombre de Compteurs Magie que vous avez retirés."
+      },
+      "image": {
+        "id": 6061630
+      }
+    },
+    {
+      "id": 33455338,
+      "set_number": "LODT-EN085",
+      "rarity": "rare",
+      "name": {
+        "en": "Maniacal Servant",
+        "fr": "Servant du Dieu Fou"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 600,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn during your opponent's Standby Phase, you can remove from play any number of DARK monsters from your Graveyard. This monster gains 500 DEF for each monster you removed, until the End Phase.",
+        "fr": "Une fois par tour durant la Standby Phase de votre adversaire, vous pouvez retirer du jeu un nombre de votre choix de monstres TÉNÈBRES depuis votre Cimetière. Ce monstre gagne 500 points de DEF pour chaque monstre que vous avez retiré, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 33455338
+      }
+    },
+    {
+      "id": 57844634,
+      "set_number": "LODT-EN086",
+      "rarity": "rare",
+      "name": {
+        "en": "Nimble Musasabi",
+        "fr": "Musasabi Agile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 800,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, inflict 500 damage to your opponent. You can also Special Summon up to 2 \"Nimble Musasabi\" from your Deck to your opponent's side of the field in face-up Attack Position. This card cannot be Tributed for a Tribute Summon.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, infligez 500 points de dommage à votre adversaire. Vous pouvez également Invoquer Spécialement jusqu'à 2 \"Musasabi Agile\" depuis votre Deck sur le Terrain de votre adversaire en Position d'Attaque face recto. Cette carte ne peut pas être Sacrifiée pour une Invocation Sacrifice."
+      },
+      "image": {
+        "id": 57844634
+      }
+    },
+    {
+      "id": 79444933,
+      "set_number": "LODT-EN087",
+      "rarity": "rare",
+      "name": {
+        "en": "Flame Spirit Ignis",
+        "fr": "Ignis l'Esprit des Flammes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "You can Tribute 1 face-up FIRE monster to inflict 100 damage to your opponent for each FIRE monsters in your Graveyard.",
+        "fr": "Vous pouvez Sacrifier 1 monstre FEU face recto pour infliger 100 points de dommages à votre adversaire pour chaque monstre FEU dans votre Cimetière."
+      },
+      "image": {
+        "id": 79444933
+      }
+    },
+    {
+      "id": 6849042,
+      "set_number": "LODT-EN088",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Super-Ancient Dinobeast",
+        "fr": "Bête Dinosaure Millénaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 8,
+      "atk": 2700,
+      "def": 1400,
+      "text": {
+        "en": "You can Tribute Summon this card in face-up Attack Position by Tributing 1 Dinosaur monster. When a Dinosaur monster(s) is Special Summoned from your GY while this monster is on the field (except during the Damage Step): You can draw 1 card.",
+        "fr": "Vous pouvez Invoquer par Sacrifice cette carte en Position d'Attaque face recto en Sacrifiant 1 monstre Dinosaure. Lorsqu'un ou plusieurs monstres Dinosaure sont Invoqués Spécialement depuis votre Cimetière tant que ce monstre est sur le Terrain (sauf durant la Damage Step) : vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 6849042
+      }
+    },
+    {
+      "id": 32233746,
+      "set_number": "LODT-EN089",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vanquishing Light",
+        "fr": "Lumière du Bannissement"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Summoned: Tribute 1 \"Lightsworn\" monster; negate the Summon, and if you do, destroy that monster(s).",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués : Sacrifiez 1 monstre \"Seigneur Lumière\" ; annulez l'Invocation, et si vous le faites, détruisez ces monstres."
+      },
+      "image": {
+        "id": 32233746
+      }
+    },
+    {
+      "id": 27769400,
+      "set_number": "LODT-EN090",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Tualatin",
+        "fr": "Tualatin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2800,
+      "def": 2500,
+      "text": {
+        "en": "If it is your opponent's Battle Phase, a monster you controlled at the start of this Battle Phase was just destroyed, and all monsters you controlled at the start of this Battle Phase (min. 2) have now been destroyed by battle and sent to the GY: You can Special Summon this card from your hand. If Summoned this way: Choose an Attribute, and if you do, destroy all face-up monsters with that Attribute. Your opponent cannot Normal or Special Summon monsters with that Attribute.",
+        "fr": "Si vous contrôliez 2 ou plusieurs monstres au début de la Battle Phase de votre adversaire et qu'ils ont tous été détruits au combat et envoyés au Cimetière, vous pouvez Invoquer Spécialement cette carte depuis votre main durant la Battle Phase. Si vous le faites, choisissez un Attribut et détruisez tous les monstres face recto avec cet Attribut. Votre adversaire ne peut pas Invoquer Normalement ou Spécialement des monstres avec cet Attribut."
+      },
+      "image": {
+        "id": 27769400
+      }
+    },
+    {
+      "id": 57902462,
+      "set_number": "LODT-EN091",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Divine Knight Ishzark",
+        "fr": "Ishzark le Chevalier Divin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2300,
+      "def": 1800,
+      "text": {
+        "en": "After damage calculation, when this card destroys a monster by battle: Banish that monster.",
+        "fr": "Après le calcul des dommages, lorsque cette carte détruit un monstre au combat : bannissez le monstre."
+      },
+      "image": {
+        "id": 57902462
+      }
+    },
+    {
+      "id": 56784842,
+      "set_number": "LODT-EN092",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Angel O7",
+        "fr": "Ange O7"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 7,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Tribute Summoned, it gains the following effect: ● The effects of Effect Monsters cannot be activated.",
+        "fr": "Si cette carte est Invoquée par Sacrifice, elle gagne cet effet :\n●Aucun joueur ne peut activer d'effets de monstre."
+      },
+      "image": {
+        "id": 56784842
+      }
+    },
+    {
+      "id": 60399954,
+      "set_number": "LODT-EN093",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Union Attack",
+        "fr": "Attaque Alliée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; add up the total ATK of all other face-up Attack Position monsters you currently control, then during the Battle Phase of this turn only, the monster gains that much ATK, but cannot inflict battle damage to your opponent, also other face-up Attack Position monsters cannot attack.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; additionnez les ATK de tous les autres monstres en Position d'Attaque face recto que vous contrôlez actuellement, puis durant la Battle Phase de ce tour uniquement, le monstre gagne ce montant d'ATK, mais il ne peut pas infliger de dommages de combat à votre adversaire, et aussi, les autres monstres en Position d'Attaque face recto ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 60399954
+      }
+    },
+    {
+      "id": 9720537,
+      "set_number": "LODT-EN094",
+      "rarity": "rare",
+      "name": {
+        "en": "Owner's Seal",
+        "fr": "Sceau du Propriétaire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Return control of all monsters on the field to their original owners.",
+        "fr": "Rendez le contrôle de tous les monstres sur le Terrain à leur propriétaire."
+      },
+      "image": {
+        "id": 9720537
+      }
+    },
+    {
+      "id": 17286057,
+      "set_number": "LODT-EN095",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Helios Trice Megistus",
+        "fr": "Tris Hélios Megistus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "pyro",
+      "level": 8,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "You can Special Summon this card by Tributing 1 \"Helios Duo Megistus\". This card's ATK and DEF are each equal to the number of removed from play monsters x 300. After this card attacks, it can attack once more if your opponent controls a monster. If this card is destroyed by battle and sent to the Graveyard, Special Summon it during the End Phase and it gains 500 ATK and DEF.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte en Sacrifiant 1 \"Duo Hélios Megistus\". L'ATK et la DEF de cette carte sont chacune égales au nombre de monstres retirés du jeu x 300. Après que cette carte ait attaqué, elle peut attaquer encore une fois si votre adversaire contrôle un monstre. Si cette carte est détruite au combat et envoyée au Cimetière, Invoquez-la Spécialement durant la End Phase et elle gagne 500 points d'ATK et de DEF."
+      },
+      "image": {
+        "id": 17286057
+      }
+    },
+    {
+      "id": 76895648,
+      "set_number": "LODT-EN096",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dangerous Machine Type-6",
+        "fr": "Machine Dangereuse Type 6"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During each of your Standby Phases: Roll a six-sided die and apply the result.\n● 1: Discard 1 card.\n● 2: Your opponent discards 1 card.\n● 3: Draw 1 card.\n● 4: Your opponent draws 1 card.\n● 5: Destroy 1 monster your opponent controls.\n● 6: Destroy this card.",
+        "fr": "Durant chacune de vos Standby Phases : lancez un dé à six faces et appliquez le résultat.\n●1 : Défaussez 1 carte.\n●2 : Votre adversaire défausse 1 carte.\n●3 : Piochez 1 carte.\n●4 : Votre adversaire pioche 1 carte.\n●5 : Détruisez 1 monstre contrôlé par votre adversaire.\n●6 : Détruisez cette carte."
+      },
+      "image": {
+        "id": 76895648
+      }
+    },
+    {
+      "id": 30707994,
+      "set_number": "LODT-EN097",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Maximum Six",
+        "fr": "Six Maximum"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1900,
+      "def": 1600,
+      "text": {
+        "en": "When this card is Tribute Summoned: Roll a six-sided die, and this card gains ATK equal to the result x 200.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice : lancez un dé à six faces et cette carte gagne une ATK égale au résultat x 200."
+      },
+      "image": {
+        "id": 30707994
+      }
+    },
+    {
+      "id": 6614221,
+      "set_number": "LODT-EN098",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Fog King",
+        "fr": "Roi de Brume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "You can Tribute 1 monster, or no monsters, to Normal Summon (but not Set) this card. The ATK of this card becomes the combined original ATK of the Tributed monsters. Neither player can Tribute cards.",
+        "fr": "Vous pouvez Sacrifier 1 monstre ou aucun monstre pour Invoquer Normalement (mais pas Poser) cette carte. L'ATK de cette carte devient la somme des ATK d'origine des monstres Sacrifiés. Aucun joueur ne peut Sacrifier de cartes."
+      },
+      "image": {
+        "id": 6614221
+      }
+    },
+    {
+      "id": 42009836,
+      "set_number": "LODT-EN099",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Fossil Dyna Pachycephalo",
+        "fr": "Fossile Dyna Pachycéphalosaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "If this card is flipped face-up: Destroy all Special Summoned monsters on the field. Neither player can Special Summon monsters.",
+        "fr": "Si cette carte est retournée face recto : détruisez tous les monstres Invoqués Spécialement sur le Terrain. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 42009836
+      }
+    }
+  ]
+}

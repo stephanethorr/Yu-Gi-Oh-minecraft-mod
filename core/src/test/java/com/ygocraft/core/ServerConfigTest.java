@@ -59,6 +59,8 @@ class ServerConfigTest {
             assertEquals(2, c.banlist().maxCopies(85087012L, 3), "Card Trooper semi-limité (DP03)");
             assertEquals(1, c.banlist().maxCopies(12538374L, 3), "Treeborn Frog limitée (SOI)");
             assertEquals(0, c.banlist().maxCopies(68811206L, 3), "Tyler the Great Warrior interdite (jamais autorisée en vrai)");
+            assertEquals(1, c.banlist().maxCopies(57774843L, 3), "Judgment Dragon limité (LODT)");
+            assertEquals(2, c.banlist().maxCopies(37742478L, 3), "Honest semi-limité (LODT)");
         }
     }
 

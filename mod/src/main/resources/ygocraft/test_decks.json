@@ -451,6 +451,31 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test LODT - Lumière et Arcana",
+      "try": [
+        "Arcana Force : avec Light Barrier sur le Terrain, l'Invocation demande « Face ou Pile » au lieu de lancer la pièce.",
+        "Dark Valkyria : bouton pour l'Invoquer une 2e fois (elle devient à effet), puis bouton pour poser un Compteur Magie et détruire.",
+        "Judgment Dragon : avec 4 Lightsworn différents au Cimetière, Invoque-le depuis la main, puis paie 1000 LP pour tout détruire.",
+        "Ryko retourné : réponds « oui » pour détruire une carte, puis 3 cartes du Deck vont au Cimetière."
+      ],
+      "cards": {
+        "Light Barrier": 3,
+        "Arcana Force XIV - Temperance": 3,
+        "Arcana Force IV - The Emperor": 3,
+        "Dark Valkyria": 3,
+        "Judgment Dragon": 1,
+        "Ryko, Lightsworn Hunter": 3,
+        "Jain, Lightsworn Paladin": 3,
+        "Lyla, Lightsworn Sorceress": 3,
+        "Lumina, Lightsworn Summoner": 3,
+        "Garoth, Lightsworn Warrior": 3,
+        "Solar Recharge": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3
+      }
     }
   ]
 }

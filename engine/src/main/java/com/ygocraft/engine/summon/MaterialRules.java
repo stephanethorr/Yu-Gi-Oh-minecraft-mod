@@ -25,6 +25,17 @@ public final class MaterialRules {
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
+        int arch = archetypeCount(fusion);
+        if (arch > 0) {
+            if (materials.size() != named.size() + arch) return false;
+            List<CardData> rest = new ArrayList<>(materials);
+            for (long id : named) {
+                CardData x = rest.stream().filter(c -> c.id() == id).findFirst().orElse(null);
+                if (x == null) return false;
+                rest.remove(x);
+            }
+            return rest.stream().allMatch(c -> ofArchetype(fusion, c));
+        }
         MonsterRace any = genericRace(fusion);
         if (any == null) return namedFusion(fusion, named, materials, false);
         if (openEnded(fusion)) {                                    // 1 matériel nommé (ou substitut), tous les autres du Type
@@ -70,6 +81,19 @@ public final class MaterialRules {
         return m.find() ? MonsterRace.parse(m.group(1) != null ? m.group(1) : m.group(2)) : null;
     }
 
+    private static final java.util.regex.Pattern ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\"\n]+\" \\+ (\\d) \"([^\"]+)\" monsters?\\b");
+
+    /** « "X" + 2 "Ancient Gear" monsters » : nombre de matériels d'archétype en plus des nommés, 0 sinon. */
+    private static int archetypeCount(CardData fusion) {
+        var m = ARCHETYPE.matcher(fusion.text());
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
+    }
+
+    private static boolean ofArchetype(CardData fusion, CardData m) {
+        var x = ARCHETYPE.matcher(fusion.text());
+        return x.find() && m.isMonster() && m.name().contains(x.group(2));
+    }
+
     /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
     public static boolean openEnded(CardData fusion) {
         var m = GENERIC.matcher(fusion.text());
@@ -84,13 +108,14 @@ public final class MaterialRules {
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
-        return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
+        return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null ? 1 : 0);
     }
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
-        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion));
+        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion)
+                || ofArchetype(fusion, m));
     }
 
     private static boolean namedFusion(CardData fusion, List<Long> named, List<CardData> materials, boolean generic) {
@@ -122,6 +147,14 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (need.isEmpty()) return false;
+        if (archetypeCount(fusion) > 0) {
+            List<CardData> rest = new ArrayList<>(available);
+            for (long id : need) if (!rest.removeIf(new java.util.function.Predicate<CardData>() {
+                private boolean done;
+                public boolean test(CardData c) { boolean hit = !done && c.id() == id; done |= hit; return hit; }
+            })) return false;
+            return rest.stream().filter(c -> ofArchetype(fusion, c)).count() >= archetypeCount(fusion);
+        }
         if (genericRace(fusion) != null) {                         // 1 matériel nommé (ou substitut) + 1 autre monstre du Type
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
             return false;

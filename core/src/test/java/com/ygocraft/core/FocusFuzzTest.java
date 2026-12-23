@@ -371,6 +371,20 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes de Light of Destruction, avec de quoi les activer. */
+    @Test
+    void randomPlayersWithLodtCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.lodt.LodtScripts.SCRIPTED);
+        for (String helper : List.of("Jinzo", "Ancient Gear Golem", "Batteryman AA", "Solemn Judgment", "Mystical Space Typhoon", "Skull Servant",
+                "Treeborn Frog", "Helios Duo Megistus", "Elemental HERO Avian", "Neo-Spacian Aqua Dolphin", "Call of the Haunted")) all.add(RealDuel.card(helper).id());
+        run(Integer.getInteger("ygocraft.fuzz.lodt", 150), 1_005_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of());
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

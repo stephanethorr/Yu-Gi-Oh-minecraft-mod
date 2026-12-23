@@ -1295,3 +1295,18 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+
+### Light of Destruction (LODT et Sneak Peek) — 100/100
+
+| Mécanique | Primitive | Cartes |
+|---|---|---|
+| Pièce à effet permanent, repris par un autre | compteurs « coin » / « form » (`LodtScriptsA.coinEffects`) | Arcana Force, Arcana Call, Reversal of Fate, Light Barrier |
+| Envois du Deck par un « Lightsworn » | `LodtScriptsB.mill` (compteur « ls_by ») | Garoth, Light Spiral, les End Phases |
+| Matériels « "X" + N "Archétype" » | `MaterialRules` (lu dans le texte) | Ultimate Ancient Gear Golem, Gyzarus |
+| Nom imposé jusqu'à la End Phase | `ctx.setNameThisTurn` | Hero Mask |
+| Interdiction d'Invocation / Pose / Flip à un tour donné | `ctx.banNormalSummons` | Spell Gear, Tour of Doom |
+| Règles à drapeau | `ONE_FEWER_TRIBUTE`, `SUMMON_LIMIT_TWO`, `DECK_LOCKED`, `UNAFFECTED_BY_TRAPS_AURA`, `SHINE_COUNTERS_INSTEAD`, `NEGATE_OWN_/OPPONENT_EFFECTS_TARGETING`, `CONTROLLER_CANNOT_TRIBUTE_SUMMON` | Simorgh, Summon Limit, Deck Lockdown, Lady in Wight, Realm of Light, The Fool, The Lovers |
+
+Écarts ouverts : Gyzarus n'a pas son Matériel « Bestiari » avant GLAS ; Rainbow Gravity et Golden Bamboo Sword attendent leurs
+cartes cibles ; Raging Cloudian reste activable jusqu'à la fin du tour de la destruction ; Tualatin vérifie « Terrain vide » au
+lieu des monstres présents au début de la Battle Phase.
