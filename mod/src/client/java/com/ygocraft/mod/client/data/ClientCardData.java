@@ -58,7 +58,8 @@ public final class ClientCardData {
     /** Fusion « Special Summoned (from your Extra Deck) by banishing the above cards you control » (canons X-Y-Z), sans Polymerization. */
     public static synchronized boolean contactFusion(long id) {
         return englishText(id).contains("by banishing the above cards you control")
-                || englishText(id).contains("by shuffling the above cards you control into the Deck");                      // Neos
+                || englishText(id).contains("by shuffling the above cards you control into the Deck")                       // Neos
+                || englishText(id).contains("by returning the above cards you control to the Deck");                        // Gaiodiaz
     }
 
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
@@ -265,6 +266,7 @@ public final class ClientCardData {
         token(29843092L, "Ojama Token", "Jeton Ojama", "LIGHT", "beast", 2, 0, 1000);
         token(73915052L, "Sheep Token", "Jeton Mouton", "EARTH", "beast", 1, 0, 0);
         token(48115278L, "Block Token", "Jeton Bloc", "EARTH", "rock", 4, 1000, 1500);
+        token(56597273L, "Cloudian Token", "Jeton Nubien", "WATER", "fairy", 1, 0, 0);
         token(28355719L, "Double Dude Token", "Jeton Double Mec", "DARK", "warrior", 4, 1000, 1000);
         token(68815402L, "Wild Fire Token", "Jeton Feu Sauvage", "FIRE", "pyro", 3, 1000, 1000);
         token(16946850L, "Synthetic Seraphim Token", "Jeton Séraphin Synthétique", "LIGHT", "fairy", 1, 300, 300);

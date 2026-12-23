@@ -90,8 +90,12 @@ public final class MaterialRules {
     public static int fusionCount(CardData fusion) {
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
+        var named = NAMED_PLUS_ARCHETYPE.matcher(fusion.text());          // « "X" + 2 "Gladiator Beast" monsters »
+        if (named.find()) return 1 + Integer.parseInt(named.group(1));
         return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
     }
+
+    private static final java.util.regex.Pattern NAMED_PLUS_ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\n\"]+\" \\+ (\\d) \"[^\n\"]+\" monsters?");
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
