@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "set": "CT3B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 25366484,
+      "set_number": "CT03-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Shining Flare Wingman",
+        "fr": "Homme-Oiseau à l'Éclat Lumineux, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        35809262,
+        20721928
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "\"Elemental HERO Flame Wingman\" + \"Elemental HERO Sparkman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card gains 300 ATK for each \"Elemental HERO\" card in your Graveyard. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "\"Homme-Oiseau de Feu, HÉROS Élémentaire\" + \"Sparkman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Gagne 300 ATK pour chaque carte \"HÉROS Élémentaire\" dans votre Cimetière. Si cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre dans le Cimetière."
+      },
+      "image": {
+        "id": 25366484
+      }
+    },
+    {
+      "id": 6007213,
+      "set_number": "CT03-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Uria, Lord of Searing Flames",
+        "fr": "Uria, Seigneur des Flammes Aveuglantes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 10,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 face-up Traps you control to the GY. Gains 1000 ATK for each Continuous Trap in your GY. Once per turn: You can target 1 Set Spell/Trap your opponent controls; destroy that target. Neither player can activate Spell/Trap Cards in response to this effect's activation.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 Pièges face recto que vous contrôlez au Cimetière. Cette carte gagne 1000 ATK pour chaque Piège Continu dans votre Cimetière. Une fois par tour : vous pouvez cibler 1 Magie/Piège Posé contrôlé par votre adversaire ; détruisez la cible. Aucun joueur ne peut activer de Cartes Magie/Piège en réponse à l'activation de cet effet."
+      },
+      "image": {
+        "id": 6007213
+      }
+    },
+    {
+      "id": 32491822,
+      "set_number": "CT03-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Hamon, Lord of Striking Thunder",
+        "fr": "Hamon, Seigneur du Tonnerre Fracassant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 face-up Continuous Spell Cards you control to the Graveyard, and cannot be Special Summoned by other ways. If this card destroys an opponent's monster by battle and sends it to the Graveyard: Inflict 1000 damage to your opponent. While this card is in face-up Defense Position, monsters your opponent controls cannot target monsters for attacks, except this one.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 Magies Continues face recto que vous contrôlez au Cimetière. Si cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : infligez 1000 points de dommages à votre adversaire. Tant que cette carte est en Position de Défense face recto, les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 32491822
+      }
+    }
+  ]
+}

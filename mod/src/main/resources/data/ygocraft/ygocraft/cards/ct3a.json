@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "set": "CT3A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 89943724,
+      "set_number": "CT03-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Neos"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "''A new Elemental HERO has arrived from Neo-Space! When he initiates a Contact Fusion with a Neo-Spacian his unknown powers are unleashed.''"
+      },
+      "image": {
+        "id": 89943724
+      }
+    },
+    {
+      "id": 70095154,
+      "set_number": "CT03-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Cyber Dragon",
+        "fr": "Cyber Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand).",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 70095154
+      }
+    },
+    {
+      "id": 69890967,
+      "set_number": "CT03-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Raviel, Lord of Phantasms",
+        "fr": "Raviel, Empereur des Phantasmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 3 Fiend-Type monsters, and cannot be Special Summoned by other ways. If your opponent Normal Summons a monster(s): Special Summon 1 \"Phantasm Token\" (Fiend-Type/DARK/Level 1/ATK 1000/DEF 1000) for each monster Summoned, but it cannot declare an attack. Once per turn: You can Tribute 1 monster; this card gains ATK equal to the original ATK of the Tributed monster until the end of this turn.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 3 monstres Démon. Chaque fois que votre adversaire Invoque Normalement un monstre : Invoquez Spécialement 1 \"Jeton Fantôme\" (Démon/TÉNÈBRES/Niveau 1/ATK 1000/DEF 1000), mais il ne peut pas déclarer d'attaque. Une fois par tour : vous pouvez Sacrifier 1 monstre ; jusqu'à la fin de ce tour, cette carte gagne une ATK égale à l'ATK d'origine du monstre Sacrifié."
+      },
+      "image": {
+        "id": 69890967
+      }
+    }
+  ]
+}

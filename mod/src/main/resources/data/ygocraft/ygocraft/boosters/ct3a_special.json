@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2006 Wave 1"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT3A"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 89943724,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT03.jpg"
+}

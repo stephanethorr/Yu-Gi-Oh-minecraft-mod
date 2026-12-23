@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J411",
+  "name": {
+    "en": "Shonen Jump Vol. 4, Issue 11 promotional card"
+  },
+  "release_date": "2006-11-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j411.json",
+  "boosters": [
+    "ygocraft:j411_special"
+  ],
+  "cover_card": 80304126
+}

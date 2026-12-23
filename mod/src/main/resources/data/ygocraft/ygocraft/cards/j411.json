@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J411",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 80304126,
+      "set_number": "JUMP-EN009",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Magician's Valkyria",
+        "fr": "Valkyrie de Magicien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "Monsters your opponent controls cannot target face-up Spellcaster-Type monsters for attacks, except this one.",
+        "fr": "Les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres de Type Magicien face recto (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 80304126
+      }
+    }
+  ]
+}
