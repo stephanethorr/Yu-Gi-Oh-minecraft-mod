@@ -1084,6 +1084,7 @@
       "level": 7,
       "atk": 2600,
       "def": 1500,
+      "materials": [79580323],
       "text": {
         "en": "\"Gladiator Beast Spartacus\" + 1 \"Gladiator Beast\" monster\nThis card can only be Special Summoned from your Extra Deck, by returning the above cards you control to the Deck. (You do not use \"Polymerization\".) When this card destroys a monster by battle and sends it to the Graveyard, inflict damage to your opponent equal to the DEF of the destroyed monster. At the end of the Battle Phase, if this card attacked or was attacked, you can return it to the Extra Deck to Special Summon 2 \"Gladiator Beast\" monsters from your Deck, except \"Gladiator Beast Spartacus\".",
         "fr": "1 \"Spartacus, Bête Gladiateur\" + 1 monstre \"Bête Gladiateur\"\nCette carte ne peut être Invoquée Spécialement depuis votre Extra Deck qu'en renvoyant les cartes ci-dessus que vous contrôlez dans leur Deck. (N'utilisez pas la carte \"Polymérisation\"). Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière, infligez aux Life Points de votre adversaire des dommages égaux à la DEF du monstre détruit. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Extra Deck pour Invoquer Spécialement 2 monstres \"Bête Gladiateur\" depuis votre Deck, sauf \"Spartacus, Bête Gladiateur\"."
@@ -1108,6 +1109,7 @@
       "level": 8,
       "atk": 3000,
       "def": 2800,
+      "materials": [78868776],
       "text": {
         "en": "\"Gladiator Beast Laquari\" + 2 \"Gladiator Beast\" monsters\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) During either player's turn, when a Spell/Trap Card is activated: You can discard 1 card; negate the activation and destroy it. This card must be face-up on the field to activate and to resolve this effect.",
         "fr": "\"Laquearius, Bête Gladiateur\" + 2 monstres \"Bête Gladiateur\"\nCette carte ne peut être Invoquée Spécialement depuis votre Extra Deck qu'en renvoyant les cartes ci-dessus que vous contrôlez au Deck (n'utilisez pas la carte \"Polymérisation\"). Vous pouvez défausser 1 carte depuis votre main pour annuler l'activation d'une Carte Magie ou Piège et la détruire. Vous pouvez utiliser cet effet durant le tour de n'importe quel joueur."

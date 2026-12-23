@@ -3390,6 +3390,7 @@ public final class DuelEngine {
 
     private com.ygocraft.engine.card.Attribute attributeOf(CardInstance c) {
         if (mirrored(c) != null) return attributeOf(mirrored(c));
+        if (!c.data.isMonster()) return null;   // Magie/Piège (au Cimetière, Sacrifiée…) : aucun Attribut
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
         int best = -1;
