@@ -40,6 +40,8 @@ class SpecialBatchNTest {
             assertEquals(1600, v.atk());
             assertEquals(1800, v.def());
             assertEquals(4, v.level());
+            assertEquals(com.ygocraft.engine.card.Attribute.EARTH, v.attribute());
+            assertEquals(com.ygocraft.engine.card.MonsterRace.REPTILE, v.race());
         }
         d.advanceTo(d.e.state().turnNumber() + 2, Phase.MAIN1);
         assertEquals(ZoneType.MONSTER_ZONE, apophis.zone(), "il survit à la fin de la Battle Phase");
@@ -59,6 +61,8 @@ class SpecialBatchNTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, apophis.zone());
         assertFalse(apophis.data.isMonster());
+        CardView v = d.e.viewFor(0).cards().stream().filter(c -> c.uid() == apophis.uid).findFirst().orElseThrow();
+        assertTrue(v.atk() == 0 && v.def() == 0 && v.level() == 0 && v.attribute() == null && v.race() == null, "vue du Cimetière : " + v);
     }
 
     @Test

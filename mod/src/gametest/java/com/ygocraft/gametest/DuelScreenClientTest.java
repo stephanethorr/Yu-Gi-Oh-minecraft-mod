@@ -2099,6 +2099,39 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         }
         ctx.takeScreenshot("16e_attaque_en_defense");
 
+        // Embodiment of Apophis (Piège-Monstre) : stats de monstre sur le Terrain, simple Piège au Cimetière (SpecialBatchNTest vérifie la vue du serveur)
+        var earth = com.ygocraft.engine.card.Attribute.EARTH;
+        var reptile = com.ygocraft.engine.card.MonsterRace.REPTILE;
+        long apophis = 28649820L;
+        var apophisViews = new java.util.LinkedHashMap<String, com.ygocraft.engine.state.CardView>();
+        apophisViews.put("16f_apophis_attaque", new com.ygocraft.engine.state.CardView(9034, apophis, me, mz, 1,
+                com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK, true, 1600, 1800, 4, earth, reptile));
+        apophisViews.put("16g_apophis_defense", new com.ygocraft.engine.state.CardView(9034, apophis, me, mz, 1,
+                com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE, true, 1600, 1800, 4, earth, reptile));
+        apophisViews.put("16h_apophis_cimetiere", fakeCard(9034, apophis, me, gy, 3));
+        for (var shot : apophisViews.entrySet()) {
+            var withApophis = new java.util.ArrayList<>(cards);
+            withApophis.add(shot.getValue());
+            ctx.runOnClient(mc -> {
+                ((DuelScreen) mc.gui.screen()).testClearOverlays();
+                YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                        YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                        java.util.List.of(8000, 8000), java.util.List.of(1, 1), java.util.List.of(30, 30), java.util.List.of(0, 0), withApophis,
+                        java.util.List.of(), java.util.List.of()), java.util.List.of()));
+                YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of()));
+            });
+            ctx.waitTicks(40);                                            // téléchargement de l'image
+            boolean pile = shot.getValue().zone() == gy;
+            if (pile) ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testOpenPile(true, gy));
+            ctx.waitTicks(5);
+            boolean shown = ctx.computeOnClient(mc -> pile ? ((DuelScreen) mc.gui.screen()).testClickSelect(9034)
+                    : ((DuelScreen) mc.gui.screen()).testClickCard(9034));
+            ctx.waitTicks(10);
+            ctx.takeScreenshot(shot.getKey());
+            if (!shown) throw new AssertionError("Apophis introuvable à l'écran : " + shot.getKey());
+        }
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClosePile());
+
         // carte avec deux effets proposés en même temps (Dragon's Gunfire : 800 dommages / détruire) : un bouton par effet
         ctx.runOnClient(mc -> {
             ((DuelScreen) mc.gui.screen()).testClearOverlays();
