@@ -12,20 +12,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## 1. Rattrapage : produits spéciaux de CRV à POTD
 
-- [ ] 2006-02-18 · SP2 (code à rendre unique) · Shadow of Infinity Sneak Peek Participation Card (1)
-- [ ] 2006-02-22 · ROD (code à rendre unique) · Yu-Gi-Oh! Double Pack promotional cards (2)
-- [ ] 2006-03-01 · YSD (code à rendre unique) · Starter Deck 2006: Special Edition (1)
-- [ ] 2006-03-09 · DPK · Duelist Pack: Special Edition (3)
-- [ ] 2006-03-14 · WC6 · Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006 promotional cards (3)
-- [ ] 2006-03-23 · YSD (code à rendre unique) · Starter Deck 2006 (40)
-- [ ] 2006-04-01 · GSE · Yu-Gi-Oh! GX Special Edition (1)
-- [ ] 2006-04-01 · SOI (code à rendre unique) · Shadow of Infinity: Special Edition (4)
-- [ ] 2006-04-28 · DL10 · Duelist League Series 10 participation card (1)
-- [ ] 2006-04-28 · DL2 · Duelist League Series 2 participation cards (4)
-- [ ] 2006-04-28 · DL3 · Duelist League Series 3 participation card (1)
-- [ ] 2006-04-28 · DL4 · Duelist League Series 4 participation card (1)
-- [ ] 2006-04-28 · DL5 · Duelist League Series 5 participation card (1)
-- [ ] 2006-04-28 · TP8 · Tournament Pack 8 (20)
 - [ ] 2006-05-01 · JUMP (code à rendre unique) · Shonen Jump May 2006 subscription bonus (3)
 - [ ] 2006-05-06 · SJC (code à rendre unique) · Shonen Jump Championship 2006 Prize Card (1)
 - [ ] 2006-05-13 · SP2 (code à rendre unique) · Enemy of Justice Sneak Peek Participation Card (1)
