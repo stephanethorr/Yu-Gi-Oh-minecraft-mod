@@ -1240,6 +1240,7 @@ public final class DuelEngine {
                 }
             }
         }
+        chainMandatoryResponses();
     }
 
     /** Un déclencheur facultatif ; ou une option d'un « Activate 1 of these effects » obligatoire tant qu'il en reste une autre (Cyber Raider). */
@@ -2271,6 +2272,7 @@ public final class DuelEngine {
         destroyed.removeIf(this::survivesBattle);
         for (CardInstance c : destroyed) {
             if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
+            if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
             if (sub == null) sub = equipSubstitute(c, true);     // monstre Union : l'Union est détruite à sa place
             if (sub != null) {
@@ -2459,6 +2461,32 @@ public final class DuelEngine {
 
     private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
+
+    /** « If this card would be destroyed, remove 1 of its counters instead » : retire le compteur et renvoie vrai. */
+    private boolean spendsCounterInstead(CardInstance c, EffectParts.RestrictionKind rule) {
+        if (!c.isFaceUp() || effectsNegated(c) || !hasOwnRule(c, rule)) return false;
+        Ctx ctx = new Ctx(c, c.controller(), List.of());
+        int n = ctx.cardCounter(c, "shown_counter");                 // CrvScriptsE.COUNTER
+        if (n <= 0) return false;
+        ctx.setCardCounter(c, "shown_counter", n - 1);
+        return true;
+    }
+
+    /** Light and Darkness Dragon : effet Rapide obligatoire, ajouté tout de suite sur le maillon qui vient d'être activé. */
+    private void chainMandatoryResponses() {
+        if (!pendingTriggers.isEmpty()) return;
+        for (CardInstance c : state.allCards()) {
+            if (!c.zone().isOnField() || !c.isFaceUp() || effectsNegated(c)
+                    || !hasOwnRule(c, EffectParts.RestrictionKind.MANDATORY_CHAIN_RESPONSE)) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.type() == EffectType.QUICK && state.chain().accepts(e.speedFor(c.data))
+                        && (state.battleStep() != BattleStep.DAMAGE || e.allowedInDamageStep())
+                        && e.condition().test(new Ctx(c, c.controller(), List.of()))) {
+                    pushLink(c.controller(), c, e, List.of(), List.of(), 0, 0, false, List.of());
+                    return;
+                }
+        }
+    }
 
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
     private List<CardInstance> equipSubstitutes(CardInstance m, boolean battle) {
@@ -4418,6 +4446,7 @@ public final class DuelEngine {
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
                 return false;
             }
+            if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_EFFECT_DESTRUCTION)) return false;   // Metal Shooter
             Integer shielded = resolving == null ? null : trapShields.get(resolving.number());
             if (shielded != null && c.data.isTrap() && c.controller() == shielded) return false;   // Fake Trap
             List<CardInstance> subs = equipSubstitutes(c, false);       // Y-Dragon Head : l'Union est détruite à sa place
@@ -4821,6 +4850,8 @@ public final class DuelEngine {
         @Override public boolean hasAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a) {
             if (attributeOf(c) == a) return true;
             return switch (a) {
+                case DARK -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !effectsNegated(c)
+                        && hasOwnRule(c, EffectParts.RestrictionKind.ALSO_DARK);      // Light and Darkness Dragon
                 case WIND, WATER, FIRE, EARTH -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                         && restrictions(c, EffectParts.RestrictionKind.ALSO_BASIC_ATTRIBUTES) > 0;
                 default -> false;

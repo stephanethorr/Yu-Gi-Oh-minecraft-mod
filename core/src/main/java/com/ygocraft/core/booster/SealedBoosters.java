@@ -242,7 +242,18 @@ public final class SealedBoosters {
             new Bundled("ygocraft:hl6a_special", "Hobby League 6 participation card A"),
             new Bundled("ygocraft:dp06_special", "Duelist Pack: Jaden Yuki 3"),
             new Bundled("ygocraft:dp07_special", "Duelist Pack: Jesse Anderson"),
-            new Bundled("ygocraft:j603_special", "Shonen Jump Vol. 6, Issue 3 promotional card"));
+            new Bundled("ygocraft:j603_special", "Shonen Jump Vol. 6, Issue 3 promotional card"),
+            new Bundled("ygocraft:gxng_special", "GX Next Generation"),
+            new Bundled("ygocraft:yg01_special", "Yu-Gi-Oh! GX Volume 1 promotional card"),
+            new Bundled("ygocraft:hl4e_special", "Hobby League 4 participation card E"),
+            new Bundled("ygocraft:ehc1_special", "Yu-Gi-Oh! Elemental Hero Collection 1"),
+            new Bundled("ygocraft:ehc2_special", "Yu-Gi-Oh! Elemental Hero Collection 2"),
+            new Bundled("ygocraft:dr4_special", "Dark Revelation Volume 4"),
+            new Bundled("ygocraft:ldpp_special", "Light and Darkness Power Pack"),
+            new Bundled("ygocraft:ct4b_special", "Collectible Tins 2007 Wave 2"),
+            new Bundled("ygocraft:ydb1_special", "Yu-Gi-Oh! GX Card Almanac promotional cards"),
+            new Bundled("ygocraft:wc8_special", "Yu-Gi-Oh! World Championship 2008 promotional cards"),
+            new Bundled("ygocraft:gx05_special", "Yu-Gi-Oh! GX Tag Force Evolution promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

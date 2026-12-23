@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "CT4B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 32543380,
+      "set_number": "CT04-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Volcanic Doomfire",
+        "fr": "Feu Grégois Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 8,
+      "atk": 3000,
+      "def": 1800,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by sending a face-up \"Tri-Blaze Accelerator\" you control to the Graveyard. During your opponent's Battle Phase, your opponent must attack this monster with any Attack Position monsters they control. When this card destroys a monster and sends it to the Graveyard, destroy all monsters your opponent controls and inflict 500 damage to your opponent for each monster destroyed by this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en envoyant 1 \"Accélérateur Tri-Flammes\" que vous contrôlez au Cimetière. Durant la Battle Phase de votre adversaire, les monstres en Position d'Attaque contrôlés par votre adversaire doivent attaquer cette carte, si possible. Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : détruisez autant de monstres contrôlés par votre adversaire que possible, et si vous le faites, infligez 500 points de dommages à votre adversaire pour chaque monstre détruit par cet effet."
+      },
+      "image": {
+        "id": 32543380
+      }
+    }
+  ]
+}

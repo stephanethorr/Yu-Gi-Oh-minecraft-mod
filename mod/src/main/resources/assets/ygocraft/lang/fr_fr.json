@@ -1006,5 +1006,6 @@
   "ygocraft.option.count_3": "3",
   "ygocraft.option.count_4": "4",
   "ygocraft.option.count_5": "5",
-  "ygocraft.ui.action.activate.harvest": "Récolter"
+  "ygocraft.ui.action.activate.harvest": "Récolter",
+  "ygocraft.select.deck_top": "Choisissez un monstre à placer sur le dessus de votre Deck"
 }
