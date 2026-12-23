@@ -343,6 +343,9 @@ public interface EffectContext {
      */
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
     /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
+    /** « Special Summoned with "Dark Fusion" » : matériels (Terrain, main, ou Cimetière si bannis) envoyés vers {@code materialsTo}. */
+    boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, com.ygocraft.engine.state.ZoneType materialsTo);
+
     boolean fusionSummonWithSent(CardInstance fusion, List<CardInstance> sent);
     /** Nombre de Matériels de l'Invocation Fusion de ce monstre, 0 s'il n'a pas été Invoqué par Fusion (Chimeratech Overdragon). */
     int fusionMaterialCount(CardInstance fusion);

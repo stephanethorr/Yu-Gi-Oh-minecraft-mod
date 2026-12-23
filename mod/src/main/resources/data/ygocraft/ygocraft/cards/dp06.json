@@ -1,0 +1,326 @@
+{
+  "format": 1,
+  "set": "DP06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 54959865,
+      "set_number": "DP06-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Neo-Spacian Air Hummingbird",
+        "fr": "Colibri Aérien Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can gain 500 LP for each card in your opponent's hand.",
+        "fr": "Une fois par tour : vous pouvez gagner 500 LP pour chaque carte dans la main de votre adversaire."
+      },
+      "image": {
+        "id": 54959865
+      }
+    },
+    {
+      "id": 80344569,
+      "set_number": "DP06-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Neo-Spacian Grand Mole",
+        "fr": "Taupe Géante Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 300,
+      "text": {
+        "en": "At the start of the Damage Step, if this card battles an opponent's monster: You can return both the opponent's monster and this card to the hand.",
+        "fr": "Au début de la Damage Step, si cette carte combat un monstre de l'adversaire : vous pouvez renvoyer le monstre de l'adversaire ainsi que cette carte à la main."
+      },
+      "image": {
+        "id": 80344569
+      }
+    },
+    {
+      "id": 17732278,
+      "set_number": "DP06-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Neo-Spacian Glow Moss",
+        "fr": "Limon Luminescent Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "plant",
+      "level": 3,
+      "atk": 300,
+      "def": 900,
+      "text": {
+        "en": "If this card attacks or is attacked: Your opponent draws 1 card and shows it, then, based on its type apply this effect.\r\n● Monster: End the Battle Phase of this turn.\r\n● Spell: If this card is attacking, you can change it to a direct attack instead.\r\n● Trap: Change this card to Defense Position.",
+        "fr": "Si cette carte attaque ou est attaquée : votre adversaire pioche 1 carte et la montre, puis, appliquez cet effet selon son type.\n●Monstre : Terminez la Battle Phase de ce tour.\n●Magie : Si cette carte attaque, vous pouvez changer l'attaque en attaque directe à la place.\n●Piège : Changez cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 17732278
+      }
+    },
+    {
+      "id": 80908502,
+      "set_number": "DP06-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Captain Gold",
+        "fr": "Capitaine Doré, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2100,
+      "def": 800,
+      "text": {
+        "en": "You can discard this card to the Graveyard; add 1 \"Skyscraper\" from your Deck to your hand. If \"Skyscraper\" is not face-up on the field, destroy this card.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière pour ajouter à votre main 1 \"Gratte-Ciel\" de votre Deck. Si cette carte est sur le Terrain et que \"Gratte-Ciel\" n'y est pas, détruisez cette carte."
+      },
+      "image": {
+        "id": 80908502
+      }
+    },
+    {
+      "id": 50304345,
+      "set_number": "DP06-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evil HERO Infernal Prodigy",
+        "fr": "Prodige Infernal, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 300,
+      "def": 600,
+      "text": {
+        "en": "If you control no monsters, you can Special Summon this card (from your hand) in Attack Position. Once per turn, during the End Phase, if this card was Tributed this turn to Tribute Summon a \"HERO\" monster: Draw 1 card.",
+        "fr": "Si vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position d'Attaque. Une fois par tour, durant la End Phase, si cette carte a été Sacrifiée ce tour pour Invoquer par Sacrifice un monstre \"HÉROS\" : piochez 1 carte."
+      },
+      "image": {
+        "id": 50304345
+      }
+    },
+    {
+      "id": 87798440,
+      "set_number": "DP06-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Armor Breaker",
+        "fr": "Brise Armure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "Once per turn, you can equip this card to a Warrior-Type monster you control, OR unequip it to Special Summon this card in face-up Attack Position. While equipped to a monster by this effect, when that monster inflicts Battle Damage to your opponent, destroy 1 card on the field. (A monster can only be equipped with 1 Union Monster at a time. If the equipped monster would be destroyed by battle, this card is destroyed instead.)",
+        "fr": "Une fois par tour, vous pouvez équiper cette carte à un monstre de Type Guerrier que vous contrôlez, OU la déséquiper pour Invoquer Spécialement cette carte en Position d'Attaque face recto. Tant que cette carte est équipée à un monstre par cet effet, lorsque ce monstre inflige des dommages de combat à votre adversaire, détruisez 1 carte sur le Terrain (un monstre ne peut être équipé qu'avec 1 Monstre d'Union à la fois. Si le monstre équipé doit être détruit au combat, cette carte est détruite à la place)."
+      },
+      "image": {
+        "id": 87798440
+      }
+    },
+    {
+      "id": 13293158,
+      "set_number": "DP06-EN011",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Evil HERO Wild Cyclone",
+        "fr": "Cyclone Sauvage, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        86188410
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 8,
+      "atk": 1900,
+      "def": 2300,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Wildheart\"\nMust be Special Summoned with \"Dark Fusion\" and cannot be Special Summoned by other ways. If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. When this card inflicts Battle Damage to your opponent: Destroy all face-down Spell and Trap Cards your opponent controls.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Cœur Farouche, HÉROS Élémentaire\"\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Si cette carte inflige des dommages de combat à votre adversaire : détruisez toutes les Magies Posées et tous les Pièges Posés contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 13293158
+      }
+    },
+    {
+      "id": 50282757,
+      "set_number": "DP06-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evil HERO Infernal Sniper",
+        "fr": "Sniper Infernal, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        84327329,
+        58932616
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2000,
+      "def": 2500,
+      "text": {
+        "en": "\"Elemental HERO Clayman\" + \"Elemental HERO Burstinatrix\"\nMust be Special Summoned with \"Dark Fusion\" and cannot be Special Summoned by other ways. This card cannot be destroyed by Spell Cards. During each of your Standby Phases: Inflict 1000 damage to your opponent. This card must be in face-up Defense Position to activate and to resolve this effect.",
+        "fr": "\"Clayman, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". Non destructible par des effets de Magie. Une fois par tour, durant votre Standby Phase : infligez 1000 points de dommages à votre adversaire. Cette carte doit être en Position de Défense face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 50282757
+      }
+    },
+    {
+      "id": 86676862,
+      "set_number": "DP06-EN013",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Evil HERO Malicious Fiend",
+        "fr": "Démon Malveillant, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 8,
+      "atk": 3500,
+      "def": 2100,
+      "text": {
+        "en": "\"Evil HERO Malicious Edge\" + 1 Level 6 or higher Fiend monster\nMust be Special Summoned with \"Dark Fusion\". During your opponent's Battle Phase, all monsters they control are changed to face-up Attack Position, and each monster they control must attack this card, if able.",
+        "fr": "\"Lame Malveillante, HÉROS du Mal\" + 1 monstre Démon de min. Niveau 6\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". Durant la Battle Phase de votre adversaire, tous les monstres qu'il contrôle sont changés en Position d'Attaque face recto, et chaque monstre qu'il contrôle doit attaquer cette carte, si possible."
+      },
+      "image": {
+        "id": 86676862
+      },
+      "materials": [
+        58554959
+      ]
+    },
+    {
+      "id": 47596607,
+      "set_number": "DP06-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Skyscraper 2 - Hero City",
+        "fr": "Gratte-Ciel 2 - Ville du Héros"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn, during your Main Phase, if you control this card: You can target 1 \"Elemental HERO\" monster in your Graveyard that was destroyed by battle; Special Summon that target.",
+        "fr": "Une fois par tour, durant votre Main Phase, vous pouvez Invoquer Spécialement depuis votre Cimetière 1 monstre \"HÉROS Élémentaire\" qui a été détruit au combat (seul le contrôleur de cette carte peut utiliser cet effet)."
+      },
+      "image": {
+        "id": 47596607
+      }
+    },
+    {
+      "id": 12071500,
+      "set_number": "DP06-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Calling",
+        "fr": "Convocation Ténébreuse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, that must be Special Summoned with \"Dark Fusion\", by banishing the Fusion Materials listed on it from your hand and/or GY. (This is treated as a Fusion Summon with \"Dark Fusion\".)",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, qui doit être Invoqué Spécialement avec \"Fusion des Ténèbres\", en bannissant les Matériels Fusion mentionnés sur celui-ci depuis votre main et/ou Cimetière. (Ceci est traité comme une Invocation Fusion avec \"Fusion des Ténèbres\".)"
+      },
+      "image": {
+        "id": 12071500
+      }
+    },
+    {
+      "id": 49469105,
+      "set_number": "DP06-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Revoke Fusion",
+        "fr": "Révoque Fusion"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 \"Polymerization\" to the Graveyard. Send 1 Fusion Monster from your Extra Deck to your Graveyard and Special Summon 1 monster from your hand that is listed as a Fusion Material Monster on that card. The Special Summoned monster is sent to the Graveyard during the End Phase of this turn.",
+        "fr": "Défaussez 1 \"Polymérisation\" au Cimetière. Envoyez dans votre Cimetière 1 Monstre de Fusion depuis votre Extra Deck et Invoquez Spécialement depuis votre main 1 monstre listé comme Monstre-Matériel de Fusion sur cette carte. Le monstre Invoqué Spécialement est envoyé au Cimetière durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 49469105
+      }
+    },
+    {
+      "id": 10489311,
+      "set_number": "DP06-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Medal",
+        "fr": "Médaille du Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When this Set card is destroyed and sent to the Graveyard by an opponent's card effect, shuffle this card into its owner's Deck. Then draw 1 card.",
+        "fr": "Lorsque cette carte Posée est détruite et envoyée au Cimetière par un effet de carte contrôlé par votre adversaire, mélangez cette carte dans le Deck de son propriétaire. Piochez ensuite 1 carte."
+      },
+      "image": {
+        "id": 10489311
+      }
+    },
+    {
+      "id": 85854214,
+      "set_number": "DP06-EN025",
+      "rarity": "rare",
+      "name": {
+        "en": "Hero's Rule 2",
+        "fr": "Règle des Héros 2"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Negate the activation of a Spell, Trap, or Effect Monster's effect that targets a card(s) in the Graveyard, and destroy it.",
+        "fr": "Annulez l'activation d'une Carte Magie, Piège ou de l'effet d'un Monstre à Effet qui cible une ou plusieurs carte(s) dans le Cimetière et détruisez-la(le)."
+      },
+      "image": {
+        "id": 85854214
+      }
+    }
+  ]
+}

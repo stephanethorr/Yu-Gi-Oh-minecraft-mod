@@ -212,7 +212,25 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j506_special", "Shonen Jump Vol. 5, Issue 6 promotional card"),
             new Bundled("ygocraft:fotbp_special", "Force of the Breaker Sneak Peek Participation Card"),
             new Bundled("ygocraft:fotb_classic", "Force of the Breaker"),
-            new Bundled("ygocraft:fotbse_special", "Force of the Breaker: Special Edition"));
+            new Bundled("ygocraft:fotbse_special", "Force of the Breaker: Special Edition"),
+            new Bundled("ygocraft:hl6b_special", "Hobby League 6 participation card B"),
+            new Bundled("ygocraft:hl6c_special", "Hobby League 6 participation card C"),
+            new Bundled("ygocraft:hl6d_special", "Hobby League 6 participation card D"),
+            new Bundled("ygocraft:hl6e_special", "Hobby League 6 participation card E"),
+            new Bundled("ygocraft:hl6f_special", "Hobby League 6 participation card F"),
+            new Bundled("ygocraft:hl7a_special", "Hobby League 7 participation card A"),
+            new Bundled("ygocraft:hl7b_special", "Hobby League 7 participation card B"),
+            new Bundled("ygocraft:hl7c_special", "Hobby League 7 participation card C"),
+            new Bundled("ygocraft:hl7d_special", "Hobby League 7 participation card D"),
+            new Bundled("ygocraft:hl7e_special", "Hobby League 7 participation card E"),
+            new Bundled("ygocraft:hl7f_special", "Hobby League 7 participation card F"),
+            new Bundled("ygocraft:j601_special", "Shonen Jump Vol. 6, Issue 1 promotional card"),
+            new Bundled("ygocraft:cp05_special", "Champion Pack: Game Five"),
+            new Bundled("ygocraft:jle1_special", "Limited Edition 1"),
+            new Bundled("ygocraft:hl6a_special", "Hobby League 6 participation card A"),
+            new Bundled("ygocraft:dp06_special", "Duelist Pack: Jaden Yuki 3"),
+            new Bundled("ygocraft:dp07_special", "Duelist Pack: Jesse Anderson"),
+            new Bundled("ygocraft:j603_special", "Shonen Jump Vol. 6, Issue 3 promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

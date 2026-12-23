@@ -451,6 +451,7 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
-    }
+    },
+    {"name": "Test Lot06 - DP06 et DP07", "try": ["Dark Calling : avec Clayman et Burstinatrix en main ou au Cimetière, choisis la Fusion puis les 2 Matériels ; ils sont bannis et Infernal Sniper arrive.", "Grinder Golem : Invoque-le depuis la main ; il doit arriver chez l'adversaire et te laisser 2 Jetons.", "Phantom Skyblaster : après son Invocation Normale, le jeu doit demander combien de Jetons (1, 2…).", "Crystal Pair Posé : quand une Bête Cristalline est détruite au combat, on te le propose ; une autre sort du Deck en Zone Magie/Piège.", "Crystal Tree : son compteur monte à chaque Bête rangée ; le bouton « Récolter » l'envoie au Cimetière et sort autant de Bêtes."], "cards": {"Dark Calling": 3, "Elemental HERO Clayman": 3, "Elemental HERO Burstinatrix": 3, "Grinder Golem": 2, "Phantom Skyblaster": 3, "Crystal Pair": 3, "Crystal Tree": 3, "Crystal Beast Topaz Tiger": 3, "Crystal Beast Amethyst Cat": 3, "Evil HERO Infernal Sniper": 2, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Dark Hole": 1, "Beaver Warrior": 3, "Celtic Guardian": 1}}
   ]
 }

@@ -1,0 +1,429 @@
+{
+  "format": 1,
+  "set": "CP05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 24874630,
+      "set_number": "CP05-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fiend's Sanctuary",
+        "fr": "Sanctuaire du Démon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Metal Fiend Token\" (Fiend/DARK/Level 1/ATK 0/DEF 0). It cannot attack. Your opponent takes any battle damage you would have taken from battles involving it. Once per turn, during your Standby Phase, pay 1000 LP or destroy this Token.",
+        "fr": "Invoquez Spécialement 1 \"Jeton Démon Métallique\" (Démon/TÉNÈBRES/Niveau 1/ATK 0/DEF 0). Il ne peut pas attaquer. Votre adversaire reçoit les dommages de combat que vous auriez dû recevoir de combats l'impliquant. Une fois par tour, durant votre Standby Phase, payez 1000 LP ou détruisez ce Jeton."
+      },
+      "image": {
+        "id": 24874630
+      }
+    },
+    {
+      "id": 95178994,
+      "set_number": "CP05-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Giant Germ",
+        "fr": "Germe Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 1000,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Inflict 500 damage to your opponent, then you can Special Summon any number of \"Giant Germs\" from your Deck in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : infligez 500 points de dommages à votre adversaire, puis vous pouvez Invoquer Spécialement un nombre de votre choix de \"Germe Géant\" depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 95178994
+      }
+    },
+    {
+      "id": 32362575,
+      "set_number": "CP05-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magical Merchant",
+        "fr": "Marchand Ésotérique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "insect",
+      "level": 1,
+      "atk": 200,
+      "def": 700,
+      "text": {
+        "en": "FLIP: Excavate cards from the top of your Deck until you excavate a Spell/Trap, then add that card to your hand, also send the remaining cards to the GY.",
+        "fr": "FLIP : Dévoilez des cartes du dessus de votre Deck jusqu'à dévoiler une Magie/Piège, puis ajoutez la carte à votre main, et aussi, envoyez les cartes restantes au Cimetière."
+      },
+      "image": {
+        "id": 32362575
+      }
+    },
+    {
+      "id": 38992735,
+      "set_number": "CP05-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Wave-Motion Cannon",
+        "fr": "Canon Ondulatoire"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your Main Phase: You can send this face-up card to the GY; inflict 1000 damage to your opponent for each of your Standby Phases that have passed since this card was activated.",
+        "fr": "Durant votre Main Phase : vous pouvez envoyer cette carte face recto au Cimetière ; infligez 1000 points de dommages à votre adversaire pour chacune de vos Standby Phases qui sont passées depuis que cette carte a été activée."
+      },
+      "image": {
+        "id": 38992735
+      }
+    },
+    {
+      "id": 64697231,
+      "set_number": "CP05-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Trap Dustshoot",
+        "fr": "Chausse-Trape"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only if your opponent has 4 or more cards in their hand. Look at your opponent's hand, select 1 Monster Card in it, and return that card to its owner's Deck.",
+        "fr": "Activable uniquement lorsque votre adversaire a 4 cartes ou plus dans sa main. Regardez sa main, sélectionnez-y 1 Carte Monstre et renvoyez cette carte dans le Deck de son propriétaire."
+      },
+      "image": {
+        "id": 64697231
+      }
+    },
+    {
+      "id": 31829185,
+      "set_number": "CP05-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Necrofear",
+        "fr": "Necrofear des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2200,
+      "def": 2800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 3 Fiend monsters from your GY. During the End Phase, if this card is in your GY because it was destroyed in your Monster Zone by an opponent's card and sent there this turn: Target 1 face-up monster your opponent controls; equip this card to that target. While this card is equipped to a monster by this effect, take control of that monster.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 3 monstres Démon depuis votre Cimetière. Durant la End Phase, si cette carte est dans votre Cimetière parce qu'elle a été détruite dans votre Zone Monstre par une carte de l'adversaire et y a été envoyée ce tour : ciblez 1 monstre face recto contrôlé par votre adversaire ; équipez cette carte à la cible. Tant que cette carte est équipée à un monstre par cet effet, prenez le contrôle du monstre."
+      },
+      "image": {
+        "id": 31829185
+      }
+    },
+    {
+      "id": 25551951,
+      "set_number": "CP05-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Blowback Dragon",
+        "fr": "Dragon à Recul"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 2300,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn: You can target 1 card your opponent controls; toss a coin 3 times and destroy that target if at least 2 of the results are heads.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 carte contrôlée par votre adversaire ; lancez une pièce 3 fois et détruisez la cible si min. 2 des résultats sont face."
+      },
+      "image": {
+        "id": 25551951
+      }
+    },
+    {
+      "id": 53982768,
+      "set_number": "CP05-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Ruler Ha Des",
+        "fr": "Ha Dès le Gouverneur des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2450,
+      "def": 1600,
+      "text": {
+        "en": "Cannot be Special Summoned from the GY. Negate the effects of monsters destroyed by battle with Fiend monsters you control.",
+        "fr": "Non Invocable Spécialement depuis le Cimetière. Annulez les effets des monstres détruits au combat avec les monstres Démon que vous contrôlez."
+      },
+      "image": {
+        "id": 53982768
+      }
+    },
+    {
+      "id": 35027493,
+      "set_number": "CP05-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Deck Devastation Virus",
+        "fr": "Virus Démoniaque de Destruction de Deck"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 2000 or more ATK; look at your opponent's hand, all monsters they control, and all cards they draw until the end of their 3rd turn after this card's activation, and destroy all those monsters with 1500 or less ATK.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec min. 2000 ATK ; regardez la main de votre adversaire, tous les monstres qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après activation de cette carte, et détruisez tous ces monstres avec max. 1500 ATK."
+      },
+      "image": {
+        "id": 35027493
+      }
+    },
+    {
+      "id": 34717238,
+      "set_number": "CP05-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Pulling the Rug",
+        "fr": "Couper l'Herbe sous le Pied"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Negate the activation and effect of an Effect Monster whose effect activated when a monster was Normal Summoned (even itself), and destroy that Effect Monster.",
+        "fr": "Annulez l'activation et l'effet d'un Monstre à Effet dont l'effet s'est activé lorsqu'un monstre a été Invoqué Normalement (y compris lui-même) et détruisez ce Monstre à Effet."
+      },
+      "image": {
+        "id": 34717238
+      }
+    },
+    {
+      "id": 58921041,
+      "set_number": "CP05-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Anti-Spell Fragrance",
+        "fr": "Parfum Anti-Magie"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+        "fr": "Chaque joueur doit Poser les Cartes Magie avant de les activer, et il ne peut pas les activer jusqu'à son prochain tour après les avoir Posées."
+      },
+      "image": {
+        "id": 58921041
+      }
+    },
+    {
+      "id": 17968114,
+      "set_number": "CP05-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Amazon of the Seas",
+        "fr": "Amazone des Mers"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "A mermaid who serves as a herald to the Ocean Lord. She protects the sacred domain of Atlantis.",
+        "fr": "Une sirène qui sert de héraut au Seigneur de l'Océan. Elle protège le domaine sacré de l'Atlantide."
+      },
+      "image": {
+        "id": 17968114
+      }
+    },
+    {
+      "id": 24221739,
+      "set_number": "CP05-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Protector of the Sanctuary",
+        "fr": "Protecteur du Sanctuaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1100,
+      "def": 1900,
+      "text": {
+        "en": "Your opponent cannot draw cards except during Draw Phases.",
+        "fr": "Votre adversaire ne peut pas piocher de cartes excepté durant les Draw Phase."
+      },
+      "image": {
+        "id": 24221739
+      }
+    },
+    {
+      "id": 44436472,
+      "set_number": "CP05-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Double Coston",
+        "fr": "Double Coston"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1700,
+      "def": 1650,
+      "text": {
+        "en": "This card can be treated as 2 Tributes for the Tribute Summon of a DARK monster.",
+        "fr": "Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre TÉNÈBRES."
+      },
+      "image": {
+        "id": 44436472
+      }
+    },
+    {
+      "id": 14878871,
+      "set_number": "CP05-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Rescue Cat",
+        "fr": "Chat Sauveteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 300,
+      "def": 100,
+      "text": {
+        "en": "You can send this card to the GY; Special Summon 2 Level 3 or lower Beast monsters from your Deck, but their effects are negated, also they are destroyed during the End Phase. You can only use this effect of \"Rescue Cat\" once per turn.",
+        "fr": "Vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 2 monstres Bête de max. Niveau 3 depuis votre Deck, mais leurs effets sont annulés, et aussi, ils sont détruits durant la End Phase. Vous ne pouvez utiliser cet effet de \"Chat Sauveteur\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 14878871
+      }
+    },
+    {
+      "id": 24508238,
+      "set_number": "CP05-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Crow",
+        "fr": "Corbeau D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "(Quick Effect): You can discard this card to the GY, then target 1 card in your opponent's GY; banish that target.",
+        "fr": "(Effet Rapide) : vous pouvez défausser cette carte au Cimetière, puis ciblez 1 carte dans le Cimetière de votre adversaire ; bannissez la cible."
+      },
+      "image": {
+        "id": 24508238
+      }
+    },
+    {
+      "id": 26412047,
+      "set_number": "CP05-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Hammer Shot",
+        "fr": "Coup du Marteau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy 1 face-up Attack Position monster with the highest ATK. (If it is a tie, you get to choose.)",
+        "fr": "Détruisez le monstre en Position d'Attaque sur le Terrain avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 26412047
+      }
+    },
+    {
+      "id": 63391643,
+      "set_number": "CP05-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Thousand Knives",
+        "fr": "Mille Couteaux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Dark Magician\": Target 1 monster your opponent controls; destroy that target.",
+        "fr": "Si vous contrôlez \"Magicien Sombre\" : ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 63391643
+      }
+    },
+    {
+      "id": 58851034,
+      "set_number": "CP05-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Cursed Seal of the Forbidden Spell",
+        "fr": "Sceau Maudit de la Magie Interdite"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card is activated: Discard 1 Spell; negate the activation, and if you do, destroy it, and if you do that, your opponent cannot activate Spell Cards with that name for the rest of this Duel.",
+        "fr": "Lorsqu'une Carte Magie est activée : défaussez 1 Magie ; annulez l'activation, et si vous le faites, détruisez-la, et si vous faites ça, votre adversaire ne peut pas activer des Cartes Magie de ce nom le reste de ce Duel."
+      },
+      "image": {
+        "id": 58851034
+      }
+    },
+    {
+      "id": 53239672,
+      "set_number": "CP05-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit Barrier",
+        "fr": "Barrière Spirituelle"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "While you control a monster, you take no battle damage.",
+        "fr": "Tant que vous contrôlez un monstre, vous ne recevez aucun dommage de combat."
+      },
+      "image": {
+        "id": 53239672
+      }
+    }
+  ]
+}

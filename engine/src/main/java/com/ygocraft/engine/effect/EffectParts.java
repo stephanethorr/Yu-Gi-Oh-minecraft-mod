@@ -529,6 +529,10 @@ public final class EffectParts {
         MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
         SPECIAL_SUMMONED_ONLY_PROPERLY,
+        /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
+        HALVE_DEF,
+        /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
+        CANNOT_BE_DESTROYED_BY_SPELLS,
         /** les dommages de combat infligés par un monstre concerné sont traités comme des dommages d'effet (Gravekeeper's Vassal) */
         BATTLE_DAMAGE_IS_EFFECT_DAMAGE,
         /** règle de la carte elle-même : détruite après la résolution d'un effet qui la cible face recto (Spirit Reaper) */

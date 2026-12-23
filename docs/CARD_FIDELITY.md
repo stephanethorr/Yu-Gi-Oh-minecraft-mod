@@ -1295,3 +1295,14 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+### Jump Vol. 6, Limited Edition 1, CP05, DP06, DP07
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Fusion « Dark Fusion » seulement (ni Polymerization) | `MaterialRules.darkOnly` (d'après le texte), `ctx.darkFusionSummon` | Evil HERO, Dark Calling |
+| « 1 nommé + 1 Démon de Niveau 6 ou plus » | `MaterialRules` (motif LEVELED) | Evil HERO Malicious Fiend |
+| DEF divisée par 2 | `HALVE_DEF` | The Wicked Dreadroot |
+| Non détruit par les Magies seulement | `CANNOT_BE_DESTROYED_BY_SPELLS` | Evil HERO Infernal Sniper |
+
+Écart : une « Bête Cristalline » détruite est rangée d'office en Zone Magie/Piège (pas de choix « Cimetière ») ; Crystal Pair vaut ce
+choix en l'envoyant au Cimetière comme coût.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL7E",
+  "name": {
+    "en": "Hobby League 7 participation card E"
+  },
+  "release_date": "2008-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl7e.json",
+  "boosters": [
+    "ygocraft:hl7e_special"
+  ],
+  "cover_card": 57953380
+}

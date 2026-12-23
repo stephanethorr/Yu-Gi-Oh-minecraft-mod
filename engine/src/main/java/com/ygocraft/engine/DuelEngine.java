@@ -3921,7 +3921,10 @@ public final class DuelEngine {
         if (fin != null) return withFinal(c, fin, false);
         int added = auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of());
         int def = originalStat(c, false);
-        return Math.max(0, statsReversed() ? def - c.defModifier() - added : Math.max(0, def + c.defModifier()) + added);
+        def = Math.max(0, statsReversed() ? def - c.defModifier() - added : Math.max(0, def + c.defModifier()) + added);
+        if (c.zone() == ZoneType.MONSTER_ZONE)
+            for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_DEF); n > 0; n--) def = (def + 1) / 2;
+        return def;
     }
 
     /** Reverse Trap ce tour : ce qui s'ajoute à l'ATK / DEF se soustrait, et inversement. */
@@ -4382,6 +4385,8 @@ public final class DuelEngine {
             if (targets.contains(c) && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TARGETING_EFFECT)) return false;
             if (resolving != null && resolving.source() != null && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELL_TRAP)) return false;   // Exodia Necross
+            if (resolving != null && resolving.source() != null && resolving.source().data.isSpell()
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELLS)) return false;      // Infernal Sniper
             if (!targets.contains(c) && resolving != null && resolving.source() != null
                     && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP)) return false;
@@ -6152,6 +6157,25 @@ public final class DuelEngine {
             return all;
         }
 
+        @Override public boolean darkFusionSummon(CardInstance fusion, List<CardInstance> materials, ZoneType materialsTo) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion)
+                    || !com.ygocraft.engine.summon.MaterialRules.darkOnly(fusion.data) || materials.isEmpty()
+                    || new HashSet<>(materials).size() != materials.size()
+                    || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
+            for (CardInstance m : materials) {
+                boolean ok = m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller || m.zone() == ZoneType.HAND && m.controller() == controller
+                        || m.zone() == ZoneType.GRAVEYARD && m.owner == controller && materialsTo == ZoneType.BANISHED && canBanishFromGraveyard(controller);
+                if (!m.data.isMonster() || !ok) return false;
+            }
+            darkFusion = true;
+            try {
+                return procedureSummon(fusion, materials, SummonType.FUSION, materialsTo);
+            } finally {
+                darkFusion = false;
+            }
+        }
+        private boolean darkFusion;
+
         @Override public boolean fusionSummonWithSent(CardInstance fusion, List<CardInstance> sent) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || summonProcedureOf(fusion.data) != null
                     || !procedureSummon(fusion, List.of(), SummonType.FUSION)) return false;
@@ -6191,6 +6215,7 @@ public final class DuelEngine {
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type, ZoneType materialsTo) {
             if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
+            if (type == SummonType.FUSION && !darkFusion && com.ygocraft.engine.summon.MaterialRules.darkOnly(monster.data)) return false;
             if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller)) return false;  // Chain Energy (Rituel depuis la main)
             if (monster.zone() == ZoneType.HAND) payHandTax(controller);
             PlayerState ps = state.player(controller);

@@ -997,5 +997,12 @@
   "ygocraft.ui.action.activate.ruins_call": "Revive",
   "ygocraft.ui.action.activate.firewall": "Stop attack",
   "ygocraft.ui.action.activate.blaze": "Destroy",
-  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500"
+  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500",
+  "ygocraft.select.how_many": "How many Tokens?",
+  "ygocraft.option.count_1": "1",
+  "ygocraft.option.count_2": "2",
+  "ygocraft.option.count_3": "3",
+  "ygocraft.option.count_4": "4",
+  "ygocraft.option.count_5": "5",
+  "ygocraft.ui.action.activate.harvest": "Harvest"
 }
