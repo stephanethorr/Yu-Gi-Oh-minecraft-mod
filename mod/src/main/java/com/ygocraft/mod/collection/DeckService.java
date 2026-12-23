@@ -29,6 +29,18 @@ import java.util.Map;
 public final class DeckService {
     private DeckService() {}
 
+    /** Decks de {@code /decktest give} livrés avec cette version du mod. */
+    public static final List<com.ygocraft.core.deck.ManualTestDecks.Entry> TEST_DECKS = readTestDecks();
+
+    private static List<com.ygocraft.core.deck.ManualTestDecks.Entry> readTestDecks() {
+        try (var in = new java.io.InputStreamReader(java.util.Objects.requireNonNull(
+                DeckService.class.getResourceAsStream("/ygocraft/test_decks.json")), java.nio.charset.StandardCharsets.UTF_8)) {
+            return com.ygocraft.core.deck.ManualTestDecks.parse(in);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+    }
+
     /** Validateur construit avec la config serveur du moment (banlist, déblocages, règles de deck). */
     public static DeckValidator validator() { return validator(null); }
 
@@ -37,7 +49,10 @@ public final class DeckService {
         ServerConfig cfg = ServerConfigLoader.get();
         Banlist banlist = cfg.effectiveBanlist(CardDataReloader.catalog());
         return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(),
-                (deck, problems) -> com.ygocraft.mod.api.YgoEvents.DECK_VALIDATE.invoker().validate(player, deck, problems));
+                (deck, problems) -> {
+                    com.ygocraft.core.deck.ManualTestDecks.relax(deck, problems, CardDataReloader.catalog(), TEST_DECKS);
+                    com.ygocraft.mod.api.YgoEvents.DECK_VALIDATE.invoker().validate(player, deck, problems);
+                });
     }
 
     public static void onEdit(ServerPlayer player, Message.DeckEdit edit) {

@@ -1084,6 +1084,13 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                     com.ygocraft.mod.data.CardDataReloader.incompleteSets());
             if (all.stream().anyMatch(id -> profile.count(id) < 3)) sb.append(" toutes les cartes pas à 3;");
             if (profile.totalCards() <= total) sb.append(" rien ajouté par la commande générale;");
+            var previous = profile.activeDeckId();
+            server.getCommands().performPrefixedCommand(src, "decktest give @a");
+            for (int i = 1; i <= com.ygocraft.mod.collection.DeckService.TEST_DECKS.size(); i++) {
+                profile.setActiveDeck("test-" + i);
+                if (!com.ygocraft.mod.duel.DuelManager.get().readiness(pl, true).canDuel()) sb.append(" deck de test ").append(i).append(" refusé;");
+            }
+            profile.setActiveDeck(previous);
             System.out.println("[YGOCraft test] /ygo admin : " + all.size() + " cartes, collection " + profile.totalCards());
             return sb.toString();
         });

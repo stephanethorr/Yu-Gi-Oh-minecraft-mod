@@ -1,0 +1,108 @@
+{
+  "_comment": "Decks de /decktest give : UNIQUEMENT ce qui reste à essayer à la main (CLAUDE.md règle 18). cards = nom anglais → exemplaires ; 40 cartes hors Extra Deck.",
+  "decks": [
+    {
+      "name": "Test 1 - EOJ et Apophis",
+      "try": [
+        "Diamond Dude : son effet envoie une Magie Normale au Cimetière ; à ton tour suivant, le bouton « Cimetière : <Magie> » l'active gratuitement.",
+        "Victory Viper XX03 : détruis un monstre au combat, choisis le Jeton Option ; il doit copier l'ATK de la Vipère.",
+        "Ohka sans Sacrifice, Goryu avec 1 seul Sacrifice : le jeu demande combien de Sacrifices, et les envoie au Cimetière en End Phase.",
+        "Mausoleum of the Emperor : Invoque Goryu en payant 2000 LP ou Ohka en payant 1000 LP, sans Sacrifice.",
+        "Embodiment of Apophis : active-la, puis attaque et change sa position."
+      ],
+      "cards": {
+        "Destiny HERO - Diamond Dude": 3,
+        "Victory Viper XX03": 3,
+        "Majestic Mech - Ohka": 3,
+        "Majestic Mech - Goryu": 3,
+        "Embodiment of Apophis": 3,
+        "Mausoleum of the Emperor": 3,
+        "Reinforcement of the Army": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Smashing Ground": 3,
+        "Hammer Shot": 3,
+        "Fissure": 3,
+        "Dark Hole": 1
+      }
+    },
+    {
+      "name": "Test 2 - Neos",
+      "try": [
+        "Neos + un Neo-Spacian sur ton Terrain : clique sur ton Extra Deck et fais la Fusion, sans Polymérisation.",
+        "En End Phase, Aqua, Flare et Dark Neos doivent retourner dans l'Extra Deck.",
+        "Dark Panther : copie le nom et l'effet d'un monstre adverse, puis utilise l'effet copié."
+      ],
+      "cards": {
+        "Elemental HERO Neos": 3,
+        "Neo-Spacian Aqua Dolphin": 3,
+        "Neo-Spacian Dark Panther": 3,
+        "Neo-Spacian Flare Scarab": 3,
+        "Mausoleum of the Emperor": 3,
+        "E - Emergency Call": 3,
+        "Reinforcement of the Army": 3,
+        "Neo Space": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Smashing Ground": 3,
+        "Monster Reborn": 1,
+        "Elemental HERO Aqua Neos": 2,
+        "Elemental HERO Dark Neos": 2,
+        "Elemental HERO Flare Neos": 2
+      }
+    },
+    {
+      "name": "Test 3 - Aliens et Possédés",
+      "try": [
+        "Alien Skull : Sacrifie un monstre adverse de Niveau 3 ou moins pour l'Invoquer chez l'adversaire.",
+        "Gangi'el : prends un monstre adverse (Change of Heart, Brain Control), puis Sacrifie-le : un seul Sacrifice doit suffire.",
+        "Familiar-Possessed - Aussa : envoie Aussa the Earth Charmer et un monstre TERRE face recto au Cimetière pour l'Invoquer depuis la main, puis depuis le Deck.",
+        "W-Wing Catapult : équipe-la à V-Tiger Jet, puis déséquipe-la ; avec les deux sur le Terrain, fais VW-Tiger Catapult depuis l'Extra Deck."
+      ],
+      "cards": {
+        "Alien Skull": 3,
+        "Cosmic Horror Gangi'el": 3,
+        "Aussa the Earth Charmer": 3,
+        "Familiar-Possessed - Aussa": 3,
+        "Giant Rat": 3,
+        "V-Tiger Jet": 3,
+        "W-Wing Catapult": 3,
+        "Change of Heart": 3,
+        "Brain Control": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Monster Reborn": 1,
+        "VW-Tiger Catapult": 3
+      }
+    },
+    {
+      "name": "Test 4 - Trois Sacrifices",
+      "try": [
+        "Ulevo : Sacrifie 3 Bêtes Ailées ; le jeu doit demander exactement 3 Sacrifices.",
+        "Meteo the Matchless : pareil avec 3 Bêtes-Guerriers.",
+        "Total Defense Shogun : attaque pendant qu'il est en Position de Défense."
+      ],
+      "cards": {
+        "Ulevo": 3,
+        "Meteo the Matchless": 3,
+        "Total Defense Shogun": 3,
+        "Harpie Lady 1": 3,
+        "Birdface": 3,
+        "Sonic Duck": 2,
+        "Boar Soldier": 3,
+        "Pitch-Black Warwolf": 3,
+        "Enraged Battle Ox": 2,
+        "Swords of Revealing Light": 3,
+        "Messenger of Peace": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3
+      }
+    }
+  ]
+}
