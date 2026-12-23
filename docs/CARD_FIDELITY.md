@@ -350,7 +350,7 @@ Lot C' (24e-4-bis, les cartes qui demandaient une mécanique nouvelle) : `PgdBat
 | Invocation par Sacrifice avec 3 monstres au lieu de 2 ; nombre de Sacrifices retenu (interface : 2 ou 3 au choix) | Moisture Creature |
 | Monstres face verso mélangés entre leurs zones, nouveaux identifiants (l'adversaire ne peut pas les suivre) | Wandering Mummy |
 | « Must be Special Summoned by … » : jamais Invoqué Spécialement autrement, même après (pas de résurrection) | Fushioh Richie (par Great Dezard) |
-| Magies et Pièges qui le ciblent annulés et détruits dès 1 victoire au combat ; Fushioh Richie dès 2 | Great Dezard |
+| Maillon obligatoire qui annule et détruit une Magie / un Piège qui le cible (`PgdScripts.negatesCardsTargetingIt`) ; Great Dezard dès 1 victoire au combat | Great Dezard, Fushioh Richie |
 
 Écarts connus (PGD, lot C') — **Mucus Yolk** corrigé le 2026-12-09 : la hausse d'ATK passe par un déclencheur
 obligatoire de votre Standby Phase (chaîne), comme EDOPro ; `FidelityGapsTest` :
@@ -801,7 +801,7 @@ Choix et écarts connus (DCR, 24g-4b-2, lots E à H) :
 |---|---|
 | Maju Garzett : l'ATK d'origine est fixée à l'Invocation par Sacrifice (somme des ATK d'origine des 2 Sacrifiés ; Great Maju : le double de l'ATK d'origine du Sacrifié) | Maju Garzett, Great Maju Garzett |
 | Different Dimension Dragon : indestructible par les effets de Magie/Piège qui ne le ciblent pas, et au combat contre un monstre d'ATK ≤ 1900 (ATK actuelle) | Different Dimension Dragon |
-| Un déclencheur « Activate 1 of these effects » = un déclencheur par option (clé `groupe#nom`) ; en activer un retire les autres de la carte | Dark Scorpion x3, Cyber Raider |
+| Un déclencheur « Activate 1 of these effects » = un déclencheur par option (clé `groupe#nom`) ; en activer un retire les autres de la carte ; sans `.optional()`, le dernier restant est obligatoire (Cyber Raider) | Dark Scorpion x3, Cyber Raider |
 | Cyber Raider : « Equip Card » = Magie d'Équipement face recto équipée à un monstre, ou Union équipée (`FidUnionTest`) | Cyber Raider |
 | D.D. Warrior Lady : le moteur détruit les monstres du combat avant de relever les déclencheurs ; le monstre adverse est retenu à la déclaration d'attaque et banni même s'il est déjà au Cimetière (Lady aussi si elle y est). Les effets « envoyé au Cimetière par le combat » du monstre adverse se déclenchent aussi (règle : il y est déjà quand Lady se déclenche, les deux vont dans la même chaîne) | D.D. Warrior Lady |
 | Reflect Bounder : déclencheur avant le calcul des dommages (monstre face recto en Attaque au moment de l'attaque), puis destruction après le calcul | Reflect Bounder |
@@ -926,7 +926,7 @@ aides SOD rendues publiques (`SodScriptsA.lvUp`/`faceUp`, `SodScriptsC.attribute
 | Pièges « When » sur un changement de position (fenêtre de réponse ouverte après un changement manuel) | Tragedy |
 | Équipement qui retient son monstre (`Equipped`/`EquipMoved` → compteur, relu par `previousCardCounter`) puis se rééquipe / pioche | Flint, Necklace of Command |
 | Dommages d'effet à 0 ce tour (`CONTROLLER_TAKES_NO_EFFECT_DAMAGE`) ; dommages après chaque Piège (`isTrapCardActivation`, modèle Curse of Darkness) | Pikeru's Circle of Enchantment, Chain Burst |
-| Copie de la Magie Normale en dessous (`ctx.copyResolution(link)` : mêmes cibles, sans coût) | Serial Spell |
+| Copie de la Magie Normale en dessous (`ctx.copyResolution(link)`, sans le coût ; ses propres cibles : `Targeting.copying`) | Serial Spell |
 | Pièges adverses verrouillés et annulés ce tour (`CANNOT_BE_ACTIVATED` + `NEGATE_EFFECTS_THIS_TURN`, filtre sur le Piège) ; « ATK devient X » (`setOriginalAtk`) | Triangle Ecstasy Spark, Mokey Mokey Smackdown |
 | Union (`MfcScripts.union`), coût « Tribute this card » (`EffectParts.Cost.tributeSelf()`) | Heavy Mech Support Platform, The Creator Incarnate |
 | Déclencheur activé et ciblé par un autre joueur que le contrôleur (`EffectParts.TriggerWhen.by(when, joueur)`, EDOPro EVENT_PLAYER / BOTH_SIDE) | Harpies' Hunting Ground, Two-Man Cell Battle |

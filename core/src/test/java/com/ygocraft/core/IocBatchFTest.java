@@ -236,9 +236,7 @@ class IocBatchFTest {
         CardInstance mirror = d.setCard("Fiend's Hand Mirror", 0);
         d.advanceTo(2, Phase.MAIN1);
         d.activate(1, d.hand("Mystical Space Typhoon", 1), a);
-        d.activate(0, mirror);
-        d.passAll();
-        d.ok(0, new Action.Select(List.of(b.uid)));
+        d.activate(0, mirror, b);
         d.settle();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, a.zone(), "la cible d'origine est épargnée");
         assertEquals(ZoneType.GRAVEYARD, b.zone());

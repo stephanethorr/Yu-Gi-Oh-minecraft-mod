@@ -122,7 +122,7 @@ class DcrBatchHTest {
         CardInstance foe = d.monster("Blue-Eyes White Dragon", 1);
         d.toBattle(2);
         d.ok(1, new Action.DeclareAttack(foe.uid, king.uid));
-        fire(d, desrook, "desrook");
+        fire(d, desrook, "desrook", king);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, desrook.zone());
         assertEquals(ZoneType.MONSTER_ZONE, king.zone(), "le Terrorking revient");
