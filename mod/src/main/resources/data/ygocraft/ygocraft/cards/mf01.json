@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "set": "MF01",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 61204971,
+      "set_number": "MF01-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Thunder Giant",
+        "fr": "Géant du Tonnerre, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        20721928,
+        84327329
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Elemental HERO Sparkman\" + \"Elemental HERO Clayman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. Once per turn: You can discard 1 card to target 1 face-up monster on the field with original ATK less than the ATK of this card; destroy that target.",
+        "fr": "\"Sparkman, HÉROS Élémentaire\" + \"Clayman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre sur le Terrain avec une ATK d'origine inférieure à l'ATK de cette carte ; détruisez la cible."
+      },
+      "image": {
+        "id": 61204971
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL2E",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 2460565,
+      "set_number": "HL2-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Marauding Captain",
+        "fr": "Capitaine en Maraude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "Your opponent cannot target Warrior monsters for attacks, except this one. When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower monster from your hand.",
+        "fr": "Votre adversaire ne peut pas cibler de monstres Guerrier (celui-ci exclu) avec une attaque. Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 2460565
+      }
+    }
+  ]
+}

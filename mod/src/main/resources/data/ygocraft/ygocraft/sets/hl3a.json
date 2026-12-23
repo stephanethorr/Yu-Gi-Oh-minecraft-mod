@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL3A",
+  "name": {
+    "en": "Hobby League 3 participation card A"
+  },
+  "release_date": "2006-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl3a.json",
+  "boosters": [
+    "ygocraft:hl3a_special"
+  ],
+  "cover_card": 97017120
+}

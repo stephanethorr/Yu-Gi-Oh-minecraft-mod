@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JMP4",
+  "name": {
+    "en": "Shonen Jump Vol. 4, Issue 1 promotional card"
+  },
+  "release_date": "2006-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/jmp4.json",
+  "boosters": [
+    "ygocraft:jmp4_special"
+  ],
+  "cover_card": 23995346
+}

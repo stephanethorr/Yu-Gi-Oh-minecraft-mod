@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist League Series 9 participation card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DL9"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 90330453
+}

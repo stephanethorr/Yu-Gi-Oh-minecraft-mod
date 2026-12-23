@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Mattel Action Figure promotional cards: Series 2"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "MF02"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 83121692
+}

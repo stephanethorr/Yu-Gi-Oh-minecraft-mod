@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "set": "GX1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 89252153,
+      "set_number": "GX1-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Elemental HERO Necroshade",
+        "fr": "Nécrombre, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "Once, while this card is in the Graveyard, 1 Level 5 or higher \"Elemental HERO\" monster you Normal Summon can be Summoned without Tributing.",
+        "fr": "Une fois, tant que cette carte est dans le Cimetière, vous pouvez Invoquer Normalement 1 monstre \"HÉROS Élémentaire\" de min. Niveau 5 sans Sacrifice."
+      },
+      "image": {
+        "id": 89252153
+      }
+    },
+    {
+      "id": 57116034,
+      "set_number": "GX1-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Winged Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: For the rest of this turn, you take no battle damage."
+      },
+      "image": {
+        "id": 57116034
+      }
+    },
+    {
+      "id": 26647858,
+      "set_number": "GX1-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hero Ring",
+        "fr": "Anneau du Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster with 1500 or less ATK; equip this card to that target. Monsters your opponent controls with 1900 or more ATK cannot attack that target.",
+        "fr": "Après son activation, cette carte est traitée comme une Carte Équipement. Équipez-la à 1 monstre de Type Guerrier avec une ATK de 1500 ou moins. Les monstres de votre adversaire avec une ATK de 1900 ou plus ne peuvent pas attaquer ce monstre équipé."
+      },
+      "image": {
+        "id": 26647858
+      }
+    }
+  ]
+}

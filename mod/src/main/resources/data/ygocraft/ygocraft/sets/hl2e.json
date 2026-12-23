@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL2E",
+  "name": {
+    "en": "Hobby League 2 participation card E"
+  },
+  "release_date": "2006-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl2e.json",
+  "boosters": [
+    "ygocraft:hl2e_special"
+  ],
+  "cover_card": 2460565
+}

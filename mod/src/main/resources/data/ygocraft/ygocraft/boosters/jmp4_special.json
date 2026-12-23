@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump Vol. 4, Issue 1 promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JMP4"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 23995346,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JMP.jpg"
+}

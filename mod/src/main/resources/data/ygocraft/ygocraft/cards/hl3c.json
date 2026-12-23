@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL3C",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 4206964,
+      "set_number": "HL03-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    }
+  ]
+}

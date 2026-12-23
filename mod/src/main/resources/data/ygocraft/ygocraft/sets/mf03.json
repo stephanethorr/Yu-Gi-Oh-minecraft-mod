@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MF03",
+  "name": {
+    "en": "Mattel Action Figure promotional cards: Series 3"
+  },
+  "release_date": "2006-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 11,
+  "cards": "ygocraft:cards/mf03.json",
+  "boosters": [
+    "ygocraft:mf03_special"
+  ],
+  "cover_card": 21844577
+}

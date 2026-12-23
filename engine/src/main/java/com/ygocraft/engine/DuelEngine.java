@@ -406,7 +406,28 @@ public final class DuelEngine {
         if (tributeUids.isEmpty() && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
         if (!set && restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)) required = 0;   // Ancient Gear Factory
         if (!set && tributeUids.isEmpty() && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c)) required = 0;                     // Swift Gaia
+        if (!set && tributeUids.isEmpty() && required > 0 && graveWaiver(c) != null) required = 0;                  // Necroshade
         return required;
+    }
+
+    private static final String WAIVER_USED = "~waiver_used";
+
+    /** Carte du Cimetière (pas encore utilisée depuis qu'elle y est) qui dispense {@code c} de Sacrifices. */
+    private CardInstance graveWaiver(CardInstance c) {
+        for (CardInstance g : state.player(c.controller()).graveyard()) {
+            int[] used = cardCounters.get(g.uid + ":" + WAIVER_USED);
+            if (used != null && used[0] == g.incarnation()) continue;
+            if (ownRuleAllows(g, EffectParts.RestrictionKind.GRAVEYARD_WAIVES_TRIBUTES, c) && !effectsNegated(g)) return g;
+        }
+        return null;
+    }
+
+    /** Hero Ring : {@code target} est équipé d'une carte qui interdit à {@code atk} de l'attaquer. */
+    private boolean guardedAgainst(int targetUid, CardInstance atk) {
+        for (CardInstance src : state.allCards())
+            if (src.zone().isOnField() && src.isFaceUp() && Integer.valueOf(targetUid).equals(src.equippedToUid()) && !effectsNegated(src)
+                    && ownRuleAllows(src, EffectParts.RestrictionKind.EQUIPPED_CANNOT_BE_ATTACKED_BY, atk)) return true;
+        return false;
     }
 
     /** Règle propre {@code kind} de {@code c} dont le filtre accepte {@code tested}. */
@@ -423,6 +444,11 @@ public final class DuelEngine {
         int required = tributesNeeded(c, tributeUids, set);
         boolean discardsHand = hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_DISCARDS_HAND);
         boolean noTribute = !discardsHand && required == 0 && SummonRules.tributesRequired(effectiveLevel(c)) > 0 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES);
+        // Necroshade : sa dispense n'est consommée que si aucune autre règle ne permettait déjà l'Invocation sans Sacrifice
+        CardInstance waiver = !set && tributeUids.isEmpty() && !noTribute && SummonRules.tributesRequired(effectiveLevel(c)) > 0
+                && !restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)
+                && !ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c) ? graveWaiver(c) : null;
+        if (waiver != null) cardCounters.put(waiver.uid + ":" + WAIVER_USED, new int[]{waiver.incarnation(), 1});
         payHandTax(player);
 
         if (discardsHand) for (CardInstance h : List.copyOf(ps.hand())) if (h != c) new Ctx(c, player, List.of()).paying().discard(h);
@@ -2012,7 +2038,8 @@ public final class DuelEngine {
             boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
             if (!attackable.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         } else if (attackable.stream().noneMatch(m -> m.uid == targetUid)
-                || restricted(state.card(targetUid), EffectParts.RestrictionKind.CANNOT_BE_ATTACK_TARGET)) {   // A Feint Plan
+                || restricted(state.card(targetUid), EffectParts.RestrictionKind.CANNOT_BE_ATTACK_TARGET)    // A Feint Plan
+                || guardedAgainst(targetUid, atk)) {
             return E_CANNOT_ATTACK;
         }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
@@ -4119,7 +4146,8 @@ public final class DuelEngine {
                     if (((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], viewer, List.of()), h))
                         out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())   // Swift Gaia : idem (un spectateur n’a pas de main)
-            if (ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
+            if (ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)
+                    || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveWaiver(h) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
@@ -5097,7 +5125,7 @@ public final class DuelEngine {
             CardInstance atk = state.card(pendingAttack[0]);
             return newTarget.controller() != atk.controller()
                     && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED)
-                    && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACK_TARGET);
+                    && !restricted(newTarget, EffectParts.RestrictionKind.CANNOT_BE_ATTACK_TARGET) && !guardedAgainst(newTarget.uid, atk);
         }
 
         @Override public boolean retargetAttack(CardInstance newTarget) {
