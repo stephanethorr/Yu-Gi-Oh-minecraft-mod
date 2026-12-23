@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YSDJ",
+  "name": {
+    "en": "Starter Deck: Jaden Yuki"
+  },
+  "release_date": "2007-07-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 41,
+  "cards": "ygocraft:cards/ysdj.json",
+  "boosters": [
+    "ygocraft:ysdj_special"
+  ],
+  "cover_card": 89252153
+}

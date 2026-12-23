@@ -212,7 +212,10 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j506_special", "Shonen Jump Vol. 5, Issue 6 promotional card"),
             new Bundled("ygocraft:fotbp_special", "Force of the Breaker Sneak Peek Participation Card"),
             new Bundled("ygocraft:fotb_classic", "Force of the Breaker"),
-            new Bundled("ygocraft:fotbse_special", "Force of the Breaker: Special Edition"));
+            new Bundled("ygocraft:fotbse_special", "Force of the Breaker: Special Edition"),
+            new Bundled("ygocraft:jump07_special", "Shonen Jump 2007 subscription bonus"),
+            new Bundled("ygocraft:ysdj_special", "Starter Deck: Jaden Yuki"),
+            new Bundled("ygocraft:ysds_special", "Starter Deck: Syrus Truesdale"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

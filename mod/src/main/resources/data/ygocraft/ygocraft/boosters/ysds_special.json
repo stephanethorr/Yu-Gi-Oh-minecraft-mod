@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Syrus Truesdale"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "YSDS"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 984114,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YSDS.jpg"
+}

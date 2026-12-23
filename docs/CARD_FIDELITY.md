@@ -1295,3 +1295,14 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+
+## Lot 01 : Starter Decks Jaden / Syrus (YSDJ, YSDS), Jump 2007 (JUMP07)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Récupérer 2 monstres « roid » quand Invoquée | `Targeting.exactly(2, …)` sur le Cimetière | Expressroid |
+| Revenir de la main / du Cimetière quand un de vos Bêtes est détruit (pas avec elle) | `triggerEvents` + `destroyedOnFieldThisTurn`, `Cost.payLp` | Green Baboon |
+
+Écart ouvert :
+
+- Green Baboon : le Type de la Bête détruite est lu au Cimetière (Type imprimé), pas celui qu'elle avait sur le Terrain (DNA Surgery).
