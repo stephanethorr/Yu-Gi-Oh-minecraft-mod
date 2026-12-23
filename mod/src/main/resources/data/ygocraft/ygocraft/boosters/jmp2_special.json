@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump Vol. 2, Issue 1 promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JMP2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 74677422,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JMP.jpg"
+}

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Yugi Evolution"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SYE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 5405694,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SYE.jpg"
+}

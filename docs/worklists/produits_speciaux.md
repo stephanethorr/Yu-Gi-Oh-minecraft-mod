@@ -8,11 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2004-01-01 | HL1 | Hobby League 1 participation cards B | 2 | 0 |  |
-| 2004-01-01 | JMP | Shonen Jump Vol. 2, Issue 1 promotional card | 1 | 0 |  |
-| 2004-02-10 | WC4 | Yu-Gi-Oh! World Championship Tournament 2004 promotional cards | 6 | 0 |  |
-| 2004-03-01 | SKE | Starter Deck: Kaiba Evolution | 50 | 3 | Blue-Eyes White Dragon, Kaiser Sea Horse, Shadow Spell |
-| 2004-03-01 | SYE | Starter Deck: Yugi Evolution | 50 | 4 | Black Luster Ritual, Black Luster Soldier, Celtic Guardian, Dark Magician |
 | 2004-03-23 | DOD | Yu-Gi-Oh! The Dawn of Destiny promotional cards | 3 | 3 | Dark Sage, Mesmeric Control, Widespread Ruin |
 | 2004-04-06 | PCK | Yu-Gi-Oh! Power of Chaos: Kaiba the Revenge promotional cards | 3 | 2 | Aqua Chorus, Seal of the Ancients |
 | 2004-05-15 | EP1 | Kids WB Duel of Destiny promotional card | 1 | 0 |  |
@@ -23,7 +18,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | 2004-07-25 | WCS | Yu-Gi-Oh! World Championship 2004 prize cards | 3 | 3 | Meteo the Matchless, Sengenjin, Ulevo |
 | 2004-08-13 | MOV | Movie Pack | 4 | 4 | Blue-Eyes Shining Dragon, Pyramid of Light, Sorcerer of Dark Magic, Watapon |
 | 2004-09-01 | CT1 | Collectible Tins 2004 | 6 | 6 | Blade Knight, Command Knight, Insect Queen, Obnoxious Celtic Guard, Swift Gaia the Fierce Knight, Total Defense Shogun |
-| 2004-10-01 | HL1 | Hobby League 1 participation cards A | 2 | 2 | Greenkappa, Lord of the Lamp |
 | 2004-10-12 | DB1 | Dark Beginning 1 | 250 | 2 | Big Shield Gardna, Makyura the Destructor |
 | 2004-10-26 | DBT | Yu-Gi-Oh! Destiny Board Traveler promotional cards | 3 | 3 | D.D. Assailant, Emes the Infinity, Twinheaded Beast |
 | 2004-11-01 | JMP | Swedish Shonen Jump 2004, Issue 2 promotional card | 1 | 0 |  |

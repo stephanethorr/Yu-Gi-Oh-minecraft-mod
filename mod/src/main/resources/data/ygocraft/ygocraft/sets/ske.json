@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SKE",
+  "name": {
+    "en": "Starter Deck: Kaiba Evolution"
+  },
+  "release_date": "2004-03-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 50,
+  "cards": "ygocraft:cards/ske.json",
+  "boosters": [
+    "ygocraft:ske_special"
+  ],
+  "cover_card": 17444133
+}

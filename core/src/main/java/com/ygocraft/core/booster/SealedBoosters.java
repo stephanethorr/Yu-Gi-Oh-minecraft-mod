@@ -70,7 +70,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:tfk_special", "Yu-Gi-Oh! The Falsebound Kingdom promotional cards"),
             new Bundled("ygocraft:tsc_special", "Yu-Gi-Oh! The Sacred Cards promotional cards"),
             new Bundled("ygocraft:pcyl_special", "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny Limited Collector's Edition"),
-            new Bundled("ygocraft:pcy_special", "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny promotional cards"));
+            new Bundled("ygocraft:pcy_special", "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny promotional cards"),
+            new Bundled("ygocraft:hl1_special", "Hobby League 1 participation cards A"),
+            new Bundled("ygocraft:jmp2_special", "Shonen Jump Vol. 2, Issue 1 promotional card"),
+            new Bundled("ygocraft:wc4_special", "Yu-Gi-Oh! World Championship Tournament 2004 promotional cards"),
+            new Bundled("ygocraft:ske_special", "Starter Deck: Kaiba Evolution"),
+            new Bundled("ygocraft:sye_special", "Starter Deck: Yugi Evolution"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

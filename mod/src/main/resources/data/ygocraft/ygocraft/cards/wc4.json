@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "set": "WC4",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 45425051,
+      "set_number": "WC4-001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Fairy King Truesdale",
+        "fr": "Roi des Fées Truesdale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "plant",
+      "level": 6,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "While this card is in Defense Position, all Plant-Type monsters you control gain 500 ATK and DEF.",
+        "fr": "Tant que cette carte est en Position de Défense, tous les monstres de Type Plante que vous contrôlez gagnent 500 points d'ATK et de DEF."
+      },
+      "image": {
+        "id": 45425051
+      }
+    },
+    {
+      "id": 79853073,
+      "set_number": "WC4-002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Cipher Soldier",
+        "fr": "Soldat Cipher"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1350,
+      "def": 1800,
+      "text": {
+        "en": "If this card battles a Warrior-Type monster, during damage calculation: This card gains 2000 ATK and DEF during that damage calculation only.",
+        "fr": "Si cette carte combat un monstre de Type Guerrier, durant le calcul des dommages : durant ce calcul des dommages uniquement, cette carte gagne 2000 ATK/DEF."
+      },
+      "image": {
+        "id": 79853073
+      }
+    },
+    {
+      "id": 78636495,
+      "set_number": "WC4-003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Slate Warrior",
+        "fr": "Guerrier Ardoise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: This card gains 500 ATK and DEF.\nIf this card is destroyed by battle: The monster that destroyed it loses 500 ATK and DEF.",
+        "fr": "FLIP : Cette carte gagne 500 ATK/DEF.\nSi cette carte est détruite au combat : le monstre qui l'a détruite perd 500 ATK/DEF."
+      },
+      "image": {
+        "id": 78636495
+      }
+    },
+    {
+      "id": 75347539,
+      "set_number": "WC4-E001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Valkyrion the Magna Warrior",
+        "fr": "Valkyrion, le Guerrier Magnétique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 8,
+      "atk": 3500,
+      "def": 3850,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by Tributing 1 \"Alpha The Magnet Warrior\", \"Beta The Magnet Warrior\", and \"Gamma The Magnet Warrior\" from your hand and/or field. You can Tribute this card, then target 1 \"Alpha The Magnet Warrior\", \"Beta The Magnet Warrior\", and \"Gamma The Magnet Warrior\" in your Graveyard; Special Summon them.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en Sacrifiant 1 \"Alpha, le Guerrier Magnétique\", \"Bêta, le Guerrier Magnétique\" et \"Gamma, le Guerrier Magnétique\" depuis votre main et/ou Terrain. Vous pouvez Sacrifier cette carte, puis ciblez 1 \"Alpha, le Guerrier Magnétique\", \"Bêta, le Guerrier Magnétique\" et \"Gamma, le Guerrier Magnétique\" dans votre Cimetière ; Invoquez-les Spécialement."
+      },
+      "image": {
+        "id": 75347539
+      }
+    },
+    {
+      "id": 8131171,
+      "set_number": "WC4-E002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Sinister Serpent",
+        "fr": "Serpent Sinistre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 1,
+      "atk": 300,
+      "def": 250,
+      "text": {
+        "en": "During your Standby Phase, if this card is in your GY: You can add it to your hand, also banish 1 \"Sinister Serpent\" from your GY during your opponent's next End Phase. You can only use this effect of \"Sinister Serpent\" once per turn.",
+        "fr": "Durant votre Standby Phase, si cette carte est dans votre Cimetière : vous pouvez l'ajouter à votre main, et aussi, bannissez 1 \"Serpent Sinistre\" depuis votre Cimetière durant la prochaine End Phase de votre adversaire. Vous ne pouvez utiliser cet effet de \"Serpent Sinistre\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 8131171
+      }
+    },
+    {
+      "id": 18144506,
+      "set_number": "WC4-E003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Harpie's Feather Duster",
+        "fr": "Le Plumeau de Dame Harpie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards your opponent controls.",
+        "fr": "Détruisez toutes les Magies et tous les Pièges contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 18144506
+      }
+    }
+  ]
+}

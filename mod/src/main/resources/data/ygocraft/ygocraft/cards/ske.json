@@ -1,0 +1,1055 @@
+{
+  "format": 1,
+  "set": "SKE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 89631139,
+      "set_number": "SKE-001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 5053103,
+      "set_number": "SKE-002",
+      "rarity": "common",
+      "name": {
+        "en": "Battle Ox",
+        "fr": "Bœuf de Combat"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "A monster with tremendous power, it destroys enemies with a swing of its axe.",
+        "fr": "Monstre à la puissance foudroyante qui détruit ses ennemis d'un simple coup de hache."
+      },
+      "image": {
+        "id": 5053103
+      }
+    },
+    {
+      "id": 67724379,
+      "set_number": "SKE-003",
+      "rarity": "common",
+      "name": {
+        "en": "Koumori Dragon",
+        "fr": "Dragon Koumori"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A vicious, fire-breathing dragon whose wicked flame corrupts the souls of its victims.",
+        "fr": "Dragon haineux dont les flammes diaboliques pervertissent les âmes de leurs victimes."
+      },
+      "image": {
+        "id": 67724379
+      }
+    },
+    {
+      "id": 91939608,
+      "set_number": "SKE-004",
+      "rarity": "common",
+      "name": {
+        "en": "Rogue Doll",
+        "fr": "Poupée Brigande"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "A deadly doll gifted with mystical power, it is particularly powerful when attacking against dark forces.",
+        "fr": "Poupée meurtrière dotée de pouvoirs mystérieux. Elle est tout particulièrement puissante lorsqu'elle s'attaque aux forces du mal."
+      },
+      "image": {
+        "id": 91939608
+      }
+    },
+    {
+      "id": 1184620,
+      "set_number": "SKE-005",
+      "rarity": "common",
+      "name": {
+        "en": "Kojikocy",
+        "fr": "Kojikocy"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "A man-hunter with powerful arms that can crush boulders.",
+        "fr": "Chasseur d'hommes aux bras puissants capables de broyer des pierres."
+      },
+      "image": {
+        "id": 1184620
+      }
+    },
+    {
+      "id": 1784619,
+      "set_number": "SKE-006",
+      "rarity": "common",
+      "name": {
+        "en": "Uraby",
+        "fr": "Uraby"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "Fast on its feet, this dinosaur rips enemies to shreds with its sharp claws.",
+        "fr": "Rapide sur ses pattes, ce dinosaure lacère ses ennemis avec ses griffes acérées."
+      },
+      "image": {
+        "id": 1784619
+      }
+    },
+    {
+      "id": 68516705,
+      "set_number": "SKE-007",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Horseman",
+        "fr": "Cavalier Mystique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1550,
+      "text": {
+        "en": "Half man and half horse, this monster is known for its extreme speed.",
+        "fr": "Mi-homme mi-cheval, ce monstre est réputé pour son extrême rapidité."
+      },
+      "image": {
+        "id": 68516705
+      }
+    },
+    {
+      "id": 24611934,
+      "set_number": "SKE-008",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu-Kishin Powered",
+        "fr": "Ryu-Kishin le Puissant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "A gargoyle enhanced by the powers of darkness. Very sharp talons make it a worthy opponent.",
+        "fr": "Gargouille dotée de pouvoirs démoniaques. Ses serres très acérées en font un adversaire de taille."
+      },
+      "image": {
+        "id": 24611934
+      }
+    },
+    {
+      "id": 97590747,
+      "set_number": "SKE-009",
+      "rarity": "common",
+      "name": {
+        "en": "La Jinn the Mystical Genie of the Lamp",
+        "fr": "La Jinn le Génie Mystique de la Lampe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "A genie of the lamp that is at the beck and call of its master.",
+        "fr": "Génie de la lampe à l'entière disposition de son maître."
+      },
+      "image": {
+        "id": 97590747
+      }
+    },
+    {
+      "id": 10202894,
+      "set_number": "SKE-010",
+      "rarity": "common",
+      "name": {
+        "en": "Skull Red Bird",
+        "fr": "Oiseau au Crâne Rouge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1550,
+      "def": 1200,
+      "text": {
+        "en": "This monster swoops down and attacks with a rain of knives stored in its wings.",
+        "fr": "Ce monstre attaque en piqué avec une pluie de couteaux cachés sous ses ailes."
+      },
+      "image": {
+        "id": 10202894
+      }
+    },
+    {
+      "id": 62397231,
+      "set_number": "SKE-011",
+      "rarity": "common",
+      "name": {
+        "en": "Hyozanryu",
+        "fr": "Hyozanryu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2100,
+      "def": 2800,
+      "text": {
+        "en": "A dragon created from a massive diamond that sparkles with blinding light.",
+        "fr": "Dragon de diamant qui scintille de mille feux."
+      },
+      "image": {
+        "id": 62397231
+      }
+    },
+    {
+      "id": 14531242,
+      "set_number": "SKE-012",
+      "rarity": "common",
+      "name": {
+        "en": "Opticlops",
+        "fr": "Opticlops"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1700,
+      "text": {
+        "en": "A one-eyed giant that serves the \"Dark Ruler Ha Des\", it skewers its enemies with its sharp horn, shattering them to pieces.",
+        "fr": "Serviteur de \"Ha Dès le Gouverneur des Ténèbres\", ce cyclope transperce ses ennemis de sa corne avant de les mettre en pièce."
+      },
+      "image": {
+        "id": 14531242
+      }
+    },
+    {
+      "id": 93346024,
+      "set_number": "SKE-013",
+      "rarity": "common",
+      "name": {
+        "en": "The Dragon Dwelling in the Cave",
+        "fr": "Le Dragon Tapi dans la Caverne"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1300,
+      "def": 2000,
+      "text": {
+        "en": "A huge dragon dwelling in a cave. It is horrible when it gets angry, although it is usually quiet. It is said to preserve certain treasures.",
+        "fr": "Un imposant dragon vivant dans une caverne. Calme de nature, il est redoutable lorsqu'il se met en colère. Selon la légende, il protègerait certains trésors."
+      },
+      "image": {
+        "id": 93346024
+      }
+    },
+    {
+      "id": 17658803,
+      "set_number": "SKE-014",
+      "rarity": "common",
+      "name": {
+        "en": "Luster Dragon #2",
+        "fr": "Dragon Étincelant N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "This dragon feeds on emerald. Enchanted by this monster even when attacked, few people live to tell of its beauty.",
+        "fr": "Ce dragon se nourrit d'émeraudes. Le peu de personnes ayant survécu à sa rencontre ne tarissent pas d'éloges sur sa beauté."
+      },
+      "image": {
+        "id": 17658803
+      }
+    },
+    {
+      "id": 17444133,
+      "set_number": "SKE-015",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Kaiser Sea Horse",
+        "fr": "Kaiser Hippocampe"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1700,
+      "def": 1650,
+      "text": {
+        "en": "This card can be treated as 2 Tributes for the Tribute Summon of a LIGHT monster.",
+        "fr": "Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre LUMIÈRE."
+      },
+      "image": {
+        "id": 17444133
+      }
+    },
+    {
+      "id": 17985575,
+      "set_number": "SKE-016",
+      "rarity": "common",
+      "name": {
+        "en": "Lord of D.",
+        "fr": "Seigneur des D"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 1100,
+      "text": {
+        "en": "Neither player can target Dragon monsters on the field with card effects.",
+        "fr": "Aucun joueur ne peut cibler de monstres Dragon sur le Terrain avec des effets de carte."
+      },
+      "image": {
+        "id": 17985575
+      }
+    },
+    {
+      "id": 54098121,
+      "set_number": "SKE-017",
+      "rarity": "common",
+      "name": {
+        "en": "Mysterious Puppeteer",
+        "fr": "Marionnettiste Mystérieux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "Each time you or your opponent Normal Summons or Flip Summons a monster, increase your Life Points by 500 points.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, les Life Points du contrôleur de cette carte augmentent de 500 points pour chaque monstre additionnel Invoqué (incluant les monstres de votre adversaire mais excluant les Invocations Spéciales)."
+      },
+      "image": {
+        "id": 54098121
+      }
+    },
+    {
+      "id": 46461247,
+      "set_number": "SKE-018",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Master",
+        "fr": "Maître des Pièges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1100,
+      "text": {
+        "en": "FLIP: Select 1 Trap Card on the field and destroy it. If the selected card is Set, pick up and see the card. If it is a Trap Card, it is destroyed. If it is a Spell Card, return it to its original position.",
+        "fr": "FLIP : Détruit 1 Carte Piège sur le Terrain. Si la cible de cette carte est face verso, retournez-la face recto. S'il s'agit d'une Carte Piège, elle est détruite. Sinon, retournez-la dans sa position face verso. La carte retournée n'est pas activée."
+      },
+      "image": {
+        "id": 46461247
+      }
+    },
+    {
+      "id": 7089711,
+      "set_number": "SKE-019",
+      "rarity": "common",
+      "name": {
+        "en": "Hane-Hane",
+        "fr": "Hane-Hane"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 450,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Select 1 monster on the field and return it to its owner's hand.",
+        "fr": "FLIP : Renvoyez 1 monstre sur le Terrain dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 7089711
+      }
+    },
+    {
+      "id": 78010363,
+      "set_number": "SKE-020",
+      "rarity": "common",
+      "name": {
+        "en": "Witch of the Black Forest",
+        "fr": "Sorcière de la Forêt Noire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1100,
+      "def": 1200,
+      "text": {
+        "en": "If this card is sent from the field to the GY: Add 1 monster with 1500 or less DEF from your Deck to your hand, but you cannot activate cards, or the effects of cards, with that name for the rest of this turn. You can only use this effect of \"Witch of the Black Forest\" once per turn.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : ajoutez 1 monstre avec max. 1500 DEF depuis votre Deck à votre main, mais vous ne pouvez activer ni de cartes ni d'effets de carte de ce nom le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Sorcière de la Forêt Noire\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 78010363
+      }
+    },
+    {
+      "id": 83011277,
+      "set_number": "SKE-021",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Tomato",
+        "fr": "Tomate Mystique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "plant",
+      "level": 4,
+      "atk": 1400,
+      "def": 1100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 DARK monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TÉNÈBRES avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 83011277
+      }
+    },
+    {
+      "id": 79870141,
+      "set_number": "SKE-022",
+      "rarity": "common",
+      "name": {
+        "en": "Mad Sword Beast",
+        "fr": "Bête Folle à l'Épée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 79870141
+      }
+    },
+    {
+      "id": 67957315,
+      "set_number": "SKE-023",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit Ryu",
+        "fr": "Esprit Ryu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During your Battle Step, if this card battles (Quick Effect): You can discard 1 Dragon monster to the GY; this card gains 1000 ATK/DEF until the end of the Battle Phase.",
+        "fr": "Durant votre Battle Step, si cette carte combat (Effet Rapide) : vous pouvez défausser 1 monstre Dragon au Cimetière ; jusqu'à la fin de la Battle Phase, cette carte gagne 1000 ATK/DEF."
+      },
+      "image": {
+        "id": 67957315
+      }
+    },
+    {
+      "id": 73398797,
+      "set_number": "SKE-024",
+      "rarity": "common",
+      "name": {
+        "en": "Paladin of White Dragon",
+        "fr": "Paladin du Dragon Blanc"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can Ritual Summon this card with \"White Dragon Ritual\". At the start of the Damage Step, if this card attacks a face-down Defense Position monster: Destroy that face-down monster. You can Tribute this card; Special Summon 1 \"Blue-Eyes White Dragon\" from your hand or Deck, but \"Blue-Eyes White Dragons\" cannot attack for the rest of this turn.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel du Dragon Blanc\". Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face verso : détruisez le monstre face verso. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre main ou Deck, mais \"Dragon Blanc aux Yeux Bleus\" ne peut pas attaquer le reste de ce tour."
+      },
+      "image": {
+        "id": 73398797
+      }
+    },
+    {
+      "id": 9786492,
+      "set_number": "SKE-025",
+      "rarity": "common",
+      "name": {
+        "en": "White Dragon Ritual",
+        "fr": "Rituel du Dragon Blanc"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Paladin of White Dragon\". You must also Tribute monsters from your hand or field whose total Levels equal 4 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Paladin du Dragon Blanc\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 4."
+      },
+      "image": {
+        "id": 9786492
+      }
+    },
+    {
+      "id": 19523799,
+      "set_number": "SKE-026",
+      "rarity": "common",
+      "name": {
+        "en": "Ookazi",
+        "fr": "Ookazi"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 800 damage to your opponent.",
+        "fr": "Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 19523799
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "SKE-027",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 19159413,
+      "set_number": "SKE-028",
+      "rarity": "common",
+      "name": {
+        "en": "De-Spell",
+        "fr": "Exorcisme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell, or 1 Set Spell/Trap, on the field; destroy that target if it is a Spell. (If the target is Set, reveal it.)",
+        "fr": "Ciblez 1 Magie face recto ou 1 Magie/Piège Posé sur le Terrain ; détruisez la cible si c'est une Magie. (Si la cible est Posée, révélez-la.)"
+      },
+      "image": {
+        "id": 19159413
+      }
+    },
+    {
+      "id": 83764718,
+      "set_number": "SKE-029",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reborn",
+        "fr": "Monster Reborn"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster in either GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 83764718
+      }
+    },
+    {
+      "id": 81820689,
+      "set_number": "SKE-030",
+      "rarity": "common",
+      "name": {
+        "en": "The Inexperienced Spy",
+        "fr": "L'Espion Novice"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select and see 1 card in your opponent's hand.",
+        "fr": "Sélectionnez et regardez 1 carte dans la main de votre adversaire."
+      },
+      "image": {
+        "id": 81820689
+      }
+    },
+    {
+      "id": 43973174,
+      "set_number": "SKE-031",
+      "rarity": "common",
+      "name": {
+        "en": "The Flute of Summoning Dragon",
+        "fr": "La Flûte d'Invocation du Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon up to 2 Dragon monsters from your hand. \"Lord of D.\" must be on the field to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement max. 2 monstres Dragon depuis votre main. \"Seigneur des D\" doit être sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 43973174
+      }
+    },
+    {
+      "id": 4031928,
+      "set_number": "SKE-032",
+      "rarity": "common",
+      "name": {
+        "en": "Change of Heart",
+        "fr": "Changement de Cœur"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; take control of it until the End Phase.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; jusqu'à la End Phase, prenez son contrôle."
+      },
+      "image": {
+        "id": 4031928
+      }
+    },
+    {
+      "id": 68005187,
+      "set_number": "SKE-033",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Exchange",
+        "fr": "Bourse des Âmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; this turn, if you Tribute a monster, you must Tribute that target, as if you controlled it. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier la cible comme si vous le contrôliez. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68005187
+      }
+    },
+    {
+      "id": 50913601,
+      "set_number": "SKE-034",
+      "rarity": "common",
+      "name": {
+        "en": "Mountain",
+        "fr": "Montagne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Dragon, Winged Beast, and Thunder monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tous les monstres Dragon, Bête Ailée et Tonnerre sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 50913601
+      }
+    },
+    {
+      "id": 79759861,
+      "set_number": "SKE-035",
+      "rarity": "common",
+      "name": {
+        "en": "Tribute to the Doomed",
+        "fr": "Hommage aux Damnés"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre sur le Terrain ; détruisez-le."
+      },
+      "image": {
+        "id": 79759861
+      }
+    },
+    {
+      "id": 70046172,
+      "set_number": "SKE-036",
+      "rarity": "common",
+      "name": {
+        "en": "Rush Recklessly",
+        "fr": "Charge Intrépide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 700 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 700 ATK."
+      },
+      "image": {
+        "id": 70046172
+      }
+    },
+    {
+      "id": 22046459,
+      "set_number": "SKE-037",
+      "rarity": "common",
+      "name": {
+        "en": "Megamorph",
+        "fr": "Mégamorphe"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "While your LP is lower than your opponent's, the equipped monster's ATK becomes double its original ATK. While your LP is higher, the equipped monster's ATK becomes half its original ATK.",
+        "fr": "Tant que vos LP sont inférieurs à ceux de votre adversaire, l'ATK du monstre équipé devient le double de son ATK d'origine. Tant que vos LP sont supérieurs, l'ATK du monstre équipé devient la moitié de son ATK d'origine."
+      },
+      "image": {
+        "id": 22046459
+      }
+    },
+    {
+      "id": 71044499,
+      "set_number": "SKE-038",
+      "rarity": "common",
+      "name": {
+        "en": "Nobleman of Crossout",
+        "fr": "Seigneur de la Suppression"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-down monster on the field; destroy that target, and if you do, banish it, then, if it was a Flip monster, each player reveals their Main Deck, then banishes all cards from it with that monster's name.",
+        "fr": "Ciblez 1 monstre face verso sur le Terrain ; détruisez la cible, et si vous le faites, bannissez-le, puis, si c'était un monstre Flip, chaque joueur révèle son Main Deck, puis en bannit toutes les cartes du nom du monstre."
+      },
+      "image": {
+        "id": 71044499
+      }
+    },
+    {
+      "id": 70828912,
+      "set_number": "SKE-039",
+      "rarity": "common",
+      "name": {
+        "en": "Premature Burial",
+        "fr": "Enterrement Prématuré"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped monster.",
+        "fr": "Activez cette carte en payant 800 LP, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque et équipez-la avec cette carte. Lorsque cette carte est détruite, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 70828912
+      }
+    },
+    {
+      "id": 97687912,
+      "set_number": "SKE-040",
+      "rarity": "common",
+      "name": {
+        "en": "Fairy Meteor Crush",
+        "fr": "Impact de Météores Féeriques"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "If the equipped monster attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si le monstre équipé attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 97687912
+      }
+    },
+    {
+      "id": 29267084,
+      "set_number": "SKE-041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shadow Spell",
+        "fr": "Sortilège de l'ombre"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 face-up monster your opponent controls; it loses 700 ATK, also it cannot attack or change its battle position. When it leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre face recto contrôlé par votre adversaire ; il perd 700 ATK, et aussi, il ne peut ni attaquer ni changer sa position de combat. Lorsqu'il quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 29267084
+      }
+    },
+    {
+      "id": 4206964,
+      "set_number": "SKE-042",
+      "rarity": "common",
+      "name": {
+        "en": "Trap Hole",
+        "fr": "Trappe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons 1 monster with 1000 or more ATK: Target that monster; destroy that target.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip 1 monstre avec min. 1000 ATK : ciblez le monstre ; détruisez la cible."
+      },
+      "image": {
+        "id": 4206964
+      }
+    },
+    {
+      "id": 24068492,
+      "set_number": "SKE-043",
+      "rarity": "common",
+      "name": {
+        "en": "Just Desserts",
+        "fr": "Desserts Seuls"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 500 damage to your opponent for each monster they control.",
+        "fr": "Infligez 500 points de dommages à votre adversaire pour chaque monstre qu'il contrôle."
+      },
+      "image": {
+        "id": 24068492
+      }
+    },
+    {
+      "id": 98299011,
+      "set_number": "SKE-044",
+      "rarity": "common",
+      "name": {
+        "en": "Gift of The Mystical Elf",
+        "fr": "Cadeau de l'Elfe Mystique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 300 points for each monster on the field.",
+        "fr": "Augmentez vos Life Points de 300 points pour chaque monstre sur le Terrain."
+      },
+      "image": {
+        "id": 98299011
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "SKE-045",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 62867251,
+      "set_number": "SKE-046",
+      "rarity": "common",
+      "name": {
+        "en": "Light of Intervention",
+        "fr": "Lumière d'Intervention Divine"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "While this card is on the field, Monster Cards cannot be Set or flipped face-down. If a Monster Card would be Set, it must be Normal Summoned in face-up Defense Position.",
+        "fr": "Les Cartes Monstre ne peuvent être Posées face verso. Les monstres Posés en Position de Défense sont Invoqués par Invocation Normale en Position de Défense face recto."
+      },
+      "image": {
+        "id": 62867251
+      }
+    },
+    {
+      "id": 83968380,
+      "set_number": "SKE-047",
+      "rarity": "common",
+      "name": {
+        "en": "Jar of Greed",
+        "fr": "Jarre de Cupidité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Draw 1 card.",
+        "fr": "Piochez 1 carte."
+      },
+      "image": {
+        "id": 83968380
+      }
+    },
+    {
+      "id": 70344351,
+      "set_number": "SKE-048",
+      "rarity": "common",
+      "name": {
+        "en": "Riryoku Field",
+        "fr": "Barrière de Riryoku"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card that targets exactly 1 monster on the field (and no other cards) is activated: Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie qui cible exactement 1 monstre sur le Terrain (et aucune autre carte) est activée : annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 70344351
+      }
+    },
+    {
+      "id": 80163754,
+      "set_number": "SKE-049",
+      "rarity": "common",
+      "name": {
+        "en": "Burst Breath",
+        "fr": "Souffle Ardent"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Dragon-Type monster; destroy all face-up monsters on the field whose DEF is less than or equal to the ATK the Tributed monster had on the field.",
+        "fr": "Sacrifiez 1 monstre de Type Dragon ; détruisez tous les monstres face recto sur le Terrain dont la DEF est inférieure ou égale à l'ATK que le monstre Sacrifié avait sur le Terrain."
+      },
+      "image": {
+        "id": 80163754
+      }
+    },
+    {
+      "id": 2833249,
+      "set_number": "SKE-050",
+      "rarity": "common",
+      "name": {
+        "en": "D. Tribe",
+        "fr": "Tribu D."
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "All monsters on your side of the field are treated as Dragon-Type until the End Phase of this turn.",
+        "fr": "Tous les monstres sur votre Terrain deviennent de Type Dragon jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 2833249
+      }
+    }
+  ]
+}

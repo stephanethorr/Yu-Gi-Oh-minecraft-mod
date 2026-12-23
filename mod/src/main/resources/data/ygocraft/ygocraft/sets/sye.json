@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SYE",
+  "name": {
+    "en": "Starter Deck: Yugi Evolution"
+  },
+  "release_date": "2004-03-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 50,
+  "cards": "ygocraft:cards/sye.json",
+  "boosters": [
+    "ygocraft:sye_special"
+  ],
+  "cover_card": 5405694
+}
