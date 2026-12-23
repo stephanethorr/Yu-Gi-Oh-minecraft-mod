@@ -128,14 +128,18 @@ public final class LobScripts {
         // Armed Ninja — FLIP: Target 1 Spell on the field ; destroy it (si posée : révélée, détruite seulement si Magie).
         r.register(flip(9076207L, Targeting.exactly(1, Filters.setOrFaceUpSpell()), ctx -> {
             CardInstance t = ctx.target(0);
-            if (ctx.isStillValidTarget(t) && ctx.isSpellCard(t)) ctx.destroy(t);
+            if (!ctx.isStillValidTarget(t)) return;
+            if (!t.isFaceUp()) ctx.reveal(t);
+            if (ctx.isSpellCard(t)) ctx.destroy(t);
         }));
         // Reaper of the Cards — FLIP: Target 1 Trap on the field ; destroy it (même logique de révélation).
         r.register(SimpleScript.of(33066139L, EffectDefinition.builder("flip", EffectType.FLIP)
                 .target(Targeting.exactly(1, Filters.setOrFaceUpTrap())).threatensTraps(LobScripts::targetsTrapOf).destroysTargets()
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (ctx.isStillValidTarget(t) && t.data.isTrap()) ctx.destroy(t);
+                    if (!ctx.isStillValidTarget(t)) return;
+                    if (!t.isFaceUp()) ctx.reveal(t);
+                    if (t.data.isTrap()) ctx.destroy(t);
                 }).build()));
 
         // --- Pièges -------------------------------------------------------------------------
@@ -144,7 +148,10 @@ public final class LobScripts {
         r.register(SimpleScript.of(4206964L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> trapHoleTarget(ctx) != null)
                 .target(Targeting.exactly(1, (ctx, c) -> c == trapHoleTarget(ctx)))
-                .resolve(ctx -> destroyIfValid(ctx, ctx.target(0)))
+                .resolve(ctx -> {       // revérifié à la résolution : toujours face recto avec 1000+ ATK
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.effectiveAtk(t) >= 1000) ctx.destroy(t);
+                })
                 .threatensMonsters(MonsterThreat.TARGETED_MONSTER).build()));
 
         // Two-Pronged Attack (texte actuel) : Target 2 monsters you control and 1 monster your opponent controls;
