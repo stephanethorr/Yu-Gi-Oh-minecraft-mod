@@ -15,18 +15,11 @@
 - Pas essayé à la main en jeu : bouton « Cimetière : <Magie> » (Diamond Dude), Jeton Option, nombre de Sacrifices demandé pour Ohka et Goryu.
 - Tests des règles ajoutées : dans `core` (`EojBatch*Test`, avec les vraies cartes), pas dans `engine/src/test`.
 
-## Bug de données hors EOJ (à corriger par le chef)
-
-Des Fusions citent des matériels dont l'identifiant n'existe pas dans le mod (autre illustration) : elles sont impossibles à Invoquer avec
-les vrais matériels. À corriger dans `cards/<set>.json` : Rampart Blaster (een, 58932615 → 58932616), Tempest (een, 21844576 → 21844577),
-Dark Flare Knight (dcr) et Dark Paladin (mfc) (46986414 → 36996508, Dark Magician), Gatling Dragon (fet, 81480461 → 81480460,
-Barrel Dragon). Fait pour les Fusions EOJ. Un test « chaque `materials` existe dans le catalogue » empêcherait le retour du bug.
-
 ## Notes pour ROADMAP.md
 
 - Case 24q à cocher ; suite : 24r, POTD.
-- Cartes absentes des données du mod : « Elemental HERO Necroshade » (matériel de Necroid Shaman : substitut obligatoire, ex. King of the
-  Swamp) et « Helios - The Primordial Sun » (Macro Cosmos : l'Invocation facultative est sans effet).
+- Cartes citées mais pas encore dans le mod : « Elemental HERO Necroshade » (matériel de Necroid Shaman) et « Helios - The Primordial Sun »
+  (Macro Cosmos). Textes et matériels laissés tels quels (décision du propriétaire) : tout marchera quand elles seront ajoutées.
 - Banlist conseillée : fichiers partagés non modifiés. Proposition : pas d'ajout ; à surveiller : Destiny HERO - Diamond Dude (utilise une
   Magie Normale sans payer son coût) et Macro Cosmos / Dimensional Fissure (bloquent les decks Cimetière).
 
