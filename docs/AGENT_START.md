@@ -211,3 +211,4 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - `tools/wire-set.sh` n'ajoute pas la ligne de `SealedBoosters` si celle de l'extension précédente n'est pas la dernière : la vérifier.
 - `RealDuel.advanceTo(tour, DRAW)` n'aboutit jamais (pas de fenêtre) : viser MAIN1. `ctx.sendToDeckBottom` crée une nouvelle instance : comparer le nom.
 - Test qui relit une carte déplacée : `state().card(uid)` vaut null pour un Jeton détruit.
+- Fusion de lots parallèles : les conflits (SealedBoosters, `registerAll`, langues, `test_decks.json`, CARD_FIDELITY) se résolvent en GARDANT les deux côtés (virgule entre les clés JSON, `}, {` entre deux decks) ; SealedBoosters rangé par date. Après une fusion, `git merge origin/main`, jamais `git rebase` (il rejoue et aplatit les commits de fusion).
