@@ -1306,3 +1306,17 @@ control ».
 | `RETURNS_TO_HAND_AS_SUBSTITUTE` | Vicious Claw |
 | `fusionSummonFromEitherField` / `CHAIN_MATERIAL` / `allowNormalSummonsThisTurn` | Super Polymerization / Chain Material / Chain Summoning |
 
+### Tactical Evolution (TAEV, Sneak Peek) et produits de juillet-août 2007 (PP01, WCPS07, HL04 D)
+
+| Mécanique | Cartes / primitive |
+|---|---|
+| Gemini (Monstre Normal tant qu'il n'est pas Invoqué une 2e fois) | `CardInstance.isNormalMonster/isDormantGemini`, `NormalSummon` sur le Terrain ; `summonGemini`, `unlockGemini` ; effets « linger_… » pour ce qui survit |
+| Compteurs Venin (−500 ATK) | `EffectContext.VENOM_COUNTER`, `RestrictionKind.VENOM_SAPS` (Venom Swamp) |
+| 2e Invocation Normale | `allowSecondNormalSummon` (Double Summon), `normalSummonNow(filtre)` (Gemini Summoner) |
+| Dommages d'effet nuls pour un joueur ce tour | `preventEffectDamageThisTurn` (Cocoon Veil) |
+| Contrôles échangés pendant un combat | `swapForThisBattle` (Mirror Gate) |
+| Résiste 1 fois par tour à un effet non ciblant | `ONCE_PER_TURN_UNTARGETED_INDESTRUCTIBLE` (Abyssal Kingshark) |
+| Sacrifice Rituel à lui seul | `RITUAL_WHOLE_TRIBUTE` (Ritual Raven) |
+| Pas d'Invocation Spéciale par un effet de monstre | `NOT_SPECIAL_SUMMONED_BY_MONSTER_EFFECTS` (Vennominon) |
+| Effet rapide depuis le Cimetière | `QUICK` à clé `grave_…` (Necro Gardna) |
+| Deux monstres du même archétype en Matériels | `MaterialRules` « 1 "X" monster + 1 "X" monster » (Ojama Knight) |

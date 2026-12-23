@@ -61,6 +61,9 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(65192027L, 3), "Dark Armed Dragon limité (PTDN)");
             assertEquals(1, c.banlist().maxCopies(1475311L, 3), "Allure of Darkness limitée (PTDN)");
             assertEquals(0, c.banlist().maxCopies(68811206L, 3), "Tyler the Great Warrior interdite (jamais autorisée en vrai)");
+            assertEquals(0, c.banlist().maxCopies(501000006L, 3), "Chimaera : carte de prix WC2007");
+            assertEquals(0, c.banlist().maxCopies(501000007L, 3), "Emperor of Lightning : carte de prix WC2007");
+            assertEquals(0, c.banlist().maxCopies(111000561L, 3), "Get Your Game On! : réservée aux présents au WC2007");
         }
     }
 
