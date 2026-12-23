@@ -950,5 +950,9 @@
   "ygocraft.select.reckless_monster": "Choisissez le monstre à recopier",
   "ygocraft.select.no_damage_monster": "Choisissez le monstre dont les dommages de combat sont annulés",
   "ygocraft.ui.action.activate.jinn": "La Jinn",
-  "ygocraft.ui.action.activate.lamp": "Détourner"
+  "ygocraft.ui.action.activate.lamp": "Détourner",
+  "ygocraft.select.show_unity": "Montrer « Unité » pour forcer la poignée de main ?",
+  "ygocraft.select.handshake": "Accepter la poignée de main ?",
+  "ygocraft.ui.action.activate.pharaoh_yujo": "Bloquer Invoc.",
+  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P"
 }

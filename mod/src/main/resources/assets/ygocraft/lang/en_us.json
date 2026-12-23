@@ -950,5 +950,9 @@
   "ygocraft.select.reckless_monster": "Choose the monster to copy",
   "ygocraft.select.no_damage_monster": "Choose the monster whose battle damage is prevented",
   "ygocraft.ui.action.activate.jinn": "La Jinn",
-  "ygocraft.ui.action.activate.lamp": "Redirect"
+  "ygocraft.ui.action.activate.lamp": "Redirect",
+  "ygocraft.select.show_unity": "Show \"Unity\" to force the handshake?",
+  "ygocraft.select.handshake": "Accept the handshake?",
+  "ygocraft.ui.action.activate.pharaoh_yujo": "Summon lock",
+  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock"
 }

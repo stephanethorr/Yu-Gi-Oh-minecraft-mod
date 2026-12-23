@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump May 2006 subscription bonus"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JUMP06"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 14731897,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JUMP.jpg"
+}

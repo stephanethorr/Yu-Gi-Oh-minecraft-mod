@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JUMP06",
+  "name": {
+    "en": "Shonen Jump May 2006 subscription bonus"
+  },
+  "release_date": "2006-05-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/jump06.json",
+  "boosters": [
+    "ygocraft:jump06_special"
+  ],
+  "cover_card": 14731897
+}

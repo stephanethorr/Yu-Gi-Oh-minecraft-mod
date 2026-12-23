@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "SJC06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 55713623,
+      "set_number": "SJC-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Shrink",
+        "fr": "Rétrécissement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; its original ATK becomes halved until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, son ATK d'origine sera divisée par deux."
+      },
+      "image": {
+        "id": 55713623
+      }
+    }
+  ]
+}

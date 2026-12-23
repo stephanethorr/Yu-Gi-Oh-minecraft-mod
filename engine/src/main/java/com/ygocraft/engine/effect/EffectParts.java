@@ -673,6 +673,10 @@ public final class EffectParts {
         OPPONENT_CANNOT_SPECIAL_SUMMON,
         /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
         OPPONENT_CANNOT_SET,
+        /** l'adversaire ne peut ni Invoquer ni Poser de monstre ; seulement via restrictThisTurn, filtre non utilisé (Judgment of the Pharaoh) */
+        OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS,
+        /** l'adversaire ne peut pas Poser de Magie/Piège ; seulement via restrictThisTurn, filtre non utilisé (Judgment of the Pharaoh) */
+        OPPONENT_CANNOT_SET_SPELL_TRAPS,
         /** règle propre : MAY_SUMMON_WITHOUT_TRIBUTES / MAY_TRIBUTE_ONE ne valent que pour l'Invocation, pas pour la Pose (Majestic Mech) */
         FEWER_TRIBUTES_NOT_FOR_SET
     }

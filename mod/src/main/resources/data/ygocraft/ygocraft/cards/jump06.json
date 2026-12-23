@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "set": "JUMP06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 14731897,
+      "set_number": "JUMP-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Unity",
+        "fr": "Unité"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Select 1 monster on your side of the field. The DEF of the selected monster becomes equal to the combined original DEF of all face-up monsters on your side of the field, until the end of this turn.",
+        "fr": "Sélectionnez 1 monstre sur votre Terrain. La DEF du monstre sélectionné devient égale à la somme des DEF d'origine de tous les monstres sur votre Terrain, jusqu'à la fin de ce tour.\n"
+      },
+      "image": {
+        "id": 14731897
+      }
+    },
+    {
+      "id": 81332143,
+      "set_number": "JUMP-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Yu-Jo Friendship"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Offer your opponent a handshake. If they accept your handshake, each player's Life Points become half the combined Life Points of both players. If you have \"Unity\" in your hand and show it to your opponent, they must accept the handshake."
+      },
+      "image": {
+        "id": 81332143
+      }
+    },
+    {
+      "id": 55948544,
+      "set_number": "JUMP-EN008",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Judgment of the Pharaoh",
+        "fr": "Jugement du Pharaon"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay half of your Life Points. Select and activate an appropriate effect which can be applied:\n● If \"Yu-Jo Friendship\" is in your Graveyard, until the end of this turn: your opponent cannot Normal Summon, Set, Flip Summon, or Special Summon a monster(s) or activate an Effect Monster's effect.\n● If \"Unity\" is in your Graveyard, until the end of this turn: negate the effects of all Spell and Trap Cards on your opponent's side of the field, and your opponent cannot activate or Set Spell or Trap Cards.",
+        "fr": "Sacrifiez la moitié de vos Life Points pour choisir l'un des effets suivants :\r\n●Si une carte \"Amitié\" se trouve dans votre Cimetière, votre adversaire ne peut pas poser, faire d'Invocation Normale, Invocation Flip ou activer un Monstre à Effet jusqu'à la fin du tour.\r\n●Si une carte \"Alliance\" se trouve dans votre Cimetière, les effets des Cartes Magie et Piège posées sur le Terrain de votre adversaire sont annulés, et il ne peut activer ou poser des Cartes Magie et Piège jusqu'à la fin du tour.\n"
+      },
+      "image": {
+        "id": 55948544
+      }
+    }
+  ]
+}

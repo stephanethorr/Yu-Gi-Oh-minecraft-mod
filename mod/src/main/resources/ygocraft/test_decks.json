@@ -203,6 +203,30 @@
         "Messenger of Peace": 3,
         "Fissure": 3
       }
+    },
+    {
+      "name": "Test 9 - Mai 2006",
+      "try": [
+        "Yu-Jo Friendship : on te demande de montrer « Unité » ; sinon l'adversaire choisit d'accepter ou non la poignée de main. Les LP des deux joueurs doivent devenir égaux.",
+        "Judgment of the Pharaoh Posé, avec Yu-Jo Friendship ou Unity au Cimetière : deux boutons possibles ; active-le pendant le tour adverse et vérifie ce que l'adversaire ne peut plus faire."
+      ],
+      "cards": {
+        "Yu-Jo Friendship": 3,
+        "Unity": 3,
+        "Judgment of the Pharaoh": 3,
+        "Shrink": 3,
+        "Giant Soldier of Stone": 3,
+        "Celtic Guardian": 3,
+        "Summoned Skull": 3,
+        "Card Destruction": 1,
+        "Monster Reborn": 1,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Messenger of Peace": 3,
+        "Fissure": 2
+      }
     }
   ]
 }
