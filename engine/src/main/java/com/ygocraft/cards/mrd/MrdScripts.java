@@ -141,7 +141,8 @@ public final class MrdScripts {
         add(r, SimpleScript.of(78010363L, EffectDefinition.builder("trigger", EffectType.TRIGGER).hardOncePerTurn()
                 .when(MrdScripts::sentFromFieldToGraveyard).resolve(ctx -> searchMonster(ctx, false)).build()));
         // The Unhappy Maiden : When this card is sent to the GY as a result of battle, the Battle Phase ends immediately.
-        add(r, trigger(51275027L, (ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle(),
+        add(r, trigger(51275027L, (ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle()
+                        && ctx.source().zone() == ZoneType.GRAVEYARD,                       // bannie au lieu d'envoyée : rien
                 EffectContext::endBattlePhase));
         // The Immortal of Thunder — FLIP: gain 3000 LP. When this card is sent from the field to the GY: lose 5000 LP.
         add(r, new SimpleScript(84926738L, List.of(
@@ -203,10 +204,10 @@ public final class MrdScripts {
                         ctx.setCardCounter(ctx.source(), "sage_turn", ctx.state().turnNumber());
                         ctx.state().player(ctx.opponent()).monsters().forEach(ctx::destroy);
                     } else {
-                        List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
-                        int total = 0;
-                        for (CardInstance m : mine) if (m.isFaceUp()) total += ctx.effectiveAtk(m);
-                        mine.forEach(ctx::destroy);
+                        List<CardInstance> mine = List.copyOf(ctx.state().player(ctx.controller()).monsters());
+                        int[] atk = mine.stream().mapToInt(m -> m.isFaceUp() ? ctx.effectiveAtk(m) : 0).toArray();
+                        int total = 0;                                  // seulement les monstres réellement détruits
+                        for (int i = 0; i < atk.length; i++) if (ctx.destroy(mine.get(i))) total += atk[i];
                         ctx.inflictDamage(ctx.controller(), total / 2);
                     }
                 }).threatensMonsters(MonsterThreat.ANY_MONSTER).build(), darkSage()).inflictsDamage("wizard", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
@@ -376,15 +377,12 @@ public final class MrdScripts {
         // monsters with 1000 or less ATK.
         add(r, SimpleScript.of(70138455L, EffectDefinition.builder("juggle", EffectType.IGNITION)
                 .ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
-                .condition(ctx -> !weakFaceUp(ctx).isEmpty())
+                .target(Targeting.exactly(2, (ctx, c) -> weakFaceUp(ctx).contains(c)))     // « select » : cible
                 .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
                         ctx -> ctx.tribute(ctx.source()))))
-                .resolve(ctx -> {
-                    List<CardInstance> weak = weakFaceUp(ctx);
-                    if (weak.isEmpty()) return;
-                    ctx.select("ygocraft.select.destroy", weak, Math.min(2, weak.size()), Math.min(2, weak.size()))
-                            .forEach(ctx::destroy);
-                }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
+                .resolve(ctx -> ctx.targets().stream()
+                        .filter(t -> ctx.isStillValidTarget(t) && t.isFaceUp() && ctx.effectiveAtk(t) <= 1000)
+                        .toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Change of Heart : Target 1 monster your opponent controls; take control of it until the End Phase.
         add(r, spell(4031928L, ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.controlCanChange(),
                 Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())),
@@ -457,7 +455,9 @@ public final class MrdScripts {
                     if (harpies.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
                     CardInstance h = ctx.select("ygocraft.select.special_summon", harpies, 1, 1).getFirst();
                     BattlePosition pos = ctx.choosePosition(h);
+                    boolean fromDeck = h.zone() == ZoneType.DECK;
                     ctx.specialSummonProperly(h, ctx.controller(), pos);           // c'est la procédure de Harpie Lady Sisters
+                    if (fromDeck) ctx.shuffleDeck(ctx.controller());
                 }));
         // Cocoon of Evolution : target 1 "Petit Moth" you control; equip this card from your hand to that target. While
         // equipped, the original ATK/DEF of that "Petit Moth" become those of "Cocoon of Evolution".
@@ -494,17 +494,17 @@ public final class MrdScripts {
                             if (ctx.source().isFaceUp() && between(level, 1, 4)) ctx.setCardCounter(ctx.source(), "shown_castle", level + 1);
                         }).build())));
         // Pumpking the King of Ghosts : gains 100 ATK/DEF while "Castle of Dark Illusions" is on the field ; during your
-        // Standby Phase, if it is on the field: gains 100 ATK/DEF (for four of your Standby Phases).
+        // Standby Phase, if it is on the field: gains 100 ATK/DEF (four times). Sans le Château, ce gain disparaît et repart de zéro.
         add(r, new SimpleScript(29155212L, List.of(
                 EffectDefinition.builder("castle", EffectType.CONTINUOUS)
-                        .scalingAura(Filters.self(), ctx -> castleOnField(ctx) ? 100 : 0, ctx -> castleOnField(ctx) ? 100 : 0).build(),
+                        .scalingAura(Filters.self(), MrdScripts::pumpkingBonus, MrdScripts::pumpkingBonus).build(),
                 EffectDefinition.builder("grow", EffectType.TRIGGER)
-                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && castleOnField(ctx) && ctx.cardCounter(ctx.source(), "shown_pumpking") < 4)
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.controller()) && castleOnField(ctx) && pumpkingGrowth(ctx) < 4)
                         .resolve(ctx -> {
-                            int grown = ctx.cardCounter(ctx.source(), "shown_pumpking");
+                            int grown = pumpkingGrowth(ctx);
                             if (!castleOnField(ctx) || grown >= 4 || ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
-                            ctx.modifyStats(ctx.source(), 100, 100);
                             ctx.setCardCounter(ctx.source(), "shown_pumpking", grown + 1);
+                            ctx.setCardCounter(ctx.source(), "pumpking_castle", castleKey(ctx));
                         }).build())));
 
         // Fake Trap : when your opponent activates a card or effect that would destroy a Trap you control: destroy this
@@ -534,6 +534,20 @@ public final class MrdScripts {
         return ctx.state().monstersOnField().stream().anyMatch(m -> m.isFaceUp() && m.data.id() == CASTLE);
     }
 
+    /** Identifie le Château présent (nouvelle valeur s'il est parti puis revenu) ; 0 sans Château face recto. */
+    private static int castleKey(EffectContext ctx) {
+        return ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && m.data.id() == CASTLE)
+                .mapToInt(m -> m.uid * 1000 + m.incarnation()).findFirst().orElse(0);
+    }
+
+    private static int pumpkingGrowth(EffectContext ctx) {
+        return ctx.cardCounter(ctx.source(), "pumpking_castle") == castleKey(ctx) ? ctx.cardCounter(ctx.source(), "shown_pumpking") : 0;
+    }
+
+    private static int pumpkingBonus(EffectContext ctx) {
+        return castleOnField(ctx) ? 100 + 100 * pumpkingGrowth(ctx) : 0;
+    }
+
     /** Un seul matériel : « Petit Moth » équipé de « Cocoon of Evolution » depuis au moins {@code turns} de vos tours. */
     public static boolean cocoonReady(EffectContext ctx, List<CardInstance> mats, int turns) {
         if (mats.size() != 1 || mats.getFirst().data.id() != PETIT_MOTH) return false;
@@ -559,7 +573,7 @@ public final class MrdScripts {
     }
 
     private static int controlled(EffectContext ctx, long cardId) {
-        return (int) ctx.state().player(ctx.controller()).monsters().stream().filter(c -> c.data.id() == cardId).count();
+        return (int) ctx.state().player(ctx.controller()).monsters().stream().filter(c -> c.isFaceUp() && c.data.id() == cardId).count();
     }
 
     /** Activation d'une Magie d'Équipement : cible 1 monstre, s'équipe et donne le bonus. */

@@ -74,7 +74,7 @@ class CardFidelityTest {
         }
         assertTrue(reached, "la Standby Phase du tour 3 offre une fenêtre");
         assertTrue(canActivate(e, 0, juggler));
-        ok(e.submit(0, new Action.Activate(juggler.uid, "juggle", List.of())));
+        ok(e.submit(0, new Action.Activate(juggler.uid, "juggle", List.of(weak1.uid, weak2.uid))));
         assertEquals(ZoneType.GRAVEYARD, juggler.zone(), "se sacrifie comme coût");
         drain(e);
         assertEquals(ZoneType.GRAVEYARD, weak1.zone());
