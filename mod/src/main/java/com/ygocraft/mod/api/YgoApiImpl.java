@@ -83,8 +83,10 @@ public final class YgoApiImpl implements YgoApi {
 
     @Override public List<BoosterDefinition> giveableBoosters() {
         var disabled = ServerConfigLoader.get().boosters().disabled();
+        var opener = ShopService.opener();
         List<BoosterDefinition> out = new ArrayList<>(SealedBoosters.available(
-                CardDataReloader.data().boosters().values(), ShopService.opener(), disabled));
+                CardDataReloader.data().boosters().values(), opener, disabled));
+        out.removeIf(opener::isRetired);                  // spéciaux retirés de la vente : plus offerts
         if (!disabled.contains(SealedBoosters.RANDOM_ID)) SealedBoosters.randomBooster(out).ifPresent(out::add);
         return List.copyOf(out);
     }

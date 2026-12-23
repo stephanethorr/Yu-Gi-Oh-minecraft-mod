@@ -65,7 +65,8 @@ public final class ShopService {
         if (com.ygocraft.core.booster.SealedBoosters.RANDOM_ID.equals(id))
             return ShopListing.randomBooster(CardDataReloader.data().boosters().values(), opener,
                     new HashSet<>(cfg.allowedCategories()), cfg.disabled()).orElse(null);
-        return CardDataReloader.data().boosters().get(id);
+        BoosterDefinition def = CardDataReloader.data().boosters().get(id);
+        return def == null || opener.isRetired(def) ? null : def;   // spécial retiré de la vente (règle 16)
     }
 
     public static void onBuy(ServerPlayer player, Message.BuyBooster buy) {

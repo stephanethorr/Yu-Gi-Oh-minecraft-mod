@@ -49,7 +49,7 @@ public final class BoosterShop {
      * {@code count} = 0 : autant que le solde le permet ({@link #maxAffordable}) ; au-delà de {@link #MAX_BULK} : refusé.
      */
     public Purchase buy(PlayerProfile profile, BoosterDefinition def, int count, RandomGenerator rng) {
-        if (!def.isSoldWith(allowedCategories) && !SealedBoosters.RANDOM_ID.equals(def.id()))
+        if (!SealedBoosters.RANDOM_ID.equals(def.id()) && (!def.isSoldWith(allowedCategories) || opener.isRetired(def)))
             return new Purchase(false, E_NOT_FOR_SALE, List.of(), 0);
         if (count < 0 || count > MAX_BULK) return new Purchase(false, E_BULK, List.of(), 0);
         if (opener.pool(def).isEmpty()) return new Purchase(false, E_LOCKED, List.of(), 0);

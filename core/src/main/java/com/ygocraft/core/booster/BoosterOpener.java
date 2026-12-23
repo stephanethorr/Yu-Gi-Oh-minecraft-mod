@@ -54,6 +54,37 @@ public final class BoosterOpener {
      */
     public TreeMap<Integer, List<CardPrinting>> poolIgnoringUnlock(BoosterDefinition def) { return pool(def, false); }
 
+    private java.util.Set<String> retired;
+
+    /**
+     * Produit spécial retiré de la vente (CLAUDE.md, règle 16) : aucune de ses cartes ne manquait aux extensions
+     * classiques sorties jusqu'à sa date ni aux produits spéciaux gardés sortis avant lui (une autre illustration =
+     * la même carte). Ses boosters déjà possédés s'ouvrent toujours.
+     */
+    public boolean isRetired(BoosterDefinition def) {
+        if (!def.isSpecial() || def.sets().isEmpty()) return false;
+        if (retired == null) retired = retiredSets();
+        return retired.containsAll(def.sets());
+    }
+
+    private java.util.Set<String> retiredSets() {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        java.util.Set<Long> obtainable = new java.util.HashSet<>(), sameDay = new java.util.HashSet<>();
+        java.time.LocalDate day = null;
+        // par date ; le même jour, les extensions classiques d'abord. Un spécial gardé ne compte qu'à partir du lendemain.
+        for (var set : catalog.sets().stream().sorted(Comparator.comparing(com.ygocraft.core.catalog.CardSetInfo::releaseDate)
+                .thenComparing(s -> !s.isClassic())).toList()) {
+            if (!set.releaseDate().equals(day)) { obtainable.addAll(sameDay); sameDay.clear(); day = set.releaseDate(); }
+            List<Long> cards = catalog.printingsInSet(set.code()).stream().map(p -> catalog.ruleId(p.cardId())).toList();
+            if (set.isClassic()) obtainable.addAll(cards);
+            else if (set.category().equals(BoosterDefinition.SPECIAL)) {
+                if (obtainable.containsAll(cards)) out.add(set.code());
+                else sameDay.addAll(cards);
+            }
+        }
+        return out;
+    }
+
     /** Sortie de la plus ancienne extension du booster (ordre de la boutique). */
     java.time.LocalDate releaseDate(BoosterDefinition def) {
         return def.sets().stream().flatMap(c -> catalog.set(c).stream()).map(com.ygocraft.core.catalog.CardSetInfo::releaseDate)
