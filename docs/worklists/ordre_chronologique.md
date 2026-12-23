@@ -12,11 +12,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## 1. Rattrapage : produits spéciaux de CRV à POTD
 
-- [ ] 2005-08-20 · SJC (code à rendre unique) · Shonen Jump Championship 2005 Prize Card (1)
-- [ ] 2005-08-30 · NTR · Yu-Gi-Oh! Nightmare Troubadour promotional cards (3)
-- [ ] 2005-09-01 · CT2 · Collectible Tins 2005 (6)
-- [ ] 2005-10-01 · FL1 · Forbidden Legacy (3)
-- [ ] 2005-10-18 · MC2 · Master Collection Volume 2 (6)
 - [ ] 2005-10-20 · DR2 · Dark Revelation Volume 2 (228)
 - [ ] 2005-10-28 · SD5 · Structure Deck: Warrior's Triumph (36)
 - [ ] 2005-11-01 · JMP (code à rendre unique) · Swedish Shonen Jump 2005, Issue 12 promotional card (1)
