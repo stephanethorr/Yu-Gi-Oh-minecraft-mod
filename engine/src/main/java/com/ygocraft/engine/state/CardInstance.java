@@ -20,6 +20,7 @@ public final class CardInstance {
     public CardData data;
     private final CardData printed;
     private boolean token;
+    private boolean copying;              // nom et effets d'une autre carte (copy)
     public final int owner;
 
     private int controller;
@@ -59,9 +60,15 @@ public final class CardInstance {
     public boolean isToken() { return token; }
     void markToken() { this.token = true; }
     /** Magie/Piège traité comme un Monstre Normal : ses propres effets n'existent plus. */
-    public boolean isDisguised() { return data != printed; }
+    public boolean isDisguised() { return data != printed && !copying; }
     /** Piège Invoqué comme monstre (Embodiment of Apophis) : toujours un Piège aussi. */
     public boolean isTrapMonster() { return isDisguised() && data.isTrap(); }
+    /** Prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther), ses propres stats restent ; moteur uniquement. */
+    public void copy(CardInstance of) {
+        data = CardData.monster(of.printed.id(), of.printed.name(), printed.monster(), of.printed.text());
+        copying = true;
+    }
+    public void endCopy() { if (copying) { data = printed; copying = false; } }
     CardData printed() { return printed; }
     /** Hors du Terrain : joueur dont la main / le Deck contient la carte (le propriétaire, sauf carte prêtée). */
     public int controller() { return controller; }
@@ -105,11 +112,12 @@ public final class CardInstance {
             incarnation++;
             originalAtk.clear();
             originalDef.clear();
+            endCopy();
         }
         this.position = p;
     }
     /** Déguise la carte en monstre ; elle reprend sa vraie nature dès qu'elle quitte la zone Monstre. */
-    public void disguise(CardData as) { this.data = as; }
+    public void disguise(CardData as) { this.data = as; copying = false; }
     public void setFaceUp(boolean faceUp) { this.faceUp = faceUp; }
     public void setTurnPlaced(int turn) { this.turnPlaced = turn; }
     public void markSummonedThisTurn() { this.summonedThisTurn = true; }
@@ -131,7 +139,7 @@ public final class CardInstance {
     public void clearProperlySummoned() { this.properlySummoned = false; }
 
     void place(ZoneType zone, int controller, int sequence) {
-        if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) data = printed;
+        if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) { data = printed; copying = false; }
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
         if (this.zone != zone) { incarnation++; originalAtk.clear(); originalDef.clear(); }   // changer de zone = devenir une « nouvelle » carte
         this.zone = zone;

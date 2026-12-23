@@ -12,6 +12,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 23. [ ] **Écarts restants des produits spéciaux** : `.allowedInDamageStep()` sur Shadow Spell (`SpecialScriptsH`) et Aqua Chorus
         (`SpecialScriptsI`), Goblin Fan (`SpecialScriptsG`), Metalmorph (`SpecialScriptsD`) ; voir CARD_FIDELITY.
+        Banlist conseillée : juger Cyber-Stein, Makyura the Destructor et Mind Control (produits spéciaux, jamais relus).
 
 24. [ ] **Suite chronologique unique, extensions classiques ET produits spéciaux mélangés** : prendre la première ligne de
         `docs/worklists/ordre_chronologique.md`. D'abord les produits spéciaux sortis entre CRV et POTD, puis tout dans l'ordre
@@ -27,6 +28,11 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
         débloquées, docs/CARD_FIDELITY.md mis à jour (objectif : aucun écart connu).
         Quand TOUTE l'extension est finie (bilan, pas après un lot) : refaire la liste conseillée (voir AGENT_START §6 bis).
 
+## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
+
+Bouton « Cimetière : <Magie> » (Diamond Dude), Jeton Option, Sacrifices demandés pour Ohka, Goryu et Gangi'el, Fusions contact de Neos,
+Alien Skull, Mausoleum of the Emperor (1000 / 2000 LP), copie de Dark Panther, « Depuis le Deck » (Familiar-Possessed), W-Wing Catapult équipée.
+
 ## Tests (comment tout vérifier)
 
 - `./gradlew :engine:test :core:test` : tout (rapide, sans Minecraft).
@@ -41,6 +47,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-23 : POTD fusionnée (58/58, 24r), Future Fusion limitée ; plus qu'un seul agent, liste unique `ordre_chronologique.md`, à partir du 2005-08-20.
 - 2026-12-23 : EOJ fusionnée (60/60, 24q) ; `CardTextAuditTest` lit maintenant tous les fichiers `XxxScriptsA/B/C…` (la plupart étaient ignorés)
 - 2026-12-23 : produits spéciaux DB1 à SP1C et exemplaire SDY fusionnés (27 produits, 34 cartes), Piège-Monstre ; Dark Beginning et Dark Revelation à 100, 9 cartes ; `SpecialSetsTest` vérifie les prix de la règle 16.
 - 2026-12-23 : fidélité lots J à P fusionnés (cibles choisies à l'activation, « When … : you can » manqués, Damage Step, insensibles aux Magies) ; matériels de 5 Fusions corrigés (Dark Paladin, Dark Flare Knight, Gatling Dragon, Tempest, Rampart Blaster), vérifiés par `FidGapsGTest` ; règle 16 « Produits spéciaux » dans `CLAUDE.md`.
@@ -50,4 +57,3 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - 2026-12-17 : consigne du propriétaire : plus aucune extension tant qu'une carte importée n'a pas de script ; `CardData.needsScript` remet les Fusions à effet dans la worklist et les tests de couverture ; 20 Fusions scriptées (canons X-Y-Z par bannissement via `contactFusion`, Dark Paladin, TER, Reaper, Robos…) ; `NEGATE_FLIP_MONSTERS` sur monstre.
 - 2026-12-17 : retours de jeu : Lightning Vortex ne se défausse plus lui-même (`DISCARD_1` = `discardOne`), Mystic Swordsman LV4 peut être Posé (client), Cyber Twin Dragon attaque 2 fois et Cyber End Dragon perce ; 20 Fusions à effet sans script trouvées (case 23 prioritaire ; `CardData.needsScript` les remet dans les tests de couverture et la worklist).
 - 2026-12-17 : CI 6081506 verte ; CRV lot E (B.E.S. Crystal Core, Dark Catapulter, Batteryman C, Tyranno Infinity, Giant Kozaky, Doitsu, Ailin, Des Frog, T.A.D.P.O.L.E., Poison Draw Frog, UFOroid, D.D.M., Patroid) : 52/52 ; `Cost.chooseCount`, compteur visible `shown_counter`, `isSatisfiable` min..max, `MrlScripts.recruiter(id, filtre)` ; bilan CRV : Cyber Dragon semi-limitée.
-- 2026-12-17 : CI ace0bb3 verte ; CRV lot D (Steamroid, Skyscraper, Drillroid, Gyroid, Goblin Elite, Lei Lei, Jetroid, Dimension Wall, Prepare to Strike Back, D.D. Trap Hole) : 39/52 ; primitives `ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE`, `TRAPS_FROM_HAND_WHEN_ATTACKED`, `ctx.reflectBattleDamageThisBattle`, `PsvScripts.restAfterAttacking`.

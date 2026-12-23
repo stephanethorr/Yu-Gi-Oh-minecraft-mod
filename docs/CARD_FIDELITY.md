@@ -1194,3 +1194,28 @@ control ».
 - Diamond Dude : une Magie dont l'effet dépend d'une valeur choisie en payant son coût (carte défaussée, LP payés) lit 0, puisque le coût n'est pas payé.
 - Elemental HERO Necroid Shaman : « Elemental HERO Necroshade » n'est pas dans le mod, il faut un substitut (King of the Swamp).
 - Macro Cosmos : « Helios - The Primordial Sun » n'est pas dans le mod, l'Invocation facultative est sans effet.
+
+### Power of the Duelist — 58/58 (24r)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Compteurs A : −300 ATK / DEF chacun, au calcul des dommages contre un « Alien » (appliqué par le moteur) | `EffectContext.A_COUNTER` | Alien Grey, Skull, Warrior, Hunter, Mother, Gangi'el, Brainwashing Beam |
+| Fusion contact dont les Matériels retournent dans le Deck | `CONTACT_MATERIALS_TO_DECK`, `PotdScriptsC.neos` | Aqua Neos, Flare Neos, Dark Neos |
+| Fusion à nombre de Matériels libre (« 1+ monstres Machine ») | `MaterialRules.openEnded`, `ctx.fusionMaterialCount`, `ATTACKS_MONSTERS_PER_FUSION_MATERIAL` | Chimeratech Overdragon |
+| Invocation Fusion avec des Matériels déjà envoyés | `ctx.fusionSummonWithSent` | Future Fusion |
+| Nom et effets d'un autre monstre jusqu'à la End Phase | `ctx.copyUntilEndPhase` | Neo-Spacian Dark Panther |
+| Invocation Normale sans Sacrifice, contre un coût | `ctx.normalSummonWithoutTributes(n)` | Mausoleum of the Emperor |
+| 1 seul Sacrifice s'il passe un filtre | `MAY_TRIBUTE_ONE_IF` | Cosmic Horror Gangi'el |
+| Invocation chez l'adversaire, sans interdire l'Invocation Normale | `opponentFieldSpecialSummon` | Alien Skull |
+| Ne peut pas être bannie / effets impossibles à annuler | `CANNOT_BE_BANISHED`, `EFFECTS_CANNOT_BE_NEGATED` | Miracle Jurassic Egg, Vehicroid Connection Zone |
+| Attaque directe aux dommages égaux à l'ATK d'origine | `DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK` | Submarineroid |
+| Ce monstre peut encore attaquer | `ctx.canAttackNow` | Ultimate Tyranno |
+| Carte et monstre liés (« when this card leaves the field, destroy it ») | `PotdScriptsB.link`, `leftDestroysLinked`, `linkedDestroysThis` | Fossil Excavation, Future Fusion, Common Soul |
+
+Écarts ouverts :
+
+- Synthetic Seraphim : le Jeton arrive toujours en Défense (pas de choix de position).
+- Contact : le monstre est demandé avant d'envoyer les « Chrysalis ». Mausoleum of the Emperor : le coût est payé avant de choisir le monstre.
+- Future Fusion : Matériels pris dans le Deck sans substitut ; ils ne comptent pas pour De-Fusion.
+- Royal Writ of Taxation : une carte n'est « activée » que par l'activation d'une Magie ou d'un Piège.
+- Neo-Spacian Dark Panther : pendant la copie, l'image et le texte affichés sont ceux du monstre copié, avec les stats de Dark Panther.

@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Enemy of Justice (LOB → EOJ, 19 extensions)
+# Liste conseillée — jusqu'à Power of the Duelist (LOB → POTD, 20 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : EOJ). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : POTD). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -71,6 +71,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Chaos Sorcerer (IOC) | 2300 d'ATK sans Sacrifice (un LUMIÈRE et un TÉNÈBRES bannis) ; chaque tour, il bannit un monstre face recto ciblé (sans attaquer ce tour-là). Limité en 2005. |
 | Dark Magician of Chaos (IOC) | Récupère une Magie du Cimetière le tour où il est Invoqué (Monster Reborn, Dark Hole…) et bannit les monstres qu'il détruit au combat. Limité à l'époque. |
 | Dimension Fusion (IOC) | Pour 2000 LP, Invoque d'un coup tous les monstres bannis des deux joueurs : avec les cartes Chaos et D.D. de ce pool, c'est une armée gratuite. Limitée puis interdite plus tard. |
+| Future Fusion (POTD) | Envoie d'un coup au Cimetière tous les Matériels voulus depuis le Deck, puis donne la Fusion gratuitement ; avec Overload Fusion et Chimeratech Overdragon, un seul exemplaire suffit à gagner. |
 | Brain Control (TLM) | Pour 800 LP, prend le meilleur monstre adverse face recto pour attaquer ou Sacrifier : Change of Heart est interdite et Enemy Controller semi-limitée, il reste le seul vol simple. Limitée à l'époque. |
 | Treeborn Frog (SOI) | Revient du Cimetière gratuitement à chaque Standby Phase si vous n'avez ni Magie ni Piège : un Sacrifice par tour pour toujours (Monarques, Jinzo) et un bloqueur sans fin. Limitée plus tard. |
 
@@ -122,6 +123,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Enemy of Justice (EOJ)** : rien à limiter. À surveiller : Destiny HERO - Diamond Dude (utilise une Magie Normale sans payer
   son coût), Macro Cosmos et Dimensional Fissure (bloquent les decks qui jouent avec le Cimetière).
+
+- **Power of the Duelist (POTD)**, sauf Future Fusion (limitée) : à surveiller, Chimeratech Overdragon avec Overload Fusion. Les Fusions
+  de Neos retournent dans l'Extra Deck à la fin du tour, Destiny HERO - Dogma coûte 3 Sacrifices.
 
 ## Comment la liste s'applique (automatique)
 

@@ -507,6 +507,8 @@ public final class EffectParts {
         MAY_TRIBUTE_THREE,
         /** règle de la carte elle-même : un monstre à 2 Sacrifices peut être Invoqué / Posé Normalement avec 1 seul (Behemoth) */
         MAY_TRIBUTE_ONE,
+        /** Invocation Normale (pas la Pose) avec 1 seul Sacrifice s'il est accepté par le filtre (Cosmic Horror Gangi'el) */
+        MAY_TRIBUTE_ONE_IF,
         /** règle propre : ce monstre peut être Invoqué / Posé Normalement sans Sacrifice ; compteur « no_tribute » = 1 (Fusilier Dragon) */
         MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
@@ -571,6 +573,12 @@ public final class EffectParts {
         BATTLE_DAMAGE_DEALT_IS_1000,
         /** les dommages de combat d'une attaque directe d'un monstre concerné valent 400 (Dark Scorpion Combination) */
         DIRECT_ATTACK_DAMAGE_IS_400,
+        /** les dommages de combat d'une attaque directe d'un monstre concerné valent son ATK d'origine (Submarineroid) */
+        DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK,
+        /** les cartes concernées ne peuvent pas être bannies par un effet (Miracle Jurassic Egg) */
+        CANNOT_BE_BANISHED,
+        /** les effets des monstres concernés ne peuvent pas être annulés ; seulement via restrictUntilEndOfTurn (Vehicroid Connection Zone) */
+        EFFECTS_CANNOT_BE_NEGATED,
         /** monstres concernés face recto mis en Attaque et gardés en Attaque (Final Attack Orders) ; FORCED_DEFENSE l'emporte */
         FORCED_ATTACK,
         /** les monstres concernés ne sont pas affectés par les Magies de l'ADVERSAIRE DU CONTRÔLEUR DE LA CARTE SOURCE, quel que soit leur contrôleur (Dust Barrier) */
@@ -621,8 +629,12 @@ public final class EffectParts {
         PROCEDURE_ALSO_FROM_DECK,
         /** règle propre : la procédure « by banishing … you control » prend les monstres de son Terrain, pas du Cimetière (Vampire Genesis) */
         PROCEDURE_BANISHES_FROM_FIELD,
+        /** Fusion contact : les matériels sont mélangés au Deck au lieu d'être bannis (Neos) ; filtre non utilisé */
+        CONTACT_MATERIALS_TO_DECK,
         /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
         EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD,
+        /** Attaque les monstres adverses autant de fois que ses Matériels Fusion ; une attaque directe est la seule (Chimeratech Overdragon) */
+        ATTACKS_MONSTERS_PER_FUSION_MATERIAL,
         /** les effets de toutes les Magies Continues et de tous les Pièges Continus face recto sont annulés (Silent Insect) ; filtre non utilisé */
         NEGATE_CONTINUOUS_SPELLS_TRAPS,
         /** cette Magie / ce Piège face recto peut être sacrifié à la place des Sacrifices requis pour Invoquer face recto le monstre concerné (Ancient Gear Castle) */

@@ -232,6 +232,11 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = EffectParts.SummonProcedure.toOpponentField(materials); return this;
         }
 
+        /** Comme {@link #opponentFieldProcedure}, mais le monstre reste Invocable Normalement (Alien Skull). */
+        public Builder opponentFieldSpecialSummon(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
+            this.summonProcedure = new EffectParts.SummonProcedure(materials, true, 0, null, false, true); return this;
+        }
+
         public Builder handSpecialSummon(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
             this.summonProcedure = new EffectParts.SummonProcedure(materials, true); return this;
         }

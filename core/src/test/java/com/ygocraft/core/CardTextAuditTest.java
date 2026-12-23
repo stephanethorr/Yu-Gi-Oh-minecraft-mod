@@ -82,6 +82,9 @@ class CardTextAuditTest {
             Map.entry("84636823:negate", "règle NO_SPELLS : le moteur annule les Magies (effectsNegated)"),
             Map.entry("95515060:destroy", "règle NEGATE_TARGETING_SPELLS : le moteur annule et détruit (resolveLink)"),
             Map.entry("68427465:destroy", "condition « détruits au combat » (NEGATE_BATTLE_VICTIMS)"),
+            Map.entry("25920413:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
+            Map.entry("98719226:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
+            Map.entry("51192573:300", "Compteurs A : perte appliquée par le moteur (aCounterLoss)"),
             Map.entry("74367458:special summon", "condition « Normal or Special Summoned », pas une Invocation"));
 
     private static final Pattern ID = Pattern.compile("\\b(\\d{5,9})L\\b");
