@@ -700,7 +700,17 @@ public final class EffectParts {
         /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
-        PLACED_AS_SPELL_WHEN_DESTROYED
+        PLACED_AS_SPELL_WHEN_DESTROYED,
+        /** les monstres Gemini du Terrain comptent comme Monstres à Effet et ont leurs effets (Superalloy Beast Raptinus) ; filtre non utilisé */
+        GEMINI_MONSTERS_HAVE_EFFECTS,
+        /** les effets ACTIVÉS (Terrain ou Cimetière) des monstres concernés sont annulés (Light/Shadow-Imprisoning Mirror) */
+        NEGATE_ACTIVATED_MONSTER_EFFECTS,
+        /** cette carte face recto gagne 1 Compteur A à chaque retrait de Compteur A par un effet (« A » Cell Incubator) ; filtre non utilisé */
+        GAINS_A_COUNTER_ON_REMOVAL,
+        /** détruite par un effet : une copie de même nom est défaussée à la place (Colosseum) ; filtre non utilisé */
+        DISCARD_COPY_TO_SURVIVE,
+        /** son Invocation par Sacrifice accepte des Sacrifices en plus, tant qu'ils passent le filtre (Cloudian - Nimbusman) */
+        MAY_TRIBUTE_ANY_NUMBER_OF
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

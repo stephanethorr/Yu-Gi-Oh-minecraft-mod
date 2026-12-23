@@ -999,7 +999,7 @@ public final class DuelScreen extends Screen {
         // plusieurs effets proposés pour la même carte (Dragon's Gunfire…) : un bouton par effet, avec son propre libellé
         long offeredHere = prompt.activatable().stream().filter(e -> e.uid() == c.uid()).count();
         for (ActivatableEffect e : prompt.activatable()) {
-            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 ? "ygocraft.ui.action.activate." + e.effectKey()
+            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 || e.effectKey().equals("gemini_summon") ? "ygocraft.ui.action.activate." + e.effectKey()
                     : "ygocraft.ui.action.activate", () -> activate(e)));
         }
         if (myOpenTurn && info != null) {
@@ -1058,6 +1058,7 @@ public final class DuelScreen extends Screen {
 
     /** Moisture Creature : 2 ou 3 Sacrifices au choix (le serveur le revérifie) ; sinon exactement {@code tributes}. */
     private static int maxTributes(CardView card, int tributes) {
+        if (card != null && !card.hidden() && tributes > 0 && ClientCardData.mayTributeAnyNumber(card.cardId())) return 5;
         return tributes == 2 && card != null && !card.hidden() && ClientCardData.mayTributeThree(card.cardId()) ? 3 : tributes;
     }
 

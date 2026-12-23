@@ -997,5 +997,16 @@
   "ygocraft.ui.action.activate.ruins_call": "Revive",
   "ygocraft.ui.action.activate.firewall": "Stop attack",
   "ygocraft.ui.action.activate.blaze": "Destroy",
-  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500"
+  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500",
+  "ygocraft.ui.action.activate.gemini_summon": "Summon again",
+  "ygocraft.option.deck_return": "Return to Deck",
+  "ygocraft.option.discard": "Discard",
+  "ygocraft.select.fog_counter": "Place a Fog Counter",
+  "ygocraft.select.octavius": "Octavius: Deck or discard?",
+  "ygocraft.select.send_to_grave": "Send to the Graveyard",
+  "ygocraft.ui.marker.shown_fog": "Fog Counters: %s",
+  "ygocraft.ui.marker.shown_second_attack": "Can attack twice",
+  "ygocraft.ui.action.activate.storm#small": "-1000 ATK",
+  "ygocraft.ui.action.activate.storm#big": "-2000 ATK",
+  "ygocraft.ui.action.activate.call": "Summon"
 }

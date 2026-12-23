@@ -78,7 +78,7 @@ public final class PotdScriptsB {
     }
 
     /** Condition de {@link CrvScriptsC#fuse} : un monstre Fusion {@code kind} de l'Extra Deck a ses Matériels (main + Terrain, ou Terrain + Cimetière). */
-    static boolean canFuse(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
+    public static boolean canFuse(EffectContext ctx, CardFilter kind, boolean fieldOrGrave) {
         if (ctx.isRuleActive(RestrictionKind.NO_FUSION_SUMMONS)) return false;
         List<CardInstance> pool = new ArrayList<>(me(ctx).monsters());
         if (!fieldOrGrave) pool.addAll(me(ctx).hand());

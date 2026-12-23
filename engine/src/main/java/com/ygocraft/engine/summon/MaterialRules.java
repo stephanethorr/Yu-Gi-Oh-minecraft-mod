@@ -22,6 +22,11 @@ public final class MaterialRules {
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         List<Long> named = fusion.monster().namedMaterials();
+        if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
+            return materials.size() == 2 && materials.stream().allMatch(CardData::isGemini);
+        if (fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster"))          // Evil HERO Dark Gaia
+            return materials.size() == 2 && materials.stream().anyMatch(x -> x.monster().race() == MonsterRace.FIEND)
+                    && materials.stream().anyMatch(x -> x.monster().race() == MonsterRace.ROCK);
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());

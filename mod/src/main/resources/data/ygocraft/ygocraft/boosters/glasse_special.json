@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Gladiator's Assault: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "GLASSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 30312361,
+  "image_url": "https://images.ygoprodeck.com/images/sets/GLAS.jpg"
+}

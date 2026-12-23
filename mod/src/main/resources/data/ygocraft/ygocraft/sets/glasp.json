@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "GLASP",
+  "name": {
+    "en": "Gladiator's Assault Sneak Peek Participation Card"
+  },
+  "release_date": "2007-11-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/glasp.json",
+  "boosters": [
+    "ygocraft:glasp_special"
+  ],
+  "cover_card": 29590752
+}

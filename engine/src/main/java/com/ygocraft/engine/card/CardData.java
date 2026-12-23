@@ -50,6 +50,8 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
     public boolean isSpell() { return kind == CardKind.SPELL; }
     public boolean isTrap() { return kind == CardKind.TRAP; }
     public boolean isExtraDeck() { return isMonster() && monster.frame().isExtraDeck(); }
+    public boolean isGemini() { return isMonster() && monster.abilities().contains(MonsterAbility.GEMINI); }
+
     public boolean isNormalMonster() { return isMonster() && monster.frame() == MonsterFrame.NORMAL; }
 
     /**

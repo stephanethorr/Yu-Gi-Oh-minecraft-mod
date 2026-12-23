@@ -80,6 +80,11 @@ public final class ClientCardData {
         return englishText(id).contains("by Tributing 3 monsters") || englishText(id).contains("You can Tribute 3 monsters to Tribute Summon");   // Gilford
     }
 
+    /** Cloudian - Nimbusman : autant de Sacrifices EAU que voulu (le serveur le revérifie). */
+    public static synchronized boolean mayTributeAnyNumber(long id) {
+        return englishText(id).contains("Tribute any number of WATER monsters");
+    }
+
     /** Ulevo, Meteo the Matchless, Xexex, Eternia : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
     public static synchronized boolean mustTributeThree(long id) {
         return englishText(id).contains("must be Tribute Summoned by offering 3") || englishText(id).contains("must be Tribute Summoned by Tributing 3");

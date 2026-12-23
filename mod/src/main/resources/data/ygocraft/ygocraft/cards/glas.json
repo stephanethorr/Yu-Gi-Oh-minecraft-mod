@@ -1,0 +1,2068 @@
+{
+  "format": 1,
+  "set": "GLAS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 29590752,
+      "set_number": "GLAS-EN000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gladiator Beast Octavius",
+        "fr": "Octavius, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "level": 7,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a \"Gladiator Beast\" monster: Target 1 face-down Spell or Trap Card in the Spell & Trap Card Zone; destroy that target. At the end of your Battle Phase, if this card attacked or was attacked: Shuffle this card into the Deck or discard 1 card.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", détruisez 1 Carte Magie ou Piège Posée sur le Terrain. À la fin de votre Battle Phase, si cette carte a attaqué ou a été attaquée, renvoyez-la dans le Deck sauf si vous vous défaussez d'1 carte."
+      },
+      "image": {
+        "id": 29590752
+      }
+    },
+    {
+      "id": 44430454,
+      "set_number": "GLAS-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Chamberlain of the Six Samurai",
+        "fr": "Chambellan des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 2000,
+      "text": {
+        "en": "The Six Samurai are supported from the shadows by this silent and mysterious warrior. His past is unknown to them, but his countless scars are proof of his experience.",
+        "fr": "Ce silencieux et mystérieux guerrier est l'éminence grise qui aide en secret les Six Samouraïs. Personne ne connaît son passé, mais ses nombreuses cicatrices sont la preuve de son immense expérience."
+      },
+      "image": {
+        "id": 44430454
+      }
+    },
+    {
+      "id": 80825553,
+      "set_number": "GLAS-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian - Smoke Ball",
+        "fr": "Nuagien - Boule de Fumée"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 1,
+      "atk": 200,
+      "def": 600,
+      "text": {
+        "en": "Smoke Balls are newly born Cloudians. They fear being alone, and would rather swing and sway in the sky with their friends.",
+        "fr": "Les Boules de Fumée sont des nouveau-nés Nuagiens. Ils ont peur d'être seuls, c'est pourquoi ils préfèrent flâner dans le ciel avec leurs amis."
+      },
+      "image": {
+        "id": 80825553
+      }
+    },
+    {
+      "id": 58554959,
+      "set_number": "GLAS-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Evil HERO Malicious Edge",
+        "fr": "Lame Malveillante, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If your opponent controls a monster, you can Tribute Summon this card face-up with 1 Tribute. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Si votre adversaire contrôle un monstre, vous pouvez Invoquer par Sacrifice cette carte face recto avec 1 Sacrifice. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 58554959
+      }
+    },
+    {
+      "id": 95943058,
+      "set_number": "GLAS-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Evil HERO Infernal Gainer",
+        "fr": "Champion de l'Enfer, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "During your Main Phase 1: You can banish this card from the field, then target 1 Fiend monster you control; that target can make a second attack during each Battle Phase while you control it face-up. Once per turn, during your second Standby Phase after this card was banished to activate this effect: Special Summon this card in Attack Position.",
+        "fr": "Durant votre Main Phase 1 : vous pouvez bannir cette carte depuis le Terrain, puis ciblez 1 monstre Démon que vous contrôlez ; la cible peut faire une seconde attaque durant chaque Battle Phase tant que vous la contrôlez face recto. Une fois par tour, durant votre seconde Standby Phase après que cette carte a été bannie pour activer cet effet : Invoquez Spécialement cette carte en Position d'Attaque."
+      },
+      "image": {
+        "id": 95943058
+      }
+    },
+    {
+      "id": 57610714,
+      "set_number": "GLAS-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cloudian - Eye of the Typhoon",
+        "fr": "Nuagien - Œil du Typhon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "aqua",
+      "level": 8,
+      "atk": 3000,
+      "def": 1000,
+      "text": {
+        "en": "This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. When this card declares an attack, change the battle positions of all face-up monsters, except \"Cloudian\" monsters.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto sur le Terrain, détruisez-la. Lorsque vous déclarez une attaque avec cette carte, changez la position de combat de tous les monstres face recto, sauf les monstres \"Nuagien\"."
+      },
+      "image": {
+        "id": 57610714
+      }
+    },
+    {
+      "id": 83604828,
+      "set_number": "GLAS-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian - Ghost Fog",
+        "fr": "Nuagien - Brume de Fantôme"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Special Summoned. All Battle Damage to either player from a battle involving this monster becomes 0. If this card is destroyed by battle, distribute new Fog Counters equal to the Level of the monster that destroyed it among face-up monsters.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Tous les dommages de combat infligés aux joueurs à l'issue d'un combat impliquant cette carte deviennent 0. Si cette carte est détruite au combat, distribuez entre les monstres face recto un nombre de nouveaux Compteurs Brume égal au Niveau du monstre qui a détruit cette carte."
+      },
+      "image": {
+        "id": 83604828
+      }
+    },
+    {
+      "id": 20003527,
+      "set_number": "GLAS-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian - Nimbusman",
+        "fr": "Nuagien - Nimbusien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. You can Tribute any number of WATER monsters for the Tribute Summon of this card. When this card is Tribute Summoned, place 1 Fog Counter on it for each WATER monster you Tributed. This card gains 500 ATK for each Fog Counter on the field.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto, détruisez-la. Vous pouvez Sacrifier un nombre de votre choix de monstres EAU pour faire l'Invocation Sacrifice de cette carte. Lorsque cette carte est Invoquée par Sacrifice, placez 1 Compteur Brume pour chaque monstre EAU Sacrifié. Augmentez l'ATK de cette carte de 500 points pour chaque Compteur Brume sur le Terrain."
+      },
+      "image": {
+        "id": 20003527
+      }
+    },
+    {
+      "id": 56597272,
+      "set_number": "GLAS-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cloudian - Sheep Cloud",
+        "fr": "Nuagien - Nuage de Mouton"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, Special Summon 2 \"Cloudian Tokens\" (Fairy-Type/WATER/Level 1/ATK 0/DEF 0) in Defense Position. These tokens cannot be Tributed for a Tribute Summon, unless it is for a \"Cloudian\" monster.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, Invoquez Spécialement 2 \"Jetons Nuagien\" (Type Elfe/EAU/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ces Jetons ne peuvent pas être Sacrifiés pour une Invocation Sacrifice, sauf pour un monstre \"Nuagien\"."
+      },
+      "image": {
+        "id": 56597272
+      }
+    },
+    {
+      "id": 83982270,
+      "set_number": "GLAS-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian - Poison Cloud",
+        "fr": "Nuagien - Gaz Toxique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fiend",
+      "level": 3,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, if it was face-up at the start of the Damage Step: Destroy the monster that destroyed it, and if you do, inflict 800 damage to your opponent.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, si elle était face recto au début de la Damage Step : détruisez le monstre qui l'a détruite, et si vous le faites, infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 83982270
+      }
+    },
+    {
+      "id": 17810268,
+      "set_number": "GLAS-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Cloudian - Acid Cloud",
+        "fr": "Nuagien - Brouillard Acide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 4,
+      "atk": 500,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. When you Normal Summon this card, place 1 Fog Counter on it for each \"Cloudian\" monster on the field. You can remove 2 Fog Counters from this card to destroy 1 Spell or Trap Card.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto, détruisez-la. Lorsque cette carte est Invoquée Normalement, placez 1 Compteur Brume sur elle pour chaque monstre \"Nuagien\" sur le Terrain. Vous pouvez retirer 2 Compteurs Brume de cette carte pour détruire 1 Carte Magie ou Piège."
+      },
+      "image": {
+        "id": 17810268
+      }
+    },
+    {
+      "id": 43318266,
+      "set_number": "GLAS-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Cloudian - Cirrostratus",
+        "fr": "Nuagien - Cirrostratus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 4,
+      "atk": 900,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. When you Normal Summon this card, place 1 Fog Counter on it for each \"Cloudian\" monster on the field. You can remove 2 Fog Counters from this card to destroy 1 monster on the field.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto, détruisez-la. Lorsque cette carte est Invoquée Normalement, placez 1 Compteur Brume sur elle pour chaque monstre \"Nuagien\" sur le Terrain. Vous pouvez retirer 2 Compteurs Brume de cette carte pour détruire 1 monstre sur le Terrain."
+      },
+      "image": {
+        "id": 43318266
+      }
+    },
+    {
+      "id": 79703905,
+      "set_number": "GLAS-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Cloudian - Altus",
+        "fr": "Nuagien - Altus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. When you Normal Summon this card, place 1 Fog Counter on it for each \"Cloudian\" monster on the field. You can remove 3 Fog Counters from anywhere on the field to discard 1 random card from your opponent's hand.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto, détruisez-la. Lorsque cette carte est Invoquée Normalement, placez 1 Compteur Brume sur elle pour chaque monstre \"Nuagien\" sur le Terrain. Vous pouvez retirer 3 Compteurs Brume du Terrain pour défausser 1 carte au hasard de la main de votre adversaire."
+      },
+      "image": {
+        "id": 79703905
+      }
+    },
+    {
+      "id": 16197610,
+      "set_number": "GLAS-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian - Turbulence",
+        "fr": "Nuagien - Turbulence"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fairy",
+      "level": 4,
+      "atk": 800,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be destroyed by battle. If this card is in face-up Defense Position, destroy it. When you Normal Summon this card, place 1 Fog Counter on it for each \"Cloudian\" monster on the field. You can remove 1 Fog Counter from this card to Special Summon 1 \"Cloudian - Smoke Ball\" from your Deck or from either player's Graveyard.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Si cette carte est en Position de Défense face recto, détruisez-la. Lorsque cette carte est Invoquée Normalement, placez 1 Compteur Brume sur elle pour chaque monstre \"Nuagien\" sur le Terrain. Vous pouvez retirer 1 Compteur Brume de cette carte pour Invoquer Spécialement 1 \"Nuagien - Boule de Fumée\" depuis votre Deck ou un des Cimetières."
+      },
+      "image": {
+        "id": 16197610
+      }
+    },
+    {
+      "id": 61538782,
+      "set_number": "GLAS-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Truckroid",
+        "fr": "Camionroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: Equip the destroyed monster to this card. This card gains ATK equal to the combined ATK of the monsters equipped to it by this effect.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : équipez le monstre détruit à cette carte. Cette carte gagne une ATK égale à la somme des ATK des monstres équipés à elle par cet effet."
+      },
+      "image": {
+        "id": 61538782
+      }
+    },
+    {
+      "id": 98049038,
+      "set_number": "GLAS-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Stealthroid",
+        "fr": "Furtiroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 0,
+      "text": {
+        "en": "If this card attacks, destroy 1 Spell or Trap Card at the end of the Battle Phase if you control another \"roid\" monster.",
+        "fr": "Si cette carte attaque, détruisez 1 Carte Magie ou Piège à la fin de la Battle Phase si vous contrôlez un autre monstre \"roid\"."
+      },
+      "image": {
+        "id": 98049038
+      }
+    },
+    {
+      "id": 984114,
+      "set_number": "GLAS-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Expressroid",
+        "fr": "Expressroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 400,
+      "def": 1600,
+      "text": {
+        "en": "When this card is Summoned: You can target 2 \"roid\" monsters in your GY, except \"Expressroid\"; add those targets to your hand.",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez cibler 2 monstres \"roid\" (\"Expressroid\" exclu) dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 984114
+      }
+    },
+    {
+      "id": 42592719,
+      "set_number": "GLAS-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gladiator Beast Alexander",
+        "fr": "Alexandre, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 600,
+      "text": {
+        "en": "This card cannot be Special Summoned except by the effect of \"Gladiator Beast Dimacari\". If this card was Special Summoned, it is unaffected by the effects of Spell Cards. At the end of the Battle Phase, if this card attacked or was attacked, you can return it to the Deck to Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Alexander\".",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement excepté par l'effet de \"Dimachère, Bête Gladiateur\". Si cette carte a été Invoquée Spécialement, elle n'est pas affectée par les effets de Carte Magie. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Deck pour Invoquer Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck, sauf \"Alexandre, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 42592719
+      }
+    },
+    {
+      "id": 79580323,
+      "set_number": "GLAS-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast Spartacus",
+        "fr": "Spartacus, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 5,
+      "atk": 2200,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Special Summoned except by the effect of \"Gladiator Beast Hoplomus\". When this card is Special Summoned, add 1 \"Gladiator Beast\" Equip Spell Card from your Deck to your hand. At the end of the Battle Phase, if this card attacked or was attacked, you can return it to the Deck to Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Spartacus\".",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement excepté par l'effet de \"Hoplomaque, Bête Gladiateur\". Lorsque cette carte est Invoquée Spécialement, ajoutez dans votre main 1 Carte Magie d'Équipement \"Bête Gladiateur\" depuis votre Deck. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Deck pour Invoquer Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck, sauf \"Spartacus, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 79580323
+      }
+    },
+    {
+      "id": 5975022,
+      "set_number": "GLAS-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast Murmillo",
+        "fr": "Mirmillon, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 800,
+      "def": 400,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a \"Gladiator Beast\" monster: Target 1 face-up monster; destroy that target. At the end of the Battle Phase, if this card attacked or was attacked: You can shuffle it into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Murmillo\".",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", détruisez 1 monstre face recto. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Deck pour Invoquer Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck, sauf \"Mirmillon, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 5975022
+      }
+    },
+    {
+      "id": 41470137,
+      "set_number": "GLAS-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast Bestiari",
+        "fr": "Bestiari, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "If this card is Special Summoned by the effect of a \"Gladiator Beast\" monster: Target 1 Spell/Trap Card on the field; destroy that target. At the end of the Battle Phase, if this card attacked or was attacked: You can shuffle it into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Bestiari\".",
+        "fr": "Si cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\" : ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez la cible. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée : vous pouvez la mélanger dans le Deck ; Invoquez Spécialement 1 monstre \"Bête Gladiateur\" (\"Bestiari, Bête Gladiateur\" exclus) depuis votre Deck."
+      },
+      "image": {
+        "id": 41470137
+      }
+    },
+    {
+      "id": 78868776,
+      "set_number": "GLAS-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast Laquari",
+        "fr": "Laquearius, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of a \"Gladiator Beast\" monster, its original ATK becomes 2100. At the end of the Battle Phase, if this card attacked or was attacked: You can shuffle it into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Laquari\".",
+        "fr": "Si cette carte a été Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", son ATK d'origine devient 2100. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée : vous pouvez la mélanger dans le Deck ; Invoquez Spécialement 1 monstre \"Bête Gladiateur\" (\"Laquearius, Bête Gladiateur\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 78868776
+      }
+    },
+    {
+      "id": 4253484,
+      "set_number": "GLAS-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast Hoplomus",
+        "fr": "Hoplomaque, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 700,
+      "def": 2100,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of a \"Gladiator Beast\" monster, its original DEF becomes 2400. At the end of the Battle Phase, if this card attacked or was attacked: You can shuffle it into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Hoplomus\".",
+        "fr": "Si cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", sa DEF d'origine devient 2400. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Deck pour Invoquer Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck, sauf \"Hoplomaque, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 4253484
+      }
+    },
+    {
+      "id": 31247589,
+      "set_number": "GLAS-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast Dimacari",
+        "fr": "Dimachère, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of a \"Gladiator Beast\" monster, it can attack twice during each Battle Phase. At the end of the Battle Phase, if this card attacked or was attacked, you can return it to the Deck to Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Dimacari\".",
+        "fr": "Si cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", elle peut attaquer deux fois durant chaque Battle Phase. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Deck pour Invoquer Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck, sauf \"Dimachère, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 31247589
+      }
+    },
+    {
+      "id": 77642288,
+      "set_number": "GLAS-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast Secutor",
+        "fr": "Secutor, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "reptile",
+      "level": 4,
+      "atk": 400,
+      "def": 300,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of a \"Gladiator Beast\" monster, then at the end of any Battle Phase in which this card attacked or was attacked: Special Summon 2 \"Gladiator Beast\" monsters from your Deck, except \"Gladiator Beast Secutor\".",
+        "fr": "Si cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\" et si à la fin de la Battle Phase, cette carte a attaqué ou a été attaquée, Invoquez Spécialement 2 monstres \"Bête Gladiateur\" depuis votre Deck, sauf \"Secutor, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 77642288
+      }
+    },
+    {
+      "id": 3030892,
+      "set_number": "GLAS-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Test Ape",
+        "fr": "Singe de Laboratoire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 700,
+      "def": 300,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, you can Special Summon 1 Level 4 or lower \"Gladiator Beast\" monster from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, vous pouvez Invoquer Spécialement 1 monstre \"Bête Gladiateur\" de Niveau 4 ou moins depuis votre Deck."
+      },
+      "image": {
+        "id": 3030892
+      }
+    },
+    {
+      "id": 30525991,
+      "set_number": "GLAS-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Witch Doctor of Sparta",
+        "fr": "Sorcier Spartiate"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 400,
+      "def": 2000,
+      "text": {
+        "en": "Inflict 500 damage to your opponent each time a monster(s) is Special Summoned from either player's Deck.",
+        "fr": "Infligez 500 points de dommages aux Life Points de votre adversaire à chaque fois qu'un (ou plusieurs) monstre(s) est (sont) Invoqué(s) Spécialement depuis un des Decks."
+      },
+      "image": {
+        "id": 30525991
+      }
+    },
+    {
+      "id": 76520646,
+      "set_number": "GLAS-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Infinity Dark",
+        "fr": "Ombre de l'Infini"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it be treated as an Effect Monster with this effect:\n● When this card declares an attack, you can change the battle position of 1 face-up monster your opponent controls.",
+        "fr": "Cette carte est traitée comme un Monstre Normal lorsqu'elle est face recto sur le Terrain ou se trouve dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour la transformer en Monstre à Effet avec l'effet suivant :\n ● Lorsque vous déclarez une attaque avec cette carte, vous pouvez changer la position de combat d'1 monstre face recto contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 76520646
+      }
+    },
+    {
+      "id": 3918345,
+      "set_number": "GLAS-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Reflect Slime",
+        "fr": "Slime Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 700,
+      "def": 1200,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it be treated as an Effect Monster with this effect:\n● Your opponent takes all Battle Damage that you would have taken from a battle involving this card.",
+        "fr": "Cette carte est traitée comme un Monstre Normal lorsqu'elle est face recto sur le Terrain ou se trouve dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour la transformer en Monstre à Effet avec l'effet suivant :\n ● Votre adversaire reçoit tous les dommages de combat que vous auriez reçus à l'issue d'un combat impliquant cette carte."
+      },
+      "image": {
+        "id": 3918345
+      }
+    },
+    {
+      "id": 39303359,
+      "set_number": "GLAS-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Gear Knight",
+        "fr": "Chevalier Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 500,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 39303359
+      }
+    },
+    {
+      "id": 66707058,
+      "set_number": "GLAS-EN030",
+      "rarity": "rare",
+      "name": {
+        "en": "Goblin Black Ops",
+        "fr": "Unité Gobeline d'Assassins"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "This card can attack your opponent directly. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. This card's battle position cannot be changed until the end of your next turn, except with a card effect.",
+        "fr": "Cette carte peut attaquer directement votre adversaire. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase. La position de combat de cette carte ne peut pas être changée jusqu'à la fin de votre prochain tour, excepté par l'effet d'une carte."
+      },
+      "image": {
+        "id": 66707058
+      }
+    },
+    {
+      "id": 2196767,
+      "set_number": "GLAS-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Gambler of Legend",
+        "fr": "Joueur Légendaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 500,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn, you can toss a coin 3 times and apply the appropriate effect: ● 3 Heads: Destroy all monsters your opponent controls. ● 2 Heads: Discard 1 random card from your opponent's hand. ● 1 Head: Destroy 1 card you control. ● 3 Tails: Discard your entire hand.",
+        "fr": "Une fois par tour, vous pouvez lancer une pièce 3 fois et appliquer les effets suivants :\n ●3 \"face\" : Détruisez tous les monstres contrôlés par votre adversaire.\n ●2 \"face\" : Défaussez 1 carte au hasard de la main de votre adversaire.\n ●1 \"face\" : Détruisez 1 carte que vous contrôlez.\n ●3 \"pile\" : Défaussez toutes les cartes de votre main."
+      },
+      "image": {
+        "id": 2196767
+      }
+    },
+    {
+      "id": 38280762,
+      "set_number": "GLAS-EN032",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Enishi, Shien's Chancellor",
+        "fr": "Enishi, Chancelier de Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 2 \"Six Samurai\" monsters from your GY. Once per turn: You can target 1 face-up monster; destroy that target. This card cannot attack the turn this effect is activated.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 2 monstres \"Six Samouraïs\" depuis votre Cimetière. Une fois par tour : vous pouvez cibler 1 monstre face recto ; détruisez la cible. Cette carte ne peut pas attaquer le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 38280762
+      }
+    },
+    {
+      "id": 65685470,
+      "set_number": "GLAS-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit of the Six Samurai",
+        "fr": "Esprit des Six Samouraïs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 face-up \"Six Samurai\" monster you control; equip this card to that target, OR: Unequip this card and Special Summon it in face-up Attack Position. While equipped by this effect, the equipped monster gains 500 ATK and DEF. If the equipped monster destroys an opponent's monster by battle: Draw 1 card. (A monster can only be equipped with 1 Union Monster at a time. If the equipped monster would be destroyed, destroy this card instead.)",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre \"Six Samouraïs\" face recto que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement en Position d'Attaque face recto. Tant qu'elle est équipée par cet effet, le monstre équipé gagne 500 ATK/DEF. Si le monstre équipé détruit un monstre de votre adversaire au combat : piochez 1 carte. (Un monstre ne peut être équipé qu'avec 1 Monstre Union à la fois. Si le monstre équipé va être détruit, détruisez cette carte à la place.)"
+      },
+      "image": {
+        "id": 65685470
+      }
+    },
+    {
+      "id": 91070115,
+      "set_number": "GLAS-EN034",
+      "rarity": "rare",
+      "name": {
+        "en": "Alien Telepath",
+        "fr": "Alien Télékinésique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn, you can remove 1 A-Counter from an opponent's monster to destroy 1 Spell or Trap Card. (If a monster with an A-Counter battles an \"Alien\" monster, it loses 300 ATK and DEF for each A-Counter during damage calculation only.)",
+        "fr": "Une fois par tour, vous pouvez retirer 1 Compteur-A d'un monstre adverse pour détruire 1 Carte Magie ou Piège. (Si un monstre avec un Compteur-A combat un monstre qui inclut \"Alien\" dans son nom de carte, diminuez son ATK et sa DEF de 300 points pour chaque Compteur-A, durant le calcul des dommages uniquement.)"
+      },
+      "image": {
+        "id": 91070115
+      }
+    },
+    {
+      "id": 38468214,
+      "set_number": "GLAS-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Alien Hypno",
+        "fr": "Alien Hypnotique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1600,
+      "def": 700,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is face-up on the field, you can Normal Summon it to have it be treated as an Effect Monster with this effect:\n● During your Main Phase, you can select 1 monster your opponent controls with an A-Counter(s), and take control of it while this card is on the field. During each of your End Phases, remove 1 A-Counter from each controlled monster. If all A-Counters are removed from one of these monsters, destroy it.",
+        "fr": "Cette carte est traitée comme un Monstre Normal lorsqu'elle est face recto sur le Terrain ou se trouve dans le Cimetière. Tant que cette carte est face recto sur le Terrain, vous pouvez l'Invoquer Normalement pour la transformer en Monstre à Effet avec l'effet suivant :\n ● Durant votre Main Phase, vous pouvez sélectionner 1 monstre contrôlé par votre adversaire avec un ou plusieurs Compteurs-A et en prendre le contrôle tant que cette carte est sur le Terrain. Durant chacune de vos End Phases, retirez 1 Compteur-A de chaque monstre contrôlé de cette façon. Si tous les Compteurs-A sont retirés d'un monstre, détruisez-le."
+      },
+      "image": {
+        "id": 38468214
+      }
+    },
+    {
+      "id": 17032740,
+      "set_number": "GLAS-EN036",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Chaos Neos",
+        "fr": "Néos Chaos, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89943723,
+        43237273,
+        17732278
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 9,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "\"Elemental HERO Neos\" + \"Neo-Spacian Dark Panther\" + \"Neo-Spacian Glow Moss\"\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) Once per turn, during the End Phase: Shuffle this card into the Extra Deck, and if you do, Set all face-up monsters on the field. Once per turn, during your Main Phase 1: You can toss a coin 3 times.\n● 3 Heads: Destroy all monsters your opponent controls.\n● 2 Heads: For the rest of this turn, the effects of all face-up monsters your opponent controls are negated.\n● 1 Head: Return all monsters you control to the hand.",
+        "fr": "\"Néos, HÉROS Élémentaire\" + \"Panthère Noire Néo-Spacien\" + \"Limon Luminescent Néo-Spacien\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en mélangeant les cartes ci-dessus que vous contrôlez dans le Deck. (N'utilisez pas \"Polymérisation\".) Une fois par tour, durant la End Phase : mélangez cette carte dans l'Extra Deck, et si vous le faites, Posez tous les monstres face recto sur le Terrain. Une fois par tour, durant votre Main Phase 1 : vous pouvez lancer une pièce 3 fois.\n●3 faces : Détruisez tous les monstres contrôlés par votre adversaire.\n●2 faces : Le reste de ce tour, les effets de tous les monstres face recto contrôlés par votre adversaire sont annulés.\n●1 face : Renvoyez tous les monstres que vous contrôlez à la main."
+      },
+      "image": {
+        "id": 17032740
+      }
+    },
+    {
+      "id": 60493189,
+      "set_number": "GLAS-EN037",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Plasma Vice",
+        "fr": "Anti Plasma, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        20721928,
+        59793705
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2600,
+      "def": 2300,
+      "text": {
+        "en": "\"Elemental HERO Sparkman\" + \"Elemental HERO Bladedge\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. If this card attacks a Defense Position monster, inflict piercing Battle Damage to your opponent. You can discard 1 card to target 1 Attack Position monster your opponent controls; destroy that target.",
+        "fr": "\"Sparkman, HÉROS Élémentaire\" + \"Tranchant, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Vous pouvez défausser 1 carte, puis ciblez 1 monstre en Position d'Attaque contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 60493189
+      }
+    },
+    {
+      "id": 22160245,
+      "set_number": "GLAS-EN038",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Evil HERO Inferno Wing",
+        "fr": "Aile Infernale, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844576,
+        58932615
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Burstinatrix\"\nMust be Special Summoned with \"Dark Fusion\" and cannot be Special Summoned by other ways. If this card attacks a Defense Position monster, inflict piercing Battle Damage to your opponent. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to either the ATK or DEF (whichever is higher) of the destroyed monster in the Graveyard.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK ou DEF d'origine (la plus haute valeur) du monstre dans le Cimetière."
+      },
+      "image": {
+        "id": 22160245
+      }
+    },
+    {
+      "id": 21947653,
+      "set_number": "GLAS-EN039",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Evil HERO Lightning Golem",
+        "fr": "Golem Foudroyant, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        20721928,
+        84327329
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Elemental HERO Sparkman\" + \"Elemental HERO Clayman\"\nMust be Special Summoned with \"Dark Fusion\" and cannot be Special Summoned by other ways. Once per turn: You can target 1 monster on the field; destroy that target.",
+        "fr": "\"Sparkman, HÉROS Élémentaire\" + \"Clayman, HÉROS Élémentaire\"\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". Une fois par tour : vous pouvez cibler 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 21947653
+      }
+    },
+    {
+      "id": 58332301,
+      "set_number": "GLAS-EN040",
+      "rarity": "rare",
+      "name": {
+        "en": "Evil HERO Dark Gaia",
+        "fr": "Gaia Sombre, HÉROS du Mal"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 8,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "1 Fiend-Type monster + 1 Rock-Type monster\nMust be Special Summoned with \"Dark Fusion\" and cannot be Special Summoned by other ways. The original ATK of this card is equal to the combined original ATK of the Fusion Material Monsters used to Fusion Summon it. When this card declares an attack: You can change all Defense Position monsters your opponent controls to face-up Attack Position. (Flip Effects are not activated at this time.)",
+        "fr": "1 monstre Démon + 1 monstre Rocher\nUniquement Invocable Spécialement avec \"Fusion des Ténèbres\". L'ATK d'origine de cette carte devient la somme des ATK d'origine des Matériels utilisés pour son Invocation Fusion. Lorsque cette carte déclare une attaque : vous pouvez changer tous les monstres en Position de Défense contrôlés par votre adversaire en Position d'Attaque face recto. (Les effets Flip ne sont pas activés à ce moment.)"
+      },
+      "image": {
+        "id": 58332301
+      }
+    },
+    {
+      "id": 3897065,
+      "set_number": "GLAS-EN041",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Super Vehicroid - Stealth Union",
+        "fr": "Super Véhicroid - Alliance Furtive"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        61538782,
+        984114,
+        71218746,
+        98049038
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 9,
+      "atk": 3600,
+      "def": 3000,
+      "text": {
+        "en": "\"Truckroid\" + \"Expressroid\" + \"Drillroid\" + \"Stealthroid\"\nOnce per turn: You can target 1 face-up non-Machine monster on the field; equip that target to this card. While equipped with a monster by this effect, this card can attack all monsters your opponent controls, once each. If this card attacks, its original ATK is halved. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "\"Camionroid\" + \"Expressroid\" + \"Drillroid\" + \"Furtiroid\"\nUne fois par tour : vous pouvez cibler 1 monstre non-Machine face recto sur le Terrain ; équipez la cible à cette carte. Tant qu'elle est équipée avec un monstre par cet effet, cette carte peut attaquer une fois tous les monstres contrôlés par votre adversaire. Si cette carte attaque, son ATK d'origine est divisée par deux. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 3897065
+      }
+    },
+    {
+      "id": 64463828,
+      "set_number": "GLAS-EN042",
+      "rarity": "common",
+      "name": {
+        "en": "Superalloy Beast Raptinus",
+        "fr": "Raptinus la Bête Adamantium"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2200,
+      "def": 2200,
+      "text": {
+        "en": "1 Gemini Monster + 1 Gemini Monster\nAll Gemini Monsters on the field are treated as Effect Monsters, and gain their effects.",
+        "fr": "1 monstre Gémeaux + 1 monstre Gémeaux\nTous les monstres Gémeaux sur le Terrain sont traités comme des Monstres à Effet et gagnent leurs effets."
+      },
+      "image": {
+        "id": 64463828
+      }
+    },
+    {
+      "id": 90957527,
+      "set_number": "GLAS-EN043",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast Gaiodiaz",
+        "fr": "Gaiodiaz, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dinosaur",
+      "level": 7,
+      "atk": 2600,
+      "def": 1500,
+      "text": {
+        "en": "\"Gladiator Beast Spartacus\" + 1 \"Gladiator Beast\" monster\nThis card can only be Special Summoned from your Extra Deck, by returning the above cards you control to the Deck. (You do not use \"Polymerization\".) When this card destroys a monster by battle and sends it to the Graveyard, inflict damage to your opponent equal to the DEF of the destroyed monster. At the end of the Battle Phase, if this card attacked or was attacked, you can return it to the Extra Deck to Special Summon 2 \"Gladiator Beast\" monsters from your Deck, except \"Gladiator Beast Spartacus\".",
+        "fr": "1 \"Spartacus, Bête Gladiateur\" + 1 monstre \"Bête Gladiateur\"\nCette carte ne peut être Invoquée Spécialement depuis votre Extra Deck qu'en renvoyant les cartes ci-dessus que vous contrôlez dans leur Deck. (N'utilisez pas la carte \"Polymérisation\"). Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière, infligez aux Life Points de votre adversaire des dommages égaux à la DEF du monstre détruit. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Extra Deck pour Invoquer Spécialement 2 monstres \"Bête Gladiateur\" depuis votre Deck, sauf \"Spartacus, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 90957527
+      }
+    },
+    {
+      "id": 27346636,
+      "set_number": "GLAS-EN044",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gladiator Beast Heraklinos",
+        "fr": "Heraklinos, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast_warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 2800,
+      "text": {
+        "en": "\"Gladiator Beast Laquari\" + 2 \"Gladiator Beast\" monsters\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) During either player's turn, when a Spell/Trap Card is activated: You can discard 1 card; negate the activation and destroy it. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "\"Laquearius, Bête Gladiateur\" + 2 monstres \"Bête Gladiateur\"\nCette carte ne peut être Invoquée Spécialement depuis votre Extra Deck qu'en renvoyant les cartes ci-dessus que vous contrôlez au Deck (n'utilisez pas la carte \"Polymérisation\"). Vous pouvez défausser 1 carte depuis votre main pour annuler l'activation d'une Carte Magie ou Piège et la détruire. Vous pouvez utiliser cet effet durant le tour de n'importe quel joueur."
+      },
+      "image": {
+        "id": 27346636
+      }
+    },
+    {
+      "id": 69270537,
+      "set_number": "GLAS-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Contact Out",
+        "fr": "Hors Contact"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Return 1 \"Neos\" Fusion Monster you control to the Extra Deck. If all the Fusion Material Monsters listed on that Fusion Monster are in your Deck, you can Special Summon them.",
+        "fr": "Renvoyez 1 Monstre Fusion \"Néos\" que vous contrôlez dans le Extra Deck. Si tous les Monstres-Matériels de Fusion qui sont listés sur ce Monstre Fusion sont dans votre Deck, vous pouvez les Invoquer Spécialement."
+      },
+      "image": {
+        "id": 69270537
+      }
+    },
+    {
+      "id": 96765646,
+      "set_number": "GLAS-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Swing of Memories",
+        "fr": "Balançoire des Souvenirs"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Normal Monster in your GY; Special Summon it, but destroy it during the End Phase of this turn.",
+        "fr": "Ciblez 1 Monstre Normal dans votre Cimetière ; Invoquez-le Spécialement, mais détruisez-le durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 96765646
+      }
+    },
+    {
+      "id": 94820406,
+      "set_number": "GLAS-EN047",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Fusion",
+        "fr": "Fusion des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fiend Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material. Your opponent cannot target it with card effects this turn.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion Démon depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion. Ce tour, votre adversaire ne peut pas le cibler avec des effets de carte."
+      },
+      "image": {
+        "id": 94820406
+      }
+    },
+    {
+      "id": 19980975,
+      "set_number": "GLAS-EN048",
+      "rarity": "rare",
+      "name": {
+        "en": "Diamond-Dust Cyclone",
+        "fr": "Cyclone de Diamant"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Select 1 monster with 4 or more Fog Counters. Destroy it and then draw 1 card for every 4 Fog Counters that were on it.",
+        "fr": "Sélectionnez 1 monstre avec 4 Compteurs Brume ou plus sur lui. Détruisez-le puis piochez 1 carte pour chaque 4 Compteurs Brume qui étaient sur lui."
+      },
+      "image": {
+        "id": 19980975
+      }
+    },
+    {
+      "id": 55375684,
+      "set_number": "GLAS-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Summon Cloud",
+        "fr": "Invocation de Nuage"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during your Main Phase, if you don't control any monsters, you can Special Summon 1 Level 4 or lower \"Cloudian\" monster from your hand or from either player's Graveyard. If you Special Summon a monster from the Graveyard with this effect, destroy this card.",
+        "fr": "Une fois par tour, durant votre Main Phase, si vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement 1 monstre \"Nuagien\" de Niveau 4 ou moins depuis votre main ou un des Cimetières. Si vous Invoquez Spécialement un monstre depuis le Cimetière avec cet effet, détruisez cette carte."
+      },
+      "image": {
+        "id": 55375684
+      }
+    },
+    {
+      "id": 82760689,
+      "set_number": "GLAS-EN050",
+      "rarity": "common",
+      "name": {
+        "en": "Lucky Cloud",
+        "fr": "Nuage de Chance"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "During the End Phase, if you Summoned 2 or more \"Cloudian\" monsters with the same name this turn, draw 2 cards.",
+        "fr": "Durant la End Phase, si vous avez Invoqué 2 monstres \"Nuagien\" ou plus avec le même nom ce tour, piochez 2 cartes."
+      },
+      "image": {
+        "id": 82760689
+      }
+    },
+    {
+      "id": 63741331,
+      "set_number": "GLAS-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "Fog Control",
+        "fr": "Contrôle de Brume"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Tribute 1 face-up \"Cloudian\" monster you control. Place 3 Fog Counters on 1 face-up monster.",
+        "fr": "Sacrifiez 1 monstre \"Nuagien\" face recto que vous contrôlez. Placez 3 Compteurs Brume sur 1 monstre face recto."
+      },
+      "image": {
+        "id": 63741331
+      }
+    },
+    {
+      "id": 90135989,
+      "set_number": "GLAS-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Cloudian Squall",
+        "fr": "Bourrasque Nuagien"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During each of your Standby Phases, place 1 Fog Counter on every face-up monster.",
+        "fr": "Durant chacune de vos Standby Phases, placez 1 Compteur Brume sur chaque monstre face recto."
+      },
+      "image": {
+        "id": 90135989
+      }
+    },
+    {
+      "id": 26120084,
+      "set_number": "GLAS-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Super Double Summon",
+        "fr": "Super Double Invocation"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Select 1 Gemini monster you control and Normal Summon it. During the End Phase of this turn, return it to your hand.",
+        "fr": "Sélectionnez 1 monstre Gémeaux que vous contrôlez et Invoquez-le Normalement. Durant la End Phase de ce tour, renvoyez-le dans votre main."
+      },
+      "image": {
+        "id": 26120084
+      }
+    },
+    {
+      "id": 52518793,
+      "set_number": "GLAS-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "Colosseum - Cage of the Gladiator Beasts",
+        "fr": "Colisée - Cage des Bêtes Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Place 1 Counter on this card each time a monster is Special Summoned from either player's Deck. All \"Gladiator Beast\" monsters gain 100 ATK and DEF for each of these counters on this card. If this card would be destroyed by a card effect, you can discard 1 \"Colosseum - Cage of the Gladiator Beasts\" to prevent this card from being destroyed.",
+        "fr": "Placez 1 Compteur sur cette carte à chaque fois qu'un monstre est Invoqué Spécialement depuis l'un des Decks. Tous les monstres \"Bête Gladiateur\" gagnent 100 points d'ATK et de DEF pour chaque compteur sur cette carte. Si cette carte doit être détruite par l'effet d'une carte, vous pouvez défausser 1 \"Colisée - Cage des Bêtes Gladiateurs\" pour empêcher cette carte d'être détruite."
+      },
+      "image": {
+        "id": 52518793
+      }
+    },
+    {
+      "id": 99013397,
+      "set_number": "GLAS-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast's Battle Halberd",
+        "fr": "Hallebarde de Combat des Bêtes Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Gladiator Beast\" monster. When it attacks, destroy 1 Spell or Trap Card at the end of the Damage Step. When the equipped monster is returned from your side of the field to the Deck and this card is sent to the Graveyard, return this card to your hand.",
+        "fr": "Équipable uniquement sur un monstre \"Bête Gladiateur\". Lorsqu'il attaque, détruisez 1 Carte Magie ou Piège à la fin du Damage Step. Lorsque le monstre équipé est renvoyé depuis votre Terrain au Deck et que cette carte est envoyée au Cimetière, renvoyez cette carte dans votre main."
+      },
+      "image": {
+        "id": 99013397
+      }
+    },
+    {
+      "id": 25407406,
+      "set_number": "GLAS-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator Beast's Battle Gladius",
+        "fr": "Glaive de Combat des Bêtes Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Gladiator Beast\" monster. It gains 300 ATK. When the equipped monster is returned from your side of the field to the Deck and this card is sent to the Graveyard, return this card to your hand.",
+        "fr": "Équipable uniquement sur un monstre \"Bête Gladiateur\". Il gagne 300 points d'ATK. Lorsque le monstre équipé est renvoyé depuis votre Terrain au Deck et que cette carte est envoyée au Cimetière, renvoyez cette carte dans votre main."
+      },
+      "image": {
+        "id": 25407406
+      }
+    },
+    {
+      "id": 52496105,
+      "set_number": "GLAS-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast's Battle Manica",
+        "fr": "Manica de Combat des Bêtes Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Gladiator Beast\" monster. It cannot be destroyed by battle (Damage calculation is applied normally). When the equipped monster is returned from your side of the field to the Deck and this card is sent to the Graveyard, return this card to your hand.",
+        "fr": "Équipable uniquement sur un monstre \"Bête Gladiateur\". Il ne peut pas être détruit au combat (le calcul des dommages s'applique normalement). Lorsque le monstre équipé est renvoyé depuis votre Terrain au Deck et que cette carte est envoyée au Cimetière, renvoyez cette carte dans votre main."
+      },
+      "image": {
+        "id": 52496105
+      }
+    },
+    {
+      "id": 98891840,
+      "set_number": "GLAS-EN058",
+      "rarity": "rare",
+      "name": {
+        "en": "Gladiator Beast's Respite",
+        "fr": "Le Repos des Bêtes Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle 2 \"Gladiator Beast\" cards from your hand into the Deck, then draw 3 cards.",
+        "fr": "Mélangez 2 cartes \"Bête Gladiateur\" depuis votre main dans le Deck, puis piochez 3 cartes."
+      },
+      "image": {
+        "id": 98891840
+      }
+    },
+    {
+      "id": 24285858,
+      "set_number": "GLAS-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Gladiator's Return",
+        "fr": "Le Retour des Gladiateurs"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 3 \"Gladiator Beast\" cards in your Graveyard; shuffle all 3 targets into the Deck, then draw 1 card.",
+        "fr": "Ciblez 3 cartes \"Bête Gladiateur\" dans votre Cimetière ; mélangez les 3 cibles dans le Deck, puis piochez 1 carte."
+      },
+      "image": {
+        "id": 24285858
+      }
+    },
+    {
+      "id": 51670553,
+      "set_number": "GLAS-EN060",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Devouring Bamboo Sword",
+        "fr": "Épée de Bambou Dévoreuse d'Esprit"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Select 1 monster equipped with a \"Bamboo Sword\" Equip Spell Card. If it inflicts Battle Damage to your opponent while equipped with a \"Bamboo Sword\" card, they skip their next Draw Phase. Destroy this card during your second Standby Phase after activation.",
+        "fr": "Sélectionnez 1 monstre équipé avec la Carte Magie d'Équipement \"Épée de Bambou\". Si ce monstre inflige des dommages de combat à votre adversaire alors qu'il est équipé de la carte \"Épée de Bambou\", votre adversaire passe sa prochaine Draw Phase. Détruisez cette carte durant votre seconde Standby Phase après son activation."
+      },
+      "image": {
+        "id": 51670553
+      }
+    },
+    {
+      "id": 27178262,
+      "set_number": "GLAS-EN061",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cunning of the Six Samurai",
+        "fr": "Ruse des Six Samouraïs"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Send 1 face-up \"Six Samurai\" monster you control to the Graveyard, then target 1 \"Six Samurai\" monster in either player's Graveyard; Special Summon that target.",
+        "fr": "Envoyez 1 monstre \"Six Samouraïs\" face recto que vous contrôlez au Cimetière, puis ciblez 1 monstre \"Six Samouraïs\" dans l'un des Cimetières ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 27178262
+      }
+    },
+    {
+      "id": 64163367,
+      "set_number": "GLAS-EN062",
+      "rarity": "common",
+      "name": {
+        "en": "\"A\" Cell Incubator",
+        "fr": "Incubateur de Cellules \"A\""
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time an A-Counter(s) is removed from play by a card effect, place 1 A-Counter on this card. When this card is destroyed, distribute the A-Counters on this card among face-up monsters.",
+        "fr": "Chaque fois qu'un Compteur-A est retiré du jeu par l'effet d'une carte, placez 1 Compteur-A sur cette carte. Lorsque cette carte est détruite, distribuez les Compteurs-A de cette carte entre les monstres face recto."
+      },
+      "image": {
+        "id": 64163367
+      }
+    },
+    {
+      "id": 23282832,
+      "set_number": "GLAS-EN063",
+      "rarity": "common",
+      "name": {
+        "en": "Over Limit",
+        "fr": "Limite Dépassée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay 500 Life Points. Special Summon from both players' Graveyards as many Normal Monsters as possible with 1000 or less ATK that were destroyed by battle this turn.",
+        "fr": "Payez 500 Life Points. Invoquez Spécialement depuis le Cimetière de chaque joueur autant de Monstres Normaux que possible avec une ATK de 1000 points ou moins qui ont été détruits au combat ce tour."
+      },
+      "image": {
+        "id": 23282832
+      }
+    },
+    {
+      "id": 60306104,
+      "set_number": "GLAS-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "No Entry!!",
+        "fr": "Entrée Interdite !"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Change all Attack Position monsters to Defense Position.",
+        "fr": "Changez tous les monstres en Position d'Attaque en Position de Défense."
+      },
+      "image": {
+        "id": 60306104
+      }
+    },
+    {
+      "id": 18158397,
+      "set_number": "GLAS-EN065",
+      "rarity": "common",
+      "name": {
+        "en": "Natural Disaster",
+        "fr": "Désastre Naturel"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Inflict 500 damage to your opponent each time a card(s) they control is destroyed and sent to the Graveyard by the effect of a \"Cloudian\" monster.",
+        "fr": "Infligez 500 points de dommage à votre adversaire chaque fois qu'une carte qu'il contrôle est détruite puis envoyée au Cimetière par l'effet d'un monstre \"Nuagien\"."
+      },
+      "image": {
+        "id": 18158397
+      }
+    },
+    {
+      "id": 45653036,
+      "set_number": "GLAS-EN066",
+      "rarity": "common",
+      "name": {
+        "en": "Rain Storm",
+        "fr": "Pluie Diluvienne"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 \"Cloudian\" monster you control. Reduce that monster's ATK by 1000 or 2000 points, and apply the appropriate effect:\n● 1000 points: Destroy 1 Spell or Trap Card your opponent controls.\n● 2000 points: Destroy 2 cards your opponent controls.",
+        "fr": "Sélectionnez 1 monstre \"Nuagien\" que vous contrôlez. Réduisez l'ATK de ce monstre de 1000 ou 2000 points puis appliquez l'effet approprié :\n ●1000 points : Détruisez 1 Carte Magie ou Piège contrôlée par votre adversaire.\n ●2000 points : Détruisez 2 cartes contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 45653036
+      }
+    },
+    {
+      "id": 90557975,
+      "set_number": "GLAS-EN067",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Updraft",
+        "fr": "Courant Ascendant"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Remove all Fog Counters from the field. Inflict 300 damage to your opponent for each Fog Counter you removed.",
+        "fr": "Retirez tous les Compteurs Brume du Terrain. Infligez 300 points de dommage à votre adversaire pour chaque Compteur Brume que vous avez retiré."
+      },
+      "image": {
+        "id": 90557975
+      }
+    },
+    {
+      "id": 26956670,
+      "set_number": "GLAS-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "Release from Stone",
+        "fr": "Libération de Fossile"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Select 1 of your removed from play Rock-Type monsters, and Special Summon it. When this card is removed from the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Sélectionnez 1 de vos monstres de Type Rocher retiré du jeu puis Invoquez-le Spécialement. Lorsque cette carte est retirée du Terrain, détruisez ce monstre. Lorsque ce monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 26956670
+      }
+    },
+    {
+      "id": 53341729,
+      "set_number": "GLAS-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Light-Imprisoning Mirror",
+        "fr": "Miroir Absorbant de Lumière"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all LIGHT monster effects activated on the field or in the Graveyard.",
+        "fr": "Annulez tous les effets de monstre LUMIÈRE activés sur le Terrain ou dans le Cimetière."
+      },
+      "image": {
+        "id": 53341729
+      }
+    },
+    {
+      "id": 99735427,
+      "set_number": "GLAS-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Shadow-Imprisoning Mirror",
+        "fr": "Miroir Absorbant des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all DARK monster effects activated on the field or in the Graveyard.",
+        "fr": "Annulez tous les effets de monstre TÉNÈBRES activés sur le Terrain ou dans le Cimetière."
+      },
+      "image": {
+        "id": 99735427
+      }
+    },
+    {
+      "id": 26834022,
+      "set_number": "GLAS-EN071",
+      "rarity": "common",
+      "name": {
+        "en": "Disarm",
+        "fr": "Désarmer"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Return 1 \"Gladiator Beast\" card from your hand to the Deck, and negate the activation and effect of a Spell Card, and destroy it.",
+        "fr": "Renvoyez 1 carte \"Bête Gladiateur\" depuis votre main dans votre Deck, annulez l'activation et l'effet d'une Carte Magie puis détruisez-la."
+      },
+      "image": {
+        "id": 26834022
+      }
+    },
+    {
+      "id": 52228131,
+      "set_number": "GLAS-EN072",
+      "rarity": "common",
+      "name": {
+        "en": "Parry",
+        "fr": "Parer"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Return 1 \"Gladiator Beast\" card from your hand to the Deck, and negate the activation and effect of a Trap Card, and destroy it.",
+        "fr": "Renvoyez 1 carte \"Bête Gladiateur\" depuis votre main dans votre Deck, annulez l'activation et l'effet d'une Carte Piège puis détruisez-la."
+      },
+      "image": {
+        "id": 52228131
+      }
+    },
+    {
+      "id": 84613836,
+      "set_number": "GLAS-EN073",
+      "rarity": "common",
+      "name": {
+        "en": "Swiftstrike Armor",
+        "fr": "Armure de Rapidité Divine"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Draw Phase, each time you draw a \"Six Samurai\" Monster Card(s): You can reveal it; Special Summon it.",
+        "fr": "Durant votre Draw Phase, si vous piochez une Carte Monstre \"Six Samouraïs\", vous pouvez l'Invoquer Spécialement."
+      },
+      "image": {
+        "id": 84613836
+      }
+    },
+    {
+      "id": 21007444,
+      "set_number": "GLAS-EN074",
+      "rarity": "common",
+      "name": {
+        "en": "Double-Edged Sword Technique",
+        "fr": "Technique de la Double Lame"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 \"Six Samurai\" monsters in your GY; Special Summon those targets in Attack Position. During the End Phase of this turn, destroy them, and if you do, take damage equal to those destroyed monsters' ATK.",
+        "fr": "Ciblez 2 monstres \"Six Samouraïs\" dans votre Cimetière ; Invoquez Spécialement ces cibles en Position d'Attaque. Durant la End Phase de ce tour, détruisez-les, et si vous le faites, recevez des dommages égaux à l'ATK de ces monstres détruits."
+      },
+      "image": {
+        "id": 21007444
+      }
+    },
+    {
+      "id": 57006589,
+      "set_number": "GLAS-EN075",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Energy-Absorbing Monolith",
+        "fr": "Monolithe Absorbant d'Énergie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Chain this card to an opponent's card effect that would inflict damage to you. That damage is negated, and you gain Life Points equal to the amount you would have taken.",
+        "fr": "Placez cette carte dans une Chaîne à la suite de l'effet d'une carte de votre adversaire qui doit vous infliger des dommages. Ces derniers sont annulés et vous gagnez des Life Points équivalents aux dommages de combat que vous auriez dû recevoir."
+      },
+      "image": {
+        "id": 57006589
+      }
+    },
+    {
+      "id": 84491298,
+      "set_number": "GLAS-EN076",
+      "rarity": "rare",
+      "name": {
+        "en": "Cell Explosion Virus",
+        "fr": "Virus à Cellules Explosives"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when an opponent's monster with an A-Counter declares an attack. Destroy all Attack Position monsters your opponent controls.",
+        "fr": "Activable uniquement lorsqu'un monstre de votre adversaire avec un ou plusieurs Compteur-A déclare une attaque. Détruisez tous les monstres en Position d'Attaque contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 84491298
+      }
+    },
+    {
+      "id": 20985997,
+      "set_number": "GLAS-EN077",
+      "rarity": "common",
+      "name": {
+        "en": "Detonator Circle \"A\"",
+        "fr": "Cercle de Détonation \"A\""
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Destroy 1 face-up monster with an A-Counter(s), and then inflict 1000 damage to each player.",
+        "fr": "Détruisez 1 monstre face recto avec un ou plusieurs Compteurs-A puis infligez 1000 points de dommages à chaque joueur."
+      },
+      "image": {
+        "id": 20985997
+      }
+    },
+    {
+      "id": 57384901,
+      "set_number": "GLAS-EN078",
+      "rarity": "common",
+      "name": {
+        "en": "Interdimensional Warp",
+        "fr": "Trou Interdimensionnel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select a monster you control and a monster with an A-Counter(s) your opponent controls. Switch control of those monsters.",
+        "fr": "Sélectionnez un monstre que vous contrôlez et un monstre avec un ou plusieurs Compteurs-A contrôlé par votre adversaire. Échangez le contrôle de ces monstres."
+      },
+      "image": {
+        "id": 57384901
+      }
+    },
+    {
+      "id": 83778600,
+      "set_number": "GLAS-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Foolish Revival",
+        "fr": "Résurrection Absurde"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 monster from your opponent's Graveyard, and Special Summon it in face-up Defense Position on your opponent's side of the field.",
+        "fr": "Sélectionnez 1 monstre du Cimetière de votre adversaire et Invoquez-le Spécialement en Position de Défense face recto sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 83778600
+      }
+    },
+    {
+      "id": 19763315,
+      "set_number": "GLAS-EN080",
+      "rarity": "common",
+      "name": {
+        "en": "An Unfortunate Report",
+        "fr": "Compte-Rendu Regrettable"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Your opponent conducts their next Battle Phase twice.",
+        "fr": "Votre adversaire peut mener sa prochaine Battle Phase deux fois."
+      },
+      "image": {
+        "id": 19763315
+      }
+    },
+    {
+      "id": 65984457,
+      "set_number": "GLAS-EN081",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gladiator Beast Torax",
+        "fr": "Thraces, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 1400,
+      "def": 400,
+      "text": {
+        "en": "If this card was Special Summoned by the effect of a \"Gladiator Beast\" monster, at the end of any Battle Phase that this card attacked or was attacked, you can return it to the Deck to draw 1 card.",
+        "fr": "Si cette carte a été Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", et si à la fin de la Battle Phase cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer dans le Deck pour piocher 1 carte."
+      },
+      "image": {
+        "id": 65984457
+      }
+    },
+    {
+      "id": 92373006,
+      "set_number": "GLAS-EN082",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Test Tiger",
+        "fr": "Tigre de Laboratoire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 600,
+      "def": 300,
+      "text": {
+        "en": "If you control a face-up \"Gladiator Beast\" monster, you can Special Summon this card (from your hand). You can Tribute this card to target 1 face-up \"Gladiator Beast\" monster you control; shuffle that target into the Deck, then Special Summon 1 \"Gladiator Beast\" from your Deck, and treat it as if it was Special Summoned by the effect of a \"Gladiator Beast\" monster.",
+        "fr": "Si vous contrôlez un monstre \"Bête Gladiateur\" face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous pouvez Sacrifier cette carte pour cibler 1 monstre \"Bête Gladiateur\" face recto que vous contrôlez ; mélangez la cible dans le Deck, puis Invoquez Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck et traitez-le comme Invoqué Spécialement par l'effet d'un monstre \"Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 92373006
+      }
+    },
+    {
+      "id": 28877100,
+      "set_number": "GLAS-EN083",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Defensive Tactics",
+        "fr": "Tactique de Défense"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you control a face-up \"Gladiator Beast\" monster: For the rest of this turn, monsters you control cannot be destroyed by battle, and any Battle Damage you take is reduced to 0. After this card resolves, put it on the bottom of your Deck.",
+        "fr": "Activable uniquement si vous contrôlez un monstre \"Bête Gladiateur\". Les monstres que vous contrôlez ne peuvent pas être détruits en combat ce tour et les dommages de combat que vous recevez sont réduits à 0. Mettez cette carte en dessous de votre Deck."
+      },
+      "image": {
+        "id": 28877100
+      }
+    },
+    {
+      "id": 64262809,
+      "set_number": "GLAS-EN084",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dragon Ice",
+        "fr": "Dragon de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1800,
+      "def": 2200,
+      "text": {
+        "en": "When your opponent Special Summons a monster (except during the Damage Step): You can discard 1 card; Special Summon this card from your hand or Graveyard. There can only be 1 \"Dragon Ice\" on the field.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un monstre (sauf durant la Damage Step) : vous pouvez défausser 1 carte ; Invoquez Spécialement cette carte depuis votre main ou Cimetière. Il ne peut y avoir qu'1 \"Dragon de Glace\" sur le Terrain."
+      },
+      "image": {
+        "id": 64262809
+      }
+    },
+    {
+      "id": 91250514,
+      "set_number": "GLAS-EN085",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Tongue Twister",
+        "fr": "Virelangue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 400,
+      "def": 300,
+      "text": {
+        "en": "If this card was Tribute Summoned, when it is sent from the field to the Graveyard, draw 2 cards and remove this card from play.",
+        "fr": "Si cette carte a été Invoquée par Invocation Sacrifice, lorsqu'elle est envoyée du Terrain au Cimetière, piochez 2 cartes et retirez-la du jeu."
+      },
+      "image": {
+        "id": 91250514
+      }
+    },
+    {
+      "id": 27655513,
+      "set_number": "GLAS-EN086",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Skreech",
+        "fr": "Skreech"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1500,
+      "def": 400,
+      "text": {
+        "en": "If this card is destroyed by battle: Send 2 WATER monsters from your Deck to the GY.",
+        "fr": "Si cette carte est détruite au combat : envoyez 2 monstres EAU depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 27655513
+      }
+    },
+    {
+      "id": 54040221,
+      "set_number": "GLAS-EN087",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Royal Firestorm Guards",
+        "fr": "Gardes Royaux Tempête de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "If this card is Normal Summoned: Target 4 Pyro-Type monsters in your Graveyard; shuffle all 4 into the Deck, then draw 2 cards.",
+        "fr": "Si cette carte est Invoquée Normalement : ciblez 4 monstres Pyro dans votre Cimetière ; mélangez-les tous les 4 dans le Deck, puis piochez 2 cartes."
+      },
+      "image": {
+        "id": 54040221
+      }
+    },
+    {
+      "id": 90434926,
+      "set_number": "GLAS-EN088",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Veil of Darkness",
+        "fr": "Voile des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your Draw Phase, if you draw a DARK monster(s): You can reveal any number of them; send them to the GY, then you can draw 1 more card.",
+        "fr": "Durant votre Draw Phase, si vous piochez un ou plusieurs monstres TÉNÈBRES : vous pouvez en révéler un nombre de votre choix ; envoyez-les au Cimetière, puis vous pouvez piocher 1 carte supplémentaire."
+      },
+      "image": {
+        "id": 90434926
+      }
+    },
+    {
+      "id": 26533075,
+      "set_number": "GLAS-EN089",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Security Orb",
+        "fr": "Orbe de Sécurité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent's monster declares an attack: Target that attacking monster; change that target's battle position. If this Set card is destroyed by your opponent's Spell/Trap effect and sent to the GY: Destroy 1 monster on the field.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; changez la position de combat de la cible. Si cette carte Posée est détruite par un effet de Magie/Piège de votre adversaire et envoyée au Cimetière : détruisez 1 monstre sur le Terrain."
+      },
+      "image": {
+        "id": 26533075
+      }
+    },
+    {
+      "id": 28297833,
+      "set_number": "GLAS-EN090",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Necroface",
+        "fr": "Visage Nécro"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1200,
+      "def": 1800,
+      "text": {
+        "en": "If this card is Normal Summoned: Shuffle all banished cards into the Deck. This card gains 100 ATK for each card shuffled into the Main Deck by this effect. If this card is banished: Each player banishes 5 cards from the top of their Deck (or their entire Deck, if less than 5).",
+        "fr": "Si cette carte est Invoquée Normalement : mélangez toutes les cartes bannies dans le Deck. Cette carte gagne 100 ATK pour chaque carte mélangée dans le Main Deck par cet effet. Si cette carte est bannie : chaque joueur bannit 5 cartes du dessus de son Deck (ou tout son Deck, s'il en a moins de 5)."
+      },
+      "image": {
+        "id": 28297833
+      }
+    },
+    {
+      "id": 38445524,
+      "set_number": "GLAS-EN091",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gil Garth",
+        "fr": "Gil Garth"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "This steel-armored terror machine ruthlessly strikes down enemies with its giant katana.",
+        "fr": "Cette machine redoutable à l'armure d'acier pourfend sans pitié ses ennemis à l'aide de son katana géant."
+      },
+      "image": {
+        "id": 38445524
+      }
+    },
+    {
+      "id": 81510157,
+      "set_number": "GLAS-EN092",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Soul Taker",
+        "fr": "Voleur d'Esprit"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster your opponent controls; destroy that target, then your opponent gains 1000 LP.",
+        "fr": "Ciblez 1 monstre face recto contrôlé par votre adversaire ; détruisez la cible, puis votre adversaire gagne 1000 LP."
+      },
+      "image": {
+        "id": 81510157
+      }
+    },
+    {
+      "id": 67227834,
+      "set_number": "GLAS-EN093",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Magic Formula",
+        "fr": "Formule Magique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Dark Magician\" or \"Dark Magician Girl\". It gains 700 ATK. If this card is sent from the field to the GY: Gain 1000 LP.",
+        "fr": "Équipable uniquement à \"Magicien Sombre\" ou \"Magicienne des Ténèbres\". Il gagne 700 ATK. Si cette carte est envoyée depuis le Terrain au Cimetière : gagnez 1000 LP."
+      },
+      "image": {
+        "id": 67227834
+      }
+    },
+    {
+      "id": 42534368,
+      "set_number": "GLAS-EN094",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Silent Doom",
+        "fr": "Jugement Silencieux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Normal Monster in your Graveyard; Special Summon it in face-up Defense Position, but it cannot attack.",
+        "fr": "Ciblez 1 Monstre Normal dans votre Cimetière ; Invoquez-le Spécialement en Position de Défense face recto, mais il ne peut pas attaquer."
+      },
+      "image": {
+        "id": 42534368
+      }
+    }
+  ]
+}

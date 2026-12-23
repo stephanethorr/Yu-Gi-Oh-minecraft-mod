@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "GLASSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 30312361,
+      "set_number": "GLAS-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Phantom of Chaos",
+        "fr": "Fantôme du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Your opponent takes no battle damage from attacks involving this card. Once per turn: You can target 1 Effect Monster in your GY; banish that target, and if you do, until the End Phase, this card's name and original ATK become that monster's name and original ATK, and replace this effect with that monster's original effects. You must control this face-up card to activate and to resolve this effect.",
+        "fr": "Votre adversaire ne reçoit aucun dommage de combat des attaques impliquant cette carte. Une fois par tour : vous pouvez cibler 1 Monstre à Effet dans votre Cimetière ; bannissez la cible, et si vous le faites, jusqu'à la End Phase, l'ATK d'origine et le nom de cette carte deviennent l'ATK d'origine et le nom du monstre, et remplacez cet effet avec les effets d'origine du monstre."
+      },
+      "image": {
+        "id": 30312361
+      }
+    },
+    {
+      "id": 7736719,
+      "set_number": "GLAS-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Vortex Trooper",
+        "fr": "Cavalier du Vortex"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "aqua",
+      "level": 3,
+      "atk": 0,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal Summoned: You can shuffle 2 cards from your hand into the Deck, then draw 2 cards. If this card is destroyed: Draw 1 card.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez mélanger 2 cartes depuis votre main dans le Deck, puis piochez 2 cartes. Si cette carte est détruite : piochez 1 carte."
+      },
+      "image": {
+        "id": 7736719
+      }
+    }
+  ]
+}

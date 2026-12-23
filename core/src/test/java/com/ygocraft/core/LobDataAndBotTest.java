@@ -240,7 +240,7 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Labyrinth of Nightmare (LON) ajoutée : 50 duels entre bots avec les 5 extensions, sans erreur moteur (étape 24c). */
+    /** Labyrinth of Nightmare (LON) ajoutée : 50 duels entre bots avec les 6 extensions, sans erreur moteur (étape 24c). */
     @Test
     void fiftyBotDuelsWithLonRunWithoutEngineErrors() throws Exception {
         InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon");
@@ -274,7 +274,7 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Legacy of Darkness (LOD) ajoutée : 50 duels entre bots avec les 6 extensions, sans erreur moteur (étape 24d). */
+    /** Legacy of Darkness (LOD) ajoutée : 50 duels entre bots avec les 7 extensions, sans erreur moteur (étape 24d). */
     @Test
     void fiftyBotDuelsWithLodRunWithoutEngineErrors() throws Exception {
         InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod");
@@ -309,7 +309,7 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Pharaonic Guardian (PGD) ajoutée : 50 duels entre bots avec les 7 extensions, sans erreur moteur (étape 24e). */
+    /** Pharaonic Guardian (PGD) ajoutée : 50 duels entre bots avec les 8 extensions, sans erreur moteur (étape 24e). */
     @Test
     void fiftyBotDuelsWithPgdRunWithoutEngineErrors() throws Exception {
         InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd");
@@ -345,7 +345,7 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Magician's Force (MFC) ajoutée : 50 duels entre bots avec les 8 extensions, sans erreur moteur (étape 24f). */
+    /** Magician's Force (MFC) ajoutée : 50 duels entre bots avec les 9 extensions, sans erreur moteur (étape 24f). */
     @Test
     void fiftyBotDuelsWithMfcRunWithoutEngineErrors() throws Exception {
         InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc");
@@ -382,7 +382,7 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Dark Crisis (DCR) ajoutée : 50 duels entre bots avec les 9 extensions, sans erreur moteur (étape 24g-6). */
+    /** Dark Crisis (DCR) ajoutée : 50 duels entre bots avec les 10 extensions, sans erreur moteur (étape 24g-6). */
     @Test
     void fiftyBotDuelsWithDcrRunWithoutEngineErrors() throws Exception {
         InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr");
@@ -420,7 +420,7 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Invasion of Chaos (IOC) ajoutée : 50 duels entre bots avec les 10 extensions, sans erreur moteur (étape 24h-6). */
+    /** Invasion of Chaos (IOC) ajoutée : 50 duels entre bots avec les 11 extensions, sans erreur moteur (étape 24h-6). */
     @Test
     void fiftyBotDuelsWithIocRunWithoutEngineErrors() throws Exception {
         InMemoryCardCatalog catalog = loadSets("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc");
@@ -459,10 +459,10 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Dernière extension ajoutée (CDIP) : 50 duels entre bots avec les 21 extensions, sans erreur moteur. */
+    /** Dernière extension ajoutée (CDIP) : 50 duels entre bots avec les 22 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb"));
+        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "glas"));
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -487,6 +487,7 @@ class LobDataAndBotTest {
         com.ygocraft.cards.cdip.CdipScripts.registerAll(scripts);
         com.ygocraft.cards.ston.StonScripts.registerAll(scripts);
         com.ygocraft.cards.fotb.FotbScripts.registerAll(scripts);
+        com.ygocraft.cards.glas.GlasScripts.registerAll(scripts);
         com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         com.ygocraft.cards.special.SpecialScripts.registerAll(scripts);
         int finished = 0;

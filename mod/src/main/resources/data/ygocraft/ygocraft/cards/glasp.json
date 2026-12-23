@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "GLASP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 29590752,
+      "set_number": "GLAS-ENSP1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gladiator Beast Octavius",
+        "fr": "Octavius, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "winged_beast",
+      "level": 7,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a \"Gladiator Beast\" monster: Target 1 face-down Spell or Trap Card in the Spell & Trap Card Zone; destroy that target. At the end of your Battle Phase, if this card attacked or was attacked: Shuffle this card into the Deck or discard 1 card.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", détruisez 1 Carte Magie ou Piège Posée sur le Terrain. À la fin de votre Battle Phase, si cette carte a attaqué ou a été attaquée, renvoyez-la dans le Deck sauf si vous vous défaussez d'1 carte."
+      },
+      "image": {
+        "id": 29590752
+      }
+    }
+  ]
+}

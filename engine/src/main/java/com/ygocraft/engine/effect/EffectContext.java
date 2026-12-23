@@ -686,6 +686,29 @@ public interface EffectContext {
 
     // ---- actions ajoutées pour Metal Raiders (lot F) ----
 
+    /** Compteur de brouillard des « Cloudian » ({@link #setCardCounter}). */
+    String FOG_COUNTER = "shown_fog";
+    /** Compteur : ce monstre peut attaquer deux fois par Battle Phase tant qu'il reste face recto (Infernal Gainer). */
+    String SECOND_ATTACK_COUNTER = "shown_second_attack";
+
+    /** Le monstre Gemini face recto du Terrain a-t-il ses effets (Invoqué Normalement de nouveau, ou Raptinus) ? */
+    boolean isGeminiActive(CardInstance c);
+
+    /** Invocation Normale d'un monstre Gemini déjà sur le Terrain, par un effet (Super Double Summon). */
+    boolean geminiSummon(CardInstance c);
+
+    /** Les dommages du maillon pour {@code player} sont annulés et il gagne autant de LP (Energy-Absorbing Monolith). */
+    void absorbDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** Détruit au combat pendant ce tour (quel que soit son contrôleur) ? (Over Limit) */
+    boolean wasDestroyedByBattleThisTurn(CardInstance c);
+
+    /** « Cannot be Tributed for a Tribute Summon, except for a "{@code archetype}" monster » (Jetons Cloudian). */
+    void restrictTributeToArchetype(CardInstance c, String archetype);
+
+    /** Cartes (monstres) Invoquées ce tour, d'après leur dernière Invocation (Lucky Cloud). */
+    List<CardInstance> cardsSummonedThisTurn();
+
     /** Compteur attaché à une carte (remis à 0 quand elle change de zone / redevient face verso). */
     int cardCounter(CardInstance c, String key);
 
