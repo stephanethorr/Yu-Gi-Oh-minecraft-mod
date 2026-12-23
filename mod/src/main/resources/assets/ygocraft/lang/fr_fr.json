@@ -974,7 +974,7 @@
   "ygocraft.ui.action.activate.negate": "Annuler",
   "ygocraft.ui.action.activate.ruins_draw": "Piocher 1",
   "ygocraft.ui.action.activate.ruins_call": "Ramener",
-  "ygocraft.ui.action.activate.firewall": "Stopper l'attaque",
+  "ygocraft.ui.action.activate.firewall": "Bloquer attaque",
   "ygocraft.ui.action.activate.blaze": "Détruire",
   "ygocraft.ui.action.activate.tri_blaze": "Détruire + 500"
 }
