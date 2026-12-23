@@ -75,7 +75,7 @@ public final class AstScriptsG {
         // Zombie-Type Normal Monsters from your Graveyard.
         add(r, new SimpleScript(SPIRIT, List.of(
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build(),
-                EffectDefinition.builder("pharaoh", EffectType.TRIGGER).optional().specialSummons()
+                EffectDefinition.builder("pharaoh", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .condition(ctx -> !zombies(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                         .target(new Targeting(1, 4, (ctx, c) -> zombies(ctx).contains(c)).withSetRule((ctx, s) -> s.size() <= free(ctx)))

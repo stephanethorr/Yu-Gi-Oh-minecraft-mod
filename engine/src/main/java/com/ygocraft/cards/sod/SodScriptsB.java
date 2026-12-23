@@ -28,7 +28,7 @@ final class SodScriptsB {
 
     /** « When this card is destroyed by battle and sent to the GY: You can Special Summon 1 {@code race} monster with 1500 or less ATK from your Deck. » */
     static SimpleScript raceRecruiter(long id, MonsterRace race) {
-        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional()
+        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !recruits(ctx, race).isEmpty()
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)

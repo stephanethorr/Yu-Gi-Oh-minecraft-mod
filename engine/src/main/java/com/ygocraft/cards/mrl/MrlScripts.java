@@ -697,7 +697,7 @@ public final class MrlScripts {
                         .resolve(MrlScripts::backOnTop).build())));
         // Horn of Light : +800 DEF. When sent from the field to the GY, if you pay 500 LP, this card returns to the top of your Deck.
         add(r, new SimpleScript(38552107L, List.of(equipActivation(Filters.faceUpMonster(), 0, 800),
-                EffectDefinition.builder("return", EffectType.TRIGGER).optional().when(MrlScripts::sentFromFieldToGraveyard)
+                EffectDefinition.builder("return", EffectType.TRIGGER).optional().canMissTiming().when(MrlScripts::sentFromFieldToGraveyard)
                         .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 500, ctx -> ctx.payLifePoints(500)))
                         .resolve(MrlScripts::backOnTop).build())));
         // Axe of Despair : +1000 ATK. When sent from the field to the GY: You can Tribute 1 monster; place this card on top of your Deck.

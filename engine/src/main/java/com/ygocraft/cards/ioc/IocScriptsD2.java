@@ -91,7 +91,7 @@ public final class IocScriptsD2 {
 
         // Strike Ninja — (Quick Effect): You can banish 2 DARK monsters from your GY; banish this face-up card until the
         // End Phase. You can only use this effect of "Strike Ninja" once per turn.
-        add(r, SimpleScript.of(41006930L, EffectDefinition.builder("ninja", EffectType.QUICK).oncePerTurn()
+        add(r, SimpleScript.of(41006930L, EffectDefinition.builder("ninja", EffectType.QUICK).hardOncePerTurn()
                 .cost(banishFromGraveyardCost(2, Filters.attribute(Attribute.DARK).and(Filters.controlledByYou())))
                 .condition(ctx -> faceUpOnField(ctx.source()))
                 .resolve(ctx -> {
