@@ -1,5 +1,12 @@
 # Suivi de l'agent « fidélité » (branche `agent/fidelite-2`)
 
+**PRÊT À FUSIONNER : 12489f0**, lot L (`FidGapsLTest`) : 18 « When … : you can » manquent leur moment (Marauding Captain, Manju,
+Pinch Hopper, Mobius, Bubbleman…). Tests passés : toute la suite sauf fuzz et duels de bots (1980), plus le fuzz LOD, CRV et TLM.
+
+**PRÊT À FUSIONNER : 2e925fe**, lot K (`FidGapsKTest`) : 25 cartes ciblent à l'activation au lieu de choisir à la résolution (Crass Clown,
+Tornado Bird, Orca Mega-Fortress, Hade-Hane…) ; 9 anciens tests adaptés, ils supposaient le choix à la résolution.
+Tests passés : toute la suite sauf fuzz et duels de bots (1960), plus le fuzz LOD, DCR, IOC, AST, SOD et FET.
+
 **PRÊT À FUSIONNER : 02cbaad**, lot J (`FidGapsJTest`) : monstres insensibles aux Magies (Messenger of Peace, Swords of Revealing Light,
 Level Limit - Area B…), Cyber Barrier Dragon, Super Junior Confrontation, D.D. Guide, Dark Sage. Tests passés : toute la suite sauf
 fuzz et duels de bots, plus le fuzz SOI et SOD (40 duels chacun, avant rebase).
@@ -7,7 +14,7 @@ fuzz et duels de bots, plus le fuzz SOI et SOD (40 duels chacun, avant rebase).
 **Pour l'agent « spéciaux »** (`cards/special`, interdit ici) : Goblin Fan (`SpecialScriptsG`, l'effet FLIP du monstre détruit se
 déclenche encore) et Metalmorph (`SpecialScriptsD`, Invocation depuis le Deck par un effet au lieu d'une procédure) restent ouverts.
 
-Tâche : supprimer les écarts connus de `docs/CARD_FIDELITY.md`, de LOB à CRV. Un lot = une famille + un test par carte.
+Tâche : supprimer les écarts connus de `docs/CARD_FIDELITY.md`, de LOB à SOI. Un lot = une famille + un test par carte.
 
 ## Pour les autres agents
 
