@@ -60,7 +60,7 @@ class MrdBatchBTest {
             PendingDecision d = e.pendingDecision();
             if (d instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
             else if (d instanceof PendingDecision.PlaceTrigger t)
-                ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of())));
+                ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), t.trigger().targetCandidates().subList(0, t.trigger().minTargets()))));
             else if (d instanceof PendingDecision.SelectCards x) ok(e.submit(x.player(), new Action.Select(x.candidates().subList(0, x.min()))));
             else return;
         }
@@ -136,7 +136,7 @@ class MrdBatchBTest {
         ok(e.submit(0, new Action.Pass()));
         assertEquals(ZoneType.GRAVEYARD, sangan.zone());
         PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, e.pendingDecision(), "Sangan se déclenche depuis le Cimetière");
-        ok(e.submit(0, new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of())));
+        ok(e.submit(0, new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), t.trigger().targetCandidates().subList(0, t.trigger().minTargets()))));
         drain(e);
         // le choix ne proposait que des monstres à 1500 ATK ou moins (pas « Big » à 2500)
         assertTrue(e.state().player(0).hand().stream().noneMatch(c -> c.data.id() == BIG.id()));

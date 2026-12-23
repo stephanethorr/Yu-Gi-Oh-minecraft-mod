@@ -96,10 +96,9 @@ public final class PsvScripts {
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
                         .filter(m -> m.isFaceUp() && levelOf(ctx, m) == 4).toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Bite Shoes — FLIP: Change the battle position of 1 face-up monster on the field.
-        add(r, SimpleScript.of(50122883L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> faceUp = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
-            if (faceUp.isEmpty()) return;
-            CardInstance m = ctx.select("ygocraft.select.change_position", faceUp, 1, 1).getFirst();
+        add(r, SimpleScript.of(50122883L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(1, Filters.faceUpMonster())).resolve(ctx -> {
+            CardInstance m = ctx.target(0);
+            if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
             ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
         }).build()));
         // Backup Soldier — While there are 5 or more monsters in your Graveyard: Target up to 3 non-Effect Monsters with
@@ -111,12 +110,13 @@ public final class PsvScripts {
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).forEach(ctx::returnToHand)).build()));
         // Limiter Removal — Double the ATK of all Machine monsters you currently control, until the end of this turn.
         // During the End Phase of this turn, destroy those monsters. (Magie Jeu-Rapide)
-        add(r, spell(23171610L, ctx -> !myFaceUpMachines(ctx).isEmpty(), Targeting.NONE, ctx -> {
+        add(r, SimpleScript.of(23171610L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .condition(ctx -> !myFaceUpMachines(ctx).isEmpty()).resolve(ctx -> {
             for (CardInstance m : myFaceUpMachines(ctx)) {
                 ctx.modifyStatsUntil(m, ctx.effectiveAtk(m), 0, EffectContext.Until.END_OF_TURN);
                 ctx.destroyAtEndPhaseOfTurn(m, ctx.state().turnNumber());
             }
-        }));
+        }).build()));
         // Bubonic Vermin — FLIP: You can Special Summon 1 "Bubonic Vermin" from your Deck in face-down Defense Position.
         // Then shuffle your Deck.
         add(r, SimpleScript.of(BUBONIC_VERMIN, EffectDefinition.builder("flip", EffectType.FLIP).specialSummons().optional()
@@ -162,10 +162,10 @@ public final class PsvScripts {
         // and its battle position cannot be changed until the End Phase of your next turn.
         add(r, SimpleScript.of(78658564L, restAfterAttacking()));
         // Enchanted Javelin — Select 1 attacking monster. Gain Life Points equal to its ATK. (pendant une attaque adverse)
-        add(r, spell(96355986L, ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent(), Targeting.NONE, ctx -> {
-            CardInstance a = ctx.attacker();
-            if (a != null && a.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE)
-                ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(a));
+        add(r, spell(96355986L, ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent(),
+                Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()), ctx -> {
+            CardInstance a = ctx.target(0);
+            if (ctx.isStillValidTarget(a)) ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(a));
         }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Drill Bug — When this card inflicts Battle Damage to your opponent's Life Points, you can select 1 "Parasite
         // Paracide" card from your Deck, shuffle the Deck, and place "Parasite Paracide" on top of the Deck.
@@ -438,11 +438,10 @@ public final class PsvScripts {
         // Bombardment Beetle — FLIP: Pick up and see 1 face-down Defense Position Monster Card on your opponent's side of
         // the field. If it is an Effect Monster, destroy it (its Flip Effect is not activated), and if the card is not,
         // return it to its original position. (la carte est montrée ; son propriétaire la connaît déjà)
-        add(r, SimpleScript.of(57409948L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> hidden = ctx.state().player(ctx.opponent()).monsters().stream()
-                    .filter(m -> m.position() == BattlePosition.FACE_DOWN_DEFENSE).toList();
-            if (hidden.isEmpty()) return;
-            CardInstance seen = ctx.select("ygocraft.select.look_face_down", hidden, 1, 1).getFirst();
+        add(r, SimpleScript.of(57409948L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(1, Filters.controlledByOpponent().and((ctx, m) -> m.position() == BattlePosition.FACE_DOWN_DEFENSE)))
+                .resolve(ctx -> {
+            CardInstance seen = ctx.target(0);
+            if (!ctx.isStillValidTarget(seen) || seen.isFaceUp()) return;
             ctx.reveal(seen);
             if (ctx.isEffectMonster(seen)) ctx.destroy(seen);
         }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));

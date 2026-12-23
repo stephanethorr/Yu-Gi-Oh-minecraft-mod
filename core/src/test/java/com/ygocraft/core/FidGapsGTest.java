@@ -26,6 +26,14 @@ class FidGapsGTest {
         assertEquals(List.of(), broken, "Fusions impossibles à Invoquer : « materials » absent de cards/<set>.json");
     }
 
+    /** L'importeur peut citer l'identifiant d'une autre illustration (Dark Magician 46986414 au lieu de 36996508). */
+    @Test
+    void everyNamedFusionMaterialIsACardOfTheMod() {
+        List<String> broken = RealDuel.catalog().all().stream().filter(CardData::isMonster)
+                .flatMap(c -> c.monster().namedMaterials().stream().filter(m -> RealDuel.catalog().find(m).isEmpty()).map(m -> c.name() + " : " + m)).toList();
+        assertEquals(List.of(), broken, "matériels introuvables dans cards/<set>.json");
+    }
+
     @Test
     void uforoidFighterNeedsUforoidAndOneWarrior() {
         CardData fighter = RealDuel.card("UFOroid Fighter"), ufo = RealDuel.card("UFOroid"), celtic = RealDuel.card("Celtic Guardian"),

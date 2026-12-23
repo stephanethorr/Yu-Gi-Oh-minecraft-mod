@@ -36,17 +36,8 @@ final class TlmScriptsB {
 
     private static boolean faceUpOf(EffectContext ctx, CardInstance c, Attribute a) { return c.isFaceUp() && ctx.hasAttribute(c, a); }
 
-    /** « FLIP: While this card is face-up on the field, take control of 1 [a] monster your opponent controls. » (sans cible) */
-    private static EffectDefinition charmer(Attribute a) {
-        return EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            if (!ctx.controlCanChange()) return;
-            List<CardInstance> pool = ctx.state().player(ctx.opponent()).monsters().stream().filter(c -> faceUpOf(ctx, c, a)).toList();
-            if (!pool.isEmpty()) ctx.takeControlWhileFaceUp(ctx.select("ygocraft.select.target", pool, 1, 1).getFirst());
-        }).build();
-    }
-
     /** « FLIP: Target 1 face-up [a] monster your opponent controls; take control of that target while this card is face-up on the field. » */
-    private static EffectDefinition targetingCharmer(Attribute a) {
+    private static EffectDefinition charmer(Attribute a) {
         return EffectDefinition.builder("flip", EffectType.FLIP)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())
                         .and((ctx, c) -> ctx.hasAttribute(c, a))))
@@ -70,8 +61,8 @@ final class TlmScriptsB {
 
         add(r, SimpleScript.of(37970940L, charmer(Attribute.EARTH)));          // Aussa the Earth Charmer
         add(r, SimpleScript.of(37744402L, charmer(Attribute.WIND)));           // Wynn the Wind Charmer
-        add(r, SimpleScript.of(74364659L, targetingCharmer(Attribute.WATER))); // Eria the Water Charmer
-        add(r, SimpleScript.of(759393L, targetingCharmer(Attribute.FIRE)));    // Hiita the Fire Charmer
+        add(r, SimpleScript.of(74364659L, charmer(Attribute.WATER))); // Eria the Water Charmer
+        add(r, SimpleScript.of(759393L, charmer(Attribute.FIRE)));    // Hiita the Fire Charmer
 
         // Brain Control — Pay 800 LP, then target 1 face-up monster your opponent controls that can be Normal Summoned/Set; take
         // control of that target until the End Phase.
@@ -86,16 +77,12 @@ final class TlmScriptsB {
         // (règle du moteur). Once per turn, by discarding 1 Spell Card from your hand, take control of 1 monster on your
         // opponent's side of the field until the end of this turn.
         add(r, SimpleScript.of(62420419L, EffectDefinition.builder("steal", EffectType.IGNITION).oncePerTurn()
-                .condition(ctx -> ctx.controlCanChange() && !ctx.state().player(ctx.opponent()).monsters().isEmpty()
-                        && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost",
                         ctx -> ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isSpell()).toList(), 1,
                         (ctx, chosen) -> chosen.forEach(ctx::discard)))
-                .resolve(ctx -> {
-                    List<CardInstance> foes = new ArrayList<>(ctx.state().player(ctx.opponent()).monsters());
-                    if (!foes.isEmpty() && ctx.controlCanChange())
-                        ctx.takeControl(ctx.select("ygocraft.select.target", foes, 1, 1).getFirst(), EffectContext.Until.END_OF_TURN);
-                }).build()));
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())).chosenAfterCost())
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.takeControl(ctx.target(0), EffectContext.Until.END_OF_TURN); }).build()));
         // Final Ritual of the Ancients — Ritual Summon "Reshef the Dark Being" (Niveaux ≥ 8).
         add(r, MrlScripts.ritualSpell(60369732L, 62420419L));
     }

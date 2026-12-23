@@ -320,7 +320,7 @@ class LodBatchCTest {
         RealDuel d = new RealDuel();
         CardInstance minion = d.monster("Winged Minion", 0);
         CardInstance skull = d.monster("Summoned Skull", 1);
-        d.activate(0, minion, "minion");
+        d.activate(0, minion, "minion", skull);
         d.settle();
         assertEquals(3200, d.e.effectiveAtk(skull), "n'importe quel Démon du Terrain");
         assertEquals(1900, d.e.effectiveDef(skull));
@@ -366,9 +366,7 @@ class LodBatchCTest {
         summon(d, 0, d.hand("Ryu-Kishin Clown", 0));
         d.passAll();
         PendingDecision.PlaceTrigger t = assertInstanceOf(PendingDecision.PlaceTrigger.class, d.decision());
-        d.ok(0, new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of()));
-        d.passAll();
-        d.ok(0, new Action.Select(List.of(blue.uid)));
+        d.ok(0, new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of(blue.uid)));
         d.settle();
         assertEquals(BattlePosition.FACE_UP_DEFENSE, blue.position());
     }

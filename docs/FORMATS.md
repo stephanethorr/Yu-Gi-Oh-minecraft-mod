@@ -38,7 +38,8 @@ Deux définitions **différentes** pour le même `id` = erreur de chargement.
 `category` (`classic` = onglet « Extensions », vendu par défaut ; `special` = onglet « Spéciales », toujours vendu, sauf
 `boosters.disabled`), `price`, `sets` (pool), `rarity_table`,
 `slots: [{ count, weights: { rareté: poids } }]`. Plus un poids est petit, plus la rareté est rare.
-Prix par défaut des produits spéciaux : deck 1000, pack de tournoi 80, promo 150 (`price`, modifiable fichier par fichier).
+Prix et contenu des produits spéciaux (règle 16 de `CLAUDE.md`) : deck 1000 (deck entier), pack de tournoi 80 (3 cartes),
+promo ou tin 150 (1 carte), gros booster de réimpression 100 (9 cartes) ; `price` reste modifiable fichier par fichier.
 `slots: []` = contenu fixe : on reçoit toute la liste (deck de démarrage ou de structure). Un produit spécial ne sort ni des
 coffres ni du Booster aléatoire.
 

@@ -107,7 +107,7 @@ public final class IocScriptsC {
     // ------------------------------------------------------------------ aides
 
     private static EffectDefinition handSummon(String key, MonsterRace race, EffectParts.TriggerWhen when) {
-        return EffectDefinition.builder(key, EffectType.TRIGGER).optional().specialSummons().when(when).resolve(ctx -> {
+        return EffectDefinition.builder(key, EffectType.TRIGGER).optional().canMissTiming().specialSummons().when(when).resolve(ctx -> {
             List<CardInstance> options = ctx.state().player(ctx.controller()).hand().stream()
                     .filter(c -> c.data.isMonster() && ctx.race(c) == race && ctx.canBeSpecialSummoned(c)).toList();
             if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;

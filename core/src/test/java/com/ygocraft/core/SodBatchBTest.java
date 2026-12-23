@@ -102,10 +102,7 @@ class SodBatchBTest {
         d.advanceTo(1, Phase.MAIN1);
         d.ok(0, new Action.FlipSummon(hade.uid));
         d.toTrigger(hade);
-        PgdBatchDTest.fire(d, hade, "flip");
-        d.passAll();
-        var q = LodBatchBTest.question(d);
-        d.ok(q.player(), new Action.Select(List.of(skull.uid)));
+        PgdBatchDTest.fire(d, hade, "flip", skull);
         d.settle();
         assertEquals(1, count(d, 1, ZoneType.HAND, "Summoned Skull"));
     }

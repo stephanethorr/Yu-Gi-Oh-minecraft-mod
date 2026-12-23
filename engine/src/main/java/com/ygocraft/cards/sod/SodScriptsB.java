@@ -8,6 +8,7 @@ import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
+import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.state.BattlePosition;
@@ -27,7 +28,7 @@ final class SodScriptsB {
 
     /** « When this card is destroyed by battle and sent to the GY: You can Special Summon 1 {@code race} monster with 1500 or less ATK from your Deck. » */
     static SimpleScript raceRecruiter(long id, MonsterRace race) {
-        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional()
+        return SimpleScript.of(id, EffectDefinition.builder("recruit", EffectType.TRIGGER).specialSummons().optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && d.byBattle())
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && !recruits(ctx, race).isEmpty()
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
@@ -79,35 +80,28 @@ final class SodScriptsB {
 
         // Mobius the Frost Monarch — When this card is Tribute Summoned: You can target up to 2 Spell/Trap Cards on the field;
         // destroy those targets.
-        add(r, SimpleScript.of(4929256L, EffectDefinition.builder("mobius", EffectType.TRIGGER).optional()
+        add(r, SimpleScript.of(4929256L, EffectDefinition.builder("mobius", EffectType.TRIGGER).optional().canMissTiming()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
                 .target(Targeting.upTo(2, (ctx, c) -> isSpellTrapOnField(c)))
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::destroy)).build()));
 
         // Nobleman-Eater Bug — FLIP: Destroy 2 monsters on the field.
         add(r, SimpleScript.of(65878864L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .resolve(ctx -> {
-                    List<CardInstance> all = ctx.state().monstersOnField();
-                    if (all.isEmpty()) return;
-                    int n = Math.min(2, all.size());
-                    ctx.destroyAll(ctx.select("ygocraft.select.destroy", all, n, n));
-                }).threatensMonsters().build()));
+                .target(Targeting.exactly(2, Filters.monsterOnField()))
+                .resolve(ctx -> ctx.destroyAll(ctx.targets().stream().filter(ctx::isStillValidTarget).toList())).threatensMonsters().build()));
 
         // Hade-Hane — FLIP: You can return up to 3 monsters on the field to the owner's hand.
-        add(r, SimpleScript.of(28357177L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .resolve(ctx -> {
-                    List<CardInstance> all = ctx.state().monstersOnField();
-                    if (all.isEmpty()) return;
-                    ctx.select("ygocraft.select.return_to_hand", all, 0, Math.min(3, all.size())).forEach(ctx::returnToHand);
-                }).threatensMonsters().build()));
+        add(r, SimpleScript.of(28357177L, EffectDefinition.builder("flip", EffectType.FLIP).optional()
+                .target(Targeting.upTo(3, Filters.monsterOnField()))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).threatensMonsters().build()));
 
         // Rafflesia Seduction — FLIP: Take control of 1 face-up monster on your opponent's side of the field until the end of
         // this turn.
         add(r, SimpleScript.of(31440542L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())))
                 .resolve(ctx -> {
-                    List<CardInstance> foes = ctx.state().player(ctx.opponent()).monsters().stream().filter(CardInstance::isFaceUp).toList();
-                    if (foes.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
-                    ctx.takeControl(ctx.select("ygocraft.select.target", foes, 1, 1).getFirst(), EffectContext.Until.END_OF_TURN);
+                    if (!ctx.isStillValidTarget(ctx.target(0)) || !ctx.target(0).isFaceUp() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    ctx.takeControl(ctx.target(0), EffectContext.Until.END_OF_TURN);
                 }).build()));
 
         // Hammer Shot — Destroy 1 face-up Attack Position monster with the highest ATK. (If it is a tie, you get to choose.)

@@ -73,7 +73,7 @@ final class CrvScriptsB {
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckBottom(ctx.target(0)); }).build()));
 
         // Rising Energy — Discard 1 card, then target 1 face-up monster on the field; that target gains 1500 ATK until the End Phase.
-        add(r, SimpleScript.of(78211862L, EffectDefinition.builder("activate", CARD_ACTIVATION).cost(RdsScriptsB.DISCARD_1)
+        add(r, SimpleScript.of(78211862L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().cost(RdsScriptsB.DISCARD_1)
                 .target(Targeting.exactly(1, Filters.faceUpMonster()).chosenAfterCost())
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);

@@ -57,7 +57,7 @@ final class TlmScriptsG {
                 EffectDefinition.builder("atk", EffectType.CONTINUOUS).originalStats(
                         ctx -> 1000 * (int) ctx.state().player(ctx.controller()).graveyard().stream().filter(TlmScriptsG::skull).count(),
                         null).build(),
-                EffectDefinition.builder("revive", EffectType.TRIGGER).optional().specialSummons()
+                EffectDefinition.builder("revive", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> TlmScriptsA.destroyedToGraveyard(ctx, e, true))
                         .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source()))
                         .cost(EffectParts.Cost.choose("ygocraft.select.banish_graveyard",

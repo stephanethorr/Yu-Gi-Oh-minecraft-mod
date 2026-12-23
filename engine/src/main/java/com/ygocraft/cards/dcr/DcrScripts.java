@@ -643,7 +643,7 @@ public final class DcrScripts {
         // Guardian Elma — … "Butterfly Dagger - Elma". When this card is Normal or Special Summoned: You can target 1
         // appropriate Equip Spell Card in your Graveyard; equip that target to this card.
         add(r, new SimpleScript(74367458L, List.of(guardianCondition("Butterfly Dagger - Elma"),
-                EffectDefinition.builder("equip", EffectType.TRIGGER).optional()
+                EffectDefinition.builder("equip", EffectType.TRIGGER).optional().canMissTiming()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && s.type() != com.ygocraft.engine.summon.SummonType.FLIP)
                         .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou())

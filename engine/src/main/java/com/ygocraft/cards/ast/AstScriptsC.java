@@ -10,6 +10,7 @@ import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.card.SpellType;
+import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
@@ -119,10 +120,7 @@ public final class AstScriptsC {
     private static SimpleScript returnAfterDamage(long id, java.util.function.Predicate<CardInstance> kind) {
         return SimpleScript.of(id, EffectDefinition.builder("recycle", EffectType.TRIGGER).optional().canMissTiming()
                 .when(AstScripts::dealtBattleDamage)
-                .condition(ctx -> ctx.state().player(ctx.controller()).graveyard().stream().anyMatch(kind))
-                .resolve(ctx -> {
-                    List<CardInstance> gy = ctx.state().player(ctx.controller()).graveyard().stream().filter(kind).toList();
-                    if (!gy.isEmpty()) ctx.sendToDeckTop(ctx.select("ygocraft.select.return_to_deck", gy, 1, 1).getFirst());
-                }).build());
+                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByYou()).and((ctx, c) -> kind.test(c))))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckTop(ctx.target(0)); }).build());
     }
 }

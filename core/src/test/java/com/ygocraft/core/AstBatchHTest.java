@@ -92,8 +92,7 @@ class AstBatchHTest {
         CardInstance g = d.grave("Petit Angel", 0);
         d.advanceTo(1, Phase.MAIN1);
         d.ok(0, new Action.FlipSummon(caller.uid));
-        PgdBatchDTest.fire(d, caller, "flip");
-        d.submit(0, new Action.Select(java.util.List.of(g.uid)));
+        PgdBatchDTest.fire(d, caller, "flip", g);
         d.settle();
         assertEquals(1, d.where(0, ZoneType.MONSTER_ZONE, x -> x.data.name().equals("Petit Angel")).size());
     }

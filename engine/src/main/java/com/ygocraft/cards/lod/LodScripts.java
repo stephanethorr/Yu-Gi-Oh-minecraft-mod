@@ -691,11 +691,8 @@ public final class LodScripts {
         // Winged Minion — Tribute this face-up card. Select 1 face-up Fiend-Type monster on the field. Increase the ATK and
         // DEF of the monster by 700 points as long as it remains face-up on the field.
         add(r, SimpleScript.of(89258225L, EffectDefinition.builder("minion", EffectType.IGNITION).cost(EffectParts.Cost.tributeSelf())
-                .condition(ctx -> faceUpMonsters(ctx).stream().anyMatch(m -> m != ctx.source() && ctx.race(m) == MonsterRace.FIEND))
-                .resolve(ctx -> {
-                    List<CardInstance> fiends = faceUpMonsters(ctx).stream().filter(m -> ctx.race(m) == MonsterRace.FIEND).toList();
-                    if (!fiends.isEmpty()) ctx.select("ygocraft.select.boost", fiends, 1, 1).forEach(m -> ctx.modifyStats(m, 700, 700));
-                }).build()));
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.notSelf()).and((ctx, m) -> ctx.race(m) == MonsterRace.FIEND)))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.modifyStats(ctx.target(0), 700, 700); }).build()));
 
         // Skull Knight #2 — If you Tribute Summon a Fiend-Type monster by Tributing this monster, Special Summon 1 "Skull
         // Knight #2" from your Deck. Then shuffle your Deck.
@@ -717,10 +714,10 @@ public final class LodScripts {
         // on the field and change its battle position.
         add(r, SimpleScript.of(42647539L, EffectDefinition.builder("clown", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, m) -> !m.data.monster().isLink())))
                 .resolve(ctx -> {
-                    List<CardInstance> up = faceUpMonsters(ctx).stream().filter(m -> !m.data.monster().isLink()).toList();
-                    if (up.isEmpty()) return;
-                    CardInstance m = ctx.select("ygocraft.select.change_position", up, 1, 1).getFirst();
+                    CardInstance m = ctx.target(0);
+                    if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
                     ctx.changePosition(m, m.position().isAttack() ? com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE
                             : com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK);
                 }).build()));
@@ -771,7 +768,7 @@ public final class LodScripts {
                 EffectDefinition.builder("captain", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c != ctx.source() && mine(ctx, c)
                                 && ctx.race(c) == MonsterRace.WARRIOR).build(),
-                EffectDefinition.builder("call", EffectType.TRIGGER).optional().specialSummons()
+                EffectDefinition.builder("call", EffectType.TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid
                                 && (s.type() == com.ygocraft.engine.summon.SummonType.NORMAL || s.type() == com.ygocraft.engine.summon.SummonType.TRIBUTE))
                         .condition(ctx -> !smallInHand(ctx).isEmpty())
@@ -993,7 +990,7 @@ public final class LodScripts {
 
         // Otohime — When this card is Normal Summoned or flipped face-up: You can target 1 face-up monster your opponent
         // controls; change that target's battle position.
-        add(r, new SimpleScript(39751093L, spirit(EffectDefinition.builder("charm", EffectType.TRIGGER).optional()
+        add(r, new SimpleScript(39751093L, spirit(EffectDefinition.builder("charm", EffectType.TRIGGER).optional().canMissTiming()
                 .when(LodScripts::normalSummonedOrFlipped)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
                 .resolve(ctx -> {

@@ -96,7 +96,7 @@ class TlmBatchATest {
         RealDuel d = new RealDuel();
         CardInstance aa = d.grave("Batteryman AA", 0);
         d.advanceTo(1, Phase.MAIN1);
-        d.activate(0, d.hand("Battery Charger", 0));
+        d.activate(0, d.hand("Battery Charger", 0), aa);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, aa));
         assertEquals(7500, d.lp(0));

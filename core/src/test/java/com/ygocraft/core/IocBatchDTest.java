@@ -44,7 +44,7 @@ class IocBatchDTest {
         RealDuel d = new RealDuel();
         CardInstance doctor = d.monster("Witch Doctor of Chaos", 0, BattlePosition.FACE_DOWN_DEFENSE);
         CardInstance dead = d.grave("Summoned Skull", 1);
-        flip(d, doctor);
+        flip(d, doctor, dead);
         assertEquals(ZoneType.BANISHED, dead.zone());
     }
 

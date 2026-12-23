@@ -46,7 +46,8 @@ n'est plus proposé.
 
 ## Écarts restants (connus)
 
-Aucun. Corrigé le 2026-12-09 : **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
+**Spear Cretin**, **The Shallow Grave**, **Soul Demolition** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation).
+**Tailor of the Fickle** choisit l'Équipement puis son nouveau monstre à la résolution (EDOPro : deux cibles dépendantes). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
 voit tout un lot d'événements à la fois (`EffectParts.EventListener.batch`) ; `FidelityGapsTest`.
 
 # Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)
@@ -874,7 +875,7 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Mémoire après changement de zone (`previousCardCounter`) | Dark Mimic LV3 (2 cartes si Invoqué par LV1) |
 | Début de Damage Step : détruire le défenseur face verso / face recto | Mystic Swordsman LV2/LV4, Ninja Grandmaster Sasuke |
 | Recruteur par Type (≤ 1500 ATK, `SodScriptsB.raceRecruiter`) | Masked Dragon, Howling Insect |
-| FLIP sans cible, choix à la résolution (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
+| FLIP qui cible à l'activation (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
 | Plus haute ATK en Attaque (égalité : au choix) | Hammer Shot |
 | Plusieurs déclarations à l'activation : `Cost.declaring` imbriqués, `costValue` = 1re + nb d'options × 2e | Abyssal Designator |
 | « X cannot attack the turn you activate » = `restrictUntilEndOfTurn(CANNOT_ATTACK, …)` | Inferno Fire Blast |
@@ -973,7 +974,7 @@ Lot B (`TlmBatchBTest`) :
 
 | Mécanique | Cartes |
 |---|---|
-| Contrôle tant que la source est face recto sur le Terrain (`ctx.takeControlWhileFaceUp`, rendu par `checkStateBased`) | Aussa, Wynn (sans cible), Eria, Hiita (ciblent) |
+| Contrôle tant que la source est face recto sur le Terrain (`ctx.takeControlWhileFaceUp`, rendu par `checkStateBased`) | Aussa, Wynn, Eria, Hiita |
 | « If this card attacks », pas de Magie/Piège adverse jusqu'à la fin du Damage Step (`TlmScriptsB.gearLock`) | Ancient Gear Soldier, Ancient Gear Beast, Ancient Gear Golem |
 | Contrôle jusqu'à la End Phase (`takeControl(…, END_OF_TURN)`) ; cible « qui peut être Invoquée Normalement » (`ctx.canBeNormalSummonedOrSet`) | Brain Control, Reshef the Dark Being (coût : défausser 1 Magie) |
 | Effets annulés d'un monstre détruit par lui au combat (`NEGATE_BATTLE_VICTIMS`) | Ancient Gear Beast |
@@ -1110,7 +1111,7 @@ control ».
 | « …with the above Fusion Materials » : aucun substitut (`MaterialRules.exactMaterials`) | D.3.S. Frog (et Cyber Twin/End Dragon, UFOroid Fighter, Dark Balter, Ryu Senshi, Fiend Skull Dragon) |
 | Invoqué seulement par une carte (`SoiScriptsA.onlyProperly`, `summonsProperly`) | Princess Pikeru / Curran, Cyber Laser Dragon, Cyber Barrier Dragon |
 | Aucune Carte Magie/Piège en réponse (`NO_CARD_ACTIVATIONS_IN_RESPONSE`) | Uria |
-| Insensible aux Pièges, restrictions et Skill Drain compris (`UNAFFECTED_BY_TRAPS`) | Tenkabito Shien |
+| Insensible aux Pièges, restrictions et Skill Drain compris (`UNAFFECTED_BY_TRAPS`) ; pour les Magies, `ignoresSpellRule` (Swords of Revealing Light, Messenger of Peace, Level Limit - Area B…) | Tenkabito Shien ; Horus, The Legendary Fisherman, Non-Spellcasting Area… |
 | Magies et Pièges Continus annulés (`NEGATE_CONTINUOUS_SPELLS_TRAPS`) | Silent Insect |
 | Attaque suivante annulée sans chaîne (`NEGATES_NEXT_ATTACK`) ; attaques en plus par copie (`EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD`) | Cyber Barrier Dragon ; Chain Thrasher |
 | Carte sacrifiée à la place des Sacrifices (`TRIBUTED_INSTEAD`) ; Invocation Normale sans Sacrifice ce tour (`NORMAL_SUMMONED_WITHOUT_TRIBUTES`, marqueur `no_tribute` pour le joueur seul) | Ancient Gear Castle ; Ancient Gear Factory |
@@ -1122,18 +1123,16 @@ control ».
 
 Écarts connus (SOI) :
 
-- **Super Junior Confrontation** : le combat imposé est une Damage Step normale (réponses possibles), EDOPro calcule tout de suite.
-- **Cyber Barrier Dragon** : l'attaque est annulée avant toute réponse à sa déclaration.
-- **D.D. Guide** : la carte à bannir est choisie à la résolution (EDOPro la cible).
+- **Super Junior Confrontation** : combat calculé sans réponse possible, mais à la fin de la chaîne (EDOPro : pendant la résolution du Piège).
+- **D.D. Guide** : l'effet de l'End Phase est ciblé ET activé par l'adversaire de son contrôleur (EDOPro : ciblé par lui, activé par le contrôleur).
 - **Disciple of the Forbidden Spell** : les Attributs déclarés ne sont pas affichés en permanence sur la carte.
 - **Silent Insect** l'emporte toujours sur Skill Drain, comme Jinzo ici ; EDOPro dépend de l'ordre d'arrivée.
-- **Tenkabito Shien** : les monstres insensibles aux **Magies** des extensions passées (Torpedo Fish…) subissent encore les
-  interdictions continues des Magies (Swords of Revealing Light) ; `ignoresTrapRule` montre comment l'étendre.
+- **Monstres insensibles aux Magies** : une annulation d'effets « ce tour » venue d'une Magie (Level Modulation) les touche encore.
 - **Hero Kid** : une seule position pour toutes les copies Invoquées.
 - **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.
 
 - **Goblin Fan** (TFK) : le monstre retourné est détruit, mais son effet FLIP se déclenche encore. **Metalmorph** : Black Metal Dragon / Metalzoa sortent du Deck par un effet activé (avec Chaîne), pas par une procédure.
-- **Dark Sage** (DOD) : Invocable tout le tour après un Time Wizard réussi, et non « immédiatement après ».
+- **Dark Sage** (DOD) : déclencheur juste après un Time Wizard réussi, porté par Time Wizard (qui doit être encore sur le Terrain) ; la Magie est ajoutée dans le même maillon (EDOPro : déclencheur séparé).
 
 ### Produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1)
 

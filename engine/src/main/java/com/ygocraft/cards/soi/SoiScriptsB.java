@@ -356,13 +356,12 @@ public final class SoiScriptsB {
         add(r, SimpleScript.of(52702748L,
                 EffectDefinition.builder("guide", TRIGGER).when((ctx, e) -> summoned(ctx, e, SummonType.NORMAL, SummonType.TRIBUTE))
                         .resolve(ctx -> { if (faceUp(ctx.source())) ctx.giveControl(ctx.source(), ctx.opponent()); }).build(),
-                EffectDefinition.builder("dd", TRIGGER)
-                        .when((ctx, e) -> faceUp(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END)
-                        .condition(ctx -> !me(ctx).graveyard().isEmpty() && ctx.canBanishFromGraveyard(ctx.opponent()))
-                        .resolve(ctx -> {
-                            if (me(ctx).graveyard().isEmpty() || !ctx.canBanishFromGraveyard(ctx.opponent())) return;
-                            ctx.banish(ctx.select(ctx.opponent(), "ygocraft.select.banish_opponent_card", me(ctx).graveyard(), 1, 1).getFirst());
-                        }).build()));
+                EffectDefinition.builder("dd", TRIGGER)          // ciblée à l'activation par l'adversaire de son contrôleur
+                        .when(com.ygocraft.engine.effect.EffectParts.TriggerWhen.by(
+                                (ctx, e) -> faceUp(ctx.source()) && e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END,
+                                (ctx, e) -> 1 - ctx.source().controller()))
+                        .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent() && ctx.canBanishFromGraveyard()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banish(ctx.target(0)); }).build()));
 
         // Chain Thrasher — This card can attack 1 additional time during the same Battle Phase for each "Chain Thrasher" in your
         // Graveyard.

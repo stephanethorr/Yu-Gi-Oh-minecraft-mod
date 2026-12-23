@@ -78,7 +78,7 @@ final class CrvScriptsA {
         add(r, new SimpleScript(79979666L, List.of(
                 EffectDefinition.builder("procedure", EffectType.CONTINUOUS)
                         .handSpecialSummon((ctx, mats) -> mats.isEmpty() && ctx.state().player(ctx.controller()).hand().size() == 1).build(),
-                EffectDefinition.builder("bubble", TRIGGER).optional().drawsCards()
+                EffectDefinition.builder("bubble", TRIGGER).optional().canMissTiming().drawsCards()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
                         .condition(CrvScriptsA::bubblemanAlone)
                         .resolve(ctx -> { if (bubblemanAlone(ctx)) ctx.draw(ctx.controller(), 2); }).build())));

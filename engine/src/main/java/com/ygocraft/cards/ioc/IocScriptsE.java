@@ -55,7 +55,7 @@ public final class IocScriptsE {
     private static void continuous(CardScriptRegistry r) {
         // Heart of the Underdog — During your Draw Phase, when you draw a Normal Monster(s): You can reveal it; draw 1 more card.
         add(r, new SimpleScript(35762283L, List.of(act().build(),
-                EffectDefinition.builder("underdog", EffectType.TRIGGER).drawsCards().optional()
+                EffectDefinition.builder("underdog", EffectType.TRIGGER).drawsCards().optional().canMissTiming()
                         .when((ctx, e) -> onField(ctx.source()) && e instanceof DuelEvent.CardDrawn c && c.player() == ctx.controller()
                                 && ctx.state().turnPlayer() == ctx.controller() && !ctx.drawnByEffect(c) && normalMonster(ctx.state().card(c.uid())))
                         .condition(ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty())
@@ -93,10 +93,8 @@ public final class IocScriptsE {
                                 && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
                         .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 300 && !nonMonsters(ctx).isEmpty(),
                                 ctx -> ctx.payLifePoints(300)))
-                        .resolve(ctx -> {
-                            List<CardInstance> options = nonMonsters(ctx);
-                            if (!options.isEmpty()) ctx.sendToDeckBottom(ctx.select("ygocraft.select.return_deck_bottom_card", options, 1, 1).getFirst());
-                        }).build())));
+                        .target(Targeting.exactly(1, (ctx, c) -> nonMonsters(ctx).contains(c)))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckBottom(ctx.target(0)); }).build())));
 
         // Soul Absorption — If a card(s) is banished: Gain 500 LP for each.
         add(r, new SimpleScript(68073522L, List.of(act().build(),
@@ -184,12 +182,11 @@ public final class IocScriptsE {
 
         // Dimension Distortion — You can only activate this card if there are no cards in your Graveyard. Select 1 removed
         // from play monster and Special Summon it on your side of the field.
-        add(r, spell(95194279L, ctx -> ctx.state().player(ctx.controller()).graveyard().isEmpty() && !banishedMonsters(ctx, ctx.controller()).isEmpty(),
-                Targeting.NONE, ctx -> {
-                    List<CardInstance> options = banishedMonsters(ctx, ctx.controller());
-                    if (options.isEmpty()) return;
-                    CardInstance m = ctx.select("ygocraft.select.special_summon_banished", options, 1, 1).getFirst();
-                    ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+        add(r, spell(95194279L, ctx -> ctx.state().player(ctx.controller()).graveyard().isEmpty()
+                        && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
+                Targeting.exactly(1, (ctx, c) -> banishedMonsters(ctx, ctx.controller()).contains(c)), ctx -> {
+                    CardInstance m = ctx.target(0);
+                    if (ctx.isStillValidTarget(m)) ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
                 }).specialSummons("activate"));
 
         // Gryphon's Feather Duster — Destroy all Spell and Trap Cards on your side of the field. Increase your Life Points by

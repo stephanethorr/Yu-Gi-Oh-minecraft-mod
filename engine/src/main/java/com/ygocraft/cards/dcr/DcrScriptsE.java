@@ -35,11 +35,9 @@ public final class DcrScriptsE {
         // opponent's Graveyard, add them to your opponent's Deck and the Deck is then shuffled.
         add(r, SimpleScript.of(80441106L, EffectDefinition.builder("keldo", EffectType.TRIGGER)
                 .when((ctx, e) -> destroyedByBattleToGraveyard(ctx, e))
+                .target(Targeting.exactly(2, Filters.cardInGraveyard().and(Filters.ownedByOpponent())))
                 .resolve(ctx -> {
-                    List<CardInstance> gy = ctx.state().player(ctx.opponent()).graveyard();
-                    int n = Math.min(2, gy.size());
-                    if (n == 0) return;
-                    List<CardInstance> chosen = ctx.select("ygocraft.select.shuffle_deck", gy, n, n);
+                    List<CardInstance> chosen = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
                     chosen.forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
                     ctx.shuffleDeck(ctx.opponent());
                 }).build()));
@@ -58,7 +56,7 @@ public final class DcrScriptsE {
         // Agido — When this card is destroyed and sent to the Graveyard as a result of battle, roll a six-sided die. You can
         // Special Summon 1 Fairy-Type monster from your Graveyard whose Level is equal to the number rolled. (If the result
         // is 6, you can Special Summon a Level 6 or higher monster.)
-        add(r, SimpleScript.of(16135253L, EffectDefinition.builder("agido", EffectType.TRIGGER).optional().specialSummons()
+        add(r, SimpleScript.of(16135253L, EffectDefinition.builder("agido", EffectType.TRIGGER).specialSummons()
                 .when((ctx, e) -> destroyedByBattleToGraveyard(ctx, e))
                 .resolve(ctx -> {
                     int die = ctx.rollDie();

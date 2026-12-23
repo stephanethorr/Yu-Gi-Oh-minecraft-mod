@@ -49,6 +49,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-23 : fidélité lots J à O fusionnés (cibles choisies à l'activation, « When … : you can » manqués, Damage Step, insensibles aux Magies) ; matériels de 5 Fusions corrigés (Dark Paladin, Dark Flare Knight, Gatling Dragon, Tempest, Rampart Blaster), vérifiés par `FidGapsGTest` ; règle 16 « Produits spéciaux » dans `CLAUDE.md`.
 - 2026-12-23 : produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1) : 21 cartes nouvelles ; `tools/local-test.sh --parallel` ; suite : DB1, DBT, JMP suédois, TP5, CMC…
 - 2026-12-22 : fusionnés sur `main` : produits spéciaux (onglet « Spéciales », SDK, SDY), fidélité lots F à I, EEN (55/55), SOI (60/60) ; suite : produits spéciaux, dans l'ordre chronologique, avant EOJ.
 - 2026-12-22 : consigne du propriétaire : produits spéciaux (case 23, avant EEN) ; `banlist.ban_rules` (bannissement par type, attribut, ATK/DEF/Niveau…, exemples dans `server.default.json`).
@@ -58,4 +59,3 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - 2026-12-17 : CI ace0bb3 verte ; CRV lot D (Steamroid, Skyscraper, Drillroid, Gyroid, Goblin Elite, Lei Lei, Jetroid, Dimension Wall, Prepare to Strike Back, D.D. Trap Hole) : 39/52 ; primitives `ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE`, `TRAPS_FROM_HAND_WHEN_ATTACKED`, `ctx.reflectBattleDamageThisBattle`, `PsvScripts.restAfterAttacking`.
 - 2026-12-17 : CI b186446 verte ; CRV lot C (Power Bond, Miracle Fusion, Dragon's Mirror, Fusion Recovery, Wroughtweiler, Bubble Shuffle, Transcendent Wings, Winged Kuriboh LV10, Spark Blaster) : 29/52 ; primitives `fusionSummonBanishingFromFieldOrGraveyard`, `Targeting.oneEach`, `CrvScriptsC.fuse`.
 - 2026-12-17 : CI cbb6bce verte ; fidelity/travail fusionnée (CI e39d74f verte) ; CRV lot B (Spiritual Arts ×4, Rising Energy, Cybernetic Magician, Shien's Spy, A Rival Appears!, Conscription) : 20/52 ; primitive `ctx.giveControlUntilEndOfTurn`.
-- 2026-12-17 : CI c2a3613 (tests) verte ; CRV lot A (main vide, Cyber Dragon, Archfiend, System Down, Des Croaking…) : 11/52 sur primitives existantes, fuzz CRV.

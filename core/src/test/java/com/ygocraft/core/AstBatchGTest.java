@@ -77,9 +77,8 @@ class AstBatchGTest {
         d.advanceTo(3, Phase.MAIN1);
         d.toTrigger(spirit);
         assertEquals(ZoneType.MONSTER_ZONE, spirit.zone());
-        PgdBatchDTest.fire(d, spirit, "pharaoh");
-        d.passAll();
-        d.ok(0, new Action.Select(d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().equals("Skull Servant")).stream().map(c -> c.uid).toList()));
+        PgdBatchDTest.fire(d, spirit, "pharaoh",
+                d.where(0, ZoneType.GRAVEYARD, c -> c.data.name().equals("Skull Servant")).toArray(CardInstance[]::new));
         d.settle();
         long zombies = d.e.state().player(0).monsters().stream().filter(m -> m.data.name().equals("Skull Servant")).count();
         assertEquals(2, zombies, "les 2 Zombies Normaux de Niveau ≤ 2 ; pas le Beaver Warrior");

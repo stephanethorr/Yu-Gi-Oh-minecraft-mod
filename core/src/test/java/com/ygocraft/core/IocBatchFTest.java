@@ -212,7 +212,7 @@ class IocBatchFTest {
         RealDuel d = new RealDuel();
         CardInstance mine = d.monster("Beaver Warrior", 0);
         d.advanceTo(1, Phase.MAIN1);
-        d.activate(0, d.setCard("Destruction Ring", 0));
+        d.activate(0, d.setCard("Destruction Ring", 0), mine);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, mine.zone());
         assertEquals(8000 - 1000, d.lp(0));

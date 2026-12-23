@@ -67,7 +67,7 @@ public final class RdsScriptsE {
         // Rare Metalmorph — Activate this card by targeting 1 Machine-Type monster on the field; it gains 500 ATK. Once, negate a
         // Spell effect that targets that monster. When that monster leaves the field, destroy this card.
         add(r, new SimpleScript(12503902L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
                         .target(Targeting.exactly(1, (ctx, c) -> faceUp(c) && ctx.race(c) == MonsterRace.MACHINE))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && onFieldFaceUp(ctx.source())) bind(ctx, ctx.target(0)); }).build(),
                 EffectDefinition.builder("power", EffectType.CONTINUOUS).scalingAura(RdsScriptsE::bound, ctx -> 500, ctx -> 0).build(),

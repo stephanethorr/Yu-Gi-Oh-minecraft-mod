@@ -70,7 +70,7 @@ class MrlBatchFTest {
                         .filter(u -> e.state().card(u).data.id() == ELECTRIC_SNAKE.id()).limit(1).toList())));
             else if (d instanceof PendingDecision.SelectCards x) ok(e.submit(x.player(), new Action.Select(x.candidates().subList(0, x.min()))));
             else if (d instanceof PendingDecision.PlaceTrigger t)
-                ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of())));
+                ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), t.trigger().targetCandidates().subList(0, t.trigger().minTargets()))));
             else if (d instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
             else break;
         }
@@ -84,7 +84,7 @@ class MrlBatchFTest {
             if (there && (d instanceof PendingDecision.OpenGameState
                     || (d instanceof PendingDecision.RespondWindow w && w.player() == e.state().turnPlayer()))) return;
             if (d instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
-            else if (d instanceof PendingDecision.PlaceTrigger t) ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), List.of())));
+            else if (d instanceof PendingDecision.PlaceTrigger t) ok(e.submit(t.player(), new Action.Activate(t.trigger().uid(), t.trigger().effectKey(), t.trigger().targetCandidates().subList(0, t.trigger().minTargets()))));
             else if (d instanceof PendingDecision.SelectCards x) ok(e.submit(x.player(), new Action.Select(x.candidates().subList(0, x.min()))));
             else if (d instanceof PendingDecision.DiscardExcess x) ok(e.submit(x.player(), new Action.Discard(x.handUids().subList(0, x.count()))));
             else ok(e.submit(e.state().turnPlayer(), new Action.NextPhase()));

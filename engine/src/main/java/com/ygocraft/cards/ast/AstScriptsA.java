@@ -99,10 +99,11 @@ public final class AstScriptsA {
                 }).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));
 
         // Micro Ray — Target 1 face-up monster on the field; that target's DEF becomes 0 until the end of this turn.
-        add(r, spell(18190572L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
+        add(r, SimpleScript.of(18190572L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster())).resolve(ctx -> {
             CardInstance t = ctx.target(0);
             if (ctx.isStillValidTarget(t)) ctx.setFinalDefThisTurn(t, 0);
-        }));
+        }).build()));
 
         // Draining Shield — When an opponent's monster declares an attack: Target the attacking monster; negate that attack,
         // and if you do, gain LP equal to that target's ATK.

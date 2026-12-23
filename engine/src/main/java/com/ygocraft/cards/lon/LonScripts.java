@@ -178,11 +178,8 @@ public final class LonScripts {
             ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
         }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
         // Tornado Bird — FLIP: Return 2 Spell or Trap Cards on the field to their owners' hands. (ne cible pas)
-        add(r, SimpleScript.of(71283180L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> cards = new ArrayList<>();
-            for (int p = 0; p < 2; p++) cards.addAll(ctx.state().player(p).spellTraps());
-            if (cards.size() >= 2) ctx.select("ygocraft.select.return_hand", cards, 2, 2).forEach(ctx::returnToHand);
-        }).build()));
+        add(r, SimpleScript.of(71283180L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(2, Filters.spellTrapOnField()))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
         // Graverobber's Retribution — During each of your Standby Phases, inflict 100 damage to your opponent for each of
         // their monsters that have been removed from play.
         add(r, new SimpleScript(33737664L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -191,10 +188,9 @@ public final class LonScripts {
                             if (faceUpOnField(ctx.source())) ctx.inflictDamage(ctx.opponent(), 100 * banishedMonsters(ctx, ctx.opponent()).size());
                         }).build())));
         // Miracle Dig — If 5 or more of your monsters are currently removed from play, return 3 of them to the Graveyard.
-        add(r, spell(6343408L, ctx -> banishedMonsters(ctx, ctx.controller()).size() >= 5, Targeting.NONE, ctx -> {
-            List<CardInstance> banished = banishedMonsters(ctx, ctx.controller());
-            if (banished.size() >= 5) ctx.select("ygocraft.select.return_graveyard", banished, 3, 3).forEach(ctx::sendToGraveyard);
-        }));
+        add(r, spell(6343408L, ctx -> banishedMonsters(ctx, ctx.controller()).size() >= 5,
+                Targeting.exactly(3, (ctx, c) -> banishedMonsters(ctx, ctx.controller()).contains(c)),
+                ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::sendToGraveyard)));
     }
 
     static final long REVIVAL_JAM = 31709826L, GRADIUS = 10992251L;
@@ -312,11 +308,8 @@ public final class LonScripts {
         // Spiritualism — Return 1 Spell/Trap your opponent controls to the hand (ne cible pas). Cannot be negated.
         add(r, new SimpleScript(15866454L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .condition(ctx -> !ctx.state().player(ctx.opponent()).spellTraps().isEmpty())
-                        .resolve(ctx -> {
-                            List<CardInstance> cards = ctx.state().player(ctx.opponent()).spellTraps();
-                            if (!cards.isEmpty()) ctx.returnToHand(ctx.select("ygocraft.select.return_hand", cards, 1, 1).getFirst());
-                        }).build(),
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build(),
                 EffectDefinition.builder("certain", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_BE_NEGATED, (ctx, c) -> false).build())));
     }
@@ -338,11 +331,10 @@ public final class LonScripts {
         // position of 1 of their face-up monsters; it must remain in this position for the rest of the turn. (ne cible pas)
         add(r, new SimpleScript(40916023L, List.of(banishing(1, inGraveyard(Attribute.WATER)),
                 EffectDefinition.builder("tide", EffectType.TRIGGER).optional()
-                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent())).condition(ctx -> !turnable(ctx).isEmpty())
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent())).target(Targeting.exactly(1, (ctx, c) -> turnable(ctx).contains(c)))
                         .resolve(ctx -> {
-                            List<CardInstance> options = turnable(ctx);
-                            if (options.isEmpty()) return;
-                            CardInstance m = ctx.select("ygocraft.select.change_position", options, 1, 1).getFirst();
+                            CardInstance m = ctx.target(0);
+                            if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
                             turn(ctx, m);
                             ctx.lockPositionThisTurn(m);
                         }).build())));
@@ -435,10 +427,9 @@ public final class LonScripts {
             if (ctx.specialSummonFromExtra(fusion, position)) ctx.destroyAtEndPhaseOfTurn(fusion, ctx.state().turnNumber());
         }).build()));
         // Supply — FLIP: Return 2 Fusion-Material monsters that were sent to the GY as a result of a Fusion Summon to your hand.
-        add(r, SimpleScript.of(44072894L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> materials = ctx.fusionMaterialsInGraveyard();
-            if (materials.size() >= 2) ctx.select("ygocraft.select.return_hand", materials, 2, 2).forEach(ctx::returnToHand);
-        }).build()));
+        add(r, SimpleScript.of(44072894L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(2, (ctx, c) -> ctx.fusionMaterialsInGraveyard().contains(c)))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
         // De-Fusion — Target 1 Fusion Monster on the field; return it to the Extra Deck, then, if all the Fusion Materials
         // used for its Fusion Summon are in your GY, you can Special Summon all of them.
         add(r, SimpleScript.of(95286165L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
@@ -523,11 +514,8 @@ public final class LonScripts {
         add(r, SimpleScript.of(8687195L, EffectDefinition.builder("redirect", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared && faceUpOnField(ctx.source()) && ctx.attackTarget() == ctx.source()
                         && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
-                .condition(ctx -> myMonsters(ctx).stream().anyMatch(ctx::canRetargetAttack))
-                .resolve(ctx -> {
-                    List<CardInstance> options = myMonsters(ctx).stream().filter(ctx::canRetargetAttack).toList();
-                    if (!options.isEmpty()) ctx.retargetAttack(ctx.select("ygocraft.select.redirect_attack", options, 1, 1).getFirst());
-                }).build()));
+                .target(Targeting.exactly(1, (ctx, c) -> myMonsters(ctx).contains(c) && ctx.canRetargetAttack(c)))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.retargetAttack(ctx.target(0)); }).build()));
         // Collected Power — Target 1 face-up monster; equip it with all Equip Cards on the field. Destroy those that are now
         // equipped to an incorrect target.
         add(r, spell(7565547L, ctx -> !equipCards(ctx).isEmpty(), Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {
@@ -770,17 +758,14 @@ public final class LonScripts {
         return link != null && link.source().data.isSpell() && link.effect().type() == CARD_ACTIVATION;
     }
 
-    /** « Tribute this face-up card to return 1 … » : la carte rendue est choisie à la résolution. */
+    /** « Tribute this face-up card to return 1 … » : la carte rendue est ciblée. */
     private static SimpleScript tributeSelf(long id, java.util.function.Function<EffectContext, List<CardInstance>> options,
                                             java.util.function.BiConsumer<EffectContext, CardInstance> giveBack) {
         return SimpleScript.of(id, EffectDefinition.builder("recall", EffectType.IGNITION)
-                .condition(ctx -> !options.apply(ctx).isEmpty())
+                .target(Targeting.exactly(1, (ctx, c) -> options.apply(ctx).contains(c)))
                 .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
                         ctx -> ctx.tribute(ctx.source()))))
-                .resolve(ctx -> {
-                    List<CardInstance> cards = options.apply(ctx);
-                    if (!cards.isEmpty()) giveBack.accept(ctx, ctx.select("ygocraft.select.recall", cards, 1, 1).getFirst());
-                }).build());
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) giveBack.accept(ctx, ctx.target(0)); }).build());
     }
 
     private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }

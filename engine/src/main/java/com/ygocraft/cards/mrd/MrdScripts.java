@@ -153,17 +153,15 @@ public final class MrdScripts {
         // opponent controls to the hand.
         add(r, SimpleScript.of(93889755L, EffectDefinition.builder("clown", EffectType.TRIGGER)
                 .when((ctx, e) -> positionChanged(ctx, e, false, true))
-                .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                .resolve(ctx -> ctx.select("ygocraft.select.return_to_hand", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
-                        .forEach(ctx::returnToHand))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); })
                 .build()));
         // Dream Clown : When this card is changed from Attack Position to face-up Defense Position: destroy 1 monster
         // your opponent controls.
         add(r, SimpleScript.of(13215230L, EffectDefinition.builder("clown", EffectType.TRIGGER)
                 .when((ctx, e) -> positionChanged(ctx, e, true, false))
-                .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                .resolve(ctx -> ctx.select("ygocraft.select.destroy", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
-                        .forEach(ctx::destroy))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); })
                 .threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Tainted Wisdom : If this Attack Position card is changed to face-up Defense Position: Shuffle your Deck.
         add(r, trigger(28725004L, (ctx, e) -> positionChanged(ctx, e, true, false), ctx -> ctx.shuffleDeck(ctx.controller())));
@@ -693,32 +691,32 @@ public final class MrdScripts {
 
     private static EffectParts.CardFilter notMachine() { return (ctx, c) -> ctx.race(c) != MonsterRace.MACHINE; }
     /**
-     * Dark Sage : après un Time Wizard réussi ce tour, Sacrifiez « Dark Magician » ; 1 Magie du Deck rejoint la main.
-     * shortcut: effet d'allumage de Time Wizard, jouable tout le tour et non « immédiatement après ».
+     * Dark Sage : juste après un Time Wizard réussi, Sacrifiez « Dark Magician » (coût) ; 1 Magie du Deck rejoint la main.
+     * Porté par Time Wizard, dont le maillon vient de se résoudre.
      */
     private static EffectDefinition darkSage() {
-        return EffectDefinition.builder("sage", EffectType.IGNITION).oncePerTurn().specialSummons()
-                .condition(ctx -> ctx.cardCounter(ctx.source(), "sage_turn") == ctx.state().turnNumber() && ctx.tributesAllowed()
-                        && sageParts(ctx) != null)
+        return EffectDefinition.builder("sage", EffectType.TRIGGER).optional().oncePerTurn().specialSummons()
+                .when((ctx, e) -> e instanceof DuelEvent.ChainLinkResolved r && r.uid() == ctx.source().uid
+                        && ctx.cardCounter(ctx.source(), "sage_turn") == ctx.state().turnNumber())
+                .condition(ctx -> sage(ctx) != null)
+                .cost(EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
+                        .filter(m -> Filters.hasName(m, "Dark Magician")).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                 .resolve(ctx -> {
-                    CardInstance[] parts = sageParts(ctx);
-                    if (parts == null || !ctx.tributesAllowed()) return;
+                    CardInstance sage = sage(ctx);
+                    if (sage == null) return;
                     List<CardInstance> spells = ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.isSpell()).toList();
                     List<CardInstance> spell = spells.isEmpty() ? List.of() : ctx.select("ygocraft.select.search_deck", spells, 1, 1);
-                    ctx.tribute(parts[0]);
-                    ctx.specialSummonProperly(parts[1], ctx.controller(), BattlePosition.FACE_UP_ATTACK);
+                    ctx.specialSummonProperly(sage, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
                     spell.forEach(ctx::returnToHand);
                     ctx.shuffleDeck(ctx.controller());
                 }).build();
     }
 
-    /** {« Dark Magician » sur votre Terrain, « Dark Sage » en main ou dans le Deck}, ou null. */
-    private static CardInstance[] sageParts(EffectContext ctx) {
+    /** « Dark Sage » de la main, sinon du Deck, ou null. */
+    private static CardInstance sage(EffectContext ctx) {
         var me = ctx.state().player(ctx.controller());
-        CardInstance magician = me.monsters().stream().filter(c -> c.isFaceUp() && Filters.hasName(c, "Dark Magician")).findFirst().orElse(null);
-        CardInstance sage = java.util.stream.Stream.concat(me.hand().stream(), me.deck().stream())
+        return java.util.stream.Stream.concat(me.hand().stream(), me.deck().stream())
                 .filter(c -> c.data.id() == 92377303L).findFirst().orElse(null);
-        return magician == null || sage == null ? null : new CardInstance[]{magician, sage};
     }
 
 }

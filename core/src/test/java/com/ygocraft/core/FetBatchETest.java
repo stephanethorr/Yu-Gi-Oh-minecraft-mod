@@ -40,7 +40,7 @@ class FetBatchETest {
         CardInstance fang = d.grave("Silver Fang", 0);
         d.advanceTo(1, Phase.MAIN1);
         d.ok(0, new Action.NormalSummon(behemoth.uid, List.of(t.uid)));
-        PgdBatchDTest.fire(d, behemoth, "return");
+        PgdBatchDTest.fire(d, behemoth, "return", fang);
         d.settle();
         assertEquals(2000, d.atk(behemoth));
         assertEquals(ZoneType.HAND, zone(d, fang), "1 Sacrifié : 1 Bête");

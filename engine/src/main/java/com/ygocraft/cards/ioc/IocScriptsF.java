@@ -160,23 +160,21 @@ public final class IocScriptsF {
 
         // Energy Drain — Target 1 face-up monster you control; it gains 200 ATK/DEF for each card your opponent currently has in
         // their hand, until the end of this turn.
-        add(r, spell(56916805L, Condition.ALWAYS, Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())), ctx -> {
+        add(r, SimpleScript.of(56916805L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou()))).resolve(ctx -> {
             CardInstance t = ctx.target(0);
             if (!ctx.isStillValidTarget(t)) return;
             int n = 200 * ctx.state().player(ctx.opponent()).hand().size();
             ctx.modifyStatsUntil(t, n, n, EffectContext.Until.END_OF_TURN);
-        }));
+        }).build()));
 
         // Destruction Ring — Destroy 1 face-up monster on your side of the field to inflict 1000 points of damage to both
         // players' Life Points.
         add(r, SimpleScript.of(21219755L, act().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .inflictsDamage(EffectParts.DamageThreat.BOTH)
-                .condition(ctx -> !myFaceUp(ctx).isEmpty())
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
                 .resolve(ctx -> {
-                    List<CardInstance> mine = myFaceUp(ctx);
-                    if (mine.isEmpty()) return;
-                    CardInstance m = mine.size() == 1 ? mine.getFirst() : ctx.select("ygocraft.select.destroy", mine, 1, 1).getFirst();
-                    if (!ctx.destroy(m)) return;
+                    if (!ctx.isStillValidTarget(ctx.target(0)) || !ctx.destroy(ctx.target(0))) return;
                     ctx.inflictDamage(ctx.opponent(), 1000);
                     ctx.inflictDamage(ctx.controller(), 1000);
                 }).build()));
@@ -268,10 +266,6 @@ public final class IocScriptsF {
 
     private static List<CardInstance> opponentDefenders(EffectContext ctx) {
         return ctx.state().player(ctx.opponent()).monsters().stream().filter(m -> m.position() != null && !m.position().isAttack()).toList();
-    }
-
-    private static List<CardInstance> myFaceUp(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).monsters().stream().filter(CardInstance::isFaceUp).toList();
     }
 
     /** Autres Magies/Pièges du Terrain que la Magie adverse en dessous pourrait cibler à la place de sa cible unique. */

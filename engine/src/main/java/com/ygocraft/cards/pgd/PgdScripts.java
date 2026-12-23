@@ -1322,12 +1322,12 @@ public final class PgdScripts {
         }));
 
         // Pyramid Energy — Choose 1 : all face-up monsters you control gain 200 ATK until the End Phase, or 500 DEF.
-        add(r, spell(76754619L, Condition.ALWAYS, Targeting.NONE, ctx -> {
+        add(r, SimpleScript.of(76754619L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().resolve(ctx -> {
             int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.pyramid_energy",
                     List.of("ygocraft.option.pyramid_atk", "ygocraft.option.pyramid_def"));
             for (CardInstance m : List.copyOf(ctx.state().player(ctx.controller()).monsters()))
                 if (m.isFaceUp()) ctx.modifyStatsUntil(m, choice == 0 ? 200 : 0, choice == 0 ? 0 : 500, EffectContext.Until.END_OF_TURN);
-        }));
+        }).build()));
     }
 
     // =========================================================================== outils

@@ -31,3 +31,13 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     le lien direct https://github.com/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/download/dernier-build/ygocraft.jar
     (vérifie via `gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/tags/dernier-build` que le commit cité = ton dernier push)
     et le texte à coller dans la prochaine conversation.
+16. **Produits spéciaux** (decks de démarrage et de structure, packs de tournoi, promos, tins…) : mêmes exigences qu'une
+    extension normale (tous les scripts, un test par carte, audit, bots, déblocage par date). Seuls changent le prix et le contenu :
+    - deck de démarrage ou de structure : 1000, deck entier ;
+    - pack de tournoi et petit pack du même genre : 80 (3 cartes au hasard pour un pack de tournoi) ;
+    - promo, tin, carte de jeu vidéo ou de championnat : 150, 1 carte au hasard du lot ;
+    - gros booster de réimpression (Dark Beginning, Dark Revelation) : 100, 9 cartes comme un booster normal.
+
+    Onglet « Spéciales » ; jamais dans les coffres ni dans le Booster aléatoire ; code unique dans le mod ; une réimpression garde
+    exactement le même texte que dans son extension. Produit d'un type nouveau : prends le prix du type le plus proche et
+    signale-le au propriétaire.

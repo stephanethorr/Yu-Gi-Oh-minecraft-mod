@@ -190,7 +190,7 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
   `RestrictionKind`, langues, banlist) ; chercher une règle ajoutée deux fois sous le même nom (`UNAFFECTED_BY_TRAPS`).
 - Un produit spécial n'a presque pas de câblage : `SetImporter --special …`, une ligne dans `SealedBoosters.BUNDLED`,
   les scripts dans `cards/special` (`SpecialSetsTest` vérifie le reste). Une réimpression garde exactement le même texte.
-- Une Fusion sans `materials` dans `cards/<set>.json` est impossible à Invoquer (`FidGapsGTest` le signale).
+- Une Fusion sans `materials` dans `cards/<set>.json`, ou qui cite l'identifiant d'une autre illustration, est impossible à Invoquer (`FidGapsGTest` le signale).
 - `markUsedThisTurn` est oublié quand la carte change de zone ; « plus tard ce tour » = `markUsedOncePerDuel` avec le numéro du tour.
 - Un script ne peut pas `select()` après avoir modifié le duel (même après `then()`) : choisir avant, parmi les cartes à venir.
 - Long fuzz : `-Dygocraft.fuzz.soi=30 -Dygocraft.fuzz.skip=0`, puis 30, 60… dans plusieurs JVM.

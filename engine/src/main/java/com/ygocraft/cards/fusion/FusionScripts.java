@@ -99,7 +99,7 @@ public final class FusionScripts {
 
         // Mokey Mokey King — When this card is removed from the field, you can Special Summon as many "Mokey Mokey" as
         // possible from your Graveyard.
-        r.register(SimpleScript.of(13803864L, EffectDefinition.builder("mokeys", TRIGGER).optional().specialSummons()
+        r.register(SimpleScript.of(13803864L, EffectDefinition.builder("mokeys", TRIGGER).optional().canMissTiming().specialSummons()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from() == ZoneType.MONSTER_ZONE
                         && !m.to().isOnField() && !mokeys(ctx).isEmpty())
                 .resolve(ctx -> {
@@ -113,12 +113,9 @@ public final class FusionScripts {
         // Dark Blade the Dragon Knight — Each time this card inflicts Battle Damage to your opponent, you can select up to 3
         // Monster Cards from your opponent's Graveyard and remove them from play.
         r.register(SimpleScript.of(86805855L, EffectDefinition.builder("banish", TRIGGER).optional()
-                .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent()
-                        && !opponentGraveMonsters(ctx).isEmpty())
-                .resolve(ctx -> {
-                    List<CardInstance> grave = opponentGraveMonsters(ctx);
-                    if (!grave.isEmpty()) ctx.select("ygocraft.select.banish_opponent_graveyard", grave, 1, Math.min(3, grave.size())).forEach(ctx::banish);
-                }).build()));
+                .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
+                .target(Targeting.upTo(3, Filters.monsterInGraveyardOrSubstitute().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::banish)).build()));
 
         // Elemental HERO Thunder Giant — Must be Fusion Summoned. Once per turn: You can discard 1 card to target 1 face-up
         // monster on the field with original ATK less than the ATK of this card; destroy that target.
@@ -278,10 +275,6 @@ public final class FusionScripts {
     private static List<CardInstance> mokeys(EffectContext ctx) {
         return ctx.state().player(ctx.controller()).graveyard().stream()
                 .filter(c -> Filters.hasName(c, "Mokey Mokey") && ctx.canBeSpecialSummoned(c)).toList();
-    }
-
-    private static List<CardInstance> opponentGraveMonsters(EffectContext ctx) {
-        return ctx.state().player(ctx.opponent()).graveyard().stream().filter(c -> c.data.isMonster()).toList();
     }
 
     private static List<CardInstance> handDragons(EffectContext ctx) {

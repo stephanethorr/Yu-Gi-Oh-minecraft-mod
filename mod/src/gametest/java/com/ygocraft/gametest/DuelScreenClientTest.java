@@ -2077,6 +2077,28 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             throw new AssertionError("Bouton « Attaque directe » absent");
         ctx.takeScreenshot("16_attaque_directe");
 
+        // Total Defense Shogun attaque en Défense : bouton « Attaquer » seulement avec le marqueur du serveur
+        var shogun = new java.util.ArrayList<>(cards);
+        shogun.add(new com.ygocraft.engine.state.CardView(9033, 75372290L, me, mz, 1,
+                com.ygocraft.engine.state.BattlePosition.FACE_UP_DEFENSE, true, 1550, 2500));
+        for (boolean allowed : new boolean[]{false, true}) {
+            ctx.runOnClient(mc -> {
+                ((DuelScreen) mc.gui.screen()).testClearOverlays();
+                YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                        YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "BATTLE/BATTLE",
+                        java.util.List.of(8000, 8000), java.util.List.of(1, 1), java.util.List.of(30, 30), java.util.List.of(0, 0), shogun, java.util.List.of(),
+                        allowed ? java.util.List.of(new com.ygocraft.engine.state.DuelView.Marker(9033, com.ygocraft.engine.state.DuelView.Marker.ATTACKS_IN_DEFENSE, 1))
+                                : java.util.List.of()), java.util.List.of()));
+                YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of()));
+            });
+            ctx.waitTicks(10);
+            ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9033));
+            ctx.waitTicks(10);
+            if (ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys()).contains("ygocraft.ui.action.attack") != allowed)
+                throw new AssertionError("Total Defense Shogun : bouton « Attaquer » attendu : " + allowed);
+        }
+        ctx.takeScreenshot("16e_attaque_en_defense");
+
         // carte avec deux effets proposés en même temps (Dragon's Gunfire : 800 dommages / détruire) : un bouton par effet
         ctx.runOnClient(mc -> {
             ((DuelScreen) mc.gui.screen()).testClearOverlays();
@@ -2106,6 +2128,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 null, true, 0, 0, 0));
         deckTops.add(new com.ygocraft.engine.state.CardView(9045, 39711336L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
                 null, true, 0, 0, 0));
+        deckTops.add(fakeCard(9047, 501000000L, me, com.ygocraft.engine.state.ZoneType.HAND, -1));      // Ulevo : 3 Sacrifices, jamais Posé
         // Lava Golem : ses matériels sont les monstres de l'ADVERSAIRE
         deckTops.add(new com.ygocraft.engine.state.CardView(9046, 102380L, me, com.ygocraft.engine.state.ZoneType.HAND, -1,
                 null, true, 0, 0, 0));
@@ -2128,6 +2151,15 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         int[] moisture = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testTributeRange(9044));
         if (moisture == null || moisture[0] != 2 || moisture[1] != 3)
             throw new AssertionError("Moisture Creature : 2 à 3 Sacrifices attendus, reçu " + java.util.Arrays.toString(moisture));
+        int[] ulevo = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testTributeRange(9047));
+        if (ulevo == null || ulevo[0] != 3 || ulevo[1] != 3)
+            throw new AssertionError("Ulevo : 3 Sacrifices attendus, reçu " + java.util.Arrays.toString(ulevo));
+        ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9047));
+        ctx.waitTicks(5);
+        var ulevoButtons = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
+        if (!ulevoButtons.contains("ygocraft.ui.action.summon") || ulevoButtons.contains("ygocraft.ui.action.set"))
+            throw new AssertionError("Ulevo : Invocation sans Pose attendue, boutons " + ulevoButtons);
+        ctx.takeScreenshot("16d_ulevo_trois_sacrifices");
         ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickCard(9045));
         ctx.waitTicks(5);
         var richieButtons = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
