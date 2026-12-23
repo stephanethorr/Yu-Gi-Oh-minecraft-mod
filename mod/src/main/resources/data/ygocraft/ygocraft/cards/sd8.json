@@ -1,0 +1,759 @@
+{
+  "format": 1,
+  "set": "SD8",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 14989021,
+      "set_number": "SD8-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Simorgh, Bird of Divinity",
+        "fr": "Simorgh, Oiseau de la Divinité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 7,
+      "atk": 2700,
+      "def": 1000,
+      "text": {
+        "en": "This card cannot be Special Summoned. If you Tribute Summon this card, all Tributes must be WIND. Each player takes 1000 damage during each of their End Phases, while this card remains face-up on the field. This damage is decreased by 500 for each Spell/Trap Card the player controls.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Si vous faites l'Invocation Sacrifice de cette carte, le Sacrifice doit être de monstre VENT. Tant que cette carte est face recto sur le Terrain, les deux joueurs reçoivent 1000 points de dommages durant la End Phase de chaque joueur. Diminuez les dommages que chaque joueur reçoit quand cela arrive de 500 points pour chaque Carte Magie et Piège que ce joueur contrôle."
+      },
+      "image": {
+        "id": 14989021
+      }
+    },
+    {
+      "id": 40384720,
+      "set_number": "SD8-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Sonic Shooter",
+        "fr": "Tireur Supersonique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 600,
+      "text": {
+        "en": "If there are no cards in your opponent's Spell & Trap Zone, this card can attack your opponent directly. If it does, the battle damage inflicted to your opponent is the original ATK of this card.",
+        "fr": "S'il n'y a aucune carte dans la Zone Magie & Piège de votre adversaire, cette carte peut attaquer directement votre adversaire. Si elle le fait, les dommages de combat infligés à votre adversaire sont l'ATK d'origine de cette carte."
+      },
+      "image": {
+        "id": 40384720
+      }
+    },
+    {
+      "id": 84696266,
+      "set_number": "SD8-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Sonic Duck",
+        "fr": "Canard Supersonique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1700,
+      "def": 700,
+      "text": {
+        "en": "A duck which can walk at a sonic speed. Sometimes, he cannot deal with his incredible pace and loses control.",
+        "fr": "Un canard qui peut se déplacer à des vitesses transsoniques. Il lui arrive de se tromper dans ses foulées et de perdre le contrôle."
+      },
+      "image": {
+        "id": 84696266
+      }
+    },
+    {
+      "id": 34100324,
+      "set_number": "SD8-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Girl",
+        "fr": "Fille Harpie"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "A Harpie chick who aspires to flit about beautifully and gorgeously, but attack sharply.",
+        "fr": "Cette fille Harpie fait tout pour se déplacer avec grâce et élégance, mais reste capable d'attaques fulgurantes."
+      },
+      "image": {
+        "id": 34100324
+      }
+    },
+    {
+      "id": 78636495,
+      "set_number": "SD8-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Slate Warrior",
+        "fr": "Guerrier Ardoise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: This card gains 500 ATK and DEF.\nIf this card is destroyed by battle: The monster that destroyed it loses 500 ATK and DEF.",
+        "fr": "FLIP : Cette carte gagne 500 ATK/DEF.\nSi cette carte est détruite au combat : le monstre qui l'a détruite perd 500 ATK/DEF."
+      },
+      "image": {
+        "id": 78636495
+      }
+    },
+    {
+      "id": 84834865,
+      "set_number": "SD8-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Flying Kamakiri #1",
+        "fr": "Kamakiri Volant N°1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 4,
+      "atk": 1400,
+      "def": 900,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 WIND monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre VENT avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 84834865
+      }
+    },
+    {
+      "id": 12206212,
+      "set_number": "SD8-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady Sisters",
+        "fr": "Sœurs de Harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 1950,
+      "def": 2100,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned with \"Elegant Egotist\".",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement avec \"Égotiste Élégant\"."
+      },
+      "image": {
+        "id": 12206212
+      }
+    },
+    {
+      "id": 28470714,
+      "set_number": "SD8-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Bladefly",
+        "fr": "Lamevol"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 2,
+      "atk": 600,
+      "def": 700,
+      "text": {
+        "en": "As long as this card remains face-up on the field, increase the ATK of all WIND monsters by 500 points and decrease the ATK of all EARTH monsters by 400 points.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, augmentez l'ATK de tous les monstres VENT de 500 points et diminuez l'ATK de tous les monstres TERRE de 400 points."
+      },
+      "image": {
+        "id": 28470714
+      }
+    },
+    {
+      "id": 45547649,
+      "set_number": "SD8-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Birdface",
+        "fr": "Visage d'Oiseau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can add 1 \"Harpie Lady\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez ajouter 1 \"Dame Harpie\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 45547649
+      }
+    },
+    {
+      "id": 73001017,
+      "set_number": "SD8-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Silpheed",
+        "fr": "Silpheed"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 700,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 1 WIND monster in your Graveyard. When this card is destroyed as a result of battle and sent to the Graveyard, your opponent discards 1 random card from their hand.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale qu'en retirant du jeu 1 monstre VENT de votre Cimetière. Lorsque cette carte est détruite à l'issue d'un combat et envoyée au Cimetière, votre adversaire défausse 1 carte de sa main au hasard."
+      },
+      "image": {
+        "id": 73001017
+      }
+    },
+    {
+      "id": 82005435,
+      "set_number": "SD8-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Lady Ninja Yae",
+        "fr": "Dame Ninja Yae"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1100,
+      "def": 200,
+      "text": {
+        "en": "By discarding 1 WIND monster from your hand to the Graveyard, return all Spell and Trap Cards on your opponent's side of the field to the owner's hand.",
+        "fr": "En défaussant 1 carte monstre VENT de votre main au Cimetière, retournez toutes les Cartes Magie et Piège sur le Terrain de votre adversaire dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 82005435
+      }
+    },
+    {
+      "id": 28143906,
+      "set_number": "SD8-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Roc from the Valley of Haze",
+        "fr": "Roc de la Vallée des Brumes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "When this card is sent directly from your hand to the Graveyard, add this card to the Deck and shuffle it.",
+        "fr": "Lorsque cette carte est envoyée de votre main au Cimetière, ajoutez cette carte au Deck et mélangez-le."
+      },
+      "image": {
+        "id": 28143906
+      }
+    },
+    {
+      "id": 91932350,
+      "set_number": "SD8-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady 1",
+        "fr": "Dame Harpie 1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)\nAll WIND monsters gain 300 ATK.",
+        "fr": "(Cette carte est toujours traitée comme \"Dame Harpie\".)\nTous les monstres VENT gagnent 300 ATK."
+      },
+      "image": {
+        "id": 91932350
+      }
+    },
+    {
+      "id": 27927359,
+      "set_number": "SD8-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady 2",
+        "fr": "Dame Harpie 2"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)\nNegate the effects of Flip monsters this card destroys by battle.",
+        "fr": "(Cette carte est toujours traitée comme \"Dame Harpie\".)\nAnnulez les effets des monstres Flip que cette carte détruit au combat."
+      },
+      "image": {
+        "id": 27927359
+      }
+    },
+    {
+      "id": 54415063,
+      "set_number": "SD8-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie Lady 3",
+        "fr": "Dame Harpie 3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)\nAn opponent's monster that battles this card cannot declare an attack during your opponent's next 2 turns.",
+        "fr": "(Cette carte est toujours traitée comme \"Dame Harpie\".)\nUn monstre de l'adversaire qui combat cette carte ne peut pas déclarer d'attaque durant les prochains 2 tours de votre adversaire."
+      },
+      "image": {
+        "id": 54415063
+      }
+    },
+    {
+      "id": 81896370,
+      "set_number": "SD8-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Swift Birdman Joe",
+        "fr": "Jo, l'Homme-Oiseau Prompt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 6,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "If you Tribute Summon this card by Tributing a WIND monster, return all Spell and Trap Cards on the field to the owners' hands.",
+        "fr": "Si vous faites l'Invocation Sacrifice de cette carte en sacrifiant un monstre VENT, renvoyez toutes les Cartes Magie et Piège sur le Terrain dans la main de leur propriétaire."
+      },
+      "image": {
+        "id": 81896370
+      }
+    },
+    {
+      "id": 6924874,
+      "set_number": "SD8-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Harpie's Pet Baby Dragon",
+        "fr": "Bébé Dragon, Familier de Harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "This card gains effects based on the number of \"Harpie\" monsters you control, except \"Harpie's Pet Baby Dragon\".\n● 1 or more: Your opponent cannot target \"Harpie\" monsters you control for attacks, except \"Harpie's Pet Baby Dragon\".\n● 2 or more: Double the original ATK and DEF of this card.\n● 3 or more: Once per turn: You can target 1 card your opponent controls; destroy that target.",
+        "fr": "Gagne des effets selon le nombre de monstres \"Harpie\" que vous contrôlez (\"Bébé Dragon, Familier de Harpie\" exclu).\n●1+ : Votre adversaire ne peut pas cibler de monstres \"Harpie\" que vous contrôlez (\"Bébé Dragon, Familier de Harpie\" exclu) avec une attaque.\n●2+ : Doublez l'ATK/DEF d'origine de cette carte.\n●3+ : Une fois par tour : vous pouvez cibler 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 6924874
+      }
+    },
+    {
+      "id": 72892473,
+      "set_number": "SD8-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Card Destruction",
+        "fr": "Destruction de Carte"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players discard as many cards as possible from their hands, then each player draws the same number of cards they discarded.",
+        "fr": "Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche le même nombre de cartes qu'il a défaussées."
+      },
+      "image": {
+        "id": 72892473
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SD8-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 71044499,
+      "set_number": "SD8-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Nobleman of Crossout",
+        "fr": "Seigneur de la Suppression"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-down monster on the field; destroy that target, and if you do, banish it, then, if it was a Flip monster, each player reveals their Main Deck, then banishes all cards from it with that monster's name.",
+        "fr": "Ciblez 1 monstre face verso sur le Terrain ; détruisez la cible, et si vous le faites, bannissez-le, puis, si c'était un monstre Flip, chaque joueur révèle son Main Deck, puis en bannit toutes les cartes du nom du monstre."
+      },
+      "image": {
+        "id": 71044499
+      }
+    },
+    {
+      "id": 90219263,
+      "set_number": "SD8-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Elegant Egotist",
+        "fr": "Égotiste Élégant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If \"Harpie Lady\" is on the field: Special Summon 1 \"Harpie Lady\" or \"Harpie Lady Sisters\" from your hand or Deck.",
+        "fr": "Si \"Dame Harpie\" est sur le Terrain : Invoquez Spécialement 1 \"Dame Harpie\" ou \"Sœurs de Harpie\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 90219263
+      }
+    },
+    {
+      "id": 19613556,
+      "set_number": "SD8-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Storm",
+        "fr": "Violent Orage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards on the field.",
+        "fr": "Détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19613556
+      }
+    },
+    {
+      "id": 22589918,
+      "set_number": "SD8-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Reload",
+        "fr": "Recharge"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Add all cards in your hand to your Deck and shuffle it. Then draw the same number of cards that you added to your Deck.",
+        "fr": "Ajoutez votre main au Deck et mélangez-le. Piochez ensuite le même nombre de cartes que vous avez ajouté au Deck."
+      },
+      "image": {
+        "id": 22589918
+      }
+    },
+    {
+      "id": 75782277,
+      "set_number": "SD8-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Harpies' Hunting Ground",
+        "fr": "Terrain de Chasse des Harpies"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Winged Beast monsters gain 200 ATK/DEF. If any \"Harpie Lady\" or \"Harpie Lady Sisters\" is Normal or Special Summoned: The player who conducted the Summon targets 1 Spell/Trap on the field; that player destroys that target.",
+        "fr": "Tous les monstres Bête Ailée gagnent 200 ATK/DEF. Si \"Dame Harpie\" ou \"Sœurs de Harpie\" sont Invoqués Normalement ou Spécialement : le joueur qui a mené l'Invocation cible 1 Magie/Piège sur le Terrain ; le joueur détruit la cible."
+      },
+      "image": {
+        "id": 75782277
+      }
+    },
+    {
+      "id": 12181376,
+      "set_number": "SD8-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Triangle Ecstasy Spark",
+        "fr": "Étincelle d'Extase Triangulaire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Until the end of this turn, the ATK of all \"Harpie Lady Sisters\" currently on the field becomes 2700, your opponent cannot activate any Trap Cards, also negate all your opponent's Trap effects on the field.",
+        "fr": "Jusqu'à la fin de ce tour, l'ATK de tous les \"Sœurs de Harpie\" actuellement sur le Terrain devient 2700, votre adversaire ne peut pas activer de Cartes Piège, et aussi, annulez tous les effets de Piège de votre adversaire sur le Terrain."
+      },
+      "image": {
+        "id": 12181376
+      }
+    },
+    {
+      "id": 69162969,
+      "set_number": "SD8-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Lightning Vortex",
+        "fr": "Vortex Foudroyant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; destroy all face-up monsters your opponent controls.",
+        "fr": "Défaussez 1 carte ; détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 69162969
+      }
+    },
+    {
+      "id": 77778835,
+      "set_number": "SD8-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Hysteric Party",
+        "fr": "Clique Hystérique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by discarding 1 card; Special Summon as many copies of \"Harpie Lady\" as possible from your Graveyard. When this face-up card leaves the field, destroy those monsters.",
+        "fr": "Activez cette carte en défaussant 1 carte ; Invoquez Spécialement autant d'exemplaires de \"Dame Harpie\" que possible depuis votre Cimetière. Lorsque cette carte face recto quitte le Terrain, détruisez ces monstres."
+      },
+      "image": {
+        "id": 77778835
+      }
+    },
+    {
+      "id": 95132338,
+      "set_number": "SD8-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Aqua Chorus",
+        "fr": "Aqua Chœur"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If there are monsters with the same name on the field, increase the ATK and DEF of all of those monsters with the same name by 500 points.",
+        "fr": "S'il y a des monstres portant le même nom sur le Terrain, augmentez l'ATK et la DEF de tous ces monstres de 500 points."
+      },
+      "image": {
+        "id": 95132338
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "SD8-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "SD8-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 77414722,
+      "set_number": "SD8-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Jammer",
+        "fr": "Brouilleur Magique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell Card is activated: Discard 1 card; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie est activée : défaussez 1 carte ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 77414722
+      }
+    },
+    {
+      "id": 1804528,
+      "set_number": "SD8-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Coffin",
+        "fr": "Cercueil des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When this face-down card is destroyed and sent to the Graveyard, your opponent selects and executes 1 of the following effects:\n● Discard 1 random card in their hand.\n● Select 1 monster on their side of the field and destroy it.",
+        "fr": "Lorsque cette carte face verso est détruite et envoyée au Cimetière, votre adversaire doit sélectionner et exécuter 1 des effets suivants :\n ● Défausser au hasard 1 carte de sa main.\n ● Sélectionner 1 monstre sur son Terrain et le détruire."
+      },
+      "image": {
+        "id": 1804528
+      }
+    },
+    {
+      "id": 37576645,
+      "set_number": "SD8-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Reckless Greed",
+        "fr": "Avidité Téméraire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Draw 2 cards and skip your next 2 Draw Phases.",
+        "fr": "Piochez 2 cartes et sautez vos 2 prochaines Draw Phases."
+      },
+      "image": {
+        "id": 37576645
+      }
+    },
+    {
+      "id": 56120475,
+      "set_number": "SD8-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Sakuretsu Armor",
+        "fr": "Armure de Sakuretsu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; destroy that target.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; détruisez la cible."
+      },
+      "image": {
+        "id": 56120475
+      }
+    },
+    {
+      "id": 70861343,
+      "set_number": "SD8-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Ninjitsu Art of Transformation",
+        "fr": "Art de la Métamorphose Nin-Jitsu"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by Tributing 1 face-up \"Ninja\" monster; Special Summon 1 Beast, Winged Beast, or Insect monster from your hand or Deck whose Level is less than or equal to the Level the Tributed monster had on the field +3. When this card leaves the field, destroy that monster.",
+        "fr": "Activez cette carte en Sacrifiant 1 monstre \"Ninja\" face recto ; Invoquez Spécialement 1 monstre Bête/Bête Ailée/Insecte depuis votre main ou Deck, dont le Niveau est inférieur ou égal au Niveau que le monstre Sacrifié avait sur le Terrain +3. Lorsque cette carte quitte le Terrain, détruisez le monstre."
+      },
+      "image": {
+        "id": 70861343
+      }
+    },
+    {
+      "id": 53567095,
+      "set_number": "SD8-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Icarus Attack",
+        "fr": "Attaque d'Icare"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Winged Beast-Type monster, then target 2 cards on the field; destroy them.",
+        "fr": "Sacrifiez 1 monstre Bête Ailée, puis ciblez 2 cartes sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 53567095
+      }
+    }
+  ]
+}

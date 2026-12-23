@@ -373,6 +373,7 @@ public final class DuelEngine {
         if (!castle) for (int t : tributeUids) {
             CardInstance tc = state.card(t);
             if (tc == null || tc.zone() != ZoneType.MONSTER_ZONE || tc.controller() != player && tc != lent || cannotBeTributed(tc, true)) return E_TRIBUTES;
+            if (!set && hasOwnRule(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH) && !ownRuleAllows(c, EffectParts.RestrictionKind.TRIBUTES_MUST_MATCH, tc)) return E_TRIBUTES;
             worth += tributeWorth(tc, c);
         }
         if (worth < required) return E_TRIBUTES;

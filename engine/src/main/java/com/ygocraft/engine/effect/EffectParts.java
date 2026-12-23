@@ -674,7 +674,9 @@ public final class EffectParts {
         /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
         OPPONENT_CANNOT_SET,
         /** règle propre : MAY_SUMMON_WITHOUT_TRIBUTES / MAY_TRIBUTE_ONE ne valent que pour l'Invocation, pas pour la Pose (Majestic Mech) */
-        FEWER_TRIBUTES_NOT_FOR_SET
+        FEWER_TRIBUTES_NOT_FOR_SET,
+        /** règle propre : chaque monstre Sacrifié pour l'Invoquer (pas pour la Pose) doit passer le filtre (Simorgh, Bird of Divinity) */
+        TRIBUTES_MUST_MATCH
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "SP02P",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 2047519,
+      "set_number": "SP02-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Hidden Soldiers",
+        "fr": "Soldats Embusqués"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons a monster: Special Summon 1 Level 4 or lower DARK monster from your hand.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip un monstre : Invoquez Spécialement 1 monstre TÉNÈBRES de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 2047519
+      }
+    }
+  ]
+}

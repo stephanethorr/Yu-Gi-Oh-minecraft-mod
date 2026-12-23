@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! GX Ultimate Beginner's Pack"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "UBP1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 8124921
+}

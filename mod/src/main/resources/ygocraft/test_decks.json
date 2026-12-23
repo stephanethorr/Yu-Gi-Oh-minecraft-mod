@@ -203,6 +203,30 @@
         "Messenger of Peace": 3,
         "Fissure": 3
       }
+    },
+    {
+      "name": "Test 9 - Seigneur de la tempête",
+      "try": [
+        "Simorgh, Bird of Divinity : Invoque-la avec 2 Sacrifices VENT ; avec un Sacrifice non VENT, le jeu doit refuser. Chaque joueur prend des dommages à sa End Phase (500 de moins par Magie/Piège).",
+        "Hysteric Party : avec des Harpie Lady au Cimetière, active-la en défaussant 1 carte ; elles reviennent toutes, et repartent si tu détruis la carte."
+      ],
+      "cards": {
+        "Simorgh, Bird of Divinity": 3,
+        "Hysteric Party": 3,
+        "Harpie Lady 1": 3,
+        "Harpie Lady 2": 3,
+        "Harpie Lady 3": 3,
+        "Harpie Girl": 3,
+        "Sonic Duck": 3,
+        "Mystical Space Typhoon": 3,
+        "Card Destruction": 1,
+        "Monster Reborn": 1,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Reload": 2
+      }
     }
   ]
 }
