@@ -489,6 +489,8 @@ public final class EffectParts {
         MAY_TRIBUTE_THREE,
         /** règle de la carte elle-même : un monstre à 2 Sacrifices peut être Invoqué / Posé Normalement avec 1 seul (Behemoth) */
         MAY_TRIBUTE_ONE,
+        /** Invocation Normale (pas la Pose) avec 1 seul Sacrifice s'il est accepté par le filtre (Cosmic Horror Gangi'el) */
+        MAY_TRIBUTE_ONE_IF,
         /** règle propre : ce monstre peut être Invoqué / Posé Normalement sans Sacrifice ; compteur « no_tribute » = 1 (Fusilier Dragon) */
         MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
@@ -607,6 +609,8 @@ public final class EffectParts {
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
         PROCEDURE_ALSO_FROM_DECK,
+        /** Fusion contact : les matériels sont mélangés au Deck au lieu d'être bannis (Neos) ; filtre non utilisé */
+        CONTACT_MATERIALS_TO_DECK,
         /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
         EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD,
         /** les effets de toutes les Magies Continues et de tous les Pièges Continus face recto sont annulés (Silent Insect) ; filtre non utilisé */

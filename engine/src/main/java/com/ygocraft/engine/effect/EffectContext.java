@@ -13,6 +13,9 @@ import java.util.List;
  * garde l'état cohérent. Un script ne doit jamais modifier {@link DuelState} directement.
  */
 public interface EffectContext {
+    /** Compteur A des « Alien » : {@link #setCardCounter} ; le moteur applique lui-même la perte d'ATK / DEF au calcul des dommages. */
+    String A_COUNTER = "shown_a_counter";
+
     DuelState state();
     CardInstance source();
     int controller();

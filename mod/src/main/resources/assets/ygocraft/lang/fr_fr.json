@@ -920,5 +920,8 @@
   "ygocraft.option.excelion_burn": "Dommages égaux à l'ATK du monstre détruit",
   "ygocraft.select.junior_attacker": "Choisissez le monstre qui attaque (ATK la plus faible)",
   "ygocraft.select.junior_defender": "Choisissez le monstre attaqué (DEF la plus faible)",
-  "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice"
+  "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",
+  "ygocraft.ui.marker.shown_a_counter": "Compteurs A : %s",
+  "ygocraft.select.a_counter": "Choisissez le monstre qui reçoit 1 Compteur A",
+  "ygocraft.select.dolphin": "Main de l'adversaire : choisissez 1 Carte Monstre"
 }

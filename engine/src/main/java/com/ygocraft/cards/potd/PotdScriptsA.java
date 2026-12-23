@@ -303,7 +303,7 @@ final class PotdScriptsA {
         // Miracle Jurassic Egg — While face-up on the field, this card cannot be banished. Each time a Dinosaur-Type monster(s) is sent
         // to your Graveyard, place 2 counters on this card. You can Tribute this card; Special Summon 1 Dinosaur-Type monster from
         // your Deck whose Level is less than or equal to the number of counters that were on this card.
-        String egg = "shown_counter_egg";
+        String egg = com.ygocraft.cards.crv.CrvScriptsE.COUNTER;
         add(r, SimpleScript.of(63259351L, rule("safe", RestrictionKind.CANNOT_BE_BANISHED, Filters.self()),
                 EffectDefinition.builder("egg", CONTINUOUS).onEvent(EventListener.batch((ctx, events) -> {
                     if (events.stream().anyMatch(e -> e instanceof DuelEvent.CardMoved m && m.to() == ZoneType.GRAVEYARD

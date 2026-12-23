@@ -56,7 +56,10 @@ public final class ClientCardData {
     public static synchronized boolean normalSetOnly(long id) { return englishText(id).contains("can be Normal Set"); }
 
     /** Fusion « Special Summoned (from your Extra Deck) by banishing the above cards you control » (canons X-Y-Z), sans Polymerization. */
-    public static synchronized boolean contactFusion(long id) { return englishText(id).contains("by banishing the above cards you control"); }
+    public static synchronized boolean contactFusion(long id) {
+        return englishText(id).contains("by banishing the above cards you control")
+                || englishText(id).contains("by shuffling the above cards you control into the Deck");                      // Neos
+    }
 
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
     public static synchronized boolean tributeProcedure(long id) {
@@ -68,7 +71,8 @@ public final class ClientCardData {
 
     /** Lava Golem : Invoqué depuis la main sur le Terrain adverse en Sacrifiant des monstres de l'adversaire. */
     public static synchronized boolean opponentFieldProcedure(long id) {
-        return englishText(id).contains("to your opponent's field by Tributing");
+        return englishText(id).contains("to your opponent's field by Tributing")
+                || englishText(id).contains("to Special Summon this card to your opponent's side of the field");               // Alien Skull
     }
 
     /** Moisture Creature : peut être Invoqué par Sacrifice avec 3 monstres au lieu de 2 (le serveur le revérifie). */
@@ -89,7 +93,8 @@ public final class ClientCardData {
 
     /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */
     public static synchronized boolean mayTributeOne(long id) {
-        return englishText(id).contains("Normal Summoned or Set with 1 Tribute");
+        return englishText(id).contains("Normal Summoned or Set with 1 Tribute")
+                || englishText(id).contains("can be Normal Summoned with 1 Tribute");                                          // Gangi'el
     }
 
     /** Ancient Gear Castle ({@code id}) : peut être sacrifiée à la place, pour Invoquer face recto {@code summoned} (compteurs vérifiés à part). */
@@ -117,6 +122,7 @@ public final class ClientCardData {
         String en = englishText(id);
         return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
                 || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
+                || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
                 || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
     }

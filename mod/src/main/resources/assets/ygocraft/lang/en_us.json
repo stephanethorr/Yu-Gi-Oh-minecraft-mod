@@ -920,5 +920,8 @@
   "ygocraft.option.excelion_burn": "Damage equal to the destroyed monster's ATK",
   "ygocraft.select.junior_attacker": "Choose the attacking monster (lowest ATK)",
   "ygocraft.select.junior_defender": "Choose the monster that is attacked (lowest DEF)",
-  "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing"
+  "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
+  "ygocraft.ui.marker.shown_a_counter": "A-Counters: %s",
+  "ygocraft.select.a_counter": "Choose the monster that receives 1 A-Counter",
+  "ygocraft.select.dolphin": "Your opponent's hand: choose 1 Monster Card"
 }

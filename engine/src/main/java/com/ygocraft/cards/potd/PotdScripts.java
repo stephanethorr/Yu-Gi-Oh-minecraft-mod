@@ -16,6 +16,7 @@ public final class PotdScripts {
     public static void registerAll(CardScriptRegistry r) {
         PotdScriptsA.register(r);
         PotdScriptsB.register(r);
+        PotdScriptsC.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {

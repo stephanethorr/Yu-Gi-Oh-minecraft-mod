@@ -391,6 +391,8 @@ public final class DuelEngine {
         // Behemoth : Invocation / Pose avec 1 seul Sacrifice (qui ne vaut pas déjà 2) ; compteur TRIBUTES_KEY = 1
         if (required == 2 && tributeUids.size() == 1 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE)
                 && state.card(tributeUids.getFirst()) != null && tributeWorth(state.card(tributeUids.getFirst()), c) < 2) required = 1;
+        if (!set && required == 2 && tributeUids.size() == 1 && state.card(tributeUids.getFirst()) != null                  // Gangi'el
+                && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE_IF, state.card(tributeUids.getFirst()))) required = 1;
         // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
         if (tributeUids.isEmpty() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
         if (!set && restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)) required = 0;   // Ancient Gear Factory
@@ -682,7 +684,11 @@ public final class DuelEngine {
         List<Integer> zones = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(materialUids));
         if (zones.isEmpty()) return E_NO_ZONE;
         int zone = zones.contains(wantedZone) ? wantedZone : zones.getFirst();
-        for (CardInstance c : mats) moveCard(c, ZoneType.BANISHED, -1);
+        if (hasOwnRule(m, EffectParts.RestrictionKind.CONTACT_MATERIALS_TO_DECK)) {                             // Aqua Neos
+            Ctx paying = new Ctx(m, player, List.of()).paying();
+            mats.forEach(paying::sendToDeckBottom);
+            mats.stream().map(c -> c.owner).distinct().forEach(paying::shuffleDeck);
+        } else for (CardInstance c : mats) moveCard(c, ZoneType.BANISHED, -1);
         placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
         askProcedurePosition(player, m);
         return null;
@@ -3915,7 +3921,16 @@ public final class DuelEngine {
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
             if (part != 0 && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
         }
-        return sum;
+        return sum - aCounterLoss(target);
+    }
+
+    /** Compteurs A : pendant le calcul des dommages, −300 ATK et DEF par compteur pour un monstre qui combat un « Alien ». */
+    private int aCounterLoss(CardInstance c) {
+        if (pendingAttack == null || state.damageTiming() != DamageStepTiming.CALCULATION || c.zone() != ZoneType.MONSTER_ZONE) return 0;
+        CardInstance foe = pendingAttack[0] == c.uid ? state.card(pendingAttack[1]) : pendingAttack[1] == c.uid ? state.card(pendingAttack[0]) : null;
+        if (foe == null || !foe.isFaceUp() || !com.ygocraft.engine.effect.Filters.isArchetype(foe, "Alien")) return 0;
+        int[] n = cardCounters.get(c.uid + ":" + EffectContext.A_COUNTER);
+        return n != null && n[0] == c.incarnation() ? 300 * n[1] : 0;
     }
 
     /** Vue filtrée avec les stats effectives (auras incluses). */
