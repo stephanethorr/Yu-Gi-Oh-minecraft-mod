@@ -954,5 +954,11 @@
   "ygocraft.select.show_unity": "Montrer « Unité » pour forcer la poignée de main ?",
   "ygocraft.select.handshake": "Accepter la poignée de main ?",
   "ygocraft.ui.action.activate.pharaoh_yujo": "Bloquer Invoc.",
-  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P"
+  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P",
+  "ygocraft.select.block_spell_zone": "Choisissez une Zone Magie/Piège à bloquer",
+  "ygocraft.option.spell_zone.theirs.1": "Zone Magie/Piège adverse 1",
+  "ygocraft.option.spell_zone.theirs.2": "Zone Magie/Piège adverse 2",
+  "ygocraft.option.spell_zone.theirs.3": "Zone Magie/Piège adverse 3",
+  "ygocraft.option.spell_zone.theirs.4": "Zone Magie/Piège adverse 4",
+  "ygocraft.option.spell_zone.theirs.5": "Zone Magie/Piège adverse 5"
 }

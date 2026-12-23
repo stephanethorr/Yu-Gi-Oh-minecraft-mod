@@ -227,7 +227,7 @@ final class SpecialScriptsJ {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && defenseVictim(ctx, ctx.state().card(d.uid())))
                         .resolve(ctx -> ctx.recentEvents().stream()
                                 .filter(e -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() != ctx.source().uid)
-                                .map(e -> ctx.state().card(((DuelEvent.CardDestroyed) e).uid())).findFirst()
+                                .map(e -> ctx.state().card(((DuelEvent.CardDestroyed) e).uid())).filter(java.util.Objects::nonNull).findFirst()    // un Jeton détruit n'existe plus
                                 .ifPresent(v -> ctx.inflictDamage(ctx.opponent(), stat.applyAsInt(v) / 2))).build()));
     }
 

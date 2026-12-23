@@ -620,7 +620,7 @@ public final class DuelEngine {
             if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
             moveCard(c, ZoneType.FIELD_ZONE, 0, player);
         } else {
-            int zone = wantedZone >= 0 && wantedZone < PlayerState.SPELL_TRAP_ZONES && ps.spellTrapZone(wantedZone) == null
+            int zone = wantedZone >= 0 && wantedZone < PlayerState.SPELL_TRAP_ZONES && ps.spellTrapZoneUsable(wantedZone)
                     ? wantedZone : ps.freeSpellTrapZone();
             if (zone < 0) return E_NO_ZONE;
             moveCard(c, ZoneType.SPELL_TRAP_ZONE, zone, player);
@@ -3082,7 +3082,7 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
-    private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 10 bits}
+    private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 20 bits : 10 Monstre puis 10 Magie/Piège}
     private final List<Object[]> fieldReturns = new ArrayList<>();     // {carte, incarnation, joueur, zone, position, contrôleur, tour}
     private final Map<Integer, int[]> typeStamps = new HashMap<>();    // uid → {incarnation, ordre de déclaration}
     private final Map<Integer, int[]> faceUpClock = new HashMap<>(), attackEndClock = new HashMap<>(); // uid → {incarnation, instant}
@@ -3097,7 +3097,7 @@ public final class DuelEngine {
         zoneBlocks.removeIf(b -> ((CardInstance) b[0]).incarnation() != (int) b[1]);
         int mask = 0;
         for (Object[] b : zoneBlocks) if (blockActive(b)) mask |= (int) b[2];
-        for (int p = 0; p < 2; p++) state.setBlockedMonsterZones(p, mask >> (5 * p) & 31);
+        for (int p = 0; p < 2; p++) state.setBlockedZones(p, mask >> (5 * p) & 31, mask >> (10 + 5 * p) & 31);
     }
 
     /** Dimensionhole : le monstre revient dans sa zone, dans la même position. */
@@ -5096,6 +5096,13 @@ public final class DuelEngine {
             return out;
         }
 
+        @Override public List<Integer> unusedSpellTrapZoneCodes() {
+            List<Integer> out = new ArrayList<>();
+            for (int p = 0; p < 2; p++)
+                for (int i = 0; i < PlayerState.SPELL_TRAP_ZONES; i++) if (state.player(p).spellTrapZoneUsable(i)) out.add(10 + 5 * p + i);
+            return out;
+        }
+
         @Override public void blockMonsterZones(CardInstance card, List<Integer> codes) {
             silentMutation = true;
             int mask = 0;
@@ -5610,7 +5617,7 @@ public final class DuelEngine {
             if (staysFaceUpType(spell) && spell.data.spellType() != SpellType.FIELD) {     // Continue / Équipement : une zone
                 PlayerState ps = state.player(controller);
                 int free = 0;
-                for (int i = 0; i < PlayerState.SPELL_TRAP_ZONES; i++) if (ps.spellTrapZone(i) == null) free++;
+                for (int i = 0; i < PlayerState.SPELL_TRAP_ZONES; i++) if (ps.spellTrapZoneUsable(i)) free++;
                 if (free < (source.zone() == ZoneType.HAND ? 2 : 1)) return List.of();   // la carte qui copie en prend une
             }
             Ctx as = new Ctx(spell, controller, List.of());
@@ -5838,7 +5845,7 @@ public final class DuelEngine {
 
         @Override public boolean equipFromHand(CardInstance equipCard, CardInstance monster, int atkBonus, int defBonus) {
             int seq = -1;
-            for (int i = 0; i < 5 && seq < 0; i++) if (state.player(controller).spellTrapZone(i) == null) seq = i;
+            for (int i = 0; i < 5 && seq < 0; i++) if (state.player(controller).spellTrapZoneUsable(i)) seq = i;
             if (seq < 0 || monster.zone() != ZoneType.MONSTER_ZONE) return false;
             ZoneType from = equipCard.zone();
             CardInstance placed = state.moveCard(equipCard, ZoneType.SPELL_TRAP_ZONE, controller, seq);

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Dinosaur's Rage"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD9"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 85520851,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD09.jpg"
+}

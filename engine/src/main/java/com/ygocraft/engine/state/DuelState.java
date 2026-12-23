@@ -282,7 +282,10 @@ public final class DuelState {
 
     public void setLifePoints(int player, int lp) { players[player].lifePoints = Math.max(0, lp); }
     /** Zones Monstre principales inutilisables : bit i = zone i du joueur. */
-    public void setBlockedMonsterZones(int player, int mask) { players[player].blockedMonsterZones = mask; }
+    public void setBlockedZones(int player, int monsters, int spellTraps) {
+        players[player].blockedMonsterZones = monsters;
+        players[player].blockedSpellTrapZones = spellTraps;
+    }
     public void setPhase(Phase p) { this.phase = p; }
     public void setBattleStep(BattleStep s) { this.battleStep = s; }
     public void setDamageTiming(DamageStepTiming t) { this.damageTiming = t; }

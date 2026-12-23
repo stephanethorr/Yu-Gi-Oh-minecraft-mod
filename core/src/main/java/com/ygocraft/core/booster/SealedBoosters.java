@@ -177,7 +177,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j411_special", "Shonen Jump Vol. 4, Issue 11 promotional card"),
             new Bundled("ygocraft:cdipp_special", "Cyberdark Impact Sneak Peek Participation Card"),
             new Bundled("ygocraft:cp01_special", "Champion Pack: Game One"),
-            new Bundled("ygocraft:ue02_special", "Ultimate Edition 2"));
+            new Bundled("ygocraft:ue02_special", "Ultimate Edition 2"),
+            new Bundled("ygocraft:sd9_special", "Structure Deck: Dinosaur's Rage"),
+            new Bundled("ygocraft:sd9s_special", "Structure Deck: Dinosaur's Rage Special Set"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

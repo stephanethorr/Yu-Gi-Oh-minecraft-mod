@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SD9S",
+  "name": {
+    "en": "Structure Deck: Dinosaur's Rage Special Set"
+  },
+  "release_date": "2006-10-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sd9s.json",
+  "boosters": [
+    "ygocraft:sd9s_special"
+  ],
+  "cover_card": 99267150
+}

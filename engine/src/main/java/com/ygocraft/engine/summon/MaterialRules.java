@@ -22,6 +22,8 @@ public final class MaterialRules {
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         List<Long> named = fusion.monster().namedMaterials();
+        int only = onlyCount(fusion);
+        if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         MonsterRace any = genericRace(fusion);
         if (any == null) return namedFusion(fusion, named, materials, false);
@@ -40,6 +42,24 @@ public final class MaterialRules {
             if (namedFusion(fusion, named, others, true)) return true;
         }
         return false;
+    }
+
+    private static final java.util.regex.Pattern ONLY = java.util.regex.Pattern.compile("^(\\d) ([A-Z][a-z-]+) monsters\\b");
+
+    /** « 5 Dragon monsters » (Five-Headed Dragon) : nombre de matériels d'un même Type, sans matériel nommé ; 0 sinon. */
+    private static int onlyCount(CardData fusion) {
+        var m = ONLY.matcher(fusion.text());
+        return fusion.monster().namedMaterials().isEmpty() && m.find() && race(m.group(2)) != null ? Integer.parseInt(m.group(1)) : 0;
+    }
+
+    private static MonsterRace onlyRace(CardData fusion) {
+        var m = ONLY.matcher(fusion.text());
+        return m.find() ? race(m.group(2)) : null;
+    }
+
+    private static MonsterRace race(String word) {
+        for (MonsterRace r : MonsterRace.values()) if (r.name().replace('_', '-').equalsIgnoreCase(word)) return r;
+        return null;
     }
 
     private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)-Type monster|\\+ ([A-Za-z -]+?) monsters)");
@@ -63,11 +83,13 @@ public final class MaterialRules {
 
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
+        if (onlyCount(fusion) > 0) return onlyCount(fusion);
         return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
     }
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
+        if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion));
     }
 
@@ -97,6 +119,7 @@ public final class MaterialRules {
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
+        if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (need.isEmpty()) return false;
         if (genericRace(fusion) != null) {                         // 1 matériel nommé (ou substitut) + 1 autre monstre du Type
