@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "EOJ",
+  "name": {
+    "en": "Enemy of Justice"
+  },
+  "release_date": "2006-05-17",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 60,
+  "cards": "ygocraft:cards/eoj.json",
+  "boosters": [
+    "ygocraft:eoj_classic"
+  ],
+  "cover_card": 40591390
+}
