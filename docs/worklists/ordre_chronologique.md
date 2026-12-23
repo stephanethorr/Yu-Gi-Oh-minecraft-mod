@@ -3,7 +3,7 @@
 Consigne du propriétaire (2026-12-23) : UN SEUL agent, UNE SEULE liste. Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout jusqu'à CRV (2005-08-17), puis les classiques EEN, SOI, EOJ et POTD. Les produits spéciaux jusqu'au 2006-08-05 sont aussi faits.
+Déjà dans le mod : les classiques jusqu'à POTD et CDIP, et tous les produits jusqu'au 2007-01-02 (GX03).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-23), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -11,32 +11,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2006-09-11 · CT03 (code à rendre unique) · Collectible Tins 2006 Wave 1 (3)
-- [ ] 2006-10-20 · SD09 (code à rendre unique) · Structure Deck: Dinosaur's Rage (36)
-- [ ] 2006-10-25 · SD09 (code à rendre unique) · Structure Deck: Dinosaur's Rage Special Set (1)
-- [ ] 2006-10-28 · PT02 · Pharaoh Tour 2006 promotional cards (2)
-- [ ] 2006-11-01 · CT03 (code à rendre unique) · Collectible Tins 2006 Wave 2 (3)
-- [ ] 2006-11-01 · JUMP (code à rendre unique) · Shonen Jump Vol. 4, Issue 11 promotional card (1)
-- [ ] 2006-11-04 · SP02 (code à rendre unique) · Cyberdark Impact Sneak Peek Participation Card (1)
-- [ ] 2006-11-11 · CP01 · Champion Pack: Game One (20)
-- [ ] 2006-11-11 · UE02 · Ultimate Edition 2 (1)
-- [ ] 2006-11-15 · CDIP · **EXTENSION CLASSIQUE** Cyberdark Impact (60)
-- [ ] 2006-11-16 · GX02 · Yu-Gi-Oh! GX Tag Force promotional cards (3)
-- [ ] 2006-11-25 · DR3 · Dark Revelation Volume 3 (240)
-- [ ] 2006-12-01 · JUMP (code à rendre unique) · Shonen Jump Vol. 4, Issue 12 promotional card (1)
-- [ ] 2006-12-22 · MDP2 · McDonald's Promotional Cards 2 (20)
-- [ ] 2007-01-01 · HL04 (code à rendre unique) · Hobby League 4 participation card A (1)
-- [ ] 2007-01-01 · HL04 (code à rendre unique) · Hobby League 4 participation card B (1)
-- [ ] 2007-01-01 · HL04 (code à rendre unique) · Hobby League 4 participation card C (1)
-- [ ] 2007-01-01 · HL04 (code à rendre unique) · Hobby League 4 participation card F (1)
-- [ ] 2007-01-01 · HL05 (code à rendre unique) · Hobby League 5 participation card A (1)
-- [ ] 2007-01-01 · HL05 (code à rendre unique) · Hobby League 5 participation card B (1)
-- [ ] 2007-01-01 · HL05 (code à rendre unique) · Hobby League 5 participation card C (1)
-- [ ] 2007-01-01 · HL05 (code à rendre unique) · Hobby League 5 participation card D (1)
-- [ ] 2007-01-01 · HL05 (code à rendre unique) · Hobby League 5 participation card E (1)
-- [ ] 2007-01-01 · HL05 (code à rendre unique) · Hobby League 5 participation card F (1)
-- [ ] 2007-01-01 · JUMP (code à rendre unique) · Shonen Jump Vol. 5, Issue 1 promotional card (1)
-- [ ] 2007-01-02 · GX03 · Yu-Gi-Oh! GX Spirit Caller promotional cards (3)
 - [ ] 2007-01-17 · SD10 · Structure Deck: Machine Re-Volt (37)
 - [ ] 2007-01-27 · SJCS (code à rendre unique) · Shonen Jump Championship 2007 Prize Card A (1)
 - [ ] 2007-02-06 · CP02 · Champion Pack: Game Two (20)
