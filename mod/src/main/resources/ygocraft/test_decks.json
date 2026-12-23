@@ -300,6 +300,7 @@
         "Summoned Skull": 3,
         "Fissure": 3
       }
-    }
+    },
+    {"name": "Test A - Gadgets et Ancient Gear", "try": ["Invoque Red ou Yellow Gadget : le jeu doit proposer d'ajouter le Gadget suivant à ta main.", "Sacrifie un ou deux Gadgets pour Invoquer un Ancient Gear Gadjiltron : en attaquant, vérifie les bonus (perçant, dommages en plus).", "Pose Stronghold the Moving Fortress puis active-le : il doit s'afficher comme un monstre ; avec les 3 Gadgets face recto, ATK 3000.", "Pose Crush Card Virus, active-le en Sacrifiant Kuriboh : la main adverse est montrée et l'adversaire choisit jusqu'à 3 monstres dans son Deck."], "cards": {"Green Gadget": 3, "Red Gadget": 3, "Yellow Gadget": 3, "Ancient Gear Gadjiltron Dragon": 2, "Ancient Gear Gadjiltron Chimera": 3, "Stronghold the Moving Fortress": 3, "Crush Card Virus": 3, "Kuriboh": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Smashing Ground": 3, "Beaver Warrior": 3, "Celtic Guardian": 2}}
   ]
 }

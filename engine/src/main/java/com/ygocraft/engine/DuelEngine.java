@@ -3755,7 +3755,9 @@ public final class DuelEngine {
     private List<EffectDefinition> effectsOf(CardInstance c) {
         if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
                 .map(EffectDefinition::fromGraveyard).toList();
-        return c.isDisguised() ? List.of() : List.copyOf(scripts.effectsOf(c.data.id()));
+        if (!c.isDisguised()) return List.copyOf(scripts.effectsOf(c.data.id()));
+        // Piège-Monstre : seuls ses effets continus de monstre restent (Stronghold the Moving Fortress)
+        return c.isTrapMonster() ? scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CONTINUOUS).toList() : List.of();
     }
 
     /** Compteur d'une Magie du Cimetière dont l'effet s'activera de là au prochain tour de son propriétaire : n° du tour (Diamond Dude). */
@@ -5028,6 +5030,12 @@ public final class DuelEngine {
         @Override public void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn) {
             silentMutation = true;
             floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, affected, source, controller});
+        }
+
+        @Override public void preventAllDamageTo(int player, int lastTurn) {
+            silentMutation = true;
+            EffectParts.CardFilter all = (c2, c) -> true;
+            floatingRestrictions.add(new Object[]{lastTurn, EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_FROM, all, source, player});
         }
 
         @Override public void allowTrapFromHandThisTurn() {
