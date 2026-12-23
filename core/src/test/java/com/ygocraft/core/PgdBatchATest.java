@@ -218,6 +218,23 @@ class PgdBatchATest {
     }
 
     @Test
+    void twoBusterRanchersFacingEachOtherDoNotRecurseForever() {
+        RealDuel d = new RealDuel();
+        CardInstance mine = d.monster("Kagemusha of the Blue Flame", 0);
+        CardInstance theirs = d.monster("Kagemusha of the Blue Flame", 1);
+        d.advanceTo(2, Phase.MAIN1);
+        d.activate(1, d.hand("Buster Rancher", 1), theirs);
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Buster Rancher", 0), mine);
+        d.settle();
+        d.toBattle(3);
+        d.ok(0, new Action.DeclareAttack(mine.uid, theirs.uid));
+        d.settle();
+        assertEquals(8000, d.lp(1));
+    }
+
+    @Test
     void busterRancherIsDestroyedIfItsMonsterGrowsOverOneThousand() {
         RealDuel d = new RealDuel();
         CardInstance small = d.monster("Kagemusha of the Blue Flame", 0);

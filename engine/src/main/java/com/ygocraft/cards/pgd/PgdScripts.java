@@ -1467,13 +1467,19 @@ public final class PgdScripts {
                 (ctx, chosen) -> chosen.forEach(ctx::discard));
     }
 
+    private static final ThreadLocal<Boolean> RANCHER = ThreadLocal.withInitial(() -> false);
+
     private static int rancherBonus(EffectContext ctx) {
         CardInstance m = ctx.equippedMonster(ctx.source());
         if (m == null || ctx.state().damageTiming() != DamageStepTiming.CALCULATION) return 0;
         CardInstance other = ctx.attacker() == m ? ctx.attackTarget() : ctx.attackTarget() == m ? ctx.attacker() : null;
         if (other == null || other.controller() == m.controller() || other.zone() != ZoneType.MONSTER_ZONE) return 0;
-        boolean strong = other.position().isAttack() ? ctx.effectiveAtk(other) >= 2500 : ctx.effectiveDef(other) >= 2500;
-        return strong ? 2500 : 0;
+        if (RANCHER.get()) return 0;   // deux monstres équipés se comparent : sinon récursion sans fin
+        RANCHER.set(true);
+        try {
+            boolean strong = other.position().isAttack() ? ctx.effectiveAtk(other) >= 2500 : ctx.effectiveDef(other) >= 2500;
+            return strong ? 2500 : 0;
+        } finally { RANCHER.set(false); }
     }
 
     static boolean isGravekeeper(CardInstance c) { return c.data.name().startsWith("Gravekeeper's"); }
