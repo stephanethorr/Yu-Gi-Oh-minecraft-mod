@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2007 Wave 1"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT4A"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 48996569,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT04.jpg"
+}

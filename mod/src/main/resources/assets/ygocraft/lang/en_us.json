@@ -997,5 +997,7 @@
   "ygocraft.ui.action.activate.ruins_call": "Revive",
   "ygocraft.ui.action.activate.firewall": "Stop attack",
   "ygocraft.ui.action.activate.blaze": "Destroy",
-  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500"
+  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500",
+  "ygocraft.select.equip_target": "Choose the monster to equip",
+  "ygocraft.select.banish": "Choose the card to banish"
 }

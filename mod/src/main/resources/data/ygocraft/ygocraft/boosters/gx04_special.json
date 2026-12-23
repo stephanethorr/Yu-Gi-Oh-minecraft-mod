@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! GX Tag Force 2 promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "GX04"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 31034919,
+  "image_url": "https://images.ygoprodeck.com/images/sets/GX04.jpg"
+}

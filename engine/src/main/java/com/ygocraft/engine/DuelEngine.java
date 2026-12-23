@@ -358,6 +358,7 @@ public final class DuelEngine {
             if (tributeUids.size() != 3 || !tributeUids.stream().allMatch(t -> state.card(t) != null && ownRuleAllows(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE, state.card(t))))
                 return E_TRIBUTES;
         }
+        if (hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES) && tributeUids.size() != 3) return E_TRIBUTES;
         int required = tributesNeeded(c, tributeUids, set);
         boolean castle = !set && required > 0 && tributeUids.size() == 1 && tributedInstead(state.card(tributeUids.getFirst()), c, player);
         // Infernal Incinerator : 1 Sacrifice de 2000+ ATK et tout le reste de la main (au moins 1 carte) défaussé
@@ -394,7 +395,7 @@ public final class DuelEngine {
     private int tributesNeeded(CardInstance c, List<Integer> tributeUids, boolean set) {
         if (c == tributeFree) return 0;
         int required = SummonRules.tributesRequired(effectiveLevel(c));
-        if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE)) return 3;
+        if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE) || hasOwnRule(c, EffectParts.RestrictionKind.NEEDS_THREE_TRIBUTES)) return 3;
         if (required == 0) return 0;
         boolean notForSet = set && hasOwnRule(c, EffectParts.RestrictionKind.FEWER_TRIBUTES_NOT_FOR_SET);        // Majestic Mech
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
@@ -1662,7 +1663,8 @@ public final class DuelEngine {
     /** Idem pour une Invocation Spéciale : les conditions « Normal ou Flip seulement » (Terrorking Archfiend) ne s'appliquent pas. */
     private boolean specialSummonConditionMet(CardInstance c, int player) {
         for (EffectDefinition e : effectsOf(c))
-            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SUMMON_REQUIRES
+            if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.SUMMON_REQUIRES
+                    || e.restriction().kind() == EffectParts.RestrictionKind.SPECIAL_SUMMON_REQUIRES)
                     && !e.restriction().affected().test(new Ctx(c, player, List.of()), c)) return false;
         return true;
     }
@@ -3850,6 +3852,8 @@ public final class DuelEngine {
     public int effectiveAtk(CardInstance c) {
         if (mirrored(c) != null) return effectiveAtk(mirrored(c));       // Option Token
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.ATK_BECOMES_ZERO)) return 0;   // Water Dragon
+        if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.STATS_FIXED)
+                && !effectsNegated(c)) return originalAtk(c);
         FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
         if (fin != null) return withFinal(c, fin, true);
         int added = auraBonus(c, true, Set.of()) - negatedEquipBonus(c, true, Set.of());
@@ -3917,6 +3921,8 @@ public final class DuelEngine {
 
     public int effectiveDef(CardInstance c) {
         if (mirrored(c) != null) return effectiveDef(mirrored(c));
+        if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.STATS_FIXED)
+                && !effectsNegated(c)) return originalStat(c, false);
         FinalStat fin = finalStat(c, false);
         if (fin != null) return withFinal(c, fin, false);
         int added = auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of());
@@ -4010,7 +4016,24 @@ public final class DuelEngine {
     /** Skill Drain : monstre face recto sur le Terrain dont les effets sont annulés. */
     private boolean skillDrained(CardInstance c) {
         return c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
-                && (negatedThisTurnByFilter(c) || negatedByACounter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS) && !ignoresTraps(c));
+                && (negatedThisTurnByFilter(c) || negatedByACounter(c) || negatedByOpponentMonster(c)
+                || trapRuleActive(EffectParts.RestrictionKind.NEGATE_MONSTER_EFFECTS) && !ignoresTraps(c));
+    }
+
+    private boolean checkingNegators;
+
+    /** Destiny HERO - Plasma. Une source n'est pas elle-même vérifiée pendant la vérification (deux Plasma : évite la boucle). */
+    private boolean negatedByOpponentMonster(CardInstance c) {
+        if (checkingNegators) return false;
+        checkingNegators = true;
+        try {
+            for (CardInstance src : state.allCards())
+                if (src.zone() == ZoneType.MONSTER_ZONE && src.isFaceUp() && src.controller() != c.controller()
+                        && hasOwnRule(src, EffectParts.RestrictionKind.NEGATES_OPPONENT_MONSTERS) && !effectsNegated(src)) return true;
+            return false;
+        } finally {
+            checkingNegators = false;
+        }
     }
 
     /** Alien Mars (exclue par son nom, ce qui évite aussi la récursion). */
@@ -4122,7 +4145,7 @@ public final class DuelEngine {
             if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS
-                        && !(src.controller() == trap.controller() && amplified(src))) return true;
+                        && !(src.controller() == trap.controller() && amplified(src)) && !negatedByOpponentMonster(src)) return true;
         }
         return false;
     }
@@ -4152,6 +4175,7 @@ public final class DuelEngine {
                 // Jinzo l'emporte sur Skill Drain (un Piège) : ne pas le vérifier pour NEGATE_TRAPS évite aussi la boucle ;
                 // skillDrained (coûteux) seulement pour une carte qui porte la règle
                 if (e.restriction() != null && e.restriction().kind() == kind
+                        && !negatedByOpponentMonster(src)                                   // Plasma l'emporte aussi sur Jinzo
                         && (kind == EffectParts.RestrictionKind.NEGATE_TRAPS || kind == EffectParts.RestrictionKind.NEGATE_CONTINUOUS_SPELLS_TRAPS
                         || !skillDrained(src))) return true;
         }
@@ -4740,6 +4764,22 @@ public final class DuelEngine {
             int was = monster.controller();
             if (was == controller || !source.zone().isOnField() || !takeControl(monster, null)) return false;
             controlLinks.put(source.uid, new Object[]{monster, monster.incarnation(), was});
+            return true;
+        }
+
+        @Override public boolean equipSwitchingControl(CardInstance card, CardInstance monster) {
+            int seq = state.player(controller).freeSpellTrapZone(), was = monster.controller();
+            if (seq < 0 || monster.zone() != ZoneType.MONSTER_ZONE || shielded(monster)) return false;
+            ZoneType from = card.zone();
+            CardInstance placed = state.moveCard(card, ZoneType.SPELL_TRAP_ZONE, controller, seq);
+            placed.setFaceUp(true);
+            events.add(new DuelEvent.CardMoved(placed.uid, from, ZoneType.SPELL_TRAP_ZONE));
+            placed.setEquippedTo(monster.uid);
+            events.add(new DuelEvent.Equipped(placed.uid, monster.uid));
+            if (!controlLocked(monster) && controlCanChange() && state.switchControl(monster, 1 - was)) {
+                events.add(new DuelEvent.ControlChanged(monster.uid, was, 1 - was));
+                controlLinks.put(placed.uid, new Object[]{monster, monster.incarnation(), was});
+            }
             return true;
         }
 

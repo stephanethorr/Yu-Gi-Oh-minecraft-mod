@@ -1306,3 +1306,13 @@ control ».
 Écart ouvert :
 
 - Green Baboon : le Type de la Bête détruite est lu au Cimetière (Type imprimé), pas celui qu'elle avait sur le Terrain (DNA Surgery).
+
+### Produits spéciaux d'août à novembre 2007 (lot 3)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| 3 Sacrifices obligatoires, Pose comprise | `NEEDS_THREE_TRIBUTES` | The Wicked Eraser, The Wicked Avatar |
+| ATK/DEF calculées qui écrasent les autres modifications | `STATS_FIXED` + `originalStats` | The Wicked Avatar |
+| Condition propre à l'Invocation Spéciale seulement | `SPECIAL_SUMMON_REQUIRES` | Felgrand Dragon |
+| Effets des monstres face recto adverses annulés (Jinzo compris) | `NEGATES_OPPONENT_MONSTERS` | Destiny HERO - Plasma |
+| Une carte non Équipement devient Équipement et change le contrôle | `ctx.equipSwitchingControl` | The Mask of Remnants |
