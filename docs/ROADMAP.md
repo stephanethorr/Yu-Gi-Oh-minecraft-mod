@@ -10,9 +10,6 @@ UN SEUL agent travaille (consigne du propriétaire, 2026-12-23) : plus d'agent c
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
 script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent maintenant les Fusions à effet (`CardData.needsScript`).
 
-23. [ ] **Écarts restants des produits spéciaux** : `.allowedInDamageStep()` sur Shadow Spell (`SpecialScriptsH`) et Aqua Chorus
-        (`SpecialScriptsI`), Goblin Fan (`SpecialScriptsG`), Metalmorph (`SpecialScriptsD`) ; voir CARD_FIDELITY.
-
 25. [ ] **Illustrations alternatives : reprendre les produits déjà importés.** Le champ `alias` est en place (`docs/FORMATS.md`,
         `AlternateArtTest`). L'API ne dit PAS quelle illustration un produit a imprimée (`SetImporter` signale « illustration à
         vérifier » sans créer d'alias) : il faut une autre source (Yugipedia…) ou la liste du propriétaire ; ensuite, une entrée

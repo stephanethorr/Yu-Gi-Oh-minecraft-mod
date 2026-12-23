@@ -487,6 +487,16 @@ public interface EffectContext {
 
     /** Monstre équipé par cette carte d'Équipement, ou null. */
     CardInstance equippedMonster(CardInstance equipCard);
+    /** « {@code monster} equipped with "{@code name}" ». */
+    default boolean isEquippedWith(CardInstance monster, String name) {
+        return state().allCards().stream().anyMatch(c -> c.zone() == com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE && c.isFaceUp()
+                && Filters.hasName(c, name) && equippedMonster(c) == monster);
+    }
+    /** Cartes qui modifient ATK/DEF en Damage Step : seulement avant que les dommages soient calculés. */
+    default boolean damageNotYetCalculated() {
+        var t = state().damageTiming();
+        return t == null || t.ordinal() < com.ygocraft.engine.phase.DamageStepTiming.AFTER_CALCULATION.ordinal();
+    }
 
     /** Place une carte sur le dessus du deck de son propriétaire. */
     void sendToDeckTop(CardInstance c);

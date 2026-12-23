@@ -106,6 +106,29 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 1
       }
+    },
+    {
+      "name": "Test 5 - Formes métal",
+      "try": [
+        "Metalmorph sur Zoa ou Red-Eyes Black Dragon : clique ce monstre, bouton « Depuis le Deck » ; il est Sacrifié et la forme métal arrive du Deck."
+      ],
+      "cards": {
+        "Red-Eyes Black Dragon": 3,
+        "Red-Eyes Black Metal Dragon": 3,
+        "Zoa": 3,
+        "Metalzoa": 3,
+        "Metalmorph": 3,
+        "Mausoleum of the Emperor": 3,
+        "Monster Reborn": 1,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Messenger of Peace": 3,
+        "Smashing Ground": 3,
+        "Fissure": 3,
+        "Hammer Shot": 3
+      }
     }
   ]
 }

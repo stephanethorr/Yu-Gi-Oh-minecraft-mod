@@ -8,6 +8,7 @@ import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectContext.Until;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.MonsterThreat;
+import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.Filters;
@@ -20,16 +21,11 @@ import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
 
 import java.util.List;
-import java.util.Map;
 
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** Tournament Pack: 2nd Season (TP2), promos The Eternal Duelist Soul (EDS) et Forbidden Memories (FMR). */
 final class SpecialScriptsD {
-    private static final long METALMORPH = 68540058L;
-    /** Monstre équipé de Metalmorph → forme métal du Deck (Red-Eyes Black Dragon, Zoa). */
-    private static final Map<Long, Long> METAL_FORMS = Map.of(74677422L, 64335804L, 24311372L, 50705071L);
-
     private SpecialScriptsD() {}
 
     static void register(CardScriptRegistry r) {
@@ -88,27 +84,27 @@ final class SpecialScriptsD {
         r.register(SimpleScript.of(52040216L, EffectDefinition.builder("harpies", EffectType.CONTINUOUS)
                 .scalingAura(Filters.self(), SpecialScriptsD::harpieBonus, SpecialScriptsD::harpieBonus).build()));
         // Metalmorph — s'équipe : +300 ATK/DEF, et au calcul des dommages l'attaquant gagne la moitié de l'ATK de sa cible.
-        // L'Invocation de Red-Eyes Black Metal Dragon / Metalzoa depuis le Deck est portée par ce Piège.
-        // shortcut: effet d'allumage (Chaîne) au lieu d'une procédure d'Invocation depuis le Deck, que le moteur n'a pas.
-        r.register(SimpleScript.of(METALMORPH,
-                EffectDefinition.builder("activate", CARD_ACTIVATION)
+        r.register(SimpleScript.of(68540058L,
+                EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().condition(EffectContext::damageNotYetCalculated)
                         .target(Targeting.exactly(1, Filters.faceUpMonster()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.equip(ctx.source(), ctx.target(0), 300, 300); }).build(),
                 EffectDefinition.builder("strike", EffectType.CONTINUOUS)
                         .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()) && c == ctx.attacker(), ctx -> {
                             CardInstance t = ctx.attackTarget();
                             return t != null && ctx.state().damageTiming() == DamageStepTiming.CALCULATION ? ctx.effectiveAtk(t) / 2 : 0;
-                        }, ctx -> 0).build(),
-                EffectDefinition.builder("metal_form", EffectType.IGNITION).specialSummons()
-                        .condition(ctx -> metalForm(ctx) != null)
-                        .resolve(ctx -> {
-                            CardInstance metal = metalForm(ctx);
-                            if (metal == null) return;
-                            ctx.tribute(ctx.equippedMonster(ctx.source()));
-                            ctx.specialSummonProperly(metal, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
-                            ctx.shuffleDeck(ctx.controller());
-                        }).build()));
-        for (long form : METAL_FORMS.values()) r.register(SimpleScript.of(form, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
+                        }, ctx -> 0).build()));
+        // Red-Eyes Black Metal Dragon / Metalzoa — Invoqués du Deck en Sacrifiant le monstre équipé de Metalmorph.
+        r.register(metalForm(64335804L, "Red-Eyes Black Dragon"));
+        r.register(metalForm(50705071L, "Zoa"));
+    }
+
+    private static SimpleScript metalForm(long id, String base) {
+        return SimpleScript.of(id,
+                EffectDefinition.builder("procedure", EffectType.CONTINUOUS).handSpecialSummon((ctx, mats) -> mats.size() == 1
+                        && mats.getFirst().isFaceUp() && Filters.hasName(mats.getFirst(), base)
+                        && ctx.isEquippedWith(mats.getFirst(), "Metalmorph")).build(),
+                EffectDefinition.builder("from_deck", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.PROCEDURE_ONLY_FROM_DECK, (ctx, c) -> false).build());
     }
 
     private static List<CardInstance> faceUp(EffectContext ctx, MonsterRace race) {
@@ -117,14 +113,6 @@ final class SpecialScriptsD {
 
     private static int harpieBonus(EffectContext ctx) {
         return 300 * (int) ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && Filters.hasName(m, "Harpie Lady")).count();
-    }
-
-    /** La forme métal (dans votre Deck) du monstre que ce Piège équipe, ou null. */
-    private static CardInstance metalForm(EffectContext ctx) {
-        CardInstance m = ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp() ? ctx.equippedMonster(ctx.source()) : null;
-        if (m == null || m.controller() != ctx.controller()) return null;
-        Long form = METAL_FORMS.get(m.data.id());
-        return form == null ? null : ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == form).findFirst().orElse(null);
     }
 
     private static SimpleScript dice(long id, boolean onOpponent) {

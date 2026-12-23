@@ -627,6 +627,10 @@ public final class EffectParts {
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
         PROCEDURE_ALSO_FROM_DECK,
+        /** « Special Summoned (from your Deck) by Tributing … » : procédure d'Invocation depuis le Deck seulement (Metalzoa). */
+        PROCEDURE_ONLY_FROM_DECK,
+        /** Détruit dès qu'il est Invoqué par Flip, sans Chaîne, et ses effets ne s'activent pas à ce moment (Goblin Fan). */
+        DESTROYED_WHEN_FLIP_SUMMONED,
         /** règle propre : la procédure « by banishing … you control » prend les monstres de son Terrain, pas du Cimetière (Vampire Genesis) */
         PROCEDURE_BANISHES_FROM_FIELD,
         /** Fusion contact : les matériels sont mélangés au Deck au lieu d'être bannis (Neos) ; filtre non utilisé */

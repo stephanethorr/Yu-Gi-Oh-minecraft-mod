@@ -29,14 +29,11 @@ final class SpecialScriptsG {
     private SpecialScriptsG() {}
 
     static void register(CardScriptRegistry r) {
-        // Goblin Fan — un monstre de Niveau 2 ou moins Invoqué par Flip est détruit.
-        // shortcut: son effet FLIP se déclenche quand même ; à annuler quand le moteur saura taire un FLIP précis.
+        // Goblin Fan — un monstre de Niveau 2 ou moins Invoqué par Flip est détruit ; ses effets ne s'activent pas.
         r.register(new SimpleScript(4149689L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
-                EffectDefinition.builder("fan", EffectType.TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
-                        .when((ctx, e) -> ctx.source().isFaceUp() && flipped(ctx, e) != null)
-                        .resolve(ctx -> ctx.recentEvents().stream().map(e -> flipped(ctx, e)).filter(c -> c != null).toList()
-                                .forEach(ctx::destroy)).build())));
+                EffectDefinition.builder("fan", EffectType.CONTINUOUS)
+                        .restriction(RestrictionKind.DESTROYED_WHEN_FLIP_SUMMONED, (ctx, c) -> ctx.level(c) <= 2).build())));
         // Fairy King Truesdale — en Défense, vos monstres Plante gagnent 500 ATK/DEF.
         r.register(SimpleScript.of(45425051L, EffectDefinition.builder("court", EffectType.CONTINUOUS)
                 .scalingAura((ctx, c) -> c.controller() == ctx.controller() && c.isFaceUp() && c.zone() == ZoneType.MONSTER_ZONE && ctx.race(c) == MonsterRace.PLANT,
