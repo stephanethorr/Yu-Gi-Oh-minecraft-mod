@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PTDN",
+  "name": {
+    "en": "Phantom Darkness"
+  },
+  "release_date": "2008-02-13",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/ptdn.json",
+  "boosters": [
+    "ygocraft:ptdn_classic"
+  ],
+  "cover_card": 14536035
+}

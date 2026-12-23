@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Phantom Darkness: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "PTDNSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 11508758,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PTDN.jpg"
+}

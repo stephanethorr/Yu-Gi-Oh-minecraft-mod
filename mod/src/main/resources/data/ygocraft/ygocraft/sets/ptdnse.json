@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PTDNSE",
+  "name": {
+    "en": "Phantom Darkness: Special Edition"
+  },
+  "release_date": "2008-03-12",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/ptdnse.json",
+  "boosters": [
+    "ygocraft:ptdnse_special"
+  ],
+  "cover_card": 11508758
+}

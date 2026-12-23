@@ -284,15 +284,18 @@ public final class MfcScripts {
     static final String SPELL_COUNTER = "shown_spell";
     static final long PITCH_BLACK_POWER_STONE = 34029630L;
     /** Cartes qui peuvent recevoir des compteurs de Magie → nombre maximum. */
-    static final java.util.Map<Long, Integer> SPELL_COUNTER_CAP = java.util.Map.of(
-            46363422L, 3, 73752131L, 3, 70791313L, 3,      // Skilled White / Dark Magician, Royal Magical Library
-            8034697L, Integer.MAX_VALUE,                       // Magical Marionette (sans maximum)
-            71413901L, 1,                                      // Breaker the Magical Warrior
-            73665146L, 5,                                      // Silent Magician LV4
-            PITCH_BLACK_POWER_STONE, 3,
-            60258960L, Integer.MAX_VALUE,                      // Legendary Flame Lord (DCR, sans maximum)
-            21051146L, Integer.MAX_VALUE,                      // Blast Magician (FET, sans maximum)
-            55424270L, Integer.MAX_VALUE);                     // Mythical Beast Cerberus (SD6, sans maximum)
+    static final java.util.Map<Long, Integer> SPELL_COUNTER_CAP = java.util.Map.ofEntries(
+            java.util.Map.entry(46363422L, 3), java.util.Map.entry(73752131L, 3), java.util.Map.entry(70791313L, 3),   // Skilled White / Dark Magician, Royal Magical Library
+            java.util.Map.entry(8034697L, Integer.MAX_VALUE),   // Magical Marionette (sans maximum)
+            java.util.Map.entry(71413901L, 1),   // Breaker the Magical Warrior
+            java.util.Map.entry(73665146L, 5),   // Silent Magician LV4
+            java.util.Map.entry(PITCH_BLACK_POWER_STONE, 3),
+            java.util.Map.entry(60258960L, Integer.MAX_VALUE),   // Legendary Flame Lord (DCR, sans maximum)
+            java.util.Map.entry(21051146L, Integer.MAX_VALUE),   // Blast Magician (FET, sans maximum)
+            java.util.Map.entry(55424270L, Integer.MAX_VALUE),   // Mythical Beast Cerberus (SD6, sans maximum)
+            java.util.Map.entry(45462639L, Integer.MAX_VALUE),   // Dark Red Enchanter (PTDN, sans maximum)
+            java.util.Map.entry(5640330L, 1)
+            );                                      // Hannibal Necromancer (PTDN SE)
 
     public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
 

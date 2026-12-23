@@ -23,7 +23,7 @@ class FidGapsGTest {
     void everyFusionMonsterKnowsAtLeastTwoMaterials() {
         List<String> broken = RealDuel.catalog().all().stream()
                 .filter(c -> c.isMonster() && c.monster().frame() == MonsterFrame.FUSION && MaterialRules.fusionCount(c) < 2)
-                .map(CardData::name).filter(n -> !n.equals("Neo-Spacian Marine Dolphin")).toList();      // Invoquée par NEX seulement
+                .map(CardData::name).filter(n -> !n.equals("Neo-Spacian Marine Dolphin") && !n.equals("Neo-Spacian Twinkle Moss")).toList();      // Invoquée par NEX seulement
         assertEquals(List.of(), broken, "Fusions impossibles à Invoquer : « materials » absent de cards/<set>.json");
     }
 

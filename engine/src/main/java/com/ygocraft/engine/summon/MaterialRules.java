@@ -25,6 +25,19 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern LEVELED = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 Level (\\d) or higher ([A-Z][a-z-]+) monster");
 
+    private static final java.util.regex.Pattern NAMED_PLUS_ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 \"([^\"]+)\" monster");
+
+    /** « "Elemental HERO Neos" + 1 "Ultimate Crystal" monster » (Rainbow Neos) : l'archétype du matériel en plus des nommés. */
+    private static boolean ofArchetype(CardData m, CardData fusion) {
+        var found = NAMED_PLUS_ARCHETYPE.matcher(fusion.text());
+        return !fusion.monster().namedMaterials().isEmpty() && found.find()
+                && (m.name().contains(found.group(1)) || m.text().contains("always treated as an \"" + found.group(1) + "\" card"));
+    }
+
+    private static boolean needsArchetype(CardData fusion) {
+        return !fusion.monster().namedMaterials().isEmpty() && NAMED_PLUS_ARCHETYPE.matcher(fusion.text()).find();
+    }
+
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
@@ -39,6 +52,16 @@ public final class MaterialRules {
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
+        if (needsArchetype(fusion)) {
+            if (materials.size() != named.size() + 1) return false;
+            for (int i = 0; i < materials.size(); i++) {
+                if (!ofArchetype(materials.get(i), fusion)) continue;
+                List<CardData> others = new ArrayList<>(materials);
+                others.remove(i);
+                if (namedFusion(fusion, named, others, true)) return true;
+            }
+            return false;
+        }
         var leveled = LEVELED.matcher(fusion.text());
         if (leveled.find()) {                                       // Malicious Fiend : 1 nommé + 1 Démon de Niveau 6 ou plus
             if (materials.size() != named.size() + 1) return false;
@@ -120,12 +143,12 @@ public final class MaterialRules {
         if (pairOf(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
-        var named = NAMED_PLUS_ARCHETYPE.matcher(fusion.text());          // « "X" + 2 "Gladiator Beast" monsters »
+        var named = NAMED_PLUS_COUNT.matcher(fusion.text());          // « "X" + 2 "Gladiator Beast" monsters »
         if (named.find()) return 1 + Integer.parseInt(named.group(1));
         return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
     }
 
-    private static final java.util.regex.Pattern NAMED_PLUS_ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\n\"]+\" \\+ (\\d) \"[^\n\"]+\" monsters?");
+    private static final java.util.regex.Pattern NAMED_PLUS_COUNT = java.util.regex.Pattern.compile("^\"[^\n\"]+\" \\+ (\\d) \"[^\n\"]+\" monsters?");
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
@@ -135,7 +158,7 @@ public final class MaterialRules {
                 : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
         var leveled = LEVELED.matcher(fusion.text());
         if (leveled.find() && m.isMonster() && m.monster().race() == race(leveled.group(2)) && m.monster().level() >= Integer.parseInt(leveled.group(1))) return true;
-        return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion));
+        return m.isMonster() && (ofArchetype(m, fusion) || fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion));
     }
 
     private static boolean namedFusion(CardData fusion, List<Long> named, List<CardData> materials, boolean generic) {

@@ -215,7 +215,24 @@ public final class LobScripts {
         for (CardInstance c : ctx.state().player(ctx.controller()).hand())
             if (c.data.isMonster() && c != ctx.source()) pool.add(c);
         pool.addAll(ctx.state().player(ctx.controller()).monsters());
+        if (ctx.chainMaterial()) addChainMaterials(ctx, pool);
         return pool;
+    }
+
+    /** Chain Material : les monstres du Deck et du Cimetière servent aussi de Matériels. */
+    public static void addChainMaterials(EffectContext ctx, List<CardInstance> pool) {
+        var me = ctx.state().player(ctx.controller());
+        for (var zone : List.of(me.deck(), me.graveyard())) for (CardInstance c : zone) if (c.data.isMonster() && !pool.contains(c)) pool.add(c);
+    }
+
+    /** Chain Material : la Fusion est détruite à l'End Phase, et on n'attaque pas ce tour. */
+    public static void chainMaterialPrice(EffectContext ctx, CardInstance fusion) {
+        int uid = fusion.uid, p = ctx.controller();
+        ctx.restrictThisTurn(com.ygocraft.engine.effect.EffectParts.RestrictionKind.CANNOT_ATTACK, (c2, c) -> c.controller() == p);
+        ctx.atEndPhase(c2 -> {
+            CardInstance m = c2.state().card(uid);
+            if (m != null && m.zone() == ZoneType.MONSTER_ZONE) c2.destroy(m);
+        });
     }
 
     /** Au moins une Invocation Fusion est possible avec la main et le Terrain. */
@@ -232,7 +249,11 @@ public final class LobScripts {
         List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, n, n);
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
         // revérifie tout (matériels, zone)
-        if (banish ? ctx.fusionSummonBanishing(fusion, mats) : ctx.fusionSummon(fusion, mats)) ctx.summonedInPosition(fusion, pos);
+        boolean chain = ctx.chainMaterial();
+        if (banish || chain ? ctx.fusionSummonBanishing(fusion, mats) : ctx.fusionSummon(fusion, mats)) {
+            ctx.summonedInPosition(fusion, pos);
+            if (chain) chainMaterialPrice(ctx, fusion);
+        }
     }
 
     /** Monstres Fusion de l'Extra Deck dont les matériels nommés sont tous disponibles (main + Terrain). */

@@ -707,6 +707,24 @@ public final class EffectParts {
         FEWER_TRIBUTES_NOT_FOR_SET,
         /** règle propre : chaque monstre Sacrifié pour l'Invoquer (pas pour la Pose) doit passer le filtre (Simorgh, Bird of Divinity) */
         TRIBUTES_MUST_MATCH,
+        /** les monstres concernés ne peuvent pas être ciblés par les Magies/Pièges de l'adversaire de leur contrôleur (Belial) */
+        CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS,
+        /** règle de la carte elle-même : les cartes bannies par sa procédure d'Invocation ont des noms différents (Rainbow Dark Dragon) */
+        PROCEDURE_DISTINCT_NAMES,
+        /** règle propre : ne peut être Sacrifié pour une Invocation Sacrifice que d'un monstre qui passe le filtre (Jetons Doomsday) */
+        TRIBUTABLE_ONLY_FOR,
+        /** règle de la carte : détruite au combat, ou envoyée par un effet de la main/du Deck au Cimetière, elle est bannie à la place */
+        DEPARTED_BANISH,
+        /** les dommages d'EFFET rendent des LP du même montant à la place (Prime Material Dragon) ; filtre non utilisé */
+        EFFECT_DAMAGE_TO_RECOVERY,
+        /** règle propre : détruite à la place d'un monstre au combat, cette carte retourne en main au lieu d'être détruite (Vicious Claw) */
+        RETURNS_TO_HAND_AS_SUBSTITUTE,
+        /** ce tour, les dommages que subirait ce joueur (« restrictThisTurn ») lui rendent des LP à la place (Rainbow Life) */
+        DAMAGE_BECOMES_LP,
+        /** toute carte qui irait du Cimetière au Deck est bannie à la place (Transmigration Break) ; filtre non utilisé */
+        GRAVEYARD_TO_DECK_BANISHED,
+        /** ce tour (« restrictThisTurn »), ce joueur peut fusionner avec des monstres du Deck et du Cimetière (Chain Material) */
+        CHAIN_MATERIAL,
         /** au Cimetière, les effets continus (auras de stats) de cette carte s'appliquent aussi (Phantom Beast Cross-Wing) */
         AURA_FROM_GRAVEYARD,
         /** « si cette carte devait être détruite » : un monstre qui passe le filtre est détruit à sa place (The Six Samurai - Zanji) */

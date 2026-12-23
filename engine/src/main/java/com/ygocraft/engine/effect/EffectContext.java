@@ -324,6 +324,15 @@ public interface EffectContext {
     void unlockGemini(CardInstance c);
 
     /** Monstres de votre main que vous pourriez Invoquer Normalement ou Poser maintenant, sans compter la limite d'un par tour. */
+    /** « You can conduct up to N Normal Summons/Sets this turn » (Chain Summoning) : N au total pour ce tour. */
+    void allowNormalSummonsThisTurn(int total);
+
+    /** Chain Material actif pour le contrôleur : Matériels aussi du Deck et du Cimetière (bannis), Fusion détruite en End Phase. */
+    boolean chainMaterial();
+
+    /** Invocation Fusion avec des Matériels de l'un ou l'autre Terrain (Super Polymerization). */
+    boolean fusionSummonFromEitherField(CardInstance fusion, List<CardInstance> materials);
+
     List<CardInstance> normalSummonableNow();
     /** « Immediately after this effect resolves, Normal Summon/Set 1 monster » : choix (monstre, face, Sacrifices) puis Invocation ; à appeler avant toute mutation. */
     default boolean normalSummonNow() { return normalSummonNow(c -> true); }

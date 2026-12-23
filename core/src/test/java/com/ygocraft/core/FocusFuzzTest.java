@@ -371,6 +371,22 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits des cartes de Phantom Darkness, avec de quoi les activer. */
+    @Test
+    void randomPlayersWithPtdnCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.ptdn.PtdnScripts.SCRIPTED);
+        for (String helper : List.of("Cyber Dragon", "Polymerization", "Crystal Beast Ruby Carbuncle", "Pandemonium", "Elemental HERO Neos",
+                "Neo-Spacian Air Hummingbird", "Neo-Spacian Aqua Dolphin", "Solemn Judgment", "Mystical Space Typhoon")) all.add(RealDuel.card(helper).id());
+        List<Long> extra = List.of(RealDuel.card("Elemental HERO Storm Neos").id(), RealDuel.card("Rainbow Neos").id(), RealDuel.card("Cyber Twin Dragon").id(),
+                RealDuel.card("Elemental HERO Flame Wingman").id());
+        run(Integer.getInteger("ygocraft.fuzz.ptdn", 150), 1_104_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     @Test
     void randomPlayersWithTaevCardsOnlyNeverBreakTheEngine() {
         RealDuel.scripts();
