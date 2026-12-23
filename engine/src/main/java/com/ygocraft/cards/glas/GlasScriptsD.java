@@ -41,7 +41,7 @@ final class GlasScriptsD {
     private GlasScriptsD() {}
 
     private static boolean normalMonster(EffectContext ctx, CardInstance c) {
-        return c.data.isNormalMonster() || c.data.isGemini() && !ctx.isGeminiActive(c);
+        return c.isNormalMonster();
     }
 
     private static List<CardInstance> graveNormals(EffectContext ctx) {
@@ -171,12 +171,13 @@ final class GlasScriptsD {
                         .resolve(ctx -> faceUpMonsters(ctx).forEach(c -> addFog(ctx, c, 1))).build()));
 
         add(r, SimpleScript.of(26120084L, act()                                                       // Super Double Summon
-                .condition(ctx -> me(ctx).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.isGemini() && !ctx.isGeminiActive(c)))
-                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
-                        && c.isFaceUp() && c.data.isGemini() && !ctx.isGeminiActive(c)))
+                .condition(ctx -> !ctx.geminiSummonableNow().isEmpty())
+                .target(Targeting.exactly(1, (ctx, c) -> ctx.geminiSummonableNow().contains(c)))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
-                    if (ctx.isStillValidTarget(t) && ctx.geminiSummon(t)) ctx.returnToHandAtEndOfTurn(t);
+                    if (!ctx.isStillValidTarget(t) || !ctx.geminiSummonableNow().contains(t)) return;
+                    ctx.summonGemini(t);
+                    ctx.returnToHandAtEndOfTurn(t);
                 }).build()));
 
         add(r, SimpleScript.of(51670553L, act()                                                       // Soul Devouring Bamboo Sword

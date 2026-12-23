@@ -190,7 +190,7 @@ class GlasMonsterTest {
         }
         d.settle();
         assertNotNull(d.onField(0, "Superalloy Beast Raptinus"));
-        assertFalse(d.e.activatable(0).stream().anyMatch(x -> x.uid() == knight.uid && x.effectKey().equals("gemini_summon")), "déjà à effets");
+        assertFalse(d.e.canGeminiSummon(0, d.e.state().card(knight.uid)), "déjà à effets");
     }
 
     @Test
@@ -199,7 +199,7 @@ class GlasMonsterTest {
         CardInstance knight = d.monster("Ancient Gear Knight", 0);
         CardInstance trap = d.setCard("No Entry!!", 1);
         d.advanceTo(3, Phase.MAIN1);
-        d.activate(0, knight, "gemini_summon");
+        d.ok(0, new Action.NormalSummon(knight.uid, List.of(), Action.ANY_ZONE));
         d.settle();
         d.toBattle(3);
         d.ok(0, new Action.DeclareAttack(knight.uid, Action.DeclareAttack.DIRECT));
@@ -208,7 +208,7 @@ class GlasMonsterTest {
         RealDuel s = new RealDuel();
         CardInstance slime = s.monster("Magical Reflect Slime", 0), foe = s.monster("Blue-Eyes White Dragon", 1);
         s.advanceTo(3, Phase.MAIN1);
-        s.activate(0, slime, "gemini_summon");
+        s.ok(0, new Action.NormalSummon(slime.uid, List.of(), Action.ANY_ZONE));
         s.settle();
         s.toBattle(3);
         int lp0 = s.lp(0), lp1 = s.lp(1);
@@ -219,7 +219,7 @@ class GlasMonsterTest {
         RealDuel i = new RealDuel();
         CardInstance dark = i.monster("Infinity Dark", 0), target = i.monster("Blue-Eyes White Dragon", 1);
         i.advanceTo(3, Phase.MAIN1);
-        i.activate(0, dark, "gemini_summon");
+        i.ok(0, new Action.NormalSummon(dark.uid, List.of(), Action.ANY_ZONE));
         i.settle();
         i.toBattle(3);
         i.ok(0, new Action.DeclareAttack(dark.uid, target.uid));
@@ -243,7 +243,7 @@ class GlasMonsterTest {
         RealDuel d = new RealDuel();
         CardInstance hypno = d.monster("Alien Hypno", 0), foe = d.monster("Blue-Eyes White Dragon", 1);
         markWithGrey(d, foe);
-        d.activate(0, hypno, "gemini_summon");
+        d.ok(0, new Action.NormalSummon(hypno.uid, List.of(), Action.ANY_ZONE));
         d.settle();
         d.activate(0, hypno, "hypnosis", foe);
         d.settle();

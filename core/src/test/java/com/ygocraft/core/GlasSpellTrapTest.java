@@ -60,7 +60,7 @@ class GlasSpellTrapTest {
         d.advanceTo(1, Phase.MAIN1);
         d.activate(0, sds, slime);
         d.settle();
-        assertFalse(d.e.activatable(0).stream().anyMatch(x -> x.effectKey().equals("gemini_summon")), "a ses effets");
+        assertFalse(d.e.canGeminiSummon(0, d.e.state().card(slime.uid)), "a ses effets");
         d.advanceTo(2, Phase.MAIN1);
         assertEquals(ZoneType.HAND, zone(d, slime));
     }

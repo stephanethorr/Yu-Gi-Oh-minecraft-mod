@@ -48,7 +48,7 @@ final class StonScriptsC {
     }
 
     private static List<CardInstance> deckNormals(EffectContext ctx) {
-        return me(ctx).deck().stream().filter(c -> c.data.isNormalMonster()).toList();
+        return me(ctx).deck().stream().filter(c -> c.isNormalMonster()).toList();
     }
 
     /** Un choix de Monstres Normaux du Deck dont les Niveaux font exactement {@code total}, vide si impossible. */
@@ -144,12 +144,12 @@ final class StonScriptsC {
                 EffectDefinition.builder("howl", TRIGGER).inflictsDamage(DamageThreat.OPPONENT).allowedInDamageStep()
                         .when((ctx, e) -> e instanceof DuelEvent.BattleDamage b && b.sourceUid() == ctx.source().uid && b.player() == ctx.opponent())
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(),
-                                200 * (int) me(ctx).graveyard().stream().filter(c -> c.data.isNormalMonster()).count())).build())));
+                                200 * (int) me(ctx).graveyard().stream().filter(c -> c.isNormalMonster()).count())).build())));
         add(r, SimpleScript.of(10789972L,                                                            // Cu Chulainn
                 EffectDefinition.builder("awaken", IGNITION).oncePerTurn()
                         .condition(ctx -> up(ctx.source()) && ctx.canBanishFromGraveyard())
                         .cost(Cost.choose("ygocraft.select.banish_cost", ctx -> me(ctx).graveyard().stream()
-                                .filter(c -> c.data.isNormalMonster()).toList(), 1, (ctx, one) -> {
+                                .filter(c -> c.isNormalMonster()).toList(), 1, (ctx, one) -> {
                             ctx.setCostValue(Math.max(0, one.getFirst().data.monster().atk()));
                             ctx.banish(one.getFirst());
                         }))

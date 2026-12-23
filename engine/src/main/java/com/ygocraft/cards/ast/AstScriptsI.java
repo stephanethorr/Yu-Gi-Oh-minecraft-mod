@@ -41,7 +41,7 @@ public final class AstScriptsI {
                     if (ctx.source().zone().isOnField()) ctx.keepOnFieldWithCount(ctx.source(), 2);   // 2 Standby Phases
                 }).build(),
                 EffectDefinition.builder("shield", EffectType.CONTINUOUS).restriction(RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS,
-                        (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.data.isNormalMonster()).build(),
+                        (ctx, c) -> c.zone().isOnField() && c.isFaceUp() && c.isNormalMonster()).build(),
                 EffectDefinition.builder("expire", EffectType.TRIGGER)
                         .when((ctx, e) -> phaseOf(ctx, e, Phase.STANDBY, ctx.controller()))
                         .resolve(ctx -> {

@@ -368,6 +368,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.WIN_AT_END_OF -> "\u231BT" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
             case DuelView.Marker.ATTACKS_IN_DEFENSE -> "\u2694";
+            case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case "shown_type" -> "Type";
             case "shown_attribute" -> "Att.";
@@ -999,7 +1000,7 @@ public final class DuelScreen extends Screen {
         // plusieurs effets proposés pour la même carte (Dragon's Gunfire…) : un bouton par effet, avec son propre libellé
         long offeredHere = prompt.activatable().stream().filter(e -> e.uid() == c.uid()).count();
         for (ActivatableEffect e : prompt.activatable()) {
-            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 || e.effectKey().equals("gemini_summon") ? "ygocraft.ui.action.activate." + e.effectKey()
+            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 ? "ygocraft.ui.action.activate." + e.effectKey()
                     : "ygocraft.ui.action.activate", () -> activate(e)));
         }
         if (myOpenTurn && info != null) {
@@ -1018,6 +1019,9 @@ public final class DuelScreen extends Screen {
             }
             if (c.zone() == ZoneType.HAND && main && !info.isMonster())
                 acts.add(action("ygocraft.ui.action.set", () -> send(new Action.SetSpellTrap(c.uid()))));
+            if (c.zone() == ZoneType.MONSTER_ZONE && main && c.faceUp() && info.gemini()
+                    && duel.view().markersOf(c.uid()).stream().noneMatch(m -> m.key().equals(DuelView.Marker.GEMINI_ACTIVE)))
+                acts.add(action("ygocraft.ui.action.gemini", () -> send(new Action.NormalSummon(c.uid(), List.of(), Action.ANY_ZONE))));
             if (c.zone() == ZoneType.MONSTER_ZONE && main) {
                 if (c.position() == BattlePosition.FACE_DOWN_DEFENSE)
                     acts.add(action("ygocraft.ui.action.flip", () -> send(new Action.FlipSummon(c.uid()))));

@@ -192,7 +192,7 @@ public final class AstScriptsA {
 
     private static EffectParts.CardFilter normalOfYours(int maxLevel) {
         return (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller() && c.isFaceUp() && !c.isToken()
-                && c.data.isNormalMonster() && ctx.level(c) <= maxLevel;
+                && c.isNormalMonster() && ctx.level(c) <= maxLevel;
     }
 
     private static List<CardInstance> lightInGraveyard(EffectContext ctx) {

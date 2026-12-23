@@ -26,10 +26,17 @@ public final class ClientCardData {
                            String race, int level, int atk, int def, String rarity, boolean pendulum) {
         public boolean isMonster() { return "monster".equals(kind); }
         public boolean isPendulum() { return pendulum; }
+        public boolean gemini() { return isMonster() && isGemini(id); }
         /** Monstre qui ne peut pas être Invoqué Normalement (Extra Deck, Rituel). */
         public boolean needsSpecialProcedure() {
             return isMonster() && java.util.Set.of("fusion", "synchro", "xyz", "link", "ritual").contains(subtype);
         }
+    }
+
+    private static synchronized boolean isGemini(long id) {
+        if (raw == null) load();
+        JsonObject c = raw.get(id);
+        return c != null && c.has("abilities") && c.getAsJsonArray("abilities").contains(new com.google.gson.JsonPrimitive("gemini"));
     }
 
     private static Map<Long, JsonObject> raw;

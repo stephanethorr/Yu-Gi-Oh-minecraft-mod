@@ -29,6 +29,8 @@ public final class MaterialRules {
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
         List<Long> named = fusion.monster().namedMaterials();
+        String pair = pairOf(fusion);
+        if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
         if (fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster"))                 // Superalloy Beast Raptinus
             return materials.size() == 2 && materials.stream().allMatch(CardData::isGemini);
         if (fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster"))          // Evil HERO Dark Gaia
@@ -66,6 +68,14 @@ public final class MaterialRules {
             if (namedFusion(fusion, named, others, true)) return true;
         }
         return false;
+    }
+
+    private static final java.util.regex.Pattern TWO_OF = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 \"\\1\" monster");
+
+    /** « 1 "Ojama" monster + 1 "Ojama" monster » (Ojama Knight) : deux monstres de l'archétype, sinon {@code null}. */
+    private static String pairOf(CardData fusion) {
+        var m = TWO_OF.matcher(fusion.text());
+        return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) : null;
     }
 
     private static final java.util.regex.Pattern ONLY = java.util.regex.Pattern.compile("^(\\d) ([A-Z][a-z-]+) monsters\\b");
@@ -107,6 +117,7 @@ public final class MaterialRules {
 
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
+        if (pairOf(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
         var named = NAMED_PLUS_ARCHETYPE.matcher(fusion.text());          // « "X" + 2 "Gladiator Beast" monsters »
@@ -118,6 +129,7 @@ public final class MaterialRules {
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
+        if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
@@ -157,6 +169,7 @@ public final class MaterialRules {
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
+        if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (genericPair(fusion)) {
