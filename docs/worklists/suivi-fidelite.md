@@ -2,7 +2,7 @@
 
 Tâche : supprimer les écarts connus de `docs/CARD_FIDELITY.md`. Un lot = une famille + un test par carte.
 
-## En cours (CI à vérifier)
+## Prêt à fusionner (CI 51201895778 verte)
 
 - **Lot J** (`FidGapsJTest`) : Mokey Mokey Smackdown (« devient 3000 », les modificateurs d'avant sont effacés) ; les Magies Continues
   (Swords of Revealing Light…) n'arrêtent plus un monstre insensible aux Magies (Horus LV6, Ultimate Insect LV1…).
