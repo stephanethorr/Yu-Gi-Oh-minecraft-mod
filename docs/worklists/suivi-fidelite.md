@@ -1,22 +1,13 @@
-# Suivi de l'agent « fidélité » (branche `agent/fidelite`)
+# Suivi de l'agent « fidélité » (branche `agent/fidelite-2`)
+
+**PRÊT À FUSIONNER : 02cbaad**, lot J (`FidGapsJTest`) : monstres insensibles aux Magies (Messenger of Peace, Swords of Revealing Light,
+Level Limit - Area B…), Cyber Barrier Dragon, Super Junior Confrontation, D.D. Guide, Dark Sage. Tests passés : toute la suite sauf
+fuzz et duels de bots, plus le fuzz SOI et SOD (40 duels chacun, avant rebase).
+
+**Pour l'agent « spéciaux »** (`cards/special`, interdit ici) : Goblin Fan (`SpecialScriptsG`, l'effet FLIP du monstre détruit se
+déclenche encore) et Metalmorph (`SpecialScriptsD`, Invocation depuis le Deck par un effet au lieu d'une procédure) restent ouverts.
 
 Tâche : supprimer les écarts connus de `docs/CARD_FIDELITY.md`, de LOB à CRV. Un lot = une famille + un test par carte.
-
-## Prêt à fusionner
-
-- **Lot F** (`FidGapsFTest`) : vraies ATK/DEF d'origine (Lost Guardian, Megarock Dragon, King of the Skull Servants, Tyranno Infinity,
-  Behemoth, UFOroid Fighter ; Shield & Sword échange aussi une DEF d'origine remplacée) et « devient N ce tour » (Cybernetic Magician,
-  Micro Ray, Catnipped Kitty, Triangle Ecstasy Spark).
-- **Lot G** (`FidGapsGTest`) : écarts IOC (Dark Magician of Chaos, Manticore, Gora Turtle, Dimension Fusion, Balloon Lizard, Spirit of the
-  Pot of Greed). Bug trouvé en chemin : **UFOroid Fighter et King Dragun ne pouvaient pas être Invoqués par Fusion** (`materials` absent).
-- **Lot H** (`FidGapsHTest`) : écarts TLM et CRV (Ancient Gear ×3, Criosphinx, Lone Wolf, Grave Lure, Mid Shield Gardna, Kozaky's
-  Self-Destruct Button, Mechanical Hound, Kurogane, D.D. Trap Hole, Jetroid, Dimension Wall, Des Frog). Déjà conforme : Spark Blaster.
-- **Lot I** (`FidGapsITest`) : écarts AST, FET et Fusions (Human-Wave Tactics, Dora of Fate, Centrifugal Field, Hex-Sealed Fusion ×3,
-  Spiral Spear Strike, Ojama King). L'écran de duel propose 1 seul Sacrifice pour Double Coston et les cartes du même genre (à vérifier
-  en jeu). Déjà conformes : The Unhappy Girl, King of the Swamp, Blast Magician, Kangaroo Champ, canons X-Y-Z, Gatling Dragon.
-- **Reste** : Mokey Mokey Smackdown (modificateurs d'ATK posés avant la carte ; rare).
-
-Amélioration : `CardTextAuditTest` garde ses recherches en mémoire (6 min → moins de 30 s).
 
 ## Pour les autres agents
 
