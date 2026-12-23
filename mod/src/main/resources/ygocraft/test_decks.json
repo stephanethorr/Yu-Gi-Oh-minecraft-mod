@@ -482,7 +482,35 @@
         "Tribute to the Doomed": 3
       }
     },
-    {"name": "Test Lot06 - DP06 et DP07", "try": ["Dark Calling : avec Clayman et Burstinatrix en main ou au Cimetière, choisis la Fusion puis les 2 Matériels ; ils sont bannis et Infernal Sniper arrive.", "Grinder Golem : Invoque-le depuis la main ; il doit arriver chez l'adversaire et te laisser 2 Jetons.", "Phantom Skyblaster : après son Invocation Normale, le jeu doit demander combien de Jetons (1, 2…).", "Crystal Pair Posé : quand une Bête Cristalline est détruite au combat, on te le propose ; une autre sort du Deck en Zone Magie/Piège.", "Crystal Tree : son compteur monte à chaque Bête rangée ; le bouton « Récolter » l'envoie au Cimetière et sort autant de Bêtes."], "cards": {"Dark Calling": 3, "Elemental HERO Clayman": 3, "Elemental HERO Burstinatrix": 3, "Grinder Golem": 2, "Phantom Skyblaster": 3, "Crystal Pair": 3, "Crystal Tree": 3, "Crystal Beast Topaz Tiger": 3, "Crystal Beast Amethyst Cat": 3, "Evil HERO Infernal Sniper": 2, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Dark Hole": 1, "Beaver Warrior": 3, "Celtic Guardian": 1}},
+    {
+      "name": "Test Lot06 - DP06 et DP07",
+      "try": [
+        "Dark Calling : avec Clayman et Burstinatrix en main ou au Cimetière, choisis la Fusion puis les 2 Matériels ; ils sont bannis et Infernal Sniper arrive.",
+        "Grinder Golem : Invoque-le depuis la main ; il doit arriver chez l'adversaire et te laisser 2 Jetons.",
+        "Phantom Skyblaster : après son Invocation Normale, le jeu doit demander combien de Jetons (1, 2…).",
+        "Crystal Pair Posé : quand une Bête Cristalline est détruite au combat, on te le propose ; une autre sort du Deck en Zone Magie/Piège.",
+        "Crystal Tree : son compteur monte à chaque Bête rangée ; le bouton « Récolter » l'envoie au Cimetière et sort autant de Bêtes."
+      ],
+      "cards": {
+        "Dark Calling": 3,
+        "Elemental HERO Clayman": 3,
+        "Elemental HERO Burstinatrix": 3,
+        "Grinder Golem": 2,
+        "Phantom Skyblaster": 3,
+        "Crystal Pair": 3,
+        "Crystal Tree": 3,
+        "Crystal Beast Topaz Tiger": 3,
+        "Crystal Beast Amethyst Cat": 3,
+        "Evil HERO Infernal Sniper": 2,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Dark Hole": 1,
+        "Beaver Warrior": 3,
+        "Celtic Guardian": 1
+      }
+    },
+    {
       "name": "Test Lot 05 - promos 2007",
       "try": [
         "Light and Darkness Dragon : dès que toi ou l'adversaire activez une carte, il doit s'ajouter tout seul à la chaîne, l'annuler et perdre 500 ATK/DEF.",
@@ -490,9 +518,24 @@
         "Deep Diver : après qu'il est détruit au combat, à la fin de la Battle Phase, choisis le monstre à mettre sur ton Deck."
       ],
       "cards": {
-        "Light and Darkness Dragon": 3, "Des Mosquito": 3, "Metal Shooter": 3, "Blizzard Dragon": 3, "Brutal Potion": 3,
-        "Ookazi": 3, "Deep Diver": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Dark Hole": 1,
-        "Monster Reborn": 1, "Burden of the Mighty": 3, "Dimensional Prison": 3, "Dark Cure": 2,
+        "Light and Darkness Dragon": 3,
+        "Des Mosquito": 3,
+        "Metal Shooter": 3,
+        "Blizzard Dragon": 3,
+        "Brutal Potion": 3,
+        "Ookazi": 3,
+        "Deep Diver": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Dark Hole": 1,
+        "Monster Reborn": 1,
+        "Burden of the Mighty": 3,
+        "Dimensional Prison": 3,
+        "Dark Cure": 2
+      }
+    },
+    {
       "name": "Test L8 - Exodius et Prisma",
       "try": [
         "Exodius : avec un monstre au Cimetière, Invoque-le depuis ta main ; à chaque attaque, choisis un monstre à envoyer (main ou Deck) et regarde son ATK monter.",
