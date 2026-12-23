@@ -165,7 +165,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:tp8_special", "Tournament Pack 8"),
             new Bundled("ygocraft:jump06_special", "Shonen Jump May 2006 subscription bonus"),
             new Bundled("ygocraft:sjc06_special", "Shonen Jump Championship 2006 Prize Card"),
-            new Bundled("ygocraft:sp2e_special", "Enemy of Justice Sneak Peek Participation Card"));
+            new Bundled("ygocraft:sp2e_special", "Enemy of Justice Sneak Peek Participation Card"),
+            new Bundled("ygocraft:sd7_special", "Structure Deck: Invincible Fortress"),
+            new Bundled("ygocraft:wcps06_special", "Yu-Gi-Oh! World Championship 2006 prize cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

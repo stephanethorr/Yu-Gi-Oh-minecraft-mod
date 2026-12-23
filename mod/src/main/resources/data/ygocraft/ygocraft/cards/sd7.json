@@ -1,0 +1,675 @@
+{
+  "format": 1,
+  "set": "SD7",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 55737443,
+      "set_number": "SD7-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Exxod, Master of The Guard",
+        "fr": "Exxod, Maître de la Garde"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 8,
+      "atk": 0,
+      "def": 4000,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by Tributing 1 \"sphinx\" monster. Each time an EARTH monster is Flip Summoned while this card remains face-up on the field, inflict 1000 damage to your opponent.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale excepté en sacrifiant 1 monstre sur votre Terrain qui inclut \"sphinx\" dans son nom de carte. Tant que cette carte est face recto sur le Terrain, à chaque fois qu'un monstre TERRE est Invoqué par Invocation Flip, infligez 1000 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 55737443
+      }
+    },
+    {
+      "id": 92736188,
+      "set_number": "SD7-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Great Spirit",
+        "fr": "Grand Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 500,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, during your Main Phase, you can flip this card into face-down Defense Position. When this card is Flip Summoned, you can switch the original ATK and DEF of 1 face-up EARTH monster on the field until the end of this turn.",
+        "fr": "Une fois par tour, durant votre Main Phase, vous pouvez retourner cette carte en Position de Défense face verso. Lorsque cette carte est Invoquée par Invocation Flip, vous pouvez échanger l'ATK et la DEF d'origine d'1 monstre TERRE face recto sur le Terrain jusqu'à la fin du tour."
+      },
+      "image": {
+        "id": 92736188
+      }
+    },
+    {
+      "id": 97017120,
+      "set_number": "SD7-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Rat",
+        "fr": "Rat Géant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1450,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 EARTH monster with 1500 or less ATK from your Deck, in Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre TERRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 97017120
+      }
+    },
+    {
+      "id": 40695128,
+      "set_number": "SD7-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Maharaghi",
+        "fr": "Maharaghi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1200,
+      "def": 1700,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. If this card is Normal Summoned or flipped face-up, look at 1 card on the top of your Deck during your next Draw Phase (before you draw), and return the card to the top or the bottom of your Deck.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Si cette carte est Invoquée par Invocation Normale ou retournée face recto, regardez 1 carte du dessus de votre Deck durant votre prochaine Draw Phase (avant de piocher) et renvoyez-la au-dessus ou au-dessous de votre Deck."
+      },
+      "image": {
+        "id": 40695128
+      }
+    },
+    {
+      "id": 40659562,
+      "set_number": "SD7-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Guardian Sphinx",
+        "fr": "Sphinx Gardien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 5,
+      "atk": 1700,
+      "def": 2400,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Return all monsters your opponent controls to the hand.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est Invoquée par Flip : renvoyez tous les monstres contrôlés par votre adversaire à la main."
+      },
+      "image": {
+        "id": 40659562
+      }
+    },
+    {
+      "id": 47606319,
+      "set_number": "SD7-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Gigantes",
+        "fr": "Gigantes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 EARTH monster from your GY. If this card is destroyed by battle and sent to the GY: Destroy all Spells and Traps on the field.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 monstre TERRE depuis votre Cimetière. Si cette carte est détruite au combat et envoyée au Cimetière : détruisez toutes les Magies/Pièges sur le Terrain."
+      },
+      "image": {
+        "id": 47606319
+      }
+    },
+    {
+      "id": 31812496,
+      "set_number": "SD7-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Stone Statue of the Aztecs",
+        "fr": "Statue de Pierre des Aztèques"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 300,
+      "def": 2000,
+      "text": {
+        "en": "Double any Battle Damage your opponent takes when they attack this monster.",
+        "fr": "Tous les dommages de combat que votre adversaire reçoit lorsqu'il attaque ce monstre sont doublés."
+      },
+      "image": {
+        "id": 31812496
+      }
+    },
+    {
+      "id": 52323207,
+      "set_number": "SD7-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Golem Sentry",
+        "fr": "Golem Sentinelle"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 800,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Target 1 monster your opponent controls; return that target to the hand.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Lorsque cette carte est Invoquée par Flip : ciblez 1 monstre contrôlé par votre adversaire ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 52323207
+      }
+    },
+    {
+      "id": 82260502,
+      "set_number": "SD7-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Hieracosphinx",
+        "fr": "Hieracosphinx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "Your opponent cannot select a face-down Defense Position monster as an attack target.",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, votre adversaire ne peut pas sélectionner de monstre face verso en Position de Défense comme cible d'une attaque."
+      },
+      "image": {
+        "id": 82260502
+      }
+    },
+    {
+      "id": 18654201,
+      "set_number": "SD7-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Criosphinx",
+        "fr": "Criosphinx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 1200,
+      "def": 2400,
+      "text": {
+        "en": "When a monster is returned from the field to the owner's hand, the owner of the returned monster selects and sends 1 card in their hand to the Graveyard.",
+        "fr": "Tant que cette carte reste face recto sur votre Terrain, lorsqu'un monstre est renvoyé depuis le Terrain dans la main de son propriétaire, le propriétaire de la carte renvoyée sélectionne 1 carte de sa main et l'envoie au Cimetière."
+      },
+      "image": {
+        "id": 18654201
+      }
+    },
+    {
+      "id": 45159319,
+      "set_number": "SD7-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Moai Interceptor Cannons",
+        "fr": "Canons Intercepteurs Moai"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1100,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase."
+      },
+      "image": {
+        "id": 45159319
+      }
+    },
+    {
+      "id": 71544954,
+      "set_number": "SD7-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Megarock Dragon",
+        "fr": "Dragon Mégarock"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 7,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by removing from play a Rock-Type monster(s) in your Graveyard. The original ATK and DEF of this card become the number of Rock-Type monsters you removed from play when you Special Summoned this card x 700.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale excepté en retirant du jeu un ou plusieurs monstre(s) de Type Rocher depuis votre Cimetière. L'ATK et la DEF d'origine de cette carte deviennent le nombre de monstres de Type Rocher que vous avez retiré du jeu lorsque vous avez fait l'Invocation Spéciale de cette carte x 700 points."
+      },
+      "image": {
+        "id": 71544954
+      }
+    },
+    {
+      "id": 75209824,
+      "set_number": "SD7-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Guardian Statue",
+        "fr": "Statue Gardien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 800,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card is Flip Summoned, return 1 monster on your opponent's side of the field to its owner's hand.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Lorsque cette carte est Invoquée avec succès par Invocation Flip, renvoyez 1 monstre sur le Terrain de votre adversaire dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 75209824
+      }
+    },
+    {
+      "id": 2694423,
+      "set_number": "SD7-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Medusa Worm",
+        "fr": "Ver Méduse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 500,
+      "def": 600,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card is Flip Summoned, destroy 1 monster on your opponent's side of the field.",
+        "fr": "Vous pouvez retourner cette carte en Position de Défense face verso une fois par tour durant votre Main Phase. Lorsque cette carte est Invoquée avec succès par Invocation Flip, détruisez 1 monstre sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 2694423
+      }
+    },
+    {
+      "id": 73648243,
+      "set_number": "SD7-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Sand Moth",
+        "fr": "Phalène des Sables"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "When this face-down Defense Position card is destroyed and sent to the Graveyard, except by battle, switch the original ATK and DEF of this card and Special Summon it.",
+        "fr": "Lorsque cette carte face verso en Position de Défense est détruite et envoyée au Cimetière, excepté à l'issue d'un combat, échangez l'ATK et la DEF d'origine de cette carte et Invoquez-la par Invocation Spéciale sur votre Terrain."
+      },
+      "image": {
+        "id": 73648243
+      }
+    },
+    {
+      "id": 28120197,
+      "set_number": "SD7-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Canyon",
+        "fr": "Canyon"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If a Rock-Type monster in Defense Position is attacked, double any Battle Damage to the controller of the attacking monster.",
+        "fr": "Si un monstre de Type Rocher en Position de Défense est attaqué, doublez tous les dommages de combat que le contrôleur du monstre attaquant reçoit."
+      },
+      "image": {
+        "id": 28120197
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SD7-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 70828912,
+      "set_number": "SD7-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Premature Burial",
+        "fr": "Enterrement Prématuré"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped monster.",
+        "fr": "Activez cette carte en payant 800 LP, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque et équipez-la avec cette carte. Lorsque cette carte est détruite, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 70828912
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "SD7-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 52097679,
+      "set_number": "SD7-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Shield & Sword",
+        "fr": "Bouclier et Épée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Switch the original ATK and DEF of all face-up monsters currently on the field, until the end of this turn.",
+        "fr": "Jusqu'à la fin de ce tour, échangez l'ATK/DEF d'origine de tous les monstres face recto actuellement sur le Terrain."
+      },
+      "image": {
+        "id": 52097679
+      }
+    },
+    {
+      "id": 85852291,
+      "set_number": "SD7-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Mallet",
+        "fr": "Maillet Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle any number of cards from your hand into the Deck, then draw that same number of cards.",
+        "fr": "Mélangez un nombre de cartes depuis votre main dans le Deck, puis piochez le même nombre de cartes."
+      },
+      "image": {
+        "id": 85852291
+      }
+    },
+    {
+      "id": 26412047,
+      "set_number": "SD7-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Hammer Shot",
+        "fr": "Coup du Marteau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy 1 face-up Attack Position monster with the highest ATK. (If it is a tie, you get to choose.)",
+        "fr": "Détruisez le monstre en Position d'Attaque sur le Terrain avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 26412047
+      }
+    },
+    {
+      "id": 97342942,
+      "set_number": "SD7-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Ectoplasmer",
+        "fr": "Ectoplasmer"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during each player's End Phase: The turn player must Tribute 1 face-up monster, and if they do, inflict damage to their opponent equal to half the original ATK of the Tributed monster.",
+        "fr": "Une fois par tour, durant la End Phase de chaque joueur : le joueur du tour doit Sacrifier 1 monstre face recto, et s'il le fait, il doit infliger des dommages à son adversaire égaux à la moitié de l'ATK d'origine du monstre Sacrifié."
+      },
+      "image": {
+        "id": 97342942
+      }
+    },
+    {
+      "id": 87910978,
+      "set_number": "SD7-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Brain Control",
+        "fr": "Contrôle Cérébral"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 800 LP, then target 1 face-up monster your opponent controls that can be Normal Summoned/Set; take control of that target until the End Phase.",
+        "fr": "Payez 800 LP, puis ciblez 1 monstre face recto contrôlé par votre adversaire qui est Invocable/Posable Normalement ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 87910978
+      }
+    },
+    {
+      "id": 59237154,
+      "set_number": "SD7-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Shifting Shadows",
+        "fr": "Ombres Mouvantes"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, by paying 300 Life Points, rearrange the face-down Defense Position monsters in your Main Monster Zones, then return them in face-down Defense Position.",
+        "fr": "Payez 300 Life Points pour mélanger les monstres en Position de Défense face verso sur votre Terrain et les remettre en Position de Défense face verso. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 59237154
+      }
+    },
+    {
+      "id": 12607053,
+      "set_number": "SD7-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Waboku",
+        "fr": "Waboku"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You take no battle damage from your opponent's monsters this turn. Your monsters cannot be destroyed by battle this turn.",
+        "fr": "Ce tour, vous ne recevez aucun dommage de combat. Ce tour, vos monstres ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 12607053
+      }
+    },
+    {
+      "id": 80604091,
+      "set_number": "SD7-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Offering",
+        "fr": "Offrande Suprême"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Main Phase or your opponent's Battle Phase: You can pay 500 Life Points; immediately after this effect resolves, Normal Summon/Set 1 monster.",
+        "fr": "Durant votre Main Phase ou la Battle Phase de votre adversaire : vous pouvez payer 500 Life Points ; Invoquez Normalement ou Posez 1 monstre supplémentaire."
+      },
+      "image": {
+        "id": 80604091
+      }
+    },
+    {
+      "id": 59344077,
+      "set_number": "SD7-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Drain",
+        "fr": "Drainage Magique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell Card: They can discard 1 Spell Card to negate this card's effect, otherwise negate the activation of their Spell Card, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie : il peut défausser 1 Magie pour annuler l'effet de cette carte, sinon annulez l'activation de sa Carte Magie, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 59344077
+      }
+    },
+    {
+      "id": 88279736,
+      "set_number": "SD7-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Robbin' Goblin",
+        "fr": "Gobelin de Robbin"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a monster you control inflicts Battle Damage to your opponent, your opponent discards 1 random card.",
+        "fr": "Chaque fois qu'un monstre que vous contrôlez inflige des dommages de combat à votre adversaire, votre adversaire défausse 1 carte au hasard."
+      },
+      "image": {
+        "id": 88279736
+      }
+    },
+    {
+      "id": 39537362,
+      "set_number": "SD7-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Ordeal of a Traveler",
+        "fr": "Ordalie du Voyageur"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Your opponent chooses 1 random card in your hand and calls the type of the card (Monster, Spell, or Trap), and if they call it wrong, return the attacking monster to the hand.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : votre adversaire choisit 1 carte au hasard dans votre main et devine le type de carte (Monstre, Magie ou Piège), et s'il a mal deviné, renvoyez le monstre attaquant à la main."
+      },
+      "image": {
+        "id": 39537362
+      }
+    },
+    {
+      "id": 37576645,
+      "set_number": "SD7-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Reckless Greed",
+        "fr": "Avidité Téméraire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Draw 2 cards and skip your next 2 Draw Phases.",
+        "fr": "Piochez 2 cartes et sautez vos 2 prochaines Draw Phases."
+      },
+      "image": {
+        "id": 37576645
+      }
+    },
+    {
+      "id": 94192409,
+      "set_number": "SD7-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Compulsory Evacuation Device",
+        "fr": "Dispositif d'Évacuation Obligatoire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 monster on the field; return that target to the hand.",
+        "fr": "Ciblez 1 monstre sur le Terrain ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 94192409
+      }
+    }
+  ]
+}
