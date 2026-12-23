@@ -609,6 +609,12 @@ public final class EffectParts {
         NEGATE_GRAVEYARD_EFFECTS,
         /** règle du monstre porteur : il compte comme 2 Sacrifices pour l'Invocation par Sacrifice d'un monstre concerné (filtre testé sur ce monstre) (Double Coston) */
         DOUBLE_TRIBUTE,
+        /** « cannot be Special Summoned by another Effect Monster's effect » (Vennominon) */
+        NOT_SPECIAL_SUMMONED_BY_MONSTER_EFFECTS,
+        /** une fois par tour, non détruit par un effet qui ne le cible pas (Abyssal Kingshark) */
+        ONCE_PER_TURN_UNTARGETED_INDESTRUCTIBLE,
+        /** règle du Sacrifice (filtre testé sur le Monstre Rituel) : il peut à lui seul payer tout le Rituel (Ritual Raven) */
+        RITUAL_WHOLE_TRIBUTE,
         /** le monstre concerné (Jinzo) n'annule pas les Pièges de son contrôleur (Amplifier) ; filtre testé sur le monstre qui annule */
         DOES_NOT_NEGATE_OWN_TRAPS,
         /** l'adversaire du contrôleur a une limite de main de 5 (Enervating Mist) ; filtre non utilisé */

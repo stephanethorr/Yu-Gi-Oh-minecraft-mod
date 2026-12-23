@@ -647,8 +647,8 @@ public final class MrlScripts {
     private static boolean validRitual(EffectContext ctx, CardInstance ritual, List<CardInstance> tributes, boolean exact) {
         CardInstance lent = ctx.borrowedTribute();
         return (lent == null || tributes.contains(lent) || !tributePool(ctx, ritual).contains(lent))
-                && com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact,
-                        ctx.level(ritual), tributes.stream().map(ctx::level).toList());
+                && (tributes.size() == 1 && ctx.ritualAlone(tributes.getFirst(), ritual) || com.ygocraft.engine.summon.MaterialRules.ritual(ritual.data, tributes.stream().map(t -> t.data).toList(), exact,
+                        ctx.level(ritual), tributes.stream().map(ctx::level).toList()));
     }
 
     /**
@@ -657,6 +657,7 @@ public final class MrlScripts {
      */
     private static boolean canRitual(EffectContext ctx, CardInstance ritual, boolean exact) {
         List<CardInstance> pool = tributePool(ctx, ritual);
+        if (pool.stream().anyMatch(t -> ctx.ritualAlone(t, ritual))) return true;
         int need = ctx.level(ritual);                    // Niveaux actuels (A Legendary Ocean, Cost Down)
         boolean free = ctx.state().player(ctx.controller()).freeMonsterZone() >= 0;
         if (ctx.borrowedTribute() != null && pool.contains(ctx.borrowedTribute())) {       // ce monstre adverse est imposé : tous les ensembles

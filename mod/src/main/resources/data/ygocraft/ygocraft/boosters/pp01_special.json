@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Premium Pack (TCG)"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "PP01"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 3,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 30208479,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PP01.jpg"
+}

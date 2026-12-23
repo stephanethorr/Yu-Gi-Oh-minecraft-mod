@@ -227,11 +227,11 @@ public final class RdsScriptsE {
                     if (e instanceof DuelEvent.EquipMoved m && m.equipUid() == ctx.source().uid) ctx.setCardCounter(ctx.source(), "flint", m.toUid() + 1);
                 }).build(),
                 EffectDefinition.builder("weaken", EffectType.CONTINUOUS)
-                        .scalingAura((ctx, c) -> c == ctx.equippedMonster(ctx.source()), ctx -> -300, ctx -> 0).build(),
+                        .scalingAura((ctx, c) -> flinted(ctx, c), ctx -> -300, ctx -> 0).build(),
                 EffectDefinition.builder("no_attack", EffectType.CONTINUOUS)
-                        .restriction(RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build(),
+                        .restriction(RestrictionKind.CANNOT_ATTACK, RdsScriptsE::flinted).build(),
                 EffectDefinition.builder("no_position", EffectType.CONTINUOUS)
-                        .restriction(RestrictionKind.CANNOT_CHANGE_POSITION, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build(),
+                        .restriction(RestrictionKind.CANNOT_CHANGE_POSITION, RdsScriptsE::flinted).build(),
                 EffectDefinition.builder("again", EffectType.TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid && ctx.source().zone() == ZoneType.GRAVEYARD
                                 && ctx.recentEvents().stream().anyMatch(ev -> ev instanceof DuelEvent.CardDestroyed md
@@ -282,5 +282,10 @@ public final class RdsScriptsE {
 
     private static List<CardInstance> defenders(EffectContext ctx) {
         return ctx.state().player(ctx.opponent()).monsters().stream().filter(m -> m.position().isDefense()).toList();
+    }
+
+    /** Monstre subissant « Flint » : Flint Lock n'est pas affecté par la sienne. */
+    private static boolean flinted(com.ygocraft.engine.effect.EffectContext ctx, com.ygocraft.engine.state.CardInstance c) {
+        return c == ctx.equippedMonster(ctx.source()) && !Filters.hasName(c, "Flint Lock");
     }
 }

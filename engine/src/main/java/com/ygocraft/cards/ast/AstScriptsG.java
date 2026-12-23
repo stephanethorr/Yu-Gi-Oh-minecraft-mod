@@ -116,7 +116,7 @@ public final class AstScriptsG {
     }
 
     private static List<CardInstance> zombies(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isNormalMonster() && ctx.race(c) == MonsterRace.ZOMBIE
+        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.isNormalMonster() && ctx.race(c) == MonsterRace.ZOMBIE
                 && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c)).toList();
     }
 

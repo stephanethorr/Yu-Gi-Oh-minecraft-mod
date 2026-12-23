@@ -114,7 +114,7 @@ final class SodScriptsB {
 
         // Dark Factory of Mass Production — Target 2 Normal Monsters in your GY; add them to your hand.
         add(r, SimpleScript.of(90928333L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isNormalMonster()))
+                .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.isNormalMonster()))
                 .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
 
         // Cemetary Bomb — Inflict 100 damage to your opponent for each card in their Graveyard.
