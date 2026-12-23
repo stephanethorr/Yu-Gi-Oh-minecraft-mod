@@ -73,6 +73,8 @@ public final class YgoApiImpl implements YgoApi {
         return DuelManager.get().startOrganizedTag(request, ignoreBanlist);
     }
 
+    @Override public String spectate(ServerPlayer viewer, UUID duelist) { return DuelManager.get().spectateRemote(viewer, duelist); }
+
     @Override public boolean cancelDuel(String duelId, String reason) { return DuelManager.get().cancel(duelId, reason); }
 
     @Override public boolean isDueling(UUID player) { return duelOf(player).isPresent(); }

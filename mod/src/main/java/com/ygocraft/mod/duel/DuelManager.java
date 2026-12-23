@@ -66,6 +66,7 @@ public final class DuelManager {
     private final Map<String, UUID> botOf = new HashMap<>();           // duelId → uuid du bot
     private final Map<String, UUID[]> seatsOf = new HashMap<>();       // duelId → {joueur 0, joueur 1}
     private final Map<UUID, net.minecraft.world.phys.Vec3> spectatorAnchor = new HashMap<>();   // spectateur → Table observée
+    private final java.util.Set<UUID> remoteViewers = new java.util.HashSet<>();   // spectateurs sans limite de distance (API)
     private final Map<UUID, Long> reconnectDeadline = new HashMap<>();   // duelliste déconnecté → fin du délai de grâce (tick)
     private final Map<String, Long> botNextMove = new HashMap<>();
     private final Map<String, DuelBot> botAi = new HashMap<>();
@@ -195,7 +196,7 @@ public final class DuelManager {
         if (profiles.online(r.player0()).isEmpty() || profiles.online(r.player1()).isEmpty())
             return refused("ygocraft.command.error.profile_loading");
         // un duel terminé mais pas encore libéré (écouteur DUEL_ENDED) ne compte pas : on peut enchaîner la manche suivante
-        if (isRunning(duelOf.get(r.player0())) || isRunning(duelOf.get(r.player1()))) return refused("ygocraft.command.error.busy");
+        if (isPlayingOrWatching(r.player0()) || isPlayingOrWatching(r.player1())) return refused("ygocraft.command.error.busy");
         if (r.deck0() == null || r.deck1() == null) return refused("ygocraft.api.error.no_deck");
         var api = com.ygocraft.mod.api.YgoApi.get();
         var problems0 = api.validateDeck(r.player0(), r.deck0(), ignoreBanlist);
@@ -226,7 +227,7 @@ public final class DuelManager {
         }
         var profiles = com.ygocraft.mod.profile.ProfileManager.get();
         for (UUID u : all) if (profiles.online(u).isEmpty()) return refusedTag("ygocraft.command.error.profile_loading");
-        for (UUID u : all) if (isRunning(duelOf.get(u))) return refusedTag("ygocraft.command.error.busy");
+        for (UUID u : all) if (isPlayingOrWatching(u)) return refusedTag("ygocraft.command.error.busy");
         if (!isPair(r.decks0()) || !isPair(r.decks1())) return refusedTag("ygocraft.api.error.no_deck");
         List<com.ygocraft.core.deck.Deck> decks = new java.util.ArrayList<>(r.decks0());
         decks.addAll(r.decks1());
@@ -328,7 +329,7 @@ public final class DuelManager {
             com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev);
         });
         duels.put(id, session);
-        for (ServerPlayer p : all) duelOf.put(p.getUUID(), id);
+        for (ServerPlayer p : all) { stopRemote(p.getUUID()); duelOf.put(p.getUUID(), id); }
         seatsOf.put(id, new UUID[]{ids0.getFirst(), ids1.getFirst()});
         int first = firstTeam >= 0 ? firstTeam : ThreadLocalRandom.current().nextInt(2);
         if (!rewards) noRewards.add(id);
@@ -366,6 +367,34 @@ public final class DuelManager {
         return null;
     }
 
+    /** API : comme {@link #spectateDuel}, sur le duel que joue {@code duelist}, sans aucune limite de distance. */
+    public String spectateRemote(ServerPlayer viewer, UUID duelist) {
+        String id = playing(duelist).orElse(null);
+        if (id == null) return "ygocraft.command.error.not_in_duel";
+        if (isPlayingOrWatching(viewer.getUUID())) return "ygocraft.command.error.busy";
+        stopRemote(viewer.getUUID());
+        remoteViewers.add(viewer.getUUID());
+        duelOf.put(viewer.getUUID(), id);
+        dispatch(duels.get(id).addSpectator(viewer.getUUID(), viewer.level().getServer().getTickCount()));
+        sendSleeves(id, viewer.getUUID());
+        return null;
+    }
+
+    /** Occupé pour un duel organisé : une observation à distance ne compte pas (elle sera interrompue). */
+    private boolean isPlayingOrWatching(UUID player) {
+        return !remoteViewers.contains(player) && isRunning(duelOf.get(player));
+    }
+
+    /** Fin d'une observation à distance : l'écran (ou le mini terrain) se ferme. Sans effet sinon. */
+    private void stopRemote(UUID viewer) {
+        if (!remoteViewers.remove(viewer)) return;
+        DuelSession s = duels.get(duelOf.remove(viewer));
+        if (s == null) return;
+        s.removeSpectator(viewer);
+        dispatch(List.of(new Outbound(viewer,
+                new Message.DuelClosed(s.id(), -1, "ygocraft.duel.end." + DuelSession.REASON_CANCELLED))));
+    }
+
     /** Duel Disk : duels en cours (1v1 et 2v2) que {@code viewer} peut regarder d'où il est (portée des spectateurs). */
     public List<Message.DiskDuel> watchable(ServerPlayer viewer) {
         List<Message.DiskDuel> out = new java.util.ArrayList<>();
@@ -398,7 +427,7 @@ public final class DuelManager {
     private void checkSpectators(DuelSession s) {
         for (UUID u : s.spectators()) {
             ServerPlayer v = server.getPlayerList().getPlayer(u);
-            if (v == null || inSpectatorRange(v, s, spectatorAnchor.get(u))) continue;
+            if (v == null || remoteViewers.contains(u) || inSpectatorRange(v, s, spectatorAnchor.get(u))) continue;
             s.removeSpectator(u);
             duelOf.remove(u);
             spectatorAnchor.remove(u);
@@ -493,6 +522,8 @@ public final class DuelManager {
             com.ygocraft.mod.api.YgoEvents.DUEL_ACTION.invoker().onEvents(id, ev);
         });
         duels.put(id, session);
+        stopRemote(a);
+        stopRemote(b);
         duelOf.put(a, id);
         if (bot) botOf.put(id, b); else duelOf.put(b, id);
         seatsOf.put(id, new UUID[]{a, b});
@@ -569,6 +600,11 @@ public final class DuelManager {
     public void onDuelAction(ServerPlayer player, Message.DuelActionMsg action) {
         DuelSession s = duels.get(action.duelId());
         if (s == null || !action.duelId().equals(duelOf.get(player.getUUID()))) return;
+        // écran fermé par un spectateur à distance (il n'a aucune autre action possible)
+        if (action.action() instanceof Action.Surrender && remoteViewers.contains(player.getUUID())) {
+            stopRemote(player.getUUID());
+            return;
+        }
         dispatch(s.handle(player.getUUID(), action, player.level().getServer().getTickCount()));
     }
 
@@ -597,6 +633,7 @@ public final class DuelManager {
     /** Libère les joueurs et les données d'un duel terminé ou annulé. */
     private void release(DuelSession s) {
         s.spectators().forEach(spectatorAnchor::remove);
+        s.spectators().forEach(remoteViewers::remove);
         duelOf.values().removeIf(id -> id.equals(s.id()));
         botOf.remove(s.id());
         botNextMove.remove(s.id());
@@ -718,6 +755,7 @@ public final class DuelManager {
 
     private void onDisconnect(ServerPlayer player) {
         spectatorAnchor.remove(player.getUUID());
+        remoteViewers.remove(player.getUUID());
         challenges.remove(player.getUUID());
         String id = duelOf.remove(player.getUUID());
         if (id == null) return;

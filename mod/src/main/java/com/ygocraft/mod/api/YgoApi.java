@@ -72,6 +72,14 @@ public interface YgoApi {
      */
     TagDuelStart startTagDuel(TagDuelRequest request, boolean ignoreBanlist);
 
+    /**
+     * {@code viewer} observe le duel (1v1 ou 2v2) que joue {@code duelist}, sans limite de distance ni de dimension,
+     * mains cachées, jusqu'à la fin du duel ou la fermeture de l'écran (Échap). S'il observait déjà un duel à distance,
+     * il change de duel ; un duel qu'il doit jouer interrompt l'observation.
+     * @return {@code null} si l'observation commence, sinon clé de traduction
+     */
+    String spectate(ServerPlayer viewer, UUID duelist);
+
     /** Arrête le duel sans vainqueur ni récompense. false si ce duel n'existe pas ou est fini. */
     boolean cancelDuel(String duelId, String reason);
 
