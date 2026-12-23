@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "BPT3",
+  "name": {
+    "en": "Collectible Tins 2003"
+  },
+  "release_date": "2003-09-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/bpt3.json",
+  "boosters": [
+    "ygocraft:bpt3_special"
+  ],
+  "cover_card": 36996508
+}

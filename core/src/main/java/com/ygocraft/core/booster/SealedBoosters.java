@@ -63,8 +63,14 @@ public final class SealedBoosters {
             new Bundled("ygocraft:tp3_special", "Tournament Pack: 3rd Season"),
             new Bundled("ygocraft:sdj_special", "Starter Deck: Joey"),
             new Bundled("ygocraft:sdp_special", "Starter Deck: Pegasus"),
+            new Bundled("ygocraft:bpt3_special", "Collectible Tins 2003"),
             new Bundled("ygocraft:sdd_special", "Yu-Gi-Oh! Worldwide Edition: Stairway to the Destined Duel promotional cards"),
-            new Bundled("ygocraft:tp4_special", "Tournament Pack 4"));
+            new Bundled("ygocraft:tp4_special", "Tournament Pack 4"),
+            new Bundled("ygocraft:dmg_special", "Duel Master's Guide promotional cards"),
+            new Bundled("ygocraft:tfk_special", "Yu-Gi-Oh! The Falsebound Kingdom promotional cards"),
+            new Bundled("ygocraft:tsc_special", "Yu-Gi-Oh! The Sacred Cards promotional cards"),
+            new Bundled("ygocraft:pcyl_special", "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny Limited Collector's Edition"),
+            new Bundled("ygocraft:pcy_special", "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

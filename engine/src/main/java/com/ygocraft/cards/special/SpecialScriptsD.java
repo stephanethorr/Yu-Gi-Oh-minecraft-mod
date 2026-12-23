@@ -20,12 +20,15 @@ import com.ygocraft.engine.state.ZoneType;
 import com.ygocraft.engine.summon.SummonType;
 
 import java.util.List;
+import java.util.Map;
 
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** Tournament Pack: 2nd Season (TP2), promos The Eternal Duelist Soul (EDS) et Forbidden Memories (FMR). */
 final class SpecialScriptsD {
-    private static final long RED_EYES = 74677422L, BLACK_METAL = 64335804L, METALMORPH = 68540058L;
+    private static final long METALMORPH = 68540058L;
+    /** Monstre équipé de Metalmorph → forme métal du Deck (Red-Eyes Black Dragon, Zoa). */
+    private static final Map<Long, Long> METAL_FORMS = Map.of(74677422L, 64335804L, 24311372L, 50705071L);
 
     private SpecialScriptsD() {}
 
@@ -85,7 +88,7 @@ final class SpecialScriptsD {
         r.register(SimpleScript.of(52040216L, EffectDefinition.builder("harpies", EffectType.CONTINUOUS)
                 .scalingAura(Filters.self(), SpecialScriptsD::harpieBonus, SpecialScriptsD::harpieBonus).build()));
         // Metalmorph — s'équipe : +300 ATK/DEF, et au calcul des dommages l'attaquant gagne la moitié de l'ATK de sa cible.
-        // L'Invocation de Red-Eyes Black Metal Dragon depuis le Deck est portée par ce Piège.
+        // L'Invocation de Red-Eyes Black Metal Dragon / Metalzoa depuis le Deck est portée par ce Piège.
         // shortcut: effet d'allumage (Chaîne) au lieu d'une procédure d'Invocation depuis le Deck, que le moteur n'a pas.
         r.register(SimpleScript.of(METALMORPH,
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
@@ -96,16 +99,16 @@ final class SpecialScriptsD {
                             CardInstance t = ctx.attackTarget();
                             return t != null && ctx.state().damageTiming() == DamageStepTiming.CALCULATION ? ctx.effectiveAtk(t) / 2 : 0;
                         }, ctx -> 0).build(),
-                EffectDefinition.builder("black_metal", EffectType.IGNITION).specialSummons()
-                        .condition(ctx -> redEyes(ctx) != null && blackMetal(ctx) != null)
+                EffectDefinition.builder("metal_form", EffectType.IGNITION).specialSummons()
+                        .condition(ctx -> metalForm(ctx) != null)
                         .resolve(ctx -> {
-                            CardInstance red = redEyes(ctx), metal = blackMetal(ctx);
-                            if (red == null || metal == null) return;
-                            ctx.tribute(red);
+                            CardInstance metal = metalForm(ctx);
+                            if (metal == null) return;
+                            ctx.tribute(ctx.equippedMonster(ctx.source()));
                             ctx.specialSummonProperly(metal, ctx.controller(), BattlePosition.FACE_UP_ATTACK);
                             ctx.shuffleDeck(ctx.controller());
                         }).build()));
-        r.register(SimpleScript.of(BLACK_METAL, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
+        for (long form : METAL_FORMS.values()) r.register(SimpleScript.of(form, EffectDefinition.builder("procedure", EffectType.CONTINUOUS).cannotNormalSummon().build()));
     }
 
     private static List<CardInstance> faceUp(EffectContext ctx, MonsterRace race) {
@@ -116,13 +119,12 @@ final class SpecialScriptsD {
         return 300 * (int) ctx.state().monstersOnField().stream().filter(m -> m.isFaceUp() && Filters.hasName(m, "Harpie Lady")).count();
     }
 
-    private static CardInstance redEyes(EffectContext ctx) {
+    /** La forme métal (dans votre Deck) du monstre que ce Piège équipe, ou null. */
+    private static CardInstance metalForm(EffectContext ctx) {
         CardInstance m = ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE && ctx.source().isFaceUp() ? ctx.equippedMonster(ctx.source()) : null;
-        return m != null && m.data.id() == RED_EYES && m.controller() == ctx.controller() ? m : null;
-    }
-
-    private static CardInstance blackMetal(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == BLACK_METAL).findFirst().orElse(null);
+        if (m == null || m.controller() != ctx.controller()) return null;
+        Long form = METAL_FORMS.get(m.data.id());
+        return form == null ? null : ctx.state().player(ctx.controller()).deck().stream().filter(c -> c.data.id() == form).findFirst().orElse(null);
     }
 
     private static SimpleScript dice(long id, boolean onOpponent) {

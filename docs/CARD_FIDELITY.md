@@ -1131,3 +1131,5 @@ control ».
   interdictions continues des Magies (Swords of Revealing Light) ; `ignoresTrapRule` montre comment l'étendre.
 - **Hero Kid** : une seule position pour toutes les copies Invoquées.
 - **Cyclone Boomerang** : « Elemental HERO Wildheart » n'est pas dans les cartes du mod ; testée avec une carte de même nom.
+
+- **Goblin Fan** (TFK) : le monstre retourné est détruit, mais son effet FLIP se déclenche encore. **Metalmorph** : Black Metal Dragon / Metalzoa sortent du Deck par un effet activé (avec Chaîne), pas par une procédure.

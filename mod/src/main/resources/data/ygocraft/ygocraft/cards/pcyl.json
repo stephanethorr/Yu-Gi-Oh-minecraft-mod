@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "PCYL",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 36996508,
+      "set_number": "PCY-004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    }
+  ]
+}

@@ -394,6 +394,8 @@ public final class EffectParts {
         NO_TRIBUTES,
         /** Royal Decree : les effets des autres Pièges sont annulés ; filtre non utilisé */
         NEGATE_OTHER_TRAPS,
+        /** Anti-Spell Fragrance : les Magies se Posent d'abord et ne s'activent qu'à partir de votre tour suivant ; filtre non utilisé */
+        SPELLS_MUST_BE_SET,
         /** Piège : effets des monstres FLIP annulés et non activables (Royal Command) ; filtre non utilisé */
         NEGATE_FLIP_MONSTERS,
         /**

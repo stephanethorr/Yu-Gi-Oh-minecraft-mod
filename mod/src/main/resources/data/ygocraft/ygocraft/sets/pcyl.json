@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PCYL",
+  "name": {
+    "en": "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny Limited Collector's Edition"
+  },
+  "release_date": "2003-11-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/pcyl.json",
+  "boosters": [
+    "ygocraft:pcyl_special"
+  ],
+  "cover_card": 36996508
+}

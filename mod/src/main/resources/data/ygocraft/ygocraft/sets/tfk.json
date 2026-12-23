@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "TFK",
+  "name": {
+    "en": "Yu-Gi-Oh! The Falsebound Kingdom promotional cards"
+  },
+  "release_date": "2003-11-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/tfk.json",
+  "boosters": [
+    "ygocraft:tfk_special"
+  ],
+  "cover_card": 24311372
+}

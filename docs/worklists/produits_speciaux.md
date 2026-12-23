@@ -8,12 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2003-09-01 | BPT | Collectible Tins 2003 | 6 | 2 | Buster Blader, Jinzo |
-| 2003-10-28 | DMG | Duel Master's Guide promotional cards | 1 | 0 |  |
-| 2003-11-04 | TFK | Yu-Gi-Oh! The Falsebound Kingdom promotional cards | 6 | 6 | Cipher Soldier, Fairy King Truesdale, Goblin Fan, Metalzoa, Slate Warrior, Zoa |
-| 2003-11-04 | TSC | Yu-Gi-Oh! The Sacred Cards promotional cards | 6 | 3 | Negate Attack, Perfectly Ultimate Great Moth, Riryoku |
-| 2003-11-18 | PCY | Yu-Gi-Oh! Power of Chaos: Yugi the Destiny Limited Collector's Edition | 1 | 1 | Dark Magician |
-| 2003-11-18 | PCY | Yu-Gi-Oh! Power of Chaos: Yugi the Destiny promotional cards | 5 | 4 | Anti-Spell Fragrance, Kuriboh, Thousand Knives, Windstorm of Etaqua |
 | 2004-01-01 | HL1 | Hobby League 1 participation cards B | 2 | 0 |  |
 | 2004-01-01 | JMP | Shonen Jump Vol. 2, Issue 1 promotional card | 1 | 0 |  |
 | 2004-02-10 | WC4 | Yu-Gi-Oh! World Championship Tournament 2004 promotional cards | 6 | 0 |  |

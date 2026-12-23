@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "PCY"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 59744639,
+  "image_url": "https://images.ygoprodeck.com/images/sets/PCY.jpg"
+}

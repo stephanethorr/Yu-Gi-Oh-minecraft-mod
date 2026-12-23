@@ -901,6 +901,9 @@ public final class DuelEngine {
         if ((c.controller() != player && !(e.eitherPlayer() && c.zone().isOnField())) || prohibited(c)) return false;
         if (c.data.isTrap() && jinzoNegates(c)) return false;   // Jinzo
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
+        if (c.data.isSpell() && e.type() == EffectType.CARD_ACTIVATION && !(c.zone().isOnField() && c.turnPlaced() < state.turnNumber()
+                && (state.turnPlayer() == c.controller() || c.turnPlaced() < state.turnNumber() - 1))
+                && trapRuleActive(EffectParts.RestrictionKind.SPELLS_MUST_BE_SET)) return false;   // Anti-Spell Fragrance
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye

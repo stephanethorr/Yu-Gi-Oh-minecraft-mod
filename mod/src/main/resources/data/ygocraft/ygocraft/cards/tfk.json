@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "set": "TFK",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 24311372,
+      "set_number": "TFK-001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Zoa",
+        "fr": "Zoa"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2600,
+      "def": 1900,
+      "text": {
+        "en": "A monster whose full potential can be achieved when outfitted with \"Metalmorph\".",
+        "fr": "Un monstre dont le plein potentiel est atteint lorsqu'il est habillé avec \"Métalmorphe\"."
+      },
+      "image": {
+        "id": 24311372
+      }
+    },
+    {
+      "id": 50705071,
+      "set_number": "TFK-002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Metalzoa",
+        "fr": "Métalzoa"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 2300,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your Deck) by Tributing \"Zoa\" equipped with \"Metalmorph\".",
+        "fr": "Ni Invocable Normalement ni Posable. Doit d'abord être Invoquée Spécialement (depuis votre Deck) en Sacrifiant \"Zoa\" équipé avec \"Métalmorphe\"."
+      },
+      "image": {
+        "id": 50705071
+      }
+    },
+    {
+      "id": 4149689,
+      "set_number": "TFK-003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Goblin Fan",
+        "fr": "Ventilateur Gobelin"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When a Level 2 or lower monster is Flip Summoned, destroy it. Its effects do not activate at that time.",
+        "fr": "Lorsqu'un monstre de max. Niveau 2 est Invoqué par Flip, détruisez-le. Ses effets ne s'activent pas à ce moment."
+      },
+      "image": {
+        "id": 4149689
+      }
+    },
+    {
+      "id": 45425051,
+      "set_number": "TFK-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fairy King Truesdale",
+        "fr": "Roi des Fées Truesdale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "plant",
+      "level": 6,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "While this card is in Defense Position, all Plant-Type monsters you control gain 500 ATK and DEF.",
+        "fr": "Tant que cette carte est en Position de Défense, tous les monstres de Type Plante que vous contrôlez gagnent 500 points d'ATK et de DEF."
+      },
+      "image": {
+        "id": 45425051
+      }
+    },
+    {
+      "id": 79853073,
+      "set_number": "TFK-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cipher Soldier",
+        "fr": "Soldat Cipher"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1350,
+      "def": 1800,
+      "text": {
+        "en": "If this card battles a Warrior-Type monster, during damage calculation: This card gains 2000 ATK and DEF during that damage calculation only.",
+        "fr": "Si cette carte combat un monstre de Type Guerrier, durant le calcul des dommages : durant ce calcul des dommages uniquement, cette carte gagne 2000 ATK/DEF."
+      },
+      "image": {
+        "id": 79853073
+      }
+    },
+    {
+      "id": 78636495,
+      "set_number": "TFK-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Slate Warrior",
+        "fr": "Guerrier Ardoise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: This card gains 500 ATK and DEF.\nIf this card is destroyed by battle: The monster that destroyed it loses 500 ATK and DEF.",
+        "fr": "FLIP : Cette carte gagne 500 ATK/DEF.\nSi cette carte est détruite au combat : le monstre qui l'a détruite perd 500 ATK/DEF."
+      },
+      "image": {
+        "id": 78636495
+      }
+    }
+  ]
+}

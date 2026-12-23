@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "set": "PCY",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 59744639,
+      "set_number": "PCY-001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Windstorm of Etaqua",
+        "fr": "Tempête d'Étaqua"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Change the battle positions of all face-up monsters your opponent controls.",
+        "fr": "Changez la position de combat de tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 59744639
+      }
+    },
+    {
+      "id": 58921041,
+      "set_number": "PCY-002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Anti-Spell Fragrance",
+        "fr": "Parfum Anti-Magie"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Both players must Set Spell Cards before activating them, and cannot activate them until their next turn after Setting them.",
+        "fr": "Chaque joueur doit Poser les Cartes Magie avant de les activer, et il ne peut pas les activer jusqu'à son prochain tour après les avoir Posées."
+      },
+      "image": {
+        "id": 58921041
+      }
+    },
+    {
+      "id": 63391643,
+      "set_number": "PCY-003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Thousand Knives",
+        "fr": "Mille Couteaux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Dark Magician\": Target 1 monster your opponent controls; destroy that target.",
+        "fr": "Si vous contrôlez \"Magicien Sombre\" : ciblez 1 monstre contrôlé par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 63391643
+      }
+    },
+    {
+      "id": 36996508,
+      "set_number": "PCY-004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    },
+    {
+      "id": 40640057,
+      "set_number": "PCY-005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Kuriboh",
+        "fr": "Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "During damage calculation, if your opponent's monster attacks (Quick Effect): You can discard this card; you take no battle damage from that battle.",
+        "fr": "Durant le calcul des dommages, si un monstre de votre adversaire attaque (Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 40640057
+      }
+    }
+  ]
+}

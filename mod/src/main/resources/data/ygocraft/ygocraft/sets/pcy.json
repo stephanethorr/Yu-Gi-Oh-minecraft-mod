@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PCY",
+  "name": {
+    "en": "Yu-Gi-Oh! Power of Chaos: Yugi the Destiny promotional cards"
+  },
+  "release_date": "2003-11-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 5,
+  "cards": "ygocraft:cards/pcy.json",
+  "boosters": [
+    "ygocraft:pcy_special"
+  ],
+  "cover_card": 59744639
+}

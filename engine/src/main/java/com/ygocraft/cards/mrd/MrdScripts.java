@@ -536,7 +536,7 @@ public final class MrdScripts {
     }
 
     /** Un seul matériel : « Petit Moth » équipé de « Cocoon of Evolution » depuis au moins {@code turns} de vos tours. */
-    private static boolean cocoonReady(EffectContext ctx, List<CardInstance> mats, int turns) {
+    public static boolean cocoonReady(EffectContext ctx, List<CardInstance> mats, int turns) {
         if (mats.size() != 1 || mats.getFirst().data.id() != PETIT_MOTH) return false;
         CardInstance moth = mats.getFirst();
         for (CardInstance c : allSpellTraps(ctx)) {
