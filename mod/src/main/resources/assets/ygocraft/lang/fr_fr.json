@@ -960,5 +960,8 @@
   "ygocraft.option.spell_zone.theirs.2": "Zone Magie/Piège adverse 2",
   "ygocraft.option.spell_zone.theirs.3": "Zone Magie/Piège adverse 3",
   "ygocraft.option.spell_zone.theirs.4": "Zone Magie/Piège adverse 4",
-  "ygocraft.option.spell_zone.theirs.5": "Zone Magie/Piège adverse 5"
+  "ygocraft.option.spell_zone.theirs.5": "Zone Magie/Piège adverse 5",
+  "ygocraft.select.flute": "Flûte d'Invocation de Kuriboh : que faire ?",
+  "ygocraft.option.add_to_hand": "Ajouter en main",
+  "ygocraft.option.special_summon": "Invoquer"
 }

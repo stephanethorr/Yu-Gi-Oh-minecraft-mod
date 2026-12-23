@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "McDonald's Promotional Cards 2"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "MDP2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26,
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 29343734,
+  "image_url": "https://images.ygoprodeck.com/images/sets/MDP2.jpg"
+}

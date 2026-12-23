@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DR3",
+  "name": {
+    "en": "Dark Revelation Volume 3"
+  },
+  "release_date": "2006-11-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 240,
+  "cards": "ygocraft:cards/dr3.json",
+  "boosters": [
+    "ygocraft:dr3_special"
+  ],
+  "cover_card": 48229808
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J412",
+  "name": {
+    "en": "Shonen Jump Vol. 4, Issue 12 promotional card"
+  },
+  "release_date": "2006-12-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j412.json",
+  "boosters": [
+    "ygocraft:j412_special"
+  ],
+  "cover_card": 90960358
+}

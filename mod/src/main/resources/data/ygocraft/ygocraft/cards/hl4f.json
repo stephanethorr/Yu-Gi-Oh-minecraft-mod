@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL4F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 53582587,
+      "set_number": "HL04-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Torrential Tribute",
+        "fr": "Hommage Torrentiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Summoned: Destroy all monsters on the field.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53582587
+      }
+    }
+  ]
+}

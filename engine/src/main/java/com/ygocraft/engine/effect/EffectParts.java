@@ -680,7 +680,13 @@ public final class EffectParts {
         /** règle propre : MAY_SUMMON_WITHOUT_TRIBUTES / MAY_TRIBUTE_ONE ne valent que pour l'Invocation, pas pour la Pose (Majestic Mech) */
         FEWER_TRIBUTES_NOT_FOR_SET,
         /** règle propre : chaque monstre Sacrifié pour l'Invoquer (pas pour la Pose) doit passer le filtre (Simorgh, Bird of Divinity) */
-        TRIBUTES_MUST_MATCH
+        TRIBUTES_MUST_MATCH,
+        /** au Cimetière, les effets continus (auras de stats) de cette carte s'appliquent aussi (Phantom Beast Cross-Wing) */
+        AURA_FROM_GRAVEYARD,
+        /** « si cette carte devait être détruite » : un monstre qui passe le filtre est détruit à sa place (The Six Samurai - Zanji) */
+        DESTROYS_INSTEAD_OF_SELF,
+        /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
+        PLACED_AS_SPELL_WHEN_DESTROYED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

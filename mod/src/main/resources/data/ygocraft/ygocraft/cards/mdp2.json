@@ -1,0 +1,502 @@
+{
+  "format": 1,
+  "set": "MDP2",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 29343734,
+      "set_number": "MDP2-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Electrum",
+        "fr": "Électrum, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        58932616,
+        84327329,
+        79979666
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 10,
+      "atk": 2900,
+      "def": 2600,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Burstinatrix\" + \"Elemental HERO Clayman\" + \"Elemental HERO Bubbleman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. While face-up on the field, this card is also WIND, WATER, FIRE, and EARTH-Attribute. When this card is Fusion Summoned: Shuffle all banished cards into the Deck(s). This card gains 300 ATK for each monster your opponent controls that shares an Attribute with this card.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\" + \"Clayman, HÉROS Élémentaire\" + \"Bubbleman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion et non Invocable Spécialement autrement. Tant que cette carte est face recto sur le Terrain, elle est aussi VENT, EAU, FEU et TERRE. Lorsque cette carte est Invoquée par Fusion : mélangez toutes les cartes bannies dans le Deck. Cette carte gagne 300 ATK pour chaque monstre contrôlé par votre adversaire du même Attribut que cette carte."
+      },
+      "image": {
+        "id": 29343734
+      }
+    },
+    {
+      "id": 52031567,
+      "set_number": "MDP2-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Mudballman",
+        "fr": "Mudballman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        79979666,
+        84327329
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1900,
+      "def": 3000,
+      "text": {
+        "en": "\"Elemental HERO Bubbleman\" + \"Elemental HERO Clayman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways.",
+        "fr": "\"Bubbleman, HÉROS Élémentaire\" + \"Clayman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion et non Invocable Spécialement autrement."
+      },
+      "image": {
+        "id": 52031567
+      }
+    },
+    {
+      "id": 58932616,
+      "set_number": "MDP2-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Burstinatrix",
+        "fr": "Burstinatrix, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A flame manipulator who was the first Elemental HERO woman. Her Burstfire burns away villainy.",
+        "fr": "Une manipulatrice de flammes qui était la première femme HÉROS Élémentaire. Son Explosion Flamboyante réduit en cendres l'infamie."
+      },
+      "image": {
+        "id": 58932616
+      }
+    },
+    {
+      "id": 20065322,
+      "set_number": "MDP2-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "The Flute of Summoning Kuriboh",
+        "fr": "Flûte d'Invocation Kuriboh"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Take 1 \"Kuriboh\" or 1 \"Winged Kuriboh\" from your Deck, and either add it to your hand or Special Summon it.",
+        "fr": "Prenez 1 \"Kuriboh\" ou 1 \"Kuriboh Ailé\" depuis votre Deck, et soit ajoutez-le à votre main soit Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 20065322
+      }
+    },
+    {
+      "id": 47529357,
+      "set_number": "MDP2-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Mist Body",
+        "fr": "Corps Brumeux"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster cannot be destroyed by battle.",
+        "fr": "Le monstre équipé ne peut pas être détruit au combat (le calcul des dommages s'applique normalement)."
+      },
+      "image": {
+        "id": 47529357
+      }
+    },
+    {
+      "id": 73891874,
+      "set_number": "MDP2-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "White-Horned Dragon",
+        "fr": "Dragon aux Cornes Blanches"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: Target up to 5 Spell Cards in your opponent's Graveyard; banish those target(s), and if you do, this card gains 300 ATK for each card banished by this effect.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : ciblez max. 5 Cartes Magie dans le Cimetière de votre adversaire ; bannissez les cibles, et si vous le faites, cette carte gagne 300 ATK pour chaque carte bannie par cet effet."
+      },
+      "image": {
+        "id": 73891874
+      }
+    },
+    {
+      "id": 97590747,
+      "set_number": "MDP2-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "La Jinn the Mystical Genie of the Lamp",
+        "fr": "La Jinn le Génie Mystique de la Lampe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "A genie of the lamp that is at the beck and call of its master.",
+        "fr": "Génie de la lampe à l'entière disposition de son maître."
+      },
+      "image": {
+        "id": 97590747
+      }
+    },
+    {
+      "id": 64271667,
+      "set_number": "MDP2-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Meteor Dragon",
+        "fr": "Dragon Météore"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 6,
+      "atk": 1800,
+      "def": 2000,
+      "text": {
+        "en": "This dragon appeared from the sky and crashed to the earth.",
+        "fr": "Ce dragon surgit des cieux et s'écrasa sur terre."
+      },
+      "image": {
+        "id": 64271667
+      }
+    },
+    {
+      "id": 15367030,
+      "set_number": "MDP2-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Gokibore",
+        "fr": "Gokibore"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "A large, spherical roach that attacks its enemies by rolling over them.",
+        "fr": "''Gros gardon sphérique qui attaque ses ennemis en leur roulant dessus.''\n"
+      },
+      "image": {
+        "id": 15367030
+      }
+    },
+    {
+      "id": 68339286,
+      "set_number": "MDP2-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Metal Guardian",
+        "fr": "Gardien Métallique"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 1150,
+      "def": 2150,
+      "text": {
+        "en": "A fiend guarding the treasures of the netherworld, it's most at home in the dark.",
+        "fr": "''Démon gardien du trésor des enfers qui préfère rester dans l'ombre.''\n"
+      },
+      "image": {
+        "id": 68339286
+      }
+    },
+    {
+      "id": 94566432,
+      "set_number": "MDP2-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Kaiser Dragon",
+        "fr": "Dragon Kaiser"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        87796900,
+        20315854
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "\"Winged Dragon, Guardian of the Fortress #1\" + \"Fairy Dragon\"",
+        "fr": "\"Dragon Ailé, Gardien de la Forteresse N°1\" + \"Fée Dragonne\"\n"
+      },
+      "image": {
+        "id": 94566432
+      }
+    },
+    {
+      "id": 40173854,
+      "set_number": "MDP2-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Amphibious Bugroth",
+        "fr": "Bugroth Amphibie"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        58314394,
+        85448931
+      ],
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 5,
+      "atk": 1850,
+      "def": 1300,
+      "text": {
+        "en": "\"Ground Attacker Bugroth\" + \"Defender of the Sea\"",
+        "fr": "\"Attaquant au Sol Bugroth\" + \"Sentinelle des Mers\"\n"
+      },
+      "image": {
+        "id": 40173854
+      }
+    },
+    {
+      "id": 86164529,
+      "set_number": "MDP2-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Aqua Dragon",
+        "fr": "Dragon Aqua"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        20315854,
+        17968114,
+        86100785
+      ],
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 6,
+      "atk": 2250,
+      "def": 1900,
+      "text": {
+        "en": "\"Fairy Dragon\" + \"Amazon of the Seas\" + \"Zone Eater\"",
+        "fr": "\"Fée Dragon\" + \"Amazone des Mers\" + \"Mangeur de Zone\"\n"
+      },
+      "image": {
+        "id": 86164529
+      }
+    },
+    {
+      "id": 33691040,
+      "set_number": "MDP2-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Pragtical",
+        "fr": "Pragtique"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        42348802,
+        2830619
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 5,
+      "atk": 1900,
+      "def": 1500,
+      "text": {
+        "en": "\"Trakodon\" + \"Flame Viper\"",
+        "fr": "\"Trakodon\" + \"Vipère de Flammes\"\n"
+      },
+      "image": {
+        "id": 33691040
+      }
+    },
+    {
+      "id": 86100785,
+      "set_number": "MDP2-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Zone Eater",
+        "fr": "Mangeur de Zone"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 1,
+      "atk": 250,
+      "def": 200,
+      "text": {
+        "en": "A monster attacked by this card will be destroyed during the End Phase of the 5th turn after the attack.",
+        "fr": "Un monstre qui a été attaqué par cette carte sera détruit durant la End Phase du 5ème tour après cette attaque.\n"
+      },
+      "image": {
+        "id": 86100785
+      }
+    },
+    {
+      "id": 2830619,
+      "set_number": "MDP2-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Flame Viper",
+        "fr": "Vipère de Flammes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "pyro",
+      "level": 2,
+      "atk": 400,
+      "def": 450,
+      "text": {
+        "en": "A fire-breathing snake whose speed makes it a difficult target.",
+        "fr": "''Serpent cracheur de feu qui va si vite qu'il est difficile à viser.''\n"
+      },
+      "image": {
+        "id": 2830619
+      }
+    },
+    {
+      "id": 42348802,
+      "set_number": "MDP2-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Trakodon",
+        "fr": "Trakodon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1300,
+      "def": 800,
+      "text": {
+        "en": "A tiger-striped dragon that is often seen racing across the wasteland at tremendous speeds.",
+        "fr": "''Dragon tigré que l'on voit souvent courir à travers les terrains vagues à une allure extraordinaire.''\n"
+      },
+      "image": {
+        "id": 42348802
+      }
+    },
+    {
+      "id": 51228280,
+      "set_number": "MDP2-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Dungeon Worm",
+        "fr": "Ver de Donjon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 5,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "Hidden under the floors of a labyrinth, it swallows any who pass above.",
+        "fr": "Caché sous le plancher du labyrinthe, ce ver avale tout ce qui passe au-dessus de lui."
+      },
+      "image": {
+        "id": 51228280
+      }
+    },
+    {
+      "id": 45909477,
+      "set_number": "MDP2-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Moon Envoy",
+        "fr": "Envoyé de la Lune"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1100,
+      "def": 1000,
+      "text": {
+        "en": "Many have fallen victim to this lunar warrior's crescent pike.",
+        "fr": "Beaucoup sont tombés sous la lance en forme de croissant de lune de ce guerrier.\n"
+      },
+      "image": {
+        "id": 45909477
+      }
+    },
+    {
+      "id": 68171737,
+      "set_number": "MDP2-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Stone Dragon",
+        "fr": "Dragon de Pierre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 7,
+      "atk": 2000,
+      "def": 2300,
+      "text": {
+        "en": "A dragon formed by huge boulders that are also used to attack the enemy.",
+        "fr": "''Dragon constitué d'énormes rochers également utilisés pour attaquer l'ennemi.''\n"
+      },
+      "image": {
+        "id": 68171737
+      }
+    }
+  ]
+}

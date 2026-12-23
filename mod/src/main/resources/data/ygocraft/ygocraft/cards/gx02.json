@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "GX02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 71181155,
+      "set_number": "GX02-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Phantom Beast Cross-Wing",
+        "fr": "Bête Fantôme Ailes-Croisées"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1300,
+      "def": 1300,
+      "text": {
+        "en": "While this card is in the Graveyard, \"Gazelle the King of Mythical Beasts\" and all \"Phantom Beast\" monsters on the field gain 300 ATK.",
+        "fr": "Tant que cette carte est dans le Cimetière, tous les monstres \"Bête Fantôme\" sur le Terrain gagnent 300 ATK."
+      },
+      "image": {
+        "id": 71181155
+      }
+    },
+    {
+      "id": 7576264,
+      "set_number": "GX02-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Phantom Beast Wild-Horn",
+        "fr": "Bête Fantôme Corne-Sauvage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 0,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 7576264
+      }
+    },
+    {
+      "id": 34961968,
+      "set_number": "GX02-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Phantom Beast Thunder-Pegasus",
+        "fr": "Bête Fantôme Pégase-Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 700,
+      "def": 2000,
+      "text": {
+        "en": "When your opponent's monster declares an attack, you can remove from play this card from your Graveyard to make the Battle Damage taken by 1 \"Gazelle the King of Mythical Beasts\" or \"Phantom Beast\" monster 0. When this happens, that monster is not destroyed by battle.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Bête Fantôme\" que vous contrôlez ; ce tour, le monstre que vous contrôlez ne peut pas être détruit au combat."
+      },
+      "image": {
+        "id": 34961968
+      }
+    }
+  ]
+}

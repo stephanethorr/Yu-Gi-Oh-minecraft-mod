@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hobby League 5 participation card A"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "HL5A"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 32710364
+}

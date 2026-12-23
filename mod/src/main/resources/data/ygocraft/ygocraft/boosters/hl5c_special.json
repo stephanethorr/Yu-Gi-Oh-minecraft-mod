@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hobby League 5 participation card C"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "HL5C"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 95326659
+}

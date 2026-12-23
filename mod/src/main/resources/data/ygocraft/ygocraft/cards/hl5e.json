@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL5E",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 95519486,
+      "set_number": "HL05-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Six Samurai - Zanji",
+        "fr": "Les Six Samouraïs - Zanji"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "At the end of the Damage Step, if this card attacked: Destroy the monster this card attacked. You must control a face-up \"Six Samurai\" monster with a different name to activate and to resolve this effect. If this card would be destroyed, you can destroy another face-up \"Six Samurai\" monster you control instead.",
+        "fr": "À la fin de la Damage Step, si cette carte a attaqué : détruisez le monstre que cette carte a attaqué. Vous devez contrôler un monstre \"Six Samouraïs\" face recto de nom différent pour activer et résoudre cet effet. Si cette carte va être détruite, vous pouvez détruire un autre monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 95519486
+      }
+    }
+  ]
+}

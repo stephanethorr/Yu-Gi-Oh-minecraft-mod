@@ -172,14 +172,30 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ubp1_special", "Yu-Gi-Oh! GX Ultimate Beginner's Pack"),
             new Bundled("ygocraft:sp02p_special", "Power of the Duelist Sneak Peek Participation Card"),
             new Bundled("ygocraft:ct3a_special", "Collectible Tins 2006 Wave 1"),
+            new Bundled("ygocraft:sd9_special", "Structure Deck: Dinosaur's Rage"),
+            new Bundled("ygocraft:sd9s_special", "Structure Deck: Dinosaur's Rage Special Set"),
             new Bundled("ygocraft:pt02_special", "Pharaoh Tour 2006 promotional cards"),
             new Bundled("ygocraft:ct3b_special", "Collectible Tins 2006 Wave 2"),
             new Bundled("ygocraft:j411_special", "Shonen Jump Vol. 4, Issue 11 promotional card"),
             new Bundled("ygocraft:cdipp_special", "Cyberdark Impact Sneak Peek Participation Card"),
             new Bundled("ygocraft:cp01_special", "Champion Pack: Game One"),
             new Bundled("ygocraft:ue02_special", "Ultimate Edition 2"),
-            new Bundled("ygocraft:sd9_special", "Structure Deck: Dinosaur's Rage"),
-            new Bundled("ygocraft:sd9s_special", "Structure Deck: Dinosaur's Rage Special Set"));
+            new Bundled("ygocraft:gx02_special", "Yu-Gi-Oh! GX Tag Force promotional cards"),
+            new Bundled("ygocraft:dr3_special", "Dark Revelation Volume 3"),
+            new Bundled("ygocraft:j412_special", "Shonen Jump Vol. 4, Issue 12 promotional card"),
+            new Bundled("ygocraft:mdp2_special", "McDonald's Promotional Cards 2"),
+            new Bundled("ygocraft:hl4a_special", "Hobby League 4 participation card A"),
+            new Bundled("ygocraft:hl4b_special", "Hobby League 4 participation card B"),
+            new Bundled("ygocraft:hl4c_special", "Hobby League 4 participation card C"),
+            new Bundled("ygocraft:hl4f_special", "Hobby League 4 participation card F"),
+            new Bundled("ygocraft:hl5a_special", "Hobby League 5 participation card A"),
+            new Bundled("ygocraft:hl5b_special", "Hobby League 5 participation card B"),
+            new Bundled("ygocraft:hl5c_special", "Hobby League 5 participation card C"),
+            new Bundled("ygocraft:hl5d_special", "Hobby League 5 participation card D"),
+            new Bundled("ygocraft:hl5e_special", "Hobby League 5 participation card E"),
+            new Bundled("ygocraft:hl5f_special", "Hobby League 5 participation card F"),
+            new Bundled("ygocraft:j501_special", "Shonen Jump Vol. 5, Issue 1 promotional card"),
+            new Bundled("ygocraft:gx03_special", "Yu-Gi-Oh! GX Spirit Caller promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

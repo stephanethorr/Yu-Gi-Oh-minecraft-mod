@@ -2423,6 +2423,13 @@ public final class DuelEngine {
     private List<CardInstance> equipSubstitutes(CardInstance m, boolean battle) {
         List<CardInstance> out = new ArrayList<>();
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
+        if (m.isFaceUp() && !effectsNegated(m))                              // Zanji : un autre Six Samurai à sa place
+            for (EffectDefinition e : effectsOf(m)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.DESTROYS_INSTEAD_OF_SELF) continue;
+                for (CardInstance other : state.player(m.controller()).monsters())
+                    if (other != m && !destroyGroup.contains(other) && e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), other))
+                        out.add(other);
+            }
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
@@ -3065,13 +3072,22 @@ public final class DuelEngine {
             to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos
         // une carte de l'Extra Deck (Fusion…) qui serait renvoyée dans la main ou le Deck retourne dans l'Extra Deck
         if ((to == ZoneType.HAND || to == ZoneType.DECK) && c.data.isExtraDeck()) to = ZoneType.EXTRA_DECK;
-        if (from.isOnField() && !to.isOnField()) onLeaveField(c);
+        boolean asSpell = to == ZoneType.GRAVEYARD && from == ZoneType.MONSTER_ZONE && c.isFaceUp() && destroyedJustNow(c)
+                && hasOwnRule(c, EffectParts.RestrictionKind.PLACED_AS_SPELL_WHEN_DESTROYED) && !effectsNegated(c)
+                && state.player(c.owner).freeSpellTrapZone() >= 0;                             // Crystal Beasts
+        if (asSpell) { to = ZoneType.SPELL_TRAP_ZONE; controller = c.owner; sequence = state.player(c.owner).freeSpellTrapZone(); }
+        if (from.isOnField() && (!to.isOnField() || asSpell)) onLeaveField(c);
         state.moveCard(c, to, controller, sequence);
+        if (asSpell) c.setFaceUp(true);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
         if (c.zone() == ZoneType.GRAVEYARD && from.isOnField() && resolving != null)          // Malice Doll of Demise
             graveSenders.put(c.uid, new Object[]{c.incarnation(), resolving.source().data});
         if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, new Object[]{from, c.incarnation()});
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();
+    }
+
+    private boolean destroyedJustNow(CardInstance c) {
+        return !events.isEmpty() && events.getLast() instanceof DuelEvent.CardDestroyed d && d.uid() == c.uid;
     }
 
     // ---------------------------------------------------------------- zones bloquées, Types, attaques passées
@@ -4097,7 +4113,9 @@ public final class DuelEngine {
     private int auraBonus(CardInstance target, boolean atk, Set<List<Integer>> except) {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || !except.isEmpty() && except.contains(List.of(src.uid, src.incarnation()))) continue;
+            if ((!src.zone().isOnField() || !src.isFaceUp())
+                    && !(src.zone() == ZoneType.GRAVEYARD && hasOwnRule(src, EffectParts.RestrictionKind.AURA_FROM_GRAVEYARD))
+                    || !except.isEmpty() && except.contains(List.of(src.uid, src.incarnation()))) continue;
             if (effectsNegated(src)) continue;                    // ex. Magie de Terrain sous Imperial Order
             int part = 0;
             for (EffectDefinition e : effectsOf(src)) {

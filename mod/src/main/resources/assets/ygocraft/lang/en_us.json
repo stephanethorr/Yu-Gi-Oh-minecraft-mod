@@ -960,5 +960,8 @@
   "ygocraft.option.spell_zone.theirs.2": "Opponent's Spell & Trap Zone 2",
   "ygocraft.option.spell_zone.theirs.3": "Opponent's Spell & Trap Zone 3",
   "ygocraft.option.spell_zone.theirs.4": "Opponent's Spell & Trap Zone 4",
-  "ygocraft.option.spell_zone.theirs.5": "Opponent's Spell & Trap Zone 5"
+  "ygocraft.option.spell_zone.theirs.5": "Opponent's Spell & Trap Zone 5",
+  "ygocraft.select.flute": "The Flute of Summoning Kuriboh: what to do with it?",
+  "ygocraft.option.add_to_hand": "To hand",
+  "ygocraft.option.special_summon": "Special Summon"
 }

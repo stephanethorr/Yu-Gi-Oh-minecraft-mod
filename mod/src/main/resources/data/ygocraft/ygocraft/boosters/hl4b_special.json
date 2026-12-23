@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hobby League 4 participation card B"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "HL4B"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 72302403
+}

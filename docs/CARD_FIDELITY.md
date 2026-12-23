@@ -1223,3 +1223,19 @@ control ».
 - Future Fusion : Matériels pris dans le Deck sans substitut ; ils ne comptent pas pour De-Fusion.
 - Royal Writ of Taxation : une carte n'est « activée » que par l'activation d'une Magie ou d'un Piège.
 - Neo-Spacian Dark Panther : pendant la copie, l'image et le texte affichés sont ceux du monstre copié, avec les stats de Dark Panther.
+
+### Produits spéciaux GX02 à GX03 (novembre 2006 à janvier 2007 ; DR3 = réimpressions)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Aura qui s'applique depuis le Cimetière | `AURA_FROM_GRAVEYARD` | Phantom Beast Cross-Wing |
+| Un autre monstre est détruit à sa place | `DESTROYS_INSTEAD_OF_SELF` | The Six Samurai - Zanji |
+| Détruit : posé en Zone Magie/Piège au lieu du Cimetière | `PLACED_AS_SPELL_WHEN_DESTROYED` | Crystal Beast Ruby Carbuncle |
+
+Écarts ouverts :
+
+- Ruby Carbuncle et Zanji : le remplacement est appliqué d'office (le « you can » n'est pas demandé).
+- Thunder-Pegasus : seul le monstre attaqué est protégé, pas celui qui attaque.
+- Zone Eater : le compte à rebours part à la déclaration d'attaque, même si l'attaque est annulée ensuite.
+- Victory Dragon : « gagne le Match » n'a pas d'effet (un duel du mod se joue seul).
+- Green Gadget et Zanji : « Red Gadget » et les autres « Six Samurai » ne sont pas encore dans le mod.

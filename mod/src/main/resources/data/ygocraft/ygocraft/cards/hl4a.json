@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL4A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 74131780,
+      "set_number": "HL04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Exiled Force",
+        "fr": "La Troupe Exilée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute this card to target 1 monster on the field; destroy that target.",
+        "fr": "Vous pouvez Sacrifier cette carte, puis ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 74131780
+      }
+    }
+  ]
+}

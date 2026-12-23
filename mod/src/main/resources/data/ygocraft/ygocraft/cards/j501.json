@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J501",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 44910027,
+      "set_number": "JUMP-EN011",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Victory Dragon",
+        "fr": "Dragon de la Victoire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2400,
+      "def": 3000,
+      "text": {
+        "en": "This card cannot be Special Summoned. To Tribute Summon this card, you must Tribute 3 Dragon-Type monsters. If this card attacks your opponent directly and reduces their Life Points to 0, you win the Match.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Pour faire l'invocation Sacrifice de cette carte, vous devez Sacrifier 3 monstres de Type Dragon. Si cette carte attaque votre adversaire directement et réduit ses Life Points à 0, vous gagnez le Match."
+      },
+      "image": {
+        "id": 44910027
+      }
+    }
+  ]
+}
