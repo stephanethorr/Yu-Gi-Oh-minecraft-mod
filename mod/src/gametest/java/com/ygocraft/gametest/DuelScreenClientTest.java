@@ -2016,7 +2016,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testTileVisible(lastId)))
             throw new AssertionError("Le dernier paquet est déjà visible sans défiler : test inutile");
         // molette (comme le joueur) jusqu'en bas
-        for (int i = 0; i < 120; i++) {
+        for (int i = 0; i <= maxScroll / 24; i++) {   // un cran = 24 px ; la liste grandit à chaque extension
             ctx.runOnClient(mc -> mc.gui.screen().mouseScrolled(100, 100, 0, -1));
             ctx.waitTick();
         }
