@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! 7 Trials to Glory: World Championship Tournament 2005 promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WC5"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 37267041
+}

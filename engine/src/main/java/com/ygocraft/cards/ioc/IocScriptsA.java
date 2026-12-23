@@ -47,7 +47,7 @@ public final class IocScriptsA {
                         all.addAll(ctx.state().player(p).spellTraps());
                     }
                     all.forEach(ctx::sendToGraveyard);
-                    long sent = all.stream().filter(c -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent()).count();
+                    long sent = all.stream().distinct().filter(c -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.opponent()).count();
                     if (sent > 0) ctx.inflictDamage(ctx.opponent(), (int) (300 * sent));
                 }).build()));
 

@@ -190,6 +190,10 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
   `RestrictionKind`, langues, banlist) ; chercher une règle ajoutée deux fois sous le même nom (`UNAFFECTED_BY_TRAPS`).
 - Un produit spécial n'a presque pas de câblage : `SetImporter --special …`, une ligne dans `SealedBoosters.BUNDLED`,
   les scripts dans `cards/special` (`SpecialSetsTest` vérifie le reste). Une réimpression garde exactement le même texte.
+  Gros booster de réimpression : `--special 9 --price 100` et 8 communes + 1 rare ou mieux (l'importeur met 80 par défaut).
+- Fuzz ciblé d'un lot (~5 s) : `FocusFuzzTest.run(60, graine, decks)` avec les noms du lot (modèle : `SpecialBatchKTest`) ; trouve les `threatensMonsters` oubliés.
+- Script qui réunit `monsters()` et `spellTraps()` pour COMPTER : `.distinct()` (un Piège-Monstre est dans les deux ; `spellTraps()` contient déjà la Zone Terrain).
+- Un Toon adverse se reconnaît à sa capacité `TOON` ; `NEGATE_SPELLS` marche aussi porté par un monstre (Silent Swordsman LV7).
 - Une Fusion sans `materials` dans `cards/<set>.json`, ou qui cite l'identifiant d'une autre illustration, est impossible à Invoquer (`FidGapsGTest` le signale).
 - `markUsedThisTurn` est oublié quand la carte change de zone ; « plus tard ce tour » = `markUsedOncePerDuel` avec le numéro du tour.
 - Un script ne peut pas `select()` après avoir modifié le duel (même après `then()`) : choisir avant, parmi les cartes à venir.

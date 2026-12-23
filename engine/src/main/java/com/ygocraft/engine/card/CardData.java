@@ -32,7 +32,10 @@ public record CardData(long id, String name, CardKind kind, MonsterData monster,
         return new CardData(id, name, CardKind.TRAP, null, null, type, text);
     }
 
-    public boolean isMonster() { return kind == CardKind.MONSTER; }
+    /** Un Piège-Monstre (Embodiment of Apophis) est à la fois un monstre et un Piège : voir {@link #asTrapMonster}. */
+    public boolean isMonster() { return kind == CardKind.MONSTER || monster != null; }
+    /** Ce Piège une fois Invoqué comme monstre (« This card is also still a Trap Card. »). */
+    public CardData asTrapMonster(MonsterData as) { return new CardData(id, name, kind, as, spellType, trapType, text); }
     public boolean isSpell() { return kind == CardKind.SPELL; }
     public boolean isTrap() { return kind == CardKind.TRAP; }
     public boolean isExtraDeck() { return isMonster() && monster.frame().isExtraDeck(); }

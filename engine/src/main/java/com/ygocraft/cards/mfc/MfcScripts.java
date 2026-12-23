@@ -1525,8 +1525,7 @@ public final class MfcScripts {
         var them = ctx.state().player(ctx.opponent());
         List<CardInstance> out = new ArrayList<>(them.monsters());
         out.addAll(them.spellTraps());
-        if (them.fieldZone() != null) out.add(them.fieldZone());
-        return out;
+        return out.stream().distinct().toList();             // un Piège-Monstre est dans les deux listes
     }
 
     /** Secret Barrel : cartes dans la main de l'adversaire + cartes qu'il contrôle. */

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DL8",
+  "name": {
+    "en": "Duelist League Series 8 participation card"
+  },
+  "release_date": "2005-06-30",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dl8.json",
+  "boosters": [
+    "ygocraft:dl8_special"
+  ],
+  "cover_card": 21323861
+}

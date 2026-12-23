@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "DBT",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 43580269,
+      "set_number": "DBT-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Emes the Infinity",
+        "fr": "Émès, L'Infini"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "Each time this card destroys an opponent's monster and sends it to the Graveyard as a result of battle, increase the ATK of this card by 700 points.",
+        "fr": "A chaque fois que cette carte détruit un monstre de votre adversaire et l'envoie au Cimetière à l'issue d'un combat, augmentez l'ATK de cette carte de 700 points."
+      },
+      "image": {
+        "id": 43580269
+      }
+    },
+    {
+      "id": 70074904,
+      "set_number": "DBT-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "D.D. Assailant",
+        "fr": "Assaillant D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "After damage calculation, when this card is destroyed by battle with an opponent's monster: Banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte est détruite au combat avec un monstre de votre adversaire : bannissez le monstre, et bannissez aussi cette carte."
+      },
+      "image": {
+        "id": 70074904
+      }
+    },
+    {
+      "id": 82035781,
+      "set_number": "DBT-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Twinheaded Beast",
+        "fr": "Bête à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast",
+      "level": 6,
+      "atk": 1700,
+      "def": 1900,
+      "text": {
+        "en": "This card can attack twice during the same Battle Phase.",
+        "fr": "Cette carte peut attaquer deux fois durant la même Battle Phase."
+      },
+      "image": {
+        "id": 82035781
+      }
+    }
+  ]
+}

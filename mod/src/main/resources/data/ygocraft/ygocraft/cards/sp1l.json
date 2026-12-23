@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SP1L",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 29654737,
+      "set_number": "SP1-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Amazoness Chain Master",
+        "fr": "Amazonesse avec Chaîne"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can pay 1500 LP; look at your opponent's hand, then add 1 monster from their hand to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez payer 1500 LP ; regardez la main de votre adversaire, puis ajoutez 1 monstre depuis sa main à votre main."
+      },
+      "image": {
+        "id": 29654737
+      }
+    }
+  ]
+}

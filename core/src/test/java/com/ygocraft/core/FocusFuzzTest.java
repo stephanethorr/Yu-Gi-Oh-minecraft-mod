@@ -521,7 +521,8 @@ class FocusFuzzTest {
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.ActivationNegated n) negated.add(n.chainLink());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardDestroyed x && !x.byBattle()) destroyedNow.add(x.uid());
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.MONSTER_ZONE
-                    && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid()))) monsterDestroyed = true;
+                    && destroyedNow.remove(m.uid()) && !destroyedByOwnRule(e.state().card(m.uid()))
+                    && !e.state().card(m.uid()).data.isTrap()) monsterDestroyed = true;   // Piège-Monstre : déduit de threatensTraps par le moteur
             if (ev instanceof com.ygocraft.engine.event.DuelEvent.CardMoved m && m.from() == ZoneType.SPELL_TRAP_ZONE && destroyedNow.contains(m.uid())) {
                 CardInstance st = e.state().card(m.uid());
                 if (st != null && (st.data.isTrap() || st.data.isSpell() && st.data.spellType() != com.ygocraft.engine.card.SpellType.EQUIP)) spellTrapsDestroyed.add(m.uid());

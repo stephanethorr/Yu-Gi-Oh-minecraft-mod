@@ -91,6 +91,7 @@ public final class PlayerState {
         List<CardInstance> out = new ArrayList<>();
         for (CardInstance c : spellTrapZones) if (c != null) out.add(c);
         if (fieldZone != null) out.add(fieldZone);
+        for (CardInstance c : monsterZones) if (c != null && c.isTrapMonster()) out.add(c);   // toujours un Piège
         return out;
     }
 
@@ -117,7 +118,7 @@ public final class PlayerState {
 
     public void setFieldCap(java.util.function.IntSupplier cap) { fieldCap = cap; }
 
-    public int cardsOnField() { return monsters().size() + spellTraps().size(); }
+    public int cardsOnField() { return monsters().size() + (int) spellTraps().stream().filter(c -> !c.isTrapMonster()).count(); }
 
     /** Première zone Monstre PRINCIPALE libre (-1 si aucune, ou si ce joueur ne peut plus placer de monstre). */
     public int freeMonsterZone() { return roomForMonster(0) ? freeMonsterZoneUncapped() : -1; }

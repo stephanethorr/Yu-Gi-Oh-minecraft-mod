@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SDYS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 70781052,
+      "set_number": "SDY-004",
+      "rarity": "common",
+      "name": {
+        "en": "Summoned Skull",
+        "fr": "Crâne Invoqué"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "A fiend with dark powers for confusing the enemy. Among the Fiend-Type monsters, this monster boasts considerable force.\n\n(This card is always treated as an \"Archfiend\" card.)",
+        "fr": "Démon dont les pouvoirs diaboliques désorientent l'ennemi. Parmi les monstres de Type Démon, ce monstre a une force considérable.\n\n(Cette carte est toujours traitée comme une carte \"Archdémon\".)"
+      },
+      "image": {
+        "id": 70781052
+      }
+    }
+  ]
+}

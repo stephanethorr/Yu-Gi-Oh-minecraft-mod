@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "WCS5",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 501000002,
+      "set_number": "WCS-EN501",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "King of Destruction - Xexex",
+        "fr": "Xexex le Roi de la Destruction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card must be Tribute Summoned by Tributing 3 Fiend-Type monsters on your side of the field. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Offrez 3 monstres de type Démon de votre Terrain en Sacrifice pour faire une Invocation Sacrifice de cette carte. Si le contrôleur de cette carte attaque avec celle-ci et réduit les Life Points de son adversaire à 0, il gagne le Match.\n"
+      },
+      "image": {
+        "id": 501000002
+      }
+    },
+    {
+      "id": 501000003,
+      "set_number": "WCS-EN502",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Queen of Fate - Eternia",
+        "fr": "Éternia la Reine du Destin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card must be Tribute Summoned by Tributing 3 Fairy-Type monsters on your side of the field. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Offrez 3 monstres de type Elfe de votre Terrain en Sacrifice pour faire une Invocation Sacrifice de cette carte. Si le contrôleur de cette carte attaque avec celle-ci et réduit les Life Points de son adversaire à 0, il gagne le Match.\n"
+      },
+      "image": {
+        "id": 501000003
+      }
+    }
+  ]
+}

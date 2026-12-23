@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Flaming Eternity Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SP1F"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 80316585
+}

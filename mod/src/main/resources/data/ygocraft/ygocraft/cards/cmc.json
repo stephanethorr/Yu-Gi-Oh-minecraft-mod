@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "CMC",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 18318842,
+      "set_number": "CMC-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Abyss Soldier",
+        "fr": "Soldat des Abysses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn: You can discard 1 WATER monster to the Graveyard to target 1 card on the field; return it to the hand.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 monstre EAU au Cimetière pour cibler 1 carte sur le Terrain ; renvoyez-la à la main."
+      },
+      "image": {
+        "id": 18318842
+      }
+    },
+    {
+      "id": 17185260,
+      "set_number": "CMC-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Inferno Hammer",
+        "fr": "Marteau Inferno"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2400,
+      "def": 0,
+      "text": {
+        "en": "When this card destroys your opponent's monster and sends it to the Graveyard as a result of battle, you can select 1 face-up monster on your opponent's side of the field and flip it into face-down Defense Position.",
+        "fr": "Lorsque cette carte détruit le monstre de votre adversaire à l'issue d'un combat et l'envoie au Cimetière, vous pouvez sélectionner 1 monstre face recto sur le Terrain de votre adversaire et le retourner en Position de Défense face verso."
+      },
+      "image": {
+        "id": 17185260
+      }
+    },
+    {
+      "id": 16469012,
+      "set_number": "CMC-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Teva",
+        "fr": "Teva"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2000,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Tribute Summoned successfully, your opponent cannot declare an attack during his/her next turn.",
+        "fr": "Lorsque cette carte est Invoquée avec succès par Invocation Sacrifice, votre adversaire ne peut déclarer d'attaque durant son prochain tour."
+      },
+      "image": {
+        "id": 16469012
+      }
+    }
+  ]
+}

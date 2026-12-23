@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "WCS5",
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship 2005 prize cards"
+  },
+  "release_date": "2005-08-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/wcs5.json",
+  "boosters": [
+    "ygocraft:wcs5_special"
+  ],
+  "cover_card": 501000002
+}

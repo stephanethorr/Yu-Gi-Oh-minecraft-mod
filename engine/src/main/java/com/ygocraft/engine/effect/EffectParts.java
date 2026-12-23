@@ -601,6 +601,8 @@ public final class EffectParts {
         NORMAL_SUMMON_DISCARDS_HAND,
         /** règle propre : la procédure ENVOIE ses matériels (pas un Sacrifice) et marche depuis la main ou le Deck (Familiar-Possessed) */
         PROCEDURE_ALSO_FROM_DECK,
+        /** règle propre : la procédure « by banishing … you control » prend les monstres de son Terrain, pas du Cimetière (Vampire Genesis) */
+        PROCEDURE_BANISHES_FROM_FIELD,
         /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
         EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD,
         /** les effets de toutes les Magies Continues et de tous les Pièges Continus face recto sont annulés (Silent Insect) ; filtre non utilisé */

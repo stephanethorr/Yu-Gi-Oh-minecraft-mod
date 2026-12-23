@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DR1",
+  "name": {
+    "en": "Dark Revelation Volume 1"
+  },
+  "release_date": "2005-03-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 267,
+  "cards": "ygocraft:cards/dr1.json",
+  "boosters": [
+    "ygocraft:dr1_special"
+  ],
+  "cover_card": 102380
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DL6",
+  "name": {
+    "en": "Duelist League Series 6 participation card"
+  },
+  "release_date": "2004-12-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dl6.json",
+  "boosters": [
+    "ygocraft:dl6_special"
+  ],
+  "cover_card": 42386471
+}

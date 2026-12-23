@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "set": "DL7",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 15270885,
+      "set_number": "DL7-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon Goblin Attack Force",
+        "fr": "Troupe d'Assaut Gobline Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2300,
+      "def": 0,
+      "text": {
+        "en": "This card cannot attack the turn it is Summoned. If \"Toon World\" on the field is destroyed, destroy this card. While you control \"Toon World\" and your opponent controls no Toon Monsters, this card can attack your opponent directly. If this card attacks, it is changed to Defense Position at the end of the Battle Phase, and its battle position cannot be changed until the End Phase of your next turn.",
+        "fr": "Ne peut pas attaquer le tour où elle est Invoquée. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Tant que vous contrôlez \"Monde des Toons\" et que votre adversaire ne contrôle aucun monstre Toon, cette carte peut attaquer directement votre adversaire. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase, et sa position de combat ne peut pas être changée jusqu'à la End Phase de votre prochain tour."
+      },
+      "image": {
+        "id": 15270885
+      }
+    }
+  ]
+}

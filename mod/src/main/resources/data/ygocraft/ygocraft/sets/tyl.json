@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "TYL",
+  "name": {
+    "en": "Make-A-Wish Foundation promotional card"
+  },
+  "release_date": "2005-08-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/tyl.json",
+  "boosters": [
+    "ygocraft:tyl_special"
+  ],
+  "cover_card": 68811206
+}

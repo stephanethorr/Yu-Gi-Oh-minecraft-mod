@@ -1,0 +1,455 @@
+{
+  "format": 1,
+  "set": "TP5",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 57482479,
+      "set_number": "TP5-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Luminous Soldier",
+        "fr": "Soldat Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If this card battles a DARK monster, increase the ATK of this card by 500 points during the Damage Step only.",
+        "fr": "Si cette carte combat contre un monstre TÉNÈBRES, augmentez l'ATK de cette carte de 500 points durant la Damage Step."
+      },
+      "image": {
+        "id": 57482479
+      }
+    },
+    {
+      "id": 65240384,
+      "set_number": "TP5-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Big Shield Gardna",
+        "fr": "Sentinelle au Grand Bouclier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 100,
+      "def": 2600,
+      "text": {
+        "en": "When a Spell Card is activated that targets this face-down card (and no other cards) (Quick Effect): Change this card to face-up Defense Position, and if you do, negate the activation. If this card is attacked, change it to Attack Position at the end of the Damage Step.",
+        "fr": "Lorsqu'une Carte Magie qui cible cette carte face verso (et aucune autre carte) est activée (Effet Rapide) : changez cette carte en Position de Défense face recto, et si vous le faites, annulez l'activation. Si cette carte est attaquée, changez-la en Position d'Attaque à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 65240384
+      }
+    },
+    {
+      "id": 53119267,
+      "set_number": "TP5-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magical Thorn",
+        "fr": "Epine Magique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When your opponent's card(s) in their hand are discarded to the Graveyard, inflict 500 points of damage to their Life Points for each card that was discarded.",
+        "fr": "Lorsque la ou les cartes de la main de votre adversaire sont défaussées au Cimetière, infligez 500 points de dommages à ses Life Points pour chaque carte défaussée."
+      },
+      "image": {
+        "id": 53119267
+      }
+    },
+    {
+      "id": 11091375,
+      "set_number": "TP5-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Luster Dragon",
+        "fr": "Dragon Étincelant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1600,
+      "text": {
+        "en": "A very beautiful dragon covered with sapphire. It does not like fights, but has incredibly high attack power.",
+        "fr": "Un très beau dragon couvert de saphirs. Il n'aime pas combattre, mais possède une puissance d'attaque incroyablement élevée."
+      },
+      "image": {
+        "id": 11091375
+      }
+    },
+    {
+      "id": 81843628,
+      "set_number": "TP5-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Needle Worm",
+        "fr": "Vers Aiguillon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 2,
+      "atk": 750,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Send the top 5 cards of your opponent's Deck to the Graveyard.",
+        "fr": "FLIP : Envoyez les 5 cartes du dessus du Deck de votre adversaire au Cimetière."
+      },
+      "image": {
+        "id": 81843628
+      }
+    },
+    {
+      "id": 88240808,
+      "set_number": "TP5-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Kycoo the Ghost Destroyer",
+        "fr": "Kycoo le Destructeur de Fantômes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 700,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can target up to 2 monsters in their Graveyard; banish those targets. Your opponent cannot banish cards from either player's Graveyard.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez cibler max. 2 monstres dans son Cimetière ; bannissez les cibles. Votre adversaire ne peut pas bannir de cartes depuis les Cimetières."
+      },
+      "image": {
+        "id": 88240808
+      }
+    },
+    {
+      "id": 40133511,
+      "set_number": "TP5-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Bazoo the Soul-Eater",
+        "fr": "Bazoo le Mangeur d'Âmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "Once per turn: You can banish up to 3 monsters from your Graveyard; this card gains 300 ATK for each, until the end of your opponent's turn.",
+        "fr": "Une fois par tour : vous pouvez bannir max. 3 monstres depuis votre Cimetière ; jusqu'à la fin du tour de votre adversaire, cette carte gagne 300 ATK pour chacun d'eux."
+      },
+      "image": {
+        "id": 40133511
+      }
+    },
+    {
+      "id": 2204140,
+      "set_number": "TP5-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Book of Life",
+        "fr": "Le Livre de la Vie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Zombie monster in your GY and 1 monster in your opponent's GY; Special Summon the first target, also banish the second target.",
+        "fr": "Ciblez 1 monstre Zombie dans votre Cimetière et 1 monstre dans le Cimetière de votre adversaire ; Invoquez Spécialement la première cible, et aussi, bannissez la seconde cible."
+      },
+      "image": {
+        "id": 2204140
+      }
+    },
+    {
+      "id": 3055837,
+      "set_number": "TP5-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Trap of Board Eraser",
+        "fr": "Piège du Tampon Effaceur"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "You can only activate this card when an effect that inflicts damage to your Life Points is activated (except Battle Damage). Negate the Effect Damage you receive and your opponent then selects 1 card from his/her hand and discards it.",
+        "fr": "Lorsqu'un effet qui inflige des dommages aux Life Points est activé (exceptés les dommages de combat), annulez les dommages infligés à vos Life Points. Votre adversaire sélectionne ensuite 1 carte de sa main et la défausse."
+      },
+      "image": {
+        "id": 3055837
+      }
+    },
+    {
+      "id": 53493204,
+      "set_number": "TP5-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Goddess with the Third Eye",
+        "fr": "Déesse au 3ème Œil"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Cette carte peut être utilisée comme substitut pour 1 Matériel Fusion dont le nom est mentionné sur la Carte Monstre Fusion, mais les autres Matériels doivent être corrects."
+      },
+      "image": {
+        "id": 53493204
+      }
+    },
+    {
+      "id": 41855169,
+      "set_number": "TP5-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Jowgen the Spiritualist",
+        "fr": "Jowgen le Spirit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 200,
+      "def": 1300,
+      "text": {
+        "en": "You can discard 1 random card from your hand to the Graveyard; destroy all Special Summoned monsters on the field. Neither player can Special Summon monsters.",
+        "fr": "Vous pouvez défausser 1 carte au hasard depuis votre main au Cimetière ; détruisez tous les monstres Invoqués Spécialement sur le Terrain. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 41855169
+      }
+    },
+    {
+      "id": 71283180,
+      "set_number": "TP5-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Tornado Bird",
+        "fr": "Oiseau Tornade"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1100,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: Return 2 Spell or Trap Cards on the field to their owners' hands.",
+        "fr": "FLIP : Renvoyez 2 Cartes Magie ou Piège du Terrain dans les mains de leur propriétaire."
+      },
+      "image": {
+        "id": 71283180
+      }
+    },
+    {
+      "id": 5616412,
+      "set_number": "TP5-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Destruction Punch",
+        "fr": "Coup de Poing Destructeur"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If the ATK of an attacking monster your opponent controls is lower than the DEF of the attacked Defense Position monster you control, destroy the attacking monster at the end of the Damage Step. (Damage calculation is applied normally.)",
+        "fr": "Lorsque l'ATK d'un monstre attaquant sur le Terrain de votre adversaire est inférieure à la DEF du monstre attaqué en Position de Défense sur votre Terrain, détruisez le monstre attaquant. Les dommages sont calculés normalement."
+      },
+      "image": {
+        "id": 5616412
+      }
+    },
+    {
+      "id": 99426834,
+      "set_number": "TP5-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Beastking of the Swamps",
+        "fr": "Roi-Bête des Marais"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1000,
+      "def": 1100,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte à 1 Monstre-Matériel de Fusion. Lorsque vous le faites, le ou les autres Monstres-Matériel de Fusion doivent correspondre à ceux listés sur la carte."
+      },
+      "image": {
+        "id": 99426834
+      }
+    },
+    {
+      "id": 50259460,
+      "set_number": "TP5-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Versago the Destroyer",
+        "fr": "Versago, le Destructeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1100,
+      "def": 900,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion Material Monster. When you do this, the other Fusion Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte à 1 Monstre-Matériel de Fusion. Lorsque vous le faites, le ou les autres Monstres-Matériel de Fusion doivent correspondre à ceux listés sur la carte."
+      },
+      "image": {
+        "id": 50259460
+      }
+    },
+    {
+      "id": 30451366,
+      "set_number": "TP5-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Sheep #1",
+        "fr": "Mouton Mystique N°1"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1150,
+      "def": 900,
+      "text": {
+        "en": "You can substitute this card for any 1 Fusion-Material Monster. When you do this, the other Fusion-Material Monster(s) must be the correct one(s).",
+        "fr": "Vous pouvez substituer cette carte par n'importe quel Monstre-Matériel de Fusion. Lorsque vous faites ainsi, le ou les autres Monstres-Matériel de Fusion doivent être corrects."
+      },
+      "image": {
+        "id": 30451366
+      }
+    },
+    {
+      "id": 77044671,
+      "set_number": "TP5-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Pyramid Turtle",
+        "fr": "Tortue Pyramide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Zombie monster with 2000 or less DEF from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre Zombie avec max. 2000 DEF depuis votre Deck."
+      },
+      "image": {
+        "id": 77044671
+      }
+    },
+    {
+      "id": 2926176,
+      "set_number": "TP5-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Curse of Royal",
+        "fr": "Malédiction du Roi"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Negate the activation and the effect of a Spell or Trap Card that includes the effect of destroying 1 Spell or Trap Card and destroy it.",
+        "fr": "Annulez l'activation d'une Carte Magie ou Piège qui inclut comme effet la destruction d'1 Carte Magie ou Piège et détruisez-la."
+      },
+      "image": {
+        "id": 2926176
+      }
+    },
+    {
+      "id": 87523462,
+      "set_number": "TP5-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Winged Sage Falcos",
+        "fr": "Falcos, le Sage Ailé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "When this card destroys an opponent's face-up Attack Position monster by battle and sends it to their Graveyard: You can place that monster on top of their Deck.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire en Position d'Attaque face recto au combat et l'envoie au Cimetière de votre adversaire : vous pouvez placer le monstre au-dessus de son Deck."
+      },
+      "image": {
+        "id": 87523462
+      }
+    },
+    {
+      "id": 78053598,
+      "set_number": "TP5-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Designator",
+        "fr": "Désignateur des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Declare 1 Monster Card name. If the declared card is in your opponent's Deck, add 1 of that card to your opponent's hand.",
+        "fr": "Déclarez 1 nom de Carte Monstre. Si la carte déclarée est dans le Deck de votre adversaire, ajoutez-en 1 dans la main de votre adversaire."
+      },
+      "image": {
+        "id": 78053598
+      }
+    }
+  ]
+}

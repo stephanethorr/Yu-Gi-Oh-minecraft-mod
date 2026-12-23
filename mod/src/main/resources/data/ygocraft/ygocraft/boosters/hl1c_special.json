@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hobby League 1 participation cards C"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "HL1C"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26,
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 79109599
+}

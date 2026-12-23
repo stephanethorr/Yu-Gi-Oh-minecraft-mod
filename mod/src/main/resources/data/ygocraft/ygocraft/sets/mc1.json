@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MC1",
+  "name": {
+    "en": "Master Collection Volume 1"
+  },
+  "release_date": "2004-12-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/mc1.json",
+  "boosters": [
+    "ygocraft:mc1_special"
+  ],
+  "cover_card": 33396948
+}

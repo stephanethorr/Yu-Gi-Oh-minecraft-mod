@@ -1149,3 +1149,25 @@ control ».
 | Attaque en Défense, monstres compris (`CAN_ATTACK_IN_DEFENSE`, marqueur `attacks_in_defense`) | Total Defense Shogun |
 
 - **Ulevo, Meteo the Matchless** : « gagne le Match » = gagne le duel (le mod n'a pas de Match).
+
+### Produits spéciaux d'octobre 2004 à août 2005 (DB1 à WCS5, SP1C)
+
+`engine/.../cards/special/SpecialScriptsK.java`, `L`, `M`, `N`, tests `SpecialBatchKTest`, `L`, `M`, `N`.
+
+| Mécanique | Cartes |
+|---|---|
+| 1 Piège activable de la main ce tour (`ctx.allowTrapFromHandThisTurn`) | Makyura the Destructor |
+| Procédure qui bannit des monstres du Terrain (`banishingProcedure` + `PROCEDURE_BANISHES_FROM_FIELD`) | Vampire Genesis |
+| Monstre qui ne peut pas être Sacrifié ce tour (`ctx.forbidTributeThisTurn`) | Mind Control |
+| Toon Invocable normalement (`SpecialScriptsK.toon(effet)`) | Toon Gemini Elf, Toon Goblin Attack Force, Toon Cannon Soldier, Toon Masked Sorcerer |
+| Magies annulées par un monstre (`NEGATE_SPELLS`) | Silent Swordsman LV7 |
+| Piège-Monstre (`ctx.specialSummonAsTrapMonster(monstre, position)`) : `isMonster()` ET `isTrap()` (`CardInstance.isTrapMonster()`), dans `monsters()` ET `spellTraps()` | Embodiment of Apophis |
+
+Écarts connus :
+
+- **Piège-Monstre** : jamais mis face verso (Book of Moon) ; il n'occupe que la Zone Monstre, donc un script qui teste `zone() == SPELL_TRAP_ZONE` ne le voit pas.
+- **Makyura the Destructor** : un seul Piège de la main par tour, consommé même si son activation est annulée.
+- **Big Shield Gardna** annule sans maillon visible, comme Mid Shield Gardna.
+- **King of Destruction - Xexex, Queen of Fate - Eternia** : « gagne le Match » = gagne le duel, comme Ulevo.
+- **Shadow Spell**, **Aqua Chorus** : pas encore activables en Damage Step (EDOPro : oui).
+- Decks de démarrage et de structure : un exemplaire de chaque carte (l'API ne donne pas les doubles).

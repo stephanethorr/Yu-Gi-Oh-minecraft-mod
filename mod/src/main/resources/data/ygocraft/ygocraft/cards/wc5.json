@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "set": "WC5",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 37267041,
+      "set_number": "WC5-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Silent Swordsman LV7",
+        "fr": "Spadassin Silencieux LV7"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Silent Swordsman LV5\", and cannot be Special Summoned by other ways. Negate all Spell effects on the field.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Spadassin Silencieux LV5\" et non Invocable Spécialement autrement. Annulez tous les effets de Magie sur le Terrain."
+      },
+      "image": {
+        "id": 37267041
+      }
+    },
+    {
+      "id": 34627841,
+      "set_number": "WC5-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Kaibaman",
+        "fr": "Kaibaman"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 3,
+      "atk": 200,
+      "def": 700,
+      "text": {
+        "en": "You can Tribute this card; Special Summon 1 \"Blue-Eyes White Dragon\" from your hand.",
+        "fr": "Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre main."
+      },
+      "image": {
+        "id": 34627841
+      }
+    },
+    {
+      "id": 37520316,
+      "set_number": "WC5-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mind Control",
+        "fr": "Contrôle Mental"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; until the End Phase, take control of that target, but it cannot declare an attack or be Tributed.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; jusqu'à la End Phase, prenez le contrôle de la cible, mais elle ne peut ni déclarer d'attaque ni être Sacrifiée."
+      },
+      "image": {
+        "id": 37520316
+      }
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "format": 1,
+  "set": "TP6",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 79875176,
+      "set_number": "TP6-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Toon Cannon Soldier",
+        "fr": "Soldat Canon Toon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "toon"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1300,
+      "text": {
+        "en": "This card cannot attack the turn it is Summoned. If \"Toon World\" on the field is destroyed, destroy this card. While you control \"Toon World\" and your opponent controls no Toon Monsters, this card can attack your opponent directly. You can Tribute 1 monster; inflict 500 damage to your opponent.",
+        "fr": "Ne peut pas attaquer le tour où elle est Invoquée. Si \"Monde des Toons\" sur le Terrain est détruit, détruisez cette carte. Tant que vous contrôlez \"Monde des Toons\" et que votre adversaire ne contrôle aucun monstre Toon, cette carte peut attaquer directement votre adversaire. Vous pouvez Sacrifier 1 monstre ; infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 79875176
+      }
+    },
+    {
+      "id": 89997728,
+      "set_number": "TP6-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Toon Table of Contents",
+        "fr": "Table des Matières Toon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Toon\" card from your Deck to your hand.",
+        "fr": "Ajoutez 1 carte \"Toon\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 89997728
+      }
+    },
+    {
+      "id": 26902560,
+      "set_number": "TP6-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fusion Sage",
+        "fr": "Sage Fusion"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Polymerization\" from your Deck to your hand.",
+        "fr": "Ajoutez 1 \"Polymérisation\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 26902560
+      }
+    },
+    {
+      "id": 51452091,
+      "set_number": "TP6-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Royal Decree",
+        "fr": "Décret Royal"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all other Trap effects on the field.",
+        "fr": "Annulez tous les autres effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 51452091
+      }
+    },
+    {
+      "id": 99518961,
+      "set_number": "TP6-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Restructer Revolution",
+        "fr": "Restructer Révolution"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 200 points of damage to your opponent's Life Points for each card in your opponent's hand.",
+        "fr": "Infligez 200 points de dommages aux Life Points de votre adversaire pour chaque carte dans sa main."
+      },
+      "image": {
+        "id": 99518961
+      }
+    },
+    {
+      "id": 31553716,
+      "set_number": "TP6-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Spear Dragon",
+        "fr": "Lance Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 31553716
+      }
+    },
+    {
+      "id": 18036057,
+      "set_number": "TP6-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Airknight Parshath",
+        "fr": "Parshath le Chevalier du Ciel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 5,
+      "atk": 1900,
+      "def": 1400,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage. If this card inflicts battle damage to your opponent: Draw 1 card.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte inflige des dommages de combat à votre adversaire : piochez 1 carte."
+      },
+      "image": {
+        "id": 18036057
+      }
+    },
+    {
+      "id": 40473581,
+      "set_number": "TP6-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Susa Soldier",
+        "fr": "Soldat Susa"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 4,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to the owner's hand during the End Phase of the turn that this card is Normal Summoned or flipped face-up. The Battle Damage this card inflicts to your opponent's Life Points is halved.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée par Invocation Normale ou retournée face recto. Les dommages de combat que cette carte inflige aux Life Points de votre adversaire sont divisés par deux."
+      },
+      "image": {
+        "id": 40473581
+      }
+    },
+    {
+      "id": 76862289,
+      "set_number": "TP6-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Yamata Dragon",
+        "fr": "Dragon Yamata"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2600,
+      "def": 3100,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card returns to its owner's hand during the End Phase of the turn it is Normal Summoned or flipped face-up. When this card inflicts Battle Damage to your opponent, draw cards until you have 5 cards in your hand.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Cette carte retourne dans la main de son propriétaire durant la End Phase du tour où elle a été Invoquée Normalement ou retournée face recto. Lorsque cette carte inflige des dommages de combat à votre adversaire, piochez des cartes de votre Deck jusqu'à avoir 5 cartes dans votre main."
+      },
+      "image": {
+        "id": 76862289
+      }
+    },
+    {
+      "id": 80071763,
+      "set_number": "TP6-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Balter the Terrible",
+        "fr": "Dark Balter le Terrible"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        52860176,
+        38742075
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "\"Possessed Dark Soul\" + \"Frontier Wiseman\"\nA Fusion Summon of this monster can only be conducted with the above Fusion Material Monsters. When a Normal Spell Card is activated, negate the effect by paying 1000 Life Points. The effect of an Effect Monster that this monster destroys as a result of battle is negated.",
+        "fr": "\"Âme Possédée\" + \"Le Sage de la Frontière\"\nUne Invocation Fusion de ce monstre ne peut être réalisée qu'avec les Monstres-Matériels de Fusion ci-dessus. Tant que cette carte reste face recto sur le Terrain, payez 1000 Life Points pour annuler l'effet d'une Carte Magie Normale lorsque celle-ci est activée. De plus, annulez les effets des Monstres à Effet détruits à l'issue d'un combat par ce monstre."
+      },
+      "image": {
+        "id": 80071763
+      }
+    },
+    {
+      "id": 49868263,
+      "set_number": "TP6-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu Senshi",
+        "fr": "Ryu Senshi"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        75953262,
+        67957315
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "\"Warrior Dai Grepher\" + \"Spirit Ryu\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. When a Normal Trap Card is activated (Quick Effect): You can pay 1000 LP; negate that effect. This card must be face-up on the field to activate and to resolve this effect. Negate the effects of any Spell Card that targets this card and destroy it.",
+        "fr": "\"Dai Grepher le Guerrier\" + \"Esprit Ryu\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Lorsqu'une Carte Piège Normal est activée (Effet Rapide) : vous pouvez payer 1000 LP ; annulez l'effet. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet. Annulez les effets des Cartes Magie qui ciblent cette carte et détruisez-les."
+      },
+      "image": {
+        "id": 49868263
+      }
+    },
+    {
+      "id": 53046408,
+      "set_number": "TP6-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Emergency Provisions",
+        "fr": "Provisions de Secours"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Send any number of other Spell/Trap Cards you control to the Graveyard; gain 1000 LP for each card sent to the Graveyard this way.",
+        "fr": "Envoyez un nombre de votre choix d'autres Cartes Magie/Piège que vous contrôlez au Cimetière ; gagnez 1000 LP pour chaque carte envoyée au Cimetière de cette façon."
+      },
+      "image": {
+        "id": 53046408
+      }
+    },
+    {
+      "id": 66235877,
+      "set_number": "TP6-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Fiend Skull Dragon",
+        "fr": "Dragon Crâne Démon"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        93220472,
+        16475472
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 1200,
+      "text": {
+        "en": "\"Cave Dragon\" + \"Lesser Fiend\"\r\n(This card is always treated as an \"Archfiend\" card.)\r\nA Fusion Summon of this card can only be done with the above Fusion Material Monsters. Negate the effects of Flip Effect Monsters. Negate any Trap effects that target this card on the field, and if you do, destroy that Trap Card.",
+        "fr": "\"Dragon des Cavernes\" + \"Démon Mineur\"\n(Cette carte est toujours traitée comme une carte \"Archdémon\".)\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Monstres-Matériels de Fusion ci-dessus. Annulez les effets de Monstre à Effet Flip. Annulez les effets de Piège qui ciblent cette carte sur le Terrain, et si vous le faites, détruisez la Carte Piège."
+      },
+      "image": {
+        "id": 66235877
+      }
+    },
+    {
+      "id": 70797118,
+      "set_number": "TP6-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Thunder Nyan Nyan",
+        "fr": "Nyan Nyan du Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1900,
+      "def": 800,
+      "text": {
+        "en": "If there is a non-LIGHT monster on your side of the field, destroy this face-up card.",
+        "fr": "S'il y a un monstre autre que LUMIÈRE face recto sur votre Terrain, détruisez cette carte face recto."
+      },
+      "image": {
+        "id": 70797118
+      }
+    },
+    {
+      "id": 28566710,
+      "set_number": "TP6-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Last Turn",
+        "fr": "Dernier Tour"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "This card can only be activated during your opponent's turn when your Life Points are 1000 or less. Select 1 monster on your side of the field and send all other cards on the field and in their respective owners' hands to their respective Graveyards. After that, your opponent selects and Special Summons 1 monster from their Deck in face-up Attack Position and attacks your selected monster. (Any Battle Damage from this battle is treated as 0.) The player whose monster remains alone on the field at the End Phase of this turn wins the Duel. Any other case results in a DRAW.",
+        "fr": "Cette carte ne peut être activée que durant le tour de votre adversaire lorsque vos Life Points sont de 1000 ou moins. Sélectionnez 1 monstre sur votre Terrain et envoyez toutes les autres cartes sur le Terrain et dans les mains des deux joueurs au Cimetière. Votre adversaire sélectionne alors 1 monstre de son Deck, fait une Invocation Spéciale de celui-ci en Position d'Attaque face recto et le fait combattre (les dommages de combat aux joueurs sont considérés comme 0). Lors de la End Phase, le joueur dont le monstre reste seul sur le Terrain gagne le Duel. Dans tout autre cas, le résultat est une ÉGALITÉ."
+      },
+      "image": {
+        "id": 28566710
+      }
+    },
+    {
+      "id": 75889523,
+      "set_number": "TP6-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Archfiend Marmot of Nefariousness",
+        "fr": "Marmotte Archdémon de L'Infâmie"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 400,
+      "def": 600,
+      "text": {
+        "en": "An air marmot that has a nefarious horn and wings. It attacks by throwing acorns.",
+        "fr": "Une marmotte volante avec une corne et des ailes malfaisantes. Elle attaque en lançant des glands."
+      },
+      "image": {
+        "id": 75889523
+      }
+    },
+    {
+      "id": 40200834,
+      "set_number": "TP6-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Sleeping Lion",
+        "fr": "Lion Dormant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 700,
+      "def": 1700,
+      "text": {
+        "en": "A ferocious animal that sleeps all day. Sometimes it's better to let Sleeping Lions lie.",
+        "fr": "Un animal féroce qui dort toute la journée."
+      },
+      "image": {
+        "id": 40200834
+      }
+    },
+    {
+      "id": 1761063,
+      "set_number": "TP6-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Nekogal #1",
+        "fr": "Nekogal N°1"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1100,
+      "def": 900,
+      "text": {
+        "en": "A pussycat-fairy. Contrary to her lovely beauty, she claws on her enemies.",
+        "fr": "Un chaton Elfe. En contraste avec son adorable beauté, il montre les griffes à ses ennemis."
+      },
+      "image": {
+        "id": 1761063
+      }
+    },
+    {
+      "id": 6297941,
+      "set_number": "TP6-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Burglar",
+        "fr": "Cambrioleur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 850,
+      "def": 800,
+      "text": {
+        "en": "A sly rat. He will come at you with his huge left claw.",
+        "fr": "Un rat furtif. Il viendra vers vous avec son énorme griffe gauche."
+      },
+      "image": {
+        "id": 6297941
+      }
+    },
+    {
+      "id": 92667214,
+      "set_number": "TP6-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Clown Zombie",
+        "fr": "Zombie Clown"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 2,
+      "atk": 1350,
+      "def": 0,
+      "text": {
+        "en": "A clown revived by the powers of darkness. Its deadly dance has sent many monsters to their graves.",
+        "fr": "Un clown ressuscité par les pouvoirs des ténèbres. Sa danse mortelle a envoyé de nombreux monstres dans leur tombe."
+      },
+      "image": {
+        "id": 92667214
+      }
+    }
+  ]
+}

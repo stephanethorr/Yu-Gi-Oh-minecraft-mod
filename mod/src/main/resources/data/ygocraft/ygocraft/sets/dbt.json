@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DBT",
+  "name": {
+    "en": "Yu-Gi-Oh! Destiny Board Traveler promotional cards"
+  },
+  "release_date": "2004-10-26",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/dbt.json",
+  "boosters": [
+    "ygocraft:dbt_special"
+  ],
+  "cover_card": 43580269
+}

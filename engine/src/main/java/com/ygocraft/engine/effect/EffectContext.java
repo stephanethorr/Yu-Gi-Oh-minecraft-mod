@@ -163,6 +163,8 @@ public interface EffectContext {
     void destroyWeakerAttackerAfterBattle();
     /** Invoque Spécialement un Jeton (seule une interdiction générale d'Invoquer l'empêche). */
     boolean specialSummonToken(com.ygocraft.engine.card.CardData token, int player, BattlePosition position);
+    /** Embodiment of Apophis : ce Piège face recto est Invoqué Spécialement comme ce monstre et reste aussi un Piège. */
+    boolean specialSummonAsTrapMonster(com.ygocraft.engine.card.MonsterData as, BattlePosition position);
     /** Comme {@link #fusionSummon}, mais les Matériels sont bannis (Fusion Gate). */
     boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials);
     /** Miracle Fusion, Dragon's Mirror : Matériels bannis depuis votre Terrain ou votre Cimetière (pas la main). */
@@ -806,6 +808,9 @@ public interface EffectContext {
      */
     void forbidTribute(CardInstance c, boolean onlyForTributeSummon);
 
+    /** Ce monstre ne peut pas être Sacrifié ce tour-ci (Mind Control). */
+    void forbidTributeThisTurn(CardInstance c);
+
     /**
      * Chaque fois que ce monstre est détruit (y compris un Jeton, qui disparaît aussitôt), {@code r} est appliqué sans
      * chaîne avec cette source et ce contrôleur ; {@code r} reçoit le monstre détruit comme unique cible (Ojama Trio).
@@ -910,6 +915,9 @@ public interface EffectContext {
 
     /** Restriction flottante jusqu'à la fin du tour {@code lastTurn} (Timidity : jusqu'à la prochaine End Phase adverse). */
     void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn);
+
+    /** Le contrôleur peut activer 1 Piège de sa main ce tour-ci (Makyura the Destructor). */
+    void allowTrapFromHandThisTurn();
 
     /** Limite de main de {@code player} pour le reste du Duel (Hieroglyph Lithograph : 7). */
     void setHandLimit(int player, int limit);

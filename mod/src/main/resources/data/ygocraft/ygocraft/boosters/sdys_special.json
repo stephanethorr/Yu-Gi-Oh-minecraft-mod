@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Summoned Skull Sample promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SDYS"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26
+      }
+    }
+  ],
+  "cover_card": 70781052,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDY.jpg"
+}

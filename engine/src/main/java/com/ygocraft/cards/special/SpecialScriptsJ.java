@@ -208,7 +208,7 @@ final class SpecialScriptsJ {
      * Cartes de prix : jamais Invoquées Spécialement, 3 Sacrifices de {@code race}. « Wins the Match » : un duel du mod se joue
      * seul, sans Match ; mettre les LP adverses à 0 le gagne déjà.
      */
-    private static SimpleScript prize(long id, MonsterRace race) {
+    static SimpleScript prize(long id, MonsterRace race) {
         return SimpleScript.of(id, rule("never_special", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, Filters.self()),
                 rule("offering", RestrictionKind.MUST_TRIBUTE_THREE, (ctx, c) -> c.controller() == ctx.controller() && ctx.race(c) == race));
     }
@@ -287,11 +287,11 @@ final class SpecialScriptsJ {
 
     private static boolean inHandOrDeck(CardInstance c) { return c.zone() == ZoneType.HAND || c.zone() == ZoneType.DECK; }
 
-    private static EffectDefinition rule(String key, RestrictionKind kind, EffectParts.CardFilter affected) {
+    static EffectDefinition rule(String key, RestrictionKind kind, EffectParts.CardFilter affected) {
         return EffectDefinition.builder(key, CONTINUOUS).restriction(kind, affected).build();
     }
 
-    private static EffectDefinition cannotNormalSummon() { return EffectDefinition.builder("procedure", CONTINUOUS).cannotNormalSummon().build(); }
+    static EffectDefinition cannotNormalSummon() { return EffectDefinition.builder("procedure", CONTINUOUS).cannotNormalSummon().build(); }
 
-    private static EffectDefinition onlyProperly() { return rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false); }
+    static EffectDefinition onlyProperly() { return rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false); }
 }

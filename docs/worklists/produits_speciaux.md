@@ -5,45 +5,13 @@ API YGOPRODeck, relevé du 2026-12-22). « Nouvelles » = cartes absentes des ex
 précédents. Une ligne traitée et validée (CI verte) est SUPPRIMÉE. Les codes en double (JMP, SP1, BPT, PCY, HL1,
 EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 
-| Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
-|---|---|---|---|---|---|
-| 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2004-10-12 | DB1 | Dark Beginning 1 | 250 | 2 | Big Shield Gardna, Makyura the Destructor |
-| 2004-10-26 | DBT | Yu-Gi-Oh! Destiny Board Traveler promotional cards | 3 | 3 | D.D. Assailant, Emes the Infinity, Twinheaded Beast |
-| 2004-11-01 | JMP | Swedish Shonen Jump 2004, Issue 2 promotional card | 1 | 0 |  |
-| 2004-11-01 | TP5 | Tournament Pack 5 | 20 | 2 | Luminous Soldier, Magical Thorn |
-| 2004-11-26 | CMC | Yu-Gi-Oh! Capsule Monster Coliseum promotional cards | 3 | 3 | Abyss Soldier, Inferno Hammer, Teva |
-| 2004-12-01 | DL6 | Duelist League Series 6 participation card | 1 | 1 | Toon Gemini Elf |
-| 2004-12-01 | MC1 | Master Collection Volume 1 | 6 | 0 |  |
-| 2004-12-04 | SJC | Shonen Jump Championship 2004 Prize Card | 1 | 1 | Cyber-Stein |
-| 2005-01-01 | HL1 | Hobby League 1 participation cards C | 2 | 0 |  |
-| 2005-01-01 | JMP | Shonen Jump Vol. 3, Issue 1 promotional card | 1 | 1 | Archfiend of Gilfer |
-| 2005-01-01 | SD1 | Structure Deck: Deluxe Edition | 2 | 0 |  |
-| 2005-01-01 | SD1 | Structure Deck: Dragon's Roar | 28 | 1 | Red-Eyes Darkness Dragon |
-| 2005-01-01 | SD2 | Structure Deck: Zombie Madness | 28 | 1 | Vampire Genesis |
-| 2005-02-15 | WC5 | Yu-Gi-Oh! 7 Trials to Glory: World Championship Tournament 2005 promotional cards | 3 | 3 | Kaibaman, Mind Control, Silent Swordsman LV7 |
-| 2005-02-26 | SP1 | Flaming Eternity Sneak Peek Participation Card | 1 | 1 | Cyber Harpie Lady |
-| 2005-03-19 | DR1 | Dark Revelation Volume 1 | 267 | 0 |  |
-| 2005-04-01 | DL7 | Duelist League Series 7 participation card | 1 | 1 | Toon Goblin Attack Force |
-| 2005-05-09 | SD3 | Structure Deck: Blaze of Destruction | 31 | 1 | Infernal Flame Emperor |
-| 2005-05-09 | SD4 | Structure Deck: Fury from the Deep | 32 | 1 | Ocean Dragon Lord - Neo-Daedalus |
-| 2005-05-28 | SP1 | The Lost Millennium Sneak Peek Participation Card | 1 | 1 | Amazoness Chain Master |
-| 2005-06-01 | TP6 | Tournament Pack 6 | 20 | 9 | Archfiend Marmot of Nefariousness, Burglar, Clown Zombie, Fusion Sage, Nekogal #1… |
-| 2005-06-30 | DL8 | Duelist League Series 8 participation card | 1 | 1 | Acid Rain |
-| 2005-07-27 | DB2 | Dark Beginning 2 | 250 | 3 | Tiger Axe, Toon Defense, Toon Masked Sorcerer |
-| 2005-08-05 | TYL | Make-A-Wish Foundation promotional card | 1 | 1 | Tyler the Great Warrior |
-| 2005-08-06 | SP1 | Cybernetic Revolution Sneak Peek Participation Card | 1 | 1 | Embodiment of Apophis |
-| 2005-08-07 | WCS | Yu-Gi-Oh! World Championship 2005 prize cards | 2 | 2 | King of Destruction - Xexex, Queen of Fate - Eternia |
-
-Total : 27 produits, 40 cartes nouvelles.
+Tout est importé jusqu'à CRV : plus rien à rattraper.
 
 ## Import des codes en double
 
 Préciser le produit : `SetImporter --set EP1 --name "Exclusive Pack" --date 2004-07-25 --code EP1 --special 8`
 (Kids WB : `--code EP1K`). Pour ROD : `--name "Yu-Gi-Oh! Reshef of Destruction promotional cards"`, sinon l'API rend le
 « Double Pack ». Recompiler `build/tools-local` après chaque changement de `tools/`.
-
-Prochain lot, par date : DB1, DBT, JMP suédois, TP5, CMC, DL6, MC1, SJC (12 cartes nouvelles).
 
 Blue-Eyes Shining Dragon (MOV) reste sans Fusion à sacrifier tant que « Blue-Eyes Ultimate Dragon » (promo Shonen Jump
 Vol. 4, Issue 1, 2006) n'est pas importé : à prendre en case 23c.

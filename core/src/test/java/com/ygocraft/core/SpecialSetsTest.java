@@ -111,6 +111,8 @@ class SpecialSetsTest {
                 BoosterDefinition def = BoosterJsonParser.parseBooster("ygocraft:" + id, r);
                 List<CardPrinting> cards = opener.open(def, new SplittableRandom(1));
                 if (!def.isSpecial() || !def.sets().equals(List.of(set.code()))) problems.add(id + " : catégorie ou extension");
+                long price = def.isFixed() ? 1000 : cards.size() == 1 ? 150 : cards.size() == 9 ? 100 : 80;      // CLAUDE.md, règle 16
+                if (def.price() != price) problems.add(id + " : prix " + def.price() + " au lieu de " + price);
                 if (def.isFixed() && new HashSet<>(cards).size() != set.cardCount()) problems.add(id + " : " + cards.size() + " cartes");
             }
         }

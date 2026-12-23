@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump Championship 2004 Prize Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SJC"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 69015963,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SJC.jpg"
+}

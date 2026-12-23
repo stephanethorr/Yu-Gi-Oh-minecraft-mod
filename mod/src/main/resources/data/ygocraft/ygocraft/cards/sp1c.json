@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "SP1C",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 28649820,
+      "set_number": "SP1-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Embodiment of Apophis",
+        "fr": "L'Incarnation d'Apophis"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During either player's Main Phase: Special Summon this card as a Normal Monster (Reptile-Type/EARTH/Level 4/ATK 1600/DEF 1800). (This card is also still a Trap Card.)",
+        "fr": "Durant la Main Phase : Invoquez Spécialement cette carte comme un Monstre Normal (Reptile/TERRE/Niveau 4/ATK 1600/DEF 1800). (Cette carte est toujours aussi un Piège.)"
+      },
+      "image": {
+        "id": 28649820
+      }
+    }
+  ]
+}
