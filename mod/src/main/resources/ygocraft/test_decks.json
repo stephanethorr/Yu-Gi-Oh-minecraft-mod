@@ -424,6 +424,33 @@
         "Swords of Revealing Light": 3,
         "Dark Hole": 1
       }
+    },
+    {
+      "name": "Test E - Cristaux et Volcans",
+      "try": [
+        "Sapphire Pegasus puis Crystal Blessing : les Bêtes Cristal doivent apparaître face recto dans la Zone Magie/Piège.",
+        "Rainbow Ruins : avec assez de Bêtes Cristal rangées, ses boutons (Dégâts ÷ 2, Annuler, Piocher 1, Ramener) doivent apparaître.",
+        "Last Resort quand l'adversaire attaque : Rainbow Ruins s'active depuis le Deck.",
+        "Diabolos face recto : avant la pioche adverse, choisis dessus ou dessous du Deck.",
+        "Blaze Accelerator, puis Tri-Blaze, puis Volcanic Doomfire : Invoque-le en envoyant Tri-Blaze au Cimetière."
+      ],
+      "cards": {
+        "Crystal Beast Sapphire Pegasus": 3,
+        "Crystal Beast Amethyst Cat": 3,
+        "Crystal Beast Ruby Carbuncle": 2,
+        "Crystal Blessing": 2,
+        "Ancient City - Rainbow Ruins": 3,
+        "Last Resort": 2,
+        "Diabolos, King of the Abyss": 2,
+        "Mist Archfiend": 3,
+        "Volcanic Doomfire": 2,
+        "Blaze Accelerator": 3,
+        "Tri-Blaze Accelerator": 3,
+        "Volcanic Shell": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3
+      }
     }
   ]
 }

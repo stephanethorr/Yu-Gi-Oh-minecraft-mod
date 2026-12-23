@@ -1280,4 +1280,20 @@ control ».
 - Six Samurai : le remplacement est appliqué d'office (comme Zanji).
 - Flashbang : activable juste après le combat (le moteur n'ouvre pas de fenêtre après le calcul des dommages).
 - Alien Psychic, Cu Chulainn, "A" Cell Scatter Burst : comportement du texte, pas de cas de rulings particuliers vérifiés.
+### Force of the Breaker (FOTB, Sneak Peek, Special Edition)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Monstre mis en Magie Continue (main, Deck, Cimetière, Terrain) | `ctx.placeAsSpell` ; prédicats `FotbScripts.continuousSpell` / `continuous` | Sapphire Pegasus, Crystal Blessing |
+| Activer une Magie de Terrain depuis le Deck | `ctx.activateFieldSpell` | Last Resort |
+| Dommages de combat divisés par deux pour ce combat | `ctx.halveBattleDamage` | Ancient City - Rainbow Ruins |
+| Ne peut pas être Sacrifié par un effet | `CANNOT_BE_TRIBUTED_BY_EFFECTS` | Diabolos, King of the Abyss |
+| « A été Sacrifié » (par un effet seulement, ou de toute façon) | `ctx.tributedThisTurn` | Lich Lord, Sword of Dark Rites |
+| Invoqué en envoyant une Magie du Terrain | `sendingEachProcedure` | Volcanic Doomfire |
+| Envoyé par « Blaze Accelerator » | compteur `blazed` posé par l'Accélérateur | Volcanic Scattershot |
+
+Écarts ouverts :
+
+- Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
+- Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 

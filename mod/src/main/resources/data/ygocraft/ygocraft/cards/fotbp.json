@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "FOTBP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 76459806,
+      "set_number": "FOTB-ENSP1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Volcanic Rocket",
+        "fr": "Fusée Volcanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 4,
+      "atk": 1900,
+      "def": 1400,
+      "text": {
+        "en": "When this card is Summoned: You can add 1 \"Blaze Accelerator\" card from your Deck or Graveyard to your hand.",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez ajouter 1 carte \"Accélérateur de Flammes\" depuis votre Deck ou Cimetière à votre main."
+      },
+      "image": {
+        "id": 76459806
+      }
+    }
+  ]
+}

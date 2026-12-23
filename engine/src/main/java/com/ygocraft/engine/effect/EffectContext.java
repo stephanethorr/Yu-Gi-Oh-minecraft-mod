@@ -523,6 +523,15 @@ public interface EffectContext {
         return t == null || t.ordinal() < com.ygocraft.engine.phase.DamageStepTiming.AFTER_CALCULATION.ordinal();
     }
 
+    /** Met ce monstre face recto dans la Zone Magie &amp; Piège de son propriétaire, comme Magie Continue (Crystal Blessing). */
+    boolean placeAsSpell(CardInstance c);
+    /** Active cette Magie de Terrain depuis le Deck (Last Resort) ; faux si ce n'est pas permis. */
+    boolean activateFieldSpell(CardInstance c);
+    /** Les dommages de combat subis par {@code player} sont divisés par deux pour ce combat (Rainbow Ruins). */
+    void halveBattleDamage(int player);
+    /** Cette carte a été Sacrifiée ce tour ; {@code byEffect} : seulement par un effet ou son coût (Lich Lord). */
+    boolean tributedThisTurn(CardInstance c, boolean byEffect);
+
     /** Place une carte sur le dessus du deck de son propriétaire. */
     void sendToDeckTop(CardInstance c);
 
@@ -633,7 +642,9 @@ public interface EffectContext {
 
     /** Monstre équipé par cette Union, si elle est équipée par son effet d'Union (sinon null). */
     /** « Carte Magie » : une Magie, ou une Union équipée (EDOPro : elle prend le Type Magie Équipement). */
-    default boolean isSpellCard(CardInstance c) { return c.data.isSpell() || isUnionEquipped(c); }
+    default boolean isSpellCard(CardInstance c) {
+        return c.data.isSpell() || isUnionEquipped(c) || c.zone() == com.ygocraft.engine.state.ZoneType.SPELL_TRAP_ZONE && c.data.isMonster();
+    }
     default CardInstance unionHolder(CardInstance union) { return isUnionEquipped(union) ? equippedMonster(union) : null; }
 
     /** Une Union équipée (par son effet) est déséquipée et Invoquée Spécialement. false si impossible. */
