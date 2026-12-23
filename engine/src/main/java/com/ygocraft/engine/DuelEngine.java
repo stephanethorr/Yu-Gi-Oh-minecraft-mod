@@ -4286,7 +4286,20 @@ public final class DuelEngine {
     private boolean ignoresTraps(CardInstance c) {
         return c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && (hasOwnRule(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS)
                 && !effectsNegatedBesidesSkillDrain(c) && !negatedThisTurnByFilter(c)
-                || restricted(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS_AURA));
+                || trapAura(c));
+    }
+
+    private boolean checkingTrapAura;
+
+    /** Protection donnée par une autre carte : ses sources ne sont pas elles-mêmes revérifiées (sinon boucle avec Skill Drain). */
+    private boolean trapAura(CardInstance c) {
+        if (checkingTrapAura) return false;
+        checkingTrapAura = true;
+        try {
+            return restricted(c, EffectParts.RestrictionKind.UNAFFECTED_BY_TRAPS_AURA);
+        } finally {
+            checkingTrapAura = false;
+        }
     }
 
     /** Une carte face recto (non annulée) contrôlée par l'ADVERSAIRE de {@code player} protège {@code target} avec cette règle (Dust Barrier). */

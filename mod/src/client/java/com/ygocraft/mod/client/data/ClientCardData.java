@@ -226,6 +226,21 @@ public final class ClientCardData {
              "race":"fiend","level":1,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Phantasmal Martyrs\\".","fr":"Invoqué Spécialement par l'effet de la carte « Martyrs Fantasmes »."}}""";
 
+    private static final String OYSTER_TOKEN = """
+            {"id":83239740,"name":{"en":"Oyster Token","fr":"Jeton Huître"},"kind":"monster","frame":"normal","attribute":"WATER",
+             "race":"fish","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Oyster Meister\\".","fr":"Invoqué Spécialement par l'effet de la carte « Maître Huître »."}}""";
+
+    private static final String TRICKY_TOKEN = """
+            {"id":14778251,"name":{"en":"Tricky Token","fr":"Jeton Roublard"},"kind":"monster","frame":"normal","attribute":"WIND",
+             "race":"spellcaster","level":5,"atk":2000,"def":1200,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Tricky Spell 4\\".","fr":"Invoqué Spécialement par l'effet de la carte « Magie Roublarde 4 »."}}""";
+
+    private static final String ENGINE_TOKEN = """
+            {"id":82556059,"name":{"en":"Engine Token","fr":"Jeton Moteur"},"kind":"monster","frame":"normal","attribute":"EARTH",
+             "race":"machine","level":1,"atk":200,"def":200,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Fiendish Engine Omega\\".","fr":"Invoqué Spécialement par l'effet de la carte « Moteur Diabolique Oméga »."}}""";
+
     private static final String MOON_TOKEN = """
             {"id":97452818,"name":{"en":"Moon Token","fr":"Jeton Lune"},"kind":"monster","frame":"normal","attribute":"LIGHT",
              "race":"fairy","level":1,"atk":0,"def":0,"rarity":"common",
@@ -283,6 +298,9 @@ public final class ClientCardData {
         raw.put(86871615L, com.google.gson.JsonParser.parseString(CLONE_TOKEN).getAsJsonObject());
         raw.put(97452818L, com.google.gson.JsonParser.parseString(MOON_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
+        raw.put(83239740L, com.google.gson.JsonParser.parseString(OYSTER_TOKEN).getAsJsonObject());
+        raw.put(14778251L, com.google.gson.JsonParser.parseString(TRICKY_TOKEN).getAsJsonObject());
+        raw.put(82556059L, com.google.gson.JsonParser.parseString(ENGINE_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {
