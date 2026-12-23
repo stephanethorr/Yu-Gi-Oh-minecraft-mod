@@ -350,7 +350,7 @@ final class TaevScriptsD {
         // Mormolith : Sacrifiez un TERRE pour détruire les monstres de DEF au plus égale à son ATK.
         add(r, 71717923L, EffectDefinition.builder("mormolith", IGNITION).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .condition(ctx -> up(ctx.source()))
-                .cost(Cost.choose("ygocraft.select.tribute_cost", ctx -> me(ctx).monsters().stream()
+                .cost(Cost.choose("ygocraft.select.tribute", ctx -> me(ctx).monsters().stream()
                         .filter(c -> c.isFaceUp() && ctx.hasAttribute(c, Attribute.EARTH)).toList(), 1, (ctx, chosen) -> {
                     ctx.setCostValue(ctx.effectiveAtk(chosen.getFirst()));
                     ctx.tribute(chosen.getFirst());

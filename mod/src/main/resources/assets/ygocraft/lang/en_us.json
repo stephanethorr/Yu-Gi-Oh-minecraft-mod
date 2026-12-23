@@ -999,5 +999,20 @@
   "ygocraft.ui.action.activate.blaze": "Destroy",
   "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500",
   "ygocraft.ui.action.gemini": "Summon again (Gemini)",
-  "ygocraft.ui.marker.gemini_active": "Gemini effect active"
+  "ygocraft.ui.marker.gemini_active": "Gemini effect active",
+  "ygocraft.ui.action.activate.rainbow": "Gain ATK",
+  "ygocraft.ui.action.activate.sweep": "Shuffle field",
+  "ygocraft.option.draw_one": "Draw 1 card",
+  "ygocraft.option.draw_two": "Draw 2 cards",
+  "ygocraft.select.effect": "Choose an effect",
+  "ygocraft.select.give_control": "Choose the monster you give to your opponent",
+  "ygocraft.select.reveal_cost": "Choose a card to reveal",
+  "ygocraft.duel.end.vennominaga": "Three Hyper-Venom Counters: Vennominaga wins!",
+  "ygocraft.ui.marker.shown_venom": "Venom Counters: %s",
+  "ygocraft.ui.marker.shown_hyper_venom": "Hyper-Venom Counters: %s / 3",
+  "ygocraft.ui.action.activate.rebirth": "Special Summon",
+  "ygocraft.ui.action.activate.grab": "Take Flint",
+  "ygocraft.ui.action.activate.hand_over": "Give Flint",
+  "ygocraft.ui.action.activate.butterfly": "Revive Gemini",
+  "ygocraft.ui.action.activate.chrysalis": "Evolve"
 }

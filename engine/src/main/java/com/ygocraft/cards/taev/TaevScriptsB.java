@@ -82,7 +82,7 @@ final class TaevScriptsB {
     }
 
     private static Cost tributeChrysalis(java.util.function.BiFunction<EffectContext, CardInstance, Stream<CardInstance>> from) {
-        return Cost.choose("ygocraft.select.tribute_cost",
+        return Cost.choose("ygocraft.select.tribute",
                 ctx -> chrysalisOnField(ctx).stream().filter(c -> !cited(ctx, c, from.apply(ctx, c)).isEmpty()).toList(), 1,
                 (ctx, chosen) -> { ctx.setCostValue(chosen.getFirst().uid); ctx.tribute(chosen.getFirst()); });
     }

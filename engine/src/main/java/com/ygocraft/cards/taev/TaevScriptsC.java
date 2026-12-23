@@ -137,7 +137,7 @@ final class TaevScriptsC {
                             if (!up(ctx.source())) return;
                             int n = ctx.cardCounter(ctx.source(), HYPER) + 1;
                             ctx.setCardCounter(ctx.source(), HYPER, n);
-                            if (n >= 3) ctx.decideDuel(ctx.controller(), "ygocraft.win.vennominaga");
+                            if (n >= 3) ctx.decideDuel(ctx.controller(), "vennominaga");
                         }).build());
         // Vennominon : pas par un effet de monstre ; ignore Venom Swamp.
         add(r, 72677437L, rule("summon", RestrictionKind.NOT_SPECIAL_SUMMONED_BY_MONSTER_EFFECTS, Filters.self()), snakeAtk(), rebirth());

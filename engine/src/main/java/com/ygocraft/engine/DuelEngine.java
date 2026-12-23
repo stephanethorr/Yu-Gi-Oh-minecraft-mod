@@ -4905,6 +4905,7 @@ public final class DuelEngine {
         @Override public void halveBattleDamage(int player) { silentMutation = true; halvedBattleDamage[player] = true; }
 
         @Override public boolean tributedThisTurn(CardInstance c, boolean byEffect) {
+            if (c == null) return false;                       // hôte disparu (Jeton, carte mélangée)
             Integer t = (byEffect ? effectTributedAt : tributedAt).get(c.uid);
             return t != null && t == state.turnNumber();
         }
