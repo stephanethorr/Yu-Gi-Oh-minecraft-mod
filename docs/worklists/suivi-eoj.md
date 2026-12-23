@@ -1,4 +1,6 @@
-**EN COURS : 60/60 cartes scriptées, CI complète en attente**
+**PRÊT À FUSIONNER : 76870af** (depuis rebasé sans conflit sur 3bff26a : même code, commit 3db0e17 de la branche), EOJ complète :
+60/60 cartes scriptées, Extra Deck compris. Tests passés : CI complète 51250343587 (avant le rebase) ; après le rebase, en local, Eoj* et
+audit 64/64, LobDataAndBotTest 14/14, fuzz EOJ 150 duels. CI après le rebase : 51253027001, en cours à l'écriture de cette ligne.
 
 # Suivi EOJ (case 24q, branche `agent/eoj`)
 
@@ -6,7 +8,7 @@
 - [x] Lot A : 23 cartes, Magies et Pièges (`EojScriptsA`, `EojBatchATest`)
 - [x] Lot B : 28 cartes, monstres et Fusions (`EojScriptsB`, `EojBatchBTest`)
 - [x] Lot C : 9 cartes à mécanique propre (`EojScriptsC`, `EojBatchCTest`)
-- [ ] CI complète (`build.yml` lancé à la main sur la branche)
+- [x] CI complète
 
 ## Pour la fusion
 
