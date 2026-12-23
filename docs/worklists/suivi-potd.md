@@ -1,4 +1,4 @@
-**EN COURS : 58/58 cartes scriptées, dernières vérifications**
+**PRÊT À FUSIONNER : f7f0dbe, POTD complète (58/58 cartes à effet scriptées, Extra Deck compris, données, booster, câblage), tests passés : Potd* (58), PotdScriptCoverageTest, CardTextAuditTest, EffectLabelsTest, LobDataAndBotTest (14), fuzz POTD, et 70 classes voisines (CRV, FET, EEN, SOI, SOD, TLM, RDS, MRL, spéciaux, Fid*). Pas faits : suite complète, compilation du client Minecraft**
 
 # Suivi POTD (case 24r, branche `agent/potd`)
 
