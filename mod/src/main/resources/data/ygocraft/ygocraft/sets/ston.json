@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "STON",
+  "name": {
+    "en": "Strike of Neos"
+  },
+  "release_date": "2007-02-28",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 69,
+  "cards": "ygocraft:cards/ston.json",
+  "boosters": [
+    "ygocraft:ston_classic"
+  ],
+  "cover_card": 83039729
+}

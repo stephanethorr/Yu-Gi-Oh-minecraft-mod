@@ -35,16 +35,16 @@ import static com.ygocraft.engine.effect.EffectType.IGNITION;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** POTD, lot A, monstres : Destiny HERO, « roid », dinosaures. */
-final class PotdScriptsA {
+public final class PotdScriptsA {
     private PotdScriptsA() {}
 
     // ------------------------------------------------------------------ aides de l'extension
 
-    static PlayerState me(EffectContext ctx) { return ctx.state().player(ctx.controller()); }
+    public static PlayerState me(EffectContext ctx) { return ctx.state().player(ctx.controller()); }
 
-    static PlayerState foe(EffectContext ctx) { return ctx.state().player(ctx.opponent()); }
+    public static PlayerState foe(EffectContext ctx) { return ctx.state().player(ctx.opponent()); }
 
-    static boolean up(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
+    public static boolean up(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }
 
     static boolean hero(CardInstance c) { return Filters.isArchetype(c, "Destiny HERO"); }
 
@@ -55,25 +55,25 @@ final class PotdScriptsA {
 
     static boolean dinosaur(EffectContext ctx, CardInstance c) { return c.data.isMonster() && ctx.race(c) == MonsterRace.DINOSAUR; }
 
-    static EffectDefinition.Builder act() { return EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION); }
+    public static EffectDefinition.Builder act() { return EffectDefinition.builder("activate", EffectType.CARD_ACTIVATION); }
 
-    static EffectDefinition rule(String key, RestrictionKind kind, CardFilter filter) {
+    public static EffectDefinition rule(String key, RestrictionKind kind, CardFilter filter) {
         return EffectDefinition.builder(key, CONTINUOUS).restriction(kind, filter).build();
     }
 
     static EffectDefinition onlyProperly() { return rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false); }
 
-    static boolean standbyOf(EffectContext ctx, DuelEvent e, int player) {
+    public static boolean standbyOf(EffectContext ctx, DuelEvent e, int player) {
         return e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY && ctx.state().turnPlayer() == player;
     }
 
     /** Fin de la Damage Step d'un combat de cette carte, encore face recto sur le Terrain. */
-    static boolean endOfItsDamageStep(EffectContext ctx, DuelEvent e) {
+    public static boolean endOfItsDamageStep(EffectContext ctx, DuelEvent e) {
         return e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.END && up(ctx.source()) && ctx.foughtInLastBattle(ctx.source());
     }
 
     /** « Special Summon 1 … from your Deck / hand » : choix, position, Invocation, Deck mélangé. */
-    static CardInstance summonOne(EffectContext ctx, List<CardInstance> options) {
+    public static CardInstance summonOne(EffectContext ctx, List<CardInstance> options) {
         if (options.isEmpty() || me(ctx).freeMonsterZone() < 0) return null;
         CardInstance m = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
         boolean deck = m.zone() == ZoneType.DECK;
@@ -82,7 +82,7 @@ final class PotdScriptsA {
         return ok ? m : null;
     }
 
-    static List<CardInstance> summonable(EffectContext ctx, List<CardInstance> from, Predicate<CardInstance> filter) {
+    public static List<CardInstance> summonable(EffectContext ctx, List<CardInstance> from, Predicate<CardInstance> filter) {
         return from.stream().filter(c -> c.data.isMonster() && filter.test(c) && ctx.canBeSpecialSummoned(c)).toList();
     }
 

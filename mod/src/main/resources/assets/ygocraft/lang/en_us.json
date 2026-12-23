@@ -974,5 +974,13 @@
   "ygocraft.select.mill_count": "Cards to send from your Deck",
   "ygocraft.option.mill_1": "Send 1 card",
   "ygocraft.option.mill_2": "Send 2 cards",
-  "ygocraft.option.mill_3": "Send 3 cards"
+  "ygocraft.option.mill_3": "Send 3 cards",
+  "ygocraft.select.reign_wipe": "Destroy which cards?",
+  "ygocraft.select.glow_direct": "Attack directly instead?",
+  "ygocraft.select.banish_cost": "Choose the card to banish",
+  "ygocraft.option.monsters": "Monsters",
+  "ygocraft.option.spells_traps": "Spells/Traps",
+  "ygocraft.option.attack_directly": "Attack directly",
+  "ygocraft.option.keep_attack": "Keep the target",
+  "ygocraft.ui.action.activate.city": "Revive HERO"
 }

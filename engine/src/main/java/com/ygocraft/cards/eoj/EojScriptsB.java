@@ -38,7 +38,7 @@ import static com.ygocraft.engine.effect.EffectType.QUICK;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** EOJ, lot B : monstres et Fusions sur des primitives existantes. */
-final class EojScriptsB {
+public final class EojScriptsB {
     private EojScriptsB() {}
 
     // ------------------------------------------------------------------ aides
@@ -61,7 +61,7 @@ final class EojScriptsB {
     }
 
     /** Sans chaîne : {@code action} juste après la résolution de chaque Contre-Piège activé (pas s'il est annulé). */
-    static EffectDefinition afterEachCounterTrapResolves(java.util.function.Consumer<EffectContext> action) {
+    public static EffectDefinition afterEachCounterTrapResolves(java.util.function.Consumer<EffectContext> action) {
         return EffectDefinition.builder("each_counter", CONTINUOUS).onEvent((ctx, e) -> {
             if (e instanceof DuelEvent.ChainLinkAdded a) {
                 ctx.setCardCounter(ctx.source(), "counter_link_" + a.number(), counterTrap(ctx, a) ? 1 : 0);

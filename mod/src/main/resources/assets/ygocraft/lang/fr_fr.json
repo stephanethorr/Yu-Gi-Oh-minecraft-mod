@@ -974,5 +974,13 @@
   "ygocraft.select.mill_count": "Cartes à envoyer depuis le Deck",
   "ygocraft.option.mill_1": "Envoyer 1 carte",
   "ygocraft.option.mill_2": "Envoyer 2 cartes",
-  "ygocraft.option.mill_3": "Envoyer 3 cartes"
+  "ygocraft.option.mill_3": "Envoyer 3 cartes",
+  "ygocraft.select.reign_wipe": "Détruire quelles cartes ?",
+  "ygocraft.select.glow_direct": "Attaquer directement à la place ?",
+  "ygocraft.select.banish_cost": "Choisissez la carte à bannir",
+  "ygocraft.option.monsters": "Monstres",
+  "ygocraft.option.spells_traps": "Magies/Pièges",
+  "ygocraft.option.attack_directly": "Attaque directe",
+  "ygocraft.option.keep_attack": "Garder la cible",
+  "ygocraft.ui.action.activate.city": "Ranimer HÉROS"
 }
