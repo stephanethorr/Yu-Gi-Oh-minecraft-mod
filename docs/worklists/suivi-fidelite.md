@@ -1,5 +1,9 @@
 # Suivi de l'agent « fidélité » (branche `agent/fidelite-2`)
 
+**PRÊT À FUSIONNER : 747f723**, lot M (`FidGapsMTest`) : 11 cartes qui modifient ATK/DEF s'activent en Damage Step avant le calcul (Rush
+Recklessly, Limiter Removal, Rising Energy, Rare Metalmorph…). Tests passés : toute la suite sauf fuzz et duels de bots (1993), plus le
+fuzz CRV, IOC, FET, RDS, SOI et AST.
+
 **PRÊT À FUSIONNER : 12489f0**, lot L (`FidGapsLTest`) : 18 « When … : you can » manquent leur moment (Marauding Captain, Manju,
 Pinch Hopper, Mobius, Bubbleman…). Tests passés : toute la suite sauf fuzz et duels de bots (1980), plus le fuzz LOD, CRV et TLM.
 
@@ -13,6 +17,7 @@ fuzz et duels de bots, plus le fuzz SOI et SOD (40 duels chacun, avant rebase).
 
 **Pour l'agent « spéciaux »** (`cards/special`, interdit ici) : Goblin Fan (`SpecialScriptsG`, l'effet FLIP du monstre détruit se
 déclenche encore) et Metalmorph (`SpecialScriptsD`, Invocation depuis le Deck par un effet au lieu d'une procédure) restent ouverts.
+Shadow Spell (`SpecialScriptsH`) et Aqua Chorus (`SpecialScriptsI`) : ajouter `.allowedInDamageStep()` à leur activation, comme Metalmorph (EDOPro).
 
 Tâche : supprimer les écarts connus de `docs/CARD_FIDELITY.md`, de LOB à SOI. Un lot = une famille + un test par carte.
 
