@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DP2",
+  "name": {
+    "en": "Duelist Pack: Chazz Princeton"
+  },
+  "release_date": "2006-02-08",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 30,
+  "cards": "ygocraft:cards/dp2.json",
+  "boosters": [
+    "ygocraft:dp2_special"
+  ],
+  "cover_card": 59464593
+}

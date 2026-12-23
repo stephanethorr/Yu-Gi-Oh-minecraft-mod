@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist Pack: Chazz Princeton"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "DP2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 4,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 59464593,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DP2.jpg"
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SD6",
+  "name": {
+    "en": "Structure Deck: Spellcaster's Judgment"
+  },
+  "release_date": "2006-01-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 36,
+  "cards": "ygocraft:cards/sd6.json",
+  "boosters": [
+    "ygocraft:sd6_special"
+  ],
+  "cover_card": 29436665
+}

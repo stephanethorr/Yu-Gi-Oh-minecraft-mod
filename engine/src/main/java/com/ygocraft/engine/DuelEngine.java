@@ -5208,7 +5208,7 @@ public final class DuelEngine {
             if (damageBlocked(player, source, false)) return;                     // Hallowed Life Barrier
             if (resolving != null) {
                 Integer negated = damageNegations.get(resolving.number());           // Trap of Board Eraser
-                if (negated != null && negated == player) return;
+                if (negated != null && (negated == player || negated == -1)) return;
                 Integer redirected = damageRedirects.get(resolving.number());        // Barrel Behind the Door
                 if (redirected != null && redirected == player) player = DuelState.opponentOf(player);
             }
@@ -5885,7 +5885,7 @@ public final class DuelEngine {
 
         @Override public void redirectDamage(ChainLink link, int player) { silentMutation = true; damageRedirects.put(link.number(), player); }
 
-        @Override public void negateDamage(ChainLink link, int player) { silentMutation = true; damageNegations.put(link.number(), player); }
+        @Override public void negateDamage(ChainLink link, int player) { silentMutation = true; damageNegations.merge(link.number(), player, (a, b) -> a.equals(b) ? a : -1); }
         @Override public void discardDrawsOf(ChainLink link) { silentMutation = true; drawDiscards.add(link.number()); }
 
         @Override public void forbidSummonsDuringNextTurnOf(int player) {

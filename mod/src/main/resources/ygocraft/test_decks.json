@@ -153,6 +153,32 @@
         "Messenger of Peace": 3,
         "Fissure": 2
       }
+    },
+    {
+      "name": "Test 7 - Duelist Packs",
+      "try": [
+        "Magical Blast au Cimetière : au début de ta Draw Phase, on te propose de la reprendre en main à la place de la pioche.",
+        "Magical Dimension : choisis le Magicien de ta main, sa position, puis le monstre à détruire (ou aucun).",
+        "Magical Mallet : coche plusieurs cartes de ta main ; tu en repioches autant.",
+        "Monster Reborn sur un Giant Rat : Inferno Reckless Summon doit être proposée et amener les autres Giant Rat.",
+        "The Grave of Enkindling : après la destruction d'un de tes monstres au combat ; les deux monstres revenus ne peuvent pas changer de position."
+      ],
+      "cards": {
+        "Magical Blast": 3,
+        "Magical Dimension": 3,
+        "Apprentice Magician": 3,
+        "Dark Magician": 3,
+        "Magical Mallet": 3,
+        "Inferno Reckless Summon": 3,
+        "The Grave of Enkindling": 3,
+        "Giant Rat": 3,
+        "Monster Reborn": 1,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Fissure": 3
+      }
     }
   ]
 }

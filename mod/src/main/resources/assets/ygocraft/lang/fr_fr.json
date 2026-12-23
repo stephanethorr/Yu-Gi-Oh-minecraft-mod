@@ -946,5 +946,6 @@
   "ygocraft.duel.end.cancelled": "Duel annulé.",
   "ygocraft.api.error.player_offline": "Ce joueur n'est pas connecté.",
   "ygocraft.api.error.no_deck": "Il manque un deck.",
-  "ygocraft.api.error.bad_request": "Demande de duel invalide."
+  "ygocraft.api.error.bad_request": "Demande de duel invalide.",
+  "ygocraft.select.reckless_monster": "Choisissez le monstre à recopier"
 }

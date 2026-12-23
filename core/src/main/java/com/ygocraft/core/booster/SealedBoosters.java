@@ -145,7 +145,10 @@ public final class SealedBoosters {
             new Bundled("ygocraft:mf02_special", "Mattel Action Figure promotional cards: Series 2"),
             new Bundled("ygocraft:mf03_special", "Mattel Action Figure promotional cards: Series 3"),
             new Bundled("ygocraft:dl9_special", "Duelist League Series 9 participation card"),
-            new Bundled("ygocraft:gx1_special", "Yu-Gi-Oh! GX Duel Academy promotional cards"));
+            new Bundled("ygocraft:gx1_special", "Yu-Gi-Oh! GX Duel Academy promotional cards"),
+            new Bundled("ygocraft:sd6_special", "Structure Deck: Spellcaster's Judgment"),
+            new Bundled("ygocraft:dp1_special", "Duelist Pack: Jaden Yuki"),
+            new Bundled("ygocraft:dp2_special", "Duelist Pack: Chazz Princeton"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

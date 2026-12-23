@@ -291,7 +291,8 @@ public final class MfcScripts {
             73665146L, 5,                                      // Silent Magician LV4
             PITCH_BLACK_POWER_STONE, 3,
             60258960L, Integer.MAX_VALUE,                      // Legendary Flame Lord (DCR, sans maximum)
-            21051146L, Integer.MAX_VALUE);                     // Blast Magician (FET, sans maximum)
+            21051146L, Integer.MAX_VALUE,                      // Blast Magician (FET, sans maximum)
+            55424270L, Integer.MAX_VALUE);                     // Mythical Beast Cerberus (SD6, sans maximum)
 
     public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
 

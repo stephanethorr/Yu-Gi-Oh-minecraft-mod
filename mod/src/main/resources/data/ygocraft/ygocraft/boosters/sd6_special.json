@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Spellcaster's Judgment"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD6"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 29436665,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD6.jpg"
+}

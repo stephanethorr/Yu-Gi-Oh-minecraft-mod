@@ -1,0 +1,755 @@
+{
+  "format": 1,
+  "set": "SD6",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 29436665,
+      "set_number": "SD6-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dark Eradicator Warlock",
+        "fr": "Sorcier Eradicateur des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"Dark Magician\", and cannot be Special Summoned by other ways. Each time a Normal Spell Card is activated, inflict 1000 damage to your opponent immediately after it resolves.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Magicien Sombre\", et non Invocable Spécialement autrement. Chaque fois qu'une Carte Magie Normale est activée, infligez 1000 points de dommages à votre adversaire immédiatement après sa résolution."
+      },
+      "image": {
+        "id": 29436665
+      }
+    },
+    {
+      "id": 55424270,
+      "set_number": "SD6-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Mythical Beast Cerberus",
+        "fr": "Cerbère, Bête Mythique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1400,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell resolves. Gains 500 ATK for each Spell Counter on it. At the end of the Battle Phase, if this card battled, remove all Spell Counters on it.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte lorsque la Magie est résolue. Gagne 500 ATK pour chaque Compteur Magie sur elle. À la fin de la Battle Phase, si cette carte a combattu, retirez tous les Compteurs Magie sur elle."
+      },
+      "image": {
+        "id": 55424270
+      }
+    },
+    {
+      "id": 36996508,
+      "set_number": "SD6-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Magician",
+        "fr": "Magicien Sombre"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 7,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "''The ultimate wizard in terms of attack and defense.''",
+        "fr": "Mage suprême en termes d'attaque et de défense."
+      },
+      "image": {
+        "id": 36996508
+      }
+    },
+    {
+      "id": 69140098,
+      "set_number": "SD6-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Gemini Elf",
+        "fr": "Gemini Elf"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1900,
+      "def": 900,
+      "text": {
+        "en": "Elf twins that alternate their attacks.",
+        "fr": "Ces elfes jumeaux attaquent tour à tour."
+      },
+      "image": {
+        "id": 69140098
+      }
+    },
+    {
+      "id": 31560081,
+      "set_number": "SD6-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Magician of Faith",
+        "fr": "Magicien de la Foi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "FLIP: Target 1 Spell in your GY; add that target to your hand.",
+        "fr": "FLIP : Ciblez 1 Magie dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 31560081
+      }
+    },
+    {
+      "id": 73752131,
+      "set_number": "SD6-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Skilled Dark Magician",
+        "fr": "Magicien Sombre Expérimenté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell resolves (max. 3). You can Tribute this card with 3 Spell Counters on it; Special Summon 1 \"Dark Magician\" from your hand, Deck, or GY.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte (max. 3) lorsque la Magie est résolue. Vous pouvez Sacrifier cette carte avec 3 Compteurs Magie sur elle ; Invoquez Spécialement 1 \"Magicien Sombre\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 73752131
+      }
+    },
+    {
+      "id": 9156135,
+      "set_number": "SD6-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Apprentice Magician",
+        "fr": "Apprenti Magicien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 400,
+      "def": 800,
+      "text": {
+        "en": "If this card is Summoned: Target 1 face-up card on the field that you can place a Spell Counter on; place 1 Spell Counter on that target. If this card is destroyed by battle: You can Special Summon 1 Level 2 or lower Spellcaster monster from your Deck in face-down Defense Position.",
+        "fr": "Si cette carte est Invoquée : ciblez 1 carte face recto sur le Terrain sur laquelle vous pouvez placer un Compteur Magie ; placez 1 Compteur Magie sur la cible. Si cette carte est détruite au combat : vous pouvez Invoquer Spécialement 1 monstre Magicien de max. Niveau 2 depuis votre Deck en Position de Défense face verso."
+      },
+      "image": {
+        "id": 9156135
+      }
+    },
+    {
+      "id": 72630549,
+      "set_number": "SD6-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Chaos Command Magician",
+        "fr": "Magicien Maître du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2400,
+      "def": 1900,
+      "text": {
+        "en": "Negate the effect of a Monster Card that targets this 1 card.",
+        "fr": "Annulez les effets de monstre qui ciblent cette unique carte."
+      },
+      "image": {
+        "id": 72630549
+      }
+    },
+    {
+      "id": 71413901,
+      "set_number": "SD6-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Breaker the Magical Warrior",
+        "fr": "Fracas, le Guerrier Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Normal Summoned: Place 1 Spell Counter on it (max. 1). Gains 300 ATK for each Spell Counter on it. You can remove 1 Spell Counter from this card, then target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Si cette carte est Invoquée Normalement : placez 1 Compteur Magie sur elle (max. 1). Gagne 300 ATK pour chaque Compteur Magie sur elle. Vous pouvez retirer 1 Compteur Magie de cette carte, puis ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 71413901
+      }
+    },
+    {
+      "id": 70791313,
+      "set_number": "SD6-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Royal Magical Library",
+        "fr": "Bibliothèque Magique Royale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell resolves (max. 3). You can remove 3 Spell Counters from this card; draw 1 card.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte (max. 3) lorsque la Magie est résolue. Vous pouvez retirer 3 Compteurs Magie de cette carte ; piochez 1 carte."
+      },
+      "image": {
+        "id": 70791313
+      }
+    },
+    {
+      "id": 34853266,
+      "set_number": "SD6-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Tsukuyomi",
+        "fr": "Tsukuyomi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1100,
+      "def": 1400,
+      "text": {
+        "en": "Cannot be Special Summoned. If this card is Normal Summoned or flipped face-up: Target 1 face-up monster on the field; change that target to face-down Defense Position. Once per turn, during the End Phase, if this card was Normal Summoned or flipped face-up this turn: Return it to the hand.",
+        "fr": "Non Invocable Spécialement. Si cette carte est Invoquée Normalement ou retournée face recto : ciblez 1 monstre face recto sur le Terrain ; changez la cible en Position de Défense face verso. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou retournée face recto ce tour : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 34853266
+      }
+    },
+    {
+      "id": 9596126,
+      "set_number": "SD6-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Chaos Sorcerer",
+        "fr": "Sorcier du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 LIGHT and 1 DARK monster from your GY. Once per turn: You can target 1 face-up monster on the field; banish that target. This card cannot attack the turn you activate this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 monstre LUMIÈRE et 1 monstre TÉNÈBRES depuis votre Cimetière. Une fois par tour : vous pouvez cibler 1 monstre face recto sur le Terrain ; bannissez la cible. Cette carte ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 9596126
+      }
+    },
+    {
+      "id": 81383947,
+      "set_number": "SD6-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "White Magician Pikeru",
+        "fr": "Magicienne Blanche Pikeru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 1200,
+      "def": 0,
+      "text": {
+        "en": "During your Standby Phase, increase your Life Points by 400 points for each monster on your side of the field.",
+        "fr": "Durant votre Standby Phase, augmentez vos Life Points de 400 points pour chaque monstre sur votre Terrain."
+      },
+      "image": {
+        "id": 81383947
+      }
+    },
+    {
+      "id": 21051146,
+      "set_number": "SD6-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Blast Magician",
+        "fr": "Le Magicien du Tourment"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1700,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card resolves. You can remove any number of Spell Counters from this card, then target 1 face-up monster on the field with ATK less than or equal to the number of counters you removed x 700; destroy that target.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte lorsque la Carte Magie est résolue. Vous pouvez retirer un nombre de votre choix de Compteurs Magie de cette carte, puis ciblez 1 monstre face recto sur le Terrain avec une ATK inférieure ou égale au nombre de Compteurs retirés x 700 ; détruisez la cible."
+      },
+      "image": {
+        "id": 21051146
+      }
+    },
+    {
+      "id": 46128076,
+      "set_number": "SD6-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Ebon Magician Curran",
+        "fr": "Curran Magicienne d'Ébène"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 1200,
+      "def": 0,
+      "text": {
+        "en": "During your Standby Phase, inflict 300 damage to your opponent for each monster they control.",
+        "fr": "Durant votre Standby Phase, infligez 300 points de dommages aux Life Points de votre adversaire pour chaque monstre sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 46128076
+      }
+    },
+    {
+      "id": 6337436,
+      "set_number": "SD6-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Rapid-Fire Magician",
+        "fr": "Magicien à Rafales"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "Inflict 400 damage to your opponent each time you activate a Normal Spell Card.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, infligez 400 points de dommages aux Life Points de votre adversaire à chaque fois que vous activez 1 Carte Magie Normale."
+      },
+      "image": {
+        "id": 6337436
+      }
+    },
+    {
+      "id": 91819979,
+      "set_number": "SD6-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Blast",
+        "fr": "Explosion Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 200 damage to your opponent for each Spellcaster monster you control. During your Draw Phase, if this card is in your GY, before you draw: You can give up your normal draw this turn, and if you do, add this card to your hand.",
+        "fr": "Infligez 200 points de dommages à votre adversaire pour chaque monstre Magicien que vous contrôlez. Durant votre Draw Phase, si cette carte est dans votre Cimetière, avant de piocher : vous pouvez renoncer à votre pioche normale ce tour, et si vous le faites, ajoutez cette carte à votre main."
+      },
+      "image": {
+        "id": 91819979
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SD6-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 71044499,
+      "set_number": "SD6-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Nobleman of Crossout",
+        "fr": "Seigneur de la Suppression"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-down monster on the field; destroy that target, and if you do, banish it, then, if it was a Flip monster, each player reveals their Main Deck, then banishes all cards from it with that monster's name.",
+        "fr": "Ciblez 1 monstre face verso sur le Terrain ; détruisez la cible, et si vous le faites, bannissez-le, puis, si c'était un monstre Flip, chaque joueur révèle son Main Deck, puis en bannit toutes les cartes du nom du monstre."
+      },
+      "image": {
+        "id": 71044499
+      }
+    },
+    {
+      "id": 70828912,
+      "set_number": "SD6-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Premature Burial",
+        "fr": "Enterrement Prématuré"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped monster.",
+        "fr": "Activez cette carte en payant 800 LP, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque et équipez-la avec cette carte. Lorsque cette carte est détruite, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 70828912
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "SD6-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 83746708,
+      "set_number": "SD6-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Mage Power",
+        "fr": "Puissance du Mage"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK and DEF for each Spell/Trap Card you control.",
+        "fr": "Le monstre équipé gagne 500 ATK/DEF pour chaque Magie/Piège que vous contrôlez."
+      },
+      "image": {
+        "id": 83746708
+      }
+    },
+    {
+      "id": 19613556,
+      "set_number": "SD6-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Storm",
+        "fr": "Violent Orage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards on the field.",
+        "fr": "Détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19613556
+      }
+    },
+    {
+      "id": 87880531,
+      "set_number": "SD6-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Diffusion Wave-Motion",
+        "fr": "Diffusion Ondulatoire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "(This card is not treated as a \"Fusion\" card.)\r\nIf your opponent controls a monster: Pay 1000 LP, then target 1 Level 7 or higher Spellcaster monster you control; this turn, it must attack all monsters your opponent controls once each, also other monsters you control cannot attack. The effects of monsters destroyed by these attacks cannot activate and are negated.",
+        "fr": "(Cette carte n'est pas traitée comme une carte \"Fusion\".)\nSi votre adversaire contrôle un monstre : payez 1000 LP, puis ciblez 1 monstre Magicien de min. Niveau 7 que vous contrôlez ; ce tour, il doit attaquer une fois tous les monstres contrôlés par votre adversaire, et aussi, les autres monstres que vous contrôlez ne peuvent pas attaquer. Les effets des monstres détruits par ces attaques ne peuvent pas être activés et sont annulés."
+      },
+      "image": {
+        "id": 87880531
+      }
+    },
+    {
+      "id": 22589918,
+      "set_number": "SD6-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Reload",
+        "fr": "Recharge"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Add all cards in your hand to your Deck and shuffle it. Then draw the same number of cards that you added to your Deck.",
+        "fr": "Ajoutez votre main au Deck et mélangez-le. Piochez ensuite le même nombre de cartes que vous avez ajouté au Deck."
+      },
+      "image": {
+        "id": 22589918
+      }
+    },
+    {
+      "id": 2314238,
+      "set_number": "SD6-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Magic Attack",
+        "fr": "Attaque de Magie Noire"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Dark Magician\": Destroy all Spells and Traps your opponent controls.",
+        "fr": "Si vous contrôlez \"Magicien Sombre\" : détruisez toutes les Magies/Pièges contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 2314238
+      }
+    },
+    {
+      "id": 51481927,
+      "set_number": "SD6-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Absorption",
+        "fr": "Absorption de Magie"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a Spell Card is activated, gain 500 LP immediately after it resolves.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, gagnez 500 LP immédiatement après sa résolution."
+      },
+      "image": {
+        "id": 51481927
+      }
+    },
+    {
+      "id": 69162969,
+      "set_number": "SD6-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Lightning Vortex",
+        "fr": "Vortex Foudroyant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; destroy all face-up monsters your opponent controls.",
+        "fr": "Défaussez 1 carte ; détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 69162969
+      }
+    },
+    {
+      "id": 28553439,
+      "set_number": "SD6-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Dimension",
+        "fr": "Dimension Magique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "If you control a Spellcaster monster: Target 1 monster you control; Tribute that target, then Special Summon 1 Spellcaster monster from your hand, then you can destroy 1 monster on the field.",
+        "fr": "Si vous contrôlez un monstre Magicien : ciblez 1 monstre que vous contrôlez ; Sacrifiez la cible, puis Invoquez Spécialement 1 monstre Magicien depuis votre main, puis vous pouvez détruire 1 monstre sur le Terrain."
+      },
+      "image": {
+        "id": 28553439
+      }
+    },
+    {
+      "id": 25774450,
+      "set_number": "SD6-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Mystic Box",
+        "fr": "Boîte Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls and 1 monster you control; destroy the first target, then give control of the second target to your opponent.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire et 1 monstre que vous contrôlez ; détruisez la première cible, puis donnez le contrôle de la seconde cible à votre adversaire."
+      },
+      "image": {
+        "id": 25774450
+      }
+    },
+    {
+      "id": 58775978,
+      "set_number": "SD6-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Nightmare's Steelcage",
+        "fr": "Cage d'Acier de Cauchemar"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "This card remains on the field for 2 of your opponent's turns. While this card is face-up on the field, no monsters can attack.",
+        "fr": "Cette carte reste sur le Terrain pour 2 tours de votre adversaire. Tant que cette carte est face recto sur le Terrain, aucun monstre ne peut attaquer."
+      },
+      "image": {
+        "id": 58775978
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "SD6-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 38275183,
+      "set_number": "SD6-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Shield Type-8",
+        "fr": "Sort de Bouclier Type 8"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate 1 of these effects.\n● When a Spell Card is activated that targets exactly 1 monster on the field: Negate the activation, and if you do, destroy it.\n● When a Spell Card is activated: Send 1 Spell Card from your hand to the Graveyard; negate the activation, and if you do, destroy it.",
+        "fr": "Activez 1 de ces effets.\n ●Lorsqu'une Carte Magie qui cible exactement 1 monstre sur le Terrain est activée : annulez l'activation, et si vous le faites, détruisez-la.\n ●Lorsqu'une Carte Magie est activée : envoyez 1 Carte Magie depuis votre main au Cimetière ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 38275183
+      }
+    },
+    {
+      "id": 34029630,
+      "set_number": "SD6-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Pitch-Black Power Stone",
+        "fr": "Pierre de Puissance Noirdencre"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by placing 3 Spell Counters on it. Once per turn, during your turn: You can target 1 other face-up card on the field that you can place a Spell Counter on; remove 1 Spell Counter from this card, and if you do, place 1 Spell Counter on that target. When the last Spell Counter(s) is removed from this card, destroy it.",
+        "fr": "Activez cette carte en plaçant 3 Compteurs Magie sur elle. Une fois par tour, durant votre tour : vous pouvez cibler 1 autre carte face recto sur le Terrain sur laquelle vous pouvez placer un Compteur Magie ; retirez 1 Compteur Magie de cette carte, et si vous le faites, placez 1 Compteur Magie sur la cible. Lorsque le ou les derniers Compteurs Magie sont retirés de cette carte, détruisez-la."
+      },
+      "image": {
+        "id": 34029630
+      }
+    },
+    {
+      "id": 49010598,
+      "set_number": "SD6-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Divine Wrath",
+        "fr": "Colère Divine"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster effect is activated: Discard 1 card; negate the activation, and if you do, destroy that monster.",
+        "fr": "Lorsqu'un effet de monstre est activé : défaussez 1 carte ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 49010598
+      }
+    },
+    {
+      "id": 62279055,
+      "set_number": "SD6-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Cylinder",
+        "fr": "Cylindre Magique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, and if you do, inflict damage to your opponent equal to its ATK.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, infligez des dommages à votre adversaire égaux à son ATK."
+      },
+      "image": {
+        "id": 62279055
+      }
+    }
+  ]
+}

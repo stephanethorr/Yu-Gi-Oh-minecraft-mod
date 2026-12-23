@@ -1,0 +1,673 @@
+{
+  "format": 1,
+  "set": "DP2",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 51638941,
+      "set_number": "DP2-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "V-Tiger Jet",
+        "fr": "Tigre Jet V"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "This ace fighter is unbeatable in a dogfight. It combines with other monsters to launch an array of encircling attacks.",
+        "fr": "Ce combattant hors pair est imbattable en combat rapproché. Il s'allie à d'autres monstres pour générer un déploiement d'attaques encerclantes."
+      },
+      "image": {
+        "id": 51638941
+      }
+    },
+    {
+      "id": 12482652,
+      "set_number": "DP2-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama Green",
+        "fr": "Ojama Vert"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "He's one of the Ojama Trio. It's said that he butts in by any means necessary. It's also said that when the three are together, something happens.",
+        "fr": "Un membre du trio Ojama, qui a la réputation de se mêler de tout et par tous les moyens. Il est dit également que lorsque les trois sont réunis, il se passe toujours quelque chose."
+      },
+      "image": {
+        "id": 12482652
+      }
+    },
+    {
+      "id": 42941100,
+      "set_number": "DP2-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama Yellow",
+        "fr": "Ojama Jaune"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "He's one of the Ojama Trio. It's said that he butts in by any means necessary. It's also said that when the three are together, something happens.",
+        "fr": "Un membre du trio Ojama, qui a la réputation de se mêler de tout et par tous les moyens. Il est dit également que lorsque les trois sont réunis, il se passe toujours quelque chose."
+      },
+      "image": {
+        "id": 42941100
+      }
+    },
+    {
+      "id": 79335209,
+      "set_number": "DP2-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama Black",
+        "fr": "Ojama Noir"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 2,
+      "atk": 0,
+      "def": 1000,
+      "text": {
+        "en": "He's one of the Ojama Trio. It's said that he butts in by any means necessary. It's also said that when the three are together, something happens.",
+        "fr": "Un membre du trio Ojama, qui a la réputation de se mêler de tout et par tous les moyens. Il est dit également que lorsque les trois sont réunis, il se passe toujours quelque chose."
+      },
+      "image": {
+        "id": 79335209
+      }
+    },
+    {
+      "id": 62651957,
+      "set_number": "DP2-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "X-Head Cannon",
+        "fr": "Tête de Canon X"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "A monster with a mighty cannon barrel, it is able to integrate its attacks. It attacks in many ways by combining and separating with other monsters.",
+        "fr": "Monstre doté d'un puissant canon, il utilise la technique d'intégration pour mener ses combats. Il attaque la plupart du temps en s'associant ou se dissociant d'autres monstres."
+      },
+      "image": {
+        "id": 62651957
+      }
+    },
+    {
+      "id": 65622692,
+      "set_number": "DP2-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Y-Dragon Head",
+        "fr": "Tête de Dragon Y"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"X-Head Cannon\" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 400 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Tête de Canon X\" que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 400 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 65622692
+      }
+    },
+    {
+      "id": 64500000,
+      "set_number": "DP2-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Z-Metal Tank",
+        "fr": "Tank de Métal Z"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"X-Head Cannon\" or \"Y-Dragon Head\" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 600 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Tête de Canon X\" ou \"Tête de Dragon Y\" que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 600 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 64500000
+      }
+    },
+    {
+      "id": 96300057,
+      "set_number": "DP2-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "W-Wing Catapult",
+        "fr": "Catapulte à Vent W"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1300,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"V-Tiger Jet\" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 400 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Tigre Jet V\" que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place. Le monstre équipé gagne 400 ATK/DEF."
+      },
+      "image": {
+        "id": 96300057
+      }
+    },
+    {
+      "id": 23309606,
+      "set_number": "DP2-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Infernal Incinerator",
+        "fr": "Incinérateur Infernal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "This card can only be Normal Summoned or Set by discarding all other card(s) in your hand and Tributing 1 card you control with 2000 or more ATK. This card gains 200 ATK for each monster your opponent controls. This card loses 500 ATK for each other monster you control.",
+        "fr": "Cette carte ne peut être Invoquée par Invocation Normale ou Posée qu'en défaussant toutes les cartes de votre main au Cimetière, exceptée cette carte, ainsi qu'en sacrifiant 1 monstre avec une ATK de 2000 ou plus de votre Terrain. Augmentez l'ATK de ce monstre de 200 points pour chaque monstre sur le Terrain de votre adversaire. Diminuez l'ATK de ce monstre de 500 points pour chaque monstre sur votre terrain, exceptée cette carte."
+      },
+      "image": {
+        "id": 23309606
+      }
+    },
+    {
+      "id": 980973,
+      "set_number": "DP2-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Dragon LV3",
+        "fr": "Dragon Armé LV3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1200,
+      "def": 900,
+      "text": {
+        "en": "During your Standby Phase: You can send this card to the GY; Special Summon 1 \"Armed Dragon LV5\" from your hand or Deck.",
+        "fr": "Durant votre Standby Phase : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Dragon Armé LV5\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 980973
+      }
+    },
+    {
+      "id": 46384672,
+      "set_number": "DP2-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Dragon LV5",
+        "fr": "Dragon Armé LV5"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2400,
+      "def": 1700,
+      "text": {
+        "en": "You can send 1 monster from your hand to the GY, then target 1 monster your opponent controls with ATK less than or equal to the sent monster's ATK; destroy that target. During the End Phase, if this card destroyed a monster by battle this turn: You can send this card to the GY; Special Summon 1 \"Armed Dragon LV7\" from your hand or Deck.",
+        "fr": "Vous pouvez envoyer 1 monstre depuis votre main au Cimetière, puis ciblez 1 monstre contrôlé par votre adversaire avec une ATK inférieure ou égale à l'ATK du monstre envoyé ; détruisez la cible. Durant la End Phase, si cette carte a détruit un monstre au combat ce tour : vous pouvez envoyer cette carte au Cimetière ; Invoquez Spécialement 1 \"Dragon Armé LV7\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 46384672
+      }
+    },
+    {
+      "id": 73879377,
+      "set_number": "DP2-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Armed Dragon LV7",
+        "fr": "Dragon Armé LV7"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Armed Dragon LV5\". You can send 1 monster from your hand to the GY; destroy all monsters your opponent controls with ATK less than or equal to that sent monster's ATK.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Dragon Armé LV5\". Vous pouvez envoyer 1 monstre depuis votre main au Cimetière ; détruisez tous les monstres contrôlés par votre adversaire avec une ATK inférieure ou égale à l'ATK du monstre envoyé."
+      },
+      "image": {
+        "id": 73879377
+      }
+    },
+    {
+      "id": 59464593,
+      "set_number": "DP2-EN013",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Armed Dragon LV10",
+        "fr": "Dragon Armé LV10"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 10,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"Armed Dragon LV7\". You can send 1 card from your hand to the GY; destroy all face-up monsters your opponent controls.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Dragon Armé LV7\". Vous pouvez envoyer 1 carte depuis votre main au Cimetière ; détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 59464593
+      }
+    },
+    {
+      "id": 91998119,
+      "set_number": "DP2-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "XYZ-Dragon Cannon",
+        "fr": "Canon Dragon-XYZ"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        62651957,
+        65622692,
+        64500000
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "\"X-Head Cannon\" + \"Y-Dragon Head\" + \"Z-Metal Tank\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) Cannot be Special Summoned from the GY. You can discard 1 card, then target 1 card your opponent controls; destroy that target.",
+        "fr": "\"Tête de Canon X\" + \"Tête de Dragon Y\" + \"Tank de Métal Z\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. (N'utilisez pas \"Polymérisation\".) Non Invocable Spécialement depuis le Cimetière. Vous pouvez défausser 1 carte, puis ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 91998119
+      }
+    },
+    {
+      "id": 90140980,
+      "set_number": "DP2-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama King",
+        "fr": "Ojama Roi"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        12482652,
+        42941100,
+        79335209
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 6,
+      "atk": 0,
+      "def": 3000,
+      "text": {
+        "en": "\"Ojama Green\" + \"Ojama Yellow\" + \"Ojama Black\"\nSelect up to 3 of your opponent's Monster Card Zones. The selected zones cannot be used.",
+        "fr": "\"Ojama Vert\" + \"Ojama Jaune\" + \"Ojama Noir\"\nChoisissez max. 3 Zones Monstre inutilisées de votre adversaire. Ces zones ne peuvent pas être utilisées."
+      },
+      "image": {
+        "id": 90140980
+      }
+    },
+    {
+      "id": 58859575,
+      "set_number": "DP2-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "VW-Tiger Catapult",
+        "fr": "Tigre Catapulte VW"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        51638941,
+        96300057
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 6,
+      "atk": 2000,
+      "def": 2100,
+      "text": {
+        "en": "\"V-Tiger Jet\" + \"W-Wing Catapult\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) You can discard 1 card, then target 1 monster your opponent controls; change that target's battle position. (Flip Effects are not activated.)",
+        "fr": "\"Tigre Jet V\" + \"Catapulte à Vent W\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. Vous pouvez défausser 1 carte, puis ciblez 1 monstre contrôlé par votre adversaire ; changez la position de combat de la cible. (Les effets Flip ne sont pas activés.)"
+      },
+      "image": {
+        "id": 58859575
+      }
+    },
+    {
+      "id": 84243274,
+      "set_number": "DP2-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "VWXYZ-Dragon Catapult Cannon",
+        "fr": "Canon Dragon Catapulte VWXYZ"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        58859575,
+        91998119
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 2800,
+      "text": {
+        "en": "\"VW-Tiger Catapult\" + \"XYZ-Dragon Cannon\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) Once per turn: You can target 1 card your opponent controls; banish that target. When this card declares an attack on an opponent's monster: You can target the attack target; change that attack target's battle position. (Flip Effects are not activated.)",
+        "fr": "\"Tigre Catapulte VW\" + \"Canon Dragon-XYZ\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. Une fois par tour : vous pouvez cibler 1 carte contrôlée par votre adversaire ; bannissez la cible. Lorsque cette carte déclare une attaque sur un monstre de l'adversaire : vous pouvez cibler la cible de l'attaque ; changez la position de combat de la cible de l'attaque. (Les effets Flip ne sont pas activés.)"
+      },
+      "image": {
+        "id": 84243274
+      }
+    },
+    {
+      "id": 8251996,
+      "set_number": "DP2-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama Delta Hurricane!!",
+        "fr": "Ouragan Ojama Delta !!"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "You can only activate this card while \"Ojama Green\", \"Ojama Yellow\" and \"Ojama Black\" are face-up on your side of the field. Destroy all cards on your opponent's side of the field.",
+        "fr": "Si vous contrôlez \"Ojama Vert\", \"Ojama Jaune\" et \"Ojama Noir\" : détruisez toutes les cartes contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 8251996
+      }
+    },
+    {
+      "id": 61850482,
+      "set_number": "DP2-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Level Modulation",
+        "fr": "Modulation de Niveau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Your opponent draws 2 cards. Special Summon 1 \"LV\" monster from your Graveyard, ignoring the Summoning conditions. The monster that was Special Summoned by this effect cannot attack, nor activate or apply its effect this turn.",
+        "fr": "Votre adversaire pioche 2 cartes. Faites l'Invocation Spéciale d'1 monstre de votre Cimetière qui inclut \"LV\" dans son nom de carte, sans tenir compte des conditions de l'Invocation. Le monstre qui a été Invoqué par Invocation Spéciale par cet effet ne peut ni attaquer, ni activer ou appliquer ses effets ce tour-ci."
+      },
+      "image": {
+        "id": 61850482
+      }
+    },
+    {
+      "id": 24643836,
+      "set_number": "DP2-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Ojamagic",
+        "fr": "Ojamagic"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If this card is sent from the hand or field to the GY: Add 1 each of \"Ojama Green\", \"Ojama Yellow\" and \"Ojama Black\" from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée depuis la main ou Terrain au Cimetière : ajoutez 1 \"Ojama Vert\", 1 \"Ojama Jaune\" et 1 \"Ojama Noir\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 24643836
+      }
+    },
+    {
+      "id": 98259197,
+      "set_number": "DP2-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Ojamuscle",
+        "fr": "Ojamuscle"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "(This card is always treated as a \"Ojama\" card.)\r\nSelect 1 face-up \"Ojama King\". Destroy all \"Ojama\" monsters on the field, except the selected \"Ojama King\". It gains 1000 ATK for each monster destroyed this way.",
+        "fr": "(Cette carte est toujours traitée comme une carte \"Ojama\".)\nSélectionnez 1 \"Ojama Roi\" face recto sur le Terrain. Détruisez chaque monstre sur le Terrain qui inclut \"Ojama\" dans son nom de carte, excepté l' \"Ojama Roi\" sélectionné. Augmentez l'ATK de l' \"Ojama Roi\" sélectionné de 1000 points pour chaque monstre détruit."
+      },
+      "image": {
+        "id": 98259197
+      }
+    },
+    {
+      "id": 46910446,
+      "set_number": "DP2-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Chthonian Alliance",
+        "fr": "Alliance Chthonienne"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 800 ATK for each other face-up monster on the field that has the same name it does.",
+        "fr": "Augmentez l'ATK du monstre équipé de 800 points pour chaque autre monstre face recto sur le Terrain avec le même nom de carte que le monstre équipé."
+      },
+      "image": {
+        "id": 46910446
+      }
+    },
+    {
+      "id": 90374791,
+      "set_number": "DP2-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Changer",
+        "fr": "Changeur de Bras"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Send 1 Equip Spell Card from your hand to the Graveyard to activate this card. If the equipped monster destroys a monster by battle, the controller of this Equip Card can add 1 monster with ATK equal to or less than the equipped monster from their Graveyard to their hand.",
+        "fr": "Envoyez 1 Carte Magie d'Équipement de votre main au Cimetière pour activer cette carte. Si le monstre équipé détruit un monstre à l'issue d'un combat, le contrôleur de cette Carte d'Équipement peut ajouter 1 monstre avec une ATK inférieure ou égale à celle du monstre équipé de son Cimetière à sa main."
+      },
+      "image": {
+        "id": 90374791
+      }
+    },
+    {
+      "id": 85852291,
+      "set_number": "DP2-EN024",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magical Mallet",
+        "fr": "Maillet Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle any number of cards from your hand into the Deck, then draw that same number of cards.",
+        "fr": "Mélangez un nombre de cartes depuis votre main dans le Deck, puis piochez le même nombre de cartes."
+      },
+      "image": {
+        "id": 85852291
+      }
+    },
+    {
+      "id": 12247206,
+      "set_number": "DP2-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Inferno Reckless Summon",
+        "fr": "Invocation Infernale Téméraire"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When exactly 1 monster with 1500 or less ATK is Special Summoned to your field while your opponent controls a face-up monster: Special Summon as many monsters as possible with the same name as the Summoned monster, from your hand, Deck, and Graveyard, in Attack Position, also your opponent Special Summons as many monsters as possible with the same name as 1 of their face-up monsters, from their hand, Deck, and Graveyard.",
+        "fr": "Lorsqu'exactement 1 monstre avec max. 1500 ATK est Invoqué Spécialement sur votre Terrain tant que votre adversaire contrôle un monstre face recto : Invoquez Spécialement autant de monstres du même nom que le monstre Invoqué que possible depuis votre main, Deck et Cimetière en Position d'Attaque, et aussi, votre adversaire Invoque Spécialement autant de monstres du même nom qu'1 de ses monstres face recto que possible depuis sa main, Deck et Cimetière."
+      },
+      "image": {
+        "id": 12247206
+      }
+    },
+    {
+      "id": 58641905,
+      "set_number": "DP2-EN026",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ring of Defense",
+        "fr": "Anneau de Défense"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a Trap effect that inflicts damage is activated: Make that effect damage 0.",
+        "fr": "Lorsqu'un effet de Piège qui inflige des dommages est activé : faites devenir ces dommages d'effet 0."
+      },
+      "image": {
+        "id": 58641905
+      }
+    },
+    {
+      "id": 29843091,
+      "set_number": "DP2-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Ojama Trio",
+        "fr": "Trio Ojama"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 3 \"Ojama Tokens\" (Beast-Type/LIGHT/Level 2/ATK 0/DEF 1000) to your opponent's field in Defense Position. They cannot be Tributed for a Tribute Summon, and each time 1 is destroyed, its controller takes 300 damage.",
+        "fr": "Invoquez Spécialement 3 \"Jeton Ojama\" (Type Bête/LUMIÈRE/Niveau 2/ATK 0/DEF 1000) sur le Terrain de votre adversaire en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice, et chaque fois qu'1 est détruit, son contrôleur reçoit 300 points de dommages."
+      },
+      "image": {
+        "id": 29843091
+      }
+    },
+    {
+      "id": 18271561,
+      "set_number": "DP2-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Chthonian Blast",
+        "fr": "Explosion Chthonienne"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up monster you control is destroyed and sent to the Graveyard: Destroy the 1 face-up monster on the field that has the lowest ATK (your choice, if tied), and if you do, inflict damage to both players equal to half of that monster's ATK.",
+        "fr": "Lorsqu'un monstre face recto que vous contrôlez est détruit et envoyé au Cimetière : détruisez le monstre face recto sur le Terrain avec la plus faible ATK (en cas d'égalité, vous choisissez), et si vous le faites, infligez des dommages à chaque joueur égaux à la moitié de l'ATK du monstre."
+      },
+      "image": {
+        "id": 18271561
+      }
+    },
+    {
+      "id": 72287557,
+      "set_number": "DP2-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Chthonian Polymer",
+        "fr": "Polymère Chthonien"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent Fusion Summons a Fusion Monster. Tribute 1 monster to take control of that Fusion Monster.",
+        "fr": "Vous ne pouvez activer cette carte que lorsque votre adversaire fait l'Invocation Fusion d'un Monstre de Fusion. Sacrifiez 1 monstre sur votre Terrain pour prendre le contrôle de ce Monstre de Fusion."
+      },
+      "image": {
+        "id": 72287557
+      }
+    },
+    {
+      "id": 84136000,
+      "set_number": "DP2-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Grave of Enkindling",
+        "fr": "La Fin de Enkindling"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You can only activate this card when a monster on your side of the field is destroyed as a result of battle and sent to the Graveyard. You and your opponent each select 1 monster from your respective Graveyards and Special Summon them in Defense Position. Neither monster Special Summoned by this card's effect can change its battle position while it is face-up on the field, except with a card effect.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit au combat et envoyé au Cimetière : chaque joueur cible 1 monstre dans son Cimetière ; chaque joueur Invoque Spécialement son monstre en Position de Défense, mais ces monstres ne peuvent pas changer leur position de combat."
+      },
+      "image": {
+        "id": 84136000
+      }
+    }
+  ]
+}

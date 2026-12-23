@@ -1,0 +1,637 @@
+{
+  "format": 1,
+  "set": "DP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 21844577,
+      "set_number": "DP1-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Avian",
+        "fr": "Avian, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "A winged Elemental HERO who wheels through the sky and manipulates the wind. His signature move, Featherbreak, gives villainy a blow from sky-high.",
+        "fr": "Un HÉROS Élémentaire ailé qui tournoie dans le ciel et manipule les vents. Son attaque spécifique, Fracas de Plume, fait voler l'infamie en morceaux."
+      },
+      "image": {
+        "id": 21844577
+      }
+    },
+    {
+      "id": 58932616,
+      "set_number": "DP1-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Burstinatrix",
+        "fr": "Burstinatrix, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A flame manipulator who was the first Elemental HERO woman. Her Burstfire burns away villainy.",
+        "fr": "Une manipulatrice de flammes qui était la première femme HÉROS Élémentaire. Son Explosion Flamboyante réduit en cendres l'infamie."
+      },
+      "image": {
+        "id": 58932616
+      }
+    },
+    {
+      "id": 84327329,
+      "set_number": "DP1-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Clayman",
+        "fr": "Clayman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "An Elemental HERO with a clay body built-to-last. He'll preserve his Elemental HERO colleagues at any cost.",
+        "fr": "Un HÉROS Élémentaire avec un corps d'argile conçu pour durer. Il protégera ses camarades HÉROS Élémentaires à n'importe quel prix."
+      },
+      "image": {
+        "id": 84327329
+      }
+    },
+    {
+      "id": 20721928,
+      "set_number": "DP1-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Sparkman"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "''An Elemental HERO and a warrior of light who proficiently wields many kinds of armaments. His Static Shockwave cuts off the path of villainy.''"
+      },
+      "image": {
+        "id": 20721928
+      }
+    },
+    {
+      "id": 57116034,
+      "set_number": "DP1-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Winged Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: For the rest of this turn, you take no battle damage."
+      },
+      "image": {
+        "id": 57116034
+      }
+    },
+    {
+      "id": 98585345,
+      "set_number": "DP1-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Winged Kuriboh LV10",
+        "fr": "Kuriboh Ailé LV10"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 10,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Transcendent Wings\". During your opponent's Battle Phase (Quick Effect): You can Tribute this face-up card; destroy as many Attack Position monsters your opponent controls as possible, and if you do, inflict damage to your opponent equal to the combined original ATK of those destroyed monster(s).",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Ailes Transcendantes\". Durant la Battle Phase de votre adversaire (Effet Rapide) : vous pouvez Sacrifier cette carte face recto ; détruisez autant de monstres en Position d'Attaque contrôlés par votre adversaire que possible, et si vous le faites, infligez des dommages à votre adversaire égaux à la somme des ATK d'origine de ces monstres détruits."
+      },
+      "image": {
+        "id": 98585345
+      }
+    },
+    {
+      "id": 6480253,
+      "set_number": "DP1-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Wroughtweiler",
+        "fr": "Wroughtweiller"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Target 1 \"Elemental HERO\" card and 1 \"Polymerization\" in your Graveyard; add both those targets to your hand.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 carte \"HÉROS Élémentaire\" et 1 \"Polymérisation\" dans votre Cimetière ; ajoutez-les à votre main."
+      },
+      "image": {
+        "id": 6480253
+      }
+    },
+    {
+      "id": 33875961,
+      "set_number": "DP1-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Catapulter",
+        "fr": "Catapulteur des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "During your Standby Phase, if this card is in Defense Position, put 1 counter on this card. You can remove from play a number of card(s) in your Graveyard equal to the number of counters on this card to destroy that many Spell or Trap Card(s) on the field. Then remove all counter(s) from this card.",
+        "fr": "Durant votre Standby Phase, si cette carte est en Position de Défense, mettez 1 compteur sur cette carte. Retirez du jeu un nombre de cartes de votre Cimetière égal au nombre de compteurs sur cette carte pour détruire le même nombre de Cartes Magie ou Piège sur le Terrain. Retirez ensuite tous les compteurs de cette carte."
+      },
+      "image": {
+        "id": 33875961
+      }
+    },
+    {
+      "id": 79979666,
+      "set_number": "DP1-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Bubbleman",
+        "fr": "Bubbleman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "If this is the only card in your hand, you can Special Summon it (from your hand). When this card is Summoned: You can draw 2 cards. You must control no other cards and have no cards in your hand to activate and to resolve this effect.",
+        "fr": "Si c'est la seule carte dans votre main, vous pouvez l'Invoquer Spécialement (depuis votre main). Lorsque cette carte est Invoquée : vous pouvez piocher 2 cartes. Vous ne devez contrôler aucune autre carte et n'avoir aucune carte dans votre main pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 79979666
+      }
+    },
+    {
+      "id": 35809262,
+      "set_number": "DP1-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Elemental HERO Flame Wingman",
+        "fr": "Homme-Oiseau de Feu, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        58932616
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Burstinatrix\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 35809262
+      }
+    },
+    {
+      "id": 61204971,
+      "set_number": "DP1-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Thunder Giant",
+        "fr": "Géant du Tonnerre, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        20721928,
+        84327329
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Elemental HERO Sparkman\" + \"Elemental HERO Clayman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. Once per turn: You can discard 1 card to target 1 face-up monster on the field with original ATK less than the ATK of this card; destroy that target.",
+        "fr": "\"Sparkman, HÉROS Élémentaire\" + \"Clayman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre sur le Terrain avec une ATK d'origine inférieure à l'ATK de cette carte ; détruisez la cible."
+      },
+      "image": {
+        "id": 61204971
+      }
+    },
+    {
+      "id": 47737087,
+      "set_number": "DP1-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Rampart Blaster",
+        "fr": "Artilleur du Rempart, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        84327329,
+        58932616
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 2500,
+      "text": {
+        "en": "\"Elemental HERO Clayman\" + \"Elemental HERO Burstinatrix\"\r\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card can attack while in face-up Defense Position, but only if your opponent controls no monsters, and if it does, this card's ATK is halved during damage calculation only.",
+        "fr": "\"Clayman, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Cette carte peut attaquer directement tant qu'elle est en Position de Défense. Si elle le fait, appliquez son ATK pour le calcul des dommages, et son ATK est divisée par deux durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 47737087
+      }
+    },
+    {
+      "id": 81197327,
+      "set_number": "DP1-EN013",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Steam Healer",
+        "fr": "Vapoguérisseur, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        58932616,
+        79979666
+      ],
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 5,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "\"Elemental HERO Burstinatrix\" + \"Elemental HERO Bubbleman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. When this card destroys a monster by battle and sends it to the Graveyard: Gain Life Points equal to the ATK of that destroyed monster in the Graveyard.",
+        "fr": "\"Burstinatrix, HÉROS Élémentaire\" + \"Bubbleman, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Si cette carte détruit un monstre au combat et l'envoie au Cimetière : gagnez des LP égaux à l'ATK d'origine du monstre dans le Cimetière."
+      },
+      "image": {
+        "id": 81197327
+      }
+    },
+    {
+      "id": 24094653,
+      "set_number": "DP1-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Polymerization",
+        "fr": "Polymérisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion."
+      },
+      "image": {
+        "id": 24094653
+      }
+    },
+    {
+      "id": 26902560,
+      "set_number": "DP1-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Fusion Sage",
+        "fr": "Sage Fusion"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 \"Polymerization\" from your Deck to your hand.",
+        "fr": "Ajoutez 1 \"Polymérisation\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 26902560
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "DP1-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 19394153,
+      "set_number": "DP1-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Feather Shot",
+        "fr": "Lancer de Plume"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up \"Elemental HERO Avian\" you control; during this turn, that target can attack a number of times equal to the number of monsters you control when this card resolves, but cannot attack directly, and other monsters you control cannot attack this turn.",
+        "fr": "Sélectionnez 1 \"Avian, HÉROS Élémentaire\" face recto sur votre Terrain pour activer cette carte. Ce tour, la carte sélectionnée peut attaquer autant de fois que le nombre de monstre(s) sur votre Terrain lorsque cette carte se résout. Dans ce cas, elle ne peut pas attaquer directement les Life Points de votre adversaire et vos autres monstres ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 19394153
+      }
+    },
+    {
+      "id": 25573054,
+      "set_number": "DP1-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Transcendent Wings",
+        "fr": "Ailes Transcendantes"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Send 1 face-up or face-down \"Winged Kuriboh\" you control and 2 cards from your hand to the GY; Special Summon 1 \"Winged Kuriboh LV10\" from your hand or Deck.",
+        "fr": "Envoyez 1 \"Kuriboh Ailé\" face recto ou face verso que vous contrôlez et 2 cartes depuis votre main au Cimetière ; Invoquez Spécialement 1 \"Kuriboh Ailé LV10\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 25573054
+      }
+    },
+    {
+      "id": 61968753,
+      "set_number": "DP1-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Bubble Shuffle",
+        "fr": "Réorganisation des Bulles"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up Attack Position \"Elemental HERO Bubbleman\" you control and 1 face-up Attack Position monster your opponent controls; change both those targets to Defense Position, then Tribute that \"Elemental HERO Bubbleman\", then Special Summon 1 \"Elemental HERO\" monster from your hand.",
+        "fr": "Vous ne pouvez activer cette carte que lorsqu'il y a un \"Bubbleman, HÉROS Élémentaire\" face recto sur le Terrain. Changez 1 \"Bubbleman, HÉROS Élémentaire\" sur votre Terrain en Position d'Attaque face recto et un 1 monstre sur le Terrain de votre adversaire en Position d'Attaque face recto, en Position de Défense. Sacrifiez le \"Bubbleman, HÉROS Élémentaire\" qui a été changé en Position de Défense et faites l'Invocation Spéciale d'1 monstre depuis votre main qui inclut \"HÉROS Élémentaire\" dans son nom de carte."
+      },
+      "image": {
+        "id": 61968753
+      }
+    },
+    {
+      "id": 97362768,
+      "set_number": "DP1-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Spark Blaster",
+        "fr": "Canon Spark"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to \"Elemental HERO Sparkman\". During your Main Phase: You can target 1 face-up monster; change the battle position of that target. After you use this effect 3 times, destroy this card.",
+        "fr": "Vous ne pouvez équiper cette carte qu'à 1 \"Sparkman, HÉROS Élémentaire\". Durant la Main Phase de votre tour, vous pouvez changer la position de combat d'1 monstre face recto. Après avoir utilisé cet effet 3 fois, détruisez cette carte."
+      },
+      "image": {
+        "id": 97362768
+      }
+    },
+    {
+      "id": 63035430,
+      "set_number": "DP1-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Skyscraper",
+        "fr": "Gratte-Ciel"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If an \"Elemental HERO\" monster attacks a monster that has a higher ATK, the attacking monster gains 1000 ATK during damage calculation only.",
+        "fr": "Si un monstre \"HÉROS Élémentaire\" attaque un monstre qui a une ATK supérieure, le monstre attaquant gagne 1000 ATK durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 63035430
+      }
+    },
+    {
+      "id": 27191436,
+      "set_number": "DP1-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Burst Return",
+        "fr": "Retour Explosif"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a face-up \"Elemental HERO Burstinatrix\": Return all face-up \"Elemental HERO\" monsters on the field to the hand, except \"Elemental HERO Burstinatrix\".",
+        "fr": "Vous ne pouvez activer cette carte tant qu'il y a une \"Burstinatrix, HÉROS Élémentaire\" face recto sur votre Terrain. Renvoyez dans la main de leur propriétaire tous les monstres sur le Terrain qui incluent \"HÉROS Élémentaire\" dans leur nom de carte, exceptée \"Burstinatrix, HÉROS Élémentaire\"."
+      },
+      "image": {
+        "id": 27191436
+      }
+    },
+    {
+      "id": 53586134,
+      "set_number": "DP1-EN023",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Bubble Blaster",
+        "fr": "Blaster à Bulle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "You can only equip this card to \"Elemental Hero Bubbleman\". Increase the ATK of the equipped monster by 800 points. If the equipped monster would be destroyed as a result of battle, destroy this card instead, and make the Battle Damage to the controller of the equipped monster 0.",
+        "fr": "Vous ne pouvez équiper cette carte qu'à \"Bubbleman, HÉROS Élémentaire\". Augmentez l'ATK du monstre équipé de 800 points. Si le monstre équipé devait être détruit à l'issue d'un combat, détruisez cette carte à la place, et les dommages de combat infligés au contrôleur du monstre équipé sont de 0."
+      },
+      "image": {
+        "id": 53586134
+      }
+    },
+    {
+      "id": 80075749,
+      "set_number": "DP1-EN024",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Bubble Illusion",
+        "fr": "Simulacre de Bulle"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "You can only activate this card while there is a face-up \"Elemental Hero Bubbleman\" on your side of the field. During this turn, you can activate 1 Trap Card from your hand.",
+        "fr": "Vous ne pouvez activer cette carte tant qu'il y a un \"Bubbleman, HÉROS Élémentaire\" face recto sur votre Terrain. Durant ce tour, vous pouvez activer 1 Carte Piège depuis votre main."
+      },
+      "image": {
+        "id": 80075749
+      }
+    },
+    {
+      "id": 21597117,
+      "set_number": "DP1-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "A Hero Emerges",
+        "fr": "Un Héros Surgit"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Your opponent chooses 1 random card from your hand, then if it is a monster that can be Special Summoned, Special Summon it. Otherwise, send it to the Graveyard.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : votre adversaire choisit 1 carte au hasard depuis votre main, puis si c'est un monstre qui peut être Invoqué Spécialement, Invoquez-le Spécialement. Sinon, envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 21597117
+      }
+    },
+    {
+      "id": 43250041,
+      "set_number": "DP1-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Draining Shield",
+        "fr": "Bouclier Drainant"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate that attack, and if you do, gain LP equal to that target's ATK.",
+        "fr": "Si un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, gagnez des LP égaux à l'ATK de la cible."
+      },
+      "image": {
+        "id": 43250041
+      }
+    },
+    {
+      "id": 14315573,
+      "set_number": "DP1-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Negate Attack",
+        "fr": "Annulation d'Attaque"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, then end the Battle Phase.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, puis terminez la Battle Phase."
+      },
+      "image": {
+        "id": 14315573
+      }
+    },
+    {
+      "id": 22020907,
+      "set_number": "DP1-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Hero Signal",
+        "fr": "Signal du Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster you control is destroyed by battle and sent to the Graveyard: Special Summon 1 Level 4 or lower \"Elemental HERO\" monster from your hand or Deck.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit au combat et envoyé au Cimetière : Invoquez Spécialement 1 monstre \"HÉROS Élémentaire\" de max. Niveau 4 depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 22020907
+      }
+    },
+    {
+      "id": 71060915,
+      "set_number": "DP1-EN029",
+      "rarity": "rare",
+      "name": {
+        "en": "Feather Wind",
+        "fr": "Vent Duveteux"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card is activated while you control a face-up \"Elemental HERO Avian\": Negate the activation and destroy it.",
+        "fr": "Vous ne pouvez activer cette carte que s'il y a un \"Avian, HÉROS Élémentaire\" face recto sur votre Terrain. Annulez l'activation d'une Carte Magie ou Piège et détruisez-la."
+      },
+      "image": {
+        "id": 71060915
+      }
+    },
+    {
+      "id": 22479888,
+      "set_number": "DP1-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Clay Charge",
+        "fr": "Charge d'Argile"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an \"Elemental HERO Clayman\" you control is targeted for an attack (even if it is face-down, but reveal it to your opponent in that case): Destroy the attacking monster and that \"Elemental HERO Clayman\", and inflict 800 damage to your opponent.",
+        "fr": "Vous ne pouvez activer cette carte que lorsqu'un \"Clayman, HÉROS Élémentaire\" sur votre Terrain est sélectionné comme cible d'une attaque. (S'il est face verso, prenez-le et révélez la carte à votre adversaire.) Détruisez le monstre attaquant et le \"Clayman, HÉROS Élémentaire\" sélectionné pour infliger 800 points de dommages aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 22479888
+      }
+    }
+  ]
+}
