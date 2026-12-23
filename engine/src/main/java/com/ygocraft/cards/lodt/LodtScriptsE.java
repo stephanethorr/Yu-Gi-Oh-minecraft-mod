@@ -117,17 +117,10 @@ final class LodtScriptsE {
                                 ctx.tribute(ctx.select("ygocraft.select.tribute", others, 1, 1).getFirst());
                             else ctx.inflictDamage(ctx.controller(), 1000);
                         }).build()));
-        // Dark Valkyria : Gemini (Normal jusqu'à sa ré-Invocation) ; 1 Compteur Magie, +300 chacun, 1 retiré détruit 1 monstre.
+        // Dark Valkyria : Gemini (mécanique du moteur) ; 1 Compteur Magie, +300 chacun, 1 retiré détruit 1 monstre.
         add(r, SimpleScript.of(83269557L,
-                EffectDefinition.builder("gemini", IGNITION)
-                        .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "gemini") == 0 && !me(ctx).normalSummonUsed())
-                        .resolve(ctx -> {
-                            if (!up(ctx.source()) || me(ctx).normalSummonUsed()) return;
-                            ctx.useNormalSummon();
-                            ctx.setCardCounter(ctx.source(), "gemini", 1);
-                        }).build(),
                 EffectDefinition.builder("counter", IGNITION)
-                        .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "gemini") > 0 && !ctx.usedWhileFaceUp("counter"))
+                        .condition(ctx -> up(ctx.source()) && !ctx.usedWhileFaceUp("counter"))
                         .resolve(ctx -> {
                             if (!up(ctx.source())) return;
                             ctx.markUsedWhileFaceUp("counter");
@@ -135,7 +128,7 @@ final class LodtScriptsE {
                         }).build(),
                 EffectDefinition.builder("boost", CONTINUOUS).scalingAura(Filters.self(), ctx -> 300 * ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER), ctx -> 0).build(),
                 EffectDefinition.builder("zap", IGNITION).destroysTargets()
-                        .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), "gemini") > 0 && ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER) > 0)
+                        .condition(ctx -> up(ctx.source()) && ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER) > 0)
                         .cost(Cost.of(ctx -> ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER) > 0,
                                 ctx -> ctx.setCardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER, ctx.cardCounter(ctx.source(), com.ygocraft.cards.mfc.MfcScripts.SPELL_COUNTER) - 1)))
                         .target(Targeting.exactly(1, Filters.monsterOnField()))

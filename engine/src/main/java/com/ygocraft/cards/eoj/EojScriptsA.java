@@ -91,7 +91,7 @@ final class EojScriptsA {
         return (int) ctx.state().allCards().stream().filter(c -> faceUpOnField(c) && c.controller() == ctx.controller() && Filters.isArchetype(c, EHERO)).count();
     }
 
-    private static boolean normalHero(CardInstance c) { return c.data.isNormalMonster() && Filters.isArchetype(c, EHERO); }
+    private static boolean normalHero(CardInstance c) { return c.isNormalMonster() && Filters.isArchetype(c, EHERO); }
 
     private static final List<String> HERO_SPELLS = List.of("H - Heated Heart", "E - Emergency Call", "R - Righteous Justice", "O - Oversoul");
 

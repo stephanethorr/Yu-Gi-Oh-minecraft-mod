@@ -1,4 +1,4 @@
-# Liste conseillée — jusqu'à Light of Destruction (LOB → FOTB, puis LODT)
+# Liste conseillée — jusqu'à Light of Destruction (LOB → TAEV, puis LODT)
 
 Liste refaite à la fin de chaque extension terminée (dernière relecture : LODT). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
@@ -33,6 +33,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Butterfly Dagger - Elma (DCR) | Avec Gearfried the Iron Knight, elle revient en main à chaque fois ; avec Royal Magical Library, on pioche tout son Deck en un tour (vérifié dans le moteur), donc Exodia. Un seul exemplaire suffit. |
 | Cyber-Stein (SJC) | 5000 LP pour n'importe quelle Fusion sans Matériel ; avec les LP ainsi perdus, Megamorph double son ATK d'origine : victoire en une attaque. |
 | Tyler the Great Warrior (TYL) | Jamais autorisée en vrai : exemplaire unique offert par Make-A-Wish (CLAUDE.md, règle 19). |
+| Chimaera, the Master of Beasts (WCPS07) | Carte de prix du World Championship 2007, donnée à une personne : jamais jouable en tournoi (règle 19). |
+| Emperor of Lightning (WCPS07) | Même raison. |
+| Get Your Game On! (WCPS07) | Son texte la réserve aux joueurs présents au World Championship 2007 (règle 19). |
 
 ## Limitées (1 exemplaire)
 
@@ -154,6 +157,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Force of the Breaker (FOTB)** : rien à limiter. À surveiller : Eradicator Epidemic Virus (demande un monstre TÉNÈBRES de 2500 ATK
   ou plus), Raiza the Storm Monarch (un Sacrifice), les Crystal Beast et les Volcanic.
+
+- **Tactical Evolution (TAEV)** : rien à limiter. À surveiller : Rainbow Dragon (7 « Crystal Beast » différents), Vennominaga
+  (victoire aux Compteurs, mais deux cartes à réunir), les monstres Gemini avec Gemini Summoner, Zombie Master.
 
 - **Light of Destruction (LODT)**, sauf Judgment Dragon (limitée) et Honest (semi-limitée) : à surveiller, les envois du Deck des
   Lightsworn (Lumina, Solar Recharge) et Summon Limit / Deck Lockdown, qui bloquent mais ne durent pas.

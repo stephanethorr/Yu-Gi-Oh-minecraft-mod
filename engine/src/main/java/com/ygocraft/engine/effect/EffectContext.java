@@ -15,6 +15,7 @@ import java.util.List;
 public interface EffectContext {
     /** Compteur A des « Alien » : {@link #setCardCounter} ; le moteur applique lui-même la perte d'ATK / DEF au calcul des dommages. */
     String A_COUNTER = "shown_a_counter";
+    String VENOM_COUNTER = "shown_venom";
 
     DuelState state();
     CardInstance source();
@@ -313,10 +314,21 @@ public interface EffectContext {
     /** Évalue {@code s} en comptant {@link #borrowedTribute()} parmi vos monstres. */
     <T> T countingBorrowedTribute(java.util.function.Supplier<T> s);
 
+    /** « You can conduct 2 Normal Summons/Sets this turn » (Double Summon) : non cumulable. */
+    void allowSecondNormalSummon();
+    /** Vos Gemini face recto que vous pourriez Invoquer Normalement une 2e fois par un effet. */
+    List<CardInstance> geminiSummonableNow();
+    /** 2e Invocation Normale d'un Gemini par un effet (hors de la limite d'une par tour). */
+    void summonGemini(CardInstance c);
+    /** Le Gemini devient un Monstre à Effet sans être Invoqué (Blazewing Butterfly). */
+    void unlockGemini(CardInstance c);
+
     /** Monstres de votre main que vous pourriez Invoquer Normalement ou Poser maintenant, sans compter la limite d'un par tour. */
     List<CardInstance> normalSummonableNow();
     /** « Immediately after this effect resolves, Normal Summon/Set 1 monster » : choix (monstre, face, Sacrifices) puis Invocation ; à appeler avant toute mutation. */
-    boolean normalSummonNow();
+    default boolean normalSummonNow() { return normalSummonNow(c -> true); }
+    /** Comme {@link #normalSummonNow()}, parmi les monstres de la main acceptés par {@code which} (Gemini Summoner). */
+    boolean normalSummonNow(java.util.function.Predicate<CardInstance> which);
     /** Monstres de votre main qui demandent {@code tributes} Sacrifices et que vous pourriez Invoquer / Poser maintenant sans Sacrifice. */
     List<CardInstance> normalSummonableWithoutTributes(int tributes);
     /** Choix parmi {@link #normalSummonableWithoutTributes} puis Invocation / Pose Normale du tour ; à appeler avant toute mutation (Mausoleum of the Emperor). */
@@ -356,6 +368,8 @@ public interface EffectContext {
      * Invocation Rituelle de {@code ritual} (dans la main du contrôleur) en sacrifiant {@code tributes} (main ou terrain),
      * dont le total des Niveaux doit être au moins (ou exactement, si {@code exactLevels}) son Niveau.
      */
+    /** {@code tribute} peut-il payer seul tout le Rituel de {@code ritual} (Ritual Raven) ? */
+    boolean ritualAlone(CardInstance tribute, CardInstance ritual);
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
 
     /** Nombre d'unités de matériel attachées à un monstre Xyz. */
@@ -446,6 +460,8 @@ public interface EffectContext {
      * L'attaque en cours est remplacée par un combat entre ces deux monstres (Damage Step normale, sans déclaration ni
      * rejeu), puis la Battle Phase se termine (Super Junior Confrontation). @return false si ce combat est impossible
      */
+    /** Échange le contrôle de l'attaquant et de sa cible jusqu'à la End Phase ; le combat a lieu quand même (Mirror Gate). */
+    boolean swapForThisBattle(CardInstance attacker, CardInstance target);
     boolean battleInsteadThenEndBattlePhase(CardInstance attacker, CardInstance target);
 
     /**
@@ -734,6 +750,8 @@ public interface EffectContext {
      * Restriction flottante jusqu'à la fin de CE tour, même si la carte source quitte le Terrain (A Feint Plan : « this
      * turn »). Le filtre est évalué avec cette carte source et ce contrôleur.
      */
+    /** Ce tour, {@code player} ne subit aucun dommage d'effet (Cocoon Veil, pour les deux joueurs). */
+    void preventEffectDamageThisTurn(int player);
     void restrictThisTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected);
 
     /** « The Level of that monster becomes N until the end of this turn » (Level Conversion Lab) : en main et une fois Invoqué. */
@@ -849,9 +867,6 @@ public interface EffectContext {
 
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);
-
-    /** Consomme l'Invocation Normale du tour (Gemini ré-Invoqué). */
-    void useNormalSummon();
 
     /** Cette carte du Cimetière a été détruite ce tour par SA PROPRE règle (les « Cloudian » en Défense). */
     boolean destroyedByOwnRuleThisTurn(CardInstance c);

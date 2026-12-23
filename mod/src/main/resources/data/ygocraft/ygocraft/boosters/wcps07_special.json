@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship 2007 prize cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WCPS07"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 501000006
+}

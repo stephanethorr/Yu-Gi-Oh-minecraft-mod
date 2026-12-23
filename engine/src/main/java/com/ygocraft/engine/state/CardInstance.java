@@ -40,6 +40,7 @@ public final class CardInstance {
     private Integer equippedToUid;
     private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
     private int incarnation;
+    private boolean geminiUnlocked;       // Gemini Invoqué Normalement une 2e fois : perdu en quittant le Terrain ou face verso
     final List<CardInstance> overlay = new ArrayList<>();   // unités de matériel Xyz attachées à cette carte
 
     /** 2v2 : siège (0 ou 1) du Duelliste propriétaire dans son camp — sa main / son Deck ; toujours 0 en 1v1. */
@@ -88,6 +89,15 @@ public final class CardInstance {
      * l'incarnation a changé entre l'activation et la résolution n'est plus la même carte (l'effet ne l'affecte pas).
      */
     public int incarnation() { return incarnation; }
+    public boolean isGemini() { return data.isMonster() && data.monster().has(com.ygocraft.engine.card.MonsterAbility.GEMINI); }
+    public boolean geminiUnlocked() { return geminiUnlocked; }
+    public void unlockGemini() { geminiUnlocked = true; }
+    /** Gemini « traité comme un Monstre Normal » : au Cimetière, ou face recto sur le Terrain sans 2e Invocation. */
+    public boolean isDormantGemini() {
+        return isGemini() && (zone == ZoneType.GRAVEYARD || zone == ZoneType.MONSTER_ZONE && !geminiUnlocked);
+    }
+    /** Monstre Normal là où la carte se trouve (imprimé, ou Gemini endormi). */
+    public boolean isNormalMonster() { return data.isNormalMonster() || isDormantGemini(); }
     /** Unités de matériel Xyz attachées (vide pour les autres cartes). */
     public List<CardInstance> overlayUnits() { return List.copyOf(overlay); }
 
@@ -115,6 +125,7 @@ public final class CardInstance {
     public void setPosition(BattlePosition p) {
         if (position != null && position.isFaceUp() && p != null && !p.isFaceUp()) {   // remise face verso : nouvelle carte
             incarnation++;
+            geminiUnlocked = false;
             originalAtk.clear();
             originalDef.clear();
             nameOverride = null;
@@ -147,7 +158,7 @@ public final class CardInstance {
     void place(ZoneType zone, int controller, int sequence) {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) { data = printed; copying = false; }
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
-        if (this.zone != zone) { incarnation++; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
+        if (this.zone != zone) { incarnation++; geminiUnlocked = false; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;

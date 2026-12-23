@@ -36,7 +36,7 @@ final class StonScriptsD {
     private StonScriptsD() {}
 
     private static List<CardInstance> bigNormals(EffectContext ctx) {
-        return summonable(ctx, me(ctx).hand(), c -> c.data.isNormalMonster() && c.data.monster().level() >= 5);
+        return summonable(ctx, me(ctx).hand(), c -> c.isNormalMonster() && c.data.monster().level() >= 5);
     }
 
     private static boolean fusion(CardInstance c) { return c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION; }
@@ -141,7 +141,7 @@ final class StonScriptsD {
         add(r, SimpleScript.of(35539880L, act().specialSummons()                                   // Birthright
                         .condition(ctx -> me(ctx).freeMonsterZone() >= 0)
                         .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller()
-                                && c.data.isNormalMonster() && ctx.canBeSpecialSummoned(c)))
+                                && c.isNormalMonster() && ctx.canBeSpecialSummoned(c)))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (ctx.isStillValidTarget(t) && up(ctx.source()) && ctx.specialSummon(t, ctx.controller(), BattlePosition.FACE_UP_ATTACK))

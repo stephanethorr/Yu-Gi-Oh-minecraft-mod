@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PP01",
+  "name": {
+    "en": "Premium Pack (TCG)"
+  },
+  "release_date": "2007-07-26",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 15,
+  "cards": "ygocraft:cards/pp01.json",
+  "boosters": [
+    "ygocraft:pp01_special"
+  ],
+  "cover_card": 30208479
+}

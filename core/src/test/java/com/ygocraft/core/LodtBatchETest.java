@@ -91,7 +91,7 @@ class LodtBatchETest {
         CardInstance v = d.monster("Dark Valkyria", 0), foe = d.monster("Summoned Skull", 1);
         d.advanceTo(3, Phase.MAIN1);
         assertFalse(d.offer(0, v, "counter").isPresent());
-        d.activate(0, v, "gemini");
+        d.ok(0, new Action.NormalSummon(v.uid, List.of(), Action.ANY_ZONE));
         d.settle();
         d.activate(0, v, "counter");
         d.settle();
