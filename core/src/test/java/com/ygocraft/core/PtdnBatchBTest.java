@@ -408,4 +408,13 @@ class PtdnBatchBTest {
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, trap));
     }
+
+    @Test
+    void rainbowNeosFusesNeosWithAnUltimateCrystal() {
+        var rainbow = RealDuel.card("Rainbow Neos");
+        var neos = RealDuel.card("Elemental HERO Neos");
+        assertTrue(com.ygocraft.engine.summon.MaterialRules.fusion(rainbow, List.of(neos, RealDuel.card("Rainbow Dark Dragon"))));
+        assertTrue(com.ygocraft.engine.summon.MaterialRules.fusion(rainbow, List.of(neos, RealDuel.card("Rainbow Dragon"))));
+        assertFalse(com.ygocraft.engine.summon.MaterialRules.fusion(rainbow, List.of(neos, RealDuel.card("Mystical Elf"))));
+    }
 }

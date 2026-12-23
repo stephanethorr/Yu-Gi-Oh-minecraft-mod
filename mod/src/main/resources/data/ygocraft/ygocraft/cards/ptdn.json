@@ -1056,7 +1056,7 @@
       "kind": "monster",
       "frame": "fusion",
       "materials": [
-        89943723,
+        89943724,
         54959865,
         17955766
       ],
@@ -1084,6 +1084,9 @@
       },
       "kind": "monster",
       "frame": "fusion",
+      "materials": [
+        89943724
+      ],
       "abilities": [],
       "attribute": "LIGHT",
       "race": "warrior",

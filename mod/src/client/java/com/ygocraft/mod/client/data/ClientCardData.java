@@ -285,6 +285,12 @@ public final class ClientCardData {
         token(24874631L, "Metal Fiend Token", "Jeton Démon Métallique", "DARK", "fiend", 1, 0, 0);
         token(75732623L, "Grinder Token", "Jeton Broyeur", "DARK", "fiend", 1, 0, 0);
         token(12958920L, "Skyblaster Token", "Jeton Artificier Céleste", "DARK", "fiend", 4, 500, 500);
+        token(31986289L, "Regenerating Rose Token", "Jeton Rose Régénératrice", "DARK", "plant", 3, 1200, 1200);
+        token(49808197L, "Metabo Token", "Jeton Métabo", "DARK", "fiend", 1, 0, 0);
+        token(14089429L, "Thunder Option Token", "Jeton Option Tonnerre", "LIGHT", "machine", 4, 1500, 1500);
+        token(60406592L, "Sinister Seed Token", "Jeton Graine Sinistre", "DARK", "plant", 1, 100, 100);
+        token(75524093L, "Evil Token", "Jeton Maléfique", "DARK", "fiend", 7, 2500, 2500);
+        token(46173680L, "Doomsday Token", "Jeton Apocalypse", "DARK", "fiend", 1, 0, 0);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */
