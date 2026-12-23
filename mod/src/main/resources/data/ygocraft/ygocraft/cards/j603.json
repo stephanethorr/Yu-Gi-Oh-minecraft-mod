@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J603",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 24857466,
+      "set_number": "JUMP-EN023",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Van'Dalgyon the Dark Dragon Lord",
+        "fr": "Van'Dalgyon le Seigneur du Dragon des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2800,
+      "def": 2500,
+      "text": {
+        "en": "If you negate the activation of an opponent's Spell/Trap Card(s), or opponent's monster effect(s), with a Counter Trap Card (except during the Damage Step): You can Special Summon this card from your hand. If Summoned this way, activate these effects and resolve in sequence, depending on the type of card(s) negated by that Counter Trap:\n● Spell: Inflict 1500 damage to your opponent.\n● Trap: Target 1 card your opponent controls; destroy that target.\n● Monster: Target 1 monster in your Graveyard; Special Summon it.",
+        "fr": "Si vous annulez l'activation d'une ou plusieurs Cartes Magie/Piège de votre adversaire ou un ou plusieurs effets de monstre de votre adversaire, avec une Carte Contre-Piège (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main. Si elle est Invoquée de cette façon, activez ces effets et résolvez dans l'ordre, selon le type des cartes annulées par le Contre-Piège :\n●Magie : Infligez 1500 points de dommages à votre adversaire.\n●Piège : Ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible.\n●Monstre : Ciblez 1 monstre dans votre Cimetière ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 24857466
+      }
+    }
+  ]
+}

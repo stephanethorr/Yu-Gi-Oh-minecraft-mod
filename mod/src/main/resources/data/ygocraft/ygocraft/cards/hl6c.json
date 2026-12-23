@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL6C",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 7572887,
+      "set_number": "HL06-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "D.D. Warrior Lady",
+        "fr": "Dame Guerrière D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "After damage calculation, when this card battles an opponent's monster: You can banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte combat un monstre de l'adversaire : vous pouvez bannir le monstre, et aussi, bannissez cette carte."
+      },
+      "image": {
+        "id": 7572887
+      }
+    }
+  ]
+}

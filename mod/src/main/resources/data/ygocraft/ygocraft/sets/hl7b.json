@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL7B",
+  "name": {
+    "en": "Hobby League 7 participation card B"
+  },
+  "release_date": "2008-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl7b.json",
+  "boosters": [
+    "ygocraft:hl7b_special"
+  ],
+  "cover_card": 80344569
+}

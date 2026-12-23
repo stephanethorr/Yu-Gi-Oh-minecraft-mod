@@ -216,6 +216,12 @@ public final class ClientCardData {
              "race":"","level":0,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Physical Double\\".","fr":"Invoqué Spécialement par l'effet de la carte « Clone Éphémère »."}}""";
 
+    /** Clone Token (Cloning) : valeurs envoyées par le serveur, comme Mirage Token. */
+    private static final String CLONE_TOKEN = """
+            {"id":86871615,"name":{"en":"Clone Token","fr":"Jeton Clone"},"kind":"monster","frame":"normal","attribute":"",
+             "race":"","level":0,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Physical Double\\".","fr":"Invoqué Spécialement par l'effet de la carte « Clone Éphémère »."}}""";
+
     /** Option Token (Victory Viper XX03) : valeurs envoyées par le serveur, comme Mirage Token. */
     private static final String OPTION_TOKEN = """
             {"id":93130022,"name":{"en":"Option Token","fr":"Jeton Option"},"kind":"monster","frame":"normal","attribute":"",
@@ -253,6 +259,7 @@ public final class ClientCardData {
         raw.put(93224849L, com.google.gson.JsonParser.parseString(MARTYR_TOKEN).getAsJsonObject());
         raw.put(91512836L, com.google.gson.JsonParser.parseString(INSECT_TOKEN).getAsJsonObject());
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
+        raw.put(86871615L, com.google.gson.JsonParser.parseString(CLONE_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
@@ -275,6 +282,9 @@ public final class ClientCardData {
         token(22493812L, "Army Ant Token", "Jeton Fourmi Soldat", "EARTH", "insect", 4, 500, 1200);
         token(86801872L, "Poisonous Snake Token", "Jeton Serpent Venimeux", "EARTH", "reptile", 3, 1200, 1200);
         token(65810490L, "Wicked Token", "Jeton Malveillant", "DARK", "fiend", 4, 1000, 1000);
+        token(24874631L, "Metal Fiend Token", "Jeton Démon Métallique", "DARK", "fiend", 1, 0, 0);
+        token(75732623L, "Grinder Token", "Jeton Broyeur", "DARK", "fiend", 1, 0, 0);
+        token(12958920L, "Skyblaster Token", "Jeton Artificier Céleste", "DARK", "fiend", 4, 500, 500);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */

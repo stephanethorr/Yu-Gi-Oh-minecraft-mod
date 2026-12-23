@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J601",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 62180201,
+      "set_number": "JUMP-EN018",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Wicked Dreadroot",
+        "fr": "Deadroot le Démon de l'Enfer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card cannot be Normal Summoned or Set except by Tributing 3 monsters. Halve the ATK and DEF of all monsters on the field, except this card.",
+        "fr": "Non Invocable Spécialement. Uniquement Invocable/Posable Normalement en Sacrifiant 3 monstres. L'ATK/DEF de tous les autres monstres sur le Terrain sont divisées par deux."
+      },
+      "image": {
+        "id": 62180201
+      }
+    }
+  ]
+}

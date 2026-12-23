@@ -1,0 +1,523 @@
+{
+  "format": 1,
+  "set": "DP07",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 32710364,
+      "set_number": "DP07-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Ruby Carbuncle",
+        "fr": "Bête Cristalline : Escarboucle de Rubis"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "When this card is Special Summoned: You can Special Summon as many \"Crystal Beast\" Monster Cards as possible from your Spell & Trap Zones. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement : vous pouvez Invoquer Spécialement autant de Cartes Monstre \"Bête Cristalline\" que possible depuis vos Zones Magie & Piège. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 32710364
+      }
+    },
+    {
+      "id": 32933942,
+      "set_number": "DP07-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Crystal Beast Amethyst Cat",
+        "fr": "Bête Cristalline : Chat d'Améthyste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "This card can attack your opponent directly, but when it uses this effect, any Battle Damage it inflicts to your opponent is halved. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Cette carte peut attaquer directement votre adversaire, mais lorsqu'elle utilise cet effet, les dommages de combat qu'elle inflige à votre adversaire sont divisés par deux. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 32933942
+      }
+    },
+    {
+      "id": 68215963,
+      "set_number": "DP07-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Emerald Tortoise",
+        "fr": "Bête Cristalline : Tortue d'Émeraude"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 600,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn: You can target 1 monster you control that attacked this turn; change that target to Defense Position. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre que vous contrôlez qui a attaqué ce tour ; changez la cible en Position de Défense. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 68215963
+      }
+    },
+    {
+      "id": 95600067,
+      "set_number": "DP07-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Crystal Beast Topaz Tiger",
+        "fr": "Bête Cristalline : Tigre de Topaze"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks an opponent's monster, it gains 400 ATK during the Damage Step only. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Si cette carte attaque un monstre de l'adversaire, elle gagne 400 ATK durant la Damage Step uniquement. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 95600067
+      }
+    },
+    {
+      "id": 69937550,
+      "set_number": "DP07-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Amber Mammoth",
+        "fr": "Bête Cristalline : Mammouth d'Ambre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "When another face-up \"Crystal Beast\" monster you control is targeted for an attack: You can make this card the attack target instead. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Lorsqu'un autre monstre \"Bête Cristalline\" que vous contrôlez est ciblé par une attaque : vous pouvez transférer la cible de l'attaque sur cette carte. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 69937550
+      }
+    },
+    {
+      "id": 21698716,
+      "set_number": "DP07-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beast Cobalt Eagle",
+        "fr": "Bête Cristalline : Aigle de Cobalt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up \"Crystal Beast\" card you control; return that target to the top of the Deck. If this face-up card is destroyed while it is in a Monster Card Zone, you can place it face-up in your Spell & Trap Card Zone as a Continuous Spell Card, instead of sending it to the Graveyard.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 carte \"Bête Cristalline\" que vous contrôlez ; placez la cible au-dessus du Deck. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 21698716
+      }
+    },
+    {
+      "id": 12958919,
+      "set_number": "DP07-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Phantom Skyblaster",
+        "fr": "Chasse-Ciel Fantôme"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1100,
+      "def": 800,
+      "text": {
+        "en": "When this card is Normal or Flip Summoned: You can Special Summon any number of \"Skyblaster Tokens\" (Fiend/DARK/Level 4/ATK 500/DEF 500), up to the number of monsters you control. Once per turn, during your Standby Phase: You can inflict 300 damage to your opponent for each \"Skyblaster\" monster you control. \"Skyblaster\" monsters you control cannot declare an attack during the turn you activate this effect.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou par Flip : vous pouvez Invoquer Spécialement un nombre de votre choix de \"Jeton Chasse-Ciel\" (Démon/TÉNÈBRES/Niveau 4/ATK 500/DEF 500), inférieur ou égal au nombre de monstres que vous contrôlez. Une fois par tour, durant votre Standby Phase : vous pouvez infliger 300 points de dommages à votre adversaire pour chaque monstre \"Chasse-Ciel\" que vous contrôlez. Les monstres \"Chasse-Ciel\" que vous contrôlez ne peuvent pas déclarer d'attaque durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 12958919
+      }
+    },
+    {
+      "id": 48343627,
+      "set_number": "DP07-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Grave Squirmer",
+        "fr": "Faufilleur du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the Graveyard: Target 1 card on the field; destroy that target.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 48343627
+      }
+    },
+    {
+      "id": 75732622,
+      "set_number": "DP07-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Grinder Golem",
+        "fr": "Golem Broyeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 3000,
+      "def": 300,
+      "text": {
+        "en": "Cannot be Normal Summoned or Set. Must first be Special Summoned (from your hand) to your opponent's side of the field by Special Summoning 2 \"Grinder Tokens\" (Fiend-Type/DARK/Level 1/ATK 0/DEF 0) in face-up Attack Position on your side of the field. If you Special Summon this monster, you cannot Normal Summon or Set a monster during the same turn.",
+        "fr": "Cette carte ne peut pas être Invoquée Normalement ni Posée. Cette carte ne peut qu'être Invoquée Spécialement depuis votre main sur le Terrain de votre adversaire en Invoquant Spécialement également 2 \"Jetons Broyeurs\" (Type Démon/TÉNÈBRES/ Niveau 1/ATK 0/DEF 0) en position d'attaque face recto sur votre Terrain. Si vous Invoquez Spécialement ce monstre, vous ne pouvez pas Invoquer Normalement ni Poser un monstre durant le même tour."
+      },
+      "image": {
+        "id": 75732622
+      }
+    },
+    {
+      "id": 72903645,
+      "set_number": "DP07-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Magna-Slash Dragon",
+        "fr": "Dragon Tranche Magma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "You can send 1 face-up Continuous Spell Card you control to the Graveyard to destroy 1 Spell or Trap Card your opponent controls.",
+        "fr": "Vous pouvez envoyer au Cimetière 1 Carte Magie Continue face recto que vous contrôlez pour détruire 1 Carte Magie ou Piège contrôlée par votre adversaire."
+      },
+      "image": {
+        "id": 72903645
+      }
+    },
+    {
+      "id": 9391354,
+      "set_number": "DP07-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Gravi-Crush Dragon",
+        "fr": "Dragon Gravibroyeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "You can send 1 face-up Continuous Spell Card you control to the Graveyard, then target 1 monster your opponent controls; destroy that target.",
+        "fr": "Vous pouvez envoyer au cimetière 1 Carte Magie Continue face recto que vous contrôlez pour détruire 1 monstre contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 9391354
+      }
+    },
+    {
+      "id": 45939841,
+      "set_number": "DP07-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Twister",
+        "fr": "Tourbillon"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Pay 500 LP, then target 1 face-up Spell/Trap on the field; destroy that target.",
+        "fr": "Payez 500 LP, puis ciblez 1 Magie/Piège face recto sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 45939841
+      }
+    },
+    {
+      "id": 95326659,
+      "set_number": "DP07-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Beacon",
+        "fr": "Balise de Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Crystal Beast\" monster from your Deck. You must have 2 or more \"Crystal Beast\" cards in your Spell & Trap Card Zone to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement 1 monstre \"Bête Cristalline\" depuis votre Deck. Vous devez avoir min. 2 cartes \"Bête Cristalline\" dans votre Zone Magie & Piège pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 95326659
+      }
+    },
+    {
+      "id": 35486099,
+      "set_number": "DP07-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Blessing",
+        "fr": "Bénédiction du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target up to 2 \"Crystal Beast\" monsters in your Graveyard; place those targets face-up in your Spell & Trap Card Zone as Continuous Spell Cards.",
+        "fr": "Ciblez max. 2 monstres \"Bête Cristalline\" dans votre Cimetière ; placez les cibles face recto dans votre Zone Magie & Piège comme Magies Continues."
+      },
+      "image": {
+        "id": 35486099
+      }
+    },
+    {
+      "id": 72881007,
+      "set_number": "DP07-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Crystal Abundance",
+        "fr": "Abondance du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 4 \"Crystal Beast\" cards from your Spell & Trap Card Zone to the Graveyard; send all cards on the field to the Graveyard, then Special Summon as many \"Crystal Beast\" monsters as possible from your Graveyard, up to the number of cards your opponent controlled that were sent to the Graveyard by this card's effect.",
+        "fr": "Envoyez 4 cartes \"Bête Cristalline\" depuis votre Zone Magie & Piège au Cimetière ; envoyez autant de cartes sur le Terrain que possible au Cimetière, puis Invoquez Spécialement autant de monstres \"Bête Cristalline\" que possible depuis votre Cimetière, inférieur ou égal au nombre de cartes envoyées depuis le Terrain de votre adversaire au Cimetière par l'effet de cette carte."
+      },
+      "image": {
+        "id": 72881007
+      }
+    },
+    {
+      "id": 8275702,
+      "set_number": "DP07-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Promise",
+        "fr": "Promesse du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Crystal Beast\" card in your Spell & Trap Card Zone; Special Summon that target.",
+        "fr": "Ciblez 1 carte \"Bête Cristalline\" dans votre Zone Magie & Piège ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 8275702
+      }
+    },
+    {
+      "id": 34487429,
+      "set_number": "DP07-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Ancient City - Rainbow Ruins",
+        "fr": "Ruines Arc-en-ciel, la Cité Ancienne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "You must have this many \"Crystal Beast\" cards in your Spell & Trap Card Zone to activate and to resolve these effects. ● 1+: This card cannot be destroyed by card effects. ● 2+: Once per turn (including the opponent's) you can halve the Battle Damage you take. ● 3+: During either player's turn, when a Spell/Trap Card is activated: You can send 1 \"Crystal Beast\" monster you control to the Graveyard; negate the activation, and if you do, destroy it. ● 4+: Once per turn, during your Main Phase: You can draw 1 card. ● 5: Once per turn, during your Main Phase: You can target 1 \"Crystal Beast\" card in your Spell & Trap Card Zone; Special Summon that target.",
+        "fr": "Vous devez avoir autant de cartes \"Bête Cristalline\" dans votre Zone Magie & Piège pour activer et résoudre ces effets.\n●1+ : Cette carte ne peut pas être détruite par des effets de carte.\n●2+ : Une fois par tour (celui de l'adversaire inclus), vous pouvez diviser par deux les dommages de combat que vous recevez.\n●3+ : Lorsqu'une Carte Magie/Piège est activée : vous pouvez envoyer 1 monstre \"Bête Cristalline\" que vous contrôlez au Cimetière ; annulez l'activation, et si vous le faites, détruisez-le.\n●4+ : Une fois par tour, durant votre Main Phase : vous pouvez piocher 1 carte.\n●5 : Une fois par tour, durant votre Main Phase : vous pouvez cibler 1 carte \"Bête Cristalline\" dans votre Zone Magie & Piège ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 34487429
+      }
+    },
+    {
+      "id": 74519184,
+      "set_number": "DP07-EN018",
+      "rarity": "rare",
+      "name": {
+        "en": "Hand Destruction",
+        "fr": "Destruction de Main"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Each player sends 2 cards from their hand to the GY, then draws 2 cards.",
+        "fr": "Chaque joueur envoie 2 cartes depuis sa main au Cimetière, puis pioche 2 cartes."
+      },
+      "image": {
+        "id": 74519184
+      }
+    },
+    {
+      "id": 10004783,
+      "set_number": "DP07-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Crystal Release",
+        "fr": "Libération du Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Crystal Beast\" monster. It gains 800 ATK. When this card is sent from the field to the GY: You can place 1 \"Crystal Beast\" monster from your Deck face-up in your Spell & Trap Zone as a Continuous Spell.",
+        "fr": "Équipable uniquement à un monstre \"Bête Cristalline\". Il gagne 800 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : vous pouvez placer 1 monstre \"Bête Cristalline\" depuis votre Deck, face recto dans votre Zone Magie & Piège comme Magie Continue."
+      },
+      "image": {
+        "id": 10004783
+      }
+    },
+    {
+      "id": 47408488,
+      "set_number": "DP07-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Crystal Tree",
+        "fr": "Arbre Cristallin"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a \"Crystal Beast\" monster(s) is placed in either player's Spell & Trap Zone, place 1 Crystal Counter on this card. You can send this card to the GY; take a number of \"Crystal Beast\" monsters from your Deck equal to the number of Crystal Counters that were on this card, and place them face-up in your Spell & Trap Zone as Continuous Spells.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres \"Bête Cristalline\" sont placés dans la Zone Magie & Piège de l'un des joueurs, placez 1 Compteur Cristal sur cette carte. Vous pouvez envoyer cette carte au Cimetière ; prenez un nombre de monstres \"Bête Cristalline\" depuis votre Deck égal au nombre de Compteurs Cristal qui étaient sur cette carte, et placez-les face recto dans votre Zone Magie & Piège comme Magies Continues."
+      },
+      "image": {
+        "id": 47408488
+      }
+    },
+    {
+      "id": 96148285,
+      "set_number": "DP07-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Triggered Summon",
+        "fr": "Invocation Déclenchée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a monster is Special Summoned to your opponent's side of the field. Each player can Special Summon 1 Level 4 or lower monster from their hand.",
+        "fr": "Activable uniquement lorsqu'un monstre est Invoqué Spécialement sur le Terrain de votre adversaire. Chaque joueur peut Invoquer Spécialement 1 monstre de Niveau 4 ou moins depuis sa main."
+      },
+      "image": {
+        "id": 96148285
+      }
+    },
+    {
+      "id": 97970833,
+      "set_number": "DP07-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Last Resort",
+        "fr": "En Dernier Recours"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent's monster declares an attack. You can select 1 \"Ancient City - Rainbow Ruins\" from your Deck and activate it. If your opponent had an active Field Spell Card when this card was activated, they can draw 1 card.",
+        "fr": "Activable uniquement lorsque votre adversaire déclare une attaque. Vous pouvez sélectionner 1 \"Ruines Arc-en-ciel, la Cité Ancienne\" depuis votre Deck et l'activer. Si votre adversaire avait une Carte Magie de Terrain active lorsque cette carte a été activée, il peut piocher 1 carte."
+      },
+      "image": {
+        "id": 97970833
+      }
+    },
+    {
+      "id": 96331676,
+      "set_number": "DP07-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Crystal Raigeki",
+        "fr": "Cristal Raigeki"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send 1 \"Crystal Beast\" card from your Spell & Trap Card Zone to the Graveyard to target 1 card your opponent controls; destroy that target.",
+        "fr": "Envoyez 1 carte \"Bête Cristalline\" depuis votre Zone Magie & Piège au Cimetière, puis ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 96331676
+      }
+    },
+    {
+      "id": 11136371,
+      "set_number": "DP07-EN024",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Counter Gem",
+        "fr": "Contre Gemme"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send all cards in your Spell & Trap Card Zone to the Graveyard. Place as many \"Crystal Beast\" monsters as possible from your Graveyard in your Spell & Trap Card Zone, face-up, as Continuous Spell Cards. During the End Phase, destroy all face-up \"Crystal Beast\" cards you control.",
+        "fr": "Envoyez toutes les cartes dans votre Zone Magie & Piège au Cimetière. Placez autant de monstres \"Bête Cristalline\" que possible depuis votre Cimetière, face recto dans votre Zone Magie & Piège comme Magies Continues. Durant la End Phase de ce tour, détruisez toutes les cartes \"Bête Cristalline\" que vous contrôlez."
+      },
+      "image": {
+        "id": 11136371
+      }
+    },
+    {
+      "id": 47121070,
+      "set_number": "DP07-EN025",
+      "rarity": "rare",
+      "name": {
+        "en": "Crystal Pair",
+        "fr": "Paire Cristalline"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a \"Crystal Beast\" monster you control is destroyed by battle and sent to the Graveyard: Place 1 \"Crystal Beast\" monster from your Deck face-up in your Spell & Trap Card Zone as a Continuous Spell Card, then you take no Battle Damage for the rest of this turn.",
+        "fr": "Lorsqu'un monstre \"Bête Cristalline\" que vous contrôlez est détruit au combat et envoyé au Cimetière : placez 1 monstre \"Bête Cristalline\" depuis votre Deck face recto dans votre Zone Magie & Piège comme Magie Continue, et si vous le faites, vous ne recevez aucun dommage de combat le reste de ce tour."
+      },
+      "image": {
+        "id": 47121070
+      }
+    }
+  ]
+}

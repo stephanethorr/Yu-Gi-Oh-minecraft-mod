@@ -131,6 +131,7 @@ Lis `CLAUDE.md` en entier (court).
 - Tests en cloud : `apt-get install -y openjdk-25-jdk-headless junit5`, `PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH`, `tools/local-test.sh --parallel` en arrière-plan.
 
 - Gemini : le moteur ignore les effets d'un Gemini pas encore réveillé (rien à tester dans le script) ; « Monstre Normal » = `c.isNormalMonster()`, jamais `c.data.…` ; test : `c.unlockGemini()`.
+- Import en cloud : Gson = `/opt/apache-maven-*/lib/gson-2.13*.jar` (le copier dans `~/.m2/.../2.13.1/`) ; codes JUMP du dépôt = `J509`, `J511`. Une règle « annule des monstres » doit aussi couvrir Jinzo (`cardRestrictionActive`, `jinzoNegates`).
 
 ## 4. Vérifier avant de pousser
 

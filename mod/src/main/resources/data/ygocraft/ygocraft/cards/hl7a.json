@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL7A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 83764718,
+      "set_number": "HL07-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Monster Reborn",
+        "fr": "Monster Reborn"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster in either GY; Special Summon it.",
+        "fr": "Ciblez 1 monstre dans l'un des Cimetières ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 83764718
+      }
+    }
+  ]
+}

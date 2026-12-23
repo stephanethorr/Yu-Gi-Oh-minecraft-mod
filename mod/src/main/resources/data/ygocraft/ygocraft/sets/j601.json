@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J601",
+  "name": {
+    "en": "Shonen Jump Vol. 6, Issue 1 promotional card"
+  },
+  "release_date": "2008-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j601.json",
+  "boosters": [
+    "ygocraft:j601_special"
+  ],
+  "cover_card": 62180201
+}
