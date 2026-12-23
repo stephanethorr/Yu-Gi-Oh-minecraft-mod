@@ -260,7 +260,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:gld1_special", "Gold Series"),
             new Bundled("ygocraft:sdde08_special", "The Dark Emperor Structure Deck"),
             new Bundled("ygocraft:jump08_special", "Shonen Jump May 2008 subscription bonus"),
-            new Bundled("ygocraft:j605_special", "Shonen Jump Vol. 6, Issue 5 promotional card"));
+            new Bundled("ygocraft:j605_special", "Shonen Jump Vol. 6, Issue 5 promotional card"),
+            new Bundled("ygocraft:pp01_special", "Premium Pack (TCG)"),
+            new Bundled("ygocraft:wcps07_special", "Yu-Gi-Oh! World Championship 2007 prize cards"),
+            new Bundled("ygocraft:hl4d_special", "Hobby League 4 participation card D"),
+            new Bundled("ygocraft:taevp_special", "Tactical Evolution Sneak Peek Participation Card"),
+            new Bundled("ygocraft:taev_classic", "Tactical Evolution"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "WCPS07",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 111000561,
+      "set_number": "WCPS-EN700",
+      "rarity": "common",
+      "name": {
+        "en": "Get Your Game On!"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "You can only play this card if you were present at the 2007 Yu-Gi-Oh! TRADING CARD GAME World Championship. The ATK of all your \"Elemental Hero\" and \"Neo-Spacian\" monsters on the field is doubled."
+      },
+      "image": {
+        "id": 111000561
+      }
+    },
+    {
+      "id": 501000006,
+      "set_number": "WCPS-EN701",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Chimaera, the Master of Beasts"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 9,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "This card cannot be Special Summoned. To Tribute Summon this card, you must Tribute 3 Beast-Type monsters. If this card attacks your opponent directly and reduces their Life Points to 0, you win the Match."
+      },
+      "image": {
+        "id": 501000006
+      }
+    },
+    {
+      "id": 501000007,
+      "set_number": "WCPS-EN702",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Emperor of Lightning"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 8,
+      "atk": 2600,
+      "def": 2600,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card must be Tribute Summoned by Tributing 3 Thunder-Type monsters on your side of the field. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match."
+      },
+      "image": {
+        "id": 501000007
+      }
+    }
+  ]
+}

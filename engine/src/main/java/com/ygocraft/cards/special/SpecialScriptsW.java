@@ -31,10 +31,10 @@ final class SpecialScriptsW {
                             CardInstance attacker = ctx.state().card(a.attackerUid()), target = ctx.state().card(a.targetUid());
                             return attacker != null && attacker.controller() == ctx.opponent() && target != null
                                     && target.controller() == ctx.controller() && target.zone() == ZoneType.MONSTER_ZONE
-                                    && target.isFaceUp() && target.data.isNormalMonster();
+                                    && target.isFaceUp() && target.isNormalMonster();
                         }))
                         .resolve(ctx -> ctx.state().monstersOnField().stream()
-                                .filter(m -> !(m.isFaceUp() && m.data.isNormalMonster() && m.position().isAttack()))
+                                .filter(m -> !(m.isFaceUp() && m.isNormalMonster() && m.position().isAttack()))
                                 .toList().forEach(ctx::destroy)).build()));
     }
 }

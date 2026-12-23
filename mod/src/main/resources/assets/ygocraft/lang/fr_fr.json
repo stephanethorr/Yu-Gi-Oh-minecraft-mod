@@ -1010,5 +1010,22 @@
   "ygocraft.select.deck_top": "Choisissez un monstre à placer sur le dessus de votre Deck",
   "ygocraft.select.reveal_fusion": "Choisissez le Monstre Fusion à révéler",
   "ygocraft.duel.end.exodius": "Exodius : les 5 cartes « l'Interdit » sont au Cimetière, son contrôleur gagne !",
-  "ygocraft.ui.action.activate.decree": "Annuler l'effet"
+  "ygocraft.ui.action.activate.decree": "Annuler l'effet",
+  "ygocraft.ui.action.gemini": "Invoquer à nouveau",
+  "ygocraft.ui.marker.gemini_active": "Effet Gemini actif",
+  "ygocraft.ui.action.activate.rainbow": "Gagner ATK",
+  "ygocraft.ui.action.activate.sweep": "Tout mélanger",
+  "ygocraft.option.draw_one": "Piocher 1 carte",
+  "ygocraft.option.draw_two": "Piocher 2 cartes",
+  "ygocraft.select.effect": "Choisissez un effet",
+  "ygocraft.select.give_control": "Choisissez le monstre à donner à l'adversaire",
+  "ygocraft.select.reveal_cost": "Choisissez une carte à montrer",
+  "ygocraft.duel.end.vennominaga": "Trois Compteurs Hyper-Venin : Vennominaga gagne !",
+  "ygocraft.ui.marker.shown_venom": "Compteurs Venin : %s",
+  "ygocraft.ui.marker.shown_hyper_venom": "Compteurs Hyper-Venin : %s / 3",
+  "ygocraft.ui.action.activate.rebirth": "Invoquer",
+  "ygocraft.ui.action.activate.grab": "Prendre Flint",
+  "ygocraft.ui.action.activate.hand_over": "Donner Flint",
+  "ygocraft.ui.action.activate.butterfly": "Ranimer Gemini",
+  "ygocraft.ui.action.activate.chrysalis": "Évoluer"
 }
