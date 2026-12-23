@@ -141,6 +141,7 @@ class PsvBatchHTest {
         assertTrue(q.isOption());
         assertEquals(0, q.player());
         ok(e.submit(0, new Action.Select(List.of(q.optionKeys().indexOf("ygocraft.race.warrior")))));
+        drain(e);
         advanceTo(e, 2, Phase.BATTLE);
         assertFalse(e.submit(1, new Action.DeclareAttack(warrior.uid, fodder.uid)).accepted(), "Guerrier déclaré : pas d'attaque");
         ok(e.submit(1, new Action.DeclareAttack(fiend.uid, fodder.uid)));

@@ -255,6 +255,7 @@ public final class PsvScripts {
                     for (CardInstance c : owner.hand()) if (c.data.name().equals(t.data.name())) victims.add(c);
                     for (CardInstance c : owner.deck()) if (c.data.name().equals(t.data.name())) victims.add(c);
                     victims.forEach(ctx::destroyAnywhere);
+                    ctx.shuffleDeck(t.controller());
                 }).build()));
         // Michizure — When a monster is sent from the field to your GY, even during the Damage Step: Target 1 monster on
         // the field; destroy it.
@@ -308,10 +309,10 @@ public final class PsvScripts {
         // 7 Completed — Activate this card by choosing ATK or DEF; equip only to a Machine monster. It gains 700 ATK or
         // DEF, depending on the choice.
         add(r, new SimpleScript(86198326L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .cost(declare("ygocraft.select.seven_completed", ctx -> List.of("ygocraft.option.atk", "ygocraft.option.def")))
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.race(MonsterRace.MACHINE))))
                 .resolve(ctx -> {
-                    int choice = ctx.chooseOption(ctx.controller(), "ygocraft.select.seven_completed",
-                            List.of("ygocraft.option.atk", "ygocraft.option.def"));
+                    int choice = ctx.costValue();                  // choisi à l'activation
                     CardInstance t = ctx.target(0);
                     if (ctx.isStillValidTarget(t) && t.isFaceUp())
                         ctx.equip(ctx.source(), t, choice == 0 ? 700 : 0, choice == 0 ? 0 : 700);
@@ -674,10 +675,9 @@ public final class PsvScripts {
         // The Regulation of Tribe — Declare 1 Type of monster. Monsters of the declared Type cannot attack. Tribute 1
         // monster from your side of the field during each of your Standby Phases. If you do not, this card is destroyed.
         add(r, new SimpleScript(296499L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
-                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
-                    if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[race]);
-                }).build(),
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .cost(declare("ygocraft.select.declare_type", ctx -> raceKeys()))        // déclaré à l'activation
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[ctx.costValue()]); }).build(),
                 EffectDefinition.builder("regulation", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.CANNOT_ATTACK, (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
                                 && c.isFaceUp() && ctx.race(c) == ctx.declaredType(ctx.source())).build(),
@@ -734,10 +734,9 @@ public final class PsvScripts {
                         }).build())));
         // DNA Surgery — Activate this card by declaring 1 Monster Type. All face-up monsters on the field become that Type.
         add(r, new SimpleScript(74701381L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).resolve(ctx -> {
-                    int race = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_type", raceKeys());
-                    if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[race]);
-                }).build(),
+                EffectDefinition.builder("activate", CARD_ACTIVATION)
+                        .cost(declare("ygocraft.select.declare_type", ctx -> raceKeys()))        // déclaré à l'activation
+                        .resolve(ctx -> { if (faceUpOnField(ctx.source())) ctx.declareType(MonsterRace.values()[ctx.costValue()]); }).build(),
                 EffectDefinition.builder("surgery", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE, (ctx, c) -> true).build())));
         // Light of Intervention — While this card is on the field, Monster Cards cannot be Set or flipped face-down. If a
@@ -749,12 +748,13 @@ public final class PsvScripts {
         // Prohibition — Activate by declaring 1 card name. Cards with that name, and their effects, cannot be used. Cards
         // already on the field are not affected (including face-down cards).
         add(r, new SimpleScript(43711255L, List.of(
-                EffectDefinition.builder("activate", CARD_ACTIVATION).condition(ctx -> !ctx.allCardNames().isEmpty()).resolve(ctx -> {
-                    List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
-                    int i = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_name",
-                            all.stream().map(c -> "card:" + c.id()).toList());
-                    if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "shown_name", (int) all.get(i).id());
-                }).build(),
+                EffectDefinition.builder("activate", CARD_ACTIVATION).condition(ctx -> !ctx.allCardNames().isEmpty())
+                        .cost(declare("ygocraft.select.declare_name",
+                                ctx -> ctx.allCardNames().stream().map(c -> "card:" + c.id()).toList()))
+                        .resolve(ctx -> {
+                            List<com.ygocraft.engine.card.CardData> all = ctx.allCardNames();
+                            if (faceUpOnField(ctx.source())) ctx.setCardCounter(ctx.source(), "shown_name", (int) all.get(ctx.costValue()).id());
+                        }).build(),
                 EffectDefinition.builder("prohibition", EffectType.CONTINUOUS)
                         .restriction(EffectParts.RestrictionKind.PROHIBITED,
                                 (ctx, c) -> c.data.id() == ctx.cardCounter(ctx.source(), "shown_name")).build())));
@@ -879,6 +879,10 @@ public final class PsvScripts {
                 && d.player() == ctx.controller()).count();
     }
 
+    private static EffectParts.Cost declare(String prompt, java.util.function.Function<EffectContext, List<String>> options) {
+        return EffectParts.Cost.declaring(EffectParts.Cost.of(Condition.ALWAYS, ctx -> { }), prompt, options);
+    }
+
     private static List<String> raceKeys() {
         return java.util.Arrays.stream(MonsterRace.values()).map(x -> "ygocraft.race." + x.name().toLowerCase(java.util.Locale.ROOT)).toList();
     }
@@ -921,6 +925,7 @@ public final class PsvScripts {
         for (int p = 0; p < 2; p++) {
             List<CardInstance> copies = ctx.state().player(p).deck().stream().filter(c -> c.data.name().equals(name)).toList();
             for (CardInstance c : copies) { ctx.reveal(c); ctx.banish(c); }
+            ctx.shuffleDeck(p);                                   // le Deck a été montré
         }
     }
 

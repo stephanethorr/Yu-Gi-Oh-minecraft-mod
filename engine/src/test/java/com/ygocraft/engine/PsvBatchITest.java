@@ -128,12 +128,13 @@ class PsvBatchITest {
         CardInstance dna = setTrap(e, DNA, 0, 0);
         dna.setTurnPlaced(-1);
         advanceTo(e, 2, Phase.MAIN1);
-        for (int i = 0; i < 20 && !dna.isFaceUp(); i++) {
+        for (int i = 0; i < 20 && !dna.isFaceUp() && !(e.pendingDecision() instanceof PendingDecision.SelectCards); i++) {
             if (e.activatable(0).stream().anyMatch(a -> a.uid() == dna.uid)) ok(e.submit(0, new Action.Activate(dna.uid, "activate", List.of())));
             else if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
             else ok(e.submit(e.state().turnPlayer(), new Action.NextPhase()));
         }
         choose(e, "ygocraft.race.warrior");
+        drain(e);
         assertEquals(1701, e.effectiveAtk(fiend), "devenu Guerrier : +200 de Sogen");
         assertTrue(e.viewFor(1).markersOf(dna.uid).stream()
                 .anyMatch(m -> m.key().equals("shown_type") && m.value() == MonsterRace.WARRIOR.ordinal() + 1), "Type déclaré visible par tous");
