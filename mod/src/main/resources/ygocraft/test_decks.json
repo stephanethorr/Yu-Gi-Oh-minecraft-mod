@@ -300,6 +300,30 @@
         "Summoned Skull": 3,
         "Fissure": 3
       }
+    },
+    {
+      "name": "Test B - Héros DP03 et DP05",
+      "try": [
+        "Card Trooper : clique son effet, le jeu doit demander d'envoyer 1, 2 ou 3 cartes ; son ATK monte de 500 par carte.",
+        "Destiny HERO - Malicious : envoie-le au Cimetière (Destiny Draw), puis active-le depuis le Cimetière : un autre Malicious sort du Deck.",
+        "Burial from a Different Dimension : après avoir banni des Malicious, cible jusqu'à 3 cartes bannies ; elles doivent revenir au Cimetière."
+      ],
+      "cards": {
+        "Card Trooper": 3,
+        "Destiny HERO - Malicious": 3,
+        "Destiny Draw": 3,
+        "Burial from a Different Dimension": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Beaver Warrior": 3,
+        "Celtic Guardian": 3,
+        "Summoned Skull": 3,
+        "Fissure": 3,
+        "Smashing Ground": 3,
+        "Destiny HERO - Doom Lord": 3,
+        "Kuriboh": 1
+      }
     }
   ]
 }

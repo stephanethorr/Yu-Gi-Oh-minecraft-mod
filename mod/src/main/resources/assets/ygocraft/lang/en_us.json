@@ -963,5 +963,9 @@
   "ygocraft.option.spell_zone.theirs.5": "Opponent's Spell & Trap Zone 5",
   "ygocraft.select.flute": "The Flute of Summoning Kuriboh: what to do with it?",
   "ygocraft.option.add_to_hand": "To hand",
-  "ygocraft.option.special_summon": "Special Summon"
+  "ygocraft.option.special_summon": "Special Summon",
+  "ygocraft.select.mill_count": "Cards to send from your Deck",
+  "ygocraft.option.mill_1": "Send 1 card",
+  "ygocraft.option.mill_2": "Send 2 cards",
+  "ygocraft.option.mill_3": "Send 3 cards"
 }
