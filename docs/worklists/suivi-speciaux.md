@@ -1,12 +1,13 @@
-PRÊT À FUSIONNER : b972e3e, SP1C et SDYS (SpecialScriptsN), mécanique Piège-Monstre, prix DB1/DB2/DR1 100 pour 9 cartes ; client : stats d'un Piège-Monstre (DuelScreen, non compilé ici), tests passés : SpecialBatchNTest 6/6, M 9/9, L 12/12, K 18/18, J 20/20, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1, RarityDataTest 1/1, EffectLabelsTest 2/2
-
-PRÊT À FUSIONNER : cbef67f, produits TP6, DL8, DB2, TYL, WCS5 (SpecialScriptsM) ; client : 3 Sacrifices pour Xexex et Eternia (non compilé ici), tests passés : SpecialBatchMTest 9/9, L 12/12, K 18/18, J 20/20, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1, RarityDataTest 1/1, EffectLabelsTest 2/2
-
-PRÊT À FUSIONNER : 41cbdf4, produits SDDE, SD1, SD2, WC5, SP1F, DR1, DL7, SD3, SD4, SP1L (10 cartes nouvelles, SpecialScriptsL ; + PROCEDURE_BANISHES_FROM_FIELD, forbidTributeThisTurn, NEGATE_SPELLS porté par un monstre), tests passés : SpecialBatchLTest 12/12, SpecialBatchKTest 18/18, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1
-
-PRÊT À FUSIONNER : 24926e0, produits DB1, DBT, JMPS, TP5, CMC, DL6, MC1, SJC, HL1C, JMP3 (13 cartes nouvelles, SpecialScriptsK), tests passés : SpecialBatchKTest 18/18, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1
-
 # Suivi — agent « spéciaux » (case 23, branche `agent/speciaux`)
+
+## À faire par l'agent chef (fusion)
+
+- [ ] Vérifier en jeu l'affichage d'Embodiment of Apophis une fois Invoqué (pas fait : la CI compile et teste le client, mais aucune
+  capture ne le montre). Poser la carte, l'activer au tour suivant en Main Phase, puis regarder :
+  - sur la carte, dans la zone Monstre : 1600 en Attaque, 1800 en Défense, en couleur normale (ni vert ni rouge) ;
+  - dans le panneau de détail (`DuelScreen`) : le bandeau ATK 1600 / DEF 1800, puis Niveau 4, EARTH, reptile ;
+  - une fois au Cimetière : de nouveau un Piège, sans ATK ni DEF.
+  Possible sans jouer à la main : une capture de plus dans `DuelScreenClientTest`.
 
 | Morceau | État |
 |---|---|
