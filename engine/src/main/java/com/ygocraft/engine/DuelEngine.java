@@ -340,7 +340,8 @@ public final class DuelEngine {
             return E_INVALID_CARD;
         if (prohibited(c)) return E_PROHIBITED;
         if ((!set || faceDownForbidden()) && summonForbidden(false, player)) return E_SUMMON_FORBIDDEN;
-        if (summonLocked(player)) return E_SUMMON_FORBIDDEN;                     // Non Aggression Area (Pose comprise)
+        if (summonLocked(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS))
+            return E_SUMMON_FORBIDDEN;                                           // Non Aggression Area, Judgment of the Pharaoh (Pose comprise)
         if (set && cannotSet(player)) return E_SUMMON_FORBIDDEN;                 // Searchlightman
         if (!set && (restricted(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON)                           // Narrow Pass
                 || hasOwnRule(c, EffectParts.RestrictionKind.NO_NORMAL_SUMMON))) return E_SUMMON_FORBIDDEN;   // « (but can be Normal Set) »
@@ -611,7 +612,7 @@ public final class DuelEngine {
         if (hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return E_INVALID_CARD;
         PlayerState ps = state.player(player);
         if (!(c.data.isSpell() && c.data.spellType() == SpellType.FIELD) && ps.freeSpellTrapZone() < 0) return E_NO_ZONE;
-        if (spellTrapsLocked() || cannotSet(player)) return E_SPELL_TRAPS_LOCKED;   // Cold Wave, Searchlightman
+        if (spellTrapsLocked() || cannotSetSpellTraps(player)) return E_SPELL_TRAPS_LOCKED;   // Cold Wave, Searchlightman
         if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
         Object[] lent = borrowedEntry(c);                                    // Graverobber
         if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
@@ -867,6 +868,7 @@ public final class DuelEngine {
 
     private boolean summonForbidden(boolean special, int player) {
         if (special && summonLocked(player)) return true;
+        if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)) return true;
         if (special && opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SPECIAL_SUMMON)) return true;   // Guard Dog
         for (Object[] f : floatingRestrictions)          // « You cannot Summon other monsters this turn » (Stray Lambs) : Poser reste permis
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON && (int) f[4] == player && (int) f[0] >= state.turnNumber()
@@ -886,6 +888,15 @@ public final class DuelEngine {
 
     /** Ce joueur ne peut ni Poser de carte ni mettre un monstre face verso (Searchlightman). */
     private boolean cannotSet(int player) { return opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET); }
+
+    private boolean cannotSetSpellTraps(int player) {
+        return cannotSet(player) || opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SET_SPELL_TRAPS);
+    }
+
+    /** « Les effets de monstre ne peuvent pas être activés » : vaut aussi pour les déclencheurs et les FLIP. */
+    private boolean monsterEffectsBlocked(CardInstance c) {
+        return c.data.isMonster() && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED);
+    }
 
     /** Une carte face recto (non annulée) contrôlée par {@code player} porte cette règle. */
     private boolean controllerRule(int player, EffectParts.RestrictionKind kind) {
@@ -1000,7 +1011,7 @@ public final class DuelEngine {
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
-        if (c.data.isMonster() && restricted(c, EffectParts.RestrictionKind.MONSTER_EFFECTS_CANNOT_BE_ACTIVATED)) return false;   // Level Modulation
+        if (monsterEffectsBlocked(c)) return false;   // Level Modulation
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
@@ -2484,7 +2495,7 @@ public final class DuelEngine {
     }
 
     private void queueFlipTriggers(CardInstance c) {
-        if (flipEffectsNegated(c)) return;                  // Royal Command
+        if (flipEffectsNegated(c) || monsterEffectsBlocked(c)) return;   // Royal Command, Judgment of the Pharaoh
         for (EffectDefinition e : effectsOf(c)) {
             if (e.type() != EffectType.FLIP) continue;
             Ctx ctx = new Ctx(c, c.controller(), List.of());
@@ -2571,7 +2582,7 @@ public final class DuelEngine {
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (queued.contains(c.uid + ":" + e.key())) continue;
-                if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
+                if (effectsNegated(c) || flipEffectsNegated(c) || prohibited(c) || monsterEffectsBlocked(c)) continue;  // ex. Piège Continu sous Jinzo ; carte interdite (Prohibition)
                 if (e.hardOncePerTurn() && hardOptUsed.contains(c.controller() + ":" + c.data.id() + ":" + e.key())) continue;
                 Ctx ctx = new Ctx(c, c.controller(), List.of());
                 int who = c.controller();
@@ -3924,7 +3935,7 @@ public final class DuelEngine {
         if (victim != null && victim == c.incarnation()) return true;
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
         if (c.data.isTrap()) return trapsNegated(c);
-        if (c.data.isSpell()) return spellNegatedThisTurn(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
+        if (c.data.isSpell()) return spellNegatedThisTurn(c) || negatedThisTurnByFilter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
                 || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_SPELLS)               // Silent Swordsman LV7
                 || cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
@@ -6261,7 +6272,7 @@ public final class DuelEngine {
         @Override public void skipNextTurn(int player) { silentMutation = true; skippedTurns.add(player); }
 
         @Override public boolean setFromHand(CardInstance c) {
-            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK || c.data.isMonster() || spellTrapsLocked() || cannotSet(controller) || prohibited(c)
+            if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.DECK || c.data.isMonster() || spellTrapsLocked() || cannotSetSpellTraps(controller) || prohibited(c)
                     || hasOwnRule(c, EffectParts.RestrictionKind.PLACED_ONLY_BY_EFFECT)) return false;
             PlayerState ps = state.player(c.controller());
             int player = c.controller();
