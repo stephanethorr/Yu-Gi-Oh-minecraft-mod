@@ -33,5 +33,6 @@ public final class SpecialScripts {
         SpecialScriptsU.register(r);
         SpecialScriptsV.register(r);
         SpecialScriptsW.register(r);
+        SpecialScriptsY.register(r);
     }
 }
