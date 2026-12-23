@@ -1,4 +1,5 @@
-**EN COURS : 60/60 cartes scriptées, CI en attente après le rebase sur 5ab9a43 (ne pas fusionner avant)**
+**PRÊT À FUSIONNER : 0fd5505**, EOJ complète : 60/60 cartes scriptées, Extra Deck compris, rebasée sur `main` 5ab9a43.
+Tests passés : CI complète 51256248318 (moteur, core, compilation du mod, vrai serveur, vrai client).
 
 # Suivi EOJ (case 24q, branche `agent/eoj`)
 
@@ -6,7 +7,7 @@
 - [x] Lot A : 23 cartes, Magies et Pièges (`EojScriptsA`, `EojBatchATest`)
 - [x] Lot B : 28 cartes, monstres et Fusions (`EojScriptsB`, `EojBatchBTest`)
 - [x] Lot C : 9 cartes à mécanique propre (`EojScriptsC`, `EojBatchCTest`)
-- [ ] CI complète
+- [x] CI complète
 
 ## Pour la fusion
 
