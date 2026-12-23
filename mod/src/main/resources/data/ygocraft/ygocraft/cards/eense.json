@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "set": "EENSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 48229808,
+      "set_number": "EEN-ENSE1",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Horus the Black Flame Dragon LV8",
+        "fr": "Horus Dragon de la Flamme Noire LV8"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Horus the Black Flame Dragon LV6\", and cannot be Special Summoned by other ways. During either player's turn, when a Spell Card is activated: You can negate the activation, and if you do, destroy it. You must control this face-up card to activate and to resolve this effect.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement avec \"Horus Dragon de la Flamme Noire LV6\" et non Invocable Spécialement autrement. Durant le tour de chaque joueur, lorsqu'une Carte Magie est activée : vous pouvez annuler l'activation, et si vous le faites, détruisez-la. Vous devez contrôler cette carte face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 48229808
+      }
+    },
+    {
+      "id": 61505339,
+      "set_number": "EEN-ENSE2",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "The Creator",
+        "fr": "Le Créateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 8,
+      "atk": 2300,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned from the Graveyard. Once per turn: You can target 1 monster in your Graveyard; send 1 card from your hand to the Graveyard, and if you do, Special Summon that target.",
+        "fr": "Non Invocable Spécialement depuis le Cimetière. Une fois par tour : vous pouvez cibler 1 monstre dans votre Cimetière ; envoyez 1 carte depuis votre main au Cimetière, et si vous le faites, Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 61505339
+      }
+    },
+    {
+      "id": 61441708,
+      "set_number": "EEN-ENSE3",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Sacred Phoenix of Nephthys",
+        "fr": "Phœnix Sacré de Nephtys"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "winged_beast",
+      "level": 8,
+      "atk": 2400,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, during your next Standby Phase after this card was destroyed by a card effect and sent to the GY: Special Summon this card from the GY. If you do: Destroy all Spells and Traps on the field.",
+        "fr": "Une fois par tour, durant votre prochaine Standby Phase après que cette carte a été détruite par un effet de carte et envoyée au Cimetière : Invoquez Spécialement cette carte depuis le Cimetière. Si vous le faites : détruisez toutes les Magies/Pièges sur le Terrain."
+      },
+      "image": {
+        "id": 61441708
+      }
+    },
+    {
+      "id": 74388798,
+      "set_number": "EEN-ENSE4",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Silent Swordsman LV5",
+        "fr": "Spadassin Silencieux LV5"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2300,
+      "def": 1000,
+      "text": {
+        "en": "Unaffected by your opponent's Spell effects. During your next Standby Phase after this card inflicts battle damage to your opponent by a direct attack: You can send this face-up card to the Graveyard; Special Summon 1 \"Silent Swordsman LV7\" from your hand or Deck.",
+        "fr": "Non affectée par les effets de Magie de votre adversaire. Durant votre prochaine Standby Phase après que cette carte a infligé des dommages de combat à votre adversaire par une attaque directe : vous pouvez envoyer cette carte face recto au Cimetière ; Invoquez Spécialement 1 \"Spadassin Silencieux LV7\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 74388798
+      }
+    }
+  ]
+}

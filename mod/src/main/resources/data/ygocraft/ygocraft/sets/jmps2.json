@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JMPS2",
+  "name": {
+    "en": "Swedish Shonen Jump 2005, Issue 12 promotional card"
+  },
+  "release_date": "2005-11-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/jmps2.json",
+  "boosters": [
+    "ygocraft:jmps2_special"
+  ],
+  "cover_card": 74677422
+}

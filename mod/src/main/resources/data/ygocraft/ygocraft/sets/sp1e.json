@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SP1E",
+  "name": {
+    "en": "Elemental Energy Sneak Peek Participation Card"
+  },
+  "release_date": "2005-11-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sp1e.json",
+  "boosters": [
+    "ygocraft:sp1e_special"
+  ],
+  "cover_card": 17484499
+}

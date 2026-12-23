@@ -83,22 +83,7 @@ public final class DcrScriptsF {
         // D.D. Warrior Lady — After damage calculation, when this card battles an opponent's monster: You can banish that
         // monster, also banish this card. (Le moteur détruit les monstres avant de relever les déclencheurs : le monstre
         // adverse est retenu à la déclaration d'attaque, et banni même s'il est déjà au Cimetière ; Lady aussi.)
-        add(r, new SimpleScript(7572887L, List.of(
-                EffectDefinition.builder("track", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
-                    if (!(e instanceof DuelEvent.AttackDeclared a)) return;
-                    int foe = a.attackerUid() == ctx.source().uid ? a.targetUid() : a.targetUid() == ctx.source().uid ? a.attackerUid() : 0;
-                    ctx.setCardCounter(ctx.source(), "lady_foe", foe > 0 ? foe : 0);
-                })).build(),
-                EffectDefinition.builder("banish", EffectType.TRIGGER).optional().canMissTiming().allowedInDamageStep()
-                        .threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.AFTER_CALCULATION
-                                && ctx.cardCounter(ctx.source(), "lady_foe") > 0 && ladyFoe(ctx) != null)
-                        .resolve(ctx -> {
-                            CardInstance foe = ladyFoe(ctx);
-                            ctx.setCardCounter(ctx.source(), "lady_foe", 0);
-                            if (foe != null) ctx.banish(foe);
-                            if (ctx.source().zone() == ZoneType.MONSTER_ZONE || ctx.source().zone() == ZoneType.GRAVEYARD) ctx.banish(ctx.source());
-                        }).build())));
+        add(r, banishAfterBattle(7572887L, true));
 
         // Cyber Raider — If this card is Summoned: Activate 1 of these effects. ● Target 1 Equip Card on the field; destroy
         // that target. ● Target 1 Equip Card on the field; equip that target to this card. (« Equip Card » : Magie
@@ -222,9 +207,33 @@ public final class DcrScriptsF {
     }
 
     /** Le monstre adverse retenu à la déclaration d'attaque, s'il a bien subi le calcul des dommages (Terrain ou Cimetière). */
+    /** « After damage calculation, when this card battles a monster: banish that monster, also banish this card » (Lady : au choix). */
+    public static SimpleScript banishAfterBattle(long id, boolean optional) {
+        EffectDefinition.Builder banish = EffectDefinition.builder("banish", EffectType.TRIGGER);
+        return new SimpleScript(id, List.of(
+                EffectDefinition.builder("track", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.evenIfNegated((ctx, e) -> {
+                    if (!(e instanceof DuelEvent.AttackDeclared a)) return;
+                    int foe = a.attackerUid() == ctx.source().uid ? a.targetUid() : a.targetUid() == ctx.source().uid ? a.attackerUid() : 0;
+                    ctx.setCardCounter(ctx.source(), "lady_foe", foe > 0 ? foe : 0);
+                })).build(),
+                (optional ? banish.optional() : banish).canMissTiming().allowedInDamageStep()
+                        .threatensMonsters(EffectParts.MonsterThreat.ANY_MONSTER)
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.AFTER_CALCULATION
+                                && ladyFoe(ctx) != null)
+                        .resolve(ctx -> {
+                            CardInstance foe = ladyFoe(ctx);
+                            ctx.setCardCounter(ctx.source(), "lady_foe", 0);
+                            if (foe != null) ctx.banish(foe);
+                            if (ctx.source().zone() == ZoneType.MONSTER_ZONE || ctx.source().zone() == ZoneType.GRAVEYARD) ctx.banish(ctx.source());
+                        }).build()));
+    }
+
     private static CardInstance ladyFoe(EffectContext ctx) {
-        CardInstance foe = ctx.state().card(ctx.cardCounter(ctx.source(), "lady_foe"));
-        if (foe == null || foe.owner != ctx.opponent() && foe.controller() != ctx.opponent()) return null;
+        // déjà au Cimetière (détruite au combat) : le compteur est celui de sa vie précédente
+        int uid = ctx.cardCounter(ctx.source(), "lady_foe");
+        if (uid == 0 && ctx.source().zone() == ZoneType.GRAVEYARD) uid = ctx.previousCardCounter(ctx.source(), "lady_foe");
+        CardInstance foe = uid == 0 ? null : ctx.state().card(uid);
+        if (foe == null) return null;
         boolean here = foe.zone() == ZoneType.MONSTER_ZONE || foe.zone() == ZoneType.GRAVEYARD;
         boolean me = ctx.source().zone() == ZoneType.MONSTER_ZONE || ctx.source().zone() == ZoneType.GRAVEYARD;
         return here && me ? foe : null;

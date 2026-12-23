@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Dark Revelation Volume 2"
+  },
+  "category": "special",
+  "price": 100,
+  "sets": [
+    "DR2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 8,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 41006930,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DR2.jpg"
+}

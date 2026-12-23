@@ -351,6 +351,8 @@ public interface EffectContext {
 
     /** Mélange le deck du joueur. */
     void shuffleDeck(int player);
+    /** Échange le Cimetière et le Deck de ce joueur puis mélange (Exchange of the Spirit) ; rien n'est « envoyé ». */
+    void swapDeckAndGraveyard(int player);
 
     /** Place une carte en dessous du deck de son propriétaire. */
     void sendToDeckBottom(CardInstance c);

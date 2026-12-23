@@ -119,7 +119,14 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ntr_special", "Yu-Gi-Oh! Nightmare Troubadour promotional cards"),
             new Bundled("ygocraft:ct2_special", "Collectible Tins 2005"),
             new Bundled("ygocraft:fl1_special", "Forbidden Legacy"),
-            new Bundled("ygocraft:mc2_special", "Master Collection Volume 2"));
+            new Bundled("ygocraft:mc2_special", "Master Collection Volume 2"),
+            new Bundled("ygocraft:dr2_special", "Dark Revelation Volume 2"),
+            new Bundled("ygocraft:sd5_special", "Structure Deck: Warrior's Triumph"),
+            new Bundled("ygocraft:jmps2_special", "Swedish Shonen Jump 2005, Issue 12 promotional card"),
+            new Bundled("ygocraft:tp7_special", "Tournament Pack 7"),
+            new Bundled("ygocraft:sp1e_special", "Elemental Energy Sneak Peek Participation Card"),
+            new Bundled("ygocraft:eense_special", "Elemental Energy: Special Edition"),
+            new Bundled("ygocraft:pt1_special", "Pharaoh Tour 2005 promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

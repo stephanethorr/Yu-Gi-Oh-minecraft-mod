@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Elemental Energy: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "EENSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 48229808,
+  "image_url": "https://images.ygoprodeck.com/images/sets/EEN.jpg"
+}

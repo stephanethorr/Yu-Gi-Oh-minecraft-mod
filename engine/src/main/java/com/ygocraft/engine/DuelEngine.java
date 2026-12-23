@@ -256,7 +256,7 @@ public final class DuelEngine {
     public List<ActivatableEffect> activatable(int player) {
         List<ActivatableEffect> out = new ArrayList<>();
         for (CardInstance c : state.allCards()) {
-            if (c.zone() != ZoneType.HAND && !c.zone().isOnField() && !graveSpellUsable(c)) continue;
+            if (c.zone() != ZoneType.HAND && !c.zone().isOnField() && !graveSpellUsable(c) && !hasGraveEffect(c)) continue;
             for (EffectDefinition e : effectsOf(c)) {
                 if (canActivate(player, c, e)) out.add(describe(c, e, player));
             }
@@ -975,6 +975,7 @@ public final class DuelEngine {
         switch (e.type()) {
             case CARD_ACTIVATION -> {
                 if (c.zone().isOnField() && c.isFaceUp()) return false;          // déjà activée
+                if (c.zone() == ZoneType.GRAVEYARD && !graveSpellUsable(c)) return false;
                 if (spellTrapsLocked()) return false;                            // Cold Wave
                 if (!state.chain().isEmpty() && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_CARD_ACTIVATIONS_IN_RESPONSE)) return false;   // Uria
                 if (c.data.isTrap()) {
@@ -994,6 +995,7 @@ public final class DuelEngine {
             case IGNITION, QUICK -> {
                 if (e.activateFromHand()) { if (c.zone() != ZoneType.HAND) return false; }   // « défaussez cette carte ; … »
                 else if (graveSpellUsable(c)) { /* Diamond Dude : seuls ses effets « du Cimetière » arrivent ici */ }
+                else if (e.key().startsWith("grave_")) { if (c.zone() != ZoneType.GRAVEYARD || player != c.owner) return false; }
                 else if (!c.zone().isOnField() || !c.isFaceUp()) return false;   // monstre, ou Magie/Piège Continu face recto
             }
             default -> { return false; }
@@ -3673,6 +3675,12 @@ public final class DuelEngine {
     /** Compteur d'une Magie du Cimetière dont l'effet s'activera de là au prochain tour de son propriétaire : n° du tour (Diamond Dude). */
     public static final String USABLE_FROM_GRAVE_KEY = "usable_from_grave";
 
+    /** Effet d'Ignition qui s'active depuis le Cimetière de son propriétaire (clé « grave_… », Phoenix Blade). */
+    private boolean hasGraveEffect(CardInstance c) {
+        return c.zone() == ZoneType.GRAVEYARD && effectsOf(c).stream()
+                .anyMatch(e -> e.type() == EffectType.IGNITION && e.key().startsWith("grave_"));
+    }
+
     private boolean graveSpellUsable(CardInstance c) {
         if (c.zone() != ZoneType.GRAVEYARD || !c.data.isSpell() || state.turnPlayer() != c.owner) return false;
         int[] v = cardCounters.get(c.uid + ":" + USABLE_FROM_GRAVE_KEY);
@@ -5173,6 +5181,15 @@ public final class DuelEngine {
         }
 
         @Override public void shuffleDeck(int player) { silentMutation = true; state.shuffleDeck(player, rng); }
+
+        @Override public void swapDeckAndGraveyard(int player) {
+            silentMutation = true;
+            var ps = state.player(player);
+            List<CardInstance> deck = List.copyOf(ps.deck()), grave = List.copyOf(ps.graveyard());
+            for (CardInstance c : deck) state.moveCard(c, ZoneType.GRAVEYARD, c.owner, -1);
+            for (CardInstance c : grave) state.moveCard(c, c.data.isExtraDeck() ? ZoneType.EXTRA_DECK : ZoneType.DECK, c.owner, -1);
+            state.shuffleDeck(player, rng);
+        }
 
         @Override public void sendToDeckBottom(CardInstance c) {
             if (necroLocked(c)) return;

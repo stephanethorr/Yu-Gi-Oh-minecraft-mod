@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "SP1E",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 17484499,
+      "set_number": "SP1-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Exchange of the Spirit",
+        "fr": "Permutation des Mondes"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If both players have 15 or more cards in their Graveyards: Pay 1000 LP; each player swaps the cards in their Graveyard with the cards in their Deck, then shuffles their Deck. You can only activate 1 \"Exchange of the Spirit\" per Duel.",
+        "fr": "Si chaque joueur a min. 15 cartes dans son Cimetière : payez 1000 LP ; chaque joueur échange les cartes dans son Cimetière avec les cartes dans son Deck, puis mélange son Deck. Vous ne pouvez activer qu'1 \"Permutation des Mondes\" par Duel."
+      },
+      "image": {
+        "id": 17484499
+      }
+    }
+  ]
+}

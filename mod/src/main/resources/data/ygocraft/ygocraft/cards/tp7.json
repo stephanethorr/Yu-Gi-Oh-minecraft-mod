@@ -1,0 +1,457 @@
+{
+  "format": 1,
+  "set": "TP7",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 37043180,
+      "set_number": "TP7-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "D.D. Warrior",
+        "fr": "Guerrier D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "After damage calculation, when this card battles a monster: Banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte combat un monstre : bannissez le monstre, et bannissez aussi cette carte."
+      },
+      "image": {
+        "id": 37043180
+      }
+    },
+    {
+      "id": 90873992,
+      "set_number": "TP7-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Warrior Elimination",
+        "fr": "Élimination Guerrière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Warrior monsters on the field.",
+        "fr": "Détruisez tous les monstres Guerrier sur le Terrain."
+      },
+      "image": {
+        "id": 90873992
+      }
+    },
+    {
+      "id": 62337487,
+      "set_number": "TP7-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fortress Whale",
+        "fr": "Baleine Forteresse"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 7,
+      "atk": 2350,
+      "def": 2150,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Fortress Whale's Oath\".",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Serment de la Baleine Forteresse\"."
+      },
+      "image": {
+        "id": 62337487
+      }
+    },
+    {
+      "id": 57482479,
+      "set_number": "TP7-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Luminous Soldier",
+        "fr": "Soldat Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If this card battles a DARK monster, increase the ATK of this card by 500 points during the Damage Step only.",
+        "fr": "Si cette carte combat contre un monstre TÉNÈBRES, augmentez l'ATK de cette carte de 500 points durant la Damage Step."
+      },
+      "image": {
+        "id": 57482479
+      }
+    },
+    {
+      "id": 71413901,
+      "set_number": "TP7-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Breaker the Magical Warrior",
+        "fr": "Fracas, le Guerrier Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Normal Summoned: Place 1 Spell Counter on it (max. 1). Gains 300 ATK for each Spell Counter on it. You can remove 1 Spell Counter from this card, then target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Si cette carte est Invoquée Normalement : placez 1 Compteur Magie sur elle (max. 1). Gagne 300 ATK pour chaque Compteur Magie sur elle. Vous pouvez retirer 1 Compteur Magie de cette carte, puis ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 71413901
+      }
+    },
+    {
+      "id": 78658564,
+      "set_number": "TP7-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Goblin Attack Force",
+        "fr": "Troupe d'Assaut Gobeline"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2300,
+      "def": 0,
+      "text": {
+        "en": "If this card attacks, it is changed to Defense Position at the end of the Battle Phase, and its battle position cannot be changed until the End Phase of your next turn.",
+        "fr": "Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase, et jusqu'à la End Phase de votre prochain tour, sa position de combat ne peut pas être changée."
+      },
+      "image": {
+        "id": 78658564
+      }
+    },
+    {
+      "id": 94004268,
+      "set_number": "TP7-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Amazoness Swords Woman",
+        "fr": "Épée Amazonesse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "Your opponent takes any battle damage you would have taken from battles involving this card instead.",
+        "fr": "Votre adversaire reçoit les dommages de combat que vous auriez dû recevoir de combats impliquant cette carte à la place."
+      },
+      "image": {
+        "id": 94004268
+      }
+    },
+    {
+      "id": 72630549,
+      "set_number": "TP7-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Chaos Command Magician",
+        "fr": "Magicien Maître du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2400,
+      "def": 1900,
+      "text": {
+        "en": "Negate the effect of a Monster Card that targets this 1 card.",
+        "fr": "Annulez les effets de monstre qui ciblent cette unique carte."
+      },
+      "image": {
+        "id": 72630549
+      }
+    },
+    {
+      "id": 73915051,
+      "set_number": "TP7-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Scapegoat",
+        "fr": "Bouc Émissaire"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Special Summon 4 \"Sheep Tokens\" (Beast/EARTH/Level 1/ATK 0/DEF 0) in Defense Position. They cannot be Tributed for a Tribute Summon. You cannot Summon other monsters the turn you activate this card (but you can Normal Set).",
+        "fr": "Invoquez Spécialement 4 \"Jeton Mouton\" (Bête/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser Normalement)."
+      },
+      "image": {
+        "id": 73915051
+      }
+    },
+    {
+      "id": 68005187,
+      "set_number": "TP7-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Exchange",
+        "fr": "Bourse des Âmes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 monster your opponent controls; this turn, if you Tribute a monster, you must Tribute that target, as if you controlled it. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Ciblez 1 monstre contrôlé par votre adversaire ; ce tour, si vous Sacrifiez un monstre, vous devez Sacrifier la cible comme si vous le contrôliez. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 68005187
+      }
+    },
+    {
+      "id": 77454922,
+      "set_number": "TP7-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Fortress Whale's Oath",
+        "fr": "Serment de la Baleine Forteresse"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Fortress Whale\". You must also Tribute monsters from your hand or field whose total Levels equal 7 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Baleine Forteresse\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 7."
+      },
+      "image": {
+        "id": 77454922
+      }
+    },
+    {
+      "id": 73752131,
+      "set_number": "TP7-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Skilled Dark Magician",
+        "fr": "Magicien Sombre Expérimenté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1900,
+      "def": 1700,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell resolves (max. 3). You can Tribute this card with 3 Spell Counters on it; Special Summon 1 \"Dark Magician\" from your hand, Deck, or GY.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte (max. 3) lorsque la Magie est résolue. Vous pouvez Sacrifier cette carte avec 3 Compteurs Magie sur elle ; Invoquez Spécialement 1 \"Magicien Sombre\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 73752131
+      }
+    },
+    {
+      "id": 46363422,
+      "set_number": "TP7-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Skilled White Magician",
+        "fr": "Magicien Blanc Expérimenté"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1700,
+      "def": 1900,
+      "text": {
+        "en": "Each time a Spell Card is activated, place 1 Spell Counter on this card when that Spell Card resolves (max. 3). You can Tribute this card with 3 Spell Counters on it; Special Summon 1 \"Buster Blader\" from your hand, Deck, or Graveyard.",
+        "fr": "Chaque fois qu'une Carte Magie est activée, placez 1 Compteur Magie sur cette carte (max. 3) lorsque la Carte Magie est résolue. Vous pouvez Sacrifier cette carte avec 3 Compteurs Magie sur elle ; Invoquez Spécialement 1 \"Buster Blader\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 46363422
+      }
+    },
+    {
+      "id": 13945283,
+      "set_number": "TP7-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Wall of Illusion",
+        "fr": "Mur des Illusions"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1000,
+      "def": 1850,
+      "text": {
+        "en": "If this card is attacked by a monster, after damage calculation: Return that monster to the hand.",
+        "fr": "Si cette carte est attaquée par un monstre, après le calcul des dommages : renvoyez le monstre à la main."
+      },
+      "image": {
+        "id": 13945283
+      }
+    },
+    {
+      "id": 85602018,
+      "set_number": "TP7-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Last Will",
+        "fr": "Dernière Volonté"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If a monster on your side of the field was sent to your Graveyard this turn, you can Special Summon 1 monster with an ATK of 1500 points or less from your Deck once during this turn. Then shuffle your Deck.",
+        "fr": "Durant ce tour, si un monstre de votre Terrain est envoyé dans votre Cimetière, vous pouvez faire une Invocation Spéciale d'1 monstre avec un ATK de 1500 points ou moins de votre Deck. Après avoir fait cette Invocation Spéciale, mélangez votre Deck. Vous ne pouvez utiliser cette carte à Effet qu'une seule fois par tour."
+      },
+      "image": {
+        "id": 85602018
+      }
+    },
+    {
+      "id": 84285623,
+      "set_number": "TP7-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Haniwa",
+        "fr": "Haniwa"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "An earthen figure that protects the tomb of an ancient ruler.",
+        "fr": "Une figure de terre qui protège la tombe d'un ancien roi."
+      },
+      "image": {
+        "id": 84285623
+      }
+    },
+    {
+      "id": 80234301,
+      "set_number": "TP7-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Prisman",
+        "fr": "Prisman"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "rock",
+      "level": 3,
+      "atk": 800,
+      "def": 1000,
+      "text": {
+        "en": "This crystalline monster focuses light to create a lethal laser.",
+        "fr": "Ce monstre cristallin concentre la lumière pour créer un laser mortel."
+      },
+      "image": {
+        "id": 80234301
+      }
+    },
+    {
+      "id": 47986555,
+      "set_number": "TP7-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Millennium Golem",
+        "fr": "Golem Millenium"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 2000,
+      "def": 2200,
+      "text": {
+        "en": "For nearly a millennium, this golem has served as guardian of an ancient treasure trove.",
+        "fr": "Durant près d'un millénaire, ce golem a été le gardien d'un ancien trésor."
+      },
+      "image": {
+        "id": 47986555
+      }
+    },
+    {
+      "id": 29948642,
+      "set_number": "TP7-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Dig Beak",
+        "fr": "Creuse Bec"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 500,
+      "def": 800,
+      "text": {
+        "en": "This beast coils like a snake, and strikes quickly with its snapping beak.",
+        "fr": "Cette bête ondule comme un serpent et frappe prestement avec son bec cassant."
+      },
+      "image": {
+        "id": 29948642
+      }
+    },
+    {
+      "id": 43352213,
+      "set_number": "TP7-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Nekogal #2",
+        "fr": "Nekogal N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 6,
+      "atk": 1900,
+      "def": 2000,
+      "text": {
+        "en": "A fast and lethal creature with very dangerous claws.",
+        "fr": "Une créature rapide et mortelle avec des griffes acérées."
+      },
+      "image": {
+        "id": 43352213
+      }
+    }
+  ]
+}

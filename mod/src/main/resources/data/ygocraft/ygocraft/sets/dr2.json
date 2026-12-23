@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DR2",
+  "name": {
+    "en": "Dark Revelation Volume 2"
+  },
+  "release_date": "2005-10-20",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 224,
+  "cards": "ygocraft:cards/dr2.json",
+  "boosters": [
+    "ygocraft:dr2_special"
+  ],
+  "cover_card": 41006930
+}
