@@ -126,12 +126,12 @@ final class TlmScriptsA {
         // Battery Charger — Pay 500 Life Points. Special Summon 1 "Batteryman" monster from your Graveyard.
         add(r, SimpleScript.of(61181383L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
                 .cost(EffectParts.Cost.payLp(500))
-                .condition(ctx -> !graveBatterymen(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .condition(ctx -> ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                .target(Targeting.exactly(1, (ctx, c) -> graveBatterymen(ctx).contains(c)))
                 .resolve(ctx -> {
-                    List<CardInstance> options = graveBatterymen(ctx);
-                    if (options.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
-                    CardInstance m = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
-                    ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+                    CardInstance m = ctx.target(0);
+                    if (ctx.isStillValidTarget(m) && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
+                        ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
                 }).build()));
 
         // White Ninja — FLIP: Target 1 Defense Position monster on the field; destroy that target.

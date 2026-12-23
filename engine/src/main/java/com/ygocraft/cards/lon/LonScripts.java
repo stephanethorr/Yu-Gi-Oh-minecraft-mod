@@ -188,10 +188,9 @@ public final class LonScripts {
                             if (faceUpOnField(ctx.source())) ctx.inflictDamage(ctx.opponent(), 100 * banishedMonsters(ctx, ctx.opponent()).size());
                         }).build())));
         // Miracle Dig — If 5 or more of your monsters are currently removed from play, return 3 of them to the Graveyard.
-        add(r, spell(6343408L, ctx -> banishedMonsters(ctx, ctx.controller()).size() >= 5, Targeting.NONE, ctx -> {
-            List<CardInstance> banished = banishedMonsters(ctx, ctx.controller());
-            if (banished.size() >= 5) ctx.select("ygocraft.select.return_graveyard", banished, 3, 3).forEach(ctx::sendToGraveyard);
-        }));
+        add(r, spell(6343408L, ctx -> banishedMonsters(ctx, ctx.controller()).size() >= 5,
+                Targeting.exactly(3, (ctx, c) -> banishedMonsters(ctx, ctx.controller()).contains(c)),
+                ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::sendToGraveyard)));
     }
 
     static final long REVIVAL_JAM = 31709826L, GRADIUS = 10992251L;
@@ -428,10 +427,9 @@ public final class LonScripts {
             if (ctx.specialSummonFromExtra(fusion, position)) ctx.destroyAtEndPhaseOfTurn(fusion, ctx.state().turnNumber());
         }).build()));
         // Supply — FLIP: Return 2 Fusion-Material monsters that were sent to the GY as a result of a Fusion Summon to your hand.
-        add(r, SimpleScript.of(44072894L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> materials = ctx.fusionMaterialsInGraveyard();
-            if (materials.size() >= 2) ctx.select("ygocraft.select.return_hand", materials, 2, 2).forEach(ctx::returnToHand);
-        }).build()));
+        add(r, SimpleScript.of(44072894L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(2, (ctx, c) -> ctx.fusionMaterialsInGraveyard().contains(c)))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
         // De-Fusion — Target 1 Fusion Monster on the field; return it to the Extra Deck, then, if all the Fusion Materials
         // used for its Fusion Summon are in your GY, you can Special Summon all of them.
         add(r, SimpleScript.of(95286165L, EffectDefinition.builder("activate", CARD_ACTIVATION).specialSummons()
@@ -516,11 +514,8 @@ public final class LonScripts {
         add(r, SimpleScript.of(8687195L, EffectDefinition.builder("redirect", EffectType.TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.AttackDeclared && faceUpOnField(ctx.source()) && ctx.attackTarget() == ctx.source()
                         && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent())
-                .condition(ctx -> myMonsters(ctx).stream().anyMatch(ctx::canRetargetAttack))
-                .resolve(ctx -> {
-                    List<CardInstance> options = myMonsters(ctx).stream().filter(ctx::canRetargetAttack).toList();
-                    if (!options.isEmpty()) ctx.retargetAttack(ctx.select("ygocraft.select.redirect_attack", options, 1, 1).getFirst());
-                }).build()));
+                .target(Targeting.exactly(1, (ctx, c) -> myMonsters(ctx).contains(c) && ctx.canRetargetAttack(c)))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.retargetAttack(ctx.target(0)); }).build()));
         // Collected Power — Target 1 face-up monster; equip it with all Equip Cards on the field. Destroy those that are now
         // equipped to an incorrect target.
         add(r, spell(7565547L, ctx -> !equipCards(ctx).isEmpty(), Targeting.exactly(1, Filters.faceUpMonster()), ctx -> {

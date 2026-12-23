@@ -126,7 +126,7 @@ class PsvBatchBTest {
         MrlBatchFTest.advanceTo(e, 2, Phase.BATTLE);
         ok(e.submit(1, new Action.DeclareAttack(attacker.uid, Action.DeclareAttack.DIRECT)));
         assertTrue(e.pendingDecision() instanceof PendingDecision.RespondWindow w && w.player() == 0);
-        ok(e.submit(0, new Action.Activate(javelin.uid, "activate", List.of())));
+        ok(e.submit(0, new Action.Activate(javelin.uid, "activate", List.of(attacker.uid))));
         drain(e);
         assertEquals(8000 + 1800 - 1800, e.state().player(0).lifePoints(), "+1800 puis l'attaque directe de 1800");
     }

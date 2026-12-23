@@ -172,12 +172,9 @@ public final class IocScriptsF {
         // players' Life Points.
         add(r, SimpleScript.of(21219755L, act().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .inflictsDamage(EffectParts.DamageThreat.BOTH)
-                .condition(ctx -> !myFaceUp(ctx).isEmpty())
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
                 .resolve(ctx -> {
-                    List<CardInstance> mine = myFaceUp(ctx);
-                    if (mine.isEmpty()) return;
-                    CardInstance m = mine.size() == 1 ? mine.getFirst() : ctx.select("ygocraft.select.destroy", mine, 1, 1).getFirst();
-                    if (!ctx.destroy(m)) return;
+                    if (!ctx.isStillValidTarget(ctx.target(0)) || !ctx.destroy(ctx.target(0))) return;
                     ctx.inflictDamage(ctx.opponent(), 1000);
                     ctx.inflictDamage(ctx.controller(), 1000);
                 }).build()));
@@ -269,10 +266,6 @@ public final class IocScriptsF {
 
     private static List<CardInstance> opponentDefenders(EffectContext ctx) {
         return ctx.state().player(ctx.opponent()).monsters().stream().filter(m -> m.position() != null && !m.position().isAttack()).toList();
-    }
-
-    private static List<CardInstance> myFaceUp(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).monsters().stream().filter(CardInstance::isFaceUp).toList();
     }
 
     /** Autres Magies/Pièges du Terrain que la Magie adverse en dessous pourrait cibler à la place de sa cible unique. */

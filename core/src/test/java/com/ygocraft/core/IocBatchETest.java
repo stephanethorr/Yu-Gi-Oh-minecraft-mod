@@ -193,7 +193,7 @@ class IocBatchETest {
         CardInstance spell = d.hand("Dimension Distortion", 0);
         CardInstance gone = banished(d, "Summoned Skull", 0);
         d.advanceTo(1, Phase.MAIN1);
-        cast(d, spell);
+        cast(d, spell, gone);
         assertEquals(ZoneType.MONSTER_ZONE, gone.zone());
     }
 

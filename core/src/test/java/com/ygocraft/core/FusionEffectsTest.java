@@ -160,7 +160,7 @@ class FusionEffectsTest {
         CardInstance dead = d.grave("Mystical Elf", 1);
         d.toBattle(3);
         d.ok(0, new Action.DeclareAttack(blade.uid, Action.DeclareAttack.DIRECT));
-        PgdBatchDTest.fire(d, blade, "banish");
+        PgdBatchDTest.fire(d, blade, "banish", dead);
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, dead));
     }

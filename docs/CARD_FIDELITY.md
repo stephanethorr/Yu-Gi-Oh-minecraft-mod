@@ -46,7 +46,8 @@ n'est plus proposé.
 
 ## Écarts restants (connus)
 
-**Spear Cretin** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
+**Spear Cretin**, **The Shallow Grave**, **Soul Demolition** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation).
+**Tailor of the Fickle** choisit l'Équipement puis son nouveau monstre à la résolution (EDOPro : deux cibles dépendantes). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
 voit tout un lot d'événements à la fois (`EffectParts.EventListener.batch`) ; `FidelityGapsTest`.
 
 # Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)
@@ -874,7 +875,7 @@ elle-même = « Cannot be Normal Summoned (but can be Normal Set) ».
 | Mémoire après changement de zone (`previousCardCounter`) | Dark Mimic LV3 (2 cartes si Invoqué par LV1) |
 | Début de Damage Step : détruire le défenseur face verso / face recto | Mystic Swordsman LV2/LV4, Ninja Grandmaster Sasuke |
 | Recruteur par Type (≤ 1500 ATK, `SodScriptsB.raceRecruiter`) | Masked Dragon, Howling Insect |
-| FLIP sans cible, choix à la résolution (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
+| FLIP qui cible à l'activation (destruction, retour en main, contrôle jusqu'à la fin du tour) | Nobleman-Eater Bug, Hade-Hane, Rafflesia Seduction |
 | Plus haute ATK en Attaque (égalité : au choix) | Hammer Shot |
 | Plusieurs déclarations à l'activation : `Cost.declaring` imbriqués, `costValue` = 1re + nb d'options × 2e | Abyssal Designator |
 | « X cannot attack the turn you activate » = `restrictUntilEndOfTurn(CANNOT_ATTACK, …)` | Inferno Fire Blast |
@@ -973,7 +974,7 @@ Lot B (`TlmBatchBTest`) :
 
 | Mécanique | Cartes |
 |---|---|
-| Contrôle tant que la source est face recto sur le Terrain (`ctx.takeControlWhileFaceUp`, rendu par `checkStateBased`) | Aussa, Wynn (sans cible), Eria, Hiita (ciblent) |
+| Contrôle tant que la source est face recto sur le Terrain (`ctx.takeControlWhileFaceUp`, rendu par `checkStateBased`) | Aussa, Wynn, Eria, Hiita |
 | « If this card attacks », pas de Magie/Piège adverse jusqu'à la fin du Damage Step (`TlmScriptsB.gearLock`) | Ancient Gear Soldier, Ancient Gear Beast, Ancient Gear Golem |
 | Contrôle jusqu'à la End Phase (`takeControl(…, END_OF_TURN)`) ; cible « qui peut être Invoquée Normalement » (`ctx.canBeNormalSummonedOrSet`) | Brain Control, Reshef the Dark Being (coût : défausser 1 Magie) |
 | Effets annulés d'un monstre détruit par lui au combat (`NEGATE_BATTLE_VICTIMS`) | Ancient Gear Beast |

@@ -707,15 +707,11 @@ public final class MfcScripts {
 
         // Pixie Knight — When this card is sent to the Graveyard as a result of battle, your opponent selects 1 Spell Card
         // from your Graveyard, and places that card on the top of your Deck.
-        add(r, SimpleScript.of(35429292L, EffectDefinition.builder("pixie", EffectType.TRIGGER)
-                .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
-                        && ctx.source().zone() == ZoneType.GRAVEYARD)
-                .condition(ctx -> !pixieSpells(ctx).isEmpty())
-                .resolve(ctx -> {
-                    List<CardInstance> spells = pixieSpells(ctx);
-                    if (spells.isEmpty()) return;
-                    ctx.sendToDeckTop(ctx.select(ctx.opponent(), "ygocraft.select.spell_to_deck_top", spells, 1, 1).getFirst());
-                }).build()));
+        add(r, SimpleScript.of(35429292L, EffectDefinition.builder("pixie", EffectType.TRIGGER)     // ciblée par l'adversaire
+                .when(EffectParts.TriggerWhen.by((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle() && d.uid() == ctx.source().uid
+                        && ctx.source().zone() == ZoneType.GRAVEYARD, (ctx, e) -> 1 - ctx.source().owner))
+                .target(Targeting.exactly(1, Filters.cardInGraveyard().and(Filters.ownedByOpponent()).and((ctx, c) -> c.data.isSpell())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckTop(ctx.target(0)); }).build()));
 
         // Dark Scorpion - Cliff the Trap Remover — When this card inflicts Battle Damage to your opponent, you can activate 1
         // of these effects: ● Target 1 Spell/Trap Card on the field; destroy that target. ● Send the top 2 cards of their
@@ -832,10 +828,6 @@ public final class MfcScripts {
         if (ctx.fieldReplacesGraveyard(1 - player)) return List.copyOf(ctx.state().player(1 - player).monsters());
         if (!ctx.canBanishFromGraveyard(player)) return List.of();
         return ctx.state().player(1 - player).graveyard().stream().filter(c -> c.data.isMonster()).toList();
-    }
-
-    private static List<CardInstance> pixieSpells(EffectContext ctx) {
-        return ctx.state().player(ctx.controller()).graveyard().stream().filter(c -> c.data.isSpell() && ctx.canBeTargeted(c)).toList();
     }
 
     private static List<CardInstance> apprentices(EffectContext ctx) {

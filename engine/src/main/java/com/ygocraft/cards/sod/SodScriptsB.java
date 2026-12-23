@@ -98,10 +98,10 @@ final class SodScriptsB {
         // Rafflesia Seduction — FLIP: Take control of 1 face-up monster on your opponent's side of the field until the end of
         // this turn.
         add(r, SimpleScript.of(31440542L, EffectDefinition.builder("flip", EffectType.FLIP)
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())))
                 .resolve(ctx -> {
-                    List<CardInstance> foes = ctx.state().player(ctx.opponent()).monsters().stream().filter(CardInstance::isFaceUp).toList();
-                    if (foes.isEmpty() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
-                    ctx.takeControl(ctx.select("ygocraft.select.target", foes, 1, 1).getFirst(), EffectContext.Until.END_OF_TURN);
+                    if (!ctx.isStillValidTarget(ctx.target(0)) || !ctx.target(0).isFaceUp() || ctx.state().player(ctx.controller()).freeMonsterZone() < 0) return;
+                    ctx.takeControl(ctx.target(0), EffectContext.Until.END_OF_TURN);
                 }).build()));
 
         // Hammer Shot — Destroy 1 face-up Attack Position monster with the highest ATK. (If it is a tie, you get to choose.)

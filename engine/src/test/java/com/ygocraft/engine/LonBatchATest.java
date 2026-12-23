@@ -403,7 +403,7 @@ class LonBatchATest {
         CardInstance dig = inHand(e, DIG, 0);
         assertFalse(canActivate(e, 0, dig), "4 monstres bannis seulement");
         e.state().createCard(WARRIOR, 0, ZoneType.BANISHED).setFaceUp(true);
-        play(e, 0, dig);
+        play(e, 0, dig, mine.get(0), mine.get(1), mine.get(2));
         assertEquals(2, e.state().player(0).banished().size());
         advanceTo(e, 3, Phase.MAIN1);
         assertEquals(8000 - 200, lp(e, 1), "2 monstres bannis de l'adversaire (le Piège ne compte pas)");

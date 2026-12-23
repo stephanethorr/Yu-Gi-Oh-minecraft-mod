@@ -96,10 +96,9 @@ public final class PsvScripts {
                 .resolve(ctx -> ctx.state().player(ctx.opponent()).monsters().stream()
                         .filter(m -> m.isFaceUp() && levelOf(ctx, m) == 4).toList().forEach(ctx::destroy)).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Bite Shoes — FLIP: Change the battle position of 1 face-up monster on the field.
-        add(r, SimpleScript.of(50122883L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> faceUp = ctx.state().monstersOnField().stream().filter(CardInstance::isFaceUp).toList();
-            if (faceUp.isEmpty()) return;
-            CardInstance m = ctx.select("ygocraft.select.change_position", faceUp, 1, 1).getFirst();
+        add(r, SimpleScript.of(50122883L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(1, Filters.faceUpMonster())).resolve(ctx -> {
+            CardInstance m = ctx.target(0);
+            if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
             ctx.changePosition(m, m.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK);
         }).build()));
         // Backup Soldier — While there are 5 or more monsters in your Graveyard: Target up to 3 non-Effect Monsters with
@@ -163,10 +162,10 @@ public final class PsvScripts {
         // and its battle position cannot be changed until the End Phase of your next turn.
         add(r, SimpleScript.of(78658564L, restAfterAttacking()));
         // Enchanted Javelin — Select 1 attacking monster. Gain Life Points equal to its ATK. (pendant une attaque adverse)
-        add(r, spell(96355986L, ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent(), Targeting.NONE, ctx -> {
-            CardInstance a = ctx.attacker();
-            if (a != null && a.zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE)
-                ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(a));
+        add(r, spell(96355986L, ctx -> ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent(),
+                Targeting.exactly(1, (ctx, c) -> c == ctx.attacker()), ctx -> {
+            CardInstance a = ctx.target(0);
+            if (ctx.isStillValidTarget(a)) ctx.gainLifePoints(ctx.controller(), ctx.effectiveAtk(a));
         }).recoversLp("activate", com.ygocraft.engine.effect.EffectParts.DamageThreat.CONTROLLER));
         // Drill Bug — When this card inflicts Battle Damage to your opponent's Life Points, you can select 1 "Parasite
         // Paracide" card from your Deck, shuffle the Deck, and place "Parasite Paracide" on top of the Deck.

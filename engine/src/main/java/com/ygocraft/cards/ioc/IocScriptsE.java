@@ -182,12 +182,11 @@ public final class IocScriptsE {
 
         // Dimension Distortion — You can only activate this card if there are no cards in your Graveyard. Select 1 removed
         // from play monster and Special Summon it on your side of the field.
-        add(r, spell(95194279L, ctx -> ctx.state().player(ctx.controller()).graveyard().isEmpty() && !banishedMonsters(ctx, ctx.controller()).isEmpty(),
-                Targeting.NONE, ctx -> {
-                    List<CardInstance> options = banishedMonsters(ctx, ctx.controller());
-                    if (options.isEmpty()) return;
-                    CardInstance m = ctx.select("ygocraft.select.special_summon_banished", options, 1, 1).getFirst();
-                    ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
+        add(r, spell(95194279L, ctx -> ctx.state().player(ctx.controller()).graveyard().isEmpty()
+                        && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0,
+                Targeting.exactly(1, (ctx, c) -> banishedMonsters(ctx, ctx.controller()).contains(c)), ctx -> {
+                    CardInstance m = ctx.target(0);
+                    if (ctx.isStillValidTarget(m)) ctx.specialSummon(m, ctx.controller(), ctx.choosePosition(m));
                 }).specialSummons("activate"));
 
         // Gryphon's Feather Duster — Destroy all Spell and Trap Cards on your side of the field. Increase your Life Points by
