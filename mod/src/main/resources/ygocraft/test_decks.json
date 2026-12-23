@@ -129,6 +129,30 @@
         "Fissure": 3,
         "Hammer Shot": 3
       }
+    },
+    {
+      "name": "Test 6 - Héros GX",
+      "try": [
+        "Necroshade au Cimetière : Elemental HERO Bladedge (Niveau 7) s'Invoque sans Sacrifice, une seule fois.",
+        "Hero Ring : équipe un Guerrier de 1500 ATK ou moins ; un monstre adverse de 1900 ATK ou plus ne peut plus le prendre pour cible d'attaque."
+      ],
+      "cards": {
+        "Elemental HERO Necroshade": 3,
+        "Elemental HERO Bladedge": 3,
+        "Hero Ring": 3,
+        "Celtic Guardian": 3,
+        "Elemental HERO Sparkman": 3,
+        "Summoned Skull": 3,
+        "Card Destruction": 1,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Elemental HERO Avian": 3,
+        "Elemental HERO Clayman": 3,
+        "Monster Reborn": 1,
+        "Messenger of Peace": 3,
+        "Fissure": 2
+      }
     }
   ]
 }

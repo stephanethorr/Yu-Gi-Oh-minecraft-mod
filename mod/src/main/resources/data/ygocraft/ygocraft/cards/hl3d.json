@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL3D",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 31553716,
+      "set_number": "HL03-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Spear Dragon",
+        "fr": "Lance Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 31553716
+      }
+    }
+  ]
+}

@@ -653,6 +653,10 @@ public final class EffectParts {
         NEGATES_NEXT_ATTACK,
         /** ce monstre de la main, s'il est Invoqué Normalement, l'est sans Sacrifice ; seulement via restrictThisTurn (Ancient Gear Factory) */
         NORMAL_SUMMONED_WITHOUT_TRIBUTES,
+        /** depuis le Cimetière, une seule fois : les monstres concernés en main s'Invoquent Normalement sans Sacrifice (Necroshade) */
+        GRAVEYARD_WAIVES_TRIBUTES,
+        /** le monstre équipé par la carte source ne peut pas être attaqué par les monstres concernés (Hero Ring) */
+        EQUIPPED_CANNOT_BE_ATTACKED_BY,
         /** règle de la carte elle-même : si le filtre est vrai, son Invocation Normale (pas sa Pose) peut se faire sans Sacrifice (Swift Gaia) */
         MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF,
         /** règle de la carte elle-même : ni Posée, ni Invoquée sans Sacrifier exactement 3 de vos monstres du filtre (Ulevo, Meteo the Matchless) */

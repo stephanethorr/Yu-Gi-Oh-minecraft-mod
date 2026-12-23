@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL3B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 31036355,
+      "set_number": "HL03-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    }
+  ]
+}

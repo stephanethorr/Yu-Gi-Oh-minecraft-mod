@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL3E",
+  "name": {
+    "en": "Hobby League 3 participation card E"
+  },
+  "release_date": "2006-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl3e.json",
+  "boosters": [
+    "ygocraft:hl3e_special"
+  ],
+  "cover_card": 83011277
+}

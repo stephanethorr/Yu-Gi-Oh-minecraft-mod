@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL2D",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 19613556,
+      "set_number": "HL2-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Heavy Storm",
+        "fr": "Violent Orage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards on the field.",
+        "fr": "Détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19613556
+      }
+    }
+  ]
+}

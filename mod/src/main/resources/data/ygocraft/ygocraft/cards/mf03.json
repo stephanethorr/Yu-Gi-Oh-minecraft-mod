@@ -1,0 +1,273 @@
+{
+  "format": 1,
+  "set": "MF03",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 21844577,
+      "set_number": "MF03-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Avian",
+        "fr": "Avian, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "A winged Elemental HERO who wheels through the sky and manipulates the wind. His signature move, Featherbreak, gives villainy a blow from sky-high.",
+        "fr": "Un HÉROS Élémentaire ailé qui tournoie dans le ciel et manipule les vents. Son attaque spécifique, Fracas de Plume, fait voler l'infamie en morceaux."
+      },
+      "image": {
+        "id": 21844577
+      }
+    },
+    {
+      "id": 58932616,
+      "set_number": "MF03-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Burstinatrix",
+        "fr": "Burstinatrix, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A flame manipulator who was the first Elemental HERO woman. Her Burstfire burns away villainy.",
+        "fr": "Une manipulatrice de flammes qui était la première femme HÉROS Élémentaire. Son Explosion Flamboyante réduit en cendres l'infamie."
+      },
+      "image": {
+        "id": 58932616
+      }
+    },
+    {
+      "id": 84327329,
+      "set_number": "MF03-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Clayman",
+        "fr": "Clayman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "An Elemental HERO with a clay body built-to-last. He'll preserve his Elemental HERO colleagues at any cost.",
+        "fr": "Un HÉROS Élémentaire avec un corps d'argile conçu pour durer. Il protégera ses camarades HÉROS Élémentaires à n'importe quel prix."
+      },
+      "image": {
+        "id": 84327329
+      }
+    },
+    {
+      "id": 20721928,
+      "set_number": "MF03-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Sparkman"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "''An Elemental HERO and a warrior of light who proficiently wields many kinds of armaments. His Static Shockwave cuts off the path of villainy.''"
+      },
+      "image": {
+        "id": 20721928
+      }
+    },
+    {
+      "id": 59793705,
+      "set_number": "MF03-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Bladedge",
+        "fr": "Tranchant, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 59793705
+      }
+    },
+    {
+      "id": 35809262,
+      "set_number": "MF03-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Flame Wingman",
+        "fr": "Homme-Oiseau de Feu, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        58932616
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Burstinatrix\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. When this card destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nUniquement Invocable par Fusion. Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 35809262
+      }
+    },
+    {
+      "id": 79979666,
+      "set_number": "MF03-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Bubbleman",
+        "fr": "Bubbleman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "If this is the only card in your hand, you can Special Summon it (from your hand). When this card is Summoned: You can draw 2 cards. You must control no other cards and have no cards in your hand to activate and to resolve this effect.",
+        "fr": "Si c'est la seule carte dans votre main, vous pouvez l'Invoquer Spécialement (depuis votre main). Lorsque cette carte est Invoquée : vous pouvez piocher 2 cartes. Vous ne devez contrôler aucune autre carte et n'avoir aucune carte dans votre main pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 79979666
+      }
+    },
+    {
+      "id": 83104731,
+      "set_number": "MF03-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Ancient Gear Golem",
+        "fr": "Golem Rouages Ancients"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned. If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Non Invocable Spécialement. Si cette carte attaque, votre adversaire ne peut pas activer de Cartes Magie/Piège jusqu'à la fin de la Damage Step. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 83104731
+      }
+    },
+    {
+      "id": 70095154,
+      "set_number": "MF03-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Dragon",
+        "fr": "Cyber Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand).",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 70095154
+      }
+    },
+    {
+      "id": 50916353,
+      "set_number": "MF03-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Chthonian Soldier",
+        "fr": "Soldat Chthonien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by an opponent's attacking monster and sent to the Graveyard, the Battle Damage you took from this battle is also inflicted to your opponent.",
+        "fr": "Lorsque cette carte est détruite par un monstre attaquant de votre adversaire et envoyée au Cimetière, infligez les dommages de combat que vous avez reçu durant ce combat également aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 50916353
+      }
+    },
+    {
+      "id": 98585345,
+      "set_number": "MF03-EN0??",
+      "rarity": "rare",
+      "name": {
+        "en": "Winged Kuriboh LV10",
+        "fr": "Kuriboh Ailé LV10"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 10,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Transcendent Wings\". During your opponent's Battle Phase (Quick Effect): You can Tribute this face-up card; destroy as many Attack Position monsters your opponent controls as possible, and if you do, inflict damage to your opponent equal to the combined original ATK of those destroyed monster(s).",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Ailes Transcendantes\". Durant la Battle Phase de votre adversaire (Effet Rapide) : vous pouvez Sacrifier cette carte face recto ; détruisez autant de monstres en Position d'Attaque contrôlés par votre adversaire que possible, et si vous le faites, infligez des dommages à votre adversaire égaux à la somme des ATK d'origine de ces monstres détruits."
+      },
+      "image": {
+        "id": 98585345
+      }
+    }
+  ]
+}

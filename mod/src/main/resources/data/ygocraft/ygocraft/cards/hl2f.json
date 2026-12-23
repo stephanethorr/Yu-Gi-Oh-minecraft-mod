@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL2F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 66788016,
+      "set_number": "HL2-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    }
+  ]
+}

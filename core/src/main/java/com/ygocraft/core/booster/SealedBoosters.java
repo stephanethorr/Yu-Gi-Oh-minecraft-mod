@@ -126,7 +126,26 @@ public final class SealedBoosters {
             new Bundled("ygocraft:tp7_special", "Tournament Pack 7"),
             new Bundled("ygocraft:sp1e_special", "Elemental Energy Sneak Peek Participation Card"),
             new Bundled("ygocraft:eense_special", "Elemental Energy: Special Edition"),
-            new Bundled("ygocraft:pt1_special", "Pharaoh Tour 2005 promotional cards"));
+            new Bundled("ygocraft:pt1_special", "Pharaoh Tour 2005 promotional cards"),
+            new Bundled("ygocraft:hl2a_special", "Hobby League 2 participation card A"),
+            new Bundled("ygocraft:hl2b_special", "Hobby League 2 participation card B"),
+            new Bundled("ygocraft:hl2c_special", "Hobby League 2 participation card C"),
+            new Bundled("ygocraft:hl2d_special", "Hobby League 2 participation card D"),
+            new Bundled("ygocraft:hl2e_special", "Hobby League 2 participation card E"),
+            new Bundled("ygocraft:hl2f_special", "Hobby League 2 participation card F"),
+            new Bundled("ygocraft:hl3a_special", "Hobby League 3 participation card A"),
+            new Bundled("ygocraft:hl3b_special", "Hobby League 3 participation card B"),
+            new Bundled("ygocraft:hl3c_special", "Hobby League 3 participation card C"),
+            new Bundled("ygocraft:hl3d_special", "Hobby League 3 participation card D"),
+            new Bundled("ygocraft:hl3e_special", "Hobby League 3 participation card E"),
+            new Bundled("ygocraft:hl3f_special", "Hobby League 3 participation card F"),
+            new Bundled("ygocraft:hl3g_special", "Hobby League 3 participation card G"),
+            new Bundled("ygocraft:jmp4_special", "Shonen Jump Vol. 4, Issue 1 promotional card"),
+            new Bundled("ygocraft:mf01_special", "Mattel Action Figure promotional cards: Series 1"),
+            new Bundled("ygocraft:mf02_special", "Mattel Action Figure promotional cards: Series 2"),
+            new Bundled("ygocraft:mf03_special", "Mattel Action Figure promotional cards: Series 3"),
+            new Bundled("ygocraft:dl9_special", "Duelist League Series 9 participation card"),
+            new Bundled("ygocraft:gx1_special", "Yu-Gi-Oh! GX Duel Academy promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

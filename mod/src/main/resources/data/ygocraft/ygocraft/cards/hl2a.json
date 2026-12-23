@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "set": "HL2A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 34124316,
+      "set_number": "HL2-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cyber Jar",
+        "fr": "Cyberjarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 900,
+      "text": {
+        "en": "FLIP: Destroy all monsters on the field, then both players reveal the top 5 cards from their Decks, then Special Summon all revealed Level 4 or lower monsters in face-up Attack Position or face-down Defense Position, also add any remaining cards to their hand. (If either player has less than 5 cards in their Deck, reveal as many as possible.)",
+        "fr": "FLIP : Détruisez tous les monstres sur le Terrain, puis les deux joueurs révèlent les 5 cartes du dessus de leur Deck, puis Invoquent Spécialement tous les monstres de max. Niveau 4 révélés en Position d'Attaque face recto ou en Position de Défense face verso, et aussi, ajoutent les cartes restantes à leur main. (Si un joueur a moins de 5 cartes dans son Deck, il en révèle autant que possible.)"
+      },
+      "image": {
+        "id": 34124316
+      }
+    }
+  ]
+}

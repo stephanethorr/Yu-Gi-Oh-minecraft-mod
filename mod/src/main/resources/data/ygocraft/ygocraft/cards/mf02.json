@@ -1,0 +1,117 @@
+{
+  "format": 1,
+  "set": "MF02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 83121692,
+      "set_number": "MF02-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Tempest",
+        "fr": "Tempête, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        20721928,
+        79979666
+      ],
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2800,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Sparkman\" + \"Elemental HERO Bubbleman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. You can send 1 other card you control to the Graveyard to target 1 monster you control; while this card is face-up on the field, that monster cannot be destroyed by battle.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Sparkman, HÉROS Élémentaire\" + \"Bubbleman, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. En envoyant 1 carte (exceptée cette carte) de votre Terrain au Cimetière, sélectionnez 1 monstre sur votre Terrain. Tant que cette carte est face recto sur le Terrain, le monstre sélectionné n'est pas détruite à l'issue d'un combat. (Le calcul des dommages est appliqué normalement.)"
+      },
+      "image": {
+        "id": 83121692
+      }
+    },
+    {
+      "id": 10526791,
+      "set_number": "MF02-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Wildedge",
+        "fr": "Tranchant Sauvage, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        86188410,
+        59793705
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2600,
+      "def": 2300,
+      "text": {
+        "en": "\"Elemental HERO Wildheart\" + \"Elemental HERO Bladedge\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card can attack every monster your opponent controls (one attack on each monster per Battle Phase).",
+        "fr": "\"Cœur Farouche, HÉROS Élémentaire\" + \"Tranchant, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. Cette carte peut attaquer tous les monstres contrôlés par votre adversaire une fois chacun."
+      },
+      "image": {
+        "id": 10526791
+      }
+    },
+    {
+      "id": 1546123,
+      "set_number": "MF02-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber End Dragon",
+        "fr": "Dragon Cyber Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        70095154,
+        70095154,
+        70095154
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 10,
+      "atk": 4000,
+      "def": 2800,
+      "text": {
+        "en": "\"Cyber Dragon\" + \"Cyber Dragon\" + \"Cyber Dragon\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "\"Cyber Dragon\" + \"Cyber Dragon\" + \"Cyber Dragon\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 1546123
+      }
+    },
+    {
+      "id": 85066822,
+      "set_number": "MF02-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Water Dragon",
+        "fr": "Dragon de l'Eau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Bonding - H2O\". The ATK of FIRE monsters and Pyro monsters on the field becomes 0. When this card is destroyed and sent to the GY: You can target 2 \"Hydrogeddon\" and 1 \"Oxygeddon\" in your GY; Special Summon them.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Liaison - H2O\". L'ATK de tous les monstres FEU et monstres Pyro sur le Terrain devient 0. Lorsque cette carte est détruite et envoyée au Cimetière : vous pouvez cibler 2 \"Hydrogeddon\" et 1 \"Oxygeddon\" dans votre Cimetière ; Invoquez-les Spécialement."
+      },
+      "image": {
+        "id": 85066822
+      }
+    }
+  ]
+}

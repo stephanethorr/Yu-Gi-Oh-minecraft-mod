@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "set": "JMP4",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 23995346,
+      "set_number": "JMP-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blue-Eyes Ultimate Dragon",
+        "fr": "Dragon Ultime aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89631139,
+        89631139,
+        89631139
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 12,
+      "atk": 4500,
+      "def": 3800,
+      "text": {
+        "en": "\"Blue-Eyes White Dragon\" + \"Blue-Eyes White Dragon\" + \"Blue-Eyes White Dragon\"",
+        "fr": "\"Dragon Blanc aux Yeux Bleus\" + \"Dragon Blanc aux Yeux Bleus\" + \"Dragon Blanc aux Yeux Bleus\""
+      },
+      "image": {
+        "id": 23995346
+      }
+    }
+  ]
+}

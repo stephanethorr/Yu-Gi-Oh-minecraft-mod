@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL3F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 51452091,
+      "set_number": "HL03-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Royal Decree",
+        "fr": "Décret Royal"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Negate all other Trap effects on the field.",
+        "fr": "Annulez tous les autres effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 51452091
+      }
+    }
+  ]
+}
