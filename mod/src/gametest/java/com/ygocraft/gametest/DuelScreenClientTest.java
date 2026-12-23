@@ -377,6 +377,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             }
 
             graveyardTargetsAndDirectAttack(ctx);
+            consultDuringChoices(ctx);
 
             // ---------------------------------------------------------------- boutique de boosters
             ctx.setScreen(() -> null);
@@ -2267,6 +2268,187 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.takeScreenshot("19c_lon_jeton_slime");
         if (!"Slime Token".equals(com.ygocraft.mod.client.data.ClientCardData.get(21770261L, "en").name()))
             throw new AssertionError("Nom du Jeton Slime introuvable");
+    }
+
+    /**
+     * Pendant chaque type de choix : lire une carte, ouvrir un Cimetière, les bannies et l'Extra Deck, revenir
+     * exactement au même état, sans rien envoyer au serveur, puis valider.
+     */
+    private static void consultDuringChoices(ClientGameTestContext ctx) {
+        var gy = ZoneType.GRAVEYARD;
+        int me = YgoClientNetworking.DUEL.bottomPlayer(), opp = 1 - me;
+        long blueEyes = 89631139L, darkMagician = 46986414L, beaver = 32452818L, pot = 55144522L, reborn = 83764718L, skull = 11901678L;
+        var cards = List.of(
+                fakeCard(9001, blueEyes, me, gy, 0), fakeCard(9002, beaver, me, gy, 1),
+                fakeCard(9011, darkMagician, opp, gy, 0), fakeCard(9012, pot, opp, ZoneType.BANISHED, 0),
+                fakeCard(9201, reborn, me, ZoneType.HAND, -1), fakeCard(9202, beaver, me, ZoneType.MONSTER_ZONE, 2),
+                new CardView(9203, pot, me, ZoneType.SPELL_TRAP_ZONE, 1, null, false, 0, 0),            // notre carte Posée
+                new CardView(9204, 0L, opp, ZoneType.MONSTER_ZONE, 2,                                   // face verso adverse
+                        com.ygocraft.engine.state.BattlePosition.FACE_DOWN_DEFENSE, false, 0, 0),
+                fakeCard(9205, skull, me, ZoneType.EXTRA_DECK, 0));
+        var base = YgoClientNetworking.DUEL.view();
+        ctx.runOnClient(mc -> {
+            screen(mc).testClearOverlays();
+            YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelSnapshot(YgoClientNetworking.DUEL.duelId(),
+                    YgoClientNetworking.DUEL.seq(), new com.ygocraft.engine.state.DuelView(base.viewer(), 3, me, "MAIN1",
+                    List.of(8000, 8000), List.of(1, 0), List.of(30, 30), List.of(1, 0), cards, List.of(), List.of()), List.of()));
+        });
+        var sent = ctx.computeOnClient(mc -> screen(mc).testCaptureSends());
+
+        // 1. panneau de cartes (choix pendant la résolution)
+        ask(ctx, 2001, PromptKind.SELECT, "ygocraft.select.fusion_monster", List.of(
+                choice(9001, Long.toString(blueEyes), 2), choice(9002, Long.toString(beaver), 2), choice(9201, Long.toString(reborn), 2)));
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9001));
+        ctx.waitTicks(20);
+        ctx.takeScreenshot("70_consulter_1_panneau");
+        press(ctx, "ygocraft.ui.see_field");
+        consult(ctx, "70_consulter_2_panneau_reduit");
+        expectPicks(ctx, List.of(9001));
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9201));             // carte valide vue sur le terrain : choisie
+        expectPicks(ctx, List.of(9001, 9201));
+        press(ctx, "ygocraft.ui.back_to_choice");
+        if (!ctx.computeOnClient(mc -> screen(mc).testSelectCandidates()).equals(List.of(9001, 9002, 9201)))
+            throw new AssertionError("Le panneau de choix n'a pas retrouvé ses cartes");
+        expectPicks(ctx, List.of(9001, 9201));
+        ctx.takeScreenshot("70_consulter_3_retour_au_choix");
+        press(ctx, "ygocraft.prompt.confirm");
+        expectSent(sent, 1);
+
+        // 2. longue liste d'options avec recherche
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(2002, "ygocraft.select.declare_type", java.util.Arrays
+                .stream(com.ygocraft.engine.card.MonsterRace.values())
+                .map(r -> "ygocraft.race." + r.name().toLowerCase(java.util.Locale.ROOT)).toList())));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testOptionSearch("a"));
+        ctx.waitTicks(5);
+        var options = ctx.computeOnClient(mc -> screen(mc).testShownOptions());
+        press(ctx, "ygocraft.ui.see_field");
+        consult(ctx, "70_consulter_4_options_reduites");
+        press(ctx, "ygocraft.ui.back_to_choice");
+        if (!"a".equals(ctx.computeOnClient(mc -> screen(mc).testSearchText()))
+                || !ctx.computeOnClient(mc -> screen(mc).testShownOptions()).equals(options))
+            throw new AssertionError("Recherche perdue après consultation");
+        expectSent(sent, 1);
+        ctx.takeScreenshot("70_consulter_5_options_retour");
+        ctx.runOnClient(mc -> screen(mc).testClickFirstOption());
+        expectSent(sent, 2);
+
+        // 3. options courtes (colonne de droite)
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(optionPrompt(2003, "ygocraft.select.declare_type",
+                List.of("ygocraft.race.dragon", "ygocraft.race.warrior"))));
+        ctx.waitTicks(5);
+        consult(ctx, "70_consulter_6_options_courtes");
+        expectSent(sent, 2);
+        press(ctx, "ygocraft.race.dragon");
+        expectSent(sent, 3);
+
+        // 4. choix sur le plateau : cibles
+        var effect = new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(9201, "activate", 2, 2, List.of(9001, 9002));
+        ask(ctx, 2004, PromptKind.OPEN, null, List.of(effect));
+        ctx.runOnClient(mc -> screen(mc).testActivate(effect));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, gy));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> { screen(mc).testClickSelect(9001); screen(mc).testClosePile(); });
+        ctx.waitTicks(5);
+        consult(ctx, "70_consulter_7_cibles");
+        expectPicks(ctx, List.of(9001));
+        expectSent(sent, 3);
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, gy));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> { screen(mc).testClickSelect(9002); screen(mc).testClosePile(); });
+        ctx.waitTicks(5);
+        press(ctx, "ygocraft.prompt.confirm");
+        expectSent(sent, 4);
+
+        // 5. défausse obligatoire
+        ask(ctx, 2005, PromptKind.DISCARD, null, List.of(choice(9201, "discard", 1)));
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9201));
+        consult(ctx, "70_consulter_8_defausse");
+        expectPicks(ctx, List.of(9201));
+        expectSent(sent, 4);
+        press(ctx, "ygocraft.prompt.confirm");
+        expectSent(sent, 5);
+
+        // 6. fenêtre de réponse : l'Extra Deck s'ouvre en lecture seule
+        ask(ctx, 2006, PromptKind.RESPOND, null, List.of(choice(9203, "activate", 0)));
+        consult(ctx, "70_consulter_9_reponse");
+        expectSent(sent, 5);
+
+        // 7. panneau de l'Extra Deck (tour libre) : réduit, consultation, retour avec la coche
+        ask(ctx, 2007, PromptKind.OPEN, null, List.of());
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, ZoneType.EXTRA_DECK));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(9205));
+        press(ctx, "ygocraft.ui.see_field");
+        ctx.runOnClient(mc -> screen(mc).testClickZone(true, gy));
+        ctx.waitTicks(5);
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.waitTicks(5);
+        press(ctx, "ygocraft.ui.back_to_choice");
+        expectPicks(ctx, List.of(9205));
+        expectSent(sent, 5);
+        ctx.runOnClient(mc -> screen(mc).testClearOverlays());
+    }
+
+    /** Depuis le terrain : détail de nos cartes (dont la Posée), rien pour la face verso adverse, piles et Extra Deck. */
+    private static void consult(ClientGameTestContext ctx, String shot) {
+        var picks = ctx.computeOnClient(mc -> screen(mc).testPicks());
+        for (int uid : new int[]{9202, 9203, 9204}) {
+            if (picks.contains(uid)) continue;
+            ctx.runOnClient(mc -> { screen(mc).testTakeDetailUid(); screen(mc).testClickCard(uid); });
+            ctx.waitTicks(3);
+            int detail = ctx.computeOnClient(mc -> screen(mc).testTakeDetailUid());
+            if ((detail == uid) == (uid == 9204)) throw new AssertionError(shot + " : détail " + detail + " après clic sur " + uid);
+        }
+        ctx.runOnClient(mc -> screen(mc).testClickCard(9203));
+        ctx.waitTicks(10);
+        ctx.takeScreenshot(shot);
+        pileContains(ctx, shot, false, ZoneType.GRAVEYARD, 9011);
+        pileContains(ctx, shot, false, ZoneType.BANISHED, 9012);
+        pileContains(ctx, shot, true, ZoneType.EXTRA_DECK, 9205);
+    }
+
+    private static void pileContains(ClientGameTestContext ctx, String shot, boolean mine, ZoneType zone, int uid) {
+        var picks = ctx.computeOnClient(mc -> screen(mc).testPicks());
+        ctx.runOnClient(mc -> screen(mc).testClickZone(mine, zone));
+        ctx.waitTicks(5);
+        var shown = ctx.computeOnClient(mc -> screen(mc).testSelectCandidates());
+        if (!shown.equals(List.of(uid))) throw new AssertionError(shot + " : " + zone + " montre " + shown);
+        ctx.runOnClient(mc -> screen(mc).testClickSelect(uid));             // détail dans la pile, rien de choisi
+        ctx.waitTicks(5);
+        ctx.takeScreenshot(shot + "_" + zone.name().toLowerCase(java.util.Locale.ROOT));
+        ctx.runOnClient(mc -> screen(mc).testClosePile());
+        ctx.waitTicks(3);
+        if (!ctx.computeOnClient(mc -> screen(mc).testPicks()).equals(picks))
+            throw new AssertionError(shot + " : la consultation de " + zone + " a modifié le choix");
+    }
+
+    private static DuelScreen screen(net.minecraft.client.Minecraft mc) { return (DuelScreen) mc.gui.screen(); }
+
+    private static com.ygocraft.engine.decision.PendingDecision.ActivatableEffect choice(int uid, String key, int count) {
+        return new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(uid, key, count, count, List.of());
+    }
+
+    private static void ask(ClientGameTestContext ctx, int seq, PromptKind kind, String title,
+                            List<com.ygocraft.engine.decision.PendingDecision.ActivatableEffect> choices) {
+        ctx.runOnClient(mc -> YgoClientNetworking.DUEL.apply(new com.ygocraft.core.protocol.Message.DuelPrompt(
+                YgoClientNetworking.DUEL.duelId(), seq, kind, YgoClientNetworking.DUEL.bottomPlayer(), title, false, choices, 60)));
+        ctx.waitTicks(10);
+    }
+
+    private static void press(ClientGameTestContext ctx, String key) {
+        if (!ctx.computeOnClient(mc -> screen(mc).testClickButton(key))) throw new AssertionError("Bouton absent : " + key);
+        ctx.waitTicks(5);
+    }
+
+    private static void expectPicks(ClientGameTestContext ctx, List<Integer> expected) {
+        var picks = ctx.computeOnClient(mc -> screen(mc).testPicks());
+        if (!picks.equals(expected)) throw new AssertionError("Coches : " + picks + " au lieu de " + expected);
+    }
+
+    private static void expectSent(List<?> sent, int count) {
+        if (sent.size() != count) throw new AssertionError("Actions envoyées : " + sent + " (attendu : " + count + ")");
     }
 
     private static com.ygocraft.core.protocol.Message.DuelPrompt optionPrompt(int seq, String title, java.util.List<String> keys) {
