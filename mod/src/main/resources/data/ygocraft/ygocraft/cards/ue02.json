@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "set": "UE02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 62873545,
+      "set_number": "UE02-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragon Master Knight",
+        "fr": "Chevalier Maître des Dragons"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        5405694,
+        23995346
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 12,
+      "atk": 5000,
+      "def": 5000,
+      "text": {
+        "en": "\"Black Luster Soldier\" + \"Blue-Eyes Ultimate Dragon\"\r\nMust be Fusion Summoned. This card gains 500 ATK for each Dragon monster you control, except this card.",
+        "fr": "\"Soldat du Lustre Noir\" + \"Dragon Ultime aux Yeux Bleus\"\nUniquement Invocable par Fusion. Cette carte gagne 500 ATK pour chaque monstre Dragon que vous contrôlez (cette carte exclue)."
+      },
+      "image": {
+        "id": 62873545
+      }
+    }
+  ]
+}
