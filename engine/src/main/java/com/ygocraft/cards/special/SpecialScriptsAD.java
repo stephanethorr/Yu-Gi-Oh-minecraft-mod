@@ -72,7 +72,7 @@ final class SpecialScriptsAD {
                     back.stream().map(c -> c.owner).distinct().forEach(ctx::shuffleDeck);
                 }).build()));
         // Damage Polarizer — annule l'activation d'un effet de dommages ; chacun pioche 1.
-        r.register(SimpleScript.of(46031686L, EffectDefinition.builder("activate", CARD_ACTIVATION).drawsCards()
+        r.register(SimpleScript.of(46031686L, EffectDefinition.builder("activate", CARD_ACTIVATION).drawsCards().threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                 .condition(SpecialScriptsAD::damageActivated)
                 .resolve(ctx -> {
                     if (ctx.respondingTo() == null) return;
@@ -81,7 +81,7 @@ final class SpecialScriptsAD {
                     ctx.draw(ctx.opponent(), 1);
                 }).build()));
         // Fusion Guard — annule l'activation d'un effet de dommages ; 1 Fusion au hasard de votre Extra Deck au Cimetière.
-        r.register(SimpleScript.of(73026394L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+        r.register(SimpleScript.of(73026394L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> damageActivated(ctx) && !fusions(ctx).isEmpty())
                 .resolve(ctx -> {
                     if (ctx.respondingTo() == null) return;
