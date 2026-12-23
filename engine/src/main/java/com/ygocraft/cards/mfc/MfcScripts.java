@@ -281,7 +281,7 @@ public final class MfcScripts {
     // =========================================================================== compteurs de Magie (24f-5)
 
     /** Compteurs de Magie : compteur montré aux deux joueurs, remis à 0 quand la carte change de zone ou passe face verso. */
-    static final String SPELL_COUNTER = "shown_spell";
+    public static final String SPELL_COUNTER = "shown_spell";
     static final long PITCH_BLACK_POWER_STONE = 34029630L;
     /** Cartes qui peuvent recevoir des compteurs de Magie → nombre maximum. */
     static final java.util.Map<Long, Integer> SPELL_COUNTER_CAP = java.util.Map.ofEntries(

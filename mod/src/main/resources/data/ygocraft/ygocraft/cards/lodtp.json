@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "LODTP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 71799173,
+      "set_number": "LODT-ENSP1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Guardian of Order",
+        "fr": "Gardien de l'Ordre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "If you control 2 or more LIGHT monsters, you can Special Summon this card (from your hand). You can only control 1 \"Guardian of Order\".",
+        "fr": "Si vous contrôlez min. 2 monstres LUMIÈRE, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous ne pouvez contrôler qu'1 \"Gardien de l'Ordre\"."
+      },
+      "image": {
+        "id": 71799173
+      }
+    }
+  ]
+}

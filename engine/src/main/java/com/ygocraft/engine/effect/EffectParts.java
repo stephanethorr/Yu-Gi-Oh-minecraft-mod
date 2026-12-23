@@ -758,7 +758,23 @@ public final class EffectParts {
         /** règle de la carte elle-même : détruite au combat, elle retire 1 de ses compteurs à la place (Des Mosquito) */
         COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION,
         /** … même chose pour une destruction par un effet de carte (Metal Shooter) */
-        COUNTER_INSTEAD_OF_EFFECT_DESTRUCTION
+        COUNTER_INSTEAD_OF_EFFECT_DESTRUCTION,
+        /** l'effet de VOS cartes qui cible la carte concernée est annulé et sa carte détruite (Arcana Force 0, Face) */
+        NEGATE_OWN_EFFECTS_TARGETING,
+        /** l'effet des cartes de l'ADVERSAIRE qui cible la carte concernée est annulé et sa carte détruite (Arcana Force 0, Pile) */
+        NEGATE_OPPONENT_EFFECTS_TARGETING,
+        /** le contrôleur ne peut pas Invoquer par Sacrifice les monstres concernés (Arcana Force VI, Pile) */
+        CONTROLLER_CANNOT_TRIBUTE_SUMMON,
+        /** les monstres concernés demandent 1 Sacrifice de moins à l'Invocation par Sacrifice, pour les deux joueurs (Simorgh) */
+        ONE_FEWER_TRIBUTE,
+        /** chaque joueur Invoque au plus 2 fois par tour (Summon Limit) ; filtre non utilisé */
+        SUMMON_LIMIT_TWO,
+        /** les cartes ne vont en main depuis le Deck que par la pioche, aucune Invocation Spéciale depuis le Deck (Deck Lockdown) ; filtre non utilisé */
+        DECK_LOCKED,
+        /** règle de la carte elle-même : détruite par un effet, elle perd 2 Compteurs « shine » à la place (Realm of Light) */
+        SHINE_COUNTERS_INSTEAD,
+        /** les monstres concernés ne sont pas affectés par les Pièges, protection donnée par une autre carte (The Lady in Wight) */
+        UNAFFECTED_BY_TRAPS_AURA
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

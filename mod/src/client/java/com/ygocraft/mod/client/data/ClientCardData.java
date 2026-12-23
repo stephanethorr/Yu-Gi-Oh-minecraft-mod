@@ -216,6 +216,11 @@ public final class ClientCardData {
              "race":"fiend","level":1,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Phantasmal Martyrs\\".","fr":"Invoqué Spécialement par l'effet de la carte « Martyrs Fantasmes »."}}""";
 
+    private static final String MOON_TOKEN = """
+            {"id":97452818,"name":{"en":"Moon Token","fr":"Jeton Lune"},"kind":"monster","frame":"normal","attribute":"LIGHT",
+             "race":"fairy","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Arcana Force XVIII - The Moon\\".","fr":"Invoqué Spécialement par l'effet de la carte « Force Arcana XVIII - La Lune »."}}""";
+
     /** Mirage Token (Physical Double) : Niveau, Type, Attribut, ATK et DEF copiés, envoyés par le serveur ({@code CardView}). */
     private static final String MIRAGE_TOKEN = """
             {"id":63442605,"name":{"en":"Mirage Token","fr":"Jeton Mirage"},"kind":"monster","frame":"normal","attribute":"",
@@ -266,6 +271,7 @@ public final class ClientCardData {
         raw.put(91512836L, com.google.gson.JsonParser.parseString(INSECT_TOKEN).getAsJsonObject());
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
         raw.put(86871615L, com.google.gson.JsonParser.parseString(CLONE_TOKEN).getAsJsonObject());
+        raw.put(97452818L, com.google.gson.JsonParser.parseString(MOON_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))

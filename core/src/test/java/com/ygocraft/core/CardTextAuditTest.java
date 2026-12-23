@@ -46,6 +46,17 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("62892347:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("62892347:negate", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("69831560:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("69831560:special summon", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("8396952:500", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("35781051:special summon", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("61175706:500", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("60953118:discard", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("97452817:special summon", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("23846921:draw", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
+            Map.entry("73206827:negate", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("23309606:2000", "Sacrifice à 2000 ATK : condition du moteur (NORMAL_SUMMON_DISCARDS_HAND)"),
             Map.entry("69296555:special summon", "condition (« Special Summoned » ce tour), pas une action"),
             Map.entry("10509340:destroy", "condition « détruit au combat » (NEGATE_BATTLE_VICTIMS)"),

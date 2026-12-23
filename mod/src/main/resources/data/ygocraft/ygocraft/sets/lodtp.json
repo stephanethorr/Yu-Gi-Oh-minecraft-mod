@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LODTP",
+  "name": {
+    "en": "Light of Destruction Sneak Peek Participation Card"
+  },
+  "release_date": "2008-05-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/lodtp.json",
+  "boosters": [
+    "ygocraft:lodtp_special"
+  ],
+  "cover_card": 71799173
+}

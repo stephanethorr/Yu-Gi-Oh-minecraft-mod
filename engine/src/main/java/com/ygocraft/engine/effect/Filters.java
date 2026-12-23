@@ -82,11 +82,17 @@ public final class Filters {
 
     private static final java.util.regex.Pattern FIELD_NAME = java.util.regex.Pattern.compile("name (?:becomes|is treated as) \"([^\"]+)\" while");
 
+    private static final java.util.regex.Pattern GRAVE_NAME = java.util.regex.Pattern.compile("name becomes \"([^\"]+)\" while it is in the Graveyard");
+
     /**
      * Nom actuel : celui de la carte ou, face recto sur le Terrain, celui que son texte lui donne (« This card's name becomes
      * "Cyber Dragon" while on the field »). shortcut: vaut aussi sous Skill Drain, à revoir si une carte en dépend.
      */
     public static String nameOf(com.ygocraft.engine.state.CardInstance c) {
+        if (c.zone() == ZoneType.GRAVEYARD) {                              // The Lady in Wight
+            java.util.regex.Matcher g = GRAVE_NAME.matcher(c.data.text());
+            return g.find() ? g.group(1) : c.data.name();
+        }
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
         if (c.nameOverride() != null) return c.nameOverride();
         if (c.isDormantGemini() || !c.data.text().contains("\" while ")) return c.data.name();
