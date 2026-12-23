@@ -806,6 +806,9 @@ public interface EffectContext {
      */
     void forbidTribute(CardInstance c, boolean onlyForTributeSummon);
 
+    /** Ce monstre ne peut pas être Sacrifié ce tour-ci (Mind Control). */
+    void forbidTributeThisTurn(CardInstance c);
+
     /**
      * Chaque fois que ce monstre est détruit (y compris un Jeton, qui disparaît aussitôt), {@code r} est appliqué sans
      * chaîne avec cette source et ce contrôleur ; {@code r} reçoit le monstre détruit comme unique cible (Ojama Trio).

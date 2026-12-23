@@ -780,7 +780,9 @@ public final class DuelEngine {
     /** Invocation en bannissant des cartes de son Cimetière : le joueur choisit lesquelles (rien n'est modifié avant). */
     private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc) {
         Ctx ctx = new Ctx(m, player, List.of());
-        List<CardInstance> options = !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
+        boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
+        List<CardInstance> options = fromField ? state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
+                : !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
                 .filter(c -> c != m && c.controller() == player && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
         if (options.size() < proc.banishCount()) return E_MATERIALS;
         // (avec Spirit Elimination, les monstres bannis du Terrain libèrent leur zone)
@@ -788,7 +790,7 @@ public final class DuelEngine {
         if (!canPayHandTax(player)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
-        pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
+        pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
     }
@@ -2193,7 +2195,8 @@ public final class DuelEngine {
     /** Ce monstre ne peut pas être Sacrifié ({@code forTributeSummon} : pour une Invocation Sacrifice). Bots compris. */
     public boolean cannotBeTributed(CardInstance c, boolean forTributeSummon) {
         int[] u = untributable.get(c.uid);
-        return u != null && u[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && (u[1] == 2 || forTributeSummon);
+        return u != null && u[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && (u[1] == 2 || forTributeSummon)
+                && (u.length < 3 || u[2] == state.turnNumber());
     }
 
     /** Effets « chaque fois que ce monstre est détruit » posés par une autre carte : appliqués sans chaîne (Ojama Trio). */
@@ -3739,6 +3742,7 @@ public final class DuelEngine {
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
         if (c.data.isTrap()) return trapsNegated(c);
         if (c.data.isSpell()) return spellNegatedThisTurn(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
+                || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_SPELLS)               // Silent Swordsman LV7
                 || cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)
                 || (c.data.spellType() == SpellType.EQUIP && trapRuleActive(EffectParts.RestrictionKind.NEGATE_EQUIPS));
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.data.isMonster())          // monstre devenu Carte d'Équipement
@@ -5594,6 +5598,12 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE) return;
             silentMutation = true;
             untributable.put(c.uid, new int[]{c.incarnation(), onlyForTributeSummon ? 1 : 2});
+        }
+
+        @Override public void forbidTributeThisTurn(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            untributable.put(c.uid, new int[]{c.incarnation(), 2, state.turnNumber()});
         }
 
         @Override public void whenDestroyed(CardInstance c, EffectParts.Resolution r) {

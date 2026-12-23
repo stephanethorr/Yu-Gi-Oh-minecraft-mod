@@ -8,16 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2005-01-01 | SD1 | Structure Deck: Deluxe Edition | 2 | 0 |  |
-| 2005-01-01 | SD1 | Structure Deck: Dragon's Roar | 28 | 1 | Red-Eyes Darkness Dragon |
-| 2005-01-01 | SD2 | Structure Deck: Zombie Madness | 28 | 1 | Vampire Genesis |
-| 2005-02-15 | WC5 | Yu-Gi-Oh! 7 Trials to Glory: World Championship Tournament 2005 promotional cards | 3 | 3 | Kaibaman, Mind Control, Silent Swordsman LV7 |
-| 2005-02-26 | SP1 | Flaming Eternity Sneak Peek Participation Card | 1 | 1 | Cyber Harpie Lady |
-| 2005-03-19 | DR1 | Dark Revelation Volume 1 | 267 | 0 |  |
-| 2005-04-01 | DL7 | Duelist League Series 7 participation card | 1 | 1 | Toon Goblin Attack Force |
-| 2005-05-09 | SD3 | Structure Deck: Blaze of Destruction | 31 | 1 | Infernal Flame Emperor |
-| 2005-05-09 | SD4 | Structure Deck: Fury from the Deep | 32 | 1 | Ocean Dragon Lord - Neo-Daedalus |
-| 2005-05-28 | SP1 | The Lost Millennium Sneak Peek Participation Card | 1 | 1 | Amazoness Chain Master |
 | 2005-06-01 | TP6 | Tournament Pack 6 | 20 | 9 | Archfiend Marmot of Nefariousness, Burglar, Clown Zombie, Fusion Sage, Nekogal #1… |
 | 2005-06-30 | DL8 | Duelist League Series 8 participation card | 1 | 1 | Acid Rain |
 | 2005-07-27 | DB2 | Dark Beginning 2 | 250 | 3 | Tiger Axe, Toon Defense, Toon Masked Sorcerer |
@@ -25,7 +15,7 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | 2005-08-06 | SP1 | Cybernetic Revolution Sneak Peek Participation Card | 1 | 1 | Embodiment of Apophis |
 | 2005-08-07 | WCS | Yu-Gi-Oh! World Championship 2005 prize cards | 2 | 2 | King of Destruction - Xexex, Queen of Fate - Eternia |
 
-Total : 27 produits, 40 cartes nouvelles.
+Total : 6 produits, 17 cartes nouvelles (plus l'exemplaire SDY du 2001-01-01).
 
 ## Import des codes en double
 
@@ -33,7 +23,7 @@ Préciser le produit : `SetImporter --set EP1 --name "Exclusive Pack" --date 200
 (Kids WB : `--code EP1K`). Pour ROD : `--name "Yu-Gi-Oh! Reshef of Destruction promotional cards"`, sinon l'API rend le
 « Double Pack ». Recompiler `build/tools-local` après chaque changement de `tools/`.
 
-Prochain lot, par date : DB1, DBT, JMP suédois, TP5, CMC, DL6, MC1, SJC (12 cartes nouvelles).
+Prochain lot, par date : TP6, DL8, DB2, TYL, SP1 (`--code SP1C`), WCS 2005 (`--code WCS5`).
 
 Blue-Eyes Shining Dragon (MOV) reste sans Fusion à sacrifier tant que « Blue-Eyes Ultimate Dragon » (promo Shonen Jump
 Vol. 4, Issue 1, 2006) n'est pas importé : à prendre en case 23c.

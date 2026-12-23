@@ -1,0 +1,667 @@
+{
+  "format": 1,
+  "set": "SD4",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 10485110,
+      "set_number": "SD4-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ocean Dragon Lord - Neo-Daedalus",
+        "fr": "Seigneur Dragon Océan - Néo-Dédale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 8,
+      "atk": 2900,
+      "def": 1600,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by Tributing 1 \"Levia-Dragon - Daedalus\". You can send \"Umi\" you control to the Graveyard to send all cards in both players' hands and on the field to the Graveyard, except this card.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale excépté en sacrifiant 1 \"Dragon-Levia - Dédale\" sur votre Terrain. Envoyez \"Umi\" de votre Terrain au Cimetière pour envoyer au Cimetière toutes les cartes dans la main des deux joueurs et sur le Terrain excepté cette carte."
+      },
+      "image": {
+        "id": 10485110
+      }
+    },
+    {
+      "id": 23771716,
+      "set_number": "SD4-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "7 Colored Fish",
+        "fr": "Poisson aux 7 Couleurs"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "A rare rainbow fish that has never been caught by mortal man.",
+        "fr": "Aucun mortel n'a jamais réussi à capturer ce poisson arc-en-ciel très rare."
+      },
+      "image": {
+        "id": 23771716
+      }
+    },
+    {
+      "id": 42071342,
+      "set_number": "SD4-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Sea Serpent Warrior of Darkness",
+        "fr": "Guerrier Serpent de Mer des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "A warrior who defends the world of the Sea of Darkness. He prides himself on his fighting prowess both on the ground and, of course, in the water.",
+        "fr": "Un guerrier qui défend le monde de la Mer des Ténèbres. Il s'enorgueillit de ses prouesses au combat, tant sur la terre que dans l'eau."
+      },
+      "image": {
+        "id": 42071342
+      }
+    },
+    {
+      "id": 36119641,
+      "set_number": "SD4-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Space Mambo",
+        "fr": "Poisson-Lune Spatial"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "A Space Mambo floating in the vast universe. This living relic was found in the ruins of a super civilization on Alphard 4.",
+        "fr": "Un poisson-lune spatial flottant dans l'univers infini. On dit que ce fossile vivant est la résurgence d'une ancienne civilisation d'Alphard4."
+      },
+      "image": {
+        "id": 36119641
+      }
+    },
+    {
+      "id": 57839750,
+      "set_number": "SD4-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Mother Grizzly",
+        "fr": "Mère Grizzly"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 WATER monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre EAU avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 57839750
+      }
+    },
+    {
+      "id": 8201910,
+      "set_number": "SD4-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Star Boy",
+        "fr": "Garçon-Étoile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 550,
+      "def": 500,
+      "text": {
+        "en": "As long as this card remains face-up on the field, increase the ATK of all WATER monsters by 500 points and decrease the ATK of all FIRE monsters by 400 points.",
+        "fr": "Tant que cette carte reste face recto sur le Terrain, augmentez l'ATK de tous les monstres EAU de 500 points et diminuez l'ATK des monstres FEU de 400 points."
+      },
+      "image": {
+        "id": 8201910
+      }
+    },
+    {
+      "id": 33184167,
+      "set_number": "SD4-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Tribe-Infecting Virus",
+        "fr": "Génovirus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Discard 1 card from your hand and declare 1 Type of monster. Destroy all face-up monsters of the declared Type on the field.",
+        "fr": "Défaussez 1 carte de votre main et déclarez 1 Type de monstre. Détruisez tous les monstres face recto du Type déclaré sur le Terrain."
+      },
+      "image": {
+        "id": 33184167
+      }
+    },
+    {
+      "id": 218704,
+      "set_number": "SD4-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Fenrir",
+        "fr": "Fenrir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "beast",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 2 WATER monsters in your Graveyard. When this card destroys an opponent's monster as a result of battle, your opponent skips their next Draw Phase.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut être Invoquée par Invocation Spéciale qu'en retirant du jeu 2 monstres EAU de votre Cimetière. Si cette carte détruit un monstre de votre adversaire à l'issue d'un combat, votre adversaire saute sa prochaine Draw Phase."
+      },
+      "image": {
+        "id": 218704
+      }
+    },
+    {
+      "id": 64342551,
+      "set_number": "SD4-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Amphibious Bugroth MK-3",
+        "fr": "Bugroth Amphibie MK-3"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "While \"Umi\" is face-up on the field, this card can attack your opponent's Life Points directly.",
+        "fr": "Tant qu' \"Umi\" reste face recto sur le Terrain, cette carte peut attaquer directement les Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 64342551
+      }
+    },
+    {
+      "id": 37721209,
+      "set_number": "SD4-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Levia-Dragon - Daedalus",
+        "fr": "Dragon-Levia - Dédale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 7,
+      "atk": 2600,
+      "def": 1500,
+      "text": {
+        "en": "You can send 1 face-up \"Umi\" you control to the GY; destroy all other cards on the field.",
+        "fr": "Vous pouvez envoyer 1 \"Umi\" face recto que vous contrôlez au Cimetière ; détruisez toutes les autres cartes sur le Terrain."
+      },
+      "image": {
+        "id": 37721209
+      }
+    },
+    {
+      "id": 24435369,
+      "set_number": "SD4-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Mermaid Knight",
+        "fr": "Chevalier Sirène"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1500,
+      "def": 700,
+      "text": {
+        "en": "While \"Umi\" is face-up on the field, this card can attack twice during the same Battle Phase.",
+        "fr": "Tant que \"Umi\" reste face recto sur le Terrain, cette carte peut attaquer 2 fois durant la même Battle Phase."
+      },
+      "image": {
+        "id": 24435369
+      }
+    },
+    {
+      "id": 4929256,
+      "set_number": "SD4-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Mobius the Frost Monarch",
+        "fr": "Mobius le Monarque de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Tribute Summoned: You can target up to 2 Spell/Trap Cards on the field; destroy those targets.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice : vous pouvez cibler max. 2 Cartes Magie/Piège sur le Terrain ; détruisez les cibles."
+      },
+      "image": {
+        "id": 4929256
+      }
+    },
+    {
+      "id": 92084010,
+      "set_number": "SD4-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Unshaven Angler",
+        "fr": "Baudroie Barbue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "When Tribute Summoning a WATER monster, you can treat this 1 monster as 2 Tributes.",
+        "fr": "Si vous faites l'Invocation Sacrifice d'un monstre EAU, vous pouvez traiter cet unique monstre comme 2 Monstres Sacrifices pour l'Invocation Sacrifice."
+      },
+      "image": {
+        "id": 92084010
+      }
+    },
+    {
+      "id": 52571838,
+      "set_number": "SD4-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Creeping Doom Manta",
+        "fr": "Manta de la Malediction Rampante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 3,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal Summoned successfully, no Trap Cards can be activated.",
+        "fr": "Lorsque cette carte est Invoquée par Invocation Normale avec succès, aucune Carte Piège ne peut être activée."
+      },
+      "image": {
+        "id": 52571838
+      }
+    },
+    {
+      "id": 45986603,
+      "set_number": "SD4-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Snatch Steal",
+        "fr": "Vol à l'Arraché"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a monster your opponent controls. Take control of the equipped monster. During each of your opponent's Standby Phases: They gain 1000 Life Points.",
+        "fr": "Équipable uniquement à un monstre contrôlé par votre adversaire. Prenez le contrôle du monstre équipé. Durant chacune des Standby Phases de votre adversaire : il gagne 1000 Life Points."
+      },
+      "image": {
+        "id": 45986603
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SD4-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 70828912,
+      "set_number": "SD4-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Premature Burial",
+        "fr": "Enterrement Prématuré"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped monster.",
+        "fr": "Activez cette carte en payant 800 LP, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque et équipez-la avec cette carte. Lorsque cette carte est détruite, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 70828912
+      }
+    },
+    {
+      "id": 55144522,
+      "set_number": "SD4-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Pot of Greed",
+        "fr": "Pot de Cupidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards.",
+        "fr": "Piochez 2 cartes."
+      },
+      "image": {
+        "id": 55144522
+      }
+    },
+    {
+      "id": 19613556,
+      "set_number": "SD4-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Storm",
+        "fr": "Violent Orage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards on the field.",
+        "fr": "Détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19613556
+      }
+    },
+    {
+      "id": 295517,
+      "set_number": "SD4-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "A Legendary Ocean",
+        "fr": "Océan Légendaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "(This card's name is always treated as \"Umi\".)\r\nAll WATER monsters on the field gain 200 ATK/DEF. Reduce the Level of all WATER monsters in both players' hands and on the field by 1.",
+        "fr": "(Le nom de cette carte est toujours traité comme \"Umi\".)\nTous les monstres EAU sur le Terrain gagnent 200 ATK/DEF. Réduisez le Niveau de tous les monstres EAU dans la main de chaque joueur et sur le Terrain de 1."
+      },
+      "image": {
+        "id": 295517
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "SD4-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 22589918,
+      "set_number": "SD4-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Reload",
+        "fr": "Recharge"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Add all cards in your hand to your Deck and shuffle it. Then draw the same number of cards that you added to your Deck.",
+        "fr": "Ajoutez votre main au Deck et mélangez-le. Piochez ensuite le même nombre de cartes que vous avez ajouté au Deck."
+      },
+      "image": {
+        "id": 22589918
+      }
+    },
+    {
+      "id": 96947648,
+      "set_number": "SD4-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Salvage",
+        "fr": "Sauvetage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 WATER monsters with 1500 or less ATK in your Graveyard; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres EAU avec max. 1500 ATK dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 96947648
+      }
+    },
+    {
+      "id": 26412047,
+      "set_number": "SD4-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Hammer Shot",
+        "fr": "Coup du Marteau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy 1 face-up Attack Position monster with the highest ATK. (If it is a tie, you get to choose.)",
+        "fr": "Détruisez le monstre en Position d'Attaque sur le Terrain avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 26412047
+      }
+    },
+    {
+      "id": 51562916,
+      "set_number": "SD4-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Big Wave Small Wave",
+        "fr": "Déferlante et Vaguelette"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all face-up WATER monsters you control, then you can Special Summon WATER monsters from your hand, up to the number of monsters destroyed by this effect.",
+        "fr": "Détruisez tous les monstres EAU face recto que vous contrôlez, puis vous pouvez Invoquer Spécialement un nombre de monstres EAU depuis votre main, inférieur ou égal au nombre de monstres détruits par cet effet."
+      },
+      "image": {
+        "id": 51562916
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "SD4-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 97077563,
+      "set_number": "SD4-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Haunted",
+        "fr": "Appel de l'Être Hanté"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 monster in your GY; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 97077563
+      }
+    },
+    {
+      "id": 85742772,
+      "set_number": "SD4-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Gravity Bind",
+        "fr": "Filet Gravitationnel"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Level 4 or higher monsters cannot attack.",
+        "fr": "Les monstres de min. Niveau 4 ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 85742772
+      }
+    },
+    {
+      "id": 18605135,
+      "set_number": "SD4-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Tornado Wall",
+        "fr": "Mur Tornade"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate only while \"Umi\" is on the field. While \"Umi\" is face-up on the field, you take no Battle Damage from attacking monsters. Destroy this card when \"Umi\" leaves the field.",
+        "fr": "Activable uniquement tant que \"Umi\" est sur le Terrain. Tant que \"Umi\" est face recto sur le Terrain, vous ne recevez aucun dommage de combat des monstres attaquants. Détruisez cette carte lorsque \"Umi\" quitte le Terrain."
+      },
+      "image": {
+        "id": 18605135
+      }
+    },
+    {
+      "id": 53582587,
+      "set_number": "SD4-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Torrential Tribute",
+        "fr": "Hommage Torrentiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Summoned: Destroy all monsters on the field.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53582587
+      }
+    },
+    {
+      "id": 38275183,
+      "set_number": "SD4-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Shield Type-8",
+        "fr": "Sort de Bouclier Type 8"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Activate 1 of these effects.\n● When a Spell Card is activated that targets exactly 1 monster on the field: Negate the activation, and if you do, destroy it.\n● When a Spell Card is activated: Send 1 Spell Card from your hand to the Graveyard; negate the activation, and if you do, destroy it.",
+        "fr": "Activez 1 de ces effets.\n ●Lorsqu'une Carte Magie qui cible exactement 1 monstre sur le Terrain est activée : annulez l'activation, et si vous le faites, détruisez-la.\n ●Lorsqu'une Carte Magie est activée : envoyez 1 Carte Magie depuis votre main au Cimetière ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 38275183
+      }
+    },
+    {
+      "id": 76515293,
+      "set_number": "SD4-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Xing Zhen Hu",
+        "fr": "Xing Zhen Hu"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate by selecting 2 Set Spell or Trap Cards on the field. The selected Spell or Trap Cards cannot be activated.",
+        "fr": "Activable en sélectionnant 2 Cartes Magie/Piège Posées sur le Terrain. Les Cartes Magie/Piège sélectionnées ne peuvent pas être activées."
+      },
+      "image": {
+        "id": 76515293
+      }
+    }
+  ]
+}

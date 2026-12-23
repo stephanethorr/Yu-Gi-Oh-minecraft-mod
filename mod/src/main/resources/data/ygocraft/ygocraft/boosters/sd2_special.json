@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Zombie Madness"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 22056710,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD2.jpg"
+}

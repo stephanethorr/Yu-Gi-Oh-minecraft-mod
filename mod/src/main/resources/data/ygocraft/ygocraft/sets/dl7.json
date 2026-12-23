@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DL7",
+  "name": {
+    "en": "Duelist League Series 7 participation card"
+  },
+  "release_date": "2005-04-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dl7.json",
+  "boosters": [
+    "ygocraft:dl7_special"
+  ],
+  "cover_card": 15270885
+}

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Dragon's Roar"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 96561011,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD1.jpg"
+}

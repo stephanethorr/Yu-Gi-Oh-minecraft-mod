@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "set": "SDDE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 73879377,
+      "set_number": "SD1-ENDE1",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Armed Dragon LV7",
+        "fr": "Dragon Armé LV7"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Armed Dragon LV5\". You can send 1 monster from your hand to the GY; destroy all monsters your opponent controls with ATK less than or equal to that sent monster's ATK.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Dragon Armé LV5\". Vous pouvez envoyer 1 monstre depuis votre main au Cimetière ; détruisez tous les monstres contrôlés par votre adversaire avec une ATK inférieure ou égale à l'ATK du monstre envoyé."
+      },
+      "image": {
+        "id": 73879377
+      }
+    },
+    {
+      "id": 93382620,
+      "set_number": "SD2-ENDE1",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Rope of Life",
+        "fr": "Filin de Survie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is destroyed by battle and sent to your GY: Discard your entire hand (min.1), then target 1 of those monsters; Special Summon it, and if you do, it gains 800 ATK.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont détruits au combat et envoyés à votre Cimetière : défaussez toute votre main (min. 1), puis ciblez 1 de ces monstres ; Invoquez-le Spécialement, et si vous le faites, il gagne 800 ATK."
+      },
+      "image": {
+        "id": 93382620
+      }
+    }
+  ]
+}

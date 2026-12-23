@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SP1F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 80316585,
+      "set_number": "SP1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cyber Harpie Lady",
+        "fr": "Cyber-Harpie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "(This card's name is always treated as \"Harpie Lady\".)",
+        "fr": "(Le nom de cette carte est toujours traité comme \"Dame Harpie\".)"
+      },
+      "image": {
+        "id": 80316585
+      }
+    }
+  ]
+}

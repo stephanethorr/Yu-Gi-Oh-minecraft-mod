@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SD3",
+  "name": {
+    "en": "Structure Deck: Blaze of Destruction"
+  },
+  "release_date": "2005-05-09",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 31,
+  "cards": "ygocraft:cards/sd3.json",
+  "boosters": [
+    "ygocraft:sd3_special"
+  ],
+  "cover_card": 19847532
+}

@@ -95,7 +95,17 @@ public final class SealedBoosters {
             new Bundled("ygocraft:mc1_special", "Master Collection Volume 1"),
             new Bundled("ygocraft:sjc_special", "Shonen Jump Championship 2004 Prize Card"),
             new Bundled("ygocraft:hl1c_special", "Hobby League 1 participation cards C"),
-            new Bundled("ygocraft:jmp3_special", "Shonen Jump Vol. 3, Issue 1 promotional card"));
+            new Bundled("ygocraft:jmp3_special", "Shonen Jump Vol. 3, Issue 1 promotional card"),
+            new Bundled("ygocraft:sdde_special", "Structure Deck: Deluxe Edition"),
+            new Bundled("ygocraft:sd1_special", "Structure Deck: Dragon's Roar"),
+            new Bundled("ygocraft:sd2_special", "Structure Deck: Zombie Madness"),
+            new Bundled("ygocraft:wc5_special", "Yu-Gi-Oh! 7 Trials to Glory: World Championship Tournament 2005 promotional cards"),
+            new Bundled("ygocraft:sp1f_special", "Flaming Eternity Sneak Peek Participation Card"),
+            new Bundled("ygocraft:dr1_special", "Dark Revelation Volume 1"),
+            new Bundled("ygocraft:dl7_special", "Duelist League Series 7 participation card"),
+            new Bundled("ygocraft:sd3_special", "Structure Deck: Blaze of Destruction"),
+            new Bundled("ygocraft:sd4_special", "Structure Deck: Fury from the Deep"),
+            new Bundled("ygocraft:sp1l_special", "The Lost Millennium Sneak Peek Participation Card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

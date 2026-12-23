@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Deluxe Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SDDE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 73879377,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD1.jpg"
+}

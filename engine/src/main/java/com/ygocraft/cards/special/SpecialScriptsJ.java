@@ -287,11 +287,11 @@ final class SpecialScriptsJ {
 
     private static boolean inHandOrDeck(CardInstance c) { return c.zone() == ZoneType.HAND || c.zone() == ZoneType.DECK; }
 
-    private static EffectDefinition rule(String key, RestrictionKind kind, EffectParts.CardFilter affected) {
+    static EffectDefinition rule(String key, RestrictionKind kind, EffectParts.CardFilter affected) {
         return EffectDefinition.builder(key, CONTINUOUS).restriction(kind, affected).build();
     }
 
-    private static EffectDefinition cannotNormalSummon() { return EffectDefinition.builder("procedure", CONTINUOUS).cannotNormalSummon().build(); }
+    static EffectDefinition cannotNormalSummon() { return EffectDefinition.builder("procedure", CONTINUOUS).cannotNormalSummon().build(); }
 
-    private static EffectDefinition onlyProperly() { return rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false); }
+    static EffectDefinition onlyProperly() { return rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY, (ctx, c) -> false); }
 }

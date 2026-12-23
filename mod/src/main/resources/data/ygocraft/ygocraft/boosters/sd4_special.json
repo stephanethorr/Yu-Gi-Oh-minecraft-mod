@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Fury from the Deep"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD4"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 10485110,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD4.jpg"
+}

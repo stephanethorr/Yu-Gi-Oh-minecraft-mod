@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SD4",
+  "name": {
+    "en": "Structure Deck: Fury from the Deep"
+  },
+  "release_date": "2005-05-09",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 32,
+  "cards": "ygocraft:cards/sd4.json",
+  "boosters": [
+    "ygocraft:sd4_special"
+  ],
+  "cover_card": 10485110
+}

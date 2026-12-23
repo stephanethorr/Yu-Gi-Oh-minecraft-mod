@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDDE",
+  "name": {
+    "en": "Structure Deck: Deluxe Edition"
+  },
+  "release_date": "2005-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/sdde.json",
+  "boosters": [
+    "ygocraft:sdde_special"
+  ],
+  "cover_card": 73879377
+}
