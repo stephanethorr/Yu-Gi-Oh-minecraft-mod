@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Machine Re-Volt"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD10"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 50933533,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD10.jpg"
+}

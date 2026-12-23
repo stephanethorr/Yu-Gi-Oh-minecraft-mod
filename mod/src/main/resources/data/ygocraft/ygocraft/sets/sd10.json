@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SD10",
+  "name": {
+    "en": "Structure Deck: Machine Re-Volt"
+  },
+  "release_date": "2007-01-17",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 37,
+  "cards": "ygocraft:cards/sd10.json",
+  "boosters": [
+    "ygocraft:sd10_special"
+  ],
+  "cover_card": 50933533
+}

@@ -980,6 +980,9 @@ public interface EffectContext {
     void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn);
 
     /** Le contrôleur peut activer 1 Piège de sa main ce tour-ci (Makyura the Destructor). */
+    /** « {@code player} takes no damage until the end of turn {@code lastTurn} » (Crush Card Virus : l'adversaire). */
+    void preventAllDamageTo(int player, int lastTurn);
+
     void allowTrapFromHandThisTurn();
 
     /** Limite de main de {@code player} pour le reste du Duel (Hieroglyph Lithograph : 7). */

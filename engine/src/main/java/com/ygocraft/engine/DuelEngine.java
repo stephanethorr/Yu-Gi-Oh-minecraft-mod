@@ -5112,6 +5112,12 @@ public final class DuelEngine {
             floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, affected, source, controller});
         }
 
+        @Override public void preventAllDamageTo(int player, int lastTurn) {
+            silentMutation = true;
+            EffectParts.CardFilter all = (c2, c) -> true;
+            floatingRestrictions.add(new Object[]{lastTurn, EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_FROM, all, source, player});
+        }
+
         @Override public void allowTrapFromHandThisTurn() {
             silentMutation = true;
             trapFromHandTurn[controller] = state.turnNumber();
