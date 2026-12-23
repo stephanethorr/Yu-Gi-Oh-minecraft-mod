@@ -30,6 +30,12 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 - [ ] 2008-11-28 · GX06 · Yu-Gi-Oh! GX Tag Force 3 promotional cards (3)
 - [ ] 2008-12-08 · YAP1 · Anniversary Pack (8)
 - [ ] 2008-12-09 · CSOC · Crossroads of Chaos: Special Edition (2)
+- [ ] 2009-01-01 · JUMP · Shonen Jump Vol. 7, Issue 1 promotional card (1)
+- [ ] 2009-01-05 · CP08 · Champion Pack: Game Eight (20)
+- [ ] 2009-02-01 · JUMP · Shonen Jump February 2009 subscription bonus (2)
+- [ ] 2009-02-24 · DP08 · Duelist Pack: Yusei (30)
+- [ ] 2009-02-28 · CRMS · Crimson Crisis Sneak Peek Participation Card (1)
+- [ ] 2009-03-01 · JUMP · Shonen Jump Vol. 7, Issue 3 promotional card (1)
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.
