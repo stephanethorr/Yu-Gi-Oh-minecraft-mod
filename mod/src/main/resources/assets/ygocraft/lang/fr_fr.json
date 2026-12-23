@@ -954,5 +954,12 @@
   "ygocraft.select.show_unity": "Montrer « Unité » pour forcer la poignée de main ?",
   "ygocraft.select.handshake": "Accepter la poignée de main ?",
   "ygocraft.ui.action.activate.pharaoh_yujo": "Bloquer Invoc.",
-  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P"
+  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P",
+  "ygocraft.select.zone_side": "Déplacer de quel côté ?",
+  "ygocraft.option.left": "Gauche",
+  "ygocraft.option.right": "Droite",
+  "ygocraft.ui.action.activate.bounce": "Renvoyer",
+  "ygocraft.ui.action.activate.move": "Déplacer",
+  "ygocraft.ui.action.activate.senet": "Déplacer",
+  "ygocraft.select.monster": "Choisissez 1 monstre"
 }

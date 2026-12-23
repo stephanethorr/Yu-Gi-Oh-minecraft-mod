@@ -300,6 +300,14 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** les monstres concernés ne peuvent pas être Invoqués Spécialement (Statues-Barrières : filtre sur le monstre Invoqué) */
+        SPECIAL_SUMMON_BLOCKED,
+        /** l'adversaire du contrôleur de la source ne peut pas Invoquer Spécialement les monstres concernés (Vanity's Ruler) */
+        OPPONENT_SPECIAL_SUMMON_BLOCKED,
+        /** une carte Monstre concernée qui devrait revenir du Terrain en main est bannie à la place (Degenerate Circuit) */
+        BANISH_INSTEAD_OF_HAND,
+        /** les monstres à Compteur A, sauf « Alien Mars », ont leurs effets annulés */
+        NEGATE_A_COUNTER_MONSTERS,
         /** les monstres concernés ne peuvent pas déclarer d'attaque (ex. Swords of Revealing Light) */
         CANNOT_ATTACK,
         /** les monstres concernés passent en position de défense et ne peuvent pas changer de position (ex. Dragon Capture Jar) */

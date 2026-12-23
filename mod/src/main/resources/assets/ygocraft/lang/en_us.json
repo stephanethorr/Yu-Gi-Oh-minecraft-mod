@@ -954,5 +954,12 @@
   "ygocraft.select.show_unity": "Show \"Unity\" to force the handshake?",
   "ygocraft.select.handshake": "Accept the handshake?",
   "ygocraft.ui.action.activate.pharaoh_yujo": "Summon lock",
-  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock"
+  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock",
+  "ygocraft.select.zone_side": "Move to which side?",
+  "ygocraft.option.left": "Left",
+  "ygocraft.option.right": "Right",
+  "ygocraft.ui.action.activate.bounce": "Bounce",
+  "ygocraft.ui.action.activate.move": "Move",
+  "ygocraft.ui.action.activate.senet": "Move",
+  "ygocraft.select.monster": "Select 1 monster"
 }

@@ -251,6 +251,31 @@
         "Swords of Revealing Light": 3,
         "Reload": 2
       }
+    },
+    {
+      "name": "Test CDIP - Zones et colonnes",
+      "try": [
+        "Senet Switch ou Alien Infiltrator : déplace un monstre ; avec deux zones voisines libres, le jeu demande Gauche ou Droite ; vérifie qu'il change bien de case.",
+        "Cyber Ogre dans la main : quand ton Cyber Ogre sur le Terrain attaque ou est attaqué, on te propose de la défausser ; l'attaque est annulée et l'ATK monte de 2000.",
+        "Cyber Shadow Gardna : active-la pendant la Main Phase adverse ; à la End Phase adverse, elle redevient une carte Posée.",
+        "Allure Queen LV3 : absorbe un petit monstre adverse, puis évolue en LV5 à ta Standby Phase."
+      ],
+      "cards": {
+        "Senet Switch": 3,
+        "Alien Infiltrator": 3,
+        "Storm Shooter": 2,
+        "Cyber Ogre": 3,
+        "Cyber Shadow Gardna": 3,
+        "Allure Queen LV3": 3,
+        "Allure Queen LV5": 2,
+        "Kuriboh": 3,
+        "Giant Soldier of Stone": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Messenger of Peace": 3
+      }
     }
   ]
 }

@@ -25,7 +25,8 @@ public sealed interface DuelEvent {
     }
     record ChainLinkAdded(int number, int uid, String effectKey, int player) implements DuelEvent {}
     record ChainLinkResolved(int number, int uid, boolean fizzled) implements DuelEvent {}
-    record ChainResolved() implements DuelEvent {}
+    /** Fin d'une chaîne : nombre de maillons, et si plusieurs cartes de même nom y ont été activées. */
+    record ChainResolved(int links, boolean repeatedName) implements DuelEvent {}
     record PriorityPassed(int player) implements DuelEvent {}
     record AttackDeclared(int attackerUid, int targetUid) implements DuelEvent {}
     /** Dommages de combat subis par {@code player}, infligés par le monstre {@code sourceUid} (-1 si inconnu). */
