@@ -198,3 +198,7 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - `markUsedThisTurn` est oublié quand la carte change de zone ; « plus tard ce tour » = `markUsedOncePerDuel` avec le numéro du tour.
 - Un script ne peut pas `select()` après avoir modifié le duel (même après `then()`) : choisir avant, parmi les cartes à venir.
 - Long fuzz : `-Dygocraft.fuzz.soi=30 -Dygocraft.fuzz.skip=0`, puis 30, 60… dans plusieurs JVM.
+- Avant d'écrire les scripts d'une extension : lancer `FidGapsGTest` sur les données importées (matériels de Fusion absents ou d'une autre illustration).
+- `tools/wire-set.sh` n'ajoute pas la ligne de `SealedBoosters` si celle de l'extension précédente n'est pas la dernière : la vérifier.
+- `RealDuel.advanceTo(tour, DRAW)` n'aboutit jamais (pas de fenêtre) : viser MAIN1. `ctx.sendToDeckBottom` crée une nouvelle instance : comparer le nom.
+- Test qui relit une carte déplacée : `state().card(uid)` vaut null pour un Jeton détruit.

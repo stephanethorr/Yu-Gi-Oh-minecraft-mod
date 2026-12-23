@@ -971,6 +971,11 @@ public final class DuelScreen extends Screen {
         // actions globales : Invocation Pendule (2 Échelles en place), Extra Deck
         if (myOpenTurn && phase.startsWith("MAIN") && pendulumScales(v, me) == 2)
             acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
+        if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
+            CardView spell = duel.card(e.uid());
+            CardInfo known = spell == null || spell.hidden() || spell.zone() != ZoneType.GRAVEYARD ? null : info(spell.cardId());
+            if (known != null) acts.add(new UiButton(new Rect(0, 0, 0, 0), Component.translatable("ygocraft.ui.action.activate_from_gy", known.name()), () -> activate(e)));
+        }
         CardView c = selectedUid < 0 ? null : duel.card(selectedUid);
         if (c != null && c.controller() == me) {
         CardInfo info = c.hidden() ? null : info(c.cardId());
@@ -1075,6 +1080,8 @@ public final class DuelScreen extends Screen {
         }
         int min = instead ? 1 : card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
                 : card != null && !card.hidden() && ClientCardData.mayTributeOne(card.cardId()) ? Math.min(1, tributes) : tributes;
+        if (!set && !instead && card != null && !card.hidden())                       // Majestic Mech - Ohka, Goryu
+            for (int n = 0; n < 2; n++) if (ClientCardData.fewerTributesToSummon(card.cardId(), n)) min = Math.min(min, n);
         CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
         if (min == 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
                 && summoned.attribute().equalsIgnoreCase(ClientCardData.doubleTributeFor(c.cardId())))) min = 1;   // Double Coston

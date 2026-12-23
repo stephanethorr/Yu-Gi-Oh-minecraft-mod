@@ -36,7 +36,7 @@ class CardTextAuditTest {
         KEYWORDS.put("remove from play", List.of("banish"));
         KEYWORDS.put("removed from play", List.of("banish"));
         KEYWORDS.put("draw", List.of("draw"));
-        KEYWORDS.put("special summon", List.of("special"));
+        KEYWORDS.put("special summon", List.of("special", "lvup"));
         KEYWORDS.put("discard", List.of("discard"));
         KEYWORDS.put("inflict", List.of("damage", "burn", "pierc", "reverse_recovery"));
         // « détruire, et si vous le faites, bannir » : bannie directement, jamais au Cimetière (sinon Sangan se déclenche)
@@ -47,6 +47,11 @@ class CardTextAuditTest {
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
             Map.entry("69296555:special summon", "condition (« Special Summoned » ce tour), pas une action"),
+            Map.entry("10509340:destroy", "condition « détruit au combat » (NEGATE_BATTLE_VICTIMS)"),
+            Map.entry("18937875:200", "aide SpecialScriptsA.equip (400, -200)"),
+            Map.entry("39897277:200", "aide SpecialScriptsA.equip (400, -200)"),
+            Map.entry("55321970:200", "aide SpecialScriptsA.equip (400, -200)"),
+            Map.entry("2370081:200", "aide SpecialScriptsA.equip (400, -200)"),
             Map.entry("7165085:negate", "jamais activée : la détruire suffit (référence EDOPro)"),
             Map.entry("53982768:destroy", "condition « détruit au combat » (règle NEGATE_BATTLE_VICTIMS)"),
             Map.entry("93599951:negate", "replaceAttacker annule l'attaque d'origine"),
@@ -134,7 +139,7 @@ class CardTextAuditTest {
         if (!Files.isDirectory(root)) root = Path.of("engine", "src", "main", "java", "com", "ygocraft", "cards");
         List<String> sources = new ArrayList<>();
         try (Stream<Path> s = Files.walk(root)) {
-            for (Path f : s.filter(p -> p.toString().endsWith("Scripts.java") || p.toString().contains("SoiScripts")).sorted().toList())   // ordre stable (CI)
+            for (Path f : s.filter(p -> p.toString().matches(".*Scripts[A-Z0-9]*\\.java")).sorted().toList())   // ordre stable (CI)
                 sources.add(Files.readString(f).replaceAll("(?s)/\\*.*?\\*/", "").replaceAll("//[^\\n]*", ""));
         }
         String all = String.join("\n", sources);

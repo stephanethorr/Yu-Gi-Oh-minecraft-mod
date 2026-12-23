@@ -921,5 +921,11 @@
   "ygocraft.select.junior_attacker": "Choisissez le monstre qui attaque (ATK la plus faible)",
   "ygocraft.select.junior_defender": "Choisissez le monstre attaqué (DEF la plus faible)",
   "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",
-  "ygocraft.select.banish_field": "Choisissez vos monstres du Terrain à bannir"
+  "ygocraft.select.banish_field": "Choisissez vos monstres du Terrain à bannir",
+  "ygocraft.ui.action.activate_from_gy": "Cimetière : %s",
+  "ygocraft.select.viper_effect": "Victory Viper XX03 : quel effet ?",
+  "ygocraft.option.viper_atk": "Cette carte gagne 400 ATK",
+  "ygocraft.option.viper_destroy": "Détruire 1 Magie/Piège face recto",
+  "ygocraft.option.viper_token": "Invoquer 1 Jeton Option",
+  "ygocraft.select.banish_from_hand": "Choisissez un monstre de votre main à bannir"
 }

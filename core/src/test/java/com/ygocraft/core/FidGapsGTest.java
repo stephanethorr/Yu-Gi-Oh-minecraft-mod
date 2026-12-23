@@ -26,12 +26,20 @@ class FidGapsGTest {
         assertEquals(List.of(), broken, "Fusions impossibles à Invoquer : « materials » absent de cards/<set>.json");
     }
 
-    /** L'importeur peut citer l'identifiant d'une autre illustration (Dark Magician 46986414 au lieu de 36996508). */
+    /**
+     * L'importeur peut citer l'identifiant d'une autre illustration (Dark Magician 46986414 au lieu de 36996508). Un matériel dont la
+     * carte n'est pas encore dans le mod est permis (Necroid Shaman et Necroshade) : la Fusion attend simplement son ajout.
+     */
     @Test
-    void everyNamedFusionMaterialIsACardOfTheMod() {
-        List<String> broken = RealDuel.catalog().all().stream().filter(CardData::isMonster)
-                .flatMap(c -> c.monster().namedMaterials().stream().filter(m -> RealDuel.catalog().find(m).isEmpty()).map(m -> c.name() + " : " + m)).toList();
-        assertEquals(List.of(), broken, "matériels introuvables dans cards/<set>.json");
+    void everyNamedFusionMaterialIsACardOfTheModOrNotAddedYet() {
+        java.util.Set<String> names = RealDuel.catalog().all().stream().map(CardData::name).collect(java.util.stream.Collectors.toSet());
+        List<String> broken = RealDuel.catalog().all().stream().filter(CardData::isMonster).filter(c -> {
+            long unknownIds = c.monster().namedMaterials().stream().distinct().filter(m -> RealDuel.catalog().find(m).isEmpty()).count();
+            long notAddedYet = java.util.regex.Pattern.compile("\"([^\"]+)\"").matcher(c.text().lines().findFirst().orElse("")).results()
+                    .map(m -> m.group(1)).distinct().filter(n -> !names.contains(n)).count();
+            return unknownIds > notAddedYet;
+        }).map(c -> c.name() + " : " + c.monster().namedMaterials()).toList();
+        assertEquals(List.of(), broken, "la carte est dans le mod, mais sous un autre identifiant : à corriger dans cards/<set>.json");
     }
 
     @Test

@@ -107,6 +107,12 @@ public interface EffectContext {
      * {@code onEvent} renvoie true quand il a servi (Dora of Fate).
      */
     void watchEvents(int lastTurn, java.util.function.BiPredicate<EffectContext, com.ygocraft.engine.event.DuelEvent> onEvent);
+
+    /**
+     * Depuis un observateur ({@code onEvent}) : applique {@code r} sans chaîne, juste après l'action en cours. Contrairement à
+     * l'observateur, {@code r} peut poser des questions, avant toute modification (Layard the Liberator).
+     */
+    void applyOutsideChain(EffectParts.Resolution r);
     /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
     boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
     /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */
@@ -404,6 +410,9 @@ public interface EffectContext {
 
     /** Annule l'Invocation de ce monstre (il est détruit ; il n'a pas été Invoqué). */
     void negateSummon(CardInstance monster);
+
+    /** Annule l'Invocation et renvoie le monstre dans la main de son propriétaire, sans le détruire (Forced Back). */
+    void negateSummonToHand(CardInstance monster);
 
     /** Monstres dont l'Invocation est en cours de réponse (fenêtre de réponse à une Invocation), sinon vide. */
     List<CardInstance> beingSummoned();
@@ -924,6 +933,9 @@ public interface EffectContext {
 
     /** Les deux joueurs échangent leurs LP (Reversal Quiz) : ni dommage ni gain. */
     void exchangeLifePoints();
+
+    /** Les Life Points de ce joueur deviennent {@code value} (ni dommages, ni gain : Life Equalizer). */
+    void setLifePoints(int player, int value);
 
     /** Necrovalley est face recto sur le Terrain (Cimetières intouchables par les effets). */
     boolean graveyardLocked();

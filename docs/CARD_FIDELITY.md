@@ -1171,3 +1171,26 @@ control ».
 - **King of Destruction - Xexex, Queen of Fate - Eternia** : « gagne le Match » = gagne le duel, comme Ulevo.
 - **Shadow Spell**, **Aqua Chorus** : pas encore activables en Damage Step (EDOPro : oui).
 - Decks de démarrage et de structure : un exemplaire de chaque carte (l'API ne donne pas les doubles).
+
+### Enemy of Justice — 60/60 (24q)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Fixer les Life Points sans gain ni dommages | `ctx.setLifePoints(player, value)` | Life Equalizer |
+| Annuler une Invocation et renvoyer le monstre en main | `ctx.negateSummonToHand(monster)` | Forced Back |
+| L'adversaire ne peut pas Invoquer Spécialement / Poser ce tour | `OPPONENT_CANNOT_SPECIAL_SUMMON`, `OPPONENT_CANNOT_SET` (`restrictThisTurn`) | Guard Dog, Searchlightman |
+| Annuler un Piège qui cible, sans le détruire | `NEGATE_TARGETING_TRAPS_KEEP` | Cyber Phoenix, Voltech Dragon |
+| Moins de Sacrifices pour l'Invocation mais pas pour la Pose | `FEWER_TRIBUTES_NOT_FOR_SET` | Majestic Mech - Ohka, Goryu |
+| Question posée hors chaîne par un observateur | `ctx.applyOutsideChain(r)` | Layard the Liberator |
+| Jeton qui copie en continu un monstre | compteur `DuelEngine.MIRROR_KEY` | Victory Viper XX03, Power Capsule |
+| Effet d'une Magie du Cimetière au tour suivant, sans coût | compteur `DuelEngine.USABLE_FROM_GRAVE_KEY` | Diamond Dude |
+| Après chaque Contre-Piège | `EojScriptsB.afterEachCounterTrapResolves` | Bountiful Artemis, Layard |
+| Monstre lié à la présence d'une autre carte | `ctx.watchEvents(Integer.MAX_VALUE, …)` | Aussa, Eria, Hiita, Wynn |
+
+Écarts ouverts :
+
+- Bountiful Artemis, Layard : l'effet s'applique à la fin de la chaîne entière, pas entre deux maillons (comme Spell Absorption).
+- Victory Viper XX03 : l'effet est choisi à l'activation, mais la Magie / le Piège à détruire l'est à la résolution, sans ciblage (comme EDOPro).
+- Diamond Dude : une Magie dont l'effet dépend d'une valeur choisie en payant son coût (carte défaussée, LP payés) lit 0, puisque le coût n'est pas payé.
+- Elemental HERO Necroid Shaman : « Elemental HERO Necroshade » n'est pas dans le mod, il faut un substitut (King of the Swamp).
+- Macro Cosmos : « Helios - The Primordial Sun » n'est pas dans le mod, l'Invocation facultative est sans effet.

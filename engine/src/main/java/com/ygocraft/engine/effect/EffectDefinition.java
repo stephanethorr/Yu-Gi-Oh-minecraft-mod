@@ -95,6 +95,14 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
                 eitherPlayer, specialSummons, damageThreat, destroysTargets, who, listener, makesDiscard, monsterThreat, destroysSpellTraps, drawsCards);
     }
 
+    /** L'effet de cette Magie activé depuis le Cimetière, une fois, sans payer son coût ; ses déclarations restent (Diamond Dude). */
+    public EffectDefinition fromGraveyard() {
+        return new EffectDefinition("grave_" + key, EffectType.IGNITION, SpellSpeed.ONE, condition, Cost.free(cost), targeting, resolution, aura, restriction, winCondition,
+                triggerWhen, false, scalingAura, true, hardOncePerTurn, optional, canMissTiming, allowedInDamageStep,
+                summonProcedure, ignitionPhase, attackCost, trapThreat, afterBeingAttacked, attackTax, battleSubstitute, handTax,
+                eitherPlayer, specialSummons, damageThreat, destroysTargets, recoveryThreat, listener, makesDiscard, monsterThreat, destroysSpellTraps, drawsCards);
+    }
+
     /** Le même effet, déclaré comme « effet qui fait défausser ». */
     public EffectDefinition withMakesDiscard() {
         return new EffectDefinition(key, type, speedOverride, condition, cost, targeting, resolution, aura, restriction, winCondition,

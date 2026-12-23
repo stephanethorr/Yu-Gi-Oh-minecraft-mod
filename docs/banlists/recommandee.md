@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Shadow of Infinity (LOB → SOI, 18 extensions)
+# Liste conseillée — jusqu'à Enemy of Justice (LOB → EOJ, 19 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : SOI). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : EOJ). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -119,6 +119,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 - **Elemental Energy (EEN)**, sauf Pot of Avarice (semi-limitée) : les monstres « Dark World » ne rapportent que si un effet les
   défausse (Delinquent Duo, Confiscation et The Forceful Sentry sont interdites), Water Dragon demande 3 monstres précis, Dark Deal
   coûte 1000 LP et 1 carte, et les Fusions Elemental HERO et VWXYZ demandent leurs matériels exacts.
+
+- **Enemy of Justice (EOJ)** : rien à limiter. À surveiller : Destiny HERO - Diamond Dude (utilise une Magie Normale sans payer
+  son coût), Macro Cosmos et Dimensional Fissure (bloquent les decks qui jouent avec le Cimetière).
 
 ## Comment la liste s'applique (automatique)
 
