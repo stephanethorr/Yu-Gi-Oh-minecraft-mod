@@ -18,6 +18,13 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
+    /** « Must be Special Summoned with "Dark Fusion" » : ni Polymerization ni autre carte Fusion ({@code darkFusionSummon} seulement). */
+    public static boolean darkOnly(CardData fusion) {
+        return fusion.isMonster() && fusion.text().contains("Special Summoned with \"Dark Fusion\"");
+    }
+
+    private static final java.util.regex.Pattern LEVELED = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 Level (\\d) or higher ([A-Z][a-z-]+) monster");
+
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
@@ -35,6 +42,18 @@ public final class MaterialRules {
                 rest.remove(x);
             }
             return rest.stream().allMatch(c -> ofArchetype(fusion, c));
+        }
+        var leveled = LEVELED.matcher(fusion.text());
+        if (leveled.find()) {                                       // Malicious Fiend : 1 nommé + 1 Démon de Niveau 6 ou plus
+            if (materials.size() != named.size() + 1) return false;
+            for (int i = 0; i < materials.size(); i++) {
+                MonsterData g = materials.get(i).monster();
+                if (g.race() != race(leveled.group(2)) || g.level() < Integer.parseInt(leveled.group(1))) continue;
+                List<CardData> others = new ArrayList<>(materials);
+                others.remove(i);
+                if (namedFusion(fusion, named, others, true)) return true;
+            }
+            return false;
         }
         MonsterRace any = genericRace(fusion);
         if (any == null) return namedFusion(fusion, named, materials, false);
@@ -108,12 +127,14 @@ public final class MaterialRules {
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
-        return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null ? 1 : 0);
+        return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
     }
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
+        var leveled = LEVELED.matcher(fusion.text());
+        if (leveled.find() && m.isMonster() && m.monster().race() == race(leveled.group(2)) && m.monster().level() >= Integer.parseInt(leveled.group(1))) return true;
         return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion)
                 || ofArchetype(fusion, m));
     }
@@ -143,7 +164,7 @@ public final class MaterialRules {
 
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
-        if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
+        if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (need.isEmpty()) return false;

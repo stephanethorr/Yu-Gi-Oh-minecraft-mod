@@ -1296,6 +1296,60 @@ control ».
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
 
+## Lot 01 : Starter Decks Jaden / Syrus (YSDJ, YSDS), Jump 2007 (JUMP07)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Récupérer 2 monstres « roid » quand Invoquée | `Targeting.exactly(2, …)` sur le Cimetière | Expressroid |
+| Revenir de la main / du Cimetière quand un de vos Bêtes est détruit (pas avec elle) | `triggerEvents` + `destroyedOnFieldThisTurn`, `Cost.payLp` | Green Baboon |
+
+Écart ouvert :
+
+- Green Baboon : le Type de la Bête détruite est lu au Cimetière (Type imprimé), pas celui qu'elle avait sur le Terrain (DNA Surgery).
+
+### Produits spéciaux d'août à novembre 2007 (lot 3)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| 3 Sacrifices obligatoires, Pose comprise | `NEEDS_THREE_TRIBUTES` | The Wicked Eraser, The Wicked Avatar |
+| ATK/DEF calculées qui écrasent les autres modifications | `STATS_FIXED` + `originalStats` | The Wicked Avatar |
+| Condition propre à l'Invocation Spéciale seulement | `SPECIAL_SUMMON_REQUIRES` | Felgrand Dragon |
+| Effets des monstres face recto adverses annulés (Jinzo compris) | `NEGATES_OPPONENT_MONSTERS` | Destiny HERO - Plasma |
+| Une carte non Équipement devient Équipement et change le contrôle | `ctx.equipSwitchingControl` | The Mask of Remnants |
+
+### Jump Vol. 6, Limited Edition 1, CP05, DP06, DP07
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Fusion « Dark Fusion » seulement (ni Polymerization) | `MaterialRules.darkOnly` (d'après le texte), `ctx.darkFusionSummon` | Evil HERO, Dark Calling |
+| « 1 nommé + 1 Démon de Niveau 6 ou plus » | `MaterialRules` (motif LEVELED) | Evil HERO Malicious Fiend |
+| DEF divisée par 2 | `HALVE_DEF` | The Wicked Dreadroot |
+| Non détruit par les Magies seulement | `CANNOT_BE_DESTROYED_BY_SPELLS` | Evil HERO Infernal Sniper |
+
+Écart : une « Bête Cristalline » détruite est rangée d'office en Zone Magie/Piège (pas de choix « Cimetière ») ; Crystal Pair vaut ce
+choix en l'envoyant au Cimetière comme coût.
+
+## Promos fin 2007 (lot 05)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Effet Rapide obligatoire, ajouté tout seul sur le maillon activé (1 fois par chaîne ; des déclencheurs simultanés : seul le dernier est annulé) | `MANDATORY_CHAIN_RESPONSE` | Light and Darkness Dragon |
+| Aussi d'Attribut TÉNÈBRES | `ALSO_DARK` | Light and Darkness Dragon |
+| Compteur retiré à la place de la destruction (compteur affiché `CrvScriptsE.COUNTER`) | `COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION` / `_EFFECT_` | Des Mosquito, Metal Shooter |
+| Gains de LP adverses changés en dommages | `REVERSE_RECOVERY` | Darklord Nurse Reficule |
+
+### SJCS 2008, DPCT, GLD1, SDDE, promos Jump 2008 (lot 08)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Procédure qui mélange tous les monstres du Cimetière | `PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS` | Exodius the Ultimate Forbidden Lord |
+| Nom changé jusqu'à la End Phase | `ctx.renameThisTurn` | Elemental HERO Prisma |
+| Effet déclenché par une Invocation Normale | `ctx.activatedOnNormalSummon(link)` | By Order of the Emperor |
+
+Écarts ouverts :
+
+- By Order of the Emperor : la pioche suit toujours l'annulation.
+
 ### Light of Destruction (LODT et Sneak Peek) — 100/100
 
 | Mécanique | Primitive | Cartes |
@@ -1303,7 +1357,7 @@ control ».
 | Pièce à effet permanent, repris par un autre | compteurs « coin » / « form » (`LodtScriptsA.coinEffects`) | Arcana Force, Arcana Call, Reversal of Fate, Light Barrier |
 | Envois du Deck par un « Lightsworn » | `LodtScriptsB.mill` (compteur « ls_by ») | Garoth, Light Spiral, les End Phases |
 | Matériels « "X" + N "Archétype" » | `MaterialRules` (lu dans le texte) | Ultimate Ancient Gear Golem, Gyzarus |
-| Nom imposé jusqu'à la End Phase | `ctx.setNameThisTurn` | Hero Mask |
+| Nom imposé jusqu'à la End Phase | `ctx.renameThisTurn` | Hero Mask |
 | Interdiction d'Invocation / Pose / Flip à un tour donné | `ctx.banNormalSummons` | Spell Gear, Tour of Doom |
 | Règles à drapeau | `ONE_FEWER_TRIBUTE`, `SUMMON_LIMIT_TWO`, `DECK_LOCKED`, `UNAFFECTED_BY_TRAPS_AURA`, `SHINE_COUNTERS_INSTEAD`, `NEGATE_OWN_/OPPONENT_EFFECTS_TARGETING`, `CONTROLLER_CANNOT_TRIBUTE_SUMMON` | Simorgh, Summon Limit, Deck Lockdown, Lady in Wight, Realm of Light, The Fool, The Lovers |
 

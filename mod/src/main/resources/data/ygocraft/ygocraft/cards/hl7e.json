@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL7E",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 57953380,
+      "set_number": "HL07-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Card of Safe Return",
+        "fr": "Carte de Retour Sain & Sauf"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a monster is Special Summoned from your Graveyard, you can draw 1 card.",
+        "fr": "Lorsqu'un monstre est Invoqué Spécialement depuis votre Cimetière, vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 57953380
+      }
+    }
+  ]
+}

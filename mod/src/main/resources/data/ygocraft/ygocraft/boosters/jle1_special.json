@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Limited Edition 1"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JLE1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 26302522,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JUMP.jpg"
+}

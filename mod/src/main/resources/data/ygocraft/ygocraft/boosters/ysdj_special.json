@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Jaden Yuki"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "YSDJ"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 89252153,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YSDJ.jpg"
+}

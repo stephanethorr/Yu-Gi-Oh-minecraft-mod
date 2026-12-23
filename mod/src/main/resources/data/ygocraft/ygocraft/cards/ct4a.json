@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "set": "CT4A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 48996569,
+      "set_number": "CT04-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Grand Neos",
+        "fr": "Néos Géant, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89943724,
+        80344569
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "\"Elemental HERO Neos\" + \"Neo-Spacian Grand Mole\"\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) Once per turn: You can target 1 monster your opponent controls; return that target to the hand. During the End Phase: Shuffle this card into the Extra Deck.",
+        "fr": "\"Néos, HÉROS Élémentaire\" + \"Taupe Géante Néo-Spacien\"\nCette carte peut uniquement être Invoquée par Invocation Spéciale depuis votre Extra Deck en retournant dans le Deck les cartes ci-dessus que vous contrôlez. (N'utilisez pas \"Polymérisation\".) Une fois par tour, vous pouvez renvoyer 1 monstre contrôlé par votre adversaire dans la main de son propriétaire. Cette carte est renvoyée dans le Extra Deck durant la End Phase."
+      },
+      "image": {
+        "id": 48996569
+      }
+    },
+    {
+      "id": 7093411,
+      "set_number": "CT04-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Crystal Beast Sapphire Pegasus",
+        "fr": "Bête Cristalline : Pégase de Saphir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Summoned: You can place 1 \"Crystal Beast\" monster from your hand, Deck, or GY, face-up in your Spell & Trap Zone as a Continuous Spell. If this face-up card is destroyed in a Monster Zone, you can place it face-up in your Spell & Trap Zone as a Continuous Spell, instead of sending it to the GY.",
+        "fr": "Lorsque cette carte est Invoquée : vous pouvez placer 1 monstre \"Bête Cristalline\" depuis votre main, Deck ou Cimetière, face recto dans votre Zone Magie & Piège comme Magie Continue. Si cette carte face recto est détruite dans une Zone Monstre, vous pouvez la placer face recto dans votre Zone Magie & Piège comme Magie Continue au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 7093411
+      }
+    },
+    {
+      "id": 83965310,
+      "set_number": "CT04-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Destiny HERO - Plasma",
+        "fr": "Plasma - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": 1900,
+      "def": 600,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 3 monsters. Negate the effects of face-up monsters while your opponent controls them. Once per turn: You can target 1 monster your opponent controls; equip that target to this card (max. 1). Gains ATK equal to half the original ATK of the monster equipped to it by this effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 3 monstres. Annulez les effets des monstres face recto tant que votre adversaire les contrôle. Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; équipez la cible à cette carte (max. 1). Gagne une ATK égale à la moitié de l'ATK d'origine du monstre qui lui est équipé par cet effet."
+      },
+      "image": {
+        "id": 83965310
+      }
+    }
+  ]
+}

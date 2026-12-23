@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SJCS07B",
+  "name": {
+    "en": "Shonen Jump Championship 2007 Prize Card B"
+  },
+  "release_date": "2007-08-18",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sjcs07b.json",
+  "boosters": [
+    "ygocraft:sjcs07b_special"
+  ],
+  "cover_card": 75500286
+}

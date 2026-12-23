@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "JUMP07",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 46668237,
+      "set_number": "JUMP-EN014",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Green Baboon, Defender of the Forest",
+        "fr": "Babouin Vert, le Protecteur de la Forêt"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If this card is in your hand or Graveyard when a face-up Beast-Type monster you control is destroyed and sent to the Graveyard (except during the Damage Step): You can pay 1000 Life Points; Special Summon this card.",
+        "fr": "Lorsqu'un monstre Bête face recto que vous contrôlez est détruit et envoyé au Cimetière, tant que cette carte est dans votre main ou Cimetière (sauf durant la Damage Step) : vous pouvez payer 1000 LP ; Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 46668237
+      }
+    },
+    {
+      "id": 66973070,
+      "set_number": "JUMP-EN015",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dreadscythe Harvester",
+        "fr": "Insecte Assassin à la Faux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 8,
+      "atk": 2300,
+      "def": 1600,
+      "text": {
+        "en": "You can Tribute 1 Insect-Type monster to have this card gain 500 ATK until the end of the turn.",
+        "fr": "Vous pouvez Sacrifier 1 monstre de Type Insecte pour que cette carte gagne 500 points d'ATK jusqu'à la fin du tour."
+      },
+      "image": {
+        "id": 66973070
+      }
+    }
+  ]
+}

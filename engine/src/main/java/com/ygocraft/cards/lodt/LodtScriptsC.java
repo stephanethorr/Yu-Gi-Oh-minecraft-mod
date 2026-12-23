@@ -123,7 +123,7 @@ final class LodtScriptsC {
                     CardInstance sent = ctx.select("ygocraft.select.send_to_graveyard", found, 1, 1).getFirst();
                     ctx.sendToGraveyard(sent);
                     ctx.shuffleDeck(ctx.controller());
-                    if (sent.zone() == ZoneType.GRAVEYARD) ctx.setNameThisTurn(t, sent.data.name());
+                    if (sent.zone() == ZoneType.GRAVEYARD) ctx.renameThisTurn(t, sent.data.name());
                 }).build()));
         // Hero Blast : ajoute 1 « Elemental HERO » Normal du Cimetière, puis détruit 1 monstre adverse d'ATK inférieure ou égale.
         add(r, SimpleScript.of(37412656L, act().destroysTargets()

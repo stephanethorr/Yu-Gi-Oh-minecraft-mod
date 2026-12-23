@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J605",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 39439590,
+      "set_number": "JUMP-EN024",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cyber Dinosaur",
+        "fr": "Cyber Dinosaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 7,
+      "atk": 2500,
+      "def": 1900,
+      "text": {
+        "en": "When your opponent Special Summons a monster from their hand (except during the Damage Step): You can Special Summon this card from your hand.",
+        "fr": "Lorsque votre adversaire Invoque Spécialement un monstre depuis sa main (sauf durant la Damage Step) : vous pouvez Invoquer Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 39439590
+      }
+    }
+  ]
+}
