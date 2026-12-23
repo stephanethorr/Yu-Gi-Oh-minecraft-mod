@@ -1,3 +1,5 @@
+PRÊT À FUSIONNER : 41cbdf4, produits SDDE, SD1, SD2, WC5, SP1F, DR1, DL7, SD3, SD4, SP1L (10 cartes nouvelles, SpecialScriptsL ; + PROCEDURE_BANISHES_FROM_FIELD, forbidTributeThisTurn, NEGATE_SPELLS porté par un monstre), tests passés : SpecialBatchLTest 12/12, SpecialBatchKTest 18/18, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1
+
 PRÊT À FUSIONNER : 24926e0, produits DB1, DBT, JMPS, TP5, CMC, DL6, MC1, SJC, HL1C, JMP3 (13 cartes nouvelles, SpecialScriptsK), tests passés : SpecialBatchKTest 18/18, SpecialSetsTest 5/5, LobDataAndBotTest 14/14, CardTextAuditTest 1/1
 
 # Suivi — agent « spéciaux » (case 23, branche `agent/speciaux`)
