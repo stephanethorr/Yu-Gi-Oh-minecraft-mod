@@ -36,7 +36,7 @@ public final class AstScriptsB {
             for (int p = 0; p < 2; p++) ctx.state().player(p).hand().forEach(ctx::discard);
             List<CardInstance> doomed = new ArrayList<>();
             for (int p = 0; p < 2; p++) {
-                doomed.addAll(ctx.state().player(p).monsters().stream().filter(m -> !(m.isFaceUp() && m.data.isNormalMonster() && ctx.level(m) <= 2)).toList());
+                doomed.addAll(ctx.state().player(p).monsters().stream().filter(m -> !(m.isFaceUp() && m.isNormalMonster() && ctx.level(m) <= 2)).toList());
                 doomed.addAll(ctx.state().player(p).spellTraps());
                 if (ctx.state().player(p).fieldZone() != null) doomed.add(ctx.state().player(p).fieldZone());
             }
@@ -50,7 +50,7 @@ public final class AstScriptsB {
             Set<String> names = triplets(ctx).stream().map(m -> m.data.name()).collect(Collectors.toSet());
             if (names.isEmpty()) return;
             ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c.controller() == c2.controller()
-                    && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !c.isToken() && c.data.isNormalMonster() && names.contains(c.data.name()));
+                    && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !c.isToken() && c.isNormalMonster() && names.contains(c.data.name()));
         }));
 
         // Thousand Energy — Increase the original ATK and DEF of all face-up Level 2 Normal Monsters (except Tokens) on your side
@@ -81,7 +81,7 @@ public final class AstScriptsB {
                     CardInstance t = ctx.target(0);
                     if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
                     List<CardInstance> others = ctx.state().player(ctx.controller()).monsters().stream()
-                            .filter(m -> m != t && !m.isToken() && m.data.isNormalMonster() && m.isFaceUp()).toList();
+                            .filter(m -> m != t && !m.isToken() && m.isNormalMonster() && m.isFaceUp()).toList();
                     others.forEach(ctx::tribute);
                     ctx.equip(ctx.source(), t, 1000 * (int) others.stream().filter(m -> m.zone() == ZoneType.GRAVEYARD).count(), 0);
                 }).build()));
@@ -92,13 +92,13 @@ public final class AstScriptsB {
     /** Vos monstres Normaux face recto (sans Jetons) de Niveau ≤ {@code maxLevel}. */
     static List<CardInstance> yourNormals(EffectContext ctx, int maxLevel) {
         return ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.isFaceUp() && !m.isToken() && m.data.isNormalMonster() && ctx.level(m) <= maxLevel).toList();
+                .filter(m -> m.isFaceUp() && !m.isToken() && m.isNormalMonster() && ctx.level(m) <= maxLevel).toList();
     }
 
     /** Vos monstres Normaux dont 3 portent le même nom. */
     private static List<CardInstance> triplets(EffectContext ctx) {
         List<CardInstance> normals = ctx.state().player(ctx.controller()).monsters().stream()
-                .filter(m -> m.isFaceUp() && !m.isToken() && m.data.isNormalMonster()).toList();
+                .filter(m -> m.isFaceUp() && !m.isToken() && m.isNormalMonster()).toList();
         return normals.stream().filter(m -> normals.stream().filter(o -> o.data.name().equals(m.data.name())).count() >= 3).toList();
     }
 
@@ -107,7 +107,7 @@ public final class AstScriptsB {
         return spell(id, ctx -> !levelNormals(ctx, level).isEmpty(), Targeting.NONE, ctx -> {
             levelNormals(ctx, level).forEach(m -> ctx.modifyStatsUntil(m, bonus, bonus, EffectContext.Until.END_OF_TURN));
             ctx.atEndPhase(c2 -> c2.state().player(c2.controller()).monsters().stream()
-                    .filter(m -> m.data.isNormalMonster() && c2.level(m) == level).toList().forEach(c2::destroy));
+                    .filter(m -> m.isNormalMonster() && c2.level(m) == level).toList().forEach(c2::destroy));
         });
     }
 

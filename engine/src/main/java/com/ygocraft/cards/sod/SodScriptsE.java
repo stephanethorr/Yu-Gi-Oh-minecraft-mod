@@ -37,7 +37,7 @@ final class SodScriptsE {
     }
 
     private static List<CardInstance> lowNormalsInHand(EffectContext ctx, int p) {
-        return ctx.state().player(p).hand().stream().filter(c -> c.data.isNormalMonster() && ctx.level(c) == 4 && ctx.canBeSpecialSummoned(c)).toList();
+        return ctx.state().player(p).hand().stream().filter(c -> c.isNormalMonster() && ctx.level(c) == 4 && ctx.canBeSpecialSummoned(c)).toList();
     }
 
     private static List<CardInstance> myFaceUpWater(EffectContext ctx) {

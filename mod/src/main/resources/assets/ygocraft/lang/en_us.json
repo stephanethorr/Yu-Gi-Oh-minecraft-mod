@@ -1011,5 +1011,22 @@
   "ygocraft.select.deck_top": "Choose a monster to place on top of your Deck",
   "ygocraft.select.reveal_fusion": "Choose the Fusion Monster to reveal",
   "ygocraft.duel.end.exodius": "Exodius: all 5 \"Forbidden One\" pieces are in the Graveyard, its player wins!",
-  "ygocraft.ui.action.activate.decree": "Negate effect"
+  "ygocraft.ui.action.activate.decree": "Negate effect",
+  "ygocraft.ui.action.gemini": "Summon again (Gemini)",
+  "ygocraft.ui.marker.gemini_active": "Gemini effect active",
+  "ygocraft.ui.action.activate.rainbow": "Gain ATK",
+  "ygocraft.ui.action.activate.sweep": "Shuffle field",
+  "ygocraft.option.draw_one": "Draw 1 card",
+  "ygocraft.option.draw_two": "Draw 2 cards",
+  "ygocraft.select.effect": "Choose an effect",
+  "ygocraft.select.give_control": "Choose the monster you give to your opponent",
+  "ygocraft.select.reveal_cost": "Choose a card to reveal",
+  "ygocraft.duel.end.vennominaga": "Three Hyper-Venom Counters: Vennominaga wins!",
+  "ygocraft.ui.marker.shown_venom": "Venom Counters: %s",
+  "ygocraft.ui.marker.shown_hyper_venom": "Hyper-Venom Counters: %s / 3",
+  "ygocraft.ui.action.activate.rebirth": "Special Summon",
+  "ygocraft.ui.action.activate.grab": "Take Flint",
+  "ygocraft.ui.action.activate.hand_over": "Give Flint",
+  "ygocraft.ui.action.activate.butterfly": "Revive Gemini",
+  "ygocraft.ui.action.activate.chrysalis": "Evolve"
 }

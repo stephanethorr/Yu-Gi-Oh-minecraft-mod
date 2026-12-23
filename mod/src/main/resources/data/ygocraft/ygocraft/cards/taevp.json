@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "TAEVP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 19041767,
+      "set_number": "TAEV-ENSP1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gemini Summoner",
+        "fr": "Invocateur Gémeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 0,
+      "text": {
+        "en": "Once per turn, during your opponent's End Phase: You can pay 500 LP; Normal Summon/Set 1 Gemini monster from your hand or Normal Summon 1 face-up Gemini monster you control. The first time this card would be destroyed by battle each turn, it is not destroyed.",
+        "fr": "Une fois par tour, durant la End Phase de votre adversaire : vous pouvez payer 500 LP ; Invoquez Normalement ou Posez Normalement 1 monstre Gémeau depuis votre main, ou Invoquez Normalement 1 monstre Gémeau face recto que vous contrôlez. La première fois que cette carte va être détruite au combat chaque tour, elle n'est pas détruite."
+      },
+      "image": {
+        "id": 19041767
+      }
+    }
+  ]
+}

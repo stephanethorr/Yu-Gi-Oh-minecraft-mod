@@ -51,7 +51,7 @@ public final class AstScriptsK {
                 .cost(Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 800, ctx -> ctx.payLifePoints(800)))
                 .resolve(ctx -> {
                     List<CardInstance> summonable = ctx.state().player(ctx.controller()).deck().stream().limit(4)
-                            .filter(c -> c.data.isNormalMonster() && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c, UP)).toList();
+                            .filter(c -> c.isNormalMonster() && c.data.monster().level() <= 3 && ctx.canBeSpecialSummoned(c, UP)).toList();
                     int room = freeZones(ctx);
                     List<CardInstance> chosen = summonable.size() > room && room > 0
                             ? ctx.select("ygocraft.select.special_summon", summonable, room, room) : summonable;
@@ -73,7 +73,7 @@ public final class AstScriptsK {
                                 && p.phase() == Phase.END && !fallenSmall(ctx).isEmpty())
                         .resolve(ctx -> {
                             List<CardInstance> pool = ctx.state().player(ctx.controller()).deck().stream()
-                                    .filter(c -> c.data.isNormalMonster() && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c, UP)).toList();
+                                    .filter(c -> c.isNormalMonster() && c.data.monster().level() <= 2 && ctx.canBeSpecialSummoned(c, UP)).toList();
                             int n = Math.min(fallenSmall(ctx).size(), pool.size());
                             if (n == 0) return;
                             List<CardInstance> picked = ctx.select("ygocraft.select.special_summon", pool, n, n);
@@ -131,7 +131,7 @@ public final class AstScriptsK {
 
     /** Vos monstres Normaux de Niveau 2 ou moins détruits au combat pendant ce tour. */
     private static List<CardInstance> fallenSmall(EffectContext ctx) {
-        return ctx.battleLossesThisTurn().stream().filter(c -> c.data.isNormalMonster() && c.data.monster().level() <= 2).toList();
+        return ctx.battleLossesThisTurn().stream().filter(c -> c.isNormalMonster() && c.data.monster().level() <= 2).toList();
     }
 
     private static boolean ninja(EffectContext ctx, CardInstance c) {

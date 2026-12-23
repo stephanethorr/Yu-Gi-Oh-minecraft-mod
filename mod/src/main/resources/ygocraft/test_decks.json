@@ -563,6 +563,38 @@
       }
     },
     {
+      "name": "Test F - Gemini et Venin",
+      "try": [
+        "Pose King Pyron (avec un Sacrifice) : au tour suivant, sélectionne-le, bouton « Invoquer à nouveau » ; une étoile apparaît et son bouton de 1000 dommages aussi.",
+        "Gemini Summoner : à l'End Phase adverse, paie 500 LP pour Invoquer ou réveiller un Gemini.",
+        "Double Summon : tu peux ensuite faire une 2e Invocation Normale dans le même tour.",
+        "Venom Snake / Boa : les Compteurs Venin doivent s'afficher sur le monstre adverse ; avec Venom Swamp, son ATK baisse.",
+        "Flint Lock : boutons pour prendre « Flint » puis la redonner à un monstre adverse.",
+        "Polymerization vers Ojama Knight : choisis 1 ou 2 zones adverses, elles doivent être barrées."
+      ],
+      "cards": {
+        "King Pyron": 3,
+        "Grasschopper": 2,
+        "Elemental HERO Neos Alius": 2,
+        "Gemini Summoner": 3,
+        "Double Summon": 3,
+        "Venom Snake": 3,
+        "Venom Boa": 2,
+        "Venom Swamp": 2,
+        "Venom Burn": 2,
+        "Flint Lock": 3,
+        "Flint": 2,
+        "Ojama Knight": 1,
+        "Ojama Green": 2,
+        "Ojama Yellow": 2,
+        "Polymerization": 2,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Blazewing Butterfly": -2
+      }
+    },
+    {
       "name": "Test lot 10 - 2008",
       "try": [
         "Evil Dragon Ananta : Invoque-la avec des Reptiles sur le Terrain et au Cimetière : ils doivent tous être demandés et bannis (600 ATK chacun).",

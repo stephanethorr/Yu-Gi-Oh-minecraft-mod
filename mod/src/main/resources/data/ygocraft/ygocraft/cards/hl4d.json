@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL4D",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 79571449,
+      "set_number": "HL04-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Graceful Charity",
+        "fr": "Charité Gracieuse"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 3 cards, then discard 2 cards.",
+        "fr": "Piochez 3 cartes, puis défaussez 2 cartes."
+      },
+      "image": {
+        "id": 79571449
+      }
+    }
+  ]
+}

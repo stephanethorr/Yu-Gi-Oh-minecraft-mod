@@ -51,7 +51,7 @@ public final class AstScriptsF {
         add(r, SimpleScript.of(43714890L, EffectDefinition.builder("tro", EffectType.IGNITION).inflictsDamage(DamageThreat.OPPONENT)
                 .condition(ctx -> faceUpOnField(ctx.source()))
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
-                        .filter(m -> !m.isToken() && m.data.isNormalMonster()).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
+                        .filter(m -> !m.isToken() && m.isNormalMonster()).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 800)).build()));
 
         // 3-Hump Lacooda — If there are 3 face-up "3-Hump Lacooda" cards on your side of the field, Tribute 2 of them to draw 3 cards.
