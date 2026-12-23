@@ -496,16 +496,17 @@ public final class LonScripts {
                 EffectDefinition.builder("bond", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.DESTROYED_UNLESS, (ctx, c) -> umiOnField(ctx)).build())));
         // Scroll of Bewitchment — Select 1 Attribute. Change the Attribute of the equipped monster to the one you select.
+        List<Attribute> attributes = java.util.Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
         add(r, new SimpleScript(10352095L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION).target(Targeting.exactly(1, Filters.faceUpMonster()))
+                        .cost(EffectParts.Cost.declaring(EffectParts.Cost.of(Condition.ALWAYS, ctx -> { }),   // déclaré à l'activation
+                                "ygocraft.select.declare_attribute", ctx -> attributes.stream()
+                                        .map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList()))
                         .resolve(ctx -> {
                             CardInstance t = ctx.target(0);
                             if (!ctx.isStillValidTarget(t) || !t.isFaceUp()) return;
-                            List<Attribute> options = java.util.Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
-                            int chosen = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_attribute", options.stream()
-                                    .map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList());
                             ctx.equip(ctx.source(), t, 0, 0);
-                            if (ctx.equippedMonster(ctx.source()) == t) ctx.declareAttribute(options.get(chosen));
+                            if (ctx.equippedMonster(ctx.source()) == t) ctx.declareAttribute(attributes.get(ctx.costValue()));
                         }).build(),
                 EffectDefinition.builder("attribute", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.BECOMES_DECLARED_ATTRIBUTE, (ctx, c) -> c == ctx.equippedMonster(ctx.source())).build())));
