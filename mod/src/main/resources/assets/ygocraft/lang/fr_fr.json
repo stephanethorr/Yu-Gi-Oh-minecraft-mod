@@ -1,4 +1,7 @@
 {
+  "ygocraft.admin.decktest.done": "%1$s : %2$s deck(s) de test donné(s).",
+  "ygocraft.admin.decktest.received": "Decks de test reçus. Choisis-en un comme deck actif dans le Classeur, puis tape /ygo duel bot. À essayer :",
+  "ygocraft.admin.decktest.empty": "Aucune carte à tester en ce moment.",
   "ygocraft.admin.card.done": "%s a reçu la carte %s.",
   "ygocraft.admin.card.received": "Vous avez reçu la carte %s.",
   "ygocraft.admin.error.unknown_card": "Aucune carte avec cet ID dans le mod.",

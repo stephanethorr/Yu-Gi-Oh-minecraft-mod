@@ -1,4 +1,7 @@
 {
+  "ygocraft.admin.decktest.done": "%1$s: %2$s test deck(s) given.",
+  "ygocraft.admin.decktest.received": "Test decks received. Set one as active deck in the Binder, then type /ygo duel bot. To try:",
+  "ygocraft.admin.decktest.empty": "No cards to test right now.",
   "ygocraft.admin.card.done": "%s received the card %s.",
   "ygocraft.admin.card.received": "You received the card %s.",
   "ygocraft.admin.error.unknown_card": "No card with this ID in the mod.",

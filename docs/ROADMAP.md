@@ -34,8 +34,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 ## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
 
-Bouton « Cimetière : <Magie> » (Diamond Dude), Jeton Option, Sacrifices demandés pour Ohka, Goryu et Gangi'el, Fusions contact de Neos,
-Alien Skull, Mausoleum of the Emperor (1000 / 2000 LP), copie de Dark Panther, « Depuis le Deck » (Familiar-Possessed), W-Wing Catapult équipée.
+La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/decktest give <joueur>`, CLAUDE.md règle 18).
 
 ## Tests (comment tout vérifier)
 
