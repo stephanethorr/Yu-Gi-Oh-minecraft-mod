@@ -343,7 +343,8 @@ public final class MrlScripts {
                         && ctx.source().isFaceUp() && ctx.state().player(ctx.controller()).monsters().size() == 1)
                 .resolve(ctx -> {
                     if (ctx.source().zone() != ZoneType.MONSTER_ZONE) return;
-                    if (ctx.source().position().isAttack()) ctx.changePosition(ctx.source(), BattlePosition.FACE_UP_DEFENSE);
+                    if (!ctx.source().position().isAttack()) return;                 // verrou seulement si elle change
+                    ctx.changePosition(ctx.source(), BattlePosition.FACE_UP_DEFENSE);
                     ctx.lockPositionThisTurn(ctx.source());
                 }).build()));
         // Banisher of the Light : Any card sent to the Graveyard is banished instead.
@@ -357,10 +358,12 @@ public final class MrlScripts {
         add(r, new SimpleScript(90020065L, List.of(
                 EffectDefinition.builder("flip", EffectType.FLIP)
                         .resolve(ctx -> { if (ctx.source().zone() == ZoneType.MONSTER_ZONE) ctx.setCardCounter(ctx.source(), "armed", 1); }).build(),
-                EffectDefinition.builder("blast", EffectType.IGNITION).ignitionDuring(com.ygocraft.engine.phase.Phase.STANDBY)
-                        .condition(ctx -> ctx.cardCounter(ctx.source(), "armed") == 1)
+                EffectDefinition.builder("blast", EffectType.TRIGGER)       // « Tribute it » : obligatoire
+                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY
+                                && ctx.state().turnPlayer() == ctx.controller() && ctx.source().zone() == ZoneType.MONSTER_ZONE
+                                && ctx.source().isFaceUp() && ctx.cardCounter(ctx.source(), "armed") == 1)
                         .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
-                                ctx -> { ctx.setCostValue(0); ctx.tribute(ctx.source()); })))
+                                ctx -> ctx.tribute(ctx.source()))))
                         .resolve(ctx -> {
                             List<CardInstance> mine = ctx.state().player(ctx.controller()).monsters();
                             int total = mine.stream().mapToInt(ctx::effectiveAtk).sum();
@@ -504,7 +507,10 @@ public final class MrlScripts {
         return SimpleScript.of(id, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .condition(ctx -> lowSummon(ctx, byAtk) != null)
                 .target(Targeting.exactly(1, (ctx, c) -> c == lowSummon(ctx, byAtk)))
-                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build());
+                .resolve(ctx -> {       // revérifié à la résolution : face recto, ATK / DEF toujours ≤ 500
+                    CardInstance t = ctx.target(0);
+                    if (ctx.isStillValidTarget(t) && t.isFaceUp() && (byAtk ? ctx.effectiveAtk(t) : ctx.effectiveDef(t)) <= 500) ctx.destroy(t);
+                }).build());
     }
 
     private static CardInstance lowSummon(EffectContext ctx, boolean byAtk) {
@@ -839,6 +845,7 @@ public final class MrlScripts {
                 ctx -> allSpellTraps(ctx).stream().filter(c -> c != ctx.source()).forEach(ctx::returnToHand)));
         // Final Destiny : Discard 5 cards from your hand. Destroy all cards on the field.
         add(r, SimpleScript.of(18591904L, EffectDefinition.builder("activate", CARD_ACTIVATION)
+                .condition(ctx -> !ctx.state().monstersOnField().isEmpty() || allSpellTraps(ctx).stream().anyMatch(c -> c != ctx.source()))
                 .cost(EffectParts.Cost.choose("ygocraft.select.discard_cost", MrlScripts::otherCardsInHand, 5,
                         (ctx, chosen) -> chosen.forEach(ctx::discard)))
                 .threatensTraps((ctx, p) -> allSpellTraps(ctx).stream().anyMatch(c -> c.controller() == p && c.data.isTrap()))

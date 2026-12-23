@@ -148,11 +148,7 @@ class MrlBatchFTest {
         put(f, BIG, 0, ZoneType.MONSTER_ZONE, 2);
         ok(f.submit(0, new Action.FlipSummon(jigen.uid)));
         drain(f);
-        advanceTo(f, 3, com.ygocraft.engine.phase.Phase.STANDBY);     // la fenêtre de Standby Phase s'ouvre pour Jigen
-        assertEquals(com.ygocraft.engine.phase.Phase.STANDBY, f.state().phase(), "le moteur s'arrête en Standby Phase");
-        var rb = f.submit(0, new Action.Activate(jigen.uid, "blast", List.of()));
-        assertTrue(rb.accepted(), () -> "Jigen : " + rb.errorKey() + " ; " + f.pendingDecision() + " ; flow " + f.state().phase());
-        drain(f);
+        advanceTo(f, 3, com.ygocraft.engine.phase.Phase.MAIN1);       // Sacrifice OBLIGATOIRE à la Standby Phase
         assertEquals(0, f.state().player(0).monsters().size(), "tous vos monstres détruits");
         assertEquals(8000 - 1800, f.state().player(1).lifePoints(), "moitié des 3600 ATK détruites");
     }
