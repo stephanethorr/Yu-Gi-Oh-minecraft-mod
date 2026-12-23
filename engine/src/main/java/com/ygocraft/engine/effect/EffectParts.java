@@ -613,6 +613,8 @@ public final class EffectParts {
         CONTACT_MATERIALS_TO_DECK,
         /** 1 attaque de plus par exemplaire de cette carte dans le Cimetière de son contrôleur (Chain Thrasher) */
         EXTRA_ATTACK_PER_COPY_IN_GRAVEYARD,
+        /** Attaque les monstres adverses autant de fois que ses Matériels Fusion ; une attaque directe est la seule (Chimeratech Overdragon) */
+        ATTACKS_MONSTERS_PER_FUSION_MATERIAL,
         /** les effets de toutes les Magies Continues et de tous les Pièges Continus face recto sont annulés (Silent Insect) ; filtre non utilisé */
         NEGATE_CONTINUOUS_SPELLS_TRAPS,
         /** cette Magie / ce Piège face recto peut être sacrifié à la place des Sacrifices requis pour Invoquer face recto le monstre concerné (Ancient Gear Castle) */

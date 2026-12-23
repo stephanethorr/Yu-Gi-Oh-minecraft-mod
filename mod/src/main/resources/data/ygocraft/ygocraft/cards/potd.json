@@ -817,6 +817,9 @@
       },
       "kind": "monster",
       "frame": "fusion",
+      "materials": [
+        70095154
+      ],
       "abilities": [],
       "attribute": "DARK",
       "race": "machine",

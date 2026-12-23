@@ -25,6 +25,14 @@ public final class MaterialRules {
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
         MonsterRace any = genericRace(fusion);
         if (any == null) return namedFusion(fusion, named, materials, false);
+        if (openEnded(fusion)) {                                    // 1 matériel nommé (ou substitut), tous les autres du Type
+            for (CardData x : materials) {
+                List<CardData> others = new ArrayList<>(materials);
+                others.remove(x);
+                if (!others.isEmpty() && namedFusion(fusion, named, List.of(x), true) && others.stream().allMatch(o -> o.monster().race() == any)) return true;
+            }
+            return false;
+        }
         for (int i = 0; i < materials.size(); i++) {               // le matériel générique : chaque monstre du Type est essayé
             if (materials.get(i).monster().race() != any) continue;
             List<CardData> others = new ArrayList<>(materials);
@@ -34,15 +42,26 @@ public final class MaterialRules {
         return false;
     }
 
-    private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 ([A-Za-z -]+?)-Type monster");
+    private static final java.util.regex.Pattern GENERIC = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1(?: ([A-Za-z -]+?)-Type monster|\\+ ([A-Za-z -]+?) monsters)");
 
     /** « "X" + 1 &lt;Type&gt;-Type monster » (UFOroid Fighter) : Type du matériel générique en plus des nommés, sinon {@code null}. */
     private static MonsterRace genericRace(CardData fusion) {
         var m = GENERIC.matcher(fusion.text());
-        return m.find() ? MonsterRace.parse(m.group(1)) : null;
+        return m.find() ? MonsterRace.parse(m.group(1) != null ? m.group(1) : m.group(2)) : null;
     }
 
-    /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris). */
+    /** « "X" + 1+ &lt;Type&gt; monsters » (Chimeratech Overdragon) : autant de matériels génériques que voulu. */
+    public static boolean openEnded(CardData fusion) {
+        var m = GENERIC.matcher(fusion.text());
+        return m.find() && m.group(2) != null;
+    }
+
+    /** {@code m} peut s'ajouter aux matériels d'une Fusion {@link #openEnded}. */
+    public static boolean extraMaterial(CardData fusion, CardData m) {
+        return openEnded(fusion) && m.isMonster() && m.monster().race() == genericRace(fusion);
+    }
+
+    /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
         return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
     }

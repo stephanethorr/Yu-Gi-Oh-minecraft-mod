@@ -381,8 +381,11 @@ public final class DuelEngine {
         return canPayHandTax(player) ? null : E_HAND_TAX;                       // Chain Energy
     }
 
+    private CardInstance tributeFree;                         // Mausoleum of the Emperor : pendant l'Invocation par son effet
+
     /** Sacrifices que cette Invocation demande, avec ceux que le joueur propose (certains monstres en acceptent plus, moins ou aucun). */
     private int tributesNeeded(CardInstance c, List<Integer> tributeUids, boolean set) {
+        if (c == tributeFree) return 0;
         int required = SummonRules.tributesRequired(effectiveLevel(c));
         if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE)) return 3;
         if (required == 0) return 0;
@@ -1956,6 +1959,8 @@ public final class DuelEngine {
                 && (targetUid == Action.DeclareAttack.DIRECT || attackedTargets.getOrDefault(atk.uid, Set.of()).contains(targetUid)))
             return E_CANNOT_ATTACK;                                       // Asura Priest : pas deux fois le même monstre
         if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
+        if (targetUid == Action.DeclareAttack.DIRECT && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
+                && restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)) return E_CANNOT_ATTACK;   // seulement les monstres
         for (EffectDefinition ef : effectsOf(atk)) {          // coût d'attaque (ex. Dark Elf : 1000 LP)
             if (ef.attackCost() == null) continue;
             if (!ef.attackCost().canPay().test(new Ctx(atk, player, List.of()))) return E_CANNOT_ATTACK;
@@ -2251,6 +2256,11 @@ public final class DuelEngine {
     }
 
     /** Nombre d'attaques permises à ce monstre pendant chaque Battle Phase (2 s'il peut « attaquer deux fois »). */
+    private int fusionMaterialCount(CardInstance c) {
+        Object[] f = fusions.get(c.uid);
+        return f != null && (int) f[0] == c.incarnation() ? ((List<?>) f[1]).size() : 0;
+    }
+
     private int attacksAllowed(CardInstance atk) {
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS)) {    // Asura Priest : chaque monstre une fois
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
@@ -2259,6 +2269,8 @@ public final class DuelEngine {
             return Math.max(1, done.size() + (int) remaining);
         }
         int base = restricted(atk, EffectParts.RestrictionKind.SECOND_ATTACK) ? 2 : 1;
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)                  // Chimeratech Overdragon
+                && (atk.attacksThisTurn() == 0 || attackedTargets.containsKey(atk.uid))) base = Math.max(base, fusionMaterialCount(atk));
         if (restricted(atk, EffectParts.RestrictionKind.EXTRA_ATTACK_PER_EQUIP))   // Armed Samurai - Ben Kei
             base += (int) equipBonus.entrySet().stream().filter(en -> en.getValue()[0] == atk.uid && state.card(en.getKey()) != null
                     && state.card(en.getKey()).zone().isOnField() && state.card(en.getKey()).isFaceUp()).count();
@@ -2661,7 +2673,10 @@ public final class DuelEngine {
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
         events.add(new DuelEvent.PhaseChanged(p, step, null));
         if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) runPhaseHooks("battle_end");
-        if (p == Phase.END) runPhaseHooks("end_phase");
+        if (p == Phase.END) {
+            state.monstersOnField().forEach(CardInstance::endCopy);              // Neo-Spacian Dark Panther
+            runPhaseHooks("end_phase");
+        }
         if (p != Phase.BATTLE || step == BattleStep.END)                       // Magical Hats : fin de la Battle Phase
             for (CardInstance hat : state.monstersOnField())
                 if (hat.isDisguised()) {
@@ -4546,7 +4561,7 @@ public final class DuelEngine {
         @Override public boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials) {
             if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || !materialsUsable(materials, true)
                     || !com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
-            return procedureSummon(fusion, materials, SummonType.FUSION, ZoneType.BANISHED);
+            return procedureSummon(fusion, moreMaterials(fusion, materials, false), SummonType.FUSION, ZoneType.BANISHED);
         }
 
         @Override public boolean fusionSummonBanishingFromFieldOrGraveyard(CardInstance fusion, List<CardInstance> materials) {
@@ -4558,7 +4573,7 @@ public final class DuelEngine {
                 if (!m.data.isMonster() || !onField && !inGrave) return false;
             }
             if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList())) return false;
-            return procedureSummon(fusion, materials, SummonType.FUSION, ZoneType.BANISHED);
+            return procedureSummon(fusion, moreMaterials(fusion, materials, true), SummonType.FUSION, ZoneType.BANISHED);
         }
 
         private EffectDefinition forcedEffect(CardInstance trap) {
@@ -5721,8 +5736,31 @@ public final class DuelEngine {
             if (!materialsUsable(materials, true)) return false;
             if (!com.ygocraft.engine.summon.MaterialRules.fusion(fusion.data, materials.stream().map(this::materialData).toList()))
                 return false;
-            return procedureSummon(fusion, materials, SummonType.FUSION);
+            return procedureSummon(fusion, moreMaterials(fusion, materials, false), SummonType.FUSION);
         }
+
+        /** « 1+ monstres Machine » (Chimeratech Overdragon) : après les 2 premiers Matériels, le joueur en ajoute autant qu'il veut. */
+        private List<CardInstance> moreMaterials(CardInstance fusion, List<CardInstance> chosen, boolean graveyard) {
+            if (!com.ygocraft.engine.summon.MaterialRules.openEnded(fusion.data)) return chosen;
+            List<CardInstance> pool = new ArrayList<>(state.player(controller).monsters());
+            if (!graveyard) pool.addAll(state.player(controller).hand());
+            else if (canBanishFromGraveyard(controller)) pool.addAll(state.player(controller).graveyard());
+            pool.removeIf(c -> c == source || chosen.contains(c) || !c.data.isMonster()
+                    || !com.ygocraft.engine.summon.MaterialRules.extraMaterial(fusion.data, materialData(c)));
+            if (pool.isEmpty()) return chosen;
+            List<CardInstance> all = new ArrayList<>(chosen);
+            all.addAll(select("ygocraft.select.more_materials", pool, 0, pool.size()));
+            return all;
+        }
+
+        @Override public boolean fusionSummonWithSent(CardInstance fusion, List<CardInstance> sent) {
+            if (fusion.zone() != ZoneType.EXTRA_DECK || fusion.owner != controller || prohibited(fusion) || summonProcedureOf(fusion.data) != null
+                    || !procedureSummon(fusion, List.of(), SummonType.FUSION)) return false;
+            fusions.put(fusion.uid, new Object[]{fusion.incarnation(), sent.stream().map(m -> m.uid).toList()});
+            return true;
+        }
+
+        @Override public int fusionMaterialCount(CardInstance fusion) { return DuelEngine.this.fusionMaterialCount(fusion); }
 
         @Override public boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels) {
             if (ritual.zone() != ZoneType.HAND || ritual.controller() != controller || tributes.contains(ritual) || prohibited(ritual)) return false;
@@ -5956,6 +5994,36 @@ public final class DuelEngine {
                 }
             }
             return placeNormalSummon(controller, c, tributes, set, -1, true) == null;
+        }
+
+        private boolean tributeFreePossible(CardInstance c, boolean set) {
+            tributeFree = c;
+            try { return normalSummonError(controller, c, List.of(), set, false) == null; } finally { tributeFree = null; }
+        }
+
+        @Override public List<CardInstance> normalSummonableWithoutTributes(int tributes) {
+            return state.player(controller).hand().stream().filter(c -> c.data.isMonster() && SummonRules.tributesRequired(effectiveLevel(c)) == tributes
+                    && !hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_DISCARDS_HAND)
+                    && (tributeFreePossible(c, false) || tributeFreePossible(c, true))).toList();
+        }
+
+        @Override public boolean normalSummonWithoutTributes(int tributes) {
+            List<CardInstance> can = normalSummonableWithoutTributes(tributes);
+            if (can.isEmpty()) return false;
+            CardInstance c = select("ygocraft.select.normal_summon", can, 1, 1).getFirst();
+            boolean up = tributeFreePossible(c, false), down = tributeFreePossible(c, true);
+            boolean set = !up || down && chooseOption(controller, "ygocraft.select.summon_or_set",
+                    List.of("ygocraft.ui.action.summon", "ygocraft.ui.action.set")) == 1;
+            tributeFree = c;
+            try { placeNormalSummon(controller, c, List.of(), set, -1, true); } finally { tributeFree = null; }
+            state.player(controller).setNormalSummonUsed(true);
+            return true;
+        }
+
+        @Override public void copyUntilEndPhase(CardInstance c, CardInstance of) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || of.isDisguised()) return;
+            silentMutation = true;
+            c.copy(of);
         }
 
         @Override public void noBattlePhaseThisTurn() { silentMutation = true; noBattlePhaseTurn = state.turnNumber(); }

@@ -923,5 +923,10 @@
   "ygocraft.ui.marker.no_tribute": "Invocable Normalement sans Sacrifice",
   "ygocraft.ui.marker.shown_a_counter": "Compteurs A : %s",
   "ygocraft.select.a_counter": "Choisissez le monstre qui reçoit 1 Compteur A",
-  "ygocraft.select.dolphin": "Main de l'adversaire : choisissez 1 Carte Monstre"
+  "ygocraft.select.dolphin": "Main de l'adversaire : choisissez 1 Carte Monstre",
+  "ygocraft.select.more_materials": "Matériels Fusion supplémentaires (facultatif)",
+  "ygocraft.select.writ": "Carte choisie au hasard dans la main de l'adversaire",
+  "ygocraft.select.future_materials": "Matériels Fusion à envoyer depuis votre Deck",
+  "ygocraft.ui.action.activate.mausoleum_one": "Payer 1000 LP",
+  "ygocraft.ui.action.activate.mausoleum_two": "Payer 2000 LP"
 }

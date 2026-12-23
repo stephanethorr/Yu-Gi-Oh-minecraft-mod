@@ -923,5 +923,10 @@
   "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
   "ygocraft.ui.marker.shown_a_counter": "A-Counters: %s",
   "ygocraft.select.a_counter": "Choose the monster that receives 1 A-Counter",
-  "ygocraft.select.dolphin": "Your opponent's hand: choose 1 Monster Card"
+  "ygocraft.select.dolphin": "Your opponent's hand: choose 1 Monster Card",
+  "ygocraft.select.more_materials": "Additional Fusion Materials (optional)",
+  "ygocraft.select.writ": "Card selected at random in your opponent's hand",
+  "ygocraft.select.future_materials": "Fusion Materials to send from your Deck",
+  "ygocraft.ui.action.activate.mausoleum_one": "Pay 1000 LP",
+  "ygocraft.ui.action.activate.mausoleum_two": "Pay 2000 LP"
 }

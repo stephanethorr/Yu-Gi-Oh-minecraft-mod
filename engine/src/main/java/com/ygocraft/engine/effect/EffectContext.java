@@ -282,6 +282,13 @@ public interface EffectContext {
     List<CardInstance> normalSummonableNow();
     /** « Immediately after this effect resolves, Normal Summon/Set 1 monster » : choix (monstre, face, Sacrifices) puis Invocation ; à appeler avant toute mutation. */
     boolean normalSummonNow();
+    /** Monstres de votre main qui demandent {@code tributes} Sacrifices et que vous pourriez Invoquer / Poser maintenant sans Sacrifice. */
+    List<CardInstance> normalSummonableWithoutTributes(int tributes);
+    /** Choix parmi {@link #normalSummonableWithoutTributes} puis Invocation / Pose Normale du tour ; à appeler avant toute mutation (Mausoleum of the Emperor). */
+    boolean normalSummonWithoutTributes(int tributes);
+
+    /** Jusqu'à la End Phase, {@code c} prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther). */
+    void copyUntilEndPhase(CardInstance c, CardInstance of);
 
     /** Le joueur saute son prochain tour (Gamble) : l'adversaire joue deux tours de suite. */
     void skipNextTurn(int player);
@@ -302,6 +309,10 @@ public interface EffectContext {
      * @return true si le monstre a été Invoqué
      */
     boolean fusionSummon(CardInstance fusion, List<CardInstance> materials);
+    /** Invocation Fusion avec des Matériels {@code sent} déjà envoyés au Cimetière par un effet (Future Fusion). */
+    boolean fusionSummonWithSent(CardInstance fusion, List<CardInstance> sent);
+    /** Nombre de Matériels de l'Invocation Fusion de ce monstre, 0 s'il n'a pas été Invoqué par Fusion (Chimeratech Overdragon). */
+    int fusionMaterialCount(CardInstance fusion);
 
     /**
      * Invocation Rituelle de {@code ritual} (dans la main du contrôleur) en sacrifiant {@code tributes} (main ou terrain),
