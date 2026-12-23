@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PT03",
+  "name": {
+    "en": "Pharaoh Tour 2007 promotional cards"
+  },
+  "release_date": "2007-10-13",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/pt03.json",
+  "boosters": [
+    "ygocraft:pt03_special"
+  ],
+  "cover_card": 75500286
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Tactical Evolution: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "TAEVSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 48948935,
+  "image_url": "https://images.ygoprodeck.com/images/sets/TAEV.jpg"
+}

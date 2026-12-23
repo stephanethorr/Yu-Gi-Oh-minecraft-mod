@@ -144,6 +144,8 @@ public interface EffectContext {
     List<CardInstance> fusionMaterialsOf(CardInstance fusion);
     /** Prend le contrôle de {@code monster} tant que la carte source est sur le Terrain. */
     boolean takeControlWhileOnField(CardInstance monster);
+    /** Équipe {@code card} (depuis n'importe quelle zone, sans être une Magie d'Équipement) et fait changer {@code monster} de camp tant qu'elle reste là (The Mask of Remnants). */
+    boolean equipSwitchingControl(CardInstance card, CardInstance monster);
     /** Prend le contrôle de {@code monster} tant que la carte source est face recto sur le Terrain (Charmers). */
     boolean takeControlWhileFaceUp(CardInstance monster);
     /** Les Sacrifices sont-ils possibles (pas de Mask of Restrict) ? */

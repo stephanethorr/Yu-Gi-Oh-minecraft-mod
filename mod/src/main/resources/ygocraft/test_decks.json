@@ -451,6 +451,36 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test F - Dieux Maléfiques et Plasma (lot 3)",
+      "try": [
+        "Plasma (dans la main, 3 monstres sur le Terrain) : le bouton d'Invocation demande les 3 Sacrifices ; puis « équiper » un monstre adverse : il passe en Zone Magie/Piège et Plasma gagne la moitié de son ATK.",
+        "Eraser et Avatar : Invocation (ou Pose) avec exactement 3 Sacrifices ; l'ATK affichée doit changer toute seule ; Eraser a un bouton pour se détruire (tout le Terrain part).",
+        "Des Gardius : Sacrifie 2 monstres dont Grand Tiki Elder ; quand elle quitte le Terrain, choisis un monstre : le Masque l'équipe et il change de camp.",
+        "Gold Sarcophagus : bannis une carte du Deck (visible), elle revient en main à ta 2e Standby Phase."
+      ],
+      "cards": {
+        "Destiny HERO - Plasma": 3,
+        "The Wicked Eraser": 3,
+        "The Wicked Avatar": 3,
+        "Masked Beast Des Gardius": 3,
+        "The Mask of Remnants": 2,
+        "Grand Tiki Elder": 3,
+        "Gold Sarcophagus": 1,
+        "Battle Ox": 3,
+        "Spirit Reaper": 1,
+        "Sangan": 1,
+        "Pot of Greed": 1,
+        "Graceful Charity": 1,
+        "Upstart Goblin": 1,
+        "Beaver Warrior": 3,
+        "Mystical Elf": 3,
+        "Scapegoat": 3,
+        "Dark Hole": 1,
+        "Monster Reborn": 1,
+        "Tribute to the Doomed": 3
+      }
     }
   ]
 }

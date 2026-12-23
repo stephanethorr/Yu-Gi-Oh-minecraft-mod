@@ -700,7 +700,15 @@ public final class EffectParts {
         /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
-        PLACED_AS_SPELL_WHEN_DESTROYED
+        PLACED_AS_SPELL_WHEN_DESTROYED,
+        /** Wicked Gods : Invocation Normale ou Pose seulement avec 3 Sacrifices. */
+        NEEDS_THREE_TRIBUTES,
+        /** Felgrand Dragon : Invocation Spéciale seulement si le filtre (testé sur la carte elle-même) est vrai. */
+        SPECIAL_SUMMON_REQUIRES,
+        /** The Wicked Avatar : son ATK/DEF « d'origine » calculée écrase toute autre modification. */
+        STATS_FIXED,
+        /** Destiny HERO - Plasma : effets des monstres face recto adverses annulés. */
+        NEGATES_OPPONENT_MONSTERS
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
