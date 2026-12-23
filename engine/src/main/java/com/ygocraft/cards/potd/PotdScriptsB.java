@@ -85,6 +85,7 @@ public final class PotdScriptsB {
         else if (ctx.canBanishFromGraveyard(ctx.controller())) pool.addAll(me(ctx).graveyard());
         List<CardData> materials = pool.stream().filter(c -> c.data.isMonster()).map(ctx::materialData).toList();
         return me(ctx).extraDeck().stream().anyMatch(f -> f.data.monster().frame() == MonsterFrame.FUSION && kind.test(ctx, f)
+                && (!MaterialRules.darkFusionOnly(f.data) || Filters.hasName(ctx.source(), "Dark Fusion"))
                 && MaterialRules.fusionPossible(f.data, materials));
     }
 

@@ -89,12 +89,15 @@ public final class MaterialRules {
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
+        if (genericPair(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
     }
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
+        if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
+                : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
         return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion));
     }
 
@@ -122,10 +125,22 @@ public final class MaterialRules {
     public static boolean substitute(CardData m, CardData fusion) { return substitute(m) && !exactMaterials(fusion); }
 
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
+    /** « 1 Gemini Monster + 1 Gemini Monster », « 1 Fiend-Type monster + 1 Rock-Type monster » : deux monstres génériques. */
+    private static boolean genericPair(CardData fusion) {
+        return fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster") || fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster");
+    }
+
+    /** « Must be Special Summoned with "Dark Fusion" » : les autres cartes de Fusion ne doivent même pas la proposer. */
+    public static boolean darkFusionOnly(CardData fusion) { return fusion.text().contains("Must be Special Summoned with \"Dark Fusion\""); }
+
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
+        if (genericPair(fusion)) {
+            for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
+            return false;
+        }
         if (need.isEmpty()) return false;
         if (genericRace(fusion) != null) {                         // 1 matériel nommé (ou substitut) + 1 autre monstre du Type
             for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
