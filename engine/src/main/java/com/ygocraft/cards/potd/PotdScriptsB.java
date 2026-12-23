@@ -37,7 +37,7 @@ import static com.ygocraft.engine.effect.EffectType.CONTINUOUS;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** POTD, lot A, Magies et Pièges. */
-final class PotdScriptsB {
+public final class PotdScriptsB {
     private PotdScriptsB() {}
 
     private static final ThreadLocal<Boolean> COMPARING = ThreadLocal.withInitial(() -> false);   // Dark City lit l'ATK sans se compter
@@ -53,25 +53,25 @@ final class PotdScriptsB {
     }
 
     /** Le monstre lié à cette carte (compteur « uid + 1 ») est détruit s'il est encore sur le Terrain. */
-    static void destroyLinked(EffectContext ctx) {
+    public static void destroyLinked(EffectContext ctx) {
         int link = ctx.previousCardCounter(ctx.source(), "linked");
         CardInstance m = link == 0 ? null : ctx.state().card(link - 1);
         if (m != null && m.zone() == ZoneType.MONSTER_ZONE && ctx.cardCounter(m, "linked_by") == ctx.source().uid + 1) ctx.destroy(m);
     }
 
-    static void link(EffectContext ctx, CardInstance m) {
+    public static void link(EffectContext ctx, CardInstance m) {
         ctx.setCardCounter(ctx.source(), "linked", m.uid + 1);
         ctx.setCardCounter(m, "linked_by", ctx.source().uid + 1);
     }
 
-    static EffectDefinition leftDestroysLinked() {
+    public static EffectDefinition leftDestroysLinked() {
         return EffectDefinition.builder("left", TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER).allowedInDamageStep()
                 .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid && m.from().isOnField() && !m.to().isOnField()
                         && ctx.previousCardCounter(ctx.source(), "linked") > 0)
                 .resolve(PotdScriptsB::destroyLinked).build();
     }
 
-    static EffectDefinition linkedDestroysThis() {
+    public static EffectDefinition linkedDestroysThis() {
         return EffectDefinition.builder("monster_destroyed", TRIGGER).allowedInDamageStep()
                 .when((ctx, e) -> up(ctx.source()) && e instanceof DuelEvent.CardDestroyed d && ctx.cardCounter(ctx.source(), "linked") == d.uid() + 1)
                 .resolve(ctx -> { if (up(ctx.source())) ctx.destroy(ctx.source()); }).build();

@@ -1238,7 +1238,6 @@ control ».
 - Thunder-Pegasus : seul le monstre attaqué est protégé, pas celui qui attaque.
 - Zone Eater : le compte à rebours part à la déclaration d'attaque, même si l'attaque est annulée ensuite.
 - Victory Dragon : « gagne le Match » n'a pas d'effet (un duel du mod se joue seul).
-- Green Gadget et Zanji : « Red Gadget » et les autres « Six Samurai » ne sont pas encore dans le mod.
 
 ### Cyberdark Impact — 60/60
 
@@ -1259,3 +1258,40 @@ control ».
 - Cyber Shadow Gardna : l'ATK/DEF copiée reste jusqu'à son départ ou sa prochaine copie (repart à 0 quand elle se Pose).
 - Blast Asmodian : 500 dommages par Magie/Piège enchaînée, au moment de l'activation.
 - Un Piège-Monstre banni temporairement reste banni au lieu de revenir.
+
+### Strike of Neos (STON, avec Sneak Peek et Special Edition)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Un autre « Six Samurai » détruit à sa place | `DESTROYS_INSTEAD_OF_SELF` | les Six Samurai, Great Shogun Shien |
+| L'équipement détruit à la place du porteur | `DESTROYED_INSTEAD` | Legendary Ebon Steed |
+| 1 seule Magie/Piège par tour pour l'adversaire | `CARD_CANNOT_BE_ACTIVATED` + compteur sur `ChainLinkAdded` | Great Shogun Shien |
+| Interdiction au tour suivant | `restrictUntilEndOfTurn` + test du numéro de tour | Sage of Silence / Stillness |
+| « Détruit au combat » retenu au Cimetière | compteur moteur `destroyed_by_battle` | Skyscraper 2 - Hero City |
+| Fusion contact de Neos | `PotdScriptsC.neos` | Air / Grand / Glow Neos |
+| Après chaque Contre-Piège résolu | `EojScriptsB.afterEachCounterTrapResolves` | Meltiel |
+| Rituel payé depuis le Deck | `specialSummonProperly` après envoi des Normaux | Advanced Ritual Art |
+
+Écarts ouverts :
+
+- Great Shogun Shien : une Magie/Piège activée avant que Shien soit face recto n'est pas comptée.
+- Six Samurai : le remplacement est appliqué d'office (comme Zanji).
+- Flashbang : activable juste après le combat (le moteur n'ouvre pas de fenêtre après le calcul des dommages).
+- Alien Psychic, Cu Chulainn, "A" Cell Scatter Burst : comportement du texte, pas de cas de rulings particuliers vérifiés.
+### Force of the Breaker (FOTB, Sneak Peek, Special Edition)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Monstre mis en Magie Continue (main, Deck, Cimetière, Terrain) | `ctx.placeAsSpell` ; prédicats `FotbScripts.continuousSpell` / `continuous` | Sapphire Pegasus, Crystal Blessing |
+| Activer une Magie de Terrain depuis le Deck | `ctx.activateFieldSpell` | Last Resort |
+| Dommages de combat divisés par deux pour ce combat | `ctx.halveBattleDamage` | Ancient City - Rainbow Ruins |
+| Ne peut pas être Sacrifié par un effet | `CANNOT_BE_TRIBUTED_BY_EFFECTS` | Diabolos, King of the Abyss |
+| « A été Sacrifié » (par un effet seulement, ou de toute façon) | `ctx.tributedThisTurn` | Lich Lord, Sword of Dark Rites |
+| Invoqué en envoyant une Magie du Terrain | `sendingEachProcedure` | Volcanic Doomfire |
+| Envoyé par « Blaze Accelerator » | compteur `blazed` posé par l'Accélérateur | Volcanic Scattershot |
+
+Écarts ouverts :
+
+- Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
+- Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
+

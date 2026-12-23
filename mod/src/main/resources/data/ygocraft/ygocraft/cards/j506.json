@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J506",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 37195861,
+      "set_number": "JUMP-EN013",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Ocean",
+        "fr": "Océan, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can target 1 \"HERO\" monster you control or in your Graveyard; return that target to the hand.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez cibler 1 monstre \"HÉROS\" que vous contrôlez ou dans votre Cimetière ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37195861
+      }
+    }
+  ]
+}

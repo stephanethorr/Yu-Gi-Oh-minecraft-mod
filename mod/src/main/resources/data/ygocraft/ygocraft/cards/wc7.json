@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "WC7",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 93187568,
+      "set_number": "WC07-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Spell Striker",
+        "fr": "Cogneur Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 200,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by banishing 1 Spell Card from your Graveyard. This card can attack directly. You take no battle damage from attacks involving this card.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en bannissant 1 Carte Magie depuis votre Cimetière. Cette carte peut attaquer directement. Vous ne recevez aucun dommage de combat d'attaques impliquant cette carte."
+      },
+      "image": {
+        "id": 93187568
+      }
+    },
+    {
+      "id": 20586572,
+      "set_number": "WC07-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Exploder Dragon",
+        "fr": "Dragon Détonant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1000,
+      "def": 0,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the Graveyard: Destroy the monster that destroyed it. Neither player takes any battle damage from attacks involving this attacking card.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : détruisez le monstre qui l'a détruite. Aucun joueur ne reçoit de dommages de combat des attaques impliquant cette carte attaquante."
+      },
+      "image": {
+        "id": 20586572
+      }
+    },
+    {
+      "id": 56570271,
+      "set_number": "WC07-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Destiny HERO - Disk Commander",
+        "fr": "Commandant au Disque - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 1,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "Cannot be Special Summoned from the GY the turn this card was sent to the GY. If this card is Special Summoned from the GY: You can draw 2 cards. You can only use this effect of \"Destiny HERO - Disk Commander\" once per Duel.",
+        "fr": "Non Invocable Spécialement depuis le Cimetière le tour où cette carte a été envoyée au Cimetière. Si cette carte est Invoquée Spécialement depuis le Cimetière : vous pouvez piocher 2 cartes. Vous ne pouvez utiliser cet effet de \"Commandant au Disque - HÉROS de la Destinée\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 56570271
+      }
+    }
+  ]
+}

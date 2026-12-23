@@ -1,0 +1,431 @@
+{
+  "format": 1,
+  "set": "CP02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 98494543,
+      "set_number": "CP02-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Magical Stone Excavation",
+        "fr": "Excavation de Pierre Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 2 cards, then target 1 Spell in your GY; add it to your hand.",
+        "fr": "Défaussez 2 cartes, puis ciblez 1 Magie dans votre Cimetière ; ajoutez-la à votre main."
+      },
+      "image": {
+        "id": 98494543
+      }
+    },
+    {
+      "id": 22567609,
+      "set_number": "CP02-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Nimble Momonga",
+        "fr": "Momonga Agile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 2,
+      "atk": 1000,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Gain 1000 Life Points, then you can Special Summon any number of \"Nimble Momongas\" from your Deck in face-down Defense Position.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : gagnez 1000 LP, puis vous pouvez Invoquer Spécialement un nombre de votre choix de \"Momonga Agile\" depuis votre Deck en Position de Défense face verso."
+      },
+      "image": {
+        "id": 22567609
+      }
+    },
+    {
+      "id": 31560081,
+      "set_number": "CP02-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Magician of Faith",
+        "fr": "Magicien de la Foi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "FLIP: Target 1 Spell in your GY; add that target to your hand.",
+        "fr": "FLIP : Ciblez 1 Magie dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 31560081
+      }
+    },
+    {
+      "id": 77044671,
+      "set_number": "CP02-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Pyramid Turtle",
+        "fr": "Tortue Pyramide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Zombie monster with 2000 or less DEF from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre Zombie avec max. 2000 DEF depuis votre Deck."
+      },
+      "image": {
+        "id": 77044671
+      }
+    },
+    {
+      "id": 97169186,
+      "set_number": "CP02-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Smashing Ground",
+        "fr": "Destruction Terrestre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the highest DEF (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus haute DEF (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 97169186
+      }
+    },
+    {
+      "id": 40640057,
+      "set_number": "CP02-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Kuriboh",
+        "fr": "Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "During damage calculation, if your opponent's monster attacks (Quick Effect): You can discard this card; you take no battle damage from that battle.",
+        "fr": "Durant le calcul des dommages, si un monstre de votre adversaire attaque (Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 40640057
+      }
+    },
+    {
+      "id": 18318842,
+      "set_number": "CP02-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Abyss Soldier",
+        "fr": "Soldat des Abysses"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1800,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn: You can discard 1 WATER monster to the Graveyard to target 1 card on the field; return it to the hand.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 monstre EAU au Cimetière pour cibler 1 carte sur le Terrain ; renvoyez-la à la main."
+      },
+      "image": {
+        "id": 18318842
+      }
+    },
+    {
+      "id": 83555666,
+      "set_number": "CP02-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Ring of Destruction",
+        "fr": "Anneau de Destruction"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's turn: Target 1 face-up monster your opponent controls whose ATK is less than or equal to their LP; destroy that face-up monster, and if you do, take damage equal to its original ATK, then inflict damage to your opponent, equal to the damage you took. You can only activate 1 \"Ring of Destruction\" per turn.",
+        "fr": "Durant le tour de votre adversaire : ciblez 1 monstre face recto contrôlé par votre adversaire dont l'ATK est inférieure ou égale à ses LP ; détruisez le monstre face recto, et si vous le faites, recevez des dommages égaux à son ATK d'origine, puis infligez des dommages à votre adversaire égaux aux dommages que vous avez reçus. Vous ne pouvez activer qu'1 \"Anneau de Destruction\" par tour."
+      },
+      "image": {
+        "id": 83555666
+      }
+    },
+    {
+      "id": 33508719,
+      "set_number": "CP02-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Morphing Jar",
+        "fr": "Morphojarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 2,
+      "atk": 700,
+      "def": 600,
+      "text": {
+        "en": "FLIP: Both players discard as many cards as possible from their hands, then each player draws 5 cards.",
+        "fr": "FLIP : Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche 5 cartes."
+      },
+      "image": {
+        "id": 33508719
+      }
+    },
+    {
+      "id": 97642679,
+      "set_number": "CP02-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark Master - Zorc",
+        "fr": "Zorc - Maître des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2700,
+      "def": 1500,
+      "text": {
+        "en": "You can Ritual Summon this card with \"Contract with the Dark Master\". Once per turn: You can roll a six-sided die, then destroy all monsters your opponent controls if you roll 1 or 2, destroy 1 monster your opponent controls if you roll 3, 4 or 5, or destroy all monsters you control if you roll 6.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Contrat avec le Maître des Ténèbres\". Une fois par tour : vous pouvez lancer un dé à six faces, puis détruisez tous les monstres contrôlés par votre adversaire si le résultat est 1 ou 2, détruisez 1 monstre contrôlé par votre adversaire si le résultat est 3, 4 ou 5, ou détruisez tous les monstres que vous contrôlez si le résultat est 6."
+      },
+      "image": {
+        "id": 97642679
+      }
+    },
+    {
+      "id": 28553439,
+      "set_number": "CP02-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Magical Dimension",
+        "fr": "Dimension Magique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "If you control a Spellcaster monster: Target 1 monster you control; Tribute that target, then Special Summon 1 Spellcaster monster from your hand, then you can destroy 1 monster on the field.",
+        "fr": "Si vous contrôlez un monstre Magicien : ciblez 1 monstre que vous contrôlez ; Sacrifiez la cible, puis Invoquez Spécialement 1 monstre Magicien depuis votre main, puis vous pouvez détruire 1 monstre sur le Terrain."
+      },
+      "image": {
+        "id": 28553439
+      }
+    },
+    {
+      "id": 99030164,
+      "set_number": "CP02-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Happy Lover",
+        "fr": "Jeune Amoureux"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 2,
+      "atk": 800,
+      "def": 500,
+      "text": {
+        "en": "Enemies become overjoyed when struck by the Heart Ray emitted from the forehead of this tiny cherub.",
+        "fr": "Le Rayon du Cœur émis par le front de ce petit ange frappe les ennemis et les rends béats de bonheur."
+      },
+      "image": {
+        "id": 99030164
+      }
+    },
+    {
+      "id": 70046172,
+      "set_number": "CP02-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Rush Recklessly",
+        "fr": "Charge Intrépide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 700 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 700 ATK."
+      },
+      "image": {
+        "id": 70046172
+      }
+    },
+    {
+      "id": 36468556,
+      "set_number": "CP02-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Ceasefire",
+        "fr": "Cessez-le-Feu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a face-down Defense Position monster or an Effect Monster is on the field: Change all face-down Defense Position monsters on the field to face-up Defense Position (Flip monsters' effects are not activated at this time), also inflict 500 damage to your opponent for each Effect Monster on the field.",
+        "fr": "Si un monstre en Position de Défense face verso ou un Monstre à Effet est sur le Terrain : changez tous les monstres en Position de Défense face verso sur le Terrain en Position de Défense face recto (les effets de monstres Flip ne sont pas activés à ce moment), et aussi, infligez 500 points de dommages à votre adversaire pour chaque Monstre à Effet sur le Terrain."
+      },
+      "image": {
+        "id": 36468556
+      }
+    },
+    {
+      "id": 31786629,
+      "set_number": "CP02-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Thunder Dragon",
+        "fr": "Dragon du Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 5,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "You can discard this card; add up to 2 \"Thunder Dragon\" from your Deck to your hand.",
+        "fr": "Vous pouvez défausser cette carte ; ajoutez max. 2 \"Dragon du Tonnerre\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 31786629
+      }
+    },
+    {
+      "id": 43586926,
+      "set_number": "CP02-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Twin-Headed Behemoth",
+        "fr": "Béhémoth à Deux Têtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 3,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "During the End Phase, if this card is in the GY because it was destroyed on the field and sent there this turn: You can Special Summon this card, but its ATK/DEF become 1000. You can only use this effect of \"Twin-Headed Behemoth\" once per Duel.",
+        "fr": "Durant la End Phase, si cette carte est dans le Cimetière parce qu'elle a été détruite sur le Terrain et y a été envoyée ce tour : vous pouvez Invoquer Spécialement cette carte, mais son ATK/DEF deviennent 1000. Vous ne pouvez utiliser cet effet de \"Béhémoth à Deux Têtes\" qu'une fois par Duel."
+      },
+      "image": {
+        "id": 43586926
+      }
+    },
+    {
+      "id": 38699854,
+      "set_number": "CP02-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Book of Taiyou",
+        "fr": "Le Livre de Taiyou"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Flip 1 face-down monster on the field into face-up Attack Position.",
+        "fr": "Retournez 1 monstre face verso sur le Terrain, en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 38699854
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "CP02-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 61127349,
+      "set_number": "CP02-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Big Bang Shot",
+        "fr": "Big Bang"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 400 ATK. If the equipped monster attacks a Defense Position monster, inflict piercing battle damage to your opponent. When this card leaves the field, banish the equipped monster.",
+        "fr": "Le monstre équipé gagne 400 ATK. Si le monstre équipé attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Lorsque cette carte quitte le Terrain, bannissez le monstre équipé."
+      },
+      "image": {
+        "id": 61127349
+      }
+    },
+    {
+      "id": 60764581,
+      "set_number": "CP02-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Stray Lambs",
+        "fr": "Agneaux Égarés"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 2 \"Lamb Tokens\" (Beast/EARTH/Level 1/ATK 0/DEF 0) in Defense Position. You cannot Summon other monsters the turn you activate this card (but you can Set).",
+        "fr": "Invoquez Spécialement 2 \"Jeton Agneau\" (Bête/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser)."
+      },
+      "image": {
+        "id": 60764581
+      }
+    }
+  ]
+}

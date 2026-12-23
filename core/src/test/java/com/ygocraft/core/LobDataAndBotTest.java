@@ -462,7 +462,7 @@ class LobDataAndBotTest {
     /** Dernière extension ajoutée (CDIP) : 50 duels entre bots avec les 21 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip"));
+        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb"));
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -485,6 +485,8 @@ class LobDataAndBotTest {
         com.ygocraft.cards.eoj.EojScripts.registerAll(scripts);
         com.ygocraft.cards.potd.PotdScripts.registerAll(scripts);
         com.ygocraft.cards.cdip.CdipScripts.registerAll(scripts);
+        com.ygocraft.cards.ston.StonScripts.registerAll(scripts);
+        com.ygocraft.cards.fotb.FotbScripts.registerAll(scripts);
         com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         com.ygocraft.cards.special.SpecialScripts.registerAll(scripts);
         int finished = 0;

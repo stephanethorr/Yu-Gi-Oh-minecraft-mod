@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Cyberdark Impact (LOB → CDIP, 21 extensions)
+# Liste conseillée — jusqu'à Force of the Breaker (LOB → FOTB, 23 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : CDIP). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : FOTB). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -89,6 +89,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Future Fusion (POTD) | Envoie d'un coup au Cimetière tous les Matériels voulus depuis le Deck, puis donne la Fusion gratuitement ; avec Overload Fusion et Chimeratech Overdragon, un seul exemplaire suffit à gagner. |
 | Brain Control (TLM) | Pour 800 LP, prend le meilleur monstre adverse face recto pour attaquer ou Sacrifier : Change of Heart est interdite et Enemy Controller semi-limitée, il reste le seul vol simple. Limitée à l'époque. |
 | Treeborn Frog (SOI) | Revient du Cimetière gratuitement à chaque Standby Phase si vous n'avez ni Magie ni Piège : un Sacrifice par tour pour toujours (Monarques, Jinzo) et un bloqueur sans fin. Limitée plus tard. |
+| Crush Card Virus (SJCS) | En Sacrifiant un petit monstre TÉNÈBRES, détruit tous les gros monstres de la main et du Terrain adverses, et ceux qu'il pioche ensuite. |
+| Elemental HERO Stratos (JUMP) | Va chercher n'importe quel HERO à son Invocation : la carte qui fait tourner tous les decks HERO, ou retire des Magies et Pièges. |
 
 ## Semi-limitées (2 exemplaires)
 
@@ -111,6 +113,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Enemy Controller (AST) | Jeu-Rapide : change la position d'un monstre adverse, ou en Sacrifiant un de vos monstres, prend son contrôle jusqu'à l'End Phase (pour attaquer ou Sacrifier). Un Change of Heart utilisable en réponse : laissée à 2. |
 | Cyber Dragon (CRV) | 2100 d'ATK Invoqué gratuitement dès que l'adversaire a un monstre : un 2e monstre fort chaque tour sans perte de carte, et le matériel de Cyber Twin/End Dragon pour l'OTK de Power Bond. Limitée plus tard. |
 | Pot of Avarice (EEN) | +1 carte, et 5 monstres remis dans le Deck pour être réutilisés : facile à activer en milieu de partie, dans un pool où Pot of Greed est limitée. Laissée à 2. |
+| Card Trooper (DP03) | 1900 d'ATK pour un Niveau 3, remplit le Cimetière et fait piocher 1 carte en partant. |
 
 ## Extensions relues sans changement
 
@@ -144,6 +147,11 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Cyberdark Impact (CDIP)** : rien à limiter. À surveiller : les « Vanity » et les Statues-Barrières (bloquent les Invocations
   Spéciales ; un monstre fragile ou à 2 Sacrifices), Instant Fusion (peu de Fusions de Niveau 5 ou moins utiles).
+
+- **Strike of Neos (STON)** : rien à limiter. À surveiller : les Six Samurai avec Great Shogun Shien, Card Trader, D.D. Crow.
+
+- **Force of the Breaker (FOTB)** : rien à limiter. À surveiller : Eradicator Epidemic Virus (demande un monstre TÉNÈBRES de 2500 ATK
+  ou plus), Raiza the Storm Monarch (un Sacrifice), les Crystal Beast et les Volcanic.
 
 - **Produits spéciaux jusqu'à CRV** : Makyura the Destructor (texte corrigé : un seul Piège par tour) et Mind Control (le monstre volé ne peut ni
   attaquer ni être Sacrifié) restent à 3.

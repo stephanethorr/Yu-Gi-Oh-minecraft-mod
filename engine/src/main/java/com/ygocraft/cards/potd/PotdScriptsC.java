@@ -35,7 +35,7 @@ import static com.ygocraft.engine.effect.EffectType.IGNITION;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** POTD, lot B : « Alien » et Compteurs A, Neo-Spacians, Fusions contact de Neos. */
-final class PotdScriptsC {
+public final class PotdScriptsC {
     private PotdScriptsC() {}
 
     private static final String NEOS = "Elemental HERO Neos";
@@ -66,7 +66,7 @@ final class PotdScriptsC {
     }
 
     /** Fusion contact de Neos : procédure sans Polymerization, matériels au Deck, retour à l'Extra Deck à l'End Phase (au choix sous Neo Space). */
-    private static SimpleScript neos(long id, String partner, EffectDefinition... own) {
+    public static SimpleScript neos(long id, String partner, EffectDefinition... own) {
         List<EffectDefinition> all = new ArrayList<>(List.of(
                 EffectDefinition.builder("procedure", CONTINUOUS).summonProcedure((ctx, mats) -> mats.size() == 2
                         && mats.stream().anyMatch(c -> Filters.hasName(c, NEOS)) && mats.stream().anyMatch(c -> Filters.hasName(c, partner))).build(),

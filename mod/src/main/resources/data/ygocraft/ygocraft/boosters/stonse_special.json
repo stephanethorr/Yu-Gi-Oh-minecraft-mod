@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Strike of Neos: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "STONSE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 1546123,
+  "image_url": "https://images.ygoprodeck.com/images/sets/STON.jpg"
+}

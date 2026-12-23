@@ -136,7 +136,7 @@ final class SpecialScriptsK {
     }
 
     /** Le monstre adverse qui a détruit cette carte au combat (peut-être au Cimetière lui aussi). */
-    private static CardInstance killer(EffectContext ctx) {
+    static CardInstance killer(EffectContext ctx) {
         List<CardInstance> seen = new ArrayList<>(ctx.state().player(ctx.opponent()).monsters());
         seen.addAll(ctx.state().player(ctx.opponent()).graveyard());
         return seen.stream().filter(m -> ctx.destroyedByBattleThisTurn(m).contains(ctx.source())).findFirst().orElse(null);

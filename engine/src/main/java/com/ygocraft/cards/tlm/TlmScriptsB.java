@@ -20,11 +20,11 @@ import static com.ygocraft.cards.tlm.TlmScripts.add;
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
 
 /** TLM, lot B : Ancient Gear (pas de Magie/Piège adverse pendant son attaque), Charmers (contrôle tant que face recto), vol jusqu'à la End Phase. */
-final class TlmScriptsB {
+public final class TlmScriptsB {
     private TlmScriptsB() {}
 
     /** « If this card attacks, your opponent cannot activate any Spell/Trap Cards until the end of the Damage Step. » */
-    static EffectDefinition gearLock() {
+    public static EffectDefinition gearLock() {
         return EffectDefinition.builder("gear_lock", EffectType.CONTINUOUS)
                 .restriction(RestrictionKind.CARD_CANNOT_BE_ACTIVATED, (ctx, c) -> c.controller() == ctx.opponent()
                         && (c.data.isSpell() || c.data.isTrap()) && ctx.attacker() != null && ctx.attacker().uid == ctx.source().uid).build();

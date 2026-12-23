@@ -308,6 +308,24 @@ class FocusFuzzTest {
     }
 
     /** Decks faits uniquement des cartes déjà scriptées de Power of the Duelist (24r), avec de quoi les Invoquer. */
+    /** STON : decks tirés dans les cartes de l'extension et leurs partenaires (Fusions contact comprises). */
+    @Test
+    void randomPlayersWithStonCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.ston.StonScripts.SCRIPTED);
+        all.removeIf(id -> RealDuel.catalog().all().stream().anyMatch(c -> c.id() == id && c.isExtraDeck()));
+        for (String helper : List.of("Elemental HERO Neos", "Neo-Spacian Grand Mole", "The Six Samurai - Zanji", "Blue-Eyes White Dragon",
+                "Beaver Warrior", "Solemn Judgment", "Mystical Space Typhoon", "Dark Hole", "Senju of the Thousand Hands",
+                "The Sanctuary in the Sky", "Airknight Parshath", "Mystical Elf")) all.add(RealDuel.card(helper).id());
+        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && c.name().matches("Elemental HERO .*Neos"))
+                .map(c -> c.id()).limit(15).toList();
+        run(Integer.getInteger("ygocraft.fuzz.ston", 200), 1_103_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     @Test
     void randomPlayersWithPotdCardsOnlyNeverBreakTheEngine() {
         RealDuel.scripts();
@@ -336,6 +354,20 @@ class FocusFuzzTest {
             List<Long> ids = new ArrayList<>();
             while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
             return new DuelDeck(ids, extra);
+        });
+    }
+
+    /** Decks faits uniquement des cartes de Force of the Breaker, avec de quoi les activer. */
+    @Test
+    void randomPlayersWithFotbCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.fotb.FotbScripts.SCRIPTED);
+        for (String helper : List.of("Crystal Beast Ruby Carbuncle", "Crystal Beacon", "Volcanic Shell", "Solemn Judgment", "Mystical Space Typhoon",
+                "The Six Samurai - Zanji", "Alien Grey", "Cyber Dragon")) all.add(RealDuel.card(helper).id());
+        run(Integer.getInteger("ygocraft.fuzz.fotb", 150), 1_004_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, List.of());
         });
     }
 

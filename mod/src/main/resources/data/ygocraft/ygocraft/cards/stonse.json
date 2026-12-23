@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "set": "STONSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 1546123,
+      "set_number": "STON-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Cyber End Dragon",
+        "fr": "Dragon Cyber Ultime"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        70095154,
+        70095154,
+        70095154
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 10,
+      "atk": 4000,
+      "def": 2800,
+      "text": {
+        "en": "\"Cyber Dragon\" + \"Cyber Dragon\" + \"Cyber Dragon\"\r\nA Fusion Summon of this card can only be done with the above Fusion Materials. If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "\"Cyber Dragon\" + \"Cyber Dragon\" + \"Cyber Dragon\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels Fusion ci-dessus. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 1546123
+      }
+    },
+    {
+      "id": 55713623,
+      "set_number": "STON-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Shrink",
+        "fr": "Rétrécissement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; its original ATK becomes halved until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, son ATK d'origine sera divisée par deux."
+      },
+      "image": {
+        "id": 55713623
+      }
+    }
+  ]
+}

@@ -850,6 +850,8 @@ public final class DuelEngine {
         Ctx ctx = new Ctx(m, player, List.of());
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
         List<CardInstance> options = fromField ? state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
+                : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
+                        : state.player(player).graveyard().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList())
                 : !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
                 .filter(c -> c != m && c.controller() == player && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
         if (options.size() < proc.banishCount()) return E_MATERIALS;
@@ -1361,6 +1363,9 @@ public final class DuelEngine {
     private final Set<Integer> negatedEffectLinks = new HashSet<>();   // n° de maillons dont l'EFFET est annulé (Jar Robber)
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
     private final boolean[] noBattleDamage = new boolean[2];
+    private final boolean[] halvedBattleDamage = new boolean[2];
+    /** uid -> tour du dernier Sacrifice (tout / par un effet). */
+    private final java.util.Map<Integer, Integer> tributedAt = new java.util.HashMap<>(), effectTributedAt = new java.util.HashMap<>();
     private final Set<String> usedWhileFaceUp = new HashSet<>();        // « uid:incarnation:clé »
 
     private void resolveChain() { continueResolving(); }
@@ -2138,6 +2143,7 @@ public final class DuelEngine {
         recordAttackEnd();
         noBattleDamage[0] = false;
         noBattleDamage[1] = false;
+        java.util.Arrays.fill(halvedBattleDamage, false);
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
         pendingAttack = null;
         punch = null;
@@ -2280,6 +2286,8 @@ public final class DuelEngine {
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
                 battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
+            if (c.zone() == ZoneType.GRAVEYARD)                  // « détruit au combat » retenu au Cimetière (Skyscraper 2 - Hero City)
+                cardCounters.put(c.uid + ":destroyed_by_battle", new int[]{c.incarnation(), 1});
             destroyers.put(c.uid, new int[]{c.incarnation(), DuelState.opponentOf(leftFieldController.getOrDefault(c, c.owner))});
             if (negated && c.zone() != ZoneType.DECK) negatedVictims.put(c.uid, c.incarnation());
             if (killer != null) battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
@@ -2344,6 +2352,8 @@ public final class DuelEngine {
 
     /** Ce monstre ne peut pas être Sacrifié ({@code forTributeSummon} : pour une Invocation Sacrifice). Bots compris. */
     public boolean cannotBeTributed(CardInstance c, boolean forTributeSummon) {
+        if (!forTributeSummon && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !effectsNegated(c)
+                && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_TRIBUTED_BY_EFFECTS)) return true;   // Diabolos
         int[] u = untributable.get(c.uid);
         return u != null && u[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE && (u[1] == 2 || forTributeSummon)
                 && (u.length < 3 || u[2] == state.turnNumber());
@@ -2509,6 +2519,7 @@ public final class DuelEngine {
         else if (reflecting(player)) player = DuelState.opponentOf(player);                                                  // Dimension Wall
         if (battlerRule(player, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) return;                        // Amazoness Fighter
         if (damageBlocked(player, state.card(sourceUid), true)) return;                                          // Spirit Barrier
+        if (halvedBattleDamage[player]) amount /= 2;
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
         if (pendingAttack != null && sourceUid == pendingAttack[0]
                 && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
@@ -3177,6 +3188,7 @@ public final class DuelEngine {
     /** Sacrifice : noté avec le Type du monstre à ce moment (Super Rejuvenation). */
     private void recordTribute(CardInstance c, int player) {
         if (c == null || !c.data.isMonster()) return;
+        tributedAt.put(c.uid, state.turnNumber());
         MonsterRace race = c.zone() == ZoneType.MONSTER_ZONE ? raceOf(c) : c.data.monster().race();
         turnTributesAndDiscards.add(new int[]{state.turnNumber(), player, race.ordinal(), 1});
     }
@@ -3695,6 +3707,7 @@ public final class DuelEngine {
         for (int p = 0; p < 2; p++)
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE) || reflecting(p)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman, Dimension Wall
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
+        for (int p = 0; p < 2; p++) if (halvedBattleDamage[p]) out[p] /= 2;
         for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
         if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
@@ -4806,6 +4819,35 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean placeAsSpell(CardInstance c) {
+            int zone = state.player(c.owner).freeSpellTrapZone();
+            if (!c.data.isMonster() || c.zone() == ZoneType.SPELL_TRAP_ZONE || zone < 0 || necroLocked(c)) return false;
+            if (c.zone().isOnField()) onLeaveField(c);
+            ZoneType from = c.zone();
+            state.moveCard(c, ZoneType.SPELL_TRAP_ZONE, c.owner, zone);
+            c.setFaceUp(true);
+            c.setTurnPlaced(state.turnNumber());
+            events.add(new DuelEvent.CardMoved(c.uid, from, ZoneType.SPELL_TRAP_ZONE));
+            return true;
+        }
+
+        @Override public boolean activateFieldSpell(CardInstance c) {
+            if (c.zone() != ZoneType.DECK || restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;
+            CardInstance old = state.player(controller).fieldZone();
+            if (old != null) sendToGraveyard(old);
+            moveCard(c, ZoneType.FIELD_ZONE, 0, controller);
+            c.setFaceUp(true);
+            c.setTurnPlaced(state.turnNumber());
+            return true;
+        }
+
+        @Override public void halveBattleDamage(int player) { silentMutation = true; halvedBattleDamage[player] = true; }
+
+        @Override public boolean tributedThisTurn(CardInstance c, boolean byEffect) {
+            Integer t = (byEffect ? effectTributedAt : tributedAt).get(c.uid);
+            return t != null && t == state.turnNumber();
+        }
+
         @Override public boolean replaceAttacker(CardInstance c) {
             if (pendingAttack == null || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
                     || c.controller() != state.card(pendingAttack[0]).controller()) return false;
@@ -5112,6 +5154,12 @@ public final class DuelEngine {
             floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, affected, source, controller});
         }
 
+        @Override public void preventAllDamageTo(int player, int lastTurn) {
+            silentMutation = true;
+            EffectParts.CardFilter all = (c2, c) -> true;
+            floatingRestrictions.add(new Object[]{lastTurn, EffectParts.RestrictionKind.CONTROLLER_TAKES_NO_DAMAGE_FROM, all, source, player});
+        }
+
         @Override public void allowTrapFromHandThisTurn() {
             silentMutation = true;
             trapFromHandTurn[controller] = state.turnNumber();
@@ -5282,6 +5330,7 @@ public final class DuelEngine {
         @Override public void tribute(CardInstance c) {
             if (!tributesAllowed() || cannotBeTributed(c, false)) return;
             recordTribute(c, controller);
+            effectTributedAt.put(c.uid, state.turnNumber());
             moveCard(c, ZoneType.GRAVEYARD, -1);
         }
 
@@ -6198,7 +6247,8 @@ public final class DuelEngine {
             if (c.data.isMonster() && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED)       // Spirit
                     || (c.zone() == ZoneType.GRAVEYARD && (hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD)
                     || (hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMON_FROM_GRAVEYARD_TRIBUTES_DRAGON)
-                    && dragonsToTribute(controller).isEmpty()))))) return false;
+                    && dragonsToTribute(controller).isEmpty())))
+                    || (hasOwnRule(c, EffectParts.RestrictionKind.NOT_REVIVED_THE_TURN_SENT) && sentToGraveyardThisTurn(c)))) return false;
             return c.data.isMonster() && !prohibited(c) && !summonForbidden(true, controller) && !summonBlocked(c, controller) && (!needsProcedure || c.properlySummoned());
         }
 

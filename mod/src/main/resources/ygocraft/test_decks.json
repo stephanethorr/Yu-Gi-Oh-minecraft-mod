@@ -325,6 +325,132 @@
         "Swords of Revealing Light": 3,
         "Messenger of Peace": 3
       }
+    },
+    {
+      "name": "Test A - Gadgets et Ancient Gear",
+      "try": [
+        "Invoque Red ou Yellow Gadget : le jeu doit proposer d'ajouter le Gadget suivant à ta main.",
+        "Sacrifie un ou deux Gadgets pour Invoquer un Ancient Gear Gadjiltron : en attaquant, vérifie les bonus (perçant, dommages en plus).",
+        "Pose Stronghold the Moving Fortress puis active-le : il doit s'afficher comme un monstre ; avec les 3 Gadgets face recto, ATK 3000.",
+        "Pose Crush Card Virus, active-le en Sacrifiant Kuriboh : la main adverse est montrée et l'adversaire choisit jusqu'à 3 monstres dans son Deck."
+      ],
+      "cards": {
+        "Green Gadget": 3,
+        "Red Gadget": 3,
+        "Yellow Gadget": 3,
+        "Ancient Gear Gadjiltron Dragon": 2,
+        "Ancient Gear Gadjiltron Chimera": 3,
+        "Stronghold the Moving Fortress": 3,
+        "Crush Card Virus": 3,
+        "Kuriboh": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Smashing Ground": 3,
+        "Beaver Warrior": 3,
+        "Celtic Guardian": 2
+      }
+    },
+    {
+      "name": "Test B - Héros DP03 et DP05",
+      "try": [
+        "Card Trooper : clique son effet, le jeu doit demander d'envoyer 1, 2 ou 3 cartes ; son ATK monte de 500 par carte.",
+        "Destiny HERO - Malicious : envoie-le au Cimetière (Destiny Draw), puis active-le depuis le Cimetière : un autre Malicious sort du Deck.",
+        "Burial from a Different Dimension : après avoir banni des Malicious, cible jusqu'à 3 cartes bannies ; elles doivent revenir au Cimetière."
+      ],
+      "cards": {
+        "Card Trooper": 3,
+        "Destiny HERO - Malicious": 3,
+        "Destiny Draw": 3,
+        "Burial from a Different Dimension": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Beaver Warrior": 3,
+        "Celtic Guardian": 3,
+        "Summoned Skull": 3,
+        "Fissure": 3,
+        "Smashing Ground": 3,
+        "Destiny HERO - Doom Lord": 3,
+        "Kuriboh": 1
+      }
+    },
+    {
+      "name": "Test C - Strike of Neos",
+      "try": [
+        "Advanced Ritual Art : choisis Cu Chulainn, puis des Monstres Normaux du Deck dont les Niveaux font 4 ; il doit arriver sur le Terrain.",
+        "Cu Chulainn : son bouton fait bannir un Monstre Normal du Cimetière ; son ATK doit monter jusqu'à ta prochaine Standby Phase.",
+        "Skyscraper 2 - Hero City : après qu'un « Elemental HERO » est détruit au combat, le bouton « Ranimer HÉROS » doit le proposer.",
+        "D.D. Crow : activable depuis la main pour bannir une carte du Cimetière adverse.",
+        "Grandmaster of the Six Samurai : avec Zanji sur le Terrain, il doit être proposé en Invocation Spéciale depuis la main."
+      ],
+      "cards": {
+        "Advanced Ritual Art": 3,
+        "Cu Chulainn the Awakened": 3,
+        "Beaver Warrior": 3,
+        "Mystical Elf": 3,
+        "Skyscraper 2 - Hero City": 3,
+        "Elemental HERO Clayman": 3,
+        "D.D. Crow": 3,
+        "Grandmaster of the Six Samurai": 3,
+        "The Six Samurai - Zanji": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Dark World Dealings": 3,
+        "Gene-Warped Warwolf": 1
+      }
+    },
+    {
+      "name": "Test D - HERO et Spell Striker",
+      "try": [
+        "Stratos avec un autre HERO et une Magie/Piège sur le Terrain : le jeu doit proposer les deux effets (détruire ou chercher), un seul au choix.",
+        "Spell Striker : avec une Magie au Cimetière, Invoque-le depuis la main en la bannissant ; le jeu doit te demander quelle Magie.",
+        "Return Soul : Pose-le, fais détruire un monstre, puis active-le en End Phase (le jeu doit te laisser la fenêtre)."
+      ],
+      "cards": {
+        "Elemental HERO Stratos": 3,
+        "Elemental HERO Ocean": 3,
+        "Spell Striker": 3,
+        "Exploder Dragon": 3,
+        "Return Soul": 3,
+        "E - Emergency Call": 3,
+        "Reinforcement of the Army": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Trap Hole": 3,
+        "Smashing Ground": 3,
+        "Swords of Revealing Light": 3,
+        "Dark Hole": 1
+      }
+    },
+    {
+      "name": "Test E - Cristaux et Volcans",
+      "try": [
+        "Sapphire Pegasus puis Crystal Blessing : les Bêtes Cristal doivent apparaître face recto dans la Zone Magie/Piège.",
+        "Rainbow Ruins : avec assez de Bêtes Cristal rangées, ses boutons (Dégâts ÷ 2, Annuler, Piocher 1, Ramener) doivent apparaître.",
+        "Last Resort quand l'adversaire attaque : Rainbow Ruins s'active depuis le Deck.",
+        "Diabolos face recto : avant la pioche adverse, choisis dessus ou dessous du Deck.",
+        "Blaze Accelerator, puis Tri-Blaze, puis Volcanic Doomfire : Invoque-le en envoyant Tri-Blaze au Cimetière."
+      ],
+      "cards": {
+        "Crystal Beast Sapphire Pegasus": 3,
+        "Crystal Beast Amethyst Cat": 3,
+        "Crystal Beast Ruby Carbuncle": 2,
+        "Crystal Blessing": 2,
+        "Ancient City - Rainbow Ruins": 3,
+        "Last Resort": 2,
+        "Diabolos, King of the Abyss": 2,
+        "Mist Archfiend": 3,
+        "Volcanic Doomfire": 2,
+        "Blaze Accelerator": 3,
+        "Tri-Blaze Accelerator": 3,
+        "Volcanic Shell": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3
+      }
     }
   ]
 }

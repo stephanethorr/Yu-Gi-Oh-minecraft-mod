@@ -1,0 +1,633 @@
+{
+  "format": 1,
+  "set": "DP05",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 41613948,
+      "set_number": "DP05-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Doom Lord",
+        "fr": "Seigneur de la Damnation - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 800,
+      "text": {
+        "en": "Once per turn: You can target 1 monster your opponent controls; banish that target. You cannot declare an attack the turn you activate this effect. You must control this face-up Attack Position card to activate and to resolve this effect. The banished monster returns to the opponent's side of the field, in the same battle position, during your 2nd Standby Phase after activation.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; bannissez la cible. Vous ne pouvez pas déclarer d'attaque le tour où vous activez cet effet. Vous devez contrôler cette carte en Position d'Attaque face recto pour activer et résoudre cet effet. Durant votre 2e Standby Phase après activation, le monstre banni est renvoyé sur le Terrain de l'adversaire."
+      },
+      "image": {
+        "id": 41613948
+      }
+    },
+    {
+      "id": 77608643,
+      "set_number": "DP05-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Captain Tenacious",
+        "fr": "Capitaine Tenace - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can target 1 \"Destiny HERO\" monster in your Graveyard that was destroyed by battle since your last Standby Phase, if you controlled this face-up card when the target was destroyed; Special Summon that target.",
+        "fr": "Une fois par tour, si un monstre \"HÉROS de la Destinée\" que vous contrôlez (exceptée cette carte) est détruit au combat et envoyé au Cimetière, vous pouvez faire l'Invocation Spéciale de ce 1 monstre durant votre prochaine Standby Phase."
+      },
+      "image": {
+        "id": 77608643
+      }
+    },
+    {
+      "id": 13093792,
+      "set_number": "DP05-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Diamond Dude",
+        "fr": "Dandy au Diamant - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn: You can excavate the top card of your Deck, and if it is a Normal Spell, send it to the GY, otherwise place it on the bottom of your Deck. During the Main Phase of your next turn, you can activate the effect of that Spell in your GY (even if you no longer control this face-up card).",
+        "fr": "Une fois par tour : vous pouvez dévoiler la carte du dessus de votre Deck, et si c'est une Magie Normale, envoyez-la au Cimetière, sinon placez-la au-dessous de votre Deck. Durant la Main Phase de votre prochain tour, vous pouvez activer l'effet de la Magie dans votre Cimetière (même si vous ne contrôlez plus cette carte face recto)."
+      },
+      "image": {
+        "id": 13093792
+      }
+    },
+    {
+      "id": 40591390,
+      "set_number": "DP05-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Destiny HERO - Dreadmaster",
+        "fr": "Maître de l'Effroi - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "If this card is Special Summoned by \"Clock Tower Prison\": Destroy all monsters you control, except \"Destiny HERO\" monsters, also, after that, you can Special Summon up to 2 \"Destiny HERO\" monsters from your GY. After this card is Special Summoned, for the rest of this turn, \"Destiny HERO\" monsters you control cannot be destroyed, also you take no battle damage when they battle. The ATK/DEF of this card are equal to the combined original ATK of all other \"Destiny HERO\" monsters you control.",
+        "fr": "Si cette carte est Invoquée Spécialement par \"Prison de la Tour de l'Horloge\" : détruisez tous les monstres que vous contrôlez (monstres \"HÉROS de la Destinée\" exclus), et aussi, après ça, vous pouvez Invoquer Spécialement max. 2 monstres \"HÉROS de la Destinée\" depuis votre Cimetière. Après que cette carte est Invoquée Spécialement, le reste de ce tour, les monstres \"HÉROS de la Destinée\" que vous contrôlez ne peuvent pas être détruits, et aussi, vous ne recevez aucun dommage de combat lorsqu'ils combattent. L'ATK/DEF de cette carte sont égales à la somme des ATK d'origine de tous les autres monstres \"HÉROS de la Destinée\" que vous contrôlez."
+      },
+      "image": {
+        "id": 40591390
+      }
+    },
+    {
+      "id": 28355718,
+      "set_number": "DP05-EN005",
+      "rarity": "rare",
+      "name": {
+        "en": "Destiny HERO - Double Dude",
+        "fr": "Double Je - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Special Summoned. This card can attack twice during each Battle Phase. During your Standby Phase, if this card was destroyed since your last Standby Phase: You can Special Summon 2 \"Double Dude Tokens\" (Warrior-Type/DARK/Level 4/ATK 1000/DEF 1000). This card must be in your Graveyard to activate and to resolve this effect.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte peut attaquer deux fois durant la même Battle Phase. Si cette carte est détruite, vous pouvez faire l'Invocation Spéciale de 2 \"Jetons Double Je\" (Type Guerrier/TÉNÈBRES/Niveau 4/ATK 1000/DEF 1000) sur votre Terrain durant votre prochaine Standby Phase."
+      },
+      "image": {
+        "id": 28355718
+      }
+    },
+    {
+      "id": 54749427,
+      "set_number": "DP05-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Destiny HERO - Defender",
+        "fr": "Défenseur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 100,
+      "def": 2700,
+      "text": {
+        "en": "During each of your opponent's Standby Phases: Your opponent draws 1 card. This card must be in face-up Defense Position to activate and to resolve this effect.",
+        "fr": "Durant chaque Standby Phase de votre adversaire : votre adversaire pioche 1 carte. Cette carte doit être en Position de Défense face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 54749427
+      }
+    },
+    {
+      "id": 17132130,
+      "set_number": "DP05-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Destiny HERO - Dogma",
+        "fr": "Dogma - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3400,
+      "def": 2400,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 3 monsters, including at least 1 \"Destiny HERO\" monster. Once per turn, if you still control this face-up card during your opponent's next Standby Phase after you Special Summoned it this way: Halve your opponent's LP.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 3 monstres (min. 1 monstre \"HÉROS de la Destinée\" inclus). Une fois par tour, si vous contrôlez toujours cette carte face recto durant la prochaine Standby Phase de votre adversaire après que vous l'avez Invoquée Spécialement de cette façon : divisez par deux les LP de votre adversaire."
+      },
+      "image": {
+        "id": 17132130
+      }
+    },
+    {
+      "id": 55461064,
+      "set_number": "DP05-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Blade Master",
+        "fr": "Fine Lame - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 300,
+      "def": 600,
+      "text": {
+        "en": "During your opponent's Battle Phase: You can discard this card; all face-up \"Destiny HERO\" monsters you control gain 800 ATK until the End Phase.",
+        "fr": "Durant la Battle Phase de votre adversaire (Effet Rapide) : vous pouvez défausser cette carte ; jusqu'à la fin de ce tour, tous les monstres \"HÉROS de la Destinée\" que vous contrôlez actuellement gagnent 800 ATK."
+      },
+      "image": {
+        "id": 55461064
+      }
+    },
+    {
+      "id": 80744121,
+      "set_number": "DP05-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Destiny HERO - Fear Monger",
+        "fr": "Marchand de Peur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During your Standby Phase, if this card is in your Graveyard because it was destroyed by battle and sent there since your last Standby Phase: Target 1 \"Destiny HERO\" monster in your Graveyard, except a \"Destiny HERO - Fear Monger\"; Special Summon that target.",
+        "fr": "Durant votre Standby Phase, si cette carte est dans votre Cimetière parce qu'elle a été détruite au combat et y a été envoyée depuis votre dernière Standby Phase : ciblez 1 monstre \"HÉROS de la Destinée\" (\"Marchand de Peur - HÉROS de la Destinée\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 80744121
+      }
+    },
+    {
+      "id": 81866673,
+      "set_number": "DP05-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Dasher",
+        "fr": "Fonceur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 other monster; this card gains 1000 ATK until the End Phase. If this card attacks, change it to Defense Position at the end of the Battle Phase. One time only, when you draw a Monster Card during your Draw Phase while this card is in your Graveyard: You can reveal it; Special Summon it. This card must be in the Graveyard to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 autre monstre ; jusqu'à la fin de ce tour, cette carte gagne 1000 ATK. Si cette carte attaque, changez-la en Position de Défense à la fin de la Battle Phase. Une fois, tant que cette carte est dans votre Cimetière, lorsque vous piochez un monstre durant votre Draw Phase : vous pouvez le révéler ; Invoquez-le Spécialement. Cette carte doit être dans le Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 81866673
+      }
+    },
+    {
+      "id": 9411399,
+      "set_number": "DP05-EN011",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Destiny HERO - Malicious",
+        "fr": "Malveillant - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "You can banish this card from your GY; Special Summon 1 \"Destiny HERO - Malicious\" from your Deck.",
+        "fr": "Vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 \"Malveillant - HÉROS de la Destinée\" depuis votre Deck."
+      },
+      "image": {
+        "id": 9411399
+      }
+    },
+    {
+      "id": 41436536,
+      "set_number": "DP05-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Phoenix Enforcer",
+        "fr": "Exécuteur Phœnix, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        21844577,
+        58932616
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "\"Elemental HERO Avian\" + \"Elemental HERO Burstinatrix\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card cannot be destroyed by battle.",
+        "fr": "\"Avian, HÉROS Élémentaire\" + \"Burstinatrix, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. Cette carte ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 41436536
+      }
+    },
+    {
+      "id": 88820235,
+      "set_number": "DP05-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Elemental HERO Shining Phoenix Enforcer",
+        "fr": "Exécuteur Phœnix Lumineux, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        41436536,
+        20721928
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 2100,
+      "text": {
+        "en": "\"Elemental HERO Phoenix Enforcer\" + \"Elemental HERO Sparkman\"\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card gains 300 ATK for each \"Elemental HERO\" card in your Graveyard. This card cannot be destroyed by battle.",
+        "fr": "\"Exécuteur Phœnix, HÉROS Élémentaire\" + \"Sparkman, HÉROS Élémentaire\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. Augmentez l'ATK de cette carte de 300 points pour chaque carte dans votre Cimetière qui inclut \"HÉROS Élémentaire\" dans son nom de carte. Cette carte ne peut pas être détruite à l'issue d'un combat."
+      },
+      "image": {
+        "id": 88820235
+      }
+    },
+    {
+      "id": 1036974,
+      "set_number": "DP05-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Misfortune",
+        "fr": "Malchance"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up monster your opponent controls. Inflict damage to your opponent equal to half that monster's original ATK. Your monsters cannot attack this turn.",
+        "fr": "Sélectionnez 1 monstre face recto contrôlé par votre adversaire. Infligez à votre adversaire des dommages égaux à la moitié de l'ATK d'origine du monstre sélectionné. Vos monstres ne peuvent pas attaquer ce tour."
+      },
+      "image": {
+        "id": 1036974
+      }
+    },
+    {
+      "id": 48653261,
+      "set_number": "DP05-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Guard Penalty",
+        "fr": "Rançon du Garde"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Select 1 monster on the field. If it is changed to Defense Position this turn, draw 1 card.",
+        "fr": "Sélectionnez 1 monstre sur le Terrain. S'il est changé en Position de Défense ce tour, piochez 1 carte."
+      },
+      "image": {
+        "id": 48653261
+      }
+    },
+    {
+      "id": 75041269,
+      "set_number": "DP05-EN016",
+      "rarity": "rare",
+      "name": {
+        "en": "Clock Tower Prison",
+        "fr": "Prison de la Tour de l'Horloge"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn, during your opponent's Standby Phase: Place 1 Clock Counter on this card. While there are 4 or more Clock Counters on this card, you do not take any battle damage. If this card with 4 or more Clock Counters is destroyed and sent to the GY: Special Summon 1 \"Destiny HERO - Dreadmaster\" from your hand or Deck.",
+        "fr": "Une fois par tour, durant la Standby Phase de votre adversaire : placez 1 Compteur Horloge sur cette carte. Tant qu'il y a min. 4 Compteurs Horloge sur cette carte, vous ne recevez aucun dommage de combat. Si cette carte avec min. 4 Compteurs Horloge est détruite et envoyée au Cimetière : Invoquez Spécialement 1 \"Maître de l'Effroi - HÉROS de la Destinée\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 75041269
+      }
+    },
+    {
+      "id": 89899996,
+      "set_number": "DP05-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "D - Spirit",
+        "fr": "Esprit de la Destinée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 Level 4 or lower \"Destiny HERO\" monster from your hand. You must not control any face-up \"Destiny HERO\" monsters to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement 1 monstre \"HÉROS de la Destinée\" de max. Niveau 4 depuis votre main. Vous ne devez contrôler aucun monstre \"HÉROS de la Destinée\" pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 89899996
+      }
+    },
+    {
+      "id": 22147147,
+      "set_number": "DP05-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Cyclone Blade",
+        "fr": "Lame Cyclone"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Destiny HERO\" monster. At the end of the Damage Step, if the equipped monster attacked: Target 1 Spell/Trap Card on the field; destroy that target.",
+        "fr": "Équipable uniquement à un monstre \"HÉROS de la Destinée\". S'il attaque, détruisez 1 Carte Magie ou Piège sur le Terrain à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 22147147
+      }
+    },
+    {
+      "id": 53527835,
+      "set_number": "DP05-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Dark City",
+        "fr": "Ville Ténébreuse"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "When a \"Destiny HERO\" monster attacks, if its ATK is lower than the ATK of the attack target, the attacking monster gains 1000 ATK during damage calculation only.",
+        "fr": "Si un monstre \"HÉROS de la Destinée\" attaque un monstre avec une ATK supérieure, le monstre attaquant gagne 1000 ATK durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 53527835
+      }
+    },
+    {
+      "id": 45809008,
+      "set_number": "DP05-EN020",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Destiny Draw",
+        "fr": "Pioche de la Destinée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 \"Destiny HERO\" card; draw 2 cards.",
+        "fr": "Défaussez 1 carte \"HÉROS de la Destinée\" ; piochez 2 cartes."
+      },
+      "image": {
+        "id": 45809008
+      }
+    },
+    {
+      "id": 72204747,
+      "set_number": "DP05-EN021",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Over Destiny",
+        "fr": "Destinée Supérieure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 \"Destiny HERO\" monster in your GY; Special Summon 1 \"Destiny HERO\" monster from your Deck whose Level is less than or equal to half of that target's Level, but destroy it during the End Phase of this turn.",
+        "fr": "Ciblez 1 monstre \"HÉROS de la Destinée\" dans votre Cimetière ; Invoquez Spécialement 1 monstre \"HÉROS de la Destinée\" depuis votre Deck, dont le Niveau est inférieur ou égal à la moitié du Niveau de la cible, mais détruisez-le durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 72204747
+      }
+    },
+    {
+      "id": 36586443,
+      "set_number": "DP05-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental Recharge",
+        "fr": "Recharge Élémentaire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Gain 1000 Life Points for each face-up \"Elemental HERO\" monster you control.",
+        "fr": "Gagnez 1000 Life Points pour chaque monstre \"HÉROS Élémentaire\" que vous contrôlez."
+      },
+      "image": {
+        "id": 36586443
+      }
+    },
+    {
+      "id": 62980542,
+      "set_number": "DP05-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Destruction of Destiny",
+        "fr": "Destruction de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send 3 cards from the top of your Deck to the Graveyard, and take 1000 damage for each Spell or Trap Card sent to the Graveyard this way.",
+        "fr": "Envoyez 3 cartes du dessus de votre Deck au Cimetière et recevez 1000 points de dommages pour chaque Carte Magie ou Piège envoyée au Cimetière de cette manière."
+      },
+      "image": {
+        "id": 62980542
+      }
+    },
+    {
+      "id": 35464895,
+      "set_number": "DP05-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny Signal",
+        "fr": "Signal de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster you control is destroyed by battle and sent to the GY: Special Summon 1 Level 4 or lower \"Destiny HERO\" monster from your hand or Deck.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit au combat et envoyé au Cimetière : Invoquez Spécialement 1 monstre \"HÉROS de la Destinée\" de max. Niveau 4 depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 35464895
+      }
+    },
+    {
+      "id": 99075257,
+      "set_number": "DP05-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "D - Time",
+        "fr": "Moment D"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a face-up \"Elemental HERO\" monster you control leaves the field: Add 1 \"Destiny HERO\" monster from your Deck to your hand whose Level is less than or equal to that \"Elemental HERO\" monster's original Level.",
+        "fr": "Lorsqu'un monstre \"HÉROS Élémentaire\" face recto que vous contrôlez quitte le Terrain : ajoutez 1 monstre \"HÉROS de la Destinée\" depuis votre Deck à votre main dont le Niveau est inférieur ou égal au Niveau d'origine du monstre \"HÉROS Élémentaire\"."
+      },
+      "image": {
+        "id": 99075257
+      }
+    },
+    {
+      "id": 62868900,
+      "set_number": "DP05-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "D - Shield",
+        "fr": "Bouclier D"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an Attack Position \"Destiny HERO\" monster you control is targeted for an attack: Target it; change it to Defense Position and equip it with this card. The equipped monster cannot be destroyed by battle.",
+        "fr": "Vous ne pouvez activer cette carte que lorsqu'un monstre en Position d'Attaque sur votre Terrain qui inclut \"HÉROS de la Destinée\" dans son nom de carte est sélectionné comme cible d'une attaque. Changez le monstre ciblé par l'attaque en Position de Défense et équipez-le avec cette carte (cette carte est traitée comme une Carte Équipement). Ce monstre équipé ne peut pas être détruit à l'issue d'un combat."
+      },
+      "image": {
+        "id": 62868900
+      }
+    },
+    {
+      "id": 15294090,
+      "set_number": "DP05-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny Mirage",
+        "fr": "Mirage de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a \"Destiny HERO\" monster you control is destroyed and sent to the Graveyard by an opponent's card effect: Special Summon, to your side of the field, all \"Destiny HERO\" monsters that were destroyed and sent to either Graveyard this turn.",
+        "fr": "Lorsqu'un monstre \"HÉROS de la Destinée\" que vous contrôlez est détruit et envoyé au Cimetière par un effet de carte de votre adversaire : Invoquez Spécialement tous les monstres \"HÉROS de la Destinée\" détruits et envoyés aux Cimetières ce tour sur votre Terrain."
+      },
+      "image": {
+        "id": 15294090
+      }
+    },
+    {
+      "id": 43405287,
+      "set_number": "DP05-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "D - Chain",
+        "fr": "Chaîne de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target a \"Destiny HERO\" monster you control; equip this card to that target. It gains 500 ATK. When it destroys a monster your opponent controls by battle and sends it to the Graveyard: Inflict 500 damage to your opponent.",
+        "fr": "Ciblez 1 monstre \"HÉROS de la Destinée\" que vous contrôlez ; équipez cette carte à la cible. Il gagne 500 ATK. S'il détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 43405287
+      }
+    },
+    {
+      "id": 8698851,
+      "set_number": "DP05-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "D - Counter",
+        "fr": "Contre Attaque D"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a \"Destiny HERO\" monster you control is targeted for an attack: Destroy the attacking monster.",
+        "fr": "Lorsqu'un monstre \"HÉROS de la Destinée\" face recto que vous contrôlez est ciblé par une attaque : détruisez le monstre attaquant."
+      },
+      "image": {
+        "id": 8698851
+      }
+    },
+    {
+      "id": 35787450,
+      "set_number": "DP05-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Eternal Dread",
+        "fr": "Terreur Éternelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Place 2 Clock Counters on each \"Clock Tower Prison\".",
+        "fr": "Placez 2 Compteurs Horloge sur chaque \"Prison de la Tour de l'Horloge\"."
+      },
+      "image": {
+        "id": 35787450
+      }
+    }
+  ]
+}
