@@ -999,5 +999,12 @@
   "ygocraft.ui.action.activate.blaze": "Détruire",
   "ygocraft.ui.action.activate.tri_blaze": "Détruire + 500",
   "ygocraft.select.equip_target": "Choisissez le monstre à équiper",
-  "ygocraft.select.banish": "Choisissez la carte à bannir"
+  "ygocraft.select.banish": "Choisissez la carte à bannir",
+  "ygocraft.select.how_many": "Combien de Jetons ?",
+  "ygocraft.option.count_1": "1",
+  "ygocraft.option.count_2": "2",
+  "ygocraft.option.count_3": "3",
+  "ygocraft.option.count_4": "4",
+  "ygocraft.option.count_5": "5",
+  "ygocraft.ui.action.activate.harvest": "Récolter"
 }

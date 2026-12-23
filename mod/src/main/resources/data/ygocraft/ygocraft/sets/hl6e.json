@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL6E",
+  "name": {
+    "en": "Hobby League 6 participation card E"
+  },
+  "release_date": "2008-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl6e.json",
+  "boosters": [
+    "ygocraft:hl6e_special"
+  ],
+  "cover_card": 97077563
+}
