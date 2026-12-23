@@ -947,5 +947,8 @@
   "ygocraft.api.error.player_offline": "Player is offline.",
   "ygocraft.api.error.no_deck": "A deck is missing.",
   "ygocraft.api.error.bad_request": "Invalid duel request.",
-  "ygocraft.select.reckless_monster": "Choose the monster to copy"
+  "ygocraft.select.reckless_monster": "Choose the monster to copy",
+  "ygocraft.select.no_damage_monster": "Choose the monster whose battle damage is prevented",
+  "ygocraft.ui.action.activate.jinn": "La Jinn",
+  "ygocraft.ui.action.activate.lamp": "Redirect"
 }

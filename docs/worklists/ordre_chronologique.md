@@ -12,9 +12,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## 1. Rattrapage : produits spéciaux de CRV à POTD
 
-- [ ] 2006-01-18 · SD6 · Structure Deck: Spellcaster's Judgment (36)
-- [ ] 2006-02-08 · DP1 · Duelist Pack: Jaden Yuki (30)
-- [ ] 2006-02-08 · DP2 · Duelist Pack: Chazz Princeton (30)
 - [ ] 2006-02-18 · SP2 (code à rendre unique) · Shadow of Infinity Sneak Peek Participation Card (1)
 - [ ] 2006-02-22 · ROD (code à rendre unique) · Yu-Gi-Oh! Double Pack promotional cards (2)
 - [ ] 2006-03-01 · YSD (code à rendre unique) · Starter Deck 2006: Special Edition (1)

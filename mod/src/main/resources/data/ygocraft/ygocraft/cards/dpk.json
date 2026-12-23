@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "DPK",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 48115277,
+      "set_number": "DPK-ENSE1",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blockman",
+        "fr": "Homme-Bloc"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "You can Tribute this card; Special Summon in Defense Position, a number of \"Block Tokens\" (Rock-Type/EARTH/Level 4/ATK 1000/DEF 1500) equal to the number of your turns this card has been face-up on your field. These Tokens cannot declare an attack.",
+        "fr": "Vous pouvez Sacrifier cette carte ; Invoquez Spécialement un nombre de \"Jeton Bloc\" (Type Rocher/TERRE/Niveau 4/ATK 1000/DEF 1500) en Position de Défense, égal au nombre de vos tours où cette carte a été face recto sur votre Terrain. Ces Jetons ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 48115277
+      }
+    },
+    {
+      "id": 54762426,
+      "set_number": "DPK-ENSE2",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Treasure Map",
+        "fr": "Carte au Trésor"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You can only activate this card in response to the activation of an effect that would return this card from the field to the hand. Draw 2 cards from your Deck and discard 1 card from your hand.",
+        "fr": "Vous ne pouvez activer cette carte qu'en réponse à l'activation d'un effet qui devrait renvoyer cette carte depuis le Terrain dans la main. Piochez 2 cartes depuis votre deck et défaussez 1 carte de votre main."
+      },
+      "image": {
+        "id": 54762426
+      }
+    },
+    {
+      "id": 81167171,
+      "set_number": "DPK-ENSE3",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Hero Spirit",
+        "fr": "Esprit du Héros"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the Battle Phase, if an \"Elemental HERO\" monster you controlled was destroyed by battle this turn: Make the Battle Damage from 1 of your opponent's monsters 0.",
+        "fr": "Vous ne pouvez activer cette carte que durant la Battle Phase d'un tour durant lequel un monstre sur votre Terrain qui inclut \"HÉROS Élémentaire\" dans son nom de carte a été détruit à l'issue d'un combat. Faites que les dommages de combat d'1 monstre de votre adversaire deviennent 0."
+      },
+      "image": {
+        "id": 81167171
+      }
+    }
+  ]
+}

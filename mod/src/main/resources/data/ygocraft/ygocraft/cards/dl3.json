@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "DL3",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 47355498,
+      "set_number": "DL3-001",
+      "rarity": "rare",
+      "name": {
+        "en": "Necrovalley",
+        "fr": "Vallée Mortuaire"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All \"Gravekeeper's\" monsters gain 500 ATK and DEF. Cards in the Graveyard cannot be banished. Negate any card effect that would move a card in the Graveyard to a different place. Negate any card effect that changes Types or Attributes in the Graveyard.",
+        "fr": "Tous les monstres \"Protecteurs du Tombeau\" gagnent 500 ATK/DEF. Les cartes dans le Cimetière ne peuvent pas être bannies. Annulez les effets de carte qui vont déplacer une carte dans le Cimetière à un autre endroit. Annulez les effets de carte qui changent les Types ou Attributs dans le Cimetière."
+      },
+      "image": {
+        "id": 47355498
+      }
+    }
+  ]
+}

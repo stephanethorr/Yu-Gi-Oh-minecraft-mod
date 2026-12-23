@@ -225,6 +225,9 @@ public interface EffectContext {
     boolean canRetargetAttack(CardInstance newTarget);
     /** L'attaque en cours vise désormais {@code newTarget}. @return false si ce n'est pas une cible correcte */
     boolean retargetAttack(CardInstance newTarget);
+
+    /** L'attaquant attaque à la place un monstre de son propre camp (Ancient Lamp) ; la carte visée face verso est retournée. */
+    boolean retargetAttackToOwn(CardInstance newTarget);
     /** L'attaque en cours devient une attaque directe (Astral Barrier). @return false hors attaque sur un monstre */
     boolean makeAttackDirect();
     void returnToHand(CardInstance c);

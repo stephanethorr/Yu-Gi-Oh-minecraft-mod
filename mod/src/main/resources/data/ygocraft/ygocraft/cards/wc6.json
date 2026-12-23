@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "WC6",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 27408609,
+      "set_number": "WC6-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Golden Homunculus",
+        "fr": "Homoncule Doré"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "This card gains 300 ATK and DEF for each of your banished cards.",
+        "fr": "Cette carte gagne 300 points d'ATK et de DEF pour chacune de vos cartes retirée du jeu."
+      },
+      "image": {
+        "id": 27408609
+      }
+    },
+    {
+      "id": 54493213,
+      "set_number": "WC6-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Helios - The Primordial Sun",
+        "fr": "Hélios, le Soleil Primordial"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "pyro",
+      "level": 4,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card's ATK and DEF are each equal to the number of removed from play monsters x 100.",
+        "fr": "L'ATK et la DEF de cette carte sont chacune égales au nombre de monstres retirés du jeu x 100 points."
+      },
+      "image": {
+        "id": 54493213
+      }
+    },
+    {
+      "id": 80887952,
+      "set_number": "WC6-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Helios Duo Megistus",
+        "fr": "Duo Hélios Megistus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "pyro",
+      "level": 6,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "You can Special Summon this card by Tributing 1 \"Helios - The Primordial Sun\". This card's ATK and DEF are equal to the number of removed from play monsters x 200. If this card is destroyed by battle and sent to the Graveyard, Special Summon it during the End Phase, and it gains 300 ATK and DEF.",
+        "fr": "Cette carte peut être Invoquée par Invocation Spéciale en sacrifiant 1 \"Hélios, le Soleil Primordial\" sur votre Terrain. L'ATK et la DEF de cette carte deviennent le nombre de monstres retirés du jeu x 200 points. Si cette carte est détruite à l'issue d'un combat et envoyée au Cimetière, cette carte sera Invoquée par Invocation Spéciale durant la End Phase, en augmentant son ATK et sa DEF de 300 points."
+      },
+      "image": {
+        "id": 80887952
+      }
+    }
+  ]
+}

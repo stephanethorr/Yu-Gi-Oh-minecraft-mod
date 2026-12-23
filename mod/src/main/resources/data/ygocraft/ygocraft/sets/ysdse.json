@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YSDSE",
+  "name": {
+    "en": "Starter Deck 2006: Special Edition"
+  },
+  "release_date": "2006-03-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ysdse.json",
+  "boosters": [
+    "ygocraft:ysdse_special"
+  ],
+  "cover_card": 20721928
+}

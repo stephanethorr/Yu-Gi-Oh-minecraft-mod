@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "set": "YSDSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 20721928,
+      "set_number": "YSD-ENS01",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Sparkman"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "''An Elemental HERO and a warrior of light who proficiently wields many kinds of armaments. His Static Shockwave cuts off the path of villainy.''"
+      },
+      "image": {
+        "id": 20721928
+      }
+    }
+  ]
+}

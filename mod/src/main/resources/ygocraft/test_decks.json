@@ -179,6 +179,30 @@
         "Swords of Revealing Light": 3,
         "Fissure": 3
       }
+    },
+    {
+      "name": "Test 8 - Printemps 2006",
+      "try": [
+        "Ancient Lamp Posée et attaquée : avant le calcul des dommages, active-la et choisis un autre monstre adverse ; l'attaquant doit le frapper.",
+        "Blockman : garde-le quelques tours, puis Sacrifie-le : un Jeton Bloc par tour, et les Jetons ne peuvent pas attaquer.",
+        "Magical Arm Shield : quand un adversaire attaque, choisis un autre de ses monstres ; il encaisse l'attaque à la place."
+      ],
+      "cards": {
+        "Ancient Lamp": 3,
+        "La Jinn the Mystical Genie of the Lamp": 3,
+        "Blockman": 3,
+        "Magical Arm Shield": 3,
+        "Giant Soldier of Stone": 3,
+        "Celtic Guardian": 3,
+        "Summoned Skull": 3,
+        "Monster Reborn": 1,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Swords of Revealing Light": 3,
+        "Messenger of Peace": 3,
+        "Fissure": 3
+      }
     }
   ]
 }

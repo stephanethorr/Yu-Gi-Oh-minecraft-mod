@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DL5",
+  "name": {
+    "en": "Duelist League Series 5 participation card"
+  },
+  "release_date": "2006-04-28",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dl5.json",
+  "boosters": [
+    "ygocraft:dl5_special"
+  ],
+  "cover_card": 99518961
+}

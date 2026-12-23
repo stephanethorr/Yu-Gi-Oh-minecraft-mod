@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "DL5",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 99518961,
+      "set_number": "DL5-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Restructer Revolution",
+        "fr": "Restructer Révolution"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 200 points of damage to your opponent's Life Points for each card in your opponent's hand.",
+        "fr": "Infligez 200 points de dommages aux Life Points de votre adversaire pour chaque carte dans sa main."
+      },
+      "image": {
+        "id": 99518961
+      }
+    }
+  ]
+}

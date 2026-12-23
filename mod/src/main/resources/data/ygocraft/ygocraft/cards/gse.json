@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "GSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 86188410,
+      "set_number": "GSE-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Wildheart",
+        "fr": "Cœur Farouche, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "This card is unaffected by Trap effects.",
+        "fr": "Non affectée par des effets de Piège."
+      },
+      "image": {
+        "id": 86188410
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "DL10",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 20101223,
+      "set_number": "DL10-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Breath of Light",
+        "fr": "Souffle de lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all face-up Rock-Type monsters on the field.",
+        "fr": "Détruisez tous les monstres face recto de Type Rocher sur le Terrain."
+      },
+      "image": {
+        "id": 20101223
+      }
+    }
+  ]
+}

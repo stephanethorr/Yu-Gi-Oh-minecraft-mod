@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist League Series 5 participation card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DL5"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 99518961,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DL5.jpg"
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist League Series 3 participation card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DL3"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26
+      }
+    }
+  ],
+  "cover_card": 47355498,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DL3.jpg"
+}

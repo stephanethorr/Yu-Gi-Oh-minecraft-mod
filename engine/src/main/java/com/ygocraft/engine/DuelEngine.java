@@ -2150,7 +2150,9 @@ public final class DuelEngine {
     private void beforeDamageCalculation() {
         CardInstance atk = state.card(pendingAttack[0]);
         CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
-        if (atk.zone() != ZoneType.MONSTER_ZONE || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) {
+        // null : un Jeton détruit (pendant la fenêtre) n'existe plus
+        if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || (def == null && pendingAttack[1] != Action.DeclareAttack.DIRECT)
+                || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) {
             backToBattleStep();                                          // un monstre a quitté le terrain : pas de calcul
             return;
         }
@@ -2170,7 +2172,9 @@ public final class DuelEngine {
         CardInstance atk = state.card(pendingAttack[0]);
         CardInstance def = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
         boolean flipped = pendingAttack.length > 3;
-        if (atk.zone() != ZoneType.MONSTER_ZONE || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) {
+        // null : un Jeton détruit (pendant la fenêtre) n'existe plus
+        if (atk == null || atk.zone() != ZoneType.MONSTER_ZONE || (def == null && pendingAttack[1] != Action.DeclareAttack.DIRECT)
+                || (def != null && def.zone() != ZoneType.MONSTER_ZONE)) {
             backToBattleStep();
             return;
         }
@@ -2189,7 +2193,8 @@ public final class DuelEngine {
         if (def != null) turnBattlers.put(def.uid, new int[]{def.incarnation(), state.turnNumber()});
         boolean weaker = def != null && def.position().isDefense() && effectiveAtk(atk) < effectiveDef(def);   // Destruction Punch
         List<CardInstance> destroyed = new ArrayList<>();
-        int attacker = atk.controller(), defender = DuelState.opponentOf(attacker);
+        // Ancient Lamp : l'attaquant peut être renvoyé sur un monstre de son propre camp
+        int attacker = atk.controller(), defender = def == null ? DuelState.opponentOf(atk.controller()) : def.controller();
         int a = effectiveAtk(atk);
         if (def == null) {
             battleDamage(defender, a, atk.uid);
@@ -5132,6 +5137,17 @@ public final class DuelEngine {
             if (!canRetargetAttack(newTarget)) return false;
             silentMutation = true;
             pendingAttack[1] = newTarget.uid;
+            // la cible est imposée : pas de rejeu parce que l'effet a lui-même déplacé des monstres (Magical Arm Shield)
+            pendingAttack[2] = state.player(DuelState.opponentOf(state.card(pendingAttack[0]).controller())).monsters().size();
+            return true;
+        }
+
+        @Override public boolean retargetAttackToOwn(CardInstance newTarget) {
+            if (pendingAttack == null || newTarget == null || newTarget.zone() != ZoneType.MONSTER_ZONE
+                    || newTarget.uid == pendingAttack[0] || newTarget.controller() != state.card(pendingAttack[0]).controller()) return false;
+            silentMutation = true;
+            if (!newTarget.isFaceUp()) changePosition(newTarget, BattlePosition.FACE_UP_DEFENSE);
+            pendingAttack = new int[]{pendingAttack[0], newTarget.uid, pendingAttack[2]};
             return true;
         }
 

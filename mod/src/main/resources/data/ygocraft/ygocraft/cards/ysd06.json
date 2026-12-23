@@ -1,0 +1,847 @@
+{
+  "format": 1,
+  "set": "YSD06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 5818798,
+      "set_number": "YSD-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Gazelle the King of Mythical Beasts",
+        "fr": "Gazelle, Roi des Bêtes Mythiques"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "This monster moves so fast that it looks like an illusion to mortal eyes.\n\n\n(This card is always treated as a \"Phantom Beast\" card.)",
+        "fr": "Ce monstre se déplace si vite qu'il semble n'être qu'une illusion aux yeux des mortels.\n\n(Cette carte est toujours traitée comme une carte \"Bête Fantôme\".)"
+      },
+      "image": {
+        "id": 5818798
+      }
+    },
+    {
+      "id": 75953262,
+      "set_number": "YSD-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Warrior Dai Grepher",
+        "fr": "Dai Grepher le Guerrier"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "The warrior who can manipulate dragons. Nobody knows his mysterious past.",
+        "fr": "Personne ne connaît le passé mystérieux de l'homme qui murmurait à l'oreille des dragons."
+      },
+      "image": {
+        "id": 75953262
+      }
+    },
+    {
+      "id": 17658803,
+      "set_number": "YSD-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Luster Dragon #2",
+        "fr": "Dragon Étincelant N°2"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "This dragon feeds on emerald. Enchanted by this monster even when attacked, few people live to tell of its beauty.",
+        "fr": "Ce dragon se nourrit d'émeraudes. Le peu de personnes ayant survécu à sa rencontre ne tarissent pas d'éloges sur sa beauté."
+      },
+      "image": {
+        "id": 17658803
+      }
+    },
+    {
+      "id": 11321183,
+      "set_number": "YSD-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Blade",
+        "fr": "Sombrelame"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "They say he is a dragon-manipulating warrior from the dark world. His attack is tremendous, using his great swords with vicious power.",
+        "fr": "On dit de lui que c'est un guerrier du monde des ténèbres qui manipule les dragons. Son attaque est terrible, utilisant ses épées gigantesques avec une puissance haineuse."
+      },
+      "image": {
+        "id": 11321183
+      }
+    },
+    {
+      "id": 11091375,
+      "set_number": "YSD-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Luster Dragon",
+        "fr": "Dragon Étincelant"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1600,
+      "text": {
+        "en": "A very beautiful dragon covered with sapphire. It does not like fights, but has incredibly high attack power.",
+        "fr": "Un très beau dragon couvert de saphirs. Il n'aime pas combattre, mais possède une puissance d'attaque incroyablement élevée."
+      },
+      "image": {
+        "id": 11091375
+      }
+    },
+    {
+      "id": 66073051,
+      "set_number": "YSD-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Warrior of Zera",
+        "fr": "Guerrier de Zera"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1600,
+      "text": {
+        "en": "A wandering warrior who seeks the sanctuary where he can gain the power of the Archlords. To escape the temptation of evil fiends, he fights solo day by day.",
+        "fr": "Un guerrier errant à la recherche du Sanctuaire où obtenir le pouvoir des Seigneurs Ancestraux. Jour après jour, solitaire, il combat pour échapper aux tentations des démons maléfiques."
+      },
+      "image": {
+        "id": 66073051
+      }
+    },
+    {
+      "id": 21844577,
+      "set_number": "YSD-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Avian",
+        "fr": "Avian, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "A winged Elemental HERO who wheels through the sky and manipulates the wind. His signature move, Featherbreak, gives villainy a blow from sky-high.",
+        "fr": "Un HÉROS Élémentaire ailé qui tournoie dans le ciel et manipule les vents. Son attaque spécifique, Fracas de Plume, fait voler l'infamie en morceaux."
+      },
+      "image": {
+        "id": 21844577
+      }
+    },
+    {
+      "id": 58932616,
+      "set_number": "YSD-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Burstinatrix",
+        "fr": "Burstinatrix, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "A flame manipulator who was the first Elemental HERO woman. Her Burstfire burns away villainy.",
+        "fr": "Une manipulatrice de flammes qui était la première femme HÉROS Élémentaire. Son Explosion Flamboyante réduit en cendres l'infamie."
+      },
+      "image": {
+        "id": 58932616
+      }
+    },
+    {
+      "id": 84327329,
+      "set_number": "YSD-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Clayman",
+        "fr": "Clayman, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 800,
+      "def": 2000,
+      "text": {
+        "en": "An Elemental HERO with a clay body built-to-last. He'll preserve his Elemental HERO colleagues at any cost.",
+        "fr": "Un HÉROS Élémentaire avec un corps d'argile conçu pour durer. Il protégera ses camarades HÉROS Élémentaires à n'importe quel prix."
+      },
+      "image": {
+        "id": 84327329
+      }
+    },
+    {
+      "id": 20721928,
+      "set_number": "YSD-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Sparkman"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1400,
+      "text": {
+        "en": "''An Elemental HERO and a warrior of light who proficiently wields many kinds of armaments. His Static Shockwave cuts off the path of villainy.''"
+      },
+      "image": {
+        "id": 20721928
+      }
+    },
+    {
+      "id": 60694662,
+      "set_number": "YSD-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Skelengel",
+        "fr": "Skelengel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 2,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: Draw 1 card.",
+        "fr": "FLIP : Piochez 1 carte."
+      },
+      "image": {
+        "id": 60694662
+      }
+    },
+    {
+      "id": 31560081,
+      "set_number": "YSD-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Magician of Faith",
+        "fr": "Magicien de la Foi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "FLIP: Target 1 Spell in your GY; add that target to your hand.",
+        "fr": "FLIP : Ciblez 1 Magie dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 31560081
+      }
+    },
+    {
+      "id": 40640057,
+      "set_number": "YSD-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Kuriboh",
+        "fr": "Kuriboh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "During damage calculation, if your opponent's monster attacks (Quick Effect): You can discard this card; you take no battle damage from that battle.",
+        "fr": "Durant le calcul des dommages, si un monstre de votre adversaire attaque (Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage de combat de ce combat."
+      },
+      "image": {
+        "id": 40640057
+      }
+    },
+    {
+      "id": 51371017,
+      "set_number": "YSD-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Princess of Tsurugi",
+        "fr": "Princesse de Tsurugi"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 3,
+      "atk": 900,
+      "def": 700,
+      "text": {
+        "en": "FLIP: Inflict 500 damage to your opponent for each Spell and Trap Card on your opponent's side of the field.",
+        "fr": "FLIP : Infligez 500 points de dommages à votre adversaire pour chaque Carte Magie et Piège sur le Terrain."
+      },
+      "image": {
+        "id": 51371017
+      }
+    },
+    {
+      "id": 31553716,
+      "set_number": "YSD-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Spear Dragon",
+        "fr": "Lance Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent. If this card attacks, it is changed to Defense Position at the end of the Damage Step.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 31553716
+      }
+    },
+    {
+      "id": 48659020,
+      "set_number": "YSD-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit Caller",
+        "fr": "Hurleur d'Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: You can Special Summon 1 Level 3 or lower Normal Monster from your Graveyard to your side of the field.",
+        "fr": "FLIP : Vous pouvez faire l'Invocation Spéciale d'1 Monstre Normal de Niveau 3 ou moins depuis votre Cimetière sur votre Terrain."
+      },
+      "image": {
+        "id": 48659020
+      }
+    },
+    {
+      "id": 38479725,
+      "set_number": "YSD-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "The Trojan Horse",
+        "fr": "Le Cheval de Troie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "When Tribute Summoning an EARTH monster, you can treat this 1 monster as 2 Tributes.",
+        "fr": "Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre TERRE."
+      },
+      "image": {
+        "id": 38479725
+      }
+    },
+    {
+      "id": 15960641,
+      "set_number": "YSD-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Mirage Dragon",
+        "fr": "Dragon Mirage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1600,
+      "def": 600,
+      "text": {
+        "en": "Your opponent cannot activate Trap Cards during the Battle Phase.",
+        "fr": "Durant la Battle Phase, votre adversaire ne peut pas activer de Cartes Piège."
+      },
+      "image": {
+        "id": 15960641
+      }
+    },
+    {
+      "id": 59793705,
+      "set_number": "YSD-EN019",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Bladedge",
+        "fr": "Tranchant, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 59793705
+      }
+    },
+    {
+      "id": 19523799,
+      "set_number": "YSD-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Ookazi",
+        "fr": "Ookazi"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 800 damage to your opponent.",
+        "fr": "Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 19523799
+      }
+    },
+    {
+      "id": 65169794,
+      "set_number": "YSD-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Black Pendant",
+        "fr": "Pendentif Noir"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK. When this card is sent from the field to the Graveyard: Inflict 500 damage to your opponent.",
+        "fr": "Le monstre équipé gagne 500 ATK. Lorsque cette carte est envoyée depuis le Terrain au Cimetière : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 65169794
+      }
+    },
+    {
+      "id": 56594520,
+      "set_number": "YSD-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Gaia Power",
+        "fr": "Puissance de Gaïa"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All EARTH monsters gain 500 ATK and lose 400 DEF.",
+        "fr": "Tous les monstres TERRE gagnent 500 points d'ATK et perdent 400 points de DEF."
+      },
+      "image": {
+        "id": 56594520
+      }
+    },
+    {
+      "id": 70828912,
+      "set_number": "YSD-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Premature Burial",
+        "fr": "Enterrement Prématuré"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by paying 800 LP, then target 1 monster in your Graveyard; Special Summon that target in Attack Position and equip it with this card. When this card is destroyed, destroy the equipped monster.",
+        "fr": "Activez cette carte en payant 800 LP, puis ciblez 1 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque et équipez-la avec cette carte. Lorsque cette carte est détruite, détruisez le monstre équipé."
+      },
+      "image": {
+        "id": 70828912
+      }
+    },
+    {
+      "id": 38199696,
+      "set_number": "YSD-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Red Medicine",
+        "fr": "Médicament Rouge"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Increase your Life Points by 500 points.",
+        "fr": "Augmentez vos Life Points de 500 points."
+      },
+      "image": {
+        "id": 38199696
+      }
+    },
+    {
+      "id": 66788016,
+      "set_number": "YSD-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Fissure",
+        "fr": "Fissure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy the 1 face-up monster your opponent controls that has the lowest ATK (your choice, if tied).",
+        "fr": "Détruisez le monstre face recto contrôlé par votre adversaire avec la plus faible ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 66788016
+      }
+    },
+    {
+      "id": 79759861,
+      "set_number": "YSD-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Tribute to the Doomed",
+        "fr": "Hommage aux Damnés"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre sur le Terrain ; détruisez-le."
+      },
+      "image": {
+        "id": 79759861
+      }
+    },
+    {
+      "id": 19613556,
+      "set_number": "YSD-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Storm",
+        "fr": "Violent Orage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards on the field.",
+        "fr": "Détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19613556
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "YSD-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 90928333,
+      "set_number": "YSD-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Factory of Mass Production",
+        "fr": "Usine de Production de Masse des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 Normal Monsters in your GY; add them to your hand.",
+        "fr": "Ciblez 2 Monstres Normaux dans votre Cimetière ; ajoutez-les à votre main."
+      },
+      "image": {
+        "id": 90928333
+      }
+    },
+    {
+      "id": 74848038,
+      "set_number": "YSD-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Monster Reincarnation",
+        "fr": "Réincarnation de Monstre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster in your GY; add it to your hand.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre dans votre Cimetière ; ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 74848038
+      }
+    },
+    {
+      "id": 87910978,
+      "set_number": "YSD-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Brain Control",
+        "fr": "Contrôle Cérébral"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 800 LP, then target 1 face-up monster your opponent controls that can be Normal Summoned/Set; take control of that target until the End Phase.",
+        "fr": "Payez 800 LP, puis ciblez 1 monstre face recto contrôlé par votre adversaire qui est Invocable/Posable Normalement ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 87910978
+      }
+    },
+    {
+      "id": 17814387,
+      "set_number": "YSD-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcements",
+        "fr": "Renforts"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 500 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 500 ATK."
+      },
+      "image": {
+        "id": 17814387
+      }
+    },
+    {
+      "id": 44209392,
+      "set_number": "YSD-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Castle Walls",
+        "fr": "Enceinte de Château"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Increase the DEF of 1 face-up monster on the field by 500 points until the end of this turn.",
+        "fr": "Augmentez la DEF d'1 monstre sélectionné de 500 points durant le tour où cette carte est activée."
+      },
+      "image": {
+        "id": 44209392
+      }
+    },
+    {
+      "id": 31785398,
+      "set_number": "YSD-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Ready for Intercepting",
+        "fr": "Paré à l'Interception"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior or Spellcaster monster on the field; change that target to face-down Defense Position.",
+        "fr": "Ciblez 1 monstre Guerrier ou Magicien sur le Terrain ; changez la cible en Position de Défense face verso."
+      },
+      "image": {
+        "id": 31785398
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "YSD-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 83968380,
+      "set_number": "YSD-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Jar of Greed",
+        "fr": "Jarre de Cupidité"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Draw 1 card.",
+        "fr": "Piochez 1 carte."
+      },
+      "image": {
+        "id": 83968380
+      }
+    },
+    {
+      "id": 56120475,
+      "set_number": "YSD-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Sakuretsu Armor",
+        "fr": "Armure de Sakuretsu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; destroy that target.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; détruisez la cible."
+      },
+      "image": {
+        "id": 56120475
+      }
+    },
+    {
+      "id": 94192409,
+      "set_number": "YSD-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Compulsory Evacuation Device",
+        "fr": "Dispositif d'Évacuation Obligatoire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 monster on the field; return that target to the hand.",
+        "fr": "Ciblez 1 monstre sur le Terrain ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 94192409
+      }
+    },
+    {
+      "id": 51394546,
+      "set_number": "YSD-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Cemetary Bomb",
+        "fr": "Bombe Tombale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 100 damage to your opponent for each card in their Graveyard.",
+        "fr": "Infligez aux Life Points de votre adversaire des dommages égaux au nombre de cartes dans son Cimetière x 100 points."
+      },
+      "image": {
+        "id": 51394546
+      }
+    },
+    {
+      "id": 62279055,
+      "set_number": "YSD-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Cylinder",
+        "fr": "Cylindre Magique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, and if you do, inflict damage to your opponent equal to its ATK.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et si vous le faites, infligez des dommages à votre adversaire égaux à son ATK."
+      },
+      "image": {
+        "id": 62279055
+      }
+    }
+  ]
+}

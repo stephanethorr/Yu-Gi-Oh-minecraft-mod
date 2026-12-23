@@ -148,7 +148,21 @@ public final class SealedBoosters {
             new Bundled("ygocraft:gx1_special", "Yu-Gi-Oh! GX Duel Academy promotional cards"),
             new Bundled("ygocraft:sd6_special", "Structure Deck: Spellcaster's Judgment"),
             new Bundled("ygocraft:dp1_special", "Duelist Pack: Jaden Yuki"),
-            new Bundled("ygocraft:dp2_special", "Duelist Pack: Chazz Princeton"));
+            new Bundled("ygocraft:dp2_special", "Duelist Pack: Chazz Princeton"),
+            new Bundled("ygocraft:sp2s_special", "Shadow of Infinity Sneak Peek Participation Card"),
+            new Bundled("ygocraft:dbpk_special", "Yu-Gi-Oh! Double Pack promotional cards"),
+            new Bundled("ygocraft:ysdse_special", "Starter Deck 2006: Special Edition"),
+            new Bundled("ygocraft:dpk_special", "Duelist Pack: Special Edition"),
+            new Bundled("ygocraft:wc6_special", "Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006 promotional cards"),
+            new Bundled("ygocraft:ysd06_special", "Starter Deck 2006"),
+            new Bundled("ygocraft:gse_special", "Yu-Gi-Oh! GX Special Edition"),
+            new Bundled("ygocraft:soise_special", "Shadow of Infinity: Special Edition"),
+            new Bundled("ygocraft:dl10_special", "Duelist League Series 10 participation card"),
+            new Bundled("ygocraft:dl2_special", "Duelist League Series 2 participation cards"),
+            new Bundled("ygocraft:dl3_special", "Duelist League Series 3 participation card"),
+            new Bundled("ygocraft:dl4_special", "Duelist League Series 4 participation card"),
+            new Bundled("ygocraft:dl5_special", "Duelist League Series 5 participation card"),
+            new Bundled("ygocraft:tp8_special", "Tournament Pack 8"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "WC6",
+  "name": {
+    "en": "Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006 promotional cards"
+  },
+  "release_date": "2006-03-14",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/wc6.json",
+  "boosters": [
+    "ygocraft:wc6_special"
+  ],
+  "cover_card": 27408609
+}

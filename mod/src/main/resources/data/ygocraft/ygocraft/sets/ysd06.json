@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YSD06",
+  "name": {
+    "en": "Starter Deck 2006"
+  },
+  "release_date": "2006-03-23",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 40,
+  "cards": "ygocraft:cards/ysd06.json",
+  "boosters": [
+    "ygocraft:ysd06_special"
+  ],
+  "cover_card": 59793705
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DL10",
+  "name": {
+    "en": "Duelist League Series 10 participation card"
+  },
+  "release_date": "2006-04-28",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dl10.json",
+  "boosters": [
+    "ygocraft:dl10_special"
+  ],
+  "cover_card": 20101223
+}

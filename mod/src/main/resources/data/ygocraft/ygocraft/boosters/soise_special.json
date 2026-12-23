@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shadow of Infinity: Special Edition"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "SOISE"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 41356845,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SOI.jpg"
+}

@@ -1,0 +1,465 @@
+{
+  "format": 1,
+  "set": "TP8",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 96008713,
+      "set_number": "TP8-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Magical Arm Shield",
+        "fr": "Bouclier Magique de Bras"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent declares an attack while you control a monster: Target 1 face-up monster your opponent controls, except the attacking monster; take control of that target until the end of the Battle Phase, and if you do, it is attacked instead, and you proceed to damage calculation.",
+        "fr": "Lorsque votre adversaire déclare une attaque tant que vous contrôlez un monstre : ciblez 1 monstre face recto contrôlé par votre adversaire (le monstre attaquant exclu) ; jusqu'à la fin de la Battle Phase, prenez le contrôle de la cible, et si vous le faites, elle est attaquée à la place et vous passez au calcul des dommages."
+      },
+      "image": {
+        "id": 96008713
+      }
+    },
+    {
+      "id": 18144506,
+      "set_number": "TP8-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Harpie's Feather Duster",
+        "fr": "Le Plumeau de Dame Harpie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards your opponent controls.",
+        "fr": "Détruisez toutes les Magies et tous les Pièges contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 18144506
+      }
+    },
+    {
+      "id": 78636495,
+      "set_number": "TP8-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Slate Warrior",
+        "fr": "Guerrier Ardoise"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WIND",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: This card gains 500 ATK and DEF.\nIf this card is destroyed by battle: The monster that destroyed it loses 500 ATK and DEF.",
+        "fr": "FLIP : Cette carte gagne 500 ATK/DEF.\nSi cette carte est détruite au combat : le monstre qui l'a détruite perd 500 ATK/DEF."
+      },
+      "image": {
+        "id": 78636495
+      }
+    },
+    {
+      "id": 12493482,
+      "set_number": "TP8-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dunames Dark Witch",
+        "fr": "Dunames, Sorcière des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1800,
+      "def": 1050,
+      "text": {
+        "en": "Even when all odds are against this brave fairy, she will press onwards in battle and never retreat.",
+        "fr": "Même si le combat est inégal, cette elfe courageuse n'abandonne jamais et se bat jusqu'à son dernier souffle."
+      },
+      "image": {
+        "id": 12493482
+      }
+    },
+    {
+      "id": 90844184,
+      "set_number": "TP8-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Garma Sword",
+        "fr": "Épée Garma"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2550,
+      "def": 2150,
+      "text": {
+        "en": "This card can only be Ritual Summoned with the Ritual Spell Card, \"Garma Sword Oath\".",
+        "fr": "Ce monstre ne peut être Invoqué que par Invocation Rituelle avec la Carte Magie Rituelle, \"Serment de l'Épée Garma\"."
+      },
+      "image": {
+        "id": 90844184
+      }
+    },
+    {
+      "id": 51945556,
+      "set_number": "TP8-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Zaborg the Thunder Monarch",
+        "fr": "Zaborg, Le Monarque du Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 5,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tribute Summoned: Target 1 monster on the field; destroy that target.",
+        "fr": "Si cette carte est Invoquée par Sacrifice : ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 51945556
+      }
+    },
+    {
+      "id": 60229110,
+      "set_number": "TP8-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Granmarg the Rock Monarch",
+        "fr": "Grandmarg le Monarque des Roches"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tribute Summoned: Target 1 Set card on the field; destroy that target.",
+        "fr": "Si cette carte est Invoquée par Sacrifice : ciblez 1 carte Posée sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 60229110
+      }
+    },
+    {
+      "id": 4929256,
+      "set_number": "TP8-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Mobius the Frost Monarch",
+        "fr": "Mobius le Monarque de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Tribute Summoned: You can target up to 2 Spell/Trap Cards on the field; destroy those targets.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice : vous pouvez cibler max. 2 Cartes Magie/Piège sur le Terrain ; détruisez les cibles."
+      },
+      "image": {
+        "id": 4929256
+      }
+    },
+    {
+      "id": 26205777,
+      "set_number": "TP8-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Thestalos the Firestorm Monarch",
+        "fr": "Thestalos, le Monarque de la Tempête de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tribute Summoned: Discard 1 random card from your opponent's hand, then, if it was a Monster Card, inflict damage to your opponent equal to its original Level x 100.",
+        "fr": "Si cette carte est Invoquée par Sacrifice : défaussez 1 carte au hasard depuis la main de votre adversaire. Si c'est une Carte Monstre, infligez des dommages à votre adversaire égaux au Niveau d'origine de ce monstre x 100."
+      },
+      "image": {
+        "id": 26205777
+      }
+    },
+    {
+      "id": 78577570,
+      "set_number": "TP8-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Garma Sword Oath",
+        "fr": "Serment de l'Épée Garma"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Garma Sword\". You must also Tribute monsters whose total Levels equal 7 or more from the field or your hand.",
+        "fr": "Cette carte est utilisee pour faire l'Invocation Rituelle de l'\"Épée Garma\". Vous devez également Sacrifier des monstres dont le total de Niveaux est égale à 7 ou plus sur votre Terrain ou dans votre main."
+      },
+      "image": {
+        "id": 78577570
+      }
+    },
+    {
+      "id": 39168895,
+      "set_number": "TP8-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Berserk Gorilla",
+        "fr": "Gorille Enragé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 2000,
+      "def": 1000,
+      "text": {
+        "en": "If this card is in face-up Defense Position, destroy this card. This card must attack if able.",
+        "fr": "Si cette carte est en Position de Défense face recto, détruisez cette carte. Cette carte doit attaquer, si possible."
+      },
+      "image": {
+        "id": 39168895
+      }
+    },
+    {
+      "id": 80604091,
+      "set_number": "TP8-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Offering",
+        "fr": "Offrande Suprême"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Main Phase or your opponent's Battle Phase: You can pay 500 Life Points; immediately after this effect resolves, Normal Summon/Set 1 monster.",
+        "fr": "Durant votre Main Phase ou la Battle Phase de votre adversaire : vous pouvez payer 500 Life Points ; Invoquez Normalement ou Posez 1 monstre supplémentaire."
+      },
+      "image": {
+        "id": 80604091
+      }
+    },
+    {
+      "id": 19737320,
+      "set_number": "TP8-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Gatekeeper",
+        "fr": "Garde-Barrière"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 5,
+      "atk": 1500,
+      "def": 1800,
+      "text": {
+        "en": "An indestructible mechanoid created for the sole purpose of guarding the gateways.",
+        "fr": "Un méchanoïde indestructible créé dans le seul but de protéger les passages."
+      },
+      "image": {
+        "id": 19737320
+      }
+    },
+    {
+      "id": 94022093,
+      "set_number": "TP8-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Behegon",
+        "fr": "Behegon"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1350,
+      "def": 1000,
+      "text": {
+        "en": "With an enormous maw and massive teeth, this monstrosity is one dangerous and strange serpent from the deep.",
+        "fr": "Avec son énorme gueule et ses dents massives, cette monstruosité est un étrange et dangereux serpent des profondeurs."
+      },
+      "image": {
+        "id": 94022093
+      }
+    },
+    {
+      "id": 94042337,
+      "set_number": "TP8-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Violent Rain",
+        "fr": "Déluge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 4,
+      "atk": 1550,
+      "def": 800,
+      "text": {
+        "en": "This monster can call forth sudden torrents of battering rain.",
+        "fr": "Ce monstre peut provoquer de violents torrents de pluie battante."
+      },
+      "image": {
+        "id": 94042337
+      }
+    },
+    {
+      "id": 732302,
+      "set_number": "TP8-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Temple of Skulls",
+        "fr": "Temple des Crânes"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 900,
+      "def": 1300,
+      "text": {
+        "en": "A mysterious temple of skulls and bones that pulls in unsuspecting enemies.",
+        "fr": "Un mystérieux temple de crânes et d'os qui attire les ennemis sans méfiance."
+      },
+      "image": {
+        "id": 732302
+      }
+    },
+    {
+      "id": 34743446,
+      "set_number": "TP8-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Blocker",
+        "fr": "Bloqueur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 850,
+      "def": 1800,
+      "text": {
+        "en": "Constructed from several components, this monster can launch them in a pincer attack.",
+        "fr": "Construit à partir de plusieurs composants, ce monstre peut les utiliser pour une attaque en tenailles."
+      },
+      "image": {
+        "id": 34743446
+      }
+    },
+    {
+      "id": 17238333,
+      "set_number": "TP8-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Wretched Ghost of the Attic",
+        "fr": "Misérable Fantôme du Grenier"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 550,
+      "def": 400,
+      "text": {
+        "en": "A harmless monster found lurking in just about any attic.",
+        "fr": "Un monstre inoffensif que l'on trouve caché dans quasiment chaque grenier."
+      },
+      "image": {
+        "id": 17238333
+      }
+    },
+    {
+      "id": 15507080,
+      "set_number": "TP8-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Sectarian of Secrets",
+        "fr": "Sectaire des Secrets"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "This wizard worships the darkness, and is served by a sinister hand that drags its enemies into oblivion.",
+        "fr": "Ce sorcier adore les ténèbres, et a pour serviteur une sinistre main qui emporte ses ennemis dans l'oubli."
+      },
+      "image": {
+        "id": 15507080
+      }
+    },
+    {
+      "id": 61454890,
+      "set_number": "TP8-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Necrolancer the Time-lord",
+        "fr": "Nécrolancer, le Seigneur-Temps"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 800,
+      "def": 900,
+      "text": {
+        "en": "The one-eyed Necrolancer launches his onslaught from a dimensional ring that can appear out of thin air.",
+        "fr": "Nécrolancer, le borgne, lance ses attaques à partir d'un anneau dimensionnel qui peut apparaître comme par magie."
+      },
+      "image": {
+        "id": 61454890
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! Ultimate Masters: World Championship Tournament 2006 promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WC6"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 27408609,
+  "image_url": "https://images.ygoprodeck.com/images/sets/WC6.jpg"
+}
