@@ -125,7 +125,10 @@ final class TaevScriptsD {
         add(r, 4906301L, EffectDefinition.builder("grave_gardna", QUICK)
                 .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD && ctx.state().turnPlayer() == ctx.opponent())
                 .cost(Cost.of(ctx -> ctx.canBanishFromGraveyard(), ctx -> ctx.banish(ctx.source())))
-                .resolve(ctx -> ctx.negateNextAttackThisTurn()).build());
+                .resolve(ctx -> {
+                    if (ctx.attacker() != null) ctx.negateAttack();           // activée sur l'attaque : c'est celle-là
+                    else ctx.negateNextAttackThisTurn();
+                }).build());
         // Rainbow Dragon : 7 « Crystal Beast » de noms différents ; pas d'effet le tour de l'Invocation.
         add(r, 79856792L, EffectDefinition.builder("procedure", CONTINUOUS)
                         .handSpecialSummon((ctx, mats) -> mats.isEmpty() && sevenCrystals(ctx)).build(),

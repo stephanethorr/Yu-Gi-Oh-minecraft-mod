@@ -57,10 +57,9 @@ public final class SpecialScriptsLot02 {
 
         // Marshmallon : indestructible au combat ; attaquée face verso, l'attaquant perd 1000.
         r.register(SimpleScript.of(31305911L, rule("soft", RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, Filters.self()),
-                EffectDefinition.builder("sweet", EffectType.TRIGGER).allowedInDamageStep().inflictsDamage(DamageThreat.OPPONENT)
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.timing() == DamageStepTiming.AFTER_CALCULATION
-                                && ctx.attackTarget() == ctx.source() && ctx.attackTargetWasFaceDown())
-                        .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 1000)).build()));
+                EffectDefinition.builder("sweet", CONTINUOUS).inflictsDamage(DamageThreat.OPPONENT).afterBeingAttacked((ctx, attacker) -> {
+                    if (ctx.attackTargetWasFaceDown()) ctx.inflictDamage(attacker.controller(), 1000);
+                }).build()));
         // Marshmallon Glasses : avec Marshmallon, l'adversaire ne peut attaquer qu'elle.
         r.register(SimpleScript.of(66865880L, act().build(),
                 rule("glasses", RestrictionKind.CANNOT_BE_ATTACK_TARGET, (ctx, c) -> c.controller() == ctx.controller()

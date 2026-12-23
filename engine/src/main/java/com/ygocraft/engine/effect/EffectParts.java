@@ -615,6 +615,8 @@ public final class EffectParts {
         ONCE_PER_TURN_UNTARGETED_INDESTRUCTIBLE,
         /** règle du Sacrifice (filtre testé sur le Monstre Rituel) : il peut à lui seul payer tout le Rituel (Ritual Raven) */
         RITUAL_WHOLE_TRIBUTE,
+        /** les monstres concernés perdent 500 ATK par Compteur Venin (Venom Swamp) */
+        VENOM_SAPS,
         /** le monstre concerné (Jinzo) n'annule pas les Pièges de son contrôleur (Amplifier) ; filtre testé sur le monstre qui annule */
         DOES_NOT_NEGATE_OWN_TRAPS,
         /** l'adversaire du contrôleur a une limite de main de 5 (Enervating Mist) ; filtre non utilisé */

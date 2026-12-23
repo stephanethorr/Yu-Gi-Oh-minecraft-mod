@@ -32,7 +32,7 @@ final class TaevScriptsC {
     private TaevScriptsC() {}
 
     /** Compteurs Venin (affichés sur la carte). */
-    static final String VENOM = "shown_venom", HYPER = "shown_hyper_venom";
+    static final String VENOM = EffectContext.VENOM_COUNTER, HYPER = "shown_hyper_venom";
     private static final String NOMINON = "Vennominon the King of Poisonous Snakes", NOMINAGA = "Vennominaga the Deity of Poisonous Snakes";
 
     private static boolean reptile(EffectContext ctx, CardInstance c) { return c.data.isMonster() && ctx.race(c) == MonsterRace.REPTILE; }
@@ -155,8 +155,8 @@ final class TaevScriptsC {
                                     .filter(m -> m.isFaceUp() && !venomName(m) && !Filters.hasName(m, NOMINON))
                                     .toList().forEach(m -> addVenom(ctx, m, 1));
                         }).build(),
-                EffectDefinition.builder("sap", CONTINUOUS).scalingAura((ctx, c) -> ctx.cardCounter(c, VENOM) > 0 && !Filters.hasName(c, NOMINON)
-                                && !venomName(c), ctx -> 0, ctx -> 0)
+                EffectDefinition.builder("sap", CONTINUOUS).restriction(RestrictionKind.VENOM_SAPS,
+                                (ctx, c) -> !Filters.hasName(c, NOMINON) && !venomName(c))
                         .onEvent((ctx, e) -> ctx.applyOutsideChain(c2 -> c2.state().monstersOnField().stream()
                                 .filter(m -> m.isFaceUp() && c2.cardCounter(m, VENOM) > 0 && !venomName(m) && !Filters.hasName(m, NOMINON)
                                         && c2.effectiveAtk(m) <= 0).toList().forEach(c2::destroy))).build());

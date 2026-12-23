@@ -4228,7 +4228,13 @@ public final class DuelEngine {
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
             if (part != 0 && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
         }
-        return sum - aCounterLoss(target);
+        return sum - aCounterLoss(target) - (atk ? venomLoss(target) : 0);
+    }
+
+    /** Venom Swamp : −500 ATK par Compteur Venin. */
+    private int venomLoss(CardInstance c) {
+        int[] n = cardCounters.get(c.uid + ":" + EffectContext.VENOM_COUNTER);
+        return n != null && n[0] == c.incarnation() && n[1] > 0 && restricted(c, EffectParts.RestrictionKind.VENOM_SAPS) ? 500 * n[1] : 0;
     }
 
     /** Compteurs A : pendant le calcul des dommages, −300 ATK et DEF par compteur pour un monstre qui combat un « Alien ». */

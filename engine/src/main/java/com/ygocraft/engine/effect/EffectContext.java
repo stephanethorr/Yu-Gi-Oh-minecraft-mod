@@ -15,6 +15,7 @@ import java.util.List;
 public interface EffectContext {
     /** Compteur A des « Alien » : {@link #setCardCounter} ; le moteur applique lui-même la perte d'ATK / DEF au calcul des dommages. */
     String A_COUNTER = "shown_a_counter";
+    String VENOM_COUNTER = "shown_venom";
 
     DuelState state();
     CardInstance source();
