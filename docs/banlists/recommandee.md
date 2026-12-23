@@ -80,7 +80,11 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Royal Oppression (LOD) | Bloque toutes les Invocations Spéciales pour 800 LP ; un joueur qui n'en fait pas n'en souffre pas. |
 | Time Seal (PSV) | L'adversaire saute sa pioche ; plusieurs à la suite l'empêchent de jouer. |
 | Drop Off (LOD) | Défausse la carte que l'adversaire vient de piocher : même problème que Time Seal. |
-| Exodia et ses 4 membres (1 de chaque) (LOB) | Victoire immédiate : 3 exemplaires de chaque pièce rendaient la main gagnante trop facile. Limitées comme à l'époque. |
+| Exodia the Forbidden One (LOB) | Victoire immédiate : 3 exemplaires de chaque pièce rendaient la main gagnante trop facile. Les 5 pièces sont limitées, comme à l'époque. |
+| Right Leg of the Forbidden One (LOB) | Pièce d'Exodia. |
+| Left Leg of the Forbidden One (LOB) | Pièce d'Exodia. |
+| Right Arm of the Forbidden One (LOB) | Pièce d'Exodia. |
+| Left Arm of the Forbidden One (LOB) | Pièce d'Exodia. |
 | Future Fusion (POTD) | Envoie d'un coup au Cimetière tous les Matériels voulus depuis le Deck, puis donne la Fusion gratuitement ; avec Overload Fusion et Chimeratech Overdragon, un seul exemplaire suffit à gagner. |
 | Brain Control (TLM) | Pour 800 LP, prend le meilleur monstre adverse face recto pour attaquer ou Sacrifier : Change of Heart est interdite et Enemy Controller semi-limitée, il reste le seul vol simple. Limitée à l'époque. |
 | Treeborn Frog (SOI) | Revient du Cimetière gratuitement à chaque Standby Phase si vous n'avez ni Magie ni Piège : un Sacrifice par tour pour toujours (Monarques, Jinzo) et un bloqueur sans fin. Limitée plus tard. |
