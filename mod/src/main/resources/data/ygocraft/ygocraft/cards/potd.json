@@ -1,0 +1,1324 @@
+{
+  "format": 1,
+  "set": "POTD",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 89943724,
+      "set_number": "POTD-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Elemental HERO Neos"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "''A new Elemental HERO has arrived from Neo-Space! When he initiates a Contact Fusion with a Neo-Spacian his unknown powers are unleashed.''"
+      },
+      "image": {
+        "id": 89943724
+      }
+    },
+    {
+      "id": 37265642,
+      "set_number": "POTD-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Sabersaurus",
+        "fr": "Sabresaure"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1900,
+      "def": 500,
+      "text": {
+        "en": "This normally gentle dinosaur enjoys relaxing in its nest in the prairies. If it becomes angered, it turns terribly ferocious.",
+        "fr": "Ce dinosaure habituellement paisible aime à se relaxer dans son repaire au cœur des prairies. Si on le met en colère, il peut devenir terriblement féroce."
+      },
+      "image": {
+        "id": 37265642
+      }
+    },
+    {
+      "id": 17955766,
+      "set_number": "POTD-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Neo-Spacian Aqua Dolphin",
+        "fr": "Dauphin Aquatique Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 800,
+      "text": {
+        "en": "Once per turn: You can discard 1 card; look at your opponent's hand and choose 1 monster. If you control a monster with ATK greater than or equal to the ATK of the chosen card, destroy the chosen card, and if you do, inflict 500 damage to your opponent. Otherwise, take 500 damage.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 carte ; regardez la main de votre adversaire et choisissez 1 monstre. Si vous contrôlez un monstre avec une ATK supérieure ou égale à l'ATK de la carte choisie, détruisez la carte choisie, et si vous le faites, infligez 500 points de dommages à votre adversaire. Sinon, recevez 500 points de dommages."
+      },
+      "image": {
+        "id": 17955766
+      }
+    },
+    {
+      "id": 89621922,
+      "set_number": "POTD-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Neo-Spacian Flare Scarab",
+        "fr": "Scarabée Flamboyant Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "insect",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "Gains 400 ATK for each Spell/Trap your opponent controls.",
+        "fr": "Gagne 400 ATK pour chaque Magie/Piège contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 89621922
+      }
+    },
+    {
+      "id": 43237273,
+      "set_number": "POTD-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Neo-Spacian Dark Panther",
+        "fr": "Panthère Noire Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up monster your opponent controls; until the End Phase, this card's name becomes that monster's original name, also replace this effect with that monster's original effects (if any).",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, le nom de cette carte devient le nom d'origine du monstre, et aussi, remplacez cet effet avec les effets d'origine du monstre (s'il en a)."
+      },
+      "image": {
+        "id": 43237273
+      }
+    },
+    {
+      "id": 42682609,
+      "set_number": "POTD-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Chrysalis Dolphin",
+        "fr": "Dauphin Chrysalide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 2,
+      "atk": 400,
+      "def": 600,
+      "text": {
+        "en": "By Tributing this card while \"Neo Space\" is on the field, Special Summon 1 \"Neo-Spacian Aqua Dolphin\" from your hand or Deck.",
+        "fr": "En sacrifiant cette carte lorsque \"Néo-Space\" est sur le Terrain, faites l'Invocation Spéciale d'1 \"Dauphin Aquatique Néo-Spacien\" depuis votre main ou votre Deck."
+      },
+      "image": {
+        "id": 42682609
+      }
+    },
+    {
+      "id": 41382147,
+      "set_number": "POTD-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Rallis the Star Bird",
+        "fr": "Rallis, l'Oiseau-Étoile"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "This card gains ATK equal to the Level of the monster that it battles x 200 during the Damage Step only. If this card attacks, it is removed from play at the end of the Damage Step and returned to your side of the field in face-up Attack Position at the beginning of your next turn's Battle Phase.",
+        "fr": "Augmentez l'ATK de cette carte du Niveau du monstre qu'elle combat x 200 points durant la Damage Step uniquement. Si cette carte attaque, elle est retirée du jeu à la fin de la Damage Step et est renvoyée sur votre Terrain en Position d'Attaque face recto au début de la Battle Phase de votre prochain tour."
+      },
+      "image": {
+        "id": 41382147
+      }
+    },
+    {
+      "id": 99861526,
+      "set_number": "POTD-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Submarineroid",
+        "fr": "Sous-Marinroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 1800,
+      "text": {
+        "en": "This card can attack your opponent directly, but when it does so using this effect, the battle damage inflicted to your opponent is the original ATK of this card. At the end of the Damage Step, if this card attacked or was attacked: You can change this card to Defense Position.",
+        "fr": "Cette carte peut attaquer directement votre adversaire, mais lorsqu'elle le fait en utilisant cet effet, les dommages de combat infligés à votre adversaire sont l'ATK d'origine de cette carte. À la fin de la Damage Step, si cette carte a attaqué ou a été attaquée : vous pouvez changer cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 99861526
+      }
+    },
+    {
+      "id": 36378213,
+      "set_number": "POTD-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Ambulanceroid",
+        "fr": "Ambulanceroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 300,
+      "def": 1200,
+      "text": {
+        "en": "When a \"roid\" monster is added from your Graveyard to your hand, you can Special Summon that monster.",
+        "fr": "Lorsqu'un monstre qui inclut \"roid\" dans son nom de carte est ajouté à votre main depuis votre Cimetière, vous pouvez faire l'invocation Spéciale de ce monstre."
+      },
+      "image": {
+        "id": 36378213
+      }
+    },
+    {
+      "id": 25034083,
+      "set_number": "POTD-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Decoyroid",
+        "fr": "Leurroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 2,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "While this card is face-up on your side of the field, your opponent cannot select a face-up monster as an attack target except \"Decoyroid\".",
+        "fr": "Tant que cette carte est face recto sur votre Terrain, votre adversaire ne peut pas sélectionner de monstre face recto comme cible d'une attaque excepté le \"Leurroid\"."
+      },
+      "image": {
+        "id": 25034083
+      }
+    },
+    {
+      "id": 24311595,
+      "set_number": "POTD-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Rescueroid",
+        "fr": "Sauveteuroid"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 6,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "When a \"roid\" monster you control is destroyed by battle and sent to the Graveyard, you can return that monster to its owner's hand.",
+        "fr": "Tant que cette carte est face recto sur votre Terrain, lorsqu'un monstre sur votre Terrain qui inclut \"roid\" dans son nom de carte est détruit à l'issue d'un combat et envoyé au Cimetière, vous pouvez renvoyer ce monstre dans la main."
+      },
+      "image": {
+        "id": 24311595
+      }
+    },
+    {
+      "id": 28355718,
+      "set_number": "POTD-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Destiny HERO - Double Dude",
+        "fr": "Double Je - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Special Summoned. This card can attack twice during each Battle Phase. During your Standby Phase, if this card was destroyed since your last Standby Phase: You can Special Summon 2 \"Double Dude Tokens\" (Warrior-Type/DARK/Level 4/ATK 1000/DEF 1000). This card must be in your Graveyard to activate and to resolve this effect.",
+        "fr": "Cette carte ne peut pas être Invoquée par Invocation Spéciale. Cette carte peut attaquer deux fois durant la même Battle Phase. Si cette carte est détruite, vous pouvez faire l'Invocation Spéciale de 2 \"Jetons Double Je\" (Type Guerrier/TÉNÈBRES/Niveau 4/ATK 1000/DEF 1000) sur votre Terrain durant votre prochaine Standby Phase."
+      },
+      "image": {
+        "id": 28355718
+      }
+    },
+    {
+      "id": 54749427,
+      "set_number": "POTD-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Defender",
+        "fr": "Défenseur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 100,
+      "def": 2700,
+      "text": {
+        "en": "During each of your opponent's Standby Phases: Your opponent draws 1 card. This card must be in face-up Defense Position to activate and to resolve this effect.",
+        "fr": "Durant chaque Standby Phase de votre adversaire : votre adversaire pioche 1 carte. Cette carte doit être en Position de Défense face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 54749427
+      }
+    },
+    {
+      "id": 17132130,
+      "set_number": "POTD-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Destiny HERO - Dogma",
+        "fr": "Dogma - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3400,
+      "def": 2400,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 3 monsters, including at least 1 \"Destiny HERO\" monster. Once per turn, if you still control this face-up card during your opponent's next Standby Phase after you Special Summoned it this way: Halve your opponent's LP.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 3 monstres (min. 1 monstre \"HÉROS de la Destinée\" inclus). Une fois par tour, si vous contrôlez toujours cette carte face recto durant la prochaine Standby Phase de votre adversaire après que vous l'avez Invoquée Spécialement de cette façon : divisez par deux les LP de votre adversaire."
+      },
+      "image": {
+        "id": 17132130
+      }
+    },
+    {
+      "id": 55461064,
+      "set_number": "POTD-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Blade Master",
+        "fr": "Fine Lame - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 300,
+      "def": 600,
+      "text": {
+        "en": "During your opponent's Battle Phase: You can discard this card; all face-up \"Destiny HERO\" monsters you control gain 800 ATK until the End Phase.",
+        "fr": "Durant la Battle Phase de votre adversaire (Effet Rapide) : vous pouvez défausser cette carte ; jusqu'à la fin de ce tour, tous les monstres \"HÉROS de la Destinée\" que vous contrôlez actuellement gagnent 800 ATK."
+      },
+      "image": {
+        "id": 55461064
+      }
+    },
+    {
+      "id": 80744121,
+      "set_number": "POTD-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny HERO - Fear Monger",
+        "fr": "Marchand de Peur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "During your Standby Phase, if this card is in your Graveyard because it was destroyed by battle and sent there since your last Standby Phase: Target 1 \"Destiny HERO\" monster in your Graveyard, except a \"Destiny HERO - Fear Monger\"; Special Summon that target.",
+        "fr": "Durant votre Standby Phase, si cette carte est dans votre Cimetière parce qu'elle a été détruite au combat et y a été envoyée depuis votre dernière Standby Phase : ciblez 1 monstre \"HÉROS de la Destinée\" (\"Marchand de Peur - HÉROS de la Destinée\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 80744121
+      }
+    },
+    {
+      "id": 81866673,
+      "set_number": "POTD-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Destiny HERO - Dasher",
+        "fr": "Fonceur - HÉROS de la Destinée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 other monster; this card gains 1000 ATK until the End Phase. If this card attacks, change it to Defense Position at the end of the Battle Phase. One time only, when you draw a Monster Card during your Draw Phase while this card is in your Graveyard: You can reveal it; Special Summon it. This card must be in the Graveyard to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 autre monstre ; jusqu'à la fin de ce tour, cette carte gagne 1000 ATK. Si cette carte attaque, changez-la en Position de Défense à la fin de la Battle Phase. Une fois, tant que cette carte est dans votre Cimetière, lorsque vous piochez un monstre durant votre Draw Phase : vous pouvez le révéler ; Invoquez-le Spécialement. Cette carte doit être dans le Cimetière pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 81866673
+      }
+    },
+    {
+      "id": 90654356,
+      "set_number": "POTD-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Black Ptera",
+        "fr": "Ptéra Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "If this card is sent from the field to the GY, except by being destroyed by battle: Return it to the hand.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière, sauf en étant détruite au combat : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 90654356
+      }
+    },
+    {
+      "id": 79409334,
+      "set_number": "POTD-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Black Stego",
+        "fr": "Stégo Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "If this Attack Position card is targeted for an attack: Change this card to Defense Position.",
+        "fr": "Si cette carte en Position d'Attaque est ciblée par une attaque : changez cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 79409334
+      }
+    },
+    {
+      "id": 15894048,
+      "set_number": "POTD-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ultimate Tyranno",
+        "fr": "Tyranno Ultime"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 8,
+      "atk": 3000,
+      "def": 2200,
+      "text": {
+        "en": "This card can attack all monsters your opponent controls, once each. During your Battle Phase, if you control an \"Ultimate Tyranno\" that can attack, monsters other than \"Ultimate Tyranno\" cannot attack.",
+        "fr": "Cette carte peut attaquer une fois tous les monstres contrôlés par votre adversaire. Durant votre Battle Phase, si vous contrôlez \"Tyranno Ultime\" qui peut attaquer, les monstres (\"Tyranno Ultime\" exclu) ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 15894048
+      }
+    },
+    {
+      "id": 63259351,
+      "set_number": "POTD-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Miracle Jurassic Egg",
+        "fr": "Œuf Jurassique Miraculeux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "While face-up on the field, this card cannot be banished. Each time a Dinosaur-Type monster(s) is sent to your Graveyard, place 2 counters on this card. You can Tribute this card; Special Summon 1 Dinosaur-Type monster from your Deck whose Level is less than or equal to the number of counters that were on this card.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, elle ne peut pas être bannie. Chaque fois qu'un ou plusieurs monstres de Type Dinosaure sont envoyés à votre Cimetière, placez 2 Compteurs sur cette carte. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre de Type Dinosaure depuis votre Deck dont le Niveau est inférieur ou égal au nombre de Compteurs qui étaient sur cette carte."
+      },
+      "image": {
+        "id": 63259351
+      }
+    },
+    {
+      "id": 36042004,
+      "set_number": "POTD-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Babycerasaurus",
+        "fr": "Bébécérasaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "If this card is destroyed by a card effect and sent to the Graveyard: Special Summon 1 Level 4 or lower Dinosaur-Type monster from your Deck.",
+        "fr": "Si cette carte est détruite par un effet de carte et envoyée au Cimetière : Invoquez Spécialement 1 monstre Dinosaure de max. Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 36042004
+      }
+    },
+    {
+      "id": 44702857,
+      "set_number": "POTD-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Bitelon",
+        "fr": "Mordlong"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent.",
+        "fr": "Durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK de cette carte, infligez la différence en dommages de combat aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 44702857
+      }
+    },
+    {
+      "id": 62437709,
+      "set_number": "POTD-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Alien Grey",
+        "fr": "Alien Gris"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 2,
+      "atk": 300,
+      "def": 800,
+      "text": {
+        "en": "FLIP: Place 1 A-Counter on 1 face-up monster on your opponent's side of the field. (If a monster with an A-Counter battles an \"Alien\" monster, it loses 300 ATK and DEF for each A-Counter during damage calculation only.) After this card has been flipped face-up, when it is destroyed by battle and sent to the Graveyard, draw 1 card.",
+        "fr": "FLIP : Placez 1 Compteur-A sur 1 monstre face recto sur le Terrain de votre adversaire. (Si un monstre avec un Compteur-A combat un monstre qui inclut \"Alien\" dans son nom de carte, diminuez son ATK et sa DEF de 300 points pour chaque Compteur-A, durant le calcul des dommages uniquement.) Après l'Invocation Flip de cette carte, lorsqu'elle est détruite à l'issue d'un combat et envoyée au Cimetière, piochez 1 carte de votre Deck."
+      },
+      "image": {
+        "id": 62437709
+      }
+    },
+    {
+      "id": 25920413,
+      "set_number": "POTD-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Alien Skull",
+        "fr": "Crâne Alien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "You can Tribute 1 face-up Level 3 or lower monster on your opponent's side of the field to Special Summon this card to your opponent's side of the field. If you Special Summon this monster this way, place 1 A-Counter on this card, and you cannot Normal Summon or Set the same turn. (If a monster with an A-Counter battles an \"Alien\" monster, it loses 300 ATK and DEF for each A-Counter during damage calculation only.)",
+        "fr": "Vous pouvez sacrifier 1 monstre face recto de Niveau 3 ou moins sur le Terrain de votre adversaire pour faire l'Invocation Spéciale de cette carte sur le Terrain de votre adversaire. Si vous faites l'Invocation Spéciale de ce monstre de cette manière, placez 1 Compteur-A sur cette carte, et vous ne pouvez pas faire d'Invocation Normale ni de Pose ce même tour. (Si un monstre avec un Compteur-A combat un monstre qui inclut \"Alien\" dans son nom de carte, diminuez son ATK et sa DEF de 300 points pour chaque Compteur-A, durant le calcul des dommages uniquement.)"
+      },
+      "image": {
+        "id": 25920413
+      }
+    },
+    {
+      "id": 62315111,
+      "set_number": "POTD-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Alien Hunter",
+        "fr": "Chasseur Alien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "If this card destroys a monster with an A-Counter by battle, it can attack once again in a row.",
+        "fr": "Si cette carte détruit un monstre avec un Compteur-A à l'issue d'un combat, elle peut attaquer à nouveau immédiatement après."
+      },
+      "image": {
+        "id": 62315111
+      }
+    },
+    {
+      "id": 98719226,
+      "set_number": "POTD-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Alien Warrior",
+        "fr": "Guerrier Alien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, place 2 A-Counters on the monster that destroyed it. (If a monster with an A-Counter battles an \"Alien\" monster, it loses 300 ATK and DEF for each A-Counter during damage calculation only.)",
+        "fr": "Lorsque cette carte est détruite à l'issue d'un combat et envoyée au Cimetière, placez 2 Compteurs-A sur le monstre qui l'a détruite. (Si un monstre avec un Compteur-A combat un monstre qui inclut \"Alien\" dans son nom de carte, diminuez son ATK et sa DEF de 300 points pour chaque Compteur-A, durant le calcul des dommages uniquement.)"
+      },
+      "image": {
+        "id": 98719226
+      }
+    },
+    {
+      "id": 24104865,
+      "set_number": "POTD-EN028",
+      "rarity": "rare",
+      "name": {
+        "en": "Alien Mother",
+        "fr": "Mère Alien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "reptile",
+      "level": 6,
+      "atk": 2300,
+      "def": 1500,
+      "text": {
+        "en": "If this card destroys a monster with an A-Counter by battle and sends it to the Graveyard, Special Summon the destroyed monster to your side of the field at the end of the Battle Phase. When this card is removed from the field, all monsters that were Special Summoned by this card's effect are destroyed.",
+        "fr": "Si cette carte détruit un monstre avec un Compteur-A à l'issue d'un combat et l'envoie au Cimetière, Invoquez Spécialement le monstre détruit sur votre Terrain à la fin de la Battle Phase. Lorsque cette carte est retirée du Terrain, tous les monstres qui ont été Invoqués Spécialement par l'effet de cette carte sont détruits."
+      },
+      "image": {
+        "id": 24104865
+      }
+    },
+    {
+      "id": 51192573,
+      "set_number": "POTD-EN029",
+      "rarity": "rare",
+      "name": {
+        "en": "Cosmic Horror Gangi'el",
+        "fr": "Gangi'el, Horreur Cosmique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 7,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "If you're Tributing a monster on your side of the field that is owned by your opponent, this card can be Normal Summoned with 1 Tribute. Once per turn, you can place 1 A-Counter on a monster on your opponent's side of the field. (If a monster with an A-Counter battles an \"Alien\" monster, it loses 300 ATK and DEF for each A-Counter during damage calculation only.)",
+        "fr": "Si vous sacrifiez un monstre sur votre Terrain qui appartient à votre adversaire, cette carte peut être Invoquée par Invocation Normale avec 1 sacrifice. Une fois par tour, vous pouvez placer 1 Compteur-A sur un monstre du Terrain de votre adversaire. (Si un monstre avec un Compteur-A combat un monstre qui inclut \"Alien\" dans son nom de carte, diminuez son ATK et sa DEF de 300 points pour chaque Compteur-A, durant le calcul des dommages uniquement.)"
+      },
+      "image": {
+        "id": 51192573
+      }
+    },
+    {
+      "id": 97697678,
+      "set_number": "POTD-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Flying Saucer Muusik'i",
+        "fr": "Muusik'i, Soucoupe Volante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 1000,
+      "def": 2000,
+      "text": {
+        "en": "While this card is face-up on the field, you can select and add 1 \"Alien\" card from your Deck to your hand instead of conducting your normal draw during your Draw Phase.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, vous pouvez sélectionner et ajouter à votre main 1 carte qui inclut \"Alien\" dans son nom de carte depuis votre Deck au lieu de mener votre pioche normale durant votre Draw Phase."
+      },
+      "image": {
+        "id": 97697678
+      }
+    },
+    {
+      "id": 55171412,
+      "set_number": "POTD-EN031",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Aqua Neos",
+        "fr": "Néos Aquatique, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89943724,
+        17955766
+      ],
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "\"Elemental HERO Neos\" + \"Neo-Spacian Aqua Dolphin\"\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) Once per turn: You can discard 1 card; destroy 1 random card in your opponent's hand. During the End Phase: Shuffle this card into the Extra Deck.",
+        "fr": "\"Néos, HÉROS Élémentaire\" + \"Dauphin Aquatique Néo-Spacien\"\nCette carte ne peut qu'être Invoquée par Invocation Spéciale depuis votre Extra Deck en retournant les cartes ci-dessus depuis votre Terrain dans le Deck. (N'utilisez pas la carte \"Polymérisation\"). Une fois par tour,en défaussant 1 carte, sélectionnez 1 carte au hasard de la main de votre adversaire et détruisez-la. Cette carte retourne dans le Extra Deck durant la End Phase."
+      },
+      "image": {
+        "id": 55171412
+      }
+    },
+    {
+      "id": 81566151,
+      "set_number": "POTD-EN032",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Flare Neos",
+        "fr": "Néos Flamboyant, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89943724,
+        89621922
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "\"Elemental HERO Neos\" + \"Neo-Spacian Flare Scarab\"\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) This card gains 400 ATK for each Spell/Trap Card on the field. During the End Phase: Shuffle this card into the Extra Deck.",
+        "fr": "\"Néos, HÉROS Élémentaire\" + \"Scarabée Flamboyant Néo-Spacien\"\nCette carte ne peut qu'être Invoquée par Invocation Spéciale depuis votre Extra Deck en retournant les cartes ci-dessus depuis votre Terrain dans le Deck. (N'utilisez pas la carte \"Polymérisation\"). Cette carte gagne 400 points d'ATK pour chaque Carte Magie et Piège sur le Terrain. Cette carte retourne dans le Extra Deck durant la End Phase."
+      },
+      "image": {
+        "id": 81566151
+      }
+    },
+    {
+      "id": 28677304,
+      "set_number": "POTD-EN033",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Dark Neos",
+        "fr": "Néos des Ténèbres, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89943724,
+        43237273
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "\"Elemental HERO Neos\" + \"Neo-Spacian Dark Panther\"\nMust first be Special Summoned (from your Extra Deck) by shuffling the above cards you control into the Deck. (You do not use \"Polymerization\".) If this card is not already targeting a monster with its effect: You can target 1 face-up Effect Monster on the field; while you control this face-up card, that target's effect on the field is negated. During the End Phase: Shuffle this card into the Extra Deck.",
+        "fr": "\"Néos, HÉROS Élémentaire\" + \"Panthère Noire Néo-Spacien\"\nCette carte ne peut qu'être Invoquée par Invocation Spéciale depuis votre Extra Deck en retournant les cartes ci-dessus depuis votre Terrain dans le Deck. (N'utilisez pas la carte \"Polymérisation\"). Vous pouvez sélectionner 1 Monstre à Effet face recto sur le Terrain si 1 n'est pas déjà sélectionné par cette carte. Tant que vous contrôlez cette carte face recto, l'effet du monstre sélectionné est annulé jusqu'à ce qu'il soit retiré du Terrain. (Vous ne pouvez sélectionner qu'1 monstre à la fois avec cet effet.) Cette carte retourne dans le Extra Deck durant la End Phase."
+      },
+      "image": {
+        "id": 28677304
+      }
+    },
+    {
+      "id": 64599569,
+      "set_number": "POTD-EN034",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Chimeratech Overdragon",
+        "fr": "Chimeratech Over-Dragon"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 9,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "\"Cyber Dragon\" + 1+ Machine monsters\r\nMust be Fusion Summoned. If this card is Fusion Summoned: Send all other cards you control to the GY. The original ATK/DEF of this card each become equal to the number of Fusion Materials used for its Fusion Summon x 800. Each turn, this card can attack your opponent's monsters a number of times equal to the number of Fusion Materials used for its Fusion Summon.",
+        "fr": "\"Cyber Dragon\" + 1+ monstre Machine\nUniquement Invocable par Fusion. Si cette carte est Invoquée par Fusion : envoyez toutes les autres cartes que vous contrôlez au Cimetière. L'ATK/DEF d'origine de cette carte deviennent chacune égales au nombre de Matériels Fusion utilisés pour son Invocation Fusion x 800. Chaque Battle Phase, cette carte peut attaquer les monstres de votre adversaire, un nombre de fois inférieur ou égal au nombre de Matériels Fusion utilisés pour son Invocation Fusion."
+      },
+      "image": {
+        "id": 64599569
+      }
+    },
+    {
+      "id": 98927491,
+      "set_number": "POTD-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Ambulance Rescueroid",
+        "fr": "Ambulance Sauveteuroid"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        24311595,
+        36378213
+      ],
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 6,
+      "atk": 2300,
+      "def": 1800,
+      "text": {
+        "en": "\"Rescueroid\" + \"Ambulanceroid\"\nThis monster cannot be Special Summoned except by Fusion Summon. Once per turn, when a monster on your side of the field is destroyed by battle and sent to the Graveyard, you can Special Summon that monster in Defense Position.",
+        "fr": "\"Sauveteuroid\" + \"Ambulanceroid\"\nCe monstre ne peut pas être Invoqué par Invocation Spéciale excepté par une Invocation Fusion. Lorsqu'un monstre sur votre Terrain est détruit à l'issue d'un combat et envoyé au Cimetière, vous pouvez faire l'Invocation Spéciale de ce monstre en Position de Défense. Vous ne pouvez utiliser cet effet qu'une fois par tour."
+      },
+      "image": {
+        "id": 98927491
+      }
+    },
+    {
+      "id": 36256625,
+      "set_number": "POTD-EN036",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Super Vehicroid Jumbo Drill",
+        "fr": "Super Véhicroid Méga-Foreur"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        44729197,
+        71218746,
+        99861526
+      ],
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 8,
+      "atk": 3000,
+      "def": 2000,
+      "text": {
+        "en": "\"Steamroid\" + \"Drillroid\" + \"Submarineroid\"\nA Fusion Summon of this card can only be conducted with the above Fusion Material Monsters. During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent.",
+        "fr": "\"Steamroid\" + \"Drillroid\" + \"Sous-Marinroid\"\nUne Invocation Fusion de cette carte ne peut être réalisée qu'avec les Monstres-Matériels de Fusion ci-dessus. Durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK de cette carte, infligez la différence en dommages de combat aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 36256625
+      }
+    },
+    {
+      "id": 16616620,
+      "set_number": "POTD-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Contact",
+        "fr": "Contact"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send all \"Chrysalis\" monsters you control to the Graveyard, and Special Summon 1 monster from your hand or Deck that is written in the card text of those cards.",
+        "fr": "Envoyez tous les monstres \"Chrysalide\" que vous contrôlez au Cimetière, et faites l'Invocation Spéciale d'1 monstre depuis votre main ou votre Deck qui est inscrit dans le texte de carte de ces cartes."
+      },
+      "image": {
+        "id": 16616620
+      }
+    },
+    {
+      "id": 78387742,
+      "set_number": "POTD-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Fake Hero",
+        "fr": "Faux Héros"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Elemental HERO\" monster from your hand. That monster cannot attack, and returns to the hand during the End Phase.",
+        "fr": "Faites l'Invocation Spéciale d'1 monstre \"HÉROS Élémentaire\" depuis votre main. Ce tour, ce monstre ne peut pas attaquer, et il retourne dans la main de son propriétaire durant la End Phase."
+      },
+      "image": {
+        "id": 78387742
+      }
+    },
+    {
+      "id": 41160595,
+      "set_number": "POTD-EN039",
+      "rarity": "rare",
+      "name": {
+        "en": "Spell Calling",
+        "fr": "Appel de la Magie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "When this face-down card is destroyed and sent to the Graveyard by the effect of a Spell or Trap Card controlled by your opponent, select 1 Quick-Play Spell Card from your Deck and Set it after showing it to your opponent.",
+        "fr": "Lorsque cette carte face verso est détruite et envoyée au Cimetière par l'effet d'une Carte Magie ou Piège contrôlée par votre adversaire, sélectionnez 1 Carte Magie Jeu-Rapide depuis votre Deck et Posez-la sur votre Terrain après l'avoir révélée à votre adversaire."
+      },
+      "image": {
+        "id": 41160595
+      }
+    },
+    {
+      "id": 23299957,
+      "set_number": "POTD-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Vehicroid Connection Zone",
+        "fr": "Zone de Connexion Véhicroid"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 \"Vehicroid\" Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Materials, and if you do, it cannot be destroyed by card effects, and its effects cannot be negated.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion \"Véhicroid\" depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériels Fusion, et si vous le faites, il ne peut pas être détruit par des effets de carte, et ses effets ne peuvent pas être annulés."
+      },
+      "image": {
+        "id": 23299957
+      }
+    },
+    {
+      "id": 89899996,
+      "set_number": "POTD-EN041",
+      "rarity": "common",
+      "name": {
+        "en": "D - Spirit",
+        "fr": "Esprit de la Destinée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 Level 4 or lower \"Destiny HERO\" monster from your hand. You must not control any face-up \"Destiny HERO\" monsters to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement 1 monstre \"HÉROS de la Destinée\" de max. Niveau 4 depuis votre main. Vous ne devez contrôler aucun monstre \"HÉROS de la Destinée\" pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 89899996
+      }
+    },
+    {
+      "id": 3659803,
+      "set_number": "POTD-EN042",
+      "rarity": "rare",
+      "name": {
+        "en": "Overload Fusion",
+        "fr": "Fusion en Surcharge"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 DARK Machine Fusion Monster from your Extra Deck, by banishing Fusion Materials listed on it from your field or GY.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion TÉNÈBRES Machine depuis votre Extra Deck, en bannissant les Matériels Fusion listés sur celui-ci depuis votre Terrain ou Cimetière."
+      },
+      "image": {
+        "id": 3659803
+      }
+    },
+    {
+      "id": 22147147,
+      "set_number": "POTD-EN043",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyclone Blade",
+        "fr": "Lame Cyclone"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Destiny HERO\" monster. At the end of the Damage Step, if the equipped monster attacked: Target 1 Spell/Trap Card on the field; destroy that target.",
+        "fr": "Équipable uniquement à un monstre \"HÉROS de la Destinée\". S'il attaque, détruisez 1 Carte Magie ou Piège sur le Terrain à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 22147147
+      }
+    },
+    {
+      "id": 77565204,
+      "set_number": "POTD-EN044",
+      "rarity": "rare",
+      "name": {
+        "en": "Future Fusion",
+        "fr": "Fusion du Futur"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During your 1st Standby Phase after this card's activation: Show 1 Fusion Monster in your Extra Deck and send the Fusion Materials listed on it from your Main Deck to the GY. During your 2nd Standby Phase after this card's activation: Fusion Summon 1 Fusion Monster from your Extra Deck with the same name as the monster you showed, and target it with this card. When this card leaves the field, destroy that target. When that target is destroyed, destroy this card.",
+        "fr": "Durant votre 1re Standby Phase après activation de cette carte : montrez 1 Monstre Fusion dans votre Extra Deck et envoyez les Matériels Fusion listés sur celui-ci depuis votre Main Deck au Cimetière. Durant votre 2e Standby Phase après activation de cette carte : Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck du même nom que le monstre que vous avez montré, et ciblez-le avec cette carte. Lorsque cette carte quitte le Terrain, détruisez la cible. Lorsque la cible est détruite, détruisez cette carte."
+      },
+      "image": {
+        "id": 77565204
+      }
+    },
+    {
+      "id": 14772491,
+      "set_number": "POTD-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Common Soul",
+        "fr": "Âme Commune"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Select 1 face-up monster on the field. Special Summon 1 \"Neo-Spacian\" monster from your hand to the same side of the field as the selected monster. The selected monster gains ATK equal to the ATK of the monster that was Special Summoned by this effect. When this card is removed from the field, return the Special Summoned monster to its owner's hand.",
+        "fr": "Sélectionnez 1 monstre face recto sur le Terrain. Faites l'Invocation Spéciale d'1 monstre \"Néo-Spacien\" depuis votre main sur le même Terrain que le monstre sélectionné. Le monstre sélectionné gagne un montant d'ATK égal à l'ATK du monstre Invoqué par Invocation Spéciale par cet effet. Lorsque cette carte est retirée du Terrain, renvoyez le monstre Invoqué par Invocation Spéciale dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 14772491
+      }
+    },
+    {
+      "id": 42015635,
+      "set_number": "POTD-EN046",
+      "rarity": "rare",
+      "name": {
+        "en": "Neo Space",
+        "fr": "Néo-Space"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "\"Elemental HERO Neos\" and all Fusion Monsters that specifically list \"Elemental HERO Neos\" as a Fusion Material gain 500 ATK. Fusion Monsters that specifically list \"Elemental HERO Neos\" as a Fusion Material do not have to activate their effects during the End Phase that shuffle them into the Extra Deck.",
+        "fr": "\"Néos, HÉROS Élémentaire\" et tous les Monstres Fusion qui listent spécifiquement \"Néos, HÉROS Élémentaire\" comme Matériel Fusion gagnent 500 ATK. Les Monstres Fusion qui listent spécifiquement \"Néos, HÉROS Élémentaire\" comme Matériel Fusion n'ont pas à activer leurs effets durant la End Phase qui les mélange dans l'Extra Deck."
+      },
+      "image": {
+        "id": 42015635
+      }
+    },
+    {
+      "id": 80921533,
+      "set_number": "POTD-EN047",
+      "rarity": "common",
+      "name": {
+        "en": "Mausoleum of the Emperor",
+        "fr": "Mausolée de l'Empereur"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "During any Main Phase: The turn player can pay 1000 LP x the number of monsters normally needed for the Tribute Summon of a monster (max. 2000); that player Normal Summons/Sets that monster without Tributing. (This is their one Normal Summon/Set for that turn. This is not a Tribute Summon.)",
+        "fr": "Durant la Main Phase : le joueur du tour peut activer ces effets.\n●Payez 1000 LP ; immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre depuis votre main qui nécessite 1 Sacrifice, sans Sacrifier.\n●Payez 2000 LP ; immédiatement après la résolution de cet effet, Invoquez Normalement 1 monstre depuis votre main qui nécessite 2 Sacrifices, sans Sacrifier.\n(C'est son Invocation/Pose Normale pour ce tour.)"
+      },
+      "image": {
+        "id": 80921533
+      }
+    },
+    {
+      "id": 53527835,
+      "set_number": "POTD-EN048",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark City",
+        "fr": "Ville Ténébreuse"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "When a \"Destiny HERO\" monster attacks, if its ATK is lower than the ATK of the attack target, the attacking monster gains 1000 ATK during damage calculation only.",
+        "fr": "Si un monstre \"HÉROS de la Destinée\" attaque un monstre avec une ATK supérieure, le monstre attaquant gagne 1000 ATK durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 53527835
+      }
+    },
+    {
+      "id": 15294090,
+      "set_number": "POTD-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Destiny Mirage",
+        "fr": "Mirage de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a \"Destiny HERO\" monster you control is destroyed and sent to the Graveyard by an opponent's card effect: Special Summon, to your side of the field, all \"Destiny HERO\" monsters that were destroyed and sent to either Graveyard this turn.",
+        "fr": "Lorsqu'un monstre \"HÉROS de la Destinée\" que vous contrôlez est détruit et envoyé au Cimetière par un effet de carte de votre adversaire : Invoquez Spécialement tous les monstres \"HÉROS de la Destinée\" détruits et envoyés aux Cimetières ce tour sur votre Terrain."
+      },
+      "image": {
+        "id": 15294090
+      }
+    },
+    {
+      "id": 43405287,
+      "set_number": "POTD-EN050",
+      "rarity": "rare",
+      "name": {
+        "en": "D - Chain",
+        "fr": "Chaîne de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target a \"Destiny HERO\" monster you control; equip this card to that target. It gains 500 ATK. When it destroys a monster your opponent controls by battle and sends it to the Graveyard: Inflict 500 damage to your opponent.",
+        "fr": "Ciblez 1 monstre \"HÉROS de la Destinée\" que vous contrôlez ; équipez cette carte à la cible. Il gagne 500 ATK. S'il détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 43405287
+      }
+    },
+    {
+      "id": 24082387,
+      "set_number": "POTD-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "Crop Circles",
+        "fr": "Cercles Étranges"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send any number of monsters from your side of the field to the Graveyard to activate this card. Select from your Deck 1 \"Alien\" monster whose Level is equal to the total Levels of the sent monsters, and Special Summon it. If you fail to find a monster to Special Summon, you take 2000 damage.",
+        "fr": "Envoyez le nombre de votre choix de monstres depuis votre Terrain au Cimetière pour activer cette carte. Sélectionnez depuis votre Deck 1 monstre qui inclut \"Alien\" dans son nom de carte dont le Niveau est égal au total des Niveaux des monstres envoyés et Invoquez-le par Invocation Spéciale. Si vous ne trouvez pas de monstre à Invoquer par Invocation Spéciale, vous recevez 2000 points de dommages."
+      },
+      "image": {
+        "id": 24082387
+      }
+    },
+    {
+      "id": 50470982,
+      "set_number": "POTD-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "The Paths of Destiny",
+        "fr": "Les Chemins de la Destinée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Both players toss a coin once. If a player's result is Heads, they gain 2000 Life Points, and if their result is Tails, they take 2000 damage.",
+        "fr": "Chaque joueur lance une pièce une seule fois. Si le résultat d'un joueur est Pile, augmentez ses Life Points de 2000 points; si le résultat est Face, il reçoit 2000 points de dommages."
+      },
+      "image": {
+        "id": 50470982
+      }
+    },
+    {
+      "id": 96875080,
+      "set_number": "POTD-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Orbital Bombardment",
+        "fr": "Bombardement Orbital"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Send 1 \"Alien\" monster from your side of the field to the Graveyard to activate this card. Destroy 1 Spell or Trap Card on the field.",
+        "fr": "Envoyez 1 monstre qui inclut \"Alien\" dans son nom de carte depuis votre Terrain au Cimetière pour activer cette carte. Détruisez 1 Carte Magie ou Piège sur le Terrain."
+      },
+      "image": {
+        "id": 96875080
+      }
+    },
+    {
+      "id": 86742443,
+      "set_number": "POTD-EN054",
+      "rarity": "common",
+      "name": {
+        "en": "Royal Writ of Taxation",
+        "fr": "Ordre Royal de Taxation"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during your opponent's Standby Phase. Select 1 random card from your opponent's hand and look at it. Unless the selected card or a card with the same name is Normal Summoned or activated by the end of your next turn, inflict 1000 damage to your opponent. If the selected card or a card with the same name is Normal Summoned or activated by the end of your next turn, you take 1000 damage.",
+        "fr": "Vous ne pouvez activer cette carte que durant la Standby Phase de votre adversaire. Sélectionnez 1 carte au hasard de la main de votre adversaire et regardez-la. Si la carte sélectionnée ou une carte avec le même nom n'est pas Invoquée par Invocation Normale ou activée d'ici la fin de votre prochain tour, infligez 1000 points de dommages aux Life Points de votre adversaire. Si la carte sélectionnée ou une carte avec le même nom est Invoquée par Invocation Normale ou activée d'ici la fin de votre prochain tour, vous recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 86742443
+      }
+    },
+    {
+      "id": 50684552,
+      "set_number": "POTD-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Wonder Garage",
+        "fr": "Garage Miracle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When this face-down card is destroyed and sent to the Graveyard, you can Special Summon 1 Level 4 or lower Machine-Type \"roid\" monster from your hand.",
+        "fr": "Lorsque cette carte face verso est détruite et envoyée au Cimetière, vous pouvez faire l'Invocation Spéciale depuis votre main d'1 monstre de Niveau 4 ou moins de Type Machine qui inclut \"roid\" dans son nom de carte."
+      },
+      "image": {
+        "id": 50684552
+      }
+    },
+    {
+      "id": 97705809,
+      "set_number": "POTD-EN056",
+      "rarity": "rare",
+      "name": {
+        "en": "Supercharge",
+        "fr": "Super Charge"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent declares an attack while the only monsters you control are Machine-Type \"roid\" monster(s): Draw 2 cards.",
+        "fr": "Lorsque votre adversaire déclare une attaque tant que les seuls monstres que vous contrôlez sont des monstres \"roid\" de Type Machine : piochez 2 cartes."
+      },
+      "image": {
+        "id": 97705809
+      }
+    },
+    {
+      "id": 63477921,
+      "set_number": "POTD-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Cyber Summon Blaster",
+        "fr": "Cyber Canon d'Invocation"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a Machine monster(s) is Special Summoned, while this card is already face-up in your Spell & Trap Zone: Inflict 300 damage to your opponent.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres Machine sont Invoqués Spécialement, tant que cette carte est déjà face recto dans votre Zone Magie & Piège : infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 63477921
+      }
+    },
+    {
+      "id": 23869735,
+      "set_number": "POTD-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Fossil Excavation",
+        "fr": "Excavation Fossile"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by discarding 1 card, then target 1 Dinosaur-Type monster in your Graveyard; Special Summon that target. Negate the effects of that monster on the field. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en défaussant 1 carte, puis ciblez 1 monstre de Type Dinosaure dans votre Cimetière ; Invoquez Spécialement la cible. Annulez les effets du monstre sur le Terrain. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 23869735
+      }
+    },
+    {
+      "id": 16946849,
+      "set_number": "POTD-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Synthetic Seraphim",
+        "fr": "Séraphin Artificiel"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each time a Counter Trap Card is activated, immediately after it resolves, Special Summon 1 \"Synthetic Seraphim Token\" (Fairy/LIGHT/Level 1/ATK 300/DEF 300).",
+        "fr": "Chaque fois qu'une Carte Contre-Piège est activée, immédiatement après sa résolution, Invoquez Spécialement 1 \"Jeton Séraphin Artificiel\" (Elfe/LUMIÈRE/Niveau 1/ATK 300/DEF 300)."
+      },
+      "image": {
+        "id": 16946849
+      }
+    },
+    {
+      "id": 59258334,
+      "set_number": "POTD-EN060",
+      "rarity": "common",
+      "name": {
+        "en": "Brainwashing Beam",
+        "fr": "Rayon de Lavage de Cerveau"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Select 1 monster with at least 1 A-Counter on your opponent's side of the field and take control of that monster. During each of your End Phases, remove 1 A-Counter from that controlled monster. If all A-Counters are removed from that monster, or that monster is destroyed, destroy this card.",
+        "fr": "Sélectionnez 1 monstre avec au moins 1 Compteur-A sur le Terrain de votre adversaire et prenez le contrôle de ce monstre. Durant chacune de vos End Phases, retirez 1 Compteur-A de ce monstre contrôlé. Si tous les Compteurs-A sont retirés de ce monstre ou si ce monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 59258334
+      }
+    }
+  ]
+}
