@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MOV",
+  "name": {
+    "en": "Movie Pack"
+  },
+  "release_date": "2004-08-13",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 4,
+  "cards": "ygocraft:cards/mov.json",
+  "boosters": [
+    "ygocraft:mov_special"
+  ],
+  "cover_card": 53347303
+}

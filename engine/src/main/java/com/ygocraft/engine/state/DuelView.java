@@ -49,6 +49,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String DESTROYED_ON = "destroyed_on";
         /** Battle Phase : ce monstre peut attaquer directement MAINTENANT alors que l'adversaire contrôle des monstres. */
         public static final String DIRECT_ATTACK = "direct_attack";
+        /** Battle Phase : ce monstre en Défense peut attaquer MAINTENANT un monstre adverse (Total Defense Shogun). */
+        public static final String ATTACKS_IN_DEFENSE = "attacks_in_defense";
         /** Main du joueur : ce monstre peut être Invoqué Normalement sans Sacrifice ce tour (Ancient Gear Factory). */
         public static final String NO_TRIBUTE = "no_tribute";
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */

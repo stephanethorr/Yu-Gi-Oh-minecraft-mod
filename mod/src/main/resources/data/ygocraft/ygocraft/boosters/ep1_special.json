@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Exclusive Pack"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "EP1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 7,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 87997872,
+  "image_url": "https://images.ygoprodeck.com/images/sets/EP1.jpg"
+}

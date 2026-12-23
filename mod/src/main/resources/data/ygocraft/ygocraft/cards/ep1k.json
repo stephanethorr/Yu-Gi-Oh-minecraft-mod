@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "EP1K",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 42664989,
+      "set_number": "EP1-EN000",
+      "rarity": "common",
+      "name": {
+        "en": "Card of Sanctity",
+        "fr": "Carte d'Inviolabilité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish all other cards you control and in your hand (min. 1 from each); draw until you have 2 cards in your hand.",
+        "fr": "Bannissez toutes les autres cartes que vous contrôlez et dans votre main (min. 1 de chaque) ; piochez jusqu'à avoir 2 cartes dans votre main."
+      },
+      "image": {
+        "id": 42664989
+      }
+    }
+  ]
+}

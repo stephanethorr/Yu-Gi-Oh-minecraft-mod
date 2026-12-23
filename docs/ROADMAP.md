@@ -12,8 +12,8 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 23. [ ] **Produits spéciaux (consigne du propriétaire, 2026-12-22 ; AVANT la case 24o)** : decks de démarrage et de
         structure, packs de tournoi, promos, boîtes… tout ce qui n'est pas une extension classique. Liste complète dans
-        l'ordre de sortie : `docs/worklists/produits_speciaux.md` (67 produits jusqu'à CRV, 253 cartes manquantes).
-        - [ ] 23b : rattrapage dans l'ordre chronologique (SDK et SDY faits ; suite : `produits_speciaux.md`), mêmes exigences qu'une extension
+        l'ordre de sortie : `docs/worklists/produits_speciaux.md` (27 produits restants jusqu'à CRV, 40 cartes manquantes).
+        - [ ] 23b : rattrapage dans l'ordre chronologique (fait jusqu'aux Collectible Tins 2004 ; prochain : Dark Beginning 1, 2004-10-12), mêmes exigences qu'une extension
           (scripts, `ScriptCoverageTest`, audit, bots).
         - [ ] 23c : ensuite, ordre chronologique unique : un produit spécial sorti entre deux extensions se fait entre
           les deux (compléter la liste avec les produits sortis après CRV avant de continuer en 24q).
@@ -49,6 +49,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-23 : produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1) : 21 cartes nouvelles ; `tools/local-test.sh --parallel` ; suite : DB1, DBT, JMP suédois, TP5, CMC…
 - 2026-12-22 : fusionnés sur `main` : produits spéciaux (onglet « Spéciales », SDK, SDY), fidélité lots F à I, EEN (55/55), SOI (60/60) ; suite : produits spéciaux, dans l'ordre chronologique, avant EOJ.
 - 2026-12-22 : consigne du propriétaire : produits spéciaux (case 23, avant EEN) ; `banlist.ban_rules` (bannissement par type, attribut, ATK/DEF/Niveau…, exemples dans `server.default.json`).
 - 2026-12-17 : consigne du propriétaire : plus aucune extension tant qu'une carte importée n'a pas de script ; `CardData.needsScript` remet les Fusions à effet dans la worklist et les tests de couverture ; 20 Fusions scriptées (canons X-Y-Z par bannissement via `contactFusion`, Dark Paladin, TER, Reaper, Robos…) ; `NEGATE_FLIP_MONSTERS` sur monstre.
@@ -58,4 +59,3 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - 2026-12-17 : CI b186446 verte ; CRV lot C (Power Bond, Miracle Fusion, Dragon's Mirror, Fusion Recovery, Wroughtweiler, Bubble Shuffle, Transcendent Wings, Winged Kuriboh LV10, Spark Blaster) : 29/52 ; primitives `fusionSummonBanishingFromFieldOrGraveyard`, `Targeting.oneEach`, `CrvScriptsC.fuse`.
 - 2026-12-17 : CI cbb6bce verte ; fidelity/travail fusionnée (CI e39d74f verte) ; CRV lot B (Spiritual Arts ×4, Rising Energy, Cybernetic Magician, Shien's Spy, A Rival Appears!, Conscription) : 20/52 ; primitive `ctx.giveControlUntilEndOfTurn`.
 - 2026-12-17 : CI c2a3613 (tests) verte ; CRV lot A (main vide, Cyber Dragon, Archfiend, System Down, Des Croaking…) : 11/52 sur primitives existantes, fuzz CRV.
-- 2026-12-17 : CI 0bfc199 verte (TLM close, case 24m supprimée) ; CRV importée et câblée (`tools/wire-set.sh`), 52 cartes classées en 5 lots.

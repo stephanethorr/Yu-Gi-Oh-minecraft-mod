@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "EP1",
+  "name": {
+    "en": "Exclusive Pack"
+  },
+  "release_date": "2004-07-25",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 8,
+  "cards": "ygocraft:cards/ep1.json",
+  "boosters": [
+    "ygocraft:ep1_special"
+  ],
+  "cover_card": 87997872
+}

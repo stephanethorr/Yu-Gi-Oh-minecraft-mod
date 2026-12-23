@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "set": "CT1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 75372290,
+      "set_number": "CT1-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Total Defense Shogun",
+        "fr": "Shogun Défense Totale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1550,
+      "def": 2500,
+      "text": {
+        "en": "This card is changed to Defense Position when it is Normal Summoned or Flip Summoned successfully. This card can attack while it is in Defense Position. If this card attacks while in Defense Position, apply the ATK of this card for damage calculation.",
+        "fr": "Si cette carte est Invoquée avec succès par Invocation Normale ou par Invocation Flip, elle est changée en Position de Défense. Cette carte peut attaquer lorsque elle est en Position de Défense. Si cette carte attaque en Position de Défense, appliquez son ATK pour le calcul des dommages."
+      },
+      "image": {
+        "id": 75372290
+      }
+    },
+    {
+      "id": 39507162,
+      "set_number": "CT1-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blade Knight",
+        "fr": "Chevalier Épée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "Gains 400 ATK while you have 1 or less cards in your hand. If you control no other monsters, the effects of Flip monsters destroyed by battle with this card are negated.",
+        "fr": "Gagne 400 ATK tant que vous avez max. 1 carte dans votre main. Si vous ne contrôlez aucun autre monstre, les effets des monstres Flip détruits au combat avec cette carte sont annulés."
+      },
+      "image": {
+        "id": 39507162
+      }
+    },
+    {
+      "id": 10375182,
+      "set_number": "CT1-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Command Knight",
+        "fr": "Chevalier Commandeur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1900,
+      "text": {
+        "en": "All Warrior monsters you control gain 400 ATK. If you control another monster, monsters your opponent controls cannot target this card for attacks.",
+        "fr": "Tous les monstres Guerrier que vous contrôlez gagnent 400 ATK. Si vous contrôlez un autre monstre, les monstres contrôlés par votre adversaire ne peuvent pas cibler cette carte avec une attaque."
+      },
+      "image": {
+        "id": 10375182
+      }
+    },
+    {
+      "id": 16589042,
+      "set_number": "CT1-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Swift Gaia the Fierce Knight",
+        "fr": "Gaïa le Chevalier Implacable Rapide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2300,
+      "def": 2100,
+      "text": {
+        "en": "If this is the only card in your hand, you can Normal Summon it without Tributing.",
+        "fr": "Si c'est la seule carte dans votre main, vous pouvez Invoquer Normalement cette carte sans Sacrifices."
+      },
+      "image": {
+        "id": 16589042
+      }
+    },
+    {
+      "id": 91512835,
+      "set_number": "CT1-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Insect Queen",
+        "fr": "Reine Insecte"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 7,
+      "atk": 2200,
+      "def": 2400,
+      "text": {
+        "en": "This card gains 200 ATK for each Insect monster on the field. Cannot declare an attack unless you Tribute 1 monster. Once per turn, during the End Phase, if this card destroyed an opponent's monster by battle this turn: Special Summon 1 \"Insect Monster Token\" (Insect/EARTH/Level 1/ATK 100/DEF 100) in Attack Position.",
+        "fr": "Cette carte gagne 200 ATK pour chaque monstre Insecte sur le Terrain. Ne peut pas déclarer d'attaque sauf si vous Sacrifiez 1 monstre. Une fois par tour, durant la End Phase, si cette carte a détruit un monstre de l'adversaire au combat ce tour : Invoquez Spécialement 1 \"Jeton Monstre Insecte\" (Insecte/TERRE/Niveau 1/ATK 100/DEF 100) en Position d'Attaque."
+      },
+      "image": {
+        "id": 91512835
+      }
+    },
+    {
+      "id": 52077741,
+      "set_number": "CT1-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Obnoxious Celtic Guard",
+        "fr": "Guardien Celtique Recyclé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be destroyed by battle with a monster that has 1900 or more ATK.",
+        "fr": "Non destructible au combat avec un monstre qui a min. 1900 ATK."
+      },
+      "image": {
+        "id": 52077741
+      }
+    }
+  ]
+}

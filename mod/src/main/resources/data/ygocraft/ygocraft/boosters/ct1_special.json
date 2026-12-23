@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2004"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 75372290
+}

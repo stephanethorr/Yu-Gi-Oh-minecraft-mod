@@ -595,7 +595,7 @@ public final class EffectParts {
         CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET,
         /** les effets activés par l'adversaire sont annulés à leur résolution tant que le filtre, testé sur la carte source, est vrai (Cyber Blader) */
         NEGATE_OPPONENT_ACTIVATIONS,
-        /** le monstre concerné peut attaquer en Défense face recto, seulement si l'adversaire n'a aucun monstre (Rampart Blaster) */
+        /** le monstre concerné peut attaquer en Défense face recto, avec son ATK (Rampart Blaster, Total Defense Shogun) */
         CAN_ATTACK_IN_DEFENSE,
         /** règle propre : Invocation / Pose Normale seulement en défaussant le reste de la main (1+) et en Sacrifiant 1 monstre de 2000+ ATK (Infernal Incinerator) */
         NORMAL_SUMMON_DISCARDS_HAND,
@@ -613,6 +613,14 @@ public final class EffectParts {
         NEGATES_NEXT_ATTACK,
         /** ce monstre de la main, s'il est Invoqué Normalement, l'est sans Sacrifice ; seulement via restrictThisTurn (Ancient Gear Factory) */
         NORMAL_SUMMONED_WITHOUT_TRIBUTES,
+        /** règle de la carte elle-même : si le filtre est vrai, son Invocation Normale (pas sa Pose) peut se faire sans Sacrifice (Swift Gaia) */
+        MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF,
+        /** règle de la carte elle-même : ni Posée, ni Invoquée sans Sacrifier exactement 3 de vos monstres du filtre (Ulevo, Meteo the Matchless) */
+        MUST_TRIBUTE_THREE,
+        /** règle de la carte elle-même : ni Invoquée Normalement ni Posée, mais Invocable Spécialement par n'importe quel effet (Rare Metal Dragon) */
+        FREELY_SPECIAL_SUMMONABLE,
+        /** règle de la carte elle-même : ses déclencheurs s'activent aussi depuis le Deck (Theinen the Great Sphinx) ; filtre non utilisé */
+        TRIGGERS_FROM_DECK,
         /** aucun joueur ne peut activer de Carte Magie / Piège en réponse à l'activation d'un effet de cette carte (Uria) ; filtre non utilisé */
         NO_CARD_ACTIVATIONS_IN_RESPONSE
     }
@@ -647,8 +655,12 @@ public final class EffectParts {
         }
     }
 
-    /** Coût d'attaque d'une carte (« This card requires a cost of … to attack ») : payé à la déclaration, sans chaîne. */
-    public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
+    /**
+     * Coût d'attaque d'une carte (« This card requires a cost of … to attack ») : payé à la déclaration, sans chaîne.
+     * {@code choices} (null = aucun choix) : cartes parmi lesquelles le joueur en choisit 1, lue par {@code pay} avec {@code target(0)}.
+     */
+    public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay,
+                             java.util.function.Function<EffectContext, List<CardInstance>> choices) {}
 
     /**
      * Taxe d'attaque d'une carte face recto sur le Terrain : {@code affected} est testé avec le contrôleur de cette carte ;
@@ -747,7 +759,20 @@ public final class EffectParts {
      */
     public record SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                   int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
-                                  List<CardFilter> banishEach, boolean banishMore, boolean sends, boolean attackOnly) {
+                                  List<CardFilter> banishEach, boolean banishMore, boolean sends, boolean attackOnly, int lpCost) {
+        /** Sans coût en LP. */
+        public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
+                               int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
+                               List<CardFilter> banishEach, boolean banishMore, boolean sends, boolean attackOnly) {
+            this(materials, alsoNormalSummonable, banishCount, banishFilter, selectsMaterials, toOpponentField, banishEach, banishMore, sends, attackOnly, 0);
+        }
+
+        /** « You can pay N LP to Special Summon this card (from your hand) when … », sans matériel (Andro Sphinx). */
+        public static SummonProcedure payingLp(int lp, Condition condition) {
+            return new SummonProcedure((ctx, mats) -> mats.isEmpty() && condition.and(ctx2 -> ctx2.state().player(ctx2.controller()).lifePoints() > lp).test(ctx),
+                    true, 0, null, false, false, List.of(), false, false, false, lp);
+        }
+
         public SummonProcedure(java.util.function.BiPredicate<EffectContext, List<CardInstance>> materials, boolean alsoNormalSummonable,
                                int banishCount, CardFilter banishFilter, boolean selectsMaterials, boolean toOpponentField,
                                List<CardFilter> banishEach, boolean banishMore) {

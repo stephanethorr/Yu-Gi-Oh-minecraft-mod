@@ -1134,3 +1134,19 @@ control ».
 
 - **Goblin Fan** (TFK) : le monstre retourné est détruit, mais son effet FLIP se déclenche encore. **Metalmorph** : Black Metal Dragon / Metalzoa sortent du Deck par un effet activé (avec Chaîne), pas par une procédure.
 - **Dark Sage** (DOD) : Invocable tout le tour après un Time Wizard réussi, et non « immédiatement après ».
+
+### Produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1)
+
+`engine/.../cards/special/SpecialScriptsJ.java`, tests `SpecialBatchJTest`.
+
+| Mécanique | Cartes |
+|---|---|
+| Attaque en sacrifiant un monstre choisi (`attackTribute`) | Insect Queen |
+| Invocation depuis la main en payant des LP (`handSpecialSummonPaying`) | Andro Sphinx, Sphinx Teleia |
+| Trois Sacrifices obligatoires (`MUST_TRIBUTE_THREE`) | Ulevo, Meteo the Matchless |
+| Invocation Normale sans Sacrifice sous condition, propre à la carte (`MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF`) | Swift Gaia the Fierce Knight |
+| Déclencheur depuis le Deck (`TRIGGERS_FROM_DECK`) | Theinen the Great Sphinx |
+| Invocable Spécialement par une autre carte malgré sa procédure (`FREELY_SPECIAL_SUMMONABLE`) | Rare Metal Dragon |
+| Attaque en Défense, monstres compris (`CAN_ATTACK_IN_DEFENSE`, marqueur `attacks_in_defense`) | Total Defense Shogun |
+
+- **Ulevo, Meteo the Matchless** : « gagne le Match » = gagne le duel (le mod n'a pas de Match).

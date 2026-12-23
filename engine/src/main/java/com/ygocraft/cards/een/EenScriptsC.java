@@ -157,7 +157,7 @@ final class EenScriptsC {
         // Elemental HERO Rampart Blaster — This card can attack while in face-up Defense Position, but only if your opponent
         // controls no monsters, and if it does, this card's ATK is halved during damage calculation only.
         r.register(new SimpleScript(47737087L, List.of(fusionOnly(),
-                continuous("rampart", RestrictionKind.CAN_ATTACK_IN_DEFENSE, Filters.self()),
+                continuous("rampart", RestrictionKind.CAN_ATTACK_IN_DEFENSE, (ctx, c) -> c == ctx.source() && opponentMonsters(ctx) == 0),
                 continuous("rampart_half", RestrictionKind.HALVE_ATK, (ctx, c) -> c == ctx.source() && ctx.attacker() == c
                         && c.position().isDefense() && ctx.state().damageTiming() == DamageStepTiming.CALCULATION))));
 

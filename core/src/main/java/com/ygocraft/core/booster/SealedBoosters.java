@@ -80,7 +80,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:pck_special", "Yu-Gi-Oh! Power of Chaos: Kaiba the Revenge promotional cards"),
             new Bundled("ygocraft:em1_special", "Yu-Gi-Oh! Trading Card Game Tour 2004 promotional card"),
             new Bundled("ygocraft:pcj_special", "Yu-Gi-Oh! Power of Chaos: Joey the Passion promotional cards"),
-            new Bundled("ygocraft:rod_special", "Yu-Gi-Oh! Reshef of Destruction promotional cards"));
+            new Bundled("ygocraft:rod_special", "Yu-Gi-Oh! Reshef of Destruction promotional cards"),
+            new Bundled("ygocraft:ep1k_special", "Kids WB Duel of Destiny promotional card"),
+            new Bundled("ygocraft:ep1_special", "Exclusive Pack"),
+            new Bundled("ygocraft:wcs_special", "Yu-Gi-Oh! World Championship 2004 prize cards"),
+            new Bundled("ygocraft:mov_special", "Movie Pack"),
+            new Bundled("ygocraft:ct1_special", "Collectible Tins 2004"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

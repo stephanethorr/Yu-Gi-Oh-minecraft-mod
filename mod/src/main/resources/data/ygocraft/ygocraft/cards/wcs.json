@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "WCS",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 501000000,
+      "set_number": "WCS-EN401",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ulevo",
+        "fr": "Ulevo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "winged_beast",
+      "level": 10,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card must be Tribute Summoned by offering 3 Winged Beast-Type monsters on your side of the field as Tributes. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Offrez 3 monstres de type Bête Ailée de votre Terrain en Sacrifice pour faire une Invocation Sacrifice de cette carte. Si le contrôleur de cette carte attaque avec celle-ci et réduit les Life Points de son adversaire à 0, il gagne le Match.\n"
+      },
+      "image": {
+        "id": 501000000
+      }
+    },
+    {
+      "id": 501000001,
+      "set_number": "WCS-EN402",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Meteo the Matchless",
+        "fr": "Meteo l'Invincible"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 8,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card must be Tribute Summoned by offering 3 Beast-Warrior-Type monsters on your side of the field as Tributes. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Offrez 3 monstres de type Bête-Guerrier de votre Terrain en Sacrifice pour faire une Invocation Sacrifice de cette carte. Si le contrôleur de cette carte attaque avec celle-ci et réduit les Life Points de son adversaire à 0, il gagne le Match.\n"
+      },
+      "image": {
+        "id": 501000001
+      }
+    },
+    {
+      "id": 76232340,
+      "set_number": "WCS-EN403",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Sengenjin",
+        "fr": "Sengenjin"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 8,
+      "atk": 2750,
+      "def": 2500,
+      "text": {
+        "en": "An unstoppable savage that carries Millennium Items.",
+        "fr": "Un sauvage incontrôlable qui transporte des objets millénaires."
+      },
+      "image": {
+        "id": 76232340
+      }
+    }
+  ]
+}

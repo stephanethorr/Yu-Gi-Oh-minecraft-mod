@@ -76,6 +76,11 @@ public final class ClientCardData {
         return englishText(id).contains("by Tributing 3 monsters");
     }
 
+    /** Ulevo, Meteo the Matchless : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
+    public static synchronized boolean mustTributeThree(long id) {
+        return englishText(id).contains("must be Tribute Summoned by offering 3");
+    }
+
     /** Attribut des monstres pour lesquels cette carte vaut 2 Sacrifices (Double Coston, Whirlwind Prodigy…), ou null (le serveur le revérifie). */
     public static synchronized String doubleTributeFor(long id) {
         var m = java.util.regex.Pattern.compile("Tribute Summon(?:ing| of) an? (\\w+) monster").matcher(englishText(id));
@@ -111,6 +116,7 @@ public final class ClientCardData {
     public static synchronized boolean selfSpecialFromHand(long id) {
         String en = englishText(id);
         return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
+                || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
                 || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
     }
@@ -184,12 +190,18 @@ public final class ClientCardData {
              "race":"","level":0,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Physical Double\\".","fr":"Invoqué Spécialement par l'effet de la carte « Clone Éphémère »."}}""";
 
+    private static final String INSECT_TOKEN = """
+            {"id":91512836,"name":{"en":"Insect Monster Token","fr":"Jeton Monstre Insecte"},"kind":"monster","frame":"normal","attribute":"EARTH",
+             "race":"insect","level":1,"atk":100,"def":100,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Insect Queen\\".","fr":"Invoqué Spécialement par l'effet de la carte « Reine Insecte »."}}""";
+
     private static void load() {
         raw = new HashMap<>();
         raw.put(21770261L, com.google.gson.JsonParser.parseString(SLIME_TOKEN).getAsJsonObject());
         raw.put(12965762L, com.google.gson.JsonParser.parseString(WICKED_PLANT_TOKEN).getAsJsonObject());
         raw.put(69890968L, com.google.gson.JsonParser.parseString(PHANTASM_TOKEN).getAsJsonObject());
         raw.put(93224849L, com.google.gson.JsonParser.parseString(MARTYR_TOKEN).getAsJsonObject());
+        raw.put(91512836L, com.google.gson.JsonParser.parseString(INSECT_TOKEN).getAsJsonObject());
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))

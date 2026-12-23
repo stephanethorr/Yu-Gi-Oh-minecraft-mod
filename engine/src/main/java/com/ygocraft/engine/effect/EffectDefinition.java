@@ -193,7 +193,16 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
 
         /** Coût à payer pour que CETTE carte déclare une attaque (ex. Dark Elf : 1000 LP), payé à la déclaration. */
         public Builder attackCost(EffectParts.Condition canPay, java.util.function.Consumer<EffectContext> pay) {
-            this.attackCost = new EffectParts.AttackCost(canPay, pay); return this;
+            this.attackCost = new EffectParts.AttackCost(canPay, pay, null); return this;
+        }
+
+        /** « Cannot declare an attack unless you Tribute 1 monster » : un autre monstre au choix, Sacrifié à la déclaration (Insect Queen). */
+        public Builder attackTribute() {
+            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> others = ctx ->
+                    ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m != ctx.source() && ctx.canBeTributed(m)).toList();
+            this.attackCost = new EffectParts.AttackCost(ctx -> ctx.tributesAllowed() && !others.apply(ctx).isEmpty(),
+                    ctx -> ctx.tribute(ctx.target(0)), others);
+            return this;
         }
 
         /** « Cannot be Normal Summoned/Set » ; Invocation Spéciale depuis la main par sacrifice si {@code materials} != null. */
@@ -233,6 +242,10 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = new EffectParts.SummonProcedure((ctx, mats) -> mats.isEmpty() && condition.test(ctx), true, 0, null, false, false,
                     java.util.List.of(), false, false, true);
             return this;
+        }
+        /** Comme {@link #handSpecialSummon} sans matériel, en payant {@code lp} LP (Andro Sphinx). */
+        public Builder handSpecialSummonPaying(int lp, EffectParts.Condition condition) {
+            this.summonProcedure = EffectParts.SummonProcedure.payingLp(lp, condition); return this;
         }
         public Builder banishingAtLeastProcedure(int min, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishingAtLeast(min, filter); return this;

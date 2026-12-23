@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CT1",
+  "name": {
+    "en": "Collectible Tins 2004"
+  },
+  "release_date": "2004-09-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 6,
+  "cards": "ygocraft:cards/ct1.json",
+  "boosters": [
+    "ygocraft:ct1_special"
+  ],
+  "cover_card": 75372290
+}

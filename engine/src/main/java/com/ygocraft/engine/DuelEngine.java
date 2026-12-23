@@ -347,6 +347,11 @@ public final class DuelEngine {
         if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
         if (!set && uniqueCopyControlled(c, player)) return E_INVALID_CARD;       // Gravekeeper's Chief
         if (!set && warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;         // Rivalry of Warlords
+        if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE)) {      // Ulevo, Meteo the Matchless
+            if (set) return E_SUMMON_FORBIDDEN;
+            if (tributeUids.size() != 3 || !tributeUids.stream().allMatch(t -> state.card(t) != null && ownRuleAllows(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE, state.card(t))))
+                return E_TRIBUTES;
+        }
         int required = tributesNeeded(c, tributeUids, set);
         boolean castle = !set && required > 0 && tributeUids.size() == 1 && tributedInstead(state.card(tributeUids.getFirst()), c, player);
         // Infernal Incinerator : 1 Sacrifice de 2000+ ATK et tout le reste de la main (au moins 1 carte) défaussé
@@ -379,6 +384,7 @@ public final class DuelEngine {
     /** Sacrifices que cette Invocation demande, avec ceux que le joueur propose (certains monstres en acceptent plus, moins ou aucun). */
     private int tributesNeeded(CardInstance c, List<Integer> tributeUids, boolean set) {
         int required = SummonRules.tributesRequired(effectiveLevel(c));
+        if (hasOwnRule(c, EffectParts.RestrictionKind.MUST_TRIBUTE_THREE)) return 3;
         if (required == 0) return 0;
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
         if (required == 2 && tributeUids.size() == 3 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
@@ -388,7 +394,16 @@ public final class DuelEngine {
         // Fusilier Dragon : Invocation / Pose sans Sacrifice permise (le script lit le compteur NO_TRIBUTE_KEY)
         if (tributeUids.isEmpty() && hasOwnRule(c, EffectParts.RestrictionKind.MAY_SUMMON_WITHOUT_TRIBUTES)) required = 0;
         if (!set && restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)) required = 0;   // Ancient Gear Factory
+        if (!set && tributeUids.isEmpty() && ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c)) required = 0;                     // Swift Gaia
         return required;
+    }
+
+    /** Règle propre {@code kind} de {@code c} dont le filtre accepte {@code tested}. */
+    private boolean ownRuleAllows(CardInstance c, EffectParts.RestrictionKind kind, CardInstance tested) {
+        for (EffectDefinition e : effectsOf(c))
+            if (e.restriction() != null && e.restriction().kind() == kind
+                    && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), tested)) return true;
+        return false;
     }
 
     /** Invocation Normale / Pose déjà vérifiée par {@link #normalSummonError}. */
@@ -713,6 +728,7 @@ public final class DuelEngine {
         // Lava Golem placé chez l'adversaire : Kaiser Colosseum ne limite que l'adversaire de son contrôleur (EDOPro)
         int zone = side == player ? state.player(side).freeMonsterZone() : state.player(side).freeMonsterZoneUncapped();
         if (zone < 0) return E_NO_ZONE;
+        if (proc.lpCost() > 0) new Ctx(m, player, List.of()).paying().payLifePoints(proc.lpCost());   // Andro Sphinx
         placeProcedureMonster(m, zone, side, SummonType.SPECIAL);
         if (nsLock) state.player(player).setNormalSummonUsed(true);          // Lava Golem : plus d'Invocation Normale ce tour
         if (proc.selectsMaterials() && !mats.isEmpty())                       // Gradius' Option : lien vers le monstre choisi
@@ -1553,6 +1569,12 @@ public final class DuelEngine {
             pendingForcedAttacker = -1;
             return declareAttack(player, atk, uids.getFirst());
         }
+        if (pendingAttackCost != null) {                      // monstre Sacrifié pour attaquer (Insect Queen)
+            int[] pa = pendingAttackCost;
+            pendingAttackCost = null;
+            attackCostChoice = uids.getFirst();
+            return declareAttack(pa[1], pa[0], pa[2]);
+        }
         if (pendingPatrician != null) {                       // cible choisie par le joueur de Patrician of Darkness
             int[] pa = pendingPatrician;
             int target = uids.getFirst();
@@ -1810,6 +1832,13 @@ public final class DuelEngine {
         if (illegal != null) return illegal;
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         List<Object[]> taxes = attackTaxes(atk);                             // Toll, Gravekeeper's Servant…
+        List<CardInstance> costChoices = replay ? List.of() : attackCostChoices(atk, player);
+        if (costChoices.size() > 1 && costChoices.stream().noneMatch(c -> c.uid == attackCostChoice)) {   // Insect Queen
+            pendingAttackCost = new int[]{attackerUid, player, targetUid};
+            pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.tribute", costChoices.stream().map(c -> c.uid).toList(),
+                    costChoices.stream().map(c -> c.data.id()).toList(), 1, 1);
+            return null;
+        }
         // Patrician of Darkness : l'adversaire choisit la cible parmi les monstres attaquables, et d'abord s'il y a une
         // attaque directe quand elle est possible (EDOPro : SelectEffectYesNo de l'adversaire) ; avant tout paiement
         if (!replay && pendingPatrician == null) {
@@ -1828,7 +1857,9 @@ public final class DuelEngine {
             battleAttackers.add(atk.uid);
             if (targetUid != Action.DeclareAttack.DIRECT) attackedTargets.computeIfAbsent(atk.uid, k -> new HashSet<>()).add(targetUid);
             for (EffectDefinition ef : effectsOf(atk))
-                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, List.of()).paying());
+                if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, costChoices.size() < 2 ? costChoices
+                        : List.of(state.card(attackCostChoice))).paying());
+            attackCostChoice = -1;
             for (Object[] t : taxes) ((EffectParts.AttackTax) t[1]).pay().accept(new Ctx((CardInstance) t[0], player, List.of()).paying());
         }
         if (replay && reflectAttack == attackSerial) reflectAttack++;    // attaque rejouée : Dimension Wall s'applique encore
@@ -1851,13 +1882,22 @@ public final class DuelEngine {
         return null;
     }
 
+    private int[] pendingAttackCost;                                        // {attaquant, joueur, cible} : carte du coût d'attaque demandée
+    private int attackCostChoice = -1;                                      // … son uid, jusqu'au paiement
+
+    /** Cartes entre lesquelles choisir pour payer l'attaque de {@code atk} (vide : coût sans choix, ou aucun coût). */
+    private List<CardInstance> attackCostChoices(CardInstance atk, int player) {
+        for (EffectDefinition ef : effectsOf(atk))
+            if (ef.attackCost() != null && ef.attackCost().choices() != null) return ef.attackCost().choices().apply(new Ctx(atk, player, List.of()));
+        return List.of();
+    }
+
     private CardInstance nextAttackNegatedBy;                               // Hero Barrier : la prochaine attaque de ce tour est annulée
     private int nextAttackNegatedOn = -1;
 
-    /** En Attaque ou, pour Rampart Blaster, en Défense face recto quand l'adversaire n'a aucun monstre. */
+    /** En Attaque ou, pour Rampart Blaster et Total Defense Shogun, en Défense face recto. */
     private boolean inAttackingPosition(CardInstance c) {
         return c.position() == BattlePosition.FACE_UP_ATTACK || c.position() == BattlePosition.FACE_UP_DEFENSE
-                && state.player(DuelState.opponentOf(c.controller())).monsters().isEmpty()
                 && restricted(c, EffectParts.RestrictionKind.CAN_ATTACK_IN_DEFENSE);
     }
 
@@ -1913,6 +1953,14 @@ public final class DuelEngine {
         for (Object[] t : attackTaxes(atk))
             if (!((EffectParts.AttackTax) t[1]).canPay().test(new Ctx((CardInstance) t[0], player, List.of()))) return E_CANNOT_ATTACK;
         return null;
+    }
+
+    /** En Défense, ce monstre peut attaquer maintenant un monstre adverse (Total Defense Shogun ; bouton de l'UI). */
+    private boolean canAttackMonstersInDefense(CardInstance c) {
+        return state.phase() == Phase.BATTLE && state.battleStep() == BattleStep.BATTLE && pendingAttack == null
+                && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == state.turnPlayer() && c.position().isDefense() && inAttackingPosition(c)
+                && (c.attacksThisTurn() < attacksAllowed(c) || c.uid == replayAttacker)
+                && state.player(DuelState.opponentOf(c.controller())).monsters().stream().anyMatch(m -> attackError(c.controller(), c, m.uid) == null);
     }
 
     /** L'adversaire a des monstres, mais ce monstre peut quand même attaquer directement maintenant (bouton de l'UI). */
@@ -2395,7 +2443,8 @@ public final class DuelEngine {
         Set<Integer> justToDeck = new HashSet<>();                     // Serpentine Princess : renvoyée dans le Deck
         for (DuelEvent ev : happened) if (ev instanceof DuelEvent.CardMoved m && m.to() == ZoneType.DECK) justToDeck.add(m.uid());
         for (CardInstance c : state.allCards()) {
-            if (c.zone() == ZoneType.DECK && !justToDeck.contains(c.uid)) continue;
+            if (c.zone() == ZoneType.DECK && !justToDeck.contains(c.uid)
+                    && !hasOwnRule(c, EffectParts.RestrictionKind.TRIGGERS_FROM_DECK)) continue;                  // Theinen
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.type() != EffectType.TRIGGER || e.triggerWhen() == null) continue;
                 if (queued.contains(c.uid + ":" + e.key())) continue;
@@ -3886,9 +3935,12 @@ public final class DuelEngine {
                 for (CardInstance h : state.player(viewer).hand())
                     if (((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], viewer, List.of()), h))
                         out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
+        if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())   // Swift Gaia : idem (un spectateur n’a pas de main)
+            if (ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
+            if (canAttackMonstersInDefense(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.ATTACKS_IN_DEFENSE, 1));
             if (canDeclareDirectAttack(c)) out.add(new DuelView.Marker(c.uid, DuelView.Marker.DIRECT_ATTACK, 1));
             Integer left = lingering.get(c.uid);
             if (left != null) out.add(new DuelView.Marker(c.uid, DuelView.Marker.TURNS_LEFT, left % SCRIPT_HELD));
@@ -5694,7 +5746,7 @@ public final class DuelEngine {
         @Override public boolean canBeSpecialSummoned(CardInstance c, BattlePosition pos) {
             // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
-                    || cannotNormalSummon(c.data)));
+                    || cannotNormalSummon(c.data) && !hasOwnRule(c, EffectParts.RestrictionKind.FREELY_SPECIAL_SUMMONABLE)));
             if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
             if (c.data.isMonster() && !specialSummonConditionMet(c, controller)) return false;     // Guardians
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "EP1K",
+  "name": {
+    "en": "Kids WB Duel of Destiny promotional card"
+  },
+  "release_date": "2004-05-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ep1k.json",
+  "boosters": [
+    "ygocraft:ep1k_special"
+  ],
+  "cover_card": 42664989
+}

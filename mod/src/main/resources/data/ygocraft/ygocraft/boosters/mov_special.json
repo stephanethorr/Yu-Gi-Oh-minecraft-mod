@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Movie Pack"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "MOV"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26,
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 53347303
+}

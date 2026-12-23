@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "set": "EP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 87997872,
+      "set_number": "EP1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Theinen the Great Sphinx",
+        "fr": "Theinen le Grand Sphinx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 10,
+      "atk": 3500,
+      "def": 3000,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by paying 500 Life Points when both \"Andro Sphinx\" and \"Sphinx Teleia\" on your side of the field are destroyed at the same time; then you can Special Summon this monster from your hand or Deck. When this card is Special Summoned, by paying 500 Life Points, increase the ATK of this card by 3000 points until the end of the End Phase.",
+        "fr": "Cette carte ne peut ni être Invoquée par Invocation Normale ni être Posée. Cette carte ne peut pas être Invoquée par Invocation Spéciale excepté en payant 500 Life Points lorsque \"Andro Sphinx\" et \"Sphinx Teleia\" sont sur votre Terrain et sont détruits au même moment. Dans ce cas vous pouvez faire l'Invocation Spéciale de ce monstre de votre main ou de votre Deck. Lorsque vous avez fait l'Invocation Spéciale de cette carte avec succès, payez 500 Life Points pour augmenter l'ATK de cette carte de 3000 points jusqu'à la fin de la End Phase."
+      },
+      "image": {
+        "id": 87997872
+      }
+    },
+    {
+      "id": 15013468,
+      "set_number": "EP1-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Andro Sphinx",
+        "fr": "Andro Sphinx"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 10,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "You can pay 500 Life Points to Special Summon this card when \"Pyramid of Light\" is on the field. This card cannot attack during the turn that it is Normal Summoned or Special Summoned. This card cannot be Special Summoned from the Graveyard. If this card destroys a Defense Position monster as a result of battle, inflict damage to your opponent's Life Points equal to half of the ATK of the destroyed monster.",
+        "fr": "Lorsque \"Pyramide de Lumière\" est face recto sur le Terrain, vous pouvez payer 500 Life Points pour faire L'Invocation Spéciale de cette carte. Cette carte ne peut être attaquée durant le tour où elle a été Invoquée par Invocation Normale ou Spéciale. Cette carte ne peut pas être Invoquée par Invocation Spéciale de votre Cimetière. Si cette carte détruit un monstre en Position de Défense à l'issue d'un combat, infligez des dommages à votre adversaire égaux à la moitié de l'ATK du monstre détruit."
+      },
+      "image": {
+        "id": 15013468
+      }
+    },
+    {
+      "id": 51402177,
+      "set_number": "EP1-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Sphinx Teleia",
+        "fr": "Sphinx Teleia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 10,
+      "atk": 2500,
+      "def": 3000,
+      "text": {
+        "en": "You can pay 500 Life Points to Special Summon this card when \"Pyramid of Light\" is on the field. This card cannot attack during the turn that it is Normal Summoned or Special Summoned. This card cannot be Special Summoned from the Graveyard. If this card destroys a Defense Position monster as a result of battle, inflict damage to your opponent's Life Points equal to half of the DEF of the destroyed monster.",
+        "fr": "Lorsque \"Pyramide de Lumière\" est face recto sur le Terrain, vous pouvez payer 500 Life Points pour faire L'Invocation Spéciale de cette carte. Cette carte ne peut être attaquée durant le tour où elle a été Invoquée par Invocation Normale ou Spéciale. Cette carte ne peut pas être Invoquée par Invocation Spéciale de votre Cimetière. Si cette carte détruit un monstre en Position de Défense à l'issue d'un combat, infligez des dommages à votre adversaire égaux à la moitié de la DEF du monstre détruit."
+      },
+      "image": {
+        "id": 51402177
+      }
+    },
+    {
+      "id": 25236056,
+      "set_number": "EP1-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Rare Metal Dragon",
+        "fr": "Dragon Rare Métallique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 4,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement, ni être Posée."
+      },
+      "image": {
+        "id": 25236056
+      }
+    },
+    {
+      "id": 52624755,
+      "set_number": "EP1-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Peten the Dark Clown",
+        "fr": "Peten le Clown des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1200,
+      "text": {
+        "en": "When this card is sent to your Graveyard: You can banish this card from your Graveyard; Special Summon 1 \"Peten the Dark Clown\" from your hand or Deck.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 \"Peten le Clown des Ténèbres\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 52624755
+      }
+    },
+    {
+      "id": 89731911,
+      "set_number": "EP1-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Familiar Knight",
+        "fr": "Chevalier Familier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Each player can Special Summon 1 Level 4 monster from their hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, chaque joueur peut Invoquer Spécialement 1 monstre de Niveau 4 de sa main."
+      },
+      "image": {
+        "id": 89731911
+      }
+    },
+    {
+      "id": 14391920,
+      "set_number": "EP1-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Inferno Tempest",
+        "fr": "Tempête Inferno"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When you take 3000 or more Battle Damage from 1 attack, you can activate this card. Remove all monsters in each player's Deck and Graveyard from play.",
+        "fr": "Lorsque vous prenez 3000 ou plus dommages de combat en 1 attaque, vous pouvez activer cette carte. Retirez du jeu tous les monstres du Deck et du Cimetière de chacun des joueurs."
+      },
+      "image": {
+        "id": 14391920
+      }
+    },
+    {
+      "id": 27174286,
+      "set_number": "EP1-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Return from the Different Dimension",
+        "fr": "Retour de La Dimension Différente"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay half your Life Points; Special Summon as many of your banished monsters as possible. During the End Phase, banish all monsters that were Special Summoned by this effect.",
+        "fr": "Payez la moitié de vos Life Points. Invoquez Spécialement autant de vos monstres retirés du jeu que possible. Durant la End Phase, retirez du jeu tous les monstres ayant été Invoqués Spécialement par cet effet."
+      },
+      "image": {
+        "id": 27174286
+      }
+    }
+  ]
+}

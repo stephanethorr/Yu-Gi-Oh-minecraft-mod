@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "set": "MOV",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 53347303,
+      "set_number": "MOV-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blue-Eyes Shining Dragon",
+        "fr": "Dragon aux Yeux Bleus Rayonnants"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 10,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 1 \"Blue-Eyes Ultimate Dragon\". Gains 300 ATK for each Dragon monster in your GY. When a card or effect is activated that targets this card (Quick Effect): You can negate that effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 1 \"Dragon Ultime aux Yeux Bleus\". Gagne 300 ATK pour chaque monstre Dragon dans votre Cimetière. Lorsqu'une carte ou un effet qui cible cette carte est activé (Effet Rapide) : vous pouvez annuler l'effet."
+      },
+      "image": {
+        "id": 53347303
+      }
+    },
+    {
+      "id": 88619463,
+      "set_number": "MOV-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Sorcerer of Dark Magic",
+        "fr": "Sorcier de la Magie des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 9,
+      "atk": 3200,
+      "def": 2800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 2 Level 6 or higher Spellcaster-Type monsters, and cannot be Special Summoned by other ways. During either player's turn, when a Trap Card is activated: You can negate the activation, and if you do, destroy it. This card must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 2 monstres de Type Magicien de min. Niveau 6, et non Invocable Spécialement autrement. Durant le tour de chaque joueur, lorsqu'une Carte Piège est activée : vous pouvez annuler l'activation, et si vous le faites, détruisez-la. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 88619463
+      }
+    },
+    {
+      "id": 87774234,
+      "set_number": "MOV-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Watapon",
+        "fr": "Watapon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "If this card is added from your Deck to your hand by a card effect: You can Special Summon this card.",
+        "fr": "Si cette carte est ajoutée depuis votre Deck à votre main par un effet de carte : vous pouvez Invoquer Spécialement cette carte."
+      },
+      "image": {
+        "id": 87774234
+      }
+    },
+    {
+      "id": 53569894,
+      "set_number": "MOV-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Pyramid of Light",
+        "fr": "Pyramide de Lumière"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "If this face-up card is removed from your side of the field, destroy \"Andro Sphinx\" and \"Sphinx Teleia\" on your side of the field and remove them from play.",
+        "fr": "Si cette carte face recto sur votre Terrain est retirée du jeu, détruisez \"Andro Sphinx\" et \"Sphinx Teleia\" sur votre Terrain et retirez les du jeu."
+      },
+      "image": {
+        "id": 53569894
+      }
+    }
+  ]
+}

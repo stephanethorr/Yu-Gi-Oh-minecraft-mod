@@ -8,11 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2004-05-15 | EP1 | Kids WB Duel of Destiny promotional card | 1 | 0 |  |
-| 2004-07-25 | EP1 | Exclusive Pack | 8 | 8 | Andro Sphinx, Familiar Knight, Inferno Tempest, Peten the Dark Clown, Rare Metal Dragon, Return from the Different Dimension, Sphinx Teleia, Theinen the Great Sphinx |
-| 2004-07-25 | WCS | Yu-Gi-Oh! World Championship 2004 prize cards | 3 | 3 | Meteo the Matchless, Sengenjin, Ulevo |
-| 2004-08-13 | MOV | Movie Pack | 4 | 4 | Blue-Eyes Shining Dragon, Pyramid of Light, Sorcerer of Dark Magic, Watapon |
-| 2004-09-01 | CT1 | Collectible Tins 2004 | 6 | 6 | Blade Knight, Command Knight, Insect Queen, Obnoxious Celtic Guard, Swift Gaia the Fierce Knight, Total Defense Shogun |
 | 2004-10-12 | DB1 | Dark Beginning 1 | 250 | 2 | Big Shield Gardna, Makyura the Destructor |
 | 2004-10-26 | DBT | Yu-Gi-Oh! Destiny Board Traveler promotional cards | 3 | 3 | D.D. Assailant, Emes the Infinity, Twinheaded Beast |
 | 2004-11-01 | JMP | Swedish Shonen Jump 2004, Issue 2 promotional card | 1 | 0 |  |
@@ -40,7 +35,7 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | 2005-08-06 | SP1 | Cybernetic Revolution Sneak Peek Participation Card | 1 | 1 | Embodiment of Apophis |
 | 2005-08-07 | WCS | Yu-Gi-Oh! World Championship 2005 prize cards | 2 | 2 | King of Destruction - Xexex, Queen of Fate - Eternia |
 
-Total : 67 produits, 253 cartes nouvelles.
+Total : 27 produits, 40 cartes nouvelles.
 
 ## Import des codes en double
 
@@ -48,5 +43,7 @@ Préciser le produit : `SetImporter --set EP1 --name "Exclusive Pack" --date 200
 (Kids WB : `--code EP1K`). Pour ROD : `--name "Yu-Gi-Oh! Reshef of Destruction promotional cards"`, sinon l'API rend le
 « Double Pack ». Recompiler `build/tools-local` après chaque changement de `tools/`.
 
-Prochain lot, par date : EP1K, EP1, WCS, MOV, CT1 (22 cartes à effet complexes : Sphinx, Pyramid of Light, Sorcerer of
-Dark Magic, Insect Queen, Total Defense Shogun…). WCS a des ID fictifs (501000000) et « gagne le Match ».
+Prochain lot, par date : DB1, DBT, JMP suédois, TP5, CMC, DL6, MC1, SJC (12 cartes nouvelles).
+
+Blue-Eyes Shining Dragon (MOV) reste sans Fusion à sacrifier tant que « Blue-Eyes Ultimate Dragon » (promo Shonen Jump
+Vol. 4, Issue 1, 2006) n'est pas importé : à prendre en case 23c.

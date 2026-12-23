@@ -355,6 +355,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.DESTROYED_ON -> "\u2620T" + m.value();
             case DuelView.Marker.WIN_AT_END_OF -> "\u231BT" + m.value();
             case DuelView.Marker.DIRECT_ATTACK -> "\u2694LP";
+            case DuelView.Marker.ATTACKS_IN_DEFENSE -> "\u2694";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case "shown_type" -> "Type";
             case "shown_attribute" -> "Att.";
@@ -986,11 +987,11 @@ public final class DuelScreen extends Screen {
                     && ((nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
-                int tributes = SummonRules.tributesRequired(currentLevel(c, info));
+                int tributes = tributesFor(c, info);
                 acts.add(action("ygocraft.ui.action.summon", () -> summon(c.uid(), tributes, false)));
-                acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
+                if (!ClientCardData.mustTributeThree(c.cardId())) acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             } else if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.normalSetOnly(c.cardId())) {
-                int tributes = SummonRules.tributesRequired(currentLevel(c, info));   // « (but can be Normal Set) »
+                int tributes = tributesFor(c, info);   // « (but can be Normal Set) »
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             }
             if (c.zone() == ZoneType.HAND && main && !info.isMonster())
@@ -1003,7 +1004,8 @@ public final class DuelScreen extends Screen {
                     acts.add(action("ygocraft.ui.action.special_summon_deck",
                             () -> send(new Action.ProcedureSummon(Action.ProcedureSummon.FROM_DECK, List.of(), Action.ANY_ZONE))));
             }
-            if (c.zone() == ZoneType.MONSTER_ZONE && phase.startsWith("BATTLE") && c.position() == BattlePosition.FACE_UP_ATTACK)
+            if (c.zone() == ZoneType.MONSTER_ZONE && phase.startsWith("BATTLE")
+                    && (c.position() == BattlePosition.FACE_UP_ATTACK || attacksInDefense(v, c.uid())))
                 acts.add(action("ygocraft.ui.action.attack", () -> beginAttack(c.uid(), v, me)));
             if (canAttackDirectly(v, c.uid()))              // l'adversaire a des monstres, mais le serveur l'autorise
                 acts.add(action("ygocraft.ui.action.attack_direct",
@@ -1023,7 +1025,7 @@ public final class DuelScreen extends Screen {
     public int testTributesNeeded(int uid) {
         CardView c = duel.card(uid);
         CardInfo info = c == null || c.hidden() ? null : info(c.cardId());
-        return info == null ? -1 : SummonRules.tributesRequired(currentLevel(c, info));
+        return info == null ? -1 : tributesFor(c, info);
     }
 
     /** Pour les tests : {min, max} des Sacrifices proposés pour Invoquer cette carte de la main (null : inconnue). */
@@ -1035,6 +1037,11 @@ public final class DuelScreen extends Screen {
     /** Moisture Creature : 2 ou 3 Sacrifices au choix (le serveur le revérifie) ; sinon exactement {@code tributes}. */
     private static int maxTributes(CardView card, int tributes) {
         return tributes == 2 && card != null && !card.hidden() && ClientCardData.mayTributeThree(card.cardId()) ? 3 : tributes;
+    }
+
+    /** Sacrifices demandés par son Niveau actuel ; toujours 3 pour Ulevo et Meteo the Matchless. */
+    private static int tributesFor(CardView c, CardInfo info) {
+        return ClientCardData.mustTributeThree(c.cardId()) ? 3 : SummonRules.tributesRequired(currentLevel(c, info));
     }
 
     /** Niveau actuel envoyé par le serveur (A Legendary Ocean le réduit), sinon le Niveau imprimé. */
@@ -1083,6 +1090,11 @@ public final class DuelScreen extends Screen {
     /** Marqueur du serveur : ce monstre peut attaquer directement alors que l'adversaire contrôle des monstres. */
     private static boolean canAttackDirectly(DuelView v, int uid) {
         return v.markersOf(uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.DIRECT_ATTACK));
+    }
+
+    /** Marqueur du serveur : ce monstre en Défense peut attaquer les monstres adverses (Total Defense Shogun). */
+    private static boolean attacksInDefense(DuelView v, int uid) {
+        return v.markersOf(uid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.ATTACKS_IN_DEFENSE));
     }
 
     private void beginAttack(int attackerUid, DuelView v, int me) {
@@ -1686,7 +1698,7 @@ public final class DuelScreen extends Screen {
 
         if (c.zone() == ZoneType.HAND && info != null && open && main) {
             if (info.isMonster() && !info.needsSpecialProcedure()) {
-                int tributes = SummonRules.tributesRequired(currentLevel(c, info));
+                int tributes = tributesFor(c, info);
                 for (int i = 0; i < 5; i++) {
                     int zone = i;
                     if (!occupied(ZoneType.MONSTER_ZONE, me, i) || tributes > 0)
@@ -1718,7 +1730,7 @@ public final class DuelScreen extends Screen {
             }
         }
         if (c.zone() == ZoneType.MONSTER_ZONE && open && v.phase().startsWith("BATTLE")
-                && c.position() == com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK) {
+                && (c.position() == com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK || attacksInDefense(v, uid))) {
             List<CardView> theirs = v.cards().stream().filter(x -> x.zone() == ZoneType.MONSTER_ZONE && x.controller() != me).toList();
             for (CardView t : theirs) {
                 Rect r = cardRects.get(t.uid());

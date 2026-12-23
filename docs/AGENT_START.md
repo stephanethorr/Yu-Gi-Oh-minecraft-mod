@@ -114,6 +114,8 @@ Lis `CLAUDE.md` en entier (court).
 - Fidélité lot E : `d.untilOffered(p, carte)` passe aussi les phases (Standby suivante…) ; « effets annulés ? » = `ctx.effectsNegated(c)` (RESET_DISABLE, modèle Fusilier) ;
   carte face recto dans un Deck = `ctx.shuffleFaceUpIntoDeckOf` ; Invocation hors chaîne au début de la Standby Phase = réponse possible (`beingSummoned`) ;
   déclencheur « à votre prochaine Standby Phase » = observateur `alsoJustSentToGraveyard` qui note le tour + `TRIGGER` sur `PhaseChanged(STANDBY)` (Vampire Lord).
+- Attaque ou Invocation avec un coût : `attackTribute()`, `handSpecialSummonPaying(lp, cond)` ; règle propre à la carte (3 Sacrifices, sans Sacrifice, déclencheur depuis le Deck) = tableau « été 2004 » de CARD_FIDELITY.
+- Un marqueur de `publicMarkers(viewer)` doit supporter `DuelView.SPECTATOR` (-1) : pas de `state.player(viewer)` sans garde.
 - Amélioration : déclencheur résolu par un AUTRE joueur (« the turn player / the summoner can ») = `EffectParts.TriggerWhen.by(when, (ctx, e) -> joueur)` ; plusieurs déclarations à l'activation = `Cost.declaring(Cost.declaring(coût, …), …)` (index combiné dans `ctx.costValue()`) ; « les Pièges ne peuvent pas être activés » (cartes, pas effets) = `CARD_CANNOT_BE_ACTIVATED` ; ATK fixée « ce tour » = `ctx.setFinalAtkThisTurn` ; ATK/DEF d'origine remplacées = `ctx.setOriginalAtk` + `ctx.setOriginalDef` (posées à l'Invocation par un `onEvent`, modèle Fusilier Dragon ; à brancher sur Behemoth, Catnipped Kitty, Lost Guardian, Megarock Dragon) ; Équipement qui part AVEC son monstre = `ctx.leftTheFieldEquipped`. Archétype douteux : `setcode` dans `cards.cdb` (BabelCDB). `tools/local-test.sh` demande gson ≥ 2.11 (`YGO_GSON`).
 
 ## 4. Vérifier avant de pousser
@@ -181,8 +183,8 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 
 ## 8. Fusion de branches et tests (session « chef »)
 
-- Windows : ni `gradlew` ni Python. Suite complète = `tools/local-test.sh --scan-classpath` (~25 min, en arrière-plan) ;
-  plus rapide : compiler une fois puis une JVM par classe en parallèle sur `build/local-test/{main,test}`.
+- Windows : ni `gradlew` ni Python. Suite complète = `tools/local-test.sh --parallel` (~6 min sur 4 cœurs, en arrière-plan ; une JVM par classe,
+  journaux et `failed.txt` dans `build/local-test` ; ne pas relancer le script pendant ce temps : il vide ce dossier).
 - `gh workflow run build.yml --ref <branche> -R stephanethorr/Yu-Gi-Oh-minecraft-mod` fonctionne.
 - Fusion de deux extensions : garder les DEUX lignes (`RealDuel`, `BuiltinCardScripts`, `SealedBoosters`, `LobDataAndBotTest`,
   `RestrictionKind`, langues, banlist) ; chercher une règle ajoutée deux fois sous le même nom (`UNAFFECTED_BY_TRAPS`).

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Kids WB Duel of Destiny promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "EP1K"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26
+      }
+    }
+  ],
+  "cover_card": 42664989,
+  "image_url": "https://images.ygoprodeck.com/images/sets/EP1.jpg"
+}
