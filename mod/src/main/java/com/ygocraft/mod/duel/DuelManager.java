@@ -210,6 +210,50 @@ public final class DuelManager {
         return new com.ygocraft.mod.api.YgoApi.DuelStart(id, null, List.of(), List.of());
     }
 
+    /** Comme {@link #startOrganized}, en 2 contre 2. */
+    public com.ygocraft.mod.api.YgoApi.TagDuelStart startOrganizedTag(com.ygocraft.mod.api.YgoApi.TagDuelRequest r, boolean ignoreBanlist) {
+        if (r == null || !isPair(r.team0()) || !isPair(r.team1()) || r.startingLp() < 0
+                || r.firstTeam() < -1 || r.firstTeam() > 1) return refusedTag("ygocraft.api.error.bad_request");
+        List<UUID> all = new java.util.ArrayList<>(r.team0());
+        all.addAll(r.team1());
+        if (new java.util.HashSet<>(all).size() != 4) return refusedTag("ygocraft.command.error.self");
+        if (!hasCards()) return refusedTag("ygocraft.command.error.no_cards");
+        List<ServerPlayer> players = new java.util.ArrayList<>();
+        for (UUID u : all) {
+            ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(u);
+            if (p == null) return refusedTag("ygocraft.api.error.player_offline");
+            players.add(p);
+        }
+        var profiles = com.ygocraft.mod.profile.ProfileManager.get();
+        for (UUID u : all) if (profiles.online(u).isEmpty()) return refusedTag("ygocraft.command.error.profile_loading");
+        for (UUID u : all) if (isRunning(duelOf.get(u))) return refusedTag("ygocraft.command.error.busy");
+        if (!isPair(r.decks0()) || !isPair(r.decks1())) return refusedTag("ygocraft.api.error.no_deck");
+        List<com.ygocraft.core.deck.Deck> decks = new java.util.ArrayList<>(r.decks0());
+        decks.addAll(r.decks1());
+        var api = com.ygocraft.mod.api.YgoApi.get();
+        Map<UUID, List<com.ygocraft.core.deck.DeckProblem>> problems = new HashMap<>();
+        for (int i = 0; i < 4; i++) {
+            var found = api.validateDeck(all.get(i), decks.get(i), ignoreBanlist);
+            if (!found.isEmpty()) problems.put(all.get(i), found);
+        }
+        if (!problems.isEmpty())
+            return new com.ygocraft.mod.api.YgoApi.TagDuelStart(null, "ygocraft.deck.error.duel_refused", problems);
+        int lp = r.startingLp() > 0 ? r.startingLp() : com.ygocraft.mod.config.ServerConfigLoader.get().duel().startingLp();
+        String id = startTeams(server, players.subList(0, 2), players.subList(2, 4),
+                decks.stream().map(d -> new DuelDeck(d.main(), d.extra())).toList(), lp, r.firstTeam(), r.normalRewards());
+        YgoCraftMod.LOG.info("Organized tag duel {} (tag {})", id, r.tag());
+        return new com.ygocraft.mod.api.YgoApi.TagDuelStart(id, null, Map.of());
+    }
+
+    /** Liste de 2 éléments non nuls ({@code contains(null)} lève sur les listes immuables). */
+    private static boolean isPair(List<?> list) {
+        return list != null && list.size() == 2 && list.stream().allMatch(java.util.Objects::nonNull);
+    }
+
+    private static com.ygocraft.mod.api.YgoApi.TagDuelStart refusedTag(String errorKey) {
+        return new com.ygocraft.mod.api.YgoApi.TagDuelStart(null, errorKey, Map.of());
+    }
+
     private static com.ygocraft.mod.api.YgoApi.DuelStart refused(String errorKey) {
         return new com.ygocraft.mod.api.YgoApi.DuelStart(null, errorKey, List.of(), List.of());
     }
@@ -256,12 +300,20 @@ public final class DuelManager {
             }
             decks.add(d);
         }
-        MinecraftServer srv = team0.getFirst().level().getServer();
+        return startTeams(team0.getFirst().level().getServer(), team0, team1, decks,
+                com.ygocraft.mod.config.ServerConfigLoader.get().duel().startingLp(), -1, true);
+    }
+
+    /** {@code decks} : les 2 de l'équipe 0 puis les 2 de l'équipe 1, déjà validés. */
+    private String startTeams(MinecraftServer srv, List<ServerPlayer> team0, List<ServerPlayer> team1, List<DuelDeck> decks,
+                              int startingLp, int firstTeam, boolean rewards) {
+        List<ServerPlayer> all = new java.util.ArrayList<>(team0);
+        all.addAll(team1);
         server = srv;
         String id = UUID.randomUUID().toString();
         long seed = ThreadLocalRandom.current().nextLong();
         var cfg = com.ygocraft.mod.config.ServerConfigLoader.get().duel();
-        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(cfg.startingLp(), cfg.startingHand(), false), seed);
+        DuelEngine engine = new DuelEngine(cards, YgoCraftMod.SCRIPTS, new DuelConfig(startingLp, cfg.startingHand(), false), seed);
         List<UUID> ids0 = team0.stream().map(ServerPlayer::getUUID).toList(), ids1 = team1.stream().map(ServerPlayer::getUUID).toList();
         String name0 = team0.get(0).getName().getString() + " & " + team0.get(1).getName().getString();
         String name1 = team1.get(0).getName().getString() + " & " + team1.get(1).getName().getString();
@@ -278,7 +330,8 @@ public final class DuelManager {
         duels.put(id, session);
         for (ServerPlayer p : all) duelOf.put(p.getUUID(), id);
         seatsOf.put(id, new UUID[]{ids0.getFirst(), ids1.getFirst()});
-        int first = ThreadLocalRandom.current().nextInt(2);
+        int first = firstTeam >= 0 ? firstTeam : ThreadLocalRandom.current().nextInt(2);
+        if (!rewards) noRewards.add(id);
         dispatch(session.startTag(decks.subList(0, 2), decks.subList(2, 4), first, srv.getTickCount()));
         for (ServerPlayer p : all) sendSleeves(id, p.getUUID());
         YgoCraftMod.LOG.info("Tag duel {} started: {} vs {} (seed {})", id, name0, name1, seed);

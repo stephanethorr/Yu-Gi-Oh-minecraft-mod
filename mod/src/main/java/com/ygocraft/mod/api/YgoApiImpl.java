@@ -69,6 +69,10 @@ public final class YgoApiImpl implements YgoApi {
         return DuelManager.get().startOrganized(request, ignoreBanlist);
     }
 
+    @Override public TagDuelStart startTagDuel(TagDuelRequest request, boolean ignoreBanlist) {
+        return DuelManager.get().startOrganizedTag(request, ignoreBanlist);
+    }
+
     @Override public boolean cancelDuel(String duelId, String reason) { return DuelManager.get().cancel(duelId, reason); }
 
     @Override public boolean isDueling(UUID player) { return duelOf(player).isPresent(); }

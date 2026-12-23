@@ -270,6 +270,7 @@ Toute modification passe par `EconomyService` (journalisée).
 * **Version 2** (`com.ygocraft.mod.api`, thread serveur) :
   * Duel organisé `startDuel(DuelRequest)` / `cancelDuel` / `isDueling` / `duelOf` ; `validateDeck`, `activeDeck`
     (`ignoreBanlist` : sans la banlist du serveur, pour un tournoi qui a la sienne).
+    En 2v2 : `startTagDuel(TagDuelRequest)` ; `winner` = premier joueur de l'équipe gagnante.
   * Boosters scellés `giveableBoosters` / `giveSealedBooster` ; événement `PROFILE_READY`.
   * `grantOnce` : le profil garde les numéros de don et le total de boosters dus ; le total déjà remis est une pièce
     jointe du joueur, écrite avec son inventaire (ni perte ni doublon après un arrêt).
