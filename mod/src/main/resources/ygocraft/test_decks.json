@@ -562,7 +562,38 @@
         "Elemental HERO Flame Wingman": 2
       }
     },
-    {"name": "Test PTDN - boutons et Fusions", "try": ["Super Polymerization : défausse une carte, choisis un de tes monstres ET un monstre adverse comme Matériels ; l'adversaire ne peut pas répondre.", "Cyber Valley : deux boutons (Piocher 2, Sur le Deck) ; attaqué, il propose de terminer la Battle Phase.", "Spell Chronicle : le compteur monte avec les Magies adverses ; le bouton « Reprendre » fait choisir l'adversaire.", "Chain Material puis Polymerization : les Matériels du Deck et du Cimetière sont proposés.", "Metal Reflect Slime : devient un monstre à 3000 de DEF qui ne peut pas attaquer."], "cards": {"Super Polymerization": 3, "Cyber Valley": 3, "Spell Chronicle": 3, "Chain Material": 3, "Polymerization": 3, "Metal Reflect Slime": 3, "Elemental HERO Avian": 3, "Elemental HERO Burstinatrix": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Mystical Elf": 3, "Dark Crusader": 3, "Allure of Darkness": 1, "Elemental HERO Flame Wingman": 2}},
-    {"name": "Test F - Gemini et Venin", "try": ["Pose King Pyron (avec un Sacrifice) : au tour suivant, sélectionne-le, bouton « Invoquer à nouveau » ; une étoile apparaît et son bouton de 1000 dommages aussi.", "Gemini Summoner : à l'End Phase adverse, paie 500 LP pour Invoquer ou réveiller un Gemini.", "Double Summon : tu peux ensuite faire une 2e Invocation Normale dans le même tour.", "Venom Snake / Boa : les Compteurs Venin doivent s'afficher sur le monstre adverse ; avec Venom Swamp, son ATK baisse.", "Flint Lock : boutons pour prendre « Flint » puis la redonner à un monstre adverse.", "Polymerization vers Ojama Knight : choisis 1 ou 2 zones adverses, elles doivent être barrées."], "cards": {"King Pyron": 3, "Grasschopper": 2, "Elemental HERO Neos Alius": 2, "Gemini Summoner": 3, "Double Summon": 3, "Venom Snake": 3, "Venom Boa": 2, "Venom Swamp": 2, "Venom Burn": 2, "Flint Lock": 3, "Flint": 2, "Ojama Knight": 1, "Ojama Green": 2, "Ojama Yellow": 2, "Polymerization": 2, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Blazewing Butterfly": -2}}
+    {
+      "name": "Test F - Gemini et Venin",
+      "try": [
+        "Pose King Pyron (avec un Sacrifice) : au tour suivant, sélectionne-le, bouton « Invoquer à nouveau » ; une étoile apparaît et son bouton de 1000 dommages aussi.",
+        "Gemini Summoner : à l'End Phase adverse, paie 500 LP pour Invoquer ou réveiller un Gemini.",
+        "Double Summon : tu peux ensuite faire une 2e Invocation Normale dans le même tour.",
+        "Venom Snake / Boa : les Compteurs Venin doivent s'afficher sur le monstre adverse ; avec Venom Swamp, son ATK baisse.",
+        "Flint Lock : boutons pour prendre « Flint » puis la redonner à un monstre adverse.",
+        "Polymerization vers Ojama Knight : choisis 1 ou 2 zones adverses, elles doivent être barrées."
+      ],
+      "cards": {
+        "King Pyron": 3,
+        "Grasschopper": 2,
+        "Elemental HERO Neos Alius": 2,
+        "Gemini Summoner": 3,
+        "Double Summon": 3,
+        "Venom Snake": 3,
+        "Venom Boa": 2,
+        "Venom Swamp": 2,
+        "Venom Burn": 2,
+        "Flint Lock": 3,
+        "Flint": 2,
+        "Ojama Knight": 1,
+        "Ojama Green": 2,
+        "Ojama Yellow": 2,
+        "Polymerization": 2,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Blazewing Butterfly": -2
+      }
+    },
+    {"name": "Test PTDN - boutons et Fusions", "try": ["Super Polymerization : défausse une carte, choisis un de tes monstres ET un monstre adverse comme Matériels ; l'adversaire ne peut pas répondre.", "Cyber Valley : deux boutons (Piocher 2, Sur le Deck) ; attaqué, il propose de terminer la Battle Phase.", "Spell Chronicle : le compteur monte avec les Magies adverses ; le bouton « Reprendre » fait choisir l'adversaire.", "Chain Material puis Polymerization : les Matériels du Deck et du Cimetière sont proposés.", "Metal Reflect Slime : devient un monstre à 3000 de DEF qui ne peut pas attaquer."], "cards": {"Super Polymerization": 3, "Cyber Valley": 3, "Spell Chronicle": 3, "Chain Material": 3, "Polymerization": 3, "Metal Reflect Slime": 3, "Elemental HERO Avian": 3, "Elemental HERO Burstinatrix": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Mystical Elf": 3, "Dark Crusader": 3, "Allure of Darkness": 1, "Elemental HERO Flame Wingman": 2}}
   ]
 }
