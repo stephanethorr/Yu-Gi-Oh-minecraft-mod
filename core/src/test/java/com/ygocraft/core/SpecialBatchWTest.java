@@ -1,6 +1,7 @@
 package com.ygocraft.core;
 
 import com.ygocraft.engine.action.Action;
+import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
 import org.junit.jupiter.api.Test;
@@ -42,15 +43,17 @@ class SpecialBatchWTest {
         d.toBattle(3);
         CardInstance trap = d.setCard("Justi-Break", 1);
         CardInstance skull = d.monster("Summoned Skull", 0), valkyria = d.monster("Magician's Valkyria", 0);
-        CardInstance magician = d.monster("Dark Magician", 1), beaver = d.monster("Beaver Warrior", 0);
-        d.ok(0, new Action.DeclareAttack(skull.uid, magician.uid));
+        CardInstance dragon = d.monster("Blue-Eyes White Dragon", 1), beaver = d.monster("Beaver Warrior", 0);
+        CardInstance guard = d.monster("Kuriboh", 1), wall = d.monster("Dark Magician", 1, BattlePosition.FACE_UP_DEFENSE);
+        d.ok(0, new Action.DeclareAttack(skull.uid, dragon.uid));
         d.untilOffered(1, trap);
         d.activate(1, trap);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, zone(d, valkyria), "monstre à effet détruit");
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, skull));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, beaver));
-        assertEquals(ZoneType.MONSTER_ZONE, zone(d, magician));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, dragon));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, guard), "monstre à effet détruit");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, wall), "Normal en Défense détruit");
     }
 
     @Test
