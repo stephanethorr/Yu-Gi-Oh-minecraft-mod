@@ -256,7 +256,7 @@ public final class DuelEngine {
     public List<ActivatableEffect> activatable(int player) {
         List<ActivatableEffect> out = new ArrayList<>();
         for (CardInstance c : state.allCards()) {
-            if (c.zone() != ZoneType.HAND && !c.zone().isOnField()) continue;
+            if (c.zone() != ZoneType.HAND && !c.zone().isOnField() && !graveSpellUsable(c)) continue;
             for (EffectDefinition e : effectsOf(c)) {
                 if (canActivate(player, c, e)) out.add(describe(c, e, player));
             }
@@ -304,6 +304,10 @@ public final class DuelEngine {
         if (inMain1 && startOfMain1) mainPhase1Untouched = false;     // une action acceptée pendant la Main Phase 1
         checkStateBased();
         if (!state.isOver()) collectTriggers();             // effets « Quand… / Si… » déclenchés par ces événements
+        if (runLaterEffects()) {                            // Layard the Liberator : ce qu'ils ont fait peut déclencher d'autres effets
+            checkStateBased();
+            if (!state.isOver()) collectTriggers();
+        }
         dropImpossibleTriggers();
         if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
         return new SubmitResult(true, null, flush(), pendingDecision());
@@ -980,6 +984,7 @@ public final class DuelEngine {
             }
             case IGNITION, QUICK -> {
                 if (e.activateFromHand()) { if (c.zone() != ZoneType.HAND) return false; }   // « défaussez cette carte ; … »
+                else if (graveSpellUsable(c)) { /* Diamond Dude : seuls ses effets « du Cimetière » arrivent ici */ }
                 else if (!c.zone().isOnField() || !c.isFaceUp()) return false;   // monstre, ou Magie/Piège Continu face recto
             }
             default -> { return false; }
@@ -1567,6 +1572,11 @@ public final class DuelEngine {
             brainwashQuestion = null;
             for (int uid : uids) moveCard(state.card(uid), ZoneType.GRAVEYARD, -1);
             enforceBrainwashing();                            // les autres reviennent
+            return null;
+        }
+        if (s == laterQuestion) {                             // rejoué avec ses réponses par runLaterEffects, à la fin de submit
+            laterQuestion = null;
+            laterAnswers.add(List.copyOf(uids));
             return null;
         }
         if (s == warlordQuestion) {                           // Type gardé (Rivalry of Warlords)
@@ -2741,6 +2751,29 @@ public final class DuelEngine {
         return true;
     }
 
+    /** {source, contrôleur, action} : voir {@link EffectContext#applyOutsideChain}. */
+    private final List<Object[]> laterEffects = new ArrayList<>();
+    private final List<List<Integer>> laterAnswers = new ArrayList<>();
+    private PendingDecision.SelectCards laterQuestion;
+
+    /** Applique les effets hors chaîne en attente, sauf si une autre question est posée ; vrai si au moins un a été appliqué. */
+    private boolean runLaterEffects() {
+        boolean done = false;
+        while (!laterEffects.isEmpty() && pendingSelect == null && !state.isOver()) {
+            Object[] l = laterEffects.getFirst();
+            try {
+                ((EffectParts.Resolution) l[2]).resolve(new Ctx((CardInstance) l[0], (int) l[1], List.of(), laterAnswers));
+            } catch (NeedSelection n) {
+                pendingSelect = laterQuestion = n.request;
+                return done;
+            }
+            laterEffects.removeFirst();
+            laterAnswers.clear();
+            done = true;
+        }
+        return done;
+    }
+
     private boolean pendingHook;                                         // effet d'avant-pioche suspendu sur une question
     private final List<List<Integer>> hookAnswers = new ArrayList<>();
 
@@ -2997,6 +3030,7 @@ public final class DuelEngine {
     }
 
     private MonsterRace raceOf(CardInstance c) {
+        if (mirrored(c) != null) return raceOf(mirrored(c));
         MonsterRace printed = c.data.monster().race();
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return printed;
         MonsterRace out = printed;
@@ -3022,6 +3056,7 @@ public final class DuelEngine {
     }
 
     private com.ygocraft.engine.card.Attribute attributeOf(CardInstance c) {
+        if (mirrored(c) != null) return attributeOf(mirrored(c));
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
         int best = -1;
@@ -3588,11 +3623,34 @@ public final class DuelEngine {
 
     /** Effets de la carte : aucun si elle est déguisée en Monstre Normal (Magical Hats). */
     private List<EffectDefinition> effectsOf(CardInstance c) {
+        if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
+                .map(EffectDefinition::fromGraveyard).toList();
         return c.isDisguised() ? List.of() : List.copyOf(scripts.effectsOf(c.data.id()));
+    }
+
+    /** Compteur d'une Magie du Cimetière dont l'effet s'activera de là au prochain tour de son propriétaire : n° du tour (Diamond Dude). */
+    public static final String USABLE_FROM_GRAVE_KEY = "usable_from_grave";
+
+    private boolean graveSpellUsable(CardInstance c) {
+        if (c.zone() != ZoneType.GRAVEYARD || !c.data.isSpell() || state.turnPlayer() != c.owner) return false;
+        int[] v = cardCounters.get(c.uid + ":" + USABLE_FROM_GRAVE_KEY);
+        return v != null && v[0] == c.incarnation() && state.turnNumber() > v[1] && state.turnNumber() <= v[1] + 2;
+    }
+
+    /** Compteur d'un Jeton qui a toujours l'ATK, la DEF, le Niveau, le Type et l'Attribut d'un autre monstre : uid + 1 (Option Token). */
+    public static final String MIRROR_KEY = "mirror";
+
+    /** Le monstre face recto que copie ce Jeton, sinon null. */
+    private CardInstance mirrored(CardInstance c) {
+        if (!c.isToken() || c.zone() != ZoneType.MONSTER_ZONE) return null;
+        int[] v = cardCounters.get(c.uid + ":" + MIRROR_KEY);
+        CardInstance m = v == null || v[0] != c.incarnation() ? null : state.card(v[1] - 1);
+        return m != null && !m.isToken() && m.zone() == ZoneType.MONSTER_ZONE && m.isFaceUp() ? m : null;
     }
 
     private EffectDefinition effect(CardInstance c, String key) {
         if (c.isDisguised()) return null;
+        if (graveSpellUsable(c)) return effectsOf(c).stream().filter(e -> e.key().equals(key)).findFirst().orElse(null);
         var s = scripts.get(c.data.id());
         return s == null ? null : s.effect(key);
     }
@@ -3608,6 +3666,7 @@ public final class DuelEngine {
     // ---------------------------------------------------------------- stats continues
 
     public int effectiveAtk(CardInstance c) {
+        if (mirrored(c) != null) return effectiveAtk(mirrored(c));       // Option Token
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.ATK_BECOMES_ZERO)) return 0;   // Water Dragon
         FinalStat fin = finalStat(c, true);                          // Triangle Ecstasy Spark, Cybernetic Magician
         if (fin != null) return withFinal(c, fin, true);
@@ -3675,6 +3734,7 @@ public final class DuelEngine {
     }
 
     public int effectiveDef(CardInstance c) {
+        if (mirrored(c) != null) return effectiveDef(mirrored(c));
         FinalStat fin = finalStat(c, false);
         if (fin != null) return withFinal(c, fin, false);
         int added = auraBonus(c, false, Set.of()) - negatedEquipBonus(c, false, Set.of());
@@ -3830,6 +3890,7 @@ public final class DuelEngine {
      * concernent (minimum 1).
      */
     public int effectiveLevel(CardInstance c) {
+        if (mirrored(c) != null) return effectiveLevel(mirrored(c));
         if (!c.data.isMonster() || !c.data.monster().hasLevel()) return 0;
         int base = c.data.monster().level();
         if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.MONSTER_ZONE) return base;
@@ -4666,6 +4727,11 @@ public final class DuelEngine {
         @Override public void watchEvents(int lastTurn, java.util.function.BiPredicate<EffectContext, DuelEvent> onEvent) {
             silentMutation = true;
             eventWatches.add(new Object[]{lastTurn, source, controller, onEvent});
+        }
+
+        @Override public void applyOutsideChain(EffectParts.Resolution r) {
+            silentMutation = true;
+            laterEffects.add(new Object[]{source, controller, r});
         }
 
         @Override public void watchDraws(int player, int lastTurn, java.util.function.BiConsumer<EffectContext, CardInstance> onDraw) {

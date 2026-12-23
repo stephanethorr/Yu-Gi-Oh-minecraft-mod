@@ -922,5 +922,10 @@
   "ygocraft.select.junior_defender": "Choose the monster that is attacked (lowest DEF)",
   "ygocraft.ui.marker.no_tribute": "Can be Normal Summoned without Tributing",
   "ygocraft.select.banish_field": "Choose the monsters you control to banish",
+  "ygocraft.ui.action.activate_from_gy": "GY: %s",
+  "ygocraft.select.viper_effect": "Victory Viper XX03: which effect?",
+  "ygocraft.option.viper_atk": "This card gains 400 ATK",
+  "ygocraft.option.viper_destroy": "Destroy 1 face-up Spell/Trap",
+  "ygocraft.option.viper_token": "Special Summon 1 Option Token",
   "ygocraft.select.banish_from_hand": "Choose a monster in your hand to banish"
 }

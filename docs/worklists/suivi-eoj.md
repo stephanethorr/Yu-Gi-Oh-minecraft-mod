@@ -1,11 +1,11 @@
-**EN COURS : 51/60 cartes**
+**EN COURS : 60/60 cartes scriptées, vérifications finales en cours**
 
 # Suivi EOJ (case 24q, branche `agent/eoj`)
 
 - [x] Import (60 cartes, 5 Fusions à effet comprises) et câblage
 - [x] Lot A : 23 cartes, Magies et Pièges (`EojScriptsA`, `EojBatchATest`)
 - [x] Lot B : 28 cartes, monstres et Fusions (`EojScriptsB`, `EojBatchBTest`)
-- [ ] Lot C : 9 cartes (Layard, Voltanis, Victory Viper + Power Capsule, Clock Tower Prison + Dreadmaster, Doom Lord, Captain Tenacious, Diamond Dude)
+- [x] Lot C : 9 cartes (`EojScriptsC`, `EojBatchCTest` : Layard, Voltanis, Victory Viper + Power Capsule, Clock Tower Prison + Dreadmaster, Doom Lord, Captain Tenacious, Diamond Dude)
 
 ## Notes pour le chef
 

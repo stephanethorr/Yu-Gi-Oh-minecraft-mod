@@ -80,6 +80,15 @@ public final class EffectParts {
             };
         }
 
+        /** Rien à payer, mais les mêmes déclarations que {@code inner} (Magie utilisée sans payer son coût : Diamond Dude). */
+        static Cost free(Cost inner) {
+            return new Cost() {
+                public boolean canPay(EffectContext ctx) { return true; }
+                public void pay(EffectContext ctx) {}
+                public java.util.List<Declaration> declarations(EffectContext ctx) { return inner.declarations(ctx); }
+            };
+        }
+
         /**
          * Coût « choisir N cartes parmi … puis payer avec elles ». {@code payWith} peut appeler
          * {@link EffectContext#setCostValue} (ex. ATK du monstre sacrifié pour Catapult Turtle).

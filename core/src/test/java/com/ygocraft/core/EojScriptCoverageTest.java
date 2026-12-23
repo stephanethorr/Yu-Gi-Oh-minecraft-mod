@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de EOJ (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class EojScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 9;     // à baisser à chaque lot (0 = extension finie)
+    static final int STILL_TO_SCRIPT = 0;     // à baisser à chaque lot (0 = extension finie)
 
     @Test
     void everyEojEffectCardHasAScript() throws Exception {

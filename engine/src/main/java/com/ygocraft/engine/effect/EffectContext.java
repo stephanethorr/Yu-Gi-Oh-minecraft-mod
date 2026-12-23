@@ -107,6 +107,12 @@ public interface EffectContext {
      * {@code onEvent} renvoie true quand il a servi (Dora of Fate).
      */
     void watchEvents(int lastTurn, java.util.function.BiPredicate<EffectContext, com.ygocraft.engine.event.DuelEvent> onEvent);
+
+    /**
+     * Depuis un observateur ({@code onEvent}) : applique {@code r} sans chaîne, juste après l'action en cours. Contrairement à
+     * l'observateur, {@code r} peut poser des questions, avant toute modification (Layard the Liberator).
+     */
+    void applyOutsideChain(EffectParts.Resolution r);
     /** Cette carte a-t-elle été envoyée à votre Cimetière par un effet de l'adversaire ce tour-ci (et y est-elle encore) ? */
     boolean sentToGraveyardByOpponentThisTurn(CardInstance c);
     /** La carte (si elle n'a pas bougé) revient dans la main de son propriétaire à la fin de ce tour. */

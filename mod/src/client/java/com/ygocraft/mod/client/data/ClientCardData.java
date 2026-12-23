@@ -196,6 +196,12 @@ public final class ClientCardData {
              "race":"","level":0,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Physical Double\\".","fr":"Invoqué Spécialement par l'effet de la carte « Clone Éphémère »."}}""";
 
+    /** Option Token (Victory Viper XX03) : valeurs envoyées par le serveur, comme Mirage Token. */
+    private static final String OPTION_TOKEN = """
+            {"id":93130022,"name":{"en":"Option Token","fr":"Jeton Option"},"kind":"monster","frame":"normal","attribute":"",
+             "race":"","level":0,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Victory Viper XX03\\".","fr":"Invoqué Spécialement par l'effet de la carte « Victory Viper XX03 »."}}""";
+
     private static final String INSECT_TOKEN = """
             {"id":91512836,"name":{"en":"Insect Monster Token","fr":"Jeton Monstre Insecte"},"kind":"monster","frame":"normal","attribute":"EARTH",
              "race":"insect","level":1,"atk":100,"def":100,"rarity":"common",
@@ -209,6 +215,7 @@ public final class ClientCardData {
         raw.put(93224849L, com.google.gson.JsonParser.parseString(MARTYR_TOKEN).getAsJsonObject());
         raw.put(91512836L, com.google.gson.JsonParser.parseString(INSECT_TOKEN).getAsJsonObject());
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
+        raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {

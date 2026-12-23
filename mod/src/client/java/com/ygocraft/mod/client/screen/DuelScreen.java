@@ -971,6 +971,11 @@ public final class DuelScreen extends Screen {
         // actions globales : Invocation Pendule (2 Échelles en place), Extra Deck
         if (myOpenTurn && phase.startsWith("MAIN") && pendulumScales(v, me) == 2)
             acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
+        if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
+            CardView spell = duel.card(e.uid());
+            CardInfo known = spell == null || spell.hidden() || spell.zone() != ZoneType.GRAVEYARD ? null : info(spell.cardId());
+            if (known != null) acts.add(new UiButton(new Rect(0, 0, 0, 0), Component.translatable("ygocraft.ui.action.activate_from_gy", known.name()), () -> activate(e)));
+        }
         CardView c = selectedUid < 0 ? null : duel.card(selectedUid);
         if (c != null && c.controller() == me) {
         CardInfo info = c.hidden() ? null : info(c.cardId());
