@@ -41,3 +41,12 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | 2005-08-07 | WCS | Yu-Gi-Oh! World Championship 2005 prize cards | 2 | 2 | King of Destruction - Xexex, Queen of Fate - Eternia |
 
 Total : 67 produits, 253 cartes nouvelles.
+
+## Import des codes en double
+
+Préciser le produit : `SetImporter --set EP1 --name "Exclusive Pack" --date 2004-07-25 --code EP1 --special 8`
+(Kids WB : `--code EP1K`). Pour ROD : `--name "Yu-Gi-Oh! Reshef of Destruction promotional cards"`, sinon l'API rend le
+« Double Pack ». Recompiler `build/tools-local` après chaque changement de `tools/`.
+
+Prochain lot, par date : EP1K, EP1, WCS, MOV, CT1 (22 cartes à effet complexes : Sphinx, Pyramid of Light, Sorcerer of
+Dark Magic, Insect Queen, Total Defense Shogun…). WCS a des ID fictifs (501000000) et « gagne le Match ».
