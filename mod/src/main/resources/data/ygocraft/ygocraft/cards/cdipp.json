@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "CDIPP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 62271284,
+      "set_number": "SP02-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Justi-Break",
+        "fr": "Justi-Fracture"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent declares an attack against a face-up Normal Monster you control. Destroy all monsters on the field, except face-up Attack Position Normal Monsters.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque sur votre Monstre Normal : détruisez tous les monstres sur le Terrain (Monstres Normaux en Position d'Attaque exclus)."
+      },
+      "image": {
+        "id": 62271284
+      }
+    }
+  ]
+}
