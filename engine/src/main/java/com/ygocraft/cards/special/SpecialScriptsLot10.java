@@ -1,14 +1,10 @@
 package com.ygocraft.cards.special;
 
 import com.ygocraft.cards.lob.LobScripts;
-import com.ygocraft.cards.mrd.MrdScripts;
 import com.ygocraft.cards.mrl.MrlScripts;
 import com.ygocraft.cards.rds.RdsScriptsC;
 import com.ygocraft.cards.rds.RdsScriptsE;
 import com.ygocraft.engine.card.Attribute;
-import com.ygocraft.engine.card.CardData;
-import com.ygocraft.engine.card.MonsterData;
-import com.ygocraft.engine.card.MonsterFrame;
 import com.ygocraft.engine.card.MonsterRace;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
@@ -32,7 +28,6 @@ import com.ygocraft.engine.summon.SummonType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 import java.util.stream.Stream;
 
 import static com.ygocraft.engine.effect.EffectType.CARD_ACTIVATION;
@@ -47,8 +42,6 @@ final class SpecialScriptsLot10 {
 
     private static final String EHERO = "Elemental HERO", KNOSPE = "Elemental HERO Knospe",
             ROSE = "Elemental HERO Poison Rose", TERRA = "Elemental HERO Terra Firma", VALHALLA = "Valhalla, Hall of the Fallen";
-    /** Numéro de la carte Jeton « Clone Token ». */
-    private static final long CLONE_TOKEN = 86871615L;
 
     static void register(CardScriptRegistry r) {
         classics(r);
@@ -172,86 +165,6 @@ final class SpecialScriptsLot10 {
                     summonOne(ctx, levelFour(ctx, me(ctx).deck()));
                     ctx.shuffleDeck(ctx.controller());
                 }).build()));
-
-        // Blast Sphere — attaquée face verso : s'équipe à l'attaquant ; à la Standby Phase adverse, le détruit et brûle.
-        r.register(new SimpleScript(26302522L, List.of(
-                EffectDefinition.builder("cling", TRIGGER).allowedInDamageStep()
-                        .when((ctx, e) -> e instanceof DuelEvent.PositionChanged p && p.uid() == ctx.source().uid
-                                && p.from() == BattlePosition.FACE_DOWN_DEFENSE && ctx.attackTarget() == ctx.source()
-                                && ctx.attacker() != null && ctx.attacker().controller() == ctx.opponent()
-                                && ctx.state().battleStep() == BattleStep.DAMAGE)
-                        .resolve(ctx -> ctx.equipSelfTo(ctx.attacker())).build(),
-                EffectDefinition.builder("boom", TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
-                        .inflictsDamage(EffectParts.DamageThreat.OPPONENT)
-                        .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.STANDBY
-                                && ctx.state().turnPlayer() == ctx.opponent() && ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE
-                                && ctx.equippedMonster(ctx.source()) != null)
-                        .resolve(ctx -> {
-                            CardInstance m = ctx.source().zone() == ZoneType.SPELL_TRAP_ZONE ? ctx.equippedMonster(ctx.source()) : null;
-                            if (m == null) return;
-                            int atk = ctx.effectiveAtk(m);
-                            if (!ctx.destroy(m)) return;
-                            ctx.then();
-                            ctx.inflictDamage(ctx.opponent(), Math.max(0, atk));
-                        }).build())));
-
-        // Copycat — Invoqué : son ATK/DEF devient l'ATK/DEF d'origine d'un monstre adverse.
-        r.register(SimpleScript.of(26376390L, EffectDefinition.builder("mimic", TRIGGER).allowedInDamageStep()
-                .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
-                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent())))
-                .resolve(ctx -> {
-                    CardInstance t = ctx.target(0);
-                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || !onFieldFaceUp(ctx.source())) return;
-                    int atk = Math.max(0, ctx.originalAtk(t)), def = Math.max(0, ctx.originalDef(t));
-                    ctx.setOriginalAtk(ctx.source(), atk, null);
-                    ctx.setOriginalDef(ctx.source(), def);
-                }).build()));
-
-        // Relieve Monster — à une attaque : reprenez 1 de vos monstres, Invoquez 1 monstre de Niveau 4 de votre main.
-        r.register(SimpleScript.of(37507488L, act().specialSummons()
-                .condition(MrdScripts::opponentJustAttacked)
-                .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == ctx.controller()
-                        && !relieved(ctx, c).isEmpty()))
-                .resolve(ctx -> {
-                    CardInstance t = ctx.target(0);
-                    if (!ctx.isStillValidTarget(t)) return;
-                    List<CardInstance> options = relieved(ctx, t);
-                    CardInstance pick = options.isEmpty() ? null : ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
-                    BattlePosition pos = pick == null ? null : ctx.choosePosition(pick);
-                    ctx.returnToHand(t);
-                    if (pick == null) return;
-                    ctx.then();
-                    CardInstance now = ctx.state().card(pick.uid);
-                    if (now != null && now.zone() == ZoneType.HAND) ctx.specialSummon(now, ctx.controller(), pos);
-                }).build()));
-
-        // Cloning — l'adversaire Invoque Normalement ou par Flip : créez un Jeton identique, qui disparaît avec lui.
-        r.register(SimpleScript.of(86871614L, act().specialSummons()
-                .condition(ctx -> room(ctx) && cloned(ctx) != null)
-                .target(Targeting.exactly(1, (ctx, c) -> c == cloned(ctx)))
-                .resolve(ctx -> {
-                    CardInstance t = ctx.target(0);
-                    if (!ctx.isStillValidTarget(t) || !t.isFaceUp() || !room(ctx)) return;
-                    CardData data = CardData.monster(CLONE_TOKEN, "Clone Token", new MonsterData(MonsterFrame.NORMAL, Set.of(),
-                            ctx.attribute(t), ctx.race(t), t.data.monster().level(), Math.max(0, ctx.originalAtk(t)),
-                            Math.max(0, ctx.originalDef(t))), "");
-                    BattlePosition pos = ctx.chooseOption(ctx.controller(), "ygocraft.select.position",
-                            List.of("ygocraft.option.attack", "ygocraft.option.defense")) == 1
-                            ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
-                    int uid = t.uid, life = t.incarnation();
-                    if (!ctx.specialSummonToken(data, ctx.controller(), pos)) return;
-                    CardInstance token = me(ctx).monsters().stream().filter(m -> m.isToken() && m.data.id() == CLONE_TOKEN)
-                            .max(java.util.Comparator.comparingInt(m -> m.uid)).orElseThrow();
-                    ctx.watchEvents(Integer.MAX_VALUE, (c2, e) -> {
-                        if (token.zone() != ZoneType.MONSTER_ZONE) return true;
-                        if (e instanceof DuelEvent.CardDestroyed d && d.uid() == uid) {
-                            CardInstance gone = c2.state().card(uid);
-                            if (gone != null && gone.zone() == ZoneType.GRAVEYARD) { c2.destroy(token); return true; }
-                        }
-                        CardInstance still = c2.state().card(uid);
-                        return still == null || still.zone() == ZoneType.MONSTER_ZONE && still.incarnation() != life;
-                    });
-                }).build()));
     }
 
     private static List<CardInstance> levelFour(EffectContext ctx, List<CardInstance> from) {
@@ -262,24 +175,6 @@ final class SpecialScriptsLot10 {
         CardInstance c = ctx.state().card(uid);
         return c != null && c.zone() == ZoneType.GRAVEYARD && c.data.isMonster() && ctx.destroyedOnFieldThisTurn(c)
                 && ctx.controllerWhenItLeftTheField(c) == ctx.controller();
-    }
-
-    /** Monstres de Niveau 4 invocables après le retour de {@code target} en main (lui compris). */
-    private static List<CardInstance> relieved(EffectContext ctx, CardInstance target) {
-        List<CardInstance> out = new ArrayList<>(me(ctx).hand().stream().filter(c -> c.data.isMonster() && c.data.monster().level() == 4
-                && ctx.canBeSpecialSummonedWithout(c, target)).toList());
-        if (!target.isToken() && target.owner == ctx.controller() && target.data.monster().level() == 4
-                && !target.data.monster().frame().isExtraDeck() && ctx.canBeSpecialSummonedWithout(target, target)) out.add(target);
-        return out;
-    }
-
-    private static CardInstance cloned(EffectContext ctx) {
-        for (DuelEvent e : ctx.recentEvents()) {
-            if (!(e instanceof DuelEvent.Summoned s) || s.type() == SummonType.SPECIAL || s.player() != ctx.opponent()) continue;
-            CardInstance c = ctx.state().card(s.uid());
-            if (c != null && onFieldFaceUp(c) && c.data.monster().hasLevel()) return c;
-        }
-        return null;
     }
 
     // ------------------------------------------------------------------ Premium Pack 2 : Elemental HERO
