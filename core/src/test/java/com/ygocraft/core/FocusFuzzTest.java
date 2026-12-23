@@ -290,6 +290,22 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes déjà scriptées de Power of the Duelist (24r), avec de quoi les Invoquer. */
+    @Test
+    void randomPlayersWithPotdCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.potd.PotdScripts.SCRIPTED);
+        for (String helper : List.of("Polymerization", "Elemental HERO Neos", "Steamroid", "Drillroid", "Cyber Dragon", "Solemn Judgment",
+                "Mystical Space Typhoon", "Elemental HERO Sparkman", "King of the Swamp")) all.add(RealDuel.card(helper).id());
+        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
+                && c.name().matches(".*(Neos|Overdragon|Rescueroid|Jumbo Drill)|Cyber Twin Dragon|Steam Gyroid")).map(c -> c.id()).limit(15).toList();
+        run(Integer.getInteger("ygocraft.fuzz.potd", 150), 1_003_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

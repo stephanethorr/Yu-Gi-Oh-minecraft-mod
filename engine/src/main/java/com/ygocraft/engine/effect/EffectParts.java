@@ -553,6 +553,12 @@ public final class EffectParts {
         BATTLE_DAMAGE_DEALT_IS_1000,
         /** les dommages de combat d'une attaque directe d'un monstre concerné valent 400 (Dark Scorpion Combination) */
         DIRECT_ATTACK_DAMAGE_IS_400,
+        /** les dommages de combat d'une attaque directe d'un monstre concerné valent son ATK d'origine (Submarineroid) */
+        DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK,
+        /** les cartes concernées ne peuvent pas être bannies par un effet (Miracle Jurassic Egg) */
+        CANNOT_BE_BANISHED,
+        /** les effets des monstres concernés ne peuvent pas être annulés ; seulement via restrictUntilEndOfTurn (Vehicroid Connection Zone) */
+        EFFECTS_CANNOT_BE_NEGATED,
         /** monstres concernés face recto mis en Attaque et gardés en Attaque (Final Attack Orders) ; FORCED_DEFENSE l'emporte */
         FORCED_ATTACK,
         /** les monstres concernés ne sont pas affectés par les Magies de l'ADVERSAIRE DU CONTRÔLEUR DE LA CARTE SOURCE, quel que soit leur contrôleur (Dust Barrier) */

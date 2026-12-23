@@ -1509,7 +1509,15 @@ public final class DuelEngine {
     }
 
     /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
-    private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED); }
+    private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED) || negationProof(c); }
+
+    /** Vehicroid Connection Zone : les effets de ce monstre du Terrain ne peuvent pas être annulés. */
+    private boolean negationProof(CardInstance c) {
+        for (Object[] f : floatingRestrictions)
+            if (f[1] == EffectParts.RestrictionKind.EFFECTS_CANNOT_BE_NEGATED && (int) f[0] >= state.turnNumber()
+                    && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), c)) return true;
+        return false;
+    }
 
     /** La carte elle-même porte cette règle, où qu'elle soit. */
     /** Blindly Loyal Goblin : face recto sur le Terrain, son contrôle ne change pas. */
@@ -2350,6 +2358,8 @@ public final class DuelEngine {
         if (src != null && player != src.controller() && restricted(src, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) amount = 1000;
         if (src != null && player != src.controller() && pendingAttack != null && pendingAttack[0] == sourceUid      // Dark Scorpion Combination
                 && pendingAttack[1] == Action.DeclareAttack.DIRECT && restricted(src, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400)) amount = 400;
+        if (src != null && player != src.controller() && pendingAttack != null && pendingAttack[0] == sourceUid      // Submarineroid
+                && pendingAttack[1] == Action.DeclareAttack.DIRECT && restricted(src, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK)) amount = originalAtk(src);
         if (pendingAttack != null) amount *= battleDamageFactor(player, sourceUid);
         int victim = -1;                                    // monstre du joueur blessé dans ce combat (-1 : attaque directe)
         if (pendingAttack != null) victim = pendingAttack[0] == sourceUid ? pendingAttack[1] : pendingAttack[0];
@@ -3467,6 +3477,7 @@ public final class DuelEngine {
         if (def != null && restricted(def, EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) out[attacker] /= 2;
         if (out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[defender] = 1000;
         if (def == null && out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_400)) out[defender] = 400;
+        if (def == null && out[defender] > 0 && restricted(atk, EffectParts.RestrictionKind.DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK)) out[defender] = originalAtk(atk);
         if (def != null && out[attacker] > 0 && restricted(def, EffectParts.RestrictionKind.BATTLE_DAMAGE_DEALT_IS_1000)) out[attacker] = 1000;
         out[attacker] *= battleDamageFactor(attacker, atk.uid);
         out[defender] *= battleDamageFactor(defender, atk.uid);
@@ -3724,7 +3735,7 @@ public final class DuelEngine {
     private final List<Object[]> turnNegations = new ArrayList<>();
 
     /** Les effets de cette carte (face recto sur le Terrain) sont-ils annulés ? */
-    private boolean effectsNegated(CardInstance c) { return effectsNegatedBesidesSkillDrain(c) || skillDrained(c); }
+    private boolean effectsNegated(CardInstance c) { return (effectsNegatedBesidesSkillDrain(c) || skillDrained(c)) && !negationProof(c); }
 
     /** Effets annulés pour une raison autre que Skill Drain (Skill Drain seul laisse activer l'effet, annulé à la résolution). */
     private boolean effectsNegatedBesidesSkillDrain(CardInstance c) {
@@ -4081,7 +4092,9 @@ public final class DuelEngine {
             try { cards.forEach(this::destroy); } finally { destroyGroup = outer; }
         }
 
-        @Override public boolean destroyAndBanish(CardInstance c) { return destroyTo(c, ZoneType.BANISHED); }
+        @Override public boolean destroyAndBanish(CardInstance c) {
+            return destroyTo(c, restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) ? ZoneType.GRAVEYARD : ZoneType.BANISHED);
+        }
 
         @Override public boolean destroyToDeckTop(CardInstance c) { return destroyTo(c, ZoneType.DECK); }
 
@@ -4196,6 +4209,7 @@ public final class DuelEngine {
 
         @Override public void banishFaceDown(CardInstance c) {
             if (shielded(c) || necroLocked(c) || c.zone() == ZoneType.GRAVEYARD && !canBanishFromGraveyard()) return;
+            if (!paying && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)) return;
             moveCard(c, ZoneType.BANISHED, -1);
             if (c.zone() == ZoneType.BANISHED) c.setFaceUp(false);
         }
@@ -4777,6 +4791,12 @@ public final class DuelEngine {
             handLimit[player] = limit;
         }
 
+        @Override public void setLifePoints(int player, int value) {
+            int old = state.player(player).lifePoints();
+            state.setLifePoints(player, value);
+            events.add(new DuelEvent.LifePointsChanged(player, old, value));
+        }
+
         @Override public void exchangeLifePoints() {
             int a = state.player(0).lifePoints(), b = state.player(1).lifePoints();
             state.setLifePoints(0, b);
@@ -4854,7 +4874,7 @@ public final class DuelEngine {
         }
 
         @Override public void banishUntilNextStandby(CardInstance c, int player) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c)) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)) return;
             if (c.isToken()) { moveCard(c, ZoneType.BANISHED, -1); return; }       // un Jeton ne revient pas
             int seq = c.sequence(), was = c.controller();
             BattlePosition pos = c.position();
@@ -4928,6 +4948,7 @@ public final class DuelEngine {
         }
         @Override public void banish(CardInstance c) {
             if (c.zone() == ZoneType.GRAVEYARD && !canBanishFromGraveyard()) return;       // Kycoo
+            if (!paying && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)) return;   // Miracle Jurassic Egg
             if (!shielded(c)) moveCard(c, ZoneType.BANISHED, -1);
         }
         @Override public void returnToHand(CardInstance c) {
@@ -5479,6 +5500,13 @@ public final class DuelEngine {
             CardInstance c = state.card(added.uid());
             EffectDefinition e = c == null ? null : effect(c, added.effectKey());
             return e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isTrap();
+        }
+
+        @Override public boolean canAttackNow(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || c.controller() != state.turnPlayer() || !inAttackingPosition(c)
+                    || c.attacksThisTurn() >= attacksAllowed(c) && c.uid != replayAttacker) return false;
+            return attackError(c.controller(), c, Action.DeclareAttack.DIRECT) == null || state.player(DuelState.opponentOf(c.controller())).monsters()
+                    .stream().anyMatch(m -> attackError(c.controller(), c, m.uid) == null);
         }
 
         @Override public void allowAttackAgain(CardInstance c) {

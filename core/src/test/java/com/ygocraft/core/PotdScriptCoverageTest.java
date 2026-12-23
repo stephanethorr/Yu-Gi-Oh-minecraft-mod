@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** Toutes les cartes à effet de POTD (Magies, Pièges, monstres à effet, Fusions à effet) ont un script. */
 class PotdScriptCoverageTest {
-    static final int STILL_TO_SCRIPT = 58;     // à baisser à chaque lot (0 = extension finie)
+    static final int STILL_TO_SCRIPT = 22;     // à baisser à chaque lot (0 = extension finie)
 
     @Test
     void everyPotdEffectCardHasAScript() throws Exception {

@@ -484,6 +484,9 @@ public interface EffectContext {
     /** Ce monstre ne peut pas attaquer jusqu'à la fin du tour {@code turnNumber} inclus (s'il reste la même carte). */
     void forbidAttackUntilTurn(CardInstance c, int turnNumber);
 
+    /** Ce monstre du joueur du tour pourrait encore déclarer une attaque (position, nombre d'attaques, cibles) (Ultimate Tyranno). */
+    boolean canAttackNow(CardInstance c);
+
     /**
      * Combination Attack : ce monstre peut attaquer encore ce tour-ci, autant de fois qu'il a déjà attaqué (référence
      * EDOPro ; ne se cumule pas avec « attaquer deux fois »).
@@ -916,6 +919,9 @@ public interface EffectContext {
 
     /** Les deux joueurs échangent leurs LP (Reversal Quiz) : ni dommage ni gain. */
     void exchangeLifePoints();
+
+    /** Les Life Points de ce joueur deviennent {@code value} (ni dommages, ni gain : Life Equalizer). */
+    void setLifePoints(int player, int value);
 
     /** Necrovalley est face recto sur le Terrain (Cimetières intouchables par les effets). */
     boolean graveyardLocked();
