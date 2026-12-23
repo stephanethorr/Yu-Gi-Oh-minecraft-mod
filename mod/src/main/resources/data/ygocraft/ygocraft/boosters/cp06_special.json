@@ -4,21 +4,16 @@
     "en": "Champion Pack: Game Six"
   },
   "category": "special",
-  "price": 80,
+  "price": 150,
   "sets": [
     "CP06"
   ],
   "rarity_table": "ygocraft:tcg_standard",
   "slots": [
     {
-      "count": 2,
-      "weights": {
-        "common": 1
-      }
-    },
-    {
       "count": 1,
       "weights": {
+        "common": 26,
         "rare": 26,
         "super_rare": 6,
         "ultra_rare": 3
