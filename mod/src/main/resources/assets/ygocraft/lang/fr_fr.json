@@ -412,7 +412,6 @@
   "ygocraft.binder.shop": "Boutique",
   "item.ygocraft.binder": "Classeur",
   "item.ygocraft.binder.owned": "Classeur de %s",
-  "ygocraft.binder.not_yours": "Ce classeur appartient à %s.",
   "ygocraft.binder.title": "Classeur",
   "ygocraft.binder.heading": "Classeur de %s",
   "ygocraft.binder.stats": "Cartes : %s (%s différentes) · Solde : %s",

@@ -16,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code /ygo duel <joueur>} : défie un joueur, qui accepte avec {@code /ygo accept} ;</li>
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
  *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
+ *   <li>{@code /ygo binder [joueurs]} (opérateurs) : donne un Classeur, à soi ou aux joueurs visés ;</li>
  *   <li>{@code /ygo duelist} (opérateurs) : fait venir un duelliste errant ;</li>
  *   <li>{@code /decktest give <joueurs>} (opérateurs) : decks des cartes qui restent à essayer à la main ;</li>
  *   <li>{@code /ygo admin cards|points …} (opérateurs) : voir {@link #adminCommand()}.</li>
@@ -79,13 +80,11 @@ public final class YgoCommands {
                                     p.getYRot() + 180f, net.minecraft.world.entity.EntitySpawnReason.COMMAND, null, null);
                             return reply(ctx.getSource(), duelist == null ? "ygocraft.duelist.failed" : "ygocraft.duelist.spawned");
                         }))
-                .then(Commands.literal("binder").executes(ctx -> {        // obtenir un (nouveau) Classeur
-                    ServerPlayer p = ctx.getSource().getPlayerOrException();
-                    var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);
-                    com.ygocraft.mod.item.BinderItem.bind(binder, p);
-                    p.getInventory().add(binder);
-                    return 1;
-                }))
+                .then(Commands.literal("binder")                           // donner un Classeur : soi ou des joueurs (opérateurs)
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(ctx -> giveBinders(ctx.getSource(), java.util.List.of(ctx.getSource().getPlayerOrException())))
+                        .then(Commands.argument("targets", EntityArgument.players())
+                                .executes(ctx -> giveBinders(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets")))))
                 .then(Commands.literal("trade")                            // échange de cartes / monnaie
                         .then(Commands.literal("accept").executes(ctx -> reply(ctx.getSource(),
                                 com.ygocraft.mod.trade.TradeManager.get().accept(ctx.getSource().getPlayerOrException()))))
@@ -203,6 +202,17 @@ public final class YgoCommands {
             done++;
         }
         return done;
+    }
+
+    private static int giveBinders(CommandSourceStack src, java.util.Collection<ServerPlayer> targets) {
+        for (ServerPlayer target : targets) {
+            var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);
+            Component name = binder.getDisplayName();
+            if (!target.getInventory().add(binder))                                  // inventaire plein : à ses pieds
+                target.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(target.level(), target.getX(), target.getY(), target.getZ(), binder));
+            src.sendSuccess(() -> Component.translatable("commands.give.success.single", 1, name, target.getDisplayName()), true);
+        }
+        return targets.size();
     }
 
     private static int giveTestDecks(CommandSourceStack src, java.util.Collection<ServerPlayer> targets) {

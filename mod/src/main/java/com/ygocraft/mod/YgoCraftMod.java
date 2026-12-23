@@ -49,7 +49,6 @@ public final class YgoCraftMod implements ModInitializer {
         com.ygocraft.mod.entity.BoosterVillagers.init();
         com.ygocraft.mod.collection.ShopAccess.init();               // boutique : PNJ ou Boutique portable seulement          // métier de villageois (bloc : Table d'échange)
         com.ygocraft.mod.item.YgoCreativeTab.init();
-        com.ygocraft.mod.item.BinderGuard.init();
         com.ygocraft.mod.item.ChestBoosters.init();
         com.ygocraft.mod.item.DiskWearTracker.init();
         com.ygocraft.mod.profile.WalletTracker.init();
