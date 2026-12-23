@@ -1239,3 +1239,23 @@ control ».
 - Zone Eater : le compte à rebours part à la déclaration d'attaque, même si l'attaque est annulée ensuite.
 - Victory Dragon : « gagne le Match » n'a pas d'effet (un duel du mod se joue seul).
 - Green Gadget et Zanji : « Red Gadget » et les autres « Six Samurai » ne sont pas encore dans le mod.
+
+### Cyberdark Impact — 60/60
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Colonnes (terrains en miroir) et déplacement vers une zone voisine | `CdipScripts.column`, `ctx.adjacentFreeZones`, `ctx.moveToAdjacentZone` | Rampaging Rhynos, Storm Shooter, Alien Infiltrator, Senet Switch, Blasting Fuse |
+| Interdiction d'Invocation Spéciale selon le monstre, ou pour l'adversaire | `SPECIAL_SUMMON_BLOCKED`, `OPPONENT_SPECIAL_SUMMON_BLOCKED` | 6 Statues-Barrières, Vanity's Ruler |
+| Fin de chaîne (longueur, noms répétés) ; chaîne en Main Phase 1 | `DuelEvent.ChainResolved(links, repeatedName)`, `ctx.chainedInMainPhase1` | Iris, Lightning Punisher, Man Beast of Ares, Combo Fighter, Combo Master |
+| Effets annulés par les Compteurs A | `NEGATE_A_COUNTER_MONSTERS` | Alien Mars |
+| Retirer tous les compteurs | `ctx.removeAllCounters` | Counter Cleaner |
+| Retour en main remplacé par le bannissement | `BANISH_INSTEAD_OF_HAND` | Degenerate Circuit |
+| Bannie par un effet de l'adversaire | `ctx.banishedByOpponent` | Dimensional Inversion |
+| Piège-Monstre qui garde ses effets et se Pose à nouveau | `ctx.returnTrapMonsterToSet` | Cyber Shadow Gardna |
+
+Écarts ouverts :
+
+- Ritual Foregone : le monstre est ensuite considéré comme Invoqué correctement (un effet pourrait le ressusciter).
+- Cyber Shadow Gardna : l'ATK/DEF copiée reste jusqu'à son départ ou sa prochaine copie (repart à 0 quand elle se Pose).
+- Blast Asmodian : 500 dommages par Magie/Piège enchaînée, au moment de l'activation.
+- Un Piège-Monstre banni temporairement reste banni au lieu de revenir.

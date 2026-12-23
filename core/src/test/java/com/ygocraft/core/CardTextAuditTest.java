@@ -46,6 +46,7 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("23309606:2000", "Sacrifice à 2000 ATK : condition du moteur (NORMAL_SUMMON_DISCARDS_HAND)"),
             Map.entry("69296555:special summon", "condition (« Special Summoned » ce tour), pas une action"),
             Map.entry("10509340:destroy", "condition « détruit au combat » (NEGATE_BATTLE_VICTIMS)"),
             Map.entry("18937875:200", "aide SpecialScriptsA.equip (400, -200)"),

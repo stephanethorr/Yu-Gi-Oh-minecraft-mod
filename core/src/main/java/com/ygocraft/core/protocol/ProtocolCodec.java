@@ -360,7 +360,7 @@ public final class ProtocolCodec {
             case DuelEvent.PositionChanged p -> w.varInt(7).varInt(p.uid()).enumOrNull(p.position()).enumOrNull(p.from());
             case DuelEvent.ChainLinkAdded c -> w.varInt(8).varInt(c.number()).varInt(c.uid()).string(c.effectKey()).varInt(c.player());
             case DuelEvent.ChainLinkResolved c -> w.varInt(9).varInt(c.number()).varInt(c.uid()).bool(c.fizzled());
-            case DuelEvent.ChainResolved c -> w.varInt(10);
+            case DuelEvent.ChainResolved c -> { w.varInt(10); w.varInt(c.links()); w.bool(c.repeatedName()); }
             case DuelEvent.PriorityPassed p -> w.varInt(11).varInt(p.player());
             case DuelEvent.AttackDeclared a -> w.varInt(12).varInt(a.attackerUid()).varInt(a.targetUid());
             case DuelEvent.BattleDamage b -> w.varInt(13).varInt(b.player()).varInt(b.amount()).varInt(b.sourceUid()).varInt(b.victimUid());
@@ -397,7 +397,7 @@ public final class ProtocolCodec {
             case 7 -> new DuelEvent.PositionChanged(r.varInt(), r.enumValue(BattlePosition.class), r.enumOrNull(BattlePosition.class));
             case 8 -> new DuelEvent.ChainLinkAdded(r.varInt(), r.varInt(), r.string(), r.varInt());
             case 9 -> new DuelEvent.ChainLinkResolved(r.varInt(), r.varInt(), r.bool());
-            case 10 -> new DuelEvent.ChainResolved();
+            case 10 -> new DuelEvent.ChainResolved(r.varInt(), r.bool());
             case 11 -> new DuelEvent.PriorityPassed(r.varInt());
             case 12 -> new DuelEvent.AttackDeclared(r.varInt(), r.varInt());
             case 13 -> new DuelEvent.BattleDamage(r.varInt(), r.varInt(), r.varInt(), r.varInt());

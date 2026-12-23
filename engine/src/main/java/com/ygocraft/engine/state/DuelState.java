@@ -125,6 +125,17 @@ public final class DuelState {
     }
 
     /** Crée un Jeton dans une zone Monstre libre. */
+    /** Carte hors du duel (jamais dans une zone) : sert à interroger les règles avant de créer un Jeton. */
+    public CardInstance detached(CardData data, int player) { return new CardInstance(-1, data, player, ZoneType.BANISHED); }
+
+    /** Déplace un monstre vers une autre Zone Monstre principale libre de son contrôleur (ni changement de zone ni d'« incarnation »). */
+    public void moveMonsterZone(CardInstance c, int sequence) {
+        requireFree(players[c.controller()].monsterZones, sequence);
+        detach(c);
+        players[c.controller()].monsterZones[sequence] = c;
+        c.place(ZoneType.MONSTER_ZONE, c.controller(), sequence);
+    }
+
     public CardInstance createToken(CardData data, int player, int sequence) {
         CardInstance c = new CardInstance(nextUid++, data, player, ZoneType.BANISHED);
         c.markToken();

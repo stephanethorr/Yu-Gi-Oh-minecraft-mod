@@ -323,6 +323,22 @@ class FocusFuzzTest {
         });
     }
 
+    /** Decks faits uniquement des cartes de Cyberdark Impact, avec des Dragons et des chaînes. */
+    @Test
+    void randomPlayersWithCdipCardsOnlyNeverBreakTheEngine() {
+        RealDuel.scripts();
+        List<Long> all = new ArrayList<>(com.ygocraft.cards.cdip.CdipScripts.SCRIPTED);
+        for (String helper : List.of("Justi-Break", "Polymerization", "Petit Dragon", "Kuriboh", "Beaver Warrior", "Change of Heart", "Dark Hole",
+                "Solemn Judgment", "Mystical Space Typhoon", "Embodiment of Apophis", "Monster Reborn", "Soul Release"))
+            all.add(RealDuel.card(helper).id());
+        List<Long> extra = java.util.stream.Stream.of("Cyberdark Dragon", "Cyber Ogre 2", "Flame Swordsman").map(n -> RealDuel.card(n).id()).toList();
+        run(Integer.getInteger("ygocraft.fuzz.cdip", 200), 1_103_001, rng -> {
+            List<Long> ids = new ArrayList<>();
+            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
+            return new DuelDeck(ids, extra);
+        });
+    }
+
     /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
     @Test
     void randomPlayersWithEveryCardNeverBreakTheEngine() {

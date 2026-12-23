@@ -152,6 +152,24 @@ public interface EffectContext {
     boolean canBeTributed(CardInstance c);
     /** Annule l'attaque en cours. @return false s'il n'y en a plus */
     boolean negateAttack();
+
+    /** Zones Monstre principales libres juste à côté de ce monstre (même contrôleur). */
+    List<Integer> adjacentFreeZones(CardInstance monster);
+
+    /** « Move to an adjacent unoccupied Monster Card Zone » : le contrôleur de l'effet choisit le côté s'il y en a deux. */
+    boolean moveToAdjacentZone(CardInstance monster);
+
+    /** « Remove all counters from the field » : Compteurs A, de magie et compteurs de carte affichés. */
+    void removeAllCounters();
+
+    /** Une chaîne de 2 maillons ou plus a eu lieu pendant la Main Phase 1 de ce tour (Combo Fighter). */
+    boolean chainedInMainPhase1();
+
+    /** Cette carte bannie l'a été par un effet de l'adversaire de son propriétaire (Dimensional Inversion). */
+    boolean banishedByOpponent(CardInstance c);
+
+    /** Cyber Shadow Gardna : ce Piège-Monstre est Posé à nouveau dans la Zone Magie/Piège. */
+    boolean returnTrapMonsterToSet(CardInstance c);
     /** Un AUTRE monstre a-t-il déjà attaqué pendant cette Battle Phase ? */
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */

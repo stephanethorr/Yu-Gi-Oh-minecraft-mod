@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Power of the Duelist (LOB → POTD, 20 extensions)
+# Liste conseillée — jusqu'à Cyberdark Impact (LOB → CDIP, 21 extensions)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : POTD). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : CDIP). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -141,6 +141,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Power of the Duelist (POTD)**, sauf Future Fusion (limitée) : à surveiller, Chimeratech Overdragon avec Overload Fusion. Les Fusions
   de Neos retournent dans l'Extra Deck à la fin du tour, Destiny HERO - Dogma coûte 3 Sacrifices.
+
+- **Cyberdark Impact (CDIP)** : rien à limiter. À surveiller : les « Vanity » et les Statues-Barrières (bloquent les Invocations
+  Spéciales ; un monstre fragile ou à 2 Sacrifices), Instant Fusion (peu de Fusions de Niveau 5 ou moins utiles).
 
 - **Produits spéciaux jusqu'à CRV** : Makyura the Destructor (texte corrigé : un seul Piège par tour) et Mind Control (le monstre volé ne peut ni
   attaquer ni être Sacrifié) restent à 3.

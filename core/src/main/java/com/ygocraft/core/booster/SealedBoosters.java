@@ -50,6 +50,7 @@ public final class SealedBoosters {
             new Bundled("ygocraft:soi_classic", "Shadow of Infinity"),
             new Bundled("ygocraft:eoj_classic", "Enemy of Justice"),
             new Bundled("ygocraft:potd_classic", "Power of the Duelist"),
+            new Bundled("ygocraft:cdip_classic", "Cyberdark Impact"),
             new Bundled("ygocraft:dds_special", "Yu-Gi-Oh! Dark Duel Stories promotional cards"),
             new Bundled("ygocraft:sdk_special", "Starter Deck: Kaiba"),
             new Bundled("ygocraft:sdy_special", "Starter Deck: Yugi"),
