@@ -3,26 +3,13 @@
 Consigne du propriétaire (2026-12-23) : UN SEUL agent, UNE SEULE liste. Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout jusqu'à CRV (2005-08-17), puis les classiques EEN, SOI, EOJ et POTD. La partie 1 rattrape les produits spéciaux
-sortis entre CRV et POTD ; la partie 2 continue avec tout mélangé.
+Déjà dans le mod : tout jusqu'à CRV (2005-08-17), puis les classiques EEN, SOI, EOJ et POTD. Les produits spéciaux jusqu'au 2006-08-05 sont aussi faits.
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-23), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 Liste finie : relever les produits suivants de la même façon et continuer.
 
-## 1. Rattrapage : produits spéciaux de CRV à POTD
-
-- [ ] 2006-05-01 · JUMP (code à rendre unique) · Shonen Jump May 2006 subscription bonus (3)
-- [ ] 2006-05-06 · SJC (code à rendre unique) · Shonen Jump Championship 2006 Prize Card (1)
-- [ ] 2006-05-13 · SP2 (code à rendre unique) · Enemy of Justice Sneak Peek Participation Card (1)
-- [ ] 2006-05-15 · SD7 · Structure Deck: Invincible Fortress (32)
-- [ ] 2006-07-02 · WCPS (code à rendre unique) · Yu-Gi-Oh! World Championship 2006 prize cards (1)
-- [ ] 2006-07-12 · SD8 · Structure Deck: Lord of the Storm (36)
-- [ ] 2006-07-19 · UBP1 · Yu-Gi-Oh! GX Ultimate Beginner's Pack (5)
-- [ ] 2006-07-20 · TKN1 · San Diego Comic-Con promotional cards (4)
-- [ ] 2006-08-05 · SP02 (code à rendre unique) · Power of the Duelist Sneak Peek Participation Card (1)
-
-## 2. Suite, tout mélangé
+## Liste
 
 - [ ] 2006-09-11 · CT03 (code à rendre unique) · Collectible Tins 2006 Wave 1 (3)
 - [ ] 2006-10-20 · SD09 (code à rendre unique) · Structure Deck: Dinosaur's Rage (36)
