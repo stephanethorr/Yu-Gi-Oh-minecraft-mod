@@ -624,7 +624,15 @@ public final class EffectParts {
         /** règle de la carte elle-même : ses déclencheurs s'activent aussi depuis le Deck (Theinen the Great Sphinx) ; filtre non utilisé */
         TRIGGERS_FROM_DECK,
         /** aucun joueur ne peut activer de Carte Magie / Piège en réponse à l'activation d'un effet de cette carte (Uria) ; filtre non utilisé */
-        NO_CARD_ACTIVATIONS_IN_RESPONSE
+        NO_CARD_ACTIVATIONS_IN_RESPONSE,
+        /** l'effet d'un Piège qui cible une carte concernée est annulé SANS détruire le Piège (pendant de NEGATE_TARGETING_SPELLS_KEEP : Cyber Phoenix) */
+        NEGATE_TARGETING_TRAPS_KEEP,
+        /** l'adversaire ne peut pas Invoquer Spécialement ; seulement via restrictThisTurn, filtre non utilisé (Guard Dog) */
+        OPPONENT_CANNOT_SPECIAL_SUMMON,
+        /** l'adversaire ne peut ni Poser de carte ni retourner un monstre face verso ; seulement via restrictThisTurn, filtre non utilisé (Searchlightman) */
+        OPPONENT_CANNOT_SET,
+        /** règle propre : MAY_SUMMON_WITHOUT_TRIBUTES / MAY_TRIBUTE_ONE ne valent que pour l'Invocation, pas pour la Pose (Majestic Mech) */
+        FEWER_TRIBUTES_NOT_FOR_SET
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

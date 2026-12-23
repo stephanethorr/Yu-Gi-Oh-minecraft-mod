@@ -1075,6 +1075,8 @@ public final class DuelScreen extends Screen {
         }
         int min = instead ? 1 : card != null && !card.hidden() && ClientCardData.maySummonWithoutTributes(card.cardId()) ? 0
                 : card != null && !card.hidden() && ClientCardData.mayTributeOne(card.cardId()) ? Math.min(1, tributes) : tributes;
+        if (!set && !instead && card != null && !card.hidden())                       // Majestic Mech - Ohka, Goryu
+            for (int n = 0; n < 2; n++) if (ClientCardData.fewerTributesToSummon(card.cardId(), n)) min = Math.min(min, n);
         CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
         if (min == 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
                 && summoned.attribute().equalsIgnoreCase(ClientCardData.doubleTributeFor(c.cardId())))) min = 1;   // Double Coston

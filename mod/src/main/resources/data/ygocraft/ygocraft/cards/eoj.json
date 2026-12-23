@@ -764,8 +764,8 @@
       "kind": "monster",
       "frame": "fusion",
       "materials": [
-        21844576,
-        58932615
+        21844577,
+        58932616
       ],
       "abilities": [],
       "attribute": "FIRE",
@@ -821,7 +821,7 @@
       "frame": "fusion",
       "materials": [
         79979666,
-        21844576
+        21844577
       ],
       "abilities": [],
       "attribute": "WATER",
@@ -849,7 +849,7 @@
       "frame": "fusion",
       "materials": [
         86188410,
-        21844576
+        21844577
       ],
       "abilities": [],
       "attribute": "EARTH",

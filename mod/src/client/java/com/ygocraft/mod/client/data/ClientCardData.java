@@ -92,6 +92,12 @@ public final class ClientCardData {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute");
     }
 
+    /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
+    public static synchronized boolean fewerTributesToSummon(long id, int tributes) {
+        return englishText(id).contains("You can Normal Summon this card without Tributing") && tributes == 0
+                || englishText(id).contains("You can Tribute Summon (but not Set) this card with 1 Tribute") && tributes == 1;
+    }
+
     /** Ancient Gear Castle ({@code id}) : peut être sacrifiée à la place, pour Invoquer face recto {@code summoned} (compteurs vérifiés à part). */
     public static synchronized boolean tributedInstead(long id, long summoned) {
         var m = java.util.regex.Pattern.compile("Tribute Summon an \"([^\"]+)\" monster face-up, you can Tribute this card instead").matcher(englishText(id));

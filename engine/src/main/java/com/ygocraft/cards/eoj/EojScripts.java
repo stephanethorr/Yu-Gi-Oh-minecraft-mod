@@ -15,6 +15,7 @@ public final class EojScripts {
 
     public static void registerAll(CardScriptRegistry r) {
         EojScriptsA.register(r);
+        EojScriptsB.register(r);
     }
 
     static void add(CardScriptRegistry r, SimpleScript s) {
