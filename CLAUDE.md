@@ -51,6 +51,8 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     dans le chat ce qu'il faut essayer. Ce fichier ne contient QUE ce qui reste à essayer à la main :
     - à chaque lot, ajoutes-y les cartes dont l'interface ou la mécanique est nouvelle (bouton, choix, façon d'Invoquer, affichage),
       avec une phrase simple en français qui dit quoi faire et quoi voir ; pas les cartes ordinaires déjà couvertes par les tests ;
-    - retire une carte SEULEMENT quand le propriétaire dit qu'elle marche ; si elle ne marche pas, corrige-la et laisse-la ;
+    - retire une carte quand le propriétaire dit qu'elle marche, OU quand tu en es sûr toi-même (un test la couvre de bout en
+      bout, écran compris : test client ou capture de la CI) ; il n'a pas à la confirmer. Dans le doute, ou si elle ne marche pas,
+      corrige-la et laisse-la ;
     - 40 cartes par deck, peu de decks, avec de la pioche pour voir vite les cartes à tester (`ManualTestDecksTest` vérifie) ;
     - à la fin de la session, rappelle au propriétaire la commande et ce qui a changé dans la liste.

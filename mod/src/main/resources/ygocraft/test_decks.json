@@ -83,6 +83,7 @@
     {
       "name": "Test 4 - Trois Sacrifices",
       "try": [
+        "Gilford the Lightning avec 3 monstres sur ton Terrain : choisis 3 Sacrifices (ou 2) ; à 3, tous les monstres adverses sont détruits.",
         "Ulevo : Sacrifie 3 Bêtes Ailées ; le jeu doit demander exactement 3 Sacrifices.",
         "Meteo the Matchless : pareil avec 3 Bêtes-Guerriers.",
         "Total Defense Shogun : attaque pendant qu'il est en Position de Défense."
@@ -93,10 +94,10 @@
         "Total Defense Shogun": 3,
         "Harpie Lady 1": 3,
         "Birdface": 3,
-        "Sonic Duck": 2,
+        "Sonic Duck": 1,
         "Boar Soldier": 3,
         "Pitch-Black Warwolf": 3,
-        "Enraged Battle Ox": 2,
+        "Gilford the Lightning": 3,
         "Swords of Revealing Light": 3,
         "Messenger of Peace": 3,
         "Pot of Greed": 3,
