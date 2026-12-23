@@ -63,7 +63,7 @@ final class SpecialScriptsI {
                 .scalingAura(Filters.self(), ctx -> 100 * (int) ctx.state().monstersOnField().stream()
                         .filter(m -> m.isFaceUp() && ctx.race(m) == MonsterRace.MACHINE).count(), ctx -> 0).build()));
         // Sebek's Blessing — après des dommages d'attaque directe : gagnez autant de LP.
-        r.register(SimpleScript.of(22537443L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep()
+        r.register(SimpleScript.of(22537443L, EffectDefinition.builder("activate", CARD_ACTIVATION).allowedInDamageStep().recoversLp(EffectParts.DamageThreat.CONTROLLER)
                 .condition(ctx -> directDamage(ctx) > 0)
                 .resolve(ctx -> ctx.gainLifePoints(ctx.controller(), directDamage(ctx))).build()));
         // Sword of Dragon's Soul — Guerrier +700 ATK ; le Dragon combattu est détruit à la fin de la Battle Phase.
