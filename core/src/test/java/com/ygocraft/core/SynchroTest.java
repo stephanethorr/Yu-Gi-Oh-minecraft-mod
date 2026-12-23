@@ -104,6 +104,33 @@ class SynchroTest {
     }
 
     @Test
+    void solemnJudgmentCanStillNegateASynchroWithAMandatoryTrigger() {
+        RealDuel d = main();
+        CardInstance warrior = extra(d, "Junk Warrior");
+        CardInstance junk = d.monster("Junk Synchron", 0), speed = d.monster("Speed Warrior", 0);
+        d.monster("Sonic Chick", 0);
+        CardInstance solemn = d.setCard("Solemn Judgment", 1);
+        synchro(d, warrior, junk, speed);
+        d.activate(1, solemn);                                          // avant le déclencheur de Junk Warrior
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, warrior));
+        assertEquals(4000, d.lp(1));
+    }
+
+    @Test
+    void theTriggerWaitsAndResolvesWhenTheSummonIsNotNegated() {
+        RealDuel d = main();
+        CardInstance warrior = extra(d, "Junk Warrior");
+        CardInstance junk = d.monster("Junk Synchron", 0), speed = d.monster("Speed Warrior", 0);
+        d.monster("Sonic Chick", 0);
+        d.setCard("Solemn Judgment", 1);
+        synchro(d, warrior, junk, speed);
+        d.passAll();                                                    // Solemn passe
+        d.settle();
+        assertEquals(2300 + 300, d.atk(warrior));
+    }
+
+    @Test
     void aTokenCanBeAMaterialAndDisappears() {
         RealDuel d = main();
         CardInstance gaia = extra(d, "Gaia Knight, the Force of Earth");

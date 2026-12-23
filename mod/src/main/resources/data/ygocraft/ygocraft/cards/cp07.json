@@ -1,0 +1,447 @@
+{
+  "format": 1,
+  "set": "CP07",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 93151201,
+      "set_number": "CP07-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Voltic Kong",
+        "fr": "Kong Voltaïque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent: Send 1 card from the top of your opponent's Deck to the Graveyard for each face-up LIGHT monster you control.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : envoyez 1 carte du dessus du Deck de votre adversaire au Cimetière pour chaque monstre LUMIÈRE face recto que vous contrôlez."
+      },
+      "image": {
+        "id": 93151201
+      }
+    },
+    {
+      "id": 25773409,
+      "set_number": "CP07-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Legendary Jujitsu Master",
+        "fr": "Maître Légendaire du Jiu-Jitsu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 3,
+      "atk": 1300,
+      "def": 1800,
+      "text": {
+        "en": "If this Defense Position card battled a monster, at the end of the Damage Step: Place that monster on the top of the Deck.",
+        "fr": "Si cette carte en Position de Défense combat un monstre, à la fin de la Damage Step : placez le monstre au-dessus du Deck."
+      },
+      "image": {
+        "id": 25773409
+      }
+    },
+    {
+      "id": 36361633,
+      "set_number": "CP07-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Threatening Roar",
+        "fr": "Rugissement Menaçant"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Your opponent cannot declare an attack this turn.",
+        "fr": "Votre adversaire ne peut pas déclarer d'attaque ce tour."
+      },
+      "image": {
+        "id": 36361633
+      }
+    },
+    {
+      "id": 41470137,
+      "set_number": "CP07-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gladiator Beast Bestiari",
+        "fr": "Bestiari, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 800,
+      "text": {
+        "en": "If this card is Special Summoned by the effect of a \"Gladiator Beast\" monster: Target 1 Spell/Trap Card on the field; destroy that target. At the end of the Battle Phase, if this card attacked or was attacked: You can shuffle it into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Bestiari\".",
+        "fr": "Si cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\" : ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez la cible. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée : vous pouvez la mélanger dans le Deck ; Invoquez Spécialement 1 monstre \"Bête Gladiateur\" (\"Bestiari, Bête Gladiateur\" exclus) depuis votre Deck."
+      },
+      "image": {
+        "id": 41470137
+      }
+    },
+    {
+      "id": 48686504,
+      "set_number": "CP07-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lonefire Blossom",
+        "fr": "Floraison de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "plant",
+      "level": 3,
+      "atk": 500,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 face-up Plant monster; Special Summon 1 Plant monster from your Deck.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 monstre Plante face recto ; Invoquez Spécialement 1 monstre Plante depuis votre Deck."
+      },
+      "image": {
+        "id": 48686504
+      }
+    },
+    {
+      "id": 37195861,
+      "set_number": "CP07-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Elemental HERO Ocean",
+        "fr": "Océan, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can target 1 \"HERO\" monster you control or in your Graveyard; return that target to the hand.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez cibler 1 monstre \"HÉROS\" que vous contrôlez ou dans votre Cimetière ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 37195861
+      }
+    },
+    {
+      "id": 45425051,
+      "set_number": "CP07-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Fairy King Truesdale",
+        "fr": "Roi des Fées Truesdale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "plant",
+      "level": 6,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "While this card is in Defense Position, all Plant-Type monsters you control gain 500 ATK and DEF.",
+        "fr": "Tant que cette carte est en Position de Défense, tous les monstres de Type Plante que vous contrôlez gagnent 500 points d'ATK et de DEF."
+      },
+      "image": {
+        "id": 45425051
+      }
+    },
+    {
+      "id": 93187568,
+      "set_number": "CP07-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Spell Striker",
+        "fr": "Cogneur Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 200,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by banishing 1 Spell Card from your Graveyard. This card can attack directly. You take no battle damage from attacks involving this card.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en bannissant 1 Carte Magie depuis votre Cimetière. Cette carte peut attaquer directement. Vous ne recevez aucun dommage de combat d'attaques impliquant cette carte."
+      },
+      "image": {
+        "id": 93187568
+      }
+    },
+    {
+      "id": 47084486,
+      "set_number": "CP07-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Vanity's Fiend",
+        "fr": "Démon de la Vanité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Special Summoned. Neither player can Special Summon monsters.",
+        "fr": "Non Invocable Spécialement. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 47084486
+      }
+    },
+    {
+      "id": 74117290,
+      "set_number": "CP07-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Dark World Dealings",
+        "fr": "Transactions du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player draws 1 card, then each player discards 1 card.",
+        "fr": "Chaque joueur pioche 1 carte, puis chaque joueur défausse 1 carte."
+      },
+      "image": {
+        "id": 74117290
+      }
+    },
+    {
+      "id": 94944637,
+      "set_number": "CP07-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Doom Shaman",
+        "fr": "Invocateur de Démons"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "gemini"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "This card is treated as a Normal Monster while face-up on the field or in the Graveyard. While this card is a Normal Monster on the field, you can Normal Summon it to have it become an Effect Monster with this effect.\n● Once per turn: You can Special Summon 1 Fiend-Type monster from your hand or from either Graveyard. When this card leaves the field, destroy all Fiend-Type monsters Special Summoned by this effect.",
+        "fr": "Cette carte est traitée comme un Monstre Normal tant qu'elle est face recto sur le Terrain ou dans le Cimetière. Tant que cette carte est un Monstre Normal sur le Terrain, vous pouvez l'Invoquer Normalement pour qu'elle devienne un Monstre à Effet avec cet effet.\n●Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre de Type Démon depuis votre main ou l'un des Cimetières. Lorsque cette carte quitte le Terrain, détruisez tous les monstres de Type Démon Invoqués Spécialement par cet effet."
+      },
+      "image": {
+        "id": 94944637
+      }
+    },
+    {
+      "id": 71950093,
+      "set_number": "CP07-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Shovel Crusher",
+        "fr": "Broyo-Pelleteuse"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 900,
+      "def": 1200,
+      "text": {
+        "en": "Armed with a pair of shovels, this monster will destroy anything that stands in its way.",
+        "fr": "Équipé d’une paire de pelles mécaniques, ce monstre détruira tout ce qui se trouvera sur sa route."
+      },
+      "image": {
+        "id": 71950093
+      }
+    },
+    {
+      "id": 14318794,
+      "set_number": "CP07-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Life Absorbing Machine",
+        "fr": "Absorbeur de Vie"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "During your Standby Phase, gain Life Points equal to half of the total Life Points you paid during your last turn.",
+        "fr": "Durant chacune de vos Standby Phases, gagnez un nombre de Life Points égal à la moitié du total des Life Points que vous avez payés durant votre tour précédent."
+      },
+      "image": {
+        "id": 14318794
+      }
+    },
+    {
+      "id": 51632798,
+      "set_number": "CP07-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Fusilier Dragon, the Dual-Mode Beast",
+        "fr": "Dragon Fusilier, la Bête Bi-Modale"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 7,
+      "atk": 2800,
+      "def": 2000,
+      "text": {
+        "en": "You can Normal Summon/Set this card without Tributing, but its original ATK and DEF become halved.",
+        "fr": "Vous pouvez Invoquer Normalement ou Poser cette carte sans Sacrifier, mais son ATK et sa DEF d'origine deviennent divisées par deux."
+      },
+      "image": {
+        "id": 51632798
+      }
+    },
+    {
+      "id": 40410110,
+      "set_number": "CP07-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Homunculus the Alchemic Being",
+        "fr": "Homunculus, l'Etre Alchimique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "plant",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn: You can change the Attribute of this card.",
+        "fr": "Une fois par tour : vous pouvez changer l'Attribut de cette carte."
+      },
+      "image": {
+        "id": 40410110
+      }
+    },
+    {
+      "id": 48700891,
+      "set_number": "CP07-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Memory Crusher",
+        "fr": "Broyeur de Mémoire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 600,
+      "text": {
+        "en": "If this card successfully attacks directly, inflict 100 damage to your opponent for each card in their Extra Deck.",
+        "fr": "Si cette carte attaque directement avec succès, infligez 100 points de dommages à votre adversaire pour chaque carte dans son Extra Deck."
+      },
+      "image": {
+        "id": 48700891
+      }
+    },
+    {
+      "id": 1845204,
+      "set_number": "CP07-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Instant Fusion",
+        "fr": "Fusion Instantanée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 1000 LP; Special Summon 1 Level 5 or lower Fusion Monster from your Extra Deck, but it cannot attack, also it is destroyed during the End Phase. (This is treated as a Fusion Summon.) You can only activate 1 \"Instant Fusion\" per turn.",
+        "fr": "Payez 1000 LP ; Invoquez Spécialement 1 Monstre Fusion de max. Niveau 5 depuis votre Extra Deck, mais il ne peut pas attaquer, et aussi, il est détruit durant la End Phase. (Ceci est traité comme une Invocation Fusion.) Vous ne pouvez activer qu'1 \"Fusion Instantanée\" par tour."
+      },
+      "image": {
+        "id": 1845204
+      }
+    },
+    {
+      "id": 98666339,
+      "set_number": "CP07-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Dimensional Inversion",
+        "fr": "Inversion Dimensionnelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a monster(s) you own is removed from play by an opponent's effect. Special Summon 1 of those monsters.",
+        "fr": "Activable uniquement lorsqu'un (ou plusieurs) monstre(s) vous appartenant est(sont) retiré(s) du jeu par un effet de l'adversaire. Invoquez Spécialement 1 de ces monstres."
+      },
+      "image": {
+        "id": 98666339
+      }
+    },
+    {
+      "id": 10667321,
+      "set_number": "CP07-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Rules",
+        "fr": "Anciens Règlements"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 Level 5 or higher Normal Monster from your hand.",
+        "fr": "Invoquez Spécialement 1 Monstre Normal de min. Niveau 5 depuis votre main."
+      },
+      "image": {
+        "id": 10667321
+      }
+    },
+    {
+      "id": 42309337,
+      "set_number": "CP07-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Counter Counter",
+        "fr": "Anti-Contre"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Negate the activation of a Counter Trap Card, and destroy it.",
+        "fr": "Annulez l'activation d'une Carte Contre-Piège et détruisez-la."
+      },
+      "image": {
+        "id": 42309337
+      }
+    }
+  ]
+}

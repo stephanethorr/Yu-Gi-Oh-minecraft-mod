@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Light of Destruction (LOB → TAEV, puis LODT)
+# Liste conseillée — jusqu'à The Duelist Genesis (LOB → LODT, puis TDGS)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : LODT). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : TDGS). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -121,6 +121,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Pot of Avarice (EEN) | +1 carte, et 5 monstres remis dans le Deck pour être réutilisés : facile à activer en milieu de partie, dans un pool où Pot of Greed est limitée. Laissée à 2. |
 | Card Trooper (DP03) | 1900 d'ATK pour un Niveau 3, remplit le Cimetière et fait piocher 1 carte en partant. |
 | Honest (LODT) | Depuis la main, gagne n'importe quel combat d'un monstre LUMIÈRE, et revient en main depuis le Terrain pour resservir. |
+| Charge of the Light Brigade (TDGS) | Remplit le Cimetière de 3 cartes et cherche le « Lightsworn » qu'il faut : elle amène Judgment Dragon bien plus vite. Limitée plus tard. |
 
 ## Extensions relues sans changement
 
@@ -171,6 +172,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 - **Light of Destruction (LODT)**, sauf Judgment Dragon (limitée) et Honest (semi-limitée) : à surveiller, les envois du Deck des
   Lightsworn (Lumina, Solar Recharge) et Summon Limit / Deck Lockdown, qui bloquent mais ne durent pas.
+
+- **The Duelist Genesis (TDGS, CT05, CP07)**, sauf Charge of the Light Brigade (semi-limitée) : Emergency Teleport reste à 3 (peu de
+  Psychiques), Goyo Guardian aussi (peu de Syntoniseurs TERRE). À surveiller : les Synchros et Mind Master.
 
 - **Produits spéciaux jusqu'à CRV** : Makyura the Destructor (texte corrigé : un seul Piège par tour) et Mind Control (le monstre volé ne peut ni
   attaquer ni être Sacrifié) restent à 3.

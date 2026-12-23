@@ -240,14 +240,29 @@ public final class MaterialRules {
         return synchro(synchro, materials, materials.stream().map(m -> m.isMonster() ? m.monster().level() : 0).toList());
     }
 
+    private static final java.util.regex.Pattern TYPED_SYNCHRO =
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+))? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+))? monsters?");
+
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
 
     /** Même règle avec les Niveaux actuels des matériels ; « "Junk Synchron" + 1 or more non-Tuner monsters » : Syntoniseur nommé. */
     public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels) {
+        return synchro(synchro, materials, levels, materials.stream().map(m -> m.isMonster() && m.monster().isTuner()).toList());
+    }
+
+    /** {@code tuning} : matériels traités comme Syntoniseurs (Lightwave Tuning compris). */
+    public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels, List<Boolean> tuning) {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
-        long tuners = materials.stream().filter(m -> m.monster().isTuner()).count();
+        long tuners = tuning.stream().filter(t -> t).count();
         if (tuners != 1) return false;
+        var typed = TYPED_SYNCHRO.matcher(synchro.text());                  // « 1 EARTH Tuner + 1 or more non-Tuner LIGHT monsters »
+        if (typed.find()) for (int i = 0; i < materials.size(); i++) {
+            CardData m = materials.get(i);
+            String need = typed.group(tuning.get(i) ? 1 : 2);
+            if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')))
+                return false;
+        }
         var named = NAMED_TUNER.matcher(synchro.text());
         if (named.find() && materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1)))) return false;
         return levels.stream().mapToInt(Integer::intValue).sum() == synchro.monster().level();

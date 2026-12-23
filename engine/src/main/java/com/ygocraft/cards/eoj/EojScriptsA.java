@@ -315,7 +315,7 @@ final class EojScriptsA {
         // Forced Back — Negate the Normal Summon or Flip Summon of a monster and return it to its owner's hand. (Contre-Piège)
         add(r, SimpleScript.of(43340443L, act()
                 .condition(ctx -> ctx.beingSummoned().stream().anyMatch(c -> ctx.normalOrFlipSummonedThisTurn(c)))
-                .resolve(ctx -> List.copyOf(ctx.beingSummoned()).forEach(ctx::negateSummonToHand)).build()));
+                .resolve(ctx -> List.copyOf(ctx.beingSummoned()).forEach(ctx::negateSummonToHand)).threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER).build()));
 
         // Miraculous Descent — Target 1 of your banished Fairy monsters; Special Summon it. When this card leaves the field,
         // destroy that monster. When that monster is destroyed, destroy this card.

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J609",
+  "name": {
+    "en": "Shonen Jump Vol. 6, Issue 9 promotional card"
+  },
+  "release_date": "2008-09-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j609.json",
+  "boosters": [
+    "ygocraft:j609_special"
+  ],
+  "cover_card": 38109772
+}

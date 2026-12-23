@@ -606,7 +606,7 @@ public final class MrdScripts {
     }
 
     /** Fenêtre de réponse à une Invocation, avant toute chaîne : monstres dont l'Invocation peut être annulée. */
-    private static List<CardInstance> summonToNegate(EffectContext ctx) {
+    public static List<CardInstance> summonToNegate(EffectContext ctx) {
         return ctx.respondingTo() == null ? ctx.beingSummoned() : List.of();
     }
 

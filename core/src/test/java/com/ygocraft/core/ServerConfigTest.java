@@ -66,6 +66,7 @@ class ServerConfigTest {
             assertEquals(0, c.banlist().maxCopies(111000561L, 3), "Get Your Game On! : réservée aux présents au WC2007");
             assertEquals(1, c.banlist().maxCopies(57774843L, 3), "Judgment Dragon limité (LODT)");
             assertEquals(2, c.banlist().maxCopies(37742478L, 3), "Honest semi-limité (LODT)");
+            assertEquals(2, c.banlist().maxCopies(94886282L, 3), "Charge of the Light Brigade semi-limitée (TDGS)");
         }
     }
 

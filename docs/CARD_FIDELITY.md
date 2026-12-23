@@ -7,6 +7,8 @@ texte affiché par le mod (`cards/lob.json`, `cards/mrd.json`). Les corrections 
 
 ## Écarts restants (connus)
 
+- TDGS : Nitro Warrior (la 2e attaque n'est pas imposée sur le monstre redressé), Psychic Commander (LP payés à la résolution).
+
 Aucun (étape 22f). Corrigés depuis l'audit :
 
 - **Choix d'option** dans le duel (boutons) : position Attaque / Défense proposée pour toutes les Invocations
@@ -26,6 +28,11 @@ Mécaniques ajoutées au moteur pour MRL :
 
 | Mécanique | Cartes |
 |---|---|
+| Matériels Synchro vus au Cimetière (`synchroMaterialsInGraveyard`) | De-Synchro, Sinister Sprocket, Beast of the Pharaoh, Counselor Lily, Nitro Synchron |
+| Bannie quand elle quitte le Terrain, posé par un effet (`BANISHED_WHEN_IT_LEAVES` flottant) | Quillbolt Hedgehog, Kinka-byo |
+| Invocation de la main en défaussant / en bannissant un Spirit ; monstre Posé comme Magie | The Tricky, Izanagi, Toy Magician |
+| Garde qui paie 500 LP ; aucun coût en LP | Telekinetic Shocker, Telekinetic Charging Cell |
+| Combat forcé (`forcedBattle`) ; traité comme Syntoniseur | Equip Shot, Lightwave Tuning |
 | Règle des Toons (attaque directe sauf Toon adverse, Toon à viser), procédure depuis la main sans Sacrifice | Toon World, Toon Mermaid, Toon Summoned Skull, Manga Ryu-Ran, Blue-Eyes Toon Dragon |
 | Taxe d'attaque d'une carte continue | Toll, Gravekeeper's Servant |
 | Taxe sur les cartes jouées depuis la main | Chain Energy |

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "The Duelist Genesis Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "TDGSP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 69514125,
+  "image_url": "https://images.ygoprodeck.com/images/sets/TDGS.jpg"
+}

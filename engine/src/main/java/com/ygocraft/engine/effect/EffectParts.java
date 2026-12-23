@@ -731,6 +731,20 @@ public final class EffectParts {
         AURA_FROM_GRAVEYARD,
         /** « si cette carte devait être détruite » : un monstre qui passe le filtre est détruit à sa place (The Six Samurai - Zanji) */
         DESTROYS_INSTEAD_OF_SELF,
+        /** « If a [filtre] monster(s) on the field would be destroyed, you can pay 500 LP and destroy this card instead » (Telekinetic Shocker). */
+        GUARDS_PAYING_500,
+        /** Les monstres désignés n'ont rien à payer en LP pour activer leurs effets (Telekinetic Charging Cell). */
+        NO_LP_COSTS,
+        /** « Treated as a Tuner while face-up » (Lightwave Tuning). */
+        TREATED_AS_TUNER,
+        /** Ne peut pas être Sacrifié (Grapple Blocker). */
+        CANNOT_BE_TRIBUTED,
+        /** « You can Set this card from your hand to your Spell &amp; Trap Zone as a Spell » (Toy Magician). */
+        MAY_BE_SET_AS_SPELL,
+        /** Procédure « … by banishing N cards from your hand » (Izanagi). */
+        PROCEDURE_BANISHES_FROM_HAND,
+        /** Procédure « … by discarding N cards » : les cartes sont défaussées (The Tricky). */
+        PROCEDURE_DISCARDS,
         /** détruit face recto en Zone Monstre : posé face recto dans la Zone Magie/Piège au lieu d'aller au Cimetière (Ruby Carbuncle) */
         /** « Cannot be Tributed by card effects » (Diabolos, King of the Abyss). */
         CANNOT_BE_TRIBUTED_BY_EFFECTS,
@@ -943,6 +957,12 @@ public final class EffectParts {
         public static SummonProcedure sendingEach(CardFilter... filters) {
             SummonProcedure p = banishingEach(filters);
             return new SummonProcedure(p.materials, false, p.banishCount, p.banishFilter, false, false, p.banishEach, false, true, false);
+        }
+
+        /** « …by discarding N cards » : une carte de la main par filtre, avec la règle PROCEDURE_DISCARDS (The Tricky) ; Invocation Normale permise. */
+        public static SummonProcedure discardingEach(CardFilter... filters) {
+            SummonProcedure p = banishingEach(filters);
+            return new SummonProcedure(p.materials, true, p.banishCount, p.banishFilter, false, false, p.banishEach, false, true, false);
         }
 
         /** Sans exigence « un de chaque » ({@code banishEach} vide). */

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "TDGSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 69514125,
+      "set_number": "TDGS-ENSP1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Avenging Knight Parshath",
+        "fr": "Parshath le Chevalier Divin"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2600,
+      "def": 2100,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner LIGHT monsters\nOnce per turn: You can target 1 face-up monster your opponent controls; change that target's battle position. If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur LUMIÈRE ou plus\nUne fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; changez la position de combat de la cible. Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 69514125
+      }
+    }
+  ]
+}

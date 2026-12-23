@@ -25,7 +25,7 @@ import static com.ygocraft.engine.effect.EffectType.QUICK;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** GLAS, lot B : les « Gladiator Beast », leurs Équipements et leurs cartes. */
-final class GlasScriptsB {
+public final class GlasScriptsB {
     private GlasScriptsB() {}
 
     /** Compteur : Invoqué Spécialement par l'effet d'un « Gladiator Beast ». */
@@ -45,14 +45,14 @@ final class GlasScriptsB {
     }
 
     /** « attacked or was attacked » : retenu sans chaîne à la déclaration d'attaque. */
-    static EffectDefinition battledNote() {
+    public static EffectDefinition battledNote() {
         return EffectDefinition.builder("battled", CONTINUOUS).onEvent((ctx, e) -> {
             if (e instanceof DuelEvent.AttackDeclared a && (a.attackerUid() == ctx.source().uid || a.targetUid() == ctx.source().uid))
                 ctx.setCardCounter(ctx.source(), BATTLED, ctx.state().turnNumber());
         }).build();
     }
 
-    static boolean endOfBattleAfterFighting(EffectContext ctx, DuelEvent e) {
+    public static boolean endOfBattleAfterFighting(EffectContext ctx, DuelEvent e) {
         return e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.BATTLE && p.step() == BattleStep.END
                 && up(ctx.source()) && ctx.cardCounter(ctx.source(), BATTLED) == ctx.state().turnNumber();
     }
@@ -78,7 +78,7 @@ final class GlasScriptsB {
     }
 
     /** « At the end of the Battle Phase … shuffle it into the Deck; Special Summon 1 "Gladiator Beast" from your Deck. » */
-    private static EffectDefinition swap(String self) {
+    public static EffectDefinition swap(String self) {
         return EffectDefinition.builder("swap", TRIGGER).optional().specialSummons()
                 .when(GlasScriptsB::endOfBattleAfterFighting)
                 .condition(ctx -> !fromDeck(ctx, self).isEmpty())
@@ -87,7 +87,7 @@ final class GlasScriptsB {
     }
 
     /** « When this card is Special Summoned by the effect of a "Gladiator Beast" monster: … » */
-    static EffectDefinition.Builder onGladSummon(String key) {
+    public static EffectDefinition.Builder onGladSummon(String key) {
         return EffectDefinition.builder(key, TRIGGER).when((ctx, e) -> e instanceof DuelEvent.Summoned s
                 && s.uid() == ctx.source().uid && byGladiator(ctx) && up(ctx.source()));
     }

@@ -279,7 +279,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:rp01_special", "Retro Pack"),
             new Bundled("ygocraft:pp02_special", "Premium Pack 2 (TCG)"),
             new Bundled("ygocraft:dtp1_special", "Duel Terminal - Preview Wave 1"),
-            new Bundled("ygocraft:5ds1_special", "Starter Deck: Yu-Gi-Oh! 5D's"));
+            new Bundled("ygocraft:5ds1_special", "Starter Deck: Yu-Gi-Oh! 5D's"),
+            new Bundled("ygocraft:tdgsp_special", "The Duelist Genesis Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ct5a_special", "Collectible Tins 2008 Wave 1"),
+            new Bundled("ygocraft:cp07_special", "Champion Pack: Game Seven"),
+            new Bundled("ygocraft:j609_special", "Shonen Jump Vol. 6, Issue 9 promotional card"),
+            new Bundled("ygocraft:tdgs_classic", "The Duelist Genesis"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

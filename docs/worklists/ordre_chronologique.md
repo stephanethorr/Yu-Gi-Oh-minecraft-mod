@@ -5,7 +5,7 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2008-08-05 (Starter Deck 5D's).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2008-09-02 (The Duelist Genesis).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-23), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -13,11 +13,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2008-08-09 · TDGS · The Duelist Genesis Sneak Peek Participation Card (1)
-- [ ] 2008-08-18 · CT05 · Collectible Tins 2008 Wave 1 (2)
-- [ ] 2008-09-01 · CP07 · Champion Pack: Game Seven (20)
-- [ ] 2008-09-01 · JUMP · Shonen Jump Vol. 6, Issue 9 promotional card (1)
-- [ ] 2008-09-02 · TDGS · **EXTENSION CLASSIQUE** The Duelist Genesis (100)
 - [ ] 2008-09-23 · CT05 · Collectible Tins Exclusive 2008 (3)
 - [ ] 2008-10-07 · TDGS · The Duelist Genesis: Special Edition (2)
 - [ ] 2008-10-21 · SDZW · Zombie World Structure Deck (37)

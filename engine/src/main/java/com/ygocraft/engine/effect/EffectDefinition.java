@@ -247,6 +247,9 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = EffectParts.SummonProcedure.banishingEach(filters); return this;
         }
         /** « …by sending 1 X and 1 Y to the GY » (Terrain ou main) : une carte par filtre ; N cartes pareilles : N fois le filtre. */
+        public Builder discardingProcedure(EffectParts.CardFilter... filters) {
+            this.summonProcedure = EffectParts.SummonProcedure.discardingEach(filters); return this;
+        }
         public Builder sendingEachProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.sendingEach(filters); return this;
         }

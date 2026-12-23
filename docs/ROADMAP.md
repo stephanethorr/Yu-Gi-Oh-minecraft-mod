@@ -31,8 +31,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 ## Écarts ouverts du moteur
 
-- Invocation (Synchro, Normale ou Spéciale) d'un monstre à déclencheur OBLIGATOIRE : le déclencheur est placé avant la
-  fenêtre de réponse, l'Invocation ne peut alors plus être annulée (Solemn Judgment contre Junk Warrior).
+Aucun connu.
 
 ## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
 
@@ -52,6 +51,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-23 : annulation d'Invocation avant les déclencheurs obligatoires ; TDGS (100) + Sneak Peek, CT05 vague 1, CP07, JUMP 6-9 ; banlist relue (TDGS). REPRISE : première ligne de `ordre_chronologique.md` (CT05 Exclusive 2008).
 - 2026-12-23 : Synchros (moteur, interface, bots), 5DS1, DTP1 ; produits spéciaux sans carte nouvelle retirés de la boutique. REPRISE : première ligne de `ordre_chronologique.md` (TDGS Sneak Peek).
 - 2026-12-23 : 10 lots parallèles (JUMP07 → PP02 : TAEV, GLAS, PTDN, LODT) fusionnés, CI verte ; REPRISE : case 26 (Synchros).
 - 2026-12-23 : SD10 → FOTB Special Edition (dont STON et FOTB ; 5 sessions), banlist relue jusqu'à FOTB. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 2007-07-15).
@@ -60,5 +60,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : produits spéciaux SD6, DP1, DP2 puis SP2→TP8 (28 scripts, `SpecialScriptsR/S`) ; REPRISE : première ligne de `ordre_chronologique.md` (JUMP mai 2006).
 - 2026-12-23 : POTD fusionnée (58/58, 24r), Future Fusion limitée ; plus qu'un seul agent, liste unique `ordre_chronologique.md`, à partir du 2005-08-20.
 - 2026-12-23 : EOJ fusionnée (60/60, 24q) ; `CardTextAuditTest` lit maintenant tous les fichiers `XxxScriptsA/B/C…` (la plupart étaient ignorés)
-- 2026-12-23 : produits spéciaux DB1 à SP1C et exemplaire SDY fusionnés (27 produits, 34 cartes), Piège-Monstre ; Dark Beginning et Dark Revelation à 100, 9 cartes ; `SpecialSetsTest` vérifie les prix de la règle 16.
-- 2026-12-23 : fidélité lots J à P fusionnés (cibles choisies à l'activation, « When … : you can » manqués, Damage Step, insensibles aux Magies) ; matériels de 5 Fusions corrigés (Dark Paladin, Dark Flare Knight, Gatling Dragon, Tempest, Rampart Blaster), vérifiés par `FidGapsGTest` ; règle 16 « Produits spéciaux » dans `CLAUDE.md`.

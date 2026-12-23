@@ -134,6 +134,7 @@ public final class ClientCardData {
     public static synchronized boolean banishingProcedure(long id) {
         String en = englishText(id);
         return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
+                || en.contains("Special Summoned except by removing from play")                       // Yamato-no-Kami
                 || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending"));   // Uria, Neo Bubbleman
     }
 
@@ -142,10 +143,18 @@ public final class ClientCardData {
         String en = englishText(id);
         return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
                 || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
+                || en.contains("Special Summon this card from your hand by removing from play")   // Izanagi
+                || en.contains("Normal Summoned a monster this turn, you can Special Summon this card")   // Turbo Booster
                 || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
                 || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
     }
+
+    /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
+    public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters"); }
+
+    /** Toy Magician : peut être Posé depuis la main comme une Magie. */
+    public static synchronized boolean settableAsSpell(long id) { return englishText(id).contains("to your Spell & Trap Zone as a Spell"); }
 
     /** Familiar-Possessed : s'Invoque depuis la main ou le Deck. */
     private static boolean possessed(long id) { return englishText(id).contains("Special Summon this card (from your hand or Deck)"); }

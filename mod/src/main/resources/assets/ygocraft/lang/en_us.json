@@ -1083,5 +1083,21 @@
   "ygocraft.ui.action.activate.lucky": "Call the coin",
   "ygocraft.ui.action.activate.return": "Back to hand",
   "ygocraft.ui.action.activate.zap": "Destroy",
-  "ygocraft.ui.action.synchro": "Synchro Summon"
+  "ygocraft.ui.action.synchro": "Synchro Summon",
+  "ygocraft.select.tribute_cost": "Cost: choose the monster to Tribute",
+  "ygocraft.select.lp_amount": "How many LP do you pay?",
+  "ygocraft.option.pay": "Pay the cost",
+  "ygocraft.option.destroy": "Destroy this card",
+  "ygocraft.ui.action.activate.ward": "Block",
+  "ygocraft.option.lp1": "100 LP",
+  "ygocraft.option.lp2": "200 LP",
+  "ygocraft.option.lp3": "300 LP",
+  "ygocraft.option.lp4": "400 LP",
+  "ygocraft.option.lp5": "500 LP",
+  "ygocraft.ui.action.set_as_spell": "Set as Spell",
+  "ygocraft.ui.action.activate.freeze": "Ice Counter",
+  "ygocraft.ui.action.activate.shatter": "Shatter",
+  "ygocraft.ui.action.activate.kunai_stop": "Defense",
+  "ygocraft.ui.action.activate.kunai_equip": "Equip",
+  "ygocraft.ui.action.activate.kunai_both": "Both"
 }

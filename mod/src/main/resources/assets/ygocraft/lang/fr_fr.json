@@ -1083,5 +1083,21 @@
   "ygocraft.ui.action.activate.lucky": "Deviner pièce",
   "ygocraft.ui.action.activate.return": "Retour main",
   "ygocraft.ui.action.activate.zap": "Détruire",
-  "ygocraft.ui.action.synchro": "Invocation Synchro"
+  "ygocraft.ui.action.synchro": "Invocation Synchro",
+  "ygocraft.select.tribute_cost": "Coût : choisissez le monstre à sacrifier",
+  "ygocraft.select.lp_amount": "Combien de LP payez-vous ?",
+  "ygocraft.option.pay": "Payer le coût",
+  "ygocraft.option.destroy": "Détruire cette carte",
+  "ygocraft.ui.action.activate.ward": "Bloquer",
+  "ygocraft.option.lp1": "100 LP",
+  "ygocraft.option.lp2": "200 LP",
+  "ygocraft.option.lp3": "300 LP",
+  "ygocraft.option.lp4": "400 LP",
+  "ygocraft.option.lp5": "500 LP",
+  "ygocraft.ui.action.set_as_spell": "Poser en Magie",
+  "ygocraft.ui.action.activate.freeze": "Compteur Glace",
+  "ygocraft.ui.action.activate.shatter": "Briser",
+  "ygocraft.ui.action.activate.kunai_stop": "Défense",
+  "ygocraft.ui.action.activate.kunai_equip": "Équiper",
+  "ygocraft.ui.action.activate.kunai_both": "Les deux"
 }

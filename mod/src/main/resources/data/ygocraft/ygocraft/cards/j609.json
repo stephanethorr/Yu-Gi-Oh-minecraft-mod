@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J609",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 38109772,
+      "set_number": "JUMP-EN026",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragonic Knight",
+        "fr": "Dragon Chevalier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2800,
+      "def": 2300,
+      "text": {
+        "en": "When the effect of an opponent's monster is activated that targets and destroys a card(s) you control, you can send the targeted card(s) to the Graveyard to Special Summon this card from your hand.",
+        "fr": "Lorsque l'effet d'un monstre de l'adversaire qui est activé cible et détruit une ou plusieurs cartes que vous contrôlez, vous pouvez envoyer les cartes ciblées au Cimetière pour Invoquer Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 38109772
+      }
+    }
+  ]
+}

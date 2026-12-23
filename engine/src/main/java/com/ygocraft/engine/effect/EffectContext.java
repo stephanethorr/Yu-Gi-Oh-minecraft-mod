@@ -500,6 +500,15 @@ public interface EffectContext {
     boolean beingNormalSummoned(CardInstance c);
 
     /** Jusqu'à quand dure une modification temporaire. */
+    /** Matériels de l'Invocation Synchro de {@code synchro}, encore au Cimetière (De-Synchro, « envoyée pour une Invocation Synchro »). */
+    List<CardInstance> synchroMaterialsInGraveyard(CardInstance synchro);
+
+    /** Vrai si tous les matériels de son Invocation Synchro sont au Cimetière. */
+    boolean allSynchroMaterialsInGraveyard(CardInstance synchro);
+
+    /** Combat entre ces deux monstres hors déclaration d'attaque, dommages compris (Equip Shot). */
+    void forcedBattle(CardInstance attacker, CardInstance target);
+
     enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN }
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */

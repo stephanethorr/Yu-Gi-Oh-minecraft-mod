@@ -63,7 +63,7 @@ public final class LodtScripts {
     private static final String LINK = "linked_to";
 
     /** « Activate by targeting 1 monster in your GY; Special Summon it » : lie le monstre à ce Piège. */
-    static void reviveLinked(EffectContext ctx, CardInstance t) {
+    public static void reviveLinked(EffectContext ctx, CardInstance t) {
         if (!ctx.isStillValidTarget(t) || me(ctx).freeMonsterZone() < 0) return;
         if (ctx.specialSummon(t, ctx.controller(), com.ygocraft.engine.state.BattlePosition.FACE_UP_ATTACK))
             ctx.setCardCounter(t, LINK, ctx.source().uid + 1);
@@ -74,7 +74,7 @@ public final class LodtScripts {
     }
 
     /** « When this card leaves the field, destroy that monster. When that monster leaves the field, destroy this card. » */
-    static EffectDefinition leavesWithMonster() {
+    public static EffectDefinition leavesWithMonster() {
         return EffectDefinition.builder("link", EffectType.CONTINUOUS).onEvent(EffectParts.EventListener.alsoJustSentToGraveyard(
                 EffectParts.EventListener.batch((ctx, events) -> {
                     CardInstance self = ctx.source();

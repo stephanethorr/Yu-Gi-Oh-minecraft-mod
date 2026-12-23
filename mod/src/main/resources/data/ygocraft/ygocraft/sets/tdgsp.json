@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "TDGSP",
+  "name": {
+    "en": "The Duelist Genesis Sneak Peek Participation Card"
+  },
+  "release_date": "2008-08-09",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/tdgsp.json",
+  "boosters": [
+    "ygocraft:tdgsp_special"
+  ],
+  "cover_card": 69514125
+}

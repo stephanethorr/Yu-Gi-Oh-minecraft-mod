@@ -1020,6 +1020,8 @@ public final class DuelScreen extends Screen {
                 int tributes = tributesFor(c, info);   // « (but can be Normal Set) »
                 acts.add(action("ygocraft.ui.action.set", () -> summon(c.uid(), tributes, true)));
             }
+            if (c.zone() == ZoneType.HAND && main && info.isMonster() && ClientCardData.settableAsSpell(c.cardId()))
+                acts.add(action("ygocraft.ui.action.set_as_spell", () -> send(new Action.SetSpellTrap(c.uid()))));
             if (c.zone() == ZoneType.HAND && main && !info.isMonster())
                 acts.add(action("ygocraft.ui.action.set", () -> send(new Action.SetSpellTrap(c.uid()))));
             if (c.zone() == ZoneType.MONSTER_ZONE && main && c.faceUp() && info.gemini()
@@ -1435,7 +1437,7 @@ public final class DuelScreen extends Screen {
             if (c.zone() == ZoneType.MONSTER_ZONE && (c.controller() == me) != theirs) mine.add(c.uid());
         // sans Sacrifice (Toon Mermaid sans monstre, The Fiend Megacyber, bannissement du Cimetière) : demande directe, le
         // serveur vérifie la procédure et demande lui-même les cartes à bannir
-        if (mine.isEmpty() || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || !theirs && ClientCardData.selfSpecialFromHand(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
+        if (mine.isEmpty() || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || !theirs && ClientCardData.selfSpecialFromHand(card.cardId()) && !ClientCardData.picksTributes(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
         beginPick(mine, 0, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
     }
