@@ -4,7 +4,17 @@
 
 - [x] Import (60 cartes, 6 Fusions à effet comprises) et câblage
 
-## Notes pour le chef
+## À savoir pour le chef (à lire avant de fusionner)
+
+1. **Contenu** : POTD complète, 58/58 cartes à effet, un test par carte, Extra Deck compris. CDIP n'est pas commencée. Rien n'a été poussé sur `main`.
+2. **Reste à faire par toi** : la suite complète, et la compilation du client par la CI (Fabric est bloqué par le réseau ici). Fichiers client modifiés : `ClientCardData` et une ligne de `DuelScreen`.
+3. **Conflits avec `agent/eoj`** : 7 fichiers (`SealedBoosters`, `FocusFuzzTest`, `LobDataAndBotTest`, `RealDuel`, `BuiltinCardScripts`, `en_us.json`, `fr_fr.json`). Garde les lignes des deux côtés, EOJ avant POTD. `setLifePoints` existe dans les deux branches : garde un seul exemplaire.
+4. **Historique réécrit** : `agent/potd` a été rebasée sur `main` puis poussée en force. Si tu avais une copie locale de la branche, refais un `git fetch` et repars de `origin/agent/potd`. Rien n'est perdu.
+5. **À reporter dans les docs que je n'ai pas le droit de modifier** : la case 24r (`ROADMAP.md`), les écarts de règles (`CARD_FIDELITY.md`), les recettes (`AGENT_START.md`). Les textes sont dans les notes ci-dessous.
+6. **Banlist** : conseil, Future Fusion limitée à 1 exemplaire.
+7. **Après la fusion** : quand la CI de `main` est verte, donne au propriétaire le lien du `.jar` (règle 15 de `CLAUDE.md`).
+
+## Notes détaillées
 
 - `tools/wire-set.sh` n'ajoute plus la ligne de `SealedBoosters` (il cherche la fin de liste `));`, or les produits spéciaux suivent) : ajoutée à la main.
 - Fusion avec EOJ : garder les deux lignes de câblage (`RealDuel`, `LobDataAndBotTest`, `BuiltinCardScripts`, `SealedBoosters`), EOJ avant POTD ; compteur d'extensions du commentaire = 20.
