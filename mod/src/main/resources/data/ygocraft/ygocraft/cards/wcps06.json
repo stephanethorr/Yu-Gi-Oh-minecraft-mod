@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "set": "WCPS06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 501000004,
+      "set_number": "WCPS-EN601",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Testament of the Arcane Lords"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 10,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card must be Tribute Summoned by Tributing 3 Spellcaster-Type monsters on your side of the field. If this card attacks your opponent's Life Points directly and makes them 0, the controller of this card wins the Match."
+      },
+      "image": {
+        "id": 501000004
+      }
+    }
+  ]
+}

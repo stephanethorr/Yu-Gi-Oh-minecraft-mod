@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship 2006 prize cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WCPS06"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 501000004
+}

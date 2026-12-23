@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SD7",
+  "name": {
+    "en": "Structure Deck: Invincible Fortress"
+  },
+  "release_date": "2006-05-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 32,
+  "cards": "ygocraft:cards/sd7.json",
+  "boosters": [
+    "ygocraft:sd7_special"
+  ],
+  "cover_card": 55737443
+}

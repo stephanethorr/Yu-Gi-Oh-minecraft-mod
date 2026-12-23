@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "WCPS06",
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship 2006 prize cards"
+  },
+  "release_date": "2006-07-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/wcps06.json",
+  "boosters": [
+    "ygocraft:wcps06_special"
+  ],
+  "cover_card": 501000004
+}

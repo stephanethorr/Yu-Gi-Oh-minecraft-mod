@@ -162,7 +162,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dl3_special", "Duelist League Series 3 participation card"),
             new Bundled("ygocraft:dl4_special", "Duelist League Series 4 participation card"),
             new Bundled("ygocraft:dl5_special", "Duelist League Series 5 participation card"),
-            new Bundled("ygocraft:tp8_special", "Tournament Pack 8"));
+            new Bundled("ygocraft:tp8_special", "Tournament Pack 8"),
+            new Bundled("ygocraft:sd7_special", "Structure Deck: Invincible Fortress"),
+            new Bundled("ygocraft:wcps06_special", "Yu-Gi-Oh! World Championship 2006 prize cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
