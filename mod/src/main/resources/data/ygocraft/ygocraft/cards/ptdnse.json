@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "PTDNSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 11508758,
+      "set_number": "PTDN-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mutant Mindmaster",
+        "fr": "Mutant Maîtresprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 0,
+      "def": 2500,
+      "text": {
+        "en": "When this card declares an attack, you can take control of 1 face-up Attack Position monster your opponent controls, and attack with it instead of this monster. It cannot attack your opponent directly. Return it to your opponent at the end of the Battle Phase.",
+        "fr": "Lorsque vous déclarez une attaque avec cette carte, prenez le contrôle d'1 monstre de votre adversaire en position d'Attaque face Recto et attaquez avec à la place. Vous ne pouvez cependant pas attaquer directement votre adversaire. Le monstre dont vous avez pris le contrôle, reviens sous celui de votre adversaire à la fin de la Battle Phase."
+      },
+      "image": {
+        "id": 11508758
+      }
+    },
+    {
+      "id": 5640330,
+      "set_number": "PTDN-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hannibal Necromancer",
+        "fr": "Hannibal Nécromancien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 1800,
+      "text": {
+        "en": "If this card is Normal Summoned: Place 1 Spell Counter on it (max. 1). You can remove 1 Spell Counter from this card, then target 1 face-up Trap Card on the field; destroy that target.",
+        "fr": "Si cette carte est Invoquée Normalement : placez 1 Compteur Magie sur elle (max. 1). Vous pouvez retirer 1 Compteur Magie de cette carte, puis ciblez 1 Piège face recto sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5640330
+      }
+    }
+  ]
+}

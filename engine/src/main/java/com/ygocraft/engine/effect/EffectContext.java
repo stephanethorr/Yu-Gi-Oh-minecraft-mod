@@ -312,9 +312,20 @@ public interface EffectContext {
     <T> T countingBorrowedTribute(java.util.function.Supplier<T> s);
 
     /** Monstres de votre main que vous pourriez Invoquer Normalement ou Poser maintenant, sans compter la limite d'un par tour. */
+    /** « You can conduct up to N Normal Summons/Sets this turn » (Chain Summoning) : N au total pour ce tour. */
+    void allowNormalSummonsThisTurn(int total);
+
+    /** Chain Material actif pour le contrôleur : Matériels aussi du Deck et du Cimetière (bannis), Fusion détruite en End Phase. */
+    boolean chainMaterial();
+
+    /** Invocation Fusion avec des Matériels de l'un ou l'autre Terrain (Super Polymerization). */
+    boolean fusionSummonFromEitherField(CardInstance fusion, List<CardInstance> materials);
+
     List<CardInstance> normalSummonableNow();
     /** « Immediately after this effect resolves, Normal Summon/Set 1 monster » : choix (monstre, face, Sacrifices) puis Invocation ; à appeler avant toute mutation. */
     boolean normalSummonNow();
+    /** … parmi les monstres de la main qui passent le filtre (Cry Havoc!). */
+    boolean normalSummonNow(java.util.function.Predicate<CardInstance> filter);
     /** Monstres de votre main qui demandent {@code tributes} Sacrifices et que vous pourriez Invoquer / Poser maintenant sans Sacrifice. */
     List<CardInstance> normalSummonableWithoutTributes(int tributes);
     /** Choix parmi {@link #normalSummonableWithoutTributes} puis Invocation / Pose Normale du tour ; à appeler avant toute mutation (Mausoleum of the Emperor). */

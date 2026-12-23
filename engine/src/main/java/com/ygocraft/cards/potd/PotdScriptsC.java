@@ -55,7 +55,7 @@ public final class PotdScriptsC {
         return ctx.destroyedByBattleThisTurn(ctx.source()).stream().filter(c -> ctx.previousCardCounter(c, A_COUNTER) > 0).toList();
     }
 
-    static boolean neoSpaceActive(EffectContext ctx) {
+    public static boolean neoSpaceActive(EffectContext ctx) {
         return ctx.state().allCards().stream().anyMatch(c -> c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp()
                 && Filters.hasName(c, "Neo Space") && !ctx.effectsNegated(c));
     }
@@ -78,7 +78,8 @@ public final class PotdScriptsC {
 
     private static EffectDefinition.Builder neosReturn(String key, boolean underNeoSpace) {
         return EffectDefinition.builder(key, TRIGGER)
-                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && up(ctx.source()) && neoSpaceActive(ctx) == underNeoSpace)
+                .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END && up(ctx.source())
+                        && (neoSpaceActive(ctx) || ctx.isEquippedWith(ctx.source(), "Instant Neo Space")) == underNeoSpace)
                 .resolve(ctx -> { if (up(ctx.source())) ctx.returnToHand(ctx.source()); });        // un monstre Fusion va dans l'Extra Deck
     }
 

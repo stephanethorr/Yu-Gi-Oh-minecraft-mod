@@ -94,7 +94,8 @@ public final class Filters {
 
     /** Nom exact, ou « This card's name is always treated as "X" » (Harpie Lady 1/2/3). */
     public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
-        return c.data.name().equals(name) || c.data.text().contains("name is always treated as \"" + name + "\"") || nameOf(c).equalsIgnoreCase(name);
+        return c.data.name().equals(name) || c.data.text().contains("name is always treated as \"" + name + "\"")
+                || c.data.text().contains("name is also treated as \"" + name + "\"") || nameOf(c).equalsIgnoreCase(name);
     }
 
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }

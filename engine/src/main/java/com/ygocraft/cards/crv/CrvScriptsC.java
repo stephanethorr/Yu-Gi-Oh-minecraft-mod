@@ -40,6 +40,7 @@ public final class CrvScriptsC {
         if (fieldOrGrave) {
             if (ctx.canBanishFromGraveyard(ctx.controller())) for (CardInstance c : me.graveyard()) if (c.data.isMonster()) pool.add(c);
         } else for (CardInstance c : me.hand()) if (c.data.isMonster() && c != ctx.source()) pool.add(c);
+        if (ctx.chainMaterial()) com.ygocraft.cards.lob.LobScripts.addChainMaterials(ctx, pool);
         return pool;
     }
 
@@ -63,8 +64,11 @@ public final class CrvScriptsC {
                 .filter(c -> MaterialRules.fusionMaterial(fusion.data, ctx.materialData(c))).toList();
         List<CardInstance> mats = ctx.select("ygocraft.select.fusion_materials", pool, MaterialRules.fusionCount(fusion.data), MaterialRules.fusionCount(fusion.data));
         BattlePosition pos = ctx.choosePosition(fusion);             // choisi avant toute modification
-        boolean ok = fieldOrGrave ? ctx.fusionSummonBanishingFromFieldOrGraveyard(fusion, mats) : ctx.fusionSummon(fusion, mats);
+        boolean chain = ctx.chainMaterial();
+        boolean ok = chain ? ctx.fusionSummonBanishing(fusion, mats)
+                : fieldOrGrave ? ctx.fusionSummonBanishingFromFieldOrGraveyard(fusion, mats) : ctx.fusionSummon(fusion, mats);
         if (!ok) return null;
+        if (chain) com.ygocraft.cards.lob.LobScripts.chainMaterialPrice(ctx, fusion);
         ctx.summonedInPosition(fusion, pos);
         return fusion;
     }
