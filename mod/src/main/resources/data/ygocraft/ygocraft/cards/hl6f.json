@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "HL6F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 95956346,
+      "set_number": "HL06-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Shining Angel",
+        "fr": "Ange Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: You can Special Summon 1 LIGHT monster with 1500 or less ATK from your Deck, in face-up Attack Position.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre LUMIÈRE avec max. 1500 ATK depuis votre Deck en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 95956346
+      }
+    }
+  ]
+}

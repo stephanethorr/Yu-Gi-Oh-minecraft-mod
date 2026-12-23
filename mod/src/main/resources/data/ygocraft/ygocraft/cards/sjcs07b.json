@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "SJCS07B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 75500286,
+      "set_number": "SJCS-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gold Sarcophagus",
+        "fr": "Sarcophage Doré"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Banish 1 card from your Deck, face-up. During your second Standby Phase after this card's activation, add that card to the hand.",
+        "fr": "Bannissez face recto 1 carte depuis votre Deck. Durant votre 2e Standby Phase après activation de cette carte, ajoutez la carte à la main."
+      },
+      "image": {
+        "id": 75500286
+      }
+    }
+  ]
+}

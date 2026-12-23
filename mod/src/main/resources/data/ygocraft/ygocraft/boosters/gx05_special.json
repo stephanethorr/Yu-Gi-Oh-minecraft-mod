@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! GX Tag Force Evolution promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "GX05"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 67316075,
+  "image_url": "https://images.ygoprodeck.com/images/sets/GX05.jpg"
+}

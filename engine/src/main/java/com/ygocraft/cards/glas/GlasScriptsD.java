@@ -17,6 +17,7 @@ import com.ygocraft.engine.phase.Phase;
 import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.ZoneType;
+import com.ygocraft.engine.summon.MaterialRules;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,8 +48,22 @@ final class GlasScriptsD {
         return summonable(ctx, me(ctx).graveyard(), c -> normalMonster(ctx, c));
     }
 
-    private static boolean fiendFusion(EffectContext ctx, CardInstance c) {
-        return c.data.isMonster() && c.data.monster().frame() == MonsterFrame.FUSION && c.data.monster().race() == MonsterRace.FIEND;
+    /** Monstres de la main et du Terrain utilisables comme Matériels. */
+    private static List<CardInstance> materials(EffectContext ctx) {
+        List<CardInstance> pool = new ArrayList<>(me(ctx).monsters());
+        me(ctx).hand().stream().filter(c -> c.data.isMonster()).forEach(pool::add);
+        return pool;
+    }
+
+    private static List<CardInstance> partners(EffectContext ctx, CardInstance fusion, CardInstance first) {
+        return materials(ctx).stream().filter(c -> c != first
+                && MaterialRules.fusion(fusion.data, List.of(ctx.materialData(first), ctx.materialData(c)))).toList();
+    }
+
+    /** Fusions Démon à 2 Matériels que « Dark Fusion » peut Invoquer maintenant. */
+    private static List<CardInstance> darkTargets(EffectContext ctx) {
+        return me(ctx).extraDeck().stream().filter(f -> f.data.monster().frame() == MonsterFrame.FUSION
+                && f.data.monster().race() == MonsterRace.FIEND && materials(ctx).stream().anyMatch(a -> !partners(ctx, f, a).isEmpty())).toList();
     }
 
     private static List<CardInstance> aMarked(EffectContext ctx, List<CardInstance> from) {
@@ -95,14 +110,23 @@ final class GlasScriptsD {
                 }).build()));
 
         add(r, SimpleScript.of(94820406L, act().specialSummons()                                      // Dark Fusion
-                .condition(ctx -> com.ygocraft.cards.potd.PotdScriptsB.canFuse(ctx, GlasScriptsD::fiendFusion, false))
+                .condition(ctx -> !darkTargets(ctx).isEmpty())
                 .resolve(ctx -> {
-                    CardInstance f = com.ygocraft.cards.crv.CrvScriptsC.fuse(ctx, GlasScriptsD::fiendFusion, false);
-                    if (f == null) return;
+                    List<CardInstance> fusions = darkTargets(ctx);
+                    if (fusions.isEmpty()) return;
+                    CardInstance f = ctx.select("ygocraft.select.fusion_monster", fusions, 1, 1).getFirst();
+                    CardInstance a = ctx.select("ygocraft.select.fusion_materials",
+                            materials(ctx).stream().filter(m -> !partners(ctx, f, m).isEmpty()).toList(), 1, 1).getFirst();
+                    CardInstance b = ctx.select("ygocraft.select.fusion_materials", partners(ctx, f, a), 1, 1).getFirst();
+                    BattlePosition position = ctx.choosePosition(f);
+                    int gaia = Math.max(0, a.data.monster().atk()) + Math.max(0, b.data.monster().atk());
+                    boolean ok = MaterialRules.darkOnly(f.data) ? ctx.darkFusionSummon(f, List.of(a, b), ZoneType.GRAVEYARD)
+                            : ctx.fusionSummon(f, List.of(a, b));
+                    if (!ok) return;
+                    ctx.summonedInPosition(f, position);
                     int inc = f.incarnation();
                     ctx.restrictThisTurn(RestrictionKind.CANNOT_BE_TARGETED_BY_SOURCE_OPPONENT, (c2, c) -> c == f && c.incarnation() == inc);
-                    if (Filters.hasName(f, "Evil HERO Dark Gaia"))
-                        ctx.setCardCounter(f, "gaia_atk", ctx.fusionMaterialsOf(f).stream().mapToInt(m -> Math.max(0, m.data.monster().atk())).sum());
+                    if (Filters.hasName(f, "Evil HERO Dark Gaia")) ctx.setCardCounter(f, "gaia_atk", gaia);
                 }).build()));
 
         add(r, SimpleScript.of(19980975L, act().drawsCards().destroysTargets().threatensMonsters()    // Diamond-Dust Cyclone

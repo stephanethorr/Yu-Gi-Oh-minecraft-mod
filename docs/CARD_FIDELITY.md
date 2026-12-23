@@ -1313,3 +1313,57 @@ control ».
 Écarts ouverts : Colosseum défausse sa copie sans demander ; Soul Devouring Bamboo Sword n'a encore aucune « Bamboo Sword » à viser ;
 Over Limit rend chaque monstre à son propriétaire ; Phantom of Chaos vérifie « Effect Monster » hors Extra Deck seulement ; les monstres
 Gemini au Cimetière ne comptent comme Normaux que pour les cartes GLAS.
+
+## Lot 01 : Starter Decks Jaden / Syrus (YSDJ, YSDS), Jump 2007 (JUMP07)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Récupérer 2 monstres « roid » quand Invoquée | `Targeting.exactly(2, …)` sur le Cimetière | Expressroid |
+| Revenir de la main / du Cimetière quand un de vos Bêtes est détruit (pas avec elle) | `triggerEvents` + `destroyedOnFieldThisTurn`, `Cost.payLp` | Green Baboon |
+
+Écart ouvert :
+
+- Green Baboon : le Type de la Bête détruite est lu au Cimetière (Type imprimé), pas celui qu'elle avait sur le Terrain (DNA Surgery).
+
+### Produits spéciaux d'août à novembre 2007 (lot 3)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| 3 Sacrifices obligatoires, Pose comprise | `NEEDS_THREE_TRIBUTES` | The Wicked Eraser, The Wicked Avatar |
+| ATK/DEF calculées qui écrasent les autres modifications | `STATS_FIXED` + `originalStats` | The Wicked Avatar |
+| Condition propre à l'Invocation Spéciale seulement | `SPECIAL_SUMMON_REQUIRES` | Felgrand Dragon |
+| Effets des monstres face recto adverses annulés (Jinzo compris) | `NEGATES_OPPONENT_MONSTERS` | Destiny HERO - Plasma |
+| Une carte non Équipement devient Équipement et change le contrôle | `ctx.equipSwitchingControl` | The Mask of Remnants |
+
+### Jump Vol. 6, Limited Edition 1, CP05, DP06, DP07
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Fusion « Dark Fusion » seulement (ni Polymerization) | `MaterialRules.darkOnly` (d'après le texte), `ctx.darkFusionSummon` | Evil HERO, Dark Calling |
+| « 1 nommé + 1 Démon de Niveau 6 ou plus » | `MaterialRules` (motif LEVELED) | Evil HERO Malicious Fiend |
+| DEF divisée par 2 | `HALVE_DEF` | The Wicked Dreadroot |
+| Non détruit par les Magies seulement | `CANNOT_BE_DESTROYED_BY_SPELLS` | Evil HERO Infernal Sniper |
+
+Écart : une « Bête Cristalline » détruite est rangée d'office en Zone Magie/Piège (pas de choix « Cimetière ») ; Crystal Pair vaut ce
+choix en l'envoyant au Cimetière comme coût.
+
+## Promos fin 2007 (lot 05)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Effet Rapide obligatoire, ajouté tout seul sur le maillon activé (1 fois par chaîne ; des déclencheurs simultanés : seul le dernier est annulé) | `MANDATORY_CHAIN_RESPONSE` | Light and Darkness Dragon |
+| Aussi d'Attribut TÉNÈBRES | `ALSO_DARK` | Light and Darkness Dragon |
+| Compteur retiré à la place de la destruction (compteur affiché `CrvScriptsE.COUNTER`) | `COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION` / `_EFFECT_` | Des Mosquito, Metal Shooter |
+| Gains de LP adverses changés en dommages | `REVERSE_RECOVERY` | Darklord Nurse Reficule |
+
+### SJCS 2008, DPCT, GLD1, SDDE, promos Jump 2008 (lot 08)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Procédure qui mélange tous les monstres du Cimetière | `PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS` | Exodius the Ultimate Forbidden Lord |
+| Nom changé jusqu'à la End Phase | `ctx.renameThisTurn` | Elemental HERO Prisma |
+| Effet déclenché par une Invocation Normale | `ctx.activatedOnNormalSummon(link)` | By Order of the Emperor |
+
+Écarts ouverts :
+
+- By Order of the Emperor : la pioche suit toujours l'annulation.

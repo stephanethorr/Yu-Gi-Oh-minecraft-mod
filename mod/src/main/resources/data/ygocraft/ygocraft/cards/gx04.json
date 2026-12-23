@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "GX04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 31034919,
+      "set_number": "GX04-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mad Reloader",
+        "fr": "Rechargeur Fou"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Send 2 cards from your hand to the GY, and if you do, draw 2 cards.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : envoyez 2 cartes depuis votre main au Cimetière, et si vous le faites, piochez 2 cartes."
+      },
+      "image": {
+        "id": 31034919
+      }
+    },
+    {
+      "id": 77538567,
+      "set_number": "GX04-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dark Bribe",
+        "fr": "Pot-de-Vin du Temple Maudit"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell/Trap Card: Your opponent draws 1 card, also negate the Spell/Trap activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège : votre adversaire pioche 1 carte, et aussi, annulez l'activation de la Magie/Piège, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 77538567
+      }
+    },
+    {
+      "id": 4923662,
+      "set_number": "GX04-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Chaos Burst",
+        "fr": "Explosion Chaotique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent's monster declares an attack: Tribute 1 monster, then target the attacking monster; destroy that target, then inflict 1000 damage to your opponent.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : Sacrifiez 1 monstre, puis ciblez le monstre attaquant ; détruisez la cible, puis infligez 1000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 4923662
+      }
+    }
+  ]
+}

@@ -87,14 +87,16 @@ public final class Filters {
      * "Cyber Dragon" while on the field »). shortcut: vaut aussi sous Skill Drain, à revoir si une carte en dépend.
      */
     public static String nameOf(com.ygocraft.engine.state.CardInstance c) {
-        if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || !c.data.text().contains("\" while ")) return c.data.name();
+        if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
+        if (c.nameOverride() != null) return c.nameOverride();
+        if (!c.data.text().contains("\" while ")) return c.data.name();
         java.util.regex.Matcher m = FIELD_NAME.matcher(c.data.text());
         return m.find() ? m.group(1) : c.data.name();
     }
 
     /** Nom exact, ou « This card's name is always treated as "X" » (Harpie Lady 1/2/3). */
     public static boolean hasName(com.ygocraft.engine.state.CardInstance c, String name) {
-        return c.data.name().equals(name) || c.data.text().contains("name is always treated as \"" + name + "\"") || nameOf(c).equalsIgnoreCase(name);
+        return c.data.name().equals(name) && c.nameOverride() == null || c.data.text().contains("name is always treated as \"" + name + "\"") || nameOf(c).equalsIgnoreCase(name);
     }
 
     public static CardFilter cardInGraveyard() { return (ctx, c) -> c.zone() == ZoneType.GRAVEYARD; }

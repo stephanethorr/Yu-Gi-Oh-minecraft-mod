@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL6D",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 32807846,
+      "set_number": "HL06-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    }
+  ]
+}

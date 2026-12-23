@@ -1008,5 +1008,18 @@
   "ygocraft.ui.marker.shown_second_attack": "Peut attaquer deux fois",
   "ygocraft.ui.action.activate.storm#small": "-1000 ATK",
   "ygocraft.ui.action.activate.storm#big": "-2000 ATK",
-  "ygocraft.ui.action.activate.call": "Invoquer"
+  "ygocraft.ui.action.activate.call": "Invoquer",
+  "ygocraft.select.equip_target": "Choisissez le monstre à équiper",
+  "ygocraft.select.banish": "Choisissez la carte à bannir",
+  "ygocraft.select.how_many": "Combien de Jetons ?",
+  "ygocraft.option.count_1": "1",
+  "ygocraft.option.count_2": "2",
+  "ygocraft.option.count_3": "3",
+  "ygocraft.option.count_4": "4",
+  "ygocraft.option.count_5": "5",
+  "ygocraft.ui.action.activate.harvest": "Récolter",
+  "ygocraft.select.deck_top": "Choisissez un monstre à placer sur le dessus de votre Deck",
+  "ygocraft.select.reveal_fusion": "Choisissez le Monstre Fusion à révéler",
+  "ygocraft.duel.end.exodius": "Exodius : les 5 cartes « l'Interdit » sont au Cimetière, son contrôleur gagne !",
+  "ygocraft.ui.action.activate.decree": "Annuler l'effet"
 }

@@ -23,9 +23,10 @@ class GlasMonsterTest {
         CardInstance df = d.hand("Dark Fusion", 0);
         d.activate(0, df);
         d.passAll();
+        int next = 0;
         for (int i = 0; i < 5 && d.decision() instanceof com.ygocraft.engine.decision.PendingDecision.SelectCards q; i++) {
             if (q.promptKey().equals("ygocraft.select.fusion_materials"))
-                select(d, mats);
+                select(d, mats[next++]);
             else d.ok(q.player(), new Action.Select(q.candidates().subList(0, q.min())));
         }
         d.settle();
@@ -322,7 +323,7 @@ class GlasMonsterTest {
         x.advanceTo(1, Phase.MAIN1);
         summon(x, 0, e);
         x.toTrigger(e);
-        PgdBatchDTest.fire(x, e, "freight", a, b);
+        PgdBatchDTest.fire(x, e, "express", a, b);
         x.settle();
         assertEquals(ZoneType.HAND, zone(x, a));
     }

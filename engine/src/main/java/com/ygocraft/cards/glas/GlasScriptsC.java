@@ -38,10 +38,11 @@ final class GlasScriptsC {
 
     private static boolean onMyTurn(EffectContext ctx) { return ctx.state().turnPlayer() == ctx.controller(); }
 
-    /** Une des 2 faces de Fusion « Evil HERO » : Invoquée seulement par l'effet de « Dark Fusion ». */
+    /** « Evil HERO » : Invoqué Spécialement seulement par « Dark Fusion » (ou « Dark Calling », qui la reproduit). */
     private static EffectDefinition darkOnly() {
         return rule("dark_only", RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, (ctx, c) -> c == ctx.source()
-                && (ctx.resolvingLink() == null || !Filters.hasName(ctx.resolvingLink().source(), "Dark Fusion")));
+                && (ctx.resolvingLink() == null || !Filters.hasName(ctx.resolvingLink().source(), "Dark Fusion")
+                && !Filters.hasName(ctx.resolvingLink().source(), "Dark Calling")));
     }
 
     private static EffectDefinition pierce() { return rule("pierce", RestrictionKind.PIERCING, Filters.self()); }
@@ -238,13 +239,6 @@ final class GlasScriptsC {
                         .target(Targeting.exactly(1, Filters.spellTrapOnField()))
                         .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())
                 .destroysSpellTraps("sabotage", ctx -> true));
-
-        add(r, SimpleScript.of(984114L,                                                               // Expressroid
-                EffectDefinition.builder("freight", TRIGGER).optional()
-                        .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
-                        .target(Targeting.exactly(2, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isMonster()
-                                && Filters.isArchetype(c, "roid") && !Filters.hasName(c, "Expressroid")))
-                        .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
 
         add(r, SimpleScript.of(30525991L,                                                             // Witch Doctor of Sparta
                 EffectDefinition.builder("hex", TRIGGER).inflictsDamage(DamageThreat.OPPONENT)

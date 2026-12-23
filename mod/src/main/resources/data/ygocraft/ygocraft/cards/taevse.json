@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "set": "TAEVSE",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 48948935,
+      "set_number": "TAEV-ENSE1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Masked Beast Des Gardius",
+        "fr": "Des Gardius la Bête Masquée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 3300,
+      "def": 2500,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by Tributing 2 monsters, including at least 1 \"Grand Tiki Elder\" or \"Melchid the Four-Face Beast\". When this card is sent from the field to the Graveyard, equip 1 \"The Mask of Remnants\" from your Deck to 1 monster on the field.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en Sacrifiant 2 monstres (min. 1 \"Grand Ancien Tiki\" ou \"Melchid la Bête aux Quatre Visages\" inclus). Si cette carte est envoyée depuis le Terrain à votre Cimetière : ciblez 1 monstre face recto contrôlé par votre adversaire ; équipez-lui 1 \"Masque de Volonté et de Jugement\" depuis votre Deck."
+      },
+      "image": {
+        "id": 48948935
+      }
+    },
+    {
+      "id": 22610082,
+      "set_number": "TAEV-ENSE2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Mask of Remnants",
+        "fr": "Masque de Volonté et de Jugement"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle this card into its owner's Deck, OR if this card was put into play by the effect of \"Masked Beast Des Gardius\", this card is treated as an Equip Card. Control of the equipped monster is switched.",
+        "fr": "Lorsque cette carte est activée : mélangez cette carte depuis le Terrain dans le Deck. Tant que cette carte est équipée à un monstre par l'effet de \"Des Gardius la Bête Masquée\", prenez le contrôle du monstre."
+      },
+      "image": {
+        "id": 22610082
+      }
+    }
+  ]
+}

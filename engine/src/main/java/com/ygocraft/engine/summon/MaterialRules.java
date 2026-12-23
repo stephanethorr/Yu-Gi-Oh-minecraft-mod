@@ -18,6 +18,13 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
+    /** « Must be Special Summoned with "Dark Fusion" » : ni Polymerization ni autre carte Fusion ({@code darkFusionSummon} seulement). */
+    public static boolean darkOnly(CardData fusion) {
+        return fusion.isMonster() && fusion.text().contains("Special Summoned with \"Dark Fusion\"");
+    }
+
+    private static final java.util.regex.Pattern LEVELED = java.util.regex.Pattern.compile("^\"[^\n]*\" \\+ 1 Level (\\d) or higher ([A-Z][a-z-]+) monster");
+
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
@@ -30,6 +37,18 @@ public final class MaterialRules {
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
+        var leveled = LEVELED.matcher(fusion.text());
+        if (leveled.find()) {                                       // Malicious Fiend : 1 nommé + 1 Démon de Niveau 6 ou plus
+            if (materials.size() != named.size() + 1) return false;
+            for (int i = 0; i < materials.size(); i++) {
+                MonsterData g = materials.get(i).monster();
+                if (g.race() != race(leveled.group(2)) || g.level() < Integer.parseInt(leveled.group(1))) continue;
+                List<CardData> others = new ArrayList<>(materials);
+                others.remove(i);
+                if (namedFusion(fusion, named, others, true)) return true;
+            }
+            return false;
+        }
         MonsterRace any = genericRace(fusion);
         if (any == null) return namedFusion(fusion, named, materials, false);
         if (openEnded(fusion)) {                                    // 1 matériel nommé (ou substitut), tous les autres du Type
@@ -92,7 +111,7 @@ public final class MaterialRules {
         if (genericPair(fusion)) return 2;
         var named = NAMED_PLUS_ARCHETYPE.matcher(fusion.text());          // « "X" + 2 "Gladiator Beast" monsters »
         if (named.find()) return 1 + Integer.parseInt(named.group(1));
-        return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null ? 1 : 0);
+        return fusion.monster().namedMaterials().size() + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
     }
 
     private static final java.util.regex.Pattern NAMED_PLUS_ARCHETYPE = java.util.regex.Pattern.compile("^\"[^\n\"]+\" \\+ (\\d) \"[^\n\"]+\" monsters?");
@@ -102,6 +121,8 @@ public final class MaterialRules {
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
+        var leveled = LEVELED.matcher(fusion.text());
+        if (leveled.find() && m.isMonster() && m.monster().race() == race(leveled.group(2)) && m.monster().level() >= Integer.parseInt(leveled.group(1))) return true;
         return m.isMonster() && (fusion.monster().namedMaterials().contains(m.id()) || substitute(m, fusion) || m.monster().race() == genericRace(fusion));
     }
 
@@ -128,17 +149,14 @@ public final class MaterialRules {
     /** … et {@code fusion} l'accepte. */
     public static boolean substitute(CardData m, CardData fusion) { return substitute(m) && !exactMaterials(fusion); }
 
-    /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     /** « 1 Gemini Monster + 1 Gemini Monster », « 1 Fiend-Type monster + 1 Rock-Type monster » : deux monstres génériques. */
     private static boolean genericPair(CardData fusion) {
         return fusion.text().startsWith("1 Gemini Monster + 1 Gemini Monster") || fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster");
     }
 
-    /** « Must be Special Summoned with "Dark Fusion" » : les autres cartes de Fusion ne doivent même pas la proposer. */
-    public static boolean darkFusionOnly(CardData fusion) { return fusion.text().contains("Must be Special Summoned with \"Dark Fusion\""); }
-
+    /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
-        if (!isFrame(fusion, MonsterFrame.FUSION)) return false;
+        if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
         if (genericPair(fusion)) {

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SJCS08",
+  "name": {
+    "en": "Shonen Jump Championship 2008 Prize Card"
+  },
+  "release_date": "2008-03-08",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sjcs08.json",
+  "boosters": [
+    "ygocraft:sjcs08_special"
+  ],
+  "cover_card": 78700060
+}

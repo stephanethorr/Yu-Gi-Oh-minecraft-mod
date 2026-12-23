@@ -242,7 +242,7 @@ public final class LobScripts {
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
             if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION) continue;
-            if (!com.ygocraft.engine.summon.MaterialRules.darkFusionOnly(f.data) && com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, pool.stream().map(ctx::materialData).toList())) out.add(f);
+            if (com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, pool.stream().map(ctx::materialData).toList())) out.add(f);
         }
         return out;
     }

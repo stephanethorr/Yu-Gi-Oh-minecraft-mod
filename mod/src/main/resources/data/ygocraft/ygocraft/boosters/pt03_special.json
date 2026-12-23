@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Pharaoh Tour 2007 promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "PT03"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "common": 26,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 75500286
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DPCTJ",
+  "name": {
+    "en": "Duelist Pack Collection Tin: Jaden Yuki"
+  },
+  "release_date": "2008-03-23",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/dpctj.json",
+  "boosters": [
+    "ygocraft:dpctj_special"
+  ],
+  "cover_card": 89312388
+}
