@@ -451,6 +451,19 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test Lot 05 - promos 2007",
+      "try": [
+        "Light and Darkness Dragon : dès que toi ou l'adversaire activez une carte, il doit s'ajouter tout seul à la chaîne, l'annuler et perdre 500 ATK/DEF.",
+        "Des Mosquito / Metal Shooter : vérifie que les compteurs s'affichent et qu'il en perd 1 au lieu d'être détruit (combat / Dark Hole).",
+        "Deep Diver : après qu'il est détruit au combat, à la fin de la Battle Phase, choisis le monstre à mettre sur ton Deck."
+      ],
+      "cards": {
+        "Light and Darkness Dragon": 3, "Des Mosquito": 3, "Metal Shooter": 3, "Blizzard Dragon": 3, "Brutal Potion": 3,
+        "Ookazi": 3, "Deep Diver": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Dark Hole": 1,
+        "Monster Reborn": 1, "Burden of the Mighty": 3, "Dimensional Prison": 3, "Dark Cure": 2
+      }
     }
   ]
 }

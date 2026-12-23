@@ -1295,3 +1295,12 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+
+## Promos fin 2007 (lot 05)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Effet Rapide obligatoire, ajouté tout seul sur le maillon activé (1 fois par chaîne ; des déclencheurs simultanés : seul le dernier est annulé) | `MANDATORY_CHAIN_RESPONSE` | Light and Darkness Dragon |
+| Aussi d'Attribut TÉNÈBRES | `ALSO_DARK` | Light and Darkness Dragon |
+| Compteur retiré à la place de la destruction (compteur affiché `CrvScriptsE.COUNTER`) | `COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION` / `_EFFECT_` | Des Mosquito, Metal Shooter |
+| Gains de LP adverses changés en dommages | `REVERSE_RECOVERY` | Darklord Nurse Reficule |
