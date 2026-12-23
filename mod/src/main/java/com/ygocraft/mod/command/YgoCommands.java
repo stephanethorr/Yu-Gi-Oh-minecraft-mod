@@ -208,7 +208,8 @@ public final class YgoCommands {
         for (ServerPlayer target : targets) {
             var binder = new net.minecraft.world.item.ItemStack(com.ygocraft.mod.item.YgoItems.BINDER);
             Component name = binder.getDisplayName();
-            if (!target.getInventory().add(binder)) target.drop(binder, false);      // inventaire plein : à ses pieds
+            if (!target.getInventory().add(binder))                                  // inventaire plein : à ses pieds
+                target.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(target.level(), target.getX(), target.getY(), target.getZ(), binder));
             src.sendSuccess(() -> Component.translatable("commands.give.success.single", 1, name, target.getDisplayName()), true);
         }
         return targets.size();
