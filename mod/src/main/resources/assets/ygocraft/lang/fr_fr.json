@@ -937,5 +937,7 @@
   "ygocraft.ui.action.activate.mausoleum_one": "Payer 1000 LP",
   "ygocraft.ui.action.activate.mausoleum_two": "Payer 2000 LP",
   "ygocraft.ui.see_field": "Voir le terrain",
-  "ygocraft.ui.back_to_choice": "Revenir au choix"
+  "ygocraft.ui.back_to_choice": "Revenir au choix",
+  "ygocraft.ui.pile.extra": "Votre Extra Deck (%s)",
+  "ygocraft.ui.pile.hint_extra": "Survol = détail"
 }

@@ -937,5 +937,7 @@
   "ygocraft.ui.action.activate.mausoleum_one": "Pay 1000 LP",
   "ygocraft.ui.action.activate.mausoleum_two": "Pay 2000 LP",
   "ygocraft.ui.see_field": "View field",
-  "ygocraft.ui.back_to_choice": "Back to choice"
+  "ygocraft.ui.back_to_choice": "Back to choice",
+  "ygocraft.ui.pile.extra": "Your Extra Deck (%s)",
+  "ygocraft.ui.pile.hint_extra": "Hover = details"
 }

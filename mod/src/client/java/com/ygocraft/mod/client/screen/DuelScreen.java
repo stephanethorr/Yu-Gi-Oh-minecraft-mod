@@ -1143,7 +1143,7 @@ public final class DuelScreen extends Screen {
             case SELECT -> "ygocraft.ui.pick.select";
             case MATERIALS -> "ygocraft.ui.pick.materials";
             case PENDULUM -> "ygocraft.ui.pick.pendulum";
-            case EXTRA_VIEW -> "ygocraft.ui.extra_deck";
+            case EXTRA_VIEW -> "ygocraft.ui.zone.extra";
             default -> "ygocraft.ui.pick.targets";
         };
         g.outline(box.x(), box.y(), box.w(), box.h(), GOLD);
@@ -1155,7 +1155,7 @@ public final class DuelScreen extends Screen {
                 if (picks.size() >= pickMin && picks.size() <= pickMax) { confirmPicks(); }
             }));
         if (folded)
-            buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 54, box.w() - 8, 16),
+            buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - (mode == Mode.SELECT ? 18 : 54), box.w() - 8, 16),
                     Component.translatable("ygocraft.ui.back_to_choice"), () -> folded = false));
         if (mode != Mode.DISCARD && mode != Mode.SELECT)          // défausse et choix de résolution : obligatoires
             buttons.add(new UiButton(new Rect(box.x() + 4, box.y() + box.h() - 18, box.w() - 8, 16),
@@ -1367,7 +1367,7 @@ public final class DuelScreen extends Screen {
         if (cards.isEmpty()) return;
         DuelPrompt p = duel.prompt();
         if (mode != Mode.IDLE || p != null && p.kind() != PromptKind.OPEN) {      // un choix attend : lecture seule
-            showPile(cards, Component.translatable("ygocraft.ui.extra_deck"));
+            showPile(cards, Component.translatable("ygocraft.ui.pile.extra", cards.size()));
             return;
         }
         selectShown.clear();
@@ -1448,13 +1448,16 @@ public final class DuelScreen extends Screen {
             cols = Math.max(1, Math.min(n, panelRoom() / (cw + 6)));
             rows = (n + cols - 1) / cols;
         }
-        int pw = Math.max(220, cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + footer;
+        Component title = pile ? pileTitle : Component.translatable(selectTitle);
+        int pw = Math.max(Math.max(220, Math.min(width - 8, font.width(title) + 56)), cols * (cw + 6) + 20), ph = 44 + rows * (ch + 6) + footer;
         int px = (width - pw) / 2, py = Math.max(4, (height - ph) / 2);
         g.fill(0, 0, width, height, 0x90000000);
         g.fill(px, py, px + pw, py + ph, 0xF0101420);
         g.outline(px, py, pw, ph, GOLD);
-        g.centeredText(font, pile ? pileTitle : Component.translatable(selectTitle), width / 2, py + 8, GOLD);
-        g.centeredText(font, viewing ? Component.translatable("ygocraft.ui.pile.hint")
+        g.centeredText(font, title, width / 2, py + 8, GOLD);
+        CardView first = selectShown.isEmpty() ? null : duel.card(selectShown.keySet().iterator().next());
+        boolean extraDeck = first != null && first.zone() == ZoneType.EXTRA_DECK;
+        g.centeredText(font, viewing ? Component.translatable(extraDeck ? "ygocraft.ui.pile.hint_extra" : "ygocraft.ui.pile.hint")
                 : Component.translatable("ygocraft.ui.pick.select", picks.size(), pickMax), width / 2, py + 22, DIM);
         int i = 0;
         for (Map.Entry<Integer, Long> e : selectShown.entrySet()) {
