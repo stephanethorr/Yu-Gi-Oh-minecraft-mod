@@ -67,13 +67,11 @@ public final class IocScriptsF {
                                 .forEach(ctx::returnToHand)).build())));
 
         // DNA Transplant — Activate by declaring 1 monster Attribute. All face-up monsters become that Attribute.
+        List<Attribute> declarable = java.util.Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
         add(r, new SimpleScript(56769674L, List.of(
-                act().resolve(ctx -> {
-                    List<Attribute> options = java.util.Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE).toList();
-                    int chosen = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_attribute", options.stream()
-                            .map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList());
-                    ctx.declareAttribute(options.get(chosen));
-                }).build(),
+                act().cost(com.ygocraft.engine.effect.EffectParts.Cost.declaring("ygocraft.select.declare_attribute",   // à l'activation
+                                ctx -> declarable.stream().map(a -> "ygocraft.attribute." + a.name().toLowerCase(java.util.Locale.ROOT)).toList()))
+                        .resolve(ctx -> ctx.declareAttribute(declarable.get(ctx.costValue()))).build(),
                 EffectDefinition.builder("dna", EffectType.CONTINUOUS).restriction(RestrictionKind.BECOMES_DECLARED_ATTRIBUTE,
                         (ctx, c) -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()).build())));
 

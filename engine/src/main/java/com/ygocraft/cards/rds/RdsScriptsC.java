@@ -89,13 +89,10 @@ public final class RdsScriptsC {
         // Homunculus the Alchemic Being — Once per turn: You can change the Attribute of this card.
         add(r, new SimpleScript(40410110L, List.of(
                 EffectDefinition.builder("attribute", EffectType.IGNITION).oncePerTurn()
+                        .cost(com.ygocraft.engine.effect.EffectParts.Cost.declaring("ygocraft.select.declare_attribute",   // à l'activation
+                                ctx -> otherAttributes(ctx).stream().map(a -> "ygocraft.attribute." + a.name().toLowerCase(Locale.ROOT)).toList()))
                         .resolve(ctx -> {
-                            if (!faceUp(ctx.source())) return;
-                            Attribute now = ctx.attribute(ctx.source());
-                            List<Attribute> options = Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE && a != now).toList();
-                            int chosen = ctx.chooseOption(ctx.controller(), "ygocraft.select.declare_attribute", options.stream()
-                                    .map(a -> "ygocraft.attribute." + a.name().toLowerCase(Locale.ROOT)).toList());
-                            ctx.declareAttribute(options.get(chosen));
+                            if (faceUp(ctx.source())) ctx.declareAttribute(otherAttributes(ctx).get(ctx.costValue()));
                         }).build(),
                 EffectDefinition.builder("becomes", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.BECOMES_DECLARED_ATTRIBUTE, Filters.self()).build())));
@@ -127,4 +124,9 @@ public final class RdsScriptsC {
                         ctx -> !ctx.summonedThisTurn(ctx.source()) && ctx.source().turnPlaced() != ctx.state().turnNumber(),
                         (ctx, m) -> ctx.setCardCounter(m, "by_lv3", 1)))));
     }
+    private static List<Attribute> otherAttributes(com.ygocraft.engine.effect.EffectContext ctx) {
+        Attribute now = ctx.attribute(ctx.source());
+        return Arrays.stream(Attribute.values()).filter(a -> a != Attribute.DIVINE && a != now).toList();
+    }
+
 }
