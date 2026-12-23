@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "set": "HL5D",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 87621407,
+      "set_number": "HL05-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dekoichi the Battlechanted Locomotive",
+        "fr": "Dekoichi, la Locomotive de Guerre Enchantée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "FLIP: Draw 1 card, then draw 1 additional card for each face-up \"Bokoichi the Freightening Car\" you control.",
+        "fr": "FLIP : Piochez 1 carte, puis piochez 1 carte supplémentaire pour chaque \"Bokoichi, le Wagon de Terreur\" face recto que vous contrôlez."
+      },
+      "image": {
+        "id": 87621407
+      }
+    }
+  ]
+}

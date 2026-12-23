@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL5F",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 73915051,
+      "set_number": "HL05-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Scapegoat",
+        "fr": "Bouc Émissaire"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Special Summon 4 \"Sheep Tokens\" (Beast/EARTH/Level 1/ATK 0/DEF 0) in Defense Position. They cannot be Tributed for a Tribute Summon. You cannot Summon other monsters the turn you activate this card (but you can Normal Set).",
+        "fr": "Invoquez Spécialement 4 \"Jeton Mouton\" (Bête/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense. Ils ne peuvent pas être Sacrifiés pour une Invocation Sacrifice. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser Normalement)."
+      },
+      "image": {
+        "id": 73915051
+      }
+    }
+  ]
+}

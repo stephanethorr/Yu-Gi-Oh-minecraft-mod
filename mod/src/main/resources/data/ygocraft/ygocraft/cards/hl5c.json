@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "HL5C",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 95326659,
+      "set_number": "HL05-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Crystal Beacon",
+        "fr": "Balise de Cristal"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Crystal Beast\" monster from your Deck. You must have 2 or more \"Crystal Beast\" cards in your Spell & Trap Card Zone to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement 1 monstre \"Bête Cristalline\" depuis votre Deck. Vous devez avoir min. 2 cartes \"Bête Cristalline\" dans votre Zone Magie & Piège pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 95326659
+      }
+    }
+  ]
+}

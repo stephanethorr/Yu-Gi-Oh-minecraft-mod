@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "set": "HL4C",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 2134346,
+      "set_number": "HL04-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Asura Priest",
+        "fr": "Prêtre d'Asura"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "spirit"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "Cannot be Special Summoned. During the End Phase of the turn this card is Normal Summoned or flipped face-up: Return it to the hand. This card can attack all monsters your opponent controls once each.",
+        "fr": "Non Invocable Spécialement. Durant la End Phase du tour où cette carte est Invoquée Normalement ou retournée face recto : renvoyez-la à la main. Cette carte peut attaquer une fois chacun des monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 2134346
+      }
+    }
+  ]
+}

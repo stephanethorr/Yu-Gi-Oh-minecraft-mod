@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "GX03",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 81919143,
+      "set_number": "GX03-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Brain Crusher",
+        "fr": "Broyeur de Cerveau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 7,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, during the End Phase, if this card destroyed an opponent's monster by battle and sent it to the Graveyard this turn while you controlled it: You can target 1 of those destroyed monsters in the Graveyard; Special Summon that target.",
+        "fr": "Une fois par tour, durant la End Phase, si cette carte a détruit un monstre de votre adversaire au combat et l'a envoyé au Cimetière ce tour tant que vous la contrôliez : vous pouvez cibler 1 de ces monstres détruits dans le Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 81919143
+      }
+    },
+    {
+      "id": 51962254,
+      "set_number": "GX03-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hunter Owl",
+        "fr": "Chouette Chasseresse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1000,
+      "def": 900,
+      "text": {
+        "en": "This card gains 500 ATK for each face-up WIND monster you control. While you control another face-up WIND monster, your opponent cannot select this card as an attack target.",
+        "fr": "Cette carte gagne 500 points d'ATK pour chaque monstre VENT face recto que vous contrôlez. Tant que vous contrôlez un autre monstre VENT face recto, votre adversaire ne peut pas sélectionner cette carte comme cible d'une attaque."
+      },
+      "image": {
+        "id": 51962254
+      }
+    },
+    {
+      "id": 87350908,
+      "set_number": "GX03-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Masked Chopper",
+        "fr": "Hacheur Masqué"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "fiend",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "If this card destroys an opponent's monster by battle, inflict 2000 damage to your opponent.",
+        "fr": "Si cette carte détruit un monstre de l'adversaire au combat, infligez 2000 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 87350908
+      }
+    }
+  ]
+}

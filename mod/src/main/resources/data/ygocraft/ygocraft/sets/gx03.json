@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "GX03",
+  "name": {
+    "en": "Yu-Gi-Oh! GX Spirit Caller promotional cards"
+  },
+  "release_date": "2007-01-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/gx03.json",
+  "boosters": [
+    "ygocraft:gx03_special"
+  ],
+  "cover_card": 81919143
+}

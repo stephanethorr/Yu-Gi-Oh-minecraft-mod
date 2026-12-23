@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "MDP2",
+  "name": {
+    "en": "McDonald's Promotional Cards 2"
+  },
+  "release_date": "2006-12-22",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 20,
+  "cards": "ygocraft:cards/mdp2.json",
+  "boosters": [
+    "ygocraft:mdp2_special"
+  ],
+  "cover_card": 29343734
+}

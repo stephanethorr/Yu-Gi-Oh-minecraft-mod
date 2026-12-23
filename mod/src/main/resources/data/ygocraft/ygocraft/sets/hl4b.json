@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL4B",
+  "name": {
+    "en": "Hobby League 4 participation card B"
+  },
+  "release_date": "2007-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/hl4b.json",
+  "boosters": [
+    "ygocraft:hl4b_special"
+  ],
+  "cover_card": 72302403
+}

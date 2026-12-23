@@ -954,5 +954,8 @@
   "ygocraft.select.show_unity": "Show \"Unity\" to force the handshake?",
   "ygocraft.select.handshake": "Accept the handshake?",
   "ygocraft.ui.action.activate.pharaoh_yujo": "Summon lock",
-  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock"
+  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock",
+  "ygocraft.select.flute": "The Flute of Summoning Kuriboh: what to do with it?",
+  "ygocraft.option.add_to_hand": "To hand",
+  "ygocraft.option.special_summon": "Special Summon"
 }

@@ -954,5 +954,8 @@
   "ygocraft.select.show_unity": "Montrer « Unité » pour forcer la poignée de main ?",
   "ygocraft.select.handshake": "Accepter la poignée de main ?",
   "ygocraft.ui.action.activate.pharaoh_yujo": "Bloquer Invoc.",
-  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P"
+  "ygocraft.ui.action.activate.pharaoh_unity": "Bloquer M/P",
+  "ygocraft.select.flute": "Flûte d'Invocation de Kuriboh : que faire ?",
+  "ygocraft.option.add_to_hand": "Ajouter en main",
+  "ygocraft.option.special_summon": "Invoquer"
 }

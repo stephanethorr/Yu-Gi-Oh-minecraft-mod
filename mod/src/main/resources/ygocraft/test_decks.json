@@ -251,6 +251,30 @@
         "Swords of Revealing Light": 3,
         "Reload": 2
       }
+    },
+    {
+      "name": "Test 11 - Bêtes Cristal et Kuriboh",
+      "try": [
+        "Crystal Beast Ruby Carbuncle : fais-la détruire (Dark Hole) ; elle doit rester face recto dans ta Zone Magie/Piège, lisible et sans bug d'affichage.",
+        "Avec 2 Ruby en Zone Magie/Piège, active Crystal Beacon : la 3e sort du Deck et peut rappeler les deux autres.",
+        "The Flute of Summoning Kuriboh : le jeu doit demander « Ajouter en main » ou « Invoquer »."
+      ],
+      "cards": {
+        "Crystal Beast Ruby Carbuncle": 3,
+        "Crystal Beacon": 3,
+        "Dark Hole": 1,
+        "The Flute of Summoning Kuriboh": 3,
+        "Winged Kuriboh": 3,
+        "Kuriboh": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Smashing Ground": 3,
+        "Beaver Warrior": 3,
+        "Celtic Guardian": 3,
+        "Summoned Skull": 3,
+        "Fissure": 3
+      }
     }
   ]
 }
