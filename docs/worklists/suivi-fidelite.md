@@ -1,5 +1,13 @@
 # Suivi de l'agent « fidélité » (branche `agent/fidelite-2`)
 
+**PRÊT À FUSIONNER : fefb0e1**, lot O (`FidGapsOTest`) : Strike Ninja (une fois par tour par nom), Agido (dé obligatoire), Howling Insect,
+Masked Dragon, Horn of Light et Spirit of the Pharaoh (moment manqué). Tests passés : toute la suite sauf fuzz et duels de bots (2014),
+plus le fuzz IOC, AST et SOD.
+
+**PRÊT À FUSIONNER : 9b2c742**, lot N (`FidGapsNTest`) : 15 cartes de plus ciblent à l'activation (Bite Shoes, Miracle Dig, Destruction Ring,
+Pixie Knight, Battery Charger, Aussa, Wynn…) ; 7 anciens tests adaptés, ils activaient la carte sans cible. Tests passés : toute la
+suite sauf fuzz et duels de bots (2008), plus le fuzz LOD, IOC, AST, SOD, TLM et RDS.
+
 **PRÊT À FUSIONNER : 747f723**, lot M (`FidGapsMTest`) : 11 cartes qui modifient ATK/DEF s'activent en Damage Step avant le calcul (Rush
 Recklessly, Limiter Removal, Rising Energy, Rare Metalmorph…). Tests passés : toute la suite sauf fuzz et duels de bots (1993), plus le
 fuzz CRV, IOC, FET, RDS, SOI et AST.
@@ -20,6 +28,12 @@ déclenche encore) et Metalmorph (`SpecialScriptsD`, Invocation depuis le Deck p
 Shadow Spell (`SpecialScriptsH`) et Aqua Chorus (`SpecialScriptsI`) : ajouter `.allowedInDamageStep()` à leur activation, comme Metalmorph (EDOPro).
 
 Tâche : supprimer les écarts connus de `docs/CARD_FIDELITY.md`, de LOB à SOI. Un lot = une famille + un test par carte.
+
+## Pistes à vérifier (comparaison des scripts avec EDOPro, LOB à SOI)
+
+- Cible choisie à la résolution : Riryoku Field, Tutan Mask, Great Dezard, Serial Spell, Fiend's Hand Mirror, Desrook Archfiend.
+- Déclencheur facultatif ici, obligatoire dans EDOPro : Cyber Raider, Necklace of Command, Spirit of the Pot of Greed. L'inverse : Ordeal of a Traveler.
+- Méthode : comparer type, cible, moment manqué, Damage Step et limite par tour de chaque effet avec `c<ID>.lua` (lire, ne pas copier).
 
 ## Pour les autres agents
 
