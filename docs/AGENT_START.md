@@ -10,7 +10,8 @@ Lis `CLAUDE.md` en entier (court).
 
 - Lis `docs/ARCHITECTURE.md` une fois. `docs/CARD_FIDELITY.md` est long : cherche-y seulement ce qui touche tes cartes
   (`grep -n`), ne le relis pas en entier.
-- Prochaine case : première case non cochée de `docs/ROADMAP.md` (section « À faire »).
+- Prochaine case : première case non cochée de `docs/ROADMAP.md` ; prochain produit : première ligne de
+  `docs/worklists/ordre_chronologique.md` (classiques et spéciaux mélangés).
 - Journal : fin de `docs/ROADMAP.md` (10 lignes max).
 - Worklist du set en cours : `docs/worklists/<set>.md`.
 
@@ -181,7 +182,7 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
   avant/après un déplacement ne marche pas ; relire `state().card(uid)` ou comparer les noms.
 - Un effet « Activate 1 of these effects » sur un DÉCLENCHEUR : une définition par option, clés `groupe#nom` (le moteur retire les autres).
 
-## 8. Fusion de branches et tests (session « chef »)
+## 8. Fusion de branches et tests 
 
 - Windows : ni `gradlew` ni Python. Suite complète = `tools/local-test.sh --parallel` (~6 min sur 4 cœurs, en arrière-plan ; une JVM par classe,
   journaux et `failed.txt` dans `build/local-test` ; ne pas relancer le script pendant ce temps : il vide ce dossier).

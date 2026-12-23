@@ -5,28 +5,22 @@ dans git (`git log`). Le journal garde ses 10 dernières lignes.
 
 ## À faire (dans l'ordre)
 
-L'agent « chef » est le seul à pousser sur `main` ; les autres travaillent sur des branches `agent/*`.
+UN SEUL agent travaille (consigne du propriétaire, 2026-12-23) : plus d'agent chef ni de branches `agent/*`, il pousse sur `main`.
 
 PRIORITÉ (consigne du propriétaire, 2026-12-17) : AUCUNE nouvelle extension tant qu'une carte d'une extension déjà importée n'a pas de
 script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent maintenant les Fusions à effet (`CardData.needsScript`).
 
-23. [ ] **Produits spéciaux (consigne du propriétaire, 2026-12-22 ; AVANT la case 24o)** : decks de démarrage et de
-        structure, packs de tournoi, promos, boîtes… tout ce qui n'est pas une extension classique. Liste complète dans
-        l'ordre de sortie : `docs/worklists/produits_speciaux.md`.
-        - [ ] 23b : tout est importé jusqu'à CRV ; restent `.allowedInDamageStep()` sur Shadow Spell et Aqua Chorus, Goblin Fan et Metalmorph (CARD_FIDELITY).
-        - [ ] 23c : ensuite, ordre chronologique unique : un produit spécial sorti entre deux extensions se fait entre
-          les deux (compléter la liste avec les produits sortis après CRV avant de continuer en 24r).
+23. [ ] **Écarts restants des produits spéciaux** : `.allowedInDamageStep()` sur Shadow Spell (`SpecialScriptsH`) et Aqua Chorus
+        (`SpecialScriptsI`), Goblin Fan (`SpecialScriptsG`), Metalmorph (`SpecialScriptsD`) ; voir CARD_FIDELITY.
 
-24. [ ] **Toutes les extensions, dans l'ordre de sortie** (une sous-case par extension : données via `tools/`,
-        déblocage par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ») :
-        - [ ] 24r : Power of the Duelist (POTD)
-        - [ ] 24s : Cyberdark Impact (CDIP)
-        - [ ] 24t : Strike of Neos (STON)
+24. [ ] **Suite chronologique unique, extensions classiques ET produits spéciaux mélangés** : prendre la première ligne de
+        `docs/worklists/ordre_chronologique.md`. D'abord les produits spéciaux sortis entre CRV et POTD, puis tout dans l'ordre
+        de sortie (CDIP, STON… à leur date, parmi les produits spéciaux). Pour chaque ligne : données via `tools/`, déblocage
+        par date, scripts par lots avec tests, test « toutes les cartes à effet ont un script ».
         Outil : `gradle :tools:worklist --args="--set PSV [--scaffold]"` liste les cartes à scripter (texte exact, par
         lots) avec les scripts existants les plus proches (`fichier:ligne`) et le lien du script de référence EDOPro
         (ProjectIgnis, qui suit les décisions officielles : à LIRE pour timing, cibles, coûts, cas limites, jamais à
         copier) ; il ne génère aucune logique de carte : un générateur automatique ferait des cartes moins fiables.
-        Quand la liste est finie : ajouter ici les 10 extensions suivantes (ordre de sortie, liste YGOPRODeck) et continuer.
         Une extension trop grosse pour une itération est découpée en sous-cases (données + lots de scripts).
         Pour CHAQUE extension : audit de fidélité carte par carte (texte affiché ↔ script : timing, cibles, coûts, OPT,
         positions), un test par interaction particulière, 50 duels de bots sans erreur moteur avec les extensions
@@ -47,7 +41,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
   compilé que par la CI GitHub.
 
 ## Journal
-- 2026-12-23 : EOJ fusionnée (60/60, 24q) ; `CardTextAuditTest` lit maintenant tous les fichiers `XxxScriptsA/B/C…` (la plupart étaient ignorés) ; suite : 24r, POTD.
+- 2026-12-23 : EOJ fusionnée (60/60, 24q) ; `CardTextAuditTest` lit maintenant tous les fichiers `XxxScriptsA/B/C…` (la plupart étaient ignorés)
 - 2026-12-23 : produits spéciaux DB1 à SP1C et exemplaire SDY fusionnés (27 produits, 34 cartes), Piège-Monstre ; Dark Beginning et Dark Revelation à 100, 9 cartes ; `SpecialSetsTest` vérifie les prix de la règle 16.
 - 2026-12-23 : fidélité lots J à P fusionnés (cibles choisies à l'activation, « When … : you can » manqués, Damage Step, insensibles aux Magies) ; matériels de 5 Fusions corrigés (Dark Paladin, Dark Flare Knight, Gatling Dragon, Tempest, Rampart Blaster), vérifiés par `FidGapsGTest` ; règle 16 « Produits spéciaux » dans `CLAUDE.md`.
 - 2026-12-23 : produits spéciaux de l'été 2004 (EP1K, EP1, WCS, MOV, CT1) : 21 cartes nouvelles ; `tools/local-test.sh --parallel` ; suite : DB1, DBT, JMP suédois, TP5, CMC…
