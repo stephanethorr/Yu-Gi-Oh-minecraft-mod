@@ -1868,8 +1868,9 @@ public final class DuelEngine {
         pendingAttack = new int[]{attackerUid, targetUid, oppMonsters.size()};
         attackSerial++;
         forcedBattle = false;
-        if (!replay && attackNegatedByRule(atk)) { backToBattleStep(); return null; }                     // Cyber Barrier Dragon
-        if (nextAttackNegatedBy != null && nextAttackNegatedOn == state.turnNumber()) {      // Hero Barrier
+        CardInstance negator = replay ? null : attackNegatedByRule(atk);                                  // Cyber Barrier Dragon
+        if (negator != null) new Ctx(negator, negator.controller(), List.of()).negateAttack();
+        else if (nextAttackNegatedBy != null && nextAttackNegatedOn == state.turnNumber()) {      // Hero Barrier
             CardInstance barrier = nextAttackNegatedBy;
             nextAttackNegatedBy = null;
             new Ctx(barrier, DuelState.opponentOf(player), List.of()).negateAttack();
@@ -1901,8 +1902,8 @@ public final class DuelEngine {
                 && restricted(c, EffectParts.RestrictionKind.CAN_ATTACK_IN_DEFENSE);
     }
 
-    /** Une carte adverse annule cette attaque sans chaîne (NEGATES_NEXT_ATTACK, une fois par tour et par carte). */
-    private boolean attackNegatedByRule(CardInstance atk) {
+    /** La carte adverse qui annule cette attaque sans chaîne (NEGATES_NEXT_ATTACK, une fois par tour et par carte), ou null. */
+    private CardInstance attackNegatedByRule(CardInstance atk) {
         for (CardInstance src : state.player(DuelState.opponentOf(atk.controller())).monsters()) {
             if (!src.isFaceUp() || softOptUsed.contains(src.uid + ":next_attack") || !hasOwnRule(src, EffectParts.RestrictionKind.NEGATES_NEXT_ATTACK)
                     || effectsNegated(src)) continue;
@@ -1911,10 +1912,10 @@ public final class DuelEngine {
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATES_NEXT_ATTACK
                         && e.restriction().affected().test(ctx, src) && !ctx.shielded(atk)) {
                     softOptUsed.add(src.uid + ":next_attack");
-                    return true;
+                    return src;
                 }
         }
-        return false;
+        return null;
     }
 
     /** Cet attaquant (en état d'attaquer) peut-il viser cette cible ? Ne modifie rien. @return l'erreur, ou null si légal */
@@ -2034,7 +2035,7 @@ public final class DuelEngine {
         }
         state.setBattleStep(BattleStep.DAMAGE);
         setTiming(DamageStepTiming.START);
-        if (openWindow("damage_start", state.turnPlayer(), Flow.DAMAGE_START)) return;
+        if (!forcedBattle && openWindow("damage_start", state.turnPlayer(), Flow.DAMAGE_START)) return;
         beforeDamageCalculation();
     }
 
@@ -2052,7 +2053,7 @@ public final class DuelEngine {
             events.add(new DuelEvent.PositionChanged(def.uid, BattlePosition.FACE_UP_DEFENSE, BattlePosition.FACE_DOWN_DEFENSE));
             pendingAttack = new int[]{pendingAttack[0], pendingAttack[1], pendingAttack[2], 1};   // 4e case : retourné
         }
-        if (openWindow("damage_calc", state.turnPlayer(), Flow.DAMAGE_CALC)) return;
+        if (!forcedBattle && openWindow("damage_calc", state.turnPlayer(), Flow.DAMAGE_CALC)) return;   // (EDOPro : calcul immédiat)
         damageCalculation();
     }
 
@@ -3271,16 +3272,27 @@ public final class DuelEngine {
         for (Object[] f : floatingRestrictions)                  // « this turn » (A Feint Plan), même source partie
             if ((int) f[0] >= state.turnNumber() && f[1] == kind
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
-                    && !ignoresTrapRule((CardInstance) f[3], target, kind)) n++;
+                    && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != kind || effectsNegated(src)) continue;   // (annulation coûteuse : lue en dernier)
                 if (src.data.isTrap() && !PLAYER_PROTECTIONS.contains(kind) && ignoresTraps(target)) continue;     // Wildheart
-                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)) n++;
+                if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), target)
+                        && !ignoresSpellRule(src, src.controller(), target, kind)) n++;
             }
         }
         return n;
+    }
+
+    /** Règles lues par {@link #ignoresSpell} lui-même : jamais filtrées (récursion). */
+    private static final Set<EffectParts.RestrictionKind> SPELL_IMMUNITIES = java.util.EnumSet.of(EffectParts.RestrictionKind.UNAFFECTED_BY_SPELLS,
+            EffectParts.RestrictionKind.UNAFFECTED_BY_OPPONENT_SPELLS, EffectParts.RestrictionKind.UNAFFECTED_BY_SOURCE_OPPONENT_SPELLS);
+
+    /** Horus LV6, The Legendary Fisherman… : la règle d'une Magie (Swords of Revealing Light) ne concerne pas un monstre insensible aux Magies. */
+    private boolean ignoresSpellRule(CardInstance spell, int spellController, CardInstance target, EffectParts.RestrictionKind kind) {
+        return spell != null && spell.data.isSpell() && target.zone() == ZoneType.MONSTER_ZONE && target.isFaceUp()
+                && !SPELL_IMMUNITIES.contains(kind) && !PLAYER_PROTECTIONS.contains(kind) && ignoresSpell(spell, spellController, target);
     }
 
     /** Tenkabito Shien : la règle d'un Piège (Gravity Bind…) ne concerne pas un monstre insensible aux Pièges. */
