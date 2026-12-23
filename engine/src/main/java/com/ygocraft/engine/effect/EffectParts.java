@@ -327,6 +327,8 @@ public final class EffectParts {
         BANISH_INSTEAD,
         /** « si cette carte face recto devait quitter le Terrain, bannissez-la à la place » (cette carte, où qu'elle aille ; jamais annulé) */
         BANISHED_WHEN_IT_LEAVES,
+        /** la procédure d'Invocation depuis la main mélange tous les monstres de votre Cimetière dans le Deck (Exodius) */
+        PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS,
         /** la main des joueurs dont une carte passe le filtre est révélée (Ceremonial Bell : les deux, Respect Play, The Eye of Truth) */
         HANDS_REVEALED,
         /** capacité : le monstre concerné inflige des dommages perçants quand il attaque un monstre en Défense */

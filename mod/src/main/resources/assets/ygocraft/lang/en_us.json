@@ -997,5 +997,8 @@
   "ygocraft.ui.action.activate.ruins_call": "Revive",
   "ygocraft.ui.action.activate.firewall": "Stop attack",
   "ygocraft.ui.action.activate.blaze": "Destroy",
-  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500"
+  "ygocraft.ui.action.activate.tri_blaze": "Destroy + 500",
+  "ygocraft.select.reveal_fusion": "Choose the Fusion Monster to reveal",
+  "ygocraft.duel.end.exodius": "Exodius: all 5 \"Forbidden One\" pieces are in the Graveyard, its player wins!",
+  "ygocraft.ui.action.activate.decree": "Negate effect"
 }

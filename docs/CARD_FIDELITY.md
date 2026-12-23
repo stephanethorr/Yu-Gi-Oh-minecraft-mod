@@ -1295,3 +1295,14 @@ control ».
 - Crystal Beast : « you can place it » est appliqué d'office (comme Ruby Carbuncle).
 - Crystal Abundance : les monstres à ramener sont choisis avant que le Terrain parte au Cimetière.
 
+### SJCS 2008, DPCT, GLD1, SDDE, promos Jump 2008 (lot 08)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Procédure qui mélange tous les monstres du Cimetière | `PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS` | Exodius the Ultimate Forbidden Lord |
+| Nom changé jusqu'à la End Phase | `ctx.renameThisTurn` | Elemental HERO Prisma |
+| Effet déclenché par une Invocation Normale | `ctx.activatedOnNormalSummon(link)` | By Order of the Emperor |
+
+Écarts ouverts :
+
+- By Order of the Emperor : la pioche suit toujours l'annulation.

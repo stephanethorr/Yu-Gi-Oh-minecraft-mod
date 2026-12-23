@@ -1,0 +1,757 @@
+{
+  "format": 1,
+  "set": "SDDE08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 9748752,
+      "set_number": "SDDE-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Caius the Shadow Monarch",
+        "fr": "Caius, le Monarque des Ombres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "If this card is Tribute Summoned: Target 1 card on the field; banish that target, and if you do, inflict 1000 damage to your opponent if it is a DARK monster.",
+        "fr": "Si cette carte est Invoquée par Sacrifice : ciblez 1 carte sur le Terrain ; bannissez la cible, et si vous le faites, infligez 1000 points de dommages à votre adversaire si c'est un monstre TÉNÈBRES."
+      },
+      "image": {
+        "id": 9748752
+      }
+    },
+    {
+      "id": 36733451,
+      "set_number": "SDDE-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Dimensional Alchemist",
+        "fr": "Alchimiste Dimensionnel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 4,
+      "atk": 1300,
+      "def": 200,
+      "text": {
+        "en": "Once per turn, you can activate this effect to remove from play the top card of your Deck and give this card 500 ATK until the End Phase. When this card is destroyed and sent from your side of the field to your Graveyard, you can select 1 of your removed from play monsters and return it to your hand.",
+        "fr": "Une fois par tour : vous pouvez activer cet effet ; bannissez la carte du dessus de votre Deck, et si vous le faites, cette carte gagne 500 ATK jusqu'à la fin de ce tour. Lorsque cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : vous pouvez cibler 1 de vos monstres bannis ; ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 36733451
+      }
+    },
+    {
+      "id": 72237166,
+      "set_number": "SDDE-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Samsara Kaiser",
+        "fr": "Kaiser du Samsara"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 200,
+      "def": 100,
+      "text": {
+        "en": "When you Tribute Summon a monster by Tributing this card, return this card to your hand.",
+        "fr": "Lorsque vous faites l'Invocation Sacrifice d'un monstre en Sacrifiant cette carte, renvoyez cette carte dans votre main."
+      },
+      "image": {
+        "id": 72237166
+      }
+    },
+    {
+      "id": 27408609,
+      "set_number": "SDDE-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Golden Homunculus",
+        "fr": "Homoncule Doré"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 6,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "This card gains 300 ATK and DEF for each of your banished cards.",
+        "fr": "Cette carte gagne 300 points d'ATK et de DEF pour chacune de vos cartes retirée du jeu."
+      },
+      "image": {
+        "id": 27408609
+      }
+    },
+    {
+      "id": 54493213,
+      "set_number": "SDDE-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Helios - The Primordial Sun",
+        "fr": "Hélios, le Soleil Primordial"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "pyro",
+      "level": 4,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card's ATK and DEF are each equal to the number of removed from play monsters x 100.",
+        "fr": "L'ATK et la DEF de cette carte sont chacune égales au nombre de monstres retirés du jeu x 100 points."
+      },
+      "image": {
+        "id": 54493213
+      }
+    },
+    {
+      "id": 37043180,
+      "set_number": "SDDE-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Warrior",
+        "fr": "Guerrier D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "After damage calculation, when this card battles a monster: Banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte combat un monstre : bannissez le monstre, et bannissez aussi cette carte."
+      },
+      "image": {
+        "id": 37043180
+      }
+    },
+    {
+      "id": 88240808,
+      "set_number": "SDDE-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Kycoo the Ghost Destroyer",
+        "fr": "Kycoo le Destructeur de Fantômes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 700,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can target up to 2 monsters in their Graveyard; banish those targets. Your opponent cannot banish cards from either player's Graveyard.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez cibler max. 2 monstres dans son Cimetière ; bannissez les cibles. Votre adversaire ne peut pas bannir de cartes depuis les Cimetières."
+      },
+      "image": {
+        "id": 88240808
+      }
+    },
+    {
+      "id": 40133511,
+      "set_number": "SDDE-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Bazoo the Soul-Eater",
+        "fr": "Bazoo le Mangeur d'Âmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 4,
+      "atk": 1600,
+      "def": 900,
+      "text": {
+        "en": "Once per turn: You can banish up to 3 monsters from your Graveyard; this card gains 300 ATK for each, until the end of your opponent's turn.",
+        "fr": "Une fois par tour : vous pouvez bannir max. 3 monstres depuis votre Cimetière ; jusqu'à la fin du tour de votre adversaire, cette carte gagne 300 ATK pour chacun d'eux."
+      },
+      "image": {
+        "id": 40133511
+      }
+    },
+    {
+      "id": 74131780,
+      "set_number": "SDDE-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Exiled Force",
+        "fr": "La Troupe Exilée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can Tribute this card to target 1 monster on the field; destroy that target.",
+        "fr": "Vous pouvez Sacrifier cette carte, puis ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 74131780
+      }
+    },
+    {
+      "id": 7572887,
+      "set_number": "SDDE-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Warrior Lady",
+        "fr": "Dame Guerrière D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "After damage calculation, when this card battles an opponent's monster: You can banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte combat un monstre de l'adversaire : vous pouvez bannir le monstre, et aussi, bannissez cette carte."
+      },
+      "image": {
+        "id": 7572887
+      }
+    },
+    {
+      "id": 3773196,
+      "set_number": "SDDE-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Scout Plane",
+        "fr": "Avion de Reconnaissance D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, during the End Phase, if this card is currently banished, and was banished this turn: Special Summon it in face-up Attack Position.",
+        "fr": "Une fois par tour, durant la End Phase, si cette carte est actuellement bannie et a été bannie ce tour : Invoquez-la Spécialement en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 3773196
+      }
+    },
+    {
+      "id": 47829960,
+      "set_number": "SDDE-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Chaosrider Gustaph",
+        "fr": "Gustaph, Chevaucheur du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, you can remove from play up to 2 Spell Cards from your Graveyard. This card gains 300 ATK for each card removed, until the end of your opponent's next turn.",
+        "fr": "Une fois par tour, vous pouvez retirer du jeu jusqu'à 2 Cartes Magie de votre Cimetière. Cette carte gagne 300 points d'ATK pour chaque carte retirée, jusqu'à la fin du prochain tour de votre adversaire."
+      },
+      "image": {
+        "id": 47829960
+      }
+    },
+    {
+      "id": 36584821,
+      "set_number": "SDDE-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Gren Maju Da Eiza",
+        "fr": "Gren Maju Da Eiza"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "fiend",
+      "level": 3,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card's ATK/DEF are each equal to the number of your banished cards x 400.",
+        "fr": "L'ATK/DEF de cette carte sont égales au nombre de vos cartes bannies x 400."
+      },
+      "image": {
+        "id": 36584821
+      }
+    },
+    {
+      "id": 48092532,
+      "set_number": "SDDE-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Survivor",
+        "fr": "Survivant D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 200,
+      "text": {
+        "en": "During the End Phase, if this card was banished while face-up, on your side of the field, this turn: Special Summon this banished card. This effect can only activate once per turn.",
+        "fr": "Durant la End Phase, si cette carte a été bannie tant qu'elle était face recto sur votre Terrain ce tour : Invoquez Spécialement cette carte bannie. Cet effet ne peut être activé qu'une fois par tour."
+      },
+      "image": {
+        "id": 48092532
+      }
+    },
+    {
+      "id": 82112775,
+      "set_number": "SDDE-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "D.D.M. - Different Dimension Master",
+        "fr": "D.D.M. - Maître d'une Dimension Différente"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 5,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, you can discard 1 Spell Card to Special Summon 1 of your removed from play monsters.",
+        "fr": "Défaussez 1 Carte Magie de votre main. Faites l'Invocation Spéciale d'1 de vos monstres qui est actuellement retiré du jeu. Cet effet ne peut être activé qu'une fois par tour, durant votre Main Phase."
+      },
+      "image": {
+        "id": 82112775
+      }
+    },
+    {
+      "id": 94853057,
+      "set_number": "SDDE-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Banisher of the Radiance",
+        "fr": "Bannisseur de Rayonnement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 3,
+      "atk": 1600,
+      "def": 0,
+      "text": {
+        "en": "Any card sent to the Graveyard is banished instead.",
+        "fr": "Les cartes envoyées au Cimetière sont bannies à la place."
+      },
+      "image": {
+        "id": 94853057
+      }
+    },
+    {
+      "id": 70074904,
+      "set_number": "SDDE-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Assailant",
+        "fr": "Assaillant D.D."
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1600,
+      "text": {
+        "en": "After damage calculation, when this card is destroyed by battle with an opponent's monster: Banish that monster, also banish this card.",
+        "fr": "Après le calcul des dommages, lorsque cette carte est détruite au combat avec un monstre de votre adversaire : bannissez le monstre, et bannissez aussi cette carte."
+      },
+      "image": {
+        "id": 70074904
+      }
+    },
+    {
+      "id": 9622164,
+      "set_number": "SDDE-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "D.D.R. - Different Dimension Reincarnation",
+        "fr": "R.D.D. - Réincarnation d'une Dimension Différente"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Discard 1 card, then target 1 of your banished monsters; Special Summon it in Attack Position, and equip it with this card. When this card leaves the field, destroy the equipped monster.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 de vos monstres bannis ; Invoquez-le Spécialement en Position d'Attaque, et équipez-le avec cette carte. Lorsque cette carte quitte le Terrain, détruisez le monstre."
+      },
+      "image": {
+        "id": 9622164
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SDDE-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 71044499,
+      "set_number": "SDDE-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Nobleman of Crossout",
+        "fr": "Seigneur de la Suppression"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-down monster on the field; destroy that target, and if you do, banish it, then, if it was a Flip monster, each player reveals their Main Deck, then banishes all cards from it with that monster's name.",
+        "fr": "Ciblez 1 monstre face verso sur le Terrain ; détruisez la cible, et si vous le faites, bannissez-le, puis, si c'était un monstre Flip, chaque joueur révèle son Main Deck, puis en bannit toutes les cartes du nom du monstre."
+      },
+      "image": {
+        "id": 71044499
+      }
+    },
+    {
+      "id": 5758500,
+      "set_number": "SDDE-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Release",
+        "fr": "Libération d'Âme"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target up to 5 cards in any GY(s); banish them.",
+        "fr": "Ciblez max. 5 cartes dans les Cimetières ; bannissez-les."
+      },
+      "image": {
+        "id": 5758500
+      }
+    },
+    {
+      "id": 32807846,
+      "set_number": "SDDE-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Reinforcement of the Army",
+        "fr": "Renfort de l'Armée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 4 or lower Warrior monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Guerrier de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 32807846
+      }
+    },
+    {
+      "id": 70231910,
+      "set_number": "SDDE-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Core",
+        "fr": "Cœur Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 face-up monster on the field; banish that target.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre face recto sur le Terrain ; bannissez la cible."
+      },
+      "image": {
+        "id": 70231910
+      }
+    },
+    {
+      "id": 61127349,
+      "set_number": "SDDE-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Big Bang Shot",
+        "fr": "Big Bang"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 400 ATK. If the equipped monster attacks a Defense Position monster, inflict piercing battle damage to your opponent. When this card leaves the field, banish the equipped monster.",
+        "fr": "Le monstre équipé gagne 400 ATK. Si le monstre équipé attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Lorsque cette carte quitte le Terrain, bannissez le monstre équipé."
+      },
+      "image": {
+        "id": 61127349
+      }
+    },
+    {
+      "id": 98045062,
+      "set_number": "SDDE-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Enemy Controller",
+        "fr": "Contrôleur d'Ennemi"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate 1 of these effects.\n● Target 1 face-up monster your opponent controls; change that target's battle position.\n● Tribute 1 monster, then target 1 face-up monster your opponent controls; take control of that target until the End Phase.",
+        "fr": "Activez 1 de ces effets.\n●Ciblez 1 monstre face recto contrôlé par votre adversaire ; changez la position de combat de la cible.\n●Sacrifiez 1 monstre, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 98045062
+      }
+    },
+    {
+      "id": 69162969,
+      "set_number": "SDDE-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Lightning Vortex",
+        "fr": "Vortex Foudroyant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; destroy all face-up monsters your opponent controls.",
+        "fr": "Défaussez 1 carte ; détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 69162969
+      }
+    },
+    {
+      "id": 87910978,
+      "set_number": "SDDE-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Brain Control",
+        "fr": "Contrôle Cérébral"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Pay 800 LP, then target 1 face-up monster your opponent controls that can be Normal Summoned/Set; take control of that target until the End Phase.",
+        "fr": "Payez 800 LP, puis ciblez 1 monstre face recto contrôlé par votre adversaire qui est Invocable/Posable Normalement ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 87910978
+      }
+    },
+    {
+      "id": 81674782,
+      "set_number": "SDDE-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Dimensional Fissure",
+        "fr": "Fissure Dimensionnelle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Any monster sent to the GY is banished instead.",
+        "fr": "Les monstres envoyés au Cimetière sont bannis à la place."
+      },
+      "image": {
+        "id": 81674782
+      }
+    },
+    {
+      "id": 35011819,
+      "set_number": "SDDE-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "By Order of the Emperor",
+        "fr": "Ordonnance Impériale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When a monster effect is activated that activates when a monster is Normal Summoned: You can negate the activation, then the player whose effect activation was negated draws 1 card.",
+        "fr": "Lorsqu'un effet de monstre qui s'active quand un monstre est Invoqué Normalement s'active : vous pouvez annuler l'activation, puis le joueur dont l'effet d'activation a été annulé pioche 1 carte."
+      },
+      "image": {
+        "id": 35011819
+      }
+    },
+    {
+      "id": 27174286,
+      "set_number": "SDDE-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Return from the Different Dimension",
+        "fr": "Retour de La Dimension Différente"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay half your Life Points; Special Summon as many of your banished monsters as possible. During the End Phase, banish all monsters that were Special Summoned by this effect.",
+        "fr": "Payez la moitié de vos Life Points. Invoquez Spécialement autant de vos monstres retirés du jeu que possible. Durant la End Phase, retirez du jeu tous les monstres ayant été Invoqués Spécialement par cet effet."
+      },
+      "image": {
+        "id": 27174286
+      }
+    },
+    {
+      "id": 53582587,
+      "set_number": "SDDE-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Torrential Tribute",
+        "fr": "Hommage Torrentiel"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Summoned: Destroy all monsters on the field.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 53582587
+      }
+    },
+    {
+      "id": 29401950,
+      "set_number": "SDDE-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Bottomless Trap Hole",
+        "fr": "Trappe sans Fond"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with 1500 or more ATK, and if you do, banish it.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres avec min. 1500 ATK : détruisez ces monstres avec min. 1500 ATK, et si vous le faites, bannissez-les."
+      },
+      "image": {
+        "id": 29401950
+      }
+    },
+    {
+      "id": 56120475,
+      "set_number": "SDDE-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Sakuretsu Armor",
+        "fr": "Armure de Sakuretsu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; destroy that target.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : ciblez le monstre attaquant ; détruisez la cible."
+      },
+      "image": {
+        "id": 56120475
+      }
+    },
+    {
+      "id": 71587526,
+      "set_number": "SDDE-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Karma Cut",
+        "fr": "Réduction de Karma"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 face-up monster your opponent controls; banish that target, then banish all cards with the same name as that monster from your opponent's Graveyard.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; bannissez la cible, puis bannissez toutes les cartes du même nom que le monstre depuis le Cimetière de votre adversaire."
+      },
+      "image": {
+        "id": 71587526
+      }
+    },
+    {
+      "id": 8628798,
+      "set_number": "SDDE-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "D.D. Dynamite",
+        "fr": "Dynamite D.D."
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Inflict 300 damage to your opponent for each of their removed from play cards.",
+        "fr": "Infligez 300 points de dommages aux Life Points de votre adversaire pour chacune de ses cartes retirée du jeu."
+      },
+      "image": {
+        "id": 8628798
+      }
+    },
+    {
+      "id": 30241314,
+      "set_number": "SDDE-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Macro Cosmos",
+        "fr": "Macro Cosmos"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When this card resolves: You can Special Summon 1 \"Helios - The Primordial Sun\" from your hand or Deck. While this card is face-up on the field, any card sent to the Graveyard is banished instead.",
+        "fr": "Lorsque cette carte est résolue : vous pouvez Invoquer Spécialement 1 \"Hélios, le Soleil Primordial\" depuis votre main ou Deck. Tant que cette carte est face recto sur le Terrain, les cartes envoyées au Cimetière sont bannies à la place."
+      },
+      "image": {
+        "id": 30241314
+      }
+    }
+  ]
+}

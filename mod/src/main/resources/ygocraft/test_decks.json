@@ -451,6 +451,33 @@
         "Graceful Charity": 3,
         "Upstart Goblin": 3
       }
+    },
+    {
+      "name": "Test L8 - Exodius et Prisma",
+      "try": [
+        "Exodius : avec un monstre au Cimetière, Invoque-le depuis ta main ; à chaque attaque, choisis un monstre à envoyer (main ou Deck) et regarde son ATK monter.",
+        "Elemental HERO Prisma : son effet montre une Fusion, envoie un Matériel du Deck ; Prisma prend ce nom jusqu'à la fin du tour.",
+        "By Order of the Emperor : quand Breaker (Invoqué Normalement) active son effet, la carte propose « Annuler l'effet ».",
+        "Cyber Dinosaur dans ta main : quand l'adversaire Invoque Spécialement depuis sa main (Cyber Dragon), il propose d'arriver."
+      ],
+      "cards": {
+        "Exodius the Ultimate Forbidden Lord": 3,
+        "Elemental HERO Prisma": 3,
+        "By Order of the Emperor": 3,
+        "Cyber Dinosaur": 3,
+        "Breaker the Magical Warrior": 1,
+        "Cyber Dragon": 3,
+        "Elemental HERO Avian": 3,
+        "Elemental HERO Burstinatrix": 3,
+        "Beaver Warrior": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Monster Reborn": 1,
+        "Smashing Ground": 3,
+        "Trap Hole": 2,
+        "Elemental HERO Flame Wingman": 2
+      }
     }
   ]
 }
