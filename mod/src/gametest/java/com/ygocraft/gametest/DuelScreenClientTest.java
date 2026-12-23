@@ -786,7 +786,41 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(10);
         if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof DuelScreen))
             throw new AssertionError("cancelDuel doit fermer l'écran de duel");
+        // banlist du serveur ignorée à la demande (tournoi avec sa propre liste) ; la possession reste exigée
+        world.getServer().runOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst().getUUID();
+            var list = com.ygocraft.mod.config.ServerConfigLoader.get().effectiveBanlist(
+                    com.ygocraft.mod.data.CardDataReloader.catalog());
+            long banned = api.cards().printingsInSet("LOB").stream().map(c -> c.cardId())
+                    .filter(id -> list.forbidden().contains(id) && !api.cards().find(id).orElseThrow().isExtraDeck())
+                    .findFirst().orElseThrow();
+            expect("carte interdite donnée", api.grantOnce(rivalId, "test-ban", 0, java.util.Map.of(banned, 1),
+                    java.util.Map.of(), "test"), com.ygocraft.mod.api.YgoApi.GrantResult.APPLIED);
+            var withBanned = withFirstCard(decks[0], banned);
+            expect("interdite, par défaut", api.validateDeck(rivalId, withBanned).isEmpty(), false);
+            expect("interdite, liste ignorée", api.validateDeck(rivalId, withBanned, true), java.util.List.of());
+            var request = new com.ygocraft.mod.api.YgoApi.DuelRequest(me, rivalId, decks[0], withBanned, 0, 0, false, "test");
+            expect("duel refusé", api.startDuel(request).duelId(), null);
+            var allowed = api.startDuel(request, true);
+            if (allowed.duelId() == null) throw new AssertionError("startDuel sans banlist refusé : " + allowed);
+            expect("annulation", api.cancelDuel(allowed.duelId(), "test"), true);
+            long unowned = api.cards().printingsInSet("LOB").stream().map(c -> c.cardId())
+                    .filter(id -> api.onlineProfile(rivalId).orElseThrow().count(id) == 0
+                            && !api.cards().find(id).orElseThrow().isExtraDeck())
+                    .findFirst().orElseThrow();
+            var notOwned = withFirstCard(decks[0], unowned);
+            expect("non possédée, par défaut", api.validateDeck(rivalId, notOwned).isEmpty(), false);
+            expect("non possédée, liste ignorée", api.validateDeck(rivalId, notOwned, true).isEmpty(), false);
+        });
+        ctx.waitTicks(10);
         world.getServer().runOnServer(server -> server.getPlayerList().remove(server.getPlayerList().getPlayer(rivalId)));
+    }
+
+    private static com.ygocraft.core.deck.Deck withFirstCard(com.ygocraft.core.deck.Deck deck, long cardId) {
+        var main = new java.util.ArrayList<>(deck.main());
+        main.set(0, cardId);
+        return deck.withSections(main, deck.extra(), deck.side());
     }
 
     private static int sealedCount(net.minecraft.server.level.ServerPlayer player) {

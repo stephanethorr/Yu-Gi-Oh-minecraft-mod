@@ -45,9 +45,12 @@ public final class DeckService {
     public static DeckValidator validator() { return validator(null); }
 
     /** Validateur pour ce joueur : les règles ajoutées par d'autres mods (événement DECK_VALIDATE) s'appliquent. */
-    public static DeckValidator validator(java.util.UUID player) {
+    public static DeckValidator validator(java.util.UUID player) { return validator(player, false); }
+
+    /** @param ignoreBanlist duel organisé qui remplace la liste du serveur (API) */
+    public static DeckValidator validator(java.util.UUID player, boolean ignoreBanlist) {
         ServerConfig cfg = ServerConfigLoader.get();
-        Banlist banlist = cfg.effectiveBanlist(CardDataReloader.catalog());
+        Banlist banlist = ignoreBanlist ? Banlist.NONE : cfg.effectiveBanlist(CardDataReloader.catalog());
         return new DeckValidator(CardDataReloader.catalog(), cfg.deckRules(), banlist, com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy(),
                 (deck, problems) -> {
                     com.ygocraft.core.deck.ManualTestDecks.relax(deck, problems, CardDataReloader.catalog(), TEST_DECKS);

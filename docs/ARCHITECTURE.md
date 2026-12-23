@@ -268,7 +268,8 @@ Toute modification passe par `EconomyService` (journalisée).
     (ajout de règles de format perso).
   * Entrypoint `ygocraft:card_scripts` (interface `CardScriptProvider`) pour fournir des scripts d'effets.
 * **Version 2** (`com.ygocraft.mod.api`, thread serveur) :
-  * Duel organisé `startDuel(DuelRequest)` / `cancelDuel` / `isDueling` / `duelOf` ; `validateDeck`, `activeDeck`.
+  * Duel organisé `startDuel(DuelRequest)` / `cancelDuel` / `isDueling` / `duelOf` ; `validateDeck`, `activeDeck`
+    (`ignoreBanlist` : sans la banlist du serveur, pour un tournoi qui a la sienne).
   * Boosters scellés `giveableBoosters` / `giveSealedBooster` ; événement `PROFILE_READY`.
   * `grantOnce` : le profil garde les numéros de don et le total de boosters dus ; le total déjà remis est une pièce
     jointe du joueur, écrite avec son inventaire (ni perte ni doublon après un arrêt).

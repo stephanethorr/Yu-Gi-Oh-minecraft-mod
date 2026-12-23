@@ -183,7 +183,7 @@ public final class DuelManager {
     // ------------------------------------------------------------------ duels organisés (API)
 
     /** Duel demandé par un add-on : decks fournis et revérifiés (jamais de deck de prêt), aucune distance imposée. */
-    public com.ygocraft.mod.api.YgoApi.DuelStart startOrganized(com.ygocraft.mod.api.YgoApi.DuelRequest r) {
+    public com.ygocraft.mod.api.YgoApi.DuelStart startOrganized(com.ygocraft.mod.api.YgoApi.DuelRequest r, boolean ignoreBanlist) {
         if (r == null || r.player0() == null || r.player1() == null || r.startingLp() < 0
                 || r.firstPlayer() < -1 || r.firstPlayer() > 1) return refused("ygocraft.api.error.bad_request");
         if (r.player0().equals(r.player1())) return refused("ygocraft.command.error.self");
@@ -198,8 +198,8 @@ public final class DuelManager {
         if (isRunning(duelOf.get(r.player0())) || isRunning(duelOf.get(r.player1()))) return refused("ygocraft.command.error.busy");
         if (r.deck0() == null || r.deck1() == null) return refused("ygocraft.api.error.no_deck");
         var api = com.ygocraft.mod.api.YgoApi.get();
-        var problems0 = api.validateDeck(r.player0(), r.deck0());
-        var problems1 = api.validateDeck(r.player1(), r.deck1());
+        var problems0 = api.validateDeck(r.player0(), r.deck0(), ignoreBanlist);
+        var problems1 = api.validateDeck(r.player1(), r.deck1(), ignoreBanlist);
         if (!problems0.isEmpty() || !problems1.isEmpty())
             return new com.ygocraft.mod.api.YgoApi.DuelStart(null, "ygocraft.deck.error.duel_refused", problems0, problems1);
         int lp = r.startingLp() > 0 ? r.startingLp() : com.ygocraft.mod.config.ServerConfigLoader.get().duel().startingLp();

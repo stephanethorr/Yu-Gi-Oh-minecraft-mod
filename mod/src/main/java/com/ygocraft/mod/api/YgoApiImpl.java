@@ -63,7 +63,11 @@ public final class YgoApiImpl implements YgoApi {
         return new BoosterShop(ShopService.opener(), new HashSet<>(ServerConfigLoader.get().boosters().allowedCategories()));
     }
 
-    @Override public DuelStart startDuel(DuelRequest request) { return DuelManager.get().startOrganized(request); }
+    @Override public DuelStart startDuel(DuelRequest request) { return startDuel(request, false); }
+
+    @Override public DuelStart startDuel(DuelRequest request, boolean ignoreBanlist) {
+        return DuelManager.get().startOrganized(request, ignoreBanlist);
+    }
 
     @Override public boolean cancelDuel(String duelId, String reason) { return DuelManager.get().cancel(duelId, reason); }
 
@@ -111,13 +115,15 @@ public final class YgoApiImpl implements YgoApi {
         return GrantResult.valueOf(status.name());
     }
 
-    @Override public List<DeckProblem> validateDeck(UUID player, Deck deck) {
+    @Override public List<DeckProblem> validateDeck(UUID player, Deck deck) { return validateDeck(player, deck, false); }
+
+    @Override public List<DeckProblem> validateDeck(UUID player, Deck deck, boolean ignoreBanlist) {
         PlayerProfile p = ProfileManager.get().online(player)
                 .orElseThrow(() -> new IllegalStateException("player not online: " + player));
         Map<Long, Integer> owned;
         p.lock().lock();
         try { owned = Map.copyOf(p.collectionView()); } finally { p.lock().unlock(); }
-        return DeckService.validator(player).validate(deck, id -> owned.getOrDefault(id, 0));
+        return DeckService.validator(player, ignoreBanlist).validate(deck, id -> owned.getOrDefault(id, 0));
     }
 
     @Override public Optional<Deck> activeDeck(UUID player) {

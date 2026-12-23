@@ -53,6 +53,12 @@ public interface YgoApi {
     /** Duel organisé entre deux joueurs connectés, avec ces decks (revérifiés), sans contrainte de distance. */
     DuelStart startDuel(DuelRequest request);
 
+    /**
+     * Comme {@link #startDuel(DuelRequest)} ; ignoreBanlist = true : la banlist du serveur (interdites, limitées,
+     * semi-limitées et ban_rules) ne s'applique pas à ce duel. Tout le reste est revérifié.
+     */
+    DuelStart startDuel(DuelRequest request, boolean ignoreBanlist);
+
     /** Arrête le duel sans vainqueur ni récompense. false si ce duel n'existe pas ou est fini. */
     boolean cancelDuel(String duelId, String reason);
 
@@ -77,6 +83,9 @@ public interface YgoApi {
 
     /** Problèmes de ce deck pour ce joueur connecté (vide = valide). IllegalStateException s'il n'est pas connecté. */
     List<DeckProblem> validateDeck(UUID player, Deck deck);
+
+    /** Comme {@link #validateDeck(UUID, Deck)}, avec le même choix que {@link #startDuel(DuelRequest, boolean)}. */
+    List<DeckProblem> validateDeck(UUID player, Deck deck, boolean ignoreBanlist);
 
     /** Deck actif du joueur connecté ; vide s'il n'en a pas (jamais de deck de prêt). */
     Optional<Deck> activeDeck(UUID player);
