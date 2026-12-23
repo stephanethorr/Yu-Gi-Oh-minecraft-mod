@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "UBP1",
+  "name": {
+    "en": "Yu-Gi-Oh! GX Ultimate Beginner's Pack"
+  },
+  "release_date": "2006-07-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 5,
+  "cards": "ygocraft:cards/ubp1.json",
+  "boosters": [
+    "ygocraft:ubp1_special"
+  ],
+  "cover_card": 8124921
+}

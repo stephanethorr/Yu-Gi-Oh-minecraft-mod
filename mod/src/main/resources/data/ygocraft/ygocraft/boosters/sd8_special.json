@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Structure Deck: Lord of the Storm"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SD8"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 14989021,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SD8.jpg"
+}

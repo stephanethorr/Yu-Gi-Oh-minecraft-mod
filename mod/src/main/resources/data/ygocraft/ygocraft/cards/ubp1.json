@@ -1,0 +1,127 @@
+{
+  "format": 1,
+  "set": "UBP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 8124921,
+      "set_number": "UBP1-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Right Leg of the Forbidden One",
+        "fr": "Jambe Droite de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden right leg sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Jambe droite interdite scellée par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 8124921
+      }
+    },
+    {
+      "id": 44519536,
+      "set_number": "UBP1-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Left Leg of the Forbidden One",
+        "fr": "Jambe Gauche de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden left leg sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Jambe gauche interdite scellée par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 44519536
+      }
+    },
+    {
+      "id": 70903634,
+      "set_number": "UBP1-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Right Arm of the Forbidden One",
+        "fr": "Bras Droit de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden right arm sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Bras droit interdit scellé par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 70903634
+      }
+    },
+    {
+      "id": 7902349,
+      "set_number": "UBP1-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Left Arm of the Forbidden One",
+        "fr": "Bras Gauche de l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "A forbidden left arm sealed by magic. Whosoever breaks this seal will know infinite power.",
+        "fr": "Bras gauche interdit scellé par la magie. Toute personne rompant ce sceau connaîtra la puissance infinie."
+      },
+      "image": {
+        "id": 7902349
+      }
+    },
+    {
+      "id": 33396948,
+      "set_number": "UBP1-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Exodia the Forbidden One",
+        "fr": "Éxodia l'Interdit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "If you have \"Right Leg of the Forbidden One\", \"Left Leg of the Forbidden One\", \"Right Arm of the Forbidden One\" and \"Left Arm of the Forbidden One\" in addition to this card in your hand, you win the Duel.",
+        "fr": "Si vous avez \"Jambe Droite de l'Interdit\", \"Jambe Gauche de l'Interdit\", \"Bras Droit de l'Interdit\" et \"Bras Gauche de l'Interdit\" en plus de cette carte dans votre main, vous gagnez le Duel."
+      },
+      "image": {
+        "id": 33396948
+      }
+    }
+  ]
+}

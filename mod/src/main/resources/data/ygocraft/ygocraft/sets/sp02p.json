@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SP02P",
+  "name": {
+    "en": "Power of the Duelist Sneak Peek Participation Card"
+  },
+  "release_date": "2006-08-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sp02p.json",
+  "boosters": [
+    "ygocraft:sp02p_special"
+  ],
+  "cover_card": 2047519
+}
