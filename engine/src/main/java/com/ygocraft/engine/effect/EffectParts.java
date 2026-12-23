@@ -714,7 +714,7 @@ public final class EffectParts {
         /** The Wicked Avatar : son ATK/DEF « d'origine » calculée écrase toute autre modification. */
         STATS_FIXED,
         /** Destiny HERO - Plasma : effets des monstres face recto adverses annulés. */
-        NEGATES_OPPONENT_MONSTERS
+        NEGATES_OPPONENT_MONSTERS,
         /** règle de la carte elle-même : face recto, elle est aussi d'Attribut TÉNÈBRES (Light and Darkness Dragon) */
         ALSO_DARK,
         /** règle de la carte elle-même : son effet Rapide est OBLIGATOIRE, il s'active tout seul dès qu'une carte ou un effet est activé */
