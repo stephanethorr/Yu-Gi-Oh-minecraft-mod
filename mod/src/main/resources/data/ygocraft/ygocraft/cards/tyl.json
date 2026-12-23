@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "set": "TYL",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 68811206,
+      "set_number": "TYL-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Tyler the Great Warrior"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 1500,
+      "text": {
+        "en": "This monster cannot be Special Summoned. When this card destroys a monster as a result of battle and sends it to the Graveyard, inflict damage to your opponent's Life Points equal to the ATK of the destroyed monster."
+      },
+      "image": {
+        "id": 68811206
+      }
+    }
+  ]
+}

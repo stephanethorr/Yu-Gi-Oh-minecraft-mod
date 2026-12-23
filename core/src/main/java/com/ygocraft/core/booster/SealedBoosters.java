@@ -105,7 +105,12 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dl7_special", "Duelist League Series 7 participation card"),
             new Bundled("ygocraft:sd3_special", "Structure Deck: Blaze of Destruction"),
             new Bundled("ygocraft:sd4_special", "Structure Deck: Fury from the Deep"),
-            new Bundled("ygocraft:sp1l_special", "The Lost Millennium Sneak Peek Participation Card"));
+            new Bundled("ygocraft:sp1l_special", "The Lost Millennium Sneak Peek Participation Card"),
+            new Bundled("ygocraft:tp6_special", "Tournament Pack 6"),
+            new Bundled("ygocraft:dl8_special", "Duelist League Series 8 participation card"),
+            new Bundled("ygocraft:db2_special", "Dark Beginning 2"),
+            new Bundled("ygocraft:tyl_special", "Make-A-Wish Foundation promotional card"),
+            new Bundled("ygocraft:wcs5_special", "Yu-Gi-Oh! World Championship 2005 prize cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

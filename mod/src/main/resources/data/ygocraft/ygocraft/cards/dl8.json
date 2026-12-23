@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "DL8",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 21323861,
+      "set_number": "DL8-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Acid Rain",
+        "fr": "Pluie Acide"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all face-up Machine-Type monsters on the field.",
+        "fr": "Détruisez tous les monstres face recto de Type Machine sur le Terrain."
+      },
+      "image": {
+        "id": 21323861
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! World Championship 2005 prize cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WCS5"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 501000002,
+  "image_url": "https://images.ygoprodeck.com/images/sets/WCS.jpg"
+}

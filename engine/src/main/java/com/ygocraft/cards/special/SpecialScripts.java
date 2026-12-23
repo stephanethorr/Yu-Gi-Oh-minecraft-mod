@@ -22,5 +22,6 @@ public final class SpecialScripts {
         SpecialScriptsJ.register(r);
         SpecialScriptsK.register(r);
         SpecialScriptsL.register(r);
+        SpecialScriptsM.register(r);
     }
 }

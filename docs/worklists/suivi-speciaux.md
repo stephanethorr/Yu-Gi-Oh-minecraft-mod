@@ -18,7 +18,24 @@ PRÊT À FUSIONNER : 24926e0, produits DB1, DBT, JMPS, TP5, CMC, DL6, MC1, SJC, 
 - Un produit spécial ne sort ni des coffres ni du Booster aléatoire ; `boosters.disabled` le retire de la vente.
 - Decks de structure : un exemplaire de chaque carte pour l'instant (l'API ne donne pas les doubles).
 
+- DB1, DR1, DB2 (packs de 12 cartes) : prix 130, 11 communes + 1 rare ou mieux. **À confirmer** : seul prix non fixé par le propriétaire.
+- Codes uniques : JMPS (JMP suédois), HL1C, JMP3, SDDE (Structure Deck Deluxe), SP1F (FET), SP1L (TLM), WCS5.
+
+## Notes pour les fichiers du chef
+
+- ROADMAP : case 23 finie sauf SP1C (Embodiment of Apophis, primitive « Piège-Monstre » absente) et l'exemplaire SDY du 2001-01-01.
+- CARD_FIDELITY, écarts : Makyura = un seul Piège de la main par tour, consommé même si l'activation est annulée ; « wins the
+  Match » (Xexex, Eternia) = duel gagné, comme Ulevo ; Big Shield Gardna annule sans maillon visible, comme Mid Shield Gardna.
+- CARD_FIDELITY, mécaniques : 1 Piège de la main ce tour = `ctx.allowTrapFromHandThisTurn()` (Makyura) ; procédure qui bannit du
+  Terrain = `banishingProcedure` + `PROCEDURE_BANISHES_FROM_FIELD` (Vampire Genesis) ; pas de Sacrifice ce tour =
+  `ctx.forbidTributeThisTurn` (Mind Control) ; Toon Invocable normalement = `SpecialScriptsK.toon(effet)`.
+- AGENT_START : `NEGATE_SPELLS` marche aussi sur un monstre (Silent Swordsman LV7) ; un Toon adverse est reconnu par sa capacité TOON.
+- Banlist : aucune modification. Cartes nouvelles à vérifier selon les dates : Cyber-Stein, Makyura, Mind Control.
+
 ## Améliorations de méthode
+
+- Fuzz ciblé d'un lot (~5 s) : `FocusFuzzTest.run(60, graine, decks)` avec les noms du lot, dans le test du lot (modèle :
+  `SpecialBatchKTest`) : il trouve les `threatensMonsters` oubliés sans attendre le long fuzz.
 
 - Un produit spécial n'a presque pas de câblage : `SetImporter --special …`, une ligne dans `SealedBoosters.BUNDLED`, et les
   scripts dans `cards/special`. `RealDuel`, les bots, l'audit et `SpecialSetsTest` (scripts complets, produit ouvrable) prennent

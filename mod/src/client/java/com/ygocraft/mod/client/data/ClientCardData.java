@@ -76,9 +76,9 @@ public final class ClientCardData {
         return englishText(id).contains("by Tributing 3 monsters");
     }
 
-    /** Ulevo, Meteo the Matchless : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
+    /** Ulevo, Meteo the Matchless, Xexex, Eternia : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
     public static synchronized boolean mustTributeThree(long id) {
-        return englishText(id).contains("must be Tribute Summoned by offering 3");
+        return englishText(id).contains("must be Tribute Summoned by offering 3") || englishText(id).contains("must be Tribute Summoned by Tributing 3");
     }
 
     /** Attribut des monstres pour lesquels cette carte vaut 2 Sacrifices (Double Coston, Whirlwind Prodigy…), ou null (le serveur le revérifie). */
