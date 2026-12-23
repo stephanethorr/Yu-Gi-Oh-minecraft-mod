@@ -1,6 +1,4 @@
-**PRÊT À FUSIONNER : 76870af** (depuis rebasé sans conflit sur 3bff26a : même code, commit 3db0e17 de la branche), EOJ complète :
-60/60 cartes scriptées, Extra Deck compris. Tests passés : CI complète 51250343587 (avant le rebase) ; après le rebase, en local, Eoj* et
-audit 64/64, LobDataAndBotTest 14/14, fuzz EOJ 150 duels. CI après le rebase : 51253027001, en cours à l'écriture de cette ligne.
+**EN COURS : 60/60 cartes scriptées, CI en attente après le rebase sur 5ab9a43 (ne pas fusionner avant)**
 
 # Suivi EOJ (case 24q, branche `agent/eoj`)
 
@@ -8,7 +6,7 @@ audit 64/64, LobDataAndBotTest 14/14, fuzz EOJ 150 duels. CI après le rebase : 
 - [x] Lot A : 23 cartes, Magies et Pièges (`EojScriptsA`, `EojBatchATest`)
 - [x] Lot B : 28 cartes, monstres et Fusions (`EojScriptsB`, `EojBatchBTest`)
 - [x] Lot C : 9 cartes à mécanique propre (`EojScriptsC`, `EojBatchCTest`)
-- [x] CI complète
+- [ ] CI complète
 
 ## Pour la fusion
 
@@ -16,6 +14,9 @@ audit 64/64, LobDataAndBotTest 14/14, fuzz EOJ 150 duels. CI après le rebase : 
   `LobDataAndBotTest`, `FocusFuzzTest`, `EffectParts.RestrictionKind` (fin de l'énumération), fichiers de langue.
 - Pas essayé à la main en jeu : bouton « Cimetière : <Magie> » (Diamond Dude), Jeton Option, nombre de Sacrifices demandé pour Ohka et Goryu.
 - Tests des règles ajoutées : dans `core` (`EojBatch*Test`, avec les vraies cartes), pas dans `engine/src/test`.
+
+- Test de `main` modifié (accord du propriétaire) : `FidGapsGTest` accepte un matériel de Fusion pas encore dans le mod (Necroshade) ;
+  la Fusion attend son ajout. Il refuse toujours un mauvais identifiant d'une carte présente.
 
 ## Notes pour ROADMAP.md
 
