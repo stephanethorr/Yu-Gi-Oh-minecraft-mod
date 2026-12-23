@@ -93,10 +93,8 @@ public final class IocScriptsE {
                                 && p.phase() == com.ygocraft.engine.phase.Phase.STANDBY && ctx.state().turnPlayer() == ctx.controller())
                         .cost(EffectParts.Cost.of(ctx -> ctx.state().player(ctx.controller()).lifePoints() > 300 && !nonMonsters(ctx).isEmpty(),
                                 ctx -> ctx.payLifePoints(300)))
-                        .resolve(ctx -> {
-                            List<CardInstance> options = nonMonsters(ctx);
-                            if (!options.isEmpty()) ctx.sendToDeckBottom(ctx.select("ygocraft.select.return_deck_bottom_card", options, 1, 1).getFirst());
-                        }).build())));
+                        .target(Targeting.exactly(1, (ctx, c) -> nonMonsters(ctx).contains(c)))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.sendToDeckBottom(ctx.target(0)); }).build())));
 
         // Soul Absorption — If a card(s) is banished: Gain 500 LP for each.
         add(r, new SimpleScript(68073522L, List.of(act().build(),

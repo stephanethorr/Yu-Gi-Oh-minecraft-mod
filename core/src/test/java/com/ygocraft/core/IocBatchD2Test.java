@@ -203,7 +203,7 @@ class IocBatchD2Test {
         CardInstance equip = d.grave("Violet Crystal", 0);
         d.advanceTo(3, Phase.MAIN1);
         d.ok(0, new Action.FlipSummon(chopman.uid));
-        PgdBatchDTest.fire(d, chopman, "chopman");
+        PgdBatchDTest.fire(d, chopman, "chopman", equip);
         d.settle();
         assertEquals(ZoneType.SPELL_TRAP_ZONE, equip.zone());
     }

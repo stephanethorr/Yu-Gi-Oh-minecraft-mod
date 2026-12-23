@@ -248,11 +248,9 @@ public final class SodScriptsA {
 
         // The Graveyard in the Fourth Dimension — Add 2 "LV" monsters from your Graveyard to your Deck and shuffle it.
         add(r, SimpleScript.of(88089103L, EffectDefinition.builder("activate", CARD_ACTIVATION)
-                .condition(ctx -> lvInGraveyard(ctx).size() >= 2)
+                .target(Targeting.exactly(2, (ctx, c) -> lvInGraveyard(ctx).contains(c)))
                 .resolve(ctx -> {
-                    List<CardInstance> lv = lvInGraveyard(ctx);
-                    if (lv.size() < 2) return;
-                    ctx.select("ygocraft.select.return_to_deck", lv, 2, 2).forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
+                    ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
                     ctx.shuffleDeck(ctx.controller());
                 }).build()));
     }

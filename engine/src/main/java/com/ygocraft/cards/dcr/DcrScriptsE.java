@@ -35,11 +35,9 @@ public final class DcrScriptsE {
         // opponent's Graveyard, add them to your opponent's Deck and the Deck is then shuffled.
         add(r, SimpleScript.of(80441106L, EffectDefinition.builder("keldo", EffectType.TRIGGER)
                 .when((ctx, e) -> destroyedByBattleToGraveyard(ctx, e))
+                .target(Targeting.exactly(2, Filters.cardInGraveyard().and(Filters.ownedByOpponent())))
                 .resolve(ctx -> {
-                    List<CardInstance> gy = ctx.state().player(ctx.opponent()).graveyard();
-                    int n = Math.min(2, gy.size());
-                    if (n == 0) return;
-                    List<CardInstance> chosen = ctx.select("ygocraft.select.shuffle_deck", gy, n, n);
+                    List<CardInstance> chosen = ctx.targets().stream().filter(ctx::isStillValidTarget).toList();
                     chosen.forEach(c -> ctx.shuffleIntoDeckOf(c, c.owner));
                     ctx.shuffleDeck(ctx.opponent());
                 }).build()));

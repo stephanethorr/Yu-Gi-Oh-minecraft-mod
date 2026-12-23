@@ -5,6 +5,7 @@ import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
 import com.ygocraft.engine.effect.EffectDefinition;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
+import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
@@ -77,13 +78,9 @@ public final class AstScriptsG {
                 EffectDefinition.builder("pharaoh", EffectType.TRIGGER).optional().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .condition(ctx -> !zombies(ctx).isEmpty() && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0)
-                        .resolve(ctx -> {
-                            List<CardInstance> pool = zombies(ctx);
-                            int room = free(ctx);
-                            if (pool.isEmpty() || room == 0) return;
-                            ctx.select("ygocraft.select.special_summon", pool, 1, Math.min(4, Math.min(room, pool.size())))
-                                    .forEach(z -> ctx.specialSummon(z, ctx.controller(), BattlePosition.FACE_UP_ATTACK));
-                        }).build())));
+                        .target(new Targeting(1, 4, (ctx, c) -> zombies(ctx).contains(c)).withSetRule((ctx, s) -> s.size() <= free(ctx)))
+                        .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).limit(free(ctx)).toList()
+                                .forEach(z -> ctx.specialSummon(z, ctx.controller(), BattlePosition.FACE_UP_ATTACK))).build())));
     }
 
     // ------------------------------------------------------------------ aides

@@ -200,10 +200,14 @@ public final class DcrScriptsH {
         add(r, SimpleScript.of(69313735L, EffectDefinition.builder("activate", CARD_ACTIVATION)
                 .cost(EffectParts.Cost.choose("ygocraft.select.tribute", ctx -> ctx.state().player(ctx.controller()).monsters().stream()
                         .filter(DcrScriptsH::isArchfiendMonster).toList(), 1, (ctx, chosen) -> chosen.forEach(ctx::tribute)))
-                .condition(ctx -> ctx.state().player(ctx.controller()).monsters().stream().anyMatch(c -> c.isFaceUp() && c.data.name().equals(TERRORKING)))
-                .resolve(ctx -> ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY,
-                        (c2, c) -> c.controller() == c2.controller() && c.isFaceUp() && c.zone() == ZoneType.MONSTER_ZONE
-                                && c.data.name().equals(TERRORKING))).build()));
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())
+                        .and((ctx, c) -> c.data.name().equals(TERRORKING))).chosenAfterCost())
+                .resolve(ctx -> {
+                    CardInstance t = ctx.target(0);
+                    if (!ctx.isStillValidTarget(t)) return;
+                    int body = t.incarnation();
+                    ctx.restrictThisTurn(RestrictionKind.CAN_ATTACK_DIRECTLY, (c2, c) -> c.uid == t.uid && c.incarnation() == body);
+                }).build()));
     }
 
     // ------------------------------------------------------------------ aides

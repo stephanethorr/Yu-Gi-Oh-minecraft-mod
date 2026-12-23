@@ -438,11 +438,10 @@ public final class PsvScripts {
         // Bombardment Beetle — FLIP: Pick up and see 1 face-down Defense Position Monster Card on your opponent's side of
         // the field. If it is an Effect Monster, destroy it (its Flip Effect is not activated), and if the card is not,
         // return it to its original position. (la carte est montrée ; son propriétaire la connaît déjà)
-        add(r, SimpleScript.of(57409948L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> hidden = ctx.state().player(ctx.opponent()).monsters().stream()
-                    .filter(m -> m.position() == BattlePosition.FACE_DOWN_DEFENSE).toList();
-            if (hidden.isEmpty()) return;
-            CardInstance seen = ctx.select("ygocraft.select.look_face_down", hidden, 1, 1).getFirst();
+        add(r, SimpleScript.of(57409948L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(1, Filters.controlledByOpponent().and((ctx, m) -> m.position() == BattlePosition.FACE_DOWN_DEFENSE)))
+                .resolve(ctx -> {
+            CardInstance seen = ctx.target(0);
+            if (!ctx.isStillValidTarget(seen) || seen.isFaceUp()) return;
             ctx.reveal(seen);
             if (ctx.isEffectMonster(seen)) ctx.destroy(seen);
         }).threatensMonsters(MonsterThreat.ANY_MONSTER).build()));

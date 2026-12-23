@@ -101,9 +101,7 @@ class IocBatchETest {
         CardInstance recycle = d.where(0, ZoneType.SPELL_TRAP_ZONE, c -> c.data.name().equals("Recycle")).getFirst();
         d.advanceTo(2, Phase.MAIN1);
         toTrigger(d, recycle);
-        PgdBatchDTest.fire(d, recycle, "recycle");
-        d.passAll();
-        d.ok(0, new Action.Select(List.of(spell.uid)));
+        PgdBatchDTest.fire(d, recycle, "recycle", spell);
         d.settle();
         assertEquals(ZoneType.DECK, spell.zone());
         assertEquals(8000 - 300, d.lp(0));

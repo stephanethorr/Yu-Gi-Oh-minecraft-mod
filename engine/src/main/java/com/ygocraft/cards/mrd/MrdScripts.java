@@ -153,17 +153,15 @@ public final class MrdScripts {
         // opponent controls to the hand.
         add(r, SimpleScript.of(93889755L, EffectDefinition.builder("clown", EffectType.TRIGGER)
                 .when((ctx, e) -> positionChanged(ctx, e, false, true))
-                .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                .resolve(ctx -> ctx.select("ygocraft.select.return_to_hand", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
-                        .forEach(ctx::returnToHand))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); })
                 .build()));
         // Dream Clown : When this card is changed from Attack Position to face-up Defense Position: destroy 1 monster
         // your opponent controls.
         add(r, SimpleScript.of(13215230L, EffectDefinition.builder("clown", EffectType.TRIGGER)
                 .when((ctx, e) -> positionChanged(ctx, e, true, false))
-                .condition(ctx -> !ctx.state().player(ctx.opponent()).monsters().isEmpty())
-                .resolve(ctx -> ctx.select("ygocraft.select.destroy", ctx.state().player(ctx.opponent()).monsters(), 1, 1)
-                        .forEach(ctx::destroy))
+                .target(Targeting.exactly(1, Filters.monsterOnField().and(Filters.controlledByOpponent())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); })
                 .threatensMonsters(MonsterThreat.ANY_MONSTER).build()));
         // Tainted Wisdom : If this Attack Position card is changed to face-up Defense Position: Shuffle your Deck.
         add(r, trigger(28725004L, (ctx, e) -> positionChanged(ctx, e, true, false), ctx -> ctx.shuffleDeck(ctx.controller())));

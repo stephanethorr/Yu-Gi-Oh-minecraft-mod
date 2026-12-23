@@ -45,11 +45,8 @@ public final class IocScriptsD {
                 .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build()));
 
         // Witch Doctor of Chaos — FLIP: Select 1 Monster Card from you or your opponent's Graveyard. Remove it from play.
-        add(r, SimpleScript.of(75946257L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> options = new ArrayList<>();
-            for (int p = 0; p < 2; p++) ctx.state().player(p).graveyard().stream().filter(c -> c.data.isMonster()).forEach(options::add);
-            if (!options.isEmpty()) ctx.banish(ctx.select("ygocraft.select.banish_graveyard", options, 1, 1).getFirst());
-        }).build()));
+        add(r, SimpleScript.of(75946257L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(1, Filters.cardInGraveyard().and((ctx, c) -> c.data.isMonster())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.banish(ctx.target(0)); }).build()));
 
         // Don Turtle — When this card is Normal Summoned or Flip Summoned, you can Special Summon any number of "Don Turtle"(s)
         // from your hand.

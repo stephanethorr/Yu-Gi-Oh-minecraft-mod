@@ -117,19 +117,13 @@ final class FetScriptsE {
         // Behemoth the King of All Animals — This card can be Normal Summoned or Set with 1 Tribute. In that case, the original
         // ATK of this card becomes 2000. When this card is Tribute Summoned, you can return from your Graveyard to the owner's
         // hand a number of Beast-Type monsters equal to the number of Tributed monsters.
-        // (shortcut: monstres choisis à la résolution, sans ciblage)
         add(r, new SimpleScript(22996376L, List.of(
                 EffectDefinition.builder("one", EffectType.CONTINUOUS).restriction(RestrictionKind.MAY_TRIBUTE_ONE, (ctx, c) -> false).build(),
                 com.ygocraft.cards.rds.RdsScriptsE.originalStatsSetBySummon("weaker", ctx -> ctx.tributesForSummon(ctx.source()) == 1, ctx -> 2000, null),
                 EffectDefinition.builder("return", TRIGGER).optional()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.TRIBUTE)
-                        .condition(ctx -> graveBeasts(ctx).size() >= ctx.tributesOf(ctx.source()).size() && !ctx.tributesOf(ctx.source()).isEmpty())
-                        .resolve(ctx -> {
-                            int n = ctx.tributesOf(ctx.source()).size();
-                            List<CardInstance> beasts = graveBeasts(ctx);
-                            if (n == 0 || beasts.size() < n) return;
-                            ctx.select("ygocraft.select.return_to_hand", beasts, n, n).forEach(ctx::returnToHand);
-                        }).build())));
+                        .target(new Targeting(1, 2, (ctx, c) -> graveBeasts(ctx).contains(c)).withSetRule((ctx, s) -> s.size() == ctx.tributesOf(ctx.source()).size()))
+                        .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build())));
 
         // Hand of Nephthys — You can Tribute this card and 1 other monster; Special Summon 1 "Sacred Phoenix of Nephthys" from
         // your hand or Deck.

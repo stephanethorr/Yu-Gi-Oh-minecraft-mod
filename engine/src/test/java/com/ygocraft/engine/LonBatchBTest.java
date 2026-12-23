@@ -85,7 +85,7 @@ class LonBatchBTest {
             CardInstance old = put(e, WARRIOR, 0, ZoneType.GRAVEYARD, 0);     // pas détruit ce tour-ci
             assertFalse(canActivate(e, 0, caller));
             CardInstance fallen = loseAWarrior(e);
-            use(e, 0, caller, "recall");
+            use(e, 0, caller, "recall", fallen);
             drain(e);
             assertEquals(ZoneType.GRAVEYARD, caller.zone(), "Sacrifiée");
             assertEquals(ZoneType.GRAVEYARD, old.zone());
@@ -223,7 +223,7 @@ class LonBatchBTest {
     void spiritualismIgnoresImperialOrder() {
         DuelEngine e = engine();
         CardInstance order = faceUp(e, IMPERIAL, 1, 0);
-        play(e, 0, inHand(e, SPIRITUALISM, 0));
+        play(e, 0, inHand(e, SPIRITUALISM, 0), order);
         assertEquals(ZoneType.HAND, order.zone());
     }
 
@@ -232,10 +232,10 @@ class LonBatchBTest {
         DuelEngine e = engine();
         CardInstance jammer = setTrap(e, JAMMER, 1, 0);
         CardInstance target = setTrap(e, PHANTOM, 1, 1);
-        use(e, 0, inHand(e, SPIRITUALISM, 0), "activate");
+        use(e, 0, inHand(e, SPIRITUALISM, 0), "activate", target);
         assertTrue(canActivate(e, 1, jammer));
         use(e, 1, jammer, "activate");
-        for (int i = 0; i < 10; i++) {                                // coût de Magic Jammer, puis choix de Spiritualism
+        for (int i = 0; i < 10; i++) {                                // coût de Magic Jammer
             if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(e.submit(w.player(), new Action.Pass()));
             else if (e.pendingDecision() instanceof PendingDecision.SelectCards q)
                 ok(e.submit(q.player(), new Action.Select(List.of(q.candidates().contains(target.uid) ? target.uid : q.candidates().getFirst()))));

@@ -121,7 +121,7 @@ class AstBatchCTest {
         CardInstance atk = d.monster("Aswan Apparition", 0);
         CardInstance trap = d.grave("Mirror Force", 0), spell = d.grave("Dark Hole", 0);
         attack(d, atk, null);
-        PgdBatchDTest.fire(d, atk, "recycle");
+        PgdBatchDTest.fire(d, atk, "recycle", trap);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, spell.zone());
         assertEquals("Mirror Force", d.e.state().player(0).deck().getFirst().data.name());
@@ -136,7 +136,7 @@ class AstBatchCTest {
         d.grave("Dark Hole", 0);
         CardInstance cont = d.grave("Level Limit - Area B", 0);
         attack(d, atk, null);
-        PgdBatchDTest.fire(d, atk, "recycle");
+        PgdBatchDTest.fire(d, atk, "recycle", cont);
         d.settle();
         assertEquals("Level Limit - Area B", d.e.state().player(0).deck().getFirst().data.name());
         assertNotNull(cont);

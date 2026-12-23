@@ -64,12 +64,8 @@ public final class AstScriptsH {
 
         // Desertapir — FLIP: Flip 1 face-up monster on the field into face-down Defense Position. You cannot select "Desertapir".
         add(r, SimpleScript.of(13409151L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .resolve(ctx -> {
-                    List<CardInstance> pool = ctx.state().monstersOnField().stream()
-                            .filter(m -> m.isFaceUp() && !m.data.name().equals("Desertapir") && ctx.faceDownAllowed()).toList();
-                    if (!pool.isEmpty()) ctx.changePosition(ctx.select("ygocraft.select.flip_face_down", pool, 1, 1).getFirst(),
-                            BattlePosition.FACE_DOWN_DEFENSE);
-                }).build()));
+                .target(Targeting.exactly(1, Filters.faceUpMonster().and((ctx, m) -> !m.data.name().equals("Desertapir") && ctx.faceDownAllowed())))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && ctx.target(0).isFaceUp()) ctx.changePosition(ctx.target(0), BattlePosition.FACE_DOWN_DEFENSE); }).build()));
 
         // Spirit Caller — FLIP: You can Special Summon 1 Level 3 or lower Normal Monster from your Graveyard to your side of the field.
         add(r, SimpleScript.of(48659020L, EffectDefinition.builder("flip", EffectType.FLIP).optional().specialSummons()

@@ -53,19 +53,13 @@ public final class IocScriptsD2 {
         add(r, new SimpleScript(63120904L, List.of(
                 EffectDefinition.builder("orca_monster", EffectType.IGNITION).threatensMonsters()
                         .cost(tributeCost((ctx, c) -> c.isFaceUp() && c.data.name().equals("Torpedo Fish")))
-                        .condition(ctx -> !ctx.state().monstersOnField().isEmpty())
-                        .resolve(ctx -> {
-                            List<CardInstance> all = ctx.state().monstersOnField();
-                            if (!all.isEmpty()) ctx.destroy(ctx.select("ygocraft.select.destroy", all, 1, 1).getFirst());
-                        }).build(),
+                        .target(Targeting.exactly(1, Filters.monsterOnField()).chosenAfterCost())
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build(),
                 EffectDefinition.builder("orca_spelltrap", EffectType.IGNITION)
                         .cost(tributeCost((ctx, c) -> c.isFaceUp() && c.data.name().equals("Cannonball Spear Shellfish")))
                         .destroysSpellTraps(ctx -> !spellTraps(ctx).isEmpty())
-                        .condition(ctx -> !spellTraps(ctx).isEmpty())
-                        .resolve(ctx -> {
-                            List<CardInstance> all = spellTraps(ctx);
-                            if (!all.isEmpty()) ctx.destroy(ctx.select("ygocraft.select.destroy_spell_trap", all, 1, 1).getFirst());
-                        }).build())));
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField()))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.destroy(ctx.target(0)); }).build())));
 
         // Lekunga — You can banish 2 WATER monsters from your Graveyard; Special Summon 1 "Lekunga Token" in Attack Position.
         add(r, SimpleScript.of(62543393L, EffectDefinition.builder("lekunga", EffectType.IGNITION).specialSummons()
@@ -153,12 +147,8 @@ public final class IocScriptsD2 {
         // Chopman the Desperate Outlaw — When this card is Flip Summoned, you can equip 1 Equip Spell Card in your Graveyard to this card.
         add(r, SimpleScript.of(40884383L, EffectDefinition.builder("chopman", EffectType.TRIGGER).optional()
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.FLIP)
-                .condition(ctx -> !equipsInGraveyard(ctx).isEmpty())
-                .resolve(ctx -> {
-                    List<CardInstance> equips = equipsInGraveyard(ctx);
-                    if (equips.isEmpty() || !faceUpOnField(ctx.source())) return;
-                    ctx.equipWithoutActivating(ctx.select("ygocraft.select.equip_from_graveyard", equips, 1, 1).getFirst(), ctx.source());
-                }).build()));
+                .target(Targeting.exactly(1, (ctx, c) -> equipsInGraveyard(ctx).contains(c)))
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0)) && faceUpOnField(ctx.source())) ctx.equipWithoutActivating(ctx.target(0), ctx.source()); }).build()));
 
         // D.D. Scout Plane — Once per turn, during the End Phase, if this card is currently banished, and was banished this
         // turn: Special Summon it in face-up Attack Position.

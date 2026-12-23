@@ -46,7 +46,7 @@ n'est plus proposé.
 
 ## Écarts restants (connus)
 
-Aucun. Corrigé le 2026-12-09 : **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
+**Spear Cretin** : chaque joueur choisit son monstre à la résolution (EDOPro : les deux le ciblent à l'activation). **Kotodama** détruit sans chaîne (effet continu, comme EDOPro), par un observateur qui
 voit tout un lot d'événements à la fois (`EffectParts.EventListener.batch`) ; `FidelityGapsTest`.
 
 # Vocabulaire des cartes (audit du 2026-12-01, étape 24b-bis)

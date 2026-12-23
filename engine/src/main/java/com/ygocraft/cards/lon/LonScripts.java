@@ -178,11 +178,8 @@ public final class LonScripts {
             ctx.skipNextPhase(ctx.controller(), Phase.DRAW);
         }).threatensMonsters("activate", MonsterThreat.TARGETED_MONSTER));
         // Tornado Bird — FLIP: Return 2 Spell or Trap Cards on the field to their owners' hands. (ne cible pas)
-        add(r, SimpleScript.of(71283180L, EffectDefinition.builder("flip", EffectType.FLIP).resolve(ctx -> {
-            List<CardInstance> cards = new ArrayList<>();
-            for (int p = 0; p < 2; p++) cards.addAll(ctx.state().player(p).spellTraps());
-            if (cards.size() >= 2) ctx.select("ygocraft.select.return_hand", cards, 2, 2).forEach(ctx::returnToHand);
-        }).build()));
+        add(r, SimpleScript.of(71283180L, EffectDefinition.builder("flip", EffectType.FLIP).target(Targeting.exactly(2, Filters.spellTrapOnField()))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).build()));
         // Graverobber's Retribution — During each of your Standby Phases, inflict 100 damage to your opponent for each of
         // their monsters that have been removed from play.
         add(r, new SimpleScript(33737664L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
@@ -312,11 +309,8 @@ public final class LonScripts {
         // Spiritualism — Return 1 Spell/Trap your opponent controls to the hand (ne cible pas). Cannot be negated.
         add(r, new SimpleScript(15866454L, List.of(
                 EffectDefinition.builder("activate", CARD_ACTIVATION)
-                        .condition(ctx -> !ctx.state().player(ctx.opponent()).spellTraps().isEmpty())
-                        .resolve(ctx -> {
-                            List<CardInstance> cards = ctx.state().player(ctx.opponent()).spellTraps();
-                            if (!cards.isEmpty()) ctx.returnToHand(ctx.select("ygocraft.select.return_hand", cards, 1, 1).getFirst());
-                        }).build(),
+                        .target(Targeting.exactly(1, Filters.spellTrapOnField().and(Filters.controlledByOpponent())))
+                        .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) ctx.returnToHand(ctx.target(0)); }).build(),
                 EffectDefinition.builder("certain", EffectType.CONTINUOUS)
                         .restriction(RestrictionKind.CANNOT_BE_NEGATED, (ctx, c) -> false).build())));
     }
@@ -338,11 +332,10 @@ public final class LonScripts {
         // position of 1 of their face-up monsters; it must remain in this position for the rest of the turn. (ne cible pas)
         add(r, new SimpleScript(40916023L, List.of(banishing(1, inGraveyard(Attribute.WATER)),
                 EffectDefinition.builder("tide", EffectType.TRIGGER).optional()
-                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent())).condition(ctx -> !turnable(ctx).isEmpty())
+                        .when((ctx, e) -> standbyOf(ctx, e, ctx.opponent())).target(Targeting.exactly(1, (ctx, c) -> turnable(ctx).contains(c)))
                         .resolve(ctx -> {
-                            List<CardInstance> options = turnable(ctx);
-                            if (options.isEmpty()) return;
-                            CardInstance m = ctx.select("ygocraft.select.change_position", options, 1, 1).getFirst();
+                            CardInstance m = ctx.target(0);
+                            if (!ctx.isStillValidTarget(m) || !m.isFaceUp()) return;
                             turn(ctx, m);
                             ctx.lockPositionThisTurn(m);
                         }).build())));
@@ -770,17 +763,14 @@ public final class LonScripts {
         return link != null && link.source().data.isSpell() && link.effect().type() == CARD_ACTIVATION;
     }
 
-    /** « Tribute this face-up card to return 1 … » : la carte rendue est choisie à la résolution. */
+    /** « Tribute this face-up card to return 1 … » : la carte rendue est ciblée. */
     private static SimpleScript tributeSelf(long id, java.util.function.Function<EffectContext, List<CardInstance>> options,
                                             java.util.function.BiConsumer<EffectContext, CardInstance> giveBack) {
         return SimpleScript.of(id, EffectDefinition.builder("recall", EffectType.IGNITION)
-                .condition(ctx -> !options.apply(ctx).isEmpty())
+                .target(Targeting.exactly(1, (ctx, c) -> options.apply(ctx).contains(c)))
                 .cost(EffectParts.Cost.tributing(EffectParts.Cost.of(ctx -> ctx.source().zone() == ZoneType.MONSTER_ZONE && ctx.source().isFaceUp(),
                         ctx -> ctx.tribute(ctx.source()))))
-                .resolve(ctx -> {
-                    List<CardInstance> cards = options.apply(ctx);
-                    if (!cards.isEmpty()) giveBack.accept(ctx, ctx.select("ygocraft.select.recall", cards, 1, 1).getFirst());
-                }).build());
+                .resolve(ctx -> { if (ctx.isStillValidTarget(ctx.target(0))) giveBack.accept(ctx, ctx.target(0)); }).build());
     }
 
     private static boolean faceUpOnField(CardInstance c) { return c.zone().isOnField() && c.isFaceUp(); }

@@ -216,7 +216,7 @@ class SodBatchATest {
         CardInstance a = d.grave("Armed Dragon LV3", 0), b = d.grave("Dark Mimic LV1", 0), other = d.grave("Celtic Guardian", 0);
         CardInstance spell = d.hand("The Graveyard in the Fourth Dimension", 0);
         d.advanceTo(1, Phase.MAIN1);
-        d.activate(0, spell);
+        d.activate(0, spell, a, b);
         d.settle();
         assertEquals(ZoneType.GRAVEYARD, other.zone());
         assertEquals(List.of(other), d.where(0, ZoneType.GRAVEYARD, c -> c.data.isMonster()));

@@ -8,6 +8,7 @@ import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.effect.EffectParts.RestrictionKind;
 import com.ygocraft.engine.effect.EffectParts.Targeting;
 import com.ygocraft.engine.effect.EffectType;
+import com.ygocraft.engine.effect.Filters;
 import com.ygocraft.engine.effect.SimpleScript;
 import com.ygocraft.engine.event.DuelEvent;
 import com.ygocraft.engine.state.BattlePosition;
@@ -86,20 +87,13 @@ final class SodScriptsB {
 
         // Nobleman-Eater Bug — FLIP: Destroy 2 monsters on the field.
         add(r, SimpleScript.of(65878864L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .resolve(ctx -> {
-                    List<CardInstance> all = ctx.state().monstersOnField();
-                    if (all.isEmpty()) return;
-                    int n = Math.min(2, all.size());
-                    ctx.destroyAll(ctx.select("ygocraft.select.destroy", all, n, n));
-                }).threatensMonsters().build()));
+                .target(Targeting.exactly(2, Filters.monsterOnField()))
+                .resolve(ctx -> ctx.destroyAll(ctx.targets().stream().filter(ctx::isStillValidTarget).toList())).threatensMonsters().build()));
 
         // Hade-Hane — FLIP: You can return up to 3 monsters on the field to the owner's hand.
-        add(r, SimpleScript.of(28357177L, EffectDefinition.builder("flip", EffectType.FLIP)
-                .resolve(ctx -> {
-                    List<CardInstance> all = ctx.state().monstersOnField();
-                    if (all.isEmpty()) return;
-                    ctx.select("ygocraft.select.return_to_hand", all, 0, Math.min(3, all.size())).forEach(ctx::returnToHand);
-                }).threatensMonsters().build()));
+        add(r, SimpleScript.of(28357177L, EffectDefinition.builder("flip", EffectType.FLIP).optional()
+                .target(Targeting.upTo(3, Filters.monsterOnField()))
+                .resolve(ctx -> ctx.targets().stream().filter(ctx::isStillValidTarget).toList().forEach(ctx::returnToHand)).threatensMonsters().build()));
 
         // Rafflesia Seduction — FLIP: Take control of 1 face-up monster on your opponent's side of the field until the end of
         // this turn.
