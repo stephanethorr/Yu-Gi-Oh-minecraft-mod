@@ -3,7 +3,7 @@
 Consigne du propriétaire (2026-12-23) : UN SEUL agent, UNE SEULE liste. Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : les classiques jusqu'à POTD et CDIP, et tous les produits jusqu'au 2007-01-02 (GX03).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2007-06-25 (Force of the Breaker: Special Edition).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-23), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -11,22 +11,6 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2007-01-17 · SD10 · Structure Deck: Machine Re-Volt (37)
-- [ ] 2007-01-27 · SJCS (code à rendre unique) · Shonen Jump Championship 2007 Prize Card A (1)
-- [ ] 2007-02-06 · CP02 · Champion Pack: Game Two (20)
-- [ ] 2007-02-07 · DP03 · Duelist Pack: Jaden Yuki 2 (30)
-- [ ] 2007-02-07 · DP05 · Duelist Pack: Aster Phoenix (30)
-- [ ] 2007-02-24 · STON (code à rendre unique) · Strike of Neos Sneak Peek Participation Card (1)
-- [ ] 2007-02-28 · STON · **EXTENSION CLASSIQUE** Strike of Neos (69)
-- [ ] 2007-03-07 · DP04 · Duelist Pack: Zane Truesdale (30)
-- [ ] 2007-03-14 · STON (code à rendre unique) · Strike of Neos: Special Edition (2)
-- [ ] 2007-03-20 · WC07 · Yu-Gi-Oh! World Championship 2007 promotional cards (3)
-- [ ] 2007-04-21 · JUMP (code à rendre unique) · Shonen Jump Vol. 5, Issue 4 promotional card (1)
-- [ ] 2007-05-05 · FOTB (code à rendre unique) · Force of the Breaker Sneak Peek Participation Card (1)
-- [ ] 2007-05-15 · CP03 · Champion Pack: Game Three (20)
-- [ ] 2007-05-16 · FOTB · **EXTENSION CLASSIQUE** Force of the Breaker (69)
-- [ ] 2007-06-01 · JUMP (code à rendre unique) · Shonen Jump Vol. 5, Issue 6 promotional card (1)
-- [ ] 2007-06-25 · FOTB (code à rendre unique) · Force of the Breaker: Special Edition (2)
 - [ ] 2007-07-15 · JUMP (code à rendre unique) · Shonen Jump 2007 subscription bonus (2)
 - [ ] 2007-07-25 · YSDJ · Starter Deck: Jaden Yuki (41)
 - [ ] 2007-07-25 · YSDS · Starter Deck: Syrus Truesdale (41)
