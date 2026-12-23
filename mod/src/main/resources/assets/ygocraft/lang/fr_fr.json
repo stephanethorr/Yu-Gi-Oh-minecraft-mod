@@ -970,5 +970,9 @@
   "ygocraft.ui.action.activate.bounce": "Renvoyer",
   "ygocraft.ui.action.activate.move": "Déplacer",
   "ygocraft.ui.action.activate.senet": "Déplacer",
-  "ygocraft.select.monster": "Choisissez 1 monstre"
+  "ygocraft.select.monster": "Choisissez 1 monstre",
+  "ygocraft.select.mill_count": "Cartes à envoyer depuis le Deck",
+  "ygocraft.option.mill_1": "Envoyer 1 carte",
+  "ygocraft.option.mill_2": "Envoyer 2 cartes",
+  "ygocraft.option.mill_3": "Envoyer 3 cartes"
 }

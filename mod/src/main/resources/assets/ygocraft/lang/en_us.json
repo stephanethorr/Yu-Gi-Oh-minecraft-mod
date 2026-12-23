@@ -970,5 +970,9 @@
   "ygocraft.ui.action.activate.bounce": "Bounce",
   "ygocraft.ui.action.activate.move": "Move",
   "ygocraft.ui.action.activate.senet": "Move",
-  "ygocraft.select.monster": "Select 1 monster"
+  "ygocraft.select.monster": "Select 1 monster",
+  "ygocraft.select.mill_count": "Cards to send from your Deck",
+  "ygocraft.option.mill_1": "Send 1 card",
+  "ygocraft.option.mill_2": "Send 2 cards",
+  "ygocraft.option.mill_3": "Send 3 cards"
 }
