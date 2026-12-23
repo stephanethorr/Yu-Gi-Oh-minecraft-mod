@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HL1C",
+  "name": {
+    "en": "Hobby League 1 participation cards C"
+  },
+  "release_date": "2005-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/hl1c.json",
+  "boosters": [
+    "ygocraft:hl1c_special"
+  ],
+  "cover_card": 79109599
+}

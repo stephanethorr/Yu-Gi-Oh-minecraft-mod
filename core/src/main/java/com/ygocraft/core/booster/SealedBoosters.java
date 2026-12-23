@@ -85,7 +85,17 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ep1_special", "Exclusive Pack"),
             new Bundled("ygocraft:wcs_special", "Yu-Gi-Oh! World Championship 2004 prize cards"),
             new Bundled("ygocraft:mov_special", "Movie Pack"),
-            new Bundled("ygocraft:ct1_special", "Collectible Tins 2004"));
+            new Bundled("ygocraft:ct1_special", "Collectible Tins 2004"),
+            new Bundled("ygocraft:db1_special", "Dark Beginning 1"),
+            new Bundled("ygocraft:dbt_special", "Yu-Gi-Oh! Destiny Board Traveler promotional cards"),
+            new Bundled("ygocraft:jmps_special", "Swedish Shonen Jump 2004, Issue 2 promotional card"),
+            new Bundled("ygocraft:tp5_special", "Tournament Pack 5"),
+            new Bundled("ygocraft:cmc_special", "Yu-Gi-Oh! Capsule Monster Coliseum promotional cards"),
+            new Bundled("ygocraft:dl6_special", "Duelist League Series 6 participation card"),
+            new Bundled("ygocraft:mc1_special", "Master Collection Volume 1"),
+            new Bundled("ygocraft:sjc_special", "Shonen Jump Championship 2004 Prize Card"),
+            new Bundled("ygocraft:hl1c_special", "Hobby League 1 participation cards C"),
+            new Bundled("ygocraft:jmp3_special", "Shonen Jump Vol. 3, Issue 1 promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

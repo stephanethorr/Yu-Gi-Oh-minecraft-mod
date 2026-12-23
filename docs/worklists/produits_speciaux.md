@@ -8,16 +8,6 @@ EP1, WCS, SD1) devront recevoir un code unique dans le mod.
 | Date | Code | Produit | Cartes | Nouvelles | Cartes nouvelles |
 |---|---|---|---|---|---|
 | 2001-01-01 | SDY | Summoned Skull Sample promotional card | 1 | 0 |  |
-| 2004-10-12 | DB1 | Dark Beginning 1 | 250 | 2 | Big Shield Gardna, Makyura the Destructor |
-| 2004-10-26 | DBT | Yu-Gi-Oh! Destiny Board Traveler promotional cards | 3 | 3 | D.D. Assailant, Emes the Infinity, Twinheaded Beast |
-| 2004-11-01 | JMP | Swedish Shonen Jump 2004, Issue 2 promotional card | 1 | 0 |  |
-| 2004-11-01 | TP5 | Tournament Pack 5 | 20 | 2 | Luminous Soldier, Magical Thorn |
-| 2004-11-26 | CMC | Yu-Gi-Oh! Capsule Monster Coliseum promotional cards | 3 | 3 | Abyss Soldier, Inferno Hammer, Teva |
-| 2004-12-01 | DL6 | Duelist League Series 6 participation card | 1 | 1 | Toon Gemini Elf |
-| 2004-12-01 | MC1 | Master Collection Volume 1 | 6 | 0 |  |
-| 2004-12-04 | SJC | Shonen Jump Championship 2004 Prize Card | 1 | 1 | Cyber-Stein |
-| 2005-01-01 | HL1 | Hobby League 1 participation cards C | 2 | 0 |  |
-| 2005-01-01 | JMP | Shonen Jump Vol. 3, Issue 1 promotional card | 1 | 1 | Archfiend of Gilfer |
 | 2005-01-01 | SD1 | Structure Deck: Deluxe Edition | 2 | 0 |  |
 | 2005-01-01 | SD1 | Structure Deck: Dragon's Roar | 28 | 1 | Red-Eyes Darkness Dragon |
 | 2005-01-01 | SD2 | Structure Deck: Zombie Madness | 28 | 1 | Vampire Genesis |

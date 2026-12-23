@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Master Collection Volume 1"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "MC1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 33396948
+}

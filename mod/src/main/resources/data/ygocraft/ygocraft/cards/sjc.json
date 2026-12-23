@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SJC",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 69015963,
+      "set_number": "SJC-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cyber-Stein",
+        "fr": "CyberSteïn"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 2,
+      "atk": 700,
+      "def": 500,
+      "text": {
+        "en": "You can pay 5000 LP; Special Summon 1 Fusion Monster from your Extra Deck in Attack Position.",
+        "fr": "(Cette carte n'est pas traitée comme une carte \"Cyber\".)\nVous pouvez payer 5000 LP ; Invoquez Spécialement 1 Monstre Fusion depuis votre Extra Deck en Position d'Attaque."
+      },
+      "image": {
+        "id": 69015963
+      }
+    }
+  ]
+}

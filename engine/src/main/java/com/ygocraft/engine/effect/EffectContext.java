@@ -911,6 +911,9 @@ public interface EffectContext {
     /** Restriction flottante jusqu'à la fin du tour {@code lastTurn} (Timidity : jusqu'à la prochaine End Phase adverse). */
     void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn);
 
+    /** Le contrôleur peut activer 1 Piège de sa main ce tour-ci (Makyura the Destructor). */
+    void allowTrapFromHandThisTurn();
+
     /** Limite de main de {@code player} pour le reste du Duel (Hieroglyph Lithograph : 7). */
     void setHandLimit(int player, int limit);
 

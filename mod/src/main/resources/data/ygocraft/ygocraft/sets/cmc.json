@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CMC",
+  "name": {
+    "en": "Yu-Gi-Oh! Capsule Monster Coliseum promotional cards"
+  },
+  "release_date": "2004-11-26",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 3,
+  "cards": "ygocraft:cards/cmc.json",
+  "boosters": [
+    "ygocraft:cmc_special"
+  ],
+  "cover_card": 18318842
+}

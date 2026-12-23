@@ -1058,6 +1058,7 @@ public final class DuelEngine {
             PlayerState ps = state.player(player);
             if (c.zone() == ZoneType.HAND) {
                 activatingFromHand = true;
+                if (c.data.isTrap() && !trapsFromAttackedMonster(player)) trapFromHandTurn[player] = 0;      // Makyura : un seul Piège
                 if (c.data.spellType() == SpellType.FIELD) {
                     if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
                     moveCard(c, ZoneType.FIELD_ZONE, 0, player);
@@ -1923,7 +1924,7 @@ public final class DuelEngine {
         List<CardInstance> oppMonsters = state.player(DuelState.opponentOf(player)).monsters();
         if (restricted(atk, EffectParts.RestrictionKind.TOON)) {              // règles d'attaque des Toons
             List<CardInstance> oppToons = oppMonsters.stream()
-                    .filter(m -> m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.TOON)).toList();
+                    .filter(m -> m.isFaceUp() && (restricted(m, EffectParts.RestrictionKind.TOON) || m.data.monster().has(com.ygocraft.engine.card.MonsterAbility.TOON))).toList();
             if (!oppToons.isEmpty() && oppToons.stream().noneMatch(m -> m.uid == targetUid)) return E_CANNOT_ATTACK;
         }
         // monstres qui ne peuvent pas être choisis comme cible d'une attaque (ex. The Legendary Fisherman avec Umi) : si
@@ -3232,8 +3233,13 @@ public final class DuelEngine {
 
     private boolean reflecting(int player) { return pendingAttack != null && reflectAttack == attackSerial && reflectPlayer == player; }
 
+    /** Makyura the Destructor : tour où ce joueur peut encore activer 1 Piège de sa main (0 = aucun). */
+    private final int[] trapFromHandTurn = new int[2];
+
+    private boolean trapsFromHand(int player) { return trapFromHandTurn[player] == state.turnNumber() || trapsFromAttackedMonster(player); }
+
     /** Jetroid : son contrôleur peut activer des Pièges de sa main dans la chaîne qui répond à l'attaque adverse qui le vise. */
-    private boolean trapsFromHand(int player) {
+    private boolean trapsFromAttackedMonster(int player) {
         if (pendingAttack == null || answeredAttack == attackSerial || state.battleStep() != BattleStep.BATTLE || pendingAttack[1] == Action.DeclareAttack.DIRECT) return false;
         CardInstance a = state.card(pendingAttack[0]), t = state.card(pendingAttack[1]);
         return a != null && a.controller() != player && t != null && t.zone() == ZoneType.MONSTER_ZONE && t.controller() == player
@@ -4770,6 +4776,11 @@ public final class DuelEngine {
         @Override public void restrictUntilEndOfTurn(EffectParts.RestrictionKind kind, EffectParts.CardFilter affected, int lastTurn) {
             silentMutation = true;
             floatingRestrictions.add(new Object[]{Math.max(lastTurn, state.turnNumber()), kind, affected, source, controller});
+        }
+
+        @Override public void allowTrapFromHandThisTurn() {
+            silentMutation = true;
+            trapFromHandTurn[controller] = state.turnNumber();
         }
 
         @Override public void setHandLimit(int player, int limit) {

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "JMP3",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 50287060,
+      "set_number": "JMP-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Archfiend of Gilfer",
+        "fr": "Archdémon de Gilfer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2200,
+      "def": 2500,
+      "text": {
+        "en": "When this card is sent to the Graveyard: You can target 1 face-up monster on the field; equip that target with this card. That monster loses 500 ATK while equipped with this card.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière : vous pouvez cibler 1 monstre face recto sur le Terrain ; équipez cette carte à la cible. Le monstre perd 500 ATK tant qu'il est équipé avec cette carte."
+      },
+      "image": {
+        "id": 50287060
+      }
+    }
+  ]
+}
