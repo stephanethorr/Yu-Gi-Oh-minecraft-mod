@@ -98,7 +98,8 @@ class FetBatchFTest {
         CardInstance cc = d.setCard("Cross Counter", 0);
         d.toBattle(2);
         d.ok(1, new Action.DeclareAttack(beaver.uid, elf.uid));
-        FetBatchATest.windowFor(d, 0);
+        assertFalse(d.canUse(0, cc), "pas pendant la Battle Step");
+        LodBatchBTest.priorityInDamageStep(d, 0);
         d.activate(0, cc);
         d.settle();
         assertEquals(8000 - 2 * 800, d.lp(1));

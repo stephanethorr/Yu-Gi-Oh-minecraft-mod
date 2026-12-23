@@ -139,10 +139,12 @@ final class FetScriptsF {
         // Cross Counter — If the DEF of an attacked Defense Position monster is higher than the ATK of your opponent's attacking
         // monster, the Battle Damage inflicted to your opponent is doubled. Destroy the attacking monster after damage calculation.
         add(r, SimpleScript.of(37083210L, EffectDefinition.builder("activate", CARD_ACTIVATION).threatensMonsters(MonsterThreat.ANY_MONSTER)
-                .condition(ctx -> {
+                .allowedInDamageStep()
+                .condition(ctx -> {          // avant le calcul des dommages : la cible a été retournée (EDOPro)
                     CardInstance atk = ctx.attacker(), tgt = ctx.attackTarget();
-                    return atk != null && tgt != null && atk.controller() == ctx.opponent() && tgt.controller() == ctx.controller()
-                            && tgt.position().isDefense() && ctx.effectiveDef(tgt) > ctx.effectiveAtk(atk);
+                    return ctx.state().damageTiming() == com.ygocraft.engine.phase.DamageStepTiming.BEFORE_CALCULATION
+                            && atk != null && tgt != null && atk.controller() == ctx.opponent() && tgt.controller() == ctx.controller()
+                            && tgt.isFaceUp() && tgt.position().isDefense() && ctx.effectiveDef(tgt) > ctx.effectiveAtk(atk);
                 })
                 .resolve(ctx -> {
                     CardInstance atk = ctx.attacker(), tgt = ctx.attackTarget();
