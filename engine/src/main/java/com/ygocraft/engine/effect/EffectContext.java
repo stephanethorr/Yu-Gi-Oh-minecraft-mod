@@ -202,6 +202,10 @@ public interface EffectContext {
     boolean attackedWhileFaceUp(CardInstance monster, CardInstance card);
     /** Zones Monstre principales libres et utilisables : 0-4 = joueur 0, 5-9 = joueur 1. */
     List<Integer> freeMonsterZoneCodes();
+
+    /** Zones Magie/Piège libres et utilisables : code 10 + 5 × joueur + zone, à passer à {@link #blockMonsterZones}. */
+    List<Integer> unusedSpellTrapZoneCodes();
+
     /** Rend ces zones inutilisables tant que {@code card} reste là où elle est (face recto et non annulée sur le Terrain). */
     void blockMonsterZones(CardInstance card, List<Integer> codes);
     /**

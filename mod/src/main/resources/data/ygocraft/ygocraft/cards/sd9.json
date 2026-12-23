@@ -1,0 +1,751 @@
+{
+  "format": 1,
+  "set": "SD9",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 85520851,
+      "set_number": "SD09-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Super Conductor Tyranno",
+        "fr": "Tyranno Super-Conducteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dinosaur",
+      "level": 8,
+      "atk": 3300,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn: You can Tribute 1 monster; inflict 1000 damage to your opponent. This card cannot declare an attack the turn this effect is activated.",
+        "fr": "Une fois par tour : vous pouvez Sacrifier 1 monstre ; infligez 1000 points de dommages à votre adversaire. Cette carte ne peut pas déclarer d'attaque le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 85520851
+      }
+    },
+    {
+      "id": 51934376,
+      "set_number": "SD09-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Kabazauls",
+        "fr": "Kabazauls"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1700,
+      "def": 1500,
+      "text": {
+        "en": "A huge monster in the shape of a hippopotamus. The sneezing from his gigantic body is so fierce that people mistake it for a hurricane.",
+        "fr": "Un monstre immense ayant la forme d'un hippopotame. La violence de son éternuement est telle que les gens le confondent avec un ouragan."
+      },
+      "image": {
+        "id": 51934376
+      }
+    },
+    {
+      "id": 37265642,
+      "set_number": "SD09-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Sabersaurus",
+        "fr": "Sabresaure"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1900,
+      "def": 500,
+      "text": {
+        "en": "This normally gentle dinosaur enjoys relaxing in its nest in the prairies. If it becomes angered, it turns terribly ferocious.",
+        "fr": "Ce dinosaure habituellement paisible aime à se relaxer dans son repaire au cœur des prairies. Si on le met en colère, il peut devenir terriblement féroce."
+      },
+      "image": {
+        "id": 37265642
+      }
+    },
+    {
+      "id": 79870141,
+      "set_number": "SD09-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Mad Sword Beast",
+        "fr": "Bête Folle à l'Épée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 79870141
+      }
+    },
+    {
+      "id": 45894482,
+      "set_number": "SD09-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Gilasaurus",
+        "fr": "Gilasaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1400,
+      "def": 400,
+      "text": {
+        "en": "You can Special Summon this card (from your hand). If Summoned this way: Activate this effect; your opponent can Special Summon 1 monster from their GY.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main). Si elle est Invoquée de cette façon : activez cet effet ; votre adversaire peut Invoquer Spécialement 1 monstre depuis son Cimetière."
+      },
+      "image": {
+        "id": 45894482
+      }
+    },
+    {
+      "id": 65287621,
+      "set_number": "SD09-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Driceratops",
+        "fr": "Driceratops des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 65287621
+      }
+    },
+    {
+      "id": 2671330,
+      "set_number": "SD09-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Hyper Hammerhead",
+        "fr": "Hyper Tête de Marteau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "At the end of the Damage Step, if an opponent's monster that battled this card is not destroyed: Return that opponent's monster to the hand.",
+        "fr": "À la fin de la Damage Step, si un monstre de l'adversaire qui a combattu cette carte n'est pas détruit : renvoyez le monstre de l'adversaire à la main."
+      },
+      "image": {
+        "id": 2671330
+      }
+    },
+    {
+      "id": 38670435,
+      "set_number": "SD09-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Black Tyranno",
+        "fr": "Tyranno Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "If the only cards your opponent controls are Defense Position monsters, this card can attack directly.",
+        "fr": "Si les seules cartes contrôlées par votre adversaire sont des monstres en Position de Défense, cette carte peut attaquer directement."
+      },
+      "image": {
+        "id": 38670435
+      }
+    },
+    {
+      "id": 83235263,
+      "set_number": "SD09-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Tyranno Infinity",
+        "fr": "Tyrrano-Infinité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "The original ATK of this card is the number of your banished Dinosaur-Type monsters x 1000.",
+        "fr": "L'ATK d'origine de cette carte est le nombre de vos monstres de Type Dinosaure bannis x 1000."
+      },
+      "image": {
+        "id": 83235263
+      }
+    },
+    {
+      "id": 22587018,
+      "set_number": "SD09-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Hydrogeddon",
+        "fr": "Hydrogeddon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the GY: You can Special Summon 1 \"Hydrogeddon\" from your Deck.",
+        "fr": "Lorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement 1 \"Hydrogeddon\" depuis votre Deck."
+      },
+      "image": {
+        "id": 22587018
+      }
+    },
+    {
+      "id": 58071123,
+      "set_number": "SD09-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Oxygeddon",
+        "fr": "Oxygeddon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "If this card is destroyed by battle with a Pyro monster and sent to the GY: Each player takes 800 damage.",
+        "fr": "Si cette carte est détruite au combat avec un monstre Pyro et envoyée au Cimetière : chaque joueur reçoit 800 points de dommages."
+      },
+      "image": {
+        "id": 58071123
+      }
+    },
+    {
+      "id": 90654356,
+      "set_number": "SD09-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Black Ptera",
+        "fr": "Ptéra Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dinosaur",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "If this card is sent from the field to the GY, except by being destroyed by battle: Return it to the hand.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière, sauf en étant détruite au combat : renvoyez-la à la main."
+      },
+      "image": {
+        "id": 90654356
+      }
+    },
+    {
+      "id": 79409334,
+      "set_number": "SD09-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Black Stego",
+        "fr": "Stégo Noir"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1200,
+      "def": 2000,
+      "text": {
+        "en": "If this Attack Position card is targeted for an attack: Change this card to Defense Position.",
+        "fr": "Si cette carte en Position d'Attaque est ciblée par une attaque : changez cette carte en Position de Défense."
+      },
+      "image": {
+        "id": 79409334
+      }
+    },
+    {
+      "id": 15894048,
+      "set_number": "SD09-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Ultimate Tyranno",
+        "fr": "Tyranno Ultime"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 8,
+      "atk": 3000,
+      "def": 2200,
+      "text": {
+        "en": "This card can attack all monsters your opponent controls, once each. During your Battle Phase, if you control an \"Ultimate Tyranno\" that can attack, monsters other than \"Ultimate Tyranno\" cannot attack.",
+        "fr": "Cette carte peut attaquer une fois tous les monstres contrôlés par votre adversaire. Durant votre Battle Phase, si vous contrôlez \"Tyranno Ultime\" qui peut attaquer, les monstres (\"Tyranno Ultime\" exclu) ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 15894048
+      }
+    },
+    {
+      "id": 63259351,
+      "set_number": "SD09-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Miracle Jurassic Egg",
+        "fr": "Œuf Jurassique Miraculeux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "While face-up on the field, this card cannot be banished. Each time a Dinosaur-Type monster(s) is sent to your Graveyard, place 2 counters on this card. You can Tribute this card; Special Summon 1 Dinosaur-Type monster from your Deck whose Level is less than or equal to the number of counters that were on this card.",
+        "fr": "Tant que cette carte est face recto sur le Terrain, elle ne peut pas être bannie. Chaque fois qu'un ou plusieurs monstres de Type Dinosaure sont envoyés à votre Cimetière, placez 2 Compteurs sur cette carte. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 monstre de Type Dinosaure depuis votre Deck dont le Niveau est inférieur ou égal au nombre de Compteurs qui étaient sur cette carte."
+      },
+      "image": {
+        "id": 63259351
+      }
+    },
+    {
+      "id": 36042004,
+      "set_number": "SD09-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Babycerasaurus",
+        "fr": "Bébécérasaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "If this card is destroyed by a card effect and sent to the Graveyard: Special Summon 1 Level 4 or lower Dinosaur-Type monster from your Deck.",
+        "fr": "Si cette carte est détruite par un effet de carte et envoyée au Cimetière : Invoquez Spécialement 1 monstre Dinosaure de max. Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 36042004
+      }
+    },
+    {
+      "id": 84808313,
+      "set_number": "SD09-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Big Evolution Pill",
+        "fr": "Pilule d'Évolution Majeure"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but destroy it during your opponent's 3rd End Phase. Tribute 1 Dinosaur-Type monster to activate this card; while this card is face-up on the field, you can Normal Summon Level 5 or higher Dinosaur-Type monsters without Tributing.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais détruisez-la durant la 3e End Phase de votre adversaire. Sacrifiez 1 monstre de Type Dinosaure pour activer cette carte ; tant que cette carte est face recto sur le Terrain, vous pouvez Invoquer Normalement des monstres de Type Dinosaure de min. Niveau 5 sans Sacrifice."
+      },
+      "image": {
+        "id": 84808313
+      }
+    },
+    {
+      "id": 83682725,
+      "set_number": "SD09-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Tail Swipe",
+        "fr": "Battement de Queue"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Level 5 or higher Dinosaur monster you control; if that Dinosaur monster is still face-up on the field, choose up to 2 monsters your opponent controls that have a lower Level than it, or are face-down, and return the chosen monsters to the hand.",
+        "fr": "Ciblez 1 monstre Dinosaure de min. Niveau 5 que vous contrôlez ; si le monstre Dinosaure est toujours face recto sur le Terrain, choisissez max. 2 monstres contrôlés par votre adversaire qui ont un Niveau inférieur, ou qui sont face verso, et renvoyez les monstres choisis à la main."
+      },
+      "image": {
+        "id": 83682725
+      }
+    },
+    {
+      "id": 10080320,
+      "set_number": "SD09-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Jurassic World",
+        "fr": "Monde Jurassique"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Dinosaur-Type monsters gain 300 ATK and DEF.",
+        "fr": "Tous les monstres de Type Dinosaure gagnent 300 ATK/DEF."
+      },
+      "image": {
+        "id": 10080320
+      }
+    },
+    {
+      "id": 22537443,
+      "set_number": "SD09-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Sebek's Blessing",
+        "fr": "Bénédiction de Sebek"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "If your monster inflicts battle damage to your opponent by a direct attack: Gain the same amount of LP.",
+        "fr": "Si votre monstre inflige des dommages de combat à votre adversaire par une attaque directe : gagnez le même montant de LP."
+      },
+      "image": {
+        "id": 22537443
+      }
+    },
+    {
+      "id": 34016756,
+      "set_number": "SD09-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Riryoku",
+        "fr": "Riryoku"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 2 face-up monsters on the field; halve the ATK of 1 monster, and if you do, add that lost ATK to the other monster. These effects last until the end of this turn.",
+        "fr": "Ciblez 2 monstres face recto sur le Terrain ; divisez par deux l'ATK d'1 monstre, et si vous le faites, ajoutez l'ATK perdue à l'autre monstre. Ces effets durent jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 34016756
+      }
+    },
+    {
+      "id": 48642904,
+      "set_number": "SD09-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Mesmeric Control",
+        "fr": "Côntrole Hypnotique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "During your opponent's next turn after you activate this card, your opponent cannot change the battle positions of monsters, except with a card effect.",
+        "fr": "Durant le prochain tour de votre adversaire après l'activation de cette carte, votre adversaire ne peut pas changer la position de combat de ses monstres, excepté par l'effet d'une carte."
+      },
+      "image": {
+        "id": 48642904
+      }
+    },
+    {
+      "id": 5318639,
+      "set_number": "SD09-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Mystical Space Typhoon",
+        "fr": "Typhon d'Espace Mystique"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 Spell/Trap on the field; destroy that target.",
+        "fr": "Ciblez 1 Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 5318639
+      }
+    },
+    {
+      "id": 22046459,
+      "set_number": "SD09-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Megamorph",
+        "fr": "Mégamorphe"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "While your LP is lower than your opponent's, the equipped monster's ATK becomes double its original ATK. While your LP is higher, the equipped monster's ATK becomes half its original ATK.",
+        "fr": "Tant que vos LP sont inférieurs à ceux de votre adversaire, l'ATK du monstre équipé devient le double de son ATK d'origine. Tant que vos LP sont supérieurs, l'ATK du monstre équipé devient la moitié de son ATK d'origine."
+      },
+      "image": {
+        "id": 22046459
+      }
+    },
+    {
+      "id": 19613556,
+      "set_number": "SD09-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Storm",
+        "fr": "Violent Orage"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy all Spell and Trap Cards on the field.",
+        "fr": "Détruisez toutes les Cartes Magie/Piège sur le Terrain."
+      },
+      "image": {
+        "id": 19613556
+      }
+    },
+    {
+      "id": 69162969,
+      "set_number": "SD09-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Lightning Vortex",
+        "fr": "Vortex Foudroyant"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; destroy all face-up monsters your opponent controls.",
+        "fr": "Défaussez 1 carte ; détruisez tous les monstres face recto contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 69162969
+      }
+    },
+    {
+      "id": 85852291,
+      "set_number": "SD09-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Mallet",
+        "fr": "Maillet Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Shuffle any number of cards from your hand into the Deck, then draw that same number of cards.",
+        "fr": "Mélangez un nombre de cartes depuis votre main dans le Deck, puis piochez le même nombre de cartes."
+      },
+      "image": {
+        "id": 85852291
+      }
+    },
+    {
+      "id": 11925569,
+      "set_number": "SD09-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Hunting Instinct",
+        "fr": "Instinct du Chasseur"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster(s) is Special Summoned to your opponent's field (except during the Damage Step): Special Summon 1 Dinosaur monster from your hand.",
+        "fr": "Lorsqu'un ou plusieurs monstres sont Invoqués Spécialement sur le Terrain de votre adversaire (sauf durant la Damage Step) : Invoquez Spécialement 1 monstre Dinosaure depuis votre main."
+      },
+      "image": {
+        "id": 11925569
+      }
+    },
+    {
+      "id": 58419204,
+      "set_number": "SD09-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Survival Instinct",
+        "fr": "Instinct de Survie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Banish any number of Dinosaur-Type monsters from your Graveyard; gain 400 Life Points for each Dinosaur-Type monster banished to activate this card.",
+        "fr": "Bannissez un nombre de votre choix de monstres de Type Dinosaure depuis votre Cimetière ; gagnez 400 Life Points pour chaque monstre de Type Dinosaure banni pour activer cette carte."
+      },
+      "image": {
+        "id": 58419204
+      }
+    },
+    {
+      "id": 42175079,
+      "set_number": "SD09-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Volcanic Eruption",
+        "fr": "Éruption Volcanique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your End Phase, if you control \"Jurassic World\": Destroy all cards on the field.",
+        "fr": "Durant votre End Phase, si vous contrôlez \"Monde Jurassique\" : détruisez toutes les cartes sur le Terrain."
+      },
+      "image": {
+        "id": 42175079
+      }
+    },
+    {
+      "id": 79569173,
+      "set_number": "SD09-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Seismic Shockwave",
+        "fr": "Onde de Choc Sismique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Destroy this card during your 3rd Standby Phase after activation. Activate this card when a face-up Dinosaur-Type monster you control is destroyed and sent to the Graveyard (except during the Damage Step): Choose 3 of your opponent's unused Spell & Trap Zones. Those Zones cannot be used. If this card destroys itself: You can target 1 Dinosaur-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Détruisez cette carte durant votre 3e Standby Phase après activation. Activez cette carte lorsqu'un monstre de Type Dinosaure face recto que vous contrôlez est détruit et envoyé au Cimetière (sauf durant la Damage Step) : choisissez 3 Zones Magie & Piège inutilisées de votre adversaire. Ces Zones ne peuvent pas être utilisées. Si cette carte se détruit : vous pouvez cibler 1 monstre de Type Dinosaure dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 79569173
+      }
+    },
+    {
+      "id": 96008713,
+      "set_number": "SD09-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Arm Shield",
+        "fr": "Bouclier Magique de Bras"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent declares an attack while you control a monster: Target 1 face-up monster your opponent controls, except the attacking monster; take control of that target until the end of the Battle Phase, and if you do, it is attacked instead, and you proceed to damage calculation.",
+        "fr": "Lorsque votre adversaire déclare une attaque tant que vous contrôlez un monstre : ciblez 1 monstre face recto contrôlé par votre adversaire (le monstre attaquant exclu) ; jusqu'à la fin de la Battle Phase, prenez le contrôle de la cible, et si vous le faites, elle est attaquée à la place et vous passez au calcul des dommages."
+      },
+      "image": {
+        "id": 96008713
+      }
+    },
+    {
+      "id": 14315573,
+      "set_number": "SD09-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Negate Attack",
+        "fr": "Annulation d'Attaque"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, then end the Battle Phase.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, puis terminez la Battle Phase."
+      },
+      "image": {
+        "id": 14315573
+      }
+    },
+    {
+      "id": 69632396,
+      "set_number": "SD09-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin Out of the Frying Pan",
+        "fr": "Gobelin Sous Pression"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Pay 500 Life Points. Negate the activation of a Spell Card and return it to the owner's hand.",
+        "fr": "Payez 500 Life Points. Annulez l'activation d'une Carte Magie et renvoyez-la dans la main de son propriétaire."
+      },
+      "image": {
+        "id": 69632396
+      }
+    },
+    {
+      "id": 6137095,
+      "set_number": "SD09-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Malfunction",
+        "fr": "Dysfonction"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Pay 500 Life Points. Negate the activation of a Trap Card and return it to its original position.",
+        "fr": "Payez 500 Life Points. Annulez l'activation d'une Carte Piège et renvoyez-la dans sa position d'origine."
+      },
+      "image": {
+        "id": 6137095
+      }
+    },
+    {
+      "id": 23869735,
+      "set_number": "SD09-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Fossil Excavation",
+        "fr": "Excavation Fossile"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by discarding 1 card, then target 1 Dinosaur-Type monster in your Graveyard; Special Summon that target. Negate the effects of that monster on the field. When this card leaves the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Activez cette carte en défaussant 1 carte, puis ciblez 1 monstre de Type Dinosaure dans votre Cimetière ; Invoquez Spécialement la cible. Annulez les effets du monstre sur le Terrain. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 23869735
+      }
+    }
+  ]
+}

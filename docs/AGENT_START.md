@@ -123,6 +123,7 @@ Lis `CLAUDE.md` en entier (court).
 
 - Amélioration : effet activé depuis le Cimetière = effet `IGNITION` à clé `grave_…` avec condition `zone() == GRAVEYARD` (modèle Phoenix Blade, `SpecialScriptsP`) ; libellé de bouton ≤ 16 caractères (`EffectLabelsTest`) ; mémoire d'un monstre détruit au combat = `ctx.previousCardCounter`.
 - Produit spécial en cloud : `db.ygoprodeck.com` répond, donc importer en local ; seuls les ids de `cards/<set>.json` absents de `engine/.../cards` sont à scripter. Un produit fait de Jetons seuls donne 0 carte.
+- Bloquer des zones : `ctx.blockMonsterZones(carte, codes)` avec `freeMonsterZoneCodes()` (Monstre) ou `unusedSpellTrapZoneCodes()` (Magie/Piège) ; « N <Type> monsters » en Matériels = `MaterialRules` (rien à scripter).
 - « Ce tour, l'adversaire ne peut pas… » : `ctx.restrictThisTurn` + `OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS` / `_SET_SPELL_TRAPS` / `_SPECIAL_SUMMON`, `MONSTER_EFFECTS_CANNOT_BE_ACTIVATED`, `NEGATE_EFFECTS_THIS_TURN`.
 - Tests en cloud : `apt-get install -y openjdk-25-jdk-headless junit5`, `PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH`, `tools/local-test.sh --parallel` en arrière-plan.
 

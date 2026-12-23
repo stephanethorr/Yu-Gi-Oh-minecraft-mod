@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SD9S",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-23",
+  "cards": [
+    {
+      "id": 99267150,
+      "set_number": "SD09-ENSS1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Five-Headed Dragon",
+        "fr": "Dragon à Cinq Têtes"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 12,
+      "atk": 5000,
+      "def": 5000,
+      "text": {
+        "en": "5 Dragon monsters\r\nMust be Fusion Summoned. Cannot be destroyed by battle with a DARK, EARTH, WATER, FIRE, or WIND monster.",
+        "fr": "5 monstres Dragon\nUniquement Invocable par Fusion. Non destructible au combat avec un monstre TÉNÈBRES, TERRE, EAU, FEU ou VENT."
+      },
+      "image": {
+        "id": 99267150
+      }
+    }
+  ]
+}

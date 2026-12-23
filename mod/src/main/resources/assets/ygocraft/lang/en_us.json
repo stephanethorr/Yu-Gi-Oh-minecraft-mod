@@ -954,5 +954,11 @@
   "ygocraft.select.show_unity": "Show \"Unity\" to force the handshake?",
   "ygocraft.select.handshake": "Accept the handshake?",
   "ygocraft.ui.action.activate.pharaoh_yujo": "Summon lock",
-  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock"
+  "ygocraft.ui.action.activate.pharaoh_unity": "S/T lock",
+  "ygocraft.select.block_spell_zone": "Choose a Spell & Trap Zone to block",
+  "ygocraft.option.spell_zone.theirs.1": "Opponent's Spell & Trap Zone 1",
+  "ygocraft.option.spell_zone.theirs.2": "Opponent's Spell & Trap Zone 2",
+  "ygocraft.option.spell_zone.theirs.3": "Opponent's Spell & Trap Zone 3",
+  "ygocraft.option.spell_zone.theirs.4": "Opponent's Spell & Trap Zone 4",
+  "ygocraft.option.spell_zone.theirs.5": "Opponent's Spell & Trap Zone 5"
 }

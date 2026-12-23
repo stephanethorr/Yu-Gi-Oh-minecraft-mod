@@ -251,6 +251,31 @@
         "Swords of Revealing Light": 3,
         "Reload": 2
       }
+    },
+    {
+      "name": "Test SD9 - Dinosaures",
+      "try": [
+        "Big Evolution Pill : Sacrifie un Dinosaure pour l'activer, puis Invoque Normalement Super Conductor Tyranno sans Sacrifice ; la carte reste 3 tours adverses.",
+        "Seismic Shockwave : quand un de tes Dinosaures est détruit, choisis 3 Zones Magie/Piège adverses ; l'adversaire ne doit plus pouvoir y poser de carte.",
+        "Five-Headed Dragon : avec Polymérisation, choisis 5 Dragons (main et Terrain)."
+      ],
+      "cards": {
+        "Super Conductor Tyranno": 3,
+        "Big Evolution Pill": 3,
+        "Sabersaurus": 3,
+        "Seismic Shockwave": 3,
+        "Polymerization": 3,
+        "Blue-Eyes White Dragon": 3,
+        "Red-Eyes Black Dragon": 3,
+        "Hunting Instinct": 3,
+        "Tail Swipe": 3,
+        "Fissure": 3,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Monster Reborn": 1,
+        "Five-Headed Dragon": 1
+      }
     }
   ]
 }

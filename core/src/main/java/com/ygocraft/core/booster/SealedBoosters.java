@@ -170,7 +170,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:wcps06_special", "Yu-Gi-Oh! World Championship 2006 prize cards"),
             new Bundled("ygocraft:sd8_special", "Structure Deck: Lord of the Storm"),
             new Bundled("ygocraft:ubp1_special", "Yu-Gi-Oh! GX Ultimate Beginner's Pack"),
-            new Bundled("ygocraft:sp02p_special", "Power of the Duelist Sneak Peek Participation Card"));
+            new Bundled("ygocraft:sp02p_special", "Power of the Duelist Sneak Peek Participation Card"),
+            new Bundled("ygocraft:sd9_special", "Structure Deck: Dinosaur's Rage"),
+            new Bundled("ygocraft:sd9s_special", "Structure Deck: Dinosaur's Rage Special Set"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
