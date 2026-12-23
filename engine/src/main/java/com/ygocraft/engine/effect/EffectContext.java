@@ -163,6 +163,8 @@ public interface EffectContext {
     void destroyWeakerAttackerAfterBattle();
     /** Invoque Spécialement un Jeton (seule une interdiction générale d'Invoquer l'empêche). */
     boolean specialSummonToken(com.ygocraft.engine.card.CardData token, int player, BattlePosition position);
+    /** Embodiment of Apophis : ce Piège face recto est Invoqué Spécialement comme ce monstre et reste aussi un Piège. */
+    boolean specialSummonAsTrapMonster(com.ygocraft.engine.card.MonsterData as, BattlePosition position);
     /** Comme {@link #fusionSummon}, mais les Matériels sont bannis (Fusion Gate). */
     boolean fusionSummonBanishing(CardInstance fusion, List<CardInstance> materials);
     /** Miracle Fusion, Dragon's Mirror : Matériels bannis depuis votre Terrain ou votre Cimetière (pas la main). */

@@ -60,6 +60,8 @@ public final class CardInstance {
     void markToken() { this.token = true; }
     /** Magie/Piège traité comme un Monstre Normal : ses propres effets n'existent plus. */
     public boolean isDisguised() { return data != printed; }
+    /** Piège Invoqué comme monstre (Embodiment of Apophis) : toujours un Piège aussi. */
+    public boolean isTrapMonster() { return isDisguised() && data.isTrap(); }
     CardData printed() { return printed; }
     /** Hors du Terrain : joueur dont la main / le Deck contient la carte (le propriétaire, sauf carte prêtée). */
     public int controller() { return controller; }

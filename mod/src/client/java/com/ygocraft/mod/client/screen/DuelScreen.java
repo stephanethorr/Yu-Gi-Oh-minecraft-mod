@@ -287,7 +287,7 @@ public final class DuelScreen extends Screen {
             if (c.zone() == ZoneType.MONSTER_ZONE) {
                 // la stat qui compte dans la position actuelle (ATK en attaque, DEF en défense), colorée si modifiée
                 boolean def = c.position() != null && c.position().isDefense();
-                int shown = def ? c.def() : c.atk(), printed = info == null ? shown : def ? info.def() : info.atk();
+                int shown = def ? c.def() : c.atk(), printed = info == null || !info.isMonster() ? shown : def ? info.def() : info.atk();
                 int color = shown > printed ? GREEN : shown < printed ? RED : TEXT;
                 statLabel(g, String.valueOf(shown), r, color);
             } else if (info != null && info.isMonster() && r.w() >= 36) {
@@ -665,7 +665,8 @@ public final class DuelScreen extends Screen {
         int shownAtk = live != null ? live.atk() : info.atk(), shownDef = live != null ? live.def() : info.def();
         String shownAttribute = live != null && live.attribute() != null ? live.attribute().name() : info.attribute();
         String shownRace = live != null && live.race() != null ? live.race().name().toLowerCase(java.util.Locale.ROOT) : info.race();
-        if (info.isMonster()) {                                             // ATK / DEF en bandeau sur l'illustration : visibles sans défiler
+        boolean asMonster = info.isMonster() || live != null && live.attribute() != null;   // Piège-Monstre (Embodiment of Apophis)
+        if (asMonster) {                                                    // ATK / DEF en bandeau sur l'illustration : visibles sans défiler
             int by = top + 4 + artH - 12;
             g.fill(p.x() + 4, by, p.x() + p.w() - 4, by + 12, 0xD0000000);
             Component stats = Component.literal("ATK ").withColor(0xFF8A5C).append(Component.literal(String.valueOf(shownAtk)).withColor(0xFFFFFF))
@@ -679,7 +680,7 @@ public final class DuelScreen extends Screen {
         }
         int y = top + 8 + artH;
         y = wrap(g, Component.literal(info.name()), p.x() + 4, y, textW, GOLD) + 2;
-        Component type = info.isMonster()
+        Component type = asMonster
                 ? Component.translatable("ygocraft.ui.level", live != null ? currentLevel(live, info) : info.level()).append(" " + shownAttribute + " "
                         + shownRace + " [" + info.subtype() + "]")
                 : Component.literal(info.kind() + " (" + info.subtype() + ")");

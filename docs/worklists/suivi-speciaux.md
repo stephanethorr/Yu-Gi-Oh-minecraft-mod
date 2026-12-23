@@ -10,22 +10,28 @@ PRÊT À FUSIONNER : 24926e0, produits DB1, DBT, JMPS, TP5, CMC, DL6, MC1, SJC, 
 |---|---|
 | 23a socle (onglets, vente, contenu fixe, import) | **prêt à fusionner** (3f15885 après rebase, CI verte sur 058a306 : run 51154726840) |
 | 23b SDK + SDY (22 cartes, boutique triée par date, prix du propriétaire) | **prêt à fusionner** (CI verte : run 51161180421) |
-| 23b suite : DDS (2002-03-19), exemplaire SDY du 2001-01-01, puis TP1, SRL, TP2… | à faire |
+| 23b suite : tous les produits jusqu'à CRV | voir les lignes PRÊT À FUSIONNER |
 
 ## Choix faits (à confirmer par le propriétaire)
 
-- Prix (décidés par le propriétaire le 2026-12-22, `price` dans `boosters/*_special.json`) : deck de démarrage ou de structure
-  1000 (contenu fixe, deck entier), pack de tournoi 80 (3 cartes au hasard), promo 150 (1 carte au hasard du lot).
 - Onglet « Spéciales » : tri par date de sortie, cadenas avant la sortie, aperçu du contenu avant achat.
 - Un produit spécial ne sort ni des coffres ni du Booster aléatoire ; `boosters.disabled` le retire de la vente.
 - Decks de structure : un exemplaire de chaque carte pour l'instant (l'API ne donne pas les doubles).
 
-- DB1, DR1, DB2 (packs de 12 cartes) : prix 130, 11 communes + 1 rare ou mieux. **À confirmer** : seul prix non fixé par le propriétaire.
-- Codes uniques : JMPS (JMP suédois), HL1C, JMP3, SDDE (Structure Deck Deluxe), SP1F (FET), SP1L (TLM), WCS5.
+- Prix (règle du propriétaire du 2026-12-23) : deck de démarrage ou de structure 1000 (deck entier) ; pack de tournoi et petit pack 80 ;
+  promo, tin ou carte de championnat 150 (1 carte) ; gros booster de réimpression (DB1, DB2, DR1) 100 (9 cartes : 8 communes + 1 rare
+  ou mieux). Type nouveau = prix du type le plus proche, noté ici.
+- Codes uniques : JMPS (JMP suédois), HL1C, JMP3, SDDE (Structure Deck Deluxe), SP1F (FET), SP1L (TLM), SP1C (CRV), SDYS (exemplaire Summoned Skull), WCS5.
+- Prix par le type le plus proche : exemplaire SDY et avant-premières = promo (150).
 
 ## Notes pour les fichiers du chef
 
-- ROADMAP : case 23 finie sauf SP1C (Embodiment of Apophis, primitive « Piège-Monstre » absente) et l'exemplaire SDY du 2001-01-01.
+- ROADMAP : case 23 finie, tous les produits jusqu'à CRV sont importés.
+- CARD_FIDELITY, mécaniques : Piège-Monstre = `ctx.specialSummonAsTrapMonster(monstre, position)` (Embodiment of Apophis) : la carte est
+  `isMonster()` ET `isTrap()` (`CardInstance.isTrapMonster()`), listée dans `spellTraps()` et par `Filters.spellTrapOnField()`.
+- CARD_FIDELITY, écarts : un Piège-Monstre ne peut pas être mis face verso (Book of Moon) ; il n'occupe que la zone Monstre. Il est dans
+  `monsters()` ET `spellTraps()` : un script qui additionne les deux le compte deux fois (Chaos Emperor Dragon : +300, Secret Barrel : +200) :
+  ajouter `.distinct()` dans IocScriptsA, MfcScripts (hors de mes fichiers). Un script qui teste `zone() == SPELL_TRAP_ZONE` ne le voit pas.
 - CARD_FIDELITY, écarts : Makyura = un seul Piège de la main par tour, consommé même si l'activation est annulée ; « wins the
   Match » (Xexex, Eternia) = duel gagné, comme Ulevo ; Big Shield Gardna annule sans maillon visible, comme Mid Shield Gardna.
 - CARD_FIDELITY, mécaniques : 1 Piège de la main ce tour = `ctx.allowTrapFromHandThisTurn()` (Makyura) ; procédure qui bannit du

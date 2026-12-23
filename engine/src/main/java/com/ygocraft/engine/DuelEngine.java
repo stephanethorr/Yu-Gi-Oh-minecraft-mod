@@ -2652,7 +2652,7 @@ public final class DuelEngine {
         if (p == Phase.END) runPhaseHooks("end_phase");
         if (p != Phase.BATTLE || step == BattleStep.END)                       // Magical Hats : fin de la Battle Phase
             for (CardInstance hat : state.monstersOnField())
-                if (hat.isDisguised()) {
+                if (hat.isDisguised() && !hat.isTrapMonster()) {
                     events.add(new DuelEvent.CardDestroyed(hat.uid, false));
                     moveCard(hat, ZoneType.GRAVEYARD, -1);
                 }
@@ -4032,9 +4032,10 @@ public final class DuelEngine {
             if (candidates.isEmpty() || max <= 0) return List.of();      // rien à choisir (identique au rejeu)
             if (events.size() > eventsAtStart || silentMutation)
                 throw new IllegalStateException("script " + source.data.id() + ": select() after modifying the duel");
-            int lo = Math.min(min, candidates.size()), hi = Math.min(max, candidates.size());
-            List<Integer> uids = candidates.stream().map(c -> c.uid).toList();
-            List<Long> shown = candidates.stream().map(c -> revealed || visibleTo(player, c) ? c.data.id() : 0L).toList();
+            List<CardInstance> unique = candidates.stream().distinct().toList();   // un Piège-Monstre compte parmi les monstres ET les Pièges
+            int lo = Math.min(min, unique.size()), hi = Math.min(max, unique.size());
+            List<Integer> uids = unique.stream().map(c -> c.uid).toList();
+            List<Long> shown = unique.stream().map(c -> revealed || visibleTo(player, c) ? c.data.id() : 0L).toList();
             throw new NeedSelection(new PendingDecision.SelectCards(player, promptKey, uids, shown, lo, hi));
         }
 
@@ -4521,6 +4522,18 @@ public final class DuelEngine {
             c.setTurnPlaced(state.turnNumber());
             c.markSummonedThisTurn();
             events.add(new DuelEvent.Summoned(c.uid, player, SummonType.SPECIAL));
+            return true;
+        }
+
+        @Override public boolean specialSummonAsTrapMonster(com.ygocraft.engine.card.MonsterData as, BattlePosition position) {
+            int zone = state.player(controller).freeMonsterZone();
+            if (source.zone() != ZoneType.SPELL_TRAP_ZONE || !source.isFaceUp() || zone < 0 || summonForbidden(true, controller)) return false;
+            source.disguise(source.data.asTrapMonster(as));
+            moveCard(source, ZoneType.MONSTER_ZONE, zone, controller);
+            source.setPosition(position);
+            source.setTurnPlaced(state.turnNumber());
+            source.markSummonedThisTurn();
+            events.add(new DuelEvent.Summoned(source.uid, controller, SummonType.SPECIAL));
             return true;
         }
 
@@ -5493,7 +5506,7 @@ public final class DuelEngine {
         @Override public boolean isTrapCardActivation(DuelEvent.ChainLinkAdded added) {
             CardInstance c = state.card(added.uid());
             EffectDefinition e = c == null ? null : effect(c, added.effectKey());
-            return e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isTrap();
+            return c != null && c.isTrapMonster() || e != null && e.type() == EffectType.CARD_ACTIVATION && c.data.isTrap();
         }
 
         @Override public void allowAttackAgain(CardInstance c) {
@@ -5582,10 +5595,17 @@ public final class DuelEngine {
         }
 
         @Override public boolean threatensMonsters(ChainLink link) {
+            if (link != null && threatensTrapMonster(link)) return true;
             if (link == null || link.effect().monsterThreat() == null) return false;
             List<CardInstance> targets = link.targetUids().stream().map(state::card).filter(java.util.Objects::nonNull).toList();
             ChainLink below = state.chain().links().stream().filter(l -> l.number() == link.number() - 1).findFirst().orElse(null);
             return link.effect().monsterThreat().test(new Ctx(link.source(), link.controller(), targets), below);
+        }
+
+        /** Un effet qui détruit des Pièges (Mystical Space Typhoon) détruirait aussi un Piège-Monstre, donc un monstre. */
+        private boolean threatensTrapMonster(ChainLink link) {
+            return state.monstersOnField().stream().anyMatch(m -> m.isTrapMonster() && threatensTrapsOf(link, m.controller())
+                    && (link.targetUids().isEmpty() || link.targetUids().contains(m.uid)));
         }
 
         @Override public boolean destroysSpellTrapsOf(ChainLink link) {
@@ -5959,14 +5979,14 @@ public final class DuelEngine {
         }
 
         @Override public void flipWithoutEffect(CardInstance c, BattlePosition pos) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || (!pos.isFaceUp() && (c.isToken() || faceDownForbidden()))) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || (!pos.isFaceUp() && (c.isToken() || c.isTrapMonster() || faceDownForbidden()))) return;
             BattlePosition old = c.position();
             c.setPosition(pos);
             events.add(new DuelEvent.PositionChanged(c.uid, pos, old));   // pas de queueFlipTriggers : l'effet FLIP ne s'active pas
         }
 
         @Override public void changePosition(CardInstance c, BattlePosition pos) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || shielded(c) || (!pos.isFaceUp() && (c.isToken() || faceDownForbidden()))) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || c.position() == pos || shielded(c) || (!pos.isFaceUp() && (c.isToken() || c.isTrapMonster() || faceDownForbidden()))) return;
             if (c.data.isMonster() && c.data.monster().isLink() && !pos.isAttack()) return;   // pas de position défense
             BattlePosition old = c.position();
             boolean flipped = !old.isFaceUp() && pos.isFaceUp();

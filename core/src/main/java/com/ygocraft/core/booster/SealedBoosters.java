@@ -110,7 +110,9 @@ public final class SealedBoosters {
             new Bundled("ygocraft:dl8_special", "Duelist League Series 8 participation card"),
             new Bundled("ygocraft:db2_special", "Dark Beginning 2"),
             new Bundled("ygocraft:tyl_special", "Make-A-Wish Foundation promotional card"),
-            new Bundled("ygocraft:wcs5_special", "Yu-Gi-Oh! World Championship 2005 prize cards"));
+            new Bundled("ygocraft:wcs5_special", "Yu-Gi-Oh! World Championship 2005 prize cards"),
+            new Bundled("ygocraft:sp1c_special", "Cybernetic Revolution Sneak Peek Participation Card"),
+            new Bundled("ygocraft:sdys_special", "Summoned Skull Sample promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

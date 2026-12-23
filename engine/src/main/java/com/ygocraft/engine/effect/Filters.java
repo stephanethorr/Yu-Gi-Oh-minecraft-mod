@@ -23,7 +23,7 @@ public final class Filters {
     }
 
     public static CardFilter spellTrapOnField() {
-        return (ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE;
+        return (ctx, c) -> c.zone() == ZoneType.SPELL_TRAP_ZONE || c.zone() == ZoneType.FIELD_ZONE || c.isTrapMonster();
     }
 
     /** Carte posée (identité cachée) OU face recto du bon type : sûr pour le ciblage. */

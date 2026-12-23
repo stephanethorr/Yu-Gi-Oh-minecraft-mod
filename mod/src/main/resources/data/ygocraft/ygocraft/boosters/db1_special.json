@@ -4,14 +4,14 @@
     "en": "Dark Beginning 1"
   },
   "category": "special",
-  "price": 130,
+  "price": 100,
   "sets": [
     "DB1"
   ],
   "rarity_table": "ygocraft:tcg_standard",
   "slots": [
     {
-      "count": 11,
+      "count": 8,
       "weights": {
         "common": 1
       }

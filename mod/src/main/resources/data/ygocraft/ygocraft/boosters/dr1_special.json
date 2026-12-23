@@ -4,14 +4,14 @@
     "en": "Dark Revelation Volume 1"
   },
   "category": "special",
-  "price": 130,
+  "price": 100,
   "sets": [
     "DR1"
   ],
   "rarity_table": "ygocraft:tcg_standard",
   "slots": [
     {
-      "count": 11,
+      "count": 8,
       "weights": {
         "common": 1
       }
