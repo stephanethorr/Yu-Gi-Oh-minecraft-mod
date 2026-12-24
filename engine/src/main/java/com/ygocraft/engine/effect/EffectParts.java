@@ -613,6 +613,8 @@ public final class EffectParts {
         OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE,
         /** les monstres concernés détruits au combat sont mélangés dans le Deck de leur propriétaire au lieu d'aller au Cimetière (Grave Protector) */
         BATTLE_VICTIMS_SHUFFLED_INTO_DECK,
+        /** les monstres adverses détruits au combat par les monstres concernés peuvent aller au-dessus du Deck de leur propriétaire (Storm Caller) */
+        BATTLE_VICTIMS_MAY_GO_TO_DECK_TOP,
         /** les effets activés depuis le Cimetière, ou qui ciblent une carte du Cimetière, sont annulés à leur résolution (The End of Anubis) ; filtre non utilisé */
         NEGATE_GRAVEYARD_EFFECTS,
         /** règle du monstre porteur : il compte comme 2 Sacrifices pour l'Invocation par Sacrifice d'un monstre concerné (filtre testé sur ce monstre) (Double Coston) */
