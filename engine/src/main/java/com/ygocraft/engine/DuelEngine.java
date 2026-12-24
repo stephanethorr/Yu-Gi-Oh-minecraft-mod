@@ -442,7 +442,7 @@ public final class DuelEngine {
         // tous les Sacrifices peuvent être dans des zones devenues inutilisables : il faut une zone après les Sacrifices
         if (ps.freeMonsterZone() < 0 && own.stream()
                 .noneMatch(t -> t.sequence() < PlayerState.MONSTER_ZONES && !ps.monsterZoneBlocked(t.sequence()))) return E_NO_ZONE;
-        return canPayHandTax(player) ? null : E_HAND_TAX;                       // Chain Energy
+        return canPayHandTax(player, c, !set) ? null : E_HAND_TAX;               // Chain Energy
     }
 
     private CardInstance tributeFree;                         // Mausoleum of the Emperor : pendant l'Invocation par son effet
@@ -509,7 +509,7 @@ public final class DuelEngine {
                 && !restricted(c, EffectParts.RestrictionKind.NORMAL_SUMMONED_WITHOUT_TRIBUTES)
                 && !ownRuleAllows(c, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, c) ? graveWaiver(c) : null;
         if (waiver != null) cardCounters.put(waiver.uid + ":" + WAIVER_USED, new int[]{waiver.incarnation(), 1});
-        payHandTax(player);
+        payHandTax(player, c, !set);
 
         if (discardsHand) for (CardInstance h : List.copyOf(ps.hand())) if (h != c) new Ctx(c, player, List.of()).paying().discard(h);
         for (int t : tributeUids) {
@@ -677,7 +677,7 @@ public final class DuelEngine {
         PlayerState ps = state.player(player);
         if (!(c.data.isSpell() && c.data.spellType() == SpellType.FIELD) && ps.freeSpellTrapZone() < 0) return E_NO_ZONE;
         if (spellTrapsLocked() || cannotSetSpellTraps(player)) return E_SPELL_TRAPS_LOCKED;   // Cold Wave, Searchlightman
-        if (!payHandTax(player)) return E_HAND_TAX;                          // Chain Energy
+        if (!payHandTax(player, c, false)) return E_HAND_TAX;                // Chain Energy
         Object[] lent = borrowedEntry(c);                                    // Graverobber
         if (c.data.isSpell() && c.data.spellType() == SpellType.FIELD) {
             if (ps.fieldZone() != null) moveCard(ps.fieldZone(), ZoneType.GRAVEYARD, -1);
@@ -878,7 +878,7 @@ public final class DuelEngine {
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
         if (!mats.isEmpty() && !proc.selectsMaterials() && !sends && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;
         if (proc.selectsMaterials() && state.player(player).freeMonsterZone() < 0) return E_NO_ZONE;
-        if (!fromDeck && !payHandTax(player)) return E_HAND_TAX;             // Chain Energy
+        if (!fromDeck && !payHandTax(player, m, true)) return E_HAND_TAX;             // Chain Energy
         if (!proc.selectsMaterials()) for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS)) {                 // Exodius
             Ctx paying = new Ctx(m, player, List.of()).paying();
@@ -958,7 +958,7 @@ public final class DuelEngine {
                 && options.stream().map(c -> c.data.name()).distinct().count() < proc.banishCount()) return E_MATERIALS;
         // (avec Spirit Elimination, les monstres bannis du Terrain libèrent leur zone)
         if (state.player(player).freeMonsterZone() < 0 && options.stream().noneMatch(c -> c.zone() == ZoneType.MONSTER_ZONE)) return E_NO_ZONE;
-        if (!canPayHandTax(player)) return E_HAND_TAX;
+        if (!canPayHandTax(player, m, true)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
@@ -1197,7 +1197,7 @@ public final class DuelEngine {
             }
             default -> { return false; }
         }
-        if (c.zone() == ZoneType.HAND && !canPayHandTax(player)) return false;          // Chain Energy
+        if (c.zone() == ZoneType.HAND && !canPayHandTax(player, c, false)) return false;  // Chain Energy
         Ctx ctx = new Ctx(c, player, List.of());
         return e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
     }
@@ -1279,7 +1279,7 @@ public final class DuelEngine {
         }
 
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
-        if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player);
+        if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player, c, false);
         int damageAfterUse = e.type() == EffectType.CARD_ACTIVATION ? takeBorrowed(c) : 0;       // Graverobber
         // 1) la carte va sur le terrain / se retourne (activation d'une Magie/Piège)
         if (e.type() == EffectType.CARD_ACTIVATION) {
@@ -1906,7 +1906,7 @@ public final class DuelEngine {
                 return E_BAD_SELECTION;
             }
             pendingBanishProcedureUid = -1;
-            payHandTax(player);
+            payHandTax(player, m, true);
             int materialLevels = uids.stream().map(state::card).filter(c -> c.data.isMonster() && c.data.monster().hasLevel())
                     .mapToInt(c -> c.data.monster().level()).sum();
             for (int uid : uids) {
@@ -3684,19 +3684,20 @@ public final class DuelEngine {
     /** Vérifications d'état permanentes (LP à 0, Équipements orphelins…). */
     /** Une restriction continue (carte source face recto sur le Terrain) s'applique-t-elle à ce monstre ? */
     /** Chain Energy : LP à payer par carte jouée depuis la main (somme des cartes face recto qui l'imposent). */
-    private int handTax() {
-        int tax = 0;
+    private int handTax(CardInstance c, boolean summon) {
+        // Queen of Thorns : 1000 LP par carte face recto pour Invoquer ce monstre depuis la main
+        int tax = summon && c.data.isMonster() ? 1000 * restrictions(c, EffectParts.RestrictionKind.HAND_SUMMON_COSTS_1000) : 0;
         for (CardInstance src : state.allCards())
             if (src.zone().isOnField() && src.isFaceUp())
                 if (!effectsNegated(src)) for (EffectDefinition e : effectsOf(src)) tax += e.handTax();
         return tax;
     }
 
-    private boolean canPayHandTax(int player) { int t = handTax(); return t == 0 || state.player(player).lifePoints() > t; }
+    private boolean canPayHandTax(int player, CardInstance c, boolean summon) { int t = handTax(c, summon); return t == 0 || state.player(player).lifePoints() > t; }
 
     /** Paie la taxe si possible. @return false (rien payé) si le joueur ne peut pas la payer */
-    private boolean payHandTax(int player) {
-        int t = handTax();
+    private boolean payHandTax(int player, CardInstance c, boolean summon) {
+        int t = handTax(c, summon);
         if (t == 0) return true;
         if (state.player(player).lifePoints() <= t) return false;
         changeLp(player, -t);
@@ -5137,6 +5138,8 @@ public final class DuelEngine {
             controlLinks.put(source.uid, new Object[]{monster, monster.incarnation(), was});
             return true;
         }
+
+        @Override public void releaseControlOf(CardInstance card) { releaseControl(card.uid); }
 
         @Override public boolean equipSwitchingControl(CardInstance card, CardInstance monster) {
             int seq = state.player(controller).freeSpellTrapZone(), was = monster.controller();
@@ -6732,8 +6735,8 @@ public final class DuelEngine {
             if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
             if (type == SummonType.FUSION && !darkFusion && com.ygocraft.engine.summon.MaterialRules.darkOnly(monster.data)) return false;
-            if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller)) return false;  // Chain Energy (Rituel depuis la main)
-            if (monster.zone() == ZoneType.HAND) payHandTax(controller);
+            if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller, monster, true)) return false;  // Chain Energy (Rituel depuis la main)
+            if (monster.zone() == ZoneType.HAND) payHandTax(controller, monster, true);
             PlayerState ps = state.player(controller);
             boolean fromExtra = monster.zone() == ZoneType.EXTRA_DECK;
             boolean freesZone = materials.stream().anyMatch(m -> m.zone() == ZoneType.MONSTER_ZONE && m.controller() == controller);
@@ -6781,6 +6784,7 @@ public final class DuelEngine {
             // Extra Deck, Rituel ou « Cannot be Normal Summoned » : doit d'abord avoir été Invoqué correctement
             boolean needsProcedure = c.data.isExtraDeck() || (c.data.isMonster() && (c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL
                     || cannotNormalSummon(c.data) && !hasOwnRule(c, EffectParts.RestrictionKind.FREELY_SPECIAL_SUMMONABLE)));
+            if (c.zone() == ZoneType.HAND && !canPayHandTax(c.controller(), c, true)) return false;   // Chain Energy, Queen of Thorns
             if (source != c && source.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.NOT_SPECIAL_SUMMONED_BY_MONSTER_EFFECTS)) return false;
             if (c.data.isMonster() && uniqueCopyControlled(c, controller)) return false;           // Gravekeeper's Chief
             if (c.zone() == ZoneType.DECK && ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)) return false;    // Deck Lockdown
@@ -6878,7 +6882,7 @@ public final class DuelEngine {
                         : dragons.contains(preparedTribute) ? preparedTribute : dragons.getFirst();
                 tribute(fodder);
             }
-            if (c.zone() == ZoneType.HAND && !payHandTax(c.controller())) return false;            // Chain Energy
+            if (c.zone() == ZoneType.HAND && !payHandTax(c.controller(), c, true)) return false;            // Chain Energy
             int zone = state.player(ctrl).freeMonsterZone();
             if (zone < 0 || (!pos.isFaceUp() && noFaceDown())) return false;        // Light of Intervention
             moveCard(c, ZoneType.MONSTER_ZONE, zone, ctrl);

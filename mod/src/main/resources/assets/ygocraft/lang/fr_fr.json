@@ -1099,5 +1099,11 @@
   "ygocraft.ui.action.activate.shatter": "Briser",
   "ygocraft.ui.action.activate.kunai_stop": "Défense",
   "ygocraft.ui.action.activate.kunai_equip": "Équiper",
-  "ygocraft.ui.action.activate.kunai_both": "Les deux"
+  "ygocraft.ui.action.activate.kunai_both": "Les deux",
+  "ygocraft.ui.action.activate.bg_harvest": "Récolter",
+  "ygocraft.ui.action.activate.fert_revive": "Ranimer Plante",
+  "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
+  "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
+  "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
 }
