@@ -152,16 +152,11 @@ class SpecialSetsTest {
         assertTrue(retired > 0 && kept > 0);
     }
 
-    /** Produits importés dont les scripts sont en cours (verrouillés en jeu par SetCompleteness) ; à vider en fin de lot. */
-    private static final Set<String> IN_PROGRESS = Set.of("CSOC", "SDZW", "CSOCSP", "CT5B", "YG02", "J612", "DLG1", "GX06",
-            "YAP1", "J701", "CP08", "JUMP09", "DP08", "CRMSSP", "J703");
-
     /** Chaque produit spécial fourni : cartes identiques à celles des extensions, scripts complets, produit ouvrable. */
     @Test
     void everyShippedSpecialProductIsCompleteAndOpens() throws Exception {
         InMemoryCardCatalog catalog = RealDuel.catalog();
         Map<String, Integer> missing = SetCompleteness.missingScripts(catalog, RealDuel.scripts()::has);
-        missing.keySet().removeAll(IN_PROGRESS);
         assertTrue(missing.isEmpty(), "cartes sans script : " + missing);
         BoosterOpener opener = new BoosterOpener(catalog, UnlockPolicy.everythingUnlocked(), ShopTest.rarities());
         List<String> problems = new ArrayList<>();
