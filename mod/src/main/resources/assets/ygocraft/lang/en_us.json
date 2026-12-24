@@ -1099,5 +1099,14 @@
   "ygocraft.ui.action.activate.shatter": "Shatter",
   "ygocraft.ui.action.activate.kunai_stop": "Defense",
   "ygocraft.ui.action.activate.kunai_equip": "Equip",
-  "ygocraft.ui.action.activate.kunai_both": "Both"
+  "ygocraft.ui.action.activate.kunai_both": "Both",
+  "ygocraft.ui.action.activate.bg_harvest": "Harvest",
+  "ygocraft.ui.action.activate.fert_revive": "Revive Plant",
+  "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
+  "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
+  "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.ui.action.activate.tempest_feed": "Feed counters",
+  "ygocraft.ui.action.activate.tempest_burst": "Burst",
+  "ygocraft.select.spell_counter": "Choose the monster that gets a Spell Counter"
 }

@@ -91,4 +91,7 @@ public final class LodtScripts {
         r.register(s);
         SCRIPTED.add(s.cardId());
     }
+
+    /** Lancer de pièce d'un « Arcana Force » hors LODT (Light Barrier compris). */
+    public static boolean arcanaHeads(com.ygocraft.engine.effect.EffectContext ctx) { return LodtScriptsA.heads(ctx); }
 }

@@ -145,6 +145,9 @@ public interface EffectContext {
     List<CardInstance> fusionMaterialsOf(CardInstance fusion);
     /** Prend le contrôle de {@code monster} tant que la carte source est sur le Terrain. */
     boolean takeControlWhileOnField(CardInstance monster);
+
+    /** Rend tout de suite le monstre pris par {@code card} avec {@link #takeControlWhileOnField} (Mark of the Rose). */
+    void releaseControlOf(CardInstance card);
     /** Équipe {@code card} (depuis n'importe quelle zone, sans être une Magie d'Équipement) et fait changer {@code monster} de camp tant qu'elle reste là (The Mask of Remnants). */
     boolean equipSwitchingControl(CardInstance card, CardInstance monster);
     /** Prend le contrôle de {@code monster} tant que la carte source est face recto sur le Terrain (Charmers). */
@@ -345,6 +348,12 @@ public interface EffectContext {
 
     /** Jusqu'à la End Phase, {@code c} prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther). */
     void copyUntilEndPhase(CardInstance c, CardInstance of);
+
+    /** « until the End Phase it also gains that card's effects » : s'ajoutent aux siens (nom et stats inchangés). */
+    void gainEffectsThisTurn(CardInstance c, long cardId);
+
+    /** « its effects are negated » : tant que ce monstre reste sur le Terrain. */
+    void negateEffects(CardInstance c);
 
     /** Le joueur saute son prochain tour (Gamble) : l'adversaire joue deux tours de suite. */
     void skipNextTurn(int player);
@@ -589,6 +598,15 @@ public interface EffectContext {
      * Prend le contrôle d'un monstre pour {@link #controller()} : {@code until} = {@link Until#END_OF_TURN} pour « jusqu'à
      * la End Phase » (il revient à la fin du tour), {@code null} = définitivement. false si aucune zone libre.
      */
+    /** « Switch control of both those targets » : échange direct (marche Terrains pleins). */
+    boolean swapControl(CardInstance a, CardInstance b);
+
+    /** Ce joueur a déclaré au moins une attaque ce tour (Poison Chain). */
+    boolean hasAttackedThisTurn(int player);
+
+    /** Bonus gagné par {@code c} tant que la source de l'effet reste face recto sur le Terrain (Iron Chain Coil). */
+    void boostWhileSourceFaceUp(CardInstance c, int atk, int def);
+
     boolean takeControl(CardInstance c, Until until);
 
     /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */

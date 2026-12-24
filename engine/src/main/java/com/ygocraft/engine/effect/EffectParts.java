@@ -479,6 +479,8 @@ public final class EffectParts {
         NORMAL_OR_FLIP_SUMMON_REQUIRES,
         /** règle de la carte elle-même : tant qu'elle est face recto sur le Terrain, son contrôle ne peut pas changer (Blindly Loyal Goblin) */
         CONTROL_LOCKED,
+        /** chaque joueur paie 1000 LP pour Invoquer (Normalement ou Spécialement) depuis sa main un monstre concerné (Queen of Thorns) */
+        HAND_SUMMON_COSTS_1000,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
         CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD,
         /** règle de la carte : pas d'Invocation Spéciale depuis le Cimetière le tour où elle y est envoyée (Disk Commander) */
@@ -613,6 +615,8 @@ public final class EffectParts {
         OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE,
         /** les monstres concernés détruits au combat sont mélangés dans le Deck de leur propriétaire au lieu d'aller au Cimetière (Grave Protector) */
         BATTLE_VICTIMS_SHUFFLED_INTO_DECK,
+        /** les monstres adverses détruits au combat par les monstres concernés peuvent aller au-dessus du Deck de leur propriétaire (Storm Caller) */
+        BATTLE_VICTIMS_MAY_GO_TO_DECK_TOP,
         /** les effets activés depuis le Cimetière, ou qui ciblent une carte du Cimetière, sont annulés à leur résolution (The End of Anubis) ; filtre non utilisé */
         NEGATE_GRAVEYARD_EFFECTS,
         /** règle du monstre porteur : il compte comme 2 Sacrifices pour l'Invocation par Sacrifice d'un monstre concerné (filtre testé sur ce monstre) (Double Coston) */
@@ -796,7 +800,13 @@ public final class EffectParts {
         /** les attaquants concernés ne peuvent attaquer qu'un monstre {@link #LURE}, s'il y en a un (Terra Firma Gravity) */
         LURED,
         /** règle propre : la procédure bannit TOUS les monstres acceptés de son Terrain ET de son Cimetière (Evil Dragon Ananta) */
-        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD
+        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD,
+        /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
+        UNIQUE_ON_FIELD,
+        /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
+        NO_SEARCH,
+        /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
+        OPPONENT_TAKES_NO_DAMAGE_FROM
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
