@@ -765,6 +765,28 @@ class RgbtFTest {
         assertEquals(8000 - 800, d.lp(1));
     }
 
+    @Test
+    void urbellumNeedsOneTunerAndNonTuners() {
+        RealDuel d = main();
+        CardInstance u = extra(d, "X-Saber Urbellum");                       // Niveau 7
+        CardInstance tuner = d.monster("X-Saber Airbellum", 0), four = d.monster("Beaver Warrior", 0);
+        CardInstance other = d.monster("X-Saber Galahad", 0);
+        assertFalse(procedure(d, u, four, other), "aucun Syntoniseur");
+        assertTrue(procedure(d, u, tuner, four), "3 + 4");
+    }
+
+    @Test
+    void catastorIgnoresAFaceDownMonster() {
+        RealDuel d = new RealDuel();
+        CardInstance c = d.monster("Ally of Justice Catastor", 0);
+        CardInstance wall = d.monster("Labyrinth Wall", 1, BattlePosition.FACE_DOWN_DEFENSE);   // TERRE, DEF 3000
+        d.toBattle(3);
+        attack(d, c, wall);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, wall));
+        assertEquals(8000 - 800, d.lp(0));
+    }
+
     // ------------------------------------------------------------------ fuzz
 
     private static final String[] CARDS = {"Infernity Dwarf", "Infernity Guardian", "Supersonic Skull Flame", "Skull Flame", "Burning Skull Head",
