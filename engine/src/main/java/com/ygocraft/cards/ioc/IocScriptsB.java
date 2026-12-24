@@ -143,7 +143,7 @@ public final class IocScriptsB {
     }
 
     private static boolean umiFaceUp(EffectContext ctx) {
-        return ctx.state().allCards().stream().anyMatch(c -> c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp() && c.data.name().equals("Umi"));
+        return ctx.state().allCards().stream().anyMatch(c -> c.zone().isOnField() && c.isFaceUp() && com.ygocraft.engine.effect.Filters.nameOf(c).equals("Umi"));
     }
 
     private static void add(CardScriptRegistry r, SimpleScript s) {

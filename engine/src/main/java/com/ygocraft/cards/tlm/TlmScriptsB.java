@@ -37,7 +37,7 @@ public final class TlmScriptsB {
     private static boolean faceUpOf(EffectContext ctx, CardInstance c, Attribute a) { return c.isFaceUp() && ctx.hasAttribute(c, a); }
 
     /** « FLIP: Target 1 face-up [a] monster your opponent controls; take control of that target while this card is face-up on the field. » */
-    private static EffectDefinition charmer(Attribute a) {
+    public static EffectDefinition charmer(Attribute a) {
         return EffectDefinition.builder("flip", EffectType.FLIP)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByOpponent()).and(Filters.controlCanChange())
                         .and((ctx, c) -> ctx.hasAttribute(c, a))))

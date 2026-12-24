@@ -1210,5 +1210,19 @@
   "ygocraft.ui.action.activate.level": "Copy Level",
   "ygocraft.ui.action.activate.block": "Block",
   "ygocraft.ui.action.activate.grave_boost": "Banish: +800",
-  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s"
+  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s",
+  "ygocraft.select.boost_thunder": "Choose the Thunder monster that gains 1000 ATK",
+  "ygocraft.ui.action.activate.lair": "Lair",
+  "ygocraft.ui.action.activate.sink": "Sink",
+  "ygocraft.ui.action.activate.breed": "Call Dragon",
+  "ygocraft.ui.action.activate.dogra": "Send Extra",
+  "ygocraft.ui.action.activate.tide": "Wash Away",
+  "ygocraft.ui.action.activate.grave_spore": "Revive",
+  "ygocraft.ui.action.activate.sniff": "Sniff Out",
+  "ygocraft.ui.action.activate.discharge": "+1000 ATK",
+  "ygocraft.ui.action.activate.spit": "500 damage",
+  "ygocraft.ui.action.activate.suck": "Suck Up",
+  "ygocraft.ui.action.activate.eject": "Bounce",
+  "ygocraft.ui.action.activate.double": "Double ATK",
+  "ygocraft.ui.action.activate.direct": "Direct attack"
 }
