@@ -2185,8 +2185,14 @@ public final class DuelEngine {
     }
 
     private boolean hasOwnRule(CardInstance c, EffectParts.RestrictionKind kind) {
+        if (!mayDeclare(c, kind)) return false;
         for (EffectDefinition e : effectsOf(c)) if (e.restriction() != null && e.restriction().kind() == kind) return true;
         return false;
+    }
+
+    /** Tri rapide avant {@link #effectsOf} : faux = aucun effet de cette carte ne peut porter la règle. */
+    private boolean mayDeclare(CardInstance c, EffectParts.RestrictionKind kind) {
+        return scripts.declares(c.data.id(), kind) || gainedEffects.containsKey(c.uid);
     }
 
     private String select(int player, List<Integer> uids) {
@@ -4422,7 +4428,7 @@ public final class DuelEngine {
                     && ((EffectParts.CardFilter) f[2]).test(new Ctx((CardInstance) f[3], (int) f[4], List.of()), target)
                     && !ignoresTrapRule((CardInstance) f[3], target, kind) && !ignoresSpellRule((CardInstance) f[3], (int) f[4], target, kind)) n++;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != kind || effectsNegated(src)) continue;   // (annulation coûteuse : lue en dernier)
                 if (src.data.isTrap() && !PLAYER_PROTECTIONS.contains(kind) && ignoresTraps(target)) continue;     // Wildheart
@@ -4757,9 +4763,10 @@ public final class DuelEngine {
         if (checkingGemini) return false;                            // pendant qu'on demande si Raptinus est annulé
         checkingGemini = true;
         try {
-            return state.monstersOnField().stream().anyMatch(o -> o.isFaceUp()
-                    && scripts.effectsOf(o.data.id()).stream().anyMatch(e -> e.restriction() != null
-                    && e.restriction().kind() == EffectParts.RestrictionKind.GEMINI_MONSTERS_HAVE_EFFECTS) && !effectsNegated(o));
+            for (CardInstance o : state.monstersOnField())
+                if (o.isFaceUp() && scripts.declares(o.data.id(), EffectParts.RestrictionKind.GEMINI_MONSTERS_HAVE_EFFECTS)
+                        && !effectsNegated(o)) return true;
+            return false;
         } finally {
             checkingGemini = false;
         }
@@ -5146,7 +5153,7 @@ public final class DuelEngine {
     /** Piège face recto avec cette règle (Imperial Order…), et lui-même non annulé (Jinzo, Metal Detector). */
     private boolean trapRuleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap()) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || !src.data.isTrap() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src))       // trapsNegated (coûteux) seulement si la règle correspond
                 if (e.restriction() != null && e.restriction().kind() == kind && !trapsNegated(src)) return true;
         }

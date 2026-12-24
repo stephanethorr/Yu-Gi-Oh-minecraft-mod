@@ -174,7 +174,7 @@ public final class FusionScripts {
                 .resolve(ctx -> ctx.destroyedByBattleThisTurn(ctx.source()).stream()
                         .map(c -> ctx.state().card(c.uid)).filter(c -> c != null && c.zone() == ZoneType.GRAVEYARD)
                         .reduce((a, b) -> b)                                    // le dernier détruit
-                        .ifPresent(c -> ctx.inflictDamage(ctx.opponent(), Math.max(0, c.data.monster().atk())))).build();
+                        .ifPresent(c -> ctx.inflictDamage(ctx.opponent(), ctx.originalAtk(c)))).build();   // un Piège-Monstre au Cimetière n'a pas d'ATK
     }
 
     static void registerSummonRules(CardScriptRegistry r) {

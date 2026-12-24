@@ -15,5 +15,13 @@ configure([project(':engine'), project(':core'), project(':tools')]) {
     }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
     // une JVM de test par cœur : les fuzz rendaient la CI très longue quand les classes passaient une par une
-    test { useJUnitPlatform(); maxParallelForks = Runtime.runtime.availableProcessors() }
+    test {
+        useJUnitPlatform()
+        maxParallelForks = Runtime.runtime.availableProcessors()
+        // classes de plus de 60 s : pour comparer la CI classe par classe (la durée d'un run entier varie du simple au double)
+        afterSuite { desc, result ->
+            if (desc.className && !desc.parent?.className && result.endTime - result.startTime > 60000)
+                println "LENT ${(result.endTime - result.startTime).intdiv(1000)} s ${desc.className}"
+        }
+    }
 }

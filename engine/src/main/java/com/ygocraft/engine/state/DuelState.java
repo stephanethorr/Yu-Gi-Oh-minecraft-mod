@@ -58,7 +58,12 @@ public final class DuelState {
     public int winner() { return winner; }
     public String endReason() { return endReason; }
     public boolean isOver() { return winner >= 0; }
-    public List<CardInstance> allCards() { return List.copyOf(byUid.values()); }
+    private List<CardInstance> all;   // copie réutilisée tant qu'aucune carte n'apparaît ni ne disparaît (25 % du temps des fuzz)
+    public List<CardInstance> allCards() {
+        List<CardInstance> a = all;
+        if (a == null) all = a = List.copyOf(byUid.values());
+        return a;
+    }
 
     public List<CardInstance> monstersOnField() {
         List<CardInstance> out = new ArrayList<>(players[0].monsters());
@@ -76,6 +81,7 @@ public final class DuelState {
         CardInstance c = new CardInstance(nextUid++, data, owner, zone);
         c.seat = seat;
         byUid.put(c.uid, c);
+        all = null;
         PlayerState p = players[owner];
         List<CardInstance> list = p.listFor(zone, seat);
         if (list == null) throw new IllegalArgumentException("createCard only in list zones");
@@ -118,9 +124,11 @@ public final class DuelState {
             requireFree(players[c.controller()].monsterZones, seq)[seq] = c;
             c.place(ZoneType.MONSTER_ZONE, c.controller(), seq);
             byUid.remove(c.uid);
+            all = null;
             renamed.put(c.uid, c);
             c.uid = nextUid++;
             byUid.put(c.uid, c);
+            all = null;
         });
     }
 
@@ -141,6 +149,7 @@ public final class DuelState {
         c.markToken();
         requireFree(players[player].monsterZones, sequence)[sequence] = c;
         byUid.put(c.uid, c);
+        all = null;
         c.place(ZoneType.MONSTER_ZONE, player, sequence);
         return c;
     }
@@ -149,17 +158,20 @@ public final class DuelState {
         detach(c);
         if (c.isToken() && to != ZoneType.MONSTER_ZONE) {     // un Jeton qui quitte le Terrain cesse d'exister
             byUid.remove(c.uid);
+            all = null;
             renamed.put(c.uid, c);
             c.place(ZoneType.BANISHED, c.owner, -1);
             return c;
         }
         if (to == ZoneType.DECK) {
             byUid.remove(c.uid);
+            all = null;
             c.place(ZoneType.DECK, home, -1);                 // l'ancien exemplaire n'est plus sur le Terrain
             int seat = c.seat;
             c = new CardInstance(nextUid++, c.printed(), c.owner, ZoneType.DECK);
             c.seat = seat;
             byUid.put(c.uid, c);
+            all = null;
         }
         PlayerState dest = players[to.isOnField() ? controller : home];      // hors terrain → chez le propriétaire (sauf prêt)
         switch (to) {
