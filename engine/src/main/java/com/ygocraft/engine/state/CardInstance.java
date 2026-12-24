@@ -31,6 +31,7 @@ public final class CardInstance {
     private int turnPlaced = -1;
     private boolean summonedThisTurn;
     private boolean positionChangedThisTurn;
+    private boolean turnedToDefense;
     private int attacksThisTurn;
     private int atkModifier;
     private int defModifier;
@@ -82,6 +83,8 @@ public final class CardInstance {
     public boolean summonedThisTurn() { return summonedThisTurn; }
     public boolean positionChangedThisTurn() { return positionChangedThisTurn; }
     public int attacksThisTurn() { return attacksThisTurn; }
+    /** Passé d'Attaque face recto en Défense face recto pendant ce tour (Prevention Star). */
+    public boolean turnedToDefenseThisTurn() { return turnedToDefense; }
     public Integer equippedToUid() { return equippedToUid; }
     public boolean properlySummoned() { return properlySummoned; }
     /**
@@ -104,7 +107,7 @@ public final class CardInstance {
     public int currentAtk() { return Math.max(0, originalAtk() + atkModifier); }
 
     /** ATK d'origine : l'ATK imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
-    public int originalAtk() { return originalAtk.isEmpty() ? Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
+    public int originalAtk() { return originalAtk.isEmpty() ? data.monster() == null ? 0 : Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
 
     public int atkModifier() { return atkModifier; }
     public int defModifier() { return defModifier; }
@@ -114,7 +117,7 @@ public final class CardInstance {
     public int currentDef() { return Math.max(0, originalDef() + defModifier); }
 
     /** DEF d'origine : la DEF imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
-    public int originalDef() { return originalDef.isEmpty() ? Math.max(0, data.monster().def()) : originalDef.getLast()[0]; }
+    public int originalDef() { return originalDef.isEmpty() ? data.monster() == null ? 0 : Math.max(0, data.monster().def()) : originalDef.getLast()[0]; }
 
     private String nameOverride;
     /** Nom donné par un effet jusqu'à la fin du tour (Elemental HERO Prisma), ou null. */
@@ -131,6 +134,7 @@ public final class CardInstance {
             nameOverride = null;
             endCopy();
         }
+        if (position == BattlePosition.FACE_UP_ATTACK && p == BattlePosition.FACE_UP_DEFENSE) turnedToDefense = true;
         this.position = p;
     }
     /** Déguise la carte en monstre ; elle reprend sa vraie nature dès qu'elle quitte la zone Monstre. */
@@ -164,7 +168,7 @@ public final class CardInstance {
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;
-        if (leavingField) resetOnLeaveField();
+        if (leavingField) { resetOnLeaveField(); turnedToDefense = false; }
         // Cimetière et bannies : face recto, d'où que vienne la carte (main, Deck…) ; un effet qui bannit face verso
         // appelle setFaceUp(false) ensuite
         if (zone == ZoneType.GRAVEYARD || zone == ZoneType.BANISHED) faceUp = true;
@@ -176,6 +180,7 @@ public final class CardInstance {
     void resetTurnFlags() {
         summonedThisTurn = false;
         positionChangedThisTurn = false;
+        turnedToDefense = false;
         attacksThisTurn = 0;
     }
 

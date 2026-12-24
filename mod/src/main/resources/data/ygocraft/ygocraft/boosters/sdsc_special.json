@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Spellcaster's Command Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDSC"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 40732515,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDSC.jpg"
+}

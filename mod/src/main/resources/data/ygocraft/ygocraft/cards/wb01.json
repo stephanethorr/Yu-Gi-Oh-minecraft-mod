@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "WB01",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 63804806,
+      "set_number": "WB01-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Supersonic Skull Flame",
+        "fr": "Cavalier Crâne Infernal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "zombie",
+      "level": 10,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card can only be Special Summoned by removing from play 1 \"Skull Flame\" from your Graveyard. Once per turn, you can inflict 400 damage to your opponent for each \"Burning Skull Head\" in your Graveyard. When this card is sent from the field to the Graveyard, you can Special Summon 1 \"Skull Flame\" from your Graveyard.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut être Invoquée Spécialement qu'en retirant du jeu 1 \"Crâne Infernal\" depuis votre Cimetière. Une fois par tour, vous pouvez infliger 400 points de dommages à votre adversaire pour chaque \"Crâne Ardent\" dans votre Cimetière. Lorsque cette carte est envoyée du Terrain au Cimetière, vous pouvez Invoquer Spécialement 1 \"Crâne Infernal\" depuis votre Cimetière."
+      },
+      "image": {
+        "id": 63804806
+      }
+    },
+    {
+      "id": 99899504,
+      "set_number": "WB01-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Skull Flame",
+        "fr": "Crâne Infernal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "zombie",
+      "level": 8,
+      "atk": 2600,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn, you can Special Summon 1 \"Burning Skull Head\" from your hand. You cannot conduct your Battle Phase the turn you activate this effect. You can add 1 \"Burning Skull Head\" from your Graveyard to your hand instead of conducting a normal draw in your Draw Phase.",
+        "fr": "Une fois par tour, vous pouvez Invoquer Spécialement 1 \"Crâne Ardent\" depuis votre main. Vous ne pouvez pas conduire votre Battle Phase le tour où vous activez cet effet. Vous pouvez ajouter 1 \"Crâne Ardent\" depuis votre Cimetière à votre main au lieu de mener une pioche normale durant votre Draw Phase."
+      },
+      "image": {
+        "id": 99899504
+      }
+    },
+    {
+      "id": 26293219,
+      "set_number": "WB01-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Burning Skull Head",
+        "fr": "Crâne Ardent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1000,
+      "def": 800,
+      "text": {
+        "en": "When this card is Special Summoned from your hand, inflict 1000 damage to your opponent. You can remove from play this face-up card you control to return 1 removed from play \"Skull Flame\" to its owner's Graveyard.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement depuis votre main, infligez 1000 points de dommages à votre adversaire. Vous pouvez retirer du jeu cette carte face recto que vous contrôlez pour renvoyer 1 \"Crâne Infernal\" retiré du jeu au Cimetière de son propriétaire."
+      },
+      "image": {
+        "id": 26293219
+      }
+    }
+  ]
+}

@@ -991,6 +991,12 @@ public final class DuelScreen extends Screen {
             acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
         if (myOpenTurn && phase.startsWith("MAIN") && maySynchro(v, me))
             acts.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
+        if (myOpenTurn && phase.startsWith("MAIN")) for (CardView g : v.cards()) {      // Endymion depuis le Cimetière
+            CardInfo known = g.hidden() || g.zone() != ZoneType.GRAVEYARD || g.controller() != me ? null : info(g.cardId());
+            if (known != null && ClientCardData.graveProcedure(g.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
+                    Component.translatable("ygocraft.ui.action.summon_from_gy", known.name()),
+                    () -> send(new Action.ProcedureSummon(g.uid(), List.of(), Action.ANY_ZONE))));
+        }
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
             CardInfo known = spell == null || spell.hidden() || spell.zone() != ZoneType.GRAVEYARD ? null : info(spell.cardId());
@@ -1436,7 +1442,8 @@ public final class DuelScreen extends Screen {
         boolean theirs = card != null && ClientCardData.opponentFieldProcedure(card.cardId());
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && (c.controller() == me) != theirs) mine.add(c.uid());
+            if (c.zone() == ZoneType.MONSTER_ZONE && ((c.controller() == me) != theirs
+                    || card != null && ClientCardData.removesACounters(card.cardId()))) mine.add(c.uid());
         // sans Sacrifice (Toon Mermaid sans monstre, The Fiend Megacyber, bannissement du Cimetière) : demande directe, le
         // serveur vérifie la procédure et demande lui-même les cartes à bannir
         if (mine.isEmpty() || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || !theirs && ClientCardData.selfSpecialFromHand(card.cardId()) && !ClientCardData.picksTributes(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }

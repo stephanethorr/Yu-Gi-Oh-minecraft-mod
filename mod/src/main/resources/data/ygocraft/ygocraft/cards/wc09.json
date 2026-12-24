@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "WC09",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 99177923,
+      "set_number": "WC09-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Infernity Archfiend",
+        "fr": "Archdémon Enfernité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When you draw this card, if you have no other cards in your hand: You can reveal this card; Special Summon this card from your hand. When this card is Special Summoned: You can add 1 \"Infernity\" card from your Deck to your hand. You must have no cards in your hand to activate and to resolve this effect.",
+        "fr": "Lorsque vous piochez cette carte, si vous n'avez aucune autre carte dans votre main : vous pouvez révéler cette carte ; Invoquez Spécialement cette carte depuis votre main. Lorsque cette carte est Invoquée Spécialement : vous pouvez ajouter 1 carte \"Enfernité\" depuis votre Deck à votre main. Vous ne devez avoir aucune carte dans votre main pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 99177923
+      }
+    }
+  ]
+}

@@ -213,6 +213,16 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             return this;
         }
 
+        /** Comme {@link #attackTribute()}, parmi les monstres du filtre (Hydra Viper : un monstre Aqua). */
+        public Builder attackTribute(EffectParts.CardFilter filter) {
+            java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> others = ctx ->
+                    ctx.state().player(ctx.controller()).monsters().stream()
+                            .filter(m -> m != ctx.source() && ctx.canBeTributed(m) && filter.test(ctx, m)).toList();
+            this.attackCost = new EffectParts.AttackCost(ctx -> ctx.tributesAllowed() && !others.apply(ctx).isEmpty(),
+                    ctx -> ctx.tribute(ctx.target(0)), others);
+            return this;
+        }
+
         /** « Cannot be Normal Summoned/Set » ; Invocation Spéciale depuis la main par sacrifice si {@code materials} != null. */
         public Builder summonProcedure(java.util.function.BiPredicate<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> materials) {
             this.summonProcedure = new EffectParts.SummonProcedure(materials); return this;
@@ -252,6 +262,13 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         }
         public Builder sendingEachProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.sendingEach(filters); return this;
+        }
+        /** Comme {@link #sendingEachProcedure}, mais le monstre reste Invocable Normalement (Hardened Armed Dragon). */
+        public Builder alsoSendingProcedure(EffectParts.CardFilter... filters) {
+            var p = EffectParts.SummonProcedure.sendingEach(filters);
+            this.summonProcedure = new EffectParts.SummonProcedure(p.materials(), true, p.banishCount(), p.banishFilter(), false, false,
+                    p.banishEach(), false, true, false);
+            return this;
         }
         /** Comme {@link #handSpecialSummon} sans matériel, mais toujours en Attaque face recto (Ancient Gear). */
         public Builder handSpecialSummonInAttack(EffectParts.Condition condition) {

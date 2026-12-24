@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "5DS2",
+  "name": {
+    "en": "Starter Deck: Yu-Gi-Oh! 5D's 2009"
+  },
+  "release_date": "2009-06-09",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 43,
+  "cards": "ygocraft:cards/5ds2.json",
+  "boosters": [
+    "ygocraft:5ds2_special"
+  ],
+  "cover_card": 2322421
+}

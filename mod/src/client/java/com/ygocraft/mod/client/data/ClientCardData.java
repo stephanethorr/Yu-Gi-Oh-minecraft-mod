@@ -143,16 +143,28 @@ public final class ClientCardData {
                 || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending"));   // Uria, Neo Bubbleman
     }
 
+    /** « Remove 2 A-Counters from anywhere on the field … » (Alien Overlord) : les monstres se choisissent des deux côtés. */
+    public static synchronized boolean removesACounters(long id) {
+        return englishText(id).contains("remove 2 A-Counters from anywhere on the field to Special Summon");
+    }
+
     /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */
     public static synchronized boolean selfSpecialFromHand(long id) {
         String en = englishText(id);
         return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
+                || graveProcedure(id)
                 || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
                 || en.contains("Special Summon this card from your hand by removing from play")   // Izanagi
                 || en.contains("Normal Summoned a monster this turn, you can Special Summon this card")   // Turbo Booster
                 || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
+                || en.contains("to Special Summon this card from your hand.") && (en.contains("\"Eva Token\"") || removesACounters(id))
                 || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
+    }
+
+    /** Endymion : la procédure de la main vaut aussi depuis le Cimetière. */
+    public static synchronized boolean graveProcedure(long id) {
+        return englishText(id).contains("You can Special Summon this card (from your hand or GY) by removing");
     }
 
     /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
@@ -332,6 +344,7 @@ public final class ClientCardData {
         token(38041941L, "Seed Token", "Jeton Graine", "EARTH", "plant", 1, 0, 0);
         token(74440056L, "Needle Token", "Jeton Aiguille", "EARTH", "plant", 1, 500, 500);
         token(29843092L, "Ojama Token", "Jeton Ojama", "LIGHT", "beast", 2, 0, 1000);
+        token(51987572L, "Rockstone Token", "Jeton Guerrier de Pierre", "EARTH", "rock", 1, 0, 0);
         token(73915052L, "Sheep Token", "Jeton Mouton", "EARTH", "beast", 1, 0, 0);
         token(48115278L, "Block Token", "Jeton Bloc", "EARTH", "rock", 4, 1000, 1500);
         token(56597273L, "Cloudian Token", "Jeton Nubien", "WATER", "fairy", 1, 0, 0);
@@ -353,9 +366,12 @@ public final class ClientCardData {
         token(60406592L, "Sinister Seed Token", "Jeton Graine Sinistre", "DARK", "plant", 1, 100, 100);
         token(75524093L, "Evil Token", "Jeton Maléfique", "DARK", "fiend", 7, 2500, 2500);
         token(46173680L, "Doomsday Token", "Jeton Apocalypse", "DARK", "fiend", 1, 0, 0);
+        token(64382840L, "Eva Token", "Jeton Eva", "DARK", "fiend", 2, 500, 500);
         token(93912846L, "Gift Fiend Token", "Jeton Cadeau Démoniaque", "DARK", "fiend", 3, 1500, 1500);
         token(82994510L, "Horseytail Token", "Jeton Prêle des Champs", "WIND", "plant", 1, 0, 0);
         token(71645243L, "Rose Token", "Jeton Rose", "DARK", "plant", 2, 800, 800);
+        token(40703223L, "Kuriboh Token", "Jeton Kuriboh", "DARK", "fiend", 1, 300, 200);
+        token(42956964L, "Nightmare Archfiend Token", "Jeton Archdémon du Cauchemar", "DARK", "fiend", 6, 2000, 2000);
         token(28062326L, "Plant Token", "Jeton Plante", "EARTH", "plant", 1, 800, 500);
     }
 

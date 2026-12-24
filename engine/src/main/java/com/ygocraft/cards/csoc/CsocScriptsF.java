@@ -218,7 +218,7 @@ final class CsocScriptsF {
                 .chosenAfterCost();
         add(r, 68722455L, on("bounce", TRIGGER).optional().threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when(CsocScripts::normalSummonedSelf)
-                .cost(Cost.chooseUpTo("ygocraft.select.send_cost", ctx -> List.copyOf(me(ctx).hand()), 20, (ctx, chosen) -> {
+                .cost(Cost.chooseUpTo("ygocraft.select.send_cost", ctx -> List.copyOf(me(ctx).hand()), ctx -> bounce.candidates(ctx).size(), (ctx, chosen) -> {
                     chosen.forEach(ctx::sendToGraveyard);
                     ctx.setCostValue(chosen.size());
                 }))

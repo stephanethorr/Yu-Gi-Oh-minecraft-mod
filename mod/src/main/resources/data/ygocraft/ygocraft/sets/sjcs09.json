@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SJCS09",
+  "name": {
+    "en": "Shonen Jump Championship 2009 Prize Card"
+  },
+  "release_date": "2009-04-26",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/sjcs09.json",
+  "boosters": [
+    "ygocraft:sjcs09_special"
+  ],
+  "cover_card": 88643579
+}

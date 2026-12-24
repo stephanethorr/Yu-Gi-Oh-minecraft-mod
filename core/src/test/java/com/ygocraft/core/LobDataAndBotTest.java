@@ -459,10 +459,10 @@ class LobDataAndBotTest {
         assertTrue(finished >= DUELS - 2, "presque tous les duels vont jusqu'au bout : " + finished);
     }
 
-    /** Dernière extension ajoutée (CDIP) : 50 duels entre bots avec les 22 extensions, sans erreur moteur. */
+    /** Dernière extension ajoutée (RGBT) : 50 duels entre bots avec les 31 extensions, sans erreur moteur. */
     @Test
     void fiftyBotDuelsWithLatestSetsRunWithoutEngineErrors() throws Exception {
-        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc"));
+        InMemoryCardCatalog catalog = loadSets(withSpecials("lob", "mrd", "mrl", "psv", "lon", "lod", "pgd", "mfc", "dcr", "ioc", "ast", "sod", "rds", "fet", "tlm", "crv", "een", "soi", "eoj", "potd", "cdip", "ston", "fotb", "taev", "glas", "ptdn", "lodt", "tdgs", "csoc", "crms", "rgbt"));
         CardScriptRegistry scripts = new CardScriptRegistry();
         LobScripts.registerAll(scripts);
         com.ygocraft.cards.mrd.MrdScripts.registerAll(scripts);
@@ -494,6 +494,8 @@ class LobDataAndBotTest {
         com.ygocraft.cards.csoc.CsocScripts.registerAll(scripts);
         com.ygocraft.cards.fusion.FusionScripts.register(scripts);
         com.ygocraft.cards.special.SpecialScripts.registerAll(scripts);
+        com.ygocraft.cards.crms.CrmsScripts.registerAll(scripts);
+        com.ygocraft.cards.rgbt.RgbtScripts.registerAll(scripts);
         int finished = 0;
         for (long seed = 8001; seed <= 8000 + DUELS; seed++) {
             SplittableRandom rng = new SplittableRandom(seed);

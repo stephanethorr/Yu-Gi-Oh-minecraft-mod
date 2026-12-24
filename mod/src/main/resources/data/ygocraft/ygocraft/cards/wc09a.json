@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "WC09A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 25171661,
+      "set_number": "WC09-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Infernity Dwarf",
+        "fr": "Nain Enfernité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 2,
+      "atk": 800,
+      "def": 500,
+      "text": {
+        "en": "While you have no cards in your hand, if a monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Tant que vous n'avez aucune carte dans votre main, si un monstre que vous contrôlez attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 25171661
+      }
+    },
+    {
+      "id": 51566770,
+      "set_number": "WC09-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Infernity Guardian",
+        "fr": "Gardien Enfernité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 1700,
+      "text": {
+        "en": "While you have no cards in your hand, this face-up card cannot be destroyed by battle or by card effects.",
+        "fr": "Tant que vous n'avez aucune carte dans votre main, cette carte face recto ne peut pas être détruite au combat ou par les effets d'une carte."
+      },
+      "image": {
+        "id": 51566770
+      }
+    }
+  ]
+}

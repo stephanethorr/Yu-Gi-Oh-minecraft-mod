@@ -1,0 +1,933 @@
+{
+  "format": 1,
+  "set": "5DS2",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 39674352,
+      "set_number": "5DS2-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Gogiga Gagagigo",
+        "fr": "Gogiga Gagagigo"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 8,
+      "atk": 2950,
+      "def": 2800,
+      "text": {
+        "en": "His soul long-since collapsed, his body recklessly continues onward, driven by a lust for more power. He no longer resembles his former self....",
+        "fr": "Son âme étant perdue depuis bien longtemps, son corps continue à avancer sans précaution, guidé par le seul désir d'obtenir plus de puissance. Il n'a plus rien de commun avec ce qu'il était...."
+      },
+      "image": {
+        "id": 39674352
+      }
+    },
+    {
+      "id": 37265642,
+      "set_number": "5DS2-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Sabersaurus",
+        "fr": "Sabresaure"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 4,
+      "atk": 1900,
+      "def": 500,
+      "text": {
+        "en": "This normally gentle dinosaur enjoys relaxing in its nest in the prairies. If it becomes angered, it turns terribly ferocious.",
+        "fr": "Ce dinosaure habituellement paisible aime à se relaxer dans son repaire au cœur des prairies. Si on le met en colère, il peut devenir terriblement féroce."
+      },
+      "image": {
+        "id": 37265642
+      }
+    },
+    {
+      "id": 48766543,
+      "set_number": "5DS2-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber-Tech Alligator",
+        "fr": "Alligator Cybertech"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 5,
+      "atk": 2500,
+      "def": 1600,
+      "text": {
+        "en": "Originally a pterodactyl, he was viciously attacked by a dragon. Using the newest technologies, his keeper saved him from near-fatal wounds and brought him back as a powerful Cyborg.",
+        "fr": "Un redoutable dragon a férocement attaqué ce ptérodactyle. Mais à l'aide d'une technologie avancée, son maître l'a sauvé de ses blessures mortelles et l'a ramené à la vie sous la forme d'un puissant cyborg.\n\n(Cette carte n'est pas traitée comme une carte \"Cyber\".)"
+      },
+      "image": {
+        "id": 48766543
+      }
+    },
+    {
+      "id": 23115241,
+      "set_number": "5DS2-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "X-Saber Anu Piranha",
+        "fr": "Anapelera, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 1100,
+      "text": {
+        "en": "A female X-Saber Warrior, known for her graceful attacks and calm decision making in battle. Her ambition is merciless, and strikes fear in the hearts of her enemies.",
+        "fr": "Une guerrière Sabre X redoutée pour ses attaques félines et son sang-froid durant les batailles. Son ambition sans limite et ses assauts impitoyables provoquent la peur au plus profond de ses ennemis."
+      },
+      "image": {
+        "id": 23115241
+      }
+    },
+    {
+      "id": 93346024,
+      "set_number": "5DS2-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "The Dragon Dwelling in the Cave",
+        "fr": "Le Dragon Tapi dans la Caverne"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1300,
+      "def": 2000,
+      "text": {
+        "en": "A huge dragon dwelling in a cave. It is horrible when it gets angry, although it is usually quiet. It is said to preserve certain treasures.",
+        "fr": "Un imposant dragon vivant dans une caverne. Calme de nature, il est redoutable lorsqu'il se met en colère. Selon la légende, il protègerait certains trésors."
+      },
+      "image": {
+        "id": 93346024
+      }
+    },
+    {
+      "id": 71971554,
+      "set_number": "5DS2-EN006",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Road Synchron",
+        "fr": "Route Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 800,
+      "text": {
+        "en": "When using this card as Synchro Material for the Synchro Summon of a monster other than \"Road Warrior\", reduce this card's Level by 2. If this card attacks, at the end of the Damage Step: Increase its Level by 1 until the end of this turn.",
+        "fr": "Lorsque cette carte est utilisée comme Matériel de Synchro pour l'Invocation Synchro d'un monstre (\"Guerrier de la Route\" exclu), réduisez le Niveau de cette carte de 2. Si cette carte attaque, à la fin de la Damage Step : jusqu'à la fin de ce tour, augmentez son Niveau de 1."
+      },
+      "image": {
+        "id": 71971554
+      }
+    },
+    {
+      "id": 50621530,
+      "set_number": "5DS2-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Powered Tuner",
+        "fr": "Dragon Syntoniseur de Puissance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1400,
+      "def": 1000,
+      "text": {
+        "en": "This card gains 500 ATK for each face-up Tuner monster on the field.",
+        "fr": "Cette carte gagne 500 points d'ATK pour chaque monstre Syntoniseur sur le Terrain."
+      },
+      "image": {
+        "id": 50621530
+      }
+    },
+    {
+      "id": 78658564,
+      "set_number": "5DS2-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin Attack Force",
+        "fr": "Troupe d'Assaut Gobeline"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 2300,
+      "def": 0,
+      "text": {
+        "en": "If this card attacks, it is changed to Defense Position at the end of the Battle Phase, and its battle position cannot be changed until the End Phase of your next turn.",
+        "fr": "Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase, et jusqu'à la End Phase de votre prochain tour, sa position de combat ne peut pas être changée."
+      },
+      "image": {
+        "id": 78658564
+      }
+    },
+    {
+      "id": 93920745,
+      "set_number": "5DS2-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Penguin Soldier",
+        "fr": "Soldat Pingouin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 750,
+      "def": 500,
+      "text": {
+        "en": "FLIP: You can target up to 2 monsters on the field; return those targets to the hand.",
+        "fr": "FLIP : Vous pouvez cibler max. 2 monstres sur le Terrain ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 93920745
+      }
+    },
+    {
+      "id": 16222645,
+      "set_number": "5DS2-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Sasuke Samurai",
+        "fr": "Samouraï Sasuke"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 2,
+      "atk": 500,
+      "def": 800,
+      "text": {
+        "en": "At the start of the Damage Step, if this card attacks a face-down Defense Position monster: Destroy that face-down monster.",
+        "fr": "Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face verso : détruisez le monstre face verso."
+      },
+      "image": {
+        "id": 16222645
+      }
+    },
+    {
+      "id": 69579761,
+      "set_number": "5DS2-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Des Koala",
+        "fr": "Koala Des"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 3,
+      "atk": 1100,
+      "def": 1800,
+      "text": {
+        "en": "FLIP: Inflict 400 damage to your opponent for each card in their hand.",
+        "fr": "FLIP : Infligez 400 points de dommages à votre adversaire pour chaque carte dans sa main."
+      },
+      "image": {
+        "id": 69579761
+      }
+    },
+    {
+      "id": 49645921,
+      "set_number": "5DS2-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Saber Beetle",
+        "fr": "Scarabée Sabre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 6,
+      "atk": 2400,
+      "def": 600,
+      "text": {
+        "en": "During battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent.",
+        "fr": "Durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK de cette carte, infligez la différence en dommages de combat aux Life Points de votre adversaire."
+      },
+      "image": {
+        "id": 49645921
+      }
+    },
+    {
+      "id": 23571046,
+      "set_number": "5DS2-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Quillbolt Hedgehog",
+        "fr": "Hérisson à Boulons"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is in your Graveyard: You can Special Summon this card, but banish it when it leaves the field. You must control a Tuner monster to activate and to resolve this effect.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez Invoquer Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain. Vous devez contrôler un Syntoniseur pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 23571046
+      }
+    },
+    {
+      "id": 63977008,
+      "set_number": "5DS2-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Junk Synchron",
+        "fr": "Robot Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1300,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 2 or lower monster in your Graveyard; Special Summon that target in Defense Position, but it has its effects negated.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre de max. Niveau 2 dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense, mais annulez ses effets."
+      },
+      "image": {
+        "id": 63977008
+      }
+    },
+    {
+      "id": 9365703,
+      "set_number": "5DS2-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Speed Warrior",
+        "fr": "Guerrier de Célérité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 2,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "Once per Battle Phase, if this card was Normal Summoned this turn (except during the Damage Step): You can make its ATK become double its original ATK, until the end of the Battle Phase.",
+        "fr": "Une fois par Battle Phase, si cette carte a été Invoquée Normalement ce tour (sauf durant la Damage Step) : jusqu'à la fin de la Battle Phase, vous pouvez faire devenir son ATK le double de son ATK d'origine."
+      },
+      "image": {
+        "id": 9365703
+      }
+    },
+    {
+      "id": 60694662,
+      "set_number": "5DS2-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Skelengel",
+        "fr": "Skelengel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 2,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "FLIP: Draw 1 card.",
+        "fr": "FLIP : Piochez 1 carte."
+      },
+      "image": {
+        "id": 60694662
+      }
+    },
+    {
+      "id": 36472900,
+      "set_number": "5DS2-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Sonic Chick",
+        "fr": "Bip Bip"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 300,
+      "def": 300,
+      "text": {
+        "en": "Cannot be destroyed by battle with a monster that has 1900 or more ATK.",
+        "fr": "Non destructible au combat avec un monstre qui a min. 1900 ATK."
+      },
+      "image": {
+        "id": 36472900
+      }
+    },
+    {
+      "id": 36750412,
+      "set_number": "5DS2-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Magna Drago",
+        "fr": "Dragon Magma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 2,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent: It gains 200 ATK.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire, elle gagne 200 d'ATK."
+      },
+      "image": {
+        "id": 36750412
+      }
+    },
+    {
+      "id": 90508760,
+      "set_number": "5DS2-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "X-Saber Airbellum",
+        "fr": "Airbel, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1600,
+      "def": 200,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from your opponent's hand.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez 1 carte au hasard à votre adversaire."
+      },
+      "image": {
+        "id": 90508760
+      }
+    },
+    {
+      "id": 50604950,
+      "set_number": "5DS2-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "X-Saber Galahad",
+        "fr": "Galahad, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "If this card attacks an opponent's monster, this card gains 300 ATK during the Damage Step only. If this card is attacked by an opponent's monster, this card loses 500 ATK during the Damage Step only. When this card is selected as an attack target, you can Tribute another \"Saber\" monster to negate the attack.",
+        "fr": "Si cette carte attaque un monstre de l'adversaire, elle gagne 300 points d'ATK uniquement durant la Damage Step. Si cette carte est attaquée par un monstre de l'adversaire, elle perd 500 points d'ATK uniquement durant la Damage Step. Lorsque cette carte est sélectionnée comme cible d'une attaque, vous pouvez Sacrifier un autre monstre \"Sabre\" pour annuler l'attaque."
+      },
+      "image": {
+        "id": 50604950
+      }
+    },
+    {
+      "id": 86016245,
+      "set_number": "5DS2-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Pride of the Weak",
+        "fr": "L'Orgueil des Faibles"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a Level 2 or lower monster you control destroys an opponent's monster by battle and sends it to the Graveyard, if you have no cards in your hand, draw 2 cards.",
+        "fr": "Lorsqu'un monstre de Niveau 2 ou moins que vous contrôlez détruit un monstre de l'adversaire au combat et l'envoie au Cimetière, si vous n'avez aucune carte dans votre main, piochez 2 cartes."
+      },
+      "image": {
+        "id": 86016245
+      }
+    },
+    {
+      "id": 70046172,
+      "set_number": "5DS2-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Rush Recklessly",
+        "fr": "Charge Intrépide"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; it gains 700 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, il gagne 700 ATK."
+      },
+      "image": {
+        "id": 70046172
+      }
+    },
+    {
+      "id": 42703248,
+      "set_number": "5DS2-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Trunade",
+        "fr": "Tornade Géante"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Return all Spell and Trap Cards on the field to the hand.",
+        "fr": "Renvoyez toutes les Cartes Magie/Piège sur le Terrain à la main."
+      },
+      "image": {
+        "id": 42703248
+      }
+    },
+    {
+      "id": 79759861,
+      "set_number": "5DS2-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Tribute to the Doomed",
+        "fr": "Hommage aux Damnés"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 monster on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 monstre sur le Terrain ; détruisez-le."
+      },
+      "image": {
+        "id": 79759861
+      }
+    },
+    {
+      "id": 95281259,
+      "set_number": "5DS2-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "The Warrior Returning Alive",
+        "fr": "Le Guerrier Réincarné"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Warrior-Type monster in your Graveyard; add that target to your hand.",
+        "fr": "Ciblez 1 monstre Guerrier dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 95281259
+      }
+    },
+    {
+      "id": 53046408,
+      "set_number": "5DS2-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Emergency Provisions",
+        "fr": "Provisions de Secours"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Send any number of other Spell/Trap Cards you control to the Graveyard; gain 1000 LP for each card sent to the Graveyard this way.",
+        "fr": "Envoyez un nombre de votre choix d'autres Cartes Magie/Piège que vous contrôlez au Cimetière ; gagnez 1000 LP pour chaque carte envoyée au Cimetière de cette façon."
+      },
+      "image": {
+        "id": 53046408
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "5DS2-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 45939841,
+      "set_number": "5DS2-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Twister",
+        "fr": "Tourbillon"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Pay 500 LP, then target 1 face-up Spell/Trap on the field; destroy that target.",
+        "fr": "Payez 500 LP, puis ciblez 1 Magie/Piège face recto sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 45939841
+      }
+    },
+    {
+      "id": 32441317,
+      "set_number": "5DS2-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "De-Synchro",
+        "fr": "Désynchronisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Synchro Monster on the field; return that target to the Extra Deck, then, if all of the monsters that were used for the Synchro Summon of that monster are in your GY, you can Special Summon all of them.",
+        "fr": "Ciblez 1 Monstre Synchro sur le Terrain ; renvoyez la cible à l'Extra Deck, puis, si tous les monstres qui ont été utilisés pour l'Invocation Synchro du monstre sont dans votre Cimetière, vous pouvez tous les Invoquer Spécialement."
+      },
+      "image": {
+        "id": 32441317
+      }
+    },
+    {
+      "id": 62991886,
+      "set_number": "5DS2-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Unstable Evolution",
+        "fr": "Évolution Instable"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "While your LP is lower than your opponent's, the equipped monster's original ATK becomes 2400. While your LP is higher, the equipped monster's original ATK becomes 1000.",
+        "fr": "Tant que vos LP sont inférieurs à ceux de votre adversaire, l'ATK d'origine du monstre équipé devient 2400. Tant que vos LP sont supérieurs, l'ATK d'origine du monstre équipé devient 1000."
+      },
+      "image": {
+        "id": 62991886
+      }
+    },
+    {
+      "id": 19523799,
+      "set_number": "5DS2-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Ookazi",
+        "fr": "Ookazi"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Inflict 800 damage to your opponent.",
+        "fr": "Infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 19523799
+      }
+    },
+    {
+      "id": 98143165,
+      "set_number": "5DS2-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Synchro Boost",
+        "fr": "Turbo Synchro"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 500 ATK, and its Level is increased by 1.",
+        "fr": "Le monstre équipé gagne 500 points d'ATK et son Niveau augmente de 1."
+      },
+      "image": {
+        "id": 98143165
+      }
+    },
+    {
+      "id": 13504844,
+      "set_number": "5DS2-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Gottoms' Emergency Call",
+        "fr": "Ordre de Ralliement de Gottoms"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a face-up \"X-Saber\" monster is on the field: Target 2 \"X-Saber\" monsters in any Graveyard; Special Summon both to your side of the field.",
+        "fr": "Activable uniquement s'il y a un monstre \"Sabre X\" face recto sur le Terrain. Sélectionnez 2 monstres \"Sabre X\" depuis un des Cimetières. Invoquez Spécialement ces monstres sur votre Terrain."
+      },
+      "image": {
+        "id": 13504844
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "5DS2-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 59344077,
+      "set_number": "5DS2-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Drain",
+        "fr": "Drainage Magique"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell Card: They can discard 1 Spell Card to negate this card's effect, otherwise negate the activation of their Spell Card, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie : il peut défausser 1 Magie pour annuler l'effet de cette carte, sinon annulez l'activation de sa Carte Magie, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 59344077
+      }
+    },
+    {
+      "id": 4178474,
+      "set_number": "5DS2-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Raigeki Break",
+        "fr": "Interruption de Raigeki"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard 1 card, then target 1 card on the field; destroy it.",
+        "fr": "Défaussez 1 carte, puis ciblez 1 carte sur le Terrain ; détruisez-la."
+      },
+      "image": {
+        "id": 4178474
+      }
+    },
+    {
+      "id": 27551,
+      "set_number": "5DS2-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Limit Reverse",
+        "fr": "Inverseur de Limite"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Target 1 monster with 1000 or less ATK in your Graveyard; Special Summon it in Attack Position. If the target is changed to Defense Position, destroy it and this card. When this card leaves the field, destroy the target. When the target is destroyed, destroy this card.",
+        "fr": "Ciblez 1 monstre avec max. 1000 ATK dans votre Cimetière ; Invoquez-le Spécialement en Position d'Attaque. Si la cible est changée en Position de Défense, détruisez-la ainsi que cette carte. Lorsque cette carte quitte le Terrain, détruisez la cible. Lorsque la cible est détruite, détruisez cette carte."
+      },
+      "image": {
+        "id": 27551
+      }
+    },
+    {
+      "id": 98427577,
+      "set_number": "5DS2-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Scrap-Iron Scarecrow",
+        "fr": "Épouvantail de Ferraille"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target the attacking monster; negate the attack, also, after that, Set this card face-down instead of sending it to the GY.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; annulez l'attaque, et aussi, après ça, Posez cette carte face verso au lieu de l'envoyer au Cimetière."
+      },
+      "image": {
+        "id": 98427577
+      }
+    },
+    {
+      "id": 34815282,
+      "set_number": "5DS2-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Miniaturize",
+        "fr": "Miniaturisation"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 face-up monster on the field with more than 1000 original ATK that has a Level; its Level is reduced by 1, also it loses 1000 ATK. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre sur le Terrain avec plus de 1000 ATK d'origine qui a un Niveau ; son Niveau est réduit de 1, et aussi, il perd 1000 ATK. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 34815282
+      }
+    },
+    {
+      "id": 77754944,
+      "set_number": "5DS2-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Widespread Ruin",
+        "fr": "Ruines Étendues"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Destroy the Attack Position monster your opponent controls with the highest ATK (your choice, if tied).",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : détruisez le monstre en Position d'Attaque contrôlé par votre adversaire avec la plus haute ATK (en cas d'égalité, vous choisissez)."
+      },
+      "image": {
+        "id": 77754944
+      }
+    },
+    {
+      "id": 2322421,
+      "set_number": "5DS2-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Road Warrior",
+        "fr": "Guerrier de la Route"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 1500,
+      "text": {
+        "en": "\"Road Synchron\" + 2 or more non-Tuner monsters\nOnce per turn: You can Special Summon 1 Level 2 or lower Warrior or Machine-Type monster from your Deck.",
+        "fr": "\"Route Synchronique\" + 2 monstres non-Syntoniseur ou plus\nUne fois par tour : vous pouvez Invoquer Spécialement 1 monstre de Type Guerrier ou Machine de max. Niveau 2 depuis votre Deck."
+      },
+      "image": {
+        "id": 2322421
+      }
+    },
+    {
+      "id": 60800381,
+      "set_number": "5DS2-EN042",
+      "rarity": "common",
+      "name": {
+        "en": "Junk Warrior",
+        "fr": "Robot Guerrier"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2300,
+      "def": 1300,
+      "text": {
+        "en": "\"Junk Synchron\" + 1 or more non-Tuner monsters\nIf this card is Synchro Summoned: It gains ATK equal to the total ATK of all Level 2 or lower monsters you currently control.",
+        "fr": "\"Robot Synchronique\" + 1 monstre non-Syntoniseur ou plus\nSi cette carte est Invoquée par Synchronisation : elle gagne une ATK égale à la somme des ATK de tous les monstres de max. Niveau 2 que vous contrôlez actuellement."
+      },
+      "image": {
+        "id": 60800381
+      }
+    },
+    {
+      "id": 80108118,
+      "set_number": "5DS2-EN043",
+      "rarity": "super_rare",
+      "name": {
+        "en": "X-Saber Urbellum",
+        "fr": "Urbellum, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2200,
+      "def": 1300,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nWhen this card inflicts Battle Damage to your opponent while they have 4 or more cards in their hand, place 1 random card from their hand on top of their Deck.",
+        "fr": "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nSi votre adversaire possède 4 cartes ou plus dans sa main et que cette carte inflige des dommages de combat à votre adversaire, placez 1 carte au hasard de sa main au-dessus de son Deck."
+      },
+      "image": {
+        "id": 80108118
+      }
+    }
+  ]
+}

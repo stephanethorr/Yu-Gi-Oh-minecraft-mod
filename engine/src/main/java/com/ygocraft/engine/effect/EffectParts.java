@@ -166,6 +166,14 @@ public final class EffectParts {
         static Cost chooseUpTo(String promptKey,
                                java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
                                int max, java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            return chooseUpTo(promptKey, candidates, (java.util.function.ToIntFunction<EffectContext>) ctx -> max, payWith);
+        }
+
+        /** Idem, avec un maximum calculé au moment de payer (Red Ogre : pas plus de cartes que de cibles possibles). */
+        static Cost chooseUpTo(String promptKey,
+                               java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
+                               java.util.function.ToIntFunction<EffectContext> max,
+                               java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
             Cost one = choose(promptKey, candidates, 1, payWith);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) { return one.canPay(ctx); }
@@ -173,7 +181,7 @@ public final class EffectParts {
                 public boolean tributes() { return one.tributes(); }
                 public CostChoice choice(EffectContext ctx) {
                     var cards = candidates.apply(ctx);
-                    return new CostChoice(promptKey, cards, 1, Math.min(max, cards.size()));
+                    return new CostChoice(promptKey, cards, 1, Math.min(max.applyAsInt(ctx), cards.size()));
                 }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
             };
@@ -745,6 +753,14 @@ public final class EffectParts {
         AURA_FROM_GRAVEYARD,
         /** « si cette carte devait être détruite » : un monstre qui passe le filtre est détruit à sa place (The Six Samurai - Zanji) */
         DESTROYS_INSTEAD_OF_SELF,
+        /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
+        OPTIONAL_DESTROYED_INSTEAD,
+        /** les effets des monstres face recto concernés sont annulés tant que la carte est face recto (Brain Golem) */
+        NEGATES_EFFECTS,
+        /** les cartes sur le Terrain ne peuvent pas retourner dans le Deck ni l'Extra Deck (G.B. Hunter) ; filtre non utilisé */
+        CANNOT_RETURN_TO_DECK,
+        /** règle de la carte : la procédure « by sending … » prend aussi des cartes de l'adversaire (Trap Eater) */
+        PROCEDURE_SENDS_OPPONENT_CARDS,
         /** « If a [filtre] monster(s) on the field would be destroyed, you can pay 500 LP and destroy this card instead » (Telekinetic Shocker). */
         GUARDS_PAYING_500,
         /** Les monstres désignés n'ont rien à payer en LP pour activer leurs effets (Telekinetic Charging Cell). */
@@ -819,10 +835,49 @@ public final class EffectParts {
         CONTACT_SENDS_FROM_EITHER_FIELD,
         /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
         UNIQUE_ON_FIELD,
+        /** « There can only be 1 "X" monster on the field » : le filtre reconnaît les autres monstres X (Earthbound Immortal) */
+        UNIQUE_ARCHETYPE_ON_FIELD,
+        /** les ATK et DEF d'origine des monstres concernés sont échangées (Ojama Country) */
+        SWAP_ORIGINAL_STATS,
+        /** règle de la carte : comme Matériel Synchro, son Niveau baisse de 2 pour les Synchros que le filtre accepte (Road Synchron) */
+        SYNCHRO_LEVEL_MINUS_TWO,
         /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
-        OPPONENT_TAKES_NO_DAMAGE_FROM
+        OPPONENT_TAKES_NO_DAMAGE_FROM,
+        /** règle de la carte elle-même : face recto, elle est aussi d'Attribut LUMIÈRE (Sphere of Chaos) */
+        ALSO_LIGHT,
+        /** Sa destruction est remplacée par le retrait d'1 de ses Compteurs Magie (Citadelle d'Endymion). */
+        SPELL_COUNTER_INSTEAD_OF_DESTRUCTION,
+        /** Une fois par tour : 1 Compteur Magie de votre Terrain par Magicien qui allait être détruit (Defender). */
+        SPELLCASTERS_SAVED_BY_SPELL_COUNTERS,
+        /** La procédure retire 6 Compteurs Magie d'une carte à vous acceptée par le filtre (Endymion). */
+        PROCEDURE_REMOVES_SIX_SPELL_COUNTERS,
+        /** La procédure depuis la main vaut aussi depuis le Cimetière. */
+        PROCEDURE_ALSO_FROM_GRAVEYARD,
+        /** Les cartes acceptées peuvent être activées le tour où elles sont Posées (Night Wing Sorceress). */
+        ACTIVATES_THE_TURN_SET,
+        /** Invocation Normale ou Pose sans Sacrifice si le filtre accepte la carte (Sirocco). */
+        MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF,
+        /** aucune carte ne peut être envoyée du Deck au Cimetière (Dimension Fortress Weapon) ; filtre non utilisé */
+        NO_DECK_TO_GRAVEYARD,
+        /** le monstre concerné peut attaquer 3 fois pendant chaque Battle Phase (Hydra Viper) */
+        THIRD_ATTACK,
+        /**
+         * « Si cette carte devrait être détruite, vous pouvez détruire / envoyer &lt;carte&gt; à la place » : le filtre désigne les
+         * cartes de SON contrôleur qui peuvent partir à sa place ; le joueur peut refuser (Slingen, Power Tool Dragon)
+         */
+        MAY_DESTROY_INSTEAD,
+        /** Les effets (activés ou continus) des monstres face recto concernés sont annulés (Koa'ki Meiru Powerhand). */
+        NEGATE_FIELD_EFFECTS_OF,
+        /** Les effets activés des monstres concernés sont annulés, d'où qu'ils soient activés (Koa'ki Meiru Doom). */
+        NEGATE_ACTIVATIONS_ANYWHERE,
+        /** Procédure depuis la main qui retire 2 Compteurs A des monstres choisis, des deux Terrains (Alien Overlord). */
+        PROCEDURE_REMOVES_2_A_COUNTERS,
+        /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
+        TREATED_AS_PLANT,
+        /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
+        DESTROYS_EQUIP_INSTEAD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -869,7 +924,11 @@ public final class EffectParts {
     public record AttackTax(CardFilter affected, Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
 
     /** « If this card would be destroyed by battle, destroy &lt;cette carte&gt; instead » : la carte à détruire à la place (null = aucune). */
-    public interface BattleSubstitute { com.ygocraft.engine.state.CardInstance pick(EffectContext ctx); }
+    public interface BattleSubstitute {
+        com.ygocraft.engine.state.CardInstance pick(EffectContext ctx);
+        /** Toutes les cartes détruites à la place (Koa'ki Meiru War Arms) : par défaut aucune autre que {@link #pick}. */
+        default List<com.ygocraft.engine.state.CardInstance> others(EffectContext ctx) { return List.of(); }
+    }
 
     /** {@code ctx} = contexte du maillon (source, contrôleur, cibles) ; vrai si l'effet détruirait un Piège de {@code player}. */
     public interface TrapThreat { boolean test(EffectContext ctx, int player); }

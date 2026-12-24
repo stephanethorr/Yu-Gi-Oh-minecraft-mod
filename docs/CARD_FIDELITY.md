@@ -1460,3 +1460,21 @@ lieu des monstres présents au début de la Battle Phase.
 - Thunder King Rai-Oh : les cartes de recherche restent activables (sans effet).
 - Confusion Chaff : les fenêtres du Damage Step sont sautées, les déclencheurs obligatoires non bloqués.
 - Colossal Fighter/Assault Mode : ininvocable tant que « Assault Mode Activate » (CRMS) n'est pas dans le mod.
+
+## CRMS → DTP1 vague 2 (mars à juin 2009) : primitives (mécanique → cartes)
+
+| Mécanique | Primitive | Cartes |
+|---|---|---|
+| Forme /Assault Mode | `CrmsScriptsA.assaultOnly`, `BANISH_ON_LEAVE` | les 5 formes, Assault Revival |
+| Compteurs Magie à la place d'une destruction / comme coût d'Invocation | `SPELL_COUNTER_INSTEAD_OF_DESTRUCTION`, `SPELLCASTERS_SAVED_BY_SPELL_COUNTERS`, `PROCEDURE_REMOVES_SIX_SPELL_COUNTERS` | Citadelle, Defender, Endymion |
+| Remplacement « you can » | `MAY_DESTROY_INSTEAD`, `OPTIONAL_DESTROYED_INSTEAD`, `DESTROYS_EQUIP_INSTEAD` | Slingen, Power Tool Dragon, Desert Protector, Mermaid Archer |
+| Niveau modifié | `LEVEL_FIXED_KEY`, `LEVEL_COUNTER` (tant que face recto), `changeLevelThisTurn`, `lowerLevelOnField` | Level Warrior, Level Retuner, Star Blast, Descending Lost Star |
+| Copie d'un Piège du Cimetière | `canCopyTrap`, `trapTargeting`, `copyTrap` | Fake Feather |
+| Cible « autant que le coût » | `Cost.chooseUpTo` + `withSetRule` sur `costValue()` + `chosenAfterCost()` | Red Ogre |
+| Matériels Synchro restreints (lus dans le texte) | `MaterialRules.synchro` | Debris Dragon, Royal Swamp Eel, Torapart, « 1 Level 3 non-Tuner » |
+| Attribut / Type ajouté, Syntoniseur temporaire | `ALSO_LIGHT`, `TREATED_AS_PLANT`, `TUNER_COUNTER` | Sphere of Chaos, Ivy Shackles, Natural Tune |
+| Protection d'un combat, après le calcul | `surviveThisBattle`, `protectBattlersThisBattle`, `afterThisDamageCalculation` | Hedge Guard, Fake Explosion |
+
+Écarts connus : retrait de Compteurs Magie (Citadelle, Defender) appliqué sans demander ; Natural Tune ne fait un Syntoniseur que pour
+l'Invocation Synchro ; Fake Feather ne copie que les Pièges Normaux sans coût ; après une modification du duel, un substitut « you can »
+est utilisé d'office.

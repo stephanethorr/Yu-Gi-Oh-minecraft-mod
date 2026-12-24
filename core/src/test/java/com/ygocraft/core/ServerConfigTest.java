@@ -68,6 +68,10 @@ class ServerConfigTest {
             assertEquals(2, c.banlist().maxCopies(37742478L, 3), "Honest semi-limité (LODT)");
             assertEquals(2, c.banlist().maxCopies(94886282L, 3), "Charge of the Light Brigade semi-limitée (TDGS)");
             assertEquals(1, c.banlist().maxCopies(44330098L, 3), "Gorz limité (DLG1)");
+            assertEquals(0, c.banlist().maxCopies(32646477L, 3), "Dark Strike Fighter interdit (CRMS)");
+            assertEquals(1, c.banlist().maxCopies(2009101L, 3), "Gale the Whirlwind limité (CRMS)");
+            assertEquals(1, c.banlist().maxCopies(91351370L, 3), "Black Whirlwind limité (RGBT)");
+            assertEquals(1, c.banlist().maxCopies(2295440L, 3), "One for One limitée (RGBT)");
         }
     }
 

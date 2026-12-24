@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "WC09A",
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's Stardust Accelerator promotional cards"
+  },
+  "release_date": "2009-05-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/wc09a.json",
+  "boosters": [
+    "ygocraft:wc09a_special"
+  ],
+  "cover_card": 25171661
+}

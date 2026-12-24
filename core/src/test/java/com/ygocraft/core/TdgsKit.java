@@ -72,4 +72,16 @@ final class TdgsKit {
         var s = (PendingDecision.SelectCards) d.decision();
         d.ok(s.player(), new Action.Select(Arrays.stream(cards).map(x -> x.uid).toList()));
     }
+
+    /** Répond à la question à boutons en cours par son n° (après avoir passé les fenêtres). */
+    static void option(RealDuel d, int index) {
+        for (int i = 0; i < 20 && d.decision() instanceof PendingDecision.RespondWindow w; i++) d.ok(w.player(), new Action.Pass());
+        var s = (PendingDecision.SelectCards) d.decision();
+        d.ok(s.player(), new Action.Select(java.util.List.of(index)));
+    }
+
+    /** Vide la main (elle est pleine de Beaver Warrior, qui fausse les conditions « depuis la main » et la limite de main). */
+    static void emptyHand(RealDuel d, int p) {
+        for (CardInstance c : java.util.List.copyOf(d.e.state().player(p).hand())) d.e.state().moveCard(c, ZoneType.DECK, p, -1);
+    }
 }

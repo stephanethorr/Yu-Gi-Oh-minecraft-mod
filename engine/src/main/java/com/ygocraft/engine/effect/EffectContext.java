@@ -16,6 +16,8 @@ public interface EffectContext {
     /** Compteur A des « Alien » : {@link #setCardCounter} ; le moteur applique lui-même la perte d'ATK / DEF au calcul des dommages. */
     String A_COUNTER = "shown_a_counter";
     String VENOM_COUNTER = "shown_venom";
+    /** Compteur = 1 : la carte est bannie quand elle quitte le Terrain (Assault Revival). */
+    String BANISH_ON_LEAVE = "banish_on_leave";
 
     DuelState state();
     CardInstance source();
@@ -358,6 +360,9 @@ public interface EffectContext {
 
     /** « until the End Phase it also gains that card's effects » : s'ajoutent aux siens (nom et stats inchangés). */
     void gainEffectsThisTurn(CardInstance c, long cardId);
+
+    /** « its effects are negated during that Battle Phase » (Double Tool C&D). */
+    void negateEffectsThisBattlePhase(CardInstance c);
 
     /** « its effects are negated » : tant que ce monstre reste sur le Terrain. */
     void negateEffects(CardInstance c);
@@ -769,6 +774,13 @@ public interface EffectContext {
      */
     boolean copyResolution(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Fake Feather : ce Piège peut-il être activé maintenant sans coût, depuis ce contexte ? */
+    boolean canCopyTrap(CardInstance trap);
+    /** Cibles que demande l'activation de ce Piège. */
+    EffectParts.Targeting trapTargeting(CardInstance trap);
+    /** La suite de cette résolution est celle de ce Piège (avec les cibles de ce maillon). */
+    boolean copyTrap(CardInstance trap);
+
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
 
@@ -945,6 +957,9 @@ public interface EffectContext {
 
     /** Envoie les {@code count} cartes du dessus du Deck de {@code player} au Cimetière (effet), dans l'ordre. */
     void sendTopOfDeckToGraveyard(int player, int count);
+
+    /** La carte vient de quitter le Terrain parce que sa propre règle {@code DESTROYED_UNLESS} l'a détruite (Earthbound Immortals). */
+    boolean leftByOwnRule(CardInstance c);
 
     /** Cette carte du Cimetière a été détruite ce tour par SA PROPRE règle (les « Cloudian » en Défense). */
     boolean destroyedByOwnRuleThisTurn(CardInstance c);
@@ -1152,6 +1167,9 @@ public interface EffectContext {
      * « Umi » est sur le Terrain : une carte face recto dont le nom est (toujours traité comme) « Umi », ou bien le
      * Terrain traité comme « Umi » (Maiden of the Aqua) tant qu'aucune Magie de Terrain n'est face recto.
      */
+    /** Carte dont l'effet a Invoqué Spécialement ce monstre (encore sur le Terrain), sinon null. */
+    CardInstance specialSummonedByEffectOf(CardInstance c);
+
     default boolean umiOnField() {
         boolean activeField = false;
         for (int p = 0; p < 2; p++) {
@@ -1162,4 +1180,36 @@ public interface EffectContext {
         }
         return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
     }
+
+    /** « That monster cannot be destroyed by this battle » : jusqu'à la fin du combat en cours (Hedge Guard). */
+    void surviveThisBattle(CardInstance c);
+
+    /** Compteur : modification permanente du Niveau tant que le monstre reste face recto sur le Terrain (Greed Quasar, Level Retuner). */
+    String LEVEL_COUNTER = "level_mod";
+    /** Compteur : traité comme Syntoniseur tant que le monstre reste face recto sur le Terrain (Natural Tune). */
+    String TUNER_COUNTER = "tuner_mod";
+    /** Compteur : ne peut pas être détruit par des effets de carte tant qu'il reste face recto (Hardened Armed Dragon). */
+    String EFFECT_PROOF_COUNTER = "effect_proof";
+
+    /** Joueur dont l'effet a envoyé (sans détruire ni être un coût) cette carte du Terrain à ce Cimetière ce tour, sinon -1. */
+    int sentFromFieldByEffect(CardInstance c);
+    // ---- lot H (CRMS / RGBT) ----
+
+    /** « reduce the Level of 1 monster … until the End Phase » : {@code delta} s'ajoute au Niveau de base, minimum 1 (Star Blast). */
+    void changeLevelThisTurn(CardInstance c, int delta);
+
+    /** « its Level is reduced by N » tant que ce monstre reste sur le Terrain (Descending Lost Star). */
+    void lowerLevelOnField(CardInstance c, int levels);
+
+    /** « Your opponent takes twice the effect damage you would have taken, instead » (Crimson Fire). */
+    void redirectDoubleDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** « Monsters cannot be destroyed by this battle » (attaque en cours seulement : Fake Explosion). */
+    void protectBattlersThisBattle();
+
+    /** « After damage calculation » de l'attaque en cours : {@code r} est appliqué sans chaîne (peut poser des questions). */
+    void afterThisDamageCalculation(EffectParts.Resolution r);
+
+    /** Ce maillon est un effet déclenché par une Invocation Spéciale (Swallow Flip). */
+    boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link);
 }

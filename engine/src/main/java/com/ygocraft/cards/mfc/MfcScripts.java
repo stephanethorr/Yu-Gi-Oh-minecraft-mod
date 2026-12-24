@@ -292,11 +292,16 @@ public final class MfcScripts {
             java.util.Map.entry(73665146L, 5),   // Silent Magician LV4
             java.util.Map.entry(PITCH_BLACK_POWER_STONE, 3),
             java.util.Map.entry(60258960L, Integer.MAX_VALUE),   // Legendary Flame Lord (DCR, sans maximum)
+            java.util.Map.entry(31924889L, Integer.MAX_VALUE),   // Arcanite Magician (CRMS)
+            java.util.Map.entry(14553285L, Integer.MAX_VALUE),   // Arcanite Magician/Assault Mode
             java.util.Map.entry(21051146L, Integer.MAX_VALUE),   // Blast Magician (FET, sans maximum)
             java.util.Map.entry(55424270L, Integer.MAX_VALUE),   // Mythical Beast Cerberus (SD6, sans maximum)
             java.util.Map.entry(45462639L, Integer.MAX_VALUE),   // Dark Red Enchanter (PTDN, sans maximum)
             java.util.Map.entry(63101919L, Integer.MAX_VALUE),   // Tempest Magician (CSOC)
-            java.util.Map.entry(5640330L, 1)
+            java.util.Map.entry(5640330L, 1),
+            java.util.Map.entry(MfcScripts.CITADEL, Integer.MAX_VALUE),
+            java.util.Map.entry(17896384L, 4),   // Arcane Barrier
+            java.util.Map.entry(2525268L, 1)     // Defender, the Magical Knight
             );                                      // Hannibal Necromancer (PTDN SE)
 
     public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
@@ -328,7 +333,7 @@ public final class MfcScripts {
      * Coût « Remove N Spell Counters on your side of the field » : s'il y a plusieurs cartes, le joueur choisit celles à
      * vider d'abord (dans l'ordre), le reste est pris sur les autres.
      */
-    static EffectParts.Cost removeOwnSpellCounters(int n) {
+    public static EffectParts.Cost removeOwnSpellCounters(int n) {
         return new EffectParts.Cost() {
             public boolean canPay(EffectContext ctx) {
                 return spellCounterHolders(ctx, ctx.controller()).stream().mapToInt(c -> spellCounters(ctx, c)).sum() >= n;
@@ -351,9 +356,33 @@ public final class MfcScripts {
         };
     }
 
-    /** Coût « remove N Spell Counters from this card ». */
+    static final long CITADEL = 39910367L;
+    private static final String CITADEL_USED = "citadel_turn";
+
+    /** La Citadelle qui peut payer à la place de la source (1 fois par tour), sinon null. */
+    private static CardInstance citadelFor(EffectContext ctx, int n) {
+        return ctx.state().allCards().stream().filter(c -> c.data.id() == CITADEL && c != ctx.source() && c.zone().isOnField()
+                && c.isFaceUp() && c.controller() == ctx.controller() && !ctx.effectsNegated(c) && spellCounters(ctx, c) >= n
+                && ctx.cardCounter(c, CITADEL_USED) != ctx.state().turnNumber()).findFirst().orElse(null);
+    }
+
+    /** Coût « remove N Spell Counters from this card » (ou, au choix, de Magical Citadel of Endymion). */
     public static EffectParts.Cost removeOwnCounters(int n) {
-        return EffectParts.Cost.of(ctx -> spellCounters(ctx, ctx.source()) >= n, ctx -> removeSpellCounters(ctx, ctx.source(), n));
+        return new EffectParts.Cost() {
+            public boolean canPay(EffectContext ctx) { return spellCounters(ctx, ctx.source()) >= n || citadelFor(ctx, n) != null; }
+            public EffectParts.CostChoice choice(EffectContext ctx) {
+                CardInstance citadel = citadelFor(ctx, n);
+                return citadel == null || spellCounters(ctx, ctx.source()) < n ? null
+                        : new EffectParts.CostChoice("ygocraft.select.spell_counter_from", List.of(ctx.source(), citadel), 1, 1);
+            }
+            public void pay(EffectContext ctx) { pay(ctx, List.of()); }
+            public void pay(EffectContext ctx, List<CardInstance> chosen) {
+                CardInstance from = !chosen.isEmpty() ? chosen.getFirst()
+                        : spellCounters(ctx, ctx.source()) >= n ? ctx.source() : citadelFor(ctx, n);
+                if (from != ctx.source()) ctx.setCardCounter(from, CITADEL_USED, ctx.state().turnNumber());
+                removeSpellCounters(ctx, from, n);
+            }
+        };
     }
 
     /**
@@ -364,7 +393,7 @@ public final class MfcScripts {
     public static EffectDefinition spellCounterCharger() {
         return EffectDefinition.builder("spell_charge", EffectType.CONTINUOUS).onEvent((ctx, e) -> {
             if (e instanceof DuelEvent.ChainLinkAdded a) {
-                ctx.setCardCounter(ctx.source(), "spell_link_" + a.number(), ctx.isSpellCardActivation(a) ? 1 : 0);
+                ctx.setCardCounter(ctx.source(), "spell_link_" + a.number(), ctx.isSpellCardActivation(a) && a.uid() != ctx.source().uid ? 1 : 0);   // pas sa propre activation
             } else if (e instanceof DuelEvent.ChainLinkResolved res) {
                 boolean seen = ctx.cardCounter(ctx.source(), "spell_link_" + res.number()) == 1;
                 if (seen) ctx.setCardCounter(ctx.source(), "spell_link_" + res.number(), 0);

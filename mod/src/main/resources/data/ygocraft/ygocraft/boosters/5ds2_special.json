@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Starter Deck: Yu-Gi-Oh! 5D's 2009"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "5DS2"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 2322421,
+  "image_url": "https://images.ygoprodeck.com/images/sets/5DS2.jpg"
+}

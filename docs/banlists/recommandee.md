@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Crossroads of Chaos (LOB → CSOC, avec les produits jusqu'à mars 2009)
+# Liste conseillée — jusqu'à Raging Battle (LOB → RGBT, avec les produits jusqu'à juin 2009)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : CSOC et DLG1 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : CRMS, RGBT et leurs produits ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -36,6 +36,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Chimaera, the Master of Beasts (WCPS07) | Carte de prix du World Championship 2007, donnée à une personne : jamais jouable en tournoi (règle 19). |
 | Emperor of Lightning (WCPS07) | Même raison. |
 | Get Your Game On! (WCPS07) | Son texte la réserve aux joueurs présents au World Championship 2007 (règle 19). |
+| Dark Strike Fighter (CRMS) | Sacrifie tous les autres monstres pour brûler l'adversaire, sans limite par tour : des combos le tuent en un tour. Interdit en TCG par la suite. |
 
 ## Limitées (1 exemplaire)
 
@@ -98,6 +99,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Crush Card Virus (SJCS) | En Sacrifiant un petit monstre TÉNÈBRES, détruit tous les gros monstres de la main et du Terrain adverses, et ceux qu'il pioche ensuite. |
 | Elemental HERO Stratos (JUMP) | Va chercher n'importe quel HERO à son Invocation : la carte qui fait tourner tous les decks HERO, ou retire des Magies et Pièges. |
 | Judgment Dragon (LODT) | Sans Sacrifice (4 « Lightsworn » de noms différents au Cimetière) ; pour 1000 LP, détruit toutes les autres cartes, autant de fois que les LP le permettent. |
+| Blackwing - Gale the Whirlwind (CRMS) | S'Invoque Spécialement tout seul, est Syntoniseur et divise l'ATK d'un monstre par deux à chaque tour. |
+| Black Whirlwind (RGBT) | Chaque Invocation Normale d'un Blackwing en cherche un autre : avantage sans coût, cumulé avec plusieurs exemplaires. |
+| One for One (RGBT) | Sort un monstre de Niveau 1 du Deck à la demande : moteur de Synchros dès le premier tour. |
 
 ## Semi-limitées (2 exemplaires)
 
