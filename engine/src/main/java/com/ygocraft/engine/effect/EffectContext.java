@@ -16,6 +16,8 @@ public interface EffectContext {
     /** Compteur A des « Alien » : {@link #setCardCounter} ; le moteur applique lui-même la perte d'ATK / DEF au calcul des dommages. */
     String A_COUNTER = "shown_a_counter";
     String VENOM_COUNTER = "shown_venom";
+    /** Compteur = 1 : la carte est bannie quand elle quitte le Terrain (Assault Revival). */
+    String BANISH_ON_LEAVE = "banish_on_leave";
 
     DuelState state();
     CardInstance source();

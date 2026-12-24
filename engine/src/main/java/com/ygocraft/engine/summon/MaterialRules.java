@@ -271,7 +271,12 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
-            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+))? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? monsters?");
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
+
+    private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
+
+    private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
+            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ 1 or more non-Tuner \"([^\"]+)\" monsters");
 
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
 
@@ -285,6 +290,12 @@ public final class MaterialRules {
 
     /** {@code tuning} : matériels traités comme Syntoniseurs (Lightwave Tuning compris). */
     public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels, List<Boolean> tuning) {
+        return synchro(synchro, materials, levels, tuning, (i, need) -> false);
+    }
+
+    /** {@code also} : le matériel n° i compte aussi comme {@code need} (Attribut « also treated as », Sphere of Chaos). */
+    public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels, List<Boolean> tuning,
+                                  java.util.function.BiPredicate<Integer, String> also) {
         if (!isFrame(synchro, MonsterFrame.SYNCHRO) || materials.size() < 2 || !allMonsters(materials)) return false;
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
@@ -293,9 +304,17 @@ public final class MaterialRules {
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
-            if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')))
+            if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need))
                 return false;
         }
+        var single = ONE_NON_TUNER.matcher(synchro.text());                 // « 1 Tuner + 1 Level 3 non-Tuner monster »
+        if (single.find()) {
+            if (materials.size() != 2) return false;
+            for (int i = 0; i < 2; i++) if (!tuning.get(i) && levels.get(i) != Integer.parseInt(single.group(1))) return false;
+        }
+        var family = ARCHETYPE_NON_TUNERS.matcher(synchro.text());          // « "X" + 1 or more non-Tuner "Alien" monsters »
+        if (family.find()) for (int i = 0; i < materials.size(); i++)
+            if (!tuning.get(i) && !materials.get(i).name().contains(family.group(1))) return false;
         var others = NAMED_NON_TUNERS.matcher(synchro.text());              // « "X" + 1 or more non-Tuner Zombie-Type monsters »
         if (others.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().race().name().equalsIgnoreCase(others.group(1).replace('-', '_'))) return false;

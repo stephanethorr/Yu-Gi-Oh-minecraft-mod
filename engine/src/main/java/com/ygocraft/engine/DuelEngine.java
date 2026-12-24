@@ -799,7 +799,9 @@ public final class DuelEngine {
     /** Essaie chaque Niveau possible des matériels « peut être traité comme Niveau 2 » (Tuningware). */
     private boolean synchroFits(CardInstance m, List<CardInstance> mats, List<Integer> levels, int from) {
         if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data).toList(), levels,
-                mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)).toList()))
+                mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)).toList(),
+                (i, need) -> java.util.Arrays.stream(com.ygocraft.engine.card.Attribute.values())
+                        .anyMatch(a -> a.name().equals(need) && new Ctx(mats.get(i), mats.get(i).controller(), List.of()).hasAttribute(mats.get(i), a))))
             return true;
         for (int i = from; i < mats.size(); i++) {
             if (!restricted(mats.get(i), EffectParts.RestrictionKind.MAY_BE_LEVEL_2_FOR_SYNCHRO)) continue;
@@ -3462,6 +3464,9 @@ public final class DuelEngine {
         boolean wall = !to.isOnField() && to != ZoneType.OVERLAY && !c.isToken() && noBanishing();
         if (wall && to == ZoneType.BANISHED) return;                                  // Imperial Iron Wall
         if (to == ZoneType.DECK && graveToDeckBanished(c)) to = ZoneType.BANISHED;
+        int[] exile = cardCounters.get(c.uid + ":" + EffectContext.BANISH_ON_LEAVE);          // Assault Revival
+        if (from.isOnField() && !to.isOnField() && to != ZoneType.OVERLAY && exile != null && exile[0] == c.incarnation() && exile[1] == 1
+                && !wall) to = ZoneType.BANISHED;
         boolean shuffleOnLeave = from.isOnField() && !to.isOnField() && to != ZoneType.OVERLAY && leave != null && leave[0] == c.incarnation() && leave[1] == 1;
         if (shuffleOnLeave) to = ZoneType.DECK;
         if (to == ZoneType.HAND && from.isOnField() && c.data.isMonster() && !c.data.isExtraDeck() && !wall
@@ -5373,6 +5378,8 @@ public final class DuelEngine {
                         && hasOwnRule(c, EffectParts.RestrictionKind.ALSO_DARK);      // Light and Darkness Dragon
                 case WIND, WATER, FIRE, EARTH -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()
                         && restrictions(c, EffectParts.RestrictionKind.ALSO_BASIC_ATTRIBUTES) > 0;
+                case LIGHT -> c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && !effectsNegated(c)
+                        && hasOwnRule(c, EffectParts.RestrictionKind.ALSO_LIGHT);     // Sphere of Chaos
                 default -> false;
             };
         }
