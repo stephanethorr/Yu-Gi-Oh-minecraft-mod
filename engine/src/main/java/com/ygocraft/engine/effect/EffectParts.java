@@ -524,6 +524,8 @@ public final class EffectParts {
         CHOOSES_OPPONENTS_ATTACK_TARGETS,
         /** un monstre concerné peut attaquer chaque monstre adverse une fois (Asura Priest) */
         ATTACKS_ALL_MONSTERS,
+        /** … chaque monstre LUMIÈRE face recto adverse une fois (Ally of Justice Thousand Arms) */
+        ATTACKS_ALL_LIGHT_MONSTERS,
         /** les dommages de combat infligés par un monstre concerné sont divisés par 2 (Susa Soldier) */
         HALVE_BATTLE_DAMAGE_DEALT,
         /** règle de la carte elle-même : son activation et son effet ne sont pas affectés par Necrovalley (Rite of Spirit) */

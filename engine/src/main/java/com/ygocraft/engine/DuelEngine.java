@@ -2636,6 +2636,10 @@ public final class DuelEngine {
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS) && atk.attacksThisTurn() > 0
                 && (targetUid == Action.DeclareAttack.DIRECT || attackedTargets.getOrDefault(atk.uid, Set.of()).contains(targetUid)))
             return E_CANNOT_ATTACK;                                       // Asura Priest : pas deux fois le même monstre
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS) && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
+                && (!attackedTargets.containsKey(atk.uid) || attackedTargets.get(atk.uid).contains(targetUid)
+                || oppMonsters.stream().noneMatch(m -> m.uid == targetUid && isLightTarget(m))))
+            return E_CANNOT_ATTACK;                                       // Thousand Arms : ensuite, d'autres LUMIÈRE face recto seulement
         if (targetUid == Action.DeclareAttack.DIRECT && restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT && atk.attacksThisTurn() > 0 && atk.uid != replayAttacker
                 && restricted(atk, EffectParts.RestrictionKind.ATTACKS_MONSTERS_PER_FUSION_MATERIAL)) return E_CANNOT_ATTACK;   // seulement les monstres
@@ -3010,6 +3014,12 @@ public final class DuelEngine {
             Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
             long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
                     .filter(m -> !done.contains(m.uid)).count();
+            return Math.max(1, done.size() + (int) remaining);
+        }
+        if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_LIGHT_MONSTERS)) {
+            Set<Integer> done = attackedTargets.getOrDefault(atk.uid, Set.of());
+            long remaining = state.player(DuelState.opponentOf(atk.controller())).monsters().stream()
+                    .filter(m -> !done.contains(m.uid) && isLightTarget(m)).count();
             return Math.max(1, done.size() + (int) remaining);
         }
         int[] second = cardCounters.get(atk.uid + ":" + EffectContext.SECOND_ATTACK_COUNTER);
@@ -4052,6 +4062,10 @@ public final class DuelEngine {
             }
         }
         return out;
+    }
+
+    private boolean isLightTarget(CardInstance m) {
+        return m.isFaceUp() && attributeOf(m) == com.ygocraft.engine.card.Attribute.LIGHT;
     }
 
     private com.ygocraft.engine.card.Attribute attributeOf(CardInstance c) {
