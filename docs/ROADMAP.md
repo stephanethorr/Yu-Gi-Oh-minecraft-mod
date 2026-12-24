@@ -51,6 +51,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-24 : 8 lots en sessions cloud : CSOC (100), SDZW, DLG1, DP08, CP08 et promos jusqu'à JUMP Vol. 7 Issue 3 ; non créés (règle 16) : CT05 Exclusive 2008, TDGS et CSOC Special Edition ; Gorz limité. REPRISE : première ligne de `ordre_chronologique.md`.
 - 2026-12-23 : annulation d'Invocation avant les déclencheurs obligatoires ; TDGS (100) + Sneak Peek, CT05 vague 1, CP07, JUMP 6-9 ; banlist relue (TDGS). REPRISE : première ligne de `ordre_chronologique.md` (CT05 Exclusive 2008).
 - 2026-12-23 : Synchros (moteur, interface, bots), 5DS1, DTP1 ; produits spéciaux sans carte nouvelle retirés de la boutique. REPRISE : première ligne de `ordre_chronologique.md` (TDGS Sneak Peek).
 - 2026-12-23 : 10 lots parallèles (JUMP07 → PP02 : TAEV, GLAS, PTDN, LODT) fusionnés, CI verte ; REPRISE : case 26 (Synchros).
