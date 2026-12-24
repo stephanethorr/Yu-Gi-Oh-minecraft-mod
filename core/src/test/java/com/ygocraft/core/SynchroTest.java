@@ -28,7 +28,7 @@ class SynchroTest {
 
     private static CardInstance extra(RealDuel d, String name) { return d.e.state().createCard(RealDuel.card(name), 0, ZoneType.EXTRA_DECK); }
 
-    private static Action.ProcedureSummon summonOf(CardInstance synchro, CardInstance... mats) {
+    static Action.ProcedureSummon summonOf(CardInstance synchro, CardInstance... mats) {
         return new Action.ProcedureSummon(synchro.uid, Arrays.stream(mats).map(m -> m.uid).toList(), Action.ANY_ZONE);
     }
 

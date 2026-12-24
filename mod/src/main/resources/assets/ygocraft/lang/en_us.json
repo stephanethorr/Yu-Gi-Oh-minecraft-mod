@@ -1131,5 +1131,10 @@
   "ygocraft.ui.marker.shown_wedge": "Wedge Counters: %s",
   "ygocraft.ui.action.summon_from_gy": "GY: summon %s",
   "ygocraft.select.feather": "Choose 1 \"Blackwing\" monster in your hand and 1 Normal Trap in the opposing GY",
-  "ygocraft.ui.action.activate.barrier": "Draw"
+  "ygocraft.ui.action.activate.barrier": "Draw",
+  "ygocraft.ui.action.activate.remote_search": "Banish: search",
+  "ygocraft.ui.action.activate.remote_trade": "Send: recover",
+  "ygocraft.select.destroy_instead": "You may choose the card that leaves instead",
+  "ygocraft.select.destroy_one": "Choose the card to destroy",
+  "ygocraft.select.reveal_equips": "Reveal 3 Equip Spells"
 }

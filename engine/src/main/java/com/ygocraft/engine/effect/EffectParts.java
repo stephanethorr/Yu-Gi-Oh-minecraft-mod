@@ -836,7 +836,16 @@ public final class EffectParts {
         /** Les cartes acceptées peuvent être activées le tour où elles sont Posées (Night Wing Sorceress). */
         ACTIVATES_THE_TURN_SET,
         /** Invocation Normale ou Pose sans Sacrifice si le filtre accepte la carte (Sirocco). */
-        MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF
+        MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF,
+        /** aucune carte ne peut être envoyée du Deck au Cimetière (Dimension Fortress Weapon) ; filtre non utilisé */
+        NO_DECK_TO_GRAVEYARD,
+        /** le monstre concerné peut attaquer 3 fois pendant chaque Battle Phase (Hydra Viper) */
+        THIRD_ATTACK,
+        /**
+         * « Si cette carte devrait être détruite, vous pouvez détruire / envoyer &lt;carte&gt; à la place » : le filtre désigne les
+         * cartes de SON contrôleur qui peuvent partir à sa place ; le joueur peut refuser (Slingen, Power Tool Dragon)
+         */
+        MAY_DESTROY_INSTEAD,
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

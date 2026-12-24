@@ -305,6 +305,9 @@ public final class MaterialRules {
         var group = ARCHETYPE_TUNER.matcher(synchro.text());                // « 1 "Blackwing" Tuner + … »
         if (group.find()) for (int i = 0; i < materials.size(); i++)
             if (tuning.get(i) && !materials.get(i).name().contains(group.group(1))) return false;
+        boolean warrior = synchro.monster().race() == MonsterRace.WARRIOR;                  // Torapart
+        if (!warrior && materials.stream().anyMatch(m -> m.text().contains("except for the Synchro Summon of a Warrior-Type Synchro Monster")))
+            return false;
         var typed = TYPED_SYNCHRO.matcher(synchro.text());                  // « 1 EARTH Tuner + 1 or more non-Tuner LIGHT monsters »
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);

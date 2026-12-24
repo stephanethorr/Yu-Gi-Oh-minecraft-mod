@@ -1131,5 +1131,10 @@
   "ygocraft.ui.marker.shown_wedge": "Compteurs Cuirasse : %s",
   "ygocraft.ui.action.summon_from_gy": "Cimetière : Invoquer %s",
   "ygocraft.select.feather": "Choisissez 1 monstre « Aile Noire » de votre main et 1 Piège Normal du Cimetière adverse",
-  "ygocraft.ui.action.activate.barrier": "Piocher"
+  "ygocraft.ui.action.activate.barrier": "Piocher",
+  "ygocraft.ui.action.activate.remote_search": "Bannir : Deck",
+  "ygocraft.ui.action.activate.remote_trade": "Envoyer : récup.",
+  "ygocraft.select.destroy_instead": "Vous pouvez choisir la carte qui part à sa place",
+  "ygocraft.select.destroy_one": "Choisissez la carte à détruire",
+  "ygocraft.select.reveal_equips": "Révélez 3 Magies d'Équipement"
 }

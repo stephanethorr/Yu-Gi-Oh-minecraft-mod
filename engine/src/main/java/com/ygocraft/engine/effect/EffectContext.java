@@ -361,6 +361,9 @@ public interface EffectContext {
     /** « until the End Phase it also gains that card's effects » : s'ajoutent aux siens (nom et stats inchangés). */
     void gainEffectsThisTurn(CardInstance c, long cardId);
 
+    /** « its effects are negated during that Battle Phase » (Double Tool C&D). */
+    void negateEffectsThisBattlePhase(CardInstance c);
+
     /** « its effects are negated » : tant que ce monstre reste sur le Terrain. */
     void negateEffects(CardInstance c);
 
