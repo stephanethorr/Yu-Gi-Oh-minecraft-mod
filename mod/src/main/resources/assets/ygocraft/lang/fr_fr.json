@@ -1124,5 +1124,9 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.ui.marker.shown_wedge": "Compteurs Cuirasse : %s",
+  "ygocraft.ui.action.summon_from_gy": "Cimetière : Invoquer %s",
+  "ygocraft.select.feather": "Choisissez 1 monstre « Aile Noire » de votre main et 1 Piège Normal du Cimetière adverse",
+  "ygocraft.ui.action.activate.barrier": "Piocher"
 }

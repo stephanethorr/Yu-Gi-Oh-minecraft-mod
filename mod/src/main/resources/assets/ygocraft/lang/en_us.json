@@ -1124,5 +1124,9 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.ui.marker.shown_wedge": "Wedge Counters: %s",
+  "ygocraft.ui.action.summon_from_gy": "GY: summon %s",
+  "ygocraft.select.feather": "Choose 1 \"Blackwing\" monster in your hand and 1 Normal Trap in the opposing GY",
+  "ygocraft.ui.action.activate.barrier": "Draw"
 }

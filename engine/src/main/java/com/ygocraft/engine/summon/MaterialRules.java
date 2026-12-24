@@ -273,6 +273,8 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
             java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+))? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? monsters?");
 
+    private static final java.util.regex.Pattern ARCHETYPE_TUNER = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" Tuner ");
+
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
 
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
@@ -289,6 +291,9 @@ public final class MaterialRules {
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
         if (tuners != 1) return false;
+        var group = ARCHETYPE_TUNER.matcher(synchro.text());                // « 1 "Blackwing" Tuner + … »
+        if (group.find()) for (int i = 0; i < materials.size(); i++)
+            if (tuning.get(i) && !materials.get(i).name().contains(group.group(1))) return false;
         var typed = TYPED_SYNCHRO.matcher(synchro.text());                  // « 1 EARTH Tuner + 1 or more non-Tuner LIGHT monsters »
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);
