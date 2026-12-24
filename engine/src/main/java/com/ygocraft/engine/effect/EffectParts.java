@@ -537,6 +537,8 @@ public final class EffectParts {
         HALVE_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
         CANNOT_BE_DESTROYED_BY_SPELLS,
+        /** … ne sont pas détruits par les effets de Piège (Jade Knight) */
+        CANNOT_BE_DESTROYED_BY_TRAPS,
         /** les dommages de combat infligés par un monstre concerné sont traités comme des dommages d'effet (Gravekeeper's Vassal) */
         BATTLE_DAMAGE_IS_EFFECT_DAMAGE,
         /** règle de la carte elle-même : détruite après la résolution d'un effet qui la cible face recto (Spirit Reaper) */

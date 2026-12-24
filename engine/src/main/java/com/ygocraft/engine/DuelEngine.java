@@ -107,6 +107,8 @@ public final class DuelEngine {
     private final Map<PendingTrigger, Integer> summonTriggers = new HashMap<>();  // déclenché par l'Invocation de ce monstre (uid)
     private final Set<Integer> negatedSummons = new HashSet<>();
     private final Map<Integer, List<int[]>> synchroMaterials = new HashMap<>();   // uid du Synchro → {uid, incarnation au Cimetière}
+    private final Map<Integer, Integer> synchroSummoned = new HashMap<>();        // uid du Synchro → incarnation sur le Terrain
+    private final Set<String> defenseKills = new HashSet<>();                     // « tour:joueur » (Lineage of Destruction)
     private final Map<Integer, int[]> equipBonus = new HashMap<>();   // equipUid → {monsterUid, atk, def}
     /** « ATK/DEF devient N ce tour » : ce qui s'appliquait déjà (modifications {@code mods}, auras {@code sources}) ne compte plus. */
     private record FinalStat(int incarnation, int turn, int value, int permanent, Set<Object> mods, Set<List<Integer>> sources) {}
@@ -774,14 +776,19 @@ public final class DuelEngine {
             }
         } else {
             for (CardInstance c : mats) moveCard(c, ZoneType.GRAVEYARD, -1);
-            if (type == SummonType.SYNCHRO) synchroMaterials.put(m.uid, mats.stream().map(c -> new int[]{c.uid, state.card(c.uid) == null ? -1 : state.card(c.uid).incarnation()}).toList());
+            if (type == SummonType.SYNCHRO) recordSynchroMaterials(m, mats);
             placeProcedureMonster(m, zone, player, type);
+            if (type == SummonType.SYNCHRO) synchroSummoned.put(m.uid, m.incarnation());
         }
         askProcedurePosition(player, m);
         return null;
     }
 
 
+
+    private void recordSynchroMaterials(CardInstance synchro, List<CardInstance> mats) {
+        synchroMaterials.put(synchro.uid, mats.stream().map(c -> new int[]{c.uid, state.card(c.uid) == null ? -1 : state.card(c.uid).incarnation()}).toList());
+    }
 
     private boolean synchroFits(CardInstance m, List<CardInstance> mats) {
         return com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data).toList(),
@@ -793,18 +800,24 @@ public final class DuelEngine {
     public List<Action.ProcedureSummon> synchroOptions(int player) {
         List<Action.ProcedureSummon> out = new ArrayList<>();
         if (requireOpenMainPhase(player) != null) return out;
+        for (CardInstance m : state.player(player).extraDeck())
+            for (List<CardInstance> mats : synchroSets(player, m))
+                out.add(new Action.ProcedureSummon(m.uid, mats.stream().map(c -> c.uid).toList(), Action.ANY_ZONE));
+        return out;
+    }
+
+    private List<List<CardInstance>> synchroSets(int player, CardInstance m) {
+        List<List<CardInstance>> out = new ArrayList<>();
+        if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.SYNCHRO
+                || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)) return out;
         List<CardInstance> field = state.player(player).monsters().stream().filter(CardInstance::isFaceUp).toList();
-        for (CardInstance m : state.player(player).extraDeck()) {
-            if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.SYNCHRO
-                    || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)) continue;
-            for (int mask = 3; mask < 1 << field.size(); mask++) {
-                List<CardInstance> mats = new ArrayList<>();
-                for (int i = 0; i < field.size(); i++) if ((mask & 1 << i) != 0) mats.add(field.get(i));
-                if (mats.size() < 2 || !synchroFits(m, mats)) continue;
-                List<Integer> uids = mats.stream().map(c -> c.uid).toList();
-                if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(uids)).isEmpty())
-                    out.add(new Action.ProcedureSummon(m.uid, uids, Action.ANY_ZONE));
-            }
+        for (int mask = 3; mask < 1 << field.size(); mask++) {
+            List<CardInstance> mats = new ArrayList<>();
+            for (int i = 0; i < field.size(); i++) if ((mask & 1 << i) != 0) mats.add(field.get(i));
+            if (mats.size() < 2 || !synchroFits(m, mats)) continue;
+            List<Integer> uids = mats.stream().map(c -> c.uid).toList();
+            if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), new HashSet<>(uids)).isEmpty())
+                out.add(mats);
         }
         return out;
     }
@@ -2461,6 +2474,8 @@ public final class DuelEngine {
             boolean banished = killer != null && restricted(killer, EffectParts.RestrictionKind.BANISH_BATTLE_VICTIMS)   // Lesser Fiend
                     || hasOwnRule(c, EffectParts.RestrictionKind.DEPARTED_BANISH);
             BattlePosition lastPosition = c.position();
+            if (killer != null && !lastPosition.isAttack() && killer.controller() != c.controller())
+                defenseKills.add(state.turnNumber() + ":" + killer.controller());
             boolean toDeck = !banished && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
             moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
@@ -4745,6 +4760,8 @@ public final class DuelEngine {
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELL_TRAP)) return false;   // Exodia Necross
             if (resolving != null && resolving.source() != null && resolving.source().data.isSpell()
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_SPELLS)) return false;      // Infernal Sniper
+            if (resolving != null && resolving.source() != null && resolving.source().data.isTrap()
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_TRAPS)) return false;       // Jade Knight
             if (!targets.contains(c) && resolving != null && resolving.source() != null
                     && (resolving.source().data.isSpell() || resolving.source().data.isTrap())
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_UNTARGETED_SPELL_TRAP)) return false;
@@ -4778,6 +4795,8 @@ public final class DuelEngine {
             }
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
             ZoneType from = c.zone();
+            if (from == ZoneType.MONSTER_ZONE && !c.position().isAttack() && c.controller() != controller)
+                defenseKills.add(state.turnNumber() + ":" + controller);
             if (destination == ZoneType.DECK) moveCard(c, ZoneType.DECK, 0, c.owner);   // 0 = dessus du Deck de son propriétaire
             else moveCard(c, destination, -1);
             destroyers.put(c.uid, new int[]{c.incarnation(), controller});
@@ -5104,6 +5123,28 @@ public final class DuelEngine {
                 return c != null && c.zone() == ZoneType.GRAVEYARD && c.incarnation() == m[1] ? c : null;
             }).filter(java.util.Objects::nonNull).toList();
         }
+
+        @Override public int synchroMaterialCount(CardInstance c) {
+            return Integer.valueOf(c.incarnation()).equals(synchroSummoned.get(c.uid)) ? synchroMaterials.getOrDefault(c.uid, List.of()).size() : 0;
+        }
+
+        @Override public List<List<CardInstance>> synchroMaterialSets(CardInstance synchro) {
+            return synchro.zone() == ZoneType.EXTRA_DECK && synchro.owner == controller ? synchroSets(controller, synchro) : List.of();
+        }
+
+        @Override public boolean synchroSummon(CardInstance synchro, List<CardInstance> materials, BattlePosition position) {
+            if (synchroMaterialSets(synchro).stream().noneMatch(s -> s.size() == materials.size() && s.containsAll(materials))) return false;
+            int zone = com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, synchro.data, synchro.isFaceUp(),
+                    materials.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet())).getFirst();
+            materials.forEach(c -> moveCard(c, ZoneType.GRAVEYARD, -1));
+            recordSynchroMaterials(synchro, materials);
+            placeProcedureMonster(synchro, zone, controller, SummonType.SYNCHRO);
+            synchro.setPosition(position);
+            synchroSummoned.put(synchro.uid, synchro.incarnation());
+            return true;
+        }
+
+        @Override public boolean destroyedDefenseMonsterThisTurn() { return defenseKills.contains(state.turnNumber() + ":" + controller); }
 
         @Override public boolean allSynchroMaterialsInGraveyard(CardInstance synchro) {
             List<int[]> all = synchroMaterials.getOrDefault(synchro.uid, List.of());
