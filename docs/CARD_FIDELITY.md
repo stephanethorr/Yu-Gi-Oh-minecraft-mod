@@ -1489,3 +1489,16 @@ est utilisé d'office.
 | Retour en Attaque à la Standby de son joueur | `banishUntilStandbyInAttack` | Future Visions |
 | Magie de Terrain qui copie une autre | `copyUntilEndPhase` (Terrain compris) | Pseudo Space |
 | Immortels liés à la terre | `RgbtScriptsF.immortal()` | tous les « Earthbound Immortal » |
+
+## ABPF / TSHD / spéciaux 2009-2010 : primitives (mécanique → cartes)
+
+| Mécanique | Primitive | Cartes |
+|---|---|---|
+| Effet donné par un Matériel au Synchro obtenu | `SYNCHRO_BONUS_ATK_300`, `SYNCHRO_GUARD`, `SYNCHRO_HAND_PARTNER` | Flare Resonator, Trust Guardian, Eccentric Boy |
+| Interdictions de Synchro | `forbidSynchroMaterial`, `NO_SYNCHRO_COUNTER`, `forbidSynchroSummonThisTurn` | Cherry Inmato, lot E |
+| Bannie en quittant le Terrain / quand elle est détruite | `banishWhenItLeaves`, `banishWhenDestroyed` | lot E |
+| Procédure qui juge les cartes choisies (aucune de trop) | `PROCEDURE_CHECKS_CHOSEN`, `SummonProcedure.discardingLevels` | Machina Fortress |
+| Regarder la main avant de résoudre un effet qui la cible | `LOOKS_AT_HAND_WHEN_TARGETED` | Machina Fortress |
+| Deux survies au combat par tour | `TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE` | Shield Wing |
+| Jusqu'au prochain combat de ce monstre | `Until.END_OF_NEXT_BATTLE` | Gauntlet Warrior |
+| Effets / nom donnés tant qu'il reste sur le Terrain | `gainEffectsWhileOnField`, `rename` | The Tyrant Neptune, Djinn |
