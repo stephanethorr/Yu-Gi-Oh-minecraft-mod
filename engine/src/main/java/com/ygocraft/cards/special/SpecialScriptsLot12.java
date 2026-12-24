@@ -192,7 +192,8 @@ final class SpecialScriptsLot12 {
                             CardInstance m = ctx.equippedMonster(ctx.source());
                             if (m == null) return;
                             var victims = ctx.destroyedByBattleThisTurn(m);
-                            if (!victims.isEmpty()) ctx.inflictDamage(ctx.opponent(), Math.max(0, victims.getLast().data.monster().atk()));
+                            if (!victims.isEmpty() && victims.getLast().zone() == ZoneType.GRAVEYARD)
+                                ctx.inflictDamage(ctx.opponent(), Math.max(0, victims.getLast().data.monster().atk()));
                         }).build())));
 
         // Give and Take — 1 monster from your GY to the opponent's field in Defense; 1 of your monsters gains its Level.
@@ -240,7 +241,7 @@ final class SpecialScriptsLot12 {
                         }).build(),
                 EffectDefinition.builder("pressure", CONTINUOUS)
                         .scalingAura((ctx, c) -> faceUp(c) && c.controller() == ctx.opponent(), ctx -> -100 * graveWarriors(ctx), ctx -> 0).build(),
-                EffectDefinition.builder("revive", TRIGGER).optional().specialSummons()
+                EffectDefinition.builder("revive", TRIGGER).optional().canMissTiming().specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.uid() == ctx.source().uid
                                 && ctx.destroyedOnFieldThisTurn(ctx.source()) && !colossals(ctx).isEmpty())
                         .resolve(ctx -> {
