@@ -44,6 +44,11 @@ Lis `CLAUDE.md` en entier (court).
    regroupements, cartes proches) ; (c) une recette dans « Recettes de création de cartes » (§3 bis) ou un piège (§5). Fusionne ou supprime les lignes
    devenues inutiles : ce fichier reste court (une ligne par astuce, pas d'historique).
 
+5. **OBLIGATOIRE à CHAQUE fin de session (consigne du propriétaire, 2026-12-24)** : ajoute aussi au moins UNE amélioration qui
+   raccourcit la CI (fuzz moins redondants, classes de test lentes découpées ou allégées sans perdre de cas, cache Gradle,
+   étapes en parallèle), sans retirer de vérification. Mesure avant (durée du dernier run vert), annonce-la dans le résumé
+   (« CI : … »). Le but est une CI de plus en plus courte, même si la session y perd un peu de temps.
+
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
 - Travail à plusieurs (chef + agents) : sessions cloud (`Agent` avec `isolation: "remote"` SANS `subagent_type`, sinon même dossier). Base sur une branche NEUVE (`lot/base-<set>`, jamais de push forcé), `docs/worklists/lot-X.md` (cartes + texte) et consignes communes commitées : les prompts tiennent en 3 lignes. Un 8e agent peut être refusé (limite) : le relancer par `send_message` quand un autre a fini.
