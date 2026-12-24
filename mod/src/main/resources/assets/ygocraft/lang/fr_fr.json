@@ -1185,5 +1185,6 @@
   "ygocraft.ui.action.activate.grave_summon": "Du Cimetière",
   "ygocraft.ui.action.activate.ambush": "Invoquer",
   "ygocraft.ui.action.activate.cool": "En Défense",
-  "ygocraft.ui.action.activate.fire": "Tirer"
+  "ygocraft.ui.action.activate.fire": "Tirer",
+  "ygocraft.ui.action.activate.grave_return": "Sur le Deck"
 }

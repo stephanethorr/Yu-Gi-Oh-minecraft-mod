@@ -1224,4 +1224,6 @@ public interface EffectContext {
     boolean leftFieldByEffect(CardInstance c);
     /** Annule l'Invocation de {@code monster} et le bannit au lieu de le détruire (Bending Destiny). */
     void negateSummonAndBanish(CardInstance monster);
+    /** « Reduce the next battle damage you would take this turn to 0 » (Blackwing - Mistral). */
+    void reduceNextBattleDamageToZero(int player);
 }

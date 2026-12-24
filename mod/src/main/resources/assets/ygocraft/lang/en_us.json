@@ -1185,5 +1185,6 @@
   "ygocraft.ui.action.activate.grave_summon": "From the GY",
   "ygocraft.ui.action.activate.ambush": "Summon",
   "ygocraft.ui.action.activate.cool": "To Defense",
-  "ygocraft.ui.action.activate.fire": "Fire"
+  "ygocraft.ui.action.activate.fire": "Fire",
+  "ygocraft.ui.action.activate.grave_return": "Return to Deck"
 }

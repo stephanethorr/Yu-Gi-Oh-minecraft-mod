@@ -893,7 +893,11 @@ public final class EffectParts {
         /** chaque tour, le premier monstre concerné qui serait détruit au combat ne l'est pas, une seule fois par carte source (Spiritual Forest) */
         ONE_BATTLE_SHIELD_PER_TURN,
         /** le monstre concerné (face recto) est aussi d'Attribut VENT (Dark Simorgh) */
-        ALSO_WIND
+        ALSO_WIND,
+        /** pendant chaque tour de l'adversaire, le premier monstre concerné qui serait détruit au combat ne l'est pas (Silverwind) */
+        FIRST_BATTLE_VICTIM_SAVED_PER_OPPONENT_TURN,
+        /** comme TRIBUTES_MUST_MATCH, Pose comprise, et exactement 1 Sacrifice exigé (Flamvell Commando) */
+        ONLY_WITH_ONE_MATCHING_TRIBUTE
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
