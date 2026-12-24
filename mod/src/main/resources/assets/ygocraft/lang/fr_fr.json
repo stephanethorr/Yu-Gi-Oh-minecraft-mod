@@ -1186,5 +1186,12 @@
   "ygocraft.ui.action.activate.ambush": "Invoquer",
   "ygocraft.ui.action.activate.cool": "En Défense",
   "ygocraft.ui.action.activate.fire": "Tirer",
-  "ygocraft.ui.action.activate.grave_return": "Sur le Deck"
+  "ygocraft.ui.action.activate.grave_return": "Sur le Deck",
+  "ygocraft.select.send_graveyard": "Choisissez la carte à envoyer au Cimetière",
+  "ygocraft.ui.action.activate.grave_grace": "Protéger Rituel",
+  "ygocraft.ui.action.activate.bushido_atk": "2 : +500 ATK",
+  "ygocraft.ui.action.activate.bushido_add": "4 : Chercher",
+  "ygocraft.ui.action.activate.bushido_rise": "6 : Ranimer",
+  "ygocraft.ui.action.activate.negate_targeting": "Annuler",
+  "ygocraft.ui.action.activate.retarget": "Détourner"
 }

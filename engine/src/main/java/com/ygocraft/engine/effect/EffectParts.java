@@ -897,7 +897,19 @@ public final class EffectParts {
         /** pendant chaque tour de l'adversaire, le premier monstre concerné qui serait détruit au combat ne l'est pas (Silverwind) */
         FIRST_BATTLE_VICTIM_SAVED_PER_OPPONENT_TURN,
         /** comme TRIBUTES_MUST_MATCH, Pose comprise, et exactement 1 Sacrifice exigé (Flamvell Commando) */
-        ONLY_WITH_ONE_MATCHING_TRIBUTE
+        ONLY_WITH_ONE_MATCHING_TRIBUTE,
+        /** règle de la carte : pas d'Invocation Spéciale depuis le Deck (Sauropod Brachion) */
+        CANNOT_BE_SPECIAL_SUMMONED_FROM_DECK,
+        /** règle de la carte : face recto, elle va au-dessus du Deck au lieu d'aller du Terrain au Cimetière (Archlord Kristya) */
+        DECK_TOP_INSTEAD_OF_GRAVEYARD,
+        /** Carte d'Équipement : le monstre équipé n'est pas détruit au combat 1 fois par tour (Molting Escape) */
+        EQUIP_SAVES_ONCE,
+        /** … 2 fois par tour (Silver Wing) */
+        EQUIP_SAVES_TWICE,
+        /** Carte d'Équipement : le Gemini équipé est un Monstre à Effet et a ses effets (Supervise) */
+        AWAKENS_EQUIPPED_GEMINI,
+        /** règle de la carte : bannissable depuis le Cimetière comme Sacrifice d'un Rituel ; l'adversaire ne peut alors pas Invoquer Spécialement (Djinn) */
+        RITUAL_TRIBUTE_FROM_GRAVEYARD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

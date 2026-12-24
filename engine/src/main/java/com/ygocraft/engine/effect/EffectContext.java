@@ -1226,4 +1226,17 @@ public interface EffectContext {
     void negateSummonAndBanish(CardInstance monster);
     /** « Reduce the next battle damage you would take this turn to 0 » (Blackwing - Mistral). */
     void reduceNextBattleDamageToZero(int player);
+    // ---- lot G (ANPR / SOVR) ----
+
+    /** « You can Normal Summon 1 X this turn … in addition to your Normal Summon/Set » (Swap Frog) : Invocation seulement, pas de Pose. */
+    void allowExtraNormalSummon(java.util.function.Predicate<CardInstance> which);
+
+    /** Détruite par un effet de carte et envoyée au Cimetière ce tour (Emergency Assistance). */
+    boolean destroyedByEffectThisTurn(CardInstance c);
+
+    /** {@link #controller()} a détruit ce tour (combat ou effet) un Monstre Synchro face recto de son adversaire (Greed Grado). */
+    boolean destroyedOpponentSynchroThisTurn();
+
+    /** Monstres de votre Cimetière utilisables comme Sacrifice d'un Rituel, en les bannissant (Djinn Releaser of Rituals). */
+    List<CardInstance> graveRitualTributes();
 }

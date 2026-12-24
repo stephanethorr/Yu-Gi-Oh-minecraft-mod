@@ -42,6 +42,7 @@ public final class CardInstance {
     private boolean properlySummoned;     // Invoqué correctement (Fusion, Rituel…) : condition pour le ressusciter
     private int incarnation;
     private boolean geminiUnlocked;       // Gemini Invoqué Normalement une 2e fois : perdu en quittant le Terrain ou face verso
+    private boolean equipAwakened;        // Gemini équipé de Supervise
     final List<CardInstance> overlay = new ArrayList<>();   // unités de matériel Xyz attachées à cette carte
 
     /** 2v2 : siège (0 ou 1) du Duelliste propriétaire dans son camp — sa main / son Deck ; toujours 0 en 1v1. */
@@ -96,9 +97,10 @@ public final class CardInstance {
     public boolean isGemini() { return data.isMonster() && data.monster().has(com.ygocraft.engine.card.MonsterAbility.GEMINI); }
     public boolean geminiUnlocked() { return geminiUnlocked; }
     public void unlockGemini() { geminiUnlocked = true; }
+    public void setEquipAwakened(boolean b) { equipAwakened = b; }
     /** Gemini « traité comme un Monstre Normal » : au Cimetière, ou face recto sur le Terrain sans 2e Invocation. */
     public boolean isDormantGemini() {
-        return isGemini() && (zone == ZoneType.GRAVEYARD || zone == ZoneType.MONSTER_ZONE && !geminiUnlocked);
+        return isGemini() && (zone == ZoneType.GRAVEYARD || zone == ZoneType.MONSTER_ZONE && !geminiUnlocked && !equipAwakened);
     }
     /** Monstre Normal là où la carte se trouve (imprimé, ou Gemini endormi). */
     public boolean isNormalMonster() { return data.isNormalMonster() || isDormantGemini(); }
@@ -163,7 +165,7 @@ public final class CardInstance {
     void place(ZoneType zone, int controller, int sequence) {
         if (this.zone == ZoneType.MONSTER_ZONE && zone != ZoneType.MONSTER_ZONE) { data = printed; copying = false; }
         boolean leavingField = this.zone.isOnField() && !zone.isOnField();
-        if (this.zone != zone) { incarnation++; geminiUnlocked = false; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
+        if (this.zone != zone) { equipAwakened = false; incarnation++; geminiUnlocked = false; originalAtk.clear(); originalDef.clear(); nameOverride = null; }   // changer de zone = devenir une « nouvelle » carte
         // revenu dans l'Extra Deck ou la main : il faut de nouveau l'Invoquer correctement (Synchro, Fusion, Rituel)
         if ((zone == ZoneType.EXTRA_DECK || zone == ZoneType.HAND) && this.zone != zone) properlySummoned = false;
         this.zone = zone;
