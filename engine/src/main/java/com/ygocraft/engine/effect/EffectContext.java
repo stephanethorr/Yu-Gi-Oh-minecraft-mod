@@ -698,6 +698,9 @@ public interface EffectContext {
     /** Une Union équipée (par son effet) est déséquipée et Invoquée Spécialement. false si impossible. */
     boolean unionUnequip(CardInstance union, BattlePosition position);
 
+    /** Comme {@link #unionUnequip}, pour une carte équipée qui n'est pas une Union (Armory Arm). */
+    boolean unequipAndSummon(CardInstance equipped, BattlePosition position);
+
     /**
      * « Once per turn, you can either: … OR: … » : utilisation partagée par plusieurs effets de la carte source, pour ce
      * tour (même si elle change de zone sur le Terrain ; oublié quand elle quitte le Terrain).
@@ -958,6 +961,8 @@ public interface EffectContext {
 
     /** Ce monstre ne peut pas être Sacrifié ce tour-ci (Mind Control). */
     void forbidTributeThisTurn(CardInstance c);
+    /** « Cannot be Tributed for a Tribute Summon during this turn ». */
+    void forbidTributeSummonThisTurn(CardInstance c);
 
     /**
      * Chaque fois que ce monstre est détruit (y compris un Jeton, qui disparaît aussitôt), {@code r} est appliqué sans

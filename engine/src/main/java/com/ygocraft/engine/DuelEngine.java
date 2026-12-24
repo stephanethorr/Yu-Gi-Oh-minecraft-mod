@@ -785,9 +785,22 @@ public final class DuelEngine {
 
 
     private boolean synchroFits(CardInstance m, List<CardInstance> mats) {
-        return com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data).toList(),
-                mats.stream().map(this::effectiveLevel).toList(),
-                mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)).toList());
+        return synchroFits(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
+    }
+
+    /** Essaie chaque Niveau possible des matériels « peut être traité comme Niveau 2 » (Tuningware). */
+    private boolean synchroFits(CardInstance m, List<CardInstance> mats, List<Integer> levels, int from) {
+        if (com.ygocraft.engine.summon.MaterialRules.synchro(m.data, mats.stream().map(c -> c.data).toList(), levels,
+                mats.stream().map(c -> c.data.monster().isTuner() || restricted(c, EffectParts.RestrictionKind.TREATED_AS_TUNER)).toList()))
+            return true;
+        for (int i = from; i < mats.size(); i++) {
+            if (!restricted(mats.get(i), EffectParts.RestrictionKind.MAY_BE_LEVEL_2_FOR_SYNCHRO)) continue;
+            int was = levels.set(i, 2);
+            boolean fits = synchroFits(m, mats, levels, i + 1);
+            levels.set(i, was);
+            if (fits) return true;
+        }
+        return false;
     }
 
     /** Invocations Synchro possibles maintenant (bots, tests) : un choix de matériels par ligne ; rien est modifié. */
@@ -821,10 +834,12 @@ public final class DuelEngine {
         if (new HashSet<>(materialUids).size() != materialUids.size()) return E_MATERIALS;
         Ctx ctx = new Ctx(m, player, List.of());
         List<CardInstance> mats = new ArrayList<>();
+        boolean either = hasOwnRule(m, EffectParts.RestrictionKind.CONTACT_SENDS_FROM_EITHER_FIELD);
         for (int uid : materialUids) {
             CardInstance c = state.card(uid);
-            // « cards you control » : aussi une Union équipée (W-Wing Catapult sur V-Tiger Jet)
-            if (c == null || c.zone() != ZoneType.MONSTER_ZONE && !ctx.isUnionEquipped(c) || c.controller() != player) return E_MATERIALS;
+            // « cards you control » : aussi une Union équipée (W-Wing Catapult sur V-Tiger Jet) ; « either field » : adverses face recto
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE && !ctx.isUnionEquipped(c)
+                    || c.controller() != player && !(either && c.isFaceUp())) return E_MATERIALS;
             mats.add(c);
         }
         if (!proc.materials().test(ctx, mats)) return E_MATERIALS;
@@ -835,9 +850,10 @@ public final class DuelEngine {
             Ctx paying = new Ctx(m, player, List.of()).paying();
             mats.forEach(paying::sendToDeckBottom);
             mats.stream().map(c -> c.owner).distinct().forEach(paying::shuffleDeck);
-        } else if (noBanishing()) return E_MATERIALS;
-        else for (CardInstance c : mats) moveCard(c, ZoneType.BANISHED, -1);
+        } else if (!either && noBanishing()) return E_MATERIALS;
+        else for (CardInstance c : mats) moveCard(c, either ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
         placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
+        if (either) cardCounters.put(m.uid + ":contact_materials", new int[]{m.incarnation(), mats.size()});
         askProcedurePosition(player, m);
         return null;
     }
@@ -1985,7 +2001,10 @@ public final class DuelEngine {
     private int mainPhase1ChainTurn = -1;                       // dernier tour où une chaîne de 2+ a eu lieu en Main Phase 1
     private final Map<Integer, int[]> banishedBy = new HashMap<>();   // uid banni → {incarnation, joueur de l'effet}
 
+    private boolean battleEndDue;
+
     private void finishChain() {
+        if (battleEndDue) { battleEndDue = false; runPhaseHooks("battle_end"); }
         events.add(new DuelEvent.ChainResolved(chainLinks, chainRepeatedName));
         chainLinks = 0;
         chainRepeatedName = false;
@@ -3066,7 +3085,10 @@ public final class DuelEngine {
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
         events.add(new DuelEvent.PhaseChanged(p, step, null));
-        if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) runPhaseHooks("battle_end");
+        if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) {
+            if (resolving == null) runPhaseHooks("battle_end");
+            else battleEndDue = true;          // Negate Attack : pas au milieu de sa résolution (Miracle Flipper), à la fin de la chaîne
+        }
         if (p == Phase.END) {
             state.monstersOnField().forEach(CardInstance::endCopy);              // Neo-Spacian Dark Panther
             runPhaseHooks("end_phase");
@@ -4857,6 +4879,8 @@ public final class DuelEngine {
             if (shieldedFromOpponentOfSource(c, controller)) return false;                // Metalsilver Armor
             if (!c.zone().isOnField()) return true;
             return !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED)
+                    && !(source.data.isMonster() && source.data.monster().hasLevel() && effectiveLevel(source) <= 6
+                    && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_LEVEL_6_OR_LOWER_MONSTERS))
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT)
                     && (source.data.isMonster() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS)));
         }
@@ -6347,7 +6371,11 @@ public final class DuelEngine {
         }
 
         @Override public boolean unionUnequip(CardInstance union, BattlePosition position) {
-            if (!isUnionEquipped(union) || !canBeSpecialSummoned(union) || state.player(union.controller()).freeMonsterZone() < 0
+            return isUnionEquipped(union) && unequipAndSummon(union, position);
+        }
+
+        @Override public boolean unequipAndSummon(CardInstance union, BattlePosition position) {
+            if (!equipBonus.containsKey(union.uid) || !canBeSpecialSummoned(union) || state.player(union.controller()).freeMonsterZone() < 0
                     || (!position.isFaceUp() && noFaceDown())) return false;
             int[] eq = equipBonus.remove(union.uid);
             CardInstance holder = state.card(eq[0]);
@@ -6543,6 +6571,12 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE) return;
             silentMutation = true;
             untributable.put(c.uid, new int[]{c.incarnation(), onlyForTributeSummon ? 1 : 2});
+        }
+
+        @Override public void forbidTributeSummonThisTurn(CardInstance c) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            untributable.put(c.uid, new int[]{c.incarnation(), 1, state.turnNumber()});
         }
 
         @Override public void forbidTributeThisTurn(CardInstance c) {

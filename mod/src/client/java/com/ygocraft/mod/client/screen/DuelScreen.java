@@ -1415,8 +1415,10 @@ public final class DuelScreen extends Screen {
         boolean procedure = contact || info != null && java.util.Set.of("synchro", "xyz", "link").contains(info.subtype());
         if (!procedure || p == null || p.kind() != PromptKind.OPEN || !v.phase().startsWith("MAIN")) return;   // simple consultation
         Set<Integer> mine = new HashSet<>();
+        boolean either = contact && ClientCardData.contactEitherField(card.cardId());             // Chimeratech Fortress Dragon
         for (CardView c : v.cards())
-            if (c.controller() == duel.bottomPlayer() && (c.zone() == ZoneType.MONSTER_ZONE && (c.faceUp() || contact)
+            if (either && c.zone() == ZoneType.MONSTER_ZONE && c.faceUp()
+                    || c.controller() == duel.bottomPlayer() && (c.zone() == ZoneType.MONSTER_ZONE && (c.faceUp() || contact)
                     || contact && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp() && info(c.cardId()) != null && info(c.cardId()).isMonster()))
                 mine.add(c.uid());                                          // une Union équipée compte (W-Wing Catapult)
         if (mine.isEmpty()) return;

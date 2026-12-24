@@ -800,7 +800,13 @@ public final class EffectParts {
         /** les attaquants concernés ne peuvent attaquer qu'un monstre {@link #LURE}, s'il y en a un (Terra Firma Gravity) */
         LURED,
         /** règle propre : la procédure bannit TOUS les monstres acceptés de son Terrain ET de son Cimetière (Evil Dragon Ananta) */
-        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD
+        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD,
+        /** peut être traité comme un monstre de Niveau 2 pour une Invocation Synchro (Tuningware) */
+        MAY_BE_LEVEL_2_FOR_SYNCHRO,
+        /** ne peut pas être ciblée par les effets de monstres de Niveau 6 ou moins (Turbo Warrior) ; filtre : cette carte */
+        CANNOT_BE_TARGETED_BY_LEVEL_6_OR_LOWER_MONSTERS,
+        /** Fusion contact : matériels de l'un ou l'autre Terrain, envoyés au Cimetière (Chimeratech Fortress Dragon) ; filtre non utilisé */
+        CONTACT_SENDS_FROM_EITHER_FIELD,
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
