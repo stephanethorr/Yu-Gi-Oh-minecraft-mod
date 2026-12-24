@@ -70,6 +70,7 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(44330098L, 3), "Gorz limité (DLG1)");
             assertEquals(0, c.banlist().maxCopies(32646477L, 3), "Dark Strike Fighter interdit (CRMS)");
             assertEquals(1, c.banlist().maxCopies(8903700L, 3), "Djinn Releaser of Rituals limité (SOVR)");
+            assertEquals(1, c.banlist().maxCopies(66957584L, 3), "Infernity Launcher limité (TSHD)");
             assertEquals(1, c.banlist().maxCopies(2009101L, 3), "Gale the Whirlwind limité (CRMS)");
             assertEquals(1, c.banlist().maxCopies(91351370L, 3), "Black Whirlwind limité (RGBT)");
             assertEquals(1, c.banlist().maxCopies(2295440L, 3), "One for One limitée (RGBT)");

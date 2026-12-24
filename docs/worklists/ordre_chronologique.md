@@ -5,7 +5,7 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2009-12-11 (Stardust Overdrive: Special Edition).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2010-05-07 (The Shining Darkness).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-24, complété le même jour), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -13,24 +13,18 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2010-01-01 · JUMP · Shonen Jump Vol. 8, Issue 1 promotional card (1)
-- [ ] 2010-01-05 · TWED · Twilight Edition (1)
-- [ ] 2010-01-05 · JMP · Ultimate Edition (1)
-- [ ] 2010-01-05 · YG04 · Yu-Gi-Oh! GX Volume 4 promotional card (1)
-- [ ] 2010-01-09 · TU02 · Turbo Pack: Booster Two (21)
-- [ ] 2010-01-15 · DP09 · Duelist Pack: Yusei 2 (30)
-- [ ] 2010-01-29 · DT01 · Duel Terminal 1 (100)
-- [ ] 2010-02-02 · YR01 · Yu-Gi-Oh! R Volume 3 promotional card (1)
-- [ ] 2010-02-06 · ABPF · Absolute Powerforce Sneak Peek Participation Card (1)
-- [ ] 2010-02-12 · ABPF · Absolute Powerforce (100)
-- [ ] 2010-02-19 · SDMM · Machina Mayhem Structure Deck (37)
-- [ ] 2010-02-23 · WC10 · Yu-Gi-Oh! 5D's World Championship 2010: Reverse of Arcadia promotional cards (3)
-- [ ] 2010-03-01 · JUMP · Shonen Jump March 2010 subscription bonus (2)
-- [ ] 2010-03-01 · JUMP · Shonen Jump Vol. 8, Issue 3 promotional card (1)
-- [ ] 2010-03-05 · DPCT · Duelist Pack Collection Tin 2010 (10)
-- [ ] 2010-03-26 · ABPF · Absolute Powerforce: Special Edition (2)
-- [ ] 2010-04-16 · DPKB · Duelist Pack: Kaiba (40)
-- [ ] 2010-04-29 · YR04 · Yu-Gi-Oh! R Volume 4 promotional card (1)
+- [ ] 2010-05-16 · YCSW · Yu-Gi-Oh! Championship Series 2010 Prize Cards (3) — cartes-prix : vérifier la règle 19
+- [ ] 2010-05-25 · DT02 · Duel Terminal 2 (100)
+- [ ] 2010-05-28 · 5DS3 · Starter Deck: Duelist Toolbox (42)
+- [ ] 2010-06-02 · YR05 · Yu-Gi-Oh! R Volume 5 promotional card (1)
+- [ ] 2010-06-18 · GLD3 · Gold Series 3 (50)
+- [ ] 2010-07-01 · JUMP · Shonen Jump Vol. 8, Issue 7 promotional card (1)
+- [ ] 2010-07-10 · TU03 · Turbo Pack: Booster Three (21)
+- [ ] 2010-07-15 · HA02 · Hidden Arsenal 2 (60)
+- [ ] 2010-08-07 · DREV · Duelist Revolution Sneak Peek Participation Card (1)
+- [ ] 2010-08-14 · WCPP · World Championship 2010 Card Pack (20)
+- [ ] 2010-08-17 · DREV · Duelist Revolution (100)
+- [ ] 2010-08-31 · CT07 · Collectible Tins 2010 Wave 1 (15)
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.

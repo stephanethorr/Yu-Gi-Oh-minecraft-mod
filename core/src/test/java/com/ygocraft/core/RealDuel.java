@@ -274,6 +274,34 @@ final class RealDuel {
         assertEquals(Phase.BATTLE, e.state().phase());
     }
 
+    /** Fin du tour courant : avance à la Main Phase 1 du tour suivant (tout est passé, déclencheurs optionnels refusés). */
+    void endTurn() { advanceTo(e.state().turnNumber() + 1, Phase.MAIN1); }
+
+    /** Active, passe les fenêtres, puis répond à chaque question avec celles des {@code picks} qui sont candidates. */
+    void activateAndPick(int p, CardInstance c, CardInstance... picks) {
+        activate(p, c);
+        passAll();
+        List<Integer> wanted = new ArrayList<>(java.util.Arrays.stream(picks).map(x -> x.uid).toList());
+        for (int i = 0; i < 10 && e.pendingDecision() instanceof PendingDecision.SelectCards q; i++) {
+            List<Integer> chosen = wanted.stream().filter(q.candidates()::contains).limit(q.max()).toList();
+            assertTrue(chosen.size() >= q.min(), () -> "choix non prévus : " + q);
+            wanted.removeAll(chosen);
+            ok(q.player(), new Action.Select(chosen));
+            passAll();
+        }
+        assertTrue(wanted.isEmpty(), () -> "jamais demandé : uid " + wanted);
+    }
+
+    /** Passe toutes les fenêtres ouvertes en vérifiant que {@code c} n'est proposée à aucune (« activation impossible »). */
+    void assertNeverOffered(int p, CardInstance c) {
+        for (int i = 0; i < 40; i++) {
+            assertTrue(!canUse(p, c), () -> "proposée alors qu'elle ne devrait pas l'être : " + c);
+            if (e.pendingDecision() instanceof PendingDecision.RespondWindow w) ok(w.player(), new Action.Pass());
+            else return;
+        }
+        fail("fenêtres de réponse sans fin");
+    }
+
     // ------------------------------------------------------------------ lecture
 
     int lp(int p) { return e.state().player(p).lifePoints(); }

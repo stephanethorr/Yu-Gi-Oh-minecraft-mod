@@ -27,7 +27,7 @@ Lis `CLAUDE.md` en entier (court).
    (ordre de chaîne, ciblage, coûts, timing). Lot fini = tests verts.
 5. **Sobriété** : pas de réexplication de l'architecture ; plan court → diff → résultat des tests. Brancher une carte
    sur une primitive existante : applique le modèle, sans nouvelle analyse.
-6. **Plusieurs lots d'affilée avant la CI** : tests ciblés à chaque lot, suite complète (`ygotest.sh`, ~25 min,
+6. **Plusieurs lots d'affilée avant la CI** : tests ciblés à chaque lot, suite complète (`tools/local-test.sh --parallel`, ~30 min sur 4 cœurs,
    en arrière-plan) puis push et CI une seule fois pour la série. Pas de sous-agents (trop coûteux).
 7. Fin de série : supprime des `.md` ce qui est fini et validé (CLAUDE.md règle 14).
 
@@ -141,9 +141,15 @@ Lis `CLAUDE.md` en entier (court).
 
 - Synchro : `d.e.synchroOptions(joueur)` (bots, fuzz) ; test = `SynchroTest.synchro(d, extra(d, nom), matériels…)` ; Niveau modifié = `LEVEL_PLUS_ONE` / `LEVEL_MINUS_ONE` ; « Set this card again » = `ctx.setAgain`.
 
+- Aides RealDuel : `endTurn()`, `activateAndPick(joueur, carte, choix…)`, `assertNeverOffered(joueur, carte)` ; `onField` (nom), `untilOffered`, `toTrigger`.
+- Règle continue demandée à chaque carte : passer par `CardScriptRegistry.declares(id, kind)` (mémorisé) AVANT `effectsOf` ; ne jamais balayer les effets de tout le Terrain dans une méthode appelée par `effectsOf` (les fuzz perdaient 75 % de leur temps).
+- Lenteur d'un test : `java -XX:StartFlightRecording=filename=f.jfr,settings=profile …` puis `jfr print --events jdk.ExecutionSample f.jfr` ; la CI affiche `LENT <s> <classe>` au-delà de 60 s.
+- Travail à plusieurs : un bug ancien trouvé par le fuzz est corrigé par PLUSIEURS agents à la fois (Lifeforce Harmonizer, 5 fois) : après `keep-both.py`, chercher les lignes doublées. Faire `git fetch` des branches juste avant de fusionner (une branche poussée après le fetch manque sans erreur).
+- Audit des textes : une aide `static` écrite sur UNE ligne fait lire à l'audit la méthode suivante ; une aide au nom banal (`monsters`, `named`) peut casser la relecture d'une carte d'une autre extension.
+
 ## 4. Vérifier avant de pousser
 
-- Tests locaux : `/home/claude/bin/ygotest.sh`.
+- Tests locaux : `tools/local-test.sh --parallel`.
 - Ne boucle pas sur l'attente de la CI (souvent 30 min ou plus). Pousse, mets à jour la case et le journal,
   puis termine. La prochaine exécution vérifie le résultat de la CI avant de continuer.
 - Une case ne se coche que si sa CI est verte.

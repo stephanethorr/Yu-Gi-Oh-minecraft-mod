@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Stardust Overdrive (LOB → SOVR, avec les produits jusqu'à novembre 2009)
+# Liste conseillée — jusqu'à Stardust Overdrive (LOB → TSHD, avec les produits jusqu'à mai 2010)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : ANPR, SOVR et leurs produits, HA01 compris ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : ABPF, TSHD, DT01 et les produits jusqu'à mai 2010 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -103,6 +103,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Blackwing - Gale the Whirlwind (CRMS) | S'Invoque Spécialement tout seul, est Syntoniseur et divise l'ATK d'un monstre par deux à chaque tour. |
 | Black Whirlwind (RGBT) | Chaque Invocation Normale d'un Blackwing en cherche un autre : avantage sans coût, cumulé avec plusieurs exemplaires. |
 | One for One (RGBT) | Sort un monstre de Niveau 1 du Deck à la demande : moteur de Synchros dès le premier tour. |
+| Infernity Launcher (TSHD) | Remet deux Infernity sur le Terrain dès que la main est vide ; avec Infernity Mirage et les Synchros, il rejoue en boucle (limité ensuite en vrai). |
 
 ## Semi-limitées (2 exemplaires)
 
@@ -131,6 +132,8 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 ## Extensions relues sans changement
 
+- **Absolute Powerforce, The Shining Darkness, Duel Terminal 1, Machina Mayhem et promos (2010)** : Obelisk demande 3 Sacrifices,
+  la Fortresse Machina défausse 8 Niveaux de Machines, les Synchros demandent leurs matériels. Seul Infernity Launcher est limité.
 - **Ancient Prophecy (ANPR), Stardust Overdrive (SOVR), Hidden Arsenal** : les Esprits de la Terre Immortels demandent une Magie de
   Terrain et un Sacrifice, Ancient Fairy Dragon et les Synchros demandent leurs matériels, Gateway of the Six ne boucle pas
   avec ce pool, Level Eater baisse un Niveau. Seul Djinn Releaser of Rituals est limité.

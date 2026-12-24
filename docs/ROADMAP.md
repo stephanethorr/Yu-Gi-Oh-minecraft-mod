@@ -51,6 +51,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-24 : 8 agents cloud (247 cartes) : J801 → The Shining Darkness (ABPF, TSHD, DT01, SDMM) ; non créés (règle 16) : TWED, JMP Ultimate, TU02, YR01, ABPF SE, YR04 ; Infernity Launcher limité ; duels de bots 4 fois plus rapides. REPRISE : première ligne de `ordre_chronologique.md` (YCSW).
 - 2026-12-24 : 8 agents cloud (236 cartes) : ANPR, SOVR, HA01, SDWS et promos jusqu'au 2009-12-11 ; non créés (règle 16) : DLDI, DL09, TU01, CT06 Exclusive, ANPR/SOVR SE ; Djinn Releaser of Rituals limité ; FocusFuzzTest découpé en 6 classes. REPRISE : première ligne de `ordre_chronologique.md`.
 - 2026-12-24 : 8 lots en sessions cloud (224 cartes) : CRMS, RGBT, DPCT09, SDSC, SJCS, WC09, WB01, J706, YG03, 5DS2, DTP1 vague 2 ; non créés (règle 16) : SDSC SE, CRMS SE, RGBT SE, GLD2, YR01, DPYG, RP02 ; Dark Strike Fighter interdit. REPRISE : première ligne de `ordre_chronologique.md` (DLDI).
 - 2026-12-24 : 8 lots en sessions cloud : CSOC (100), SDZW, DLG1, DP08, CP08 et promos jusqu'à JUMP Vol. 7 Issue 3 ; non créés (règle 16) : CT05 Exclusive 2008, TDGS et CSOC Special Edition ; Gorz limité. REPRISE : première ligne de `ordre_chronologique.md`.
@@ -60,4 +61,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : SD10 → FOTB Special Edition (dont STON et FOTB ; 5 sessions), banlist relue jusqu'à FOTB. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 2007-07-15).
 - 2026-12-23 : CT03, SD9, PT02, JUMP, CDIPP, CP01, UE02, CDIP (60/60), GX02→GX03 fusionnés (5 sessions) ; règle 19 (Tyler interdite). REPRISE : première ligne de `ordre_chronologique.md` (SD10, confié à un 2e chef).
 - 2026-12-23 : JUMP06, SJC06, SP2E, SD7, WCPS06, SD8, UBP1, SP02P (3 sessions en parallèle puis fusion ; TKN1 = jetons seuls, non ajouté) ; fiches client des Jetons. REPRISE : première ligne de `ordre_chronologique.md` (CT03).
-- 2026-12-23 : produits spéciaux SD6, DP1, DP2 puis SP2→TP8 (28 scripts, `SpecialScriptsR/S`) ; REPRISE : première ligne de `ordre_chronologique.md` (JUMP mai 2006).

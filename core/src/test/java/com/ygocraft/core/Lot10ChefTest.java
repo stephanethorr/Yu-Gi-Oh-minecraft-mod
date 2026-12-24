@@ -24,4 +24,21 @@ class Lot10ChefTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
         assertEquals(lp - 500, d.lp(1), "seulement les 500 de combat (2100 contre 1600) : 0 d'effet");
     }
+
+    @Test
+    void testHelpersEndTurnAndNeverOffered() {
+        RealDuel d = turn(2);
+        CardInstance trap = d.setCard("Mirror Force", 1);
+        d.assertNeverOffered(1, trap);
+        d.endTurn();
+        assertEquals(3, d.e.state().turnNumber());
+    }
+
+    @Test
+    void testHelperActivateAndPick() {
+        RealDuel d = turn(3);
+        CardInstance reborn = d.hand("Reinforcement of the Army", 0), warrior = d.deck("Marauding Captain", 0);
+        d.activateAndPick(0, reborn, warrior);
+        assertEquals(ZoneType.HAND, zone(d, warrior));
+    }
 }
