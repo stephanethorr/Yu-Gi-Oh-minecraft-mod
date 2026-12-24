@@ -13,7 +13,6 @@ import com.ygocraft.engine.state.BattlePosition;
 import com.ygocraft.engine.state.CardInstance;
 import com.ygocraft.engine.state.CardView;
 import com.ygocraft.engine.state.ZoneType;
-import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -58,77 +57,17 @@ class FocusFuzzTest {
         return new DuelDeck(ids, List.of());
     }
 
-    @Test
-    void randomPlayersNeverBreakTheEngine() {
-        run(DUELS, 1, FocusFuzzTest::deck);
-    }
-
-    /** Duels en 2 contre 2 (Tag Duel OCG) avec toutes les cartes : mêmes invariants, information cachée comprise. */
-    @Test
-    void randomTagDuelsNeverBreakTheEngine() {
-        run(Integer.getInteger("ygocraft.fuzz.tag", 150), 300_001,
-                rng -> com.ygocraft.core.duel.TestDecks.random(RealDuel.catalog(), RealDuel.scripts(), rng), true);
-    }
-
-    /** Decks faits des cartes de Legacy of Darkness (Spirits, Pièges, Magies LOD) + quelques cartes de remplissage. */
-    @Test
-    void randomPlayersWithLodCardsNeverBreakTheEngine() {
-        RealDuel.scripts();                                                    // enregistre les scripts LOD
-        List<Long> lod = List.copyOf(com.ygocraft.cards.lod.LodScripts.SCRIPTED);
-        assertTrue(lod.size() > 80, "cartes LOD : " + lod.size());
-        run(Integer.getInteger("ygocraft.fuzz.lod", 150), 200_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 32) ids.add(lod.get(rng.nextInt(lod.size())));
-            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
-            return new DuelDeck(ids, List.of());
-        });
-    }
-
-    /** Decks faits des cartes de Pharaonic Guardian (Gravekeeper's, Necrovalley, FLIP, Pièges PGD) + remplissage. */
-    @Test
-    void randomPlayersWithPgdCardsNeverBreakTheEngine() {
-        RealDuel.scripts();                                                    // enregistre les scripts PGD
-        List<Long> pgd = List.copyOf(com.ygocraft.cards.pgd.PgdScripts.SCRIPTED);
-        assertTrue(pgd.size() >= 100, "cartes PGD : " + pgd.size());
-        run(Integer.getInteger("ygocraft.fuzz.pgd", 150), 400_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 32) ids.add(pgd.get(rng.nextInt(pgd.size())));
-            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
-            return new DuelDeck(ids, List.of());
-        });
-    }
-
     /** Monstres Union de MFC et leurs partenaires (s'équiper, se libérer, destruction à la place) + Dark Hole, Mystical Space Typhoon, Union Rider, Frontline Base, Formation Union, Combination Attack. */
     static final String[] UNIONS = {"X-Head Cannon", "Y-Dragon Head", "Z-Metal Tank", "Dark Blade", "Kiryu", "Pitch-Dark Dragon",
             "Burning Beast", "Freezing Beast", "Decayed Commander", "Zombie Tiger", "Giant Orc", "Second Goblin", "Vampiric Orchis",
             "Des Dendle", "Aitsu", "Koitsu", "Dark Hole", "Mystical Space Typhoon", "Union Rider", "Frontline Base",
             "Formation Union", "Combination Attack"};
 
-    @Test
-    void randomPlayersWithUnionMonstersNeverBreakTheEngine() {
-        run(Integer.getInteger("ygocraft.fuzz.union", 100), 500_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 34) ids.add(RealDuel.card(UNIONS[rng.nextInt(UNIONS.length)]).id());
-            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
-            return new DuelDeck(ids, List.of());
-        });
-    }
-
     /** Cartes à compteurs de Magie de MFC (24f-5) + des Magies pour les charger. */
     static final String[] SPELL_COUNTERS = {"Skilled White Magician", "Skilled Dark Magician", "Apprentice Magician",
             "Breaker the Magical Warrior", "Royal Magical Library", "Magical Marionette", "Magical Plant Mandragola", "Armor Exe",
             "Mega Ton Magical Cannon", "Pitch-Black Power Stone", "Anti-Spell", "Exhausting Spell", "Miracle Restoring",
             "Dark Magician", "Buster Blader", "Hinotama", "Pot of Greed", "Dark Hole", "Mystical Space Typhoon"};
-
-    @Test
-    void randomPlayersWithSpellCountersNeverBreakTheEngine() {
-        run(Integer.getInteger("ygocraft.fuzz.spellcounter", 100), 600_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 34) ids.add(RealDuel.card(SPELL_COUNTERS[rng.nextInt(SPELL_COUNTERS.length)]).id());
-            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
-            return new DuelDeck(ids, List.of());
-        });
-    }
 
     /** Monstres du lot E de MFC (24f-6 / 24f-6-bis) + Dark Hole, Raigeki Break, des Fusions pour Magical Scientist. */
     static final String[] MFC_BATCH_E = {"Dark Magician Girl", "Decayed Commander", "Zombie Tiger", "Giant Orc", "D.D. Crazy Beast",
@@ -137,295 +76,6 @@ class FocusFuzzTest {
             "Dimension Jar", "Great Phantom Thief", "Pixie Knight", "Dark Scorpion - Cliff the Trap Remover", "Neko Mane King",
             "Chaos Command Magician", "Cat's Ear Tribe", "Magical Scientist", "Helping Robo for Combat", "Amazoness Fighter",
             "Amazoness Swords Woman", "Roulette Barrel", "Dark Hole", "Raigeki Break"};
-
-    @Test
-    void randomPlayersWithMfcBatchEMonstersNeverBreakTheEngine() {
-        run(Integer.getInteger("ygocraft.fuzz.mfce", 100), 700_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 34) ids.add(RealDuel.card(MFC_BATCH_E[rng.nextInt(MFC_BATCH_E.length)]).id());
-            while (ids.size() < 40) ids.add(RealDuel.card(FILLER[rng.nextInt(FILLER.length)]).id());
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement de cartes de Dark Crisis (24g-6), Extra Deck compris. */
-    @Test
-    void randomPlayersWithDcrCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();                                       // enregistre les scripts (remplit SCRIPTED)
-        var all = List.copyOf(com.ygocraft.cards.dcr.DcrScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.dcr", 150), 800_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement de cartes de Invasion of Chaos (24h-6), Extra Deck compris. */
-    @Test
-    void randomPlayersWithIocCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();                                       // enregistre les scripts (remplit SCRIPTED)
-        var all = List.copyOf(com.ygocraft.cards.ioc.IocScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.ioc", 150), 900_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement de cartes d'Ancient Sanctuary (24i), Extra Deck compris. */
-    @Test
-    void randomPlayersWithAstCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();                                       // enregistre les scripts (remplit SCRIPTED)
-        var all = List.copyOf(com.ygocraft.cards.ast.AstScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.ast", 150), 950_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Soul of the Duelist (24j). */
-    @Test
-    void randomPlayersWithSodCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        var all = List.copyOf(com.ygocraft.cards.sod.SodScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.sod", 150), 960_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Rise of Destiny (24k). */
-    @Test
-    void randomPlayersWithRdsCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        var all = List.copyOf(com.ygocraft.cards.rds.RdsScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.rds", 150), 970_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Flaming Eternity (24l). */
-    @Test
-    void randomPlayersWithFetCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        var all = List.copyOf(com.ygocraft.cards.fet.FetScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.fet", 150), 980_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de The Lost Millennium (24m). */
-    @Test
-    void randomPlayersWithTlmCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        var all = List.copyOf(com.ygocraft.cards.tlm.TlmScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.tlm", 150), 990_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Cybernetic Revolution (24n). */
-    @Test
-    void randomPlayersWithCrvCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        var all = List.copyOf(com.ygocraft.cards.crv.CrvScripts.SCRIPTED);
-        run(Integer.getInteger("ygocraft.fuzz.crv", 150), 995_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Gaia the Dragon Champion").id(),
-                    RealDuel.card("Cyber Twin Dragon").id(), RealDuel.card("Cyber End Dragon").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes à effet des produits spéciaux (SDK, SDY…). */
-    @Test
-    void randomPlayersWithSpecialCardsOnlyNeverBreakTheEngine() {
-        var catalog = RealDuel.catalog();
-        var all = catalog.sets().stream().filter(s -> s.category().equals("special")).flatMap(s -> catalog.printingsInSet(s.code()).stream())
-                .map(p -> p.cardId()).distinct().filter(id -> !catalog.find(id).orElseThrow().isExtraDeck()).toList();
-        run(Integer.getInteger("ygocraft.fuzz.special", 150), 997_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of());
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Elemental Energy (24o), Fusions comprises. */
-    @Test
-    void randomPlayersWithEenCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        var all = List.copyOf(com.ygocraft.cards.een.EenScripts.SCRIPTED);
-        List<Long> materials = java.util.stream.Stream.of("Polymerization", "Elemental HERO Avian", "Elemental HERO Burstinatrix", "Elemental HERO Clayman",
-                "Elemental HERO Bubbleman", "Elemental HERO Sparkman", "Queen's Knight", "V-Tiger Jet", "X-Head Cannon", "Y-Dragon Head",
-                "Z-Metal Tank", "Blade Skater", "Aussa the Earth Charmer", "Hiita the Fire Charmer").map(n -> RealDuel.card(n).id()).toList();
-        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
-                && c.name().matches("VW.*|Cyber Blader|Elemental HERO.*|XYZ.*")).map(c -> c.id()).limit(15).toList();
-        run(Integer.getInteger("ygocraft.fuzz.een", 150), 996_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(rng.nextInt(3) == 0 ? materials.get(rng.nextInt(materials.size())) : all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, extra);
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Shadow of Infinity (24p), avec de quoi les Invoquer. */
-    @Test
-    void randomPlayersWithSoiCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.soi.SoiScripts.SCRIPTED);
-        for (String helper : List.of("Cyber Dragon", "Des Frog", "Polymerization", "Ojama Trio", "White Magician Pikeru",
-                "Elemental HERO Bubbleman", "Metamorphosis", "Ancient Gear Golem", "Ancient Gear Soldier")) all.add(RealDuel.card(helper).id());
-        run(Integer.getInteger("ygocraft.fuzz.soi", 150), 1_001_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of(RealDuel.card("Flame Swordsman").id(), RealDuel.card("Cyber Twin Dragon").id(),
-                    RealDuel.card("D.3.S. Frog").id()));
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Enemy of Justice (24q), avec de quoi les Invoquer. */
-    @Test
-    void randomPlayersWithEojCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.eoj.EojScripts.SCRIPTED);
-        for (String helper : List.of("Polymerization", "Elemental HERO Avian", "Elemental HERO Burstinatrix", "Elemental HERO Sparkman",
-                "Elemental HERO Bubbleman", "Elemental HERO Wildheart", "King of the Swamp", "Batteryman C", "Batteryman AA",
-                "Harpie Lady", "Solemn Judgment")) all.add(RealDuel.card(helper).id());
-        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
-                && c.name().matches("Elemental HERO.*(Enforcer|Mariner|Wingman|Shaman)")).map(c -> c.id()).limit(15).toList();
-        run(Integer.getInteger("ygocraft.fuzz.eoj", 150), 1_002_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, extra);
-        });
-    }
-
-    /** Decks faits uniquement des cartes déjà scriptées de Power of the Duelist (24r), avec de quoi les Invoquer. */
-    /** STON : decks tirés dans les cartes de l'extension et leurs partenaires (Fusions contact comprises). */
-    @Test
-    void randomPlayersWithStonCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.ston.StonScripts.SCRIPTED);
-        all.removeIf(id -> RealDuel.catalog().all().stream().anyMatch(c -> c.id() == id && c.isExtraDeck()));
-        for (String helper : List.of("Elemental HERO Neos", "Neo-Spacian Grand Mole", "The Six Samurai - Zanji", "Blue-Eyes White Dragon",
-                "Beaver Warrior", "Solemn Judgment", "Mystical Space Typhoon", "Dark Hole", "Senju of the Thousand Hands",
-                "The Sanctuary in the Sky", "Airknight Parshath", "Mystical Elf")) all.add(RealDuel.card(helper).id());
-        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && c.name().matches("Elemental HERO .*Neos"))
-                .map(c -> c.id()).limit(15).toList();
-        run(Integer.getInteger("ygocraft.fuzz.ston", 200), 1_103_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, extra);
-        });
-    }
-
-    @Test
-    void randomPlayersWithPotdCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.potd.PotdScripts.SCRIPTED);
-        for (String helper : List.of("Polymerization", "Elemental HERO Neos", "Steamroid", "Drillroid", "Cyber Dragon", "Solemn Judgment",
-                "Mystical Space Typhoon", "Elemental HERO Sparkman", "King of the Swamp")) all.add(RealDuel.card(helper).id());
-        List<Long> extra = RealDuel.catalog().all().stream().filter(c -> c.isExtraDeck() && RealDuel.scripts().has(c.id())
-                && c.name().matches(".*(Neos|Overdragon|Rescueroid|Jumbo Drill)|Cyber Twin Dragon|Steam Gyroid")).map(c -> c.id()).limit(15).toList();
-        run(Integer.getInteger("ygocraft.fuzz.potd", 150), 1_003_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, extra);
-        });
-    }
-
-    /** Decks faits uniquement des cartes de Cyberdark Impact, avec des Dragons et des chaînes. */
-    @Test
-    void randomPlayersWithCdipCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.cdip.CdipScripts.SCRIPTED);
-        for (String helper : List.of("Justi-Break", "Polymerization", "Petit Dragon", "Kuriboh", "Beaver Warrior", "Change of Heart", "Dark Hole",
-                "Solemn Judgment", "Mystical Space Typhoon", "Embodiment of Apophis", "Monster Reborn", "Soul Release"))
-            all.add(RealDuel.card(helper).id());
-        List<Long> extra = java.util.stream.Stream.of("Cyberdark Dragon", "Cyber Ogre 2", "Flame Swordsman").map(n -> RealDuel.card(n).id()).toList();
-        run(Integer.getInteger("ygocraft.fuzz.cdip", 200), 1_103_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, extra);
-        });
-    }
-
-    /** Decks faits uniquement des cartes de Force of the Breaker, avec de quoi les activer. */
-    @Test
-    void randomPlayersWithFotbCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.fotb.FotbScripts.SCRIPTED);
-        for (String helper : List.of("Crystal Beast Ruby Carbuncle", "Crystal Beacon", "Volcanic Shell", "Solemn Judgment", "Mystical Space Typhoon",
-                "The Six Samurai - Zanji", "Alien Grey", "Cyber Dragon")) all.add(RealDuel.card(helper).id());
-        run(Integer.getInteger("ygocraft.fuzz.fotb", 150), 1_004_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of());
-        });
-    }
-
-    /** Decks faits des cartes de Phantom Darkness, avec de quoi les activer. */
-    @Test
-    void randomPlayersWithPtdnCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.ptdn.PtdnScripts.SCRIPTED);
-        for (String helper : List.of("Cyber Dragon", "Polymerization", "Crystal Beast Ruby Carbuncle", "Pandemonium", "Elemental HERO Neos",
-                "Neo-Spacian Air Hummingbird", "Neo-Spacian Aqua Dolphin", "Solemn Judgment", "Mystical Space Typhoon")) all.add(RealDuel.card(helper).id());
-        List<Long> extra = List.of(RealDuel.card("Elemental HERO Storm Neos").id(), RealDuel.card("Rainbow Neos").id(), RealDuel.card("Cyber Twin Dragon").id(),
-                RealDuel.card("Elemental HERO Flame Wingman").id());
-        run(Integer.getInteger("ygocraft.fuzz.ptdn", 150), 1_104_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, extra);
-        });
-    }
-
-    @Test
-    void randomPlayersWithTaevCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.taev.TaevScripts.SCRIPTED);
-        for (String helper : List.of("Neo Space", "Neo-Spacian Aqua Dolphin", "Neo-Spacian Flare Scarab", "Neo-Spacian Grand Mole",
-                "Elemental HERO Neos", "Elemental HERO Sparkman", "Flint", "Solemn Judgment", "Mystical Space Typhoon", "Raigeki", "Monster Reborn",
-                "Marshmallon", "Gemini Imps", "Shield Crush", "Black Magic Ritual", "Magician of Black Chaos",
-                "Dark Magic Curtain", "Dark Magician", "Get Your Game On!", "Legacy of Yata-Garasu", "Return Zombie", "Marshmallon Glasses"))
-            all.add(RealDuel.card(helper).id());
-        run(Integer.getInteger("ygocraft.fuzz.taev", 150), 1_102_001, rng -> {
-            List<Long> ids = new ArrayList<>(), extra = new ArrayList<>();
-            while (ids.size() < 40) {
-                long id = all.get(rng.nextInt(all.size()));
-                (RealDuel.catalog().find(id).orElseThrow().isExtraDeck() ? extra : ids).add(id);
-            }
-            return new DuelDeck(ids, extra.size() > 15 ? extra.subList(0, 15) : extra);
-        });
-    }
-
-    /** Decks faits uniquement des cartes de Light of Destruction, avec de quoi les activer. */
-    @Test
-    void randomPlayersWithLodtCardsOnlyNeverBreakTheEngine() {
-        RealDuel.scripts();
-        List<Long> all = new ArrayList<>(com.ygocraft.cards.lodt.LodtScripts.SCRIPTED);
-        for (String helper : List.of("Jinzo", "Ancient Gear Golem", "Batteryman AA", "Solemn Judgment", "Mystical Space Typhoon", "Skull Servant",
-                "Treeborn Frog", "Helios Duo Megistus", "Elemental HERO Avian", "Neo-Spacian Aqua Dolphin", "Call of the Haunted")) all.add(RealDuel.card(helper).id());
-        run(Integer.getInteger("ygocraft.fuzz.lodt", 150), 1_005_001, rng -> {
-            List<Long> ids = new ArrayList<>();
-            while (ids.size() < 40) ids.add(all.get(rng.nextInt(all.size())));
-            return new DuelDeck(ids, List.of());
-        });
-    }
-
-    /** Même chose avec des decks tirés parmi TOUTES les cartes des extensions (Extra Deck compris). */
-    @Test
-    void randomPlayersWithEveryCardNeverBreakTheEngine() {
-        run(Integer.getInteger("ygocraft.fuzz.all", 300), 100_001,
-                rng -> com.ygocraft.core.duel.TestDecks.random(RealDuel.catalog(), RealDuel.scripts(), rng));
-    }
 
     static void run(int duels, long firstSeed, java.util.function.Function<SplittableRandom, DuelDeck> decks) {
         run(duels, firstSeed, decks, false);
@@ -590,8 +240,8 @@ class FocusFuzzTest {
      * {@code specialSummons()} (sinon Royal Oppression ne pourrait pas l'annuler).
      */
     static final java.util.Set<String> UNDECLARED_SPECIAL = new java.util.TreeSet<>();
-    private static final Map<Integer, Object[]> LINKS = new java.util.HashMap<>();   // n° de maillon → {uid, clé}
-    private static boolean summonedDuringResolution;
+    static final Map<Integer, Object[]> LINKS = new java.util.HashMap<>();   // n° de maillon → {uid, clé}
+    static boolean summonedDuringResolution;
 
     /**
      * Invariant de catégorie : un effet de monstre ou l'activation d'une Magie / d'un Piège qui inflige des dommages
@@ -599,7 +249,7 @@ class FocusFuzzTest {
      * to Simochi ; sinon Barrel Behind the Door / Trap of Board Eraser ne le verraient pas).
      */
     static final java.util.Set<String> UNDECLARED_DAMAGE = new java.util.TreeSet<>();
-    private static final java.util.Set<Integer> DAMAGE_SOURCES = new java.util.HashSet<>();   // uid des sources de dommages d'effet
+    static final java.util.Set<Integer> DAMAGE_SOURCES = new java.util.HashSet<>();   // uid des sources de dommages d'effet
 
     /**
      * Invariant de catégorie : un maillon dont la résolution fait défausser une carte doit être déclaré
@@ -626,7 +276,7 @@ class FocusFuzzTest {
     static final java.util.Set<String> UNDECLARED_SPELLTRAP_DESTRUCTION = new java.util.TreeSet<>();
 
     /** Ce monstre est détruit par sa propre règle (DESTROYED_UNLESS, DESTROYED_AFTER_TARGETED), pas par l'effet du maillon. */
-    private static boolean destroyedByOwnRule(CardInstance c) {
+    static boolean destroyedByOwnRule(CardInstance c) {
         var script = c == null ? null : RealDuel.scripts().get(c.data.id());
         return script != null && script.effects().stream().anyMatch(d -> d.restriction() != null
                 && (d.restriction().kind() == com.ygocraft.engine.effect.EffectParts.RestrictionKind.DESTROYED_UNLESS
