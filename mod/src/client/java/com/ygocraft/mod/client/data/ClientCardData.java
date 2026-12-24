@@ -65,9 +65,14 @@ public final class ClientCardData {
 
     /** Fusion « Special Summoned (from your Extra Deck) by banishing the above cards you control » (canons X-Y-Z), sans Polymerization. */
     public static synchronized boolean contactFusion(long id) {
-        return englishText(id).contains("by banishing the above cards you control")
+        return englishText(id).contains("by banishing the above cards you control") || contactEitherField(id)
                 || englishText(id).contains("by shuffling the above cards you control into the Deck")                       // Neos
                 || englishText(id).contains("by returning the above cards you control to the Deck");                        // Gaiodiaz
+    }
+
+    /** … avec des matériels des deux Terrains envoyés au Cimetière (Chimeratech Fortress Dragon). */
+    public static synchronized boolean contactEitherField(long id) {
+        return englishText(id).contains("by sending the above cards from either field");
     }
 
     /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
@@ -246,6 +251,11 @@ public final class ClientCardData {
              "race":"fairy","level":1,"atk":0,"def":0,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Arcana Force XVIII - The Moon\\".","fr":"Invoqué Spécialement par l'effet de la carte « Force Arcana XVIII - La Lune »."}}""";
 
+    private static final String FLUFF_TOKEN = """
+            {"id":15341822,"name":{"en":"Fluff Token","fr":"Jeton Fluffy"},"kind":"monster","frame":"normal","attribute":"WIND",
+             "race":"plant","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Dandylion\\".","fr":"Invoqué Spécialement par l'effet de la carte « Dandelion »."}}""";
+
     /** Mirage Token (Physical Double) : Niveau, Type, Attribut, ATK et DEF copiés, envoyés par le serveur ({@code CardView}). */
     private static final String MIRAGE_TOKEN = """
             {"id":63442605,"name":{"en":"Mirage Token","fr":"Jeton Mirage"},"kind":"monster","frame":"normal","attribute":"",
@@ -301,6 +311,7 @@ public final class ClientCardData {
         raw.put(83239740L, com.google.gson.JsonParser.parseString(OYSTER_TOKEN).getAsJsonObject());
         raw.put(14778251L, com.google.gson.JsonParser.parseString(TRICKY_TOKEN).getAsJsonObject());
         raw.put(82556059L, com.google.gson.JsonParser.parseString(ENGINE_TOKEN).getAsJsonObject());
+        raw.put(15341822L, com.google.gson.JsonParser.parseString(FLUFF_TOKEN).getAsJsonObject());
         FabricLoader.getInstance().getModContainer("ygocraft")
                 .flatMap(m -> m.findPath("data/ygocraft/ygocraft/cards"))
                 .ifPresent(dir -> {
