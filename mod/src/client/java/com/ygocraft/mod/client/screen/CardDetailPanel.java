@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
  * Type, texte complet et une ligne d'information libre (rareté, nombre possédé…). Défilable : l'appelant garde le
  * décalage et reçoit la hauteur maximale de défilement.
  */
-final class CardDetailPanel {
+public final class CardDetailPanel {
     private CardDetailPanel() {}
 
     static final int PANEL = 0xF0141A28, TEXT = 0xFFFFFFFF, DIM = 0xFFA0A8B8, GOLD = 0xFFFFC83D;
@@ -23,7 +23,7 @@ final class CardDetailPanel {
      * @param extra lignes supplémentaires sous le type (peut être null)
      * @return défilement maximal utile (0 si tout tient)
      */
-    static int draw(GuiGraphicsExtractor g, Font font, Rect p, long cardId, int scroll, Component extra) {
+    public static int draw(GuiGraphicsExtractor g, Font font, Rect p, long cardId, int scroll, Component extra) {
         g.fill(p.x(), p.y(), p.x() + p.w(), p.y() + p.h(), PANEL);
         CardInfo info = ClientCardData.get(cardId, com.ygocraft.mod.client.ClientConfig.cardLanguage());
         if (info == null) return 0;

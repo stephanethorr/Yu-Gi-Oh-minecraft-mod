@@ -40,6 +40,7 @@ class LobDataAndBotTest {
                     .filter(c -> c.isExtraDeck() && c.monster().namedMaterials().size() >= 2).count();
             parsed.cards().forEach(b::card);
             parsed.printings().forEach(b::printing);
+            parsed.texts().forEach(b::texts);
         }
         assertEquals(15, fusionsWithMaterials, "les 15 Fusions ont leurs matériels");
         CardSetInfo mrd = b.build().set("MRD").orElseThrow();
@@ -59,6 +60,7 @@ class LobDataAndBotTest {
             parsed.cards().forEach(b::card);
             parsed.printings().forEach(b::printing);
             parsed.names().forEach(b::names);
+            parsed.texts().forEach(b::texts);
         }
         return b.build();
     }
@@ -137,6 +139,7 @@ class LobDataAndBotTest {
                 var parsed = CardJsonParser.parseCards(r, "cards/" + set + ".json");
                 parsed.cards().forEach(b::card);
                 parsed.printings().forEach(b::printing);
+                parsed.texts().forEach(b::texts);
             }
         }
         return b.build();

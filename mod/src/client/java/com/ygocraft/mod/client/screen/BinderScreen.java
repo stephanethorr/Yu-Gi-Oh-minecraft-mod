@@ -193,7 +193,7 @@ public final class BinderScreen extends Screen {
 
     @Override
     protected void init() {
-        int sw = Math.clamp(width - 24 - 296, 60, 110);
+        int sw = Math.clamp(width - 24 - 328, 60, 110);
         searchRect = new Rect(12, BAR_Y, sw, BAR_H);
         search = new EditBox(font, searchRect.x(), searchRect.y(), searchRect.w(), searchRect.h(),
                 Component.translatable("ygocraft.binder.search"));
@@ -396,6 +396,10 @@ public final class BinderScreen extends Screen {
     /** Barre du haut, de droite à gauche : sens du tri, clé de tri, Filtres, puis types de carte. */
     private void layoutTopBar() {
         int x = width - 12;
+        // « desc » : la recherche regarde aussi le texte des cartes (les noms restent en tête)
+        boolean inText = filter.more().inText();
+        buttons.add(new UiButton("desc", new Rect(searchRect.x() + searchRect.w() + 3, BAR_Y, font.width("desc") + 8, BAR_H),
+                Component.literal("desc"), inText, () -> apply(filter.withMore(filter.more().withInText(!inText)))));
         boolean desc = filter.descending();
         x = addRight(x, "dir", Component.literal(desc ? "\u25BC" : "\u25B2"), false,
                 () -> apply(filter.withSort(filter.sort(), !filter.descending())));

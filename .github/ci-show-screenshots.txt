@@ -9,3 +9,4 @@
 16g_
 16h_
 70_consulter
+51_carte_entiere

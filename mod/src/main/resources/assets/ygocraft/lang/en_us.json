@@ -947,6 +947,7 @@
   "ygocraft.api.error.player_offline": "Player is offline.",
   "ygocraft.api.error.no_deck": "A deck is missing.",
   "ygocraft.api.error.bad_request": "Invalid duel request.",
+  "ygocraft.api.error.deck_in_duel": "You can't change decks during a duel.",
   "ygocraft.select.reckless_monster": "Choose the monster to copy",
   "ygocraft.select.no_damage_monster": "Choose the monster whose battle damage is prevented",
   "ygocraft.ui.action.activate.jinn": "La Jinn",
@@ -1169,5 +1170,6 @@
   "ygocraft.select.rat_amount": "Cornered Rat: how many LP to pay?",
   "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
   "ygocraft.ui.action.activate.rat": "Pay LP",
-  "ygocraft.ui.action.activate.berserk": "Berserk"
+  "ygocraft.ui.action.activate.berserk": "Berserk",
+  "ygocraft.binder.sort.date": "Date"
 }

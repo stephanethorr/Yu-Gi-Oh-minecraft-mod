@@ -20,6 +20,7 @@ import com.ygocraft.mod.item.SealedBoosterItem;
 import com.ygocraft.mod.profile.BoosterDelivery;
 import com.ygocraft.mod.profile.ProfileManager;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
@@ -32,8 +33,13 @@ import java.util.UUID;
 
 /** Implémentation de {@link YgoApi}, publiée au démarrage du serveur. */
 public final class YgoApiImpl implements YgoApi {
+    private static MinecraftServer server;
+
     public static void init() {
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> YgoApi.Holder.set(new YgoApiImpl()));
+        ServerLifecycleEvents.SERVER_STARTED.register(started -> {
+            server = started;
+            YgoApi.Holder.set(new YgoApiImpl());
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> YgoApi.Holder.set(null));
     }
 
@@ -141,5 +147,13 @@ public final class YgoApiImpl implements YgoApi {
         try {
             return p.activeDeckId() == null ? Optional.empty() : Optional.ofNullable(p.decks().get(p.activeDeckId()));
         } finally { p.lock().unlock(); }
+    }
+
+    @Override public String setActiveDeck(UUID player, String deckId) {
+        ServerPlayer online = server.getPlayerList().getPlayer(player);
+        PlayerProfile p = ProfileManager.get().online(player).orElse(null);
+        if (online == null || p == null) return "ygocraft.api.error.player_offline";
+        if (isDueling(player)) return "ygocraft.api.error.deck_in_duel";
+        return DeckService.setActive(online, p, deckId);
     }
 }

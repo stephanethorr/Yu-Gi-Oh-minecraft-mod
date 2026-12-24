@@ -34,9 +34,9 @@ public final class CardJsonParser {
 
     /** @param names noms de chaque carte dans toutes les langues du fichier (en, fr…), pour la recherche */
     public record ParsedCards(String setCode, List<CardData> cards, List<CardPrinting> printings,
-                              java.util.Map<Long, List<String>> names) {
+                              java.util.Map<Long, List<String>> names, java.util.Map<Long, List<String>> texts) {
         public ParsedCards(String setCode, List<CardData> cards, List<CardPrinting> printings) {
-            this(setCode, cards, printings, java.util.Map.of());
+            this(setCode, cards, printings, java.util.Map.of(), java.util.Map.of());
         }
     }
 
@@ -47,6 +47,7 @@ public final class CardJsonParser {
         List<CardData> cards = new ArrayList<>();
         List<CardPrinting> printings = new ArrayList<>();
         java.util.Map<Long, List<String>> names = new java.util.HashMap<>();
+        java.util.Map<Long, List<String>> texts = new java.util.HashMap<>();
         for (JsonElement el : root.getAsJsonArray("cards")) {
             JsonObject c = el.getAsJsonObject();
             long id = c.get("id").getAsLong();
@@ -56,11 +57,13 @@ public final class CardJsonParser {
                 List<String> all = new ArrayList<>();
                 for (var n : c.getAsJsonObject("name").entrySet()) if (n.getValue().isJsonPrimitive()) all.add(n.getValue().getAsString());
                 names.put(id, List.copyOf(all));
+                texts.put(id, c.getAsJsonObject("text").entrySet().stream().filter(t -> t.getValue().isJsonPrimitive())
+                        .map(t -> t.getValue().getAsString()).toList());
             } catch (RuntimeException e) {
                 throw new IllegalArgumentException(source + ": card " + id + ": " + e.getMessage(), e);
             }
         }
-        return new ParsedCards(set, cards, printings, java.util.Map.copyOf(names));
+        return new ParsedCards(set, cards, printings, java.util.Map.copyOf(names), java.util.Map.copyOf(texts));
     }
 
 

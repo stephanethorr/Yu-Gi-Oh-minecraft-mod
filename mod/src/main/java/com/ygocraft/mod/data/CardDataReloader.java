@@ -71,6 +71,7 @@ public final class CardDataReloader extends SimpleReloadListener<CardDataReloade
                 parsed.cards().forEach(b::card);
                 parsed.printings().forEach(b::printing);
                 parsed.names().forEach(b::names);
+                parsed.texts().forEach(b::texts);
                 cardFiles.put(e.getKey().toString(), raw);
                 files++;
             } catch (Exception ex) {

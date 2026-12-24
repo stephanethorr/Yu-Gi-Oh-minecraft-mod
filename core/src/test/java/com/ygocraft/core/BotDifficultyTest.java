@@ -31,18 +31,31 @@ class BotDifficultyTest {
         com.ygocraft.cards.mrl.MrlScripts.registerAll(scripts);
     }
 
+    /** Attaques déclarées contre un monstre face recto plus fort, et actions refusées par le moteur, sur tous les duels joués. */
+    static int losingAttacks, refused;
+
+    static boolean losing(DuelEngine engine, Action.DeclareAttack d) {
+        var t = d.targetUid() == Action.DeclareAttack.DIRECT ? null : engine.state().card(d.targetUid());
+        return t != null && t.isFaceUp() && engine.effectiveAtk(engine.state().card(d.attackerUid()))
+                < (t.position().isAttack() ? engine.effectiveAtk(t) : engine.effectiveDef(t));
+    }
+
     /** @return 0 ou 1 = siège gagnant, 2 = nul / inachevé */
     static int play(BotDifficulty l0, BotDifficulty l1, long seed) { return play(l0, l1, seed, (int) (seed % 2)); }
 
     static int play(BotDifficulty l0, BotDifficulty l1, long seed, int first) {
         SplittableRandom rng = new SplittableRandom(seed);
         DuelEngine engine = new DuelEngine(catalog, scripts, DuelConfig.STANDARD, seed);
-        engine.start(TestDecks.random(catalog, scripts, rng), TestDecks.random(catalog, scripts, rng), first);
+        var deck = TestDecks.random(catalog, scripts, rng);                  // decks IDENTIQUES : seul le jeu diffère
+        engine.start(deck, deck, first);
         DuelBot[] bots = {new DuelBot(l0, seed * 31), new DuelBot(l1, seed * 17)};
         int actions = 0;
         while (!engine.state().isOver() && actions < 8000) {
             int p = engine.pendingDecision().player();
-            SubmitResult r = engine.submit(p, bots[p].choose(engine, p));
+            Action a = bots[p].choose(engine, p);
+            if (a instanceof Action.DeclareAttack d && losing(engine, d)) losingAttacks++;
+            SubmitResult r = engine.submit(p, a);
+            if (!r.accepted()) { refused++; System.out.println("REF " + bots[p].level() + " " + a.getClass().getSimpleName() + " " + r.errorKey() + " " + engine.state().phase() + (a instanceof Action.Activate x ? " " + engine.state().card(x.uid()).data.name() : "")); }
             if (!r.accepted()) r = engine.submit(p, new Action.NextPhase());
             if (!r.accepted()) r = engine.submit(p, new Action.Pass());
             assertTrue(r.accepted(), l0 + " vs " + l1 + " : le bot ne doit jamais rester bloqué (seed " + seed + ")");
@@ -66,34 +79,23 @@ class BotDifficultyTest {
         return w;
     }
 
+    /** Chaque niveau bat plus souvent le niveau inférieur (200 duels par paire, decks identiques, sièges échangés). */
     @Test
-    void expertBeatsBeginnerMostOfTheTime() {
-        int n = 40, w = wins(BotDifficulty.EXPERT, BotDifficulty.BEGINNER, n, 1000);
-        System.out.println("Expert vs Débutant : " + w + "/" + n);
-        assertTrue(w >= n * 0.7, "l'Expert doit battre le Débutant la plupart du temps : " + w + "/" + n);
-    }
-
-    @Test
-    void masterAndConfirmedAlsoBeatBeginner() {
-        int n = 30;
-        int m = wins(BotDifficulty.MASTER, BotDifficulty.BEGINNER, n, 2000);
-        int c = wins(BotDifficulty.CONFIRMED, BotDifficulty.BEGINNER, n, 3000);
-        System.out.println("Maître vs Débutant : " + m + "/" + n + " ; Confirmé vs Débutant : " + c + "/" + n);
-        assertTrue(m >= n * 0.7, "Maître vs Débutant : " + m + "/" + n);
-        assertTrue(c >= n * 0.6, "Confirmé vs Débutant : " + c + "/" + n);
-    }
-
-    /** Chaque niveau au-dessus fait au moins jeu égal avec celui d'en dessous (paires miroirs : 50 % = égalité). */
-    @Test
-    void levelsAreOrdered() {
-        int n = 60;
-        int ec = wins(BotDifficulty.EXPERT, BotDifficulty.CONFIRMED, n, 4000);
-        int me = wins(BotDifficulty.MASTER, BotDifficulty.EXPERT, n, 4000);
-        int mirror = wins(BotDifficulty.CONFIRMED, BotDifficulty.CONFIRMED, n, 4000);
-        System.out.println("Expert vs Confirmé : " + ec + "/" + n + " ; Maître vs Expert : " + me + "/" + n + " ; miroir : " + mirror + "/" + n);
-        assertEquals(n / 2, mirror, "un niveau contre lui-même : égalité parfaite sur des paires miroirs");
-        assertTrue(ec > n / 2, "Expert vs Confirmé : " + ec + "/" + n);
-        assertTrue(me >= n * 0.45, "Maître vs Expert : " + me + "/" + n);
+    void eachLevelBeatsTheOneBelowAndNeverAttacksAtALoss() {
+        losingAttacks = 0;
+        refused = 0;
+        int n = Integer.getInteger("ygocraft.botDuels", 200);
+        BotDifficulty[] l = BotDifficulty.values();
+        StringBuilder out = new StringBuilder();
+        int[] w = new int[l.length];
+        for (int i = 1; i < l.length; i++) {
+            w[i] = wins(l[i], l[i - 1], n, 1000 * i);
+            out.append(l[i]).append(" bat ").append(l[i - 1]).append(" : ").append(w[i]).append('/').append(n).append(" ; ");
+        }
+        System.out.println(out + "attaques perdantes : " + losingAttacks + " ; actions refusées : " + refused);
+        for (int i = 1; i < l.length; i++) assertTrue(w[i] > n / 2, out.toString());
+        assertEquals(0, losingAttacks, "attaques perdantes");
+        assertEquals(n / 2, wins(BotDifficulty.CONFIRMED, BotDifficulty.CONFIRMED, n, 4000), "miroir : égalité parfaite");
     }
 
     @Test

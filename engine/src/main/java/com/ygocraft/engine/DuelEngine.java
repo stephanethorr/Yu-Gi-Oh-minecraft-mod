@@ -285,6 +285,52 @@ public final class DuelEngine {
         return out;
     }
 
+    /** La définition de cet effet (null si la carte ne l'a pas) : ses déclarations (destruction, soin…) guident les bots. */
+    public EffectDefinition effect(int uid, String key) {
+        CardInstance c = state.card(uid);
+        return c == null ? null : effectsOf(c).stream().filter(e -> e.key().equals(key)).findFirst().orElse(null);
+    }
+
+    /** Ces cibles seraient-elles acceptées (règle d'ensemble comprise : Two-Pronged Attack) ? */
+    public boolean targetsAccepted(int player, int uid, String key, List<Integer> targets) {
+        CardInstance c = state.card(uid);
+        EffectDefinition e = effect(uid, key);
+        if (e == null || e.targeting().afterCost()) return true;
+        return e.targeting().setAllowed(new Ctx(c, player, List.of()), targets.stream().map(state::card).toList());
+    }
+
+    /** Cible de l'attaque en cours (-1 : directe, ou aucune attaque) : elle est annoncée aux deux joueurs. */
+    public int attackTarget() { return pendingAttack == null ? Action.DeclareAttack.DIRECT : pendingAttack[1]; }
+
+    /** Peut payer le prix de la carte jouée depuis la main (Chain Energy) ? */
+    public boolean canPayToPlay(int player, CardInstance c) { return canPayHandTax(player, c, false); }
+
+    /** Cette attaque serait-elle acceptée maintenant (mêmes contrôles que la déclaration, sans rien changer) ? */
+    public boolean canAttack(int player, int attackerUid, int targetUid) {
+        if (player != state.turnPlayer() || state.phase() != Phase.BATTLE || state.battleStep() != BattleStep.BATTLE
+                || !state.chain().isEmpty() || responseWindow != null || pendingAttack != null) return false;
+        CardInstance atk = state.card(attackerUid);
+        return atk != null && atk.zone() == ZoneType.MONSTER_ZONE && atk.controller() == player && inAttackingPosition(atk)
+                && (atk.uid == replayAttacker || atk.attacksThisTurn() < attacksAllowed(atk))
+                && attackError(player, atk, targetUid) == null;
+    }
+
+    /** Cette Invocation Normale (ou Pose) depuis la main serait-elle acceptée ? (hors contrôle de phase) */
+    public boolean canNormalSummon(int player, CardInstance c, List<Integer> tributeUids, boolean set) {
+        return normalSummonError(player, c, tributeUids, set, false) == null;
+    }
+
+    /** Changement de position manuel permis pour ce monstre (hors contrôle de phase). */
+    public boolean canChangePosition(int player, CardInstance c) {
+        return c != null && c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player && c.position().isFaceUp()
+                && c.turnPlaced() != state.turnNumber() && !c.positionChangedThisTurn()
+                && !c.data.monster().isLink()                                  // un monstre Lien est toujours en attaque
+                && !restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE)  // ex. Dragon Capture Jar
+                && !restricted(c, EffectParts.RestrictionKind.FORCED_ATTACK)   // ex. Final Attack Orders
+                && !restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)   // ex. Spellbinding Circle
+                && !positionLocked(c);                                         // ex. Curse of Fiend, Dark Zebra
+    }
+
     // =====================================================================================
     // Soumission d'actions
     // =====================================================================================
@@ -615,10 +661,10 @@ public final class DuelEngine {
         return 1;
     }
 
-    private String flipSummon(int player, int uid) {
-        String err = requireOpenMainPhase(player);
-        if (err != null) return err;
-        CardInstance c = state.card(uid);
+    /** Cette Invocation Flip serait-elle acceptée ? (hors contrôle de phase) */
+    public boolean canFlipSummon(int player, CardInstance c) { return flipSummonError(player, c) == null; }
+
+    private String flipSummonError(int player, CardInstance c) {
         if (normalSummonBanned(player, false, true)) return E_SUMMON_FORBIDDEN;                                // Tour of Doom
         if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player
                 || c.position() != BattlePosition.FACE_DOWN_DEFENSE
@@ -629,6 +675,15 @@ public final class DuelEngine {
         if (uniqueCopyControlled(c, player)) return E_INVALID_CARD;               // Gravekeeper's Chief
         if (warlordsForbid(c, player)) return E_SUMMON_FORBIDDEN;                 // Rivalry of Warlords
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)) return E_INVALID_CARD;   // Gravity Axe - Grarl
+        return null;
+    }
+
+    private String flipSummon(int player, int uid) {
+        String err = requireOpenMainPhase(player);
+        if (err != null) return err;
+        CardInstance c = state.card(uid);
+        String error = flipSummonError(player, c);
+        if (error != null) return error;
         c.setPosition(BattlePosition.FACE_UP_ATTACK);
         c.markPositionChanged();
         events.add(new DuelEvent.PositionChanged(uid, BattlePosition.FACE_UP_ATTACK, BattlePosition.FACE_DOWN_DEFENSE));
@@ -663,14 +718,7 @@ public final class DuelEngine {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
         CardInstance c = state.card(uid);
-        if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.position().isFaceUp()
-                || c.turnPlaced() == state.turnNumber() || c.positionChangedThisTurn()
-                || c.data.monster().isLink()                                   // un monstre Lien est toujours en attaque
-                || restricted(c, EffectParts.RestrictionKind.FORCED_DEFENSE)   // ex. Dragon Capture Jar
-                || restricted(c, EffectParts.RestrictionKind.FORCED_ATTACK)    // ex. Final Attack Orders
-                || restricted(c, EffectParts.RestrictionKind.CANNOT_CHANGE_POSITION)   // ex. Spellbinding Circle
-                || positionLocked(c))                                          // ex. Curse of Fiend, Dark Zebra
-            return E_INVALID_CARD;
+        if (!canChangePosition(player, c)) return E_INVALID_CARD;
         BattlePosition np = c.position().isAttack() ? BattlePosition.FACE_UP_DEFENSE : BattlePosition.FACE_UP_ATTACK;
         BattlePosition old = c.position();
         c.setPosition(np);

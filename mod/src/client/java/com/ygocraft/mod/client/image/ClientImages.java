@@ -38,6 +38,7 @@ public final class ClientImages {
         urlArt = full;
         urlSmall = small;
         cache = null;
+        large = null;
     }
 
     private static boolean valid(String url) { return url != null && url.startsWith("https://") && url.contains("{id}"); }
@@ -80,6 +81,26 @@ public final class ClientImages {
     public static CardTexture small(long cardId) { return get().getOrRequest(cardId, Size.SMALL, Priority.VISIBLE); }
 
     public static CardTexture art(long cardId) { return get().getOrRequest(cardId, Size.FULL, Priority.VISIBLE); }
+
+    // ------------------------------------------------------------------ grand scan (API des add-ons)
+
+    private static CardImageCache<CardTexture> large;
+
+    /**
+     * Scan complet en grand (421 × 614), même source que {@link #small} en « cards » au lieu de « cards_small ».
+     * {@code null} tant qu'il n'est pas prêt (l'appelant garde alors {@link #small}). Jamais pixellisé : il sert à lire.
+     * Pas de secours par le serveur : sa copie n'a que le petit format.
+     */
+    public static synchronized CardTexture large(long cardId) {
+        if (large == null)
+            large = new CardImageCache<>(FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("cards-large"),
+                    "", "", new Uploader("large"), 1, 16, 1, 4, 2)
+                    .withUrlResolver(id -> urlSmall.replace("/cards_small/", "/cards/").replace("{id}", Long.toString(id)));
+        return large.getOrRequest(cardId, Size.FULL, Priority.VISIBLE);
+    }
+
+    /** À appeler à chaque image : envoie au GPU les grands scans téléchargés. */
+    public static synchronized void tickLarge() { if (large != null) large.tickRenderThread(); }
 
     // ------------------------------------------------------------------ dos de carte personnalisé (par joueur)
 

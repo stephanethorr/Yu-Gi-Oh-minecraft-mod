@@ -20,6 +20,7 @@ public final class InMemoryCardCatalog implements CardCatalog {
     private final Map<Long, List<CardPrinting>> printingsByCard;
     private final Map<String, List<CardPrinting>> printingsBySet;
     private final Map<Long, List<String>> names;
+    private final Map<Long, List<String>> texts;
 
     private InMemoryCardCatalog(Builder b) {
         this.cards = Map.copyOf(b.cards);
@@ -41,6 +42,7 @@ public final class InMemoryCardCatalog implements CardCatalog {
         this.printingsByCard = Map.copyOf(byCard);
         this.printingsBySet = Map.copyOf(bySet);
         this.names = Map.copyOf(b.names);
+        this.texts = Map.copyOf(b.texts);
     }
 
     @Override public Optional<CardData> find(long id) { return Optional.ofNullable(cards.get(id)); }
@@ -53,6 +55,8 @@ public final class InMemoryCardCatalog implements CardCatalog {
         return n != null && !n.isEmpty() ? n : CardCatalog.super.names(id);
     }
 
+    @Override public List<String> texts(long id) { return texts.getOrDefault(id, List.of()); }
+
     public int size() { return cards.size(); }
 
     public static Builder builder() { return new Builder(); }
@@ -62,6 +66,7 @@ public final class InMemoryCardCatalog implements CardCatalog {
         private final Map<String, CardSetInfo> sets = new HashMap<>();
         private final List<CardPrinting> printings = new ArrayList<>();
         private final Map<Long, List<String>> names = new HashMap<>();
+        private final Map<Long, List<String>> texts = new HashMap<>();
 
         /** Conflit d'ID = erreur explicite (deux datapacks définissent la même carte différemment). */
         public Builder card(CardData data) {
@@ -80,6 +85,8 @@ public final class InMemoryCardCatalog implements CardCatalog {
 
         /** Noms de la carte dans toutes les langues (en, fr…), pour la recherche. */
         public Builder names(long cardId, List<String> all) { names.put(cardId, List.copyOf(all)); return this; }
+
+        public Builder texts(long cardId, List<String> all) { texts.put(cardId, List.copyOf(all)); return this; }
 
         public InMemoryCardCatalog build() { return new InMemoryCardCatalog(this); }
     }
