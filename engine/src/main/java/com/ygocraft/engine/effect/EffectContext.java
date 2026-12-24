@@ -346,6 +346,15 @@ public interface EffectContext {
     /** Jusqu'à la End Phase, {@code c} prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther). */
     void copyUntilEndPhase(CardInstance c, CardInstance of);
 
+    /** {ATK, DEF} du combattant {@code uid} au dernier calcul des dommages (même s'il a quitté le Terrain), sinon null. */
+    int[] battleStats(int uid);
+
+    /** « until the End Phase it also gains that card's effects » : s'ajoutent aux siens (nom et stats inchangés). */
+    void gainEffectsThisTurn(CardInstance c, long cardId);
+
+    /** « its effects are negated » : tant que ce monstre reste sur le Terrain. */
+    void negateEffects(CardInstance c);
+
     /** Le joueur saute son prochain tour (Gamble) : l'adversaire joue deux tours de suite. */
     void skipNextTurn(int player);
 

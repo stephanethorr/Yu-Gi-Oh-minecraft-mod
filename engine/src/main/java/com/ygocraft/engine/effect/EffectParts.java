@@ -807,6 +807,12 @@ public final class EffectParts {
         CANNOT_BE_TARGETED_BY_LEVEL_6_OR_LOWER_MONSTERS,
         /** Fusion contact : matériels de l'un ou l'autre Terrain, envoyés au Cimetière (Chimeratech Fortress Dragon) ; filtre non utilisé */
         CONTACT_SENDS_FROM_EITHER_FIELD,
+        /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
+        UNIQUE_ON_FIELD,
+        /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
+        NO_SEARCH,
+        /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
+        OPPONENT_TAKES_NO_DAMAGE_FROM
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

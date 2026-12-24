@@ -46,6 +46,7 @@ class CardTextAuditTest {
 
     /** « id:motclé » ou « id:nombre » → raison (relue à la main). */
     static final Map<String, String> EXCEPTIONS = Map.ofEntries(
+            Map.entry("71564252:draw", "« except by drawing them » : exception à l'interdiction de recherche (NO_SEARCH), pas une pioche"),
             Map.entry("62892347:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("62892347:negate", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),
             Map.entry("69831560:destroy", "Arcana Force LODT : effets de pièce partagés (LodtScriptsA.coinEffects)"),

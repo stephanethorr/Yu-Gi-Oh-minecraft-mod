@@ -1099,5 +1099,8 @@
   "ygocraft.ui.action.activate.shatter": "Briser",
   "ygocraft.ui.action.activate.kunai_stop": "Défense",
   "ygocraft.ui.action.activate.kunai_equip": "Équiper",
-  "ygocraft.ui.action.activate.kunai_both": "Les deux"
+  "ygocraft.ui.action.activate.kunai_both": "Les deux",
+  "ygocraft.ui.action.activate.tempest_feed": "Ajouter compt.",
+  "ygocraft.ui.action.activate.tempest_burst": "Explosion",
+  "ygocraft.select.spell_counter": "Choisissez le monstre qui reçoit un Compteur Magie"
 }

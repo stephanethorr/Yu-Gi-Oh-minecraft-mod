@@ -295,13 +295,14 @@ public final class MfcScripts {
             java.util.Map.entry(21051146L, Integer.MAX_VALUE),   // Blast Magician (FET, sans maximum)
             java.util.Map.entry(55424270L, Integer.MAX_VALUE),   // Mythical Beast Cerberus (SD6, sans maximum)
             java.util.Map.entry(45462639L, Integer.MAX_VALUE),   // Dark Red Enchanter (PTDN, sans maximum)
+            java.util.Map.entry(63101919L, Integer.MAX_VALUE),   // Tempest Magician (CSOC)
             java.util.Map.entry(5640330L, 1)
             );                                      // Hannibal Necromancer (PTDN SE)
 
     public static int spellCounters(EffectContext ctx, CardInstance c) { return ctx.cardCounter(c, SPELL_COUNTER); }
 
     /** « face-up card … that you can place a Spell Counter on ». */
-    static boolean canTakeSpellCounter(EffectContext ctx, CardInstance c) {
+    public static boolean canTakeSpellCounter(EffectContext ctx, CardInstance c) {
         Integer cap = SPELL_COUNTER_CAP.get(c.data.id());
         return cap != null && c.zone().isOnField() && c.isFaceUp() && spellCounters(ctx, c) < cap;
     }
