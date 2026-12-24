@@ -505,8 +505,7 @@ public final class DuelEngine {
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
-        if (!byEffect && ps.normalSummonUsed() && (set || extraSummonSource(player, c) == null)) return E_ALREADY_SUMMONED;
-        if (!byEffect && ps.normalSummonUsed() && (set || !extraNamed(player, c))) return E_ALREADY_SUMMONED;
+        if (!byEffect && ps.normalSummonUsed() && (set || extraSummonSource(player, c) == null && !extraNamed(player, c))) return E_ALREADY_SUMMONED;
         if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
         if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
         if (!tributeUids.isEmpty() && tributeSummonForbidden(c, player)) return E_SUMMON_FORBIDDEN;              // Arcana Force VI
@@ -639,9 +638,8 @@ public final class DuelEngine {
         c.setPosition(faceUpDefense ? BattlePosition.FACE_UP_DEFENSE : set ? BattlePosition.FACE_DOWN_DEFENSE : BattlePosition.FACE_UP_ATTACK);
         c.setTurnPlaced(state.turnNumber());
         c.markSummonedThisTurn();
-        if (!byEffect) useNormalSummon(player, c, set || faceUpDefense);
         if (!byEffect && !set && extraNamed(player, c)) extraNamed[player] = null;         // Swap Frog : l'Invocation en plus d'abord
-        else if (!byEffect) useNormalSummon(player);
+        else if (!byEffect) useNormalSummon(player, c, set || faceUpDefense);
         else if (state.chain().isEmpty()) summonedByEffect = c;     // maillon 1 : l'adversaire pourra répondre à l'Invocation
         if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature
         if (noTribute) cardCounters.put(c.uid + ":" + NO_TRIBUTE_KEY, new int[]{c.incarnation(), 1});
@@ -4287,7 +4285,6 @@ public final class DuelEngine {
             firstVictimSaved[c.controller()] = state.turnNumber();
             return true;
         }
-        if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return false;
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return equipShield(c);
         int[] u = battleShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;

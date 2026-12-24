@@ -1193,5 +1193,6 @@
   "ygocraft.ui.action.activate.bushido_add": "4: Search",
   "ygocraft.ui.action.activate.bushido_rise": "6: Revive Shien",
   "ygocraft.ui.action.activate.negate_targeting": "Negate",
-  "ygocraft.ui.action.activate.retarget": "Take the attack"
+  "ygocraft.ui.action.activate.retarget": "Take the attack",
+  "ygocraft.ui.action.activate.flood": "Summon Frog"
 }
