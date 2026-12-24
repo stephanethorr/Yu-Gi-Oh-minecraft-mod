@@ -460,7 +460,7 @@ public final class DuelEngine {
         if (restricted(c, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE) && --required == 0) return 0;          // Simorgh, Bird of Ancestry
         boolean notForSet = set && hasOwnRule(c, EffectParts.RestrictionKind.FEWER_TRIBUTES_NOT_FOR_SET);        // Majestic Mech
         // Moisture Creature : Invocation par Sacrifice possible avec 3 monstres au lieu de 2
-        if (required == 2 && tributeUids.size() == 3 && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
+        if (!set && required == 2 && tributeUids.size() == 3 && !notForSet && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_THREE)) required = 3;
         // Behemoth : Invocation / Pose avec 1 seul Sacrifice (qui ne vaut pas déjà 2) ; compteur TRIBUTES_KEY = 1
         if (required == 2 && tributeUids.size() == 1 && hasOwnRule(c, EffectParts.RestrictionKind.MAY_TRIBUTE_ONE) && !notForSet
                 && state.card(tributeUids.getFirst()) != null && tributeWorth(state.card(tributeUids.getFirst()), c) < 2) required = 1;
@@ -809,7 +809,13 @@ public final class DuelEngine {
     }
 
     private boolean synchroFits(CardInstance m, List<CardInstance> mats) {
-        return synchroFits(m, mats, new ArrayList<>(mats.stream().map(this::effectiveLevel).toList()), 0);
+        return synchroFits(m, mats, new ArrayList<>(mats.stream().map(c -> synchroLevel(c, m)).toList()), 0);
+    }
+
+    /** Road Synchron : « reduce this card's Level by 2 » pour certaines Invocations Synchro. */
+    private int synchroLevel(CardInstance material, CardInstance synchro) {
+        int level = effectiveLevel(material);
+        return ownRuleAllows(material, EffectParts.RestrictionKind.SYNCHRO_LEVEL_MINUS_TWO, synchro) ? Math.max(1, level - 2) : level;
     }
 
     /** Essaie chaque Niveau possible des matériels « peut être traité comme Niveau 2 » (Tuningware). */
@@ -1789,6 +1795,9 @@ public final class DuelEngine {
     private boolean uniqueCopyControlled(CardInstance c, int player) {
         if (hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_ON_FIELD))
             return state.monstersOnField().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
+        if (hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD))
+            return state.monstersOnField().stream().anyMatch(m -> m != c && m.isFaceUp()
+                    && ownRuleAllows(c, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD, m));
         if (!hasOwnRule(c, EffectParts.RestrictionKind.UNIQUE_FACE_UP)) return false;
         return state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
     }
@@ -3306,6 +3315,7 @@ public final class DuelEngine {
     private final List<String> skippedPhases = new ArrayList<>();      // une entrée par phase à sauter (Reckless Greed : 2 fois)
     private final Set<Integer> skippedTurns = new HashSet<>();
     private final Map<Integer, Integer> selfDestroyed = new HashMap<>();     // uid → tour où sa propre règle l'a détruite (Cloudian)
+    private final Map<Integer, Integer> selfDestroyedAs = new HashMap<>();   // uid → incarnation après cette destruction
     private final List<int[]> summonBans = new ArrayList<>();   // {joueur, 1er tour, dernier tour, Pose interdite, Flip interdit} (Spell Gear, Tour of Doom)
 
     private boolean normalSummonBanned(int player, boolean set, boolean flip) {
@@ -3765,6 +3775,7 @@ public final class DuelEngine {
                     if (destroyed) events.add(new DuelEvent.CardDestroyed(src.uid, false));
                     if (destroyed) selfDestroyed.put(src.uid, state.turnNumber());
                     moveCard(src, ZoneType.GRAVEYARD, -1);
+                    if (destroyed) selfDestroyedAs.put(src.uid, src.incarnation());
                     changed = true;
                     break;
                 }
@@ -4333,6 +4344,14 @@ public final class DuelEngine {
                 events.add(new DuelEvent.CardDestroyed(m.uid, false));
                 moveCard(m, ZoneType.GRAVEYARD, -1);
             }
+        List<CardInstance> kept = new ArrayList<>();                  // « There can only be 1 "X" monster on the field »
+        for (CardInstance m : everyone) {
+            if (!m.zone().isOnField() || !m.isFaceUp() || !hasOwnRule(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD)) continue;
+            if (kept.stream().anyMatch(k -> ownRuleAllows(m, EffectParts.RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD, k))) {
+                events.add(new DuelEvent.CardDestroyed(m.uid, false));
+                moveCard(m, ZoneType.GRAVEYARD, -1);
+            } else kept.add(m);
+        }
         for (Map.Entry<Integer, Object[]> en : List.copyOf(controlLinks.entrySet())) {     // Charmers : « while face-up »
             CardInstance src = state.card(en.getKey());
             if (en.getValue().length > 3 && (src == null || !src.zone().isOnField() || !src.isFaceUp())) releaseControl(en.getKey());
@@ -4456,7 +4475,24 @@ public final class DuelEngine {
     public int originalAtk(CardInstance c) { return originalStat(c, true) + catsEarDelta(c); }
 
     /** ATK/DEF d'origine : posée par un effet (la dernière), sinon la règle continue de la carte (Lost Guardian), sinon imprimée. */
+    /** Ojama Country : ATK et DEF d'origine échangées (deux cartes de ce genre s'annulent). */
+    private boolean originalsSwapped(CardInstance c) {
+        if (c.zone() != ZoneType.MONSTER_ZONE) return false;
+        boolean swapped = false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SWAP_ORIGINAL_STATS
+                        && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), c)) swapped = !swapped;
+        }
+        return swapped;
+    }
+
     private int originalStat(CardInstance c, boolean atk) {
+        return unswappedOriginalStat(c, atk != originalsSwapped(c));
+    }
+
+    private int unswappedOriginalStat(CardInstance c, boolean atk) {
         if (!c.originalReplaced(atk) && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
             for (EffectDefinition e : effectsOf(c)) {
                 if (e.scalingAura() == null || !e.scalingAura().original()) continue;
@@ -4727,12 +4763,17 @@ public final class DuelEngine {
      * Niveau actuel : Niveau imprimé, moins 1 par effet LEVEL_MINUS_ONE et moins 2 par effet LEVEL_MINUS_TWO qui le
      * concernent (minimum 1).
      */
+    /** Compteur : « il devient de Niveau N » tant qu'il reste face recto sur le Terrain. */
+    public static final String LEVEL_FIXED_KEY = "level_fixed";
+
     public int effectiveLevel(CardInstance c) {
         if (mirrored(c) != null) return effectiveLevel(mirrored(c));
         if (!c.data.isMonster() || !c.data.monster().hasLevel()) return 0;
         int base = c.data.monster().level();
         if (c.zone() != ZoneType.HAND && c.zone() != ZoneType.MONSTER_ZONE) return base;
         if (c.zone() == ZoneType.MONSTER_ZONE && !c.isFaceUp()) return base;
+        int[] fixed = cardCounters.get(c.uid + ":" + LEVEL_FIXED_KEY);        // Level Warrior, Emissary from Pandemonium
+        if (fixed != null && fixed[0] == c.incarnation()) base = fixed[1];
         int[] set = levelThisTurn.get(c.uid);
         if (set != null && set[0] == state.turnNumber()) base = set[1];
         return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE)
@@ -5996,6 +6037,10 @@ public final class DuelEngine {
         @Override public void banNormalSummons(int player, int firstTurn, int lastTurn, boolean alsoSet, boolean alsoFlip) {
             silentMutation = true;
             summonBans.add(new int[]{player, firstTurn, lastTurn, alsoSet ? 1 : 0, alsoFlip ? 1 : 0});
+        }
+
+        @Override public boolean leftByOwnRule(CardInstance c) {
+            return Integer.valueOf(c.incarnation()).equals(selfDestroyedAs.get(c.uid));
         }
 
         @Override public boolean destroyedByOwnRuleThisTurn(CardInstance c) {

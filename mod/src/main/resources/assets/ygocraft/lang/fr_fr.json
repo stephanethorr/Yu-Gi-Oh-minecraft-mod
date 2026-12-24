@@ -1143,5 +1143,11 @@
   "ygocraft.option.koaki_destroy": "Détruire ce monstre",
   "ygocraft.ui.action.activate.revive_alien": "Ranimer Alien",
   "ygocraft.select.deck_shuffle_own": "Choisissez les cartes à remettre dans votre Deck",
-  "ygocraft.select.a_counter_remove": "Choisissez les cartes dont retirer 2 Compteurs A"
+  "ygocraft.select.a_counter_remove": "Choisissez les cartes dont retirer 2 Compteurs A",
+  "ygocraft.select.ojama_send": "Coût : choisissez la carte « Ojama » à envoyer au Cimetière",
+  "ygocraft.select.grave_to_deck_top": "Choisissez une carte à remettre sur le Deck (facultatif)",
+  "ygocraft.select.level_warrior": "Invoqué comme quel Niveau ?",
+  "ygocraft.option.level_2": "Niveau 2",
+  "ygocraft.option.level_3": "Niveau 3",
+  "ygocraft.ui.action.activate.revive": "Ranimer"
 }

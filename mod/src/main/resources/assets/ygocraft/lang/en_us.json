@@ -1143,5 +1143,11 @@
   "ygocraft.option.koaki_destroy": "Destroy this monster",
   "ygocraft.ui.action.activate.revive_alien": "Revive Alien",
   "ygocraft.select.deck_shuffle_own": "Choose the cards to shuffle into your Deck",
-  "ygocraft.select.a_counter_remove": "Choose the cards to remove 2 A-Counters from"
+  "ygocraft.select.a_counter_remove": "Choose the cards to remove 2 A-Counters from",
+  "ygocraft.select.ojama_send": "Cost: choose the \"Ojama\" card to send to the Graveyard",
+  "ygocraft.select.grave_to_deck_top": "Choose a card to return to the top of your Deck (optional)",
+  "ygocraft.select.level_warrior": "Normal Summon it as which Level?",
+  "ygocraft.option.level_2": "Level 2",
+  "ygocraft.option.level_3": "Level 3",
+  "ygocraft.ui.action.activate.revive": "Revive"
 }
