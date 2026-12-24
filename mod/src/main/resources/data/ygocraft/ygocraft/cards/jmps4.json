@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "JMPS4",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 88071625,
+      "set_number": "JUMP-EN041",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "The Tyrant Neptune",
+        "fr": "Neptune, le Tyran"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 10,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Special Summoned. You can Tribute Summon this card by Tributing 1 monster. This card gains the total original ATK and DEF of the monster(s) Tributed for its Tribute Summon. When this card is Tribute Summoned: Target 1 Effect Monster in the Graveyard that was Tributed for the Tribute Summon; this card's name becomes that target's name, and this card gains that target's effects.",
+        "fr": "Non Invocable Spécialement. Vous pouvez Invoquer par Sacrifice cette carte en Sacrifiant 1 monstre. Cette carte gagne la somme des ATK et DEF d'origine des monstres Sacrifiés pour son Invocation Sacrifice. Lorsque cette carte est Invoquée par Sacrifice : ciblez 1 Monstre à Effet dans le Cimetière Sacrifié pour l'Invocation Sacrifice ; le nom de cette carte devient le nom de la cible et cette carte gagne les effets de la cible."
+      },
+      "image": {
+        "id": 88071625
+      }
+    },
+    {
+      "id": 66094973,
+      "set_number": "JUMP-EN042",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Transforming Sphere",
+        "fr": "Sphère de Transformation"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up Defense Position monster your opponent controls; discard 1 card and equip that target to this card. (You can only equip 1 monster at a time to this card with this effect.) This card gains the ATK of the equipped monster. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. During the End Phase: The monster equipped to this card by this card's effect is Special Summoned to your opponent's side of the field in face-up Defense Position.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre en Position de Défense face recto contrôlé par votre adversaire ; défaussez 1 carte et équipez la cible à cette carte. (Vous ne pouvez équiper qu'1 monstre à cette carte à la fois avec cet effet.) Cette carte gagne l'ATK du monstre équipé. Si cette carte attaque, à la fin de la Battle Phase, elle est changée en Position de Défense. Durant la End Phase : le monstre équipé à cette carte par l'effet de cette carte est Invoqué Spécialement sur le Terrain de votre adversaire en Position de Défense face recto."
+      },
+      "image": {
+        "id": 66094973
+      }
+    }
+  ]
+}

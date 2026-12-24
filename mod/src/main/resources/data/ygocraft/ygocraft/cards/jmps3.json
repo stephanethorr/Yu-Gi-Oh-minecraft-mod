@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "JMPS3",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 31038159,
+      "set_number": "JUMP-EN034",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Genesis Dragon",
+        "fr": "Dragon de la Genèse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "Once per turn, you can send 1 Dragon-Type monster from your hand to the Graveyard to add 1 Dragon-Type monster from your Graveyard to your hand. When this card is sent from the field to the Graveyard, you can return all Dragon-Type monsters from your Graveyard to your Deck.",
+        "fr": "Une fois par tour, vous pouvez envoyer 1 monstre de Type Dragon depuis votre main au Cimetière pour ajouter 1 monstre de Type Dragon depuis votre Cimetière à votre main. Lorsque cette carte est envoyée depuis le Terrain au Cimetière, vous pouvez renvoyer tous les monstres de Type Dragon depuis votre Cimetière à votre Deck."
+      },
+      "image": {
+        "id": 31038159
+      }
+    },
+    {
+      "id": 7634581,
+      "set_number": "JUMP-EN035",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Orichalcos Shunoros",
+        "fr": "Orichalcos Shunoros"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 10,
+      "atk": -1,
+      "def": 0,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. If a Normal Monster you control is destroyed by battle, you can Special Summon this card from your hand. This card gains 1000 ATK for each monster your opponent controls. Face-up Level 4 Normal Monsters on the field cannot be destroyed by card effects.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement par son propre effet. À la fin de la Damage Step, si votre Monstre Normal est détruit au combat : vous pouvez Invoquer Spécialement cette carte depuis votre main. Gagne 1000 ATK pour chaque monstre contrôlé par votre adversaire. Les Monstres Normaux de Niveau 4 face recto sur le Terrain ne peuvent pas être détruits par des effets de carte."
+      },
+      "image": {
+        "id": 7634581
+      }
+    }
+  ]
+}

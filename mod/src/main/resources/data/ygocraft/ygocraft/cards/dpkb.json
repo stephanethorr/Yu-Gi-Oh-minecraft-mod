@@ -1,0 +1,911 @@
+{
+  "format": 1,
+  "set": "DPKB",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 89631139,
+      "set_number": "DPKB-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 76184692,
+      "set_number": "DPKB-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Hitotsu-Me Giant",
+        "fr": "Géant Hitotsu-Me"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "A one-eyed behemoth with thick, powerful arms made for delivering punishing blows.",
+        "fr": "Cyclope dont les bras puissants ont pour mission d'asséner des coups impitoyables."
+      },
+      "image": {
+        "id": 76184692
+      }
+    },
+    {
+      "id": 30113682,
+      "set_number": "DPKB-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Judge Man",
+        "fr": "Juge"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 1500,
+      "text": {
+        "en": "This club-wielding warrior battles to the end and will never surrender.",
+        "fr": "Ce guerrier au gourdin implacable se bat jusqu'au bout et ne se rend jamais."
+      },
+      "image": {
+        "id": 30113682
+      }
+    },
+    {
+      "id": 50005633,
+      "set_number": "DPKB-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Swordstalker",
+        "fr": "Spadassin Vengeur"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2000,
+      "def": 1600,
+      "text": {
+        "en": "A monster formed by the vengeful souls of those who passed away in battle.",
+        "fr": "Un monstre constitué des âmes vengeresses de ceux tombés au champ d'honneur."
+      },
+      "image": {
+        "id": 50005633
+      }
+    },
+    {
+      "id": 97590747,
+      "set_number": "DPKB-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "La Jinn the Mystical Genie of the Lamp",
+        "fr": "La Jinn le Génie Mystique de la Lampe"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "A genie of the lamp that is at the beck and call of its master.",
+        "fr": "Génie de la lampe à l'entière disposition de son maître."
+      },
+      "image": {
+        "id": 97590747
+      }
+    },
+    {
+      "id": 66602787,
+      "set_number": "DPKB-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Saggi the Dark Clown",
+        "fr": "Saggi le Clown des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 600,
+      "def": 1500,
+      "text": {
+        "en": "This clown appears from nowhere and executes very strange moves to avoid enemy attacks.",
+        "fr": "Surgi de nulle part, ce clown exécute des mouvements très étranges pour esquiver les attaques ennemies."
+      },
+      "image": {
+        "id": 66602787
+      }
+    },
+    {
+      "id": 62651957,
+      "set_number": "DPKB-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "X-Head Cannon",
+        "fr": "Tête de Canon X"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "A monster with a mighty cannon barrel, it is able to integrate its attacks. It attacks in many ways by combining and separating with other monsters.",
+        "fr": "Monstre doté d'un puissant canon, il utilise la technique d'intégration pour mener ses combats. Il attaque la plupart du temps en s'associant ou se dissociant d'autres monstres."
+      },
+      "image": {
+        "id": 62651957
+      }
+    },
+    {
+      "id": 14898066,
+      "set_number": "DPKB-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Vorse Raider",
+        "fr": "Marauseur Vorse"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "This wicked Beast-Warrior does every horrid thing imaginable, and loves it! His axe bears the marks of his countless victims.",
+        "fr": "Cette Bête-Guerrier maléfique est capable des pires méfaits et elle aime ça ! Sa hache porte les marques de ses innombrables victimes."
+      },
+      "image": {
+        "id": 14898066
+      }
+    },
+    {
+      "id": 17985575,
+      "set_number": "DPKB-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Lord of D.",
+        "fr": "Seigneur des D"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1200,
+      "def": 1100,
+      "text": {
+        "en": "Neither player can target Dragon monsters on the field with card effects.",
+        "fr": "Aucun joueur ne peut cibler de monstres Dragon sur le Terrain avec des effets de carte."
+      },
+      "image": {
+        "id": 17985575
+      }
+    },
+    {
+      "id": 34124316,
+      "set_number": "DPKB-EN010",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cyber Jar",
+        "fr": "Cyberjarre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "DARK",
+      "race": "rock",
+      "level": 3,
+      "atk": 900,
+      "def": 900,
+      "text": {
+        "en": "FLIP: Destroy all monsters on the field, then both players reveal the top 5 cards from their Decks, then Special Summon all revealed Level 4 or lower monsters in face-up Attack Position or face-down Defense Position, also add any remaining cards to their hand. (If either player has less than 5 cards in their Deck, reveal as many as possible.)",
+        "fr": "FLIP : Détruisez tous les monstres sur le Terrain, puis les deux joueurs révèlent les 5 cartes du dessus de leur Deck, puis Invoquent Spécialement tous les monstres de max. Niveau 4 révélés en Position d'Attaque face recto ou en Position de Défense face verso, et aussi, ajoutent les cartes restantes à leur main. (Si un joueur a moins de 5 cartes dans son Deck, il en révèle autant que possible.)"
+      },
+      "image": {
+        "id": 34124316
+      }
+    },
+    {
+      "id": 65622692,
+      "set_number": "DPKB-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Y-Dragon Head",
+        "fr": "Tête de Dragon Y"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"X-Head Cannon\" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 400 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Tête de Canon X\" que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 400 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 65622692
+      }
+    },
+    {
+      "id": 64500000,
+      "set_number": "DPKB-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Z-Metal Tank",
+        "fr": "Tank de Métal Z"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1300,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"X-Head Cannon\" or \"Y-Dragon Head\" you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 600 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Tête de Canon X\" ou \"Tête de Dragon Y\" que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 600 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 64500000
+      }
+    },
+    {
+      "id": 53839837,
+      "set_number": "DPKB-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Vampire Lord",
+        "fr": "Seigneur Vampire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2000,
+      "def": 1500,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent: Declare 1 type of card (Monster, Spell, or Trap); your opponent sends 1 card of that type from their Deck to the GY. Once per turn, during your next Standby Phase after this card in your possession was destroyed and sent to your GY by an opponent's card effect: Special Summon this card from the GY.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire : déclarez 1 type de carte (Monstre, Magie ou Piège) ; votre adversaire envoie 1 carte de ce type depuis son Deck au Cimetière. Une fois par tour, durant votre prochaine Standby Phase après que cette carte en votre possession a été détruite et envoyée à votre Cimetière par un effet de carte de l'adversaire : Invoquez Spécialement cette carte depuis le Cimetière."
+      },
+      "image": {
+        "id": 53839837
+      }
+    },
+    {
+      "id": 50939127,
+      "set_number": "DPKB-EN014",
+      "rarity": "rare",
+      "name": {
+        "en": "Different Dimension Dragon",
+        "fr": "Dragon Extra-Dimensionnel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 5,
+      "atk": 1200,
+      "def": 1500,
+      "text": {
+        "en": "This card cannot be destroyed by Spell/Trap effects that do not target it. This card cannot be destroyed by battle with a monster that has 1900 or less ATK.",
+        "fr": "Cette carte ne peut pas être détruite par l'effet d'une Carte Magie ou Piège qui ne la cible pas. Cette carte ne peut pas être détruite au combat contre un monstre avec une ATK de 1900 ou moins."
+      },
+      "image": {
+        "id": 50939127
+      }
+    },
+    {
+      "id": 52824910,
+      "set_number": "DPKB-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Kaiser Glider",
+        "fr": "Planeur du Kaiser"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 2200,
+      "text": {
+        "en": "Cannot be destroyed by battle with a monster that has the same ATK. If this card is destroyed and sent to the Graveyard: Target 1 monster on the field; return that target to the hand.",
+        "fr": "Non destructible au combat avec un monstre qui a la même ATK. Si cette carte est détruite et envoyée au Cimetière : ciblez 1 monstre sur le Terrain ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 52824910
+      }
+    },
+    {
+      "id": 82301904,
+      "set_number": "DPKB-EN016",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Chaos Emperor Dragon - Envoy of the End",
+        "fr": "Dragon Empereur du Chaos - Émissaire de l'Achèvement"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by banishing 1 LIGHT and 1 DARK monster from your GY. Once per turn: You can pay 1000 LP; send as many cards in both players' hands and on the field as possible to the GY, then inflict 300 damage to your opponent for each card sent to the opponent's GY by this effect. You cannot activate other cards or effects during the turn you activate this card's effect.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 monstre LUMIÈRE et 1 monstre TÉNÈBRES depuis votre Cimetière. Une fois par tour : vous pouvez payer 1000 LP ; envoyez autant de cartes dans les mains de chaque joueur et sur le Terrain que possible au Cimetière, puis infligez 300 points de dommages à votre adversaire pour chaque carte envoyée dans le Cimetière de l'adversaire par cet effet. Vous ne pouvez pas activer d'autres cartes ou effets durant le tour où vous activez l'effet de cette carte."
+      },
+      "image": {
+        "id": 82301904
+      }
+    },
+    {
+      "id": 17444133,
+      "set_number": "DPKB-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Kaiser Sea Horse",
+        "fr": "Kaiser Hippocampe"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1700,
+      "def": 1650,
+      "text": {
+        "en": "This card can be treated as 2 Tributes for the Tribute Summon of a LIGHT monster.",
+        "fr": "Cette carte peut être traitée comme 2 Sacrifices pour l'Invocation Sacrifice d'un monstre LUMIÈRE."
+      },
+      "image": {
+        "id": 17444133
+      }
+    },
+    {
+      "id": 76909279,
+      "set_number": "DPKB-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Enraged Battle Ox",
+        "fr": "Bœuf de Combat Enragé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "If a Beast, Beast-Warrior, or Winged Beast-Type monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si votre monstre Bête, Bête-Guerrier ou Bête Ailée attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 76909279
+      }
+    },
+    {
+      "id": 52624755,
+      "set_number": "DPKB-EN019",
+      "rarity": "rare",
+      "name": {
+        "en": "Peten the Dark Clown",
+        "fr": "Peten le Clown des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 500,
+      "def": 1200,
+      "text": {
+        "en": "When this card is sent to your Graveyard: You can banish this card from your Graveyard; Special Summon 1 \"Peten the Dark Clown\" from your hand or Deck.",
+        "fr": "Lorsque cette carte est envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière ; Invoquez Spécialement 1 \"Peten le Clown des Ténèbres\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 52624755
+      }
+    },
+    {
+      "id": 89731911,
+      "set_number": "DPKB-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Familiar Knight",
+        "fr": "Chevalier Familier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Each player can Special Summon 1 Level 4 monster from their hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, chaque joueur peut Invoquer Spécialement 1 monstre de Niveau 4 de sa main."
+      },
+      "image": {
+        "id": 89731911
+      }
+    },
+    {
+      "id": 54912977,
+      "set_number": "DPKB-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Lamp",
+        "fr": "Lampe ancienne"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 900,
+      "def": 1400,
+      "text": {
+        "en": "During your Main Phase: You can Special Summon \"La Jinn the Mystical Genie of the Lamp\" from your hand. This card must be face-up on the field to activate and to resolve this effect. Before damage calculation, if this card is being attacked by an opponent's monster, and was face-down at the start of the Damage Step: You can target 1 monster your opponent controls, except the attacking monster; the attacking monster attacks it instead, and you proceed to damage calculation.",
+        "fr": "Durant votre Main Phase : vous pouvez Invoquer Spécialement \"La Jinn le Génie Mystique de la Lampe\" depuis votre main. Cette carte doit être face recto sur le Terrain pour activer et résoudre cet effet. Avant le calcul des dommages, si cette carte est attaquée par un monstre de votre adversaire et qu'elle était face verso au début de la Damage Step : vous pouvez cibler 1 monstre contrôlé par votre adversaire (le monstre attaquant exclu) ; le monstre attaquant l'attaque à la place, et vous passez au calcul des dommages."
+      },
+      "image": {
+        "id": 54912977
+      }
+    },
+    {
+      "id": 79814787,
+      "set_number": "DPKB-EN022",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The White Stone of Legend",
+        "fr": "Pierre Blanche Légendaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 1,
+      "atk": 300,
+      "def": 250,
+      "text": {
+        "en": "If this card is sent to the GY: Add 1 \"Blue-Eyes White Dragon\" from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée au Cimetière : ajoutez 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 79814787
+      }
+    },
+    {
+      "id": 9433350,
+      "set_number": "DPKB-EN023",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Malefic Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must first be Special Summoned (from your hand) by banishing 1 \"Blue-Eyes White Dragon\" from your Deck. There can only be 1 \"Malefic\" monster on the field. Other monsters you control cannot declare an attack. If there is no face-up Field Spell Card on the field, destroy this card.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement (depuis votre main) en bannissant 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre Deck. Il ne peut y avoir qu'1 monstre \"Corrompu\" sur le Terrain. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 9433350
+      }
+    },
+    {
+      "id": 73398797,
+      "set_number": "DPKB-EN024",
+      "rarity": "rare",
+      "name": {
+        "en": "Paladin of White Dragon",
+        "fr": "Paladin du Dragon Blanc"
+      },
+      "kind": "monster",
+      "frame": "ritual",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "You can Ritual Summon this card with \"White Dragon Ritual\". At the start of the Damage Step, if this card attacks a face-down Defense Position monster: Destroy that face-down monster. You can Tribute this card; Special Summon 1 \"Blue-Eyes White Dragon\" from your hand or Deck, but \"Blue-Eyes White Dragons\" cannot attack for the rest of this turn.",
+        "fr": "Vous pouvez Invoquer Rituellement cette carte avec \"Rituel du Dragon Blanc\". Au début de la Damage Step, si cette carte attaque un monstre en Position de Défense face verso : détruisez le monstre face verso. Vous pouvez Sacrifier cette carte ; Invoquez Spécialement 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre main ou Deck, mais \"Dragon Blanc aux Yeux Bleus\" ne peut pas attaquer le reste de ce tour."
+      },
+      "image": {
+        "id": 73398797
+      }
+    },
+    {
+      "id": 91998119,
+      "set_number": "DPKB-EN025",
+      "rarity": "super_rare",
+      "name": {
+        "en": "XYZ-Dragon Cannon",
+        "fr": "Canon Dragon-XYZ"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        62651957,
+        65622692,
+        64500000
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "\"X-Head Cannon\" + \"Y-Dragon Head\" + \"Z-Metal Tank\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) Cannot be Special Summoned from the GY. You can discard 1 card, then target 1 card your opponent controls; destroy that target.",
+        "fr": "\"Tête de Canon X\" + \"Tête de Dragon Y\" + \"Tank de Métal Z\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. (N'utilisez pas \"Polymérisation\".) Non Invocable Spécialement depuis le Cimetière. Vous pouvez défausser 1 carte, puis ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible."
+      },
+      "image": {
+        "id": 91998119
+      }
+    },
+    {
+      "id": 23995346,
+      "set_number": "DPKB-EN026",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blue-Eyes Ultimate Dragon",
+        "fr": "Dragon Ultime aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        89631139,
+        89631139,
+        89631139
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 12,
+      "atk": 4500,
+      "def": 3800,
+      "text": {
+        "en": "\"Blue-Eyes White Dragon\" + \"Blue-Eyes White Dragon\" + \"Blue-Eyes White Dragon\"",
+        "fr": "\"Dragon Blanc aux Yeux Bleus\" + \"Dragon Blanc aux Yeux Bleus\" + \"Dragon Blanc aux Yeux Bleus\""
+      },
+      "image": {
+        "id": 23995346
+      }
+    },
+    {
+      "id": 62873545,
+      "set_number": "DPKB-EN027",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragon Master Knight",
+        "fr": "Chevalier Maître des Dragons"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        5405694,
+        23995346
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 12,
+      "atk": 5000,
+      "def": 5000,
+      "text": {
+        "en": "\"Black Luster Soldier\" + \"Blue-Eyes Ultimate Dragon\"\r\nMust be Fusion Summoned. This card gains 500 ATK for each Dragon monster you control, except this card.",
+        "fr": "\"Soldat du Lustre Noir\" + \"Dragon Ultime aux Yeux Bleus\"\nUniquement Invocable par Fusion. Cette carte gagne 500 ATK pour chaque monstre Dragon que vous contrôlez (cette carte exclue)."
+      },
+      "image": {
+        "id": 62873545
+      }
+    },
+    {
+      "id": 24094653,
+      "set_number": "DPKB-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Polymerization",
+        "fr": "Polymérisation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 Fusion Monster from your Extra Deck, using monsters from your hand or field as Fusion Material.",
+        "fr": "Invoquez par Fusion 1 Monstre Fusion depuis votre Extra Deck, en utilisant des monstres depuis votre main ou Terrain comme Matériel Fusion."
+      },
+      "image": {
+        "id": 24094653
+      }
+    },
+    {
+      "id": 55144522,
+      "set_number": "DPKB-EN029",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Pot of Greed",
+        "fr": "Pot de Cupidité"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards.",
+        "fr": "Piochez 2 cartes."
+      },
+      "image": {
+        "id": 55144522
+      }
+    },
+    {
+      "id": 43973174,
+      "set_number": "DPKB-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "The Flute of Summoning Dragon",
+        "fr": "La Flûte d'Invocation du Dragon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon up to 2 Dragon monsters from your hand. \"Lord of D.\" must be on the field to activate and to resolve this effect.",
+        "fr": "Invoquez Spécialement max. 2 monstres Dragon depuis votre main. \"Seigneur des D\" doit être sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 43973174
+      }
+    },
+    {
+      "id": 61844784,
+      "set_number": "DPKB-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Magic Reflector",
+        "fr": "Réflecteur Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Spell Card you control; place 1 counter on it. If it would ever be destroyed, remove the counter instead.",
+        "fr": "Sélectionnez 1 Carte Magie face recto que vous contrôlez et posez 1 compteur dessus. Si la carte sélectionnée est détruite, retirez le compteur à la place."
+      },
+      "image": {
+        "id": 61844784
+      }
+    },
+    {
+      "id": 9786492,
+      "set_number": "DPKB-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "White Dragon Ritual",
+        "fr": "Rituel du Dragon Blanc"
+      },
+      "kind": "spell",
+      "spell_type": "ritual",
+      "text": {
+        "en": "This card is used to Ritual Summon \"Paladin of White Dragon\". You must also Tribute monsters from your hand or field whose total Levels equal 4 or more.",
+        "fr": "Cette carte est utilisée pour Invoquer Rituellement \"Paladin du Dragon Blanc\". Vous devez aussi Sacrifier des monstres depuis votre main ou Terrain dont le Niveau total est égal à min. 4."
+      },
+      "image": {
+        "id": 9786492
+      }
+    },
+    {
+      "id": 23265313,
+      "set_number": "DPKB-EN033",
+      "rarity": "rare",
+      "name": {
+        "en": "Cost Down",
+        "fr": "Ristourne"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 1 card; for the rest of this turn, reduce the Levels of all monsters in your hand by 2 (even after they are Summoned).",
+        "fr": "Défaussez 1 carte ; le reste de ce tour, réduisez le Niveau de tous les monstres dans votre main de 2 (même après qu'ils sont Invoqués)."
+      },
+      "image": {
+        "id": 23265313
+      }
+    },
+    {
+      "id": 58641905,
+      "set_number": "DPKB-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Ring of Defense",
+        "fr": "Anneau de Défense"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When a Trap effect that inflicts damage is activated: Make that effect damage 0.",
+        "fr": "Lorsqu'un effet de Piège qui inflige des dommages est activé : faites devenir ces dommages d'effet 0."
+      },
+      "image": {
+        "id": 58641905
+      }
+    },
+    {
+      "id": 24874630,
+      "set_number": "DPKB-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fiend's Sanctuary",
+        "fr": "Sanctuaire du Démon"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon 1 \"Metal Fiend Token\" (Fiend/DARK/Level 1/ATK 0/DEF 0). It cannot attack. Your opponent takes any battle damage you would have taken from battles involving it. Once per turn, during your Standby Phase, pay 1000 LP or destroy this Token.",
+        "fr": "Invoquez Spécialement 1 \"Jeton Démon Métallique\" (Démon/TÉNÈBRES/Niveau 1/ATK 0/DEF 0). Il ne peut pas attaquer. Votre adversaire reçoit les dommages de combat que vous auriez dû recevoir de combats l'impliquant. Une fois par tour, durant votre Standby Phase, payez 1000 LP ou détruisez ce Jeton."
+      },
+      "image": {
+        "id": 24874630
+      }
+    },
+    {
+      "id": 83555666,
+      "set_number": "DPKB-EN036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ring of Destruction",
+        "fr": "Anneau de Destruction"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's turn: Target 1 face-up monster your opponent controls whose ATK is less than or equal to their LP; destroy that face-up monster, and if you do, take damage equal to its original ATK, then inflict damage to your opponent, equal to the damage you took. You can only activate 1 \"Ring of Destruction\" per turn.",
+        "fr": "Durant le tour de votre adversaire : ciblez 1 monstre face recto contrôlé par votre adversaire dont l'ATK est inférieure ou égale à ses LP ; détruisez le monstre face recto, et si vous le faites, recevez des dommages égaux à son ATK d'origine, puis infligez des dommages à votre adversaire égaux aux dommages que vous avez reçus. Vous ne pouvez activer qu'1 \"Anneau de Destruction\" par tour."
+      },
+      "image": {
+        "id": 83555666
+      }
+    },
+    {
+      "id": 36261276,
+      "set_number": "DPKB-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Interdimensional Matter Transporter",
+        "fr": "Transporteur Interdimensionel de Matière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; banish that target until the End Phase.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la End Phase, bannissez la cible."
+      },
+      "image": {
+        "id": 36261276
+      }
+    },
+    {
+      "id": 27174286,
+      "set_number": "DPKB-EN038",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Return from the Different Dimension",
+        "fr": "Retour de La Dimension Différente"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Pay half your Life Points; Special Summon as many of your banished monsters as possible. During the End Phase, banish all monsters that were Special Summoned by this effect.",
+        "fr": "Payez la moitié de vos Life Points. Invoquez Spécialement autant de vos monstres retirés du jeu que possible. Durant la End Phase, retirez du jeu tous les monstres ayant été Invoqués Spécialement par cet effet."
+      },
+      "image": {
+        "id": 27174286
+      }
+    },
+    {
+      "id": 57728570,
+      "set_number": "DPKB-EN039",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Crush Card Virus",
+        "fr": "Virus Broyeur de Carte"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 1000 or less ATK; your opponent takes no damage until the end of the next turn after this card resolves, also, you look at your opponent's hand and all monsters they control, and if you do, destroy the monsters among them with 1500 or more ATK, then your opponent can destroy up to 3 monsters with 1500 or more ATK in their Deck.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec max. 1000 ATK ; votre adversaire ne reçoit aucun dommage jusqu'à la fin du prochain tour après la résolution de cette carte, et aussi, vous regardez la main de votre adversaire et tous les monstres qu'il contrôle, et si vous le faites, détruisez les monstres avec min. 1500 ATK parmi eux, puis votre adversaire peut détruire max. 3 monstres avec min. 1500 ATK dans son Deck."
+      },
+      "image": {
+        "id": 57728570
+      }
+    },
+    {
+      "id": 86871614,
+      "set_number": "DPKB-EN040",
+      "rarity": "common",
+      "name": {
+        "en": "Cloning",
+        "fr": "Duplication des Clones"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Normal or Flip Summons a monster that has a Level: Target that face-up monster; Special Summon 1 \"Clone Token\", with the same original Type, Attribute, Level, ATK, and DEF as that target. When that target is destroyed and sent to the GY, destroy this Token.",
+        "fr": "Lorsque votre adversaire Invoque Normalement ou par Flip un monstre qui a un Niveau : ciblez le monstre face recto ; Invoquez Spécialement 1 \"Jeton Clone\" des mêmes Type, Attribut, Niveau et ATK/DEF d'origine que la cible. Lorsque la cible est détruite et envoyée au Cimetière, détruisez ce Jeton."
+      },
+      "image": {
+        "id": 86871614
+      }
+    }
+  ]
+}

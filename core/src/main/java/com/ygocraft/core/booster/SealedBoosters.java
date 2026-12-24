@@ -324,7 +324,23 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ct6b_special", "Collectible Tins 2009 Wave 2"),
             new Bundled("ygocraft:ha01_special", "Hidden Arsenal"),
             new Bundled("ygocraft:sovr_classic", "Stardust Overdrive"),
-            new Bundled("ygocraft:tf04_special", "Yu-Gi-Oh! 5D's Tag Force 4 promotional cards"));
+            new Bundled("ygocraft:tf04_special", "Yu-Gi-Oh! 5D's Tag Force 4 promotional cards"),
+            new Bundled("ygocraft:j801_special", "Shonen Jump Vol. 8, Issue 1 promotional card"),
+            new Bundled("ygocraft:yg04_special", "Yu-Gi-Oh! GX Volume 4 promotional card"),
+            new Bundled("ygocraft:dp09_special", "Duelist Pack: Yusei 2"),
+            new Bundled("ygocraft:dt01_special", "Duel Terminal 1"),
+            new Bundled("ygocraft:abpfsp_special", "Absolute Powerforce Sneak Peek Participation Card"),
+            new Bundled("ygocraft:abpf_classic", "Absolute Powerforce"),
+            new Bundled("ygocraft:sdmm_special", "Machina Mayhem Structure Deck"),
+            new Bundled("ygocraft:wc10_special", "Yu-Gi-Oh! 5D's World Championship 2010: Reverse of Arcadia promotional cards"),
+            new Bundled("ygocraft:jmps3_special", "Shonen Jump March 2010 subscription bonus"),
+            new Bundled("ygocraft:j803_special", "Shonen Jump Vol. 8, Issue 3 promotional card"),
+            new Bundled("ygocraft:dpct10_special", "Duelist Pack Collection Tin 2010"),
+            new Bundled("ygocraft:dpkb_special", "Duelist Pack: Kaiba"),
+            new Bundled("ygocraft:jmps4_special", "Shonen Jump May 2010 subscription bonus"),
+            new Bundled("ygocraft:j805_special", "Shonen Jump Vol. 8, Issue 5 promotional card"),
+            new Bundled("ygocraft:tshdsp_special", "The Shining Darkness Sneak Peek Participation Card"),
+            new Bundled("ygocraft:tshd_classic", "The Shining Darkness"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

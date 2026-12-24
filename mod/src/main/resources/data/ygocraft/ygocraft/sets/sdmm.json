@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDMM",
+  "name": {
+    "en": "Machina Mayhem Structure Deck"
+  },
+  "release_date": "2010-02-19",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 37,
+  "cards": "ygocraft:cards/sdmm.json",
+  "boosters": [
+    "ygocraft:sdmm_special"
+  ],
+  "cover_card": 5556499
+}

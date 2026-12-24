@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "TSHD",
+  "name": {
+    "en": "The Shining Darkness"
+  },
+  "release_date": "2010-05-07",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/tshd.json",
+  "boosters": [
+    "ygocraft:tshd_classic"
+  ],
+  "cover_card": 31385077
+}

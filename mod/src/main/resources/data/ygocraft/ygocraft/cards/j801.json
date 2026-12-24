@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J801",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 10000000,
+      "set_number": "JUMP-EN037",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Obelisk the Tormentor",
+        "fr": "Obelisk, le Tourmenteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DIVINE",
+      "race": "divine_beast",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Requires 3 Tributes to Normal Summon (cannot be Normal Set). This card's Normal Summon cannot be negated. When Normal Summoned, cards and effects cannot be activated. Neither player can target this card with card effects. Once per turn, during the End Phase, if this card was Special Summoned: Send it to the GY. You can Tribute 2 monsters; destroy all monsters your opponent controls. This card cannot declare an attack the turn this effect is activated.",
+        "fr": "Nécessite 3 Sacrifices pour son Invocation Normale (non Posable Normalement). L'Invocation Normale de cette carte ne peut pas être annulée. Lorsqu'elle est Invoquée Normalement, les cartes et les effets ne peuvent pas être activés. Aucun joueur ne peut cibler cette carte avec des effets de carte. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Spécialement : envoyez-la au Cimetière. Vous pouvez Sacrifier 2 monstres ; détruisez tous les monstres contrôlés par votre adversaire. Cette carte ne peut pas déclarer d'attaque le tour où cet effet est activé."
+      },
+      "image": {
+        "id": 10000000
+      }
+    }
+  ]
+}

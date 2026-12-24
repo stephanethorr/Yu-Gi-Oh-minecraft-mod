@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump May 2010 subscription bonus"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "JMPS4"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 88071625,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JUMP.jpg"
+}

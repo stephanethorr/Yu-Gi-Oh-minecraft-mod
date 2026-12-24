@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist Pack: Yusei 2"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "DP09"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 4,
+      "weights": {
+        "common": 1
+      }
+    },
+    {
+      "count": 1,
+      "weights": {
+        "rare": 26,
+        "super_rare": 6,
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 79337169,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DP09.jpg"
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J801",
+  "name": {
+    "en": "Shonen Jump Vol. 8, Issue 1 promotional card"
+  },
+  "release_date": "2010-01-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j801.json",
+  "boosters": [
+    "ygocraft:j801_special"
+  ],
+  "cover_card": 10000000
+}

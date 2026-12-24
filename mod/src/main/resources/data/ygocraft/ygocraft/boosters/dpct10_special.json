@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Duelist Pack Collection Tin 2010"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "DPCT10"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "ultra_rare": 3,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 58120309,
+  "image_url": "https://images.ygoprodeck.com/images/sets/DPCT.jpg"
+}

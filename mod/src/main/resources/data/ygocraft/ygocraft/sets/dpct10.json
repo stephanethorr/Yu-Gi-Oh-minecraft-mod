@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DPCT10",
+  "name": {
+    "en": "Duelist Pack Collection Tin 2010"
+  },
+  "release_date": "2010-03-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 10,
+  "cards": "ygocraft:cards/dpct10.json",
+  "boosters": [
+    "ygocraft:dpct10_special"
+  ],
+  "cover_card": 58120309
+}

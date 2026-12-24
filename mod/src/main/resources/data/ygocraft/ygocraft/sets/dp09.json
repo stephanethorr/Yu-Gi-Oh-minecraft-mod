@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DP09",
+  "name": {
+    "en": "Duelist Pack: Yusei 2"
+  },
+  "release_date": "2010-01-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 30,
+  "cards": "ygocraft:cards/dp09.json",
+  "boosters": [
+    "ygocraft:dp09_special"
+  ],
+  "cover_card": 79337169
+}

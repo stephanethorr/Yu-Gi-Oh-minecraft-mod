@@ -1,0 +1,803 @@
+{
+  "format": 1,
+  "set": "SDMM",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 5556499,
+      "set_number": "SDMM-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Machina Fortress",
+        "fr": "Forteresse Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 7,
+      "atk": 2500,
+      "def": 1600,
+      "text": {
+        "en": "You can discard Machine monster(s) whose total Levels equal 8 or more, then Special Summon this card (from your hand or GY). If this card is destroyed by battle and sent to the GY: Target 1 card your opponent controls; destroy that target. Before resolving an opponent's monster effect that targets this face-up card, look at your opponent's hand and discard 1 card from their hand.",
+        "fr": "Vous pouvez défausser un ou plusieurs monstres Machine dont le Niveau total est égal à min. 8, puis Invoquez Spécialement cette carte (depuis votre main ou Cimetière). Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible. Avant la résolution d'un effet de monstre de l'adversaire qui cible cette carte face recto, regardez la main de votre adversaire et défaussez-lui 1 carte."
+      },
+      "image": {
+        "id": 5556499
+      }
+    },
+    {
+      "id": 42940404,
+      "set_number": "SDMM-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Machina Gearframe",
+        "fr": "Ravitailleur Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "When this card is Normal Summoned: You can add 1 \"Machina\" monster from your Deck to your hand, except \"Machina Gearframe\". Once per turn, you can either: Target 1 Machine monster you control; equip this card to that target, OR: Unequip this card and Special Summon it. If the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez ajouter 1 monstre \"Méchabot\" (\"Ravitailleur Méchabot\" exclu) depuis votre Deck à votre main. Une fois par tour, vous pouvez SOIT : ciblez 1 monstre Machine que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 42940404
+      }
+    },
+    {
+      "id": 78349103,
+      "set_number": "SDMM-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Machina Peacekeeper",
+        "fr": "Médiateur Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 500,
+      "def": 400,
+      "text": {
+        "en": "When this card on the field is destroyed and sent to the GY: You can add 1 Union monster from your Deck to your hand. Once per turn, you can either: Target 1 Machine monster you control; equip this card to that target, OR: Unequip this card and Special Summon it. If the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Lorsque cette carte sur le Terrain est détruite et envoyée au Cimetière : vous pouvez ajouter 1 monstre Union depuis votre Deck à votre main. Une fois par tour, vous pouvez SOIT : ciblez 1 monstre Machine que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 78349103
+      }
+    },
+    {
+      "id": 4334811,
+      "set_number": "SDMM-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Scrap Recycler",
+        "fr": "Recycleur de Ferraille"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 900,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can send 1 Machine monster from your Deck to the GY. Once per turn: You can shuffle 2 Level 4 EARTH Machine monsters from your GY into the Deck; draw 1 card.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez envoyer 1 monstre Machine depuis votre Deck au Cimetière. Une fois par tour : vous pouvez mélanger 2 monstres TERRE Machine de Niveau 4 depuis votre Cimetière dans le Deck ; piochez 1 carte."
+      },
+      "image": {
+        "id": 4334811
+      }
+    },
+    {
+      "id": 22666164,
+      "set_number": "SDMM-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Commander Covington",
+        "fr": "Commandant Covington"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 600,
+      "text": {
+        "en": "You can send 1 face-up \"Machina Soldier\", \"Machina Sniper\", and \"Machina Defender\" you control to the GY; Special Summon 1 \"Machina Force\" from your hand or Deck.",
+        "fr": "Vous pouvez envoyer 1 \"Soldat Méchabot\", \"Sniper Méchabot\" et \"Défenseur Méchabot\" face recto que vous contrôlez au Cimetière ; Invoquez Spécialement 1 \"Force Méchabot\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 22666164
+      }
+    },
+    {
+      "id": 60999392,
+      "set_number": "SDMM-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Machina Soldier",
+        "fr": "Soldat Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Normal Summoned while you control no other monsters: You can Special Summon 1 \"Machina\" monster from your hand, except \"Machina Soldier\".",
+        "fr": "Lorsque cette carte est Invoquée Normalement tant que vous ne contrôlez aucun autre monstre : vous pouvez Invoquer Spécialement 1 monstre \"Méchabot\" (\"Soldat Méchabot\" exclu) depuis votre main."
+      },
+      "image": {
+        "id": 60999392
+      }
+    },
+    {
+      "id": 23782705,
+      "set_number": "SDMM-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Machina Sniper",
+        "fr": "Sniper Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 800,
+      "text": {
+        "en": "Monsters cannot attack \"Machina\" monsters, except \"Machina Sniper\".",
+        "fr": "Les monstres ne peuvent pas attaquer de monstres \"Méchabot\" (\"Sniper Méchabot\" exclu)."
+      },
+      "image": {
+        "id": 23782705
+      }
+    },
+    {
+      "id": 96384007,
+      "set_number": "SDMM-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Machina Defender",
+        "fr": "Défenseur Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1800,
+      "text": {
+        "en": "FLIP: Add 1 \"Commander Covington\" from your Deck to your hand.",
+        "fr": "FLIP : Ajoutez 1 \"Commandant Covington\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 96384007
+      }
+    },
+    {
+      "id": 58054262,
+      "set_number": "SDMM-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Machina Force",
+        "fr": "Force Méchabot"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 10,
+      "atk": 4600,
+      "def": 4100,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned by \"Commander Covington\". You must pay 1000 LP to declare an attack with this card. You can send this card you control to the GY, then target 1 \"Machina Soldier\", \"Machina Sniper\", and \"Machina Defender\" in your GY; Special Summon those targets.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement avec \"Commandant Covington\". Vous devez payer 1000 LP pour déclarer une attaque avec cette carte. Vous pouvez envoyer cette carte que vous contrôlez au Cimetière, puis ciblez 1 \"Soldat Méchabot\", \"Sniper Méchabot\" et \"Défenseur Méchabot\" dans votre Cimetière ; Invoquez Spécialement les cibles."
+      },
+      "image": {
+        "id": 58054262
+      }
+    },
+    {
+      "id": 79853073,
+      "set_number": "SDMM-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Cipher Soldier",
+        "fr": "Soldat Cipher"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1350,
+      "def": 1800,
+      "text": {
+        "en": "If this card battles a Warrior-Type monster, during damage calculation: This card gains 2000 ATK and DEF during that damage calculation only.",
+        "fr": "Si cette carte combat un monstre de Type Guerrier, durant le calcul des dommages : durant ce calcul des dommages uniquement, cette carte gagne 2000 ATK/DEF."
+      },
+      "image": {
+        "id": 79853073
+      }
+    },
+    {
+      "id": 26302522,
+      "set_number": "SDMM-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Blast Sphere",
+        "fr": "Sphère Explosive"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 1400,
+      "text": {
+        "en": "If this face-down Defense Position card was attacked by an opponent's monster, before damage calculation: Equip this card to the attacking monster. Then, during your opponent's next Standby Phase: Destroy the monster this card is equipped to, and if you do, inflict damage to your opponent equal to the ATK the destroyed monster had on the field.",
+        "fr": "Si cette carte en Position de Défense face verso a été attaquée par un monstre de l'adversaire, avant le calcul des dommages : équipez cette carte au monstre attaquant. Puis, durant la prochaine Standby Phase de votre adversaire : détruisez le monstre équipé avec cette carte, et si vous le faites, infligez des dommages à votre adversaire égaux à l'ATK que le monstre détruit avait sur le Terrain."
+      },
+      "image": {
+        "id": 26302522
+      }
+    },
+    {
+      "id": 23265594,
+      "set_number": "SDMM-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Heavy Mech Support Platform",
+        "fr": "Plateforme de Soutien des Engins Lourds"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 3,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 Machine monster you control; equip this card to that target, OR: Unequip this card and Special Summon it. A monster equipped with this card gains 500 ATK/DEF, also if the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 monstre Machine que vous contrôlez ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Un monstre équipé avec cette carte gagne 500 ATK/DEF, et aussi, si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 23265594
+      }
+    },
+    {
+      "id": 70095154,
+      "set_number": "SDMM-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Dragon",
+        "fr": "Cyber Dragon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 5,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "If only your opponent controls a monster, you can Special Summon this card (from your hand).",
+        "fr": "Si uniquement votre adversaire contrôle un monstre, vous pouvez Invoquer Spécialement cette carte (depuis votre main)."
+      },
+      "image": {
+        "id": 70095154
+      }
+    },
+    {
+      "id": 26439287,
+      "set_number": "SDMM-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Proto-Cyber Dragon",
+        "fr": "Cyber Dragon Proto"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 3,
+      "atk": 1100,
+      "def": 600,
+      "text": {
+        "en": "This card's name becomes \"Cyber Dragon\" while on the field.",
+        "fr": "Le nom de cette carte devient \"Cyber Dragon\" tant qu'elle est sur le Terrain."
+      },
+      "image": {
+        "id": 26439287
+      }
+    },
+    {
+      "id": 41172955,
+      "set_number": "SDMM-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Green Gadget",
+        "fr": "Gadget Vert"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Red Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Rouge\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 41172955
+      }
+    },
+    {
+      "id": 86445415,
+      "set_number": "SDMM-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Red Gadget",
+        "fr": "Gadget Rouge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1300,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Yellow Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Jaune\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 86445415
+      }
+    },
+    {
+      "id": 13839120,
+      "set_number": "SDMM-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Yellow Gadget",
+        "fr": "Gadget Jaune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "When this card is Normal or Special Summoned: You can add 1 \"Green Gadget\" from your Deck to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement : vous pouvez ajouter 1 \"Gadget Vert\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 13839120
+      }
+    },
+    {
+      "id": 67159705,
+      "set_number": "SDMM-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Armored Cybern",
+        "fr": "Cyber Vouivre Cuirassée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "union"
+      ],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 4,
+      "atk": 0,
+      "def": 2000,
+      "text": {
+        "en": "Once per turn, you can either: Target 1 \"Cyber Dragon\" you control, or 1 Fusion Monster you control that lists \"Cyber Dragon\" as Fusion Material; equip this card to that target, OR: Unequip this card and Special Summon it. Once per turn, while equipped to a monster by this effect: You can target 1 face-up monster on the field; the equipped monster loses exactly 1000 ATK (even if this card leaves the field), and if it does, destroy that target. If the equipped monster would be destroyed by battle or card effect, destroy this card instead.",
+        "fr": "Une fois par tour, vous pouvez SOIT : ciblez 1 \"Cyber Dragon\" que vous contrôlez, ou 1 Monstre Fusion que vous contrôlez qui liste \"Cyber Dragon\" comme Matériel Fusion ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement. Une fois par tour, tant qu'elle est équipée à un monstre par cet effet : vous pouvez cibler 1 monstre face recto sur le Terrain ; le monstre équipé perd exactement 1000 ATK (même si cette carte quitte le Terrain), et s'il le fait, détruisez la cible. Si le monstre équipé va être détruit au combat ou par un effet de carte, détruisez cette carte à la place."
+      },
+      "image": {
+        "id": 67159705
+      }
+    },
+    {
+      "id": 3657444,
+      "set_number": "SDMM-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Cyber Valley",
+        "fr": "Nâga Cyber"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "You can use 1 of these effects.\r\n● When this card is targeted for an attack by an opponent's monster: You can banish this card; draw 1 card, then end the Battle Phase.\r\n● You can target 1 face-up monster you control and this card; banish both that target and this card, then draw 2 cards.\r\n● You can target 1 card in your GY; banish both this card and 1 card from your hand, then place that target on top of the Deck.",
+        "fr": "Vous pouvez activer 1 de ces effets.\n●Lorsque cette carte est ciblée par une attaque : vous pouvez bannir cette carte ; piochez 1 carte, puis terminez la Battle Phase.\n●Vous pouvez cibler 1 monstre face recto que vous contrôlez et cette carte ; bannissez les deux cibles, puis piochez 2 cartes.\n●Vous pouvez cibler 1 carte dans votre Cimetière ; bannissez cette carte ainsi qu'1 carte depuis votre main, puis placez la cible au-dessus du Deck."
+      },
+      "image": {
+        "id": 3657444
+      }
+    },
+    {
+      "id": 34004470,
+      "set_number": "SDMM-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "The Big Saturn",
+        "fr": "Saturne le Puissant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 8,
+      "atk": 2800,
+      "def": 2200,
+      "text": {
+        "en": "Cannot be Special Summoned from the hand or Deck. Once per turn: You can discard 1 card and pay 1000 Life Points; this card gains 1000 ATK until the End Phase. When this card in your possession is destroyed by your opponent's card effect and sent to your Graveyard: Both players take damage equal to this card's ATK in the Graveyard.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement depuis votre main ou Deck. Une fois par tour, durant votre Main Phase, vous pouvez défausser 1 carte et payer 1000 Life Points pour augmenter l'ATK de cette carte de 1000 points jusqu'à la End Phase. Lorsque cette carte est détruite et envoyée au Cimetière par l'effet d'une carte de l'adversaire, les deux joueurs reçoivent des dommages égaux à l'ATK de cette carte."
+      },
+      "image": {
+        "id": 34004470
+      }
+    },
+    {
+      "id": 31828916,
+      "set_number": "SDMM-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Machina Armored Unit",
+        "fr": "Unité Cuirassée Méchabot"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, when a Machine monster is destroyed by battle and sent to your GY: You can Special Summon 1 Machine monster from your Deck that has the same Attribute and less ATK than that destroyed monster in the GY.",
+        "fr": "Une fois par tour, lorsqu'un monstre Machine est détruit au combat et envoyé à votre Cimetière : vous pouvez Invoquer Spécialement 1 monstre Machine depuis votre Deck qui a le même Attribut et une ATK inférieure à celle du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 31828916
+      }
+    },
+    {
+      "id": 43711255,
+      "set_number": "SDMM-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Prohibition",
+        "fr": "Prohibition"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate by declaring 1 card name. Cards with that name, and their effects, cannot be used. Cards already on the field are not affected (including face-down cards).",
+        "fr": "Activable en déclarant 1 nom de carte. Les cartes de ce nom et leurs effets ne peuvent pas être utilisés. Les cartes déjà sur le Terrain ne sont pas affectées (cartes face verso incluses)."
+      },
+      "image": {
+        "id": 43711255
+      }
+    },
+    {
+      "id": 72302403,
+      "set_number": "SDMM-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Swords of Revealing Light",
+        "fr": "Épées de Révélation de la Lumière"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "After this card's activation, it remains on the field, but you must destroy it during the End Phase of your opponent's 3rd turn. When this card is activated: If your opponent controls a face-down monster, flip all monsters they control face-up. While this card is face-up on the field, your opponent's monsters cannot declare an attack.",
+        "fr": "Après activation de cette carte, elle reste sur le Terrain, mais vous devez la détruire durant la End Phase du 3e tour de votre adversaire. Lorsque cette carte est activée : si votre adversaire contrôle un monstre face verso, retournez face recto tous les monstres qu'il contrôle. Tant que cette carte est face recto sur le Terrain, les monstres de votre adversaire ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 72302403
+      }
+    },
+    {
+      "id": 55713623,
+      "set_number": "SDMM-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Shrink",
+        "fr": "Rétrécissement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; its original ATK becomes halved until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, son ATK d'origine sera divisée par deux."
+      },
+      "image": {
+        "id": 55713623
+      }
+    },
+    {
+      "id": 46181000,
+      "set_number": "SDMM-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Frontline Base",
+        "fr": "Base de la Ligne de Front"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Level 4 or lower Union monster from your hand.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre Union de max. Niveau 4 depuis votre main."
+      },
+      "image": {
+        "id": 46181000
+      }
+    },
+    {
+      "id": 63995093,
+      "set_number": "SDMM-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Machine Duplication",
+        "fr": "Machine de Duplication"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Machine monster you control with 500 or less ATK; Special Summon up to 2 monsters from your Deck with the same name as that face-up monster.",
+        "fr": "Ciblez 1 monstre Machine que vous contrôlez avec max. 500 ATK ; Invoquez Spécialement max. 2 monstres du même nom que le monstre face recto depuis votre Deck."
+      },
+      "image": {
+        "id": 63995093
+      }
+    },
+    {
+      "id": 12247206,
+      "set_number": "SDMM-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Inferno Reckless Summon",
+        "fr": "Invocation Infernale Téméraire"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "When exactly 1 monster with 1500 or less ATK is Special Summoned to your field while your opponent controls a face-up monster: Special Summon as many monsters as possible with the same name as the Summoned monster, from your hand, Deck, and Graveyard, in Attack Position, also your opponent Special Summons as many monsters as possible with the same name as 1 of their face-up monsters, from their hand, Deck, and Graveyard.",
+        "fr": "Lorsqu'exactement 1 monstre avec max. 1500 ATK est Invoqué Spécialement sur votre Terrain tant que votre adversaire contrôle un monstre face recto : Invoquez Spécialement autant de monstres du même nom que le monstre Invoqué que possible depuis votre main, Deck et Cimetière en Position d'Attaque, et aussi, votre adversaire Invoque Spécialement autant de monstres du même nom qu'1 de ses monstres face recto que possible depuis sa main, Deck et Cimetière."
+      },
+      "image": {
+        "id": 12247206
+      }
+    },
+    {
+      "id": 74519184,
+      "set_number": "SDMM-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Hand Destruction",
+        "fr": "Destruction de Main"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Each player sends 2 cards from their hand to the GY, then draws 2 cards.",
+        "fr": "Chaque joueur envoie 2 cartes depuis sa main au Cimetière, puis pioche 2 cartes."
+      },
+      "image": {
+        "id": 74519184
+      }
+    },
+    {
+      "id": 48712195,
+      "set_number": "SDMM-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Card Trader",
+        "fr": "Changeur de Carte"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, during your Standby Phase: You can shuffle 1 card from your hand into the Deck; draw 1 card.",
+        "fr": "Une fois par tour, durant votre Standby Phase : vous pouvez mélanger 1 carte depuis votre main dans le Deck ; piochez 1 carte."
+      },
+      "image": {
+        "id": 48712195
+      }
+    },
+    {
+      "id": 86780027,
+      "set_number": "SDMM-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Solidarity",
+        "fr": "Solidarité"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If you have only 1 original Type of monster in your Graveyard, all monsters you control with the same Type gain 800 ATK.",
+        "fr": "Si vous n'avez qu'1 seul Type d'origine de monstre dans votre Cimetière, les monstres face recto que vous contrôlez de ce même Type gagnent 800 ATK."
+      },
+      "image": {
+        "id": 86780027
+      }
+    },
+    {
+      "id": 80987696,
+      "set_number": "SDMM-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Time Machine",
+        "fr": "Machine à Voyager Dans le Temps"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster is destroyed by battle and sent to the GY: Special Summon that monster to the same field it was on, in the same battle position it was in when destroyed.",
+        "fr": "Lorsqu'un monstre est détruit au combat et envoyé au Cimetière : Invoquez Spécialement le monstre sur le même Terrain et dans la même position de combat où il était lorsqu'il a été détruit."
+      },
+      "image": {
+        "id": 80987696
+      }
+    },
+    {
+      "id": 70342110,
+      "set_number": "SDMM-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Dimensional Prison",
+        "fr": "Prison Dimensionnelle"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When an opponent's monster declares an attack: Target that attacking monster; banish that target.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque : ciblez le monstre attaquant ; bannissez la cible."
+      },
+      "image": {
+        "id": 70342110
+      }
+    },
+    {
+      "id": 68540058,
+      "set_number": "SDMM-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Metalmorph",
+        "fr": "Métalmorphe"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster on the field; equip this card to that target. It gains 300 ATK/DEF. If it attacks, it gains ATK equal to half the ATK of the attack target, during damage calculation only.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; équipez cette carte à la cible. Il gagne 300 ATK/DEF. S'il attaque, il gagne une ATK égale à la moitié de l'ATK de la cible de l'attaque durant le calcul des dommages uniquement."
+      },
+      "image": {
+        "id": 68540058
+      }
+    },
+    {
+      "id": 12503902,
+      "set_number": "SDMM-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Rare Metalmorph",
+        "fr": "Métalmorphe Rare"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Machine-Type monster on the field; it gains 500 ATK. Once, negate a Spell effect that targets that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre Machine sur le Terrain ; tant que cette carte est face recto sur le Terrain, le monstre Machine gagne 500 ATK, et aussi, annulez le premier effet de Magie qui cible le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 12503902
+      }
+    },
+    {
+      "id": 36468556,
+      "set_number": "SDMM-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Ceasefire",
+        "fr": "Cessez-le-Feu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If a face-down Defense Position monster or an Effect Monster is on the field: Change all face-down Defense Position monsters on the field to face-up Defense Position (Flip monsters' effects are not activated at this time), also inflict 500 damage to your opponent for each Effect Monster on the field.",
+        "fr": "Si un monstre en Position de Défense face verso ou un Monstre à Effet est sur le Terrain : changez tous les monstres en Position de Défense face verso sur le Terrain en Position de Défense face recto (les effets de monstres Flip ne sont pas activés à ce moment), et aussi, infligez 500 points de dommages à votre adversaire pour chaque Monstre à Effet sur le Terrain."
+      },
+      "image": {
+        "id": 36468556
+      }
+    },
+    {
+      "id": 94192409,
+      "set_number": "SDMM-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Compulsory Evacuation Device",
+        "fr": "Dispositif d'Évacuation Obligatoire"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 monster on the field; return that target to the hand.",
+        "fr": "Ciblez 1 monstre sur le Terrain ; renvoyez la cible à la main."
+      },
+      "image": {
+        "id": 94192409
+      }
+    },
+    {
+      "id": 91597389,
+      "set_number": "SDMM-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Roll Out!",
+        "fr": "Lancement !"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Union monster in your Graveyard; equip that target to a monster you control that would be an appropriate target for that Union monster's effect.",
+        "fr": "Ciblez 1 monstre Union dans votre Cimetière ; équipez la cible à un monstre approprié que vous contrôlez pour l'effet du monstre Union."
+      },
+      "image": {
+        "id": 91597389
+      }
+    }
+  ]
+}

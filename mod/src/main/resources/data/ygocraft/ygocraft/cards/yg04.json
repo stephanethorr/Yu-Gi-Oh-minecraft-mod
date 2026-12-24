@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YG04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 40854197,
+      "set_number": "YG04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Absolute Zero",
+        "fr": "Zéro Absolu, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "1 \"HERO\" monster + 1 WATER monster\r\nMust be Fusion Summoned. Gains 500 ATK for each WATER monster on the field, except \"Elemental HERO Absolute Zero\". If this card leaves the field: Destroy all monsters your opponent controls.",
+        "fr": "1 monstre \"HÉROS\" + 1 monstre EAU\nUniquement Invocable par Fusion. Gagne 500 ATK pour chaque monstre EAU (\"Zéro Absolu, HÉROS Élémentaire\" exclu) sur le Terrain. Si cette carte quitte le Terrain : détruisez tous les monstres contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 40854197
+      }
+    }
+  ]
+}

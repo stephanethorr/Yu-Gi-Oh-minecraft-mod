@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ABPF",
+  "name": {
+    "en": "Absolute Powerforce"
+  },
+  "release_date": "2010-02-12",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/abpf.json",
+  "boosters": [
+    "ygocraft:abpf_classic"
+  ],
+  "cover_card": 42737833
+}

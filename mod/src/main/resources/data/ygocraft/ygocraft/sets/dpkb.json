@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DPKB",
+  "name": {
+    "en": "Duelist Pack: Kaiba"
+  },
+  "release_date": "2010-04-16",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 40,
+  "cards": "ygocraft:cards/dpkb.json",
+  "boosters": [
+    "ygocraft:dpkb_special"
+  ],
+  "cover_card": 34124316
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DT01",
+  "name": {
+    "en": "Duel Terminal 1"
+  },
+  "release_date": "2010-01-29",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 100,
+  "cards": "ygocraft:cards/dt01.json",
+  "boosters": [
+    "ygocraft:dt01_special"
+  ],
+  "cover_card": 50321796
+}

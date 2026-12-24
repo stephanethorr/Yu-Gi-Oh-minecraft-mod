@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Shonen Jump Vol. 8, Issue 5 promotional card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "J805"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 95453143,
+  "image_url": "https://images.ygoprodeck.com/images/sets/JUMP.jpg"
+}

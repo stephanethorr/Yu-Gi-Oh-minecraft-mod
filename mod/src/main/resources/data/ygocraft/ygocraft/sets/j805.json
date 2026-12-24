@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J805",
+  "name": {
+    "en": "Shonen Jump Vol. 8, Issue 5 promotional card"
+  },
+  "release_date": "2010-05-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j805.json",
+  "boosters": [
+    "ygocraft:j805_special"
+  ],
+  "cover_card": 95453143
+}

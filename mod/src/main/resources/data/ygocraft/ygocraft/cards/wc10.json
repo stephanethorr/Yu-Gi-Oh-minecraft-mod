@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "set": "WC10",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 14344682,
+      "set_number": "WC10-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Samurai Sword Baron",
+        "fr": "Maître Samouraï des Katanas"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, you can select 1 Defense Position monster your opponent controls. Change it to face-up Attack Position.",
+        "fr": "Une fois par tour, vous pouvez sélectionner 1 monstre en Position de Défense contrôlé par votre adversaire. Changez-le en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 14344682
+      }
+    },
+    {
+      "id": 50732780,
+      "set_number": "WC10-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Stygian Security",
+        "fr": "Garde Stygien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 100,
+      "def": 600,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the Graveyard: Special Summon 1 Level 1 Fiend-Type monster from your Deck.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : Invoquez Spécialement 1 monstre de Type Démon de Niveau 1 depuis votre Deck."
+      },
+      "image": {
+        "id": 50732780
+      }
+    },
+    {
+      "id": 86137485,
+      "set_number": "WC10-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Stygian Sergeants",
+        "fr": "Sergent Stygien"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "1 Fiend-Type Tuner + 1 or more non-Tuner monsters\nWhen this card destroys an opponent's monster by battle and sends it to the Graveyard: You can have this card gain 800 ATK until the end of the Battle Phase, also this card can make a second attack in a row.",
+        "fr": "1 Syntoniseur de Type Démon + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : jusqu'à la fin de la Battle Phase, vous pouvez augmenter l'ATK de cette carte de 800, et aussi, cette carte peut attaquer une seconde fois à la suite."
+      },
+      "image": {
+        "id": 86137485
+      }
+    }
+  ]
+}

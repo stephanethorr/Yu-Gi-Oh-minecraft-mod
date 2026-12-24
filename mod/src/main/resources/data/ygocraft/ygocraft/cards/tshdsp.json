@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "TSHDSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 5998840,
+      "set_number": "TSHD-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "XX-Saber Boggart Knight",
+        "fr": "Chevalier Épouvantard, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal Summoned: You can Special Summon 1 Level 4 or lower \"X-Saber\" monster from your hand. Cannot be used as a Synchro Material, except for the Synchro Summon of an \"X-Saber\" Synchro Monster.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez Invoquer Spécialement 1 monstre \"Sabre X\" de max. Niveau 4 depuis votre main. Non utilisable comme Matériel de Synchro, sauf pour l'Invocation Synchro d'un Monstre Synchro \"Sabre X\"."
+      },
+      "image": {
+        "id": 5998840
+      }
+    }
+  ]
+}

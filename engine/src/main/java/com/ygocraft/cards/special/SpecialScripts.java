@@ -50,5 +50,13 @@ public final class SpecialScripts {
         SpecialScriptsSynchro.register(r);
         SpecialScriptsLot11.register(r);
         SpecialScriptsLot12.register(r);
+        SpecialScripts10A.register(r);
+        SpecialScripts10B.register(r);
+        SpecialScripts10C.register(r);
+        SpecialScripts10D.register(r);
+        SpecialScripts10E.register(r);
+        SpecialScripts10F.register(r);
+        SpecialScripts10G.register(r);
+        SpecialScripts10H.register(r);
     }
 }

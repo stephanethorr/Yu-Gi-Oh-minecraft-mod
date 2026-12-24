@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "ABPFSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 3381441,
+      "set_number": "ABPF-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gravekeeper's Priestess",
+        "fr": "Prêtresse des Protecteurs du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1500,
+      "text": {
+        "en": "While there is no face-up Field Spell, the field is treated as \"Necrovalley\". All \"Gravekeeper's\" monsters on the field gain 200 ATK/DEF.",
+        "fr": "Tant qu'il n'y a aucune Magie de Terrain face recto, le Terrain est traité comme \"Vallée Mortuaire\". Tous les monstres \"Protecteurs du Tombeau\" sur le Terrain gagnent 200 ATK/DEF."
+      },
+      "image": {
+        "id": 3381441
+      }
+    }
+  ]
+}

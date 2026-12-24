@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "JMPS4",
+  "name": {
+    "en": "Shonen Jump May 2010 subscription bonus"
+  },
+  "release_date": "2010-05-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/jmps4.json",
+  "boosters": [
+    "ygocraft:jmps4_special"
+  ],
+  "cover_card": 88071625
+}
