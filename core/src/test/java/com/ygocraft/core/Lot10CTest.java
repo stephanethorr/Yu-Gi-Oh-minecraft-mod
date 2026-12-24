@@ -837,4 +837,9 @@ class Lot10CTest {
             return new com.ygocraft.engine.DuelDeck(ids, ex);
         }, tag);
     }
+
+    @Test
+    void pyroClockDeclaresThatItCanDestroyAMonster() {             // trouvé par le fuzz « toutes les cartes » (Steel Scorpion)
+        assertNotNull(RealDuel.scripts().effectsOf(1082946L).getFirst().monsterThreat());
+    }
 }

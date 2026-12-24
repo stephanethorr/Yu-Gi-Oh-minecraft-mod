@@ -950,7 +950,7 @@ public final class PgdScripts {
             if (holders.isEmpty()) return;
             int i = ctx.chooseOption(ctx.controller(), "ygocraft.select.pyro_clock", holders.stream().map(c -> "card:" + c.data.id()).toList());
             ctx.advanceTurnCount(i);
-        }));
+        }).threatensMonsters("activate", MonsterThreat.ANY_MONSTER));   // Steel Scorpion : le délai avancé détruit le monstre
 
         // Reckless Greed — Draw 2 cards and skip your next 2 Draw Phases.
         add(r, spell(37576645L, ctx -> ctx.state().player(ctx.controller()).deck().size() >= 2, Targeting.NONE, ctx -> {
