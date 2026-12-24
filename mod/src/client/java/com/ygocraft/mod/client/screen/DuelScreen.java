@@ -991,11 +991,11 @@ public final class DuelScreen extends Screen {
             acts.add(action("ygocraft.ui.action.pendulum", () -> beginPendulum(v, me)));
         if (myOpenTurn && phase.startsWith("MAIN") && maySynchro(v, me))
             acts.add(action("ygocraft.ui.action.synchro", this::openExtraDeck));
-        if (myOpenTurn && phase.startsWith("MAIN")) for (CardView g : v.cards()) {      // Endymion depuis le Cimetière
-            CardInfo known = g.hidden() || g.zone() != ZoneType.GRAVEYARD || g.controller() != me ? null : info(g.cardId());
-            if (known != null && ClientCardData.graveProcedure(g.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
+        if (myOpenTurn && phase.startsWith("MAIN")) for (CardView grave : v.cards()) {      // Endymion depuis le Cimetière
+            CardInfo known = grave.hidden() || grave.zone() != ZoneType.GRAVEYARD || grave.controller() != me ? null : info(grave.cardId());
+            if (known != null && ClientCardData.graveProcedure(grave.cardId())) acts.add(new UiButton(new Rect(0, 0, 0, 0),
                     Component.translatable("ygocraft.ui.action.summon_from_gy", known.name()),
-                    () -> send(new Action.ProcedureSummon(g.uid(), List.of(), Action.ANY_ZONE))));
+                    () -> send(new Action.ProcedureSummon(grave.uid(), List.of(), Action.ANY_ZONE))));
         }
         if (myOpenTurn) for (ActivatableEffect e : prompt.activatable()) {        // Magie utilisable depuis le Cimetière (Diamond Dude)
             CardView spell = duel.card(e.uid());
