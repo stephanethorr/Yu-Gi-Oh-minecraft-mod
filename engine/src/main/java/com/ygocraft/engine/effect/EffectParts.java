@@ -877,7 +877,19 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** règle de la carte : pas d'Invocation Spéciale depuis le Deck (Sauropod Brachion) */
+        CANNOT_BE_SPECIAL_SUMMONED_FROM_DECK,
+        /** règle de la carte : face recto, elle va au-dessus du Deck au lieu d'aller du Terrain au Cimetière (Archlord Kristya) */
+        DECK_TOP_INSTEAD_OF_GRAVEYARD,
+        /** Carte d'Équipement : le monstre équipé n'est pas détruit au combat 1 fois par tour (Molting Escape) */
+        EQUIP_SAVES_ONCE,
+        /** … 2 fois par tour (Silver Wing) */
+        EQUIP_SAVES_TWICE,
+        /** Carte d'Équipement : le Gemini équipé est un Monstre à Effet et a ses effets (Supervise) */
+        AWAKENS_EQUIPPED_GEMINI,
+        /** règle de la carte : bannissable depuis le Cimetière comme Sacrifice d'un Rituel ; l'adversaire ne peut alors pas Invoquer Spécialement (Djinn) */
+        RITUAL_TRIBUTE_FROM_GRAVEYARD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

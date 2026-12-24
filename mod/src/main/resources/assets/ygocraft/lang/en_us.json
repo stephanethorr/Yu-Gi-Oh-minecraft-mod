@@ -1171,5 +1171,12 @@
   "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
   "ygocraft.ui.action.activate.rat": "Pay LP",
   "ygocraft.ui.action.activate.berserk": "Berserk",
-  "ygocraft.binder.sort.date": "Date"
+  "ygocraft.binder.sort.date": "Date",
+  "ygocraft.select.send_graveyard": "Choose the card to send to the GY",
+  "ygocraft.ui.action.activate.grave_grace": "Protect Ritual",
+  "ygocraft.ui.action.activate.bushido_atk": "2: +500 ATK",
+  "ygocraft.ui.action.activate.bushido_add": "4: Search",
+  "ygocraft.ui.action.activate.bushido_rise": "6: Revive Shien",
+  "ygocraft.ui.action.activate.negate_targeting": "Negate",
+  "ygocraft.ui.action.activate.retarget": "Take the attack"
 }

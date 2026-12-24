@@ -335,6 +335,9 @@ public final class MaterialRules {
         boolean warrior = synchro.monster().race() == MonsterRace.WARRIOR;                  // Torapart
         if (!warrior && materials.stream().anyMatch(m -> m.text().contains("except for the Synchro Summon of a Warrior-Type Synchro Monster")))
             return false;
+        for (CardData m : materials)                                        // Fishborg Blaster : les AUTRES Matériels sont EAU
+            if (m.text().contains("all other Synchro Material Monsters must be WATER")
+                    && materials.stream().anyMatch(o -> o != m && o.monster().attribute() != com.ygocraft.engine.card.Attribute.WATER)) return false;
         for (CardData m : materials)                                        // Royal Swamp Eel : les AUTRES Matériels sont des Poissons
             if (m.text().contains("all the other Synchro Material Monsters must be Fish-Type")
                     && materials.stream().anyMatch(o -> o != m && o.monster().race() != MonsterRace.FISH)) return false;
