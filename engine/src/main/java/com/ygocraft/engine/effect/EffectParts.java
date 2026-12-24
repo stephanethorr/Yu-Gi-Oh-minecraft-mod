@@ -877,7 +877,9 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** procédure « … by banishing … from your hand, field, and/or Graveyard » (Beast Machine King Barbaros Ür) */
+        PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

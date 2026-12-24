@@ -288,6 +288,13 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             var p = EffectParts.SummonProcedure.banishing(count, filter);
             this.summonProcedure = new EffectParts.SummonProcedure(p.materials(), true, count, filter, false); return this;
         }
+        /** Comme {@link #banishingEachProcedure}, mais le monstre reste Invocable Normalement. */
+        public Builder alsoBanishingEachProcedure(EffectParts.CardFilter... filters) {
+            var p = EffectParts.SummonProcedure.banishingEach(filters);
+            this.summonProcedure = new EffectParts.SummonProcedure(p.materials(), true, p.banishCount(), p.banishFilter(), false, false,
+                    p.banishEach(), false, false, false);
+            return this;
+        }
         public Builder banishingProcedure(int count, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
         }

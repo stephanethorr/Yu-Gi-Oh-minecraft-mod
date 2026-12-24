@@ -373,6 +373,8 @@ public final class ClientCardData {
         token(40703223L, "Kuriboh Token", "Jeton Kuriboh", "DARK", "fiend", 1, 300, 200);
         token(42956964L, "Nightmare Archfiend Token", "Jeton Archdémon du Cauchemar", "DARK", "fiend", 6, 2000, 2000);
         token(28062326L, "Plant Token", "Jeton Plante", "EARTH", "plant", 1, 800, 500);
+        token(43140792L, "Worm Token", "Jeton Ver", "EARTH", "insect", 1, 0, 0);
+        token(21179144L, "Reptilianne Token", "Jeton Reptilia", "EARTH", "reptile", 1, 0, 0);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */

@@ -572,6 +572,9 @@ public interface EffectContext {
     /** Même chose pour la DEF (« DEF becomes 0 » : Micro Ray, Catnipped Kitty). */
     void setFinalDefThisTurn(CardInstance c, int value);
 
+    /** « Its ATK becomes N » sans durée : tant que le monstre reste face recto sur le Terrain ; les bonus suivants s'ajoutent. */
+    void setFinalAtk(CardInstance c, int value);
+
     /** Le joueur ne subit pas de dommages de combat pour le combat en cours (ex. Kuriboh). */
     void preventBattleDamage(int player);
 
