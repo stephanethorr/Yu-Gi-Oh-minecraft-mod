@@ -1209,13 +1209,20 @@ public final class DuelEngine {
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
                 && options.stream().map(c -> c.data.name()).distinct().count() < proc.banishCount()) return E_MATERIALS;
         // (avec Spirit Elimination, les monstres bannis du Terrain libèrent leur zone)
-        if (state.player(player).freeMonsterZone() < 0 && options.stream().noneMatch(c -> c.zone() == ZoneType.MONSTER_ZONE)) return E_NO_ZONE;
+        int leaving = (int) options.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player).count();
+        if (!procedureZone(player, all || proc.banishMore() ? leaving : Math.min(leaving, proc.banishCount()))) return E_NO_ZONE;
         if (!canPayHandTax(player, m, true)) return E_HAND_TAX;
         if (!proc.banishEach().isEmpty() && !proc.eachMatched(ctx, options)) return E_MATERIALS;     // un de chaque
         pendingBanishProcedureUid = m.uid;
         pendingSelect = new PendingDecision.SelectCards(player, proc.sends() ? "ygocraft.select.send_to_graveyard" : fromField ? "ygocraft.select.banish_field" : "ygocraft.select.banish_graveyard", options.stream().map(c -> c.uid).toList(),
                 options.stream().map(c -> c.data.id()).toList(), all ? options.size() : proc.banishCount(), proc.banishMore() ? options.size() : proc.banishCount());
         return null;
+    }
+
+    /** Reste-t-il une place (zone et limite de Kaiser Colosseum) une fois que {@code leaving} de ses monstres ont payé la procédure ? */
+    private boolean procedureZone(int player, int leaving) {
+        var ps = state.player(player);
+        return ps.roomForMonster(leaving) && (leaving > 0 || ps.freeMonsterZoneUncapped() >= 0);
     }
 
     /** Non Aggression Area : ce joueur ne peut ni Invoquer Normalement, ni Poser, ni Invoquer Spécialement pendant ce tour. */
@@ -2260,7 +2267,7 @@ public final class DuelEngine {
             if (!proc.eachMatched(new Ctx(m, player, List.of()), uids.stream().map(state::card).toList())
                     || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
                     && uids.stream().map(u -> state.card(u).data.name()).distinct().count() != uids.size()
-                    || state.player(player).freeMonsterZone() < 0 && uids.stream().noneMatch(u -> state.card(u).zone() == ZoneType.MONSTER_ZONE)) {
+                    || !procedureZone(player, (int) uids.stream().map(state::card).filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player).count())) {
                 pendingSelect = s;
                 return E_BAD_SELECTION;
             }

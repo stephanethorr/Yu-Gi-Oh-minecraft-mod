@@ -108,7 +108,7 @@ class FocusFuzzTest {
                 }
             } catch (RuntimeException ex) {
                 problems.add("seed " + seed + " pas " + steps + " : " + ex + " @ "
-                        + java.util.Arrays.stream(ex.getStackTrace()).limit(8).map(Object::toString).toList() + " " + java.util.Arrays.stream(ex.getStackTrace()).limit(5).toList());
+                        + java.util.Arrays.stream(ex.getStackTrace()).limit(25).map(Object::toString).toList() + " " + java.util.Arrays.stream(ex.getStackTrace()).limit(5).toList());
             }
             if (e.state().isOver()) finished++;
             if (problems.size() > 40) break;

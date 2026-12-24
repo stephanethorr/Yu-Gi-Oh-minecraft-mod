@@ -285,6 +285,19 @@ class LodtBatchATest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, hole));
     }
 
+    /** Trouvé par le fuzz : 5 monstres sous Kaiser Colosseum (limite 2), en envoyer 3 n'en laisse pas la place d'un nouveau. */
+    @Test
+    void darkRulerProcedureRespectsKaiserColosseum() {
+        RealDuel d = new RealDuel();
+        CardInstance ruler = d.hand("Arcana Force EX - The Dark Ruler", 0);
+        for (int i = 0; i < 5; i++) d.monster("Beaver Warrior", 0);
+        d.monster("Beaver Warrior", 1);
+        d.monster("Beaver Warrior", 1);
+        d.advanceTo(3, Phase.MAIN1);
+        field(d, "Kaiser Colosseum", 1);
+        assertTrue(d.offer(0, ruler).isEmpty(), "3 envoyés, 2 restants : la limite de 2 est atteinte");
+    }
+
     @Test
     void lightBarrierGainsLpFromArcanaVictims() {
         RealDuel d = new RealDuel();
