@@ -1149,5 +1149,12 @@
   "ygocraft.select.level_warrior": "Invoqué comme quel Niveau ?",
   "ygocraft.option.level_2": "Niveau 2",
   "ygocraft.option.level_3": "Niveau 3",
-  "ygocraft.ui.action.activate.revive": "Ranimer"
+  "ygocraft.ui.action.activate.revive": "Ranimer",
+  "ygocraft.select.look": "Carte du dessus de votre Deck",
+  "ygocraft.select.deck_position": "Où la remettre ?",
+  "ygocraft.select.level_down": "Réduire le Niveau de combien ?",
+  "ygocraft.option.level_one": "1 Niveau",
+  "ygocraft.option.level_two": "2 Niveaux",
+  "ygocraft.ui.action.activate.moja": "Sacrifier Moja",
+  "ygocraft.ui.action.activate.grave_moja": "Moja (Cimetière)"
 }

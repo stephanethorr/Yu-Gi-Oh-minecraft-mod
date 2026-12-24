@@ -285,6 +285,11 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
             java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ 1 or more non-Tuner ([A-Za-z-]+)-Type monsters");
 
+    private static final java.util.regex.Pattern ONLY_FOR_TYPE =
+            java.util.regex.Pattern.compile("Cannot be used as Synchro Material, except for the Synchro Summon of an? ([A-Za-z-]+) monster");
+    private static final java.util.regex.Pattern OTHERS_NOT_LEVEL =
+            java.util.regex.Pattern.compile("The other Synchro Material\\(s\\) cannot be Level (\\d+)");
+
     /** Même règle avec les Niveaux actuels des matériels ; « "Junk Synchron" + 1 or more non-Tuner monsters » : Syntoniseur nommé. */
     public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels) {
         return synchro(synchro, materials, levels, materials.stream().map(m -> m.isMonster() && m.monster().isTuner()).toList());
@@ -329,6 +334,13 @@ public final class MaterialRules {
         var others = NAMED_NON_TUNERS.matcher(synchro.text());              // « "X" + 1 or more non-Tuner Zombie-Type monsters »
         if (others.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().race().name().equalsIgnoreCase(others.group(1).replace('-', '_'))) return false;
+        for (int i = 0; i < materials.size(); i++) {                        // restrictions du matériel (Debris Dragon)
+            var only = ONLY_FOR_TYPE.matcher(materials.get(i).text());
+            if (only.find() && !synchro.monster().race().name().equalsIgnoreCase(only.group(1).replace('-', '_'))) return false;
+            var others2 = OTHERS_NOT_LEVEL.matcher(materials.get(i).text());
+            if (others2.find()) for (int j = 0; j < materials.size(); j++)
+                if (j != i && levels.get(j) == Integer.parseInt(others2.group(1))) return false;
+        }
         var named = NAMED_TUNER.matcher(synchro.text());
         if (named.find() && (materials.size() - 1 < Integer.parseInt(named.group(2))           // Road Warrior : « 2 or more »
                 || materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1))))) return false;

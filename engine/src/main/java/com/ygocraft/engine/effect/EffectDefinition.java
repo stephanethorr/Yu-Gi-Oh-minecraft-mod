@@ -263,6 +263,13 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder sendingEachProcedure(EffectParts.CardFilter... filters) {
             this.summonProcedure = EffectParts.SummonProcedure.sendingEach(filters); return this;
         }
+        /** Comme {@link #sendingEachProcedure}, mais le monstre reste Invocable Normalement (Hardened Armed Dragon). */
+        public Builder alsoSendingProcedure(EffectParts.CardFilter... filters) {
+            var p = EffectParts.SummonProcedure.sendingEach(filters);
+            this.summonProcedure = new EffectParts.SummonProcedure(p.materials(), true, p.banishCount(), p.banishFilter(), false, false,
+                    p.banishEach(), false, true, false);
+            return this;
+        }
         /** Comme {@link #handSpecialSummon} sans matériel, mais toujours en Attaque face recto (Ancient Gear). */
         public Builder handSpecialSummonInAttack(EffectParts.Condition condition) {
             this.summonProcedure = new EffectParts.SummonProcedure((ctx, mats) -> mats.isEmpty() && condition.test(ctx), true, 0, null, false, false,

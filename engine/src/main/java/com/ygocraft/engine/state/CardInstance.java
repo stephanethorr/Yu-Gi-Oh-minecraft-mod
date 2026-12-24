@@ -31,6 +31,7 @@ public final class CardInstance {
     private int turnPlaced = -1;
     private boolean summonedThisTurn;
     private boolean positionChangedThisTurn;
+    private boolean turnedToDefense;
     private int attacksThisTurn;
     private int atkModifier;
     private int defModifier;
@@ -82,6 +83,8 @@ public final class CardInstance {
     public boolean summonedThisTurn() { return summonedThisTurn; }
     public boolean positionChangedThisTurn() { return positionChangedThisTurn; }
     public int attacksThisTurn() { return attacksThisTurn; }
+    /** Passé d'Attaque face recto en Défense face recto pendant ce tour (Prevention Star). */
+    public boolean turnedToDefenseThisTurn() { return turnedToDefense; }
     public Integer equippedToUid() { return equippedToUid; }
     public boolean properlySummoned() { return properlySummoned; }
     /**
@@ -131,6 +134,7 @@ public final class CardInstance {
             nameOverride = null;
             endCopy();
         }
+        if (position == BattlePosition.FACE_UP_ATTACK && p == BattlePosition.FACE_UP_DEFENSE) turnedToDefense = true;
         this.position = p;
     }
     /** Déguise la carte en monstre ; elle reprend sa vraie nature dès qu'elle quitte la zone Monstre. */
@@ -164,7 +168,7 @@ public final class CardInstance {
         this.zone = zone;
         this.controller = controller;
         this.sequence = sequence;
-        if (leavingField) resetOnLeaveField();
+        if (leavingField) { resetOnLeaveField(); turnedToDefense = false; }
         // Cimetière et bannies : face recto, d'où que vienne la carte (main, Deck…) ; un effet qui bannit face verso
         // appelle setFaceUp(false) ensuite
         if (zone == ZoneType.GRAVEYARD || zone == ZoneType.BANISHED) faceUp = true;
@@ -176,6 +180,7 @@ public final class CardInstance {
     void resetTurnFlags() {
         summonedThisTurn = false;
         positionChangedThisTurn = false;
+        turnedToDefense = false;
         attacksThisTurn = 0;
     }
 
