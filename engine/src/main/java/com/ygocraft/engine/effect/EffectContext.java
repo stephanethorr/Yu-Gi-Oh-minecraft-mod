@@ -616,6 +616,15 @@ public interface EffectContext {
      */
     boolean takeControl(CardInstance c, Until until);
 
+    /** « Switch control of both those targets » : échange direct (marche Terrains pleins). */
+    boolean swapControl(CardInstance a, CardInstance b);
+
+    /** Ce joueur a déclaré au moins une attaque ce tour (Poison Chain). */
+    boolean hasAttackedThisTurn(int player);
+
+    /** Bonus gagné par {@code c} tant que la source de l'effet reste face recto sur le Terrain (Iron Chain Coil). */
+    void boostWhileSourceFaceUp(CardInstance c, int atk, int def);
+
     /** Donne définitivement le contrôle d'un monstre à {@code player}. false si aucune zone libre. */
     boolean giveControl(CardInstance c, int player);
 

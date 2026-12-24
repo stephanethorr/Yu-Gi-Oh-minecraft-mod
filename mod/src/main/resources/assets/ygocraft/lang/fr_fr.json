@@ -1109,5 +1109,7 @@
   "ygocraft.select.virus_cannon": "Canon Virus : choisissez les Magies à envoyer au Cimetière",
   "ygocraft.select.virus_tribute": "Sacrifiez les monstres de votre choix",
   "ygocraft.ui.action.activate.goggles": "Voir 1 carte",
-  "ygocraft.select.synchro_material": "Choisissez le prochain Matériel Synchro"
+  "ygocraft.select.synchro_material": "Choisissez le prochain Matériel Synchro",
+  "ygocraft.select.victim_deck_top": "La mettre au-dessus du Deck ?",
+  "ygocraft.ui.action.activate.teleport": "Téléporter"
 }

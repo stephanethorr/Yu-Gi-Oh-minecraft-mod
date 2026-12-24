@@ -1109,5 +1109,7 @@
   "ygocraft.select.virus_cannon": "Virus Cannon: choose the Spells to send to the Graveyard",
   "ygocraft.select.virus_tribute": "Tribute any number of monsters",
   "ygocraft.ui.action.activate.goggles": "Look at 1 card",
-  "ygocraft.select.synchro_material": "Choose the next Synchro Material"
+  "ygocraft.select.synchro_material": "Choose the next Synchro Material",
+  "ygocraft.select.victim_deck_top": "Put it on top of the Deck?",
+  "ygocraft.ui.action.activate.teleport": "Teleport"
 }

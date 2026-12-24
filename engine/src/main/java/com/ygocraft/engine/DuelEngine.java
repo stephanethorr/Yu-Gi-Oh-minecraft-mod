@@ -1909,6 +1909,12 @@ public final class DuelEngine {
             keepOnly(warlordQuestionRule, player, kindOf(warlordQuestionRule, state.card(uids.getFirst())));
             return null;
         }
+        if (pendingDeckTopVictim >= 0) {
+            deckTopChoice.put(pendingDeckTopVictim, !uids.isEmpty());
+            pendingDeckTopVictim = -1;
+            damageCalculation();
+            return null;
+        }
         if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
             unionChoice.put(pendingUnionVictim, uids.getFirst());
             pendingUnionVictim = -1;
@@ -2231,6 +2237,7 @@ public final class DuelEngine {
             atk.markAttacked();
             battleAttackers.add(atk.uid);
             if (targetUid == Action.DeclareAttack.DIRECT) directDeclarations.add(new int[]{atk.uid, atk.incarnation()});
+            lastAttackTurn[player] = state.turnNumber();
             if (targetUid != Action.DeclareAttack.DIRECT) attackedTargets.computeIfAbsent(atk.uid, k -> new HashSet<>()).add(targetUid);
             for (EffectDefinition ef : effectsOf(atk))
                 if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, costChoices.size() < 2 ? costChoices
@@ -2468,6 +2475,16 @@ public final class DuelEngine {
                     subs.stream().map(c -> c.uid).toList(), subs.stream().map(c -> c.data.id()).toList(), 1, 1);
             return;
         }
+        // « you can put … on top of the Deck » (Storm Caller) : demandé avant toute modification
+        for (CardInstance v : battleLosers(atk, def)) {
+            CardInstance killer = v == atk ? def : atk;
+            if (killer == null || killer.controller() == v.controller() || deckTopChoice.containsKey(v.uid)
+                    || !restricted(killer, EffectParts.RestrictionKind.BATTLE_VICTIMS_MAY_GO_TO_DECK_TOP)) continue;
+            pendingDeckTopVictim = v.uid;
+            pendingSelect = new PendingDecision.SelectCards(killer.controller(), "ygocraft.select.victim_deck_top",
+                    List.of(v.uid), List.of(v.data.id()), 0, 1);
+            return;
+        }
         setTiming(DamageStepTiming.CALCULATION);
         lastBattle = def == null ? List.of(atk.uid) : List.of(atk.uid, def.uid);
         battleStats.clear();
@@ -2528,7 +2545,9 @@ public final class DuelEngine {
             if (killer != null && !lastPosition.isAttack() && killer.controller() != c.controller())
                 defenseKills.add(state.turnNumber() + ":" + killer.controller());
             boolean toDeck = !banished && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
-            moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
+            boolean onTop = !banished && !toDeck && deckTopChoice.getOrDefault(c.uid, false);
+            if (onTop) moveCard(c, ZoneType.DECK, 0, c.owner);
+            else moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
                 battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
@@ -2540,6 +2559,7 @@ public final class DuelEngine {
             runBattleDestructionWatches(c);
         }
         unionChoice.clear();
+        deckTopChoice.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
         if (def != null) { destroyBattleOpponent(atk, def); destroyBattleOpponent(def, atk); }
@@ -2717,6 +2737,8 @@ public final class DuelEngine {
 
     private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
     private final Map<Integer, int[]> battleStats = new HashMap<>();   // uid → {ATK, DEF} au dernier calcul des dommages
+    private final Map<Integer, Boolean> deckTopChoice = new HashMap<>(); // victime → au-dessus du Deck (combat en cours)
+    private int pendingDeckTopVictim = -1;
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
 
     /** « If this card would be destroyed, remove 1 of its counters instead » : retire le compteur et renvoie vrai. */
@@ -3628,6 +3650,18 @@ public final class DuelEngine {
     private final Map<Integer, int[]> levelThisTurn = new HashMap<>();   // uid → {tour, Niveau} (Level Conversion Lab)
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
     private CardInstance consideredGone;                               // carte ignorée le temps d'une vérification (De-Fusion)
+    private final int[] lastAttackTurn = {-1, -1};                     // dernier tour où chaque joueur a déclaré une attaque
+    private final List<int[]> sourceBoosts = new ArrayList<>();        // {source, incarnation, monstre, incarnation, ATK, DEF}
+
+    private int sourceBoost(CardInstance target, boolean atk) {
+        int sum = 0;
+        for (int[] b : sourceBoosts) {
+            CardInstance src = state.card(b[0]);
+            if (b[2] == target.uid && b[3] == target.incarnation() && src != null && src.incarnation() == b[1] && src.isFaceUp()) sum += b[atk ? 4 : 5];
+        }
+        return sum;
+    }
+
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
     private final List<int[]> directDeclarations = new ArrayList<>();  // attaques directes de cette Battle Phase : {uid, incarnation}
 
@@ -4633,7 +4667,7 @@ public final class DuelEngine {
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
             if (part != 0 && !ignoresSpell(src, src.controller(), target) && !ignoresMonster(src, src.controller(), target)) sum += part;
         }
-        return sum - aCounterLoss(target) - (atk ? venomLoss(target) : 0);
+        return sum + sourceBoost(target, atk) - aCounterLoss(target) - (atk ? venomLoss(target) : 0);
     }
 
     /** Venom Swamp : −500 ATK par Compteur Venin. */
@@ -6297,6 +6331,26 @@ public final class DuelEngine {
             events.add(new DuelEvent.CardMoved(moved.uid, from, ZoneType.DECK));
         }
 
+
+        @Override public boolean swapControl(CardInstance a, CardInstance b) {
+            if (a.controller() == b.controller() || a.zone() != ZoneType.MONSTER_ZONE || b.zone() != ZoneType.MONSTER_ZONE
+                    || shielded(a) || shielded(b) || !controlCanChange() || controlLocked(a) || controlLocked(b)) return false;
+            int ca = a.controller(), cb = b.controller();
+            state.swapControl(a, b);
+            if (cb == a.owner) controlEnded(a);
+            if (ca == b.owner) controlEnded(b);
+            events.add(new DuelEvent.ControlChanged(a.uid, ca, cb));
+            events.add(new DuelEvent.ControlChanged(b.uid, cb, ca));
+            return true;
+        }
+
+        @Override public boolean hasAttackedThisTurn(int player) { return lastAttackTurn[player] == state.turnNumber(); }
+
+        @Override public void boostWhileSourceFaceUp(CardInstance c, int atk, int def) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c)) return;
+            silentMutation = true;
+            sourceBoosts.add(new int[]{source.uid, source.incarnation(), c.uid, c.incarnation(), atk, def});
+        }
 
         @Override public boolean takeControl(CardInstance c, Until until) {
             if (shielded(c) || !controlCanChange() || controlLocked(c)) return false;
