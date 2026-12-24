@@ -19,7 +19,7 @@ for s in sets:
             new.append((s, c))
 for s, c in new:
     extra = c.get('spell_type') or c.get('trap_type') or '{frame}/{attribute}/{race}/L{level}/{atk}/{def}'.format_map({'level': 0, 'def': 0, **c})
-    print(f"{c['id']} [{s}] {c['name']['en']} ({c['kind']} {extra}): {c['text']['en']}")
+    print(f"{c['id']} [{s}] {c['name']['en']} ({c['kind']} {extra}): {' '.join(c['text']['en'].split())}")
 if pending:
     with open('core/src/test/resources/pending-scripts.txt', 'w', encoding='utf-8') as f:
         f.write('# Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.\n')
