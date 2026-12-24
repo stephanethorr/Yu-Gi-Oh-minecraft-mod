@@ -815,7 +815,7 @@ public final class DuelEngine {
         }
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
-            case SYNCHRO -> synchroFits(m, mats);
+            case SYNCHRO -> !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
             case XYZ -> com.ygocraft.engine.summon.MaterialRules.xyz(m.data, data);
             default -> com.ygocraft.engine.summon.MaterialRules.link(m.data, data);
         };
@@ -922,7 +922,8 @@ public final class DuelEngine {
     private List<List<CardInstance>> synchroSets(int player, CardInstance m) {
         List<List<CardInstance>> out = new ArrayList<>();
         if (!m.data.isMonster() || m.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.SYNCHRO
-                || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)) return out;
+                || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)
+                || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)) return out;
         List<CardInstance> field = state.player(player).monsters().stream().filter(CardInstance::isFaceUp).toList();
         for (int mask = 3; mask < 1 << field.size(); mask++) {
             List<CardInstance> mats = new ArrayList<>();
@@ -2714,6 +2715,7 @@ public final class DuelEngine {
             if (c.position() == null) continue;                    // déjà parti du Terrain (effet résolu pendant le combat)
             if (spendsCounterInstead(c, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_BATTLE_DESTRUCTION)) continue;   // Des Mosquito
             if (!savedBySpellCounters(List.of(c)).isEmpty()) continue;
+            if (spendsGuardCounter(c)) continue;                                  // Card Guard
             CardInstance sub = battleSubstitute(c);             // ex. Relinquished : le monstre équipé est détruit à sa place
             if (sub != null) for (CardInstance other : otherSubstitutes(c)) {           // War Arms : tous les monstres équipés
                 if (other == sub || !other.zone().isOnField()) continue;
@@ -2964,6 +2966,16 @@ public final class DuelEngine {
     private int pendingUnionVictim = -1;                                    // monstre dont le joueur choisit l'Union (combat)
 
     /** « If this card would be destroyed, remove 1 of its counters instead » : retire le compteur et renvoie vrai. */
+    /** Card Guard : un Compteur de Garde posé par son effet part à la place de la carte (la propre pile de Card Guard ne protège pas). */
+    private boolean spendsGuardCounter(CardInstance c) {
+        int shield = counter(c, EffectContext.GUARD_SHIELD);
+        if (shield <= 0 || counter(c, EffectContext.GUARD_COUNTER) <= 0) return false;
+        Ctx ctx = new Ctx(c, c.controller(), List.of());
+        ctx.setCardCounter(c, EffectContext.GUARD_COUNTER, counter(c, EffectContext.GUARD_COUNTER) - 1);
+        ctx.setCardCounter(c, EffectContext.GUARD_SHIELD, shield - 1);
+        return true;
+    }
+
     private boolean spendsCounterInstead(CardInstance c, EffectParts.RestrictionKind rule) {
         if (!c.isFaceUp() || effectsNegated(c) || !hasOwnRule(c, rule)) return false;
         Ctx ctx = new Ctx(c, c.controller(), List.of());
@@ -5225,6 +5237,7 @@ public final class DuelEngine {
                     return false;
                 }
             }
+            if (spendsGuardCounter(c)) return false;                     // Card Guard
             if (cardCounter(c, DESTRUCTION_SHIELD) > 0) {                // Magic Reflector : le compteur est retiré à la place
                 setCardCounter(c, DESTRUCTION_SHIELD, cardCounter(c, DESTRUCTION_SHIELD) - 1);
                 return false;
@@ -7359,6 +7372,7 @@ public final class DuelEngine {
         private boolean procedureSummon(CardInstance monster, List<CardInstance> materials, SummonType type, ZoneType materialsTo) {
             if (summonForbidden(true, controller) || summonBlocked(monster, controller) || warlordsForbid(monster, controller)) return false;
             if (type == SummonType.FUSION && ruleActive(EffectParts.RestrictionKind.NO_FUSION_SUMMONS)) return false;   // Non-Fusion Area
+            if (type == SummonType.SYNCHRO && ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS)) return false;   // Discord
             if (type == SummonType.FUSION && !darkFusion && com.ygocraft.engine.summon.MaterialRules.darkOnly(monster.data)) return false;
             if (monster.zone() == ZoneType.HAND && !canPayHandTax(controller, monster, true)) return false;  // Chain Energy (Rituel depuis la main)
             if (monster.zone() == ZoneType.HAND) payHandTax(controller, monster, true);

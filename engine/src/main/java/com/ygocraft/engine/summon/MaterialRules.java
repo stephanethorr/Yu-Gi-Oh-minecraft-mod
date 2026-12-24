@@ -293,19 +293,27 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
-            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ (?:1|2)(?: or more|\\+)(?: non-Tuner)?(?: ([A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
 
     private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
 
     private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
-            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ 1 or more non-Tuner \"([^\"]+)\" monsters");
+            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ \\d(?: or more|\\+) non-Tuner \"([^\"]+)\" monsters");
 
     private static final java.util.regex.Pattern ARCHETYPE_TUNER = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" Tuner ");
 
-    private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ (\\d) or more non-Tuner");
+    private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ (\\d)(?: or more|\\+) non-Tuner");
 
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
-            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ 1 or more non-Tuner ([A-Za-z-]+)-Type monsters");
+            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ \\d(?: or more|\\+) non-Tuner ([A-Za-z-]+?)(?:-Type)? monsters");
+
+    /** « … + 2 or more non-Tuner … » : au moins 2 non-Syntoniseurs (Mist Wurm, Silverwind). */
+    private static final java.util.regex.Pattern MIN_NON_TUNERS = java.util.regex.Pattern.compile("^[^\n]*? \\+ (\\d)(?: or more|\\+) ");
+    /** « "X" + "Y" + 1 non-Tuner monster » (Majestic Star Dragon) : Syntoniseur X, Y nommé et exactement 1 autre. */
+    private static final java.util.regex.Pattern TWO_NAMED =
+            java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ \"([^\"]+)\" \\+ 1 non-Tuner monster");
+    /** « substitute this card for any 1 "Synchron" Tuner » (Quickdraw Synchron). */
+    private static final String SYNCHRON_WILD = "substitute this card for any 1 \"Synchron\" Tuner";
 
     private static final java.util.regex.Pattern ONLY_FOR_TYPE =
             java.util.regex.Pattern.compile("Cannot be used as Synchro Material, except for the Synchro Summon of an? ([A-Za-z-]+) monster");
@@ -342,7 +350,8 @@ public final class MaterialRules {
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);
             String need = typed.group(tuning.get(i) ? 1 : 2);
-            if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need))
+            if ("Gemini".equals(need)) { if (!m.isGemini()) return false; }
+            else if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need))
                 return false;
         }
         var single = ONE_NON_TUNER.matcher(synchro.text());                 // « 1 Tuner + 1 Level 3 non-Tuner monster »
@@ -363,10 +372,21 @@ public final class MaterialRules {
             if (others2.find()) for (int j = 0; j < materials.size(); j++)
                 if (j != i && levels.get(j) == Integer.parseInt(others2.group(1))) return false;
         }
+        var min = MIN_NON_TUNERS.matcher(synchro.text());
+        if (min.find() && materials.size() - 1 < Integer.parseInt(min.group(1))) return false;
+        String firstLine = synchro.text().split("\n", 2)[0];
+        for (CardData m : materials)                                        // Quickdraw : seulement pour un « Synchron » nommé
+            if (m.text().contains(SYNCHRON_WILD) && !firstLine.contains("Synchron\"")) return false;
         var named = NAMED_TUNER.matcher(synchro.text());
-        if (named.find() && (materials.size() - 1 < Integer.parseInt(named.group(2))           // Road Warrior : « 2 or more »
-                || materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1))))) return false;
+        if (named.find() && materials.stream().noneMatch(m -> namedTuner(m, named.group(1)))) return false;
+        var two = TWO_NAMED.matcher(synchro.text());
+        if (two.find() && (materials.size() != 3 || materials.stream().noneMatch(m -> namedTuner(m, two.group(1)))
+                || materials.stream().noneMatch(m -> !m.monster().isTuner() && m.name().equals(two.group(2))))) return false;
         return levels.stream().mapToInt(Integer::intValue).sum() == synchro.monster().level();
+    }
+
+    private static boolean namedTuner(CardData m, String name) {
+        return m.monster().isTuner() && (m.name().equals(name) || name.contains("Synchron") && m.text().contains(SYNCHRON_WILD));
     }
 
     /** Xyz : N monstres (2 par défaut) dont le Niveau = Rang du monstre Xyz (les Xyz/Lien, sans Niveau, sont exclus). */

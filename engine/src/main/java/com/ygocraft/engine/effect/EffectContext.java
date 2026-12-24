@@ -13,6 +13,8 @@ import java.util.List;
  * garde l'état cohérent. Un script ne doit jamais modifier {@link DuelState} directement.
  */
 public interface EffectContext {
+    /** Compteurs de Garde (Card Guard, affichés) et ceux d'entre eux qui remplacent une destruction. */
+    String GUARD_COUNTER = "shown_guard", GUARD_SHIELD = "guard_shield";
     /** Compteur A des « Alien » : {@link #setCardCounter} ; le moteur applique lui-même la perte d'ATK / DEF au calcul des dommages. */
     String A_COUNTER = "shown_a_counter";
     String VENOM_COUNTER = "shown_venom";
