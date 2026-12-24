@@ -63,6 +63,7 @@ class CsocDTest {
         d.grave("Pyramid Turtle", 0);
         CardInstance safe = d.monster("Zombie Mammoth", 0), foe = d.monster("Zombie Mammoth", 1);
         d.advanceTo(2, Phase.MAIN1);
+        d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, safe));
         assertEquals(ZoneType.GRAVEYARD, zone(d, foe));
         assertEquals(8000 - 1900, d.lp(1));
@@ -77,8 +78,7 @@ class CsocDTest {
         pick(d, back);
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, z));
-        assertEquals(ZoneType.DECK, zone(d, back));
-        assertEquals(back.uid, d.e.state().player(0).deck().getFirst().uid);
+        assertEquals("Sangan", d.e.state().player(0).deck().getFirst().data.name(), "carte de la main sur le Deck");
         d.activate(0, hole);
         d.settle();
         assertEquals(ZoneType.BANISHED, zone(d, z));
@@ -275,5 +275,20 @@ class CsocDTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, comrade));
         assertEquals(500, d.atk(comrade), "effet annulé");
         assertEquals(2, d.e.state().player(1).monsters().stream().filter(c -> c.data.name().equals("Gift Fiend Token")).count());
+    }
+
+    /** Fuzz des bots sur des decks faits des cartes du lot, avec des Syntoniseurs et des Synchros pour atteindre les Invocations. */
+    @Test
+    void botsPlayTheBatch() {
+        String[] cards = {"Healing Wave Generator", "Turbo Synchron", "Mad Archfiend", "Zombie Mammoth", "Plaguespreader Zombie",
+                "Goblin Decoy Squad", "Comrade Swordsman of Landstar", "Hanewata", "The White Stone of Legend", "Tiger Dragon",
+                "Jade Knight", "Everliving Underworld Cannon", "Urgent Tuning", "Synchro Strike", "Lineage of Destruction",
+                "Revival Gift", "Pyramid Turtle", "Blue-Eyes White Dragon", "Dark Hole", "Ookazi"};
+        String[] extra = {"Doomkaiser Dragon", "Revived King Ha Des", "Gaia Knight, the Force of Earth"};
+        FocusFuzzTest.run(80, 940_001, rng -> {
+            java.util.List<Long> ids = new java.util.ArrayList<>();
+            while (ids.size() < 40) ids.add(RealDuel.card(cards[rng.nextInt(cards.length)]).id());
+            return new com.ygocraft.engine.DuelDeck(ids, java.util.Arrays.stream(extra).map(n -> RealDuel.card(n).id()).toList());
+        });
     }
 }

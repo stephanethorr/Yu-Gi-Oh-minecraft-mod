@@ -177,8 +177,9 @@ final class CsocScriptsD {
                 (ctx, c) -> ownMonster(ctx, c) && ctx.race(c) == MonsterRace.ZOMBIE));
 
         // Everliving Underworld Cannon
-        add(r, new SimpleScript(31467372L, List.of(on("fire", TRIGGER).oncePerTurn()
-                .when((ctx, e) -> ctx.source().isFaceUp() && e instanceof DuelEvent.Summoned s && s.type().isSpecial() && zombieOfMine(ctx, s.uid()))
+        add(r, new SimpleScript(31467372L, List.of(on("activate", CARD_ACTIVATION).build(), on("fire", TRIGGER)
+                .when((ctx, e) -> !ctx.usedThisTurn("cannon") && ctx.source().isFaceUp() && e instanceof DuelEvent.Summoned s && s.type().isSpecial() && zombieOfMine(ctx, s.uid()))
+                .cost(Cost.of(ctx -> !ctx.usedThisTurn("cannon"), ctx -> ctx.markUsedThisTurn("cannon")))
                 .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 800))
                 .build())).inflictsDamage("fire", DamageThreat.OPPONENT));
 
