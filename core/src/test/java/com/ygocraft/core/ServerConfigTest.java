@@ -67,6 +67,7 @@ class ServerConfigTest {
             assertEquals(1, c.banlist().maxCopies(57774843L, 3), "Judgment Dragon limité (LODT)");
             assertEquals(2, c.banlist().maxCopies(37742478L, 3), "Honest semi-limité (LODT)");
             assertEquals(2, c.banlist().maxCopies(94886282L, 3), "Charge of the Light Brigade semi-limitée (TDGS)");
+            assertEquals(1, c.banlist().maxCopies(44330098L, 3), "Gorz limité (DLG1)");
         }
     }
 

@@ -723,6 +723,73 @@
         "Montage Dragon": 2, "The Tricky": 2, "Kunai with Chain": 3, "Psychic Commander": 3, "Krebons": 3,
         "Pot of Greed": 1, "Graceful Charity": 1, "Upstart Goblin": 3, "Beaver Warrior": 3, "Mystical Elf": 3, "Summoned Skull": 1
       }
+    },
+    {
+      "name": "Test CSOC - boutons et questions",
+      "try": [
+        "Teleport : le bouton « Téléporter » apparaît quand seul l'adversaire a un monstre.",
+        "Omega Goggles : clique « Voir 1 carte » et vérifie qu'une carte adverse s'affiche.",
+        "Gozen Match : avec deux Attributs sur ton Terrain, le jeu demande lequel garder.",
+        "Virus Cannon : sacrifie 2 monstres ; l'adversaire choisit 2 Magies de son Deck.",
+        "Tempest Magician : défausse des cartes (bouton « Ajouter compt. ») puis bouton « Explosion ».",
+        "Storm Caller : détruis un monstre au combat avec un autre Psychique ; réponds à « au-dessus du Deck ? ».",
+        "Urgent Tuning : en Battle Phase, choisis le Synchro puis les matériels un par un."
+      ],
+      "cards": {
+        "Teleport": 2,
+        "Omega Goggles": 2,
+        "Gozen Match": 2,
+        "Virus Cannon": 2,
+        "Storm Caller": 3,
+        "Psychic Jumper": 3,
+        "Overdrive Teleporter": 2,
+        "Night's End Sorcerer": 3,
+        "Urgent Tuning": 2,
+        "Pot of Greed": 1,
+        "Graceful Charity": 1,
+        "Upstart Goblin": 1,
+        "Card Destruction": 1,
+        "Monster Reborn": 1,
+        "Giant Soldier of Stone": 3,
+        "Mystical Elf": 3,
+        "Celtic Guardian": 3,
+        "La Jinn the Mystical Genie of the Lamp": 3,
+        "Beaver Warrior": 2,
+        "Tempest Magician": 1
+      }
+    },
+    {
+      "name": "Test CSOC - Jetons, Morphtronic et nouvelles Invocations",
+      "try": [
+        "Black Garden et Mark of the Rose : vérifie le nom et l'image des Jetons Rose.",
+        "Gorz : attaque directe subie sans aucune carte : Invoque-le, vérifie le nom et l'ATK/DEF du Jeton.",
+        "Dandylion : envoie-le au Cimetière et vérifie les 2 Jetons.",
+        "Chimeratech Fortress Dragon : depuis l'Extra Deck, avec Cyber Dragon et une Machine adverse : les deux vont au Cimetière, ATK 2000.",
+        "Morphtronic Celfon en Attaque : lance le dé et Invoque un Morphtronic parmi les cartes montrées.",
+        "Red Ogre : envoie des cartes de ta main et choisis autant de cartes à renvoyer."
+      ],
+      "cards": {
+        "Black Garden": 2,
+        "Gorz the Emissary of Darkness": 1,
+        "Dandylion": 1,
+        "Cyber Dragon": 3,
+        "Morphtronic Celfon": 3,
+        "Morphtronic Boomboxen": 3,
+        "Red Ogre": 2,
+        "Mark of the Rose": 2,
+        "Pot of Greed": 1,
+        "Graceful Charity": 1,
+        "Upstart Goblin": 1,
+        "Card Destruction": 1,
+        "Monster Reborn": 1,
+        "Giant Soldier of Stone": 3,
+        "Mystical Elf": 3,
+        "Celtic Guardian": 3,
+        "La Jinn the Mystical Genie of the Lamp": 3,
+        "Beaver Warrior": 3,
+        "Battle Ox": 3,
+        "Chimeratech Fortress Dragon": 1
+      }
     }
   ]
 }

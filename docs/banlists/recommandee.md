@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à The Duelist Genesis (LOB → LODT, puis TDGS)
+# Liste conseillée — jusqu'à Crossroads of Chaos (LOB → CSOC, avec les produits jusqu'à mars 2009)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : TDGS). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : CSOC et DLG1 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -44,6 +44,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Dark Armed Dragon (PTDN) | Sans Sacrifice, détruit une carte par monstre TÉNÈBRES banni : dès qu'on a 3 TÉNÈBRES au Cimetière, il vide le Terrain adverse. Limité en 2008. |
 | Allure of Darkness (PTDN) | Pioche 2 pour 1 TÉNÈBRES banni : presque une Pot of Greed dans un deck TÉNÈBRES. Limitée plus tard pour cette raison. |
 | Pot of Greed | +1 carte gratuit. Limitée comme à l'époque (interdite plus tard, quand la pioche est devenue plus forte). |
+| Gorz the Emissary of Darkness (DLG1) | Invoqué gratuitement depuis la main quand on subit des dommages avec un Terrain vide : 2700 d'ATK et un Jeton, impossible à prévoir. Limité à l'époque. |
 | Dark Hole | Vide tout le Terrain des deux joueurs. |
 | Monster Reborn | Fait revenir le meilleur monstre de n'importe quel Cimetière. |
 | Mirror Force | Retourne une attaque contre tout le Terrain adverse. |
