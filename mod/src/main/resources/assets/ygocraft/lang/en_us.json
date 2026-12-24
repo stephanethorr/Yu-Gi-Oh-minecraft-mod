@@ -1129,5 +1129,6 @@
   "ygocraft.select.grave_to_deck_top": "Choose a card to return to the top of your Deck (optional)",
   "ygocraft.select.level_warrior": "Normal Summon it as which Level?",
   "ygocraft.option.level_2": "Level 2",
-  "ygocraft.option.level_3": "Level 3"
+  "ygocraft.option.level_3": "Level 3",
+  "ygocraft.ui.action.activate.revive": "Revive"
 }
