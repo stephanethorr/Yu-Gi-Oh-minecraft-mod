@@ -922,7 +922,11 @@ public final class EffectParts {
         /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
         IGNORES_CLEAR_WORLD,
         /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
-        NO_SYNCHRO_SUMMONS
+        NO_SYNCHRO_SUMMONS,
+        /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
+        NOT_DESTROYED_BY_OWN_EFFECT,
+        /** Magie/Piège face recto : si le monstre concerné est seul détruit, elle peut être envoyée au Cimetière à sa place (Pyramid of Wonders) */
+        SENT_INSTEAD_OF_LONE_MONSTER
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

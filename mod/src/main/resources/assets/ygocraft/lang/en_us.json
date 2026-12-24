@@ -1210,5 +1210,12 @@
   "ygocraft.ui.action.activate.level": "Copy Level",
   "ygocraft.ui.action.activate.block": "Block",
   "ygocraft.ui.action.activate.grave_boost": "Banish: +800",
-  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s"
+  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s",
+  "ygocraft.select.send_field": "Cost: choose a card you control to send to the Graveyard",
+  "ygocraft.select.destiny": "Choose a Changing Destiny effect",
+  "ygocraft.option.destiny_gain": "Gain Life Points",
+  "ygocraft.option.destiny_damage": "Inflict damage",
+  "ygocraft.select.spell_counter_holder": "Choose the card that gets the Spell Counter",
+  "ygocraft.ui.action.activate.raid": "End Battle",
+  "ygocraft.ui.action.activate.spirit": "Power up"
 }

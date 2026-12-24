@@ -1259,4 +1259,7 @@ public interface EffectContext {
 
     /** Nombre de monstres utilisés pour l'Invocation Rituelle de {@code ritual} (0 sinon). */
     int ritualTributeCount(CardInstance ritual);
+
+    /** Dernier calcul des dommages : {uid de l'attaquant, uid du monstre attaqué ou -1, joueur attaquant} (null : aucun). */
+    int[] lastBattle();
 }
