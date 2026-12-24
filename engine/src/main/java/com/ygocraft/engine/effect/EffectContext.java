@@ -503,6 +503,18 @@ public interface EffectContext {
     /** Matériels de l'Invocation Synchro de {@code synchro}, encore au Cimetière (De-Synchro, « envoyée pour une Invocation Synchro »). */
     List<CardInstance> synchroMaterialsInGraveyard(CardInstance synchro);
 
+    /** Nombre de matériels de l'Invocation Synchro de ce monstre, 0 s'il n'a pas été (ou n'est plus) Invoqué par Synchronisation. */
+    int synchroMaterialCount(CardInstance c);
+
+    /** Ensembles de matériels qui permettent d'Invoquer par Synchronisation {@code synchro} (Extra Deck) maintenant. */
+    List<List<CardInstance>> synchroMaterialSets(CardInstance synchro);
+
+    /** Invocation Synchro pendant une résolution (Urgent Tuning) ; {@code materials} : un des {@link #synchroMaterialSets}. */
+    boolean synchroSummon(CardInstance synchro, List<CardInstance> materials, BattlePosition position);
+
+    /** {@link #controller()} a détruit ce tour un monstre en Position de Défense de son adversaire (Lineage of Destruction). */
+    boolean destroyedDefenseMonsterThisTurn();
+
     /** Vrai si tous les matériels de son Invocation Synchro sont au Cimetière. */
     boolean allSynchroMaterialsInGraveyard(CardInstance synchro);
 

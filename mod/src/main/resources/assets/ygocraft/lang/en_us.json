@@ -1099,5 +1099,6 @@
   "ygocraft.ui.action.activate.shatter": "Shatter",
   "ygocraft.ui.action.activate.kunai_stop": "Defense",
   "ygocraft.ui.action.activate.kunai_equip": "Equip",
-  "ygocraft.ui.action.activate.kunai_both": "Both"
+  "ygocraft.ui.action.activate.kunai_both": "Both",
+  "ygocraft.select.synchro_material": "Choose the next Synchro Material"
 }
