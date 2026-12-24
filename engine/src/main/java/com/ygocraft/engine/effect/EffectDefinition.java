@@ -266,6 +266,11 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
         public Builder banishingAtLeastProcedure(int min, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishingAtLeast(min, filter); return this;
         }
+        /** « You can Special Summon this card (from your hand) by banishing … » : reste Invocable Normalement. */
+        public Builder alsoBanishingProcedure(int count, EffectParts.CardFilter filter) {
+            var p = EffectParts.SummonProcedure.banishing(count, filter);
+            this.summonProcedure = new EffectParts.SummonProcedure(p.materials(), true, count, filter, false); return this;
+        }
         public Builder banishingProcedure(int count, EffectParts.CardFilter filter) {
             this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
         }

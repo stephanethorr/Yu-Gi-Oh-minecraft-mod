@@ -18,6 +18,8 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
+    private static boolean neverFusionMaterial(CardData m) { return m.text().contains("Cannot be used as Fusion Material"); }
+
     /** « Must be Special Summoned with "Dark Fusion" » : ni Polymerization ni autre carte Fusion ({@code darkFusionSummon} seulement). */
     public static boolean darkOnly(CardData fusion) {
         return fusion.isMonster() && fusion.text().contains("Special Summoned with \"Dark Fusion\"");
@@ -28,6 +30,7 @@ public final class MaterialRules {
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
+        if (materials.stream().anyMatch(MaterialRules::neverFusionMaterial)) return false;
         List<Long> named = fusion.monster().namedMaterials();
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
@@ -150,6 +153,7 @@ public final class MaterialRules {
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
+        if (neverFusionMaterial(m)) return false;
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
