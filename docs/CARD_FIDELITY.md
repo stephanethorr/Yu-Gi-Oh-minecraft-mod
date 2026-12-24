@@ -1440,3 +1440,23 @@ lieu des monstres présents au début de la Battle Phase.
 | Bannir TOUS les monstres acceptés du Terrain et du Cimetière | `PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD` | Evil Dragon Ananta |
 | « Ramené par Monster Reborn » | compteur `LobScripts.RESTORED_BY_REBORN` | Call of Darkness |
 
+
+## Crossroads of Chaos et produits jusqu'à mars 2009 (CSOC, SDZW, DLG1, DP08, promos)
+
+| Mécanique | Primitive | Carte |
+|---|---|---|
+| Un seul Type / Attribut par joueur | `ONE_TYPE_PER_PLAYER` / `ONE_ATTRIBUTE_PER_PLAYER` | Rivalry of Warlords, Gozen Match |
+| Victime de combat placée au-dessus du Deck | `BATTLE_VICTIMS_MAY_GO_TO_DECK_TOP` | Storm Caller |
+| N'attaque que le monstre à la plus haute ATK | `ONLY_ATTACKS_HIGHEST_ATK` | Morphtronic |
+| « Peut être traité comme Niveau 2 » (Synchro) | `MAY_BE_LEVEL_2_FOR_SYNCHRO` | Tuningware |
+| Contact Fusion depuis les deux Terrains | `CONTACT_SENDS_FROM_EITHER_FIELD` | Chimeratech Fortress Dragon |
+| Unique sur tout le Terrain / pas d'ajout Deck→main | `UNIQUE_ON_FIELD` / `NO_SEARCH` | Rai-Jin, Thunder King Rai-Oh |
+
+Écarts ouverts :
+- Morphtronic Engine ajoute l'ATK d'origine au lieu de fixer l'ATK au double (diffère s'il y a d'autres modificateurs).
+- Iron Chain Coil : le bonus reste si la cible est retournée face verso puis recto.
+- Nettles se remplace sans poser la question (« you can »).
+- Turbo Synchron peut proposer son 2e effet sans monstre assez faible en main.
+- Thunder King Rai-Oh : les cartes de recherche restent activables (sans effet).
+- Confusion Chaff : les fenêtres du Damage Step sont sautées, les déclencheurs obligatoires non bloqués.
+- Colossal Fighter/Assault Mode : ininvocable tant que « Assault Mode Activate » (CRMS) n'est pas dans le mod.
