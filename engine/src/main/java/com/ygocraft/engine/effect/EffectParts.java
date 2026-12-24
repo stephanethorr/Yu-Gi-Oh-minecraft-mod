@@ -877,7 +877,9 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
+        GRAVE_BANISH_SUBSTITUTE,
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

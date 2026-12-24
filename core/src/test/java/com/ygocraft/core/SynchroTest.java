@@ -33,7 +33,7 @@ class SynchroTest {
     }
 
     /** Synchro Invoqué en Attaque (fenêtre de réponse encore ouverte : {@code settle} ensuite). */
-    private static void synchro(RealDuel d, CardInstance s, CardInstance... mats) {
+    static void synchro(RealDuel d, CardInstance s, CardInstance... mats) {
         d.ok(0, summonOf(s, mats));
         d.ok(0, new Action.Select(List.of(0)));
     }

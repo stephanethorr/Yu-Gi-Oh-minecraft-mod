@@ -1171,5 +1171,7 @@
   "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
   "ygocraft.ui.action.activate.rat": "Pay LP",
   "ygocraft.ui.action.activate.berserk": "Berserk",
-  "ygocraft.binder.sort.date": "Date"
+  "ygocraft.binder.sort.date": "Date",
+  "ygocraft.select.koaki_maximus": "Koa'ki Meiru Maximus: send 1 Iron Core or 1 Koa'ki Meiru monster (nothing = destroy it)",
+  "ygocraft.select.deck_bottom_peek": "Top card: choose it to put it on the bottom of the Deck"
 }

@@ -1171,5 +1171,7 @@
   "ygocraft.select.berserk_loser": "Choisissez le monstre qui perd la moitié de son ATK",
   "ygocraft.ui.action.activate.rat": "Payer des LP",
   "ygocraft.ui.action.activate.berserk": "Furie",
-  "ygocraft.binder.sort.date": "Date"
+  "ygocraft.binder.sort.date": "Date",
+  "ygocraft.select.koaki_maximus": "Koa'ki Meiru Maximus : envoyez 1 Noyau ou 1 monstre Koa'ki Meiru (rien = le détruire)",
+  "ygocraft.select.deck_bottom_peek": "Carte du dessus : la choisir = la mettre au-dessous du Deck"
 }

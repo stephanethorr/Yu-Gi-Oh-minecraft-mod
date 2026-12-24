@@ -2727,8 +2727,7 @@ public final class DuelEngine {
             }
             if (sub != null) {
                 payGuard(sub, c);
-                if (!(mayDecline(c) && sub.zone() == ZoneType.SPELL_TRAP_ZONE)) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
-                moveCard(sub, ZoneType.GRAVEYARD, -1);
+                useSubstitute(sub, c, mayDecline(c));
                 continue;
             }
             events.add(new DuelEvent.CardDestroyed(c.uid, true));
@@ -2936,6 +2935,13 @@ public final class DuelEngine {
         if (guards(sub, victim)) new Ctx(sub, sub.controller(), List.of()).paying().payLifePoints(500);
     }
 
+    /** Le substitut part : banni depuis le Cimetière, « envoyé » (Équipement facultatif) ou détruit. */
+    private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
+        if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
+        if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
+        moveCard(sub, ZoneType.GRAVEYARD, -1);
+    }
+
     private boolean optionalGuard(CardInstance guard, CardInstance m) {
         if (!guard.isFaceUp() || effectsNegated(guard)) return false;
         for (EffectDefinition e : effectsOf(guard))
@@ -2946,7 +2952,7 @@ public final class DuelEngine {
 
     /** Tous les substituts sont « you can » : le joueur peut aussi n'en choisir aucun. */
     private boolean allOptional(CardInstance m, List<CardInstance> subs) {
-        return !subs.isEmpty() && subs.stream().allMatch(s -> optionalGuard(s, m));
+        return !subs.isEmpty() && subs.stream().allMatch(s -> s.zone() == ZoneType.GRAVEYARD || optionalGuard(s, m));
     }
 
     private CardInstance equipSubstitute(CardInstance m, boolean battle) {
@@ -3014,6 +3020,17 @@ public final class DuelEngine {
                     if (other != m && other.zone().isOnField() && other.controller() == m.controller() && !destroyGroup.contains(other)
                             && e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), other)) out.add(other);
             }
+        if (!noBanishing())                                                   // Koa'ki Meiru Ghoulungulate : bannir du Cimetière à la place
+            for (CardInstance src : state.player(m.controller()).monsters()) {
+                if (!src.isFaceUp() || effectsNegated(src)) continue;
+                for (EffectDefinition e : effectsOf(src)) {
+                    if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.GRAVE_BANISH_SUBSTITUTE) continue;
+                    Ctx k = new Ctx(src, src.controller(), List.of());
+                    if (!e.restriction().affected().test(k, m)) continue;
+                    for (CardInstance g : state.player(m.controller()).graveyard())
+                        if (g.data.isMonster() && !out.contains(g) && e.restriction().affected().test(k, g)) out.add(g);
+                }
+            }
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
@@ -3026,7 +3043,8 @@ public final class DuelEngine {
             for (EffectDefinition e : effectsOf(eq)) {
                 if (e.restriction() == null) continue;
                 EffectParts.RestrictionKind k = e.restriction().kind();
-                if ((k == EffectParts.RestrictionKind.DESTROYED_INSTEAD || (battle && k == EffectParts.RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE))
+                if ((k == EffectParts.RestrictionKind.DESTROYED_INSTEAD || k == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
+                        || (battle && k == EffectParts.RestrictionKind.DESTROYED_INSTEAD_IN_BATTLE))
                         && e.restriction().affected().test(new Ctx(eq, eq.controller(), List.of()), m)) { out.add(eq); break; }
             }
         }
@@ -3036,12 +3054,18 @@ public final class DuelEngine {
     /** Monstres que le calcul de dommages va détruire (même règle que {@link #damageCalculation}, sans effet de bord). */
     private List<CardInstance> battleLosers(CardInstance atk, CardInstance def) {
         if (def == null) return List.of();
-        int a = effectiveAtk(atk);
-        if (def.position().isAttack()) {
-            int d = effectiveAtk(def);
-            return a > d ? List.of(def) : a < d ? List.of(atk) : a > 0 ? List.of(atk, def) : List.of();
+        DamageStepTiming now = state.damageTiming();
+        state.setDamageTiming(DamageStepTiming.CALCULATION);   // « during damage calculation only » (Iron Core Armor)
+        try {
+            int a = effectiveAtk(atk);
+            if (def.position().isAttack()) {
+                int d = effectiveAtk(def);
+                return a > d ? List.of(def) : a < d ? List.of(atk) : a > 0 ? List.of(atk, def) : List.of();
+            }
+            return a > effectiveDef(def) ? List.of(def) : List.of();
+        } finally {
+            state.setDamageTiming(now);
         }
-        return a > effectiveDef(def) ? List.of(def) : List.of();
     }
 
     /** Le joueur {@code p} contrôle l'un des deux monstres du combat en cours, porteur de cette règle (Amazoness). */
@@ -5191,6 +5215,7 @@ public final class DuelEngine {
             List<CardInstance> exposed = new ArrayList<>(cards.stream().filter(c -> !(c.zone().isOnField() && shielded(c))).toList());
             exposed.removeAll(savedBySpellCounters(exposed.stream()
                     .filter(c -> !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT)).toList()));
+            exposed.removeIf(c -> restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT));   // Energy Bravery part aussi
             try { exposed.forEach(this::destroy); } finally { destroyGroup = outer; }
         }
 
@@ -5249,8 +5274,7 @@ public final class DuelEngine {
                         subs, optional ? 0 : 1, 1).stream().findFirst().orElse(null);
             if (sub != null) {
                 payGuard(sub, c);
-                if (!(may && sub.zone() == ZoneType.SPELL_TRAP_ZONE)) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
-                moveCard(sub, ZoneType.GRAVEYARD, -1);
+                useSubstitute(sub, c, may);
                 return false;
             }
             events.add(new DuelEvent.CardDestroyed(c.uid, false));
