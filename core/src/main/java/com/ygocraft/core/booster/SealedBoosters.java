@@ -285,7 +285,21 @@ public final class SealedBoosters {
             new Bundled("ygocraft:cp07_special", "Champion Pack: Game Seven"),
             new Bundled("ygocraft:j609_special", "Shonen Jump Vol. 6, Issue 9 promotional card"),
             new Bundled("ygocraft:tdgs_classic", "The Duelist Genesis"),
-            new Bundled("ygocraft:csoc_classic", "Crossroads of Chaos"));
+            new Bundled("ygocraft:sdzw_special", "Zombie World Structure Deck"),
+            new Bundled("ygocraft:csocsp_special", "Crossroads of Chaos Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ct5b_special", "Collectible Tins 2008 Wave 2"),
+            new Bundled("ygocraft:yg02_special", "Yu-Gi-Oh! GX Volume 2 promotional card"),
+            new Bundled("ygocraft:j612_special", "Shonen Jump Vol. 6, Issue 12 promotional card"),
+            new Bundled("ygocraft:csoc_classic", "Crossroads of Chaos"),
+            new Bundled("ygocraft:dlg1_special", "Dark Legends"),
+            new Bundled("ygocraft:gx06_special", "Yu-Gi-Oh! GX Tag Force 3 promotional cards"),
+            new Bundled("ygocraft:yap1_special", "Anniversary Pack"),
+            new Bundled("ygocraft:j701_special", "Shonen Jump Vol. 7, Issue 1 promotional card"),
+            new Bundled("ygocraft:cp08_special", "Champion Pack: Game Eight"),
+            new Bundled("ygocraft:jump09_special", "Shonen Jump February 2009 subscription bonus"),
+            new Bundled("ygocraft:dp08_special", "Duelist Pack: Yusei"),
+            new Bundled("ygocraft:crmssp_special", "Crimson Crisis Sneak Peek Participation Card"),
+            new Bundled("ygocraft:j703_special", "Shonen Jump Vol. 7, Issue 3 promotional card"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {
