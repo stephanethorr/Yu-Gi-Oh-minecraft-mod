@@ -46,13 +46,12 @@ Lis `CLAUDE.md` en entier (court).
 
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
-- Travail à plusieurs (chef + agents) : sessions cloud (`Agent` avec `isolation: "remote"` SANS `subagent_type`, sinon même dossier), branches `lot/<nom>` sur une base commune ; avant de pousser la base, vérifie couverture, bots et `SealedBoosters` (`wire-set.sh` peut s'arrêter en route) ; `state().card(uid)` peut être null (Jeton disparu).
-- Tests de cartes : `TdgsKit` (`turn`, `attack`, `fire`, `pick`, `procedure`, `normal`) évite de réécrire la mise en place ; une erreur de bots sans pile = `JAVA_TOOL_OPTIONS=-XX:-OmitStackTraceInFastThrow`.
+- Travail à plusieurs (chef + agents) : sessions cloud (`Agent` avec `isolation: "remote"` SANS `subagent_type`, sinon même dossier). Base sur une branche NEUVE (`lot/base-<set>`, jamais de push forcé), `docs/worklists/lot-X.md` (cartes + texte) et consignes communes commitées : les prompts tiennent en 3 lignes. Un 8e agent peut être refusé (limite) : le relancer par `send_message` quand un autre a fini.
+- Préparer la base : importer, `tools/wire-set.sh <set> "Nom"` (crée 8 fichiers de lots branchés) et `tools/wire-set.sh --special <code> "Nom"` par produit, puis `tools/new-cards.py --pending <sets…>` (liste les cartes et les fait tolérer par les tests ; à vider à la fin). Fusion : `tools/keep-both.py` puis compiler ; les conflits du moteur sur une même ligne se résolvent à la main.
+- Tests de cartes : `TdgsKit` (`turn`, `attack`, `fire`, `pick`, `option`, `emptyHand`, `procedure`, `normal`) évite de réécrire la mise en place ; une erreur de bots sans pile = `JAVA_TOOL_OPTIONS=-XX:-OmitStackTraceInFastThrow`.
 - Import en local (plus rapide que le workflow) : `javac` sur `tools/src/main core/src/main engine/src/main` (classpath Gson) puis `java com.ygocraft.tools.SetImporter --set XXX …` ; une carte nouvelle = son nom absent de `cards/*.json`.
 - Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
   puis `git fetch origin 'refs/heads/import/*:refs/remotes/origin/import/*'` et `git checkout origin/import/<set>-<n> -- docs/worklists mod/src/main/resources/data`.
-- Câblage d'une extension importée : `tools/wire-set.sh crv tlm "Cybernetic Revolution" 52` (`<Set>Scripts`, booster, `RealDuel`, `BuiltinCardScripts`, bots, couverture) ;
-  un lot = `<Set>ScriptsX.register(r)` dans `<Set>Scripts.registerAll` ; fuzz de l'extension avec le 1er lot.
 - « Invocation Spéciale en bannissant N du Cimetière » : `banishingProcedure(n, filtre)` ; « 1 X et 1 Y » : `banishingEachProcedure(f1, f2)` (modèle : `IocScriptsA`).
 - Test d'un déclencheur : OBLIGATOIRE (sans `.optional()`) = résolu tout seul, pas de `fire` ; `optional()` = `PgdBatchDTest.fire`. « Une fois par tour, 1 effet parmi 2 » :
   `usedThisTurn("clé")`/`markUsedThisTurn("clé")` (propre à la carte). Compteur de tour : le joueur 0 attaque aux tours impairs ≥ 3 (`toBattle(3)`).
@@ -130,8 +129,6 @@ Lis `CLAUDE.md` en entier (court).
 - Piège-Monstre (`specialSummonAsTrapMonster`) : seuls ses effets `CONTINUOUS` restent actifs une fois Invoqué (Stronghold, `SpecialScriptsAA`) ; question posée APRÈS des destructions = `ctx.andThen(next -> next.select(…))`.
 - Tests en cloud : `apt-get update && apt-get install -y openjdk-25-jdk-headless junit5`, `PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH`, `tools/local-test.sh --parallel` en arrière-plan.
 - Monstre rangé en Zone Magie/Piège : `ctx.placeAsSpell` ; « Magie/Piège Continu » (ces monstres compris) : `FotbScripts.continuous` ; « a été Sacrifié » : `ctx.tributedThisTurn`. Lancer le fuzz de l'extension dès les scripts compilés (~40 s) : il liste tous les `inflictsDamage` / `threatensMonsters` / `drawsCards` oubliés.
-- Tests en cloud : `apt-get install -y openjdk-25-jdk-headless junit5`, `PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH`, `tools/local-test.sh --parallel` en arrière-plan.
-
 - Gemini : le moteur ignore les effets d'un Gemini pas encore réveillé (rien à tester dans le script) ; « Monstre Normal » = `c.isNormalMonster()`, jamais `c.data.…` ; test : `c.unlockGemini()`.
 - Import en cloud : Gson = `/opt/apache-maven-*/lib/gson-2.13*.jar` (le copier dans `~/.m2/.../2.13.1/`) ; codes JUMP du dépôt = `J509`, `J511`. Une règle « annule des monstres » doit aussi couvrir Jinzo (`cardRestrictionActive`, `jinzoNegates`).
 
@@ -218,7 +215,9 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - Un script ne peut pas `select()` après avoir modifié le duel (même après `then()`) : choisir avant, parmi les cartes à venir.
 - Long fuzz : `-Dygocraft.fuzz.soi=30 -Dygocraft.fuzz.skip=0`, puis 30, 60… dans plusieurs JVM.
 - Avant d'écrire les scripts d'une extension : lancer `FidGapsGTest` sur les données importées (matériels de Fusion absents ou d'une autre illustration).
-- `tools/wire-set.sh` n'ajoute pas la ligne de `SealedBoosters` si celle de l'extension précédente n'est pas la dernière : la vérifier.
 - `RealDuel.advanceTo(tour, DRAW)` n'aboutit jamais (pas de fenêtre) : viser MAIN1. `ctx.sendToDeckBottom` crée une nouvelle instance : comparer le nom.
 - Test qui relit une carte déplacée : `state().card(uid)` vaut null pour un Jeton détruit.
 - Fusion de lots parallèles : les conflits (SealedBoosters, `registerAll`, langues, `test_decks.json`, CARD_FIDELITY) se résolvent en GARDANT les deux côtés (virgule entre les clés JSON, `}, {` entre deux decks) ; SealedBoosters rangé par date. Après une fusion, `git merge origin/main`, jamais `git rebase` (il rejoue et aplatit les commits de fusion).
+- Texte de carte : il a souvent plusieurs lignes (`text.en` avec retours) ; une liste d'une ligne par carte doit les aplatir (`new-cards.py` le fait).
+- La défausse de limite de main attend la fin des déclencheurs d'End Phase (`discardNow`). Un coût à nombre libre + cibles « autant que » : `costValue` est transmis au ciblage après coût.
+- `git push -f` est refusé : ne jamais réutiliser une branche distante d'une session passée.

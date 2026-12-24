@@ -51,6 +51,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-24 : 8 lots en sessions cloud (224 cartes) : CRMS, RGBT, DPCT09, SDSC, SJCS, WC09, WB01, J706, YG03, 5DS2, DTP1 vague 2 ; non créés (règle 16) : SDSC SE, CRMS SE, RGBT SE, GLD2, YR01, DPYG, RP02 ; Dark Strike Fighter interdit. REPRISE : première ligne de `ordre_chronologique.md` (DLDI).
 - 2026-12-24 : 8 lots en sessions cloud : CSOC (100), SDZW, DLG1, DP08, CP08 et promos jusqu'à JUMP Vol. 7 Issue 3 ; non créés (règle 16) : CT05 Exclusive 2008, TDGS et CSOC Special Edition ; Gorz limité. REPRISE : première ligne de `ordre_chronologique.md`.
 - 2026-12-23 : annulation d'Invocation avant les déclencheurs obligatoires ; TDGS (100) + Sneak Peek, CT05 vague 1, CP07, JUMP 6-9 ; banlist relue (TDGS). REPRISE : première ligne de `ordre_chronologique.md` (CT05 Exclusive 2008).
 - 2026-12-23 : Synchros (moteur, interface, bots), 5DS1, DTP1 ; produits spéciaux sans carte nouvelle retirés de la boutique. REPRISE : première ligne de `ordre_chronologique.md` (TDGS Sneak Peek).
@@ -60,4 +61,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : JUMP06, SJC06, SP2E, SD7, WCPS06, SD8, UBP1, SP02P (3 sessions en parallèle puis fusion ; TKN1 = jetons seuls, non ajouté) ; fiches client des Jetons. REPRISE : première ligne de `ordre_chronologique.md` (CT03).
 - 2026-12-23 : produits spéciaux SD6, DP1, DP2 puis SP2→TP8 (28 scripts, `SpecialScriptsR/S`) ; REPRISE : première ligne de `ordre_chronologique.md` (JUMP mai 2006).
 - 2026-12-23 : POTD fusionnée (58/58, 24r), Future Fusion limitée ; plus qu'un seul agent, liste unique `ordre_chronologique.md`, à partir du 2005-08-20.
-- 2026-12-23 : EOJ fusionnée (60/60, 24q) ; `CardTextAuditTest` lit maintenant tous les fichiers `XxxScriptsA/B/C…` (la plupart étaient ignorés)

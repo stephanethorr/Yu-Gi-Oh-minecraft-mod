@@ -39,7 +39,7 @@ class InteractionsCrmsTest {
         assertTrue(after == 4 || after == 5, "Level Retuner : -1 ou -2, obtenu " + after);
         CardInstance blast = d.hand("Star Blast", 0);
         d.activate(0, blast);
-        CrmsHTest.option(d, 0);                                              // 500 LP : -1
+        option(d, 0);                                              // 500 LP : -1
         pick(d, now(d, skull));
         d.settle();
         int both = d.e.effectiveLevel(now(d, skull));

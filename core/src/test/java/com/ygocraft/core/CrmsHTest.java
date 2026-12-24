@@ -17,15 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class CrmsHTest {
 
     /** Répond à la question à options (ou de montant) par son indice, après les fenêtres. */
-    static void option(RealDuel d, int index) {
-        for (int i = 0; i < 20 && d.decision() instanceof PendingDecision.RespondWindow w; i++) d.ok(w.player(), new Action.Pass());
-        var s = (PendingDecision.SelectCards) d.decision();
-        d.ok(s.player(), new Action.Select(List.of(index)));
-    }
-
-    static void emptyHand(RealDuel d, int p) {
-        for (CardInstance c : List.copyOf(d.e.state().player(p).hand())) d.e.state().moveCard(c, ZoneType.DECK, p, -1);
-    }
 
     static int level(RealDuel d, CardInstance c) { return d.e.effectiveLevel(d.e.state().card(c.uid)); }
 
