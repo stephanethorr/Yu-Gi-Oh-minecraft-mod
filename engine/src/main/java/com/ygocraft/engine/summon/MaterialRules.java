@@ -28,6 +28,7 @@ public final class MaterialRules {
     /** Fusion : matériels nommés = exactement ces cartes (un exemplaire par ID listé). Génériques : au moins 2. */
     public static boolean fusion(CardData fusion, List<CardData> materials) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || materials.isEmpty() || !allMonsters(materials)) return false;
+        if (divine(fusion)) return materials.size() == 5 && materials.stream().allMatch(MaterialRules::divineMaterial) && divineRoles(materials);
         List<Long> named = fusion.monster().namedMaterials();
         String pair = pairOf(fusion);
         if (pair != null) return materials.size() == 2 && materials.stream().allMatch(x -> x.name().contains(pair));
@@ -78,6 +79,25 @@ public final class MaterialRules {
             others.remove(i);
             if (namedFusion(fusion, named, others, true)) return true;
         }
+        return false;
+    }
+
+    // Elemental HERO Divine Neos : 5 monstres « Neos / Neo Space / Neo-Spacian / HERO », dont 1 de chacune des 3 familles.
+    private static boolean divine(CardData fusion) { return fusion.text().startsWith("Must be Fusion Summoned using any 5 \"Neos\""); }
+
+    private static boolean neos(CardData m) { return m.name().contains("Neos") || m.name().contains("Neo Space"); }
+
+    public static boolean divineMaterial(CardData m) {
+        return m.isMonster() && (neos(m) || m.name().contains("Neo-Spacian") || m.name().contains("HERO"));
+    }
+
+    /** 3 cartes distinctes : Neos (ou Neo Space), Neo-Spacian, HERO. */
+    private static boolean divineRoles(List<CardData> cards) {
+        for (int a = 0; a < cards.size(); a++)
+            for (int b = 0; b < cards.size(); b++)
+                for (int c = 0; c < cards.size(); c++)
+                    if (a != b && b != c && a != c && neos(cards.get(a)) && cards.get(b).name().contains("Neo-Spacian")
+                            && cards.get(c).name().contains("HERO")) return true;
         return false;
     }
 
@@ -142,6 +162,7 @@ public final class MaterialRules {
 
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
+        if (divine(fusion)) return 5;
         if (pairOf(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
@@ -150,6 +171,7 @@ public final class MaterialRules {
 
     /** {@code m} peut servir de matériel (nommé, substitut ou générique) pour cette Fusion. */
     public static boolean fusionMaterial(CardData fusion, CardData m) {
+        if (divine(fusion)) return divineMaterial(m);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
@@ -191,6 +213,10 @@ public final class MaterialRules {
     /** Les cartes {@code available} (main + Terrain) suffisent-elles à Invoquer ce monstre Fusion (substituts compris) ? */
     public static boolean fusionPossible(CardData fusion, List<CardData> available) {
         if (!isFrame(fusion, MonsterFrame.FUSION) || darkOnly(fusion)) return false;
+        if (divine(fusion)) {
+            List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
+            return pool.size() >= 5 && divineRoles(pool);
+        }
         if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);
         List<Long> need = new ArrayList<>(fusion.monster().namedMaterials());
@@ -241,7 +267,7 @@ public final class MaterialRules {
     }
 
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
-            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+))? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+))? monsters?");
+            java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+))? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? monsters?");
 
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
 

@@ -65,16 +65,21 @@ final class LodtScriptsA {
         return f != null && f.isFaceUp() && f.data.id() == 73206827L && ctx.cardCounter(f, BARRIER_OFF) == 0 && !ctx.effectsNegated(f);
     }
 
+    /** Lancer d'un Arcana Force : choisi avec Light Barrier, sinon une pièce. */
+    static boolean heads(EffectContext ctx) {
+        return barrier(ctx)
+                ? ctx.chooseOption(ctx.controller(), "ygocraft.select.arcana_coin",
+                        List.of("ygocraft.option.heads", "ygocraft.option.tails")) == 0
+                : ctx.tossCoin();
+    }
+
     private static EffectDefinition toss(long id) {
         return EffectDefinition.builder("arcana_toss", TRIGGER)
                 .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid)
                 .condition(ctx -> up(ctx.source()))
                 .resolve(ctx -> {
                     if (!up(ctx.source())) return;
-                    boolean heads = barrier(ctx)
-                            ? ctx.chooseOption(ctx.controller(), "ygocraft.select.arcana_coin",
-                                    List.of("ygocraft.option.heads", "ygocraft.option.tails")) == 0
-                            : ctx.tossCoin();
+                    boolean heads = heads(ctx);
                     ctx.setCardCounter(ctx.source(), COIN, heads ? 1 : 2);
                     if (!heads && id == CHARIOT) ctx.giveControl(ctx.source(), ctx.opponent());
                 }).build();

@@ -241,6 +241,11 @@ public final class ClientCardData {
              "race":"machine","level":1,"atk":200,"def":200,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Fiendish Engine Omega\\".","fr":"Invoqué Spécialement par l'effet de la carte « Moteur Diabolique Oméga »."}}""";
 
+    private static final String FIREBALL_TOKEN = """
+            {"id":23116809,"name":{"en":"Fireball Token","fr":"Jeton Boule de Feu"},"kind":"monster","frame":"normal","attribute":"FIRE",
+             "race":"pyro","level":1,"atk":100,"def":100,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Goka, the Pyre of Malice\\".","fr":"Invoqué Spécialement par l'effet de la carte « Goka, le Bûcher de Malice »."}}""";
+
     private static final String MOON_TOKEN = """
             {"id":97452818,"name":{"en":"Moon Token","fr":"Jeton Lune"},"kind":"monster","frame":"normal","attribute":"LIGHT",
              "race":"fairy","level":1,"atk":0,"def":0,"rarity":"common",
@@ -297,6 +302,7 @@ public final class ClientCardData {
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
         raw.put(86871615L, com.google.gson.JsonParser.parseString(CLONE_TOKEN).getAsJsonObject());
         raw.put(97452818L, com.google.gson.JsonParser.parseString(MOON_TOKEN).getAsJsonObject());
+        raw.put(23116809L, com.google.gson.JsonParser.parseString(FIREBALL_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         raw.put(83239740L, com.google.gson.JsonParser.parseString(OYSTER_TOKEN).getAsJsonObject());
         raw.put(14778251L, com.google.gson.JsonParser.parseString(TRICKY_TOKEN).getAsJsonObject());

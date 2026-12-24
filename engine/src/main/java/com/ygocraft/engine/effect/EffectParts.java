@@ -796,7 +796,13 @@ public final class EffectParts {
         /** les attaquants concernés ne peuvent attaquer qu'un monstre {@link #LURE}, s'il y en a un (Terra Firma Gravity) */
         LURED,
         /** règle propre : la procédure bannit TOUS les monstres acceptés de son Terrain ET de son Cimetière (Evil Dragon Ananta) */
-        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD
+        PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD,
+        /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
+        UNIQUE_ON_FIELD,
+        /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
+        NO_SEARCH,
+        /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
+        OPPONENT_TAKES_NO_DAMAGE_FROM
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
