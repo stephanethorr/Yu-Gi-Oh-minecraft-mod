@@ -162,7 +162,7 @@ final class SpecialScriptsLot11 {
         // Gallis the Star Beast — You can reveal this card in your hand; send the top card of your Deck to the Graveyard, then,
         // if it was a monster, inflict damage to your opponent equal to its Level x 200 and Special Summon this card from your
         // hand, otherwise destroy this card.
-        r.register(SimpleScript.of(30915572L, EffectDefinition.builder("reveal", IGNITION).specialSummons()
+        r.register(SimpleScript.of(30915572L, EffectDefinition.builder("reveal", IGNITION).fromHand().specialSummons()
                 .inflictsDamage(DamageThreat.OPPONENT)
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && !ctx.state().player(ctx.controller()).deck().isEmpty()
                         && ctx.state().player(ctx.controller()).freeMonsterZone() >= 0 && ctx.canBeSpecialSummoned(ctx.source()))
