@@ -228,7 +228,7 @@ public final class ProtocolCodec {
         w.varInt(m.atkMin() + 1).varInt(m.atkMax() + 1).varInt(m.defMin() + 1).varInt(m.defMax() + 1)
                 .varLong(enumMask(m.frames())).varLong(enumMask(m.abilities())).varLong(levelMask(m.linkRatings()))
                 .varLong(levelMask(m.scales())).list(List.copyOf(m.sets()), WireWriter::string)
-                .list(List.copyOf(m.rarities()), WireWriter::string).varInt(m.minCopies());
+                .list(List.copyOf(m.rarities()), WireWriter::string).varInt(m.minCopies()).bool(m.inText());
     }
 
     static CollectionQuery.Filter readFilter(WireReader r) {
@@ -238,7 +238,7 @@ public final class ProtocolCodec {
                 new CollectionQuery.More(r.varInt() - 1, r.varInt() - 1, r.varInt() - 1, r.varInt() - 1,
                         enumSet(r.varLong(), com.ygocraft.engine.card.MonsterFrame.class),
                         enumSet(r.varLong(), com.ygocraft.engine.card.MonsterAbility.class), levels(r.varLong()), levels(r.varLong()),
-                        Set.copyOf(r.list(WireReader::string)), Set.copyOf(r.list(WireReader::string)), r.varInt()));
+                        Set.copyOf(r.list(WireReader::string)), Set.copyOf(r.list(WireReader::string)), r.varInt(), r.bool()));
     }
 
     /** Ensemble d'enum → masque de bits par ordinal (tous les enums concernés ont moins de 64 valeurs). */

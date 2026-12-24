@@ -78,11 +78,39 @@ class BotDecksAndRewardsTest {
                 var built = BotDecks.build(catalog, scripts, new SplittableRandom(seed), s -> true, l);
                 assertNotNull(built.theme(), l + " : pas de thème");
                 String[] t = built.theme().split(":");
+                if (t[0].equals("archetype")) continue;                       // vérifié par masterPlaysArchetypes
                 long monsters = built.deck().main().stream().map(catalog::get).filter(CardData::isMonster).count();
                 long themed = built.deck().main().stream().map(catalog::get).filter(CardData::isMonster)
                         .filter(c -> (t[0].equals("race") ? c.monster().race().name() : c.monster().attribute().name()).equals(t[1])).count();
                 assertTrue(themed >= monsters * 0.6, l + " " + built.theme() + " : " + themed + "/" + monsters + " monstres du thème");
             }
+    }
+
+    /** Le Maître joue de vrais archétypes, seulement avec les extensions débloquées et dans les limites de la banlist. */
+    @Test
+    void masterPlaysArchetypesWithinUnlockedSetsAndBanlist() {
+        InMemoryCardCatalog all = RealDuel.catalog();
+        var full = java.util.Set.of("LOB", "MRD", "MRL", "PSV", "LON", "LOD", "PGD", "MFC", "DCR", "IOC", "AST", "SOD");
+        var themes = new java.util.HashSet<String>();
+        var banlist = new com.ygocraft.core.rules.Banlist(java.util.Set.of(12580477L), java.util.Set.of(83764718L), java.util.Set.of());
+        var unlocked = new java.util.HashSet<Long>();
+        for (String s : full) all.printingsInSet(s).forEach(p -> unlocked.add(all.get(p.cardId()).id()));
+        for (long seed = 1; seed <= 40; seed++) {
+            var built = BotDecks.build(all, RealDuel.scripts(), new SplittableRandom(seed), s -> full.contains(s.code()),
+                    BotDifficulty.MASTER, banlist);
+            themes.add(built.theme());
+            assertEquals(40, built.deck().main().size());
+            assertTrue(unlocked.containsAll(built.deck().main()), built.theme() + " : carte non débloquée");
+            assertFalse(built.deck().main().contains(12580477L), "interdite");
+            assertTrue(built.deck().main().stream().filter(id -> id == 83764718L).count() <= 1, "limitée");
+            if (built.theme().startsWith("archetype:")) {
+                String name = built.theme().substring(10);
+                long members = built.deck().main().stream().map(all::get).filter(c -> c.name().contains(name)).count();
+                assertTrue(members >= 10, name + " : " + members + " cartes de l'archétype");
+            }
+        }
+        System.out.println("archétypes du Maître : " + themes);
+        assertTrue(themes.stream().filter(t -> t.startsWith("archetype:")).count() >= 2, themes.toString());
     }
 
     @Test

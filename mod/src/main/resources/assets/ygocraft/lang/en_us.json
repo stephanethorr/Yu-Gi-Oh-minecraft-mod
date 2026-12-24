@@ -1170,5 +1170,6 @@
   "ygocraft.select.rat_amount": "Cornered Rat: how many LP to pay?",
   "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
   "ygocraft.ui.action.activate.rat": "Pay LP",
-  "ygocraft.ui.action.activate.berserk": "Berserk"
+  "ygocraft.ui.action.activate.berserk": "Berserk",
+  "ygocraft.binder.sort.date": "Date"
 }

@@ -41,7 +41,7 @@ public final class CollectionQuery {
     public static final int MAX_SEARCH = 64;
     public static final int MAX_LEVEL = 13;
 
-    public enum SortKey { TYPE, NAME, LEVEL, ATK, DEF, COUNT }
+    public enum SortKey { TYPE, NAME, LEVEL, ATK, DEF, COUNT, DATE }
 
     /**
      * Critères de filtre et de tri. Ensembles vides = aucun filtre sur ce critère.
@@ -96,7 +96,7 @@ public final class CollectionQuery {
         public Filter withSort(SortKey key, boolean desc) { return new Filter(search, kinds, attributes, levels, races, spellTypes, trapTypes, key, desc, more); }
 
         /** Remet tous les critères à zéro en gardant la recherche et le tri. */
-        public Filter cleared() { return ALL.withSearch(search).withSort(sort, descending); }
+        public Filter cleared() { return ALL.withSearch(search).withSort(sort, descending).withMore(More.NONE.withInText(more.inText())); }
 
         public Filter withMore(More m) { return new Filter(search, kinds, attributes, levels, races, spellTypes, trapTypes, sort, descending, m); }
 
@@ -121,6 +121,15 @@ public final class CollectionQuery {
                 boolean ok = (c.isSpell() && spellTypes.contains(c.spellType())) || (c.isTrap() && trapTypes.contains(c.trapType()));
                 if (!ok) return false;
             }
+            if (nameMatches(c, catalog)) return true;
+            if (!more.inText()) return false;
+            String q = fold(search.trim());
+            if (catalog != null) for (String t : catalog.texts(c.id())) if (fold(t).contains(q)) return true;
+            return c.text() != null && fold(c.text()).contains(q);
+        }
+
+        /** La recherche est vide, ou trouve la carte par son nom (toutes langues) ou son numéro. */
+        public boolean nameMatches(CardData c, CardCatalog catalog) {
             String q = fold(search.trim());
             if (q.isEmpty() || Long.toString(c.id()).equals(q) || fold(c.name()).contains(q)) return true;
             if (catalog != null) for (String n : catalog.names(c.id())) if (fold(n).contains(q)) return true;
@@ -146,8 +155,9 @@ public final class CollectionQuery {
      * d'impression, et nombre minimal d'exemplaires possédés (doublons : 2 ou 3).
      */
     public record More(int atkMin, int atkMax, int defMin, int defMax, Set<MonsterFrame> frames, Set<MonsterAbility> abilities,
-                       Set<Integer> linkRatings, Set<Integer> scales, Set<String> sets, Set<String> rarities, int minCopies) {
-        public static final More NONE = new More(-1, -1, -1, -1, Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), 0);
+                       Set<Integer> linkRatings, Set<Integer> scales, Set<String> sets, Set<String> rarities, int minCopies,
+                       boolean inText) {
+        public static final More NONE = new More(-1, -1, -1, -1, Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), Set.of(), 0, false);
         public static final int MAX_STAT = 10_000, MAX_SETS = 64;
 
         public More {
@@ -174,15 +184,18 @@ public final class CollectionQuery {
             return Set.copyOf(s.stream().filter(x -> x != null && !x.isBlank() && x.length() <= 32).limit(MAX_SETS).toList());
         }
 
-        public More withAtk(int min, int max) { return new More(min, max, defMin, defMax, frames, abilities, linkRatings, scales, sets, rarities, minCopies); }
-        public More withDef(int min, int max) { return new More(atkMin, atkMax, min, max, frames, abilities, linkRatings, scales, sets, rarities, minCopies); }
-        public More withFrames(Set<MonsterFrame> f) { return new More(atkMin, atkMax, defMin, defMax, f, abilities, linkRatings, scales, sets, rarities, minCopies); }
-        public More withAbilities(Set<MonsterAbility> a) { return new More(atkMin, atkMax, defMin, defMax, frames, a, linkRatings, scales, sets, rarities, minCopies); }
-        public More withLinkRatings(Set<Integer> l) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, l, scales, sets, rarities, minCopies); }
-        public More withScales(Set<Integer> s) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, s, sets, rarities, minCopies); }
-        public More withSets(Set<String> s) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, s, rarities, minCopies); }
-        public More withRarities(Set<String> r) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, sets, r, minCopies); }
-        public More withMinCopies(int n) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, sets, rarities, n); }
+        public More withAtk(int min, int max) { return new More(min, max, defMin, defMax, frames, abilities, linkRatings, scales, sets, rarities, minCopies, inText); }
+        public More withDef(int min, int max) { return new More(atkMin, atkMax, min, max, frames, abilities, linkRatings, scales, sets, rarities, minCopies, inText); }
+        public More withFrames(Set<MonsterFrame> f) { return new More(atkMin, atkMax, defMin, defMax, f, abilities, linkRatings, scales, sets, rarities, minCopies, inText); }
+        public More withAbilities(Set<MonsterAbility> a) { return new More(atkMin, atkMax, defMin, defMax, frames, a, linkRatings, scales, sets, rarities, minCopies, inText); }
+        public More withLinkRatings(Set<Integer> l) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, l, scales, sets, rarities, minCopies, inText); }
+        public More withScales(Set<Integer> s) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, s, sets, rarities, minCopies, inText); }
+        public More withSets(Set<String> s) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, s, rarities, minCopies, inText); }
+        public More withRarities(Set<String> r) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, sets, r, minCopies, inText); }
+        public More withMinCopies(int n) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, sets, rarities, n, inText); }
+
+        /** Chercher aussi dans le texte de la carte (bouton « desc » du Classeur). */
+        public More withInText(boolean t) { return new More(atkMin, atkMax, defMin, defMax, frames, abilities, linkRatings, scales, sets, rarities, minCopies, t); }
 
         public int activeCriteria() {
             return (atkMin >= 0 || atkMax >= 0 ? 1 : 0) + (defMin >= 0 || defMax >= 0 ? 1 : 0) + (frames.isEmpty() ? 0 : 1)
@@ -256,7 +269,12 @@ public final class CollectionQuery {
             for (CardPrinting p : catalog.printings(c.get().art())) { sets.add(p.setCode()); rarities.add(p.rarity()); }
             if (filter.matches(c.get(), catalog, e.getValue())) matching.add(c.get());
         }
-        matching.sort(comparator(filter.sort(), filter.descending(), collection));
+        Comparator<CardData> order = comparator(filter.sort(), filter.descending(), collection, catalog);
+        if (filter.more().inText()) {                        // le mot dans le nom d'abord, puis seulement dans le texte
+            Set<CardData> byName = matching.stream().filter(c -> filter.nameMatches(c, catalog)).collect(java.util.stream.Collectors.toSet());
+            order = Comparator.<CardData>comparingInt(c -> byName.contains(c) ? 0 : 1).thenComparing(order);
+        }
+        matching.sort(order);
         int pageCount = Math.max(1, (matching.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         int p = Math.clamp(page, 0, pageCount - 1);
         List<Entry> entries = matching.subList(p * PAGE_SIZE, Math.min(matching.size(), (p + 1) * PAGE_SIZE)).stream()
@@ -266,7 +284,7 @@ public final class CollectionQuery {
                 Set.copyOf(attrs), Set.copyOf(races), Set.copyOf(levels), Set.copyOf(sets), Set.copyOf(rarities));
     }
 
-    static Comparator<CardData> comparator(SortKey key, boolean desc, Map<Long, Integer> collection) {
+    static Comparator<CardData> comparator(SortKey key, boolean desc, Map<Long, Integer> collection, CardCatalog catalog) {
         Comparator<CardData> byName = Comparator.comparing(CardData::name, String.CASE_INSENSITIVE_ORDER)
                 .thenComparingLong(CardData::art);
         Comparator<CardData> primary = switch (key) {
@@ -276,6 +294,7 @@ public final class CollectionQuery {
             case LEVEL -> Comparator.comparingInt(c -> c.monster().level());
             case ATK -> Comparator.comparingInt(c -> c.monster().atk());
             case DEF -> Comparator.comparingInt(c -> c.monster().def());
+            case DATE -> Comparator.comparing(c -> released(catalog, c));
         };
         if (desc) primary = primary.reversed();
         if (key == SortKey.LEVEL || key == SortKey.ATK || key == SortKey.DEF) {
@@ -286,6 +305,12 @@ public final class CollectionQuery {
                     .thenComparingInt(CollectionQuery::typeRank);
         }
         return primary.thenComparing(byName);
+    }
+
+    /** Première sortie de cette version de la carte (extensions et produits spéciaux). */
+    private static java.time.LocalDate released(CardCatalog catalog, CardData c) {
+        return catalog.printings(c.art()).stream().flatMap(p -> catalog.set(p.setCode()).stream()).map(x -> x.releaseDate())
+                .min(Comparator.naturalOrder()).orElse(java.time.LocalDate.MAX);
     }
 
     private static int typeRank(CardData c) { return c.isMonster() ? 0 : c.isSpell() ? 1 : 2; }

@@ -485,7 +485,10 @@ public final class MrlScripts {
         add(r, new SimpleScript(16762927L, List.of(EffectDefinition.builder("activate", CARD_ACTIVATION).build(),
                 EffectDefinition.builder("servant", EffectType.CONTINUOUS)
                         .attackTax(Filters.controlledByOpponent(), ctx -> !ctx.state().player(ctx.controller()).deck().isEmpty(),
-                                ctx -> ctx.sendToGraveyard(ctx.state().player(ctx.controller()).deck().getFirst())).build())));
+                                ctx -> {          // 2 exemplaires et 1 seule carte : le 2e n'a plus rien à envoyer
+                            var deck = ctx.state().player(ctx.controller()).deck();
+                            if (!deck.isEmpty()) ctx.sendToGraveyard(deck.getFirst());
+                        }).build())));
     }
 
     private static int megamorphDelta(EffectContext ctx) {

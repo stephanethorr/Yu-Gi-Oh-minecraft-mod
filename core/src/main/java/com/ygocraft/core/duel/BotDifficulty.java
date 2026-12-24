@@ -2,15 +2,16 @@ package com.ygocraft.core.duel;
 
 /**
  * Niveau de jeu des duellistes bots (étape 23b). Clé de traduction : {@code ygocraft.bot.difficulty.<nom en minuscules>}.
+ * Aucun niveau ne fait d'erreur grossière (combat perdant, effet contre soi, carte gaspillée) : la difficulté vient de la
+ * planification.
  * <ul>
- *   <li>{@link #BEGINNER} : joue au hasard (monstre, cibles, attaques), ne répond jamais, garde ses Pièges en main ;</li>
- *   <li>{@link #CONFIRMED} : le bot historique — meilleur monstre, attaques rentables, Pièges posés, répond si l'effet
- *       vise l'adversaire ;</li>
- *   <li>{@link #EXPERT} : se protège (pose en défense un monstre trop faible), meilleurs sacrifices et cibles (la plus
- *       grosse menace), attaques ordonnées (le plus petit attaquant suffisant), Pièges gardés pour les attaques et
- *       les invocations adverses, repasse en défense ses monstres exposés ;</li>
- *   <li>{@link #MASTER} : Expert + coup de grâce calculé (attaques directes d'abord quand elles suffisent), défausse
- *       raisonnée, Retournements opportuns, répond aux activations adverses avec ses Contre-Pièges.</li>
+ *   <li>{@link #BEGINNER} : attaques dans le désordre et parfois oubliées, Magies pas toujours vues, Pièges joués à la
+ *       première occasion ;</li>
+ *   <li>{@link #CONFIRMED} : toutes les attaques rentables, la plus grosse cible d'abord ;</li>
+ *   <li>{@link #EXPERT} : plus petit attaquant suffisant, sonde les monstres Posés, cache ses petits monstres au premier
+ *       tour, garde Pièges et destructions de masse pour les vraies menaces, Retournements ;</li>
+ *   <li>{@link #MASTER} : Expert, sonde plus hardiment, échange à égalité contre les grosses menaces, Contre-Pièges
+ *       d'abord, deck d'archétype.</li>
  * </ul>
  * Aucun niveau ne « triche » : les cartes face verso adverses sont estimées (1500), jamais lues.
  */

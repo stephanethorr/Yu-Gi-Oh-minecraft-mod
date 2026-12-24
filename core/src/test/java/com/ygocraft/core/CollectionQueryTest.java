@@ -25,6 +25,32 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CollectionQueryTest {
 
+    /** Tri par date de sortie, et « desc » : le nom d'abord, puis les cartes dont seul le texte contient le mot. */
+    @Test
+    void sortsByReleaseDateAndSearchesTheText() {
+        InMemoryCardCatalog all = RealDuel.catalog();
+        Map<Long, Integer> owned = new HashMap<>();
+        for (String set : List.of("LOB", "MRD")) all.printingsInSet(set).forEach(p -> owned.put(p.cardId(), 1));
+
+        for (boolean newestFirst : new boolean[]{false, true}) {
+            var dates = cards(owned, all, CollectionQuery.Filter.ALL.withSort(CollectionQuery.SortKey.DATE, newestFirst)).stream()
+                    .map(c -> all.printings(c.art()).stream().map(p -> all.set(p.setCode()).orElseThrow().releaseDate())
+                            .min(java.util.Comparator.naturalOrder()).orElseThrow()).toList();
+            var sorted = new java.util.ArrayList<>(dates);
+            sorted.sort(newestFirst ? java.util.Comparator.reverseOrder() : java.util.Comparator.naturalOrder());
+            assertEquals(sorted, dates);
+            assertTrue(dates.stream().distinct().count() > 1);
+        }
+
+        CollectionQuery.Filter name = CollectionQuery.Filter.ALL.withSearch("dragon");
+        CollectionQuery.Filter text = name.withMore(CollectionQuery.More.NONE.withInText(true));
+        int byName = CollectionQuery.query(owned, all, name, 0).matching();
+        var found = cards(owned, all, text);
+        assertTrue(found.size() > byName, "le texte ajoute des cartes");
+        for (int i = 0; i < found.size(); i++)
+            assertEquals(i < byName, text.nameMatches(found.get(i), all), "les noms d'abord : " + found.get(i).name());
+    }
+
     @Test
     void filtersSortsAndPaginatesTheRealSet() throws Exception {
         InMemoryCardCatalog lob = LobDataAndBotTest.loadLob();
@@ -90,7 +116,7 @@ class CollectionQueryTest {
         // le filtre complet survit au protocole
         CollectionQuery.Filter full = none.withSearch("x").withMore(new CollectionQuery.More(100, 2000, 0, 3000,
                 Set.of(MonsterFrame.EFFECT, MonsterFrame.LINK), Set.of(MonsterAbility.TUNER), Set.of(1, 8), Set.of(0, 13),
-                Set.of("LOB"), Set.of("rare"), 2));
+                Set.of("LOB"), Set.of("rare"), 2, true));
         var req = new Message.CollectionRequest(1, full);
         assertEquals(req, ProtocolCodec.decodeFromClient(ProtocolCodec.encode(req)));
         assertEquals(1, none.withMore(m.withAtk(100, -1)).activeCriteria());

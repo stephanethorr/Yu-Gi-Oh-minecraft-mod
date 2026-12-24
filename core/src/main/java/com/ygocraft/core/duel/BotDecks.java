@@ -3,6 +3,7 @@ package com.ygocraft.core.duel;
 import com.ygocraft.core.catalog.CardCatalog;
 import com.ygocraft.core.catalog.CardPrinting;
 import com.ygocraft.core.catalog.CardSetInfo;
+import com.ygocraft.core.rules.Banlist;
 import com.ygocraft.engine.DuelDeck;
 import com.ygocraft.engine.card.CardData;
 import com.ygocraft.engine.effect.CardScriptRegistry;
@@ -37,24 +38,30 @@ public final class BotDecks {
     static final List<Long> STAPLES = List.of(12580477L, 53129443L, 83764718L, 55144522L, 44095762L, 4206964L,
             66788016L, 4031928L, 72302403L, 19613556L, 70368879L);
 
-    /** Thème d'un deck : un Attribut ou un Type de monstre (nom de l'énumération). */
+    /** Thème d'un deck : un archétype, un Attribut ou un Type de monstre (« archetype:Harpie », « race:DRAGON »). */
     public record Built(DuelDeck deck, String theme) {}
 
     public static Built build(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
                               Predicate<CardSetInfo> setFilter, BotDifficulty level) {
-        return build(catalog, scripts, rng, setFilter, level, java.util.Set.of());
+        return build(catalog, scripts, rng, setFilter, level, Banlist.NONE);
     }
 
-    /** @param banned cartes interdites sur le serveur : absentes du deck */
+    /** @param banlist banlist du serveur : interdites absentes, limitées en 1 exemplaire, semi-limitées en 2 */
     public static Built build(CardCatalog catalog, CardScriptRegistry scripts, RandomGenerator rng,
-                              Predicate<CardSetInfo> setFilter, BotDifficulty level, java.util.Set<Long> banned) {
+                              Predicate<CardSetInfo> setFilter, BotDifficulty level, Banlist banlist) {
         List<CardData> all = pool(catalog, scripts, setFilter);
-        List<CardData> legal = all.stream().filter(c -> !banned.contains(c.id())).toList();
+        List<CardData> legal = all.stream().filter(c -> banlist.maxCopies(c.id(), 3) > 0).toList();
         List<CardData> pool = legal.size() >= 14 ? legal : all;
+        // shortcut: banlist qui ne laisse presque rien = ignorée, plutôt que de planter
+        Banlist applied = pool == legal ? banlist : Banlist.NONE;
         return switch (level) {
-            case BEGINNER -> new Built(weak(pool, rng), null);
-            case CONFIRMED -> new Built(TestDecks.random(catalog, scripts, rng, setFilter, banned), null);
-            case EXPERT, MASTER -> themed(pool, rng, level == BotDifficulty.MASTER);
+            case BEGINNER -> new Built(weak(pool, rng, applied), null);
+            case CONFIRMED -> new Built(TestDecks.random(catalog, scripts, rng, setFilter, banlist), null);
+            case EXPERT -> themed(pool, rng, false, applied);
+            case MASTER -> {
+                Built a = archetype(pool, rng, applied);
+                yield a != null ? a : themed(pool, rng, true, applied);        // aucun archétype débloqué : thème construit
+            }
         };
     }
 
@@ -76,18 +83,53 @@ public final class BotDecks {
     }
 
     /** Débutant : surtout des petits monstres, peu de Magies/Pièges. */
-    private static DuelDeck weak(List<CardData> pool, RandomGenerator rng) {
+    private static DuelDeck weak(List<CardData> pool, RandomGenerator rng, Banlist banlist) {
         List<CardData> small = pool.stream().filter(c -> mainMonster(c) && c.monster().level() <= 4 && c.monster().atk() <= 1500).toList();
         List<CardData> other = pool.stream().filter(c -> !c.isMonster()).toList();
         if (small.size() < 12) small = pool.stream().filter(BotDecks::mainMonster).toList();
-        Fill f = new Fill();
+        Fill f = new Fill(banlist);
         f.random(other, 6, rng);
         f.random(small, 40, rng);
         return f.deck(pool, rng);
     }
 
+    /** Archétypes (mot du nom des cartes) que les Maîtres savent monter ; d'autres s'ajoutent ici. */
+    static final List<String> ARCHETYPES = List.of("Amazoness", "Harpie", "Gravekeeper's", "Elemental HERO", "Destiny HERO",
+            "Dark World", "Lightsworn", "Ancient Gear", "Six Samurai", "Gladiator Beast", "Volcanic", "Archfiend", "Cyber",
+            "Morphtronic", "Cloudian", "Crystal Beast");
+
+    /** Monstres différents de l'archétype qu'il faut avoir débloqués pour le jouer. */
+    private static final int MIN_MEMBERS = 7;
+
+    /** Cette carte fait partie de l'archétype (son nom) ou le sert (son texte le cite). */
+    static boolean belongs(CardData c, String archetype) {
+        return c.name().contains(archetype) || c.text() != null && c.text().contains("\"" + archetype);
+    }
+
+    /**
+     * Maître : un deck d'archétype au hasard parmi ceux que les extensions débloquées permettent : les monstres du nom
+     * (petits en 3 exemplaires, gros en 1), leurs Magies / Pièges, les incontournables, puis de quoi tenir le Terrain.
+     * Null s'il n'y en a aucun.
+     */
+    private static Built archetype(List<CardData> pool, RandomGenerator rng, Banlist banlist) {
+        List<String> ready = ARCHETYPES.stream().filter(a -> pool.stream()
+                .filter(c -> mainMonster(c) && c.name().contains(a)).count() >= MIN_MEMBERS).toList();
+        if (ready.isEmpty()) return null;
+        String name = ready.get(rng.nextInt(ready.size()));
+        Comparator<CardData> byAtk = Comparator.comparingInt((CardData c) -> c.monster().atk()).reversed();
+        List<CardData> mine = pool.stream().filter(c -> mainMonster(c) && c.name().contains(name)).sorted(byAtk).toList();
+        Fill f = new Fill(banlist);
+        f.best(mine.stream().filter(c -> c.monster().level() >= 5).toList(), 4, 1);
+        f.best(mine.stream().filter(c -> c.monster().level() <= 4).toList(), 22, 3);
+        for (CardData c : pool) if (!c.isMonster() && belongs(c, name)) for (int k = 0; k < 2 && f.size() < 30; k++) f.add(c, 2);
+        for (long id : STAPLES) pool.stream().filter(c -> c.id() == id && f.size() < 36).findFirst().ifPresent(c -> f.add(c, 1));
+        f.best(pool.stream().filter(c -> mainMonster(c) && c.monster().level() <= 4).sorted(byAtk).toList(), 34, 2);
+        f.random(pool.stream().filter(c -> !c.isMonster()).toList(), 40, rng);
+        return new Built(f.deck(pool, rng), "archetype:" + name);
+    }
+
     /** Expert / Maître : un thème (Attribut ou Type) assez fourni, ses meilleurs monstres. */
-    private static Built themed(List<CardData> pool, RandomGenerator rng, boolean master) {
+    private static Built themed(List<CardData> pool, RandomGenerator rng, boolean master, Banlist banlist) {
         Map<String, List<CardData>> themes = new LinkedHashMap<>();
         for (CardData c : pool) {
             if (!mainMonster(c) || c.monster().level() > 8) continue;
@@ -102,7 +144,7 @@ public final class BotDecks {
         List<CardData> low = mine.stream().filter(c -> c.monster().level() <= 4).sorted(byAtk).toList();
         List<CardData> high = mine.stream().filter(c -> c.monster().level() >= 5).sorted(byAtk).toList();
         List<CardData> spells = pool.stream().filter(c -> !c.isMonster()).toList();
-        Fill f = new Fill();
+        Fill f = new Fill(banlist);
         if (master) {
             for (long id : STAPLES) pool.stream().filter(c -> c.id() == id).findFirst().ifPresent(c -> f.add(c, 1));
             f.best(high, 4, 2);
@@ -123,11 +165,14 @@ public final class BotDecks {
     private static final class Fill {
         final List<Long> main = new ArrayList<>();
         final Map<Long, Integer> copies = new HashMap<>();
+        final Banlist banlist;
+
+        Fill(Banlist banlist) { this.banlist = banlist; }
 
         int size() { return main.size(); }
 
         boolean add(CardData c, int max) {
-            if (main.size() >= 40 || copies.getOrDefault(c.id(), 0) >= Math.min(3, max)) return false;
+            if (main.size() >= 40 || copies.getOrDefault(c.id(), 0) >= Math.min(banlist.maxCopies(c.id(), 3), max)) return false;
             copies.merge(c.id(), 1, Integer::sum);
             main.add(c.id());
             return true;

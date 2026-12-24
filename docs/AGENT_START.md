@@ -197,6 +197,8 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
   avant/après un déplacement ne marche pas ; relire `state().card(uid)` ou comparer les noms.
 - Un effet « Activate 1 of these effects » sur un DÉCLENCHEUR : une définition par option, clés `groupe#nom` (le moteur retire les autres).
 
+- Cloud : `export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:$PATH` avant `tools/local-test.sh` (le JDK par défaut est le 21). `YGO_OUT=<autre dossier>` permet un test ciblé pendant que la suite complète tourne.
+
 ## 8. Fusion de branches et tests 
 
 - Windows : ni `gradlew` ni Python. Suite complète = `tools/local-test.sh --parallel` (~6 min sur 4 cœurs, en arrière-plan ; une JVM par classe,
