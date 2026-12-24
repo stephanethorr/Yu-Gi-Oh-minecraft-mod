@@ -315,6 +315,7 @@ public final class ClientCardData {
         token(73915052L, "Sheep Token", "Jeton Mouton", "EARTH", "beast", 1, 0, 0);
         token(48115278L, "Block Token", "Jeton Bloc", "EARTH", "rock", 4, 1000, 1500);
         token(56597273L, "Cloudian Token", "Jeton Nubien", "WATER", "fairy", 1, 0, 0);
+        token(44330099L, "Emissary of Darkness Token", "Jeton Émissaire des Ténèbres", "LIGHT", "fairy", 7, 0, 0);
         token(28355719L, "Double Dude Token", "Jeton Double Mec", "DARK", "warrior", 4, 1000, 1000);
         token(68815402L, "Wild Fire Token", "Jeton Feu Sauvage", "FIRE", "pyro", 3, 1000, 1000);
         token(16946850L, "Synthetic Seraphim Token", "Jeton Séraphin Synthétique", "LIGHT", "fairy", 1, 300, 300);

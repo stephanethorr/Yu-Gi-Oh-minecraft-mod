@@ -47,7 +47,7 @@ final class TdgsScriptsB {
                         boolean milled = events.stream().anyMatch(e -> e instanceof DuelEvent.SentByEffect m && m.from() == ZoneType.DECK
                                 && ctx.state().card(m.uid()).owner == ctx.controller());
                         boolean bySworn = events.stream().anyMatch(e -> e instanceof DuelEvent.ChainLinkResolved l
-                                && Filters.isArchetype(ctx.state().card(l.uid()), "Lightsworn"));
+                                && ctx.state().card(l.uid()) != null && Filters.isArchetype(ctx.state().card(l.uid()), "Lightsworn"));
                         if (milled && bySworn) ctx.setCardCounter(ctx.source(), MILLED, ctx.state().turnNumber());
                     }
                 }),
