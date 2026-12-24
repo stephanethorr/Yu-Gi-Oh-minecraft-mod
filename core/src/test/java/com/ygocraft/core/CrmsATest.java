@@ -526,6 +526,45 @@ class CrmsATest {
     }
 
     @Test
+    void assaultCounterNegatesAMonsterEffectAndATrap() {
+        RealDuel d = turn(2);
+        d.monster("Red Dragon Archfiend/Assault Mode", 0);
+        CardInstance counter = d.setCard("Assault Counter", 0), second = d.setCard("Assault Counter", 0);
+        CardInstance fighter = d.monster("Dark Strike Fighter", 1), fodder = d.monster("Beaver Warrior", 1);
+        d.activate(1, fighter);
+        pick(d, fodder);
+        d.activate(0, counter);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, fighter));
+        assertEquals(8000, d.lp(0));
+        CardInstance jar = d.setCard("Jar of Greed", 1);
+        int hand = d.handSize(1);
+        d.activate(1, jar);
+        d.activate(0, second);
+        d.settle();
+        assertEquals(hand, d.handSize(1));
+    }
+
+    @Test
+    void assaultArmorRefusesNonWarriors() {
+        RealDuel d = turn(3);
+        CardInstance armor = d.hand("Assault Armor", 0);
+        d.monster("Gemini Elf", 0);
+        assertFalse(d.canUse(0, armor));
+    }
+
+    @Test
+    void darkStrikeFighterOnlyInMainPhaseOne() {
+        RealDuel d = turn(3);
+        CardInstance fighter = d.monster("Dark Strike Fighter", 0);
+        d.toBattle(3);
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        assertEquals(Phase.MAIN2, d.e.state().phase());
+        assertFalse(d.canUse(0, fighter));
+    }
+
+    @Test
     void randomDuelsWithTheseCardsNeverBreakTheEngine() {
         String[] cards = {AMA, "Stardust Dragon/Assault Mode", "Red Dragon Archfiend/Assault Mode", "Doomkaiser Dragon/Assault Mode",
                 "Hyper Psychic Blaster/Assault Mode", "Arcanite Magician/Assault Mode", "Colossal Fighter/Assault Mode", "Colossal Fighter",

@@ -219,6 +219,16 @@ class RgbtATest {
     }
 
     @Test
+    void lightEndDragonDoesNotTriggerOnADirectAttack() {
+        RealDuel d = turn(3);
+        CardInstance light = d.monster("Light End Dragon", 0);
+        attack(d, light, null);
+        d.settle();
+        assertEquals(2600, d.atk(light));
+        assertEquals(8000 - 2600, d.lp(1));
+    }
+
+    @Test
     void randomDuelsWithTheseCardsNeverBreakTheEngine() {
         String[] cards = {"Stardust Dragon/Assault Mode", "Trident Dragion", "Magna Drago", "Blue-Eyes White Dragon", "Sea Dragon Lord Gishilnodon",
                 "Exploder Dragonwing", "Dark End Dragon", "Light End Dragon", "Chaos-End Master", "Sphere of Chaos", "Junk Synchron",
