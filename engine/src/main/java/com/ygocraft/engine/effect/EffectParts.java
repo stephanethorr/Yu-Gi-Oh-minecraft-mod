@@ -877,7 +877,13 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** chaque joueur ne peut Invoquer Spécialement qu'une fois par tour, des monstres simultanés comptant pour une fois (Scary Moth) ; filtre non utilisé */
+        SPECIAL_SUMMON_ONCE_PER_TURN,
+        /** chaque tour, le premier monstre concerné qui serait détruit au combat ne l'est pas, une seule fois par carte source (Spiritual Forest) */
+        ONE_BATTLE_SHIELD_PER_TURN,
+        /** le monstre concerné (face recto) est aussi d'Attribut VENT (Dark Simorgh) */
+        ALSO_WIND
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

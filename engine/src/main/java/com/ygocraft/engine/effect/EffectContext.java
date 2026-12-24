@@ -1212,4 +1212,11 @@ public interface EffectContext {
 
     /** Ce maillon est un effet déclenché par une Invocation Spéciale (Swallow Flip). */
     boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Jusqu'à la fin du tour, {@code c} peut activer 1 (et un seul) des effets activés de la carte {@code cardId} (Majestic Star). */
+    void borrowActivatedEffects(CardInstance c, long cardId);
+    /** {@code c} a quitté une Zone Monstre pendant la résolution d'un effet de carte (et n'a pas bougé depuis). */
+    boolean leftFieldByEffect(CardInstance c);
+    /** Annule l'Invocation de {@code monster} et le bannit au lieu de le détruire (Bending Destiny). */
+    void negateSummonAndBanish(CardInstance monster);
 }
