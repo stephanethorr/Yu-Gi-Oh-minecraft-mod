@@ -1178,7 +1178,12 @@ public final class DuelEngine {
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
         boolean all = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD);   // Ananta
         boolean fromHand = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_HAND);
-        List<CardInstance> options = !proc.sends() && noBanishing() ? List.of() : fromHand ? state.player(player).hand().stream().filter(c -> c != m && proc.banishFilter().test(ctx, c)).toList() : all ? java.util.stream.Stream.concat(state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)),
+        boolean anywhere = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD);   // Barbaros Ür
+        List<CardInstance> options = !proc.sends() && noBanishing() ? List.of() : anywhere ? java.util.stream.Stream.concat(
+                        java.util.stream.Stream.concat(state.player(player).hand().stream(), state.player(player).monsters().stream())
+                                .filter(c -> c != m && proc.banishFilter().test(ctx, c)),
+                        ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
+                : fromHand ? state.player(player).hand().stream().filter(c -> c != m && proc.banishFilter().test(ctx, c)).toList() : all ? java.util.stream.Stream.concat(state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
                 : fromField ? state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
                 : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
@@ -4309,6 +4314,8 @@ public final class DuelEngine {
     private void turnFaceDown(CardInstance c) {
         tempMods.removeIf(m -> m[0] == c);
         tempRaces.remove(c.uid);
+        finalAtk.remove(c.uid);
+        finalDef.remove(c.uid);
         for (int[] eq : equipBonus.values()) if (eq[0] == c.uid) { eq[1] = 0; eq[2] = 0; }
         c.clearStatModifiers();
     }
@@ -4701,7 +4708,7 @@ public final class DuelEngine {
 
     private FinalStat finalStat(CardInstance c, boolean atk) {
         FinalStat f = (atk ? finalAtk : finalDef).get(c.uid);
-        return f != null && f.incarnation() == c.incarnation() && f.turn() == state.turnNumber()
+        return f != null && f.incarnation() == c.incarnation() && (f.turn() < 0 || f.turn() == state.turnNumber())
                 && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() ? f : null;
     }
 
@@ -4720,12 +4727,14 @@ public final class DuelEngine {
         return sum;
     }
 
-    private void setFinal(CardInstance c, int value, boolean atk) {
+    private void setFinal(CardInstance c, int value, boolean atk) { setFinal(c, value, atk, state.turnNumber()); }
+
+    private void setFinal(CardInstance c, int value, boolean atk, int turn) {
         Set<Object> mods = new HashSet<>(tempMods);
         mods.addAll(equipBonus.values());
         Set<List<Integer>> sources = new HashSet<>();
         for (CardInstance s : state.allCards()) if (s.zone().isOnField() && s.isFaceUp()) sources.add(List.of(s.uid, s.incarnation()));
-        (atk ? finalAtk : finalDef).put(c.uid, new FinalStat(c.incarnation(), state.turnNumber(), value,
+        (atk ? finalAtk : finalDef).put(c.uid, new FinalStat(c.incarnation(), turn, value,
                 (atk ? c.atkModifier() : c.defModifier()) - datedMods(c, atk, null), mods, sources));
     }
 
@@ -6754,6 +6763,12 @@ public final class DuelEngine {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
             silentMutation = true;
             setFinal(c, value, true);
+        }
+
+        @Override public void setFinalAtk(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            setFinal(c, value, true, -1);
         }
 
         @Override public void setFinalDefThisTurn(CardInstance c, int value) {

@@ -885,7 +885,9 @@ public final class EffectParts {
         /** activer une Magie concernée coûte 500 LP (Clear World, VENT) */
         SPELL_ACTIVATION_COSTS_500,
         /** détruit au combat : un monstre concerné peut être Sacrifié à la place, l'adversaire perd la moitié de ses LP (Cusillu) */
-        TRIBUTE_INSTEAD_IN_BATTLE
+        TRIBUTE_INSTEAD_IN_BATTLE,
+        /** procédure « … by banishing … from your hand, field, and/or Graveyard » (Beast Machine King Barbaros Ür) */
+        PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
