@@ -67,6 +67,7 @@ final class CrmsScriptsD {
     static void register(CardScriptRegistry r) {
         // Lifeforce Harmonizer — défaussé : annule et détruit un effet adverse qui inflige des dommages.
         add(r, 76214441L, on("harmonize", QUICK).fromHand().allowedInDamageStep()
+                .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER).destroysSpellTraps(ctx -> true)
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent()
                         && (ctx.wouldInflictDamage(ctx.respondingTo(), 0) || ctx.wouldInflictDamage(ctx.respondingTo(), 1)))

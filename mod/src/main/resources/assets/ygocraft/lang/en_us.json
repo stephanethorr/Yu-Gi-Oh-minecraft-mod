@@ -1210,5 +1210,9 @@
   "ygocraft.ui.action.activate.level": "Copy Level",
   "ygocraft.ui.action.activate.block": "Block",
   "ygocraft.ui.action.activate.grave_boost": "Banish: +800",
-  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s"
+  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s",
+  "ygocraft.select.send": "Choose the card to send to the Graveyard",
+  "ygocraft.ui.action.activate.load": "Send monster",
+  "ygocraft.ui.action.activate.vanish": "Banish hand",
+  "ygocraft.ui.action.activate.vent": "Empty hand"
 }

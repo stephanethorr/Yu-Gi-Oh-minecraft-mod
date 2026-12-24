@@ -924,7 +924,9 @@ public final class EffectParts {
         /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
         IGNORES_CLEAR_WORLD,
         /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
-        NO_SYNCHRO_SUMMONS
+        NO_SYNCHRO_SUMMONS,
+        /** les dommages d'effet que son contrôleur subirait deviennent 1 Compteur sur ce monstre (Black-Winged Dragon) */
+        EFFECT_DAMAGE_BECOMES_COUNTER
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
