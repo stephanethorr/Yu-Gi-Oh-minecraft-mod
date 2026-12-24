@@ -54,6 +54,11 @@ public final class ClientCardData {
         });
     }
 
+    /** Advance Force : un monstre de Niveau 5+ compte pour 2 quand on Invoque un Niveau 7+ (le serveur le revérifie). */
+    public static synchronized boolean doublesHighTributes(long id) {
+        return englishText(id).contains("You can Tribute 1 Level 5 or higher monster to Tribute Summon");
+    }
+
     /** Monstre « Cannot be Normal Summoned/Set » (d'après le texte anglais) : affichage des bons boutons seulement. */
     public static synchronized boolean cannotNormalSummon(long id) {
         String en = englishText(id);
@@ -101,7 +106,8 @@ public final class ClientCardData {
 
     /** Ulevo, Meteo the Matchless, Xexex, Eternia : Invoqués seulement avec 3 Sacrifices, jamais Posés (le serveur le revérifie). */
     public static synchronized boolean mustTributeThree(long id) {
-        return englishText(id).contains("must be Tribute Summoned by offering 3") || englishText(id).contains("must be Tribute Summoned by Tributing 3");
+        return englishText(id).contains("must be Tribute Summoned by offering 3") || englishText(id).contains("must be Tribute Summoned by Tributing 3")
+                || englishText(id).contains("Requires 3 Tributes to Normal Summon");                                       // Obelisk
     }
 
     /** Attribut des monstres pour lesquels cette carte vaut 2 Sacrifices (Double Coston, Whirlwind Prodigy…), ou null (le serveur le revérifie). */
@@ -113,7 +119,8 @@ public final class ClientCardData {
     /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */
     public static synchronized boolean mayTributeOne(long id) {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute")
-                || englishText(id).contains("can be Normal Summoned with 1 Tribute");                                          // Gangi'el
+                || englishText(id).contains("can be Normal Summoned with 1 Tribute")                                           // Gangi'el
+                || englishText(id).contains("Tribute Summon this card by Tributing 1 monster");                                // The Tyrant Neptune
     }
 
     /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
@@ -155,6 +162,7 @@ public final class ClientCardData {
                 || graveProcedure(id)
                 || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
                 || en.contains("Special Summon this card from your hand by removing from play")   // Izanagi
+                || en.contains("Special Summon this card from your hand by returning")            // Mist Condor
                 || en.contains("Normal Summoned a monster this turn, you can Special Summon this card")   // Turbo Booster
                 || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
@@ -168,7 +176,8 @@ public final class ClientCardData {
     }
 
     /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
-    public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters"); }
+    public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters")
+            || englishText(id).contains("from your hand by returning 1 face-up"); }                    // Mist Condor
 
     /** Toy Magician : peut être Posé depuis la main comme une Magie. */
     public static synchronized boolean settableAsSpell(long id) { return englishText(id).contains("to your Spell & Trap Zone as a Spell"); }
@@ -379,6 +388,7 @@ public final class ClientCardData {
         token(56051649L, "Spider Token", "Jeton Araignée", "EARTH", "insect", 1, 100, 100);
         token(82324106L, "Soul Token", "Jeton Âme", "DARK", "fiend", 1, 0, 0);
         token(35268888L, "Ghost Token", "Jeton Fantôme", "DARK", "fiend", 1, 0, 0);
+        token(66661679L, "Ice Coffin Token", "Jeton Cercueil de Glace", "WATER", "aqua", 1, 1000, 0);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */

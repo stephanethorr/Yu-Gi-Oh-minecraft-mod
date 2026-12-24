@@ -926,7 +926,25 @@ public final class EffectParts {
         /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
         NO_SYNCHRO_SUMMONS,
         /** les dommages d'effet que son contrôleur subirait deviennent 1 Compteur sur ce monstre (Black-Winged Dragon) */
-        EFFECT_DAMAGE_BECOMES_COUNTER
+        EFFECT_DAMAGE_BECOMES_COUNTER,
+        /** les monstres concernés ne peuvent pas être ciblés par des effets de monstre (Ritual Cage) */
+        CANNOT_BE_TARGETED_BY_MONSTERS,
+        /** les monstres concernés ne peuvent pas être détruits par des effets de monstre (Ritual Cage) */
+        CANNOT_BE_DESTROYED_BY_MONSTERS,
+        /** les monstres détruits au combat PAR un monstre concerné vont au-dessus du Deck de leur propriétaire (Ritual of Destruction) */
+        BATTLE_VICTIMS_TO_DECK_TOP,
+        /** un monstre Sacrifié accepté par le filtre compte pour 2 quand on Invoque un Niveau 7 ou plus (Advance Force) */
+        DOUBLE_TRIBUTE_FOR_HIGH,
+        /** règle de la carte : pas d'Invocation Spéciale depuis la main (The Big Saturn) */
+        CANNOT_BE_SPECIAL_SUMMONED_FROM_HAND,
+        /** règle de la carte : la procédure « by banishing … from your Deck » (Malefic Blue-Eyes White Dragon) */
+        PROCEDURE_BANISHES_FROM_DECK,
+        /** règle de la carte : la procédure RENVOIE ses matériels en main (Mist Condor) ; compteur « returned » = 1 */
+        PROCEDURE_RETURNS_TO_HAND,
+        /** règle du Monstre Rituel : Invocable par Rituel seulement par une carte acceptée par le filtre (Garlandolf) */
+        RITUAL_ONLY_BY,
+        /** règle de la carte : à son Invocation Normale, aucune carte ni effet ne peut être activé (Obelisk) */
+        NO_ACTIVATION_ON_NORMAL_SUMMON
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

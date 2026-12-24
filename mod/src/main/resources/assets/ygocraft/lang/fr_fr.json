@@ -1214,5 +1214,8 @@
   "ygocraft.select.send": "Choisissez la carte à envoyer au Cimetière",
   "ygocraft.ui.action.activate.load": "Envoyer Monstre",
   "ygocraft.ui.action.activate.vanish": "Bannir la main",
-  "ygocraft.ui.action.activate.vent": "Vider la main"
+  "ygocraft.ui.action.activate.vent": "Vider la main",
+  "ygocraft.select.discard_one": "Choisissez 1 carte de votre main à défausser",
+  "ygocraft.select.reveal_ice_barriers": "Révélez 3 monstres Barrière de Glace de noms différents",
+  "ygocraft.ui.action.activate.grave_ruin": "Ruine (Cim.)"
 }

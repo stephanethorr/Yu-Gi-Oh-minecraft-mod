@@ -1118,6 +1118,10 @@ public final class DuelScreen extends Screen {
         CardInfo summoned = card == null || card.hidden() ? null : info(card.cardId());
         if (min == 2 && summoned != null && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && c.faceUp()
                 && summoned.attribute().equalsIgnoreCase(ClientCardData.doubleTributeFor(c.cardId())))) min = 1;   // Double Coston
+        if (min == 2 && summoned != null && summoned.level() >= 7                                              // Advance Force
+                && duel.view().cards().stream().anyMatch(c -> c.zone() == ZoneType.SPELL_TRAP_ZONE && c.controller() == duel.bottomPlayer()
+                && c.faceUp() && ClientCardData.doublesHighTributes(c.cardId()))
+                && mine.stream().map(duel::card).anyMatch(c -> !c.hidden() && info(c.cardId()) != null && currentLevel(c, info(c.cardId())) >= 5)) min = 1;
         beginPick(mine, min, maxTributes(card, tributes), chosen -> send(set ? new Action.SetMonster(handUid, chosen, zone)
                 : new Action.NormalSummon(handUid, chosen, zone)), Mode.TRIBUTES);
     }

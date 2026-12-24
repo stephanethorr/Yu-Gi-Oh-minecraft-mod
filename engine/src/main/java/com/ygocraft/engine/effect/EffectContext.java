@@ -401,6 +401,8 @@ public interface EffectContext {
      * dont le total des Niveaux doit être au moins (ou exactement, si {@code exactLevels}) son Niveau.
      */
     /** {@code tribute} peut-il payer seul tout le Rituel de {@code ritual} (Ritual Raven) ? */
+    /** Le Monstre Rituel accepte-t-il d'être Invoqué par la carte source (« only … with "Ritual of Destruction" ») ? */
+    boolean ritualAllowed(CardInstance ritual);
     boolean ritualAlone(CardInstance tribute, CardInstance ritual);
     boolean ritualSummon(CardInstance ritual, List<CardInstance> tributes, boolean exactLevels);
 
@@ -1221,6 +1223,10 @@ public interface EffectContext {
     /** Bannit ce monstre ; il revient face recto en Attaque à la prochaine Standby Phase de {@code player} (Future Visions). */
     void banishUntilStandbyInAttack(CardInstance c, int player);
     /** Jusqu'à la fin du tour, {@code c} peut activer 1 (et un seul) des effets activés de la carte {@code cardId} (Majestic Star). */
+    /** Comme {@link #gainEffectsThisTurn}, tant que le monstre reste sur le Terrain (The Tyrant Neptune, Djinn). */
+    void gainEffectsWhileOnField(CardInstance c, long cardId);
+    /** Le monstre face recto porte ce nom tant qu'il reste sur le Terrain (The Tyrant Neptune). */
+    void rename(CardInstance c, String name);
     void borrowActivatedEffects(CardInstance c, long cardId);
     /** {@code c} a quitté une Zone Monstre pendant la résolution d'un effet de carte (et n'a pas bougé depuis). */
     boolean leftFieldByEffect(CardInstance c);
