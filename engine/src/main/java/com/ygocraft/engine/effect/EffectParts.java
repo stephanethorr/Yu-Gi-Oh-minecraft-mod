@@ -308,6 +308,8 @@ public final class EffectParts {
         BANISH_INSTEAD_OF_HAND,
         /** les monstres à Compteur A, sauf « Alien Mars », ont leurs effets annulés */
         NEGATE_A_COUNTER_MONSTERS,
+        /** tant que l'adversaire a un monstre face recto, l'attaquant concerné ne peut attaquer que celui de plus haute ATK */
+        ONLY_ATTACKS_HIGHEST_ATK,
         /** les monstres concernés ne peuvent pas déclarer d'attaque (ex. Swords of Revealing Light) */
         CANNOT_ATTACK,
         /** les monstres concernés passent en position de défense et ne peuvent pas changer de position (ex. Dragon Capture Jar) */

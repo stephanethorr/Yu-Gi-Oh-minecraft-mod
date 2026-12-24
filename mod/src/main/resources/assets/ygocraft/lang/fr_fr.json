@@ -1099,5 +1099,12 @@
   "ygocraft.ui.action.activate.shatter": "Briser",
   "ygocraft.ui.action.activate.kunai_stop": "Défense",
   "ygocraft.ui.action.activate.kunai_equip": "Équiper",
-  "ygocraft.ui.action.activate.kunai_both": "Les deux"
+  "ygocraft.ui.action.activate.kunai_both": "Les deux",
+  "ygocraft.ui.action.activate.morph_call": "Dé : Invoquer",
+  "ygocraft.ui.action.activate.morph_peek": "Dé : regarder",
+  "ygocraft.ui.action.activate.morph_tribute": "Sacrifice : 600",
+  "ygocraft.ui.action.activate.morph_shot": "300 dommages",
+  "ygocraft.ui.action.activate.morph_count": "Compteur Morphe",
+  "ygocraft.ui.action.activate.morph_burst": "Sacrifier : dgts",
+  "ygocraft.select.morphtronic_return": "Coût : choisissez le monstre Morphtronique à renvoyer au Deck"
 }

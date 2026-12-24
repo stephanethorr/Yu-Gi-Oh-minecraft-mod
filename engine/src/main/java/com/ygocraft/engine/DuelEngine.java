@@ -2254,6 +2254,11 @@ public final class DuelEngine {
                 || guardedAgainst(targetUid, atk)) {
             return E_CANNOT_ATTACK;
         }
+        if (restricted(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_HIGHEST_ATK)) {
+            var top = oppMonsters.stream().filter(CardInstance::isFaceUp).mapToInt(this::effectiveAtk).max();
+            if (top.isPresent() && oppMonsters.stream().noneMatch(m -> m.uid == targetUid && m.isFaceUp() && effectiveAtk(m) == top.getAsInt()))
+                return E_CANNOT_ATTACK;
+        }
         if (restricted(atk, EffectParts.RestrictionKind.CANNOT_ATTACK)) return E_CANNOT_ATTACK;
         if (restricted(atk, EffectParts.RestrictionKind.ATTACKS_ALL_MONSTERS) && atk.attacksThisTurn() > 0
                 && (targetUid == Action.DeclareAttack.DIRECT || attackedTargets.getOrDefault(atk.uid, Set.of()).contains(targetUid)))
