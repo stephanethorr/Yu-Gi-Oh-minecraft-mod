@@ -1225,5 +1225,19 @@
   "ygocraft.ui.action.activate.prune": "Élaguer",
   "ygocraft.ui.action.activate.mine": "Extraire",
   "ygocraft.ui.action.activate.assemble": "Ramener",
-  "ygocraft.ui.action.activate.devour": "Dévorer"
+  "ygocraft.ui.action.activate.devour": "Dévorer",
+  "ygocraft.select.boost_thunder": "Choisissez le monstre Tonnerre qui gagne 1000 ATK",
+  "ygocraft.ui.action.activate.lair": "Antre",
+  "ygocraft.ui.action.activate.sink": "Engloutir",
+  "ygocraft.ui.action.activate.breed": "Dragon",
+  "ygocraft.ui.action.activate.dogra": "Envoyer Extra",
+  "ygocraft.ui.action.activate.tide": "Engloutir",
+  "ygocraft.ui.action.activate.grave_spore": "Ressusciter",
+  "ygocraft.ui.action.activate.sniff": "Flairer",
+  "ygocraft.ui.action.activate.discharge": "+1000 ATK",
+  "ygocraft.ui.action.activate.spit": "500 dégâts",
+  "ygocraft.ui.action.activate.suck": "Aspirer",
+  "ygocraft.ui.action.activate.eject": "Renvoyer",
+  "ygocraft.ui.action.activate.double": "ATK doublée",
+  "ygocraft.ui.action.activate.direct": "Attaque directe"
 }

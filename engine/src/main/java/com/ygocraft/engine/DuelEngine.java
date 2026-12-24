@@ -980,6 +980,7 @@ public final class DuelEngine {
     }
 
     private boolean synchroFits(CardInstance m, List<CardInstance> mats) {
+        if (mats.stream().anyMatch(c -> counter(c, EffectContext.NO_SYNCHRO_COUNTER) == state.turnNumber())) return false;
         return synchroFits(m, mats, new ArrayList<>(mats.stream().map(c -> synchroLevel(c, m)).toList()), 0);
     }
 

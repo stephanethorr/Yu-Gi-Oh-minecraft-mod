@@ -1196,6 +1196,8 @@ public interface EffectContext {
             if (Filters.isUmi(f)) return true;
             activeField = true;
         }
+        for (int p = 0; p < 2; p++)                                     // Forgotten Temple of the Deep
+            if (state().player(p).spellTraps().stream().anyMatch(c -> c.isFaceUp() && Filters.nameOf(c).equals("Umi"))) return true;
         return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
     }
 
@@ -1204,6 +1206,8 @@ public interface EffectContext {
 
     /** Compteur : modification permanente du Niveau tant que le monstre reste face recto sur le Terrain (Greed Quasar, Level Retuner). */
     String LEVEL_COUNTER = "level_mod";
+    /** Numéro du tour où la carte « cannot be used as Synchro Material this turn » (Cherry Inmato). */
+    String NO_SYNCHRO_COUNTER = "no_synchro";
     /** Compteur : traité comme Syntoniseur tant que le monstre reste face recto sur le Terrain (Natural Tune). */
     String TUNER_COUNTER = "tuner_mod";
     /** Compteur : ne peut pas être détruit par des effets de carte tant qu'il reste face recto (Hardened Armed Dragon). */
