@@ -328,6 +328,9 @@ public final class ClientCardData {
                     }
                 });
         // Après les fichiers de cartes : le texte cite la carte qui crée le Jeton (identifiant du Jeton - 1).
+        token(30069399L, "Ivy Token", "Jeton Lierre", "EARTH", "plant", 1, 0, 0);
+        token(38041941L, "Seed Token", "Jeton Graine", "EARTH", "plant", 1, 0, 0);
+        token(74440056L, "Needle Token", "Jeton Aiguille", "EARTH", "plant", 1, 500, 500);
         token(29843092L, "Ojama Token", "Jeton Ojama", "LIGHT", "beast", 2, 0, 1000);
         token(73915052L, "Sheep Token", "Jeton Mouton", "EARTH", "beast", 1, 0, 0);
         token(48115278L, "Block Token", "Jeton Bloc", "EARTH", "rock", 4, 1000, 1500);
