@@ -1124,5 +1124,18 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.select.star_blast_amount": "Explosion Stellaire : combien de LP payer ?",
+  "ygocraft.select.star_blast": "Choisissez le monstre dont le Niveau baisse",
+  "ygocraft.select.spirit_force": "Vous pouvez choisir un Syntoniseur Guerrier à ajouter à votre main",
+  "ygocraft.select.half_or_nothing": "La Moitié ou Rien : choisissez un effet",
+  "ygocraft.option.halve_atk": "ATK divisée par 2",
+  "ygocraft.option.end_battle": "Finir la BP",
+  "ygocraft.select.banish_synchro": "Coût : choisissez le Monstre Synchro à bannir",
+  "ygocraft.select.continuous_trap_to_send": "Coût : choisissez le Piège Continu à envoyer au Cimetière",
+  "ygocraft.select.reveal_iron_core": "Coût : choisissez le Noyau d'Énergie à révéler",
+  "ygocraft.select.rat_amount": "Rats Morts-Vivants : combien de LP payer ?",
+  "ygocraft.select.berserk_loser": "Choisissez le monstre qui perd la moitié de son ATK",
+  "ygocraft.ui.action.activate.rat": "Payer des LP",
+  "ygocraft.ui.action.activate.berserk": "Furie"
 }

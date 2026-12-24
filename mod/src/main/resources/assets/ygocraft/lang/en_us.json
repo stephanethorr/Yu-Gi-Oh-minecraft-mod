@@ -1124,5 +1124,18 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.select.star_blast_amount": "Star Blast: how many LP to pay?",
+  "ygocraft.select.star_blast": "Choose the monster whose Level is reduced",
+  "ygocraft.select.spirit_force": "You may choose a Warrior Tuner to add to your hand",
+  "ygocraft.select.half_or_nothing": "Half or Nothing: choose an effect",
+  "ygocraft.option.halve_atk": "Halve my ATK",
+  "ygocraft.option.end_battle": "End Battle Phase",
+  "ygocraft.select.banish_synchro": "Cost: choose the Synchro Monster to banish",
+  "ygocraft.select.continuous_trap_to_send": "Cost: choose the Continuous Trap to send to the Graveyard",
+  "ygocraft.select.reveal_iron_core": "Cost: choose the Iron Core to reveal",
+  "ygocraft.select.rat_amount": "Cornered Rat: how many LP to pay?",
+  "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
+  "ygocraft.ui.action.activate.rat": "Pay LP",
+  "ygocraft.ui.action.activate.berserk": "Berserk"
 }
