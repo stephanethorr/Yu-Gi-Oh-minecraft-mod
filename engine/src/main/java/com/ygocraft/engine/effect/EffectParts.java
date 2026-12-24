@@ -601,6 +601,10 @@ public final class EffectParts {
         DIRECT_ATTACK_DAMAGE_IS_ORIGINAL_ATK,
         /** les cartes concernées ne peuvent pas être bannies par un effet (Miracle Jurassic Egg) */
         CANNOT_BE_BANISHED,
+        /** tant que la carte est face recto, aucun joueur ne peut bannir de cartes (les Jetons quittent le Terrain normalement) */
+        NO_BANISHING,
+        /** tant que la carte est face recto, les monstres du Terrain et des Cimetières sont Zombie, et seuls les Zombie s'Invoquent par Sacrifice */
+        MONSTERS_BECOME_ZOMBIE,
         /** les effets des monstres concernés ne peuvent pas être annulés ; seulement via restrictUntilEndOfTurn (Vehicroid Connection Zone) */
         EFFECTS_CANNOT_BE_NEGATED,
         /** monstres concernés face recto mis en Attaque et gardés en Attaque (Final Attack Orders) ; FORCED_DEFENSE l'emporte */
