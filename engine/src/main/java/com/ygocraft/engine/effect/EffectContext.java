@@ -771,6 +771,13 @@ public interface EffectContext {
      */
     boolean copyResolution(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Fake Feather : ce Piège peut-il être activé maintenant sans coût, depuis ce contexte ? */
+    boolean canCopyTrap(CardInstance trap);
+    /** Cibles que demande l'activation de ce Piège. */
+    EffectParts.Targeting trapTargeting(CardInstance trap);
+    /** La suite de cette résolution est celle de ce Piège (avec les cibles de ce maillon). */
+    boolean copyTrap(CardInstance trap);
+
     /** Détruit ce monstre à la End Phase du tour {@code turnNumber} (s'il est toujours la même carte sur le Terrain). */
     void destroyAtEndPhaseOfTurn(CardInstance c, int turnNumber);
 

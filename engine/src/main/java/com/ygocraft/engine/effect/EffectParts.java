@@ -824,7 +824,19 @@ public final class EffectParts {
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
         OPPONENT_TAKES_NO_DAMAGE_FROM,
         /** règle de la carte elle-même : face recto, elle est aussi d'Attribut LUMIÈRE (Sphere of Chaos) */
-        ALSO_LIGHT
+        ALSO_LIGHT,
+        /** Sa destruction est remplacée par le retrait d'1 de ses Compteurs Magie (Citadelle d'Endymion). */
+        SPELL_COUNTER_INSTEAD_OF_DESTRUCTION,
+        /** Une fois par tour : 1 Compteur Magie de votre Terrain par Magicien qui allait être détruit (Defender). */
+        SPELLCASTERS_SAVED_BY_SPELL_COUNTERS,
+        /** La procédure retire 6 Compteurs Magie d'une carte à vous acceptée par le filtre (Endymion). */
+        PROCEDURE_REMOVES_SIX_SPELL_COUNTERS,
+        /** La procédure depuis la main vaut aussi depuis le Cimetière. */
+        PROCEDURE_ALSO_FROM_GRAVEYARD,
+        /** Les cartes acceptées peuvent être activées le tour où elles sont Posées (Night Wing Sorceress). */
+        ACTIVATES_THE_TURN_SET,
+        /** Invocation Normale ou Pose sans Sacrifice si le filtre accepte la carte (Sirocco). */
+        MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

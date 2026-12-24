@@ -1127,5 +1127,9 @@
   "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
   "ygocraft.ui.action.activate.recall": "Bounce cards",
   "ygocraft.ui.action.activate.purge": "Destroy card",
-  "ygocraft.ui.action.activate.twice": "Attack twice"
+  "ygocraft.ui.action.activate.twice": "Attack twice",
+  "ygocraft.ui.marker.shown_wedge": "Wedge Counters: %s",
+  "ygocraft.ui.action.summon_from_gy": "GY: summon %s",
+  "ygocraft.select.feather": "Choose 1 \"Blackwing\" monster in your hand and 1 Normal Trap in the opposing GY",
+  "ygocraft.ui.action.activate.barrier": "Draw"
 }
