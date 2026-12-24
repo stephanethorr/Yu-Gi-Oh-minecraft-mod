@@ -161,6 +161,7 @@ public final class DuelEngine {
     /** Effets différés de ce tour : {n° de tour, "battle_end" | "end_phase", carte source, contrôleur, Resolution}. */
     private final List<Object[]> phaseHooks = new ArrayList<>();
     private final Map<Integer, int[]> positionLocks = new HashMap<>();  // uid → {incarnation, tour} : position figée ce tour
+    private final Map<Integer, int[]> twiceShieldUsed = new HashMap<>();    // Shield Wing : {incarnation, tour, utilisations}
     private final Map<Integer, int[]> battleShieldUsed = new HashMap<>();   // Gyroid : uid → {incarnation, tour} du bouclier utilisé
     /** Dimension Wall : n° de l'attaque dont les dommages de combat de {@code reflectPlayer} sont renvoyés. */
     private int attackSerial, reflectAttack = -1, reflectPlayer = -1, answeredAttack = -1;
@@ -1187,6 +1188,14 @@ public final class DuelEngine {
     private int pendingBanishProcedureUid = -1;
 
     /** Invocation en bannissant des cartes de son Cimetière : le joueur choisit lesquelles (rien n'est modifié avant). */
+    /** Les cartes choisies satisfont la procédure, et aucune n'est de trop (Machina Fortress). */
+    private boolean minimalMaterials(CardInstance m, int player, EffectParts.SummonProcedure proc, List<Integer> uids) {
+        Ctx ctx = new Ctx(m, player, List.of());
+        List<CardInstance> chosen = uids.stream().map(state::card).toList();
+        return proc.materials().test(ctx, chosen) && chosen.stream().noneMatch(x ->
+                proc.materials().test(ctx, chosen.stream().filter(c -> c != x).toList()));
+    }
+
     private String banishingProcedure(int player, CardInstance m, EffectParts.SummonProcedure proc) {
         Ctx ctx = new Ctx(m, player, List.of());
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
@@ -1203,9 +1212,10 @@ public final class DuelEngine {
                 : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
                         : state.player(player).graveyard().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList())
                 : !proc.sends() ? ctx.banishableGraveyardMonsters(proc.banishFilter()) : state.allCards().stream()
-                .filter(c -> c != m && (c.controller() == player || c.zone().isOnField() && hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SENDS_OPPONENT_CARDS))
+                .filter(c -> (c != m || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN)) && (c.controller() == player || c.zone().isOnField() && hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_SENDS_OPPONENT_CARDS))
                         && (c.zone().isOnField() || c.zone() == ZoneType.HAND) && proc.banishFilter().test(ctx, c)).toList();
         if (options.size() < proc.banishCount()) return E_MATERIALS;
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN) && !proc.materials().test(ctx, options)) return E_MATERIALS;
         if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
                 && options.stream().map(c -> c.data.name()).distinct().count() < proc.banishCount()) return E_MATERIALS;
         // (avec Spirit Elimination, les monstres bannis du Terrain libèrent leur zone)
@@ -1866,7 +1876,9 @@ public final class DuelEngine {
             if (resolving == null) {
                 resolving = state.chain().pop();
                 answers = new ArrayList<>();
+                handLooksDone.clear();
             }
+            if (askHandLook(resolving)) return;
             if (!resolveLink(resolving)) return;              // en attente d'un choix
             resolving = continuation;                         // Double Spell : la Magie copiée se résout dans la foulée
             continuation = null;
@@ -1874,6 +1886,31 @@ public final class DuelEngine {
             if (continuationCost != null) { continuationCost.run(); continuationCost = null; }
         }
         finishChain();
+    }
+
+    private final Set<Integer> handLooksDone = new HashSet<>();         // Machina Fortress : déjà fait pour ce maillon
+    private CardInstance pendingHandLook;
+
+    /**
+     * « Before resolving an opponent's monster effect that targets this face-up card, look at your opponent's hand and discard
+     * 1 card from their hand » : la question est posée au contrôleur de la carte ciblée ; la résolution reprend après.
+     */
+    private boolean askHandLook(ChainLink link) {
+        if (!link.source().data.isMonster() || link.effect().type() == EffectType.CARD_ACTIVATION) return false;
+        for (int i = 0; i < link.targetUids().size(); i++) {
+            CardInstance t = state.card(link.targetUids().get(i));
+            if (t == null || t.zone() != ZoneType.MONSTER_ZONE || !t.isFaceUp() || t.controller() == link.controller()
+                    || link.targetIncarnations().size() > i && t.incarnation() != link.targetIncarnations().get(i)
+                    || !hasOwnRule(t, EffectParts.RestrictionKind.LOOKS_AT_HAND_WHEN_TARGETED) || effectsNegated(t)
+                    || !handLooksDone.add(t.uid)) continue;
+            List<CardInstance> hand = state.player(link.controller()).hand();
+            if (hand.isEmpty()) continue;
+            pendingHandLook = t;
+            pendingSelect = new PendingDecision.SelectCards(t.controller(), "ygocraft.select.discard_opponent",
+                    hand.stream().map(c -> c.uid).toList(), hand.stream().map(c -> c.data.id()).toList(), 1, 1);
+            return true;
+        }
+        return false;
     }
 
     private boolean resolveLink(ChainLink link) {
@@ -2265,6 +2302,7 @@ public final class DuelEngine {
             CardInstance m = state.card(pendingBanishProcedureUid);
             var proc = summonProcedureOf(m.data);
             if (!proc.eachMatched(new Ctx(m, player, List.of()), uids.stream().map(state::card).toList())
+                    || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_CHECKS_CHOSEN) && !minimalMaterials(m, player, proc, uids)
                     || hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_DISTINCT_NAMES)
                     && uids.stream().map(u -> state.card(u).data.name()).distinct().count() != uids.size()
                     || !procedureZone(player, (int) uids.stream().map(state::card).filter(c -> c.zone() == ZoneType.MONSTER_ZONE && c.controller() == player).count())) {
@@ -2326,6 +2364,13 @@ public final class DuelEngine {
             hookAnswers.add(List.copyOf(uids));
             int drawer = state.turnPlayer();
             if (runPreDrawHooks(drawer) && !preDrawTriggers(drawer)) normalDraw();
+            return null;
+        }
+        if (pendingHandLook != null) {                       // Machina Fortress
+            CardInstance looker = pendingHandLook;
+            pendingHandLook = null;
+            new Ctx(looker, s.player(), List.of()).discard(state.card(uids.getFirst()));
+            continueResolving();
             return null;
         }
         answers.add(List.copyOf(uids));
@@ -2697,6 +2742,12 @@ public final class DuelEngine {
         noBattleDamage[1] = false;
         java.util.Arrays.fill(halvedBattleDamage, false);
         revertTempMods(EffectContext.Until.END_OF_DAMAGE_STEP);
+        if (pendingAttack != null) for (Object[] m : List.copyOf(tempMods)) {          // Gauntlet Warrior : ce monstre a combattu
+            CardInstance c = (CardInstance) m[0];
+            if (m[4] != EffectContext.Until.END_OF_NEXT_BATTLE || c.uid != pendingAttack[0] && c.uid != pendingAttack[1]) continue;
+            tempMods.remove(m);
+            if (c.zone() == ZoneType.MONSTER_ZONE && c.incarnation() == (Integer) m[1]) c.addStatModifier(-(Integer) m[2], -(Integer) m[3]);
+        }
         pendingAttack = null;
         punch = null;
         state.setDamageTiming(null);
@@ -4329,6 +4380,11 @@ public final class DuelEngine {
                 && restricted(c, EffectParts.RestrictionKind.FIRST_BATTLE_VICTIM_SAVED_PER_OPPONENT_TURN)) {
             firstVictimSaved[c.controller()] = state.turnNumber();
             return true;
+        }
+        if (restricted(c, EffectParts.RestrictionKind.TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE)) {          // Shield Wing
+            int[] t = twiceShieldUsed.get(c.uid);
+            if (t == null || t[0] != c.incarnation() || t[1] != state.turnNumber()) t = new int[]{c.incarnation(), state.turnNumber(), 0};
+            if (t[2] < 2) { t[2]++; twiceShieldUsed.put(c.uid, t); return true; }
         }
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return equipShield(c);
         int[] u = battleShieldUsed.get(c.uid);

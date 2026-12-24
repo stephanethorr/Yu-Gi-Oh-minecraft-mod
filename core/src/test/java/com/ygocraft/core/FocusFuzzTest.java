@@ -329,6 +329,7 @@ class FocusFuzzTest {
                 boolean summonCost = link != null && "offering".equals(link[1]);   // Ultimate Offering : Invocation dont le coût défausse (Infernal Incinerator)
                 if (discarded && link != null && !x.fizzled() && !dealt && !summonCost
                         && e.state().allCards().stream().noneMatch(c -> c.data.id() == 97811903L && c.zone().isOnField())   // Clear Vice : défausse de remplacement
+                        && e.state().allCards().stream().noneMatch(c -> c.data.id() == 5556499L)            // Machina Fortress : avant la résolution
                         && !declares(e, link, x, d -> d.makesDiscard() || d.drawsCards(), true))
                     UNDECLARED_DISCARD.add(name(e, x.uid()) + " [" + link[1] + "]");
                 discarded = false;
