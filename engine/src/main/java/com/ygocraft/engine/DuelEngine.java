@@ -4494,6 +4494,7 @@ public final class DuelEngine {
 
     /** The End of Anubis : l'effet a été activé depuis le Cimetière, ou cible une carte qui s'y trouve encore. */
     private boolean graveyardEffectNegated(ChainLink link) {
+        if (graveActivationNegationTurn == state.turnNumber() && graveyardLinks.contains(link.number())) return true;   // Silent Graveyard
         if (!ruleActive(EffectParts.RestrictionKind.NEGATE_GRAVEYARD_EFFECTS)) return false;
         if (graveyardLinks.contains(link.number())) return true;
         for (int i = 0; i < link.targetUids().size(); i++) {
@@ -4503,6 +4504,9 @@ public final class DuelEngine {
         }
         return false;
     }
+
+    /** Silent Graveyard : tour pendant lequel les effets activés depuis un Cimetière sont annulés. */
+    private int graveActivationNegationTurn = -1;
 
     /** Maillons annulés par Mid Shield Gardna : numéro → Gardna. */
     private final Map<Integer, CardInstance> shieldedLinks = new HashMap<>();
@@ -6695,6 +6699,20 @@ public final class DuelEngine {
             }
         }
 
+        @Override public boolean specialSummonedThisTurn(int player) { return specialSummonTurn[player] == state.turnNumber(); }
+
+        @Override public void negateGraveyardActivationsThisTurn() { silentMutation = true; graveActivationNegationTurn = state.turnNumber(); }
+
+        /** Black-Winged Dragon : des dommages d'effet deviennent 1 Compteur sur ce monstre. */
+        private boolean damageBecomesCounter(int player) {
+            for (CardInstance m : state.player(player).monsters())
+                if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.EFFECT_DAMAGE_BECOMES_COUNTER)) {
+                    setCardCounter(m, "shown_counter", cardCounter(m, "shown_counter") + 1);
+                    return true;
+                }
+            return false;
+        }
+
         @Override public void inflictDamage(int player, int amount) {
             if (amount <= 0) return;
             if (damageBlocked(player, source, false)) return;                     // Hallowed Life Barrier
@@ -6711,6 +6729,7 @@ public final class DuelEngine {
                 }
             }
             if (damageToLp(player, true)) { changeLp(player, amount); return; }
+            if (damageBecomesCounter(player)) return;
             if (halvedEffectDamage[player] == state.turnNumber()) amount = (amount + 1) / 2;
             if (effectDamageTurn != state.turnNumber()) { effectDamageTurn = state.turnNumber(); effectDamageCount[0] = effectDamageCount[1] = 0; }
             effectDamageCount[player]++;

@@ -1210,5 +1210,9 @@
   "ygocraft.ui.action.activate.level": "Copier Niveau",
   "ygocraft.ui.action.activate.block": "Bloquer",
   "ygocraft.ui.action.activate.grave_boost": "Bannir : +800",
-  "ygocraft.ui.marker.shown_guard": "Compteurs de Garde : %s"
+  "ygocraft.ui.marker.shown_guard": "Compteurs de Garde : %s",
+  "ygocraft.select.send": "Choisissez la carte à envoyer au Cimetière",
+  "ygocraft.ui.action.activate.load": "Envoyer Monstre",
+  "ygocraft.ui.action.activate.vanish": "Bannir la main",
+  "ygocraft.ui.action.activate.vent": "Vider la main"
 }

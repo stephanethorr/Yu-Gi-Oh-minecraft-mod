@@ -1259,4 +1259,10 @@ public interface EffectContext {
 
     /** Nombre de monstres utilisés pour l'Invocation Rituelle de {@code ritual} (0 sinon). */
     int ritualTributeCount(CardInstance ritual);
+
+    /** Ce joueur a-t-il déjà réussi une Invocation Spéciale ce tour ? (« you cannot Special Summon the turn you activate this card ») */
+    boolean specialSummonedThisTurn(int player);
+
+    /** Les effets activés depuis un Cimetière sont annulés jusqu'à la fin du tour (Silent Graveyard). */
+    void negateGraveyardActivationsThisTurn();
 }
