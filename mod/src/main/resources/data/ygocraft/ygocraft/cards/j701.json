@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J701",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 64681432,
+      "set_number": "JUMP-EN028",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gandora the Dragon of Destruction",
+        "fr": "Gandora le Dragon de la Destruction"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Special Summoned. You can pay half your LP; destroy as many cards on the field as possible (other than this card), and if you do, banish them. This card gains 300 ATK for each card destroyed this way. Once per turn, during the End Phase, if this card was Normal or Flip Summoned this turn: Send it to the Graveyard.",
+        "fr": "Non Invocable Spécialement. Vous pouvez payer la moitié de vos LP ; détruisez autant de cartes sur le Terrain que possible (cette carte exclue), et si vous le faites, bannissez-les. Cette carte gagne 300 ATK pour chaque carte détruite de cette façon. Une fois par tour, durant la End Phase, si cette carte a été Invoquée Normalement ou par Flip ce tour : envoyez-la au Cimetière."
+      },
+      "image": {
+        "id": 64681432
+      }
+    }
+  ]
+}

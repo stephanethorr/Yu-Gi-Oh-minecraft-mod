@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "set": "CSOCSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 1557341,
+      "set_number": "CSOC-ENSP1",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rose, Warrior of Revenge",
+        "fr": "Rose, Guerrière de la Vengeance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 600,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: Inflict 300 damage to your opponent.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 1557341
+      }
+    }
+  ]
+}

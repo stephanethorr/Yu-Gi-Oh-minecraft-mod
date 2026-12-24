@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "set": "YAP1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 89631139,
+      "set_number": "YAP1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blue-Eyes White Dragon",
+        "fr": "Dragon Blanc aux Yeux Bleus"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "This legendary dragon is a powerful engine of destruction. Virtually invincible, very few have faced this awesome creature and lived to tell the tale.",
+        "fr": "Ce dragon légendaire est un puissant moteur de destruction. Rares sont ceux qui ont survécu à cette terrifiante créature quasiment invincible pour en parler."
+      },
+      "image": {
+        "id": 89631139
+      }
+    },
+    {
+      "id": 74677422,
+      "set_number": "YAP1-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Red-Eyes Black Dragon",
+        "fr": "Dragon Noir aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "''A ferocious dragon with a deadly attack.''",
+        "fr": "Dragon féroce à l'attaque meurtrière."
+      },
+      "image": {
+        "id": 74677422
+      }
+    },
+    {
+      "id": 70781052,
+      "set_number": "YAP1-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Summoned Skull",
+        "fr": "Crâne Invoqué"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "A fiend with dark powers for confusing the enemy. Among the Fiend-Type monsters, this monster boasts considerable force.\n\n(This card is always treated as an \"Archfiend\" card.)",
+        "fr": "Démon dont les pouvoirs diaboliques désorientent l'ennemi. Parmi les monstres de Type Démon, ce monstre a une force considérable.\n\n(Cette carte est toujours traitée comme une carte \"Archdémon\".)"
+      },
+      "image": {
+        "id": 70781052
+      }
+    },
+    {
+      "id": 91152256,
+      "set_number": "YAP1-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Celtic Guardian",
+        "fr": "Gardien Celte"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "An elf who learned to wield a sword, he baffles enemies with lightning-swift attacks.",
+        "fr": "Cet elfe qui a appris à manier l'épée déroute l'ennemi par des attaques éclair."
+      },
+      "image": {
+        "id": 91152256
+      }
+    },
+    {
+      "id": 31122090,
+      "set_number": "YAP1-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gyakutenno Megami",
+        "fr": "Gyakutenno Mégami"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 6,
+      "atk": 1800,
+      "def": 2000,
+      "text": {
+        "en": "This fairy uses her mystical power to protect the weak and provide spiritual support.",
+        "fr": "Cette fée se sert de son pouvoir mystique pour protéger les faibles et leur offrir un soutien spirituel."
+      },
+      "image": {
+        "id": 31122090
+      }
+    },
+    {
+      "id": 78193831,
+      "set_number": "YAP1-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Buster Blader",
+        "fr": "Buster Blader"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2600,
+      "def": 2300,
+      "text": {
+        "en": "Gains 500 ATK for each Dragon monster your opponent controls or is in their GY.",
+        "fr": "Gagne 500 ATK pour chaque monstre Dragon contrôlé par votre adversaire ou dans son Cimetière."
+      },
+      "image": {
+        "id": 78193831
+      }
+    },
+    {
+      "id": 77585513,
+      "set_number": "YAP1-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Jinzo",
+        "fr": "Jinzo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "Trap Cards, and their effects on the field, cannot be activated. Negate all Trap effects on the field.",
+        "fr": "Les Cartes Piège, et leurs effets sur le Terrain, ne peuvent pas être activés. Annulez tous les effets de Piège sur le Terrain."
+      },
+      "image": {
+        "id": 77585513
+      }
+    },
+    {
+      "id": 27416701,
+      "set_number": "YAP1-EN008",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Shiba-Warrior Taro",
+        "fr": "Taro Guerrier-Shiba"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 2,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "This card cannot be destroyed by battle. When a card on the field is destroyed by battle or by a card effect, return this face-up card to its owner's hand.",
+        "fr": "Cette carte ne peut pas être détruite au combat. Lorsqu'une carte sur le Terrain est détruite au combat ou par un effet de carte, retournez cette carte face recto dans la main de son propriétaire.\n"
+      },
+      "image": {
+        "id": 27416701
+      }
+    }
+  ]
+}

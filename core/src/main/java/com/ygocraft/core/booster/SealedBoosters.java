@@ -284,7 +284,8 @@ public final class SealedBoosters {
             new Bundled("ygocraft:ct5a_special", "Collectible Tins 2008 Wave 1"),
             new Bundled("ygocraft:cp07_special", "Champion Pack: Game Seven"),
             new Bundled("ygocraft:j609_special", "Shonen Jump Vol. 6, Issue 9 promotional card"),
-            new Bundled("ygocraft:tdgs_classic", "The Duelist Genesis"));
+            new Bundled("ygocraft:tdgs_classic", "The Duelist Genesis"),
+            new Bundled("ygocraft:csoc_classic", "Crossroads of Chaos"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

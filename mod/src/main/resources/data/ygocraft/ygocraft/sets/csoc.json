@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CSOC",
+  "name": {
+    "en": "Crossroads of Chaos"
+  },
+  "release_date": "2008-11-18",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/csoc.json",
+  "boosters": [
+    "ygocraft:csoc_classic"
+  ],
+  "cover_card": 1834753
+}

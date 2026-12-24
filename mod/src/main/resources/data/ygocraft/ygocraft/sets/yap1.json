@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YAP1",
+  "name": {
+    "en": "Anniversary Pack"
+  },
+  "release_date": "2008-12-08",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 8,
+  "cards": "ygocraft:cards/yap1.json",
+  "boosters": [
+    "ygocraft:yap1_special"
+  ],
+  "cover_card": 89631139
+}

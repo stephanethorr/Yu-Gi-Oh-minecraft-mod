@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CP08",
+  "name": {
+    "en": "Champion Pack: Game Eight"
+  },
+  "release_date": "2009-01-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 20,
+  "cards": "ygocraft:cards/cp08.json",
+  "boosters": [
+    "ygocraft:cp08_special"
+  ],
+  "cover_card": 56931015
+}

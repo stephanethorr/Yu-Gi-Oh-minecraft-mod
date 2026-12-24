@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "set": "GX06",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 30915572,
+      "set_number": "GX06-EN001",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Gallis the Star Beast",
+        "fr": "Gallis, la Bête des Étoiles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "You can reveal this card in your hand; send the top card of your Deck to the Graveyard, then, if it was a monster, inflict damage to your opponent equal to its Level x 200 and Special Summon this card from your hand, otherwise destroy this card.",
+        "fr": "Vous pouvez révéler cette carte dans votre main ; envoyez la carte du dessus de votre Deck au Cimetière, puis, si c'est un monstre, infligez des dommages à votre adversaire égaux à son Niveau x 200 et Invoquez Spécialement cette carte depuis votre main, sinon détruisez cette carte."
+      },
+      "image": {
+        "id": 30915572
+      }
+    },
+    {
+      "id": 67300516,
+      "set_number": "GX06-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Red-Eyes Wyvern",
+        "fr": "Vouivre aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 4,
+      "atk": 1800,
+      "def": 1600,
+      "text": {
+        "en": "During your End Phase, if you did not Normal Summon/Set a monster this turn: You can banish this card from your Graveyard; Special Summon 1 \"Red-Eyes\" monster from your Graveyard, except \"Red-Eyes B. Chick\".",
+        "fr": "Une fois par tour, durant votre End Phase : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre \"Yeux Rouges\" dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer/Poser Normalement durant le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 67300516
+      }
+    },
+    {
+      "id": 93709215,
+      "set_number": "GX06-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Darkness Destroyer",
+        "fr": "Destructeur des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2300,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Special Summoned. This card can attack twice during each Battle Phase. If this card attacks a Defense Position monster, inflict piercing Battle Damage to your opponent.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Cette carte peut attaquer deux fois durant chaque Battle Phase. Durant un combat entre cette carte attaquant et un monstre en Position de Défense dont la DEF est inférieure à l'ATK de cette carte, infligez la différence en tant que dommages de combat à votre adversaire."
+      },
+      "image": {
+        "id": 93709215
+      }
+    }
+  ]
+}

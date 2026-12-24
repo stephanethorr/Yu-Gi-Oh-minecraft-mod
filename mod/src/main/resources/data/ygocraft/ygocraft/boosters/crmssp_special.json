@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Crimson Crisis Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CRMSSP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 38898779,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CRMS.jpg"
+}

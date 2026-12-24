@@ -1,0 +1,439 @@
+{
+  "format": 1,
+  "set": "CP08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 56931015,
+      "set_number": "CP08-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gravity Behemoth",
+        "fr": "Béhémoth de Gravité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 6,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "If it is not the first turn of the Duel and there are no cards on the field, you can Normal Summon this card without Tributing. You can destroy all Field Spell Cards on the field. This card cannot attack the turn you activate this effect.",
+        "fr": "Si ce n'est pas le premier tour du Duel et qu'il n'y a aucune carte sur le Terrain, vous pouvez Invoquer Normalement cette carte sans Sacrifice. Vous pouvez détruire toutes les Cartes Magie de Terrain sur le Terrain. Cette carte ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 56931015
+      }
+    },
+    {
+      "id": 43711255,
+      "set_number": "CP08-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Prohibition",
+        "fr": "Prohibition"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Activate by declaring 1 card name. Cards with that name, and their effects, cannot be used. Cards already on the field are not affected (including face-down cards).",
+        "fr": "Activable en déclarant 1 nom de carte. Les cartes de ce nom et leurs effets ne peuvent pas être utilisés. Les cartes déjà sur le Terrain ne sont pas affectées (cartes face verso incluses)."
+      },
+      "image": {
+        "id": 43711255
+      }
+    },
+    {
+      "id": 15800838,
+      "set_number": "CP08-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Mind Crush",
+        "fr": "Cohue Cérébrale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Declare 1 card name; if that card is in your opponent's hand, they must discard all copies of it, otherwise you discard 1 random card.",
+        "fr": "Déclarez 1 nom de carte ; si la carte est dans la main de votre adversaire, il doit en défausser tous les exemplaires, sinon vous défaussez 1 carte au hasard."
+      },
+      "image": {
+        "id": 15800838
+      }
+    },
+    {
+      "id": 81674782,
+      "set_number": "CP08-EN004",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Dimensional Fissure",
+        "fr": "Fissure Dimensionnelle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Any monster sent to the GY is banished instead.",
+        "fr": "Les monstres envoyés au Cimetière sont bannis à la place."
+      },
+      "image": {
+        "id": 81674782
+      }
+    },
+    {
+      "id": 95503687,
+      "set_number": "CP08-EN005",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Lumina, Lightsworn Summoner",
+        "fr": "Lumina l'Invocatrice, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can discard 1 card, then target 1 Level 4 or lower \"Lightsworn\" monster in your GY; Special Summon that target. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the GY.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre \"Seigneur Lumière\" de max. Niveau 4 dans votre Cimetière ; Invoquez-le Spécialement. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 95503687
+      }
+    },
+    {
+      "id": 80304126,
+      "set_number": "CP08-EN006",
+      "rarity": "rare",
+      "name": {
+        "en": "Magician's Valkyria",
+        "fr": "Valkyrie de Magicien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1600,
+      "def": 1800,
+      "text": {
+        "en": "Monsters your opponent controls cannot target face-up Spellcaster-Type monsters for attacks, except this one.",
+        "fr": "Les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres de Type Magicien face recto (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 80304126
+      }
+    },
+    {
+      "id": 73665146,
+      "set_number": "CP08-EN007",
+      "rarity": "rare",
+      "name": {
+        "en": "Silent Magician LV4",
+        "fr": "Magicien Silencieux LV4"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Each time your opponent draws a card(s), place 1 Spell Counter on this card (max. 5). This card gains 500 ATK for each Spell Counter on it. During the Standby Phase of your next turn after the 5th Spell Counter is placed on this card: You can send this face-up card with 5 Spell Counters on it to the Graveyard; Special Summon 1 \"Silent Magician LV8\" from your hand or Deck.",
+        "fr": "Chaque fois que votre adversaire pioche une ou plusieurs cartes, placez 1 Compteur Magie sur cette carte (max. 5). Cette carte gagne 500 ATK pour chaque Compteur Magie sur elle. Durant la Standby Phase de votre prochain tour après que le 5e Compteur Magie a été placé sur cette carte : vous pouvez envoyer cette carte face recto avec 5 Compteurs Magie sur elle au Cimetière ; Invoquez Spécialement 1 \"Magicien Silencieux LV8\" depuis votre main ou Deck."
+      },
+      "image": {
+        "id": 73665146
+      }
+    },
+    {
+      "id": 63176202,
+      "set_number": "CP08-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Great Shogun Shien",
+        "fr": "Grand Shogun Shien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2500,
+      "def": 2400,
+      "text": {
+        "en": "If you control 2 or more face-up \"Six Samurai\" monsters, you can Special Summon this card (from your hand). Your opponent can only activate 1 Spell/Trap Card each turn. If this card would be destroyed, you can destroy a face-up \"Six Samurai\" monster you control instead.",
+        "fr": "Si vous contrôlez min. 2 monstres \"Six Samouraïs\" face recto, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Votre adversaire ne peut activer qu'1 Carte Magie/Piège chaque tour. Si cette carte va être détruite, vous pouvez détruire un monstre \"Six Samouraïs\" face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 63176202
+      }
+    },
+    {
+      "id": 66337215,
+      "set_number": "CP08-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Herald of Creation",
+        "fr": "Prophète de la Création"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1800,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can discard 1 card, then target 1 Level 7 or higher monster in your Graveyard; add that target to your hand.",
+        "fr": "Une fois par tour : vous pouvez défausser 1 carte, puis ciblez 1 monstre de min. Niveau 7 dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 66337215
+      }
+    },
+    {
+      "id": 48976825,
+      "set_number": "CP08-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Burial from a Different Dimension",
+        "fr": "Enterrement d'une Autre Dimension"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target up to 3 banished monsters; return them to the GY.",
+        "fr": "Ciblez max. 3 monstres bannis ; renvoyez-les au Cimetière."
+      },
+      "image": {
+        "id": 48976825
+      }
+    },
+    {
+      "id": 4906301,
+      "set_number": "CP08-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Necro Gardna",
+        "fr": "Protecteur Mortuaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 600,
+      "def": 1300,
+      "text": {
+        "en": "During your opponent's turn: You can banish this card from your Graveyard; negate the next attack this turn from a monster your opponent controls (this is a Quick Effect).",
+        "fr": "Durant le tour de votre adversaire : vous pouvez bannir cette carte depuis votre Cimetière ; ce tour, annulez la prochaine attaque de monstre contrôlé par votre adversaire (ceci est un Effet Rapide)."
+      },
+      "image": {
+        "id": 4906301
+      }
+    },
+    {
+      "id": 14181608,
+      "set_number": "CP08-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Mushroom Man",
+        "fr": "Champihomme"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 2,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "Found in humid regions, this creature attacks enemies with a lethal rain of poison spores.",
+        "fr": "Vivant dans les régions humides, cette créature attaque ses ennemis avec une pluie mortelle de spores toxiques."
+      },
+      "image": {
+        "id": 14181608
+      }
+    },
+    {
+      "id": 93016201,
+      "set_number": "CP08-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Royal Oppression",
+        "fr": "Oppression Royale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Either player can pay 800 Life Points to negate the Special Summon of a monster(s), and/or an effect that Special Summons a monster(s), and destroy those cards.",
+        "fr": "Chaque joueur peut payer 800 Life Points pour annuler l'Invocation Spéciale d'un ou plusieurs monstres, et/ou un effet qui permet d'Invoquer Spécialement un ou plusieurs monstres, et détruire ces cartes."
+      },
+      "image": {
+        "id": 93016201
+      }
+    },
+    {
+      "id": 16255442,
+      "set_number": "CP08-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Beckoning Light",
+        "fr": "Lumière Attirante"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Discard your entire hand, then for each card you discarded to the GY by this effect, add 1 LIGHT monster from your GY to your hand.",
+        "fr": "Défaussez toute votre main, puis pour chaque carte que vous avez défaussée au Cimetière par cet effet, ajoutez 1 monstre LUMIÈRE depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 16255442
+      }
+    },
+    {
+      "id": 43237273,
+      "set_number": "CP08-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Neo-Spacian Dark Panther",
+        "fr": "Panthère Noire Néo-Spacien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 3,
+      "atk": 1000,
+      "def": 500,
+      "text": {
+        "en": "Once per turn: You can target 1 face-up monster your opponent controls; until the End Phase, this card's name becomes that monster's original name, also replace this effect with that monster's original effects (if any).",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, le nom de cette carte devient le nom d'origine du monstre, et aussi, remplacez cet effet avec les effets d'origine du monstre (s'il en a)."
+      },
+      "image": {
+        "id": 43237273
+      }
+    },
+    {
+      "id": 98719226,
+      "set_number": "CP08-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Alien Warrior",
+        "fr": "Guerrier Alien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, place 2 A-Counters on the monster that destroyed it. (If a monster with an A-Counter battles an \"Alien\" monster, it loses 300 ATK and DEF for each A-Counter during damage calculation only.)",
+        "fr": "Lorsque cette carte est détruite à l'issue d'un combat et envoyée au Cimetière, placez 2 Compteurs-A sur le monstre qui l'a détruite. (Si un monstre avec un Compteur-A combat un monstre qui inclut \"Alien\" dans son nom de carte, diminuez son ATK et sa DEF de 300 points pour chaque Compteur-A, durant le calcul des dommages uniquement.)"
+      },
+      "image": {
+        "id": 98719226
+      }
+    },
+    {
+      "id": 24104865,
+      "set_number": "CP08-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Alien Mother",
+        "fr": "Mère Alien"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "reptile",
+      "level": 6,
+      "atk": 2300,
+      "def": 1500,
+      "text": {
+        "en": "If this card destroys a monster with an A-Counter by battle and sends it to the Graveyard, Special Summon the destroyed monster to your side of the field at the end of the Battle Phase. When this card is removed from the field, all monsters that were Special Summoned by this card's effect are destroyed.",
+        "fr": "Si cette carte détruit un monstre avec un Compteur-A à l'issue d'un combat et l'envoie au Cimetière, Invoquez Spécialement le monstre détruit sur votre Terrain à la fin de la Battle Phase. Lorsque cette carte est retirée du Terrain, tous les monstres qui ont été Invoqués Spécialement par l'effet de cette carte sont détruits."
+      },
+      "image": {
+        "id": 24104865
+      }
+    },
+    {
+      "id": 72634965,
+      "set_number": "CP08-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Vanity's Ruler",
+        "fr": "Maître de la Vanité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2500,
+      "def": 1600,
+      "text": {
+        "en": "Cannot be Special Summoned. Your opponent cannot Special Summon monsters.",
+        "fr": "Non Invocable Spécialement. Votre adversaire ne peut pas Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 72634965
+      }
+    },
+    {
+      "id": 37011715,
+      "set_number": "CP08-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Miraculous Rebirth",
+        "fr": "Renaissance Miraculeuse"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only as Chain Link 4 or higher. Select 1 monster from either player's Graveyard and Special Summon it. You cannot activate this card if multiple cards/effects with the same name are in that Chain.",
+        "fr": "Activable uniquement en tant que Block Chaîne 4 ou supérieur. Sélectionnez 1 monstre depuis le Cimetière de l'un ou l'autre joueur et Invoquez-le Spécialement. Vous ne pouvez pas activer cette carte s'il y a plusieurs cartes/effets avec le même nom dans cette Chaîne."
+      },
+      "image": {
+        "id": 37011715
+      }
+    },
+    {
+      "id": 84491298,
+      "set_number": "CP08-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Cell Explosion Virus",
+        "fr": "Virus à Cellules Explosives"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when an opponent's monster with an A-Counter declares an attack. Destroy all Attack Position monsters your opponent controls.",
+        "fr": "Activable uniquement lorsqu'un monstre de votre adversaire avec un ou plusieurs Compteur-A déclare une attaque. Détruisez tous les monstres en Position d'Attaque contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 84491298
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CRMSSP",
+  "name": {
+    "en": "Crimson Crisis Sneak Peek Participation Card"
+  },
+  "release_date": "2009-02-28",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/crmssp.json",
+  "boosters": [
+    "ygocraft:crmssp_special"
+  ],
+  "cover_card": 38898779
+}

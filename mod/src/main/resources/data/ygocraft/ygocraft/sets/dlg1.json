@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DLG1",
+  "name": {
+    "en": "Dark Legends"
+  },
+  "release_date": "2008-11-21",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 113,
+  "cards": "ygocraft:cards/dlg1.json",
+  "boosters": [
+    "ygocraft:dlg1_special"
+  ],
+  "cover_card": 44330098
+}

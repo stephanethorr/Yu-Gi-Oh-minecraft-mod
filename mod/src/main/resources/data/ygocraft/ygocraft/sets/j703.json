@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J703",
+  "name": {
+    "en": "Shonen Jump Vol. 7, Issue 3 promotional card"
+  },
+  "release_date": "2009-03-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j703.json",
+  "boosters": [
+    "ygocraft:j703_special"
+  ],
+  "cover_card": 79229522
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Anniversary Pack"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "YAP1"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 89631139,
+  "image_url": "https://images.ygoprodeck.com/images/sets/YAP1.jpg"
+}

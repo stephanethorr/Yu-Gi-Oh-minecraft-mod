@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Crossroads of Chaos Sneak Peek Participation Card"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CSOCSP"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6
+      }
+    }
+  ],
+  "cover_card": 1557341,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CSOC.jpg"
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "CT5B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 73580471,
+      "set_number": "CT05-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Black Rose Dragon",
+        "fr": "Dragon Rose Noire"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nWhen this card is Synchro Summoned: You can destroy all cards on the field. Once per turn: You can banish 1 Plant monster from your GY, then target 1 Defense Position monster your opponent controls; change that target to face-up Attack Position, and if you do, its ATK becomes 0 until the end of this turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez détruire toutes les cartes sur le Terrain. Une fois par tour : vous pouvez bannir 1 monstre Plante depuis votre Cimetière, puis ciblez 1 monstre en Position de Défense contrôlé par votre adversaire ; changez la cible en Position d'Attaque face recto, et si vous le faites, son ATK devient 0 jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 73580471
+      }
+    },
+    {
+      "id": 46195773,
+      "set_number": "CT05-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Turbo Warrior",
+        "fr": "Guerrier Turbo"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "\"Turbo Synchron\" + 1 or more non-Tuner monsters\nWhen this card declares an attack on a Level 6 or higher Synchro Monster: Halve the ATK of the attack target until the end of the Damage Step. This card cannot be targeted by the effects of Level 6 or lower monsters.",
+        "fr": "\"Turbo Synchronique\" + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte déclare une attaque sur un Monstre Synchro de min. Niveau 6 : jusqu'à la fin de la Damage Step, divisez par deux l'ATK de la cible de l'attaque. Cette carte ne peut pas être ciblée par des effets de monstre de max. Niveau 6."
+      },
+      "image": {
+        "id": 46195773
+      }
+    }
+  ]
+}

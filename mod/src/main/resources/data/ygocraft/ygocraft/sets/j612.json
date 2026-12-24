@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J612",
+  "name": {
+    "en": "Shonen Jump Vol. 6, Issue 12 promotional card"
+  },
+  "release_date": "2008-11-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j612.json",
+  "boosters": [
+    "ygocraft:j612_special"
+  ],
+  "cover_card": 5861892
+}

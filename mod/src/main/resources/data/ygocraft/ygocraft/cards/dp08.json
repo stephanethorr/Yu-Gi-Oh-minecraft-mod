@@ -1,0 +1,649 @@
+{
+  "format": 1,
+  "set": "DP08",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 63977008,
+      "set_number": "DP08-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Junk Synchron",
+        "fr": "Robot Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1300,
+      "def": 500,
+      "text": {
+        "en": "When this card is Normal Summoned: You can target 1 Level 2 or lower monster in your Graveyard; Special Summon that target in Defense Position, but it has its effects negated.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez cibler 1 monstre de max. Niveau 2 dans votre Cimetière ; Invoquez Spécialement la cible en Position de Défense, mais annulez ses effets."
+      },
+      "image": {
+        "id": 63977008
+      }
+    },
+    {
+      "id": 9365703,
+      "set_number": "DP08-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Speed Warrior",
+        "fr": "Guerrier de Célérité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 2,
+      "atk": 900,
+      "def": 400,
+      "text": {
+        "en": "Once per Battle Phase, if this card was Normal Summoned this turn (except during the Damage Step): You can make its ATK become double its original ATK, until the end of the Battle Phase.",
+        "fr": "Une fois par Battle Phase, si cette carte a été Invoquée Normalement ce tour (sauf durant la Damage Step) : jusqu'à la fin de la Battle Phase, vous pouvez faire devenir son ATK le double de son ATK d'origine."
+      },
+      "image": {
+        "id": 9365703
+      }
+    },
+    {
+      "id": 60187739,
+      "set_number": "DP08-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Turbo Booster",
+        "fr": "Fusée Turbo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If you have Normal Summoned a monster this turn, you can Special Summon this card from your hand. You can Tribute this card to destroy 1 monster your opponent controls that battled one of your monsters this turn.",
+        "fr": "Si vous avez Invoqué Normalement un monstre pendant ce tour, vous pouvez Invoquer Spécialement cette carte depuis votre main. Vous pouvez Sacrifier cette carte pour détruire 1 monstre contrôlé par votre adversaire qui a combattu un de vos monstres ce tour."
+      },
+      "image": {
+        "id": 60187739
+      }
+    },
+    {
+      "id": 96182448,
+      "set_number": "DP08-EN004",
+      "rarity": "rare",
+      "name": {
+        "en": "Nitro Synchron",
+        "fr": "Nitro Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 2,
+      "atk": 300,
+      "def": 100,
+      "text": {
+        "en": "If this card is sent to the Graveyard for the Synchro Summon of a \"Nitro\" Synchro Monster: Draw 1 card.",
+        "fr": "Si cette carte est envoyée au Cimetière pour l'Invocation Synchro d'un Monstre Synchro \"Nitro\" : piochez 1 carte."
+      },
+      "image": {
+        "id": 96182448
+      }
+    },
+    {
+      "id": 23571046,
+      "set_number": "DP08-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Quillbolt Hedgehog",
+        "fr": "Hérisson à Boulons"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "If this card is in your Graveyard: You can Special Summon this card, but banish it when it leaves the field. You must control a Tuner monster to activate and to resolve this effect.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez Invoquer Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain. Vous devez contrôler un Syntoniseur pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 23571046
+      }
+    },
+    {
+      "id": 59965151,
+      "set_number": "DP08-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Ghost Gardna",
+        "fr": "Gardna Spectral"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 0,
+      "def": 1900,
+      "text": {
+        "en": "When a face-up monster you control is selected as an attack target, you can change the target to this card. When this card is destroyed and sent to the Graveyard, 1 face-up monster your opponent controls loses 1000 ATK, until the End Phase.",
+        "fr": "Lorsqu'un monstre face recto que vous contrôlez est sélectionné comme cible d'une attaque, vous pouvez changer la cible sur cette carte. Lorsque cette carte est détruite et envoyée au Cimetière, 1 monstre face recto contrôlé par votre adversaire perd 1000 points d'ATK, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 59965151
+      }
+    },
+    {
+      "id": 95360850,
+      "set_number": "DP08-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Shield Warrior",
+        "fr": "Guerrier au Bouclier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "During damage calculation, in either player's turn: You can banish this card from your Graveyard; monsters you control cannot be destroyed by this battle.",
+        "fr": "Durant le calcul des dommages du tour de chaque joueur : vous pouvez bannir cette carte depuis votre Cimetière ; les monstres que vous contrôlez ne peuvent pas être détruits par ce combat."
+      },
+      "image": {
+        "id": 95360850
+      }
+    },
+    {
+      "id": 31281980,
+      "set_number": "DP08-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Healing Wave Generator",
+        "fr": "Générateur d'Onde de Guérison"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, you can select another face-up monster you control to gain Life Points equal to that monster's Level x 100.",
+        "fr": "Une fois par tour, vous pouvez sélectionner un autre monstre face recto que vous contrôlez pour gagner des Life Points égaux au Niveau de ce monstre x 100."
+      },
+      "image": {
+        "id": 31281980
+      }
+    },
+    {
+      "id": 67270095,
+      "set_number": "DP08-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Turbo Synchron",
+        "fr": "Turbo Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 1,
+      "atk": 100,
+      "def": 500,
+      "text": {
+        "en": "When this card declares an attack: You can change the attack target to Defense Position. When you take battle damage while this card is attacking: You can Special Summon 1 monster from your hand with ATK less than or equal to the battle damage you took.",
+        "fr": "Lorsque cette carte déclare une attaque : vous pouvez changer la cible de l'attaque en Position de Défense. Lorsque vous recevez des dommages de combat tant que cette carte attaque : vous pouvez Invoquer Spécialement 1 monstre avec une ATK inférieure ou égale aux dommages de combat que vous avez reçus depuis votre main."
+      },
+      "image": {
+        "id": 67270095
+      }
+    },
+    {
+      "id": 66288028,
+      "set_number": "DP08-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fortress Warrior",
+        "fr": "Guerrier Forteresse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 600,
+      "def": 1200,
+      "text": {
+        "en": "You take no battle damage from attacks involving this card. Once per turn, this card cannot be destroyed by battle.",
+        "fr": "Vous ne recevez aucun dommage de combat d'attaques impliquant cette carte. Une fois par tour, cette carte ne peut pas être détruite au combat."
+      },
+      "image": {
+        "id": 66288028
+      }
+    },
+    {
+      "id": 92676637,
+      "set_number": "DP08-EN011",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Tuningware",
+        "fr": "Casserole de Réglage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 1,
+      "atk": 100,
+      "def": 300,
+      "text": {
+        "en": "This card can be treated as a Level 2 monster when used for a Synchro Summon. If this card is sent to the Graveyard for a Synchro Summon: Draw 1 card.",
+        "fr": "Cette carte peut être traitée comme un monstre de Niveau 2 lorsqu'elle est utilisée pour une Invocation Synchro. Si cette carte est envoyée au Cimetière pour une Invocation Synchro : piochez 1 carte."
+      },
+      "image": {
+        "id": 92676637
+      }
+    },
+    {
+      "id": 60800381,
+      "set_number": "DP08-EN012",
+      "rarity": "rare",
+      "name": {
+        "en": "Junk Warrior",
+        "fr": "Robot Guerrier"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 5,
+      "atk": 2300,
+      "def": 1300,
+      "text": {
+        "en": "\"Junk Synchron\" + 1 or more non-Tuner monsters\nIf this card is Synchro Summoned: It gains ATK equal to the total ATK of all Level 2 or lower monsters you currently control.",
+        "fr": "\"Robot Synchronique\" + 1 monstre non-Syntoniseur ou plus\nSi cette carte est Invoquée par Synchronisation : elle gagne une ATK égale à la somme des ATK de tous les monstres de max. Niveau 2 que vous contrôlez actuellement."
+      },
+      "image": {
+        "id": 60800381
+      }
+    },
+    {
+      "id": 18013090,
+      "set_number": "DP08-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Nitro Warrior",
+        "fr": "Guerrier Nitro"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2800,
+      "def": 1800,
+      "text": {
+        "en": "\"Nitro Synchron\" + 1 or more non-Tuner monsters\nOnce during each of your turns, if you activate a Spell Card, this card gains 1000 ATK during the next attack this turn involving this card, during damage calculation only. If this attacking card destroys an opponent's monster by battle, after damage calculation: You can target 1 face-up Defense Position monster your opponent controls; change that target to Attack Position, then this card can make a second attack in a row, on that monster.",
+        "fr": "\"Nitro Synchronique\" + 1 monstre non-Syntoniseur ou plus\nUne fois durant chacun de vos tours, si vous activez une Carte Magie, durant le calcul des dommages uniquement, cette carte gagne 1000 ATK durant la prochaine attaque de ce tour impliquant cette carte. Si cette carte attaquante détruit un monstre de votre adversaire au combat, après le calcul des dommages : vous pouvez cibler 1 monstre en Position de Défense face recto contrôlé par votre adversaire ; changez la cible en Position d'Attaque, puis cette carte peut attaquer le monstre une seconde fois à la suite."
+      },
+      "image": {
+        "id": 18013090
+      }
+    },
+    {
+      "id": 44508094,
+      "set_number": "DP08-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Stardust Dragon",
+        "fr": "Dragon Poussière d'Étoile"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nWhen a card or effect is activated that would destroy a card(s) on the field (Quick Effect): You can Tribute this card; negate the activation, and if you do, destroy it. During the End Phase, if this effect was activated this turn (and was not negated): You can Special Summon this card from your GY.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsqu'une carte ou un effet qui va détruire une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez Sacrifier cette carte ; annulez l'activation, et si vous le faites, détruisez-la. Durant la End Phase, si cet effet a été activé ce tour (et n'a pas été annulé) : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière."
+      },
+      "image": {
+        "id": 44508094
+      }
+    },
+    {
+      "id": 46195773,
+      "set_number": "DP08-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Turbo Warrior",
+        "fr": "Guerrier Turbo"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "\"Turbo Synchron\" + 1 or more non-Tuner monsters\nWhen this card declares an attack on a Level 6 or higher Synchro Monster: Halve the ATK of the attack target until the end of the Damage Step. This card cannot be targeted by the effects of Level 6 or lower monsters.",
+        "fr": "\"Turbo Synchronique\" + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte déclare une attaque sur un Monstre Synchro de min. Niveau 6 : jusqu'à la fin de la Damage Step, divisez par deux l'ATK de la cible de l'attaque. Cette carte ne peut pas être ciblée par des effets de monstre de max. Niveau 6."
+      },
+      "image": {
+        "id": 46195773
+      }
+    },
+    {
+      "id": 29071332,
+      "set_number": "DP08-EN016",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Armory Arm",
+        "fr": "Griffe d'Arsenal"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn, you can either: Target 1 monster on the field; equip this card to that target, OR: Unequip this card and Special Summon it in Attack Position. While equipped by this effect, that target gains 1000 ATK. If that target destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to the ATK of the destroyed monster in the Graveyard.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour, vous pouvez SOIT : ciblez 1 monstre sur le Terrain ; équipez cette carte à la cible, SOIT : déséquipez cette carte et Invoquez-la Spécialement en Position d'Attaque. Tant qu'elle est équipée par cet effet, la cible gagne 1000 ATK. Si la cible détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à l'ATK d'origine du monstre détruit."
+      },
+      "image": {
+        "id": 29071332
+      }
+    },
+    {
+      "id": 6178850,
+      "set_number": "DP08-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Fighting Spirit",
+        "fr": "Esprit de Combat"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "The equipped monster gains 300 ATK for each monster your opponent controls. If it would be destroyed by battle, you can destroy this card instead.",
+        "fr": "Le monstre équipé gagne 300 ATK pour chaque monstre contrôlé par votre adversaire. S'il va être détruit au combat, vous pouvez détruire cette carte à la place."
+      },
+      "image": {
+        "id": 6178850
+      }
+    },
+    {
+      "id": 32663969,
+      "set_number": "DP08-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Domino Effect",
+        "fr": "Effet de Domino"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a monster your opponent controls is destroyed by battle and sent to the Graveyard, you can send 1 monster you control to the Graveyard to destroy 1 monster your opponent controls.",
+        "fr": "Lorsqu'un monstre contrôlé par votre adversaire est détruit au combat et envoyé au Cimetière, vous pouvez envoyer au Cimetière 1 monstre que vous contrôlez pour détruire 1 monstre contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 32663969
+      }
+    },
+    {
+      "id": 79068663,
+      "set_number": "DP08-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Junk Barrage",
+        "fr": "Robot Comètes"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "When the equipped monster destroys a monster by battle and sends it to the Graveyard: Inflict damage to your opponent equal to half the destroyed monster's ATK in the Graveyard.",
+        "fr": "Lorsque le monstre équipé détruit un monstre au combat et l'envoie au Cimetière : infligez des dommages à votre adversaire égaux à la moitié de l'ATK du monstre détruit dans le Cimetière."
+      },
+      "image": {
+        "id": 79068663
+      }
+    },
+    {
+      "id": 72767833,
+      "set_number": "DP08-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Card Rotator",
+        "fr": "Chambouleur de Cartes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 card from your hand to the Graveyard. Change the battle positions of all monsters your opponent controls. (Face-down Defense Position monsters are flipped to face-up Attack Position.)",
+        "fr": "Envoyez 1 carte depuis votre main au Cimetière. Changez la position de combat de tous les monstres que votre adversaire contrôle (les monstres en Position de Défense face verso sont retournés en Position d'Attaque face recto)."
+      },
+      "image": {
+        "id": 72767833
+      }
+    },
+    {
+      "id": 62878208,
+      "set_number": "DP08-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Equip Shot",
+        "fr": "Tir d'Équipement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during the Battle Phase. Select 1 Equip Card equipped to a face-up Attack Position monster you control, and select 1 face-up Attack Position monster your opponent controls. Equip that monster with the selected Equip Card. Then, conduct battle between your previously equipped monster and the selected monster (other effects cannot be activated during this battle).",
+        "fr": "Activable uniquement durant la Battle Phase. Sélectionnez 1 Carte d'Équipement équipée à un monstre en Position d'Attaque face recto que vous contrôlez, et sélectionnez 1 monstre en Position d'Attaque face recto contrôlé par votre adversaire. Équipez ce monstre avec la Carte d'Équipement sélectionnée. Puis, menez un combat entre votre monstre précédemment équipé et le monstre sélectionné (les autres effets ne peuvent pas être activés durant ce combat)."
+      },
+      "image": {
+        "id": 62878208
+      }
+    },
+    {
+      "id": 98273947,
+      "set_number": "DP08-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Graceful Revival",
+        "fr": "Résurrection Angélique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Activate this card by targeting 1 Level 2 or lower monster in your Graveyard; Special Summon that target in Attack Position. When this card leaves the field, destroy that monster. When that monster leaves the field, destroy this card.",
+        "fr": "Activez cette carte en ciblant 1 monstre de max. Niveau 2 monstre dans votre Cimetière ; Invoquez Spécialement la cible en Position d'Attaque. Lorsque cette carte quitte le Terrain, détruisez le monstre. Lorsque le monstre quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 98273947
+      }
+    },
+    {
+      "id": 24268052,
+      "set_number": "DP08-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Defense Draw",
+        "fr": "Pioche de Défense"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During your opponent's turn, at damage calculation: Make the battle damage you take from this battle 0, and if you do, draw 1 card.",
+        "fr": "Activable uniquement durant le calcul des dommages pendant le tour de votre adversaire. Les dommages de combat que vous auriez reçus deviennent 0. Piochez 1 carte."
+      },
+      "image": {
+        "id": 24268052
+      }
+    },
+    {
+      "id": 61656650,
+      "set_number": "DP08-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Remote Revenge",
+        "fr": "Vengeance Télécommandée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a monster you control is targeted by a Spell, Trap, or Effect Monster's effect that destroys 1 monster on the field. Switch the target to an appropriate monster your opponent controls.",
+        "fr": "Activable uniquement lorsqu'un monstre que vous contrôlez est ciblé par l'effet d'une Carte Magie, Piège ou Monstre à Effet qui détruit 1 monstre sur le Terrain. Échangez la cible avec un monstre approprié contrôlé par votre adversaire."
+      },
+      "image": {
+        "id": 61656650
+      }
+    },
+    {
+      "id": 31245780,
+      "set_number": "DP08-EN025",
+      "rarity": "rare",
+      "name": {
+        "en": "Battle Mania",
+        "fr": "Féru de Bataille"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during your opponent's Standby Phase. All face-up monsters your opponent controls are changed to Attack Position, and cannot change their battle positions this turn. All monsters your opponent currently controls must attack this turn, if able.",
+        "fr": "Activable uniquement durant la Standby Phase de votre adversaire. Tous les monstres face recto que votre adversaire contrôle sont changés en Position d'Attaque, et ne peuvent pas changer leur position de combat ce tour. Tous les monstres actuellement contrôlés par votre adversaire doivent attaquer ce tour, si possible."
+      },
+      "image": {
+        "id": 31245780
+      }
+    },
+    {
+      "id": 67630339,
+      "set_number": "DP08-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Confusion Chaff",
+        "fr": "Leurre de Confusion"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent declares a second direct attack during the same Battle Phase. Conduct battle between the attacking monster and the first monster that attacked directly (other effects cannot be activated during this battle).",
+        "fr": "Activable uniquement lorsque votre adversaire déclare une deuxième attaque directe durant la même Battle Phase. Menez un combat entre le monstre attaquant et le premier monstre qui a attaqué directement (les autres effets ne peuvent pas être activés durant ce combat)."
+      },
+      "image": {
+        "id": 67630339
+      }
+    },
+    {
+      "id": 94634433,
+      "set_number": "DP08-EN027",
+      "rarity": "rare",
+      "name": {
+        "en": "Urgent Tuning",
+        "fr": "Syntonisation Urgente"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the Battle Phase: Immediately after this effect resolves, Synchro Summon 1 Synchro Monster using monsters you control.",
+        "fr": "Durant la Battle Phase : immédiatement après la résolution de cet effet, Invoquez par Synchronisation 1 Monstre Synchro en utilisant des monstres que vous contrôlez."
+      },
+      "image": {
+        "id": 94634433
+      }
+    },
+    {
+      "id": 30123142,
+      "set_number": "DP08-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Synchro Strike",
+        "fr": "Attaque Synchro"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target Synchro Summoned monster gains 500 ATK for each Synchro Material Monster used to Summon it, until the End Phase.",
+        "fr": "Le monstre Invoqué par Synchronisation ciblé, gagne 500 points d'ATK pour chaque Monstre-Matériel de Synchro utilisé pour l'Invoquer, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 30123142
+      }
+    },
+    {
+      "id": 55465441,
+      "set_number": "DP08-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Give and Take",
+        "fr": "Prêté pour un Rendu"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 1 monster from your Graveyard to your opponent's side of the field in Defense Position, and increase the Level of 1 monster you control by the Level of the Special Summoned monster, until the End Phase.",
+        "fr": "Invoquez Spécialement 1 monstre depuis votre Cimetière sur le Terrain de votre adversaire en Position de Défense et augmentez le Niveau d'1 monstre que vous contrôlez par le Niveau du monstre Invoqué Spécialement, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 55465441
+      }
+    },
+    {
+      "id": 92450185,
+      "set_number": "DP08-EN030",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Limiter Overload",
+        "fr": "Limitation de Surcharge"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If this card is sent to the Graveyard: Special Summon 1 \"Speed Warrior\" from your hand, Deck, or Graveyard.",
+        "fr": "Si cette carte est envoyée au Cimetière : Invoquez Spécialement 1 \"Guerrier de Célérité\" depuis votre main, Deck ou Cimetière."
+      },
+      "image": {
+        "id": 92450185
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2008 Wave 2"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT5B"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 73580471,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT05.jpg"
+}

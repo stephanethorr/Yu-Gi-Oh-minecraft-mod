@@ -36,6 +36,7 @@ public final class BuiltinCardScripts implements CardScriptProvider {
         com.ygocraft.cards.ptdn.PtdnScripts.registerAll(registry);
         com.ygocraft.cards.lodt.LodtScripts.registerAll(registry);
         com.ygocraft.cards.tdgs.TdgsScripts.registerAll(registry);
+        com.ygocraft.cards.csoc.CsocScripts.registerAll(registry);
         com.ygocraft.cards.fusion.FusionScripts.register(registry);
         com.ygocraft.cards.special.SpecialScripts.registerAll(registry);
     }

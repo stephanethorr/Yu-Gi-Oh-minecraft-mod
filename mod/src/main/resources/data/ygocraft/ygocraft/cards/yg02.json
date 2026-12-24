@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YG02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 71564252,
+      "set_number": "YG02-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Thunder King Rai-Oh",
+        "fr": "Rai-Oh le Roi du Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1900,
+      "def": 800,
+      "text": {
+        "en": "Neither player can add cards from their Deck to their hand except by drawing them. When your opponent would Special Summon exactly 1 monster (Quick Effect): You can send this face-up card to the GY; negate the Special Summon, and if you do, destroy it.",
+        "fr": "Aucun joueur ne peut ajouter de cartes depuis son Deck à sa main, sauf en les piochant. Durant le tour de chaque joueur, lorsque votre adversaire va Invoquer Spécialement exactement 1 monstre : vous pouvez envoyer cette carte face recto au Cimetière ; annulez l'Invocation Spéciale, et si vous le faites, détruisez-le."
+      },
+      "image": {
+        "id": 71564252
+      }
+    }
+  ]
+}

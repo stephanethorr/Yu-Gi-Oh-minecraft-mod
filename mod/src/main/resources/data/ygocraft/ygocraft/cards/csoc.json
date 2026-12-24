@@ -1,0 +1,2197 @@
+{
+  "format": 1,
+  "set": "CSOC",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 1557341,
+      "set_number": "CSOC-EN000",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Rose, Warrior of Revenge",
+        "fr": "Rose, Guerrière de la Vengeance"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 600,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: Inflict 300 damage to your opponent.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : infligez 300 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 1557341
+      }
+    },
+    {
+      "id": 31281980,
+      "set_number": "CSOC-EN001",
+      "rarity": "common",
+      "name": {
+        "en": "Healing Wave Generator",
+        "fr": "Générateur d'Onde de Guérison"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 800,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, you can select another face-up monster you control to gain Life Points equal to that monster's Level x 100.",
+        "fr": "Une fois par tour, vous pouvez sélectionner un autre monstre face recto que vous contrôlez pour gagner des Life Points égaux au Niveau de ce monstre x 100."
+      },
+      "image": {
+        "id": 31281980
+      }
+    },
+    {
+      "id": 67270095,
+      "set_number": "CSOC-EN002",
+      "rarity": "rare",
+      "name": {
+        "en": "Turbo Synchron",
+        "fr": "Turbo Synchronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 1,
+      "atk": 100,
+      "def": 500,
+      "text": {
+        "en": "When this card declares an attack: You can change the attack target to Defense Position. When you take battle damage while this card is attacking: You can Special Summon 1 monster from your hand with ATK less than or equal to the battle damage you took.",
+        "fr": "Lorsque cette carte déclare une attaque : vous pouvez changer la cible de l'attaque en Position de Défense. Lorsque vous recevez des dommages de combat tant que cette carte attaque : vous pouvez Invoquer Spécialement 1 monstre avec une ATK inférieure ou égale aux dommages de combat que vous avez reçus depuis votre main."
+      },
+      "image": {
+        "id": 67270095
+      }
+    },
+    {
+      "id": 94664694,
+      "set_number": "CSOC-EN003",
+      "rarity": "rare",
+      "name": {
+        "en": "Mad Archfiend",
+        "fr": "Archdémon Dément"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent. If this face-up Attack Position card is targeted for an attack: Change it to Defense Position.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire. Si cette carte en Position d'Attaque face recto est ciblée par une attaque : changez-la en Position de Défense."
+      },
+      "image": {
+        "id": 94664694
+      }
+    },
+    {
+      "id": 30069398,
+      "set_number": "CSOC-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Wall of Ivy",
+        "fr": "Mur de Lierre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 2,
+      "atk": 300,
+      "def": 1200,
+      "text": {
+        "en": "FLIP: Special Summon 1 \"Ivy Token\" (Plant-Type/EARTH/Level 1/ATK 0/DEF 0) in Defense Position to your opponent's side of the field. When this Token is destroyed, its controller takes 300 damage.",
+        "fr": "FLIP : Invoquez Spécialement 1 \"Jeton Lierre\" (Type Plante/TERRE/Niveau 1/ATK 0/DEF 0) en Position de Défense sur le Terrain de votre adversaire. Lorsque ce Jeton est détruit, son contrôleur reçoit 300 points de dommage."
+      },
+      "image": {
+        "id": 30069398
+      }
+    },
+    {
+      "id": 66457407,
+      "set_number": "CSOC-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Copy Plant",
+        "fr": "Plante Mimétique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "plant",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can target 1 other Plant-Type monster on the field that has a Level; this card's Level becomes that monster's current Level, until the end of this turn.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 autre monstre de Type Plante sur le Terrain qui a un Niveau ; jusqu'à la fin de ce tour, le Niveau de cette carte devient du Niveau actuel du monstre."
+      },
+      "image": {
+        "id": 66457407
+      }
+    },
+    {
+      "id": 93542102,
+      "set_number": "CSOC-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Celfon",
+        "fr": "Téléphon Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "● While in Attack Position: Once per turn, you can roll a six-sided die. Reveal cards from top of your Deck equal to the roll and Special Summon 1 Level 4 or lower \"Morphtronic\" monster from among them, ignoring the Summoning conditions. Shuffle the rest into the Deck.\n● While in Defense Position: Once per turn, you can roll a six-sided die. Look at cards from top of your Deck equal to the roll, then return them in the same order.",
+        "fr": "●En Position d'Attaque : Une fois par tour, vous pouvez lancer un dé à 6 faces. Révélez un nombre de cartes du dessus de votre Deck égal au lancer et Invoquez Spécialement 1 monstre \"Morphtronique\" de Niveau 4 ou moins parmi celles-ci, sans tenir compte des conditions d'Invocation. Mélangez les autres cartes dans votre Deck.\n ●En Position de Défense : Une fois par tour, vous pouvez lancer un dé à 6 faces. Regardez un nombre de cartes du dessus de votre Deck égal au lancer, puis renvoyez-les dans le même ordre."
+      },
+      "image": {
+        "id": 93542102
+      }
+    },
+    {
+      "id": 29947751,
+      "set_number": "CSOC-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Magnen",
+        "fr": "Magnéton Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 3,
+      "atk": 800,
+      "def": 800,
+      "text": {
+        "en": "● While in Attack Position: If your opponent controls a face-up monster, this card can only select their highest ATK monster as an attack target. ● While in Defense Position: Your opponent cannot select another monster as an attack target.",
+        "fr": "●En Position d'Attaque : Si votre adversaire contrôle un monstre face recto, cette carte ne peut sélectionner que son monstre avec la plus haute ATK comme cible d'une attaque.\n ●En Position de Défense : Votre adversaire ne peut pas sélectionner un autre monstre comme cible d'une attaque."
+      },
+      "image": {
+        "id": 29947751
+      }
+    },
+    {
+      "id": 66331855,
+      "set_number": "CSOC-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Datatron",
+        "fr": "Datatron Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 3,
+      "atk": 1200,
+      "def": 600,
+      "text": {
+        "en": "● While in Attack Position: Once per turn, you can Tribute 1 monster to inflict 600 damage to your opponent. ● While in Defense Position: Once per turn, you can inflict 300 damage to your opponent.",
+        "fr": "●En Position d'Attaque : Une fois par tour, vous pouvez Sacrifier 1 monstre pour infliger 600 points de dommage à votre adversaire.\n ●En Position de Défense : Une fois par tour, vous pouvez infliger 300 points de dommage à votre adversaire."
+      },
+      "image": {
+        "id": 66331855
+      }
+    },
+    {
+      "id": 92720564,
+      "set_number": "CSOC-EN009",
+      "rarity": "rare",
+      "name": {
+        "en": "Morphtronic Boomboxen",
+        "fr": "Transiston Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "● While in Attack Position, this card can attack twice during each Battle Phase.\n● Once per turn, while in Defense Position, when a face-up \"Morphtronic\" monster you control is targeted for an attack: You can negate the attack.",
+        "fr": "●En Position d'Attaque : Cette carte peut attaquer deux fois durant chaque Battle Phase.\n ●En Position de Défense : Une fois par tour, lorsqu'un monstre \"Morphtronique\" face recto que vous contrôlez est sélectionné comme cible d'une attaque, vous pouvez annuler l'attaque."
+      },
+      "image": {
+        "id": 92720564
+      }
+    },
+    {
+      "id": 28124263,
+      "set_number": "CSOC-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Cameran",
+        "fr": "Caméran Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 2,
+      "atk": 800,
+      "def": 600,
+      "text": {
+        "en": "● While in Attack Position: When this card is destroyed by battle, you can Special Summon 1 Level 4 or lower \"Morphtronic\" monster from your hand or Graveyard, except \"Morphtronic Cameran\". ● While in Defense Position: \"Morphtronic\" monsters on the field cannot be targeted by effects.",
+        "fr": "●En Position d'Attaque : Lorsque cette carte est détruite au combat, vous pouvez Invoquer Spécialement 1 monstre \"Morphtronique\" de Niveau 4 ou moins depuis votre main ou Cimetière, excepté \"Caméran Morphtronique\". \n ●En Position de Défense : Les monstres \"Morphtronique\" sur le Terrain ne peuvent pas être ciblés par les effets."
+      },
+      "image": {
+        "id": 28124263
+      }
+    },
+    {
+      "id": 55119278,
+      "set_number": "CSOC-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Morphtronic Radion",
+        "fr": "Radion Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": 1000,
+      "def": 900,
+      "text": {
+        "en": "● While in Attack Position: \"Morphtronic\" monsters you control gain 800 ATK. ● While in Defense Position: \"Morphtronic\" monsters you control gain 1000 DEF.",
+        "fr": "●En Position d'Attaque : Les monstres \"Morphtronique\" que vous contrôlez gagnent 800 points d'ATK.\n ●En Position de Défense : Les monstres \"Morphtronique\" que vous contrôlez gagnent 1000 points de DEF."
+      },
+      "image": {
+        "id": 55119278
+      }
+    },
+    {
+      "id": 91607976,
+      "set_number": "CSOC-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Clocken",
+        "fr": "Chronon Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 2,
+      "atk": 600,
+      "def": 1100,
+      "text": {
+        "en": "● While in Attack Position: This card gains 500 ATK for each Morph Counter on it. ● While in Defense Position: Once per turn, you can place 1 Morph Counter on this card. You can Tribute this card to inflict 1000 damage to your opponent for each Morph Counter on it.",
+        "fr": "●En Position d'Attaque : Cette carte gagne 500 points d'ATK pour chaque Compteur Morphe sur elle.\n ●En Position de Défense : Une fois par tour, vous pouvez placer 1 Compteur Morphe sur cette carte. Vous pouvez Sacrifier cette carte pour infliger 1000 points de dommage à votre adversaire pour chaque Compteur Morphe sur elle."
+      },
+      "image": {
+        "id": 91607976
+      }
+    },
+    {
+      "id": 28002611,
+      "set_number": "CSOC-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Gadget Hauler",
+        "fr": "Remorque Gadget"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 6,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "Once per turn, you can send any number of \"Morphtronic\" monsters from your hand to the Graveyard to have this card gain 800 ATK for each.",
+        "fr": "Une fois par tour, vous pouvez envoyer un nombre de votre choix de monstres \"Morphtronique\" depuis votre main au Cimetière pour augmenter l'ATK de cette carte de 800 points pour chaque monstre."
+      },
+      "image": {
+        "id": 28002611
+      }
+    },
+    {
+      "id": 54497620,
+      "set_number": "CSOC-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Gadget Driver",
+        "fr": "Conducteur Gadget"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 1,
+      "atk": 200,
+      "def": 200,
+      "text": {
+        "en": "You can send this card from your hand to the Graveyard and select any number of face-up \"Morphtronic\" monsters you control. Change the battle position of the selected monster(s). This effect can be activated during either player's turn.",
+        "fr": "Vous pouvez envoyer cette carte depuis votre main au Cimetière et sélectionner un nombre de votre choix de monstres \"Morphtronique\" face recto que vous contrôlez. Changez la position de combat du ou des monstres sélectionnés. Vous pouvez activer cet effet durant votre tour ou celui de votre adversaire."
+      },
+      "image": {
+        "id": 54497620
+      }
+    },
+    {
+      "id": 80885324,
+      "set_number": "CSOC-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Search Striker",
+        "fr": "Nemrod Détecteur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "If this card attacks a face-down Defense Position monster, you can destroy the monster immediately with this card's effect without flipping it face-up or applying damage calculation. If you do, this card is changed to Defense Position at the end of the Battle Phase. This card's battle position cannot be changed until the end of your next turn, except with a card effect.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense face verso, vous pouvez le détruire immédiatement par l'effet de cette carte sans le retourner ni effectuer le calcul des dommages. Si vous le faites, cette carte est changée en Position de Défense à la fin de la Battle Phase. La position de combat de cette carte ne peut pas être changée jusqu'à la fin de votre prochain tour, excepté par l'effet d'une carte."
+      },
+      "image": {
+        "id": 80885324
+      }
+    },
+    {
+      "id": 27870033,
+      "set_number": "CSOC-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Pursuit Chaser",
+        "fr": "Missile Chasseur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1400,
+      "def": 600,
+      "text": {
+        "en": "When a Defense Position monster is destroyed by battle and sent to the Graveyard, inflict 500 damage to your opponent.",
+        "fr": "Lorsqu'un monstre en Position de Défense est détruit au combat et envoyé au Cimetière, infligez 500 points de dommage à votre adversaire."
+      },
+      "image": {
+        "id": 27870033
+      }
+    },
+    {
+      "id": 53274132,
+      "set_number": "CSOC-EN017",
+      "rarity": "rare",
+      "name": {
+        "en": "Iron Chain Repairman",
+        "fr": "Forgeron Chaîne de Fer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "When this card destroys a monster by battle and sends it to the Graveyard, inflict 300 damage to your opponent. Once per turn, you can Special Summon 1 Level 4 or lower \"Iron Chain\" monster from your Graveyard, except \"Iron Chain Repairman\". This card cannot attack the turn you activate this effect.",
+        "fr": "Lorsque cette carte détruit un monstre au combat et l'envoie au Cimetière, infligez 300 points de dommage à votre adversaire. Une fois par tour, vous pouvez Invoquer Spécialement 1 monstre \"Chaîne de Fer\" de Niveau 4 ou moins depuis votre Cimetière, excepté \"Forgeron Chaîne de Fer\". Cette carte ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 53274132
+      }
+    },
+    {
+      "id": 80769747,
+      "set_number": "CSOC-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Iron Chain Snake",
+        "fr": "Serpent Chaîne de Fer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "reptile",
+      "level": 3,
+      "atk": 800,
+      "def": 1200,
+      "text": {
+        "en": "During your Main Phase, you can equip this card to 1 face-up monster your opponent controls. That monster loses 800 ATK and DEF. When it is destroyed by battle and sent to the Graveyard, its controller sends cards equal to its Level from the top of their Deck to the Graveyard.",
+        "fr": "Durant votre Main Phase, vous pouvez équiper cette carte à 1 monstre face recto contrôlé par votre adversaire. Ce monstre perd 800 points d'ATK et de DEF. Lorsqu'il est détruit au combat et envoyé au Cimetière, son contrôleur envoie un nombre de cartes égal à son Niveau du dessus de son Deck au Cimetière."
+      },
+      "image": {
+        "id": 80769747
+      }
+    },
+    {
+      "id": 26157485,
+      "set_number": "CSOC-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Iron Chain Blaster",
+        "fr": "Bombardier Chaîne de Fer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 2,
+      "atk": 1100,
+      "def": 0,
+      "text": {
+        "en": "Once per turn, you can send 1 \"Iron Chain\" monster you control to the Graveyard to inflict 800 damage to your opponent.",
+        "fr": "Une fois par tour, vous pouvez envoyer 1 monstre \"Chaîne de Fer\" que vous contrôlez au Cimetière pour infliger 800 points de dommage à votre adversaire."
+      },
+      "image": {
+        "id": 26157485
+      }
+    },
+    {
+      "id": 53152590,
+      "set_number": "CSOC-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Iron Chain Coil",
+        "fr": "Bobine Chaîne de Fer"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 3,
+      "atk": 1100,
+      "def": 1600,
+      "text": {
+        "en": "Once per turn, you can select 1 \"Iron Chain\" monster you control to have it gain 300 ATK and DEF as long as this card is face-up on the field.",
+        "fr": "Une fois par tour, vous pouvez sélectionner 1 monstre \"Chaîne de Fer\" que vous contrôlez pour augmenter son ATK et sa DEF de 300 points tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 53152590
+      }
+    },
+    {
+      "id": 89547299,
+      "set_number": "CSOC-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Power Injector",
+        "fr": "Injecteur d'Énergie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1300,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn you can pay 600 Life Points to have all face-up Psychic-Type monsters gain 500 ATK during this turn.",
+        "fr": "Une fois par tour, vous pouvez payer 600 Life Points pour augmenter l'ATK de tous les monstres de Type Psychique face recto de 500 points durant ce tour."
+      },
+      "image": {
+        "id": 89547299
+      }
+    },
+    {
+      "id": 15935204,
+      "set_number": "CSOC-EN022",
+      "rarity": "rare",
+      "name": {
+        "en": "Storm Caller",
+        "fr": "Invocateur de Tempête"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 6,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "You can put your opponent's monsters that are destroyed by battle with other Psychic-Type monsters on top of their owner's Deck instead of sending them to the Graveyard. When this card is destroyed by a card effect, this card's controller takes damage equal to its original ATK.",
+        "fr": "Vous pouvez mettre les monstres de votre adversaire détruits au combat par les autres monstres de Type Psychique au dessus du Deck de leur propriétaire au lieu de les envoyer au Cimetière. Lorsque cette carte est détruite par l'effet d'une carte, le contrôleur de cette carte reçoit des dommages égaux à son ATK d'origine."
+      },
+      "image": {
+        "id": 15935204
+      }
+    },
+    {
+      "id": 52430902,
+      "set_number": "CSOC-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Psychic Jumper",
+        "fr": "Permuteur Psychique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 2,
+      "atk": 100,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn: You can pay 1000 LP, then target 1 face-up monster your opponent controls and 1 Psychic-Type monster you control, except \"Psychic Jumper\"; switch control of both those targets, and if you do, their battle positions cannot be changed this turn.",
+        "fr": "Une fois par tour : vous pouvez payer 1000 LP, puis ciblez 1 monstre face recto contrôlé par votre adversaire et 1 monstre de Type Psychique que vous contrôlez (\"Permuteur Psychique\" exclu) ; échangez le contrôle des deux cibles, et si vous le faites, leur position de combat ne peut pas être changée ce tour."
+      },
+      "image": {
+        "id": 52430902
+      }
+    },
+    {
+      "id": 19505896,
+      "set_number": "CSOC-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Nettles",
+        "fr": "Orties"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 2,
+      "atk": 1200,
+      "def": 400,
+      "text": {
+        "en": "If this face-up card would be destroyed, you can destroy 1 face-up Plant-Type monster you control instead.",
+        "fr": "Si cette carte face recto doit être détruite, vous pouvez détruire 1 monstre de Type Plante face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 19505896
+      }
+    },
+    {
+      "id": 82116191,
+      "set_number": "CSOC-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Gigantic Cephalotus",
+        "fr": "Plante Carnivore Géante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 4,
+      "atk": 1850,
+      "def": 700,
+      "text": {
+        "en": "This card gains 200 ATK each time a Plant-Type monster is sent from the field to the Graveyard.",
+        "fr": "Cette carte gagne 200 points d'ATK chaque fois qu'un monstre de Type Plante est envoyé du Terrain au Cimetière."
+      },
+      "image": {
+        "id": 82116191
+      }
+    },
+    {
+      "id": 82994509,
+      "set_number": "CSOC-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Horseytail",
+        "fr": "Prêle des Champs"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "plant",
+      "level": 2,
+      "atk": 400,
+      "def": 500,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, Special Summon 1 \"Horseytail Token\" (Plant-Type/WIND/Level 1/ATK 0/DEF 0) to your opponent's side of the field in Defense Position. When this Token is destroyed by battle with a Plant-Type monster, its controller sends 1 card from their hand to the Graveyard.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, Invoquez Spécialement 1 \"Jeton Prêle des Champs\" (Type Plante/VENT/Niveau 1/ATK 0/DEF 0) sur le Terrain de votre adversaire en Position de Défense. Lorsque ce Jeton est détruit au combat par un monstre de Type Plante, son contrôleur envoie 1 carte depuis sa main au Cimetière."
+      },
+      "image": {
+        "id": 82994509
+      }
+    },
+    {
+      "id": 84824601,
+      "set_number": "CSOC-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Botanical Girl",
+        "fr": "Fille Botanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "plant",
+      "level": 3,
+      "atk": 1300,
+      "def": 1100,
+      "text": {
+        "en": "When this card is sent from the field to the Graveyard, you can add 1 Plant-Type monster with 1000 or less DEF from your Deck to your hand.",
+        "fr": "Lorsque cette carte est envoyée du Terrain au Cimetière, vous pouvez ajouter 1 monstre de Type Plante avec une DEF de 1000 ou moins depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 84824601
+      }
+    },
+    {
+      "id": 18489208,
+      "set_number": "CSOC-EN028",
+      "rarity": "short_print",
+      "name": {
+        "en": "Cursed Fig",
+        "fr": "Figue Maudite"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "plant",
+      "level": 1,
+      "atk": 200,
+      "def": 200,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Target 2 Set Spell/Trap Cards on the field; while this card is in the Graveyard, those Set cards cannot be activated.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : ciblez 2 Cartes Magie/Piège Posées sur le Terrain ; tant que cette carte est dans le Cimetière, ces cartes Posées ne peuvent pas être activées."
+      },
+      "image": {
+        "id": 18489208
+      }
+    },
+    {
+      "id": 11819616,
+      "set_number": "CSOC-EN029",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Tytannial, Princess of Camellias",
+        "fr": "Tytannial, Princesse des Camélias"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "plant",
+      "level": 8,
+      "atk": 2800,
+      "def": 2600,
+      "text": {
+        "en": "When a card or effect is activated that targets a card(s) on the field (Quick Effect): You can Tribute 1 face-up Plant monster; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une carte ou un effet qui cible une ou plusieurs cartes sur le Terrain est activé (Effet Rapide) : vous pouvez Sacrifier 1 monstre Plante face recto ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 11819616
+      }
+    },
+    {
+      "id": 43642620,
+      "set_number": "CSOC-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Zombie Mammoth",
+        "fr": "Mammouth Zombie"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1900,
+      "def": 0,
+      "text": {
+        "en": "Destroy this card if you do not have a Zombie-Type monster in your Graveyard. When this face-up card is destroyed, inflict damage to its controller equal to its original ATK.",
+        "fr": "Détruisez cette carte si vous n'avez aucun monstre de Type Zombie dans votre Cimetière. Lorsque cette carte face recto est détruite, infligez des dommages à son contrôleur égaux à son ATK d'origine."
+      },
+      "image": {
+        "id": 43642620
+      }
+    },
+    {
+      "id": 33420078,
+      "set_number": "CSOC-EN031",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Plaguespreader Zombie",
+        "fr": "Zombie Épidémique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 2,
+      "atk": 400,
+      "def": 200,
+      "text": {
+        "en": "If this card is in your GY: You can place 1 card from your hand on the top of the Deck; Special Summon this card, but banish it when it leaves the field.",
+        "fr": "Si cette carte est dans votre Cimetière : vous pouvez placer 1 carte depuis votre main au-dessus du Deck ; Invoquez Spécialement cette carte, mais bannissez-la lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 33420078
+      }
+    },
+    {
+      "id": 18960169,
+      "set_number": "CSOC-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin Decoy Squad",
+        "fr": "Unité Gobeline de Diversion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1000,
+      "def": 0,
+      "text": {
+        "en": "When this card inflicts Battle Damage to your opponent, you can draw 1 card. If this card attacks, it is changed to Defense Position at the end of the Battle Phase. This card's battle position cannot be changed until the end of your next turn, except with a card effect.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire, vous pouvez piocher 1 carte. Si cette carte attaque, elle est changée en Position de Défense à la fin de la Battle Phase. La position de combat de cette carte ne peut pas être changée jusqu'à la fin de votre prochain tour, excepté par l'effet d'une carte."
+      },
+      "image": {
+        "id": 18960169
+      }
+    },
+    {
+      "id": 83602069,
+      "set_number": "CSOC-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Comrade Swordsman of Landstar",
+        "fr": "Compagnon du Spadassin de Landstar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 500,
+      "def": 1200,
+      "text": {
+        "en": "All Warrior-Type monsters you control gain 400 ATK.",
+        "fr": "Tous les monstres de Type Guerrier que vous contrôlez gagnent 400 ATK."
+      },
+      "image": {
+        "id": 83602069
+      }
+    },
+    {
+      "id": 20450925,
+      "set_number": "CSOC-EN034",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Hanewata",
+        "fr": "Coton-Plume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 200,
+      "def": 300,
+      "text": {
+        "en": "(Quick Effect): You can discard this card; you take no effect damage this turn.",
+        "fr": "(Effet Rapide) : vous pouvez défausser cette carte ; vous ne recevez aucun dommage d'effet ce tour."
+      },
+      "image": {
+        "id": 20450925
+      }
+    },
+    {
+      "id": 79814787,
+      "set_number": "CSOC-EN035",
+      "rarity": "short_print",
+      "name": {
+        "en": "The White Stone of Legend",
+        "fr": "Pierre Blanche Légendaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 1,
+      "atk": 300,
+      "def": 250,
+      "text": {
+        "en": "If this card is sent to the GY: Add 1 \"Blue-Eyes White Dragon\" from your Deck to your hand.",
+        "fr": "Si cette carte est envoyée au Cimetière : ajoutez 1 \"Dragon Blanc aux Yeux Bleus\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 79814787
+      }
+    },
+    {
+      "id": 10097168,
+      "set_number": "CSOC-EN036",
+      "rarity": "rare",
+      "name": {
+        "en": "Tiger Dragon",
+        "fr": "Dragon Tigre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "When this card is Tribute Summoned by Tributing a Dragon monster: You can target up to 2 Set cards in your opponent's Spell & Trap Zone; destroy those targets.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice en Sacrifiant un monstre Dragon : vous pouvez cibler max. 2 cartes Posées dans la Zone Magie & Piège de votre adversaire ; détruisez les cibles."
+      },
+      "image": {
+        "id": 10097168
+      }
+    },
+    {
+      "id": 44364207,
+      "set_number": "CSOC-EN037",
+      "rarity": "short_print",
+      "name": {
+        "en": "Jade Knight",
+        "fr": "Chasseur de Jade"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1000,
+      "def": 1800,
+      "text": {
+        "en": "While this card is in Attack Position, Machine-Type monsters you control with 1200 or less ATK cannot be destroyed by Trap effects. When this card is destroyed by battle and sent to the Graveyard: You can add 1 Level 4 LIGHT Machine-Type monster from your Deck to your hand.",
+        "fr": "Tant que cette carte est en Position d'Attaque, les monstres Machine que vous contrôlez avec max. 1200 ATK ne peuvent pas être détruits par des effets de Piège. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez ajouter 1 monstre LUMIÈRE Machine de Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 44364207
+      }
+    },
+    {
+      "id": 46195773,
+      "set_number": "CSOC-EN038",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Turbo Warrior",
+        "fr": "Guerrier Turbo"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "\"Turbo Synchron\" + 1 or more non-Tuner monsters\nWhen this card declares an attack on a Level 6 or higher Synchro Monster: Halve the ATK of the attack target until the end of the Damage Step. This card cannot be targeted by the effects of Level 6 or lower monsters.",
+        "fr": "\"Turbo Synchronique\" + 1 monstre non-Syntoniseur ou plus\nLorsque cette carte déclare une attaque sur un Monstre Synchro de min. Niveau 6 : jusqu'à la fin de la Damage Step, divisez par deux l'ATK de la cible de l'attaque. Cette carte ne peut pas être ciblée par des effets de monstre de max. Niveau 6."
+      },
+      "image": {
+        "id": 46195773
+      }
+    },
+    {
+      "id": 73580471,
+      "set_number": "CSOC-EN039",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Black Rose Dragon",
+        "fr": "Dragon Rose Noire"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nWhen this card is Synchro Summoned: You can destroy all cards on the field. Once per turn: You can banish 1 Plant monster from your GY, then target 1 Defense Position monster your opponent controls; change that target to face-up Attack Position, and if you do, its ATK becomes 0 until the end of this turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nLorsque cette carte est Invoquée par Synchronisation : vous pouvez détruire toutes les cartes sur le Terrain. Une fois par tour : vous pouvez bannir 1 monstre Plante depuis votre Cimetière, puis ciblez 1 monstre en Position de Défense contrôlé par votre adversaire ; changez la cible en Position d'Attaque face recto, et si vous le faites, son ATK devient 0 jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 73580471
+      }
+    },
+    {
+      "id": 19974580,
+      "set_number": "CSOC-EN040",
+      "rarity": "rare",
+      "name": {
+        "en": "Iron Chain Dragon",
+        "fr": "Dragon Chaîne de Fer"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dragon",
+      "level": 6,
+      "atk": 2500,
+      "def": 1300,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nYou can remove from play all \"Iron Chain\" monsters from your Graveyard to have this card gain 200 ATK for each card removed, until the End Phase. When this card inflicts Battle Damage to your opponent, send the top 3 cards of your opponent's Deck to the Graveyard.",
+        "fr": "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nVous pouvez retirer du jeu tous les monstres \"Chaîne de Fer\" depuis votre Cimetière pour augmenter l'ATK de cette carte de 200 points pour chaque carte retirée, jusqu'à la End Phase. Lorsque cette carte inflige des dommages de combat à votre adversaire, envoyez les 3 cartes du dessus du Deck de votre adversaire au Cimetière."
+      },
+      "image": {
+        "id": 19974580
+      }
+    },
+    {
+      "id": 45379225,
+      "set_number": "CSOC-EN041",
+      "rarity": "rare",
+      "name": {
+        "en": "Psychic Lifetrancer",
+        "fr": "Vitalisatrice Psychique"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn, you can remove from play 1 Psychic-Type monster from your Graveyard to gain 1200 Life Points.",
+        "fr": "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nUne fois par tour, vous pouvez retirer du jeu 1 monstre de Type Psychique depuis votre Cimetière pour gagner 1200 Life Points."
+      },
+      "image": {
+        "id": 45379225
+      }
+    },
+    {
+      "id": 45500495,
+      "set_number": "CSOC-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Queen of Thorns",
+        "fr": "Reine des Épines"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "plant",
+      "level": 6,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner Plant-Type monsters\nEach player must pay 1000 LP for each monster Normal or Special Summoned from their hand, except for Plant-Type monsters.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur de Type Plante ou plus\nChaque joueur doit payer 1000 LP pour chaque monstre Invoqué Normalement ou Spécialement depuis sa main (monstres de Type Plante exclus)."
+      },
+      "image": {
+        "id": 45500495
+      }
+    },
+    {
+      "id": 6021033,
+      "set_number": "CSOC-EN043",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Doomkaiser Dragon",
+        "fr": "Empereur Dragon de la Damnation"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2400,
+      "def": 1500,
+      "text": {
+        "en": "\"Plaguespreader Zombie\" + 1 or more non-Tuner Zombie-Type monsters\nWhen this card is Special Summoned: You can target 1 Zombie-Type monster in your opponent's Graveyard; Special Summon that target to your side of the field in face-up Attack Position, but destroy it when this card leaves the field.",
+        "fr": "\"Zombie Épidémique\" + 1 monstre non-Syntoniseur de Type Zombie ou plus\nLorsque cette carte est Invoquée Spécialement : vous pouvez cibler 1 monstre de Type Zombie dans le Cimetière de votre adversaire ; Invoquez Spécialement la cible sur votre Terrain en Position d'Attaque face recto, mais détruisez-la lorsque cette carte quitte le Terrain."
+      },
+      "image": {
+        "id": 6021033
+      }
+    },
+    {
+      "id": 5309481,
+      "set_number": "CSOC-EN044",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Revived King Ha Des",
+        "fr": "Roi Ha Dès Ressuscité"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2450,
+      "def": 0,
+      "text": {
+        "en": "\"Plaguespreader Zombie\" + 1 or more non-Tuner Zombie-Type monsters\nNegate the effects of Effect Monsters destroyed by battle with Zombie-Type monsters you control.",
+        "fr": "\"Zombie Épidémique\" + 1 monstre non Syntoniseur de Type Zombie ou plus\nAnnulez les effets des Monstres à Effet détruits au combat par des monstres de Type Zombie que vous contrôlez."
+      },
+      "image": {
+        "id": 5309481
+      }
+    },
+    {
+      "id": 72767833,
+      "set_number": "CSOC-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Card Rotator",
+        "fr": "Chambouleur de Cartes"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Send 1 card from your hand to the Graveyard. Change the battle positions of all monsters your opponent controls. (Face-down Defense Position monsters are flipped to face-up Attack Position.)",
+        "fr": "Envoyez 1 carte depuis votre main au Cimetière. Changez la position de combat de tous les monstres que votre adversaire contrôle (les monstres en Position de Défense face verso sont retournés en Position d'Attaque face recto)."
+      },
+      "image": {
+        "id": 72767833
+      }
+    },
+    {
+      "id": 18752938,
+      "set_number": "CSOC-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Seed of Deception",
+        "fr": "Graines de Fourberie"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Special Summon 1 Level 2 or lower Plant-Type monster from your hand.",
+        "fr": "Invoquez Spécialement 1 monstre de Type Plante de Niveau 2 ou moins depuis votre main."
+      },
+      "image": {
+        "id": 18752938
+      }
+    },
+    {
+      "id": 45247637,
+      "set_number": "CSOC-EN047",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Mark of the Rose",
+        "fr": "Sceau de la Rose"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Activate this card by banishing 1 Plant monster from your GY, then target 1 face-up monster your opponent controls; equip this card to it. Take control of the equipped monster. Once per turn, during your End Phase: Negate this card's effect until your next Standby Phase.",
+        "fr": "Activez cette carte en bannissant 1 monstre Plante depuis votre Cimetière, puis ciblez 1 monstre face recto contrôlé par votre adversaire ; équipez-lui cette carte. Prenez le contrôle du monstre équipé. Une fois par tour, durant votre End Phase : jusqu'à votre prochaine Standby Phase, annulez l'effet de cette carte."
+      },
+      "image": {
+        "id": 45247637
+      }
+    },
+    {
+      "id": 71645242,
+      "set_number": "CSOC-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Black Garden",
+        "fr": "Jardin Infernal"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If a monster(s) is Normal or Special Summoned face-up, except by the effect of \"Black Garden\": Halve its ATK, then, the controller of that monster Special Summons 1 \"Rose Token\" (Plant/DARK/Level 2/ATK 800/DEF 800) to their opponent's field in Attack Position. (This ATK loss remains even if this card leaves the field.) You can target 1 monster in your GY with ATK equal to the total ATK of all Plant monsters on the field; destroy this card and as many Plant monsters on the field as possible, then, if you destroyed all of them, Special Summon that targeted monster.",
+        "fr": "Si un ou plusieurs monstres sont Invoqués Normalement ou Spécialement face recto, sauf par l'effet de \"Jardin Infernal\" : divisez par deux son ATK, puis, le contrôleur du monstre Invoque Spécialement 1 \"Jeton Rose\" (Plante/TÉNÈBRES/Niveau 2/ATK 800/DEF 800) sur le Terrain de son adversaire en Position d'Attaque. (Cette perte d'ATK reste même si cette carte quitte le Terrain.) Vous pouvez cibler 1 monstre dans votre Cimetière avec une ATK égale à la somme des ATK de tous les monstres Plante sur le Terrain ; détruisez cette carte et autant de monstres Plante sur le Terrain que possible, puis, si vous les avez tous détruits, Invoquez Spécialement le monstre ciblé."
+      },
+      "image": {
+        "id": 71645242
+      }
+    },
+    {
+      "id": 7030340,
+      "set_number": "CSOC-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Factory of 100 Machines",
+        "fr": "Usine des 100 Machines"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Remove from play all \"Morphtronic\" monsters from your Graveyard. Target face-up Machine-Type monster you control gains 200 ATK for each card removed, until the End Phase.",
+        "fr": "Retirez du jeu tous les monstres \"Morphtronique\" depuis votre Cimetière. Ciblez un monstre de Type Machine face recto que vous contrôlez, il gagne 200 points d'ATK pour chaque carte retirée, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 7030340
+      }
+    },
+    {
+      "id": 44424095,
+      "set_number": "CSOC-EN050",
+      "rarity": "rare",
+      "name": {
+        "en": "Morphtronic Accelerator",
+        "fr": "Accélérateur Morphtronique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Return 1 \"Morphtronic\" monster from your hand to the Deck. Destroy 1 card on the field, and draw 1 card.",
+        "fr": "Renvoyez 1 monstre \"Morphtronique\" depuis votre main au Deck. Détruisez 1 carte sur le Terrain et piochez 1 carte."
+      },
+      "image": {
+        "id": 44424095
+      }
+    },
+    {
+      "id": 70423794,
+      "set_number": "CSOC-EN051",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Cord",
+        "fr": "Câble Morphtronique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Morphtronic\" monster. Each time the equipped monster's battle position is changed, destroy 1 Spell or Trap Card on the field.",
+        "fr": "Équipable uniquement à un monstre \"Morphtronique\". Chaque fois que la position de combat du monstre équipé est changée, détruisez 1 Carte Magie ou Piège sur le Terrain."
+      },
+      "image": {
+        "id": 70423794
+      }
+    },
+    {
+      "id": 7817703,
+      "set_number": "CSOC-EN052",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Engine",
+        "fr": "Unité d'Énergie Morphtronique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Level 3 \"Morphtronic\" monster. Its ATK becomes double its original ATK. During your second Standby Phase after this card's activation, destroy this card, and take damage equal to the original ATK of the equipped monster.",
+        "fr": "Équipable uniquement à un monstre \"Morphtronique\" de niveau 3. Son ATK devient le double de son ATK d'origine. Durant votre deuxième Standby Phase après l'activation de cette carte, détruisez-la et recevez des dommages égaux à l'ATK d'origine du monstre équipé."
+      },
+      "image": {
+        "id": 7817703
+      }
+    },
+    {
+      "id": 33302407,
+      "set_number": "CSOC-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Poison Chain",
+        "fr": "Chaîne de Poison"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "During the End Phase of your turn, if you did not attack, you can make your opponent send cards equal to the number of face-up \"Iron Chain\" monsters you control from the top of their Deck to the Graveyard.",
+        "fr": "Durant la End Phase de votre tour, si vous n'avez pas attaqué, vous pouvez obliger votre adversaire à envoyer un nombre de cartes égal au nombre de monstres \"Chaîne de Fer\" face recto que vous contrôlez du dessus de son Deck au Cimetière."
+      },
+      "image": {
+        "id": 33302407
+      }
+    },
+    {
+      "id": 79707116,
+      "set_number": "CSOC-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "Paralyzing Chain",
+        "fr": "Chaîne de Paralysie"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a card(s) is sent from your opponent's Deck to the Graveyard by a card effect, inflict 300 damage to your opponent.",
+        "fr": "Lorsqu'une ou plusieurs cartes sont envoyées depuis le Deck de votre adversaire au Cimetière par l'effet d'une carte, infligez 300 points de dommage à votre adversaire."
+      },
+      "image": {
+        "id": 79707116
+      }
+    },
+    {
+      "id": 6795211,
+      "set_number": "CSOC-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Teleport",
+        "fr": "Téléportation"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, if your opponent controls a monster and you control no monsters, you can pay 800 Life Points to Special Summon 1 Psychic-Type monster from your hand.",
+        "fr": "Une fois par tour, si votre adversaire contrôle un monstre et que vous ne contrôlez aucun monstre, vous pouvez payer 800 Life Points pour Invoquer Spécialement 1 monstre de Type Psychique depuis votre main."
+      },
+      "image": {
+        "id": 6795211
+      }
+    },
+    {
+      "id": 32180819,
+      "set_number": "CSOC-EN056",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Psychokinesis",
+        "fr": "Psychokinésie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control a Psychic-Type monster: Target 1 card on the field; destroy it, and if you do, take 1000 damage.",
+        "fr": "Si vous contrôlez un monstre de Type Psychique : ciblez 1 carte sur le Terrain ; détruisez-la, et si vous le faites, recevez 1000 points de dommages."
+      },
+      "image": {
+        "id": 32180819
+      }
+    },
+    {
+      "id": 44887817,
+      "set_number": "CSOC-EN057",
+      "rarity": "rare",
+      "name": {
+        "en": "Miracle Fertilizer",
+        "fr": "Fertilisant Miracle"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can target 1 Plant monster in your GY; Special Summon that target. You cannot Normal Summon/Set during the turn you Special Summon with this effect (even if this card leaves the field). If a monster Special Summoned by this effect leaves the field, destroy this card.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre Plante dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer/Poser Normalement durant le tour où vous Invoquez Spécialement avec cet effet (même si cette carte quitte le Terrain). Si un monstre Invoqué Spécialement par cet effet quitte le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 44887817
+      }
+    },
+    {
+      "id": 69584564,
+      "set_number": "CSOC-EN058",
+      "rarity": "common",
+      "name": {
+        "en": "Fragrance Storm",
+        "fr": "Tempête de Parfum"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Plant-Type monster on the field; destroy that target, and if you do, draw 1 card, then if that card is a Plant-Type monster, you can reveal it and draw 1 more card.",
+        "fr": "Ciblez 1 monstre de Type Plante sur le Terrain ; détruisez la cible, et si vous le faites, piochez 1 carte, puis si la carte est un monstre de Type Plante, vous pouvez la révéler et piochez 1 carte supplémentaire."
+      },
+      "image": {
+        "id": 69584564
+      }
+    },
+    {
+      "id": 5973663,
+      "set_number": "CSOC-EN059",
+      "rarity": "rare",
+      "name": {
+        "en": "The World Tree",
+        "fr": "L'Arbre du Monde"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Each time a face-up Plant-Type monster(s) on the field is destroyed, place 1 Flower Counter on this card. You can remove any number of Flower Counters from this card to activate these effects.\n● 1 Counter: Target 1 Plant-Type monster on the field; that target gains 400 ATK and DEF until the end of this turn. (This ATK gain remains even if this card leaves the field.)\n● 2 Counters: Target 1 card on the field; destroy that target.\n● 3 Counters: Target 1 Plant-Type monster in your Graveyard; Special Summon that target.",
+        "fr": "Chaque fois qu'un ou plusieurs monstres de Type Plante face recto sur le Terrain sont détruits, placez 1 Compteur Fleur sur cette carte. Vous pouvez retirer le nombre de votre choix de Compteurs Fleur de cette carte pour activer ces effets.\n●1 Compteur : Ciblez 1 monstre de Type Plante sur le Terrain ; jusqu'à la fin de ce tour, la cible gagne 400 ATK/DEF. (Ce gain d'ATK reste même si cette carte quitte le Terrain.)\n●2 Compteurs : Ciblez 1 carte sur le Terrain ; détruisez la cible.\n●3 Compteurs : Ciblez 1 monstre de Type Plante dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 5973663
+      }
+    },
+    {
+      "id": 31467372,
+      "set_number": "CSOC-EN060",
+      "rarity": "common",
+      "name": {
+        "en": "Everliving Underworld Cannon",
+        "fr": "Canon Immortel des Enfers"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn, when a Zombie-Type monster is Special Summoned to your side of the field: Inflict 800 damage to your opponent.",
+        "fr": "Une fois par tour, lorsqu'un monstre de Type Zombie est Invoqué Spécialement sur votre Terrain : infligez 800 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 31467372
+      }
+    },
+    {
+      "id": 68462976,
+      "set_number": "CSOC-EN061",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Secret Village of the Spellcasters",
+        "fr": "Village Secret des Magiciens"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "If only you control a Spellcaster monster, your opponent cannot activate Spell Cards. If you control no Spellcaster monsters, you cannot activate Spell Cards.",
+        "fr": "Si vous seul contrôlez un monstre Magicien, votre adversaire ne peut pas activer de Cartes Magie. Si vous ne contrôlez aucun monstre Magicien, vous ne pouvez pas activer de Cartes Magie."
+      },
+      "image": {
+        "id": 68462976
+      }
+    },
+    {
+      "id": 4857085,
+      "set_number": "CSOC-EN062",
+      "rarity": "short_print",
+      "name": {
+        "en": "Omega Goggles",
+        "fr": "Lunettes Oméga"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a monster you control. Once per turn, you can look at 1 random card in your opponent's hand. The equipped monster cannot attack the turn you activate this effect.",
+        "fr": "Équipable uniquement à un monstre que vous contrôlez. Une fois par tour, vous pouvez regarder 1 carte au hasard dans la main de votre adversaire. Le monstre équipé ne peut pas attaquer le tour où vous activez cet effet."
+      },
+      "image": {
+        "id": 4857085
+      }
+    },
+    {
+      "id": 31245780,
+      "set_number": "CSOC-EN063",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Battle Mania",
+        "fr": "Féru de Bataille"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during your opponent's Standby Phase. All face-up monsters your opponent controls are changed to Attack Position, and cannot change their battle positions this turn. All monsters your opponent currently controls must attack this turn, if able.",
+        "fr": "Activable uniquement durant la Standby Phase de votre adversaire. Tous les monstres face recto que votre adversaire contrôle sont changés en Position d'Attaque, et ne peuvent pas changer leur position de combat ce tour. Tous les monstres actuellement contrôlés par votre adversaire doivent attaquer ce tour, si possible."
+      },
+      "image": {
+        "id": 31245780
+      }
+    },
+    {
+      "id": 67630339,
+      "set_number": "CSOC-EN064",
+      "rarity": "common",
+      "name": {
+        "en": "Confusion Chaff",
+        "fr": "Leurre de Confusion"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent declares a second direct attack during the same Battle Phase. Conduct battle between the attacking monster and the first monster that attacked directly (other effects cannot be activated during this battle).",
+        "fr": "Activable uniquement lorsque votre adversaire déclare une deuxième attaque directe durant la même Battle Phase. Menez un combat entre le monstre attaquant et le premier monstre qui a attaqué directement (les autres effets ne peuvent pas être activés durant ce combat)."
+      },
+      "image": {
+        "id": 67630339
+      }
+    },
+    {
+      "id": 94634433,
+      "set_number": "CSOC-EN065",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Urgent Tuning",
+        "fr": "Syntonisation Urgente"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During the Battle Phase: Immediately after this effect resolves, Synchro Summon 1 Synchro Monster using monsters you control.",
+        "fr": "Durant la Battle Phase : immédiatement après la résolution de cet effet, Invoquez par Synchronisation 1 Monstre Synchro en utilisant des monstres que vous contrôlez."
+      },
+      "image": {
+        "id": 94634433
+      }
+    },
+    {
+      "id": 30123142,
+      "set_number": "CSOC-EN066",
+      "rarity": "common",
+      "name": {
+        "en": "Synchro Strike",
+        "fr": "Attaque Synchro"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target Synchro Summoned monster gains 500 ATK for each Synchro Material Monster used to Summon it, until the End Phase.",
+        "fr": "Le monstre Invoqué par Synchronisation ciblé, gagne 500 points d'ATK pour chaque Monstre-Matériel de Synchro utilisé pour l'Invoquer, jusqu'à la End Phase."
+      },
+      "image": {
+        "id": 30123142
+      }
+    },
+    {
+      "id": 66518841,
+      "set_number": "CSOC-EN067",
+      "rarity": "rare",
+      "name": {
+        "en": "Prideful Roar",
+        "fr": "Rugissement d'Orgueil"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "During damage calculation, if your monster battles an opponent's monster with a higher ATK: Pay LP equal to the difference in ATK; your monster gains ATK equal to that difference +300, during damage calculation only.",
+        "fr": "Durant le calcul des dommages, si votre monstre combat un monstre de l'adversaire avec une ATK supérieure : payez des LP égaux à la différence en ATK ; durant le calcul des dommages uniquement, votre monstre gagne une ATK égale à la différence +300."
+      },
+      "image": {
+        "id": 66518841
+      }
+    },
+    {
+      "id": 93912845,
+      "set_number": "CSOC-EN068",
+      "rarity": "common",
+      "name": {
+        "en": "Revival Gift",
+        "fr": "Cadeau de Rétablissement"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 Tuner monster from your Graveyard and Special Summon it. Its effects are negated. Special Summon 2 \"Gift Fiend Tokens\" (Fiend-Type/DARK/Level 3/ATK 1500/DEF 1500) to your opponent's side of the field.",
+        "fr": "Sélectionnez 1 monstre Syntoniseur depuis votre Cimetière et Invoquez-le Spécialement. Ses effets sont annulés. Invoquez Spécialement 2 \"Jetons Cadeau Démoniaque\" (Type Démon/TÉNÈBRES/Niveau 3/ATK 1500/DEF 1500) sur le Terrain de votre adversaire."
+      },
+      "image": {
+        "id": 93912845
+      }
+    },
+    {
+      "id": 29307554,
+      "set_number": "CSOC-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Lineage of Destruction",
+        "fr": "Lignée de Destruction"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only during a turn in which you destroyed a Defense Position monster your opponent controlled. Select 1 Level 8 monster you control. During this turn, the selected monster can attack twice.",
+        "fr": "Activable uniquement durant un tour où vous avez détruit un monstre en Position de Défense contrôlé par votre adversaire. Sélectionnez 1 monstre de Niveau 8 que vous contrôlez. Durant ce tour, le monstre sélectionné peut attaquer deux fois."
+      },
+      "image": {
+        "id": 29307554
+      }
+    },
+    {
+      "id": 66395299,
+      "set_number": "CSOC-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Doppelganger",
+        "fr": "Double"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When you take damage from the effect of a monster your opponent controls, inflict the same amount of damage to your opponent.",
+        "fr": "Lorsque vous recevez des dommages par l'effet d'un monstre contrôlé par votre adversaire, infligez le même montant de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 66395299
+      }
+    },
+    {
+      "id": 92890308,
+      "set_number": "CSOC-EN071",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtransition",
+        "fr": "Transmorphisme"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when a face-up \"Morphtronic\" monster you control is selected as an attack target. Negate the attack, and change the battle position of the selected \"Morphtronic\" monster.",
+        "fr": "Activable uniquement lorsqu'un monstre \"Morphtronique\" face recto que vous contrôlez est sélectionné comme cible d'une attaque. Annulez l'attaque et changez la position de bataille du monstre \"Morphtronique\" sélectionné."
+      },
+      "image": {
+        "id": 92890308
+      }
+    },
+    {
+      "id": 28284902,
+      "set_number": "CSOC-EN072",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Monitron",
+        "fr": "Monitron Morphtronique"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When a \"Morphtronic\" monster is Summoned, you can change it to face-up Defense Position.",
+        "fr": "Lorsqu'un monstre \"Morphtronique\" est Invoqué, vous pouvez le changer en Position de Défense face recto."
+      },
+      "image": {
+        "id": 28284902
+      }
+    },
+    {
+      "id": 55673611,
+      "set_number": "CSOC-EN073",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Psychic Trigger",
+        "fr": "Détonateur Psychique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only while your Life Points are lower than your opponent's. Select 2 Psychic-Type monsters in your Graveyard. Remove them from play and draw 2 cards.",
+        "fr": "Activable uniquement lorsque vos Life Points sont inférieurs à ceux de votre adversaire. Sélectionnez 2 monstres de Type Psychique dans votre Cimetière. Retirez-les du jeu et piochez 2 cartes."
+      },
+      "image": {
+        "id": 55673611
+      }
+    },
+    {
+      "id": 91078716,
+      "set_number": "CSOC-EN074",
+      "rarity": "rare",
+      "name": {
+        "en": "Pollinosis",
+        "fr": "Allergie au Pollen"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Normal or Special Summoned, OR a Spell/Trap Card is activated: Tribute 1 Plant monster; negate the Summon or activation, and if you do, destroy that card.",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués Normalement ou Spécialement, OU qu'une Carte Magie/Piège est activée : Sacrifiez 1 monstre Plante ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez la carte."
+      },
+      "image": {
+        "id": 91078716
+      }
+    },
+    {
+      "id": 28062325,
+      "set_number": "CSOC-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Bamboo Scrap",
+        "fr": "Copeau de Bambou"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Plant-Type monster. Special Summon 2 \"Plant Tokens\" (Plant-Type/EARTH/Level 1/ATK 800/DEF 500) to your opponent's side of the field in Defense Position.",
+        "fr": "Sacrifiez 1 monstre de Type Plante. Invoquez Spécialement 2 \"Jetons Plante\" (Type Plante/TERRE/Niveau 1/ATK 800/DEF 500) sur le Terrain de votre adversaire en Position de Défense."
+      },
+      "image": {
+        "id": 28062325
+      }
+    },
+    {
+      "id": 54451023,
+      "set_number": "CSOC-EN076",
+      "rarity": "common",
+      "name": {
+        "en": "Plant Food Chain",
+        "fr": "Chaîne Alimentaire Végétale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Plant-Type monster you control; equip this card to that target. It gains 500 ATK. If this card is destroyed by a card effect while equipped: You can target 1 Plant-Type monster in your Graveyard; Special Summon that target.",
+        "fr": "Ciblez 1 monstre de Type Plante que vous contrôlez ; équipez cette carte à la cible. Il gagne 500 ATK. Si cette carte est détruite par un effet de carte tant qu'elle était équipée : vous pouvez cibler 1 monstre de Type Plante dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 54451023
+      }
+    },
+    {
+      "id": 80955168,
+      "set_number": "CSOC-EN077",
+      "rarity": "rare",
+      "name": {
+        "en": "Trap of the Imperial Tomb",
+        "fr": "Piège du Tombeau Royal"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a Zombie monster(s) is Special Summoned from your opponent's GY to your field: Target 2 cards on the field; destroy them.",
+        "fr": "Lorsqu'un ou plusieurs monstres Zombie sont Invoqués Spécialement depuis le Cimetière de votre adversaire sur votre Terrain : ciblez 2 cartes sur le Terrain ; détruisez-les."
+      },
+      "image": {
+        "id": 80955168
+      }
+    },
+    {
+      "id": 27340877,
+      "set_number": "CSOC-EN078",
+      "rarity": "common",
+      "name": {
+        "en": "DNA Checkup",
+        "fr": "Analyse DNA"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Select 1 face-down monster you control. Your opponent declares 2 Attributes. Reveal the selected monster. If its Attribute is one of the declared Attributes, your opponent draws 2 cards. If not, you draw 2 cards.",
+        "fr": "Sélectionnez 1 monstre face verso que vous contrôlez. Votre adversaire déclare 2 Attributs. Révélez le monstre sélectionné. Si son Attribut est l'un des Attributs déclarés, votre adversaire pioche 2 cartes. Sinon, vous piochez 2 cartes."
+      },
+      "image": {
+        "id": 27340877
+      }
+    },
+    {
+      "id": 53334471,
+      "set_number": "CSOC-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "Gozen Match",
+        "fr": "Combat en Présence de l'Empereur"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Each player can only control 1 Attribute of monster. Send all other face-up monsters they control to the GY.",
+        "fr": "Chaque joueur ne peut contrôler qu'1 Attribut de monstre. Envoyez tous les autres monstres face recto qu'il contrôle au Cimetière."
+      },
+      "image": {
+        "id": 53334471
+      }
+    },
+    {
+      "id": 80723580,
+      "set_number": "CSOC-EN080",
+      "rarity": "common",
+      "name": {
+        "en": "Giant Trap Hole",
+        "fr": "Trappe Géante"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When 2 or more monsters are Special Summoned at the same time: Destroy all monsters on the field.",
+        "fr": "Lorsque min. 2 monstres sont Invoqués Spécialement en même temps : détruisez tous les monstres sur le Terrain."
+      },
+      "image": {
+        "id": 80723580
+      }
+    },
+    {
+      "id": 38041940,
+      "set_number": "CSOC-EN081",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Seed of Flame",
+        "fr": "Graine de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "plant",
+      "level": 3,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "When this card you control is destroyed by a card effect and sent to your Graveyard: You can target 1 Level 4 or lower Plant-Type monster in your Graveyard, except \"Seed of Flame\"; Special Summon that target, and if you do, Special Summon 1 \"Seed Token\" (Plant-Type/EARTH/Level 1/ATK 0/DEF 0) to your opponent's side of the field in Defense Position. This Token cannot be Tributed for a Tribute Summon.",
+        "fr": "Lorsque cette carte que vous contrôlez est détruite par un effet de carte et envoyée à votre Cimetière : vous pouvez cibler 1 monstre de Type Plante de max. Niveau 4 (\"Graine de Feu\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible, et si vous le faites, Invoquez Spécialement 1 \"Jeton Graine\" (Type Plante/TERRE/Niveau 1/ATK 0/DEF 0) sur le Terrain de votre adversaire en Position de Défense. Ce Jeton ne peut pas être Sacrifié pour une Invocation Sacrifice."
+      },
+      "image": {
+        "id": 38041940
+      }
+    },
+    {
+      "id": 74440055,
+      "set_number": "CSOC-EN082",
+      "rarity": "rare",
+      "name": {
+        "en": "Cactus Fighter",
+        "fr": "Guerrier Cactus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 4,
+      "atk": 1900,
+      "def": 400,
+      "text": {
+        "en": "If this card destroys an opponent's monster by battle, Special Summon 1 \"Needle Token\" (Plant-Type/EARTH/Level 1/ATK 500/DEF 500) to your opponent's side of the field in Defense Position.",
+        "fr": "Si cette carte détruit un monstre de l'adversaire au combat, Invoquez Spécialement 1 \"Jeton Aiguille\" (Type Plante/TERRE/Niveau 1/ATK 500/DEF 500) sur le Terrain de votre adversaire en Position de Défense."
+      },
+      "image": {
+        "id": 74440055
+      }
+    },
+    {
+      "id": 1834753,
+      "set_number": "CSOC-EN083",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Overdrive Teleporter",
+        "fr": "Téléportateur Multiple"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "psychic",
+      "level": 6,
+      "atk": 2100,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot be Special Summoned. You can pay 2000 Life Points to Special Summon 2 Level 3 Psychic-Type monsters from your Deck. This effect can only be used once while this card is face-up on the field.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Vous pouvez payer 2000 Life Points pour Invoquer Spécialement 2 monstres de Type Psychique de Niveau 3 depuis votre Deck. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain."
+      },
+      "image": {
+        "id": 1834753
+      }
+    },
+    {
+      "id": 37829468,
+      "set_number": "CSOC-EN084",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rai-Jin",
+        "fr": "Rai-Jin, Combattant du Tonnerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 4,
+      "atk": -1,
+      "def": 1000,
+      "text": {
+        "en": "All LIGHT monsters you control gain 100 ATK for each LIGHT monster in your Graveyard. During your End Phase, destroy 1 LIGHT monster you control. There can only be 1 face-up \"Rai-Jin\" on the field.",
+        "fr": "Tous les monstres LUMIÈRE que vous contrôlez gagnent 100 points d'ATK pour chaque monstre LUMIÈRE dans votre Cimetière. Durant votre End Phase, détruisez 1 monstre LUMIÈRE que vous contrôlez. Il ne peut y avoir qu'1 seul monstre \"Rai-Jin, Combattant du Tonnerre\" face recto sur le Terrain."
+      },
+      "image": {
+        "id": 37829468
+      }
+    },
+    {
+      "id": 63223467,
+      "set_number": "CSOC-EN085",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Rai-Mei",
+        "fr": "Rai-Mei, Guerrière de la Foudre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 3,
+      "atk": 1400,
+      "def": 1200,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, you can add 1 Level 2 or lower LIGHT monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, vous pouvez ajouter 1 monstre LUMIÈRE de Niveau 2 ou moins depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 63223467
+      }
+    },
+    {
+      "id": 612115,
+      "set_number": "CSOC-EN086",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Gladiator Beast Retiari",
+        "fr": "Retiarius, Bête Gladiateur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "When this card is Special Summoned by the effect of a \"Gladiator Beast\" monster, you can remove from play 1 card from your opponent's Graveyard. At the end of the Battle Phase, if this card attacked or was attacked, you can return it to the Deck to Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"Gladiator Beast Retiari\".",
+        "fr": "Lorsque cette carte est Invoquée Spécialement par l'effet d'un monstre \"Bête Gladiateur\", vous pouvez retirer du jeu 1 carte depuis le Cimetière de votre adversaire. À la fin de la Battle Phase, si cette carte a attaqué ou a été attaquée, vous pouvez la renvoyer au Deck pour Invoquer Spécialement 1 monstre \"Bête Gladiateur\" depuis votre Deck, excepté \"Retiarius, Bête Gladiateur\"."
+      },
+      "image": {
+        "id": 612115
+      }
+    },
+    {
+      "id": 36107810,
+      "set_number": "CSOC-EN087",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Night's End Sorcerer",
+        "fr": "Sorcier du Crépuscule"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 1300,
+      "def": 400,
+      "text": {
+        "en": "When this card is Special Summoned: You can target up to 2 cards in your opponent's GY; banish them.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement : vous pouvez cibler max. 2 cartes dans le Cimetière de votre adversaire ; bannissez-les."
+      },
+      "image": {
+        "id": 36107810
+      }
+    },
+    {
+      "id": 63101919,
+      "set_number": "CSOC-EN088",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Tempest Magician",
+        "fr": "Sorcière de la Calamité"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 6,
+      "atk": 2200,
+      "def": 1400,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner Spellcaster-Type monsters\nWhen this card is Synchro Summoned, place 1 Spell Counter on it. Once per turn, you can discard any number of cards to place 1 Spell Counter on a monster(s) you control for each card you discarded. You can remove all Spell Counters on the field to inflict 500 damage to your opponent for each removed Spell Counter.",
+        "fr": "1 Syntoniseur + 1 monstre non Syntoniseur de Type Magicien ou plus\nLorsque cette carte est Invoquée par Synchronisation, placez 1 Compteur Magie sur elle. Une fois par tour, vous pouvez défausser un nombre de votre choix de cartes pour placer 1 Compteur Magie sur un ou plusieurs monstres que vous contrôlez pour chaque carte défaussée. Vous pouvez retirer tous les Compteurs Magie sur le Terrain pour infliger 500 points de dommage à votre adversaire pour chaque Compteur Magie retiré."
+      },
+      "image": {
+        "id": 63101919
+      }
+    },
+    {
+      "id": 99590524,
+      "set_number": "CSOC-EN089",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Treacherous Trap Hole",
+        "fr": "Trappe Perfide"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "If you have no Trap Cards in your Graveyard: Target 2 monsters on the field; destroy those targets.",
+        "fr": "Si vous n'avez aucune Carte Piège dans votre Cimetière : ciblez 2 monstres sur le Terrain ; détruisez les cibles."
+      },
+      "image": {
+        "id": 99590524
+      }
+    },
+    {
+      "id": 41442341,
+      "set_number": "CSOC-EN090",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Puppet Master",
+        "fr": "Maître des Marionnettes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When this card is Tribute Summoned: You can pay 2000 LP, then target 2 Fiend monsters in your GY; Special Summon those targets, but they cannot attack this turn.",
+        "fr": "Lorsque cette carte est Invoquée par Sacrifice : vous pouvez payer 2000 LP, puis ciblez 2 monstres Démon dans votre Cimetière ; Invoquez Spécialement ces cibles, mais ils ne peuvent pas attaquer ce tour."
+      },
+      "image": {
+        "id": 41442341
+      }
+    },
+    {
+      "id": 80987696,
+      "set_number": "CSOC-EN091",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Time Machine",
+        "fr": "Machine à Voyager Dans le Temps"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster is destroyed by battle and sent to the GY: Special Summon that monster to the same field it was on, in the same battle position it was in when destroyed.",
+        "fr": "Lorsqu'un monstre est détruit au combat et envoyé au Cimetière : Invoquez Spécialement le monstre sur le même Terrain et dans la même position de combat où il était lorsqu'il a été détruit."
+      },
+      "image": {
+        "id": 80987696
+      }
+    },
+    {
+      "id": 54591086,
+      "set_number": "CSOC-EN092",
+      "rarity": "rare",
+      "name": {
+        "en": "Virus Cannon",
+        "fr": "Canon Virus Anti-Magie"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute any number of monsters, except Tokens; your opponent sends an equal number of Spells from their Deck to the GY (or all their Spells, if lower than the number of Tributes).",
+        "fr": "Sacrifiez un nombre de votre choix de monstres (Jetons exclus) ; votre adversaire envoie un nombre égal de Magies depuis son Deck au Cimetière (ou toutes ses Magies, si inférieur au nombre de Sacrifices)."
+      },
+      "image": {
+        "id": 54591086
+      }
+    },
+    {
+      "id": 96938777,
+      "set_number": "CSOC-EN093",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Machine Lord Ur",
+        "fr": "Ür le Seigneur des Machines"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 1500,
+      "text": {
+        "en": "This card can attack all monsters your opponent controls once each. If this card attacks or is attacked, your opponent takes no battle damage.",
+        "fr": "Cette carte peut attaquer une fois chacun des monstres contrôlés par votre adversaire. Si cette carte attaque ou est attaquée, votre adversaire ne reçoit aucun dommage de combat."
+      },
+      "image": {
+        "id": 96938777
+      }
+    },
+    {
+      "id": 8483333,
+      "set_number": "CSOC-EN094",
+      "rarity": "rare",
+      "name": {
+        "en": "Mosaic Manticore",
+        "fr": "Manticore Mosaïque"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 8,
+      "atk": 2800,
+      "def": 2500,
+      "text": {
+        "en": "During the Standby Phase of your next turn after you Tribute Summoned this face-up card on the field: Special Summon, from the Graveyard, as many monster(s) as possible that were used for its Tribute Summon. They cannot declare an attack, and their effects are negated.",
+        "fr": "Durant la Standby Phase de votre prochain tour après que vous avez Invoqué par Sacrifice cette carte face recto sur le Terrain : Invoquez Spécialement autant de monstres ayant été utilisés pour son Invocation par Sacrifice que possible depuis le Cimetière. Ils ne peuvent pas déclarer d'attaque et leurs effets sont annulés."
+      },
+      "image": {
+        "id": 8483333
+      }
+    },
+    {
+      "id": 23116808,
+      "set_number": "CSOC-EN095",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Goka, the Pyre of Malice",
+        "fr": "Goka, le Bûcher de Malice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2200,
+      "def": 1900,
+      "text": {
+        "en": "If you control a FIRE monster, you can Special Summon this card (from your hand). When you do: Target 1 FIRE monster you control; destroy that target. During each of your Standby Phases: Special Summon 1 \"Fireball Token\" (Pyro-Type/FIRE/Level 1/ATK 100/DEF 100) in Defense Position. You can Tribute 1 other FIRE monster; this card gains 500 ATK until the End Phase.",
+        "fr": "Si vous contrôlez un monstre FEU, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Lorsque vous le faites : ciblez 1 monstre FEU que vous contrôlez ; détruisez la cible. Durant chacune de vos Standby Phases : Invoquez Spécialement 1 \"Jeton Boule de Feu\" (Type Pyro/FEU/Niveau 1/ATK 100/DEF 100) en Position de Défense. Vous pouvez Sacrifier 1 autre monstre FEU ; jusqu'à la End Phase, cette carte gagne 500 ATK."
+      },
+      "image": {
+        "id": 23116808
+      }
+    },
+    {
+      "id": 68722455,
+      "set_number": "CSOC-EN096",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Red Ogre",
+        "fr": "Ogre Rouge"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 7,
+      "atk": 2800,
+      "def": 2100,
+      "text": {
+        "en": "When this card is Normal Summoned: You can send any number of cards from your hand to the Graveyard, then target the same number of cards on the field; return those targets to the hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : vous pouvez envoyer un nombre de votre choix de cartes depuis votre main au Cimetière, puis ciblez le même nombre de cartes sur le Terrain ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 68722455
+      }
+    },
+    {
+      "id": 5126490,
+      "set_number": "CSOC-EN097",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Neos Wiseman",
+        "fr": "Néos le Sage"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 10,
+      "atk": 3000,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Normal Summoned or Set. Must be Special Summoned (from your hand) by sending 1 face-up \"Elemental HERO Neos\" and 1 face-up \"Yubel\" you control to the Graveyard, and cannot be Special Summoned by other ways. This card cannot be destroyed by card effects. At the end of the Damage Step, if this card battled an opponent's monster: Inflict damage to your opponent equal to the ATK of the monster it battled, and you gain Life Points equal to that monster's DEF.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, excepté en envoyant 1 \"Néos, HÉROS Élémentaire\" face recto et 1 \"Yubel\" face recto que vous contrôlez au Cimetière. Cette carte ne peut pas être détruite par les effets d'une carte. Si cette carte combat un monstre de l'adversaire, à la fin de la Damage Step, infligez des dommages à votre adversaire égaux à l'ATK du monstre qu'il a combattu, et gagnez des Life Points équivalents à la DEF de ce monstre."
+      },
+      "image": {
+        "id": 5126490
+      }
+    },
+    {
+      "id": 31111109,
+      "set_number": "CSOC-EN098",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Divine Neos",
+        "fr": "Néos Divin, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 12,
+      "atk": 2500,
+      "def": 2500,
+      "text": {
+        "en": "Must be Fusion Summoned using any 5 \"Neos\", \"Neo Space\", \"Neo-Spacian\", or \"HERO\" monsters, including at least 1 \"Neos\" or \"Neo Space\" monster, 1 \"Neo-Spacian\" monster, and 1 \"HERO\" monster, and cannot be Special Summoned by other ways. Once per turn: You can banish 1 \"Neos\", \"Neo Space\", \"Neo-Spacian\", or \"HERO\" monster from your Graveyard; this card gains 500 ATK, and until the End Phase it also gains the banished monster's effects.",
+        "fr": "Uniquement Invocable par Fusion en utilisant 5 monstres \"Néos\", \"Néo-Space\", \"Néo-Spacien\" ou \"HÉROS\", avec min. 1 monstre \"Néos\" ou \"Néo-Space\", 1 monstre \"Néo-Spacien\" et 1 monstre \"HÉROS\", et non Invocable Spécialement autrement. Une fois par tour : vous pouvez bannir 1 monstre \"Néos\", \"Néo-Space\", \"Néo-Spacien\" ou \"HÉROS\" depuis votre Cimetière ; cette carte gagne 500 ATK, et jusqu'à la End Phase, elle gagne aussi les effets du monstre banni."
+      },
+      "image": {
+        "id": 31111109
+      }
+    },
+    {
+      "id": 20546916,
+      "set_number": "CSOC-EN099",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Botanical Lion",
+        "fr": "Lion Botanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "plant",
+      "level": 4,
+      "atk": 1600,
+      "def": 2000,
+      "text": {
+        "en": "This card gains 300 ATK for each Plant-Type monster you control. Control of this face-up card on the field cannot switch.",
+        "fr": "Cette carte gagne 300 ATK pour chaque monstre de Type Plante que vous contrôlez. Le contrôle de cette carte face recto sur le Terrain ne peut pas être échangé."
+      },
+      "image": {
+        "id": 20546916
+      }
+    }
+  ]
+}

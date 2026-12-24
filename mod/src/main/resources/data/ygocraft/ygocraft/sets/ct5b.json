@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CT5B",
+  "name": {
+    "en": "Collectible Tins 2008 Wave 2"
+  },
+  "release_date": "2008-11-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/ct5b.json",
+  "boosters": [
+    "ygocraft:ct5b_special"
+  ],
+  "cover_card": 73580471
+}

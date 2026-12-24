@@ -1,0 +1,769 @@
+{
+  "format": 1,
+  "set": "SDZW",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 5186893,
+      "set_number": "SDZW-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Red-Eyes Zombie Dragon",
+        "fr": "Dragon Zombie aux Yeux Rouges"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 7,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "You can Tribute Summon this card in Attack Position by Tributing 1 Zombie monster. When this card destroys a Zombie monster by battle and sends it to the GY: You can Special Summon that Zombie monster.",
+        "fr": "Vous pouvez Invoquer par Sacrifice cette carte en Position d'Attaque en Sacrifiant 1 monstre Zombie. Lorsque cette carte détruit un monstre Zombie au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement le monstre Zombie."
+      },
+      "image": {
+        "id": 5186893
+      }
+    },
+    {
+      "id": 31571902,
+      "set_number": "SDZW-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Malevolent Mech - Goku En",
+        "fr": "Goku En - Méca Maléfique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2400,
+      "def": 1400,
+      "text": {
+        "en": "You can Normal Summon this card without Tributing. Once per turn, during the End Phase, if this card was Summoned this way: Send it to the GY, then take damage equal to its original ATK in the GY. This card must be the only Zombie monster on the field to activate and to resolve this effect.",
+        "fr": "Vous pouvez Invoquer Normalement cette carte sans Sacrifice. Une fois par tour, durant la End Phase, si cette carte a été Invoquée de cette façon : envoyez-la au Cimetière, puis recevez des dommages égaux à son ATK d'origine dans le Cimetière. Cette carte doit être le seul monstre Zombie sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 31571902
+      }
+    },
+    {
+      "id": 68670547,
+      "set_number": "SDZW-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Paladin of the Cursed Dragon",
+        "fr": "Paladin du Dragon Maudit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn: You can target 1 Level 4 or lower Zombie monster in your opponent's GY, that was destroyed by battle; Special Summon that target.",
+        "fr": "Une fois par tour : vous pouvez cibler 1 monstre Zombie de max. Niveau 4 dans le Cimetière de votre adversaire, qui a été détruit au combat ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 68670547
+      }
+    },
+    {
+      "id": 77936940,
+      "set_number": "SDZW-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Gernia",
+        "fr": "Gernia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1300,
+      "def": 1200,
+      "text": {
+        "en": "During your next Standby Phase, after this face-up card you control was destroyed and sent to your Graveyard by an opponent's card effect: Special Summon it.",
+        "fr": "Une fois par tour, durant votre prochaine Standby Phase après que cette carte face recto que vous contrôlez a été détruite par un effet de carte de l'adversaire et envoyée à votre Cimetière : Invoquez-la Spécialement depuis votre Cimetière."
+      },
+      "image": {
+        "id": 77936940
+      }
+    },
+    {
+      "id": 19153634,
+      "set_number": "SDZW-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Patrician of Darkness",
+        "fr": "Patricien des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2000,
+      "def": 1400,
+      "text": {
+        "en": "You choose the attack targets for your opponent's attacks.",
+        "fr": "Vous choisissez la cible de l'attaque des attaques de votre adversaire."
+      },
+      "image": {
+        "id": 19153634
+      }
+    },
+    {
+      "id": 16509093,
+      "set_number": "SDZW-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Royal Keeper",
+        "fr": "Garde Royal"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1600,
+      "def": 1700,
+      "text": {
+        "en": "Once per turn, you can flip this card into face-down Defense Position. When this card is flipped face-up, it gains 300 ATK and DEF until the end of the turn. (If attacked, this effect resolves after damage calculation.)",
+        "fr": "Une fois par tour, vous pouvez tourner cette carte en Position de Défense face verso. Lorsque cette carte est retournée face recto, elle gagne 300 points d'ATK et de DEF jusqu'à la fin du tour (si elle est attaquée, cet effet se résout après le calcul des dommages)."
+      },
+      "image": {
+        "id": 16509093
+      }
+    },
+    {
+      "id": 77044671,
+      "set_number": "SDZW-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Pyramid Turtle",
+        "fr": "Tortue Pyramide"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1200,
+      "def": 1400,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the GY: You can Special Summon 1 Zombie monster with 2000 or less DEF from your Deck.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 monstre Zombie avec max. 2000 DEF depuis votre Deck."
+      },
+      "image": {
+        "id": 77044671
+      }
+    },
+    {
+      "id": 24530661,
+      "set_number": "SDZW-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Master Kyonshee",
+        "fr": "Maître Kyonshee"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1750,
+      "def": 1000,
+      "text": {
+        "en": "A wandering Kyonshee searching for a strong rival to defeat. They say he was known as the master of all martial arts.",
+        "fr": "Un Kyonshee errant à la recherche d’un solide rival à défaire. Il est connu comme ayant été le maître de tous les arts martiaux."
+      },
+      "image": {
+        "id": 24530661
+      }
+    },
+    {
+      "id": 23205979,
+      "set_number": "SDZW-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit Reaper",
+        "fr": "Moissonneur d'Esprit"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "Cannot be destroyed by battle. After resolving a card effect that targets this face-up card, destroy this card. When this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from their hand.",
+        "fr": "Non destructible au combat. Après la résolution d'un effet de carte qui cible cette carte face recto, détruisez cette carte. Lorsque cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez-lui 1 carte au hasard."
+      },
+      "image": {
+        "id": 23205979
+      }
+    },
+    {
+      "id": 21887179,
+      "set_number": "SDZW-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Getsu Fuhma",
+        "fr": "Getsu Fuhma"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "If this card battles a Fiend or Zombie-Type monster, destroy that monster at the end of the Damage Step.",
+        "fr": "Si cette carte combat un monstre de Type Zombie ou Démon, détruisez ce monstre à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 21887179
+      }
+    },
+    {
+      "id": 57281778,
+      "set_number": "SDZW-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Ryu Kokki",
+        "fr": "Ryu Kokki"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2400,
+      "def": 2000,
+      "text": {
+        "en": "At the end of the Damage Step, if this card battled a Warrior or Spellcaster-Type monster: Destroy that monster.",
+        "fr": "À la fin de la Damage Step, si cette carte a combattu un monstre de Type Guerrier ou Magicien : détruisez le monstre."
+      },
+      "image": {
+        "id": 57281778
+      }
+    },
+    {
+      "id": 70821187,
+      "set_number": "SDZW-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Regenerating Mummy",
+        "fr": "Momie Régénérante"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "When this card is sent from your hand to your Graveyard by an opponent's card effect: Return this card to the hand.",
+        "fr": "Lorsque cette carte est envoyée depuis votre main à votre Cimetière par un effet de carte de l'adversaire : renvoyez cette carte à la main."
+      },
+      "image": {
+        "id": 70821187
+      }
+    },
+    {
+      "id": 2326738,
+      "set_number": "SDZW-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Des Lacooda",
+        "fr": "Des Lacooda"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 3,
+      "atk": 500,
+      "def": 600,
+      "text": {
+        "en": "Once per turn: You can change this card to face-down Defense Position. When this card is Flip Summoned: Draw 1 card.",
+        "fr": "Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : piochez 1 carte."
+      },
+      "image": {
+        "id": 2326738
+      }
+    },
+    {
+      "id": 87514539,
+      "set_number": "SDZW-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Marionette Mite",
+        "fr": "Mite Articulée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "insect",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "You can discard this card to the GY, then target 1 Fiend or Zombie monster your opponent controls; take control of that target until the End Phase.",
+        "fr": "Vous pouvez défausser cette carte au Cimetière, puis ciblez 1 monstre Zombie ou Démon contrôlé par votre adversaire ; jusqu'à la End Phase, prenez le contrôle de la cible."
+      },
+      "image": {
+        "id": 87514539
+      }
+    },
+    {
+      "id": 55696885,
+      "set_number": "SDZW-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Plague Wolf",
+        "fr": "Loup de la Peste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 3,
+      "atk": 1000,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can make this card's ATK become double its original ATK until the end of this turn. Once per turn, during the End Phase, if this effect was activated: Destroy this card.",
+        "fr": "Une fois par tour : jusqu'à la fin de ce tour, vous pouvez faire devenir l'ATK de cette carte le double de son ATK d'origine. Une fois par tour, durant la End Phase, si cet effet a été activé : détruisez cette carte."
+      },
+      "image": {
+        "id": 55696885
+      }
+    },
+    {
+      "id": 17259470,
+      "set_number": "SDZW-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Zombie Master",
+        "fr": "Maître des Zombies"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 4,
+      "atk": 1800,
+      "def": 0,
+      "text": {
+        "en": "Once per turn: You can send 1 monster from your hand to the GY, then target 1 Level 4 or lower Zombie monster in either GY; Special Summon that target. This monster must be face-up on the field to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez envoyer 1 monstre depuis votre main au Cimetière, puis ciblez 1 monstre Zombie de max. Niveau 4 dans l'un des Cimetières ; Invoquez Spécialement la cible. Ce monstre doit être face recto sur le Terrain pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 17259470
+      }
+    },
+    {
+      "id": 4064256,
+      "set_number": "SDZW-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Zombie World",
+        "fr": "Monde Zombie"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All monsters on the field and in the GYs become Zombie monsters. Neither player can Tribute Summon monsters, except Zombie monsters.",
+        "fr": "Tous les monstres sur le Terrain et dans les Cimetières deviennent des monstres Zombie. Aucun joueur ne peut Invoquer par Sacrifice de monstres (monstres Zombie exclus)."
+      },
+      "image": {
+        "id": 4064256
+      }
+    },
+    {
+      "id": 93260132,
+      "set_number": "SDZW-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Spell Shattering Arrow",
+        "fr": "Flèche Brise-Sort"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Destroy as many face-up Spells your opponent controls as possible, and if you do, inflict 500 damage to your opponent for each.",
+        "fr": "Détruisez autant de Magies face recto contrôlées par votre adversaire que possible, et si vous le faites, infligez 500 points de dommages à votre adversaire pour chacune d'elles."
+      },
+      "image": {
+        "id": 93260132
+      }
+    },
+    {
+      "id": 60682203,
+      "set_number": "SDZW-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Cold Wave",
+        "fr": "Onde Glacée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "This card can only be activated at the start of Main Phase 1. Until your next turn, you and your opponent cannot play or Set any Spell or Trap Cards.",
+        "fr": "Cette carte peut uniquement être activée au début de la Main Phase 1. Jusqu'à votre prochain tour, vous et votre adversaire ne pouvez pas jouer ni Poser de Cartes Magie ou Piège."
+      },
+      "image": {
+        "id": 60682203
+      }
+    },
+    {
+      "id": 98494543,
+      "set_number": "SDZW-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Stone Excavation",
+        "fr": "Excavation de Pierre Magique"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Discard 2 cards, then target 1 Spell in your GY; add it to your hand.",
+        "fr": "Défaussez 2 cartes, puis ciblez 1 Magie dans votre Cimetière ; ajoutez-la à votre main."
+      },
+      "image": {
+        "id": 98494543
+      }
+    },
+    {
+      "id": 57953380,
+      "set_number": "SDZW-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Card of Safe Return",
+        "fr": "Carte de Retour Sain & Sauf"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "When a monster is Special Summoned from your Graveyard, you can draw 1 card.",
+        "fr": "Lorsqu'un monstre est Invoqué Spécialement depuis votre Cimetière, vous pouvez piocher 1 carte."
+      },
+      "image": {
+        "id": 57953380
+      }
+    },
+    {
+      "id": 31036355,
+      "set_number": "SDZW-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Creature Swap",
+        "fr": "Permutation de Créature"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player chooses 1 monster they control and switches control of those monsters with each other. Those monsters cannot change their battle positions for the rest of this turn.",
+        "fr": "Chaque joueur choisit 1 monstre qu'il contrôle et échange son contrôle avec celui choisi par l'adversaire. Le reste de ce tour, ces monstres ne peuvent pas changer de position de combat."
+      },
+      "image": {
+        "id": 31036355
+      }
+    },
+    {
+      "id": 2204140,
+      "set_number": "SDZW-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Book of Life",
+        "fr": "Le Livre de la Vie"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Zombie monster in your GY and 1 monster in your opponent's GY; Special Summon the first target, also banish the second target.",
+        "fr": "Ciblez 1 monstre Zombie dans votre Cimetière et 1 monstre dans le Cimetière de votre adversaire ; Invoquez Spécialement la première cible, et aussi, bannissez la seconde cible."
+      },
+      "image": {
+        "id": 2204140
+      }
+    },
+    {
+      "id": 4861205,
+      "set_number": "SDZW-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Call of the Mummy",
+        "fr": "L'Appel de la Momie"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Zombie monster from your hand. You must control no monsters to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre Zombie depuis votre main. Vous ne devez contrôler aucun monstre pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 4861205
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "SDZW-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 67169062,
+      "set_number": "SDZW-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Pot of Avarice",
+        "fr": "Pot d'Avarice"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 5 monsters in your GY; shuffle all 5 into the Deck, then draw 2 cards.",
+        "fr": "Ciblez 5 monstres dans votre Cimetière ; mélangez-les tous les 5 dans le Deck, puis piochez 2 cartes."
+      },
+      "image": {
+        "id": 67169062
+      }
+    },
+    {
+      "id": 55713623,
+      "set_number": "SDZW-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Shrink",
+        "fr": "Rétrécissement"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 face-up monster on the field; its original ATK becomes halved until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto sur le Terrain ; jusqu'à la fin de ce tour, son ATK d'origine sera divisée par deux."
+      },
+      "image": {
+        "id": 55713623
+      }
+    },
+    {
+      "id": 7153114,
+      "set_number": "SDZW-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Field Barrier",
+        "fr": "Barrière de Terrain"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Field Spell Cards on the field cannot be destroyed. Neither player can activate a new Field Spell Card. You can only control 1 \"Field Barrier\".",
+        "fr": "Les Magies de Terrain sur le Terrain ne peuvent pas être détruites. Aucun joueur ne peut activer de nouvelles Cartes Magie de Terrain. Vous ne pouvez contrôler qu'1 \"Barrière de Terrain\"."
+      },
+      "image": {
+        "id": 7153114
+      }
+    },
+    {
+      "id": 81510157,
+      "set_number": "SDZW-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Soul Taker",
+        "fr": "Voleur d'Esprit"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster your opponent controls; destroy that target, then your opponent gains 1000 LP.",
+        "fr": "Ciblez 1 monstre face recto contrôlé par votre adversaire ; détruisez la cible, puis votre adversaire gagne 1000 LP."
+      },
+      "image": {
+        "id": 81510157
+      }
+    },
+    {
+      "id": 37534148,
+      "set_number": "SDZW-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Ribbon of Rebirth",
+        "fr": "Ruban de Résurrection"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "During the End Phase, if the equipped monster was destroyed by battle and sent to the Graveyard this turn: Special Summon it from the Graveyard to your side of the field.",
+        "fr": "Durant la End Phase, si le monstre équipé a été détruit au combat et envoyé au Cimetière ce tour : Invoquez-le Spécialement depuis le Cimetière sur votre Terrain."
+      },
+      "image": {
+        "id": 37534148
+      }
+    },
+    {
+      "id": 72892473,
+      "set_number": "SDZW-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Card Destruction",
+        "fr": "Destruction de Carte"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players discard as many cards as possible from their hands, then each player draws the same number of cards they discarded.",
+        "fr": "Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche le même nombre de cartes qu'il a défaussées."
+      },
+      "image": {
+        "id": 72892473
+      }
+    },
+    {
+      "id": 30459350,
+      "set_number": "SDZW-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Imperial Iron Wall",
+        "fr": "Mur de Fer Impérial"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can banish cards.",
+        "fr": "Aucun joueur ne peut bannir de cartes."
+      },
+      "image": {
+        "id": 30459350
+      }
+    },
+    {
+      "id": 60082869,
+      "set_number": "SDZW-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Dust Tornado",
+        "fr": "Tornade de Poussière"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 Spell/Trap your opponent controls; destroy that target, then you can Set 1 Spell/Trap from your hand.",
+        "fr": "Ciblez 1 Magie/Piège contrôlé par votre adversaire ; détruisez la cible, puis vous pouvez Poser 1 Magie/Piège depuis votre main."
+      },
+      "image": {
+        "id": 60082869
+      }
+    },
+    {
+      "id": 29401950,
+      "set_number": "SDZW-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Bottomless Trap Hole",
+        "fr": "Trappe sans Fond"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent Summons a monster(s) with 1500 or more ATK: Destroy that monster(s) with 1500 or more ATK, and if you do, banish it.",
+        "fr": "Lorsque votre adversaire Invoque un ou plusieurs monstres avec min. 1500 ATK : détruisez ces monstres avec min. 1500 ATK, et si vous le faites, bannissez-les."
+      },
+      "image": {
+        "id": 29401950
+      }
+    },
+    {
+      "id": 3149764,
+      "set_number": "SDZW-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Tutan Mask",
+        "fr": "Masque de Tutan"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card is activated that targets exactly 1 Zombie monster on the field (and no other cards): Negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie/Piège qui cible exactement 1 monstre Zombie sur le Terrain (et aucune autre carte) est activée : annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 3149764
+      }
+    },
+    {
+      "id": 12607053,
+      "set_number": "SDZW-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Waboku",
+        "fr": "Waboku"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "You take no battle damage from your opponent's monsters this turn. Your monsters cannot be destroyed by battle this turn.",
+        "fr": "Ce tour, vous ne recevez aucun dommage de combat. Ce tour, vos monstres ne peuvent pas être détruits au combat."
+      },
+      "image": {
+        "id": 12607053
+      }
+    },
+    {
+      "id": 96008713,
+      "set_number": "SDZW-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "Magical Arm Shield",
+        "fr": "Bouclier Magique de Bras"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent declares an attack while you control a monster: Target 1 face-up monster your opponent controls, except the attacking monster; take control of that target until the end of the Battle Phase, and if you do, it is attacked instead, and you proceed to damage calculation.",
+        "fr": "Lorsque votre adversaire déclare une attaque tant que vous contrôlez un monstre : ciblez 1 monstre face recto contrôlé par votre adversaire (le monstre attaquant exclu) ; jusqu'à la fin de la Battle Phase, prenez le contrôle de la cible, et si vous le faites, elle est attaquée à la place et vous passez au calcul des dommages."
+      },
+      "image": {
+        "id": 96008713
+      }
+    }
+  ]
+}
