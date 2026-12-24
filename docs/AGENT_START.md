@@ -46,6 +46,7 @@ Lis `CLAUDE.md` en entier (court).
 
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
+- Travail à plusieurs (chef + agents) : sessions cloud (`Agent` avec `isolation: "remote"` SANS `subagent_type`, sinon même dossier), branches `lot/<nom>` sur une base commune ; avant de pousser la base, vérifie couverture, bots et `SealedBoosters` (`wire-set.sh` peut s'arrêter en route) ; `state().card(uid)` peut être null (Jeton disparu).
 - Tests de cartes : `TdgsKit` (`turn`, `attack`, `fire`, `pick`, `procedure`, `normal`) évite de réécrire la mise en place ; une erreur de bots sans pile = `JAVA_TOOL_OPTIONS=-XX:-OmitStackTraceInFastThrow`.
 - Import en local (plus rapide que le workflow) : `javac` sur `tools/src/main core/src/main engine/src/main` (classpath Gson) puis `java com.ygocraft.tools.SetImporter --set XXX …` ; une carte nouvelle = son nom absent de `cards/*.json`.
 - Nouvelle extension : `gh workflow run` est bloqué (GraphQL) → `gh api repos/<o>/<r>/actions/workflows/import-set.yml/dispatches -f ref=main -f 'inputs[set]=IOC' -f 'inputs[langs]=fr'`,
