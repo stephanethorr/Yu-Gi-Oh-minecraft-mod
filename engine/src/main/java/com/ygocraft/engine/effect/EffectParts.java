@@ -877,7 +877,11 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** pendant chaque tour de l'adversaire, le premier monstre concerné qui serait détruit au combat ne l'est pas (Silverwind) */
+        FIRST_BATTLE_VICTIM_SAVED_PER_OPPONENT_TURN,
+        /** comme TRIBUTES_MUST_MATCH, Pose comprise, et exactement 1 Sacrifice exigé (Flamvell Commando) */
+        ONLY_WITH_ONE_MATCHING_TRIBUTE
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

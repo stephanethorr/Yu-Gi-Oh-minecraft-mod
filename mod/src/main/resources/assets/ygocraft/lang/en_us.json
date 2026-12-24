@@ -1171,5 +1171,6 @@
   "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
   "ygocraft.ui.action.activate.rat": "Pay LP",
   "ygocraft.ui.action.activate.berserk": "Berserk",
-  "ygocraft.binder.sort.date": "Date"
+  "ygocraft.binder.sort.date": "Date",
+  "ygocraft.ui.action.activate.grave_return": "Return to Deck"
 }

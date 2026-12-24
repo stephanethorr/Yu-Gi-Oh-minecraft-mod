@@ -488,6 +488,9 @@ public final class DuelEngine {
         if (required > 0 && lent != null && !cannotBeTributed(lent, true) && !tributeUids.contains(lent.uid)) return E_TRIBUTES;
         if (required > 0 && c.data.monster().race() != MonsterRace.ZOMBIE && zombified()) return E_TRIBUTES;   // Zombie World
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
+        boolean oneMatching = hasOwnRule(c, EffectParts.RestrictionKind.ONLY_WITH_ONE_MATCHING_TRIBUTE);
+        if (oneMatching && (tributeUids.size() != 1 || state.card(tributeUids.getFirst()) == null
+                || !ownRuleAllows(c, EffectParts.RestrictionKind.ONLY_WITH_ONE_MATCHING_TRIBUTE, state.card(tributeUids.getFirst())))) return E_TRIBUTES;
         if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
         int worth = castle ? required : 0;
         if (!castle) for (int t : tributeUids) {
@@ -1727,6 +1730,8 @@ public final class DuelEngine {
     private final List<Object[]> tempMods = new ArrayList<>();          // {carte, incarnation, atk (ou ATK d'origine remplacée), def, échéance, tour}
     private final boolean[] noBattleDamage = new boolean[2];
     private final boolean[] halvedBattleDamage = new boolean[2];
+    private final int[] nextBattleDamageZero = new int[2];      // Mistral : tour où le prochain dommage de combat vaut 0
+    private final int[] firstVictimSaved = new int[2];          // Silverwind : dernier tour où ce joueur a sauvé un monstre
     /** uid -> tour du dernier Sacrifice (tout / par un effet). */
     private final java.util.Map<Integer, Integer> tributedAt = new java.util.HashMap<>(), effectTributedAt = new java.util.HashMap<>();
     private final Set<String> usedWhileFaceUp = new HashSet<>();        // « uid:incarnation:clé »
@@ -3074,6 +3079,7 @@ public final class DuelEngine {
         if (damageToLp(player, false)) { if (amount > 0 && !noBattleDamage[player]) changeLp(player, amount); return; }   // Rainbow Life
         if (halvedBattleDamage[player]) amount /= 2;
         if (amount <= 0 || noBattleDamage[player]) return;                 // ex. Kuriboh
+        if (nextBattleDamageZero[player] == state.turnNumber()) { nextBattleDamageZero[player] = 0; return; }   // Mistral
         if (pendingAttack != null && sourceUid == pendingAttack[0]
                 && restricted(state.card(sourceUid), EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) return;   // Tornado Wall
         if (restricted(state.card(sourceUid), EffectParts.RestrictionKind.HALVE_BATTLE_DAMAGE_DEALT)) amount /= 2;   // Susa Soldier
@@ -4109,6 +4115,11 @@ public final class DuelEngine {
         if (battleSurvivors.contains(c.uid)) return true;
         if (protectedBattle == attackSerial) return true;
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE)) return true;
+        if (state.turnPlayer() != c.controller() && firstVictimSaved[c.controller()] != state.turnNumber()
+                && restricted(c, EffectParts.RestrictionKind.FIRST_BATTLE_VICTIM_SAVED_PER_OPPONENT_TURN)) {
+            firstVictimSaved[c.controller()] = state.turnNumber();
+            return true;
+        }
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return false;
         int[] u = battleShieldUsed.get(c.uid);
         if (u != null && u[0] == c.incarnation() && u[1] == state.turnNumber()) return false;
@@ -4375,7 +4386,7 @@ public final class DuelEngine {
             if (battlerRule(p, EffectParts.RestrictionKind.REFLECT_BATTLE_DAMAGE) || reflecting(p)) { out[1 - p] += out[p]; out[p] = 0; }   // Swords Woman, Dimension Wall
         for (int p = 0; p < 2; p++) if (battlerRule(p, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES)) out[p] = 0;   // Fighter
         for (int p = 0; p < 2; p++) if (halvedBattleDamage[p]) out[p] /= 2;
-        for (int p = 0; p < 2; p++) if (noBattleDamage[p]) out[p] = 0;   // Kuriboh…
+        for (int p = 0; p < 2; p++) if (noBattleDamage[p] || nextBattleDamageZero[p] == state.turnNumber()) out[p] = 0;   // Kuriboh…
         if (damageBlocked(defender, atk, true)) out[defender] = 0;                // Spirit Barrier, Hallowed Life Barrier
         if (def != null && damageBlocked(attacker, def, true)) out[attacker] = 0;
         if (restricted(atk, EffectParts.RestrictionKind.NO_BATTLE_DAMAGE_FROM)) out[defender] = 0;   // Tornado Wall
@@ -5775,6 +5786,7 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public void reduceNextBattleDamageToZero(int player) { silentMutation = true; nextBattleDamageZero[player] = state.turnNumber(); }
         @Override public void halveBattleDamage(int player) { silentMutation = true; halvedBattleDamage[player] = true; }
 
         @Override public boolean tributedThisTurn(CardInstance c, boolean byEffect) {

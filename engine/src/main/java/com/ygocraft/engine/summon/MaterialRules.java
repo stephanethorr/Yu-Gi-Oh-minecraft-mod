@@ -295,6 +295,10 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
             java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+?)(?:-Type)?)? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? [Mm]onsters?");
 
+    private static final java.util.regex.Pattern ATTRIBUTE_NON_TUNERS =          // « 1 Tuner + 1 or more EARTH monsters » (Gottoms)
+            java.util.regex.Pattern.compile("^1 Tuner \\+ 1(?: or more|\\+) (EARTH|WATER|FIRE|WIND|LIGHT|DARK) monsters");
+    private static final java.util.regex.Pattern MIN_NON_TUNERS = java.util.regex.Pattern.compile("^1(?: \"[^\"]+\")? Tuner \\+ (\\d) or more non-Tuner");
+
     private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
 
     private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
@@ -345,6 +349,12 @@ public final class MaterialRules {
             if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')) && !also.test(i, need))
                 return false;
         }
+        var attr = ATTRIBUTE_NON_TUNERS.matcher(synchro.text());
+        if (attr.find()) for (int i = 0; i < materials.size(); i++)
+            if (!tuning.get(i) && !materials.get(i).monster().attribute().name().equals(attr.group(1)) && !also.test(i, attr.group(1))) return false;
+        var least = MIN_NON_TUNERS.matcher(synchro.text());                 // Silverwind : « 2 or more non-Tuner »
+        if (least.find() && materials.size() - 1 < Integer.parseInt(least.group(1))) return false;
+        if (materials.stream().anyMatch(m -> m.text().contains("face-up card on the field cannot be used as a Synchro Material"))) return false;
         var single = ONE_NON_TUNER.matcher(synchro.text());                 // « 1 Tuner + 1 Level 3 non-Tuner monster »
         if (single.find()) {
             if (materials.size() != 2) return false;

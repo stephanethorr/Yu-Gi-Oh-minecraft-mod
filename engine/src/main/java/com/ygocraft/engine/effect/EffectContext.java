@@ -1212,4 +1212,7 @@ public interface EffectContext {
 
     /** Ce maillon est un effet déclenché par une Invocation Spéciale (Swallow Flip). */
     boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link);
+
+    /** « Reduce the next battle damage you would take this turn to 0 » (Blackwing - Mistral). */
+    void reduceNextBattleDamageToZero(int player);
 }
