@@ -1111,5 +1111,12 @@
   "ygocraft.ui.action.activate.goggles": "Look at 1 card",
   "ygocraft.select.synchro_material": "Choose the next Synchro Material",
   "ygocraft.select.victim_deck_top": "Put it on top of the Deck?",
-  "ygocraft.ui.action.activate.teleport": "Teleport"
+  "ygocraft.ui.action.activate.teleport": "Teleport",
+  "ygocraft.ui.action.activate.morph_call": "Roll: Summon",
+  "ygocraft.ui.action.activate.morph_peek": "Roll: look",
+  "ygocraft.ui.action.activate.morph_tribute": "Tribute: 600",
+  "ygocraft.ui.action.activate.morph_shot": "300 damage",
+  "ygocraft.ui.action.activate.morph_count": "Morph Counter",
+  "ygocraft.ui.action.activate.morph_burst": "Tribute: damage",
+  "ygocraft.select.morphtronic_return": "Cost: choose the Morphtronic monster to return to the Deck"
 }

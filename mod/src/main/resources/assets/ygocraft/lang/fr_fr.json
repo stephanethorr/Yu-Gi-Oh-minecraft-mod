@@ -1111,5 +1111,12 @@
   "ygocraft.ui.action.activate.goggles": "Voir 1 carte",
   "ygocraft.select.synchro_material": "Choisissez le prochain Matériel Synchro",
   "ygocraft.select.victim_deck_top": "La mettre au-dessus du Deck ?",
-  "ygocraft.ui.action.activate.teleport": "Téléporter"
+  "ygocraft.ui.action.activate.teleport": "Téléporter",
+  "ygocraft.ui.action.activate.morph_call": "Dé : Invoquer",
+  "ygocraft.ui.action.activate.morph_peek": "Dé : regarder",
+  "ygocraft.ui.action.activate.morph_tribute": "Sacrifice : 600",
+  "ygocraft.ui.action.activate.morph_shot": "300 dommages",
+  "ygocraft.ui.action.activate.morph_count": "Compteur Morphe",
+  "ygocraft.ui.action.activate.morph_burst": "Sacrifier : dgts",
+  "ygocraft.select.morphtronic_return": "Coût : choisissez le monstre Morphtronique à renvoyer au Deck"
 }
