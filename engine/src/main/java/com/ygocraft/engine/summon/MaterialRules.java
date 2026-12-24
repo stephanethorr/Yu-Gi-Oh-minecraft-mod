@@ -275,6 +275,9 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
 
+    private static final java.util.regex.Pattern NAMED_NON_TUNERS =
+            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ 1 or more non-Tuner ([A-Za-z-]+)-Type monsters");
+
     /** Même règle avec les Niveaux actuels des matériels ; « "Junk Synchron" + 1 or more non-Tuner monsters » : Syntoniseur nommé. */
     public static boolean synchro(CardData synchro, List<CardData> materials, List<Integer> levels) {
         return synchro(synchro, materials, levels, materials.stream().map(m -> m.isMonster() && m.monster().isTuner()).toList());
@@ -293,6 +296,9 @@ public final class MaterialRules {
             if (need != null && !m.monster().attribute().name().equals(need) && !m.monster().race().name().equalsIgnoreCase(need.replace('-', '_')))
                 return false;
         }
+        var others = NAMED_NON_TUNERS.matcher(synchro.text());              // « "X" + 1 or more non-Tuner Zombie-Type monsters »
+        if (others.find()) for (int i = 0; i < materials.size(); i++)
+            if (!tuning.get(i) && !materials.get(i).monster().race().name().equalsIgnoreCase(others.group(1).replace('-', '_'))) return false;
         var named = NAMED_TUNER.matcher(synchro.text());
         if (named.find() && materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1)))) return false;
         return levels.stream().mapToInt(Integer::intValue).sum() == synchro.monster().level();
