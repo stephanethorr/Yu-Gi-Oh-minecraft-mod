@@ -920,7 +920,9 @@ public final class EffectParts {
          */
         RITUAL_FROM_GRAVEYARD,
         /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
-        IGNORES_CLEAR_WORLD
+        IGNORES_CLEAR_WORLD,
+        /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
+        NO_SYNCHRO_SUMMONS
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

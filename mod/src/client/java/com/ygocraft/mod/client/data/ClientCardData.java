@@ -369,6 +369,7 @@ public final class ClientCardData {
         token(64382840L, "Eva Token", "Jeton Eva", "DARK", "fiend", 2, 500, 500);
         token(93912846L, "Gift Fiend Token", "Jeton Cadeau Démoniaque", "DARK", "fiend", 3, 1500, 1500);
         token(82994510L, "Horseytail Token", "Jeton Prêle des Champs", "WIND", "plant", 1, 0, 0);
+        token(35514097L, "Multi Token", "Jeton Multi", "LIGHT", "machine", 4, 1200, 1200);
         token(71645243L, "Rose Token", "Jeton Rose", "DARK", "plant", 2, 800, 800);
         token(40703223L, "Kuriboh Token", "Jeton Kuriboh", "DARK", "fiend", 1, 300, 200);
         token(42956964L, "Nightmare Archfiend Token", "Jeton Archdémon du Cauchemar", "DARK", "fiend", 6, 2000, 2000);

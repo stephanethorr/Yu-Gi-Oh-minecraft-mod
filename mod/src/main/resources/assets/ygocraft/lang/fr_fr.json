@@ -1209,5 +1209,6 @@
   "ygocraft.ui.action.activate.take": "Prendre",
   "ygocraft.ui.action.activate.level": "Copier Niveau",
   "ygocraft.ui.action.activate.block": "Bloquer",
-  "ygocraft.ui.action.activate.grave_boost": "Bannir : +800"
+  "ygocraft.ui.action.activate.grave_boost": "Bannir : +800",
+  "ygocraft.ui.marker.shown_guard": "Compteurs de Garde : %s"
 }
