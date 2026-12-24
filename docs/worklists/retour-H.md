@@ -17,7 +17,7 @@
 - Imperial Custom : tout Piège-Monstre compte comme Piège Continu.
 
 **Fichiers communs modifiés** : `DuelEngine`, `EffectContext`, `EffectParts` (3 règles en fin d'enum), `LobScripts.fusionOptions`
-(Polymerization ne propose plus Armityle ni les canons), `MrlScripts.tributePool`, `FocusFuzzTest` (exception Clear Vice),
+(Polymerization ne propose plus Armityle ni les canons), `MrlScripts.tributePool`, `FocusFuzzTest` (exception Clear Vice), `GlasScriptsC` (Truckroid plantait sur un Piège-Monstre détruit, trouvé par le fuzz),
 `ClientCardData`, langues. Aides des scripts H nommées `cardH`/`effectH`/`ruleH` : un helper `add`/`monsters` d'un fichier `anpr/`
 change ce que lit `CardTextAuditTest` pour d'autres cartes.
 
