@@ -819,6 +819,12 @@ public final class EffectParts {
         CONTACT_SENDS_FROM_EITHER_FIELD,
         /** règle de la carte : un seul exemplaire face recto sur tout le Terrain (Rai-Jin) ; filtre non utilisé */
         UNIQUE_ON_FIELD,
+        /** « There can only be 1 "X" monster on the field » : le filtre reconnaît les autres monstres X (Earthbound Immortal) */
+        UNIQUE_ARCHETYPE_ON_FIELD,
+        /** les ATK et DEF d'origine des monstres concernés sont échangées (Ojama Country) */
+        SWAP_ORIGINAL_STATS,
+        /** règle de la carte : comme Matériel Synchro, son Niveau baisse de 2 pour les Synchros que le filtre accepte (Road Synchron) */
+        SYNCHRO_LEVEL_MINUS_TWO,
         /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */

@@ -1124,5 +1124,11 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.select.ojama_send": "Coût : choisissez la carte « Ojama » à envoyer au Cimetière",
+  "ygocraft.select.grave_to_deck_top": "Choisissez une carte à remettre sur le Deck (facultatif)",
+  "ygocraft.select.level_warrior": "Invoqué comme quel Niveau ?",
+  "ygocraft.option.level_2": "Niveau 2",
+  "ygocraft.option.level_3": "Niveau 3",
+  "ygocraft.ui.action.activate.revive": "Ranimer"
 }

@@ -273,7 +273,7 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern TYPED_SYNCHRO =
             java.util.regex.Pattern.compile("^1(?: ([A-Za-z-]+))? Tuner \\+ 1(?: or more|\\+) non-Tuner(?: ([A-Za-z-]+?))?(?:-Type)? monsters?");
 
-    private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ 1 or more non-Tuner");
+    private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ (\\d) or more non-Tuner");
 
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
             java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ 1 or more non-Tuner ([A-Za-z-]+)-Type monsters");
@@ -300,7 +300,8 @@ public final class MaterialRules {
         if (others.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().race().name().equalsIgnoreCase(others.group(1).replace('-', '_'))) return false;
         var named = NAMED_TUNER.matcher(synchro.text());
-        if (named.find() && materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1)))) return false;
+        if (named.find() && (materials.size() - 1 < Integer.parseInt(named.group(2))           // Road Warrior : « 2 or more »
+                || materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1))))) return false;
         return levels.stream().mapToInt(Integer::intValue).sum() == synchro.monster().level();
     }
 

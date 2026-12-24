@@ -1124,5 +1124,10 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.select.ojama_send": "Cost: choose the \"Ojama\" card to send to the Graveyard",
+  "ygocraft.select.grave_to_deck_top": "Choose a card to return to the top of your Deck (optional)",
+  "ygocraft.select.level_warrior": "Normal Summon it as which Level?",
+  "ygocraft.option.level_2": "Level 2",
+  "ygocraft.option.level_3": "Level 3"
 }
