@@ -877,7 +877,16 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** « if this card would be destroyed by your opponent's card effect, you can discard 1 card instead » (Clear Vice Dragon) */
+        DISCARD_INSTEAD_OF_OPPONENT_EFFECT,
+        /**
+         * au Cimetière : peut être banni comme 1 des monstres d'une Invocation Rituelle (Djinn) ; son effet de clé
+         * « ritual_used » est alors appliqué, avec le Monstre Rituel en cible
+         */
+        RITUAL_FROM_GRAVEYARD,
+        /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
+        IGNORES_CLEAR_WORLD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

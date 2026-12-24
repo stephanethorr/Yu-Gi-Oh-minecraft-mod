@@ -1212,4 +1212,22 @@ public interface EffectContext {
 
     /** Ce maillon est un effet déclenché par une Invocation Spéciale (Swallow Flip). */
     boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link);
+
+    /** « negate the effects of that monster (including in the Graveyard) » : la carte, sur le Terrain ou au Cimetière, tant qu'elle n'en bouge pas. */
+    void negateEffectsAnywhere(CardInstance c);
+
+    /** « Halve all effect damage you take this turn ». */
+    void halveEffectDamageThisTurn(int player);
+
+    /** Nombre de fois que {@code player} a subi des dommages d'effet ce tour-ci. */
+    int effectDamageCountThisTurn(int player);
+
+    /** « Cannot be Tributed except for a Tribute Summon » (Jetons Âme) : tant que ce monstre reste sur le Terrain. */
+    void forbidTributeExceptSummon(CardInstance c);
+
+    /** Monstres de votre Cimetière utilisables comme 1 des monstres d'une Invocation Rituelle (Djinn). */
+    List<CardInstance> ritualGraveyardMaterials();
+
+    /** Nombre de monstres utilisés pour l'Invocation Rituelle de {@code ritual} (0 sinon). */
+    int ritualTributeCount(CardInstance ritual);
 }
