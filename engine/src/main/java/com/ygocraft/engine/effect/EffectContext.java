@@ -546,7 +546,9 @@ public interface EffectContext {
     /** Combat entre ces deux monstres hors déclaration d'attaque, dommages compris (Equip Shot). */
     void forcedBattle(CardInstance attacker, CardInstance target);
 
-    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN }
+    enum Until { END_OF_DAMAGE_STEP, END_OF_BATTLE_PHASE, END_OF_TURN, END_OF_NEXT_TURN,
+        /** « until the end of the next Damage Step that monster attacks or is attacked » (Gauntlet Warrior) */
+        END_OF_NEXT_BATTLE }
 
     /** Modification d'ATK/DEF annulée automatiquement à l'échéance (si la carte est toujours la même). */
     void modifyStatsUntil(CardInstance c, int atk, int def, Until until);

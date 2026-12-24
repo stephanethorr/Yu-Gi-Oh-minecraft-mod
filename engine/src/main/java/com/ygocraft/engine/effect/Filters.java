@@ -81,9 +81,9 @@ public final class Filters {
                 || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
     }
 
-    private static final java.util.regex.Pattern FIELD_NAME = java.util.regex.Pattern.compile("name (?:becomes|is treated as) \"([^\"]+)\" while");
+    private static final java.util.regex.Pattern FIELD_NAME = java.util.regex.Pattern.compile("name (?:becomes|is treated as) \"([^\"]+)\" while(?! (?:it is )?in the (?:GY|Graveyard))");
 
-    private static final java.util.regex.Pattern GRAVE_NAME = java.util.regex.Pattern.compile("name becomes \"([^\"]+)\" while it is in the Graveyard");
+    private static final java.util.regex.Pattern GRAVE_NAME = java.util.regex.Pattern.compile("name becomes \"([^\"]+)\" while (?:it is )?in the (?:Graveyard|GY)");
 
     /**
      * Nom actuel : celui de la carte ou, face recto sur le Terrain, celui que son texte lui donne (« This card's name becomes

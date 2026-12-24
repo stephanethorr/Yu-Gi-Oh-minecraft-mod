@@ -958,7 +958,14 @@ public final class EffectParts {
         /** règle du Matériel : 1 fois par tour le Synchro n'est pas détruit au combat, puis perd 400 ATK/DEF (Trust Guardian) */
         SYNCHRO_GUARD,
         /** règle du Matériel : l'autre Matériel est 1 monstre de la main ; le Synchro est annulé et banni en partant (Eccentric Boy) */
-        SYNCHRO_HAND_PARTNER
+        SYNCHRO_HAND_PARTNER,
+        // ---- TSHD / 2010, lot F ----
+        /** règle de la carte elle-même : deux fois par tour non détruite au combat (Shield Wing) */
+        TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE,
+        /** règle de la carte : les cartes choisies pour sa procédure doivent satisfaire {@code materials}, et elle-même peut en être (Machina Fortress) */
+        PROCEDURE_CHECKS_CHOSEN,
+        /** règle de la carte : avant la résolution d'un effet de monstre adverse qui la cible, regarder la main adverse et en défausser 1 (Machina Fortress) */
+        LOOKS_AT_HAND_WHEN_TARGETED
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -1189,6 +1196,15 @@ public final class EffectParts {
         /** « Must be Special Summoned (from your hand) by banishing N … from your GY » : les cartes sont demandées ensuite. */
         public static SummonProcedure banishing(int count, CardFilter filter) {
             return new SummonProcedure((ctx, mats) -> mats.isEmpty(), false, count, filter, false);
+        }
+
+        /**
+         * « You can discard monster(s) whose total Levels equal N or more » (Machina Fortress) : cartes de la main (la carte
+         * elle-même comprise), sans carte superflue. Avec les règles PROCEDURE_DISCARDS et PROCEDURE_CHECKS_CHOSEN.
+         */
+        public static SummonProcedure discardingLevels(int total, CardFilter filter) {
+            return new SummonProcedure((ctx, mats) -> mats.stream().mapToInt(ctx::level).sum() >= total, true, 1,
+                    (ctx, c) -> c.zone() == com.ygocraft.engine.state.ZoneType.HAND && filter.test(ctx, c), false, false, List.of(), true, true, false);
         }
 
         public static final SummonProcedure NONE = new SummonProcedure(null);

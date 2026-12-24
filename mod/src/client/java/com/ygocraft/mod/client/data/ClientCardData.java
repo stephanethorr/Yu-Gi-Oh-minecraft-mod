@@ -151,7 +151,8 @@ public final class ClientCardData {
         String en = englishText(id);
         return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
                 || en.contains("Special Summoned except by removing from play")                       // Yamato-no-Kami
-                || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending"));   // Uria, Neo Bubbleman
+                || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending")   // Uria, Neo Bubbleman
+                || en.contains("in face-up Attack Position, by sending"));                             // Card Breaker
     }
 
     /** « Remove 2 A-Counters from anywhere on the field … » (Alien Overlord) : les monstres se choisissent des deux côtés. */
@@ -181,7 +182,9 @@ public final class ClientCardData {
 
     /** Endymion : la procédure de la main vaut aussi depuis le Cimetière. */
     public static synchronized boolean graveProcedure(long id) {
-        return englishText(id).contains("You can Special Summon this card (from your hand or GY) by removing");
+        String en = englishText(id);
+        return en.contains("You can Special Summon this card (from your hand or GY) by removing")
+                || en.contains("then Special Summon this card (from your hand or GY)");             // Machina Fortress
     }
 
     /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */

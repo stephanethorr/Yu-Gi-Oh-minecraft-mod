@@ -1222,5 +1222,8 @@
   "ygocraft.ui.action.activate.bloom": "Second attack",
   "ygocraft.ui.action.activate.burrow": "Burrow",
   "ygocraft.ui.action.activate.drill": "Direct attack",
-  "ygocraft.ui.action.activate.prune": "Halve ATK"
+  "ygocraft.ui.action.activate.prune": "Halve ATK",
+  "ygocraft.ui.action.activate.mine": "Mine",
+  "ygocraft.ui.action.activate.assemble": "Bring back",
+  "ygocraft.ui.action.activate.devour": "Devour"
 }

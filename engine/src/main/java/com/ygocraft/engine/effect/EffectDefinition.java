@@ -307,6 +307,9 @@ public record EffectDefinition(String key, EffectType type, SpellSpeed speedOver
             this.summonProcedure = EffectParts.SummonProcedure.banishing(count, filter); return this;
         }
 
+        /** Procédure d'Invocation déjà construite (Card Breaker, Machina Fortress). */
+        public Builder procedure(EffectParts.SummonProcedure p) { this.summonProcedure = p; return this; }
+
         /** « Cannot be Normal Summoned/Set », Invocable seulement par un effet (ex. Harpie Lady Sisters). */
         public Builder cannotNormalSummon() { this.summonProcedure = EffectParts.SummonProcedure.NONE; return this; }
 
