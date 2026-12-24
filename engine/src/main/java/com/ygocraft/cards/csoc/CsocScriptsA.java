@@ -104,7 +104,7 @@ final class CsocScriptsA {
                             CardInstance t = ctx.state().card(a.targetUid());
                             return t != null && t.controller() == ctx.controller() && monsterUp(t) && morph(t);
                         })
-                        .resolve(ctx -> { if (defenseMode(ctx.source())) ctx.negateAttack(); }));
+                        .resolve(EffectContext::negateAttack));
 
         // Morphtronic Cameran
         add(r, 28124263L,
@@ -203,7 +203,7 @@ final class CsocScriptsA {
                             if (!(e instanceof DuelEvent.CardDestroyed d) || !d.byBattle() || !monsterUp(ctx.source())) return false;
                             CardInstance c = ctx.state().card(d.uid());
                             BattlePosition pos = c == null ? null : ctx.battleDestructionPosition(c);
-                            return pos != null && pos.isDefense();
+                            return pos != null && pos.isDefense() && c.zone() == ZoneType.GRAVEYARD;
                         })
                         .resolve(ctx -> ctx.inflictDamage(ctx.opponent(), 500)));
     }
