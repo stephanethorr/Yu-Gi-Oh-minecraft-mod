@@ -123,8 +123,9 @@ public final class DuelEngine {
     private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
     private final List<Object[]> controlReturns = new ArrayList<>();    // {carte, incarnation, ancien contrôleur} : fin du tour
-    private final int[] warlordRace = {-1, -1};                         // Rivalry of Warlords : Type gardé par joueur (-1 = aucun)
-    private PendingDecision.SelectCards warlordQuestion;                 // question « quel Type gardez-vous ? » en attente
+    private final int[][] keptKind = {{-1, -1}, {-1, -1}};              // [OnePerPlayer][joueur] : Type / Attribut gardé (-1 = aucun)
+    private PendingDecision.SelectCards warlordQuestion;                 // question « quel Type / Attribut gardez-vous ? » en attente
+    private OnePerPlayer warlordQuestionRule;
     private PendingDecision.SelectCards brainwashQuestion;               // Remove Brainwashing : monstres rendus envoyés au Cimetière
     private final Map<Integer, int[]> brainwashClaims = new HashMap<>(); // Remove Brainwashing : uid → {incarnation, contrôleur repris}
     private final Map<String, int[]> cardCounters = new HashMap<>();     // "uid:clé" → {incarnation, valeur}
@@ -1667,47 +1668,68 @@ public final class DuelEngine {
         return state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && m.data.id() == c.data.id());
     }
 
-    /**
-     * Rivalry of Warlords : {@code player} contrôle un monstre face recto d'un autre Type que {@code c} (vérifié avant les
-     * Sacrifices, qui sont encore sur le Terrain).
-     */
-    private boolean warlordsForbid(CardInstance c, int player) {
-        if (!c.data.isMonster() || !ruleActive(EffectParts.RestrictionKind.ONE_TYPE_PER_PLAYER)) return false;
-        MonsterRace race = raceOf(c);
-        return state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && raceOf(m) != race);
+    /** « Chaque joueur ne peut contrôler qu'1 … de monstre » : Type (Rivalry of Warlords) ou Attribut (Gozen Match). */
+    private enum OnePerPlayer {
+        TYPE(EffectParts.RestrictionKind.ONE_TYPE_PER_PLAYER, "ygocraft.select.rivalry_type"),
+        ATTRIBUTE(EffectParts.RestrictionKind.ONE_ATTRIBUTE_PER_PLAYER, "ygocraft.select.gozen_attribute");
+
+        final EffectParts.RestrictionKind rule;
+        final String prompt;
+
+        OnePerPlayer(EffectParts.RestrictionKind rule, String prompt) { this.rule = rule; this.prompt = prompt; }
+    }
+
+    private int kindOf(OnePerPlayer k, CardInstance c) {
+        return k == OnePerPlayer.TYPE ? raceOf(c).ordinal() : attributeOf(c).ordinal();
     }
 
     /**
-     * Rivalry of Warlords, sans chaîne : chaque joueur ne garde que ses monstres face recto d'1 Type ; les autres sont
-     * envoyés au Cimetière (règle). S'il en a plusieurs et que le Type gardé jusqu'ici n'en fait pas partie, il choisit
-     * (un monstre dont il garde le Type). Rien entre le début du Damage Step et le calcul des dommages.
+     * {@code player} contrôle un monstre face recto d'un autre Type / Attribut que {@code c} (vérifié avant les Sacrifices,
+     * qui sont encore sur le Terrain).
+     */
+    private boolean warlordsForbid(CardInstance c, int player) {
+        if (!c.data.isMonster()) return false;
+        for (OnePerPlayer k : OnePerPlayer.values()) {
+            if (!ruleActive(k.rule)) continue;
+            int mine = kindOf(k, c);
+            if (state.player(player).monsters().stream().anyMatch(m -> m != c && m.isFaceUp() && kindOf(k, m) != mine)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Sans chaîne : chaque joueur ne garde que ses monstres face recto d'1 Type / Attribut ; les autres sont envoyés au
+     * Cimetière (règle). S'il en a plusieurs et que celui gardé jusqu'ici n'en fait pas partie, il choisit (un monstre
+     * dont il garde le Type / l'Attribut). Rien entre le début du Damage Step et le calcul des dommages.
      */
     private void enforceRivalry() {
-        if (!ruleActive(EffectParts.RestrictionKind.ONE_TYPE_PER_PLAYER)) { warlordRace[0] = warlordRace[1] = -1; return; }
-        DamageStepTiming t = state.damageTiming();
-        if (t != null && t.ordinal() < DamageStepTiming.AFTER_CALCULATION.ordinal()) return;
-        for (int i = 0; i < 2; i++) {
-            int p = i == 0 ? state.turnPlayer() : DuelState.opponentOf(state.turnPlayer());
-            List<CardInstance> up = state.player(p).monsters().stream().filter(CardInstance::isFaceUp).toList();
-            Set<MonsterRace> races = new HashSet<>();
-            for (CardInstance m : up) races.add(raceOf(m));
-            if (races.isEmpty()) { warlordRace[p] = -1; continue; }
-            if (races.size() == 1) { keepOnlyRace(p, races.iterator().next()); continue; }
-            if (warlordRace[p] >= 0 && races.contains(MonsterRace.values()[warlordRace[p]])) {
-                keepOnlyRace(p, MonsterRace.values()[warlordRace[p]]);
-                continue;
+        for (OnePerPlayer k : OnePerPlayer.values()) {
+            int[] kept = keptKind[k.ordinal()];
+            if (!ruleActive(k.rule)) { kept[0] = kept[1] = -1; continue; }
+            DamageStepTiming t = state.damageTiming();
+            if (t != null && t.ordinal() < DamageStepTiming.AFTER_CALCULATION.ordinal()) continue;
+            for (int i = 0; i < 2; i++) {
+                int p = i == 0 ? state.turnPlayer() : DuelState.opponentOf(state.turnPlayer());
+                List<CardInstance> up = state.player(p).monsters().stream().filter(CardInstance::isFaceUp).toList();
+                Set<Integer> kinds = new HashSet<>();
+                for (CardInstance m : up) kinds.add(kindOf(k, m));
+                if (kinds.isEmpty()) { kept[p] = -1; continue; }
+                if (kinds.size() == 1) { keepOnly(k, p, kinds.iterator().next()); continue; }
+                if (kinds.contains(kept[p])) { keepOnly(k, p, kept[p]); continue; }
+                if (pendingSelect == null && resolving == null) {           // pas au milieu d'une résolution
+                    pendingSelect = warlordQuestion = new PendingDecision.SelectCards(p, k.prompt,
+                            up.stream().map(m -> m.uid).toList(), up.stream().map(m -> m.data.id()).toList(), 1, 1);
+                    warlordQuestionRule = k;
+                }
+                return;
             }
-            if (pendingSelect == null && resolving == null)                 // pas au milieu d'une résolution
-                pendingSelect = warlordQuestion = new PendingDecision.SelectCards(p, "ygocraft.select.rivalry_type",
-                        up.stream().map(m -> m.uid).toList(), up.stream().map(m -> m.data.id()).toList(), 1, 1);
-            return;
         }
     }
 
-    private void keepOnlyRace(int player, MonsterRace keep) {
-        warlordRace[player] = keep.ordinal();
+    private void keepOnly(OnePerPlayer k, int player, int keep) {
+        keptKind[k.ordinal()][player] = keep;
         for (CardInstance m : List.copyOf(state.player(player).monsters()))
-            if (m.isFaceUp() && raceOf(m) != keep) moveCard(m, ZoneType.GRAVEYARD, -1);
+            if (m.isFaceUp() && kindOf(k, m) != keep) moveCard(m, ZoneType.GRAVEYARD, -1);
     }
 
     /**
@@ -1850,7 +1872,7 @@ public final class DuelEngine {
         }
         if (s == warlordQuestion) {                           // Type gardé (Rivalry of Warlords)
             warlordQuestion = null;
-            keepOnlyRace(player, raceOf(state.card(uids.getFirst())));
+            keepOnly(warlordQuestionRule, player, kindOf(warlordQuestionRule, state.card(uids.getFirst())));
             return null;
         }
         if (pendingUnionVictim >= 0) {                        // Union choisie pour protéger un monstre au combat
@@ -2171,6 +2193,7 @@ public final class DuelEngine {
         if (!replay) {
             atk.markAttacked();
             battleAttackers.add(atk.uid);
+            if (targetUid == Action.DeclareAttack.DIRECT) directDeclarations.add(new int[]{atk.uid, atk.incarnation()});
             if (targetUid != Action.DeclareAttack.DIRECT) attackedTargets.computeIfAbsent(atk.uid, k -> new HashSet<>()).add(targetUid);
             for (EffectDefinition ef : effectsOf(atk))
                 if (ef.attackCost() != null) ef.attackCost().pay().accept(new Ctx(atk, player, costChoices.size() < 2 ? costChoices
@@ -2463,6 +2486,7 @@ public final class DuelEngine {
             BattlePosition lastPosition = c.position();
             boolean toDeck = !banished && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
             moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
+            if (c.zone() == ZoneType.GRAVEYARD && lastPosition != null) battleDeaths.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
             if (toDeck && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
             if (c.zone() == ZoneType.GRAVEYARD)                  // Helpoemer, Winged Sage Falcos
                 battleGraves.put(c.uid, new int[]{c.incarnation(), lastPosition.ordinal()});
@@ -3057,7 +3081,7 @@ public final class DuelEngine {
 
     private void setPhase(Phase p, BattleStep step) {
         if (p == Phase.MAIN1) mainPhase1Untouched = true;
-        if (p != Phase.BATTLE || step == BattleStep.START) battleAttackers.clear();
+        if (p != Phase.BATTLE || step == BattleStep.START) { battleAttackers.clear(); directDeclarations.clear(); }
         if (p != Phase.BATTLE) revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
         state.setPhase(p);
         state.setBattleStep(step);
@@ -3554,6 +3578,8 @@ public final class DuelEngine {
     private final int[] substituteTurn = {-1, -1};                     // Spirit Elimination : tour où il s'applique, par joueur
     private CardInstance consideredGone;                               // carte ignorée le temps d'une vérification (De-Fusion)
     private final Set<Integer> battleAttackers = new HashSet<>();      // monstres qui ont attaqué pendant cette Battle Phase
+    private final List<int[]> directDeclarations = new ArrayList<>();  // attaques directes de cette Battle Phase : {uid, incarnation}
+    private final Map<Integer, int[]> battleDeaths = new HashMap<>();  // détruit au combat : uid → {incarnation au Cimetière, position}
 
     /** Compteur de carte : nombre de monstres Sacrifiés pour son Invocation (ou sa Pose) Normale. */
     static final String TRIBUTES_KEY = "~tributes", BANISHED_KEY = "~banished";
@@ -3708,6 +3734,7 @@ public final class DuelEngine {
         if (secondBattleTurn == state.turnNumber() && secondBattlePlayer == state.turnPlayer()) {
             secondBattleTurn = -1;
             battleAttackers.clear();
+            directDeclarations.clear();
             revertTempMods(EffectContext.Until.END_OF_BATTLE_PHASE);
             for (CardInstance m : state.player(state.turnPlayer()).monsters()) m.resetAttacks();
             setPhase(Phase.BATTLE, BattleStep.BATTLE);
@@ -5173,6 +5200,18 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public List<CardInstance> directAttackersThisBattlePhase() {
+            return directDeclarations.stream().map(a -> {
+                CardInstance c = state.card(a[0]);
+                return c != null && c.incarnation() == a[1] ? c : null;
+            }).toList();
+        }
+
+        @Override public BattlePosition positionWhenDestroyedByBattle(CardInstance c) {
+            int[] d = battleDeaths.get(c.uid);
+            return d != null && d[0] == c.incarnation() ? BattlePosition.values()[d[1]] : null;
+        }
+
         @Override public boolean anotherMonsterAttackedThisBattlePhase(CardInstance c) {
             return battleAttackers.stream().anyMatch(uid -> uid != c.uid);
         }
@@ -5562,7 +5601,9 @@ public final class DuelEngine {
             destroyed.removeIf(DuelEngine.this::survivesBattle);
             for (CardInstance c : destroyed) {
                 events.add(new DuelEvent.CardDestroyed(c.uid, true));
+                BattlePosition died = c.position();
                 moveCard(c, ZoneType.GRAVEYARD, -1);
+                if (c.zone() == ZoneType.GRAVEYARD && died != null) battleDeaths.put(c.uid, new int[]{c.incarnation(), died.ordinal()});
                 CardInstance killer = c == atk ? def : atk;
                 battleKills.computeIfAbsent(killer.uid, k -> new ArrayList<>()).add(c.uid);
                 runBattleDestructionWatches(c);

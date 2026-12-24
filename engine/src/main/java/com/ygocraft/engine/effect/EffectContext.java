@@ -173,6 +173,10 @@ public interface EffectContext {
 
     /** Cyber Shadow Gardna : ce Piège-Monstre est Posé à nouveau dans la Zone Magie/Piège. */
     boolean returnTrapMonsterToSet(CardInstance c);
+    /** Attaques directes déclarées pendant cette Battle Phase, dans l'ordre (null = l'attaquant a quitté le Terrain). */
+    List<CardInstance> directAttackersThisBattlePhase();
+    /** Position qu'avait ce monstre quand il a été détruit au combat (null s'il n'est plus dans ce Cimetière pour cela). */
+    BattlePosition positionWhenDestroyedByBattle(CardInstance c);
     /** Un AUTRE monstre a-t-il déjà attaqué pendant cette Battle Phase ? */
     boolean anotherMonsterAttackedThisBattlePhase(CardInstance c);
     /** Ce monstre a-t-il été Invoqué ce tour-ci (n'importe quelle Invocation, pas une Pose) ? */
