@@ -44,13 +44,14 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   via ce que l'interface propose : `activatable` + cibles surlignées).
 - Bout en bout comme dans le mod : `WireDuelTest` (chaque message passe par `ProtocolCodec`, chaque joueur ne décide qu'avec
   sa vue et son invite ; avec et sans « passer automatiquement »).
-- Joueurs aléatoires : `FocusFuzzTest` (effet proposé ⇒ accepté, pas de blocage, pas d'information cachée visible, aucune
+- Joueurs aléatoires : `FocusFuzzTest` (aides) et `FocusFuzz1-6Test` (une JVM chacune) (effet proposé ⇒ accepté, pas de blocage, pas d'information cachée visible, aucune
   carte perdue) ; plus long : `-Dygocraft.fuzz=600 -Dygocraft.fuzz.all=600`.
 - Session cloud sans accès à Maven Central / Fabric : compiler `engine` + `core` avec `javac` (JDK 25 via apt) et lancer
   `junit-platform-console-standalone` (apt `junit5`), Gson pris dans une installation locale ; le module `mod` n'est
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-24 : 8 agents cloud (236 cartes) : ANPR, SOVR, HA01, SDWS et promos jusqu'au 2009-12-11 ; non créés (règle 16) : DLDI, DL09, TU01, CT06 Exclusive, ANPR/SOVR SE ; Djinn Releaser of Rituals limité ; FocusFuzzTest découpé en 6 classes. REPRISE : première ligne de `ordre_chronologique.md`.
 - 2026-12-24 : 8 lots en sessions cloud (224 cartes) : CRMS, RGBT, DPCT09, SDSC, SJCS, WC09, WB01, J706, YG03, 5DS2, DTP1 vague 2 ; non créés (règle 16) : SDSC SE, CRMS SE, RGBT SE, GLD2, YR01, DPYG, RP02 ; Dark Strike Fighter interdit. REPRISE : première ligne de `ordre_chronologique.md` (DLDI).
 - 2026-12-24 : 8 lots en sessions cloud : CSOC (100), SDZW, DLG1, DP08, CP08 et promos jusqu'à JUMP Vol. 7 Issue 3 ; non créés (règle 16) : CT05 Exclusive 2008, TDGS et CSOC Special Edition ; Gorz limité. REPRISE : première ligne de `ordre_chronologique.md`.
 - 2026-12-23 : annulation d'Invocation avant les déclencheurs obligatoires ; TDGS (100) + Sneak Peek, CT05 vague 1, CP07, JUMP 6-9 ; banlist relue (TDGS). REPRISE : première ligne de `ordre_chronologique.md` (CT05 Exclusive 2008).
@@ -60,4 +61,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : CT03, SD9, PT02, JUMP, CDIPP, CP01, UE02, CDIP (60/60), GX02→GX03 fusionnés (5 sessions) ; règle 19 (Tyler interdite). REPRISE : première ligne de `ordre_chronologique.md` (SD10, confié à un 2e chef).
 - 2026-12-23 : JUMP06, SJC06, SP2E, SD7, WCPS06, SD8, UBP1, SP02P (3 sessions en parallèle puis fusion ; TKN1 = jetons seuls, non ajouté) ; fiches client des Jetons. REPRISE : première ligne de `ordre_chronologique.md` (CT03).
 - 2026-12-23 : produits spéciaux SD6, DP1, DP2 puis SP2→TP8 (28 scripts, `SpecialScriptsR/S`) ; REPRISE : première ligne de `ordre_chronologique.md` (JUMP mai 2006).
-- 2026-12-23 : POTD fusionnée (58/58, 24r), Future Fusion limitée ; plus qu'un seul agent, liste unique `ordre_chronologique.md`, à partir du 2005-08-20.

@@ -1,17 +1,28 @@
 #!/usr/bin/env python3
-"""Fusion de lots parallèles : dans chaque fichier en conflit, garde les DEUX côtés. Ajoute la virgule manquante dans les
-JSON de langue et les énumérations. Compiler ensuite : deux méthodes ajoutées au même endroit peuvent partager une « } ».
+"""Fusion de lots parallèles : réécrit les conflits en diff3 puis ne résout que les AJOUTS des deux côtés (base vide, ou base
+reprise en tête des deux : ligne d'énum). Les vrais conflits (même ligne modifiée) restent marqués : à la main. Compiler ensuite.
 Usage : tools/keep-both.py [fichiers…]   (sans argument : tous les fichiers en conflit)"""
 import re, subprocess, sys
 files = sys.argv[1:] or subprocess.run(['git', 'diff', '--name-only', '--diff-filter=U'], capture_output=True, text=True).stdout.split()
-def join(path, ours, theirs):
-    lines = ours.rstrip('\n').split('\n')
+HUNK = re.compile(r'^<<<<<<< [^\n]*\n(.*?)^\|\|\|\|\|\|\| [^\n]*\n(.*?)^=======\n(.*?)^>>>>>>> [^\n]*\n', re.S | re.M)
+def comma(path, text):
+    lines = text.rstrip('\n').split('\n')
     enum = path.endswith('.java') and re.fullmatch(r'\s*[A-Z][A-Z0-9_]+\s*', lines[-1])
     if (path.endswith('.json') and not lines[-1].rstrip().endswith((',', '{', '['))) or enum:
         lines[-1] += ','
-    return '\n'.join(lines) + '\n' + theirs
+    return '\n'.join(lines) + '\n'
+def solve(path, m):
+    ours, base, theirs = m[1], m[2], m[3]
+    if not base:
+        return comma(path, ours) + theirs
+    head = base.rstrip('\n').rstrip(',')
+    if ours.startswith(head) and theirs.startswith(head):
+        return comma(path, ours) + theirs[len(head):].lstrip(',').lstrip('\n')
+    return m[0]
 for f in files:
+    subprocess.run(['git', 'checkout', '--conflict=diff3', '--', f], capture_output=True)
     s = open(f, encoding='utf-8').read()
-    s, n = re.subn(r'^<<<<<<< [^\n]*\n(.*?)(?:^\|\|\|\|\|\|\| [^\n]*\n.*?)?^=======\n(.*?)^>>>>>>> [^\n]*\n', lambda m: join(f, m[1], m[2]), s, flags=re.S | re.M)
+    s = HUNK.sub(lambda m: solve(f, m), s)
     open(f, 'w', encoding='utf-8').write(s)
-    print(f'{f} : {n} conflit(s)')
+    left = len(HUNK.findall(s))
+    print(f'{f} : ' + (f'{left} conflit(s) À LA MAIN' if left else 'résolu'))

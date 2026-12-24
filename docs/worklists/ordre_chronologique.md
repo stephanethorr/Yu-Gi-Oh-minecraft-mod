@@ -5,32 +5,32 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2009-07-28 (Retro Pack 2).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2009-12-11 (Stardust Overdrive: Special Edition).
 
-Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-24), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
+Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-24, complété le même jour), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
 Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2009-08-01 · DLDI · Duelist League Demo 2010 (5)
-- [ ] 2009-08-15 · ANPR · Ancient Prophecy Sneak Peek Participation Card (1)
-- [ ] 2009-08-15 · DL09 · Duelist League 2010 participation cards (20)
-- [ ] 2009-08-15 · TU01 · Turbo Pack: Booster One (21)
-- [ ] 2009-08-18 · CT06 · Collectible Tins 2009 Wave 1 (2)
-- [ ] 2009-09-01 · ANPR · Ancient Prophecy (100)
-- [ ] 2009-09-01 · JUMP · Shonen Jump Vol. 7, Issue 9 promotional card (1)
-- [ ] 2009-09-22 · CT06 · Collectible Tins Exclusive 2009 (4)
-- [ ] 2009-10-09 · ANPR · Ancient Prophecy: Special Edition (2)
-- [ ] 2009-10-23 · SDWS · Warriors' Strike Structure Deck (38)
-- [ ] 2009-11-01 · DDY1 · Duel Disk - Yusei Version (1)
-- [ ] 2009-11-01 · JUMP · Shonen Jump Vol. 7, Issue 11 promotional card (1)
-- [ ] 2009-11-01 · SOVR · Stardust Overdrive Sneak Peek Participation Card (1)
-- [ ] 2009-11-03 · CT06 · Collectible Tins 2009 Wave 2 (2)
-- [ ] 2009-11-05 · HA01 · Hidden Arsenal (30)
-- [ ] 2009-11-17 · SOVR · Stardust Overdrive (100)
-- [ ] 2009-11-17 · TF04 · Yu-Gi-Oh! 5D's Tag Force 4 promotional cards (3)
-- [ ] 2009-12-11 · SOVR · Stardust Overdrive: Special Edition (2)
+- [ ] 2010-01-01 · JUMP · Shonen Jump Vol. 8, Issue 1 promotional card (1)
+- [ ] 2010-01-05 · TWED · Twilight Edition (1)
+- [ ] 2010-01-05 · JMP · Ultimate Edition (1)
+- [ ] 2010-01-05 · YG04 · Yu-Gi-Oh! GX Volume 4 promotional card (1)
+- [ ] 2010-01-09 · TU02 · Turbo Pack: Booster Two (21)
+- [ ] 2010-01-15 · DP09 · Duelist Pack: Yusei 2 (30)
+- [ ] 2010-01-29 · DT01 · Duel Terminal 1 (100)
+- [ ] 2010-02-02 · YR01 · Yu-Gi-Oh! R Volume 3 promotional card (1)
+- [ ] 2010-02-06 · ABPF · Absolute Powerforce Sneak Peek Participation Card (1)
+- [ ] 2010-02-12 · ABPF · Absolute Powerforce (100)
+- [ ] 2010-02-19 · SDMM · Machina Mayhem Structure Deck (37)
+- [ ] 2010-02-23 · WC10 · Yu-Gi-Oh! 5D's World Championship 2010: Reverse of Arcadia promotional cards (3)
+- [ ] 2010-03-01 · JUMP · Shonen Jump March 2010 subscription bonus (2)
+- [ ] 2010-03-01 · JUMP · Shonen Jump Vol. 8, Issue 3 promotional card (1)
+- [ ] 2010-03-05 · DPCT · Duelist Pack Collection Tin 2010 (10)
+- [ ] 2010-03-26 · ABPF · Absolute Powerforce: Special Edition (2)
+- [ ] 2010-04-16 · DPKB · Duelist Pack: Kaiba (40)
+- [ ] 2010-04-29 · YR04 · Yu-Gi-Oh! R Volume 4 promotional card (1)
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.

@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Raging Battle (LOB → RGBT, avec les produits jusqu'à juin 2009)
+# Liste conseillée — jusqu'à Stardust Overdrive (LOB → SOVR, avec les produits jusqu'à novembre 2009)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : CRMS, RGBT et leurs produits ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : ANPR, SOVR et leurs produits, HA01 compris ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -46,6 +46,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Allure of Darkness (PTDN) | Pioche 2 pour 1 TÉNÈBRES banni : presque une Pot of Greed dans un deck TÉNÈBRES. Limitée plus tard pour cette raison. |
 | Pot of Greed | +1 carte gratuit. Limitée comme à l'époque (interdite plus tard, quand la pioche est devenue plus forte). |
 | Gorz the Emissary of Darkness (DLG1) | Invoqué gratuitement depuis la main quand on subit des dommages avec un Terrain vide : 2700 d'ATK et un Jeton, impossible à prévoir. Limité à l'époque. |
+| Djinn Releaser of Rituals (SOVR) | Depuis le Cimetière, il compte comme Sacrifice d'un Rituel et interdit ensuite à l'adversaire d'Invoquer Spécialement tant que le monstre Rituel reste : un verrou presque gratuit. |
 | Dark Hole | Vide tout le Terrain des deux joueurs. |
 | Monster Reborn | Fait revenir le meilleur monstre de n'importe quel Cimetière. |
 | Mirror Force | Retourne une attaque contre tout le Terrain adverse. |
@@ -130,6 +131,9 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 
 ## Extensions relues sans changement
 
+- **Ancient Prophecy (ANPR), Stardust Overdrive (SOVR), Hidden Arsenal** : les Esprits de la Terre Immortels demandent une Magie de
+  Terrain et un Sacrifice, Ancient Fairy Dragon et les Synchros demandent leurs matériels, Gateway of the Six ne boucle pas
+  avec ce pool, Level Eater baisse un Niveau. Seul Djinn Releaser of Rituals est limité.
 - **Ancient Sanctuary (AST)**, sauf Enemy Controller (semi-limitée) : les Monarques (Zaborg), Monster Gate, Burst Stream of Destruction ou
   Light of Judgment sont forts mais demandent un Sacrifice, un Dragon Blanc aux Yeux Bleus ou un Sanctuary : ils restent à 3.
 - **Soul of the Duelist (SOD)** : les monstres LV (Armed Dragon, Horus, Mystic Swordsman) mettent plusieurs tours à évoluer et

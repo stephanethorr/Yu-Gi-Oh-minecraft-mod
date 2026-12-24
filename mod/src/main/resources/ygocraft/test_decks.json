@@ -849,6 +849,101 @@
         "Kuriboh": 3,
         "Smashing Ground": 2
       }
-    }
+    },
+{
+  "name": "Test ANPR 1 - Terrains et Compteurs",
+  "try": [
+    "Brain Research Lab : Invoque un Psychique puis un autre monstre ; active Genetic Woman et choisis « Placer 1 Compteur ».",
+    "Cusillu : fais-le détruire au combat et accepte de Sacrifier un autre monstre.",
+    "Pseudo Space : clique « Copier », bannis Umi ; la carte agit comme Umi jusqu'à la fin du tour.",
+    "Clear World : question « payer 500 ou détruire » à ta End Phase, main adverse révélée avec un monstre LUMIÈRE.",
+    "Ancient Fairy Dragon : ses deux boutons (Invoquer / Détruire Terrain).",
+    "Gateway of the Six : Invoque des Six Samurai et essaie les boutons 2 / 4 / 6 compteurs.",
+    "Swap Frog : renvoie un monstre en main puis Invoque un autre « Frog » après l'Invocation Normale."
+  ],
+  "cards": {
+    "Brain Research Lab": 2,
+    "Genetic Woman": 2,
+    "Krebons": 2,
+    "Earthbound Immortal Cusillu": 2,
+    "Pseudo Space": 2,
+    "Umi": 2,
+    "Clear World": 2,
+    "Gateway of the Six": 2,
+    "The Six Samurai - Yaichi": 2,
+    "The Six Samurai - Zanji": 2,
+    "Swap Frog": 2,
+    "Treeborn Frog": 2,
+    "Ancient Fairy Dragon": 2,
+    "Pot of Greed": 3,
+    "Graceful Charity": 3,
+    "Upstart Goblin": 3,
+    "Smashing Ground": 3,
+    "Hammer Shot": 3,
+    "Fissure": 1
+  }
+},
+{
+  "name": "Test ANPR 2 - Boutons et remplacements",
+  "try": [
+    "Majestic Star Dragon : « Copier un effet » sur un monstre adverse, puis le bouton « Effet copié ».",
+    "Koa'ki Meiru Ghoulungulate : Dark Hole avec des Koa'ki au Cimetière, on doit proposer d'en bannir un.",
+    "Sword of Sparkles au Cimetière : le bouton « Sur le Deck » demande un Sacrifice.",
+    "Brionac : défausser 2 cartes oblige à cibler exactement 2 cartes adverses.",
+    "Silver Wing : face à un effet de destruction, on doit demander si l'Aile est détruite à la place.",
+    "Skill Successor : au tour suivant, « Bannir : +800 » depuis le Cimetière."
+  ],
+  "cards": {
+    "Koa'ki Meiru Ghoulungulate": 2,
+    "Koa'ki Meiru Maximus": 2,
+    "Iron Core of Koa'ki Meiru": 2,
+    "Sword of Sparkles": 2,
+    "Silver Wing": 2,
+    "Skill Successor": 2,
+    "Junk Synchron": 2,
+    "Majestic Dragon": 2,
+    "Majestic Star Dragon": 2,
+    "Stardust Dragon": 2,
+    "Brionac, Dragon of the Ice Barrier": 2,
+    "Pot of Greed": 3,
+    "Graceful Charity": 3,
+    "Upstart Goblin": 3,
+    "Smashing Ground": 3,
+    "Hammer Shot": 3,
+    "Fissure": 3,
+    "Dark Hole": 3,
+    "Mystical Space Typhoon": 3
+  }
+},
+{
+  "name": "Test ANPR 3 - Rituels, Jetons et Synchros",
+  "try": [
+    "Djinn Releaser of Rituals : au Cimetière, il apparaît parmi les Sacrifices d'un Rituel.",
+    "Beast Machine King Barbaros Ür : Invoque-le en bannissant 1 Machine et 1 Bête-Guerrier (main, Terrain, Cimetière).",
+    "Kuribon : quand il est attaqué, active-le ; pas de dommages, il revient en main.",
+    "Card Guard : son compteur sur une autre carte la fait survivre à une destruction.",
+    "Level Eater : depuis le Cimetière, cible un monstre de Niveau 5+.",
+    "Quickdraw Synchron : envoie un monstre de la main pour l'Invoquer, puis Junk Warrior avec lui."
+  ],
+  "cards": {
+    "Djinn Releaser of Rituals": 2,
+    "Black Illusion Ritual": 2,
+    "Relinquished": 2,
+    "Beast Machine King Barbaros Ür": 2,
+    "Kuribon": 2,
+    "Card Guard": 2,
+    "Level Eater": 2,
+    "Quickdraw Synchron": 2,
+    "Junk Warrior": 2,
+    "Pot of Greed": 3,
+    "Graceful Charity": 3,
+    "Upstart Goblin": 3,
+    "Smashing Ground": 3,
+    "Hammer Shot": 3,
+    "Fissure": 3,
+    "Dark Hole": 3,
+    "Mystical Space Typhoon": 3
+  }
+}
   ]
 }
