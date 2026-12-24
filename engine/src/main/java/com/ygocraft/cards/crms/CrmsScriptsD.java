@@ -66,7 +66,7 @@ final class CrmsScriptsD {
 
     static void register(CardScriptRegistry r) {
         // Lifeforce Harmonizer — défaussé : annule et détruit un effet adverse qui inflige des dommages.
-        add(r, 76214441L, on("harmonize", QUICK).fromHand().allowedInDamageStep()
+        add(r, 76214441L, on("harmonize", QUICK).fromHand().allowedInDamageStep().threatensMonsters(MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent()
                         && (ctx.wouldInflictDamage(ctx.respondingTo(), 0) || ctx.wouldInflictDamage(ctx.respondingTo(), 1)))
