@@ -952,7 +952,13 @@ public final class EffectParts {
         /** « If this face-up card would be destroyed, you can discard 1 … instead » : filtre des cartes de la main (Gravekeeper's Visionary). */
         MAY_DISCARD_INSTEAD,
         /** La procédure de la main Sacrifie des monstres des deux Terrains (Reptilianne Vaskii). */
-        PROCEDURE_TRIBUTES_EITHER_FIELD
+        PROCEDURE_TRIBUTES_EITHER_FIELD,
+        /** règle de la carte comme Matériel : le Synchro obtenu gagne 300 ATK (Flare Resonator) */
+        SYNCHRO_BONUS_ATK_300,
+        /** règle du Matériel : 1 fois par tour le Synchro n'est pas détruit au combat, puis perd 400 ATK/DEF (Trust Guardian) */
+        SYNCHRO_GUARD,
+        /** règle du Matériel : l'autre Matériel est 1 monstre de la main ; le Synchro est annulé et banni en partant (Eccentric Boy) */
+        SYNCHRO_HAND_PARTNER
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

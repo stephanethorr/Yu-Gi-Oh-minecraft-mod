@@ -1218,5 +1218,9 @@
   "ygocraft.select.reveal_ice_barriers": "Reveal 3 Ice Barrier monsters with different names",
   "ygocraft.ui.action.activate.grave_ruin": "Ruin (GY)",
   "ygocraft.ui.action.activate.ship": "Add Iron Core",
-  "ygocraft.ui.action.activate.overclock": "Overclock"
+  "ygocraft.ui.action.activate.overclock": "Overclock",
+  "ygocraft.ui.action.activate.bloom": "Second attack",
+  "ygocraft.ui.action.activate.burrow": "Burrow",
+  "ygocraft.ui.action.activate.drill": "Direct attack",
+  "ygocraft.ui.action.activate.prune": "Halve ATK"
 }

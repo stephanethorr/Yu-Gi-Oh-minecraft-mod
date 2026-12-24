@@ -385,6 +385,12 @@ public final class DuelBot {
         Comparator<Integer> mine = Comparator.comparingInt(uid -> s.card(uid) != null && s.card(uid).controller() == seat ? 1 : 0);
         List<Integer> c = new ArrayList<>(x.candidates());
         c.sort(prompt.contains("tribute") || prompt.contains("discard") ? byValue : mine.thenComparing(byValue.reversed()));
+        if (engine.pendingTargetsAllowed(c.subList(0, x.min()))) return c.subList(0, x.min());
+        for (int mask = 1; mask < 1 << Math.min(c.size(), 12); mask++) {       // « total des Niveaux = N » : 1er ensemble accepté
+            List<Integer> set = new ArrayList<>();
+            for (int i = 0; i < c.size() && i < 12; i++) if ((mask & 1 << i) != 0) set.add(c.get(i));
+            if (set.size() >= x.min() && set.size() <= x.max() && engine.pendingTargetsAllowed(set)) return set;
+        }
         return c.subList(0, x.min());
     }
 

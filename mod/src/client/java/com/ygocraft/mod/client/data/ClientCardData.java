@@ -75,6 +75,10 @@ public final class ClientCardData {
                 || englishText(id).contains("by returning the above cards you control to the Deck");                        // Gaiodiaz
     }
 
+    public static synchronized boolean handSynchroPartner(long id) {
+        return englishText(id).contains("the other Synchro Material Monster is 1 monster in your hand");
+    }
+
     /** … avec des matériels des deux Terrains envoyés au Cimetière (Chimeratech Fortress Dragon). */
     public static synchronized boolean contactEitherField(long id) {
         return englishText(id).contains("by sending the above cards from either field");
@@ -384,6 +388,7 @@ public final class ClientCardData {
         token(93912846L, "Gift Fiend Token", "Jeton Cadeau Démoniaque", "DARK", "fiend", 3, 1500, 1500);
         token(82994510L, "Horseytail Token", "Jeton Prêle des Champs", "WIND", "plant", 1, 0, 0);
         token(35514097L, "Multi Token", "Jeton Multi", "LIGHT", "machine", 4, 1200, 1200);
+        token(82340057L, "Ceremonial Token", "Jeton Cérémonial", "EARTH", "rock", 1, 0, 0);
         token(71645243L, "Rose Token", "Jeton Rose", "DARK", "plant", 2, 800, 800);
         token(40703223L, "Kuriboh Token", "Jeton Kuriboh", "DARK", "fiend", 1, 300, 200);
         token(42956964L, "Nightmare Archfiend Token", "Jeton Archdémon du Cauchemar", "DARK", "fiend", 6, 2000, 2000);

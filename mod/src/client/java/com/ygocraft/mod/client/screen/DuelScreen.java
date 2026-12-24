@@ -1432,6 +1432,12 @@ public final class DuelScreen extends Screen {
                     || c.controller() == duel.bottomPlayer() && (c.zone() == ZoneType.MONSTER_ZONE && (c.faceUp() || contact)
                     || contact && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp() && info(c.cardId()) != null && info(c.cardId()).isMonster()))
                 mine.add(c.uid());                                          // une Union équipée compte (W-Wing Catapult)
+        if ("synchro".equals(info.subtype()) && v.cards().stream().anyMatch(c -> mine.contains(c.uid())
+                && ClientCardData.handSynchroPartner(c.cardId())))           // Eccentric Boy : l'autre Matériel vient de la main
+            for (CardView c : v.cards()) {
+                CardInfo held = c.hidden() || c.zone() != ZoneType.HAND || c.controller() != duel.bottomPlayer() ? null : info(c.cardId());
+                if (held != null && held.isMonster()) mine.add(c.uid());
+            }
         if (mine.isEmpty()) return;
         int min = "synchro".equals(info.subtype()) ? 2 : 1;
         if (mine.size() < min) return;

@@ -1218,5 +1218,9 @@
   "ygocraft.select.reveal_ice_barriers": "Révélez 3 monstres Barrière de Glace de noms différents",
   "ygocraft.ui.action.activate.grave_ruin": "Ruine (Cim.)",
   "ygocraft.ui.action.activate.ship": "Ajouter Noyau",
-  "ygocraft.ui.action.activate.overclock": "Surfréquence"
+  "ygocraft.ui.action.activate.overclock": "Surfréquence",
+  "ygocraft.ui.action.activate.bloom": "2e attaque",
+  "ygocraft.ui.action.activate.burrow": "S’enfouir",
+  "ygocraft.ui.action.activate.drill": "Attaque directe",
+  "ygocraft.ui.action.activate.prune": "Élaguer"
 }

@@ -177,7 +177,9 @@ class FocusFuzzTest {
         int p = d.player();
         switch (d) {
             case PendingDecision.SelectCards x -> {
-                return accept(e, p, new Action.Select(pick(x.candidates(), x.min(), x.max(), rng)));
+                List<Integer> set = pick(x.candidates(), x.min(), x.max(), rng);
+                for (int i = 0; i < 200 && !e.pendingTargetsAllowed(set); i++) set = pick(x.candidates(), x.min(), x.max(), rng);   // règle d'ensemble
+                return accept(e, p, new Action.Select(set));
             }
             case PendingDecision.DiscardExcess x -> {
                 return accept(e, p, new Action.Discard(pick(x.handUids(), x.count(), x.count(), rng)));

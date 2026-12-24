@@ -930,6 +930,9 @@ public interface EffectContext {
     /** Détruite sur le Terrain (combat ou effet) et envoyée au Cimetière pendant CE tour, toujours au Cimetière (Twin-Headed Behemoth). */
     boolean destroyedOnFieldThisTurn(CardInstance c);
 
+    /** Tour où cette carte (au Cimetière) a été détruite sur le Terrain, sinon -1. */
+    int destroyedOnFieldTurn(CardInstance c);
+
     /** « Once per Duel » pour {@link #controller()} : {@code key} déjà utilisée ? */
     boolean usedOncePerDuel(String key);
 
@@ -1206,6 +1209,21 @@ public interface EffectContext {
 
     /** Joueur dont l'effet a envoyé (sans détruire ni être un coût) cette carte du Terrain à ce Cimetière ce tour, sinon -1. */
     int sentFromFieldByEffect(CardInstance c);
+
+    /** « it is removed from play when removed from the field » : bannie au lieu de quitter le Terrain ailleurs. */
+    void banishWhenItLeaves(CardInstance monster);
+
+    /** « Remove it from play when it is destroyed » : détruit (effet ou combat), il est banni au lieu d'aller au Cimetière. */
+    void banishWhenDestroyed(CardInstance monster);
+
+    /** Ce monstre ne peut pas servir de Matériel Synchro tant qu'il reste sur le Terrain. */
+    void forbidSynchroMaterial(CardInstance monster);
+
+    /** « You cannot Synchro Summon the turn you activate this card. » */
+    void forbidSynchroSummonThisTurn(int player);
+
+    /** Ce joueur a-t-il déjà Invoqué par Synchro ce tour ? */
+    boolean synchroSummonedThisTurn(int player);
     // ---- lot H (CRMS / RGBT) ----
 
     /** « reduce the Level of 1 monster … until the End Phase » : {@code delta} s'ajoute au Niveau de base, minimum 1 (Star Blast). */
