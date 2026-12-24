@@ -27,7 +27,7 @@ public final class YgoClientApi {
     /**
      * Dessine la carte entière (cadre, nom, texte), comme le classeur et la boutique, ou le cadre de secours pendant le
      * chargement. Le rapport largeur / hauteur attendu est 59:86. Au-delà de 168 pixels d'écran de large, le grand scan
-     * (421 × 614) est utilisé dès qu'il est prêt. L'image est le scan du site d'images (anglais par défaut), comme sur
+     * (421 × 614), jamais pixellisé, est utilisé dès qu'il est prêt. L'image est le scan du site d'images (anglais par défaut), comme sur
      * les écrans de YGOCraft : la langue des cartes du joueur ne vaut que pour le nom du cadre de secours.
      */
     public static void drawFullCard(GuiGraphicsExtractor g, long cardId, int x, int y, int width, int height) {

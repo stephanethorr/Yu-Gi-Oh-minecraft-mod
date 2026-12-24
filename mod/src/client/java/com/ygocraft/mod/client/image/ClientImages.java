@@ -88,11 +88,10 @@ public final class ClientImages {
 
     /**
      * Scan complet en grand (421 × 614), même source que {@link #small} en « cards » au lieu de « cards_small ».
-     * {@code null} tant qu'il n'est pas prêt, ou avec les cartes pixellisées (l'appelant garde alors {@link #small}).
+     * {@code null} tant qu'il n'est pas prêt (l'appelant garde alors {@link #small}). Jamais pixellisé : il sert à lire.
      * Pas de secours par le serveur : sa copie n'a que le petit format.
      */
     public static synchronized CardTexture large(long cardId) {
-        if (com.ygocraft.mod.client.ClientConfig.current().pixelArt()) return null;
         if (large == null)
             large = new CardImageCache<>(FabricLoader.getInstance().getGameDir().resolve("ygocraft-cache").resolve("cards-large"),
                     "", "", new Uploader("large"), 1, 16, 1, 4, 2)
