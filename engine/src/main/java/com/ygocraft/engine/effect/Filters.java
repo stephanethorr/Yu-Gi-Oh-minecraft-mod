@@ -74,6 +74,7 @@ public final class Filters {
 
     /** Carte « X » : nom qui contient X, ou « always treated as a(n) "X" card » ; « not treated as » l'exclut (Violet Crystal). */
     public static boolean isArchetype(com.ygocraft.engine.state.CardInstance c, String x) {
+        if (c == null) return false;   // Jeton disparu : state().card(uid) vaut null
         String t = c.data.text();
         if (t.contains("not treated as a \"" + x + "\"") || t.contains("not treated as an \"" + x + "\"")) return false;
         return c.data.name().contains(x)
