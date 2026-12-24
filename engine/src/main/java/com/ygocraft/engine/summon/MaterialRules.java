@@ -308,6 +308,9 @@ public final class MaterialRules {
         boolean warrior = synchro.monster().race() == MonsterRace.WARRIOR;                  // Torapart
         if (!warrior && materials.stream().anyMatch(m -> m.text().contains("except for the Synchro Summon of a Warrior-Type Synchro Monster")))
             return false;
+        for (CardData m : materials)                                        // Royal Swamp Eel : les AUTRES Matériels sont des Poissons
+            if (m.text().contains("all the other Synchro Material Monsters must be Fish-Type")
+                    && materials.stream().anyMatch(o -> o != m && o.monster().race() != MonsterRace.FISH)) return false;
         var typed = TYPED_SYNCHRO.matcher(synchro.text());                  // « 1 EARTH Tuner + 1 or more non-Tuner LIGHT monsters »
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);

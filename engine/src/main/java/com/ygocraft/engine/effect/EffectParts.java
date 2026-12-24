@@ -846,6 +846,12 @@ public final class EffectParts {
          * cartes de SON contrôleur qui peuvent partir à sa place ; le joueur peut refuser (Slingen, Power Tool Dragon)
          */
         MAY_DESTROY_INSTEAD,
+        /** Les effets (activés ou continus) des monstres face recto concernés sont annulés (Koa'ki Meiru Powerhand). */
+        NEGATE_FIELD_EFFECTS_OF,
+        /** Les effets activés des monstres concernés sont annulés, d'où qu'ils soient activés (Koa'ki Meiru Doom). */
+        NEGATE_ACTIVATIONS_ANYWHERE,
+        /** Procédure depuis la main qui retire 2 Compteurs A des monstres choisis, des deux Terrains (Alien Overlord). */
+        PROCEDURE_REMOVES_2_A_COUNTERS,
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
@@ -892,7 +898,11 @@ public final class EffectParts {
     public record AttackTax(CardFilter affected, Condition canPay, java.util.function.Consumer<EffectContext> pay) {}
 
     /** « If this card would be destroyed by battle, destroy &lt;cette carte&gt; instead » : la carte à détruire à la place (null = aucune). */
-    public interface BattleSubstitute { com.ygocraft.engine.state.CardInstance pick(EffectContext ctx); }
+    public interface BattleSubstitute {
+        com.ygocraft.engine.state.CardInstance pick(EffectContext ctx);
+        /** Toutes les cartes détruites à la place (Koa'ki Meiru War Arms) : par défaut aucune autre que {@link #pick}. */
+        default List<com.ygocraft.engine.state.CardInstance> others(EffectContext ctx) { return List.of(); }
+    }
 
     /** {@code ctx} = contexte du maillon (source, contrôleur, cibles) ; vrai si l'effet détruirait un Piège de {@code player}. */
     public interface TrapThreat { boolean test(EffectContext ctx, int player); }

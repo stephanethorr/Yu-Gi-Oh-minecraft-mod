@@ -1136,5 +1136,9 @@
   "ygocraft.ui.action.activate.remote_trade": "Send: recover",
   "ygocraft.select.destroy_instead": "You may choose the card that leaves instead",
   "ygocraft.select.destroy_one": "Choose the card to destroy",
-  "ygocraft.select.reveal_equips": "Reveal 3 Equip Spells"
+  "ygocraft.select.reveal_equips": "Reveal 3 Equip Spells",
+  "ygocraft.select.koaki": "Iron Core: what do you do?",
+  "ygocraft.option.koaki_send": "Send 1 Iron Core to the Graveyard",
+  "ygocraft.option.koaki_reveal": "Reveal a card",
+  "ygocraft.option.koaki_destroy": "Destroy this monster"
 }

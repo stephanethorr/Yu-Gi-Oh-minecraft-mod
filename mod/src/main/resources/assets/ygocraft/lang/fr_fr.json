@@ -1136,5 +1136,9 @@
   "ygocraft.ui.action.activate.remote_trade": "Envoyer : récup.",
   "ygocraft.select.destroy_instead": "Vous pouvez choisir la carte qui part à sa place",
   "ygocraft.select.destroy_one": "Choisissez la carte à détruire",
-  "ygocraft.select.reveal_equips": "Révélez 3 Magies d'Équipement"
+  "ygocraft.select.reveal_equips": "Révélez 3 Magies d'Équipement",
+  "ygocraft.select.koaki": "Noyau d'Énergie : que faites-vous ?",
+  "ygocraft.option.koaki_send": "Envoyer 1 Noyau au Cimetière",
+  "ygocraft.option.koaki_reveal": "Montrer une carte",
+  "ygocraft.option.koaki_destroy": "Détruire ce monstre"
 }
