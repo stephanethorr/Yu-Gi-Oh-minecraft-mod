@@ -225,7 +225,7 @@ final class GlasScriptsC {
                         .when((ctx, e) -> e instanceof DuelEvent.CardDestroyed d && d.byBattle()
                                 && ctx.destroyedByBattleThisTurn(ctx.source()).stream().anyMatch(c -> c.uid == d.uid()))
                         .resolve(ctx -> ctx.destroyedByBattleThisTurn(ctx.source()).stream().reduce((a, b) -> b).ifPresent(m -> {
-                            if (up(ctx.source()) && m.zone() == ZoneType.GRAVEYARD) {
+                            if (up(ctx.source()) && m.zone() == ZoneType.GRAVEYARD && m.data.isMonster()) {   // Piège-Monstre : redevenu Piège
                                 int atk = Math.max(0, m.data.monster().atk());
                                 if (ctx.equipMonster(m, ctx.source())) ctx.adjustEquipBonus(m, atk, 0);
                             }

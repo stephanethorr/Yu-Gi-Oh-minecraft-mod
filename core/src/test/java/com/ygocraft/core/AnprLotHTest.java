@@ -786,6 +786,21 @@ class AnprLotHTest {
         assertEquals(ZoneType.GRAVEYARD, zone(d, teleport));
     }
 
+    /** Bug trouvé par le fuzz en Équipe : un Piège-Monstre détruit au combat n'est plus un monstre au Cimetière. */
+    @Test
+    void truckroidIgnoresADestroyedTrapMonster() {
+        RealDuel d = turn(2);
+        CardInstance truck = d.monster("Truckroid", 0), apophis = d.setCard("Embodiment of Apophis", 1);
+        d.activate(1, apophis);
+        d.settle();
+        d.advanceTo(3, Phase.MAIN1);
+        d.activate(0, d.hand("Axe of Despair", 0), truck);
+        d.settle();
+        attack(d, truck, now(d, apophis));
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, zone(d, apophis));
+    }
+
     // ------------------------------------------------------------------ fuzz
 
     private static final String[] CARDS = {"Tragoedia", "Gemini Soldier", "Crusader of Endymion", "Card Blocker",
