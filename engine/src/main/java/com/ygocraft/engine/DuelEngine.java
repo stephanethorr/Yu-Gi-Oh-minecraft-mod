@@ -2377,6 +2377,7 @@ public final class DuelEngine {
 
     /** Retour à l'Étape de Combat (fin d'une attaque, avec ou sans calcul des dommages). */
     private void backToBattleStep() {
+        battleSurvivors.clear();
         if (pendingAttack != null && state.battleStep() == BattleStep.DAMAGE) {      // Spear Dragon : fin du Damage Step
             CardInstance a = state.card(pendingAttack[0]);
             if (a != null && a.zone() == ZoneType.MONSTER_ZONE && a.position() == BattlePosition.FACE_UP_ATTACK
@@ -2564,6 +2565,7 @@ public final class DuelEngine {
             runBattleDestructionWatches(c);
         }
         unionChoice.clear();
+        battleSurvivors.clear();
         deckTopChoice.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
@@ -2788,6 +2790,11 @@ public final class DuelEngine {
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
             if (en.getValue()[0] != m.uid) continue;
             CardInstance eq = state.card(en.getKey());
+            if (eq != null && eq.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && !destroyGroup.contains(eq)
+                    && m.data.isMonster() && hasOwnRule(m, EffectParts.RestrictionKind.DESTROYS_EQUIP_INSTEAD))   // Mermaid Archer
+                for (EffectDefinition e : effectsOf(m))
+                    if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DESTROYS_EQUIP_INSTEAD
+                            && e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), eq)) { out.add(eq); break; }
             if (eq == null || !eq.zone().isOnField() || !eq.isFaceUp() || effectsNegated(eq) || destroyGroup.contains(eq)) continue;
             for (EffectDefinition e : effectsOf(eq)) {
                 if (e.restriction() == null) continue;
@@ -3577,6 +3584,8 @@ public final class DuelEngine {
             out = MonsterRace.values()[temp[1]];
             best = temp[2];
         }
+        if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && restricted(c, EffectParts.RestrictionKind.TREATED_AS_PLANT))
+            return MonsterRace.PLANT;                             // Ivy Shackles
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             int[] stamp = typeStamps.get(src.uid);
@@ -3851,7 +3860,10 @@ public final class DuelEngine {
     private final Map<Integer, int[]> effectShieldUsed = new HashMap<>();    // Abyssal Kingshark : {incarnation, tour}
 
     /** Non détruit au combat : toujours, ou une fois par tour (Gyroid : le bouclier n'est usé que s'il sert). */
+    private final Set<Integer> battleSurvivors = new HashSet<>();       // « cannot be destroyed by this battle » (Hedge Guard)
+
     private boolean survivesBattle(CardInstance c) {
+        if (battleSurvivors.contains(c.uid)) return true;
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE)) return true;
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return false;
         int[] u = battleShieldUsed.get(c.uid);
@@ -6560,6 +6572,11 @@ public final class DuelEngine {
         @Override public boolean usedThisTurn(String key) { return softOptUsed.contains(source.uid + ":shared:" + key); }
 
         @Override public void markUsedThisTurn(String key) { silentMutation = true; softOptUsed.add(source.uid + ":shared:" + key); }
+
+        @Override public void surviveThisBattle(CardInstance c) {
+            silentMutation = true;
+            battleSurvivors.add(c.uid);
+        }
 
         @Override public boolean equipMonster(CardInstance monster, CardInstance holder) {
             // depuis le Terrain (Relinquished) ou le Cimetière (Sword Hunter)

@@ -1124,5 +1124,8 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.ui.action.activate.revive_alien": "Revive Alien",
+  "ygocraft.select.deck_shuffle_own": "Choose the cards to shuffle into your Deck",
+  "ygocraft.select.a_counter_remove": "Choose the cards to remove 2 A-Counters from"
 }

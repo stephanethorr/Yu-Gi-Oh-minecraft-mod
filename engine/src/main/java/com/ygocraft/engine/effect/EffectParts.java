@@ -822,7 +822,11 @@ public final class EffectParts {
         /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
-        OPPONENT_TAKES_NO_DAMAGE_FROM
+        OPPONENT_TAKES_NO_DAMAGE_FROM,
+        /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
+        TREATED_AS_PLANT,
+        /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
+        DESTROYS_EQUIP_INSTEAD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

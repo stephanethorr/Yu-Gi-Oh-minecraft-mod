@@ -1124,5 +1124,8 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.ui.action.activate.revive_alien": "Ranimer Alien",
+  "ygocraft.select.deck_shuffle_own": "Choisissez les cartes à remettre dans votre Deck",
+  "ygocraft.select.a_counter_remove": "Choisissez les cartes dont retirer 2 Compteurs A"
 }
