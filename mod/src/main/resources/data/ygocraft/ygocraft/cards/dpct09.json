@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "set": "DPCT09",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 61257789,
+      "set_number": "DPCT-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Stardust Dragon/Assault Mode",
+        "fr": "Dragon Poussière d'Étoile/Mode Assaut"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 10,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned with \"Assault Mode Activate\" (or by its own effect). When a card or effect is activated (Quick Effect): You can Tribute this card; negate the activation, and if you do, destroy it. Once per turn, during the End Phase, if this effect was activated this turn (and was not negated): You can Special Summon this card from your GY. When this card on the field is destroyed: You can target 1 \"Stardust Dragon\" in your GY; Special Summon it.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Doit d'abord être Invoquée Spécialement avec \"Activation Mode Assaut\" et non Invocable Spécialement autrement sauf par son propre effet. Lorsqu'une carte ou un effet est activé (Effet Rapide) : vous pouvez Sacrifier cette carte ; annulez l'activation, et si vous le faites, détruisez-la. Durant la End Phase, si cet effet a été activé ce tour (et n'a pas été annulé) : vous pouvez Invoquer Spécialement cette carte depuis votre Cimetière. Lorsque cette carte sur le Terrain est détruite : vous pouvez cibler 1 \"Dragon Poussière d'Étoile\" dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 61257789
+      }
+    },
+    {
+      "id": 36623431,
+      "set_number": "RGBT-ENPP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Iron Core of Koa'ki Meiru",
+        "fr": "Noyau d'Énergie Koa'ki Meiru"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "During your Draw Phase, if this card is in your Graveyard, you can add this card to your hand instead of drawing, and/or send 1 \"Koa'ki Meiru\" monster from your hand to your Graveyard to add this card to your hand.",
+        "fr": "Durant votre Draw Phase, si cette carte est dans votre Cimetière, vous pouvez ajouter cette carte à votre main au lieu de piocher, et/ou envoyer 1 monstre \"Koa'ki Meiru\" depuis votre main au Cimetière et ajouter cette carte à votre main."
+      },
+      "image": {
+        "id": 36623431
+      }
+    },
+    {
+      "id": 58820853,
+      "set_number": "RGBT-ENPP2",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blackwing - Shura the Blue Flame",
+        "fr": "Aile Noire - Shura la Flamme Bleue"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1200,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard: You can Special Summon 1 \"Blackwing\" monster with 1500 or less ATK from your Deck, but its effects are negated.",
+        "fr": "Lorsque cette carte détruit un monstre de votre adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement 1 monstre \"Aile Noire\" avec max. 1500 ATK depuis votre Deck, mais ses effets sont annulés."
+      },
+      "image": {
+        "id": 58820853
+      }
+    },
+    {
+      "id": 45041488,
+      "set_number": "RGBT-ENPP3",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Koa'ki Meiru Guardian",
+        "fr": "Gardien d'Onyx Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the GY or reveal 1 Rock monster in your hand. When a monster effect is activated (Quick Effect): You can Tribute this card; negate the activation, and if you do, destroy that monster.",
+        "fr": "Durant chacune de vos End Phases, détruisez cette carte sauf si vous envoyez 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au Cimetière ou révélez 1 monstre Rocher dans votre main. Lorsqu'un effet de monstre est activé (Effet Rapide) : vous pouvez Sacrifier cette carte ; annulez l'activation, et si vous le faites, détruisez le monstre."
+      },
+      "image": {
+        "id": 45041488
+      }
+    },
+    {
+      "id": 94878265,
+      "set_number": "RGBT-ENPP4",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Moja",
+        "fr": "Doudou"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, you can add 1 Level 4 Beast-Type monster from your Graveyard to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, vous pouvez ajouter 1 monstre de Type Bête de Niveau 4 depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 94878265
+      }
+    },
+    {
+      "id": 16191953,
+      "set_number": "RGBT-ENPP5",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Master Gig",
+        "fr": "Maître de la Destruction Psy"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 8,
+      "atk": 2600,
+      "def": 1400,
+      "text": {
+        "en": "Once per turn, you can pay 1000 Life Points to destroy monsters your opponent controls equal to the number of face-up Psychic-Type monsters you control.",
+        "fr": "Une fois par tour, vous pouvez payer 1000 Life Points pour détruire un nombre de monstres contrôlés par votre adversaire égal au nombre de monstres de Type Psychique face recto que vous contrôlez."
+      },
+      "image": {
+        "id": 16191953
+      }
+    },
+    {
+      "id": 86223870,
+      "set_number": "RGBT-ENPP6",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Level Retuner",
+        "fr": "Modificateur de Niveau"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Reduce the Level of 1 face-up monster you control by up to 2.",
+        "fr": "Réduisez le Niveau d'1 monstre face recto que vous contrôlez d'un maximum de 2."
+      },
+      "image": {
+        "id": 86223870
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "RGBTSP",
+  "name": {
+    "en": "Raging Battle Sneak Peek Participation Card"
+  },
+  "release_date": "2009-05-02",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/rgbtsp.json",
+  "boosters": [
+    "ygocraft:rgbtsp_special"
+  ],
+  "cover_card": 69695704
+}

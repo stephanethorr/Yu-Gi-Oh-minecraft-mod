@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Yu-Gi-Oh! 5D's World Championship 2009: Stardust Accelerator promotional cards"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "WC09"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "ultra_rare": 3
+      }
+    }
+  ],
+  "cover_card": 99177923
+}

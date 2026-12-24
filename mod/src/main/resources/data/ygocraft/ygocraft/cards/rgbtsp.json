@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "RGBTSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 69695704,
+      "set_number": "RGBT-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Battlestorm",
+        "fr": "Orage Sanguinaire"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 1000,
+      "text": {
+        "en": "This card gains 100 ATK for each Winged Beast-Type monster you control. Once per turn: You can target 1 Spell/Trap Card your opponent controls; destroy that target. You must control 3 or more Winged Beast-Type monsters to activate and to resolve this effect.",
+        "fr": "Cette carte gagne 100 ATK pour chaque monstre de Type Bête Ailée que vous contrôlez. Une fois par tour : vous pouvez cibler 1 Carte Magie/Piège contrôlée par votre adversaire ; détruisez la cible. Vous devez contrôler min. 3 monstres de Type Bête Ailée pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 69695704
+      }
+    }
+  ]
+}

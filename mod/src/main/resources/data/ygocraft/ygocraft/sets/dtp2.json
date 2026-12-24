@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "DTP2",
+  "name": {
+    "en": "Duel Terminal - Preview Wave 2"
+  },
+  "release_date": "2009-06-20",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 18,
+  "cards": "ygocraft:cards/dtp2.json",
+  "boosters": [
+    "ygocraft:dtp2_special"
+  ],
+  "cover_card": 89631139
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J706",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 78651105,
+      "set_number": "JUMP-EN032",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Beast King Barbaros",
+        "fr": "Barbaros, le Roi des Bêtes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 8,
+      "atk": 3000,
+      "def": 1200,
+      "text": {
+        "en": "You can Normal Summon/Set this card without Tributing, but its original ATK becomes 1900. You can Tribute 3 monsters to Tribute Summon (but not Set) this card. If Summoned this way: Destroy all cards your opponent controls.",
+        "fr": "Vous pouvez Invoquer/Poser Normalement cette carte sans Sacrifices, mais son ATK d'origine devient 1900. Vous pouvez Sacrifier 3 monstres pour Invoquer par Sacrifice (mais pas Poser) cette carte. Si elle est Invoquée de cette façon : détruisez toutes les cartes contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 78651105
+      }
+    }
+  ]
+}

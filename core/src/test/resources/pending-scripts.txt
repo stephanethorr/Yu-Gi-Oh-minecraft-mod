@@ -1,0 +1,225 @@
+# Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+88559132 Turret Warrior
+14943837 Debris Dragon
+40348946 Hyper Synchron
+77336644 Red Dragon Archfiend/Assault Mode
+13821299 Trap Eater
+40225398 Twin-Sword Marauder
+76614003 Dark Tinker
+2009101 Blackwing - Gale the Whirlwind
+49003716 Blackwing - Bora the Spear
+75498415 Blackwing - Sirocco the Dawn
+2986553 Twilight Rose Knight
+89493368 Summon Reactor SK
+52286175 Trap Reactor Y FI
+15175429 Spell Reactor RE
+88671720 Black Salvo
+16898077 Flying Fortress SKY FIRE
+48381268 Morphtronic Boarden
+75775867 Morphtronic Slingen
+1764972 Doomkaiser Dragon/Assault Mode
+37169670 Hyper Psychic Blaster/Assault Mode
+14553285 Arcanite Magician/Assault Mode
+40048324 Arcane Apprentice
+77036039 Assault Mercenary
+3431737 Assault Beast
+49826746 Night Wing Sorceress
+76214441 Lifeforce Harmonizer
+2619149 Gladiator Beast Samnite
+46239604 Dupe Frog
+81278754 Flip Flop Frog
+75937826 B.E.S. Big Core MK-2
+39703254 Inmato
+75198893 Scanner
+1596508 Dimension Fortress Weapon
+38981606 Desert Protector
+74976215 Cross-Sword Beetle
+1474910 Bee List Soldier
+37869028 Hydra Viper
+63253763 Alien Overlord
+652362 Alien Ammonite
+32646477 Dark Strike Fighter
+69031175 Blackwing Armor Master
+95526884 Hyper Psychic Blaster
+31924889 Arcanite Magician
+68319538 Cosmic Fortress Gol'gar
+94303232 Prevention Star
+21702241 Vengeful Servant
+67196946 Star Blast
+94681654 Raptor Wing Strike
+20686759 Morphtronic Rusty Engine
+56074358 Morphtronic Map
+93469007 Assault Overload
+29863101 Assault Teleport
+56252810 Assault Revival
+92346415 Psychic Sword
+28741524 Telekinetic Power Well
+55136228 Indomitable Gladiator Beast
+81524977 Seed Cannon
+28529976 Super Solar Nutrient
+54913680 Six Scrolls of the Samurai
+80402389 Verdant Sanctuary
+17896384 Arcane Barrier
+53291093 Mysterious Triangle
+80280737 Assault Mode Activate
+16674846 Spirit Force
+42079445 Descending Lost Star
+89563150 Shining Silver Force
+15552258 Half or Nothing
+42956963 Nightmare Archfiends
+88341502 Ebon Arrow
+14730606 Ivy Shackles
+41234315 Fake Explosion
+77229910 Morphtronic Forcefield
+14613029 Morphtronic Mix-up
+40012727 Assault Slash
+76407432 Assault Counter
+3891471 Psychic Tuning
+49980185 Supernatural Regeneration
+76384284 Trojan Gladiator Beast
+2779999 Wall of Thorns
+39163598 Planet Pollutant Virus
+65282484 Dark Voltanis
+1287123 Prime Material Falcon
+37675138 Bone Crusher
+64160836 Alien Kid
+564541 Totem Dragon
+37953640 Royal Swamp Eel
+63948258 Submarine Frog
+99342953 Code A Ancient Ruins
+36737092 Synchro Change
+40703222 Multiply
+27827272 Makiu, the Magical Mist
+88190790 Assault Armor
+3167573 Puppet King
+64382839 Zeta Reticulant
+87148330 Tethys, Goddess of Light
+35984222 Ido the Supreme Magical Force
+62379337 Violet Witch
+50263751 Greed Quasar
+73333463 Armoroid
+61257789 Stardust Dragon/Assault Mode
+36623431 Iron Core of Koa'ki Meiru
+58820853 Blackwing - Shura the Blue Flame
+45041488 Koa'ki Meiru Guardian
+94878265 Moja
+16191953 Master Gig
+86223870 Level Retuner
+40732515 Endymion, the Master Magician
+76137614 Disenchanter
+2525268 Defender, the Magical Knight
+423585 Summoner Monk
+39910367 Magical Citadel of Endymion
+75014062 Spell Power Grasp
+88643579 Dark End Dragon
+69695704 Battlestorm
+51987571 Rockstone Warrior
+97385276 Level Warrior
+23770284 Strong Wind Dragon
+50164989 Dark Verger
+96553688 Phoenixian Seed
+23558733 Phoenixian Cluster Amaryllis
+41160533 Rose Tentacles
+59042331 Hedge Guard
+85431040 Evil Thorn
+22835145 Blackwing - Blizzard the Far North
+85215458 Blackwing - Kalut the Moon Shadow
+11613567 Blackwing - Elphin the Raven
+57108202 Morphtronic Remoten
+84592800 Morphtronic Videon
+10591919 Morphtronic Scopen
+47985614 Gadget Arms
+83370323 Torapart
+10875327 Earthbound Immortal Aslla piscu
+46263076 Earthbound Immortal Ccapac Apu
+72258771 Koa'ki Meiru Valafar
+19642889 Koa'ki Meiru Powerhand
+12435193 Koa'ki Meiru Drago
+54520292 Koa'ki Meiru Ice
+80925836 Koa'ki Meiru Doom
+17313545 Brain Golem
+43708640 Minoan Centaur
+80102359 Reinforced Human Psychic Borg
+42685062 Emissary from Pandemonium
+79080761 Gigastone Omega
+15475415 Alien Dog
+42463414 Spined Gillman
+78868119 Deep Sea Diva
+4252828 Mermaid Archer
+41741922 Lava Dragon
+77135531 Vanguard of the Dragon
+4130270 G.B. Hunter
+40529384 Exploder Dragonwing
+76913983 Blackwing Armed Wing
+2403771 Power Tool Dragon
+39402797 Trident Dragion
+76891401 Sea Dragon Lord Gishilnodon
+2295440 One for One
+38680149 Mind Trust
+65079854 Thorn of Malice
+1073952 Magic Planter
+38568567 Wonder Clover
+64952266 Against the Wind
+91351370 Black Whirlwind
+37745919 Junk Box
+63730624 Double Tool C&D
+90239723 Morphtronic Repair Unit
+63018036 Iron Core Immediate Disposal
+99002135 Urgent Synthesis
+25401880 Psychic Path
+62896588 Natural Tune
+98380593 Supremacy Berry
+25789292 Forbidden Chalice
+51773900 Calming Magic
+97168905 Miracle Locus
+24566654 Crimson Fire
+50951359 Tuner Capture
+87046457 Overdoom Line
+23440062 Wicked Rebirth
+59839761 Delta Crow - Anti Reverse
+22628574 Fake Feather
+59616123 Trap Stun
+85101228 Morphtronic Bind
+11596936 Reckoned Power
+58990631 Automatic Laser
+84389640 Attack of the Cornered Rat
+11373345 Proof of Powerlessness
+47778083 Bone Temple Block
+83266092 Grave of the Super Ancient Organism
+10651797 Swallow Flip
+46656406 Mirror of Oaths
+95090813 Koa'ki Meiru War Arms
+32485518 Immortal Ruler
+68473226 Hardened Armed Dragon
+21362970 Beast Striker
+67757079 King of the Beasts
+94145683 Swallow's Nest
+20140382 Overwhelm
+56535497 Berserking
+76714458 Spell of Pain
+25132288 Light End Dragon
+46609443 Chaos-End Master
+82693042 Sphere of Chaos
+91133740 Snowman Eater
+71759912 Tree Otter
+37132349 Ojama Red
+64627453 Ojama Blue
+90011152 Ojama Country
+21672573 Emperor Sem
+25171661 Infernity Dwarf
+51566770 Infernity Guardian
+63804806 Supersonic Skull Flame
+99899504 Skull Flame
+26293219 Burning Skull Head
+99177923 Infernity Archfiend
+78651105 Beast King Barbaros
+33776734 Winged Kuriboh LV9
+71971554 Road Synchron
+50621530 Powered Tuner
+90508760 X-Saber Airbellum
+50604950 X-Saber Galahad
+86016245 Pride of the Weak
+13504844 Gottoms' Emergency Call
+2322421 Road Warrior
+80108118 X-Saber Urbellum
+26593852 Ally of Justice Catastor

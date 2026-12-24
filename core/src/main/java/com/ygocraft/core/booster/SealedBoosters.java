@@ -299,7 +299,20 @@ public final class SealedBoosters {
             new Bundled("ygocraft:jump09_special", "Shonen Jump February 2009 subscription bonus"),
             new Bundled("ygocraft:dp08_special", "Duelist Pack: Yusei"),
             new Bundled("ygocraft:crmssp_special", "Crimson Crisis Sneak Peek Participation Card"),
-            new Bundled("ygocraft:j703_special", "Shonen Jump Vol. 7, Issue 3 promotional card"));
+            new Bundled("ygocraft:j703_special", "Shonen Jump Vol. 7, Issue 3 promotional card"),
+            new Bundled("ygocraft:crms_classic", "Crimson Crisis"),
+            new Bundled("ygocraft:dpct09_special", "Duelist Pack Collection Tin 2009"),
+            new Bundled("ygocraft:sdsc_special", "Spellcaster's Command Structure Deck"),
+            new Bundled("ygocraft:sjcs09_special", "Shonen Jump Championship 2009 Prize Card"),
+            new Bundled("ygocraft:rgbtsp_special", "Raging Battle Sneak Peek Participation Card"),
+            new Bundled("ygocraft:rgbt_classic", "Raging Battle"),
+            new Bundled("ygocraft:wc09a_special", "Yu-Gi-Oh! 5D's Stardust Accelerator promotional cards"),
+            new Bundled("ygocraft:wb01_special", "Yu-Gi-Oh! 5D's Wheelie Breakers Promotional Cards"),
+            new Bundled("ygocraft:wc09_special", "Yu-Gi-Oh! 5D's World Championship 2009: Stardust Accelerator promotional cards"),
+            new Bundled("ygocraft:j706_special", "Shonen Jump Vol. 7, Issue 6 promotional card"),
+            new Bundled("ygocraft:yg03_special", "Yu-Gi-Oh! GX Volume 3 promotional card"),
+            new Bundled("ygocraft:5ds2_special", "Starter Deck: Yu-Gi-Oh! 5D's 2009"),
+            new Bundled("ygocraft:dtp2_special", "Duel Terminal - Preview Wave 2"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

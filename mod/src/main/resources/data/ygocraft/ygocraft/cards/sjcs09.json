@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "SJCS09",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 88643579,
+      "set_number": "SJCS-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dark End Dragon",
+        "fr": "Dragon Ultime des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2600,
+      "def": 2100,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner DARK monsters\nOnce per turn: You can target 1 monster your opponent controls; this card loses 500 ATK and DEF, and you send that target to the Graveyard.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur TÉNÈBRES ou plus\nUne fois par tour : vous pouvez cibler 1 monstre contrôlé par votre adversaire ; cette carte perd 500 ATK/DEF et vous envoyez la cible au Cimetière."
+      },
+      "image": {
+        "id": 88643579
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "RGBT",
+  "name": {
+    "en": "Raging Battle"
+  },
+  "release_date": "2009-05-12",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/rgbt.json",
+  "boosters": [
+    "ygocraft:rgbt_classic"
+  ],
+  "cover_card": 69695704
+}
