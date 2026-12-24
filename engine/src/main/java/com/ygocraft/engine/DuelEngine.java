@@ -262,7 +262,7 @@ public final class DuelEngine {
             EffectDefinition e = effect(c, t.key());
             return new PendingDecision.PlaceTrigger(t.player(), describe(c, e, t.player()), skippable(t, e));
         }
-        if (discardPending >= 0) {
+        if (discardNow()) {
             List<Integer> hand = state.player(discardPending).hand().stream().map(c -> c.uid).toList();
             return new PendingDecision.DiscardExcess(discardPending, hand.size() - handLimit(discardPending), hand);
         }
@@ -331,6 +331,15 @@ public final class DuelEngine {
         }
         if (!state.isOver()) holdOrReleaseTriggers();
         dropImpossibleTriggers();
+        if (!state.isOver() && discardNow() && state.player(discardPending).hand().size() <= handLimit(discardPending)) {
+            int done = discardPending;
+            discardPending = -1;
+            endTurnThenStart(DuelState.opponentOf(done));
+            checkStateBased();                              // le tour suivant a ses propres déclencheurs
+            if (!state.isOver()) collectTriggers();
+            if (!state.isOver()) holdOrReleaseTriggers();
+            dropImpossibleTriggers();
+        }
         if (state.isOver()) events.add(new DuelEvent.DuelEnded(state.winner(), state.endReason()));
         return new SubmitResult(true, null, flush(), pendingDecision());
     }
@@ -1302,7 +1311,7 @@ public final class DuelEngine {
         if (lockedNames.contains(player + ":" + c.data.name())) return false;      // ex. après Sangan / Witch of the Black Forest
         if (e.hardOncePerTurn() && hardOptUsed.contains(player + ":" + c.data.id() + ":" + e.key())) return false;
 
-        if (discardPending >= 0) return false;
+        if (discardNow()) return false;
         boolean openState = state.chain().isEmpty() && responseWindow == null && pendingTriggers.isEmpty();
         boolean hasPriority = openState ? player == state.turnPlayer() : player == state.priorityPlayer();
         if (!hasPriority) return false;
@@ -3580,8 +3589,13 @@ public final class DuelEngine {
         if (!state.isOver()) startTurn(next);
     }
 
+    /** La défausse de fin de tour attend que les déclencheurs de l'End Phase et leur chaîne soient résolus (sinon perdus). */
+    private boolean discardNow() {
+        return discardPending >= 0 && pendingTriggers.isEmpty() && heldTriggers.isEmpty() && state.chain().isEmpty() && responseWindow == null;
+    }
+
     private String discard(int player, List<Integer> uids) {
-        if (discardPending < 0) return E_WRONG_PHASE;
+        if (!discardNow()) return E_WRONG_PHASE;
         if (player != discardPending) return E_NOT_YOUR_TURN;
         int excess = state.player(player).hand().size() - handLimit(player);
         if (uids.size() != excess || new HashSet<>(uids).size() != excess) return E_DISCARD;

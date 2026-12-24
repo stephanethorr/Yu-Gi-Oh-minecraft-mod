@@ -362,8 +362,8 @@ class CrmsGTest {
         d.settle();
         assertEquals(1, now(d, m).controller());
         assertEquals(8000 - 1400, d.lp(1));
-        // pas de défausse de fin de tour (sinon le moteur perd le déclencheur : limite signalée dans retour-G.md)
-        List.copyOf(d.e.state().player(1).hand()).forEach(c -> d.e.state().moveCard(c, ZoneType.BANISHED, 1, -1));
+        d.e.state().createCard(RealDuel.card("Kuriboh"), 1, ZoneType.HAND);   // défausse obligatoire après le retour du contrôle
+        d.e.state().createCard(RealDuel.card("Kuriboh"), 1, ZoneType.HAND);
         d.advanceTo(5, Phase.MAIN1);                       // retour à la End Phase : le propriétaire le subit
         assertEquals(0, now(d, m).controller());
         assertEquals(8000 - 1400, d.lp(0));
