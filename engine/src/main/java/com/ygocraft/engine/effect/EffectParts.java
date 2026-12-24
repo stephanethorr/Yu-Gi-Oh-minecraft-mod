@@ -922,7 +922,13 @@ public final class EffectParts {
         /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
         IGNORES_CLEAR_WORLD,
         /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
-        NO_SYNCHRO_SUMMONS
+        NO_SYNCHRO_SUMMONS,
+        /** règle de la carte comme Matériel : le Synchro obtenu gagne 300 ATK (Flare Resonator) */
+        SYNCHRO_BONUS_ATK_300,
+        /** règle du Matériel : 1 fois par tour le Synchro n'est pas détruit au combat, puis perd 400 ATK/DEF (Trust Guardian) */
+        SYNCHRO_GUARD,
+        /** règle du Matériel : l'autre Matériel est 1 monstre de la main ; le Synchro est annulé et banni en partant (Eccentric Boy) */
+        SYNCHRO_HAND_PARTNER
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
