@@ -1052,6 +1052,12 @@ public interface EffectContext {
     /** Nombre d'Invocations Normales (Sacrifices compris, pas les Poses) faites par ce joueur depuis le début du duel. */
     int normalSummonCount(int player);
 
+    /** Le Type qu'avait ce monstre quand il a quitté le Terrain (changements de Type compris). */
+    com.ygocraft.engine.card.MonsterRace raceWhenItLeftTheField(CardInstance c);
+
+    /** Le monstre face recto devient de ce Type tant qu'il reste sur le Terrain (Alien Brain). */
+    void changeRaceWhileFaceUp(CardInstance c, com.ygocraft.engine.card.MonsterRace race);
+
     /** D. Tribe : ce monstre face recto a ce Type jusqu'à la fin du tour (perdu s'il quitte le Terrain ou est retourné face verso). */
     void changeRaceUntilEndOfTurn(CardInstance c, com.ygocraft.engine.card.MonsterRace race);
 

@@ -1215,7 +1215,8 @@
   "ygocraft.ui.action.activate.load": "Send monster",
   "ygocraft.ui.action.activate.vanish": "Banish hand",
   "ygocraft.ui.action.activate.vent": "Empty hand",
-  "ygocraft.select.discard_one": "Choose 1 card in your hand to discard",
   "ygocraft.select.reveal_ice_barriers": "Reveal 3 Ice Barrier monsters with different names",
-  "ygocraft.ui.action.activate.grave_ruin": "Ruin (GY)"
+  "ygocraft.ui.action.activate.grave_ruin": "Ruin (GY)",
+  "ygocraft.ui.action.activate.ship": "Add Iron Core",
+  "ygocraft.ui.action.activate.overclock": "Overclock"
 }

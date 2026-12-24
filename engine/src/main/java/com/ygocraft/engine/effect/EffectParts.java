@@ -944,7 +944,15 @@ public final class EffectParts {
         /** règle du Monstre Rituel : Invocable par Rituel seulement par une carte acceptée par le filtre (Garlandolf) */
         RITUAL_ONLY_BY,
         /** règle de la carte : à son Invocation Normale, aucune carte ni effet ne peut être activé (Obelisk) */
-        NO_ACTIVATION_ON_NORMAL_SUMMON
+        NO_ACTIVATION_ON_NORMAL_SUMMON,
+        /** Sans Magie de Terrain face recto, le Terrain est traité comme « Necrovalley » : le nom seul, pas ses effets (Gravekeeper's Priestess). */
+        FIELD_TREATED_AS_NECROVALLEY,
+        /** Les monstres visés deviennent de Type Reptile (Reptilianne Rage). */
+        TREATED_AS_REPTILE,
+        /** « If this face-up card would be destroyed, you can discard 1 … instead » : filtre des cartes de la main (Gravekeeper's Visionary). */
+        MAY_DISCARD_INSTEAD,
+        /** La procédure de la main Sacrifie des monstres des deux Terrains (Reptilianne Vaskii). */
+        PROCEDURE_TRIBUTES_EITHER_FIELD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
