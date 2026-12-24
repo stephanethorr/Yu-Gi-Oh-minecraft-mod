@@ -803,6 +803,7 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
                 com.ygocraft.mod.client.api.YgoClientApi.drawFullCard(g, 46986414L, 45, 10, 30, 44);
                 int h = height - 20;
                 com.ygocraft.mod.client.api.YgoClientApi.drawFullCard(g, 89631139L, 90, 10, h * 59 / 86, h);
+                com.ygocraft.mod.client.api.YgoClientApi.drawCardDetail(g, 89631139L, width - 160, 10, 150, height - 20, 0);
             }
         });
         ctx.waitTicks(100);

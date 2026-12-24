@@ -1,11 +1,16 @@
 package com.ygocraft.mod.client.api;
 
 import com.ygocraft.mod.client.ClientConfig;
+import com.ygocraft.mod.client.data.ClientBanlist;
 import com.ygocraft.mod.client.data.ClientCardData;
+import com.ygocraft.mod.client.duel.DuelLayout;
 import com.ygocraft.mod.client.image.ClientImages;
+import com.ygocraft.mod.client.screen.CardDetailPanel;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.network.chat.Component;
 
 /** API client pour les add-ons. Thread de rendu (dessin d'un écran ou du HUD). */
 public final class YgoClientApi {
@@ -29,6 +34,22 @@ public final class YgoClientApi {
         upload();
         ClientImages.CardTexture tex = width * Minecraft.getInstance().getWindow().getGuiScale() > 168 ? ClientImages.large(cardId) : null;
         draw(g, tex != null ? tex : ClientImages.small(cardId), cardId, x, y, width, height);
+    }
+
+    /**
+     * Fiche de la carte, la même que dans le classeur et le constructeur de deck : illustration, nom, ATK/DEF, Niveau,
+     * Attribut, Type et texte complet, dans la langue de cartes du joueur. Dessinée par-dessus ce qui est déjà à l'écran
+     * (à appeler en dernier). Largeur conseillée : 150 au moins ; hauteur : 200 au moins (unités GUI).
+     * @param scroll décalage vertical gardé par l'appelant (molette : 12 par cran), à remettre à 0 quand la carte change
+     * @return défilement maximal (0 si tout tient) : borner {@code scroll} entre 0 et cette valeur
+     */
+    public static int drawCardDetail(GuiGraphicsExtractor g, long cardId, int x, int y, int width, int height, int scroll) {
+        upload();
+        g.nextStratum();                                             // sinon les textes de l'écran passent devant
+        int ban = ClientBanlist.limit(cardId);                       // statut dans la liste du serveur, comme dans le classeur
+        var status = ban < 0 ? null : Component.translatable("ygocraft.binder.banlist." + ban)
+                .withStyle(ban == 2 ? ChatFormatting.GOLD : ChatFormatting.RED);
+        return CardDetailPanel.draw(g, Minecraft.getInstance().font, new DuelLayout.Rect(x, y, width, height), cardId, scroll, status);
     }
 
     private static void upload() {
