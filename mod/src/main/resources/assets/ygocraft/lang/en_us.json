@@ -1210,5 +1210,8 @@
   "ygocraft.ui.action.activate.level": "Copy Level",
   "ygocraft.ui.action.activate.block": "Block",
   "ygocraft.ui.action.activate.grave_boost": "Banish: +800",
-  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s"
+  "ygocraft.ui.marker.shown_guard": "Guard Counters: %s",
+  "ygocraft.select.discard_one": "Choose 1 card in your hand to discard",
+  "ygocraft.select.reveal_ice_barriers": "Reveal 3 Ice Barrier monsters with different names",
+  "ygocraft.ui.action.activate.grave_ruin": "Ruin (GY)"
 }

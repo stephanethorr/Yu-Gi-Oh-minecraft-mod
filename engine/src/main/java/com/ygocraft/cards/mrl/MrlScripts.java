@@ -632,7 +632,7 @@ public final class MrlScripts {
 
     private static List<CardInstance> ritualMonsters(EffectContext ctx, java.util.function.Predicate<com.ygocraft.engine.card.CardData> which) {
         return ctx.state().player(ctx.controller()).hand().stream().filter(c -> c.data.isMonster()
-                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL && which.test(c.data)).toList();
+                && c.data.monster().frame() == com.ygocraft.engine.card.MonsterFrame.RITUAL && which.test(c.data) && ctx.ritualAllowed(c)).toList();
     }
 
     /** Sacrifices possibles : monstres de la main (sauf le Rituel) et du Terrain du joueur, avec un Niveau. */
