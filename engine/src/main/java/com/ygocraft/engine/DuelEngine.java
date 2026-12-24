@@ -5223,7 +5223,8 @@ public final class DuelEngine {
 
         @Override public boolean destroyedOnFieldByOpponentThisTurn(CardInstance c) {
             if (myMonstersDestroyedByBattleThisTurn().contains(c)) return true;
-            return sentToGraveyardByOpponentThisTurn(c) && sentByEffect.get(c.uid)[3] == ZoneType.MONSTER_ZONE.ordinal();
+            int[] s = sentByEffect.get(c.uid);     // absent : envoyé sans destruction (sentFromFieldByEffect)
+            return s != null && sentToGraveyardByOpponentThisTurn(c) && s[3] == ZoneType.MONSTER_ZONE.ordinal();
         }
 
         @Override public boolean specialSummonFromExtra(CardInstance c, BattlePosition position) {

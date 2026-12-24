@@ -42,7 +42,7 @@ final class PtdnScriptsB {
 
     private static boolean fish(EffectContext ctx, CardInstance c) { return race(ctx, c, MonsterRace.FISH); }
 
-    private static boolean gladiator(CardInstance c) { return c.data.isMonster() && c.data.name().contains("Gladiator Beast"); }
+    private static boolean gladiator(CardInstance c) { return c != null && c.data.isMonster() && c.data.name().contains("Gladiator Beast"); }
 
     private static Cost tributeOne(java.util.function.BiPredicate<EffectContext, CardInstance> f, int n) {
         return Cost.choose("ygocraft.select.tribute", ctx -> me(ctx).monsters().stream()
