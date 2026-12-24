@@ -1195,5 +1195,7 @@
   "ygocraft.ui.action.activate.negate_targeting": "Annuler",
   "ygocraft.ui.action.activate.retarget": "Détourner",
   "ygocraft.ui.action.activate.flood": "Grenouille",
-  "ygocraft.ui.action.activate.flood": "Invoquer EAU"
+  "ygocraft.ui.action.activate.flood": "Invoquer EAU",
+  "ygocraft.select.koaki_maximus": "Koa'ki Meiru Maximus : envoyez 1 Noyau ou 1 monstre Koa'ki Meiru (rien = le détruire)",
+  "ygocraft.select.deck_bottom_peek": "Carte du dessus : la choisir = la mettre au-dessous du Deck"
 }

@@ -31,7 +31,7 @@ import java.util.function.Predicate;
 import static com.ygocraft.engine.effect.EffectType.*;
 
 /** Raging Battle (et DPCT09), lot D : Koa'ki Meiru, Alien Dog, Psychiques, Moja. */
-final class RgbtScriptsD {
+public final class RgbtScriptsD {
     private static final String CORE = "Iron Core of Koa'ki Meiru";
 
     private RgbtScriptsD() {}
@@ -64,7 +64,7 @@ final class RgbtScriptsD {
      * « During each of your End Phases, destroy this card unless you send 1 "Iron Core" from your hand to the GY (or reveal 1 … in
      * your hand) » : {@code reveal} null = pas d'alternative. Le joueur peut toujours laisser la carte se détruire.
      */
-    private static EffectDefinition.Builder upkeep(String revealKey, Predicate<CardInstance> reveal) {
+    public static EffectDefinition.Builder upkeep(String revealKey, Predicate<CardInstance> reveal) {
         return on("upkeep", TRIGGER).threatensMonsters(MonsterThreat.ANY_MONSTER)
                 .when((ctx, e) -> e instanceof DuelEvent.PhaseChanged p && p.phase() == Phase.END
                         && ctx.state().turnPlayer() == ctx.controller() && monsterUp(ctx.source()))
@@ -83,7 +83,7 @@ final class RgbtScriptsD {
                 });
     }
 
-    private static EffectDefinition.Builder upkeepRace(MonsterRace race) {
+    public static EffectDefinition.Builder upkeepRace(MonsterRace race) {
         return upkeep("ygocraft.option.koaki_reveal", c -> c.data.isMonster() && c.data.monster().race() == race);
     }
 

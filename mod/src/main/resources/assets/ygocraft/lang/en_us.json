@@ -1195,5 +1195,7 @@
   "ygocraft.ui.action.activate.negate_targeting": "Negate",
   "ygocraft.ui.action.activate.retarget": "Take the attack",
   "ygocraft.ui.action.activate.flood": "Summon Frog",
-  "ygocraft.ui.action.activate.flood": "Summon WATER"
+  "ygocraft.ui.action.activate.flood": "Summon WATER",
+  "ygocraft.select.koaki_maximus": "Koa'ki Meiru Maximus: send 1 Iron Core or 1 Koa'ki Meiru monster (nothing = destroy it)",
+  "ygocraft.select.deck_bottom_peek": "Top card: choose it to put it on the bottom of the Deck"
 }

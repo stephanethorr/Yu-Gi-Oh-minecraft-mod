@@ -909,7 +909,9 @@ public final class EffectParts {
         /** Carte d'Équipement : le Gemini équipé est un Monstre à Effet et a ses effets (Supervise) */
         AWAKENS_EQUIPPED_GEMINI,
         /** règle de la carte : bannissable depuis le Cimetière comme Sacrifice d'un Rituel ; l'adversaire ne peut alors pas Invoquer Spécialement (Djinn) */
-        RITUAL_TRIBUTE_FROM_GRAVEYARD
+        RITUAL_TRIBUTE_FROM_GRAVEYARD,
+        /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
+        GRAVE_BANISH_SUBSTITUTE,
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
