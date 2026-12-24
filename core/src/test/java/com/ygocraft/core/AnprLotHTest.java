@@ -808,4 +808,16 @@ class AnprLotHTest {
 
     @Test
     void fuzzLotHTeams() { FocusFuzzTest.run(30, 920_001, AnprLotHTest::deck, true); }
+
+    @Test
+    void clearViceDragonControllerIgnoresClearWorld() {
+        RealDuel d = turn(3);
+        d.setCard("Clear World", 0).setFaceUp(true);
+        d.monster("Clear Vice Dragon", 1);              // DARK/LIGHT... : joueur 1 n'est plus concerné
+        d.monster("Mystical Elf", 1);                   // LIGHT : sans Vice, sa main serait révélée
+        d.monster("Mystical Elf", 0);
+        CardInstance mine = d.hand("Raigeki", 0), his = d.hand("Raigeki", 1);
+        assertTrue(d.e.viewFor(0).cards().stream().noneMatch(c -> c.uid() == his.uid && !c.hidden()));
+        assertTrue(d.e.viewFor(1).cards().stream().anyMatch(c -> c.uid() == mine.uid && !c.hidden()));
+    }
 }

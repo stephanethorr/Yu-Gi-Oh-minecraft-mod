@@ -267,7 +267,9 @@ final class SovrScriptsA {
     }
 
     private static boolean controls(EffectContext ctx, int player, Attribute a) {
-        return ctx.state().player(player).monsters().stream().anyMatch(m -> m.isFaceUp() && ctx.hasAttribute(m, a));
+        var monsters = ctx.state().player(player).monsters();
+        if (monsters.stream().anyMatch(m -> m.isFaceUp() && !ctx.effectsNegated(m) && Filters.hasName(m, "Clear Vice Dragon"))) return false;
+        return monsters.stream().anyMatch(m -> m.isFaceUp() && ctx.hasAttribute(m, a));
     }
 
     /** « During your Standby/End Phase » d'un effet de Clear World : activé par le joueur du tour qui contrôle cet Attribut. */
