@@ -91,6 +91,13 @@ public final class DeckService {
         YgoNetworking.send(player, state(profile, selected, error));
     }
 
+    /** Deck actif choisi hors du Classeur (API) : sous verrou dans {@link DeckEditor}, puis client resynchronisé. */
+    public static String setActive(ServerPlayer player, PlayerProfile profile, String deckId) {
+        String error = new DeckEditor(CardDataReloader.catalog(), ServerConfigLoader.get().deckRules()).setActive(profile, deckId);
+        if (error == null) YgoNetworking.send(player, state(profile, "", null));
+        return error;
+    }
+
     /** État envoyé au client ; si {@code selected} est vide ou inconnu : deck actif, sinon le premier deck. */
     static Message.DeckState state(PlayerProfile p, String selected, String error) {
         DeckValidator validator = validator(p.uuid());

@@ -111,6 +111,14 @@ public interface YgoApi {
     /** Deck actif du joueur connecté ; vide s'il n'en a pas (jamais de deck de prêt). */
     Optional<Deck> activeDeck(UUID player);
 
+    /**
+     * Choisit le deck actif du joueur connecté (vide ou {@code null} : aucun deck actif, comme dans le Classeur).
+     * Sauvegardé, et les écrans de decks du joueur sont mis à jour.
+     * @return {@code null} si c'est fait, sinon clé de traduction ({@code ygocraft.api.error.player_offline},
+     *         {@code ygocraft.api.error.deck_in_duel}, {@code ygocraft.deck.error.unknown})
+     */
+    String setActiveDeck(UUID player, String deckId);
+
     final class Holder {
         private static volatile YgoApi instance;
         private Holder() {}

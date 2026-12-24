@@ -772,6 +772,8 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.takeScreenshot("50_duel_organise");
         world.getServer().runOnServer(server -> {
             var api = com.ygocraft.mod.api.YgoApi.get();
+            expect("deck pendant un duel", api.setActiveDeck(server.getPlayerList().getPlayers().getFirst().getUUID(), ""),
+                    "ygocraft.api.error.deck_in_duel");
             expect("annulation", api.cancelDuel(duelId, "test"), true);
             expect("deuxième annulation", api.cancelDuel(duelId, "test"), false);
             expect("plus en duel", api.isDueling(rivalId), false);
@@ -780,6 +782,32 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         ctx.waitTicks(10);
         if (ctx.computeOnClient(mc -> mc.gui.screen() instanceof DuelScreen))
             throw new AssertionError("cancelDuel doit fermer l'écran de duel");
+        // deck actif choisi par l'API
+        world.getServer().runOnServer(server -> {
+            var api = com.ygocraft.mod.api.YgoApi.get();
+            var me = server.getPlayerList().getPlayers().getFirst().getUUID();
+            var previous = api.activeDeck(me).orElseThrow().id();
+            expect("deck inconnu", api.setActiveDeck(me, "inconnu"), "ygocraft.deck.error.unknown");
+            expect("hors ligne", api.setActiveDeck(java.util.UUID.randomUUID(), previous), "ygocraft.api.error.player_offline");
+            expect("aucun deck", api.setActiveDeck(me, ""), null);
+            expect("plus de deck actif", api.activeDeck(me).isPresent(), false);
+            expect("deck rechoisi", api.setActiveDeck(me, previous), null);
+            expect("deck actif", api.activeDeck(me).orElseThrow().id(), previous);
+        });
+        // carte entière dessinée par l'API client : vignettes (petit scan) et grand format (grand scan)
+        ctx.setScreen(() -> new net.minecraft.client.gui.screens.Screen(net.minecraft.network.chat.Component.empty()) {
+            @Override
+            public void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+                g.fill(0, 0, width, height, 0xFF202830);
+                com.ygocraft.mod.client.api.YgoClientApi.drawFullCard(g, 89631139L, 10, 10, 30, 44);
+                com.ygocraft.mod.client.api.YgoClientApi.drawFullCard(g, 46986414L, 45, 10, 30, 44);
+                int h = height - 20;
+                com.ygocraft.mod.client.api.YgoClientApi.drawFullCard(g, 89631139L, 90, 10, h * 59 / 86, h);
+            }
+        });
+        ctx.waitTicks(100);
+        ctx.takeScreenshot("51_carte_entiere");
+        ctx.setScreen(() -> null);
         // banlist du serveur ignorée à la demande (tournoi avec sa propre liste) ; la possession reste exigée
         world.getServer().runOnServer(server -> {
             var api = com.ygocraft.mod.api.YgoApi.get();

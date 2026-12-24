@@ -947,6 +947,7 @@
   "ygocraft.api.error.player_offline": "Ce joueur n'est pas connecté.",
   "ygocraft.api.error.no_deck": "Il manque un deck.",
   "ygocraft.api.error.bad_request": "Demande de duel invalide.",
+  "ygocraft.api.error.deck_in_duel": "Impossible de changer de deck pendant un duel.",
   "ygocraft.select.reckless_monster": "Choisissez le monstre à recopier",
   "ygocraft.select.no_damage_monster": "Choisissez le monstre dont les dommages de combat sont annulés",
   "ygocraft.ui.action.activate.jinn": "La Jinn",
