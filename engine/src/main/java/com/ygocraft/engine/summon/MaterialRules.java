@@ -368,7 +368,8 @@ public final class MaterialRules {
         var attr = ATTRIBUTE_NON_TUNERS.matcher(synchro.text());
         if (attr.find()) for (int i = 0; i < materials.size(); i++)
             if (!tuning.get(i) && !materials.get(i).monster().attribute().name().equals(attr.group(1)) && !also.test(i, attr.group(1))) return false;
-        if (materials.stream().anyMatch(m -> m.text().contains("face-up card on the field cannot be used as a Synchro Material"))) return false;
+        if (materials.stream().anyMatch(m -> m.text().contains("face-up card on the field cannot be used as a Synchro Material")
+                || m.text().contains("Cannot be used as a Synchro Material."))) return false;
         var single = ONE_NON_TUNER.matcher(synchro.text());                 // « 1 Tuner + 1 Level 3 non-Tuner monster »
         if (single.find()) {
             if (materials.size() != 2) return false;

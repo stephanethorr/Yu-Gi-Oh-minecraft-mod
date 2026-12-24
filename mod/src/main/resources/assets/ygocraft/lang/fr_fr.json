@@ -1239,5 +1239,12 @@
   "ygocraft.ui.action.activate.suck": "Aspirer",
   "ygocraft.ui.action.activate.eject": "Renvoyer",
   "ygocraft.ui.action.activate.double": "ATK doublée",
-  "ygocraft.ui.action.activate.direct": "Attaque directe"
+  "ygocraft.ui.action.activate.direct": "Attaque directe",
+  "ygocraft.select.send_field": "Coût : choisissez une de vos cartes à envoyer au Cimetière",
+  "ygocraft.select.destiny": "Choisissez un effet de Changing Destiny",
+  "ygocraft.option.destiny_gain": "Gagner des LP",
+  "ygocraft.option.destiny_damage": "Infliger des dommages",
+  "ygocraft.select.spell_counter_holder": "Choisissez la carte qui reçoit le compteur Magie",
+  "ygocraft.ui.action.activate.raid": "Finir Battle",
+  "ygocraft.ui.action.activate.spirit": "Renforcer"
 }

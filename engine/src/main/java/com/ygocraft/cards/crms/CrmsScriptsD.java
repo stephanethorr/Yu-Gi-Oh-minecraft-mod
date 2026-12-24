@@ -69,6 +69,7 @@ final class CrmsScriptsD {
         add(r, 76214441L, on("harmonize", QUICK).fromHand().allowedInDamageStep()
                 .threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER).destroysSpellTraps(ctx -> true)
 .threatensMonsters(MonsterThreat.NEGATED_MONSTER)
+.threatensMonsters(com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER)
                 .condition(ctx -> ctx.source().zone() == ZoneType.HAND && ctx.respondingTo() != null
                         && ctx.respondingTo().controller() == ctx.opponent()
                         && (ctx.wouldInflictDamage(ctx.respondingTo(), 0) || ctx.wouldInflictDamage(ctx.respondingTo(), 1)))

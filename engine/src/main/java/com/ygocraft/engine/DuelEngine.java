@@ -2910,6 +2910,7 @@ public final class DuelEngine {
     }
 
     private List<Integer> lastBattle = List.of();                        // uid des monstres du dernier calcul des dommages
+    private int lastAttacker;                                            // … et le joueur qui attaquait
 
     private void damageCalculation() {
         if (pendingAttack == null) { backToBattleStep(); return; }   // attaque annulée pendant la Damage Step (Cyber Ogre)
@@ -2944,6 +2945,7 @@ public final class DuelEngine {
         }
         setTiming(DamageStepTiming.CALCULATION);
         lastBattle = def == null ? List.of(atk.uid) : List.of(atk.uid, def.uid);
+        lastAttacker = atk.controller();
         battleStats.clear();
         for (int uid : lastBattle) battleStats.put(uid, new int[]{effectiveAtk(state.card(uid)), effectiveDef(state.card(uid))});
         turnBattlers.put(atk.uid, new int[]{atk.incarnation(), state.turnNumber()});
@@ -3230,7 +3232,8 @@ public final class DuelEngine {
     private boolean optionalGuard(CardInstance guard, CardInstance m) {
         if (!guard.isFaceUp() || effectsNegated(guard)) return false;
         for (EffectDefinition e : effectsOf(guard))
-            if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
+            if (e.restriction() != null && (e.restriction().kind() == EffectParts.RestrictionKind.OPTIONAL_DESTROYED_INSTEAD
+                    || e.restriction().kind() == EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER && destroyGroup.size() <= 1)
                     && e.restriction().affected().test(new Ctx(guard, guard.controller(), List.of()), m)) return true;
         return false;
     }
@@ -3313,6 +3316,9 @@ public final class DuelEngine {
             }
         for (CardInstance guard : state.player(m.controller()).monsters())
             if (guard != m && !destroyGroup.contains(guard) && (guards(guard, m) || optionalGuard(guard, m))) out.add(guard);
+        for (CardInstance guard : state.player(m.controller()).spellTraps())        // Pyramid of Wonders
+            if (guard.isFaceUp() && hasOwnRule(guard, EffectParts.RestrictionKind.SENT_INSTEAD_OF_LONE_MONSTER) && optionalGuard(guard, m)
+                    && !out.contains(guard)) out.add(guard);
         if (battle && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE)
                 && !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES))
             for (CardInstance other : state.player(m.controller()).monsters())
@@ -4265,6 +4271,7 @@ public final class DuelEngine {
                     boolean destroyed = e.restriction().kind() == EffectParts.RestrictionKind.DESTROYED_UNLESS;
                     if (!destroyed && e.restriction().kind() != EffectParts.RestrictionKind.SENT_TO_GRAVEYARD_UNLESS) continue;
                     if (e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), src)) continue;
+                    if (destroyed && restricted(src, EffectParts.RestrictionKind.NOT_DESTROYED_BY_OWN_EFFECT)) continue;
                     if (destroyed) events.add(new DuelEvent.CardDestroyed(src.uid, false));
                     if (destroyed) selfDestroyed.put(src.uid, state.turnNumber());
                     moveCard(src, ZoneType.GRAVEYARD, -1);
@@ -5677,6 +5684,7 @@ public final class DuelEngine {
         private boolean destroyTo(CardInstance c, ZoneType destination) {
             if (!c.zone().isOnField() || shielded(c)) return false;
             if (destination == ZoneType.GRAVEYARD && marked(banishOnDestroy, c) && !noBanishing()) destination = ZoneType.BANISHED;
+            if (source != null && source.uid == c.uid && restricted(c, EffectParts.RestrictionKind.NOT_DESTROYED_BY_OWN_EFFECT)) return false;   // Earthbound Linewalker
             if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_EFFECT) || counter(c, EffectContext.EFFECT_PROOF_COUNTER) > 0) return false;
             if (hasOwnRule(c, EffectParts.RestrictionKind.SHINE_COUNTERS_INSTEAD) && !effectsNegated(c) && cardCounter(c, SHOWN_COUNTER + "shine") >= 2) {
                 setCardCounter(c, SHOWN_COUNTER + "shine", cardCounter(c, SHOWN_COUNTER + "shine") - 2);                                                  // Realm of Light
@@ -5771,6 +5779,10 @@ public final class DuelEngine {
             if (!c.zone().isOnField() || !c.isFaceUp()) return false;
             return effectsOf(c).stream().anyMatch(e -> e.restriction() != null
                     && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS);
+        }
+
+        @Override public int[] lastBattle() {
+            return lastBattle.isEmpty() ? null : new int[]{lastBattle.getFirst(), lastBattle.size() > 1 ? lastBattle.get(1) : -1, lastAttacker};
         }
 
         @Override public boolean foughtInLastBattle(CardInstance c) { return c != null && lastBattle.contains(c.uid); }   // null : Jeton détruit (Victory Viper)

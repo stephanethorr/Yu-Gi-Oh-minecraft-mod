@@ -1301,4 +1301,7 @@ public interface EffectContext {
 
     /** Les effets activés depuis un Cimetière sont annulés jusqu'à la fin du tour (Silent Graveyard). */
     void negateGraveyardActivationsThisTurn();
+
+    /** Dernier calcul des dommages : {uid de l'attaquant, uid du monstre attaqué ou -1, joueur attaquant} (null : aucun). */
+    int[] lastBattle();
 }

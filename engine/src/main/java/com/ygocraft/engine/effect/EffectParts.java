@@ -965,7 +965,11 @@ public final class EffectParts {
         /** règle de la carte : les cartes choisies pour sa procédure doivent satisfaire {@code materials}, et elle-même peut en être (Machina Fortress) */
         PROCEDURE_CHECKS_CHOSEN,
         /** règle de la carte : avant la résolution d'un effet de monstre adverse qui la cible, regarder la main adverse et en défausser 1 (Machina Fortress) */
-        LOOKS_AT_HAND_WHEN_TARGETED
+        LOOKS_AT_HAND_WHEN_TARGETED,
+        /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
+        NOT_DESTROYED_BY_OWN_EFFECT,
+        /** Magie/Piège face recto : si le monstre concerné est seul détruit, elle peut être envoyée au Cimetière à sa place (Pyramid of Wonders) */
+        SENT_INSTEAD_OF_LONE_MONSTER
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
