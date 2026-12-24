@@ -2,6 +2,7 @@
 
 **Fait** : les 28 cartes de `lot-B.md` (13 dans `CrmsScriptsB`, 15 dans `RgbtScriptsB`), un test ou plus par carte
 (`CrmsBTest`, `RgbtBTest`), 240 parties de bots, libellés fr/en, Jeton Kuriboh.
+Suite complète : 343 lancements sur 344 verts ; le 344e (`CsocFTest`, Red Ogre) venait de ma modification, corrigée puis relancée seule (verte).
 
 **Pas fait** : rien. Night Wing Sorceress n'a d'effet visible qu'avec Assault Mode Activate (lot A) : à revérifier après la fusion.
 
@@ -13,6 +14,8 @@
 
 **Fichiers communs modifiés** : `DuelEngine`, `EffectContext`, `EffectParts` (RestrictionKind), `MaterialRules` (Syntoniseur d'un archétype),
 `MfcScripts` (compteurs ; une carte ne compte plus sa propre activation), `ClientCardData`, `DuelScreen`, langues.
+
+**Vu en passant, non corrigé** : Red Ogre (`CsocScriptsF`, 68722455) n'impose pas à la sélection « autant de cibles que de cartes envoyées ».
 
 **À essayer à la main**
 - Endymion : au Cimetière avec 6 compteurs sur la Citadelle, le bouton « Cimetière : Invoquer » doit apparaître.

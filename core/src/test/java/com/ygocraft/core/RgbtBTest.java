@@ -383,4 +383,22 @@ class RgbtBTest {
                     RealDuel.card("Blackwing Armed Wing").id(), RealDuel.card("Arcanite Magician").id()));
         });
     }
+
+    @Test
+    void citadelPaysForAnotherCardOnlyOncePerTurn() {
+        RealDuel d = turn(3);
+        CardInstance citadel = citadel(d, 0);
+        charge(d, 3);
+        CardInstance first = d.hand(BREAKER, 0), a = d.setCard("Jar of Greed", 1), b = d.setCard("Jar of Greed", 1);
+        normal(d, 0, first);
+        d.settle();
+        d.activate(0, first, a);
+        answer(d, citadel);
+        d.settle();
+        CardInstance second = d.monster(BREAKER, 0);
+        assertFalse(d.canUse(0, second), "sans compteur sur lui, la Citadelle a déjà payé ce tour");
+        d.activate(0, first, b);
+        d.settle();
+        assertEquals(0, counters(d, first), "pas de choix la 2e fois : son propre compteur");
+    }
 }

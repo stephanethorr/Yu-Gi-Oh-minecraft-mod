@@ -1409,7 +1409,7 @@ public final class DuelEngine {
         }
         if (targetsAfterCost) {                               // coût payé : les cibles sont choisies maintenant
             Ctx after = new Ctx(c, player, List.of());
-            after.costValue = payCtx.costValue;                 // Fake Feather : le Piège choisi par le coût
+            if (e.targeting().source() != null) after.costValue = payCtx.costValue;   // Fake Feather : le Piège choisi par le coût
             EffectParts.Targeting targeting = e.targeting().now(after);
             List<CardInstance> cands = targeting.candidates(after);
             if (targeting.required() && cands.size() >= targeting.min()) {
@@ -2068,7 +2068,7 @@ public final class DuelEngine {
             EffectDefinition e = (EffectDefinition) pa[1];
             List<CardInstance> chosen = uids.stream().map(state::card).toList();
             Ctx after = new Ctx(c, player, List.of());
-            after.costValue = (int) pa[2];
+            if (e.targeting().source() != null) after.costValue = (int) pa[2];
             if (!e.targeting().now(after).setAllowed(after, chosen)) { pendingSelect = s; return E_BAD_SELECTION; }
             pendingAfterCost = null;
             pushLink(player, c, e, List.copyOf(uids), chosen.stream().map(CardInstance::incarnation).toList(), (int) pa[2],

@@ -296,4 +296,43 @@ class CrmsBTest {
                     RealDuel.card("Blackwing Armed Wing").id(), RealDuel.card("Arcanite Magician").id()));
         });
     }
+
+    @Test
+    void arcaneBarrierStopsAtFourCounters() {
+        RealDuel d = turn(3);
+        CardInstance barrier = d.setCard("Arcane Barrier", 0);
+        barrier.setFaceUp(true);
+        for (int i = 0; i < 5; i++) {
+            d.monster("Breaker the Magical Warrior", 1);
+            d.activate(0, d.hand("Fissure", 0));
+            d.settle();
+        }
+        assertEquals(4, d.e.viewFor(0).markersOf(barrier.uid).stream().mapToInt(m -> m.value()).sum());
+    }
+
+    @Test
+    void siroccoGathersOnlyInMainPhase1() {
+        RealDuel d = turn(3);
+        CardInstance sirocco = d.monster(SIROCCO, 0);
+        d.monster(BORA, 0);
+        assertTrue(d.canUse(0, sirocco));
+        d.toBattle(3);
+        d.ok(0, new Action.NextPhase());
+        d.settle();
+        assertEquals(Phase.MAIN2, d.e.state().phase());
+        assertFalse(d.canUse(0, sirocco));
+    }
+
+    @Test
+    void tethysMustStillBeFaceUpWhenItResolves() {
+        RealDuel d = turn(2);
+        CardInstance tethys = d.monster("Tethys, Goddess of Light", 0);
+        onDeck(d, WING, 0);
+        d.e.state().moveCard(onDeck(d, "Shining Angel", 0), ZoneType.DECK, 0, 0);
+        int hand = d.handSize(0);
+        fire(d, tethys);
+        d.e.state().moveCard(tethys, ZoneType.GRAVEYARD, 0, -1);
+        d.settle();
+        assertEquals(hand + 1, d.handSize(0), "seulement la pioche normale");
+    }
 }
