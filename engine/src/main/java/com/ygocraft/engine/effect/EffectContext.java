@@ -1193,4 +1193,23 @@ public interface EffectContext {
 
     /** Joueur dont l'effet a envoyé (sans détruire ni être un coût) cette carte du Terrain à ce Cimetière ce tour, sinon -1. */
     int sentFromFieldByEffect(CardInstance c);
+    // ---- lot H (CRMS / RGBT) ----
+
+    /** « reduce the Level of 1 monster … until the End Phase » : {@code delta} s'ajoute au Niveau de base, minimum 1 (Star Blast). */
+    void changeLevelThisTurn(CardInstance c, int delta);
+
+    /** « its Level is reduced by N » tant que ce monstre reste sur le Terrain (Descending Lost Star). */
+    void lowerLevelOnField(CardInstance c, int levels);
+
+    /** « Your opponent takes twice the effect damage you would have taken, instead » (Crimson Fire). */
+    void redirectDoubleDamage(com.ygocraft.engine.chain.ChainLink link, int player);
+
+    /** « Monsters cannot be destroyed by this battle » (attaque en cours seulement : Fake Explosion). */
+    void protectBattlersThisBattle();
+
+    /** « After damage calculation » de l'attaque en cours : {@code r} est appliqué sans chaîne (peut poser des questions). */
+    void afterThisDamageCalculation(EffectParts.Resolution r);
+
+    /** Ce maillon est un effet déclenché par une Invocation Spéciale (Swallow Flip). */
+    boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link);
 }

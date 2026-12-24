@@ -1156,5 +1156,18 @@
   "ygocraft.option.level_one": "1 Level",
   "ygocraft.option.level_two": "2 Levels",
   "ygocraft.ui.action.activate.moja": "Tribute Moja",
-  "ygocraft.ui.action.activate.grave_moja": "Moja (GY)"
+  "ygocraft.ui.action.activate.grave_moja": "Moja (GY)",
+  "ygocraft.select.star_blast_amount": "Star Blast: how many LP to pay?",
+  "ygocraft.select.star_blast": "Choose the monster whose Level is reduced",
+  "ygocraft.select.spirit_force": "You may choose a Warrior Tuner to add to your hand",
+  "ygocraft.select.half_or_nothing": "Half or Nothing: choose an effect",
+  "ygocraft.option.halve_atk": "Halve my ATK",
+  "ygocraft.option.end_battle": "End Battle Phase",
+  "ygocraft.select.banish_synchro": "Cost: choose the Synchro Monster to banish",
+  "ygocraft.select.continuous_trap_to_send": "Cost: choose the Continuous Trap to send to the Graveyard",
+  "ygocraft.select.reveal_iron_core": "Cost: choose the Iron Core to reveal",
+  "ygocraft.select.rat_amount": "Cornered Rat: how many LP to pay?",
+  "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
+  "ygocraft.ui.action.activate.rat": "Pay LP",
+  "ygocraft.ui.action.activate.berserk": "Berserk"
 }

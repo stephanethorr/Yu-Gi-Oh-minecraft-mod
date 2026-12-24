@@ -121,6 +121,12 @@ public final class DuelEngine {
     private final Set<String> lockedNames = new HashSet<>();           // « joueur:nom » interdits d'activation ce tour
     private final Set<String> normalSummonTriggers = new HashSet<>();  // « uid:effet » déclenchés par une Invocation Normale
     private final Set<Integer> normalSummonLinks = new HashSet<>();    // maillons de ces effets
+    private final Set<String> specialSummonTriggers = new HashSet<>(); // « uid:effet » déclenchés par une Invocation Spéciale (Swallow Flip)
+    private final Set<Integer> specialSummonLinks = new HashSet<>();
+    private final Map<Integer, int[]> levelLoss = new HashMap<>();     // uid → {incarnation, Niveaux perdus} (Descending Lost Star)
+    private final Set<Integer> doubledDamageLinks = new HashSet<>();   // dommages renvoyés ET doublés (Crimson Fire)
+    private int protectedBattle = -1;                                  // attaque dont les monstres ne sont pas détruits (Fake Explosion)
+    private final List<Object[]> afterCalculation = new ArrayList<>(); // {attaque, source, contrôleur, effet}
     /** Valeur de {@code lingering} au-delà de laquelle la carte ne s'use pas toute seule (seul son script la retire). */
     private static final int SCRIPT_HELD = 1_000_000;
     private final Map<Integer, Integer> lingering = new HashMap<>();   // uid → tours adverses restants (Swords…)
@@ -1481,6 +1487,8 @@ public final class DuelEngine {
         if (activatingFromHand) handLinks.add(link.number());
         if (isTrigger && normalSummonTriggers.remove(c.uid + ":" + e.key())) normalSummonLinks.add(link.number());
         else normalSummonLinks.remove(link.number());                      // numéro réutilisé par une nouvelle chaîne
+        if (isTrigger && specialSummonTriggers.remove(c.uid + ":" + e.key())) specialSummonLinks.add(link.number());
+        else specialSummonLinks.remove(link.number());
         activatingFromHand = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
@@ -2180,6 +2188,7 @@ public final class DuelEngine {
         damageRedirects.clear();
         damageAbsorbs.clear();
         damageNegations.clear();
+        doubledDamageLinks.clear();
         drawDiscards.clear();
         costValues.clear();
         recentEvents = List.copyOf(events);
@@ -2691,6 +2700,9 @@ public final class DuelEngine {
         unionChoice.clear();
         battleSurvivors.clear();
         deckTopChoice.clear();
+        for (Object[] h : afterCalculation)                                   // Fake Explosion
+            if ((int) h[0] == attackSerial) laterEffects.add(new Object[]{h[1], h[2], h[3]});
+        afterCalculation.clear();
         if (punch != null && weaker) new Ctx(punch, punchController, List.of()).destroy(atk);
         else if (def != null) continuousPunch(atk, def);
         if (def != null) { destroyBattleOpponent(atk, def); destroyBattleOpponent(def, atk); }
@@ -3126,6 +3138,7 @@ public final class DuelEngine {
                 boolean fired = false;
                 int summonedBy = -1;
                 normalSummonTriggers.remove(c.uid + ":" + e.key());
+                specialSummonTriggers.remove(c.uid + ":" + e.key());
                 for (int i = 0; i < happened.size() && !fired; i++) {
                     if (silencedFlipSummons.contains(c.uid) && (happened.get(i) instanceof DuelEvent.Summoned s && s.uid() == c.uid
                             || happened.get(i) instanceof DuelEvent.PositionChanged p && p.uid() == c.uid)) continue;
@@ -3134,6 +3147,8 @@ public final class DuelEngine {
                     if (fired && happened.get(i) instanceof DuelEvent.Summoned s) summonedBy = s.uid();
                     if (fired && happened.get(i) instanceof DuelEvent.Summoned s           // By Order of the Emperor
                             && (s.type() == SummonType.NORMAL || s.type() == SummonType.TRIBUTE)) normalSummonTriggers.add(c.uid + ":" + e.key());
+                    if (fired && happened.get(i) instanceof DuelEvent.Summoned s && s.type() != SummonType.NORMAL
+                            && s.type() != SummonType.TRIBUTE && s.type() != SummonType.FLIP) specialSummonTriggers.add(c.uid + ":" + e.key());
                 }
                 if (who != c.controller()) ctx = new Ctx(c, who, List.of());
                 if (!fired || !e.condition().test(ctx) || !e.targeting().isSatisfiable(ctx) || !payable(e, ctx)) continue;   // coût impayable : pas d'activation
@@ -4030,6 +4045,7 @@ public final class DuelEngine {
 
     private boolean survivesBattle(CardInstance c) {
         if (battleSurvivors.contains(c.uid)) return true;
+        if (protectedBattle == attackSerial) return true;
         if (restricted(c, EffectParts.RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE)) return true;
         if (!restricted(c, EffectParts.RestrictionKind.ONCE_PER_TURN_BATTLE_INDESTRUCTIBLE)) return false;
         int[] u = battleShieldUsed.get(c.uid);
@@ -4817,6 +4833,8 @@ public final class DuelEngine {
         int[] set = levelThisTurn.get(c.uid);
         if (set != null && set[0] == state.turnNumber()) base = set[1];
         if (c.zone() == ZoneType.MONSTER_ZONE) base += counter(c, EffectContext.LEVEL_COUNTER);      // Greed Quasar, Level Retuner
+        int[] loss = levelLoss.get(c.uid);
+        if (loss != null && loss[0] == c.incarnation() && c.zone() == ZoneType.MONSTER_ZONE) base -= loss[1];
         return Math.max(1, base + restrictions(c, EffectParts.RestrictionKind.LEVEL_PLUS_ONE)
                 - restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_ONE)
                 - 2 * restrictions(c, EffectParts.RestrictionKind.LEVEL_MINUS_TWO));
@@ -5814,6 +5832,33 @@ public final class DuelEngine {
             return banishableGraveyardMonstersOf(controller, filter);
         }
 
+        @Override public void changeLevelThisTurn(CardInstance c, int delta) {
+            silentMutation = true;
+            int[] set = levelThisTurn.get(c.uid);
+            int base = set != null && set[0] == state.turnNumber() ? set[1] : c.data.monster().level();
+            levelThisTurn.put(c.uid, new int[]{state.turnNumber(), Math.max(1, base + delta)});
+        }
+
+        @Override public void lowerLevelOnField(CardInstance c, int levels) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            silentMutation = true;
+            levelLoss.put(c.uid, new int[]{c.incarnation(), levels});
+        }
+
+        @Override public void redirectDoubleDamage(ChainLink link, int player) {
+            redirectDamage(link, player);
+            doubledDamageLinks.add(link.number());
+        }
+
+        @Override public void protectBattlersThisBattle() { silentMutation = true; protectedBattle = attackSerial; }
+
+        @Override public void afterThisDamageCalculation(EffectParts.Resolution r) {
+            silentMutation = true;
+            afterCalculation.add(new Object[]{attackSerial, source, controller, r});
+        }
+
+        @Override public boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link) { return specialSummonLinks.contains(link.number()); }
+
         @Override public void setLevelThisTurn(CardInstance c, int level) {
             silentMutation = true;
             levelThisTurn.put(c.uid, new int[]{state.turnNumber(), level});
@@ -6298,7 +6343,10 @@ public final class DuelEngine {
                     return;
                 }
                 Integer redirected = damageRedirects.get(resolving.number());        // Barrel Behind the Door
-                if (redirected != null && redirected == player) player = DuelState.opponentOf(player);
+                if (redirected != null && redirected == player) {
+                    player = DuelState.opponentOf(player);
+                    if (doubledDamageLinks.contains(resolving.number())) amount *= 2;
+                }
             }
             if (damageToLp(player, true)) { changeLp(player, amount); return; }
             events.add(new DuelEvent.EffectDamage(player, amount, source == null ? -1 : source.uid));

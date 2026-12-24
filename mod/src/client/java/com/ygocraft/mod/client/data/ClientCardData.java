@@ -371,6 +371,7 @@ public final class ClientCardData {
         token(82994510L, "Horseytail Token", "Jeton Prêle des Champs", "WIND", "plant", 1, 0, 0);
         token(71645243L, "Rose Token", "Jeton Rose", "DARK", "plant", 2, 800, 800);
         token(40703223L, "Kuriboh Token", "Jeton Kuriboh", "DARK", "fiend", 1, 300, 200);
+        token(42956964L, "Nightmare Archfiend Token", "Jeton Archdémon du Cauchemar", "DARK", "fiend", 6, 2000, 2000);
         token(28062326L, "Plant Token", "Jeton Plante", "EARTH", "plant", 1, 800, 500);
     }
 
