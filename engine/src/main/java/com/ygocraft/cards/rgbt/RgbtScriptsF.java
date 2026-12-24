@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Set;
 
 /** Raging Battle, lot F : Infernity, Skull Flame, X-Saber, Immortels liés à la terre, Ojama, decks de démarrage. */
-final class RgbtScriptsF {
+public final class RgbtScriptsF {
     private RgbtScriptsF() {}
 
     static final CardData ROCKSTONE_TOKEN = CardData.monster(51987572L, "Rockstone Token",
@@ -277,7 +277,7 @@ final class RgbtScriptsF {
         r.register(new SimpleScript(46263076L, ccapac));
     }
 
-    private static List<EffectDefinition> immortal() {
+    public static List<EffectDefinition> immortal() {
         CardFilter immortals = (ctx, c) -> Filters.isArchetype(c, "Earthbound Immortal");
         return List.of(
                 rule("unique", RestrictionKind.UNIQUE_ARCHETYPE_ON_FIELD, immortals).build(),

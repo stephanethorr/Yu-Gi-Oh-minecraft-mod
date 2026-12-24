@@ -877,7 +877,15 @@ public final class EffectParts {
         /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
         TREATED_AS_PLANT,
         /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
-        DESTROYS_EQUIP_INSTEAD
+        DESTROYS_EQUIP_INSTEAD,
+        /** « You can Normal Summon 1 [filtre] monster in addition to your Normal Summon/Set » (Brain Research Lab), pour son contrôleur */
+        EXTRA_NORMAL_SUMMON,
+        /** activer un effet d'un monstre concerné : un Compteur sur la source peut remplacer le paiement de LP (Brain Research Lab) */
+        COUNTER_INSTEAD_OF_LP,
+        /** activer une Magie concernée coûte 500 LP (Clear World, VENT) */
+        SPELL_ACTIVATION_COSTS_500,
+        /** détruit au combat : un monstre concerné peut être Sacrifié à la place, l'adversaire perd la moitié de ses LP (Cusillu) */
+        TRIBUTE_INSTEAD_IN_BATTLE
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

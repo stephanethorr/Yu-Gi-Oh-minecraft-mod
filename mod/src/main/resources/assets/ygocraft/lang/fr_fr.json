@@ -1171,5 +1171,12 @@
   "ygocraft.select.berserk_loser": "Choisissez le monstre qui perd la moitié de son ATK",
   "ygocraft.ui.action.activate.rat": "Payer des LP",
   "ygocraft.ui.action.activate.berserk": "Furie",
-  "ygocraft.binder.sort.date": "Date"
+  "ygocraft.binder.sort.date": "Date",
+  "ygocraft.select.tribute_instead": "Sacrifier 1 autre monstre à la place ? (les LP adverses sont divisés par 2)",
+  "ygocraft.select.lp_or_counter": "Payer des LP ou placer 1 Compteur sur le Laboratoire ?",
+  "ygocraft.option.put_counter": "Placer 1 Compteur",
+  "ygocraft.option.pay_lp": "Payer les LP",
+  "ygocraft.ui.action.activate.mimic": "Copier",
+  "ygocraft.ui.action.activate.cleanse": "Détruire Terrain",
+  "ygocraft.ui.action.activate.activate_roar": "Frapper"
 }

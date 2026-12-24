@@ -1212,4 +1212,7 @@ public interface EffectContext {
 
     /** Ce maillon est un effet déclenché par une Invocation Spéciale (Swallow Flip). */
     boolean activatedOnSpecialSummon(com.ygocraft.engine.chain.ChainLink link);
+
+    /** Bannit ce monstre ; il revient face recto en Attaque à la prochaine Standby Phase de {@code player} (Future Visions). */
+    void banishUntilStandbyInAttack(CardInstance c, int player);
 }

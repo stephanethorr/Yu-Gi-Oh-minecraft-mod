@@ -67,7 +67,8 @@ public final class CardInstance {
     public boolean isTrapMonster() { return isDisguised() && data.isTrap(); }
     /** Prend le nom et les effets d'origine de {@code of} (Neo-Spacian Dark Panther), ses propres stats restent ; moteur uniquement. */
     public void copy(CardInstance of) {
-        data = CardData.monster(of.printed.id(), of.printed.name(), printed.monster(), of.printed.text());
+        data = printed.isSpell() ? CardData.spell(of.printed.id(), of.printed.name(), printed.spellType(), of.printed.text())
+                : CardData.monster(of.printed.id(), of.printed.name(), printed.monster(), of.printed.text());
         copying = true;
     }
     public void endCopy() { if (copying) { data = printed; copying = false; } }

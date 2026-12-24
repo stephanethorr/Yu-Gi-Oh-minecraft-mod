@@ -425,6 +425,39 @@ public final class DuelEngine {
         return !byEffect && state.player(player).normalSummonUsed() ? E_ALREADY_SUMMONED : null;
     }
 
+    /**
+     * Brain Research Lab : carte face recto qui permet à {@code c} une Invocation Normale en plus. Elle vaut aussi quand
+     * l'Invocation Normale du tour a servi à un monstre concerné et que {@code c} ne l'est pas (l'ordre ne compte pas).
+     */
+    private CardInstance extraSummonSource(int player, CardInstance c) {
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)
+                    || !hasOwnRule(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON)) continue;
+            int[] used = cardCounters.get(src.uid + ":extra_summon");
+            if (used != null && used[0] == src.incarnation() && used[1] == state.turnNumber()) continue;
+            CardInstance first = normalSlot[player] != null && (int) normalSlot[player][1] == state.turnNumber() ? (CardInstance) normalSlot[player][0] : null;
+            if (ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, c)
+                    || first != null && ownRuleAllows(src, EffectParts.RestrictionKind.EXTRA_NORMAL_SUMMON, first)) return src;
+        }
+        return null;
+    }
+
+    private final Object[][] normalSlot = new Object[2][];     // {monstre qui a pris l'Invocation Normale, tour}
+
+    private void useNormalSummon(int player, CardInstance c, boolean set) {
+        if (state.player(player).normalSummonUsed() && !set) {
+            CardInstance lab = extraSummonSource(player, c);
+            if (lab != null) {
+                cardCounters.put(lab.uid + ":extra_summon", new int[]{lab.incarnation(), state.turnNumber()});
+                Ctx ctx = new Ctx(lab, player, List.of());
+                ctx.setCardCounter(lab, "shown_counter", ctx.cardCounter(lab, "shown_counter") + 1);
+                return;
+            }
+        }
+        if (!set) normalSlot[player] = new Object[]{c, state.turnNumber()};
+        useNormalSummon(player);
+    }
+
     private void useNormalSummon(int player) {
         if (extraNormalTurn[player] == state.turnNumber() && extraNormal[player] > 0) extraNormal[player]--;   // Chain Summoning
         else if (extraSummonPending[player] == state.turnNumber()) extraSummonPending[player] = 0;
@@ -464,7 +497,7 @@ public final class DuelEngine {
         PlayerState ps = state.player(player);
         if (hasOwnRule(c, EffectParts.RestrictionKind.NORMAL_SUMMON_ONLY_WITHOUT_MONSTERS) && !ps.monsters().isEmpty())
             return E_INVALID_CARD;                                                   // Cave Dragon
-        if (!byEffect && ps.normalSummonUsed()) return E_ALREADY_SUMMONED;
+        if (!byEffect && ps.normalSummonUsed() && (set || extraSummonSource(player, c) == null)) return E_ALREADY_SUMMONED;
         if (controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_NORMAL_SUMMON_OR_SET)) return E_SUMMON_FORBIDDEN;   // Boss Rush
         if (normalSummonBanned(player, set, false)) return E_SUMMON_FORBIDDEN;                                  // Spell Gear, Tour of Doom
         if (!tributeUids.isEmpty() && tributeSummonForbidden(c, player)) return E_SUMMON_FORBIDDEN;              // Arcana Force VI
@@ -593,7 +626,7 @@ public final class DuelEngine {
         c.setPosition(faceUpDefense ? BattlePosition.FACE_UP_DEFENSE : set ? BattlePosition.FACE_DOWN_DEFENSE : BattlePosition.FACE_UP_ATTACK);
         c.setTurnPlaced(state.turnNumber());
         c.markSummonedThisTurn();
-        if (!byEffect) useNormalSummon(player);
+        if (!byEffect) useNormalSummon(player, c, set || faceUpDefense);
         else if (state.chain().isEmpty()) summonedByEffect = c;     // maillon 1 : l'adversaire pourra répondre à l'Invocation
         if (required > 0) cardCounters.put(c.uid + ":" + TRIBUTES_KEY, new int[]{c.incarnation(), required});   // Moisture Creature
         if (noTribute) cardCounters.put(c.uid + ":" + NO_TRIBUTE_KEY, new int[]{c.incarnation(), 1});
@@ -1403,12 +1436,35 @@ public final class DuelEngine {
             default -> { return false; }
         }
         if (c.zone() == ZoneType.HAND && !canPayHandTax(player, c, false)) return false;  // Chain Energy
+        if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0
+                && state.player(player).lifePoints() <= spellTax(c) + (c.zone() == ZoneType.HAND ? handTax(c, false) : 0)) return false;
         Ctx ctx = new Ctx(c, player, List.of());
         return e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
     }
 
+    private CardInstance lpToCounter;                                        // coût en cours : LP remplacés par un Compteur
+    private static final java.util.regex.Pattern PAYS_LP = java.util.regex.Pattern.compile("(?i)pay (\\d+|half)[^.;]{0,20}(Life Points|LP)");
+
+    private CardInstance lpSubstitute(int player, CardInstance c) {
+        if (!c.data.isMonster() || !PAYS_LP.matcher(c.data.text()).find()) return null;
+        for (CardInstance src : state.allCards())
+            if (src.zone().isOnField() && src.isFaceUp() && src.controller() == player && !effectsNegated(src)
+                    && hasOwnRule(src, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_LP)
+                    && ownRuleAllows(src, EffectParts.RestrictionKind.COUNTER_INSTEAD_OF_LP, c)) return src;
+        return null;
+    }
+
+    /** Payable aussi sans les LP quand un Compteur peut les remplacer : le coût est alors testé comme si les LP suffisaient. */
+    private boolean affordable(EffectDefinition e, Ctx ctx) {
+        if (e.cost().canPay(ctx)) return true;
+        if (e.cost() == EffectParts.Cost.NONE || lpSubstitute(ctx.controller(), ctx.source()) == null) return false;
+        int lp = state.player(ctx.controller()).lifePoints();
+        state.setLifePoints(ctx.controller(), 1_000_000);
+        try { return e.cost().canPay(ctx); } finally { state.setLifePoints(ctx.controller(), lp); }
+    }
+
     private boolean payable(EffectDefinition e, Ctx ctx) {
-        return e.cost().canPay(ctx) && !(e.cost().tributes() && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES));
+        return affordable(e, ctx) && !(e.cost().tributes() && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES));
     }
 
     private String activate(int player, Action.Activate a) {
@@ -1456,8 +1512,12 @@ public final class DuelEngine {
             if (!e.cost().chosenAllowed(targeted, costChosen)) { activationAnswers.clear(); return E_BAD_SELECTION; }
         }
         // déclarations (une ou plusieurs : Abyssal Designator) ; costValue = index de la 1re + nb d'options × index de la 2e…
-        List<EffectParts.Declaration> declarations = e.cost().declarations(targeted).stream().filter(d -> !d.optionKeys().isEmpty()).toList();
-        int declared = declarations.isEmpty() ? -1 : 0;
+        List<EffectParts.Declaration> declarations = new ArrayList<>(e.cost().declarations(targeted).stream().filter(d -> !d.optionKeys().isEmpty()).toList());
+        CardInstance lab = e.cost() == EffectParts.Cost.NONE ? null : lpSubstitute(player, c);
+        if (lab != null) declarations.add(new EffectParts.Declaration("ygocraft.select.lp_or_counter",
+                List.of("ygocraft.option.put_counter", "ygocraft.option.pay_lp")));
+        int declared = declarations.size() == (lab == null ? 0 : 1) ? -1 : 0;
+        boolean useCounter = false;
         List<String> declaredKeys = new ArrayList<>();
         for (int i = 0, radix = 1; i < declarations.size(); i++) {
             EffectParts.Declaration declaration = declarations.get(i);
@@ -1468,6 +1528,11 @@ public final class DuelEngine {
             }
             int d = activationAnswers.get(asked++).getFirst();
             if (d < 0 || d >= declaration.optionKeys().size()) { activationAnswers.clear(); return E_BAD_SELECTION; }
+            if (lab != null && i == declarations.size() - 1) {
+                useCounter = d == 0;
+                if (!useCounter && !e.cost().canPay(targeted)) { activationAnswers.clear(); return E_BAD_SELECTION; }
+                continue;
+            }
             declared += d * radix;
             radix *= declaration.optionKeys().size();
             declaredKeys.add(declaration.optionKeys().get(d));
@@ -1485,6 +1550,7 @@ public final class DuelEngine {
 
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
         if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player, c, false);
+        if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) changeLp(player, -spellTax(c));   // Clear World
         int damageAfterUse = e.type() == EffectType.CARD_ACTIVATION ? takeBorrowed(c) : 0;       // Graverobber
         // 1) la carte va sur le terrain / se retourne (activation d'une Magie/Piège)
         if (e.type() == EffectType.CARD_ACTIVATION) {
@@ -1510,7 +1576,9 @@ public final class DuelEngine {
         activatingFromGraveyard = c.zone() == ZoneType.GRAVEYARD;                      // The End of Anubis : lieu d'ACTIVATION
         Ctx payCtx = new Ctx(c, player, targets).paying();
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
+        lpToCounter = useCounter ? lab : null;
         if (choice != null) e.cost().pay(payCtx, costChosen); else e.cost().pay(payCtx);
+        lpToCounter = null;
         if (declared >= 0) {
             payCtx.costValue = declared;
             for (String k : declaredKeys) events.add(new DuelEvent.Declared(player, k));
@@ -2658,10 +2726,10 @@ public final class DuelEngine {
         // plusieurs Unions protègent un monstre qui va être détruit : son contrôleur choisit laquelle (avant toute modification)
         for (CardInstance v : battleLosers(atk, def)) {
             List<CardInstance> subs = equipSubstitutes(v, true);
-            boolean may = mayDecline(v) || allOptional(v, subs);
+            boolean may = mayDecline(v) || tributesInstead(v) || allOptional(v, subs);
             if (subs.isEmpty() || subs.size() < 2 && !may || unionChoice.containsKey(v.uid)) continue;
             pendingUnionVictim = v.uid;
-            pendingSelect = new PendingDecision.SelectCards(v.controller(), mayDecline(v) ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
+            pendingSelect = new PendingDecision.SelectCards(v.controller(), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
                     subs.stream().map(c -> c.uid).toList(), subs.stream().map(c -> c.data.id()).toList(), may ? 0 : 1, 1);
             return;
         }
@@ -2723,6 +2791,13 @@ public final class DuelEngine {
             if (sub == null) sub = equipSubstitute(c, true);     // monstre Union : l'Union est détruite à sa place
             if (sub != null && hasOwnRule(sub, EffectParts.RestrictionKind.RETURNS_TO_HAND_AS_SUBSTITUTE)) {   // Vicious Claw
                 moveCard(sub, ZoneType.HAND, -1);
+                continue;
+            }
+            if (sub != null && sub.zone() == ZoneType.MONSTER_ZONE && tributesInstead(c)) {   // Cusillu : Sacrifice, LP adverses divisés par 2
+                recordTribute(sub, c.controller());
+                moveCard(sub, ZoneType.GRAVEYARD, -1);
+                int foe = DuelState.opponentOf(c.controller());
+                changeLp(foe, -(state.player(foe).lifePoints() / 2));
                 continue;
             }
             if (sub != null) {
@@ -2954,7 +3029,7 @@ public final class DuelEngine {
         Integer chosen = unionChoice.get(m.uid);
         if (chosen != null && chosen < 0) return null;                    // « you can » refusé
         for (CardInstance c : all) if (chosen != null && c.uid == chosen) return c;
-        return all.isEmpty() ? null : all.getFirst();
+        return all.isEmpty() || tributesInstead(m) ? null : all.getFirst();      // « you can » : jamais sans choix
     }
 
     private final Map<Integer, Integer> unionChoice = new HashMap<>();   // monstre → Union choisie pour le combat en cours
@@ -2989,6 +3064,10 @@ public final class DuelEngine {
         }
     }
 
+    private boolean tributesInstead(CardInstance m) {
+        return m.isFaceUp() && hasOwnRule(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE) && !effectsNegated(m);
+    }
+
     /** {@code m} a une règle « you can … instead » : le joueur peut refuser le remplacement. */
     private boolean mayDecline(CardInstance m) {
         return m.isFaceUp() && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD) && !effectsNegated(m);
@@ -3007,6 +3086,11 @@ public final class DuelEngine {
             }
         for (CardInstance guard : state.player(m.controller()).monsters())
             if (guard != m && !destroyGroup.contains(guard) && (guards(guard, m) || optionalGuard(guard, m))) out.add(guard);
+        if (battle && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE)
+                && !ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES))
+            for (CardInstance other : state.player(m.controller()).monsters())
+                if (other != m && !destroyGroup.contains(other) && ownRuleAllows(m, EffectParts.RestrictionKind.TRIBUTE_INSTEAD_IN_BATTLE, other)
+                        && new Ctx(m, m.controller(), List.of()).canBeTributed(other)) out.add(other);
         if (mayDecline(m))                                                    // Slingen, Power Tool Dragon
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD) continue;
@@ -3402,6 +3486,7 @@ public final class DuelEngine {
         }
         if (p == Phase.END) {
             state.monstersOnField().forEach(CardInstance::endCopy);              // Neo-Spacian Dark Panther
+            for (int i = 0; i < 2; i++) if (state.player(i).fieldZone() != null) state.player(i).fieldZone().endCopy();   // Pseudo Space
             runPhaseHooks("end_phase");
         }
         if (p != Phase.BATTLE || step == BattleStep.END)                       // Magical Hats : fin de la Battle Phase
@@ -3782,7 +3867,8 @@ public final class DuelEngine {
             fieldReturns.remove(r);
             CardInstance c = (CardInstance) r[0];
             int seq = (int) r[3], controller = (int) r[5];
-            if (c.incarnation() != (int) r[1] || state.player(controller).monsterZone(seq) != null) continue;
+            if (seq < 0) seq = state.player(controller).freeMonsterZone();          // Future Visions : n'importe quelle zone libre
+            if (c.incarnation() != (int) r[1] || seq < 0 || state.player(controller).monsterZone(seq) != null) continue;
             // un Piège-Monstre banni n'est plus un monstre. shortcut: il reste banni au lieu de revenir en Zone Magie/Piège
             if (!c.data.isMonster()) continue;
             moveCard(c, ZoneType.MONSTER_ZONE, seq, controller);
@@ -4069,6 +4155,10 @@ public final class DuelEngine {
             if (src.zone().isOnField() && src.isFaceUp())
                 if (!effectsNegated(src)) for (EffectDefinition e : effectsOf(src)) tax += e.handTax();
         return tax;
+    }
+
+    private int spellTax(CardInstance c) {
+        return c.data.isSpell() ? 500 * restrictions(c, EffectParts.RestrictionKind.SPELL_ACTIVATION_COSTS_500) : 0;
     }
 
     private boolean canPayHandTax(int player, CardInstance c, boolean summon) { int t = handTax(c, summon); return t == 0 || state.player(player).lifePoints() > t; }
@@ -6253,6 +6343,14 @@ public final class DuelEngine {
             refreshBlockedZones();
         }
 
+        @Override public void banishUntilStandbyInAttack(CardInstance c, int player) {
+            if (c.zone() != ZoneType.MONSTER_ZONE) return;
+            int was = c.controller();
+            banish(c);
+            if (c.zone() == ZoneType.BANISHED && !c.isToken())
+                fieldReturns.add(new Object[]{c, c.incarnation(), player, -1, BattlePosition.FACE_UP_ATTACK, was, state.turnNumber()});
+        }
+
         @Override public void banishUntilNextStandby(CardInstance c, int player) {
             if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || !c.isToken() && noBanishing()) return;
             if (c.isToken()) { moveCard(c, ZoneType.BANISHED, -1); return; }       // un Jeton ne revient pas
@@ -6471,6 +6569,11 @@ public final class DuelEngine {
         @Override public void payLifePoints(int amount) {
             // Spell Economics : pas de LP à payer pour ACTIVER une Magie (coût d'activation ; l'entretien d'une Magie face recto reste dû)
             if (paying && source.data.isMonster() && restricted(source, EffectParts.RestrictionKind.NO_LP_COSTS)) return;
+            if (paying && lpToCounter != null && amount > 0) {                   // Brain Research Lab
+                setCardCounter(lpToCounter, "shown_counter", cardCounter(lpToCounter, "shown_counter") + 1);
+                lpToCounter = null;
+                return;
+            }
             if (paying && source.data.isSpell()
                     && restrictedBySourceOpponent(source, 1 - controller, EffectParts.RestrictionKind.SPELLS_FREE_OF_LP_COST)) return;
             if (amount > 0) lpPaidThisTurn[controller] += amount;
@@ -7636,7 +7739,7 @@ public final class DuelEngine {
         }
 
         @Override public void copyUntilEndPhase(CardInstance c, CardInstance of) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || of.isDisguised()) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE && c.zone() != ZoneType.FIELD_ZONE || !c.isFaceUp() || of.isDisguised()) return;
             silentMutation = true;
             c.copy(of);
         }

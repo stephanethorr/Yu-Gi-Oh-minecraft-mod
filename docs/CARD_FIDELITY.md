@@ -1478,3 +1478,14 @@ lieu des monstres présents au début de la Battle Phase.
 Écarts connus : retrait de Compteurs Magie (Citadelle, Defender) appliqué sans demander ; Natural Tune ne fait un Syntoniseur que pour
 l'Invocation Synchro ; Fake Feather ne copie que les Pièges Normaux sans coût ; après une modification du duel, un substitut « you can »
 est utilisé d'office.
+
+## Lot A (DLDI → TF04) : primitives (mécanique → cartes)
+
+| Mécanique | Primitive | Cartes |
+|---|---|---|
+| Invocation Normale en plus / Compteur au lieu de LP | `EXTRA_NORMAL_SUMMON`, `COUNTER_INSTEAD_OF_LP` | Brain Research Lab |
+| Taxe d'activation des Magies | `SPELL_ACTIVATION_COSTS_500` | Clear World |
+| Sacrifice « à la place » au combat (au choix) | `TRIBUTE_INSTEAD_IN_BATTLE` | Cusillu |
+| Retour en Attaque à la Standby de son joueur | `banishUntilStandbyInAttack` | Future Visions |
+| Magie de Terrain qui copie une autre | `copyUntilEndPhase` (Terrain compris) | Pseudo Space |
+| Immortels liés à la terre | `RgbtScriptsF.immortal()` | tous les « Earthbound Immortal » |

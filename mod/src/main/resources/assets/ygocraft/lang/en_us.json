@@ -1171,5 +1171,12 @@
   "ygocraft.select.berserk_loser": "Choose the monster that loses half its ATK",
   "ygocraft.ui.action.activate.rat": "Pay LP",
   "ygocraft.ui.action.activate.berserk": "Berserk",
-  "ygocraft.binder.sort.date": "Date"
+  "ygocraft.binder.sort.date": "Date",
+  "ygocraft.select.tribute_instead": "Tribute 1 other monster instead? (halves your opponent's LP)",
+  "ygocraft.select.lp_or_counter": "Pay LP, or place 1 Counter on the Lab?",
+  "ygocraft.option.put_counter": "Place 1 Counter",
+  "ygocraft.option.pay_lp": "Pay the LP",
+  "ygocraft.ui.action.activate.mimic": "Mimic",
+  "ygocraft.ui.action.activate.cleanse": "Destroy fields",
+  "ygocraft.ui.action.activate.activate_roar": "Strike"
 }
