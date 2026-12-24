@@ -1124,5 +1124,8 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.ui.action.activate.recall": "Renvoyer",
+  "ygocraft.ui.action.activate.purge": "Détruire",
+  "ygocraft.ui.action.activate.twice": "Attaquer 2 fois"
 }

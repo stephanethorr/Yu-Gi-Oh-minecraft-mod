@@ -822,7 +822,9 @@ public final class EffectParts {
         /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
-        OPPONENT_TAKES_NO_DAMAGE_FROM
+        OPPONENT_TAKES_NO_DAMAGE_FROM,
+        /** règle de la carte elle-même : face recto, elle est aussi d'Attribut LUMIÈRE (Sphere of Chaos) */
+        ALSO_LIGHT
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

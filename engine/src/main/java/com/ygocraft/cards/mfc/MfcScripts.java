@@ -292,6 +292,8 @@ public final class MfcScripts {
             java.util.Map.entry(73665146L, 5),   // Silent Magician LV4
             java.util.Map.entry(PITCH_BLACK_POWER_STONE, 3),
             java.util.Map.entry(60258960L, Integer.MAX_VALUE),   // Legendary Flame Lord (DCR, sans maximum)
+            java.util.Map.entry(31924889L, Integer.MAX_VALUE),   // Arcanite Magician (CRMS)
+            java.util.Map.entry(14553285L, Integer.MAX_VALUE),   // Arcanite Magician/Assault Mode
             java.util.Map.entry(21051146L, Integer.MAX_VALUE),   // Blast Magician (FET, sans maximum)
             java.util.Map.entry(55424270L, Integer.MAX_VALUE),   // Mythical Beast Cerberus (SD6, sans maximum)
             java.util.Map.entry(45462639L, Integer.MAX_VALUE),   // Dark Red Enchanter (PTDN, sans maximum)
@@ -328,7 +330,7 @@ public final class MfcScripts {
      * Coût « Remove N Spell Counters on your side of the field » : s'il y a plusieurs cartes, le joueur choisit celles à
      * vider d'abord (dans l'ordre), le reste est pris sur les autres.
      */
-    static EffectParts.Cost removeOwnSpellCounters(int n) {
+    public static EffectParts.Cost removeOwnSpellCounters(int n) {
         return new EffectParts.Cost() {
             public boolean canPay(EffectContext ctx) {
                 return spellCounterHolders(ctx, ctx.controller()).stream().mapToInt(c -> spellCounters(ctx, c)).sum() >= n;
