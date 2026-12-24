@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "CT6A",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 2403771,
+      "set_number": "CT06-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Power Tool Dragon",
+        "fr": "Dragon Électromécanique"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 7,
+      "atk": 2300,
+      "def": 2500,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn: You can reveal 3 Equip Spell Cards from your Deck, then your opponent randomly adds 1 of them to your hand, and you shuffle the rest back into your Deck. If this card would be destroyed while equipped with an Equip Spell Card(s), you can send 1 of those cards to the Graveyard instead.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour : vous pouvez révéler 3 Magies d'Équipement depuis votre Deck, puis votre adversaire en ajoute 1 au hasard à votre main, et mélangez les autres cartes dans le Deck. Si cette carte va être détruite tant qu'elle est équipée avec une ou plusieurs Magies d'Équipement, vous pouvez envoyer 1 de ces cartes au Cimetière à la place."
+      },
+      "image": {
+        "id": 2403771
+      }
+    },
+    {
+      "id": 25862681,
+      "set_number": "CT06-EN002",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ancient Fairy Dragon",
+        "fr": "Ancien Dragon Féerique"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2100,
+      "def": 3000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nDuring your Main Phase: You can Special Summon 1 Level 4 or lower monster from your hand. You cannot conduct your Battle Phase the turn you activate this effect. During your Main Phase: You can destroy as many cards in the Field Zones as possible (min. 1), and if you do, gain 1000 LP, then you can add 1 Field Spell with a different name than the destroyed card(s), from your Deck to your hand. You can only use each effect of \"Ancient Fairy Dragon\" once per turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Une fois par tour : vous pouvez détruire autant de Magies de Terrain sur le Terrain que possible, et si vous le faites, gagnez 1000 LP, puis vous pouvez ajouter 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 25862681
+      }
+    }
+  ]
+}

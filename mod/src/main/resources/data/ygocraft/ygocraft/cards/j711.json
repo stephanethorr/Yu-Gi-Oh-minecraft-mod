@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J711",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 60417395,
+      "set_number": "JUMP-EN036",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darkness Neosphere",
+        "fr": "Néosphère des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "This card cannot be Normal Summoned or Set. This card cannot be Special Summoned except by sending 1 Fiend-Type monster you control and 1 Fiend-Type monster from your hand to the Graveyard when your opponent's monster declares an attack. This card cannot be destroyed by battle. Once per turn, you can return all face-up Trap Cards you control to the hand.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, excepté en envoyant 1 monstre de Type Démon que vous contrôlez et 1 monstre de Type Démon depuis votre main au Cimetière lorsqu'un monstre de votre adversaire déclare une attaque. Cette carte ne peut pas être détruite au combat. Une fois par tour, vous pouvez renvoyer toutes les Cartes Piège face recto que vous contrôlez à la main."
+      },
+      "image": {
+        "id": 60417395
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "CT6B",
+  "name": {
+    "en": "Collectible Tins 2009 Wave 2"
+  },
+  "release_date": "2009-11-03",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 2,
+  "cards": "ygocraft:cards/ct6b.json",
+  "boosters": [
+    "ygocraft:ct6b_special"
+  ],
+  "cover_card": 7841112
+}

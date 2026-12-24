@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SOVR",
+  "name": {
+    "en": "Stardust Overdrive"
+  },
+  "release_date": "2009-11-17",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/sovr.json",
+  "boosters": [
+    "ygocraft:sovr_classic"
+  ],
+  "cover_card": 11366199
+}

@@ -7,7 +7,7 @@
 R="$(cd "$(dirname "$0")/.." && { pwd -W 2>/dev/null || pwd; })"; O="${YGO_OUT:-$R/build/local-test}"
 M=~/.m2/repository; GV=2.13.1; GJ=$M/com/google/code/gson/gson/$GV/gson-$GV.jar   # Gson de Gradle (2.10) trop vieux pour RarityDataTest
 [ -z "$YGO_GSON" ] && ! ls $M/com/google/code/gson/gson/*/gson-2*[0-9].jar >/dev/null 2>&1 && mkdir -p "${GJ%/*}" && curl -sfo "$GJ" https://repo1.maven.org/maven2/com/google/code/gson/gson/$GV/gson-$GV.jar
-G="${YGO_GSON:-$(ls /opt/gradle-*/lib/gson-*.jar $M/com/google/code/gson/gson/*/gson-2*[0-9].jar 2>/dev/null | sort -V | tail -1)}"
+G="${YGO_GSON:-$(ls /opt/gradle-*/lib/gson-*.jar /opt/apache-maven-*/lib/gson-2*.jar $M/com/google/code/gson/gson/*/gson-2*[0-9].jar 2>/dev/null | awk -F/ "{print \$NF, \$0}" | sort -V | tail -1 | cut -d" " -f2)}"
 J="${YGO_JUNIT:-$(ls /usr/share/java/junit-platform-console-standalone.jar $M/org/junit/platform/junit-platform-console-standalone/*/*.jar 2>/dev/null | head -1)}"
 S=':'; [[ "$OSTYPE" == msys* || "$OSTYPE" == cygwin* ]] && { S=';'; G=$(cygpath -m "$G"); J=$(cygpath -m "$J"); }
 rm -rf "$O"; mkdir -p "$O/main" "$O/test"
@@ -17,12 +17,13 @@ javac --release 25 -nowarn -encoding UTF-8 -cp "$G$S$J$S$O/main" -d "$O/test" @"
 cd "$R/core" || exit 1
 if [ "$1" = --parallel ]; then   # toute la suite, une JVM par classe (par méthode pour le fuzz) sur tous les cœurs ; journaux dans $O/logs
   mkdir -p "$O/logs"; L="$O/logs"; export O S G J L
-  one() { n="${1##*.}"; java -Dfile.encoding=UTF-8 -Xmx2g -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary "$1" > "$L/${n//[^A-Za-z0-9#]/_}.log" 2>&1 || echo "ÉCHEC $1"; }
+  one() { n="${1##*.}"; t=$SECONDS; java -Dfile.encoding=UTF-8 -Xmx2g -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary "$1" > "$L/${n//[^A-Za-z0-9#]/_}.log" 2>&1 || echo "ÉCHEC $1"; echo "$((SECONDS-t)) $n" >> "$O/durations.txt"; }
   export -f one
   { F=com.ygocraft.core.FocusFuzzTest; grep -A1 '^ *@Test' "$R/core/src/test/java/com/ygocraft/core/FocusFuzzTest.java" | sed -n 's/.*void \([A-Za-z0-9_]*\)(.*/--select-method='$F'#\1/p'
     (cd "$O/test" && find . -name '*Test.class' ! -name FocusFuzzTest.class | sed 's|^\./||;s|/|.|g;s|\.class$||;s|^|--select-class=|'); } > "$O/jobs.txt"
   xargs -P "$(nproc)" -I{} bash -c 'one "$1"' _ {} < "$O/jobs.txt" | tee "$O/failed.txt"
   echo "$(wc -l < "$O/jobs.txt") lancements, $(cat "$L"/*.log | sed -n 's/^\[ *\([0-9]*\) tests successful.*/\1/p' | paste -sd+ | bc) tests réussis, $(wc -l < "$O/failed.txt") lancements en échec"
+  echo "Les plus lents (s) :"; sort -rn "$O/durations.txt" | head -15
   [ ! -s "$O/failed.txt" ]; exit
 fi
 java -Dfile.encoding=UTF-8 -cp "$O/main$S$O/test$S$G$S$J" org.junit.platform.console.ConsoleLauncher --disable-banner --details=summary "$@" 2>&1 | grep -v 'Picked\|WARNING\|deprecated\|Please use'

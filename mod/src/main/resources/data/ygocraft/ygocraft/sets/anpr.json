@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ANPR",
+  "name": {
+    "en": "Ancient Prophecy"
+  },
+  "release_date": "2009-09-01",
+  "region": "TCG",
+  "category": "classic",
+  "card_count": 100,
+  "cards": "ygocraft:cards/anpr.json",
+  "boosters": [
+    "ygocraft:anpr_classic"
+  ],
+  "cover_card": 42024143
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "set": "CT6B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 7841112,
+      "set_number": "CT06-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Majestic Star Dragon",
+        "fr": "Dragon des Étoiles Majestueux"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "dragon",
+      "level": 10,
+      "atk": 3800,
+      "def": 3000,
+      "text": {
+        "en": "\"Majestic Dragon\" + \"Stardust Dragon\" + 1 non-Tuner monster\nDuring either player's turn, when your opponent activates a card or effect: You can Tribute this card; negate the activation, and if you do, destroy all cards your opponent controls. Once per turn: You can target 1 face-up monster your opponent controls; negate its effects until the end of this turn, and you can activate 1 of its effects as this card's effect once this turn. During the End Phase: Target 1 \"Stardust Dragon\" in your Graveyard; return this card from the field to the Extra Deck, then Special Summon that target.",
+        "fr": "\"Dragon Majestueux\" + \"Dragon Poussière d'Étoile\" + 1 monstre non-Syntoniseur\nDurant le tour de chaque joueur, lorsque votre adversaire active une carte ou un effet : vous pouvez Sacrifier cette carte ; annulez l'activation, et si vous le faites, détruisez toutes les cartes contrôlées par votre adversaire. Une fois par tour : vous pouvez cibler 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la fin de ce tour, annulez ses effets, et une fois ce tour, vous pouvez activer 1 de ses effets comme l'effet de cette carte. Durant la End Phase : ciblez 1 \"Dragon Poussière d'Étoile\" dans votre Cimetière ; renvoyez cette carte depuis le Terrain à l'Extra Deck, puis Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 7841112
+      }
+    },
+    {
+      "id": 41181774,
+      "set_number": "CT06-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Earthbound Immortal Wiraqocha Rasca",
+        "fr": "Esprit de la Terre Immortel Wiraqocha Rasca"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 10,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "There can only be 1 \"Earthbound Immortal\" monster on the field. If there is no face-up Field Spell on the field, destroy this card. Your opponent's monsters cannot target this card for attacks. This card can attack directly. If this card is Normal Summoned: Target 1 to 3 cards you control, but not more than your opponent has in their hand; shuffle them into the Deck, then discard the same number of random cards from your opponent's hand (or as many as possible), and if you do, this card gains 1000 ATK for each card discarded by this effect.",
+        "fr": "Il ne peut y avoir qu'1 monstre \"Esprit de la Terre Immortel\" sur le Terrain. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte. Les monstres de votre adversaire ne peuvent pas cibler cette carte avec une attaque. Cette carte peut attaquer directement. Si cette carte est Invoquée Normalement : ciblez de 1 à 3 cartes que vous contrôlez, mais pas plus que votre adversaire a dans sa main ; mélangez-les dans le Deck, puis défaussez au hasard le même nombre de cartes à votre adversaire (ou autant que possible), et si vous le faites, cette carte gagne 1000 ATK pour chaque carte défaussée par cet effet."
+      },
+      "image": {
+        "id": 41181774
+      }
+    }
+  ]
+}

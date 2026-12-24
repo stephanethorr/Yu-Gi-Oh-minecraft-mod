@@ -40,6 +40,10 @@ public final class MaterialRules {
         if (fusion.text().startsWith("1 Fiend-Type monster + 1 Rock-Type monster"))          // Evil HERO Dark Gaia
             return materials.size() == 2 && materials.stream().anyMatch(x -> x.monster().race() == MonsterRace.FIEND)
                     && materials.stream().anyMatch(x -> x.monster().race() == MonsterRace.ROCK);
+        var heroA = archetypeAndAttribute(fusion);
+        if (heroA != null) return materials.size() == 2
+                && (archetypeOf(materials.get(0), heroA) && attributeOf(materials.get(1), heroA)
+                || archetypeOf(materials.get(1), heroA) && attributeOf(materials.get(0), heroA));
         int only = onlyCount(fusion);
         if (only > 0) return materials.size() == only && materials.stream().allMatch(x -> x.monster().race() == onlyRace(fusion));
         if (named.isEmpty()) return materials.size() >= Math.max(2, fusion.monster().materialCount());
@@ -112,6 +116,18 @@ public final class MaterialRules {
         return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) : null;
     }
 
+    private static final java.util.regex.Pattern ARCH_ATTR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 ([A-Z]+) monster");
+
+    /** « 1 "Elemental HERO" monster + 1 EARTH monster » (Elemental HERO Gaia) : (archétype, Attribut), sinon {@code null}. */
+    private static java.util.regex.MatchResult archetypeAndAttribute(CardData fusion) {
+        var m = ARCH_ATTR.matcher(fusion.text());
+        return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.toMatchResult() : null;
+    }
+
+    private static boolean archetypeOf(CardData m, java.util.regex.MatchResult r) { return m.name().contains(r.group(1)); }
+
+    private static boolean attributeOf(CardData m, java.util.regex.MatchResult r) { return m.monster().attribute().name().equals(r.group(2)); }
+
     private static final java.util.regex.Pattern ONLY = java.util.regex.Pattern.compile("^(\\d) ([A-Z][a-z-]+) monsters\\b");
 
     /** « 5 Dragon monsters » (Five-Headed Dragon) : nombre de matériels d'un même Type, sans matériel nommé ; 0 sinon. */
@@ -166,7 +182,7 @@ public final class MaterialRules {
     /** Nombre exact de matériels d'une Fusion à matériels nommés (le générique compris) ; le minimum si {@link #openEnded}. */
     public static int fusionCount(CardData fusion) {
         if (divine(fusion)) return 5;
-        if (pairOf(fusion) != null) return 2;
+        if (pairOf(fusion) != null || archetypeAndAttribute(fusion) != null) return 2;
         if (onlyCount(fusion) > 0) return onlyCount(fusion);
         if (genericPair(fusion)) return 2;
         return fusion.monster().namedMaterials().size() + archetypeCount(fusion) + (genericRace(fusion) != null || LEVELED.matcher(fusion.text()).find() ? 1 : 0);
@@ -177,6 +193,8 @@ public final class MaterialRules {
         if (neverFusionMaterial(m)) return false;
         if (divine(fusion)) return divineMaterial(m);
         if (pairOf(fusion) != null) return m.isMonster() && m.name().contains(pairOf(fusion));
+        var heroA = archetypeAndAttribute(fusion);
+        if (heroA != null) return m.isMonster() && (archetypeOf(m, heroA) || attributeOf(m, heroA));
         if (onlyCount(fusion) > 0) return m.isMonster() && m.monster().race() == onlyRace(fusion);
         if (genericPair(fusion)) return m.isMonster() && (fusion.text().startsWith("1 Gemini") ? m.isGemini()
                 : m.monster().race() == MonsterRace.FIEND || m.monster().race() == MonsterRace.ROCK);
@@ -220,6 +238,10 @@ public final class MaterialRules {
         if (divine(fusion)) {
             List<CardData> pool = available.stream().filter(MaterialRules::divineMaterial).toList();
             return pool.size() >= 5 && divineRoles(pool);
+        }
+        if (archetypeAndAttribute(fusion) != null) {
+            for (CardData a : available) for (CardData b : available) if (a != b && fusion(fusion, List.of(a, b))) return true;
+            return false;
         }
         if (pairOf(fusion) != null) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= 2;
         if (onlyCount(fusion) > 0) return available.stream().filter(c -> fusionMaterial(fusion, c)).count() >= onlyCount(fusion);

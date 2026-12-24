@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "J709",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 98777036,
+      "set_number": "JUMP-EN033",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Tragoedia",
+        "fr": "Tragoedia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "When you take battle damage: You can Special Summon this card from your hand. Gains 600 ATK/DEF for each card in your hand. Once per turn: You can send 1 monster from your hand to the GY, then target 1 face-up monster your opponent controls with the same Level the sent monster had in the hand; take control of that face-up monster. Once per turn: You can target 1 monster in your GY; this card's Level becomes the same as that target's, until the end of this turn.",
+        "fr": "Lorsque vous recevez des dommages de combat : vous pouvez Invoquer Spécialement cette carte depuis votre main. Gagne 600 ATK/DEF pour chaque carte dans votre main. Une fois par tour : vous pouvez envoyer 1 monstre depuis votre main au Cimetière, puis ciblez 1 monstre face recto contrôlé par votre adversaire du même Niveau que le monstre envoyé avait dans la main ; prenez le contrôle du monstre face recto. Une fois par tour : vous pouvez cibler 1 monstre dans votre Cimetière ; jusqu'à la fin de ce tour, le Niveau de cette carte devient le même que celui de la cible."
+      },
+      "image": {
+        "id": 98777036
+      }
+    }
+  ]
+}

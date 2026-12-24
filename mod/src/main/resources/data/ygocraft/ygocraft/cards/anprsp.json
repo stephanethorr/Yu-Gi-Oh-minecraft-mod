@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "ANPRSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 42024143,
+      "set_number": "ANPR-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "XX-Saber Gardestrike",
+        "fr": "Briseur de Garde, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If you have 2 or more \"X-Saber\" monsters in your Graveyard and control no monsters, you can Special Summon this card from your hand.",
+        "fr": "Si vous avez 2 monstres \"Sabre X\" ou plus dans votre Cimetière et que vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 42024143
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Warriors' Strike Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDWS"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 69488544,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDWS.jpg"
+}

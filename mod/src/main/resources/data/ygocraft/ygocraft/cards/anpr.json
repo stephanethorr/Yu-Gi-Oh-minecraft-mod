@@ -1,0 +1,2195 @@
+{
+  "format": 1,
+  "set": "ANPR",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 42024143,
+      "set_number": "ANPR-EN000",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "XX-Saber Gardestrike",
+        "fr": "Briseur de Garde, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 5,
+      "atk": 2100,
+      "def": 1400,
+      "text": {
+        "en": "If you have 2 or more \"X-Saber\" monsters in your Graveyard and control no monsters, you can Special Summon this card from your hand.",
+        "fr": "Si vous avez 2 monstres \"Sabre X\" ou plus dans votre Cimetière et que vous ne contrôlez aucun monstre, vous pouvez Invoquer Spécialement cette carte depuis votre main."
+      },
+      "image": {
+        "id": 42024143
+      }
+    },
+    {
+      "id": 47432275,
+      "set_number": "ANPR-EN001",
+      "rarity": "rare",
+      "name": {
+        "en": "Kuribon",
+        "fr": "Kuribon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "During damage calculation, if this card is attacked by your opponent's monster: You can activate this effect; you take no battle damage from that battle, your opponent gains LP equal to the attacking monster's ATK, also you return this card to your hand.",
+        "fr": "Durant le calcul des dommages, si cette carte est attaquée par un monstre de votre adversaire : vous pouvez activer cet effet ; vous ne recevez aucun dommage de combat de ce combat, votre adversaire gagne des LP égaux à l'ATK du monstre attaquant, et aussi, vous renvoyez cette carte à votre main."
+      },
+      "image": {
+        "id": 47432275
+      }
+    },
+    {
+      "id": 73837870,
+      "set_number": "ANPR-EN002",
+      "rarity": "common",
+      "name": {
+        "en": "Sunny Pixie",
+        "fr": "Pixie Enchantée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 300,
+      "def": 400,
+      "text": {
+        "en": "If this card is sent to the Graveyard for the Synchro Summon of a LIGHT Synchro Monster: Gain 1000 Life Points.",
+        "fr": "Si cette carte est envoyée au Cimetière pour l'Invocation Synchro d'un monstre Synchro LUMIÈRE, gagnez 1000 Life Points."
+      },
+      "image": {
+        "id": 73837870
+      }
+    },
+    {
+      "id": 10321588,
+      "set_number": "ANPR-EN003",
+      "rarity": "common",
+      "name": {
+        "en": "Sunlight Unicorn",
+        "fr": "Licorne du Soleil"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 4,
+      "atk": 1800,
+      "def": 1000,
+      "text": {
+        "en": "Once per turn: You can excavate the top card of your Deck, and if it is an Equip Spell Card, add it to your hand. Otherwise, place it on the bottom of your Deck.",
+        "fr": "Une fois par tour : vous pouvez dévoiler la carte du dessus de votre Deck, et si c'est une Carte Magie d'Équipement, ajoutez-la à votre main. Sinon, placez-la au-dessous de votre Deck."
+      },
+      "image": {
+        "id": 10321588
+      }
+    },
+    {
+      "id": 46710683,
+      "set_number": "ANPR-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Mistral the Silver Shield",
+        "fr": "Aile Noire - Mistral le Bouclier d'Argent"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 100,
+      "def": 1800,
+      "text": {
+        "en": "If this card on the field is destroyed and sent to the Graveyard: Reduce the next battle damage you would take this turn to 0.",
+        "fr": "Si cette carte sur le Terrain est détruite et envoyée au Cimetière : réduisez les prochains dommages de combat que vous allez recevoir ce tour à 0."
+      },
+      "image": {
+        "id": 46710683
+      }
+    },
+    {
+      "id": 72714392,
+      "set_number": "ANPR-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blackwing - Vayu the Emblem of Honor",
+        "fr": "Aile Noire - Vâyu l'Étendard de la Justice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 1,
+      "atk": 800,
+      "def": 0,
+      "text": {
+        "en": "This face-up card on the field cannot be used as a Synchro Material. If this card is in the Graveyard: You can target 1 non-Tuner \"Blackwing\" monster in your Graveyard; banish both this card and that target, and if you do, Special Summon 1 \"Blackwing\" Synchro Monster from your Extra Deck whose Level equals the total Levels of the banished monsters, but its effects are negated.",
+        "fr": "Cette carte face recto sur le Terrain ne peut pas être utilisée comme Matériel de Synchro. Si cette carte est dans le Cimetière : vous pouvez cibler 1 monstre non-Syntoniseur \"Aile Noire\" dans votre Cimetière ; bannissez cette carte ainsi que la cible, et si vous le faites, Invoquez Spécialement 1 Monstre Synchro \"Aile Noire\" depuis votre Extra Deck dont le Niveau est égal à la somme des Niveaux des monstres bannis, mais ses effets sont annulés."
+      },
+      "image": {
+        "id": 72714392
+      }
+    },
+    {
+      "id": 9109991,
+      "set_number": "ANPR-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Blackwing - Fane the Steel Chain",
+        "fr": "Aile Noire - Foehn la Chaîne d'Acier"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "winged_beast",
+      "level": 2,
+      "atk": 500,
+      "def": 800,
+      "text": {
+        "en": "This card can attack your opponent directly. If this card inflicts battle damage to your opponent by a direct attack: Target 1 Attack Position monster your opponent controls; change that target to Defense Position.",
+        "fr": "Cette carte peut attaquer directement votre adversaire. Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : ciblez 1 monstre en Position d'Attaque contrôlé par votre adversaire ; changez la cible en Position de Défense."
+      },
+      "image": {
+        "id": 9109991
+      }
+    },
+    {
+      "id": 45593005,
+      "set_number": "ANPR-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Morphtronic Magnen Bar",
+        "fr": "Aimant Morphtronique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "thunder",
+      "level": 1,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "● While in Attack Position: Once per turn, if you control exactly 2 other face-up Attack Position monsters, and no additional monsters, this card gains the combined ATK of the other two monsters you control until the End Phase. The other two monsters cannot attack the turn you activate this effect.\n● While in Defense Position: Monsters you control cannot attack.",
+        "fr": "●En Position d'Attaque : Une fois par tour, si vous contrôlez exactement 2 autres monstres en Position d'Attaque face recto, et aucun autre monstre, cette carte gagne un montant d'ATK égal à la somme de l'ATK des deux autres monstres que vous contrôlez jusqu'à la End Phase. Les deux autres monstres ne peuvent attaquer le tour où vous activez cet effet.\n ●En Position de Défense : Les monstres que vous contrôlez ne peuvent pas attaquer."
+      },
+      "image": {
+        "id": 45593005
+      }
+    },
+    {
+      "id": 72992744,
+      "set_number": "ANPR-EN008",
+      "rarity": "rare",
+      "name": {
+        "en": "Jester Lord",
+        "fr": "Bouffon Jongleur"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "While this card is the only monster on the field, it gains 1000 ATK for each card in the Spell & Trap Card Zones.",
+        "fr": "Lorsque cette carte est le seul monstre sur le Terrain, il gagne 1000 points d'ATK pour chaque carte dans les Zones Carte Magie & Piège."
+      },
+      "image": {
+        "id": 72992744
+      }
+    },
+    {
+      "id": 8487449,
+      "set_number": "ANPR-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Jester Confit",
+        "fr": "Bouffon Équilibriste"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "You can only control 1 \"Jester Confit\". You can Special Summon this card (from your hand) in Attack Position. If Summoned this way, during your opponent's next End Phase: Target 1 face-up monster your opponent controls; return both that target and this face-up card to the hand.",
+        "fr": "Vous ne pouvez contrôler qu'1 \"Bouffon Équilibriste\". Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Position d'Attaque. Si elle est Invoquée de cette façon, durant la prochaine End Phase de votre adversaire : ciblez 1 monstre face recto contrôlé par votre adversaire ; renvoyez la cible ainsi que cette carte face recto à la main."
+      },
+      "image": {
+        "id": 8487449
+      }
+    },
+    {
+      "id": 34471458,
+      "set_number": "ANPR-EN010",
+      "rarity": "rare",
+      "name": {
+        "en": "Fortune Lady Light",
+        "fr": "Lumina, Demoiselle de Fortune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 1,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card's ATK/DEF become its Level x 200. Once per turn, during your Standby Phase: Increase this card's Level by 1 (max. 12). When this face-up card leaves the field by card effect: You can Special Summon 1 \"Fortune Lady\" monster from your Deck.",
+        "fr": "L'ATK et la DEF de cette carte sont égales à son Niveau x 200. Durant chacune de vos Standby Phases, augmentez le Niveau de cette carte de 1 (max 12). Lorsque cette carte est retirée du Terrain par l'effet d'une carte, vous pouvez Invoquer Spécialement 1 monstre \"Demoiselle de Fortune\" depuis votre Deck."
+      },
+      "image": {
+        "id": 34471458
+      }
+    },
+    {
+      "id": 71870152,
+      "set_number": "ANPR-EN011",
+      "rarity": "rare",
+      "name": {
+        "en": "Fortune Lady Fire",
+        "fr": "Furie, Demoiselle de Fortune"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "This card's ATK/DEF become its Level x 200. Once per turn, during your Standby Phase: Increase this card's Level by 1 (max. 12). When this card is Special Summoned in Attack Position by the effect of a \"Fortune Lady\" card: Target 1 face-up monster your opponent controls; destroy that target, and if you do, inflict damage to your opponent equal to the destroyed monster's ATK on the field.",
+        "fr": "L'ATK et la DEF de cette carte sont égales à son Niveau x 200. Durant chacune de vos Standby Phases, augmentez le Niveau de cette carte de 1 (max 12). Lorsque cette carte est Invoquée Spécialement en Position d'Attaque face recto par l'effet d'une carte \"Demoiselle de Fortune\", détruisez 1 monstre face recto contrôlé par votre adversaire, et infligez des dommages à votre adversaire égaux à l'ATK du monstre détruit."
+      },
+      "image": {
+        "id": 71870152
+      }
+    },
+    {
+      "id": 7264861,
+      "set_number": "ANPR-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Infernity Beast",
+        "fr": "Bête Enfernité"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 3,
+      "atk": 1600,
+      "def": 1200,
+      "text": {
+        "en": "If this card attacks while you have no cards in your hand, your opponent cannot activate any Spell or Trap Cards until after the Damage Step.",
+        "fr": "Si cette carte attaque tant que vous n'avez aucune carte dans votre main, votre adversaire ne peut activer aucune Carte Magie/Piège jusqu'à la fin de la Damage Step."
+      },
+      "image": {
+        "id": 7264861
+      }
+    },
+    {
+      "id": 34659866,
+      "set_number": "ANPR-EN013",
+      "rarity": "rare",
+      "name": {
+        "en": "Darksea Rescue",
+        "fr": "Canot de la Mer Sombre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If this card is used for a Synchro Summon and sent to the Graveyard, the owner of this card draws 1 card.",
+        "fr": "Si cette carte est utilisée pour une Invocation Synchro et envoyée au Cimetière, le propriétaire de cette carte pioche 1 carte."
+      },
+      "image": {
+        "id": 34659866
+      }
+    },
+    {
+      "id": 70054514,
+      "set_number": "ANPR-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Darksea Float",
+        "fr": "Bouée de la Mer Sombre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 1,
+      "atk": 0,
+      "def": 300,
+      "text": {
+        "en": "When this card on the field is destroyed by a card effect and sent to the Graveyard, the owner of this card draws 1 card.",
+        "fr": "Lorsque cette carte sur le Terrain est détruite par l'effet d'une carte et envoyée au Cimetière, le propriétaire de cette carte pioche 1 carte."
+      },
+      "image": {
+        "id": 70054514
+      }
+    },
+    {
+      "id": 6142213,
+      "set_number": "ANPR-EN015",
+      "rarity": "rare",
+      "name": {
+        "en": "Turbo Rocket",
+        "fr": "Roquette Turbo"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 2,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "While attacking, this card cannot be destroyed by battle. If this card attacks, after damage calculation, inflict damage equal to half the ATK of the attack target to your opponent.",
+        "fr": "Lorsque cette carte attaque, elle ne peut pas être détruite au combat. Si cette carte attaque, après le calcul des dommages, infligez des dommages égaux à la moitié de l'ATK de la cible d'attaque à votre adversaire."
+      },
+      "image": {
+        "id": 6142213
+      }
+    },
+    {
+      "id": 33537328,
+      "set_number": "ANPR-EN016",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Earthbound Immortal Cusillu",
+        "fr": "Esprit de la Terre Immortel Cusillu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "beast",
+      "level": 10,
+      "atk": 2800,
+      "def": 2400,
+      "text": {
+        "en": "There can only be 1 \"Earthbound Immortal\" monster on the field. If there is no face-up Field Spell Card on the field, destroy this card. Your opponent cannot target this card for attacks. This card can attack your opponent directly. If this card would be destroyed by battle, you can Tribute 1 other monster instead, and if you do, halve your opponent's LP.",
+        "fr": "Il ne peut y avoir qu'1 monstre \"Esprit de la Terre Immortel\" sur le Terrain. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte. Les monstres de votre adversaire ne peuvent pas cibler cette carte avec une attaque. Cette carte peut attaquer directement votre adversaire. Si cette carte va être détruite au combat, vous pouvez Sacrifier 1 autre monstre à la place, et si vous le faites, divisez par deux les LP de votre adversaire."
+      },
+      "image": {
+        "id": 33537328
+      }
+    },
+    {
+      "id": 69931927,
+      "set_number": "ANPR-EN017",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Earthbound Immortal Chacu Challhua",
+        "fr": "Esprit de la Terre Immortel Chacu Challhua"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fish",
+      "level": 10,
+      "atk": 2900,
+      "def": 2400,
+      "text": {
+        "en": "There can only be 1 \"Earthbound Immortal\" monster on the field. If there is no face-up Field Spell Card on the field, destroy this card. Your opponent cannot target this card for attacks. This card can attack your opponent directly. Once per turn: You can inflict damage to your opponent equal to half this card's DEF on the field. This card cannot attack during the turn you activate this effect. While this card is in Defense Position, your opponent cannot conduct their Battle Phase.",
+        "fr": "Il ne peut y avoir qu'1 monstre \"Esprit de la Terre Immortel\" sur le Terrain. S'il n'y a aucune Magie de Terrain face recto sur le Terrain, détruisez cette carte. Les monstres de votre adversaire ne peuvent pas cibler cette carte avec une attaque. Cette carte peut attaquer directement votre adversaire. Une fois par tour : vous pouvez infliger des dommages à votre adversaire égaux à la moitié de la DEF de cette carte sur le Terrain. Cette carte ne peut pas attaquer le tour où cet effet est activé. Tant que cette carte est en Position de Défense, votre adversaire ne peut pas mener sa Battle Phase."
+      },
+      "image": {
+        "id": 69931927
+      }
+    },
+    {
+      "id": 6320631,
+      "set_number": "ANPR-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Koa'ki Meiru Boulder",
+        "fr": "Golem Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1200,
+      "def": 1000,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, you can add 1 \"Iron Core of Koa'ki Meiru\" or 1 Level 4 or lower \"Koa'ki Meiru\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière, vous pouvez ajouter 1 \"Noyau d'Énergie Koa'ki Meiru\" ou 1 monstre \"Koa'ki Meiru\" de Niveau 4 ou moins depuis votre Deck ou votre main."
+      },
+      "image": {
+        "id": 6320631
+      }
+    },
+    {
+      "id": 32314730,
+      "set_number": "ANPR-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Koa'ki Meiru Crusader",
+        "fr": "Paladin Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Beast-Warrior-Type monster in your hand. If this card destroys an opponent's monster by battle, you can add 1 \"Koa'ki Meiru\" card from your Graveyard to your hand.",
+        "fr": "Durant chacune de vos End Phases, détruisez cette carte sauf si vous envoyez 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au Cimetière ou révélez 1 monstre de Type Bête-Guerrier dans votre main. Si cette carte détruit un monstre de l'adversaire au combat, vous pouvez ajouter 1 carte \"Koa'ki Meiru\" depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 32314730
+      }
+    },
+    {
+      "id": 68809475,
+      "set_number": "ANPR-EN020",
+      "rarity": "rare",
+      "name": {
+        "en": "Koa'ki Meiru Speeder",
+        "fr": "Chasseur Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "machine",
+      "level": 3,
+      "atk": 1200,
+      "def": 2200,
+      "text": {
+        "en": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Machine-Type monster in your hand. If you draw \"Iron Core of Koa'ki Meiru\" during your Draw Phase, you can reveal it to your opponent to draw 1 more card.",
+        "fr": "Durant chacune de vos End Phases, détruisez cette carte sauf si vous envoyez 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au Cimetière ou révélez 1 monstre de Type Machine dans votre main. Si vous piochez \"Noyau d'Énergie Koa'ki Meiru\" durant votre Draw Phase, vous pouvez la révéler à votre adversaire pour piocher 1 carte de plus."
+      },
+      "image": {
+        "id": 68809475
+      }
+    },
+    {
+      "id": 95204084,
+      "set_number": "ANPR-EN021",
+      "rarity": "rare",
+      "name": {
+        "en": "Koa'ki Meiru Tornado",
+        "fr": "Djinn de Tornade Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1500,
+      "def": 1200,
+      "text": {
+        "en": "You can return 1 \"Iron Core of Koa'ki Meiru\" from your hand to the top of the Deck to destroy all Special Summoned monsters your opponent controls.",
+        "fr": "Vous pouvez renvoyer 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au-dessus de votre Deck pour détruire tous les monstres Invoqués Spécialement contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 95204084
+      }
+    },
+    {
+      "id": 31692182,
+      "set_number": "ANPR-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Koa'ki Meiru Hydro Barrier",
+        "fr": "Lancier Vortex Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 3,
+      "atk": 1000,
+      "def": 1900,
+      "text": {
+        "en": "You can return 1 \"Iron Core of Koa'ki Meiru\" from your hand to the top of the Deck. If you do, the effect(s) of all face-up Effect Monsters are negated until the Standby Phase of your next turn, except \"Koa'ki Meiru\" monsters.",
+        "fr": "Vous pouvez renvoyer 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au-dessus de votre Deck. Si vous le faites, les effets de tous les Monstres à Effet face recto sont annulés jusqu'à la Standby Phase de votre prochain tour, excepté les monstres \"Koa'ki Meiru\"."
+      },
+      "image": {
+        "id": 31692182
+      }
+    },
+    {
+      "id": 68087897,
+      "set_number": "ANPR-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "Scary Moth",
+        "fr": "Papillon du Chaos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "insect",
+      "level": 6,
+      "atk": 1800,
+      "def": 2300,
+      "text": {
+        "en": "Each player can only Special Summon a monster(s) once per turn.",
+        "fr": "Chaque joueur ne peut Invoquer Spécialement qu'1 seul monstre par tour."
+      },
+      "image": {
+        "id": 68087897
+      }
+    },
+    {
+      "id": 94081496,
+      "set_number": "ANPR-EN024",
+      "rarity": "short_print",
+      "name": {
+        "en": "Shiny Black \"C\"",
+        "fr": "Cancrelat Sombre Lumineux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "insect",
+      "level": 1,
+      "atk": 200,
+      "def": 500,
+      "text": {
+        "en": "During either player's turn, when exactly 1 Synchro Monster is Special Summoned to your opponent's side of the field: You can banish this card from your Graveyard to target that face-up Synchro Monster; destroy that target.",
+        "fr": "Durant le tour de chaque joueur, lorsqu'exactement 1 Monstre Synchro est Invoqué Spécialement sur le Terrain de votre adversaire : vous pouvez bannir cette carte depuis votre Cimetière pour cibler le Monstre Synchro face recto ; détruisez la cible."
+      },
+      "image": {
+        "id": 94081496
+      }
+    },
+    {
+      "id": 20470500,
+      "set_number": "ANPR-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Armed Sea Hunter",
+        "fr": "Chasseur des Mers"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "After damage calculation, if this card battles an Effect Monster: Negate the effects of that monster (including in the Graveyard). You must control another face-up WATER monster to activate and to resolve this effect. If this card would be destroyed, you can destroy 1 face-up Level 3 or lower WATER monster you control instead.",
+        "fr": "Après le calcul des dommages, si cette carte combat un Monstre à Effet : annulez les effets du monstre (y compris dans le Cimetière). Vous devez contrôler un autre monstre EAU face recto pour activer et résoudre cet effet. Si cette carte va être détruite, vous pouvez détruire 1 monstre EAU de max. Niveau 3 face recto que vous contrôlez à la place."
+      },
+      "image": {
+        "id": 20470500
+      }
+    },
+    {
+      "id": 67964209,
+      "set_number": "ANPR-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Divine Dragon Aquabizarre",
+        "fr": "Dragon Divin Aquasar"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 5,
+      "atk": 2100,
+      "def": 1500,
+      "text": {
+        "en": "Once per turn, you can Tribute 1 other face-up WATER monster and select 1 Continuous or Field Spell Card in your Graveyard to return it to the top of your Deck.",
+        "fr": "Une fois par tour, vous pouvez Sacrifier 1 autre monstre EAU face recto et sélectionnez 1 Carte Magie Continue ou Carte Magie de Terrain dans votre Cimetière pour la renvoyer en haut de votre Deck."
+      },
+      "image": {
+        "id": 67964209
+      }
+    },
+    {
+      "id": 93369354,
+      "set_number": "ANPR-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Fishborg Blaster",
+        "fr": "Artilleur Poissonborg"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 1,
+      "atk": 100,
+      "def": 200,
+      "text": {
+        "en": "If you control a face-up Level 3 or lower WATER monster: You can discard 1 card; Special Summon this card from your Graveyard. If this card is used as a Synchro Material Monster, all other Synchro Material Monsters must be WATER.",
+        "fr": "Si vous contrôlez un monstre EAU de max. Niveau 3 face recto : vous pouvez défausser 1 carte ; Invoquez Spécialement cette carte depuis votre Cimetière. Si cette carte est utilisée comme Monstre-Matériel de Synchro, tous les autres Monstres-Matériels de Synchro doivent être EAU."
+      },
+      "image": {
+        "id": 93369354
+      }
+    },
+    {
+      "id": 20358953,
+      "set_number": "ANPR-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Shark Cruiser",
+        "fr": "Croiseur Requin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "fish",
+      "level": 5,
+      "atk": 1800,
+      "def": 2200,
+      "text": {
+        "en": "If this face-up card you control is destroyed by your opponent's card effect, you can Special Summon up to 2 Level 4 or lower WATER monsters from your Deck.",
+        "fr": "Si cette carte face recto que vous contrôlez est détruite par l'effet d'une carte de votre adversaire, vous pouvez Invoquer Spécialement jusqu'à 2 monstres EAU de Niveau 4 depuis votre Deck."
+      },
+      "image": {
+        "id": 20358953
+      }
+    },
+    {
+      "id": 62742651,
+      "set_number": "ANPR-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Armored Axon Kicker",
+        "fr": "Champion Psyborg Blindé"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "psychic",
+      "level": 6,
+      "atk": 2200,
+      "def": 1800,
+      "text": {
+        "en": "If you control a face-up Psychic-Type monster, you can Normal Summon this card without Tributing. If this card destroys an opponent's monster by battle, you take damage equal to half the destroyed monster's ATK. Then, you can Special Summon 1 monster from your Graveyard with ATK less than or equal to the damage you took.",
+        "fr": "Si vous contrôlez un monstre de Type Psychique face recto, vous pouvez Invoquer Normalement cette carte sans Sacrifice. Si cette carte détruit un monstre de l'adversaire au combat, vous recevez un montant de dommages égal à la moitié de l'ATK du monstre détruit. Ensuite, vous pouvez Invoquer Spécialement 1 monstre depuis votre Cimetière avec une ATK inférieure ou égale aux dommages que vous avez reçus."
+      },
+      "image": {
+        "id": 62742651
+      }
+    },
+    {
+      "id": 98147766,
+      "set_number": "ANPR-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Genetic Woman",
+        "fr": "Guerrière Génétique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "psychic",
+      "level": 4,
+      "atk": 1700,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, you can pay 1000 Life Points and select 1 of your removed from play Psychic-Type monsters. Add it to your hand.",
+        "fr": "Une fois par tour, vous pouvez payer 1000 Life Points et sélectionner 1 de vos monstres de Type Psychique retiré du jeu. Ajoutez-le à votre main."
+      },
+      "image": {
+        "id": 98147766
+      }
+    },
+    {
+      "id": 25531465,
+      "set_number": "ANPR-EN031",
+      "rarity": "rare",
+      "name": {
+        "en": "Magicat",
+        "fr": "Chat Magique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "spellcaster",
+      "level": 2,
+      "atk": 600,
+      "def": 500,
+      "text": {
+        "en": "If this card is sent to the Graveyard for the Synchro Summon of a Spellcaster-Type Synchro Monster, you can return 1 Spell Card from your Graveyard to the top of your Deck.",
+        "fr": "Si cette carte est envoyée au Cimetière pour l'Invocation Synchro d'un monstre Synchro de Type Magicien, vous pouvez renvoyer 1 Carte Magie depuis votre Cimetière au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 25531465
+      }
+    },
+    {
+      "id": 51020079,
+      "set_number": "ANPR-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "Cyborg Doctor",
+        "fr": "Docteur Cyborg"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1500,
+      "def": 1700,
+      "text": {
+        "en": "Once per turn, you can Tribute 1 Tuner monster you control to Special Summon a monster from your Graveyard with the same Attribute and Level as the Tributed monster.",
+        "fr": "Une fois par tour, vous pouvez Sacrifier 1 monstre Syntoniseur que vous contrôlez pour Invoquer Spécialement un monstre depuis votre Cimetière, avec le même Attribut et le même Niveau que le monstre Sacrifié."
+      },
+      "image": {
+        "id": 51020079
+      }
+    },
+    {
+      "id": 98024118,
+      "set_number": "ANPR-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "White Potan",
+        "fr": "Potan Blanc"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 1,
+      "atk": 100,
+      "def": 200,
+      "text": {
+        "en": "If you control a face-up Tuner monster, this card cannot be destroyed by battle. When a face-up Tuner monster you control is destroyed by battle and sent to the Graveyard, inflict 500 damage to your opponent.",
+        "fr": "Si vous contrôlez un monstre Syntoniseur face recto, cette carte ne peut pas être détruite au combat. Lorsqu'un monstre Syntoniseur face recto que vous contrôlez est détruit au combat et envoyé au Cimetière, infligez 500 points de dommages à votre adversaire."
+      },
+      "image": {
+        "id": 98024118
+      }
+    },
+    {
+      "id": 24419823,
+      "set_number": "ANPR-EN034",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Minefieldriller",
+        "fr": "Foreur de Terrain Miné"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "machine",
+      "level": 4,
+      "atk": 1500,
+      "def": 1500,
+      "text": {
+        "en": "When this face-up card you control leaves the field and is still in your possession: You can target 1 Field Spell Card in your Graveyard; add that target to your hand.",
+        "fr": "Lorsque cette carte face recto que vous contrôlez quitte le Terrain et est toujours en votre possession : vous pouvez cibler 1 Carte Magie de Terrain dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 24419823
+      }
+    },
+    {
+      "id": 51808422,
+      "set_number": "ANPR-EN035",
+      "rarity": "super_rare",
+      "name": {
+        "en": "XX-Saber Faultroll",
+        "fr": "Tueur de Trolls, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2400,
+      "def": 1800,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by controlling 2 or more face-up \"X-Saber\" monsters, and cannot be Special Summoned by other ways. Once per turn: You can target 1 Level 4 or lower \"X-Saber\" monster in your Graveyard; Special Summon that target.",
+        "fr": "Cette carte ne peut ni être Invoquée Normalement ni être Posée. Cette carte ne peut pas être Invoquée Spécialement, sauf si vous contrôlez 2 monstres \"Sabre X\" face recto ou plus. Une fois par tour, vous pouvez Invoquer Spécialement 1 monstre \"Sabre X\" de Niveau 4 ou moins depuis votre Cimetière."
+      },
+      "image": {
+        "id": 51808422
+      }
+    },
+    {
+      "id": 87292536,
+      "set_number": "ANPR-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "XX-Saber Ragigura",
+        "fr": "Cameleon Espion, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 1,
+      "atk": 200,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned, you can add 1 \"X-Saber\" monster from your Graveyard to your hand.",
+        "fr": "Lorsque cette carte est Invoquée Normalement ou Spécialement, vous pouvez ajouter 1 monstre \"Sabre X\" depuis votre Cimetière à votre main."
+      },
+      "image": {
+        "id": 87292536
+      }
+    },
+    {
+      "id": 23297235,
+      "set_number": "ANPR-EN037",
+      "rarity": "rare",
+      "name": {
+        "en": "Flamvell Firedog",
+        "fr": "Cerbère de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "beast",
+      "level": 4,
+      "atk": 1900,
+      "def": 200,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the GY: You can Special Summon 1 FIRE monster with 200 or less DEF from your Deck, except \"Flamvell Firedog\".",
+        "fr": "Lorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : vous pouvez Invoquer Spécialement 1 monstre FEU avec max. 200 DEF (\"Cerbère de la Cloche de Feu\" exclu) depuis votre Deck."
+      },
+      "image": {
+        "id": 23297235
+      }
+    },
+    {
+      "id": 50781944,
+      "set_number": "ANPR-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Ancient Crimson Ape",
+        "fr": "Ancien Primate Écarlate"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "beast",
+      "level": 7,
+      "atk": 2600,
+      "def": 1800,
+      "text": {
+        "en": "When a monster(s) you control is destroyed and sent to the Graveyard, gain 1000 Life Points.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit et envoyé au Cimetière, gagnez 1000 Life Points."
+      },
+      "image": {
+        "id": 50781944
+      }
+    },
+    {
+      "id": 86170989,
+      "set_number": "ANPR-EN039",
+      "rarity": "rare",
+      "name": {
+        "en": "Falchion Beta",
+        "fr": "Fauchon β"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this card destroys an opponent's monster by battle: Activate 1 of these effects.\n● Send 1 LIGHT Machine-Type monster with 1200 or less ATK from your Deck to your Graveyard.\n● Target 1 LIGHT Machine-Type monster with 1200 or less ATK in your Graveyard; Special Summon that target.",
+        "fr": "Si cette carte détruit un monstre de l'adversaire au combat : activez 1 de ces effets.\n●Envoyez 1 monstre LUMIÈRE Machine avec max. 1200 ATK depuis votre Deck à votre Cimetière.\n●Ciblez 1 monstre LUMIÈRE Machine avec max. 1200 ATK dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 86170989
+      }
+    },
+    {
+      "id": 25862681,
+      "set_number": "ANPR-EN040",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ancient Fairy Dragon",
+        "fr": "Ancien Dragon Féerique"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 7,
+      "atk": 2100,
+      "def": 3000,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\r\nDuring your Main Phase: You can Special Summon 1 Level 4 or lower monster from your hand. You cannot conduct your Battle Phase the turn you activate this effect. During your Main Phase: You can destroy as many cards in the Field Zones as possible (min. 1), and if you do, gain 1000 LP, then you can add 1 Field Spell with a different name than the destroyed card(s), from your Deck to your hand. You can only use each effect of \"Ancient Fairy Dragon\" once per turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nUne fois par tour : vous pouvez Invoquer Spécialement 1 monstre de max. Niveau 4 depuis votre main. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cet effet. Une fois par tour : vous pouvez détruire autant de Magies de Terrain sur le Terrain que possible, et si vous le faites, gagnez 1000 LP, puis vous pouvez ajouter 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 25862681
+      }
+    },
+    {
+      "id": 13574687,
+      "set_number": "ANPR-EN041",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Turbo Cannon",
+        "fr": "Canon Turbo"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "machine",
+      "level": 3,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "\"Turbo Rocket\" + 1 or more non-Tuner monsters\nOnce per turn, you can destroy 1 face-up monster on the field and inflict damage to its controller equal to half of its ATK.",
+        "fr": "\"Roquette Turbo\" + 1 monstre non Syntoniseur ou plus\nUne fois par tour, vous pouvez détruire 1 monstre face recto sur le Terrain et infliger des dommages à son contrôleur égaux à la moitié de son ATK."
+      },
+      "image": {
+        "id": 13574687
+      }
+    },
+    {
+      "id": 59969392,
+      "set_number": "ANPR-EN042",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Archfiend Zombie-Skull",
+        "fr": "Archdémon Zombie Squelette"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "zombie",
+      "level": 6,
+      "atk": 2500,
+      "def": 1200,
+      "text": {
+        "en": "\"Plaguespreader Zombie\" + 2+ non-Tuner Zombie monsters\r\nZombie monsters you control cannot be destroyed by card effects.",
+        "fr": "\"Zombie Épidémique\" + 2+ monstres non-Syntoniseur Zombie\nLes monstres Zombie que vous contrôlez ne peuvent pas être détruits par des effets de carte."
+      },
+      "image": {
+        "id": 59969392
+      }
+    },
+    {
+      "id": 25958491,
+      "set_number": "ANPR-EN043",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Ancient Sacred Wyvern",
+        "fr": "Ancienne Vouivre Sacrée"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "fairy",
+      "level": 7,
+      "atk": 2100,
+      "def": 2000,
+      "text": {
+        "en": "1 LIGHT Tuner + 1 or more non-Tuner monsters\nWhile your LP is higher than your opponent's, this card gains ATK equal to the difference. While your LP is lower than your opponent's, this card loses ATK equal to the difference. When this card is destroyed by battle and sent to the Graveyard: You can pay 1000 LP; Special Summon this card.",
+        "fr": "1 Syntoniseur LUMIÈRE + 1 monstre non-Syntoniseur ou plus\nTant que vos LP sont supérieurs à ceux de votre adversaire, cette carte gagne une ATK égale à la différence. Tant que vos LP sont inférieurs à ceux de votre adversaire, cette carte perd une ATK égale à la différence. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez payer 1000 LP ; Invoquez Spécialement cette carte."
+      },
+      "image": {
+        "id": 25958491
+      }
+    },
+    {
+      "id": 52352005,
+      "set_number": "ANPR-EN044",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "XX-Saber Gottoms",
+        "fr": "Gottoms, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 9,
+      "atk": 3100,
+      "def": 2600,
+      "text": {
+        "en": "1 Tuner + 1 or more EARTH monsters\nYou can Tribute 1 \"X-Saber\" monster to discard 1 random card from your opponent's hand.",
+        "fr": "1 Syntoniseur + 1 monstre TERRE ou plus\nVous pouvez Sacrifier 1 monstre \"Sabre X\" pour défausser 1 carte au hasard depuis la main de votre adversaire."
+      },
+      "image": {
+        "id": 52352005
+      }
+    },
+    {
+      "id": 98847704,
+      "set_number": "ANPR-EN045",
+      "rarity": "common",
+      "name": {
+        "en": "Release Restraint Wave",
+        "fr": "Onde de Libération"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 face-up Equip Spell Card you control; destroy the Equip Spell Card and all face-down Spell and Trap Cards your opponent controls.",
+        "fr": "Ciblez 1 Carte Magie d'Équipement face recto que vous contrôlez ; détruisez la Carte Magie d'Équipement et toutes les Cartes Magie/Piège face verso contrôlées par votre adversaire."
+      },
+      "image": {
+        "id": 98847704
+      }
+    },
+    {
+      "id": 25231813,
+      "set_number": "ANPR-EN046",
+      "rarity": "common",
+      "name": {
+        "en": "Silver Wing",
+        "fr": "Aile de Platine"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Level 8 or higher Dragon-Type Synchro Monster. Twice per turn, it cannot be destroyed by battle. If it would be destroyed by a card effect, you can destroy this card instead.",
+        "fr": "Équipable uniquement à un Monstre Synchro de Type Dragon de min. Niveau 8. Deux fois par tour, il ne peut pas être détruit au combat. S'il va être détruit par un effet de carte, vous pouvez détruire cette carte à la place."
+      },
+      "image": {
+        "id": 25231813
+      }
+    },
+    {
+      "id": 51630558,
+      "set_number": "ANPR-EN047",
+      "rarity": "common",
+      "name": {
+        "en": "Advance Draw",
+        "fr": "Pioche Évoluée"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 1 face-up Level 8 or higher monster you control; draw 2 cards.",
+        "fr": "Sacrifiez 1 monstre de min. Niveau 8 face recto que vous contrôlez ; piochez 2 cartes."
+      },
+      "image": {
+        "id": 51630558
+      }
+    },
+    {
+      "id": 87624166,
+      "set_number": "ANPR-EN048",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ancient Forest",
+        "fr": "Forêt Ancienne"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "When you activate this card, change any Defense Position monster(s) to face-up Attack Position. Flip Effects are not activated at this time. If a monster attacks, destroy it at the end of that turn's Battle Phase.",
+        "fr": "Lorsque vous activez cette carte, changez tous les monstres en Position de Défense en Position d'Attaque face recto. Les effets Flip ne sont pas activés à ce moment. Si un monstre attaque, détruisez-le à la fin de la Battle Phase de ce tour."
+      },
+      "image": {
+        "id": 87624166
+      }
+    },
+    {
+      "id": 24019261,
+      "set_number": "ANPR-EN049",
+      "rarity": "common",
+      "name": {
+        "en": "Emergency Assistance",
+        "fr": "Secours d'Urgence"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Activate during your Main Phase 2, to Special Summon 1 Level 4 monster from your Graveyard that was destroyed by a card effect and sent to the Graveyard this turn.",
+        "fr": "Activable uniquement durant votre Main Phase 2. Invoquez Spécialement 1 monstre de Niveau 4 depuis votre Cimetière détruit par l'effet d'une carte et envoyée au Cimetière ce tour."
+      },
+      "image": {
+        "id": 24019261
+      }
+    },
+    {
+      "id": 50418970,
+      "set_number": "ANPR-EN050",
+      "rarity": "common",
+      "name": {
+        "en": "Spirit Burner",
+        "fr": "Absorption Spirituelle"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Once per turn, you can change the battle position of the equipped monster to Defense Position. When the equipped monster is returned from the field to the hand and this card is sent to the Graveyard, inflict 600 damage to your opponent. If this card is in the Graveyard, you can add it to your hand instead of conducting a normal draw during your Draw Phase.",
+        "fr": "Une fois par tour, vous pouvez changer la position de bataille du monstre équipé en Position de Défense. Lorsque le monstre équipé est renvoyé du Terrain à la main et que cette carte est envoyée au Cimetière, infligez 600 points de dommages à votre adversaire. Si cette carte est dans le Cimetière, vous pouvez l'ajouter à votre main au lieu de mener une pioche normale durant votre Draw Phase."
+      },
+      "image": {
+        "id": 50418970
+      }
+    },
+    {
+      "id": 87902575,
+      "set_number": "ANPR-EN051",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Future Visions",
+        "fr": "Vision du Futur"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Each time a monster is Normal Summoned: Target that monster; banish it. During the next Standby Phase of the player who controlled that monster: Return it to the field in face-up Attack Position.",
+        "fr": "Lorsqu'un monstre est Invoqué Normalement, retirez du jeu ce monstre. Durant la prochaine Standby Phase du contrôleur qui a Invoqué ce monstre, renvoyez-le sur le Terrain en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 87902575
+      }
+    },
+    {
+      "id": 13997673,
+      "set_number": "ANPR-EN052",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Core Compression",
+        "fr": "Compression de Noyau"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Reveal 1 \"Iron Core of Koa'ki Meiru\" in your hand and discard 1 \"Koa'ki Meiru\" monster to activate this card. Draw 2 cards.",
+        "fr": "Révélez 1 \"Noyau d'Énergie Koa'ki Meiru\" dans votre main et défaussez 1 monstre \"Koa'ki Meiru\" pour activer cette carte. Piochez 2 cartes."
+      },
+      "image": {
+        "id": 13997673
+      }
+    },
+    {
+      "id": 59385322,
+      "set_number": "ANPR-EN053",
+      "rarity": "common",
+      "name": {
+        "en": "Core Blaster",
+        "fr": "Explosion de Noyau"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a \"Koa'ki Meiru\" monster. If it battles a LIGHT or DARK monster, destroy that monster without applying damage calculation. When the equipped monster is removed from the field and this card is sent to the Graveyard, you can return this card to your hand.",
+        "fr": "Équipable uniquement à un monstre \"Koa'ki Meiru\". Si celui-ci combat un monstre LUMIÈRE ou TÉNÈBRES, détruisez ce monstre sans effectuer le calcul des dommages. Lorsque le monstre équipé est retiré du Terrain et que cette carte est envoyée au Cimetière, vous pouvez renvoyer cette carte à votre main."
+      },
+      "image": {
+        "id": 59385322
+      }
+    },
+    {
+      "id": 86780027,
+      "set_number": "ANPR-EN054",
+      "rarity": "rare",
+      "name": {
+        "en": "Solidarity",
+        "fr": "Solidarité"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "If you have only 1 original Type of monster in your Graveyard, all monsters you control with the same Type gain 800 ATK.",
+        "fr": "Si vous n'avez qu'1 seul Type d'origine de monstre dans votre Cimetière, les monstres face recto que vous contrôlez de ce même Type gagnent 800 ATK."
+      },
+      "image": {
+        "id": 86780027
+      }
+    },
+    {
+      "id": 12174035,
+      "set_number": "ANPR-EN055",
+      "rarity": "common",
+      "name": {
+        "en": "Hydro Pressure Cannon",
+        "fr": "Canon à Pression Hydraulique"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to a Level 3 or lower WATER monster. If it destroys an opponent's monster by battle, send 1 random card in your opponent's hand to the Graveyard.",
+        "fr": "Équipable uniquement à un monstre EAU de Niveau 3 ou moins. Si celui-ci détruit un monstre de l'adversaire au combat, envoyez 1 carte au hasard dans la main de votre adversaire au Cimetière."
+      },
+      "image": {
+        "id": 12174035
+      }
+    },
+    {
+      "id": 49669730,
+      "set_number": "ANPR-EN056",
+      "rarity": "common",
+      "name": {
+        "en": "Water Hazard",
+        "fr": "Tsunami"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Level 4 or lower WATER monster from your hand. You must control no monsters to activate and to resolve this effect.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre EAU de max. Niveau 4 depuis votre main. Vous ne devez contrôler aucun monstre pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 49669730
+      }
+    },
+    {
+      "id": 85668449,
+      "set_number": "ANPR-EN057",
+      "rarity": "common",
+      "name": {
+        "en": "Brain Research Lab",
+        "fr": "Laboratoire de Recherche Cérébrale"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn, you can Normal Summon 1 Psychic-Type monster in addition to your Normal Summon or Set. If successful, place 1 Psychic Counter on this card. You can also place 1 Psychic Counter on this card instead of paying Life Points to activate any Psychic-Type monster's effect that you control. When this card is removed from the field, the controller of this card takes 1000 damage for each Psychic Counter on it.",
+        "fr": "Une fois par tour, vous pouvez Invoquer Normalement 1 monstre de Type Psychique en complément de votre Invocation Normale ou Pose. Si vous réussissez, placez 1 Compteur Psychique sur cette carte. Vous pouvez aussi placez 1 Compteur Psychique sur cette carte au lieu de payer des Life Points pour activer un effet de monstre de Type Psychique que vous contrôlez. Lorsque cette carte est retirée du Terrain, le contrôleur de cette carte reçoit 1000 points de dommages pour chaque Compteur Psychique sur elle."
+      },
+      "image": {
+        "id": 85668449
+      }
+    },
+    {
+      "id": 11052544,
+      "set_number": "ANPR-EN058",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Saber Slash",
+        "fr": "Lacération de Sabre"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Destroy a number of face-up cards on the field equal to the number of face-up Attack Position \"X-Saber\" monsters you control.",
+        "fr": "Détruisez un nombre de cartes face recto sur le Terrain égal au nombre de monstres \"Sabre X\" en Position d'Attaque face recto que vous contrôlez."
+      },
+      "image": {
+        "id": 11052544
+      }
+    },
+    {
+      "id": 48447192,
+      "set_number": "ANPR-EN059",
+      "rarity": "common",
+      "name": {
+        "en": "Sword of Sparkles",
+        "fr": "Épée d' Étincelles"
+      },
+      "kind": "spell",
+      "spell_type": "equip",
+      "text": {
+        "en": "Equip only to an \"X-Saber\" monster. If it destroys an opponent's monster by battle, you can destroy 1 card your opponent controls. You can Tribute 1 monster you control to return this card from your Graveyard to the top of your Deck.",
+        "fr": "Équipable uniquement à un monstre \"Sabre X\". Si celui-ci détruit un monstre de l'adversaire au combat, vous pouvez détruire 1 carte contrôlée par votre adversaire. Vous pouvez Sacrifier 1 monstre que vous contrôlez pour renvoyer cette carte depuis votre Cimetière au-dessus de votre Deck."
+      },
+      "image": {
+        "id": 48447192
+      }
+    },
+    {
+      "id": 74845897,
+      "set_number": "ANPR-EN060",
+      "rarity": "short_print",
+      "name": {
+        "en": "Rekindling",
+        "fr": "Explosion Infernale"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Special Summon from your GY as many FIRE monsters as possible with 200 DEF, but banish them during the End Phase of this turn.",
+        "fr": "Invoquez Spécialement autant de monstres FEU que possible avec une DEF de 200 depuis votre Cimetière, mais bannissez-les durant la End Phase de ce tour."
+      },
+      "image": {
+        "id": 74845897
+      }
+    },
+    {
+      "id": 11830996,
+      "set_number": "ANPR-EN061",
+      "rarity": "short_print",
+      "name": {
+        "en": "Ancient Leaf",
+        "fr": "Ancienne Feuille"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you have 9000 or more Life Points, you can pay 2000 Life Points to draw 2 cards.",
+        "fr": "Si vous avez 9000 Life Points ou plus, vous pouvez payer 2000 Life Points pour piocher 2 cartes."
+      },
+      "image": {
+        "id": 11830996
+      }
+    },
+    {
+      "id": 47325505,
+      "set_number": "ANPR-EN062",
+      "rarity": "common",
+      "name": {
+        "en": "Fossil Dig",
+        "fr": "Recherche de Fossiles"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Level 6 or lower Dinosaur monster from your Deck to your hand.",
+        "fr": "Ajoutez 1 monstre Dinosaure de max. Niveau 6 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 47325505
+      }
+    },
+    {
+      "id": 73729209,
+      "set_number": "ANPR-EN063",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Skill Successor",
+        "fr": "Héritier Talentueux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 face-up monster you control; it gains 400 ATK until the end of this turn. During your turn, except the turn this card was sent to the GY: You can banish this card from your GY, then target 1 face-up monster you control; that target gains 800 ATK until the end of this turn.",
+        "fr": "Ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la fin de ce tour, il gagne 400 ATK. Durant votre tour, sauf le tour où cette carte a été envoyée au Cimetière : vous pouvez bannir cette carte depuis votre Cimetière, puis ciblez 1 monstre face recto que vous contrôlez ; jusqu'à la fin de ce tour, la cible gagne 800 ATK."
+      },
+      "image": {
+        "id": 73729209
+      }
+    },
+    {
+      "id": 10118318,
+      "set_number": "ANPR-EN064",
+      "rarity": "rare",
+      "name": {
+        "en": "Reinforce Truth",
+        "fr": "Trêve Solide"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Special Summon 1 Level 2 or lower Warrior-Type monster from your Deck. You cannot conduct your Battle Phase the turn you activate this card.",
+        "fr": "Invoquez Spécialement 1 monstre de Type Guerrier de max. Niveau 2 depuis votre Deck. Vous ne pouvez pas mener votre Battle Phase le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 10118318
+      }
+    },
+    {
+      "id": 46502013,
+      "set_number": "ANPR-EN065",
+      "rarity": "common",
+      "name": {
+        "en": "Pixie Ring",
+        "fr": "Halo de Pixie"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "While you control 2 or more face-up Attack Position monsters, your opponent cannot target your monster(s) with the lowest ATK for an attack.",
+        "fr": "Tant que vous contrôlez min. 2 monstres en Position d'Attaque face recto, votre adversaire ne peut cibler vos monstres avec la plus faible ATK avec une attaque."
+      },
+      "image": {
+        "id": 46502013
+      }
+    },
+    {
+      "id": 73507661,
+      "set_number": "ANPR-EN066",
+      "rarity": "common",
+      "name": {
+        "en": "Fairy Wind",
+        "fr": "Fée du Vent"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Destroy as many face-up Spell/Trap Cards on the field as possible (other than this card), and if you do, each player takes damage equal to the total number of cards destroyed by this effect x 300.",
+        "fr": "Détruisez autant de Magies/Pièges face recto sur le Terrain que possible (cette carte exclue), et si vous le faites, chaque joueur reçoit des dommages égaux au nombre total de cartes détruites par cet effet x 300."
+      },
+      "image": {
+        "id": 73507661
+      }
+    },
+    {
+      "id": 9995766,
+      "set_number": "ANPR-EN067",
+      "rarity": "common",
+      "name": {
+        "en": "Imperial Custom",
+        "fr": "Tradition Impériale"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Face-up Continuous Traps cannot be destroyed by battle or card effect, except \"Imperial Custom\". You can only control 1 \"Imperial Custom\".",
+        "fr": "Les Pièges Continus face recto (\"Tradition Impériale\" exclu) ne peuvent être détruits ni au combat ni par des effets de carte. Vous ne pouvez contrôler qu'1 \"Tradition Impériale\"."
+      },
+      "image": {
+        "id": 9995766
+      }
+    },
+    {
+      "id": 46480475,
+      "set_number": "ANPR-EN068",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Discord",
+        "fr": "Dissonance"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Neither player can Synchro Summon. Send this card to the Graveyard during your 3rd End Phase after activation.",
+        "fr": "Aucun joueur ne peut Invoquer par Synchronisation. Envoyez cette carte au Cimetière durant votre 3ème End Phase après son activation."
+      },
+      "image": {
+        "id": 46480475
+      }
+    },
+    {
+      "id": 72885174,
+      "set_number": "ANPR-EN069",
+      "rarity": "common",
+      "name": {
+        "en": "Slip of Fortune",
+        "fr": "Faux Pas Heureux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only when your opponent's monster declares an attack targeting a monster. Negate the attack and remove from play the attack target monster until the next Standby Phase.",
+        "fr": "Activable uniquement lorsque le monstre de votre adversaire déclare une attaque ciblant un monstre. Annulez l'attaque et retirez du jeu le monstre ciblé par l'attaque jusqu'à la prochaine Standby Phase."
+      },
+      "image": {
+        "id": 72885174
+      }
+    },
+    {
+      "id": 8279188,
+      "set_number": "ANPR-EN070",
+      "rarity": "common",
+      "name": {
+        "en": "Depth Amulet",
+        "fr": "Amulette des Abysses"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "When your opponent's monster declares an attack, you can discard 1 card to negate the attack. Destroy this card during your opponent's 3rd End Phase after activation.",
+        "fr": "Lorsque le monstre de votre adversaire déclare une attaque, vous pouvez défausser 1 carte pour annuler l'attaque. Détruisez cette carte durant la 3ème End Phase de votre adversaire après son activation."
+      },
+      "image": {
+        "id": 8279188
+      }
+    },
+    {
+      "id": 35268887,
+      "set_number": "ANPR-EN071",
+      "rarity": "common",
+      "name": {
+        "en": "Damage Translation",
+        "fr": "Transfert de Dommages"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Halve all effect damage you take this turn. During the End Phase this turn, Special Summon 1 \"Ghost Token\" (Fiend-Type/DARK/Level 1/ATK 0/DEF 0) in Defense Position for each time you took effect damage this turn.",
+        "fr": "Divisez par deux tous les dommages des effets que vous recevez ce tour. Durant la End Phase de ce tour, Invoquez Spécialement 1 \"Jeton Fantôme\" (Type Démon/TÉNÈBRES/Niveau 1/ATK 0/DEF 0) en Position de Défense chaque fois que vous recevez des dommages d'effets ce tour."
+      },
+      "image": {
+        "id": 35268887
+      }
+    },
+    {
+      "id": 71652522,
+      "set_number": "ANPR-EN072",
+      "rarity": "common",
+      "name": {
+        "en": "Battle Teleportation",
+        "fr": "Téléportation de Combat"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate if you control only 1 face-up Psychic-Type monster, and select that monster. It can attack your opponent directly this turn. At the end of the Battle Phase, give control of that monster to your opponent.",
+        "fr": "Activable uniquement si vous contrôlez 1 seul monstre de Type Psychique, et sélectionnez ce monstre. Il peut attaquer votre adversaire directement ce tour. À la fin de la Battle Phase, donnez le contrôle de ce monstre à votre adversaire."
+      },
+      "image": {
+        "id": 71652522
+      }
+    },
+    {
+      "id": 8057630,
+      "set_number": "ANPR-EN073",
+      "rarity": "rare",
+      "name": {
+        "en": "Core Reinforcement",
+        "fr": "Renforcement de Noyau"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Select and Special Summon 1 \"Koa'ki Meiru\" monster from your Graveyard in Attack Position. When that monster is destroyed during your End Phase, the controller of this card takes damage equal to that monster's ATK. When this card is removed from the field, destroy that monster. When that monster is destroyed, destroy this card.",
+        "fr": "Sélectionnez et Invoquez Spécialement 1 monstre \"Koa'ki Meiru\" depuis votre Cimetière en Position d'Attaque. Lorsque ce monstre est détruit durant votre End Phase, le contrôleur de cette carte reçoit des dommages égaux à l'ATK de ce monstre. Lorsque cette carte est retirée du Terrain, détruisez ce monstre. Lorsque ce monstre est détruit, détruisez cette carte."
+      },
+      "image": {
+        "id": 8057630
+      }
+    },
+    {
+      "id": 34545235,
+      "set_number": "ANPR-EN074",
+      "rarity": "common",
+      "name": {
+        "en": "Iron Core Luster",
+        "fr": "Explosion du Noyau d'Énergie"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "Reveal 1 \"Iron Core of Koa'ki Meiru\" in your hand. Negate the activation of your opponent's Spell or Trap Card, and destroy it.",
+        "fr": "Révélez 1 \"Noyau d'Énergie Koa'ki Meiru\" dans votre main. Annulez l'activation d'une Carte Magie ou Piège de votre adversaire, et détruisez-la."
+      },
+      "image": {
+        "id": 34545235
+      }
+    },
+    {
+      "id": 60530944,
+      "set_number": "ANPR-EN075",
+      "rarity": "common",
+      "name": {
+        "en": "Battle of the Elements",
+        "fr": "Conflit des Éléments."
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate only while all monsters on the field are face-up. Both players send monsters they control to the Graveyard so that they each control only 1 Attribute.",
+        "fr": "Activable uniquement lorsque tous les monstres sur le Terrain sont face recto. Les deux joueurs envoient les monstres qu'ils contrôlent au Cimetière jusqu'à ce qu'ils ne contrôlent plus qu'1 seul Attribut."
+      },
+      "image": {
+        "id": 60530944
+      }
+    },
+    {
+      "id": 7935043,
+      "set_number": "ANPR-EN076",
+      "rarity": "common",
+      "name": {
+        "en": "Aegis of the Ocean Dragon Lord",
+        "fr": "Égide du Seigneur Dragon des Océans"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Until the End Phase, face-up Level 3 or lower WATER monsters you control cannot be destroyed by battle or by card effects.",
+        "fr": "Jusqu'à la End Phase, les monstres EAU de max. Niveau 3 face recto que vous contrôlez ne peuvent être détruits ni au combat ni par des effets de carte."
+      },
+      "image": {
+        "id": 7935043
+      }
+    },
+    {
+      "id": 33323657,
+      "set_number": "ANPR-EN077",
+      "rarity": "common",
+      "name": {
+        "en": "Psychic Soul",
+        "fr": "Âme Psychique"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 Psychic-Type monster you control. Gain Life Points equal to the Level of the Tributed monster x 300.",
+        "fr": "Sacrifiez 1 monstre de Type Psychique que vous contrôlez. Gagnez des Life Points équivalents au Niveau des monstres Sacrifiés x 300."
+      },
+      "image": {
+        "id": 33323657
+      }
+    },
+    {
+      "id": 60718396,
+      "set_number": "ANPR-EN078",
+      "rarity": "common",
+      "name": {
+        "en": "Flamvell Counter",
+        "fr": "Riposte de la Cloche de Feu"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a Spell/Trap Card is activated: Banish 1 FIRE monster with 200 DEF from your Graveyard; negate the activation, and if you do, destroy it.",
+        "fr": "Lorsqu'une Carte Magie/Piège est activée : bannissez 1 monstre FEU avec 200 DEF depuis votre Cimetière ; annulez l'activation, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 60718396
+      }
+    },
+    {
+      "id": 6112401,
+      "set_number": "ANPR-EN079",
+      "rarity": "common",
+      "name": {
+        "en": "At One With the Sword",
+        "fr": "Union avec l'Épée"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Activate while the only monster you control is 1 face-up \"X-Saber\" monster. Equip this card to that monster. It gains 800 ATK. If it destroys your opponent's monster by battle, draw 1 card.",
+        "fr": "Activable uniquement lorsque le seul monstre que vous contrôlez est 1 monstre \"Sabre X\" face recto. Équipez cette carte à ce monstre. Il gagne 800 points d'ATK. Si celui-ci détruit un monstre de l'adversaire au combat, piochez 1 carte."
+      },
+      "image": {
+        "id": 6112401
+      }
+    },
+    {
+      "id": 32207100,
+      "set_number": "ANPR-EN080",
+      "rarity": "short_print",
+      "name": {
+        "en": "A Major Upset",
+        "fr": "Grosse Colère"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 face-up Attack Position Level 2 or lower monster you control; return all Level 7 or higher Special Summoned monsters to the hand.",
+        "fr": "Sacrifiez 1 monstre en Position d'Attaque face recto de max. Niveau 2 que vous contrôlez ; renvoyez tous les monstres Invoqués Spécialement de min. Niveau 7 à la main."
+      },
+      "image": {
+        "id": 32207100
+      }
+    },
+    {
+      "id": 78422252,
+      "set_number": "ANPR-EN081",
+      "rarity": "rare",
+      "name": {
+        "en": "XX-Saber Fulhelmknight",
+        "fr": "Chevalier à l'Épée Serpent, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1300,
+      "def": 1000,
+      "text": {
+        "en": "When an opponent's monster declares an attack: You can target the attacking monster; negate that attack. This effect can only be used once while this card is face-up on the field. If this card destroys an opponent's Defense Position monster by battle: You can target 1 Level 4 or lower \"X-Saber\" monster in your Graveyard; Special Summon it.",
+        "fr": "Lorsqu'un monstre de votre adversaire déclare une attaque : vous pouvez cibler le monstre attaquant ; annulez l'attaque. Cet effet ne peut être utilisé qu'une fois tant que cette carte est face recto sur le Terrain. Si cette carte détruit un monstre de votre adversaire en Position de Défense au combat : vous pouvez cibler 1 monstre \"Sabre X\" de max. Niveau 4 dans votre Cimetière ; Invoquez-le Spécialement."
+      },
+      "image": {
+        "id": 78422252
+      }
+    },
+    {
+      "id": 5817857,
+      "set_number": "ANPR-EN082",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Koa'ki Meiru Ghoulungulate",
+        "fr": "Maître des Goules Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 5,
+      "atk": 2500,
+      "def": 1700,
+      "text": {
+        "en": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Zombie-Type monster in your hand. If a \"Koa'ki Meiru\" monster you control would be destroyed by battle or by a card effect, you can remove from play 1 \"Koa'ki Meiru\" monster in your Graveyard instead.",
+        "fr": "Durant chacune de vos End Phases, détruisez cette carte sauf si vous envoyez 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au Cimetière ou révélez 1 monstre de Type Zombie dans votre main. Si un monstre \"Koa'ki Meiru\" que vous contrôlez doit être détruit au combat ou par l'effet d'une carte, vous pouvez retirer du jeu 1 monstre \"Koa'ki Meiru\" de votre Cimetière à la place."
+      },
+      "image": {
+        "id": 5817857
+      }
+    },
+    {
+      "id": 41201555,
+      "set_number": "ANPR-EN083",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Koa'ki Meiru Gravirose",
+        "fr": "Gravirose Koa'ki Meiru"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "plant",
+      "level": 4,
+      "atk": 1900,
+      "def": 1300,
+      "text": {
+        "en": "During each of your End Phases, destroy this card unless you send 1 \"Iron Core of Koa'ki Meiru\" from your hand to the Graveyard or reveal 1 Plant-Type monster in you hand. During each of your Standby Phases, you can send 1 Level 3 or lower monster from your Deck to your Graveyard.",
+        "fr": "Durant chacune de vos End Phases, détruisez cette carte sauf si vous envoyez 1 \"Noyau d'Énergie Koa'ki Meiru\" depuis votre main au Cimetière ou révélez 1 monstre de Type Plante dans votre main. Durant chacune de vos Standby Phases, vous pouvez envoyer 1 monstre de Niveau 3 ou moins depuis votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 41201555
+      }
+    },
+    {
+      "id": 77600660,
+      "set_number": "ANPR-EN084",
+      "rarity": "rare",
+      "name": {
+        "en": "Psychic Emperor",
+        "fr": "Empereur Psychique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "psychic",
+      "level": 6,
+      "atk": 2400,
+      "def": 1000,
+      "text": {
+        "en": "When this card is Normal or Special Summoned, gain 500 Life Points for each Psychic-Type monster in your Graveyard.",
+        "fr": "Lorsque cette carte est Invoqué Normalement ou Spécialement, gagnez 500 Life Points pour chaque monstre de Type Psychique dans votre Cimetière."
+      },
+      "image": {
+        "id": 77600660
+      }
+    },
+    {
+      "id": 4694209,
+      "set_number": "ANPR-EN085",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Card Guard",
+        "fr": "Garde des Cartes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 500,
+      "text": {
+        "en": "If this card is Normal or Special Summoned: Place 1 Guard Counter on it. This card gains 300 ATK for each Guard Counter on it. Once per turn: You can target 1 other face-up card you control; remove 1 Guard Counter from this card, and if you do, place 1 Guard Counter on that target (if that card would ever be destroyed, remove 1 Guard Counter from it instead).",
+        "fr": "Si cette carte est Invoquée Normalement ou Spécialement : placez 1 Compteur Garde sur elle. Cette carte gagne 300 ATK pour chaque Compteur Garde sur elle. Une fois par tour : vous pouvez cibler 1 autre carte face recto que vous contrôlez ; retirez 1 Compteur Garde de cette carte, et si vous le faites, placez 1 Compteur Garde sur la cible (si jamais la carte va être détruite, retirez-lui 1 Compteur Garde à la place)."
+      },
+      "image": {
+        "id": 4694209
+      }
+    },
+    {
+      "id": 40189917,
+      "set_number": "ANPR-EN086",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Flamvell Commando",
+        "fr": "Commando de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2200,
+      "def": 200,
+      "text": {
+        "en": "This card cannot be Special Summoned. This card can only be Normal Summoned by Tributing 1 \"Flamvell\" monster you control. Once per turn, you can remove from play 1 monster in your Graveyard with 200 DEF to inflict damage to your opponent equal to that monster's ATK.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Cette carte ne peut être Invoquée Normalement qu'en Sacrifiant 1 monstre \"Cloche de Feu\" que vous contrôlez. Une fois par tour, vous pouvez retirer du jeu 1 monstre dans votre Cimetière avec 200 points de DEF pour infliger des dommages à votre adversaire égaux à l'ATK de ce monstre."
+      },
+      "image": {
+        "id": 40189917
+      }
+    },
+    {
+      "id": 77584012,
+      "set_number": "ANPR-EN087",
+      "rarity": "rare",
+      "name": {
+        "en": "Pseudo Space",
+        "fr": "Pseudo Espace"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "Once per turn: You can banish 1 Field Spell Card from your Graveyard; until the End Phase, this card's name becomes that card's original name, and replace this effect with that card's original effects.",
+        "fr": "Une fois par tour : vous pouvez bannir 1 Carte Magie de Terrain depuis votre Cimetière ; jusqu'à la End Phase, le nom de cette carte devient le nom d'origine de la carte, et remplacez cet effet avec les effets d'origine de la carte."
+      },
+      "image": {
+        "id": 77584012
+      }
+    },
+    {
+      "id": 3972721,
+      "set_number": "ANPR-EN088",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Greed Grado",
+        "fr": "Fréquence d'Avidité"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Activate only if you destroyed a face-up Synchro Monster controlled by your opponent this turn, either by battle or by a card effect. Draw 2 cards.",
+        "fr": "Activable uniquement si vous détruisez un Monstre Synchro face recto contrôlé par votre adversaire ce tour, au combat ou par l'effet d'une carte. Piochez 2 cartes."
+      },
+      "image": {
+        "id": 3972721
+      }
+    },
+    {
+      "id": 39967326,
+      "set_number": "ANPR-EN089",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Revival of the Immortals",
+        "fr": "Résurrection des Immortels"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 1 \"Earthbound Immortal\" monster in your Graveyard; Special Summon it, but it cannot declare an attack this turn, also your opponent takes no battle damage from attacks involving it.",
+        "fr": "Ciblez 1 monstre \"Esprit de la Terre Immortel\" dans votre Cimetière ; Invoquez-le Spécialement, mais il ne peut pas déclarer d'attaque ce tour, et aussi, votre adversaire ne reçoit aucun dommage de combat des attaques l'impliquant."
+      },
+      "image": {
+        "id": 39967326
+      }
+    },
+    {
+      "id": 6150044,
+      "set_number": "ANPR-EN090",
+      "rarity": "rare",
+      "name": {
+        "en": "Arcana Knight Joker",
+        "fr": "Alakan le Chevalier Harlequin"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        25652259,
+        90876561,
+        64788463
+      ],
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 9,
+      "atk": 3800,
+      "def": 2500,
+      "text": {
+        "en": "\"Queen's Knight\" + \"Jack's Knight\" + \"King's Knight\"\r\nA Fusion Summon of this card can only be done with the above materials. Once per turn, when a Spell/Trap Card, or monster effect, is activated that targets this face-up card on the field (Quick Effect): You can discard the same type of card (Monster, Spell, or Trap); negate the effect.",
+        "fr": "\"Chevalier de la Reine\" + \"Chevalier du Valet\" + \"Chevalier du Roi\"\nL'Invocation Fusion de cette carte ne peut être faite qu'avec les Matériels ci-dessus. Une fois par tour, lorsqu'une Carte Magie/Piège ou un effet de monstre qui cible cette carte face recto sur le Terrain est activé (Effet Rapide) : vous pouvez défausser le même type de carte (Monstre, Magie ou Piège) ; annulez l'effet."
+      },
+      "image": {
+        "id": 6150044
+      }
+    },
+    {
+      "id": 43378048,
+      "set_number": "ANPR-EN091",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Armityle the Chaos Phantasm",
+        "fr": "Armityle le Spectre du Chaos"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "materials": [
+        6007213,
+        32491822,
+        69890967
+      ],
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 12,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "\"Uria, Lord of Searing Flames\" + \"Hamon, Lord of Striking Thunder\" + \"Raviel, Lord of Phantasms\"\r\nMust first be Special Summoned (from your Extra Deck) by banishing the above cards you control. (You do not use \"Polymerization\".) Cannot be destroyed by battle. Gains 10,000 ATK during your turn only.",
+        "fr": "\"Uria, Seigneur des Flammes Aveuglantes\" + \"Hamon, Seigneur du Tonnerre Fracassant\" + \"Raviel, Empereur des Phantasmes\"\nDoit d'abord être Invoquée Spécialement (depuis votre Extra Deck) en bannissant les cartes ci-dessus que vous contrôlez. (N'utilisez pas \"Polymérisation\".) Non destructible au combat. Gagne 10 000 ATK durant votre tour uniquement."
+      },
+      "image": {
+        "id": 43378048
+      }
+    },
+    {
+      "id": 79473793,
+      "set_number": "ANPR-EN092",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "White Night Dragon",
+        "fr": "Dragon de la Nuit Blanche"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "During either player's turn, when a Spell/Trap Card that targets this card is activated: Negate the activation, and if you do, destroy it. When another face-up monster you control is targeted for an attack: You can send 1 Spell/Trap Card you control to the Graveyard; change the attack target to this card.",
+        "fr": "Durant le tour de chaque joueur, lorsqu'une Carte Magie/Piège qui cible cette carte est activée : annulez l'activation, et si vous le faites, détruisez-la. Lorsqu'un autre monstre face recto que vous contrôlez est ciblé par une attaque : vous pouvez envoyer 1 Carte Magie/Piège que vous contrôlez au Cimetière ; l'attaque cible désormais cette carte."
+      },
+      "image": {
+        "id": 79473793
+      }
+    },
+    {
+      "id": 42256406,
+      "set_number": "ANPR-EN093",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Card Blocker",
+        "fr": "Bloqueur de Cartes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 3,
+      "atk": 400,
+      "def": 400,
+      "text": {
+        "en": "When this card is Summoned: Change it to Defense Position. When a face-up monster you control is targeted for an attack: You can change the target to this card. When this card is targeted for an attack: You can choose a number from 1 to 3, then send that many cards from the top of your Deck to the Graveyard; this card gains 500 DEF for each card sent, until the End Phase.",
+        "fr": "Lorsque cette carte est Invoquée : changez-la en Position de Défense. Lorsqu'un monstre face recto que vous contrôlez est ciblé par une attaque : vous pouvez changer la cible à cette carte. Lorsque cette carte est ciblée par une attaque : vous pouvez choisir un nombre entre 1 et 3, puis envoyez ce nombre de cartes du dessus de votre Deck au Cimetière ; jusqu'à la End Phase, cette carte gagne 500 DEF pour chaque carte envoyée."
+      },
+      "image": {
+        "id": 42256406
+      }
+    },
+    {
+      "id": 14258627,
+      "set_number": "ANPR-EN094",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Gaia Plate the Earth Giant",
+        "fr": "Gaia, Géant de Terre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 8,
+      "atk": 2800,
+      "def": 1000,
+      "text": {
+        "en": "You can Special Summon this card by removing from play any 2 Rock-Type monsters in your Graveyard. During your Standby Phase, remove from play 1 Rock-Type monster in your Graveyard, or send this card to the Graveyard. Halve the ATK and DEF of any monster that battles with this card.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte en retirant du jeu 2 monstres de Type Rocher depuis votre Cimetière. Durant votre Standby Phase, retirez du jeu 1 monstre de Type Rocher dans votre Cimetière, ou envoyez cette carte au Cimetière. Divisez par deux l'ATK et la DEF de tous les monstres qui combattent cette carte."
+      },
+      "image": {
+        "id": 14258627
+      }
+    },
+    {
+      "id": 41753322,
+      "set_number": "ANPR-EN095",
+      "rarity": "rare",
+      "name": {
+        "en": "Sauropod Brachion",
+        "fr": "Brachios la Bête Lézard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "dinosaur",
+      "level": 8,
+      "atk": 1500,
+      "def": 3000,
+      "text": {
+        "en": "Cannot be Special Summoned from the Deck. You can Tribute Summon this card face-up by Tributing 1 Dinosaur-Type monster. Once per turn: You can change this card to face-down Defense Position. If this card is Flip Summoned: Change all other monsters on the field to face-down Defense Position. If this card is attacked, any battle damage your opponent takes from that battle is doubled.",
+        "fr": "Non Invocable Spécialement depuis le Deck. Vous pouvez Invoquer par Sacrifice face recto cette carte en Sacrifiant 1 monstre de Type Dinosaure. Une fois par tour : vous pouvez changer cette carte en Position de Défense face verso. Si cette carte est Invoquée par Flip : changez tous les autres monstres sur le Terrain en Position de Défense face verso. Si cette carte est attaquée, les dommages de combat reçus par votre adversaire de ce combat sont doublés."
+      },
+      "image": {
+        "id": 41753322
+      }
+    },
+    {
+      "id": 37955049,
+      "set_number": "ANPR-EN096",
+      "rarity": "rare",
+      "name": {
+        "en": "Gaap the Divine Soldier",
+        "fr": "Gaap, Maître de la Guerre"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 6,
+      "atk": 2200,
+      "def": 2000,
+      "text": {
+        "en": "All monsters are changed to Attack Position, also their battle positions cannot be changed. (Flip Effects are not activated.) Once per turn: You can reveal any number of Fiend monsters in your hand; this card gains 300 ATK for each, until the end of this turn.",
+        "fr": "Tous les monstres sont changés en Position d'Attaque, et aussi, leur position de combat ne peut pas être changée. (Les Effets Flip ne sont pas activés.) Une fois par tour : vous pouvez révéler un nombre de votre choix de monstres Démon dans votre main ; jusqu'à la fin de ce tour, cette carte gagne 300 ATK pour chacun d'eux."
+      },
+      "image": {
+        "id": 37955049
+      }
+    },
+    {
+      "id": 19028307,
+      "set_number": "ANPR-EN097",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Beast Machine King Barbaros Ür",
+        "fr": "Ür Barbarosaure, Bête Mécanique"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 8,
+      "atk": 3800,
+      "def": 1200,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by banishing 1 Machine-Type monster and 1 Beast-Warrior-Type monster from your hand, field, and/or Graveyard. If this card attacks or is attacked, your opponent takes no battle damage.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en bannissant 1 monstre de Type Machine et 1 monstre de Type Bête-Guerrier depuis votre main, Terrain et/ou Cimetière. Si cette carte attaque ou est attaquée, votre adversaire ne reçoit aucun dommage de combat."
+      },
+      "image": {
+        "id": 19028307
+      }
+    },
+    {
+      "id": 52512994,
+      "set_number": "ANPR-EN098",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Kasha",
+        "fr": "Chariot de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "zombie",
+      "level": 8,
+      "atk": -1,
+      "def": 1000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by controlling 2 or more Zombie monsters. If this card is Special Summoned: Shuffle as many other monsters on the field as possible into the Deck, and if you do, this card's ATK becomes 1000 x the number of face-up monsters shuffled into the Deck this way, whose original Type was Zombie.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en contrôlant min. 2 monstres Zombie. Si cette carte est Invoquée Spécialement : mélangez autant d'autres monstres sur le Terrain que possible dans le Deck, et si vous le faites, l'ATK de cette carte devient 1000 x le nombre de monstres face recto mélangés dans le Deck de cette façon, dont le Type d'origine était Zombie."
+      },
+      "image": {
+        "id": 52512994
+      }
+    },
+    {
+      "id": 16304628,
+      "set_number": "ANPR-EN099",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Elemental HERO Gaia",
+        "fr": "Gaia, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 6,
+      "atk": 2200,
+      "def": 2600,
+      "text": {
+        "en": "1 \"Elemental HERO\" monster + 1 EARTH monster\nMust be Fusion Summoned and cannot be Special Summoned by other ways. When this card is Fusion Summoned: Target 1 face-up monster your opponent controls; until the End Phase, its ATK is halved and this card gains the same amount of ATK.",
+        "fr": "1 \"HÉROS Élémentaire\" + 1 monstre TERRE\nUniquement Invocable par Fusion et non Invocable Spécialement autrement. Lorsque cette carte est Invoquée par Fusion : ciblez 1 monstre face recto contrôlé par votre adversaire ; jusqu'à la End Phase, son ATK est divisée par deux et cette carte gagne ce montant d'ATK."
+      },
+      "image": {
+        "id": 16304628
+      }
+    }
+  ]
+}

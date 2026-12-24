@@ -312,7 +312,19 @@ public final class SealedBoosters {
             new Bundled("ygocraft:j706_special", "Shonen Jump Vol. 7, Issue 6 promotional card"),
             new Bundled("ygocraft:yg03_special", "Yu-Gi-Oh! GX Volume 3 promotional card"),
             new Bundled("ygocraft:5ds2_special", "Starter Deck: Yu-Gi-Oh! 5D's 2009"),
-            new Bundled("ygocraft:dtp2_special", "Duel Terminal - Preview Wave 2"));
+            new Bundled("ygocraft:dtp2_special", "Duel Terminal - Preview Wave 2"),
+            new Bundled("ygocraft:anprsp_special", "Ancient Prophecy Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ct6a_special", "Collectible Tins 2009 Wave 1"),
+            new Bundled("ygocraft:anpr_classic", "Ancient Prophecy"),
+            new Bundled("ygocraft:j709_special", "Shonen Jump Vol. 7, Issue 9 promotional card"),
+            new Bundled("ygocraft:sdws_special", "Warriors' Strike Structure Deck"),
+            new Bundled("ygocraft:ddy1_special", "Duel Disk - Yusei Version"),
+            new Bundled("ygocraft:j711_special", "Shonen Jump Vol. 7, Issue 11 promotional card"),
+            new Bundled("ygocraft:sovrsp_special", "Stardust Overdrive Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ct6b_special", "Collectible Tins 2009 Wave 2"),
+            new Bundled("ygocraft:ha01_special", "Hidden Arsenal"),
+            new Bundled("ygocraft:sovr_classic", "Stardust Overdrive"),
+            new Bundled("ygocraft:tf04_special", "Yu-Gi-Oh! 5D's Tag Force 4 promotional cards"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

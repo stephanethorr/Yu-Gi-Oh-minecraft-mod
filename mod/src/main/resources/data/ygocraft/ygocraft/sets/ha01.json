@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "HA01",
+  "name": {
+    "en": "Hidden Arsenal"
+  },
+  "release_date": "2009-11-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 30,
+  "cards": "ygocraft:cards/ha01.json",
+  "boosters": [
+    "ygocraft:ha01_special"
+  ],
+  "cover_card": 60161788
+}

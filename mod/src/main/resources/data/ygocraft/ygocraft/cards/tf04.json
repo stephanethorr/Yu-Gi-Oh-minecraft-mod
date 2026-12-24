@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "set": "TF04",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 16751086,
+      "set_number": "TF04-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Warm Worm",
+        "fr": "Ver de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "insect",
+      "level": 3,
+      "atk": 600,
+      "def": 1400,
+      "text": {
+        "en": "If this card is destroyed, send the top 3 cards of your opponent's Deck to the Graveyard.",
+        "fr": "Si cette carte est détruite, envoyez les 3 cartes du dessus du Deck de votre adversaire au Cimetière."
+      },
+      "image": {
+        "id": 16751086
+      }
+    },
+    {
+      "id": 43140791,
+      "set_number": "TF04-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Worm Bait",
+        "fr": "Ver d'Appât"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control an Insect monster: Special Summon 2 \"Worm Tokens\" (Insect/EARTH/Level 1/ATK 0/DEF 0). You cannot Normal or Special Summon any Level 3 or 4 monsters the turn you activate this card.",
+        "fr": "Si vous contrôlez un monstre Insecte : Invoquez Spécialement 2 \"Ver - Jeton\" (Insecte/TERRE/Niveau 1/ATK 0/DEF 0). Vous ne pouvez Invoquer ni Normalement ni Spécialement de monstres de Niveau 3 ou 4 le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 43140791
+      }
+    },
+    {
+      "id": 79544790,
+      "set_number": "TF04-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Regretful Rebirth",
+        "fr": "Résurrection Malheureuse"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When a monster you control is destroyed by battle and sent to the Graveyard: Target that monster; Special Summon it in face-up Defense Position, but it is destroyed during your End Phase.",
+        "fr": "Lorsqu'un monstre que vous contrôlez est détruit au combat et envoyé au Cimetière : ciblez le monstre ; Invoquez-le Spécialement en Position de Défense face recto, mais durant votre End Phase, il est détruit."
+      },
+      "image": {
+        "id": 79544790
+      }
+    }
+  ]
+}

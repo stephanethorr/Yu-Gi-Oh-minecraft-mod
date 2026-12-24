@@ -41,5 +41,7 @@ public final class BuiltinCardScripts implements CardScriptProvider {
         com.ygocraft.cards.special.SpecialScripts.registerAll(registry);
         com.ygocraft.cards.crms.CrmsScripts.registerAll(registry);
         com.ygocraft.cards.rgbt.RgbtScripts.registerAll(registry);
+        com.ygocraft.cards.anpr.AnprScripts.registerAll(registry);
+        com.ygocraft.cards.sovr.SovrScripts.registerAll(registry);
     }
 }

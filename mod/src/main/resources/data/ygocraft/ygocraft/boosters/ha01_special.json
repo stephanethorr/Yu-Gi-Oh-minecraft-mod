@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Hidden Arsenal"
+  },
+  "category": "special",
+  "price": 80,
+  "sets": [
+    "HA01"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 5,
+      "weights": {
+        "super_rare": 6,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 60161788,
+  "image_url": "https://images.ygoprodeck.com/images/sets/HA01.jpg"
+}

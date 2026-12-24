@@ -1,1 +1,237 @@
 # Cartes importées pas encore scriptées (travail à plusieurs) : tolérées par les tests. Vider à la fin.
+42024143 XX-Saber Gardestrike
+25862681 Ancient Fairy Dragon
+47432275 Kuribon
+73837870 Sunny Pixie
+10321588 Sunlight Unicorn
+46710683 Blackwing - Mistral the Silver Shield
+72714392 Blackwing - Vayu the Emblem of Honor
+9109991 Blackwing - Fane the Steel Chain
+45593005 Morphtronic Magnen Bar
+72992744 Jester Lord
+8487449 Jester Confit
+34471458 Fortune Lady Light
+71870152 Fortune Lady Fire
+7264861 Infernity Beast
+34659866 Darksea Rescue
+70054514 Darksea Float
+6142213 Turbo Rocket
+33537328 Earthbound Immortal Cusillu
+69931927 Earthbound Immortal Chacu Challhua
+6320631 Koa'ki Meiru Boulder
+32314730 Koa'ki Meiru Crusader
+68809475 Koa'ki Meiru Speeder
+95204084 Koa'ki Meiru Tornado
+31692182 Koa'ki Meiru Hydro Barrier
+68087897 Scary Moth
+94081496 Shiny Black "C"
+20470500 Armed Sea Hunter
+67964209 Divine Dragon Aquabizarre
+93369354 Fishborg Blaster
+20358953 Shark Cruiser
+62742651 Armored Axon Kicker
+98147766 Genetic Woman
+25531465 Magicat
+51020079 Cyborg Doctor
+98024118 White Potan
+24419823 Minefieldriller
+51808422 XX-Saber Faultroll
+87292536 XX-Saber Ragigura
+23297235 Flamvell Firedog
+50781944 Ancient Crimson Ape
+86170989 Falchion Beta
+13574687 Turbo Cannon
+59969392 Archfiend Zombie-Skull
+25958491 Ancient Sacred Wyvern
+52352005 XX-Saber Gottoms
+98847704 Release Restraint Wave
+25231813 Silver Wing
+51630558 Advance Draw
+87624166 Ancient Forest
+24019261 Emergency Assistance
+50418970 Spirit Burner
+87902575 Future Visions
+13997673 Core Compression
+59385322 Core Blaster
+86780027 Solidarity
+12174035 Hydro Pressure Cannon
+49669730 Water Hazard
+85668449 Brain Research Lab
+11052544 Saber Slash
+48447192 Sword of Sparkles
+74845897 Rekindling
+11830996 Ancient Leaf
+47325505 Fossil Dig
+73729209 Skill Successor
+10118318 Reinforce Truth
+46502013 Pixie Ring
+73507661 Fairy Wind
+9995766 Imperial Custom
+46480475 Discord
+72885174 Slip of Fortune
+8279188 Depth Amulet
+35268887 Damage Translation
+71652522 Battle Teleportation
+8057630 Core Reinforcement
+34545235 Iron Core Luster
+60530944 Battle of the Elements
+7935043 Aegis of the Ocean Dragon Lord
+33323657 Psychic Soul
+60718396 Flamvell Counter
+6112401 At One With the Sword
+32207100 A Major Upset
+78422252 XX-Saber Fulhelmknight
+5817857 Koa'ki Meiru Ghoulungulate
+41201555 Koa'ki Meiru Gravirose
+77600660 Psychic Emperor
+4694209 Card Guard
+40189917 Flamvell Commando
+77584012 Pseudo Space
+3972721 Greed Grado
+39967326 Revival of the Immortals
+6150044 Arcana Knight Joker
+43378048 Armityle the Chaos Phantasm
+79473793 White Night Dragon
+42256406 Card Blocker
+14258627 Gaia Plate the Earth Giant
+41753322 Sauropod Brachion
+37955049 Gaap the Divine Soldier
+19028307 Beast Machine King Barbaros Ür
+52512994 Kasha
+16304628 Elemental HERO Gaia
+98777036 Tragoedia
+69488544 Phoenix Gearfried
+96872283 Evocator Chevalier
+32271987 Featherizer
+68366996 Gemini Soldier
+95750695 Supervise
+52105192 Hidden Armory
+54343893 Vice Dragon
+60417395 Darkness Neosphere
+39037517 Koa'ki Meiru Beetle
+7841112 Majestic Star Dragon
+41181774 Earthbound Immortal Wiraqocha Rasca
+60161788 Blizzed, Defender of the Ice Barrier
+96565487 Blizzard Warrior
+23950192 Cryomancer of the Ice Barrier
+69448290 Mist Valley Thunderbird
+95443805 Mist Valley Shaman
+22837504 Mist Valley Soldier
+68226653 Flamvell Dragnov
+95621257 Flamvell Magician
+53100061 X-Saber Axel
+26993374 X-Saber Uruz
+53388413 Commander Gottoms, Swordmaster
+25771826 Ally of Justice Garadholg
+52265835 Ally of Justice Rudra
+88650530 Worm Apocalypse
+15658249 Worm Barses
+51043243 Worm Cartaros
+88438982 Worm Dimikles
+14936691 Worm Erokin
+50321796 Brionac, Dragon of the Ice Barrier
+27315304 Mist Wurm
+53714009 Flamvell Uruquizas
+52098461 Wrath of Neos
+89086566 Detonate
+15471265 Berserker Crush
+52875873 Evolution Burst
+21159309 Majestic Dragon
+68543408 Stardust Xiaolong
+94538053 Max Warrior
+20932152 Quickdraw Synchron
+57421866 Level Eater
+93816465 Zero Gardna
+20210570 Regulus
+56209279 Infernity Necromancer
+82693917 Fortune Lady Wind
+29088922 Fortune Lady Water
+55586621 Fortune Lady Dark
+82971335 Fortune Lady Earth
+28966434 Solitaire Magician
+54360049 Catoblepas and the Witch of Fate
+81759748 Dark Spider
+17243896 Ground Spider
+54248491 Relinquished Spider
+80637190 Spyder Spider
+17021204 Mother Spider
+43426903 Reptilianne Gorgon
+89810518 Reptilianne Medusa
+16909657 Reptilianne Scylla
+42303365 Reptilianne Viper
+79798060 Earthbound Immortal Ccarayhua
+15187079 Earthbound Immortal Uru
+74576482 Koa'ki Meiru Sea Panther
+10060427 Koa'ki Meiru Rooklord
+47459126 Tuned Magician
+73853830 Crusader of Endymion
+9848939 Woodland Archer
+46237548 Knight of the Red Lotus
+72631243 Energy Bravery
+9126351 Swap Frog
+35514096 Lord British Space Fighter
+71519605 Oshaleon
+8903700 Djinn Releaser of Rituals
+34358408 Djinn Presider of Rituals
+61757117 Divine Grace - Northwemko
+33236860 Blackwing - Silverwind the Ascendant
+60634565 Reptilianne Hydra
+96029574 Black Brutdrago
+33413279 Explosive Magician
+69408987 Spider Web
+96907086 Earthbound Whirlwind
+32391631 Savage Colosseum
+68786330 Attack Pheromones
+95784434 Molting Escape
+21179143 Reptilianne Spawn
+68663748 Fortune's Future
+94068856 Time Passage
+20457551 Iron Core Armor
+57441100 Herculean Power
+33846209 Gemini Spark
+60234913 Ritual of Grace
+96729612 Preparation of Rites
+22123627 Moray of Greed
+69112325 Spiritual Forest
+95507060 Raging Mad Plants
+22991179 Insect Neglect
+68396778 Faustian Bargain
+94484482 Slip Summon
+21879581 Synchro Barrier
+57274196 Enlightenment
+94662235 Bending Destiny
+20057949 Inherited Fortune
+56051648 Spider Egg
+83546647 Wolf in Sheep's Clothing
+29934351 Earthbound Wave
+56339050 Roar of the Earthbound Immortal
+82324105 Limit Impulse
+18712704 Infernity Force
+55117418 Nega-Ton Corepanel
+81601517 Gemini Counter
+18096222 Gemini Booster
+54094821 Ritual Buster
+81489939 Stygian Dirge
+17874674 Seal of Wickedness
+43262273 Appointer of the Red Lotus
+65026212 Koa'ki Meiru Maximus
+2420921 Shire, Lightsworn Spirit
+38815069 Rinyan, Lightsworn Rogue
+65303664 Yellow Baboon, Archer of the Forest
+91798373 Gemini Scorpion
+37792478 Metabo-Shark
+64187086 Earthbound Immortal Revival
+90576781 Reptilianne Poison
+27970830 Gateway of the Six
+82878489 Shine Palace
+11366199 Dark Simorgh
+75162696 Victoria
+14462257 Ice Queen
+65422840 Shutendoji
+59509952 Archlord Kristya
+34022290 Guardian Eatos
+97811903 Clear Vice Dragon
+33900648 Clear World
+16751086 Warm Worm
+43140791 Worm Bait
+79544790 Regretful Rebirth

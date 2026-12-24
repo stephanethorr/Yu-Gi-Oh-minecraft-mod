@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "DDY1",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 54343893,
+      "set_number": "DDY1-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Vice Dragon",
+        "fr": "Dragon Cruel"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 5,
+      "atk": 2000,
+      "def": 2400,
+      "text": {
+        "en": "If your opponent controls a monster and you control no monsters, you can Special Summon this card (from your hand), but its original ATK and DEF become halved.",
+        "fr": "Si votre adversaire contrôle un monstre et que vous n'en contrôlez aucun, vous pouvez Invoquer Spécialement cette carte (depuis votre main), mais son ATK/DEF d'origine seront divisées par deux."
+      },
+      "image": {
+        "id": 54343893
+      }
+    }
+  ]
+}

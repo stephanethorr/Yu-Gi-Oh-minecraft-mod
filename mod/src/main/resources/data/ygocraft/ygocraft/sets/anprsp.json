@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "ANPRSP",
+  "name": {
+    "en": "Ancient Prophecy Sneak Peek Participation Card"
+  },
+  "release_date": "2009-08-15",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/anprsp.json",
+  "boosters": [
+    "ygocraft:anprsp_special"
+  ],
+  "cover_card": 42024143
+}

@@ -1,0 +1,721 @@
+{
+  "format": 1,
+  "set": "HA01",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-24",
+  "cards": [
+    {
+      "id": 60161788,
+      "set_number": "HA01-EN001",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Blizzed, Defender of the Ice Barrier",
+        "fr": "Blizz, Défenseur de la Barrière de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 1,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, draw 1 card.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : piochez 1 carte."
+      },
+      "image": {
+        "id": 60161788
+      }
+    },
+    {
+      "id": 96565487,
+      "set_number": "HA01-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Blizzard Warrior",
+        "fr": "Guerrier du Blizzard"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "warrior",
+      "level": 3,
+      "atk": 1400,
+      "def": 400,
+      "text": {
+        "en": "If this card destroys an opponent's monster by battle, look at the top card of their Deck, then return that card to either the top or the bottom of their Deck.",
+        "fr": "Si cette carte détruit un monstre de l'adversaire au combat : regardez la carte du dessus de son Deck et placez-la au-dessus ou au-dessous du Deck."
+      },
+      "image": {
+        "id": 96565487
+      }
+    },
+    {
+      "id": 23950192,
+      "set_number": "HA01-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Cryomancer of the Ice Barrier",
+        "fr": "Sorcier de la Barrière de Glace"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WATER",
+      "race": "aqua",
+      "level": 2,
+      "atk": 1300,
+      "def": 0,
+      "text": {
+        "en": "While you control another \"Ice Barrier\" monster, Level 4 or higher monsters cannot declare an attack.",
+        "fr": "Tant que vous contrôlez un autre monstre \"Barrière de Glace\", les monstres de min. Niveau 4 ne peuvent pas déclarer d'attaque."
+      },
+      "image": {
+        "id": 23950192
+      }
+    },
+    {
+      "id": 69448290,
+      "set_number": "HA01-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mist Valley Thunderbird",
+        "fr": "Oiseau du Tonnerre de la Vallée de Brume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "thunder",
+      "level": 3,
+      "atk": 1100,
+      "def": 700,
+      "text": {
+        "en": "When this face-up card on the field returns to the hand, Special Summon it. This card cannot attack during the turn it was Special Summoned by this effect.",
+        "fr": "Si cette carte face recto sur le Terrain est renvoyée à la main : Invoquez-la Spécialement, mais elle ne peut pas attaquer ce tour."
+      },
+      "image": {
+        "id": 69448290
+      }
+    },
+    {
+      "id": 95443805,
+      "set_number": "HA01-EN005",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mist Valley Shaman",
+        "fr": "Shaman de la Vallée de Brume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 3,
+      "atk": 1200,
+      "def": 1200,
+      "text": {
+        "en": "Once per turn, you can return 1 other monster you control to the hand, to have this card gain 500 ATK until the End Phase.",
+        "fr": "Une fois par tour : vous pouvez renvoyer 1 autre monstre que vous contrôlez à la main ; jusqu'à la fin de ce tour, cette carte gagne 500 ATK."
+      },
+      "image": {
+        "id": 95443805
+      }
+    },
+    {
+      "id": 22837504,
+      "set_number": "HA01-EN006",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mist Valley Soldier",
+        "fr": "Guerrier de la Vallée de Brume"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "WIND",
+      "race": "winged_beast",
+      "level": 4,
+      "atk": 1700,
+      "def": 300,
+      "text": {
+        "en": "While you control this face-up card, any opponent's monster that battles this card, but is not destroyed by the battle, returns to its owner's hand at the end of the Damage Step.",
+        "fr": "À la fin de la Damage Step, si cette carte a combattu un monstre de l'adversaire qui n'a pas été détruit : renvoyez le monstre de l'adversaire à la main. Vous devez contrôler cette carte face recto pour activer et résoudre cet effet."
+      },
+      "image": {
+        "id": 22837504
+      }
+    },
+    {
+      "id": 68226653,
+      "set_number": "HA01-EN007",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flamvell Dragnov",
+        "fr": "Dragon de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 2,
+      "atk": 1100,
+      "def": 200,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard, inflict 500 damage to your opponent. You can remove from play this card in your Graveyard, along with 1 face-up FIRE monster you control, to add 1 \"Flamvell Dragnov\" from your Deck to your hand.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : infligez 500 points de dommages à votre adversaire. Vous pouvez bannir cette carte depuis votre Cimetière et 1 monstre FEU face recto que vous contrôlez ; ajoutez 1 \"Dragon de la Cloche de Feu\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 68226653
+      }
+    },
+    {
+      "id": 95621257,
+      "set_number": "HA01-EN008",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flamvell Magician",
+        "fr": "Magicien de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "spellcaster",
+      "level": 4,
+      "atk": 1400,
+      "def": 200,
+      "text": {
+        "en": "While you control an \"Ally of Justice\" monster(s), this card gains 400 ATK.",
+        "fr": "Gagne 400 ATK tant que vous contrôlez un monstre \"Allié de la Justice\"."
+      },
+      "image": {
+        "id": 95621257
+      }
+    },
+    {
+      "id": 21615956,
+      "set_number": "HA01-EN009",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Flamvell Guard",
+        "fr": "Sentinelle de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "FIRE",
+      "race": "dragon",
+      "level": 1,
+      "atk": 100,
+      "def": 2000,
+      "text": {
+        "en": "A Flamvell guardian who commands fire with his will. His magma-hot barrier protects his troops from intruders.",
+        "fr": "Un gardien qui contrôle le feu à volonté. Son bouclier de magma brûlant repousse les attaques de ses ennemis."
+      },
+      "image": {
+        "id": 21615956
+      }
+    },
+    {
+      "id": 53100061,
+      "set_number": "HA01-EN010",
+      "rarity": "super_rare",
+      "name": {
+        "en": "X-Saber Axel",
+        "fr": "Axel, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 1,
+      "atk": 400,
+      "def": 100,
+      "text": {
+        "en": "While you control this face-up card, when a \"Saber\" monster is destroyed by battle and sent to the Graveyard, draw 1 card.",
+        "fr": "Tant que vous contrôlez cette carte face recto, lorsqu'un monstre \"Sabre\" est détruit au combat puis envoyé au Cimetière, piochez 1 carte."
+      },
+      "image": {
+        "id": 53100061
+      }
+    },
+    {
+      "id": 90508760,
+      "set_number": "HA01-EN011",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "X-Saber Airbellum",
+        "fr": "Airbel, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "tuner"
+      ],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 1600,
+      "def": 200,
+      "text": {
+        "en": "If this card inflicts battle damage to your opponent by a direct attack: Discard 1 random card from your opponent's hand.",
+        "fr": "Si cette carte inflige des dommages de combat à votre adversaire par une attaque directe : défaussez 1 carte au hasard à votre adversaire."
+      },
+      "image": {
+        "id": 90508760
+      }
+    },
+    {
+      "id": 26993374,
+      "set_number": "HA01-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "X-Saber Uruz",
+        "fr": "Wolf, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "When this card destroys an opponent's monster by battle and sends it to the Graveyard, you can Tribute this card to return the destroyed card to the top of its owner's Deck.",
+        "fr": "Lorsque cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière, vous pouvez Sacrifier cette carte pour renvoyer la carte détruite en haut du Deck de son propriétaire."
+      },
+      "image": {
+        "id": 26993374
+      }
+    },
+    {
+      "id": 53388413,
+      "set_number": "HA01-EN013",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Commander Gottoms, Swordmaster",
+        "fr": "Commandant Gottoms, Maître de l'Épée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast_warrior",
+      "level": 6,
+      "atk": 2100,
+      "def": 1600,
+      "text": {
+        "en": "All face-up \"Saber\" monsters you control gain 400 ATK.",
+        "fr": "Tous les monstres \"Sabre\" face recto que vous contrôlez gagnent 400 points d'ATK."
+      },
+      "image": {
+        "id": 53388413
+      }
+    },
+    {
+      "id": 89386122,
+      "set_number": "HA01-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ally of Justice Clausolas",
+        "fr": "Claíomh Solais, Allié de la Justice"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 6,
+      "atk": 2300,
+      "def": 1200,
+      "text": {
+        "en": "A mighty monster in Mist Valley, and the ultimate weapon designed from Claiomh Solais. Its surprise attacks from above baffle invaders.",
+        "fr": "L'arme ultime conçue d'après Claíomh Solais, le légendaire monstre de la Vallée des Brumes. Ses attaques aériennes surprises affolent les envahisseurs."
+      },
+      "image": {
+        "id": 89386122
+      }
+    },
+    {
+      "id": 25771826,
+      "set_number": "HA01-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ally of Justice Garadholg",
+        "fr": "Garadholg, Allié de la Justice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 4,
+      "atk": 1600,
+      "def": 400,
+      "text": {
+        "en": "If this card battles a LIGHT monster, it gains 200 ATK during the Damage Step only.",
+        "fr": "Si cette carte combat un monstre LUMIÈRE, elle gagne 200 ATK durant la Damage Step uniquement."
+      },
+      "image": {
+        "id": 25771826
+      }
+    },
+    {
+      "id": 52265835,
+      "set_number": "HA01-EN016",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ally of Justice Rudra",
+        "fr": "Rudra, Allié de la Justice"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 5,
+      "atk": 1900,
+      "def": 1200,
+      "text": {
+        "en": "If this card battles a LIGHT monster, it gains 700 ATK during the Damage Step only.",
+        "fr": "Si cette carte combat un monstre LUMIÈRE, elle gagne 700 ATK durant la Damage Step uniquement."
+      },
+      "image": {
+        "id": 52265835
+      }
+    },
+    {
+      "id": 88650530,
+      "set_number": "HA01-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Worm Apocalypse",
+        "fr": "Ver - Apocalypse"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 1,
+      "atk": 300,
+      "def": 200,
+      "text": {
+        "en": "FLIP: Target 1 Spell/Trap Card on the field; destroy that target.",
+        "fr": "FLIP : Ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 88650530
+      }
+    },
+    {
+      "id": 15658249,
+      "set_number": "HA01-EN018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Worm Barses",
+        "fr": "Ver - Balthus"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 3,
+      "atk": 1400,
+      "def": 1500,
+      "text": {
+        "en": "When this card is Normal Summoned: Target 1 Defense Position monster; change that target to face-up Attack Position.",
+        "fr": "Lorsque cette carte est Invoquée Normalement : ciblez 1 monstre en Position de Défense ; changez la cible en Position d'Attaque face recto."
+      },
+      "image": {
+        "id": 15658249
+      }
+    },
+    {
+      "id": 51043243,
+      "set_number": "HA01-EN019",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Worm Cartaros",
+        "fr": "Ver - Caltaros"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1200,
+      "def": 500,
+      "text": {
+        "en": "FLIP: Add 1 Level 4 or lower Reptile-Type \"Worm\" monster from your Deck to your hand.",
+        "fr": "FLIP : Ajoutez 1 monstre \"Ver\" de Type Reptile de Niveau 4 ou moins depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 51043243
+      }
+    },
+    {
+      "id": 88438982,
+      "set_number": "HA01-EN020",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Worm Dimikles",
+        "fr": "Ver - Dimikles"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [
+        "flip"
+      ],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1700,
+      "def": 1400,
+      "text": {
+        "en": "FLIP: This card gains 300 ATK and DEF.",
+        "fr": "FLIP : Cette carte gagne 300 points d'ATK et de DEF."
+      },
+      "image": {
+        "id": 88438982
+      }
+    },
+    {
+      "id": 14936691,
+      "set_number": "HA01-EN021",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Worm Erokin",
+        "fr": "Ver - Erokin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "reptile",
+      "level": 6,
+      "atk": 2400,
+      "def": 1200,
+      "text": {
+        "en": "This card cannot be Special Summoned. Once per turn, select 1 face-up Reptile-Type \"Worm\" monster on the field and change it to face-down Defense Position.",
+        "fr": "Cette carte ne peut pas être Invoquée Spécialement. Une fois par tour, sélectionnez 1 monstre \"Ver\" de Type Reptile puis changez-le en Position de Défense face verso."
+      },
+      "image": {
+        "id": 14936691
+      }
+    },
+    {
+      "id": 50321796,
+      "set_number": "HA01-EN022",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Brionac, Dragon of the Ice Barrier",
+        "fr": "Brionac, Dragon de la Barrière de Glace"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "sea_serpent",
+      "level": 6,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\nYou can discard any number of cards to the GY, then target the same number of cards your opponent controls; return those cards to the hand. You can only use this effect of \"Brionac, Dragon of the Ice Barrier\" once per turn.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nVous pouvez défausser un nombre de votre choix de cartes au Cimetière, puis ciblez le même nombre de cartes contrôlées par votre adversaire ; renvoyez ces cartes à la main. Vous ne pouvez utiliser cet effet de \"Brionac, Dragon de la Barrière de Glace\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 50321796
+      }
+    },
+    {
+      "id": 27315304,
+      "set_number": "HA01-EN023",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Mist Wurm",
+        "fr": "Larve de Brume"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "thunder",
+      "level": 9,
+      "atk": 2500,
+      "def": 1500,
+      "text": {
+        "en": "1 Tuner + 2 or more non-Tuner monsters\nIf this card is Synchro Summoned: Target up to 3 cards your opponent controls; return those targets to the hand.",
+        "fr": "1 Syntoniseur + 2+ monstres non-Syntoniseur\nSi cette carte est Invoquée par Synchronisation : ciblez max. 3 cartes contrôlées par votre adversaire ; renvoyez les cibles à la main."
+      },
+      "image": {
+        "id": 27315304
+      }
+    },
+    {
+      "id": 53714009,
+      "set_number": "HA01-EN024",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Flamvell Uruquizas",
+        "fr": "Urkisass de la Cloche de Feu"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 6,
+      "atk": 2100,
+      "def": 400,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nDuring battle between this attacking card and a Defense Position monster whose DEF is lower than the ATK of this card, inflict the difference as Battle Damage to your opponent. This card gains 300 ATK each time it inflicts Battle Damage to your opponent.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nSi cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants. Si cette carte inflige des dommages de combat à votre adversaire : elle gagne 300 ATK."
+      },
+      "image": {
+        "id": 53714009
+      }
+    },
+    {
+      "id": 80108118,
+      "set_number": "HA01-EN025",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "X-Saber Urbellum",
+        "fr": "Urbellum, Sabre X"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "warrior",
+      "level": 7,
+      "atk": 2200,
+      "def": 1300,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nWhen this card inflicts Battle Damage to your opponent while they have 4 or more cards in their hand, place 1 random card from their hand on top of their Deck.",
+        "fr": "1 Syntoniseur + 1 monstre non Syntoniseur ou plus\nSi votre adversaire possède 4 cartes ou plus dans sa main et que cette carte inflige des dommages de combat à votre adversaire, placez 1 carte au hasard de sa main au-dessus de son Deck."
+      },
+      "image": {
+        "id": 80108118
+      }
+    },
+    {
+      "id": 26593852,
+      "set_number": "HA01-EN026",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Ally of Justice Catastor",
+        "fr": "Kalidor, Allié de la Justice"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "machine",
+      "level": 5,
+      "atk": 2200,
+      "def": 1200,
+      "text": {
+        "en": "1 Tuner + 1+ non-Tuner monsters\nAt the start of the Damage Step, if this card battles a face-up non-DARK monster: Destroy that monster.",
+        "fr": "1 Syntoniseur + 1+ monstre non-Syntoniseur\nAu début de la Damage Step, si cette carte combat un monstre non-TÉNÈBRES face recto : détruisez le monstre."
+      },
+      "image": {
+        "id": 26593852
+      }
+    },
+    {
+      "id": 52098461,
+      "set_number": "HA01-EN027",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Wrath of Neos",
+        "fr": "Colère de Néos"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Select 1 face-up \"Elemental HERO Neos\" you control. Return it to the Deck and destroy all cards on the field.",
+        "fr": "Ciblez 1 \"Néos, HÉROS Élémentaire\" dans votre Zone Monstre ; mélangez ce \"Néos, HÉROS Élémentaire\" dans le Deck, et si vous le faites, détruisez toutes les cartes sur le Terrain."
+      },
+      "image": {
+        "id": 52098461
+      }
+    },
+    {
+      "id": 89086566,
+      "set_number": "HA01-EN028",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Detonate",
+        "fr": "Transfomine"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Destroy as many \"Kuriboh\" and \"Kuriboh Tokens\" you control as possible, then destroy cards your opponent controls, up to the number of cards destroyed by this effect.",
+        "fr": "Détruisez autant de \"Kuriboh\" et \"Jeton Kuriboh\" que vous contrôlez que possible, puis détruisez un nombre de cartes contrôlées par votre adversaire, inférieur ou égal au nombre de cartes détruites par cet effet."
+      },
+      "image": {
+        "id": 89086566
+      }
+    },
+    {
+      "id": 15471265,
+      "set_number": "HA01-EN029",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Berserker Crush",
+        "fr": "Éclat du Berserker"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Banish 1 monster from your GY, then target 1 \"Winged Kuriboh\" you control; that target's ATK/DEF become equal to the ATK/DEF of the monster that was banished, until the end of this turn.",
+        "fr": "Bannissez 1 monstre depuis votre Cimetière, puis ciblez 1 \"Kuriboh Ailé\" que vous contrôlez ; jusqu'à la fin de ce tour, l'ATK/DEF de la cible deviennent égales à l'ATK/DEF du monstre qui a été banni."
+      },
+      "image": {
+        "id": 15471265
+      }
+    },
+    {
+      "id": 52875873,
+      "set_number": "HA01-EN030",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Evolution Burst",
+        "fr": "Explosion d'Évolution"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "If you control \"Cyber Dragon\": Target 1 card your opponent controls; destroy that target. \"Cyber Dragon\" cannot attack the turn you activate this card.",
+        "fr": "Si vous contrôlez \"Cyber Dragon\" : ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible. \"Cyber Dragon\" ne peut pas attaquer le tour où vous activez cette carte."
+      },
+      "image": {
+        "id": 52875873
+      }
+    }
+  ]
+}

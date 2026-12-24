@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "SDWS",
+  "name": {
+    "en": "Warriors' Strike Structure Deck"
+  },
+  "release_date": "2009-10-23",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 38,
+  "cards": "ygocraft:cards/sdws.json",
+  "boosters": [
+    "ygocraft:sdws_special"
+  ],
+  "cover_card": 69488544
+}
