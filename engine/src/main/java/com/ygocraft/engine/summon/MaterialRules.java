@@ -300,7 +300,7 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern ONE_NON_TUNER = java.util.regex.Pattern.compile("^1 Tuner \\+ 1 Level (\\d) non-Tuner monster");
 
     private static final java.util.regex.Pattern ARCHETYPE_NON_TUNERS =
-            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ \\d(?: or more|\\+) non-Tuner \"([^\"]+)\" monsters");
+            java.util.regex.Pattern.compile("^(?:\"[^\"]+\"|1 Tuner) \\+ \\d(?: or more|\\+) non-Tuner \"([^\"]+)\" monsters");
 
     private static final java.util.regex.Pattern ARCHETYPE_TUNER = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" Tuner ");
 
@@ -320,7 +320,7 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern ONLY_FOR_TYPE =
             java.util.regex.Pattern.compile("Cannot be used as Synchro Material, except for the Synchro Summon of an? ([A-Za-z-]+) monster");
     private static final java.util.regex.Pattern ONLY_FOR_ARCHETYPE =
-            java.util.regex.Pattern.compile("except for the Synchro Summon of an? \"([^\"]+)\" monster");
+            java.util.regex.Pattern.compile("except for the Synchro Summon of an? \"([^\"]+)\" (?:Synchro )?[Mm]onster");
     private static final java.util.regex.Pattern NAMED_PAIR =              // « "Majestic Dragon" + "Stardust Dragon" + 1 non-Tuner »
             java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ \"([^\"]+)\" \\+ 1 non-Tuner monster");
     private static final java.util.regex.Pattern OTHERS_NOT_LEVEL =
@@ -377,7 +377,8 @@ public final class MaterialRules {
             if (!tuning.get(i) && !materials.get(i).name().contains(family.group(1))) return false;
         var others = NAMED_NON_TUNERS.matcher(synchro.text());              // « "X" + 1 or more non-Tuner Zombie-Type monsters »
         if (others.find()) for (int i = 0; i < materials.size(); i++)
-            if (!tuning.get(i) && !materials.get(i).monster().race().name().equalsIgnoreCase(others.group(1).replace('-', '_'))) return false;
+            if (!tuning.get(i) && !materials.get(i).monster().race().name().equalsIgnoreCase(others.group(1).replace('-', '_'))
+                    && !materials.get(i).monster().attribute().name().equals(others.group(1)) && !also.test(i, others.group(1))) return false;   // « non-Tuner WATER monsters »
         for (int i = 0; i < materials.size(); i++) {                        // restrictions du matériel (Debris Dragon)
             var only = ONLY_FOR_TYPE.matcher(materials.get(i).text());
             if (only.find() && !synchro.monster().race().name().equalsIgnoreCase(only.group(1).replace('-', '_'))) return false;
