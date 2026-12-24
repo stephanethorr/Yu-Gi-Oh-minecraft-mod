@@ -463,6 +463,10 @@ class CrmsCTest {
         d.activate(0, scanner, gone);
         d.settle();
         assertEquals(2300, d.atk(scanner));
+        assertEquals(2100, d.e.effectiveDef(scanner));
+        assertEquals(7, d.e.effectiveLevel(scanner));
+        assertEquals(com.ygocraft.engine.card.Attribute.EARTH, d.e.viewFor(0).cards().stream()
+                .filter(v -> v.uid() == scanner.uid).findFirst().orElseThrow().attribute());
         assertEquals("Gaia The Fierce Knight", com.ygocraft.engine.effect.Filters.nameOf(scanner));
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(0, d.atk(scanner));
