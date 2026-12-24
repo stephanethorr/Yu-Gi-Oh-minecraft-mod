@@ -88,8 +88,8 @@ final class AbpfScriptsH {
                 }).build()));
 
         // Magic Hole Golem
+        // shortcut: « seul ce monstre attaque » est posé à la résolution (pas si l'effet est annulé) ; à revoir si les rulings l'exigent.
         r.register(SimpleScript.of(82458280L, EffectDefinition.builder("hole", EffectType.IGNITION).oncePerTurn()
-                .condition(ctx -> ctx.state().phase() == Phase.MAIN1)
                 .target(Targeting.exactly(1, Filters.faceUpMonster().and(Filters.controlledByYou())))
                 .resolve(ctx -> {
                     CardInstance t = ctx.target(0);
@@ -118,6 +118,7 @@ final class AbpfScriptsH {
                 continuous("pierce").restriction(RestrictionKind.PIERCING, Filters.self()).build()));
 
         // Black Potan
+        // shortcut: seuls les Syntoniseurs d'origine comptent (ni « traité comme Syntoniseur » ni Jeton détruit) ; à étendre si une carte le montre.
         r.register(SimpleScript.of(76218643L,
                 continuous("sturdy").restriction(RestrictionKind.CANNOT_BE_DESTROYED_BY_BATTLE, (ctx, c) -> c == ctx.source()
                         && me(ctx).monsters().stream().anyMatch(m -> m.isFaceUp() && m.data.monster().isTuner())).build(),

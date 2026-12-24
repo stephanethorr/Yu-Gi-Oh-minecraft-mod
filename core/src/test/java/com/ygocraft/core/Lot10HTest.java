@@ -651,6 +651,18 @@ class Lot10HTest {
         assertFalse(d.canUse(0, archer));
     }
 
+    @Test
+    void lifeforceHarmonizerDestroysTheArcherAndDeclaresIt() {
+        RealDuel d = turn(3);
+        CardInstance archer = d.monster("Fairy Archer", 0), harmonizer = d.hand("Lifeforce Harmonizer", 1);
+        d.activate(0, archer);
+        windowFor(d, 1);
+        d.activate(1, harmonizer);
+        d.settle();
+        assertEquals(ZoneType.GRAVEYARD, z(d, archer));
+        assertEquals(8000, d.lp(1));
+    }
+
     // ------------------------------------------------------------------ Memory Crush King
 
     @Test
