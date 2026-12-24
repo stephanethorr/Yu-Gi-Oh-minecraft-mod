@@ -75,4 +75,13 @@ class InteractionsCrmsTest {
         assertEquals(ZoneType.HAND, zone(d, foe));
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, other));
     }
+
+    /** Fuzz : un Piège détruit au combat (Piège Monstre) puis relu au Cimetière n'a pas d'ATK : 0, pas de NPE (Guardian Angel Joan). */
+    @Test
+    void originalStatsOfANonMonsterCardAreZero() {
+        RealDuel d = turn(3);
+        CardInstance trap = d.setCard("Level Retuner", 0);
+        assertEquals(0, trap.originalAtk());
+        assertEquals(0, trap.originalDef());
+    }
 }

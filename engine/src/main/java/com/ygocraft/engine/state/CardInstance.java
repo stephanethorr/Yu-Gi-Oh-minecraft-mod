@@ -107,7 +107,7 @@ public final class CardInstance {
     public int currentAtk() { return Math.max(0, originalAtk() + atkModifier); }
 
     /** ATK d'origine : l'ATK imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
-    public int originalAtk() { return originalAtk.isEmpty() ? Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
+    public int originalAtk() { return originalAtk.isEmpty() ? data.monster() == null ? 0 : Math.max(0, data.monster().atk()) : originalAtk.getLast()[0]; }
 
     public int atkModifier() { return atkModifier; }
     public int defModifier() { return defModifier; }
@@ -117,7 +117,7 @@ public final class CardInstance {
     public int currentDef() { return Math.max(0, originalDef() + defModifier); }
 
     /** DEF d'origine : la DEF imprimée, sauf si un effet l'a remplacée (la dernière appliquée l'emporte). */
-    public int originalDef() { return originalDef.isEmpty() ? Math.max(0, data.monster().def()) : originalDef.getLast()[0]; }
+    public int originalDef() { return originalDef.isEmpty() ? data.monster() == null ? 0 : Math.max(0, data.monster().def()) : originalDef.getLast()[0]; }
 
     private String nameOverride;
     /** Nom donné par un effet jusqu'à la fin du tour (Elemental HERO Prisma), ou null. */
