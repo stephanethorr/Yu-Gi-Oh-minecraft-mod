@@ -1124,5 +1124,9 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.select.koaki": "Noyau d'Énergie : que faites-vous ?",
+  "ygocraft.option.koaki_send": "Envoyer 1 Noyau au Cimetière",
+  "ygocraft.option.koaki_reveal": "Montrer une carte",
+  "ygocraft.option.koaki_destroy": "Détruire ce monstre"
 }

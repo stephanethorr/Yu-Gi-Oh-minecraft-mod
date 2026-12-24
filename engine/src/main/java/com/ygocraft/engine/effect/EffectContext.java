@@ -1152,6 +1152,9 @@ public interface EffectContext {
      * « Umi » est sur le Terrain : une carte face recto dont le nom est (toujours traité comme) « Umi », ou bien le
      * Terrain traité comme « Umi » (Maiden of the Aqua) tant qu'aucune Magie de Terrain n'est face recto.
      */
+    /** Carte dont l'effet a Invoqué Spécialement ce monstre (encore sur le Terrain), sinon null. */
+    CardInstance specialSummonedByEffectOf(CardInstance c);
+
     default boolean umiOnField() {
         boolean activeField = false;
         for (int p = 0; p < 2; p++) {

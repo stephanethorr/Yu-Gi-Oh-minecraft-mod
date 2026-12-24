@@ -1436,7 +1436,8 @@ public final class DuelScreen extends Screen {
         boolean theirs = card != null && ClientCardData.opponentFieldProcedure(card.cardId());
         Set<Integer> mine = new HashSet<>();
         for (CardView c : v.cards())
-            if (c.zone() == ZoneType.MONSTER_ZONE && (c.controller() == me) != theirs) mine.add(c.uid());
+            if (c.zone() == ZoneType.MONSTER_ZONE && ((c.controller() == me) != theirs
+                    || card != null && ClientCardData.removesACounters(card.cardId()))) mine.add(c.uid());
         // sans Sacrifice (Toon Mermaid sans monstre, The Fiend Megacyber, bannissement du Cimetière) : demande directe, le
         // serveur vérifie la procédure et demande lui-même les cartes à bannir
         if (mine.isEmpty() || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || !theirs && ClientCardData.selfSpecialFromHand(card.cardId()) && !ClientCardData.picksTributes(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }

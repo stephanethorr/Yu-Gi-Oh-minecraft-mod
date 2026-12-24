@@ -289,6 +289,9 @@ public final class MaterialRules {
         if (materials.stream().anyMatch(m -> !m.monster().hasLevel())) return false;
         long tuners = tuning.stream().filter(t -> t).count();
         if (tuners != 1) return false;
+        for (CardData m : materials)                                        // Royal Swamp Eel : les AUTRES Matériels sont des Poissons
+            if (m.text().contains("all the other Synchro Material Monsters must be Fish-Type")
+                    && materials.stream().anyMatch(o -> o != m && o.monster().race() != MonsterRace.FISH)) return false;
         var typed = TYPED_SYNCHRO.matcher(synchro.text());                  // « 1 EARTH Tuner + 1 or more non-Tuner LIGHT monsters »
         if (typed.find()) for (int i = 0; i < materials.size(); i++) {
             CardData m = materials.get(i);

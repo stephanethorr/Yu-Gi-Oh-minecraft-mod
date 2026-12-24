@@ -1124,5 +1124,9 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.select.koaki": "Iron Core: what do you do?",
+  "ygocraft.option.koaki_send": "Send 1 Iron Core to the Graveyard",
+  "ygocraft.option.koaki_reveal": "Reveal a card",
+  "ygocraft.option.koaki_destroy": "Destroy this monster"
 }
