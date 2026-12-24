@@ -231,3 +231,6 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
   trouver l'étape lente (`gh api repos/<dépôt>/actions/runs/<id>/jobs`, journal disponible seulement à la fin du job) et
   corriger la cause (fuzz trop gros, test qui boucle, tests non parallèles) dans la même session. Ne jamais annoncer une
   durée sans avoir lu celle du dernier run.
+- **Le mod se compile en local** : `tools/mod-compile.sh` (1 à 3 min, hôtes Mojang et Fabric autorisés). Obligatoire dès que
+  `mod/` change et avant chaque push sur `main` ; après une fusion, des variables en double dans `DuelScreen` sont fréquentes.
+
