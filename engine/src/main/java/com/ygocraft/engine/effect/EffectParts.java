@@ -481,6 +481,8 @@ public final class EffectParts {
         NORMAL_OR_FLIP_SUMMON_REQUIRES,
         /** règle de la carte elle-même : tant qu'elle est face recto sur le Terrain, son contrôle ne peut pas changer (Blindly Loyal Goblin) */
         CONTROL_LOCKED,
+        /** chaque joueur paie 1000 LP pour Invoquer (Normalement ou Spécialement) depuis sa main un monstre concerné (Queen of Thorns) */
+        HAND_SUMMON_COSTS_1000,
         /** règle de la carte elle-même : elle ne peut pas être Invoquée Spécialement depuis le Cimetière (Dark Ruler Ha Des) */
         CANNOT_BE_SPECIAL_SUMMONED_FROM_GRAVEYARD,
         /** règle de la carte : pas d'Invocation Spéciale depuis le Cimetière le tour où elle y est envoyée (Disk Commander) */

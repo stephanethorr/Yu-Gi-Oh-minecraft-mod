@@ -1118,5 +1118,11 @@
   "ygocraft.ui.action.activate.morph_shot": "300 dommages",
   "ygocraft.ui.action.activate.morph_count": "Compteur Morphe",
   "ygocraft.ui.action.activate.morph_burst": "Sacrifier : dgts",
-  "ygocraft.select.morphtronic_return": "Coût : choisissez le monstre Morphtronique à renvoyer au Deck"
+  "ygocraft.select.morphtronic_return": "Coût : choisissez le monstre Morphtronique à renvoyer au Deck",
+  "ygocraft.ui.action.activate.bg_harvest": "Récolter",
+  "ygocraft.ui.action.activate.fert_revive": "Ranimer Plante",
+  "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
+  "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
+  "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
 }

@@ -1118,5 +1118,11 @@
   "ygocraft.ui.action.activate.morph_shot": "300 damage",
   "ygocraft.ui.action.activate.morph_count": "Morph Counter",
   "ygocraft.ui.action.activate.morph_burst": "Tribute: damage",
-  "ygocraft.select.morphtronic_return": "Cost: choose the Morphtronic monster to return to the Deck"
+  "ygocraft.select.morphtronic_return": "Cost: choose the Morphtronic monster to return to the Deck",
+  "ygocraft.ui.action.activate.bg_harvest": "Harvest",
+  "ygocraft.ui.action.activate.fert_revive": "Revive Plant",
+  "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
+  "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
+  "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
 }
