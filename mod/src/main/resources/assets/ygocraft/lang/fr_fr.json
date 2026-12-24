@@ -1211,5 +1211,7 @@
   "ygocraft.ui.action.activate.block": "Bloquer",
   "ygocraft.ui.action.activate.grave_boost": "Bannir : +800",
   "ygocraft.ui.marker.shown_guard": "Compteurs de Garde : %s",
-  "ygocraft.ui.action.activate.mine": "Extraire"
+  "ygocraft.ui.action.activate.mine": "Extraire",
+  "ygocraft.ui.action.activate.assemble": "Ramener",
+  "ygocraft.ui.action.activate.devour": "Dévorer"
 }
