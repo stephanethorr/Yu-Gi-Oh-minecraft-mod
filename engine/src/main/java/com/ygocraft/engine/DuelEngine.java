@@ -459,6 +459,8 @@ public final class DuelEngine {
         }
         if (!set) normalSlot[player] = new Object[]{c, state.turnNumber()};
         useNormalSummon(player);
+    }
+
     @SuppressWarnings("unchecked")
     private boolean extraNamed(int player, CardInstance c) {
         return extraNamed[player] instanceof Object[] x && (int) x[0] == state.turnNumber() && ((java.util.function.Predicate<CardInstance>) x[1]).test(c);
@@ -4305,6 +4307,10 @@ public final class DuelEngine {
                 battleShieldUsed.put(src.uid, new int[]{src.incarnation(), state.turnNumber()});
                 return true;
             }
+        }
+        return false;
+    }
+
     /** Molting Escape, Silver Wing : un Équipement qui protège encore ce tour ; {@code shield_applied} le signale à la carte. */
     private boolean equipShield(CardInstance m) {
         for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {
