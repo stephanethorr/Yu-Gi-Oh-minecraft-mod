@@ -1140,5 +1140,8 @@
   "ygocraft.select.koaki": "Iron Core: what do you do?",
   "ygocraft.option.koaki_send": "Send 1 Iron Core to the Graveyard",
   "ygocraft.option.koaki_reveal": "Reveal a card",
-  "ygocraft.option.koaki_destroy": "Destroy this monster"
+  "ygocraft.option.koaki_destroy": "Destroy this monster",
+  "ygocraft.ui.action.activate.revive_alien": "Revive Alien",
+  "ygocraft.select.deck_shuffle_own": "Choose the cards to shuffle into your Deck",
+  "ygocraft.select.a_counter_remove": "Choose the cards to remove 2 A-Counters from"
 }

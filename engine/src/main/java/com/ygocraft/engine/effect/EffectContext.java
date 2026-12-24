@@ -1177,4 +1177,7 @@ public interface EffectContext {
         }
         return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
     }
+
+    /** « That monster cannot be destroyed by this battle » : jusqu'à la fin du combat en cours (Hedge Guard). */
+    void surviveThisBattle(CardInstance c);
 }

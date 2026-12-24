@@ -1140,5 +1140,8 @@
   "ygocraft.select.koaki": "Noyau d'Énergie : que faites-vous ?",
   "ygocraft.option.koaki_send": "Envoyer 1 Noyau au Cimetière",
   "ygocraft.option.koaki_reveal": "Montrer une carte",
-  "ygocraft.option.koaki_destroy": "Détruire ce monstre"
+  "ygocraft.option.koaki_destroy": "Détruire ce monstre",
+  "ygocraft.ui.action.activate.revive_alien": "Ranimer Alien",
+  "ygocraft.select.deck_shuffle_own": "Choisissez les cartes à remettre dans votre Deck",
+  "ygocraft.select.a_counter_remove": "Choisissez les cartes dont retirer 2 Compteurs A"
 }

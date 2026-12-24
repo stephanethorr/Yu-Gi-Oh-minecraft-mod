@@ -852,6 +852,10 @@ public final class EffectParts {
         NEGATE_ACTIVATIONS_ANYWHERE,
         /** Procédure depuis la main qui retire 2 Compteurs A des monstres choisis, des deux Terrains (Alien Overlord). */
         PROCEDURE_REMOVES_2_A_COUNTERS,
+        /** les monstres face recto concernés sont de Type Plante (Ivy Shackles) */
+        TREATED_AS_PLANT,
+        /** « if this card would be destroyed, destroy the monster equipped to it instead » : le filtre désigne la carte équipée sacrifiée (Mermaid Archer) */
+        DESTROYS_EQUIP_INSTEAD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
