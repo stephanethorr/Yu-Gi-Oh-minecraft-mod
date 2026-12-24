@@ -1999,7 +1999,10 @@ public final class DuelEngine {
     private int mainPhase1ChainTurn = -1;                       // dernier tour où une chaîne de 2+ a eu lieu en Main Phase 1
     private final Map<Integer, int[]> banishedBy = new HashMap<>();   // uid banni → {incarnation, joueur de l'effet}
 
+    private boolean battleEndDue;
+
     private void finishChain() {
+        if (battleEndDue) { battleEndDue = false; runPhaseHooks("battle_end"); }
         events.add(new DuelEvent.ChainResolved(chainLinks, chainRepeatedName));
         chainLinks = 0;
         chainRepeatedName = false;
@@ -3079,7 +3082,10 @@ public final class DuelEngine {
         state.setBattleStep(step);
         if (step != BattleStep.BATTLE) replayAttacker = -1;     // le rejeu ne survit pas à un changement d'étape
         events.add(new DuelEvent.PhaseChanged(p, step, null));
-        if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) runPhaseHooks("battle_end");
+        if ((p == Phase.BATTLE && step == BattleStep.END) || p == Phase.MAIN2 || p == Phase.END) {
+            if (resolving == null) runPhaseHooks("battle_end");
+            else battleEndDue = true;          // Negate Attack : pas au milieu de sa résolution (Miracle Flipper), à la fin de la chaîne
+        }
         if (p == Phase.END) {
             state.monstersOnField().forEach(CardInstance::endCopy);              // Neo-Spacian Dark Panther
             runPhaseHooks("end_phase");

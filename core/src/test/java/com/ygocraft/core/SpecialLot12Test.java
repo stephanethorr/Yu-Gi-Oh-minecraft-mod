@@ -181,6 +181,21 @@ class SpecialLot12Test {
     }
 
     @Test
+    void negateAttackLetsTheEndOfBattlePhaseEffectWaitForTheChain() {
+        RealDuel d = turn(2);
+        CardInstance flipper = d.monster("Miracle Flipper", 0), trap = d.setCard("Negate Attack", 0);
+        CardInstance rex = d.monster("Blue-Eyes White Dragon", 1), elf = d.monster("Gemini Elf", 1);
+        attack(d, rex, flipper);
+        d.passAll();
+        d.settle();
+        d.ok(1, new Action.DeclareAttack(elf.uid, Action.DeclareAttack.DIRECT));
+        d.activate(0, trap, elf);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, flipper));
+        assertEquals(1, now(d, flipper).controller());
+    }
+
+    @Test
     void randomDuelsWithTheseCardsNeverBreakTheEngine() {
         String[] cards = {"Black Rose Dragon", "Turbo Warrior", "Dandylion", "Red-Eyes Darkness Metal Dragon", "Fortress Warrior", "Tuningware",
                 "Armory Arm", "Give and Take", "Limiter Overload", "Colossal Fighter/Assault Mode", "Chimeratech Fortress Dragon",
