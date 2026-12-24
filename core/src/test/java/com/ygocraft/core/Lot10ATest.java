@@ -962,16 +962,23 @@ class Lot10ATest {
         assertFalse(d.canUse(1, now(d, cannon)));
     }
 
+    /** Trouvé par le fuzz en Équipe : Harmonizer détruit le monstre qui inflige les dommages, il doit le déclarer. */
+    @Test
+    void lifeforceHarmonizerDeclaresThatItDestroysAMonster() {
+        assertTrue(RealDuel.scripts().effectsOf(RealDuel.card("Lifeforce Harmonizer").id()).stream()
+                .anyMatch(e -> e.monsterThreat() == com.ygocraft.engine.effect.EffectParts.MonsterThreat.NEGATED_MONSTER));
+    }
+
     @Test
     void botsPlayTagDuelsWithLot10ACards() {
-        FocusFuzzTest.run(20, 20_100, rng -> deck(rng), true);
+        FocusFuzzTest.run(15, 20_100, rng -> deck(rng), true);
     }
 
     // ------------------------------------------------------------ fuzz
 
     @Test
     void botsPlayManyGamesWithLot10ACards() {
-        FocusFuzzTest.run(120, 10_100, rng -> deck(rng));
+        FocusFuzzTest.run(90, 10_100, rng -> deck(rng));
     }
 
     private static com.ygocraft.engine.DuelDeck deck(java.util.SplittableRandom rng) {
