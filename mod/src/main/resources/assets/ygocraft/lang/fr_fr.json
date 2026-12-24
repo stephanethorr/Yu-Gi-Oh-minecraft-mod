@@ -1100,5 +1100,6 @@
   "ygocraft.ui.action.activate.kunai_stop": "Défense",
   "ygocraft.ui.action.activate.kunai_equip": "Équiper",
   "ygocraft.ui.action.activate.kunai_both": "Les deux",
-  "ygocraft.select.victim_deck_top": "La mettre au-dessus du Deck ?"
+  "ygocraft.select.victim_deck_top": "La mettre au-dessus du Deck ?",
+  "ygocraft.ui.action.activate.teleport": "Téléporter"
 }
