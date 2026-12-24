@@ -403,7 +403,22 @@ public final class DuelBot {
         });
         Comparator<Integer> byValue = Comparator.comparingInt(uid -> value(engine, seat, s.card(uid)));
         sorted.sort(side.thenComparing(byValue.reversed()));
-        return sorted.subList(0, Math.min(e.minTargets(), sorted.size()));
+        List<Integer> best = sorted.subList(0, Math.min(e.minTargets(), sorted.size()));
+        if (engine.targetsAccepted(seat, e.uid(), e.effectKey(), best)) return best;
+        // règle d'ensemble (Dark Cat : 2 adverses + 1 à soi) : premier ensemble accepté, les préférées d'abord
+        List<Integer> legal = firstAccepted(engine, seat, e, sorted, new ArrayList<>(), 0);
+        return legal == null ? best : legal;
+    }
+
+    private static List<Integer> firstAccepted(DuelEngine engine, int seat, ActivatableEffect e, List<Integer> from,
+                                               List<Integer> chosen, int start) {
+        if (chosen.size() == e.minTargets()) return engine.targetsAccepted(seat, e.uid(), e.effectKey(), chosen) ? chosen : null;
+        for (int i = start; i < from.size(); i++) {
+            chosen.add(from.get(i));
+            if (firstAccepted(engine, seat, e, from, chosen, i + 1) != null) return chosen;
+            chosen.removeLast();
+        }
+        return null;
     }
 
     /** Valeur d'une carte telle que le bot peut la connaître : une carte adverse cachée n'est pas lue. */
