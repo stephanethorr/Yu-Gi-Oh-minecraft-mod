@@ -1162,4 +1162,14 @@ public interface EffectContext {
         }
         return !activeField && isRuleActive(EffectParts.RestrictionKind.FIELD_TREATED_AS_UMI);
     }
+
+    /** Compteur : modification permanente du Niveau tant que le monstre reste face recto sur le Terrain (Greed Quasar, Level Retuner). */
+    String LEVEL_COUNTER = "level_mod";
+    /** Compteur : traité comme Syntoniseur tant que le monstre reste face recto sur le Terrain (Natural Tune). */
+    String TUNER_COUNTER = "tuner_mod";
+    /** Compteur : ne peut pas être détruit par des effets de carte tant qu'il reste face recto (Hardened Armed Dragon). */
+    String EFFECT_PROOF_COUNTER = "effect_proof";
+
+    /** Joueur dont l'effet a envoyé (sans détruire ni être un coût) cette carte du Terrain à ce Cimetière ce tour, sinon -1. */
+    int sentFromFieldByEffect(CardInstance c);
 }

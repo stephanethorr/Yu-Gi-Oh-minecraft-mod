@@ -745,6 +745,14 @@ public final class EffectParts {
         AURA_FROM_GRAVEYARD,
         /** « si cette carte devait être détruite » : un monstre qui passe le filtre est détruit à sa place (The Six Samurai - Zanji) */
         DESTROYS_INSTEAD_OF_SELF,
+        /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
+        OPTIONAL_DESTROYED_INSTEAD,
+        /** les effets des monstres face recto concernés sont annulés tant que la carte est face recto (Brain Golem) */
+        NEGATES_EFFECTS,
+        /** les cartes sur le Terrain ne peuvent pas retourner dans le Deck ni l'Extra Deck (G.B. Hunter) ; filtre non utilisé */
+        CANNOT_RETURN_TO_DECK,
+        /** règle de la carte : la procédure « by sending … » prend aussi des cartes de l'adversaire (Trap Eater) */
+        PROCEDURE_SENDS_OPPONENT_CARDS,
         /** « If a [filtre] monster(s) on the field would be destroyed, you can pay 500 LP and destroy this card instead » (Telekinetic Shocker). */
         GUARDS_PAYING_500,
         /** Les monstres désignés n'ont rien à payer en LP pour activer leurs effets (Telekinetic Charging Cell). */

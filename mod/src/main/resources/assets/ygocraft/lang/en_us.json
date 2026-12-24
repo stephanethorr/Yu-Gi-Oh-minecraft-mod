@@ -1124,5 +1124,12 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.select.look": "Top card of your Deck",
+  "ygocraft.select.deck_position": "Where to return it?",
+  "ygocraft.select.level_down": "Reduce the Level by how much?",
+  "ygocraft.option.level_one": "1 Level",
+  "ygocraft.option.level_two": "2 Levels",
+  "ygocraft.ui.action.activate.moja": "Tribute Moja",
+  "ygocraft.ui.action.activate.grave_moja": "Moja (GY)"
 }

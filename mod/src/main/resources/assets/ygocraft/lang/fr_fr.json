@@ -1124,5 +1124,12 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.select.look": "Carte du dessus de votre Deck",
+  "ygocraft.select.deck_position": "Où la remettre ?",
+  "ygocraft.select.level_down": "Réduire le Niveau de combien ?",
+  "ygocraft.option.level_one": "1 Niveau",
+  "ygocraft.option.level_two": "2 Niveaux",
+  "ygocraft.ui.action.activate.moja": "Sacrifier Moja",
+  "ygocraft.ui.action.activate.grave_moja": "Moja (Cimetière)"
 }
