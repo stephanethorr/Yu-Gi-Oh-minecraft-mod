@@ -58,7 +58,8 @@ class AnprLotFTest {
         assertFalse(fitsAt("Archfiend Zombie-Skull", List.of(2, 2, 2), "Plaguespreader Zombie", "Zombie Master", "Beaver Warrior"));
         assertFalse(fitsAt("Archfiend Zombie-Skull", List.of(2, 2, 2), "Junk Synchron", "Zombie Master", "Pyramid Turtle"));
         // Ancient Sacred Wyvern : Syntoniseur LUMIÈRE
-        assertTrue(fitsAt("Ancient Sacred Wyvern", List.of(3, 4), "Majestic Dragon", "Beaver Warrior"));
+        assertTrue(fitsAt("Ancient Sacred Wyvern", List.of(3, 4), "Sunny Pixie", "Beaver Warrior"));
+        assertFalse(fitsAt("Ancient Sacred Wyvern", List.of(3, 4), "Majestic Dragon", "Beaver Warrior"), "réservé aux monstres « Majestic »");
         assertFalse(fitsAt("Ancient Sacred Wyvern", List.of(3, 4), "Junk Synchron", "Beaver Warrior"));
         // Mist Wurm, Silverwind : « 2 or more non-Tuner »
         assertTrue(fitsAt("Mist Wurm", List.of(3, 2, 4), "Junk Synchron", "Beaver Warrior", "Zombie Master"));
