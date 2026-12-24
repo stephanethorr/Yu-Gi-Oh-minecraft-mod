@@ -57,4 +57,22 @@ class InteractionsCrmsTest {
         d.advanceTo(4, Phase.MAIN1);
         assertEquals(6, d.e.state().player(0).hand().size(), "main ramenée à la limite");
     }
+
+    /** Red Ogre : autant de cibles que de cartes envoyées, ni plus ni moins (signalé par le lot B). */
+    @Test
+    void redOgreTargetsExactlyAsManyCardsAsItSent() {
+        RealDuel d = turn(3);
+        CardInstance a = d.monster("Sangan", 0), b = d.monster("Kuriboh", 0), ogre = d.hand("Red Ogre", 0);
+        CardInstance cost = d.hand("Gil Garth", 0), foe = d.monster("Celtic Guardian", 1), other = d.monster("Summoned Skull", 1);
+        normal(d, 0, ogre, a, b);
+        d.toTrigger(ogre);
+        var t = (com.ygocraft.engine.decision.PendingDecision.PlaceTrigger) d.decision();
+        d.ok(0, new Action.Activate(ogre.uid, t.trigger().effectKey(), java.util.List.of()));
+        pick(d, cost);
+        assertFalse(d.submit(0, new Action.Select(java.util.List.of(foe.uid, other.uid))).accepted(), "1 carte envoyée : 1 cible");
+        pick(d, foe);
+        d.settle();
+        assertEquals(ZoneType.HAND, zone(d, foe));
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, other));
+    }
 }

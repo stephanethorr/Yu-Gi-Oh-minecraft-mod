@@ -790,6 +790,65 @@
         "Battle Ox": 3,
         "Chimeratech Fortress Dragon": 1
       }
+    },
+    {
+      "name": "Test CRMS - Assault, Compteurs et boutons",
+      "try": [
+        "Assault Mode Activate : Sacrifie un Synchro, sa forme /Assault Mode doit sortir du Deck.",
+        "Assault Armor : le bouton « Attaquer 2 fois » en Main Phase 1.",
+        "Star Blast : choisis le montant de LP avec les boutons, puis Invoque un Niveau 6 sans Sacrifice.",
+        "Morphtronic Slingen en Défense : quand il va être détruit, une question propose un autre Morphtronic (refus possible).",
+        "Endymion : au Cimetière avec 6 compteurs sur la Citadelle, bouton « Cimetière : Invoquer ».",
+        "Alien Overlord : avec des Compteurs A en face, Invoque-le depuis la main en choisissant 1 ou 2 monstres."
+      ],
+      "cards": {
+        "Assault Mode Activate": 3,
+        "Stardust Dragon/Assault Mode": 2,
+        "Assault Armor": 2,
+        "Star Blast": 2,
+        "Summoned Skull": 2,
+        "Morphtronic Slingen": 3,
+        "Morphtronic Boarden": 2,
+        "Junk Synchron": 3,
+        "Speed Warrior": 2,
+        "Endymion, the Master Magician": 2,
+        "Magical Citadel of Endymion": 3,
+        "Alien Overlord": 2,
+        "Alien Kid": 2,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Celtic Guardian": 1,
+        "Stardust Dragon": 2
+      }
+    },
+    {
+      "name": "Test RGBT - Jetons et questions",
+      "try": [
+        "Level Warrior : Invoque-le sur un Terrain vide, la question « Niveau 2 ou 3 » doit s'afficher.",
+        "Rockstone Warrior : attaque plus fort que lui, 2 Jetons avec leur nom doivent apparaître.",
+        "Half or Nothing (pendant une attaque adverse) : l'adversaire voit les deux boutons.",
+        "Nightmare Archfiends : les 3 Jetons s'affichent chez l'adversaire et lui coûtent 800 LP quand ils meurent.",
+        "Ojama Country avec un Ojama face recto : ATK et DEF affichées échangées.",
+        "Beast King Barbaros : Sacrifie 3 monstres, le Terrain adverse est détruit."
+      ],
+      "cards": {
+        "Level Warrior": 3,
+        "Rockstone Warrior": 3,
+        "Half or Nothing": 2,
+        "Nightmare Archfiends": 3,
+        "Ojama Country": 3,
+        "Ojama Red": 2,
+        "Ojama Blue": 2,
+        "Beast King Barbaros": 3,
+        "Desert Protector": 2,
+        "Pot of Greed": 3,
+        "Graceful Charity": 3,
+        "Upstart Goblin": 3,
+        "Celtic Guardian": 3,
+        "Kuriboh": 3,
+        "Smashing Ground": 2
+      }
     }
   ]
 }
