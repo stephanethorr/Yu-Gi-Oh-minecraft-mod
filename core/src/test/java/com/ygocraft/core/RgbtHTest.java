@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static com.ygocraft.core.CrmsHTest.option;
+import static com.ygocraft.core.TdgsKit.option;
 import static com.ygocraft.core.TdgsKit.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +33,7 @@ class RgbtHTest {
     @Test
     void oneForOneCannotUseItsOnlyLevelOneAsCost() {
         RealDuel d = turn(1);
-        CrmsHTest.emptyHand(d, 0);
+        TdgsKit.emptyHand(d, 0);
         CardInstance card = d.hand("One for One", 0);
         d.hand("Dancing Elf", 0);
         assertFalse(d.canUse(0, card));

@@ -166,6 +166,14 @@ public final class EffectParts {
         static Cost chooseUpTo(String promptKey,
                                java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
                                int max, java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
+            return chooseUpTo(promptKey, candidates, (java.util.function.ToIntFunction<EffectContext>) ctx -> max, payWith);
+        }
+
+        /** Idem, avec un maximum calculé au moment de payer (Red Ogre : pas plus de cartes que de cibles possibles). */
+        static Cost chooseUpTo(String promptKey,
+                               java.util.function.Function<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> candidates,
+                               java.util.function.ToIntFunction<EffectContext> max,
+                               java.util.function.BiConsumer<EffectContext, java.util.List<com.ygocraft.engine.state.CardInstance>> payWith) {
             Cost one = choose(promptKey, candidates, 1, payWith);
             return new Cost() {
                 public boolean canPay(EffectContext ctx) { return one.canPay(ctx); }
@@ -173,7 +181,7 @@ public final class EffectParts {
                 public boolean tributes() { return one.tributes(); }
                 public CostChoice choice(EffectContext ctx) {
                     var cards = candidates.apply(ctx);
-                    return new CostChoice(promptKey, cards, 1, Math.min(max, cards.size()));
+                    return new CostChoice(promptKey, cards, 1, Math.min(max.applyAsInt(ctx), cards.size()));
                 }
                 public void pay(EffectContext ctx, java.util.List<com.ygocraft.engine.state.CardInstance> chosen) { payWith.accept(ctx, chosen); }
             };
