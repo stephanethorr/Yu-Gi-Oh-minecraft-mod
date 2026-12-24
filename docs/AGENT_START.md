@@ -49,6 +49,11 @@ Lis `CLAUDE.md` en entier (court).
    étapes en parallèle), sans retirer de vérification. Mesure avant (durée du dernier run vert), annonce-la dans le résumé
    (« CI : … »). Le but est une CI de plus en plus courte, même si la session y perd un peu de temps.
 
+6. **OBLIGATOIRE à CHAQUE fin de session (consigne du propriétaire, 2026-12-24)** : accélère aussi les TESTS en local
+   (`tools/local-test.sh`) et le FUZZ (parties de bots), sans retirer de vérification ni de parties. Mesure avant et après
+   (`build/local-test/durations.txt`), annonce « Tests : … » et « Fuzz : … ». Termine toujours la session par le prompt
+   complet de la suivante, amélioré, qui reprend cette consigne.
+
 ### Recettes de création de cartes (à enrichir à CHAQUE session, voir le point 4)
 
 - Fusion de lots : `git merge` puis `tools/keep-both.py` (ne résout que les ajouts des deux côtés ; le reste à la main), compiler APRÈS CHAQUE lot, puis relancer les tests des lots déjà fusionnés (une fusion peut perdre un appel sans erreur de compilation). Deux lots peuvent coder la même mécanique sous deux noms (Djinn) : mettre les cartes d'une même famille dans le même lot.
