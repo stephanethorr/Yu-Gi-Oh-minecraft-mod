@@ -14,5 +14,6 @@ configure([project(':engine'), project(':core'), project(':tools')]) {
         testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 25 }
-    test { useJUnitPlatform() }
+    // une JVM de test par cœur : les fuzz rendaient la CI très longue quand les classes passaient une par une
+    test { useJUnitPlatform(); maxParallelForks = Runtime.runtime.availableProcessors() }
 }

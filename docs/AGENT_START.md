@@ -137,7 +137,7 @@ Lis `CLAUDE.md` en entier (court).
 ## 4. Vérifier avant de pousser
 
 - Tests locaux : `/home/claude/bin/ygotest.sh`.
-- Ne boucle pas sur l'attente de la CI (environ 12 minutes). Pousse, mets à jour la case et le journal,
+- Ne boucle pas sur l'attente de la CI (souvent 30 min ou plus). Pousse, mets à jour la case et le journal,
   puis termine. La prochaine exécution vérifie le résultat de la CI avant de continuer.
 - Une case ne se coche que si sa CI est verte.
 
@@ -221,3 +221,8 @@ cartes concernées. Termine par un petit résumé en français : fait / pas fait
 - Texte de carte : il a souvent plusieurs lignes (`text.en` avec retours) ; une liste d'une ligne par carte doit les aplatir (`new-cards.py` le fait).
 - La défausse de limite de main attend la fin des déclencheurs d'End Phase (`discardNow`). Un coût à nombre libre + cibles « autant que » : `costValue` est transmis au ciblage après coût.
 - `git push -f` est refusé : ne jamais réutiliser une branche distante d'une session passée.
+- **Surveiller la durée de la CI** : après un push sur `main`, comparer avec les runs précédents
+  (`gh run list --branch main -w Build -L 5`). Si elle dépasse d'environ 50 % la dernière verte, le dire à l'utilisateur,
+  trouver l'étape lente (`gh api repos/<dépôt>/actions/runs/<id>/jobs`, journal disponible seulement à la fin du job) et
+  corriger la cause (fuzz trop gros, test qui boucle, tests non parallèles) dans la même session. Ne jamais annoncer une
+  durée sans avoir lu celle du dernier run.
