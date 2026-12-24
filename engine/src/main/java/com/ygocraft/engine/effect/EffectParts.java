@@ -822,7 +822,16 @@ public final class EffectParts {
         /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */
         NO_SEARCH,
         /** l'adversaire du contrôleur ne reçoit aucun dommage de combat des combats du monstre concerné (Machine Lord Ur) */
-        OPPONENT_TAKES_NO_DAMAGE_FROM
+        OPPONENT_TAKES_NO_DAMAGE_FROM,
+        /** aucune carte ne peut être envoyée du Deck au Cimetière (Dimension Fortress Weapon) ; filtre non utilisé */
+        NO_DECK_TO_GRAVEYARD,
+        /** le monstre concerné peut attaquer 3 fois pendant chaque Battle Phase (Hydra Viper) */
+        THIRD_ATTACK,
+        /**
+         * « Si cette carte devrait être détruite, vous pouvez détruire / envoyer &lt;carte&gt; à la place » : le filtre désigne les
+         * cartes de SON contrôleur qui peuvent partir à sa place ; le joueur peut refuser (Slingen, Power Tool Dragon)
+         */
+        MAY_DESTROY_INSTEAD,
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -1124,5 +1124,10 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Détruire carte",
   "ygocraft.ui.action.activate.tree_revive": "Ranimer Plante",
-  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?"
+  "ygocraft.select.reveal_to_draw": "Révéler la carte pour piocher encore 1 carte ?",
+  "ygocraft.ui.action.activate.remote_search": "Bannir : Deck",
+  "ygocraft.ui.action.activate.remote_trade": "Envoyer : récup.",
+  "ygocraft.select.destroy_instead": "Vous pouvez choisir la carte qui part à sa place",
+  "ygocraft.select.destroy_one": "Choisissez la carte à détruire",
+  "ygocraft.select.reveal_equips": "Révélez 3 Magies d'Équipement"
 }

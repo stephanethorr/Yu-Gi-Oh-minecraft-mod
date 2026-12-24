@@ -1124,5 +1124,10 @@
   "ygocraft.ui.action.activate.tree_boost": "+400 ATK/DEF",
   "ygocraft.ui.action.activate.tree_destroy": "Destroy a card",
   "ygocraft.ui.action.activate.tree_revive": "Revive Plant",
-  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?"
+  "ygocraft.select.reveal_to_draw": "Reveal it to draw 1 more card?",
+  "ygocraft.ui.action.activate.remote_search": "Banish: search",
+  "ygocraft.ui.action.activate.remote_trade": "Send: recover",
+  "ygocraft.select.destroy_instead": "You may choose the card that leaves instead",
+  "ygocraft.select.destroy_one": "Choose the card to destroy",
+  "ygocraft.select.reveal_equips": "Reveal 3 Equip Spells"
 }
