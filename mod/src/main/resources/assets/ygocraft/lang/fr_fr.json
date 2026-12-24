@@ -1197,5 +1197,17 @@
   "ygocraft.ui.action.activate.flood": "Grenouille",
   "ygocraft.ui.action.activate.flood": "Invoquer EAU",
   "ygocraft.select.koaki_maximus": "Koa'ki Meiru Maximus : envoyez 1 Noyau ou 1 monstre Koa'ki Meiru (rien = le détruire)",
-  "ygocraft.select.deck_bottom_peek": "Carte du dessus : la choisir = la mettre au-dessous du Deck"
+  "ygocraft.select.deck_bottom_peek": "Carte du dessus : la choisir = la mettre au-dessous du Deck",
+  "ygocraft.select.card_blocker": "Choisissez un nombre de cartes à envoyer au Cimetière",
+  "ygocraft.option.number_1": "1",
+  "ygocraft.option.number_2": "2",
+  "ygocraft.option.number_3": "3",
+  "ygocraft.select.banish_or_send": "Bannissez 1 Rocher (sinon rien : la carte part au Cimetière)",
+  "ygocraft.select.keep_attribute": "Choisissez l'Attribut à garder",
+  "ygocraft.select.discard_instead": "Défausser 1 carte à la place de la destruction ?",
+  "ygocraft.select.set_face_down": "Choisissez le monstre à mettre face verso",
+  "ygocraft.ui.action.activate.take": "Prendre",
+  "ygocraft.ui.action.activate.level": "Copier Niveau",
+  "ygocraft.ui.action.activate.block": "Bloquer",
+  "ygocraft.ui.action.activate.grave_boost": "Bannir : +800"
 }

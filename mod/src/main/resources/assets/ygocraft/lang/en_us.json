@@ -1197,5 +1197,17 @@
   "ygocraft.ui.action.activate.flood": "Summon Frog",
   "ygocraft.ui.action.activate.flood": "Summon WATER",
   "ygocraft.select.koaki_maximus": "Koa'ki Meiru Maximus: send 1 Iron Core or 1 Koa'ki Meiru monster (nothing = destroy it)",
-  "ygocraft.select.deck_bottom_peek": "Top card: choose it to put it on the bottom of the Deck"
+  "ygocraft.select.deck_bottom_peek": "Top card: choose it to put it on the bottom of the Deck",
+  "ygocraft.select.card_blocker": "Choose how many cards to send to the GY",
+  "ygocraft.option.number_1": "1",
+  "ygocraft.option.number_2": "2",
+  "ygocraft.option.number_3": "3",
+  "ygocraft.select.banish_or_send": "Banish 1 Rock (or nothing: this card is sent to the GY)",
+  "ygocraft.select.keep_attribute": "Choose the Attribute you keep",
+  "ygocraft.select.discard_instead": "Discard 1 card instead of being destroyed?",
+  "ygocraft.select.set_face_down": "Choose the monster to turn face-down",
+  "ygocraft.ui.action.activate.take": "Take",
+  "ygocraft.ui.action.activate.level": "Copy Level",
+  "ygocraft.ui.action.activate.block": "Block",
+  "ygocraft.ui.action.activate.grave_boost": "Banish: +800"
 }

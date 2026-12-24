@@ -375,6 +375,9 @@ public final class ClientCardData {
         token(28062326L, "Plant Token", "Jeton Plante", "EARTH", "plant", 1, 800, 500);
         token(43140792L, "Worm Token", "Jeton Ver", "EARTH", "insect", 1, 0, 0);
         token(21179144L, "Reptilianne Token", "Jeton Reptilia", "EARTH", "reptile", 1, 0, 0);
+        token(56051649L, "Spider Token", "Jeton Araignée", "EARTH", "insect", 1, 100, 100);
+        token(82324106L, "Soul Token", "Jeton Âme", "DARK", "fiend", 1, 0, 0);
+        token(35268888L, "Ghost Token", "Jeton Fantôme", "DARK", "fiend", 1, 0, 0);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */

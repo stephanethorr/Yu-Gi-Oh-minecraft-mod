@@ -912,6 +912,15 @@ public final class EffectParts {
         RITUAL_TRIBUTE_FROM_GRAVEYARD,
         /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
         GRAVE_BANISH_SUBSTITUTE,
+        /** « if this card would be destroyed by your opponent's card effect, you can discard 1 card instead » (Clear Vice Dragon) */
+        DISCARD_INSTEAD_OF_OPPONENT_EFFECT,
+        /**
+         * au Cimetière : peut être banni comme 1 des monstres d'une Invocation Rituelle (Djinn) ; son effet de clé
+         * « ritual_used » est alors appliqué, avec le Monstre Rituel en cible
+         */
+        RITUAL_FROM_GRAVEYARD,
+        /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
+        IGNORES_CLEAR_WORLD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

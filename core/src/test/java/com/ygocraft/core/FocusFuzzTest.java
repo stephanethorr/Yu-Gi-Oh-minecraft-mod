@@ -677,7 +677,9 @@ class FocusFuzzTest {
                 Object[] above = LINKS.get(x.number() + 1);                 // Dark Deal a remplacé l'effet de cette Magie par une défausse
                 boolean dealt = above != null && name(e, (int) above[0]).equals("Dark Deal");
                 boolean summonCost = link != null && "offering".equals(link[1]);   // Ultimate Offering : Invocation dont le coût défausse (Infernal Incinerator)
-                if (discarded && link != null && !x.fizzled() && !dealt && !summonCost && !declares(e, link, x, d -> d.makesDiscard() || d.drawsCards(), true))
+                if (discarded && link != null && !x.fizzled() && !dealt && !summonCost
+                        && e.state().allCards().stream().noneMatch(c -> c.data.id() == 97811903L && c.zone().isOnField())   // Clear Vice : défausse de remplacement
+                        && !declares(e, link, x, d -> d.makesDiscard() || d.drawsCards(), true))
                     UNDECLARED_DISCARD.add(name(e, x.uid()) + " [" + link[1] + "]");
                 discarded = false;
                 if (drew && link != null && !x.fizzled() && !declares(e, link, x, d -> d.drawsCards(), false))

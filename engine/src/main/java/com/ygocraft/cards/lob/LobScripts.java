@@ -266,6 +266,7 @@ public final class LobScripts {
         List<CardInstance> out = new java.util.ArrayList<>();
         for (CardInstance f : ctx.state().player(ctx.controller()).extraDeck()) {
             if (f.data.monster().frame() != com.ygocraft.engine.card.MonsterFrame.FUSION) continue;
+            if (f.data.text().contains("You do not use \"Polymerization\"")) continue;   // Canons X-Y-Z, Armityle : jamais par une Magie
             if (com.ygocraft.engine.summon.MaterialRules.fusionPossible(f.data, pool.stream().map(ctx::materialData).toList())) out.add(f);
         }
         return out;
