@@ -1099,5 +1099,11 @@
   "ygocraft.ui.action.activate.shatter": "Briser",
   "ygocraft.ui.action.activate.kunai_stop": "Défense",
   "ygocraft.ui.action.activate.kunai_equip": "Équiper",
-  "ygocraft.ui.action.activate.kunai_both": "Les deux"
+  "ygocraft.ui.action.activate.kunai_both": "Les deux",
+  "ygocraft.select.gozen_attribute": "Gozen Match : choisissez un monstre dont vous gardez l'Attribut",
+  "ygocraft.select.omega_goggles": "Lunettes Oméga : carte de la main adverse",
+  "ygocraft.select.time_machine": "Machine à Voyager Dans le Temps : choisissez le monstre",
+  "ygocraft.select.virus_cannon": "Canon Virus : choisissez les Magies à envoyer au Cimetière",
+  "ygocraft.select.virus_tribute": "Sacrifiez les monstres de votre choix",
+  "ygocraft.ui.action.activate.goggles": "Voir 1 carte"
 }

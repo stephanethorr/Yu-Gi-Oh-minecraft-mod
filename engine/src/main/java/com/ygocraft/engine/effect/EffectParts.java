@@ -572,6 +572,8 @@ public final class EffectParts {
          * Warlords) ; filtre non utilisé
          */
         ONE_TYPE_PER_PLAYER,
+        /** même règle que {@link #ONE_TYPE_PER_PLAYER} avec l'Attribut (Gozen Match) ; filtre non utilisé */
+        ONE_ATTRIBUTE_PER_PLAYER,
         /**
          * le contrôle de tous les monstres revient à leurs propriétaires et ne peut plus changer ; il repart à qui l'avait
          * quand la carte disparaît, si l'effet de contrôle s'applique encore (Remove Brainwashing) ; filtre non utilisé

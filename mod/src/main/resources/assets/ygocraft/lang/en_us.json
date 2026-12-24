@@ -1099,5 +1099,11 @@
   "ygocraft.ui.action.activate.shatter": "Shatter",
   "ygocraft.ui.action.activate.kunai_stop": "Defense",
   "ygocraft.ui.action.activate.kunai_equip": "Equip",
-  "ygocraft.ui.action.activate.kunai_both": "Both"
+  "ygocraft.ui.action.activate.kunai_both": "Both",
+  "ygocraft.select.gozen_attribute": "Gozen Match: choose a monster whose Attribute you keep",
+  "ygocraft.select.omega_goggles": "Omega Goggles: card in the opponent's hand",
+  "ygocraft.select.time_machine": "Time Machine: choose the monster",
+  "ygocraft.select.virus_cannon": "Virus Cannon: choose the Spells to send to the Graveyard",
+  "ygocraft.select.virus_tribute": "Tribute any number of monsters",
+  "ygocraft.ui.action.activate.goggles": "Look at 1 card"
 }
