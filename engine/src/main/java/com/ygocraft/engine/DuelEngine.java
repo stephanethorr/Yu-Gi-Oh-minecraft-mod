@@ -1813,7 +1813,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
     private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
     private final Map<Integer, int[]> destroyers = new HashMap<>();   // uid → {incarnation après la destruction, joueur} (Balloon Lizard)
-    private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur} (A Deal with Dark Ruler)
+    private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur, propriétaire} (A Deal with Dark Ruler)
     private final Map<Integer, int[]> turnDestroyed = new HashMap<>();    // uid → {incarnation au Cimetière, tour}
     private final Set<String> oncePerDuel = new HashSet<>();               // « joueur:clé »
     private final List<Object[]> drawPhaseEffects = new ArrayList<>();      // {joueur qui pioche, tour, carte, clé ou Resolution, contrôleur}
@@ -3292,7 +3292,7 @@ public final class DuelEngine {
             else if (ev instanceof DuelEvent.CardMoved mv && mv.from() == ZoneType.MONSTER_ZONE && mv.to() == ZoneType.GRAVEYARD
                     && state.card(mv.uid()) != null)
                 turnMonsterGraves.put(mv.uid(), new int[]{state.card(mv.uid()).incarnation(), state.turnNumber(),
-                        leftFieldController.getOrDefault(state.card(mv.uid()), state.card(mv.uid()).owner)});
+                        leftFieldController.getOrDefault(state.card(mv.uid()), state.card(mv.uid()).owner), state.card(mv.uid()).owner});
             else if (ev instanceof DuelEvent.Summoned s && state.card(s.uid()) != null) {
                 turnSummons.put(s.uid(), new int[]{state.card(s.uid()).incarnation(), state.turnNumber(), s.type().isSpecial() ? 1 : 0});
                 lastSummonTurn[s.player()] = state.turnNumber();
@@ -6273,7 +6273,7 @@ public final class DuelEngine {
 
         @Override public boolean ownMonsterSentToGraveyardThisTurn() {
             return turnMonsterGraves.entrySet().stream().anyMatch(en -> en.getValue()[1] == state.turnNumber() && en.getValue()[2] == controller
-                    && state.card(en.getKey()).owner == controller);
+                    && en.getValue()[3] == controller);           // propriétaire retenu : la carte a pu retourner au Deck (nouvel uid)
         }
 
         @Override public List<CardInstance> monstersSentToGraveyardThisTurn(int player) {

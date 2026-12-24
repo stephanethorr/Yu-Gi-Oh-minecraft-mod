@@ -16,7 +16,8 @@ Rien. Aucun bouton client nouveau (les libellés suffisent), mod non recompilé.
 ## Fichiers communs modifiés
 `DuelEngine`, `EffectContext`, `EffectParts` (6 `RestrictionKind`), `CardInstance`, `MaterialRules` (Fishborg Blaster), `MrlScripts`
 (Sacrifices de Rituel depuis le Cimetière), `en_us.json`, `fr_fr.json`.
-Bug corrigé au passage : Sacrifier un monstre qui retourne sur le Deck (Kristya) pour une Invocation Normale plantait le moteur.
+Bugs corrigés au passage : Sacrifier pour une Invocation Normale un monstre qui retourne sur le Deck (Kristya) plantait le moteur ;
+« un de vos monstres est allé au Cimetière ce tour » (Last Will) plantait si la carte avait disparu (vu par le fuzz).
 
 ## À essayer à la main
 - Gateway of the Six : Invoquez des Six Samurai, puis vérifiez les trois boutons 2 / 4 / 6 compteurs.

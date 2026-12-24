@@ -1194,5 +1194,6 @@
   "ygocraft.ui.action.activate.bushido_rise": "6 : Ranimer",
   "ygocraft.ui.action.activate.negate_targeting": "Annuler",
   "ygocraft.ui.action.activate.retarget": "Détourner",
-  "ygocraft.ui.action.activate.flood": "Grenouille"
+  "ygocraft.ui.action.activate.flood": "Grenouille",
+  "ygocraft.ui.action.activate.flood": "Invoquer EAU"
 }
