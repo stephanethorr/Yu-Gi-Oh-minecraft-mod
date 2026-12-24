@@ -310,6 +310,9 @@ public final class PgdScripts {
     }
 
     private static boolean necrovalleyOnField(EffectContext ctx) {
+        // Gravekeeper's Priestess : sans Magie de Terrain face recto, le Terrain porte le nom « Necrovalley »
+        if (ctx.isRuleActive(RestrictionKind.FIELD_TREATED_AS_NECROVALLEY)
+                && ctx.state().allCards().stream().noneMatch(c -> c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp())) return true;
         return ctx.state().allCards().stream().anyMatch(c -> c.data.id() == NECROVALLEY && c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp());
     }
 
@@ -1407,7 +1410,7 @@ public final class PgdScripts {
         List<CardInstance> options = ctx.state().player(ctx.controller()).deck().stream().filter(kind).toList();
         if (options.isEmpty()) return;
         CardInstance chosen = ctx.select("ygocraft.select.search_deck", options, 1, 1).getFirst();
-        boolean valley = ctx.state().allCards().stream().anyMatch(c -> c.data.id() == NECROVALLEY && c.zone() == ZoneType.FIELD_ZONE && c.isFaceUp());
+        boolean valley = necrovalleyOnField(ctx);
         boolean toHand = valley && ctx.chooseOption(ctx.controller(), "ygocraft.select.top_or_hand",
                 List.of("ygocraft.option.deck_top", "ygocraft.option.to_hand")) == 1;
         if (toHand) { ctx.returnToHand(chosen); ctx.shuffleDeck(ctx.controller()); return; }

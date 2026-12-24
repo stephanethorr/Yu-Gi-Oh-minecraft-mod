@@ -922,7 +922,15 @@ public final class EffectParts {
         /** son contrôleur n'est pas affecté par les effets de « Clear World » (lu par la carte Clear World) ; filtre : cette carte */
         IGNORES_CLEAR_WORLD,
         /** Aucun joueur ne peut Invoquer par Synchro (Discord). */
-        NO_SYNCHRO_SUMMONS
+        NO_SYNCHRO_SUMMONS,
+        /** Sans Magie de Terrain face recto, le Terrain est traité comme « Necrovalley » : le nom seul, pas ses effets (Gravekeeper's Priestess). */
+        FIELD_TREATED_AS_NECROVALLEY,
+        /** Les monstres visés deviennent de Type Reptile (Reptilianne Rage). */
+        TREATED_AS_REPTILE,
+        /** « If this face-up card would be destroyed, you can discard 1 … instead » : filtre des cartes de la main (Gravekeeper's Visionary). */
+        MAY_DISCARD_INSTEAD,
+        /** La procédure de la main Sacrifie des monstres des deux Terrains (Reptilianne Vaskii). */
+        PROCEDURE_TRIBUTES_EITHER_FIELD
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

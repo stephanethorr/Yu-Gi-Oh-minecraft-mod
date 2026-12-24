@@ -1049,10 +1049,11 @@ public final class DuelEngine {
         boolean nsLock = hasOwnRule(m, EffectParts.RestrictionKind.NO_NORMAL_SUMMON_THE_TURN_SUMMONED);
         if (nsLock && state.player(player).normalSummonUsed()) return E_ALREADY_SUMMONED;
         boolean aCounters = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS);
+        boolean bothSides = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD);      // Reptilianne Vaskii
         List<CardInstance> mats = new ArrayList<>();
         for (int uid : materialUids) {
             CardInstance c = state.card(uid);
-            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != side && !aCounters) return E_MATERIALS;
+            if (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != side && !aCounters && !bothSides) return E_MATERIALS;
             mats.add(c);
         }
         if (!proc.materials().test(new Ctx(m, player, List.of()), mats)) return E_MATERIALS;
@@ -1819,6 +1820,7 @@ public final class DuelEngine {
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
+    private final Map<CardInstance, MonsterRace> leftFieldRace = new HashMap<>();   // Type au départ du Terrain (Alien Brain)
     private final Map<Integer, int[]> turnOtherGraves = new HashMap<>();   // envoyée au Cimetière d'ailleurs que d'une zone Monstre : uid → {incarnation, tour}
     private final Map<Integer, int[]> destroyers = new HashMap<>();   // uid → {incarnation après la destruction, joueur} (Balloon Lizard)
     private final Map<Integer, int[]> turnMonsterGraves = new HashMap<>();   // uid → {incarnation au Cimetière, tour, contrôleur, propriétaire} (A Deal with Dark Ruler)
@@ -2784,7 +2786,7 @@ public final class DuelEngine {
             boolean may = mayDecline(v) || tributesInstead(v) || allOptional(v, subs);
             if (subs.isEmpty() || subs.size() < 2 && !may || unionChoice.containsKey(v.uid)) continue;
             pendingUnionVictim = v.uid;
-            pendingSelect = new PendingDecision.SelectCards(v.controller(), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
+            pendingSelect = new PendingDecision.SelectCards(v.controller(), tributesInstead(v) ? "ygocraft.select.tribute_instead" : mayDecline(v) || allOptional(v, subs) ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
                     subs.stream().map(c -> c.uid).toList(), subs.stream().map(c -> c.data.id()).toList(), may ? 0 : 1, 1);
             return;
         }
@@ -3071,6 +3073,7 @@ public final class DuelEngine {
     /** Le substitut part : banni depuis le Cimetière, « envoyé » (Équipement facultatif) ou détruit. */
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
         if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
+        if (sub.zone() == ZoneType.HAND) { new Ctx(victim, victim.controller(), List.of()).paying().discard(sub); return; }
         if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
         moveCard(sub, ZoneType.GRAVEYARD, -1);
     }
@@ -3144,7 +3147,8 @@ public final class DuelEngine {
 
     /** {@code m} a une règle « you can … instead » : le joueur peut refuser le remplacement. */
     private boolean mayDecline(CardInstance m) {
-        return m.isFaceUp() && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD) && !effectsNegated(m);
+        return m.isFaceUp() && (hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)) && !effectsNegated(m);
     }
 
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
@@ -3171,6 +3175,12 @@ public final class DuelEngine {
                 for (CardInstance other : state.allCards())
                     if (other != m && other.zone().isOnField() && other.controller() == m.controller() && !destroyGroup.contains(other)
                             && e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), other)) out.add(other);
+            }
+        if (m.isFaceUp() && !effectsNegated(m))                              // Gravekeeper's Visionary : défausser à la place
+            for (EffectDefinition e : effectsOf(m)) {
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD) continue;
+                for (CardInstance h : state.player(m.controller()).hand())
+                    if (e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), h)) out.add(h);
             }
         if (!noBanishing())                                                   // Koa'ki Meiru Ghoulungulate : bannir du Cimetière à la place
             for (CardInstance src : state.player(m.controller()).monsters()) {
@@ -4039,6 +4049,7 @@ public final class DuelEngine {
         }
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && restricted(c, EffectParts.RestrictionKind.TREATED_AS_PLANT))
             return MonsterRace.PLANT;                             // Ivy Shackles
+        if (restricted(c, EffectParts.RestrictionKind.TREATED_AS_REPTILE)) return MonsterRace.REPTILE;   // Reptilianne Rage
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
             int[] stamp = typeStamps.get(src.uid);
@@ -4232,12 +4243,14 @@ public final class DuelEngine {
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
+        if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
     }
 
     private void onLeaveField(CardInstance c) {
         softOptUsed.removeIf(k -> k.startsWith(c.uid + ":"));        // « once per turn » : une nouvelle carte en revenant
         leftFieldFaceUp.put(c, c.isFaceUp());
         leftFieldController.put(c, c.controller());
+        if (c.data.isMonster()) leftFieldRace.put(c, raceOf(c));
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
         if (lostTargetRule) leftFieldLostTarget.add(c);
@@ -5532,7 +5545,7 @@ public final class DuelEngine {
             // shortcut: après une modification du duel on ne peut plus demander : un substitut « you can » est alors utilisé d'office
             CardInstance sub = subs.isEmpty() ? null : subs.getFirst();
             if (askUnion)
-                sub = select(c.controller(), may ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
+                sub = select(c.controller(), optional ? "ygocraft.select.destroy_instead" : "ygocraft.select.union_substitute",
                         subs, optional ? 0 : 1, 1).stream().findFirst().orElse(null);
             if (sub != null) {
                 payGuard(sub, c);
@@ -7548,6 +7561,14 @@ public final class DuelEngine {
             int value = recordedDie(player);
             events.add(new DuelEvent.DiceRolled(player, value));
             return value;
+        }
+
+        @Override public MonsterRace raceWhenItLeftTheField(CardInstance c) { return leftFieldRace.getOrDefault(c, raceOf(c)); }
+
+        @Override public void changeRaceWhileFaceUp(CardInstance c, MonsterRace race) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;
+            silentMutation = true;
+            tempRaces.put(c.uid, new int[]{c.incarnation(), race.ordinal(), ++clock, Integer.MAX_VALUE});
         }
 
         @Override public void changeRaceUntilEndOfTurn(CardInstance c, MonsterRace race) {
