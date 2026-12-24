@@ -1178,5 +1178,12 @@
   "ygocraft.option.pay_lp": "Pay the LP",
   "ygocraft.ui.action.activate.mimic": "Mimic",
   "ygocraft.ui.action.activate.cleanse": "Destroy fields",
-  "ygocraft.ui.action.activate.activate_roar": "Strike"
+  "ygocraft.ui.action.activate.activate_roar": "Strike",
+  "ygocraft.ui.action.activate.mimic": "Copy an effect",
+  "ygocraft.ui.action.activate.borrowed": "Copied effect",
+  "ygocraft.ui.action.activate.from_hand": "From hand",
+  "ygocraft.ui.action.activate.grave_summon": "From the GY",
+  "ygocraft.ui.action.activate.ambush": "Summon",
+  "ygocraft.ui.action.activate.cool": "To Defense",
+  "ygocraft.ui.action.activate.fire": "Fire"
 }

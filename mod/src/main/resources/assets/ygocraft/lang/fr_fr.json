@@ -1178,5 +1178,12 @@
   "ygocraft.option.pay_lp": "Payer les LP",
   "ygocraft.ui.action.activate.mimic": "Copier",
   "ygocraft.ui.action.activate.cleanse": "Détruire Terrain",
-  "ygocraft.ui.action.activate.activate_roar": "Frapper"
+  "ygocraft.ui.action.activate.activate_roar": "Frapper",
+  "ygocraft.ui.action.activate.mimic": "Copier un effet",
+  "ygocraft.ui.action.activate.borrowed": "Effet copié",
+  "ygocraft.ui.action.activate.from_hand": "Depuis la main",
+  "ygocraft.ui.action.activate.grave_summon": "Du Cimetière",
+  "ygocraft.ui.action.activate.ambush": "Invoquer",
+  "ygocraft.ui.action.activate.cool": "En Défense",
+  "ygocraft.ui.action.activate.fire": "Tirer"
 }

@@ -309,6 +309,10 @@ public final class MaterialRules {
 
     private static final java.util.regex.Pattern ONLY_FOR_TYPE =
             java.util.regex.Pattern.compile("Cannot be used as Synchro Material, except for the Synchro Summon of an? ([A-Za-z-]+) monster");
+    private static final java.util.regex.Pattern ONLY_FOR_ARCHETYPE =
+            java.util.regex.Pattern.compile("except for the Synchro Summon of an? \"([^\"]+)\" monster");
+    private static final java.util.regex.Pattern NAMED_PAIR =              // « "Majestic Dragon" + "Stardust Dragon" + 1 non-Tuner »
+            java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ \"([^\"]+)\" \\+ 1 non-Tuner monster");
     private static final java.util.regex.Pattern OTHERS_NOT_LEVEL =
             java.util.regex.Pattern.compile("The other Synchro Material\\(s\\) cannot be Level (\\d+)");
 
@@ -359,10 +363,17 @@ public final class MaterialRules {
         for (int i = 0; i < materials.size(); i++) {                        // restrictions du matériel (Debris Dragon)
             var only = ONLY_FOR_TYPE.matcher(materials.get(i).text());
             if (only.find() && !synchro.monster().race().name().equalsIgnoreCase(only.group(1).replace('-', '_'))) return false;
+            var family2 = ONLY_FOR_ARCHETYPE.matcher(materials.get(i).text());
+            if (family2.find() && !synchro.name().contains(family2.group(1))) return false;
             var others2 = OTHERS_NOT_LEVEL.matcher(materials.get(i).text());
             if (others2.find()) for (int j = 0; j < materials.size(); j++)
                 if (j != i && levels.get(j) == Integer.parseInt(others2.group(1))) return false;
         }
+        var pair = NAMED_PAIR.matcher(synchro.text());
+        if (pair.find() && (materials.size() != 3
+                || java.util.stream.IntStream.range(0, 3).noneMatch(i -> tuning.get(i) && materials.get(i).name().equals(pair.group(1)))
+                || java.util.stream.IntStream.range(0, 3).noneMatch(i -> !tuning.get(i) && materials.get(i).name().equals(pair.group(2)))))
+            return false;
         var named = NAMED_TUNER.matcher(synchro.text());
         if (named.find() && (materials.size() - 1 < Integer.parseInt(named.group(2))           // Road Warrior : « 2 or more »
                 || materials.stream().noneMatch(m -> m.monster().isTuner() && m.name().equals(named.group(1))))) return false;

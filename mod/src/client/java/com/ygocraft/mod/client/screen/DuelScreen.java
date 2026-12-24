@@ -1009,7 +1009,8 @@ public final class DuelScreen extends Screen {
         // plusieurs effets proposés pour la même carte (Dragon's Gunfire…) : un bouton par effet, avec son propre libellé
         long offeredHere = prompt.activatable().stream().filter(e -> e.uid() == c.uid()).count();
         for (ActivatableEffect e : prompt.activatable()) {
-            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 ? "ygocraft.ui.action.activate." + e.effectKey()
+            if (e.uid() == c.uid()) acts.add(action(offeredHere > 1 ? "ygocraft.ui.action.activate."
+                    + (e.effectKey().startsWith("borrowed_") ? "borrowed" : e.effectKey())        // effet copié (Majestic Star)
                     : "ygocraft.ui.action.activate", () -> activate(e)));
         }
         if (myOpenTurn && info != null) {

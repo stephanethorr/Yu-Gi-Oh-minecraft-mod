@@ -1218,4 +1218,10 @@ public interface EffectContext {
 
     /** Bannit ce monstre ; il revient face recto en Attaque à la prochaine Standby Phase de {@code player} (Future Visions). */
     void banishUntilStandbyInAttack(CardInstance c, int player);
+    /** Jusqu'à la fin du tour, {@code c} peut activer 1 (et un seul) des effets activés de la carte {@code cardId} (Majestic Star). */
+    void borrowActivatedEffects(CardInstance c, long cardId);
+    /** {@code c} a quitté une Zone Monstre pendant la résolution d'un effet de carte (et n'a pas bougé depuis). */
+    boolean leftFieldByEffect(CardInstance c);
+    /** Annule l'Invocation de {@code monster} et le bannit au lieu de le détruire (Bending Destiny). */
+    void negateSummonAndBanish(CardInstance monster);
 }

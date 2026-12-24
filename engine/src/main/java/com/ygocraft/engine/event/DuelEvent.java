@@ -73,4 +73,6 @@ public sealed interface DuelEvent {
     record DiceRolled(int player, int value) implements DuelEvent {}
     /** Déclaration faite à l'activation (Type, nom de carte…), publique : {@code optionKey} comme une option de choix. */
     record Declared(int player, String optionKey) implements DuelEvent {}
+    /** Le Niveau du monstre face recto {@code uid} vient d'augmenter (Fortune Lady Earth) ; interne aux déclencheurs, jamais envoyé. */
+    record LevelIncreased(int uid) implements DuelEvent {}
 }

@@ -887,7 +887,13 @@ public final class EffectParts {
         /** détruit au combat : un monstre concerné peut être Sacrifié à la place, l'adversaire perd la moitié de ses LP (Cusillu) */
         TRIBUTE_INSTEAD_IN_BATTLE,
         /** procédure « … by banishing … from your hand, field, and/or Graveyard » (Beast Machine King Barbaros Ür) */
-        PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD
+        PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD,
+        /** chaque joueur ne peut Invoquer Spécialement qu'une fois par tour, des monstres simultanés comptant pour une fois (Scary Moth) ; filtre non utilisé */
+        SPECIAL_SUMMON_ONCE_PER_TURN,
+        /** chaque tour, le premier monstre concerné qui serait détruit au combat ne l'est pas, une seule fois par carte source (Spiritual Forest) */
+        ONE_BATTLE_SHIELD_PER_TURN,
+        /** le monstre concerné (face recto) est aussi d'Attribut VENT (Dark Simorgh) */
+        ALSO_WIND
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}
