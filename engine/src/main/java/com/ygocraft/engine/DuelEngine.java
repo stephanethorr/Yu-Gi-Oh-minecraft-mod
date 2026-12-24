@@ -422,6 +422,7 @@ public final class DuelEngine {
         }
         CardInstance lent = borrowedTribute(player);                              // Soul Exchange : ce monstre adverse d'abord
         if (required > 0 && lent != null && !cannotBeTributed(lent, true) && !tributeUids.contains(lent.uid)) return E_TRIBUTES;
+        if (required > 0 && c.data.monster().race() != MonsterRace.ZOMBIE && zombified()) return E_TRIBUTES;   // Zombie World
         if (required > 0 && ruleActive(EffectParts.RestrictionKind.NO_TRIBUTES)) return E_TRIBUTES;   // Mask of Restrict
         if (new HashSet<>(tributeUids).size() != tributeUids.size()) return E_TRIBUTES;
         int worth = castle ? required : 0;
@@ -834,7 +835,8 @@ public final class DuelEngine {
             Ctx paying = new Ctx(m, player, List.of()).paying();
             mats.forEach(paying::sendToDeckBottom);
             mats.stream().map(c -> c.owner).distinct().forEach(paying::shuffleDeck);
-        } else for (CardInstance c : mats) moveCard(c, ZoneType.BANISHED, -1);
+        } else if (noBanishing()) return E_MATERIALS;
+        else for (CardInstance c : mats) moveCard(c, ZoneType.BANISHED, -1);
         placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
         askProcedurePosition(player, m);
         return null;
@@ -946,7 +948,7 @@ public final class DuelEngine {
         boolean fromField = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_FIELD);          // Vampire Genesis
         boolean all = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ALL_FIELD_AND_GRAVEYARD);   // Ananta
         boolean fromHand = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_HAND);
-        List<CardInstance> options = fromHand ? state.player(player).hand().stream().filter(c -> c != m && proc.banishFilter().test(ctx, c)).toList() : all ? java.util.stream.Stream.concat(state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)),
+        List<CardInstance> options = !proc.sends() && noBanishing() ? List.of() : fromHand ? state.player(player).hand().stream().filter(c -> c != m && proc.banishFilter().test(ctx, c)).toList() : all ? java.util.stream.Stream.concat(state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
                 : fromField ? state.player(player).monsters().stream().filter(c -> proc.banishFilter().test(ctx, c)).toList()
                 : hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_ANY_CARD) ? (!ctx.canBanishFromGraveyard() ? List.<CardInstance>of()
@@ -2460,6 +2462,7 @@ public final class DuelEngine {
             boolean negated = killer != null && victimNegatedBy(c, killer);
             boolean banished = killer != null && restricted(killer, EffectParts.RestrictionKind.BANISH_BATTLE_VICTIMS)   // Lesser Fiend
                     || hasOwnRule(c, EffectParts.RestrictionKind.DEPARTED_BANISH);
+            banished &= !noBanishing();
             BattlePosition lastPosition = c.position();
             boolean toDeck = !banished && restricted(c, EffectParts.RestrictionKind.BATTLE_VICTIMS_SHUFFLED_INTO_DECK);   // Grave Protector
             moveCard(c, banished ? ZoneType.BANISHED : toDeck ? ZoneType.DECK : ZoneType.GRAVEYARD, -1);
@@ -3360,14 +3363,16 @@ public final class DuelEngine {
         ZoneType from = c.zone();
         // « mélangée dans le Deck quand elle quitte le Terrain » (Gladiator Beast Darius)
         int[] leave = cardCounters.get(c.uid + ":" + SHUFFLE_ON_LEAVE);
+        boolean wall = !to.isOnField() && to != ZoneType.OVERLAY && !c.isToken() && noBanishing();
+        if (wall && to == ZoneType.BANISHED) return;                                  // Imperial Iron Wall
         if (to == ZoneType.DECK && graveToDeckBanished(c)) to = ZoneType.BANISHED;
         boolean shuffleOnLeave = from.isOnField() && !to.isOnField() && to != ZoneType.OVERLAY && leave != null && leave[0] == c.incarnation() && leave[1] == 1;
         if (shuffleOnLeave) to = ZoneType.DECK;
-        if (to == ZoneType.HAND && from.isOnField() && c.data.isMonster() && !c.data.isExtraDeck()
+        if (to == ZoneType.HAND && from.isOnField() && c.data.isMonster() && !c.data.isExtraDeck() && !wall
                 && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD_OF_HAND)) to = ZoneType.BANISHED;
         // un monstre Pendule qui quitte le terrain pour le Cimetière va face recto dans l'Extra Deck de son propriétaire
         if (to == ZoneType.GRAVEYARD && from.isOnField() && c.data.isMonster() && c.data.monster().isPendulum()) to = ZoneType.EXTRA_DECK;
-        if (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to))
+        if (!wall && (to == ZoneType.GRAVEYARD && restricted(c, EffectParts.RestrictionKind.BANISH_INSTEAD) || to != ZoneType.OVERLAY && banishedIfItLeaves(c, to)))
             to = ZoneType.BANISHED;   // Banisher of the Light, Dark Magician of Chaos
         // une carte de l'Extra Deck (Fusion…) qui serait renvoyée dans la main ou le Deck retourne dans l'Extra Deck
         if ((to == ZoneType.HAND || to == ZoneType.DECK) && c.data.isExtraDeck()) to = ZoneType.EXTRA_DECK;
@@ -3467,6 +3472,7 @@ public final class DuelEngine {
         if (mirrored(c) != null) return raceOf(mirrored(c));
         if (c.data.monster() == null) return null;
         MonsterRace printed = c.data.monster().race();
+        if ((c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()) && zombified()) return MonsterRace.ZOMBIE;
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return printed;
         MonsterRace out = printed;
         int best = -1;
@@ -3588,7 +3594,7 @@ public final class DuelEngine {
     }
 
     private boolean graveToDeckBanished(CardInstance c) {
-        return c.zone() == ZoneType.GRAVEYARD && !c.data.isExtraDeck() && ruleActive(EffectParts.RestrictionKind.GRAVEYARD_TO_DECK_BANISHED);
+        return c.zone() == ZoneType.GRAVEYARD && !c.data.isExtraDeck() && ruleActive(EffectParts.RestrictionKind.GRAVEYARD_TO_DECK_BANISHED) && !noBanishing();
     }
 
     private boolean damageBlocked(int player, CardInstance src, boolean battle) {
@@ -3623,6 +3629,17 @@ public final class DuelEngine {
         }
         return false;
     }
+
+    /** Zombie World. La règle est cherchée avant « effets annulés ? », qui peut lui-même lire des Types. */
+    private boolean zombified() {
+        for (CardInstance src : state.allCards())
+            if (src != consideredGone && src.zone().isOnField() && src.isFaceUp()
+                    && hasOwnRule(src, EffectParts.RestrictionKind.MONSTERS_BECOME_ZOMBIE) && !effectsNegated(src)) return true;
+        return false;
+    }
+
+    /** Imperial Iron Wall. */
+    private boolean noBanishing() { return ruleActive(EffectParts.RestrictionKind.NO_BANISHING); }
 
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
@@ -4727,7 +4744,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean destroyAndBanish(CardInstance c) {
-            return destroyTo(c, restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) ? ZoneType.GRAVEYARD : ZoneType.BANISHED);
+            return destroyTo(c, restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || noBanishing() ? ZoneType.GRAVEYARD : ZoneType.BANISHED);
         }
 
         @Override public boolean destroyToDeckTop(CardInstance c) { return destroyTo(c, ZoneType.DECK); }
@@ -5044,7 +5061,7 @@ public final class DuelEngine {
         @Override public boolean canBanishFromGraveyard() { return canBanishFromGraveyard(controller); }
 
         @Override public boolean canBanishFromGraveyard(int player) {
-            if (ruleActive(EffectParts.RestrictionKind.NECROVALLEY)) return false;
+            if (ruleActive(EffectParts.RestrictionKind.NECROVALLEY) || noBanishing()) return false;
             for (CardInstance src : state.allCards()) {
                 if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
                 for (EffectDefinition e : effectsOf(src))
@@ -5700,7 +5717,7 @@ public final class DuelEngine {
         }
 
         @Override public void banishUntilNextStandby(CardInstance c, int player) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || !c.isToken() && noBanishing()) return;
             if (c.isToken()) { moveCard(c, ZoneType.BANISHED, -1); return; }       // un Jeton ne revient pas
             int seq = c.sequence(), was = c.controller();
             BattlePosition pos = c.position();
@@ -6740,7 +6757,7 @@ public final class DuelEngine {
             boolean roomNow = fromExtra
                     ? !com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, controller, monster.data, false).isEmpty()
                     : ps.freeMonsterZone() >= 0;
-            if (!roomNow && !freesZone) return false;
+            if (!roomNow && !freesZone || materialsTo == ZoneType.BANISHED && noBanishing()) return false;
             if (type == SummonType.RITUAL) for (CardInstance m : materials) recordTribute(m, controller);
             if (type == SummonType.RITUAL && ruleActive(EffectParts.RestrictionKind.RITUAL_TRIBUTES_TO_DECK)) {     // Samsara
                 for (CardInstance m : materials) if (m.data.isExtraDeck()) moveCard(m, ZoneType.EXTRA_DECK, -1); else sendToDeckBottom(m);
