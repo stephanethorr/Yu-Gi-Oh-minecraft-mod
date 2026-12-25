@@ -103,7 +103,7 @@ class FocusFuzzTest {
                     if (e.state().allCards().size() - tokens != total)
                         problems.add("seed " + seed + " : cartes perdues " + (e.state().allCards().size() - tokens) + "/" + total);
                     boolean progressed = randomMove(e, d, rng, refused, seed);
-                    if (!progressed && ++stuck > 50) { problems.add("seed " + seed + " : bloqué sur " + d); break; }
+                    if (!progressed && ++stuck > 300) { problems.add("seed " + seed + " : bloqué sur " + d); break; }   // 300 : un seul choix valide sur 15 (Barbaros Ür)
                     if (progressed) stuck = 0;
                 }
             } catch (RuntimeException ex) {

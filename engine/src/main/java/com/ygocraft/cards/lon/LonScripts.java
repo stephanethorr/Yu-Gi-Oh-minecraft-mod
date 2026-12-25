@@ -650,7 +650,7 @@ public final class LonScripts {
                 if (t.data.isTrap() && !forced) ctx.destroy(t);
             }
             ctx.shuffleIntoDeckOf(ctx.source(), ctx.source().owner);
-        }).destroysTargets("activate"));
+        }).destroysTargets("activate").destroysSpellTraps("activate", ctx -> true));
         // Spirit Elimination — When monsters in the GY are removed from play, remove monsters on your side of the field
         // from play as substitutes, until the end of this turn.
         add(r, spell(69832741L, Condition.ALWAYS, Targeting.NONE, EffectContext::substituteBanishedMonstersThisTurn));
