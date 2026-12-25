@@ -4,6 +4,8 @@
     {
       "name": "Test 1 - EOJ et Apophis",
       "try": [
+        "/ygo config (opérateur) : passe « Déblocage » en Progressif, Enregistre, puis vérifie la date du jour et la prochaine avancée affichées ; la boutique doit suivre.",
+        "/ygo config > Banlist : cherche une carte par son nom, interdis-la, Enregistre : son icône interdite apparaît dans le Classeur sans redémarrer.",
         "Diamond Dude : son effet envoie une Magie Normale au Cimetière ; à ton tour suivant, le bouton « Cimetière : <Magie> » l'active gratuitement.",
         "Victory Viper XX03 : détruis un monstre au combat, choisis le Jeton Option ; il doit copier l'ATK de la Vipère.",
         "Ohka sans Sacrifice, Goryu avec 1 seul Sacrifice : le jeu demande combien de Sacrifices, et les envoie au Cimetière en End Phase.",
