@@ -45,6 +45,15 @@ public final class InMemoryCardCatalog implements CardCatalog {
         this.texts = Map.copyOf(b.texts);
     }
 
+    private volatile List<CardData> all;
+
+    /** Calculé une seule fois (le catalogue est immuable) : des effets « déclarez un nom » le lisent à chaque résolution. */
+    @Override public List<CardData> all() {
+        List<CardData> a = all;
+        if (a == null) all = a = CardCatalog.super.all();
+        return a;
+    }
+
     @Override public Optional<CardData> find(long id) { return Optional.ofNullable(cards.get(id)); }
     @Override public Optional<CardSetInfo> set(String code) { return Optional.ofNullable(sets.get(code)); }
     @Override public Collection<CardSetInfo> sets() { return sets.values(); }

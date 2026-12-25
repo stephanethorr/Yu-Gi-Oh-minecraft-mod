@@ -1037,6 +1037,7 @@ public final class DuelEngine {
     }
 
     private int counter(CardInstance c, String key) {
+        if (cardCounters.isEmpty()) return 0;
         int[] v = cardCounters.get(c.uid + ":" + key);
         return v == null || v[0] != c.incarnation() ? 0 : v[1];
     }
@@ -4901,9 +4902,8 @@ public final class DuelEngine {
         List<Object[]> out = new ArrayList<>();
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp()) continue;
-            if (effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
-                if (e.attackTax() != null && e.attackTax().affected().test(new Ctx(src, src.controller(), List.of()), attacker))
+                if (e.attackTax() != null && !effectsNegated(src) && e.attackTax().affected().test(new Ctx(src, src.controller(), List.of()), attacker))
                     out.add(new Object[]{src, e.attackTax()});
         }
         return out;
@@ -5375,10 +5375,11 @@ public final class DuelEngine {
     /** ATK/DEF d'origine : posée par un effet (la dernière), sinon la règle continue de la carte (Lost Guardian), sinon imprimée. */
     /** Ojama Country : ATK et DEF d'origine échangées (deux cartes de ce genre s'annulent). */
     private boolean originalsSwapped(CardInstance c) {
-        if (c.zone() != ZoneType.MONSTER_ZONE) return false;
+        var kind = EffectParts.RestrictionKind.SWAP_ORIGINAL_STATS;
+        if (c.zone() != ZoneType.MONSTER_ZONE || !anyDeclares(kind)) return false;
         boolean swapped = false;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SWAP_ORIGINAL_STATS
                         && e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), c)) swapped = !swapped;
@@ -5546,8 +5547,10 @@ public final class DuelEngine {
         Integer victim = negatedVictims.get(c.uid);                     // Dark Ruler Ha Des, Twin-Headed Wolf
         if (victim != null && victim == c.incarnation()) return true;
         if (!c.zone().isOnField() || !c.isFaceUp()) return false;
-        int[] bp = cardCounters.get(c.uid + ":" + NEGATED_BATTLE_PHASE);                  // Double Tool C&D
-        if (bp != null && bp[0] == c.incarnation() && bp[1] == state.turnNumber() && state.phase() == Phase.BATTLE) return true;
+        if (state.phase() == Phase.BATTLE) {                                              // Double Tool C&D
+            int[] bp = cardCounters.get(c.uid + ":" + NEGATED_BATTLE_PHASE);
+            if (bp != null && bp[0] == c.incarnation() && bp[1] == state.turnNumber()) return true;
+        }
         if (c.data.isTrap()) return trapsNegated(c);
         if (c.data.isSpell()) return spellNegatedThisTurn(c) || negatedThisTurnByFilter(c) || trapRuleActive(EffectParts.RestrictionKind.NEGATE_SPELLS)
                 || cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_SPELLS)               // Silent Swordsman LV7
@@ -5613,6 +5616,7 @@ public final class DuelEngine {
 
     /** Alien Mars (exclue par son nom, ce qui évite aussi la récursion). */
     private boolean negatedByACounter(CardInstance c) {
+        if (!anyDeclares(EffectParts.RestrictionKind.NEGATE_A_COUNTER_MONSTERS)) return false;
         int[] v = cardCounters.get(c.uid + ":" + EffectContext.A_COUNTER);
         return v != null && v[0] == c.incarnation() && v[1] > 0 && !c.data.name().equals("Alien Mars")
                 && cardRestrictionActive(EffectParts.RestrictionKind.NEGATE_A_COUNTER_MONSTERS);
@@ -5702,8 +5706,9 @@ public final class DuelEngine {
     /** Convulsion of Nature : les Decks sont retournés tant qu'une telle carte est face recto (non annulée). */
     private void syncDecksTurnedOver() {
         boolean on = false;
-        for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+        var kind = EffectParts.RestrictionKind.DECKS_TURNED_OVER;
+        if (anyDeclares(kind)) for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DECKS_TURNED_OVER) on = true;
         }
@@ -5714,8 +5719,10 @@ public final class DuelEngine {
 
     /** Ce joueur contrôle une carte face recto (non annulée) qui lui permet de relancer ses pièces. */
     private boolean maySecondToss(int player) {
+        var kind = EffectParts.RestrictionKind.MAY_REDO_COIN_TOSSES;
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || effectsNegated(src)) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() != player || !mayDeclare(src, kind) || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.MAY_REDO_COIN_TOSSES) return true;
         }
@@ -5727,8 +5734,10 @@ public final class DuelEngine {
      * (vérifié sans passer par {@link #restricted}, qui évalue les Pièges annulés : récursion).
      */
     private boolean jinzoNegates(CardInstance trap) {
+        var kind = EffectParts.RestrictionKind.NEGATE_TRAPS;
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap()) continue;
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.data.isTrap() || !mayDeclare(src, kind)) continue;
             for (EffectDefinition e : effectsOf(src))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_TRAPS
                         && !(src.controller() == trap.controller() && amplified(src)) && !negatedByOpponentMonster(src)) return true;
@@ -5738,15 +5747,17 @@ public final class DuelEngine {
 
     /** Royal Decree : annule les autres Pièges (sans empêcher de les activer). Deux Décrets ne s'annulent pas entre eux. */
     private boolean decreeNegates(CardInstance trap) {
-        if (hasOwnRule(trap, EffectParts.RestrictionKind.NEGATE_OTHER_TRAPS)) return false;
+        if (!anyDeclares(EffectParts.RestrictionKind.NEGATE_OTHER_TRAPS) || hasOwnRule(trap, EffectParts.RestrictionKind.NEGATE_OTHER_TRAPS)) return false;
         for (CardInstance src : state.allCards())
             if (src.zone().isOnField() && src.isFaceUp() && hasOwnRule(src, EffectParts.RestrictionKind.NEGATE_OTHER_TRAPS) && !jinzoNegates(src)) return true;
         return false;
     }
 
     private boolean amplified(CardInstance monster) {
+        var kind = EffectParts.RestrictionKind.DOES_NOT_NEGATE_OWN_TRAPS;
+        if (!anyDeclares(kind)) return false;
         for (CardInstance q : state.allCards()) {
-            if (!q.zone().isOnField() || !q.isFaceUp()) continue;
+            if (!q.zone().isOnField() || !q.isFaceUp() || !mayDeclare(q, kind)) continue;
             for (EffectDefinition e : effectsOf(q))
                 if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.DOES_NOT_NEGATE_OWN_TRAPS
                         && e.restriction().affected().test(new Ctx(q, q.controller(), List.of()), monster)) return true;
@@ -5780,9 +5791,11 @@ public final class DuelEngine {
             if ((!src.zone().isOnField() || !src.isFaceUp())
                     && !(src.zone() == ZoneType.GRAVEYARD && hasOwnRule(src, EffectParts.RestrictionKind.AURA_FROM_GRAVEYARD))
                     || !except.isEmpty() && except.contains(List.of(src.uid, src.incarnation()))) continue;
-            if (effectsNegated(src)) continue;                    // ex. Magie de Terrain sous Imperial Order
+            List<EffectDefinition> effects = effectsOf(src);
+            if (effects.stream().allMatch(e -> e.aura() == null && e.scalingAura() == null)
+                    || effectsNegated(src)) continue;             // ex. Magie de Terrain sous Imperial Order
             int part = 0;
-            for (EffectDefinition e : effectsOf(src)) {
+            for (EffectDefinition e : effects) {
                 Ctx actx = new Ctx(src, src.controller(), List.of());
                 if (e.aura() != null && e.aura().affected().test(actx, target))
                     part += atk ? e.aura().atk() : e.aura().def();
