@@ -1091,7 +1091,7 @@ public final class DuelEngine {
             Ctx paying = new Ctx(m, player, List.of()).paying();
             mats.forEach(paying::sendToDeckBottom);
             mats.stream().map(c -> c.owner).distinct().forEach(paying::shuffleDeck);
-        } else if (!either && noBanishing()) return E_MATERIALS;
+        } else if (!either && banishForbidden(player)) return E_MATERIALS;
         else for (CardInstance c : mats) moveCard(c, either ? ZoneType.GRAVEYARD : ZoneType.BANISHED, -1);
         placeProcedureMonster(m, zone, player, SummonType.SPECIAL);
         if (either) cardCounters.put(m.uid + ":contact_materials", new int[]{m.incarnation(), mats.size()});
@@ -1287,7 +1287,7 @@ public final class DuelEngine {
         boolean fromDeck = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_DECK);             // Malefic
         boolean anywhere = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_HAND_FIELD_GRAVEYARD);   // Barbaros Ür
         boolean fromExtra = hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_BANISHES_FROM_EXTRA);           // Malefic Stardust
-        List<CardInstance> options = !proc.sends() && noBanishing() ? List.of() : anywhere ? java.util.stream.Stream.concat(
+        List<CardInstance> options = !proc.sends() && banishForbidden(player) ? List.of() : anywhere ? java.util.stream.Stream.concat(
                         java.util.stream.Stream.concat(state.player(player).hand().stream(), state.player(player).monsters().stream())
                                 .filter(c -> c != m && proc.banishFilter().test(ctx, c)),
                         ctx.banishableGraveyardMonsters(proc.banishFilter()).stream()).distinct().toList()
@@ -1556,6 +1556,8 @@ public final class DuelEngine {
                     || !pendingTriggers.isEmpty()) return false;
         } else if (speed == SpellSpeed.ONE && !(openState && state.phase().isMain())) return false;
         if (state.battleStep() == BattleStep.DAMAGE && !e.allowedInDamageStep()) return false;
+        if (!state.chain().isEmpty() && state.chain().top().effect().restriction() instanceof EffectParts.Restriction rr
+                && rr.kind() == EffectParts.RestrictionKind.NO_RESPONSE_TO_THIS_EFFECT) return false;
 
         switch (e.type()) {
             case CARD_ACTIVATION -> {
@@ -3171,10 +3173,13 @@ public final class DuelEngine {
     @SuppressWarnings("unchecked")
     private void runEventWatches(List<DuelEvent> happened) {
         eventWatches.removeIf(w -> (int) w[0] < state.turnNumber());
+        var before = happening;
+        happening = happened;                       // l'observateur peut lire tout le lot (Maxx "C" : une pioche par lot)
         for (Object[] w : List.copyOf(eventWatches)) {
             Ctx ctx = new Ctx((CardInstance) w[1], (int) w[2], List.of());
             if (happened.stream().anyMatch(ev -> ((java.util.function.BiPredicate<EffectContext, DuelEvent>) w[3]).test(ctx, ev))) eventWatches.remove(w);
         }
+        happening = before;
     }
 
     /** Effets « quand ce monstre est détruit au combat » posés par une autre carte : appliqués tout de suite, sans chaîne. */
@@ -4443,6 +4448,18 @@ public final class DuelEngine {
 
     /** Imperial Iron Wall. */
     private boolean noBanishing() { return ruleActive(EffectParts.RestrictionKind.NO_BANISHING); }
+
+    /** {@link #noBanishing}, ou Chaos Hunter chez l'adversaire de {@code player}. */
+    private boolean banishForbidden(int player) {
+        if (noBanishing()) return true;
+        var kind = EffectParts.RestrictionKind.OPPONENT_CANNOT_BANISH;
+        if (!anyDeclares(kind)) return false;
+        for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || !mayDeclare(src, kind) || effectsNegated(src)) continue;
+            for (EffectDefinition e : effectsOf(src)) if (e.restriction() != null && e.restriction().kind() == kind) return true;
+        }
+        return false;
+    }
 
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
         for (CardInstance src : state.allCards()) {
@@ -5953,7 +5970,7 @@ public final class DuelEngine {
 
         @Override public void banishFaceDown(CardInstance c) {
             if (shielded(c) || necroLocked(c) || c.zone() == ZoneType.GRAVEYARD && !canBanishFromGraveyard()) return;
-            if (!paying && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)) return;
+            if (!paying && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || banishForbidden(controller)) return;
             moveCard(c, ZoneType.BANISHED, -1);
             if (c.zone() == ZoneType.BANISHED) c.setFaceUp(false);
         }
@@ -6090,7 +6107,7 @@ public final class DuelEngine {
         @Override public boolean canBanishFromGraveyard() { return canBanishFromGraveyard(controller); }
 
         @Override public boolean canBanishFromGraveyard(int player) {
-            if (ruleActive(EffectParts.RestrictionKind.NECROVALLEY) || noBanishing()) return false;
+            if (ruleActive(EffectParts.RestrictionKind.NECROVALLEY) || banishForbidden(player)) return false;
             for (CardInstance src : state.allCards()) {
                 if (!src.zone().isOnField() || !src.isFaceUp() || src.controller() == player || effectsNegated(src)) continue;
                 for (EffectDefinition e : effectsOf(src))
@@ -6831,7 +6848,7 @@ public final class DuelEngine {
         }
 
         @Override public void banishUntilNextStandby(CardInstance c, int player) {
-            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || !c.isToken() && noBanishing()) return;
+            if (c.zone() != ZoneType.MONSTER_ZONE || shielded(c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED) || !c.isToken() && banishForbidden(controller)) return;
             if (c.isToken()) { moveCard(c, ZoneType.BANISHED, -1); return; }       // un Jeton ne revient pas
             int seq = c.sequence(), was = c.controller();
             BattlePosition pos = c.position();
@@ -6935,7 +6952,7 @@ public final class DuelEngine {
         @Override public void banish(CardInstance c) {
             if (c.zone() == ZoneType.GRAVEYARD && !canBanishFromGraveyard()) return;       // Kycoo
             if (!paying && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_BANISHED)) return;   // Miracle Jurassic Egg
-            if (!shielded(c)) moveCard(c, ZoneType.BANISHED, -1);
+            if (!shielded(c) && !(banishForbidden(controller) && !c.isToken())) moveCard(c, ZoneType.BANISHED, -1);
             if (!paying && c.zone() == ZoneType.BANISHED) banishedBy.put(c.uid, new int[]{c.incarnation(), controller});
         }
         @Override public CardData addedToHandBy(CardInstance c) {
@@ -7282,6 +7299,16 @@ public final class DuelEngine {
             silentMutation = true;
             setFinal(c, value, true, -1);
         }
+
+        @Override public void setFinalDef(CardInstance c, int value) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
+            silentMutation = true;
+            setFinal(c, value, false, -1);
+        }
+
+        @Override public boolean canBanish() { return !banishForbidden(controller); }
+
+        @Override public boolean destroyedMonsterByBattleThisTurn(CardInstance c) { return !battleKills.getOrDefault(c.uid, List.of()).isEmpty(); }
 
         @Override public void setFinalDefThisTurn(CardInstance c, int value) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || shielded(c)) return;
@@ -8012,7 +8039,7 @@ public final class DuelEngine {
         }
 
         @Override public List<CardInstance> graveRitualTributes() {
-            if (!canBanishFromGraveyard(controller) || noBanishing()) return List.of();
+            if (!canBanishFromGraveyard(controller) || banishForbidden(controller)) return List.of();
             return state.player(controller).graveyard().stream()
                     .filter(c -> c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.RITUAL_TRIBUTE_FROM_GRAVEYARD)).toList();
         }
