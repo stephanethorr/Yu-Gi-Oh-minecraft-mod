@@ -1246,5 +1246,7 @@
   "ygocraft.option.destiny_damage": "Inflict damage",
   "ygocraft.select.spell_counter_holder": "Choose the card that gets the Spell Counter",
   "ygocraft.ui.action.activate.raid": "End Battle",
-  "ygocraft.ui.action.activate.spirit": "Power up"
+  "ygocraft.ui.action.activate.spirit": "Power up",
+  "ygocraft.ui.action.activate.tag": "Tag out",
+  "ygocraft.ui.action.activate.activate_tag": "Tag out"
 }
