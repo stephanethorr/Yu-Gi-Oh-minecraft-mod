@@ -54,6 +54,16 @@ public final class ClientCardData {
         });
     }
 
+    /** Cartes dont le nom (ou l'identifiant) contient {@code query}, pour les listes de {@code /ygo config}. */
+    public static synchronized java.util.List<CardInfo> search(String query, String languageCode, int limit) {
+        if (raw == null) load();
+        String q = query.toLowerCase(Locale.ROOT).trim();
+        if (q.isEmpty()) return java.util.List.of();
+        return raw.keySet().stream().map(id -> get(id, languageCode))
+                .filter(c -> c != null && (c.name().toLowerCase(Locale.ROOT).contains(q) || String.valueOf(c.id()).startsWith(q)))
+                .sorted(java.util.Comparator.comparing(CardInfo::name)).limit(limit).toList();
+    }
+
     /** Advance Force : un monstre de Niveau 5+ compte pour 2 quand on Invoque un Niveau 7+ (le serveur le revérifie). */
     public static synchronized boolean doublesHighTributes(long id) {
         return englishText(id).contains("You can Tribute 1 Level 5 or higher monster to Tribute Summon");

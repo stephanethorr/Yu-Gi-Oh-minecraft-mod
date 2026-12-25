@@ -17,6 +17,7 @@ import net.minecraft.server.level.ServerPlayer;
  *   <li>{@code /ygo spectate <joueur>} : observe le duel d'un joueur (à moins de {@code duel.spectator_range} blocs) ;</li>
  *   <li>{@code /ygo duels} : liste des duels en cours, avec un bouton [Regarder] ;</li>
  *   <li>{@code /ygo binder [joueurs]} (opérateurs) : donne un Classeur, à soi ou aux joueurs visés ;</li>
+ *   <li>{@code /ygo config} (opérateurs) : réglages de server.json, modifiables en direct ;</li>
  *   <li>{@code /ygo duelist} (opérateurs) : fait venir un duelliste errant ;</li>
  *   <li>{@code /decktest give <joueurs>} (opérateurs) : decks des cartes qui restent à essayer à la main ;</li>
  *   <li>{@code /ygo admin cards|points …} (opérateurs) : voir {@link #adminCommand()}.</li>
@@ -49,6 +50,12 @@ public final class YgoCommands {
                         .executes(ctx -> {
                             CommandSourceStack src = ctx.getSource();
                             com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(src.getServer(), key -> reply(src, key));
+                            return 1;
+                        }))
+                .then(Commands.literal("config")                           // écran des réglages du serveur (opérateurs)
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(ctx -> {
+                            com.ygocraft.mod.config.ConfigService.open(ctx.getSource().getPlayerOrException());
                             return 1;
                         }))
                 .then(Commands.literal("deck")                             // partage de decks

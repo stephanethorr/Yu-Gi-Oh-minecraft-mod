@@ -48,6 +48,15 @@ public final class ServerConfigLoader {
 
     public static Path path() { return FabricLoader.getInstance().getConfigDir().resolve("ygocraft").resolve("server.json"); }
 
+    /** Modèle livré avec le mod (valeurs par défaut). */
+    public static com.google.gson.JsonObject defaultJson() {
+        try (InputStream in = ServerConfigLoader.class.getResourceAsStream(DEFAULT_RESOURCE)) {
+            return com.google.gson.JsonParser.parseString(new String(in.readAllBytes(), StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     public static void init() {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             try {
