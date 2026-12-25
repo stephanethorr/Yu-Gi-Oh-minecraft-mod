@@ -151,4 +151,14 @@ class ExvcCEdgeTest {
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, bora));
         assertEquals(List.of(), d.where(0, ZoneType.HAND, c -> c.uid == jet.uid));
     }
+
+    @Test
+    void essedariiMaterialsAreTwoGladiatorBeasts() {
+        var ess = RealDuel.card("Gladiator Beast Essedarii");
+        var laq = RealDuel.card("Gladiator Beast Laquari");
+        assertEquals(2, com.ygocraft.engine.summon.MaterialRules.fusionCount(ess));
+        assertTrue(com.ygocraft.engine.summon.MaterialRules.fusion(ess, List.of(laq, RealDuel.card("Gladiator Beast Bestiari"))));
+        assertFalse(com.ygocraft.engine.summon.MaterialRules.fusion(ess, List.of(laq, RealDuel.card("Gemini Elf"))));
+        assertFalse(com.ygocraft.engine.summon.MaterialRules.fusion(ess, List.of(laq, RealDuel.card("Gladiator Beast Tygerius"))));
+    }
 }
