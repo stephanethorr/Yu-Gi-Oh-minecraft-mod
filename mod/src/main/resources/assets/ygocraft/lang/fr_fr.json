@@ -1251,5 +1251,7 @@
   "ygocraft.select.take_highest": "Choisissez le monstre à contrôler",
   "ygocraft.ui.action.activate.armor#set": "Détruire posée",
   "ygocraft.ui.action.activate.armor#wipe": "Détruire M/P",
-  "ygocraft.ui.action.activate.armor#hand": "Brûler LUMIÈRE"
+  "ygocraft.ui.action.activate.armor#hand": "Brûler LUMIÈRE",
+  "ygocraft.ui.action.activate.send": "Envoyer monstre",
+  "ygocraft.ui.action.activate.draw": "Piocher 1"
 }

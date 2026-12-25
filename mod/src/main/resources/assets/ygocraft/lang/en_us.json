@@ -1251,5 +1251,7 @@
   "ygocraft.select.take_highest": "Choose the monster to take control of",
   "ygocraft.ui.action.activate.armor#set": "Destroy Set",
   "ygocraft.ui.action.activate.armor#wipe": "Wipe S/T",
-  "ygocraft.ui.action.activate.armor#hand": "Burn LIGHT"
+  "ygocraft.ui.action.activate.armor#hand": "Burn LIGHT",
+  "ygocraft.ui.action.activate.send": "Send monster",
+  "ygocraft.ui.action.activate.draw": "Draw 1"
 }

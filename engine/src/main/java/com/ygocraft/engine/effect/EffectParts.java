@@ -308,6 +308,10 @@ public final class EffectParts {
 
     /** Restriction continue (tant que la carte source est face recto sur le Terrain). */
     public enum RestrictionKind {
+        /** la source ne peut pas être choisie comme cible d'attaque par les attaquants concernés (Geomancer of the Ice Barrier) */
+        CANNOT_BE_ATTACKED_BY,
+        /** le joueur contrôlant les cartes concernées n'active qu'une carte Magie/Piège par tour (Medium of the Ice Barrier) */
+        ONE_SPELL_TRAP_ACTIVATION_PER_TURN,
         /** les monstres concernés ne peuvent pas être Invoqués Spécialement (Statues-Barrières : filtre sur le monstre Invoqué) */
         SPECIAL_SUMMON_BLOCKED,
         /** l'adversaire du contrôleur de la source ne peut pas Invoquer Spécialement les monstres concernés (Vanity's Ruler) */

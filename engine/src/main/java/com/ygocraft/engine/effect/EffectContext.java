@@ -769,7 +769,9 @@ public interface EffectContext {
     void markUsedThisTurn(String key);
 
     /** Relinquished : {@code monster} devient une Carte d'Équipement (zone Magie/Piège de {@code holder}) équipée à {@code holder}. */
-    boolean equipMonster(CardInstance monster, CardInstance holder);
+    default boolean equipMonster(CardInstance monster, CardInstance holder) { return equipMonsterOnSide(monster, holder, holder.controller()); }
+    /** Même chose, la Carte d'Équipement restant dans la zone Magie/Piège de {@code side} (Worm Millidith sur un monstre adverse). */
+    boolean equipMonsterOnSide(CardInstance monster, CardInstance holder, int side);
 
     /**
      * Double Spell : cette Magie d'un Cimetière pourrait-elle être utilisée maintenant par le contrôleur comme s'il
