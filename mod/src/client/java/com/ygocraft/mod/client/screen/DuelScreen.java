@@ -1807,7 +1807,13 @@ public final class DuelScreen extends Screen {
         if (revealRect != null && revealRect.contains(x, y)) { reveals.pollFirst(); return true; }   // carte révélée : fermer
         if (mode == Mode.PILE_VIEW) {                                 // consultation : un clic hors du panneau le ferme
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet())     // clic sur une carte = son détail reste affiché
-                if (e.getValue().contains(x, y)) { panelFocusUid = e.getKey(); return true; }
+                if (e.getValue().contains(x, y)) {
+                    panelFocusUid = e.getKey();
+                    DuelPrompt p = duel.prompt();                         // effet depuis le Cimetière : la pile se ferme sur son bouton « Activer »
+                    int uid = e.getKey();
+                    if (p != null && p.activatable().stream().anyMatch(act -> act.uid() == uid)) { endPick(); selectedUid = uid; }
+                    return true;
+                }
             if (pilePanel == null || !pilePanel.contains(x, y)) endPick();
             return true;
         }
