@@ -28,7 +28,7 @@ import static com.ygocraft.engine.effect.EffectType.QUICK;
 import static com.ygocraft.engine.effect.EffectType.TRIGGER;
 
 /** Starstrike Blast, lot G. */
-final class StblScriptsG {
+public final class StblScriptsG {
     private StblScriptsG() {}
 
     private static EffectDefinition.Builder on(String key, EffectType type) { return EffectDefinition.builder(key, type); }
@@ -54,6 +54,29 @@ final class StblScriptsG {
         if (!(e instanceof DuelEvent.Summoned s) || s.type() != SummonType.SYNCHRO || ctx.source().zone() != ZoneType.GRAVEYARD) return null;
         CardInstance m = ctx.state().card(s.uid());
         return m != null && ctx.synchroMaterialsInGraveyard(m).contains(ctx.source()) ? m : null;
+    }
+
+    /** « Synchro Summon using this card you control » pendant la Main Phase adverse (Formula Synchron, T.G. Wonder Magician). */
+    public static EffectDefinition.Builder quickSynchro(String key) {
+        return on(key, QUICK).specialSummons()
+                .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.opponent()
+                        && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2) && !quickSynchros(ctx).isEmpty()
+                        && ctx.state().chain().links().stream().noneMatch(l -> l.source() == ctx.source() && l.effect().key().equals(key)))
+                .resolve(ctx -> {
+                    List<CardInstance> options = quickSynchros(ctx);
+                    if (!up(ctx.source()) || options.isEmpty()) return;
+                    CardInstance m = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
+                    List<List<CardInstance>> sets = new ArrayList<>(ctx.synchroMaterialSets(m).stream()
+                            .filter(s -> s.contains(ctx.source())).toList());
+                    List<CardInstance> chosen = new ArrayList<>(List.of(ctx.source()));
+                    while (sets.stream().noneMatch(s -> s.size() == chosen.size())) {
+                        var next = sets.stream().flatMap(List::stream).distinct().filter(c -> !chosen.contains(c)).toList();
+                        CardInstance pick = ctx.select("ygocraft.select.synchro_material", next, 1, 1).getFirst();
+                        chosen.add(pick);
+                        sets.removeIf(s -> !s.contains(pick));
+                    }
+                    ctx.synchroSummon(m, chosen, ctx.choosePosition(m));
+                });
     }
 
     static void register(CardScriptRegistry r) {
@@ -87,24 +110,7 @@ final class StblScriptsG {
                 on("draw", TRIGGER).optional().canMissTiming().drawsCards()
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type() == SummonType.SYNCHRO)
                         .resolve(ctx -> ctx.draw(ctx.controller(), 1)),
-                on("formula", QUICK).specialSummons()
-                        .condition(ctx -> up(ctx.source()) && ctx.state().turnPlayer() == ctx.opponent()
-                                && (ctx.state().phase() == Phase.MAIN1 || ctx.state().phase() == Phase.MAIN2) && !quickSynchros(ctx).isEmpty())
-                        .resolve(ctx -> {
-                            List<CardInstance> options = quickSynchros(ctx);
-                            if (!up(ctx.source()) || options.isEmpty()) return;
-                            CardInstance m = ctx.select("ygocraft.select.special_summon", options, 1, 1).getFirst();
-                            List<List<CardInstance>> sets = new ArrayList<>(ctx.synchroMaterialSets(m).stream()
-                                    .filter(s -> s.contains(ctx.source())).toList());
-                            List<CardInstance> chosen = new ArrayList<>(List.of(ctx.source()));
-                            while (sets.stream().noneMatch(s -> s.size() == chosen.size())) {
-                                var next = sets.stream().flatMap(List::stream).distinct().filter(c -> !chosen.contains(c)).toList();
-                                CardInstance pick = ctx.select("ygocraft.select.synchro_material", next, 1, 1).getFirst();
-                                chosen.add(pick);
-                                sets.removeIf(s -> !s.contains(pick));
-                            }
-                            ctx.synchroSummon(m, chosen, ctx.choosePosition(m));
-                        }));
+                quickSynchro("formula"));
 
         // Tuning
         card(r, 96363153L, on("activate", CARD_ACTIVATION)

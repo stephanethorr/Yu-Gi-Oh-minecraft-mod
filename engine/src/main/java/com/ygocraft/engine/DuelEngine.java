@@ -888,7 +888,7 @@ public final class DuelEngine {
             mats.add(c);
         }
         if (frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && (noSynchroTurn[player] == state.turnNumber()
-                || !synchroPlacesOk(mats))) return E_MATERIALS;
+                || !synchroPlacesOk(m, mats))) return E_MATERIALS;
         List<CardData> data = mats.stream().map(c -> c.data).toList();
         boolean ok = switch (frame) {
             case SYNCHRO -> !ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) && synchroFits(m, mats);   // Discord
@@ -961,11 +961,18 @@ public final class DuelEngine {
     }
 
     /** Matériels sur le Terrain, sauf avec un Eccentric Boy : exactement lui et 1 monstre de la main. */
-    private boolean synchroPlacesOk(List<CardInstance> mats) {
+    private boolean handNonTuner(CardInstance tuner, CardInstance h, CardInstance synchro) {
+        return tuner.zone() == ZoneType.MONSTER_ZONE && h.data.isMonster() && !h.data.monster().isTuner() && !effectsNegated(tuner)
+                && ownRuleAllows(tuner, EffectParts.RestrictionKind.SYNCHRO_NON_TUNERS_FROM_HAND, synchro)
+                && ownRuleAllows(tuner, EffectParts.RestrictionKind.SYNCHRO_NON_TUNERS_FROM_HAND, h);
+    }
+
+    private boolean synchroPlacesOk(CardInstance synchro, List<CardInstance> mats) {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c))) return false;
         long hand = mats.stream().filter(c -> c.zone() == ZoneType.HAND).count();
         CardInstance partner = mats.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && needsHandPartner(c)).findFirst().orElse(null);
-        return partner == null ? hand == 0 : mats.size() == 2 && hand == 1
+        return partner == null ? hand == 0 || mats.stream().anyMatch(t -> mats.stream()
+                .allMatch(h -> h.zone() != ZoneType.HAND || handNonTuner(t, h, synchro))) : mats.size() == 2 && hand == 1
                 && mats.stream().allMatch(h -> h.zone() != ZoneType.HAND || handPartnerOf(partner, h));
     }
 
@@ -1079,16 +1086,19 @@ public final class DuelEngine {
             for (CardInstance h : state.player(player).hand())
                 if (h.data.isMonster() && handPartnerOf(boy, h)) addSynchroSet(player, m, List.of(boy, h), out);
         }
-        for (int mask = 3; mask < 1 << field.size(); mask++) {
+        List<CardInstance> pool = new ArrayList<>(field);
+        for (CardInstance h : state.player(player).hand())                                       // T.G. Cyber Magician
+            if (field.stream().anyMatch(t -> handNonTuner(t, h, m))) pool.add(h);
+        for (int mask = 3; mask < 1 << pool.size(); mask++) {
             List<CardInstance> mats = new ArrayList<>();
-            for (int i = 0; i < field.size(); i++) if ((mask & 1 << i) != 0) mats.add(field.get(i));
+            for (int i = 0; i < pool.size(); i++) if ((mask & 1 << i) != 0) mats.add(pool.get(i));
             if (mats.size() >= 2) addSynchroSet(player, m, mats, out);
         }
         return out;
     }
 
     private void addSynchroSet(int player, CardInstance m, List<CardInstance> mats, List<List<CardInstance>> out) {
-        if (!synchroPlacesOk(mats) || !synchroFits(m, mats)) return;
+        if (!synchroPlacesOk(m, mats) || !synchroFits(m, mats)) return;
         Set<Integer> uids = mats.stream().map(c -> c.uid).collect(java.util.stream.Collectors.toSet());
         if (!com.ygocraft.engine.summon.ExtraDeckZones.allowed(state, player, m.data, m.isFaceUp(), uids).isEmpty()) out.add(mats);
     }
@@ -1632,6 +1642,8 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.HAND && !canPayHandTax(player, c, false)) return false;  // Chain Energy
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0
                 && state.player(player).lifePoints() <= spellTax(c) + (c.zone() == ZoneType.HAND ? handTax(c, false) : 0)) return false;
+        int tax = deckSpellTax(player, c, e);
+        if (tax > 0 && deckSpells(player).size() < tax) return false;                       // Tyrant's Tantrum
         Ctx ctx = new Ctx(c, player, List.of());
         return e.condition().test(ctx) && payable(e, ctx) && e.targeting().isSatisfiable(ctx);
     }
@@ -1705,6 +1717,23 @@ public final class DuelEngine {
             costChosen = activationAnswers.get(asked++).stream().map(state::card).toList();
             if (!e.cost().chosenAllowed(targeted, costChosen)) { activationAnswers.clear(); return E_BAD_SELECTION; }
         }
+        List<CardInstance> taxSpells = List.of();
+        int taxed = isTrigger ? 0 : deckSpellTax(player, c, e);
+        if (taxed > 0) {
+            List<CardInstance> spells = deckSpells(player);
+            if (spells.size() < taxed) { activationAnswers.clear(); return E_CANNOT_ACTIVATE; }
+            if (activationAnswers.size() <= asked) {
+                pendingActivation = new Object[]{player, a};
+                pendingSelect = new PendingDecision.SelectCards(player, "ygocraft.select.spell_to_send", spells.stream().map(x -> x.uid).toList(),
+                        spells.stream().map(x -> x.data.id()).toList(), taxed, taxed);
+                return null;
+            }
+            List<Integer> answer = activationAnswers.get(asked++);
+            if (answer.size() != taxed || answer.stream().anyMatch(u -> spells.stream().noneMatch(x -> x.uid == u))) {
+                activationAnswers.clear(); return E_BAD_SELECTION;
+            }
+            taxSpells = answer.stream().map(state::card).toList();
+        }
         // déclarations (une ou plusieurs : Abyssal Designator) ; costValue = index de la 1re + nb d'options × index de la 2e…
         List<EffectParts.Declaration> declarations = new ArrayList<>(e.cost().declarations(targeted).stream().filter(d -> !d.optionKeys().isEmpty()).toList());
         CardInstance lab = e.cost() == EffectParts.Cost.NONE ? null : lpSubstitute(player, c);
@@ -1746,6 +1775,10 @@ public final class DuelEngine {
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
         if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player, c, false);
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) changeLp(player, -spellTax(c));   // Clear World
+        if (!taxSpells.isEmpty()) {
+            taxSpells.forEach(x -> moveCard(x, ZoneType.GRAVEYARD, -1));
+            new Ctx(c, player, List.of()).paying().shuffleDeck(player);
+        }
         int damageAfterUse = e.type() == EffectType.CARD_ACTIVATION ? takeBorrowed(c) : 0;       // Graverobber
         // 1) la carte va sur le terrain / se retourne (activation d'une Magie/Piège)
         if (e.type() == EffectType.CARD_ACTIVATION) {
@@ -3506,6 +3539,9 @@ public final class DuelEngine {
                 for (CardInstance h : state.player(m.controller()).hand())
                     if (e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), h)) out.add(h);
             }
+        if (!noBanishing() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.EQUIP_GRAVE_BANISH_SUBSTITUTE))
+            for (CardInstance g : state.player(m.controller()).graveyard())     // Life Stream Dragon
+                if (g.data.isSpell() && g.data.spellType() == SpellType.EQUIP) out.add(g);
         if (!noBanishing())                                                   // Koa'ki Meiru Ghoulungulate : bannir du Cimetière à la place
             for (CardInstance src : state.player(m.controller()).monsters()) {
                 if (!src.isFaceUp() || effectsNegated(src)) continue;
@@ -4343,7 +4379,7 @@ public final class DuelEngine {
             if ((int) r[2] != state.turnPlayer() || (int) r[4] >= state.turnNumber()) continue;
             standbySummons.remove(r);
             CardInstance c = (CardInstance) r[0];
-            if (c.incarnation() == (int) r[1] && c.zone() == ZoneType.GRAVEYARD)
+            if (c.incarnation() == (int) r[1] && (c.zone() == ZoneType.GRAVEYARD || c.zone() == ZoneType.BANISHED))
                 new Ctx(c, (int) r[2], List.of()).specialSummon(c, (int) r[2], (BattlePosition) r[3]);
         }
         for (Object[] r : List.copyOf(fieldReturns)) {
@@ -4678,6 +4714,21 @@ public final class DuelEngine {
                 if (!effectsNegated(src)) for (EffectDefinition e : effectsOf(src)) tax += e.handTax();
         return tax;
     }
+
+    /** Tyrant's Tantrum : Magies à envoyer du Deck pour activer cette carte Magie. */
+    private int deckSpellTax(int player, CardInstance c, EffectDefinition e) {
+        return e.type() == EffectType.CARD_ACTIVATION && c.data.isSpell()
+                ? opposingRules(player, EffectParts.RestrictionKind.OPPONENT_SPELLS_SEND_DECK_SPELL) : 0;
+    }
+
+    private int opposingRules(int player, EffectParts.RestrictionKind kind) {
+        int n = 0;
+        for (CardInstance src : state.allCards())
+            if (src.zone().isOnField() && src.isFaceUp() && src.controller() != player && hasOwnRule(src, kind) && !effectsNegated(src)) n++;
+        return n;
+    }
+
+    private List<CardInstance> deckSpells(int player) { return state.player(player).deck().stream().filter(x -> x.data.isSpell()).toList(); }
 
     private int spellTax(CardInstance c) {
         return c.data.isSpell() ? 500 * restrictions(c, EffectParts.RestrictionKind.SPELL_ACTIVATION_COSTS_500) : 0;
@@ -7445,6 +7496,7 @@ public final class DuelEngine {
 
         @Override public void negateSummon(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
+            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
             events.add(new DuelEvent.SummonNegated(monster.uid));
             negatingSummon = true;
             destroy(monster);
@@ -7454,6 +7506,7 @@ public final class DuelEngine {
 
         @Override public void negateSummonToHand(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
+            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
             events.add(new DuelEvent.SummonNegated(monster.uid));
             returnToHand(monster);
             monster.clearProperlySummoned();
@@ -8616,6 +8669,7 @@ public final class DuelEngine {
 
         @Override public void negateSummonAndBanish(CardInstance monster) {
             if (monster.zone() != ZoneType.MONSTER_ZONE) return;
+            if (hasOwnRule(monster, EffectParts.RestrictionKind.NORMAL_SUMMON_CANNOT_BE_NEGATED) && beingNormalSummoned(monster)) return;   // Dodger Dragon
             events.add(new DuelEvent.SummonNegated(monster.uid));
             banish(monster);
             monster.clearProperlySummoned();

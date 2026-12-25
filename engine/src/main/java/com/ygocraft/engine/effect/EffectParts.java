@@ -990,6 +990,14 @@ public final class EffectParts {
         LOOKS_AT_HAND_WHEN_TARGETED,
         /** « the other Synchro Material is 1 … in your hand » : filtre du partenaire (Malefic Parallel Gear) */
         SYNCHRO_PARTNER_FROM_HAND,
+        /** ce Syntoniseur permet de prendre les non-Syntoniseurs dans la main (filtre : le Synchro ET la carte en main) (T.G. Cyber Magician) */
+        SYNCHRO_NON_TUNERS_FROM_HAND,
+        /** au lieu d'être détruite, on peut bannir 1 Magie d'Équipement de son Cimetière (Life Stream Dragon) ; filtre non utilisé */
+        EQUIP_GRAVE_BANISH_SUBSTITUTE,
+        /** règle de la carte : son Invocation Normale ne peut pas être annulée (Dodger Dragon) */
+        NORMAL_SUMMON_CANNOT_BE_NEGATED,
+        /** l'adversaire du contrôleur n'active une Magie qu'en envoyant aussi 1 Magie de son Deck au Cimetière (Tyrant's Tantrum) */
+        OPPONENT_SPELLS_SEND_DECK_SPELL,
         /** pendant que ce monstre attaque, son adversaire n'active aucune carte Magie / Piège (Frozen Fitzgerald) */
         LOCKS_SPELL_TRAPS_WHILE_ATTACKING,
         /** un monstre concerné, seul à devoir être détruit, peut l'être « à la place » en bannissant un du Cimetière (Archfiend Empress) */

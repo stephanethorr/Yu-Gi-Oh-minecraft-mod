@@ -1517,5 +1517,9 @@
   "ygocraft.select.banish_hand_card": "Also banish 1 random card from your opponent's hand?",
   "ygocraft.select.vylon_matter": "Vylon Matter: choose an effect",
   "ygocraft.option.draw": "Draw 1",
-  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)"
+  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)",
+  "ygocraft.select.banish_from_grave": "Banish from your Graveyard",
+  "ygocraft.select.summon_materials": "Special Summon its Materials?",
+  "ygocraft.ui.action.activate.blade_dodge": "Banish self",
+  "ygocraft.ui.action.activate.blade_negate": "Negate"
 }
