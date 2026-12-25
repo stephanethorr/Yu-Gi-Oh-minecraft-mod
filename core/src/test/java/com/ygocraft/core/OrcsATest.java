@@ -412,4 +412,26 @@ class OrcsATest {
         assertFalse(tryNormal(d, 0, mirror), "Monstre Rituel");
         assertEquals(2100, mirror.data.monster().atk());
     }
+
+    @Test
+    void setContinuousTrapsAreFlippedThenTheirEffectsAreOfferedInTheOpponentsTurn() {
+        RealDuel d = main();
+        CardInstance a = d.monster("Inzektor Centipede", 0), b = d.monster("Inzektor Ant", 0);
+        CardInstance form = d.setCard("Variable Form", 0), katon = d.setCard("Sealing Ceremony of Katon", 0);
+        d.activate(0, form);
+        d.settle();
+        d.activate(0, katon);
+        d.settle();
+        d.advanceTo(4, Phase.MAIN1);
+        CardInstance theirs = d.grave("Gene-Warped Warwolf", 1), fire = d.grave("UFO Turtle", 0);
+        d.ok(1, new Action.NextPhase());
+        d.untilOffered(0, katon);
+        d.activate(0, katon, theirs);
+        d.passThenPick(fire);
+        assertEquals(ZoneType.BANISHED, zone(d, theirs));
+        d.untilOffered(0, form);
+        d.activate(0, form, "form_equip", a, b);
+        d.passThenPick(a);
+        assertEquals(ZoneType.SPELL_TRAP_ZONE, zone(d, a));
+    }
 }
