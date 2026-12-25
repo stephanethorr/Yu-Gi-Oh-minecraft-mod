@@ -1270,5 +1270,6 @@
   "ygocraft.ui.action.activate.rise": "ATK Bête",
   "ygocraft.ui.action.activate.ravine#add": "Ajouter monstre",
   "ygocraft.ui.action.activate.ravine#send": "Envoyer au Cim.",
-  "ygocraft.select.equip_from_hand": "Choisissez le monstre de votre main à équiper"
+  "ygocraft.select.equip_from_hand": "Choisissez le monstre de votre main à équiper",
+  "ygocraft.ui.action.activate.arm": "Équiper (main)"
 }

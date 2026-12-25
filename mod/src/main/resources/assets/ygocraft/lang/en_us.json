@@ -1270,5 +1270,6 @@
   "ygocraft.ui.action.activate.rise": "Beast ATK",
   "ygocraft.ui.action.activate.ravine#add": "Add monster",
   "ygocraft.ui.action.activate.ravine#send": "Send to GY",
-  "ygocraft.select.equip_from_hand": "Choose the monster to equip from your hand"
+  "ygocraft.select.equip_from_hand": "Choose the monster to equip from your hand",
+  "ygocraft.ui.action.activate.arm": "Equip from hand"
 }
