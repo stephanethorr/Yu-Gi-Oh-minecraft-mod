@@ -1318,5 +1318,8 @@
   "ygocraft.select.equip_from_hand": "Choose the monster to equip from your hand",
   "ygocraft.ui.action.activate.arm": "Equip from hand",
   "ygocraft.select.count": "How many?",
-  "ygocraft.select.discard_to_negate": "Discard 1 card to negate the effect (or none)"
+  "ygocraft.select.discard_to_negate": "Discard 1 card to negate the effect (or none)",
+  "ygocraft.select.odins_eye": "Opponent's hand and Set cards (you look at them)",
+  "ygocraft.ui.action.activate.eye": "Activate",
+  "ygocraft.ui.action.activate.eye_look": "Negate & look"
 }

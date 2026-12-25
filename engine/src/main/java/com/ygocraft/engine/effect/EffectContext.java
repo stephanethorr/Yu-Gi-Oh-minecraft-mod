@@ -598,6 +598,12 @@ public interface EffectContext {
     void setFinalAtkThisTurn(CardInstance c, int value);
     /** Même chose pour la DEF (« DEF becomes 0 » : Micro Ray, Catnipped Kitty). */
     void setFinalDefThisTurn(CardInstance c, int value);
+    /** « Its DEF becomes … » sans limite de durée (D2 Shield). */
+    void setFinalDef(CardInstance c, int value);
+    /** Le contrôleur de cet effet peut-il bannir (Jet Iron, Chaos Hunter adverse) ? */
+    boolean canBanish();
+    /** Ce monstre a-t-il détruit un monstre au combat ce tour-ci (Laevateinn) ? */
+    boolean destroyedMonsterByBattleThisTurn(CardInstance c);
 
     /** « Its ATK becomes N » sans durée : tant que le monstre reste face recto sur le Terrain ; les bonus suivants s'ajoutent. */
     void setFinalAtk(CardInstance c, int value);

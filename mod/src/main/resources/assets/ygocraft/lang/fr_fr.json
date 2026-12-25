@@ -1318,5 +1318,8 @@
   "ygocraft.select.equip_from_hand": "Choisissez le monstre de votre main à équiper",
   "ygocraft.ui.action.activate.arm": "Équiper (main)",
   "ygocraft.select.count": "Combien ?",
-  "ygocraft.select.discard_to_negate": "Défaussez 1 carte pour annuler l'effet (ou aucune)"
+  "ygocraft.select.discard_to_negate": "Défaussez 1 carte pour annuler l'effet (ou aucune)",
+  "ygocraft.select.odins_eye": "Main et cartes Posées adverses (vous les regardez)",
+  "ygocraft.ui.action.activate.eye": "Activer",
+  "ygocraft.ui.action.activate.eye_look": "Annuler+voir"
 }

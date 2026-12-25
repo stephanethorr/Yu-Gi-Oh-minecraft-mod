@@ -365,6 +365,9 @@ public final class MaterialRules {
     /** « "X" + "Y" + 1 non-Tuner monster » (Majestic Star Dragon) : Syntoniseur X, Y nommé et exactement 1 autre. */
     private static final java.util.regex.Pattern TWO_NAMED =
             java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ \"([^\"]+)\" \\+ 1 non-Tuner monster");
+    /** « substitute this card for any 1 "Nordic" Tuner » (Vanadis). */
+    private static final String NORDIC_WILD = "substitute this card for any 1 \"Nordic\" Tuner";
+
     /** « substitute this card for any 1 "Synchron" Tuner » (Quickdraw Synchron). */
     private static final String SYNCHRON_WILD = "substitute this card for any 1 \"Synchron\" Tuner";
 
@@ -407,7 +410,11 @@ public final class MaterialRules {
                     && materials.stream().anyMatch(o -> o != m && !o.name().contains("Scrap"))) return false;
         var group = ARCHETYPE_TUNER.matcher(synchro.text());                // « 1 "Blackwing" Tuner + … »
         if (group.find()) for (int i = 0; i < materials.size(); i++)
-            if (tuning.get(i) && !materials.get(i).name().contains(group.group(1))) return false;
+            if (tuning.get(i) && !materials.get(i).name().contains(group.group(1))
+                    && !(group.group(1).startsWith("Nordic") && materials.get(i).text().contains(NORDIC_WILD))) return false;
+        for (CardData m : materials)                                        // Vanadis : les AUTRES Matériels sont « Nordic »
+            if (m.text().contains("all other Synchro Materials must be \"Nordic\" monsters")
+                    && materials.stream().anyMatch(o -> o != m && !o.name().contains("Nordic"))) return false;
         boolean warrior = synchro.monster().race() == MonsterRace.WARRIOR;                  // Torapart
         if (!warrior && materials.stream().anyMatch(m -> m.text().contains("except for the Synchro Summon of a Warrior-Type Synchro Monster")))
             return false;
