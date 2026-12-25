@@ -1574,5 +1574,6 @@
   "ygocraft.ui.action.activate.up": "Niveau +1",
   "ygocraft.ui.action.activate.down": "Niveau -1",
   "ygocraft.ui.action.activate.unleash": "Libérer",
-  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement"
+  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement",
+  "ygocraft.ui.marker.hand_procedure": "Procédure d'Invocation"
 }

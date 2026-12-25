@@ -387,6 +387,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case DuelView.Marker.NO_MATERIAL -> "\u2191";
+            case DuelView.Marker.HAND_PROCEDURE -> "";                      // jamais affiché (shownMarkers)
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
             case "shown_attribute", "shown_new_attribute" -> "Att.";

@@ -1574,5 +1574,6 @@
   "ygocraft.ui.action.activate.up": "Level +1",
   "ygocraft.ui.action.activate.down": "Level -1",
   "ygocraft.ui.action.activate.unleash": "Unleash",
-  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly"
+  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly",
+  "ygocraft.ui.marker.hand_procedure": "Hand Summon procedure"
 }
