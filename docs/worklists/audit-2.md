@@ -1,0 +1,251 @@
+# Audit 2 : 249 cartes à revérifier (texte dans cards/<set>.json)
+
+- 30069398 [csoc] Wall of Ivy
+- 66457407 [csoc] Copy Plant
+- 93542102 [csoc] Morphtronic Celfon
+- 29947751 [csoc] Morphtronic Magnen
+- 66331855 [csoc] Morphtronic Datatron
+- 92720564 [csoc] Morphtronic Boomboxen
+- 28124263 [csoc] Morphtronic Cameran
+- 55119278 [csoc] Morphtronic Radion
+- 91607976 [csoc] Morphtronic Clocken
+- 28002611 [csoc] Gadget Hauler
+- 54497620 [csoc] Gadget Driver
+- 80885324 [csoc] Search Striker
+- 27870033 [csoc] Pursuit Chaser
+- 53274132 [csoc] Iron Chain Repairman
+- 80769747 [csoc] Iron Chain Snake
+- 26157485 [csoc] Iron Chain Blaster
+- 53152590 [csoc] Iron Chain Coil
+- 89547299 [csoc] Power Injector
+- 15935204 [csoc] Storm Caller
+- 52430902 [csoc] Psychic Jumper
+- 19505896 [csoc] Nettles
+- 82116191 [csoc] Gigantic Cephalotus
+- 82994509 [csoc] Horseytail
+- 84824601 [csoc] Botanical Girl
+- 18489208 [csoc] Cursed Fig
+- 11819616 [csoc] Tytannial, Princess of Camellias
+- 43642620 [csoc] Zombie Mammoth
+- 33420078 [csoc] Plaguespreader Zombie
+- 18960169 [csoc] Goblin Decoy Squad
+- 83602069 [csoc] Comrade Swordsman of Landstar
+- 20450925 [csoc] Hanewata
+- 79814787 [csoc] The White Stone of Legend
+- 10097168 [csoc] Tiger Dragon
+- 44364207 [csoc] Jade Knight
+- 19974580 [csoc] Iron Chain Dragon
+- 45379225 [csoc] Psychic Lifetrancer
+- 45500495 [csoc] Queen of Thorns
+- 6021033 [csoc] Doomkaiser Dragon
+- 5309481 [csoc] Revived King Ha Des
+- 72767833 [csoc] Card Rotator
+- 18752938 [csoc] Seed of Deception
+- 45247637 [csoc] Mark of the Rose
+- 71645242 [csoc] Black Garden
+- 7030340 [csoc] Factory of 100 Machines
+- 44424095 [csoc] Morphtronic Accelerator
+- 70423794 [csoc] Morphtronic Cord
+- 7817703 [csoc] Morphtronic Engine
+- 33302407 [csoc] Poison Chain
+- 79707116 [csoc] Paralyzing Chain
+- 6795211 [csoc] Teleport
+- 32180819 [csoc] Psychokinesis
+- 44887817 [csoc] Miracle Fertilizer
+- 69584564 [csoc] Fragrance Storm
+- 5973663 [csoc] The World Tree
+- 31467372 [csoc] Everliving Underworld Cannon
+- 68462976 [csoc] Secret Village of the Spellcasters
+- 4857085 [csoc] Omega Goggles
+- 31245780 [csoc] Battle Mania
+- 67630339 [csoc] Confusion Chaff
+- 94634433 [csoc] Urgent Tuning
+- 30123142 [csoc] Synchro Strike
+- 66518841 [csoc] Prideful Roar
+- 93912845 [csoc] Revival Gift
+- 29307554 [csoc] Lineage of Destruction
+- 66395299 [csoc] Doppelganger
+- 92890308 [csoc] Morphtransition
+- 28284902 [csoc] Morphtronic Monitron
+- 55673611 [csoc] Psychic Trigger
+- 91078716 [csoc] Pollinosis
+- 28062325 [csoc] Bamboo Scrap
+- 54451023 [csoc] Plant Food Chain
+- 80955168 [csoc] Trap of the Imperial Tomb
+- 27340877 [csoc] DNA Checkup
+- 53334471 [csoc] Gozen Match
+- 80723580 [csoc] Giant Trap Hole
+- 38041940 [csoc] Seed of Flame
+- 74440055 [csoc] Cactus Fighter
+- 1834753 [csoc] Overdrive Teleporter
+- 37829468 [csoc] Rai-Jin
+- 63223467 [csoc] Rai-Mei
+- 612115 [csoc] Gladiator Beast Retiari
+- 36107810 [csoc] Night's End Sorcerer
+- 63101919 [csoc] Tempest Magician
+- 99590524 [csoc] Treacherous Trap Hole
+- 41442341 [csoc] Puppet Master
+- 80987696 [csoc] Time Machine
+- 54591086 [csoc] Virus Cannon
+- 96938777 [csoc] Machine Lord Ur
+- 8483333 [csoc] Mosaic Manticore
+- 23116808 [csoc] Goka, the Pyre of Malice
+- 68722455 [csoc] Red Ogre
+- 5126490 [csoc] Neos Wiseman
+- 31111109 [csoc] Elemental HERO Divine Neos
+- 20546916 [csoc] Botanical Lion
+- 44330098 [dlg1] Gorz the Emissary of Darkness
+- 30915572 [gx06] Gallis the Star Beast
+- 67300516 [gx06] Red-Eyes Wyvern
+- 93709215 [gx06] Darkness Destroyer
+- 27416701 [yap1] Shiba-Warrior Taro
+- 64681432 [j701] Gandora the Dragon of Destruction
+- 56931015 [cp08] Gravity Behemoth
+- 15341821 [jump09] Dandylion
+- 88264978 [jump09] Red-Eyes Darkness Metal Dragon
+- 66288028 [dp08] Fortress Warrior
+- 92676637 [dp08] Tuningware
+- 29071332 [dp08] Armory Arm
+- 55465441 [dp08] Give and Take
+- 92450185 [dp08] Limiter Overload
+- 38898779 [crmssp] Colossal Fighter/Assault Mode
+- 79229522 [j703] Chimeratech Fortress Dragon
+- 88559132 [crms] Turret Warrior
+- 14943837 [crms] Debris Dragon
+- 40348946 [crms] Hyper Synchron
+- 77336644 [crms] Red Dragon Archfiend/Assault Mode
+- 13821299 [crms] Trap Eater
+- 40225398 [crms] Twin-Sword Marauder
+- 76614003 [crms] Dark Tinker
+- 2009101 [crms] Blackwing - Gale the Whirlwind
+- 49003716 [crms] Blackwing - Bora the Spear
+- 75498415 [crms] Blackwing - Sirocco the Dawn
+- 2986553 [crms] Twilight Rose Knight
+- 89493368 [crms] Summon Reactor SK
+- 52286175 [crms] Trap Reactor Y FI
+- 15175429 [crms] Spell Reactor RE
+- 88671720 [crms] Black Salvo
+- 16898077 [crms] Flying Fortress SKY FIRE
+- 48381268 [crms] Morphtronic Boarden
+- 75775867 [crms] Morphtronic Slingen
+- 1764972 [crms] Doomkaiser Dragon/Assault Mode
+- 37169670 [crms] Hyper Psychic Blaster/Assault Mode
+- 14553285 [crms] Arcanite Magician/Assault Mode
+- 40048324 [crms] Arcane Apprentice
+- 77036039 [crms] Assault Mercenary
+- 3431737 [crms] Assault Beast
+- 49826746 [crms] Night Wing Sorceress
+- 76214441 [crms] Lifeforce Harmonizer
+- 2619149 [crms] Gladiator Beast Samnite
+- 46239604 [crms] Dupe Frog
+- 81278754 [crms] Flip Flop Frog
+- 75937826 [crms] B.E.S. Big Core MK-2
+- 39703254 [crms] Inmato
+- 75198893 [crms] Scanner
+- 1596508 [crms] Dimension Fortress Weapon
+- 38981606 [crms] Desert Protector
+- 74976215 [crms] Cross-Sword Beetle
+- 1474910 [crms] Bee List Soldier
+- 37869028 [crms] Hydra Viper
+- 63253763 [crms] Alien Overlord
+- 652362 [crms] Alien Ammonite
+- 32646477 [crms] Dark Strike Fighter
+- 69031175 [crms] Blackwing Armor Master
+- 95526884 [crms] Hyper Psychic Blaster
+- 31924889 [crms] Arcanite Magician
+- 68319538 [crms] Cosmic Fortress Gol'gar
+- 94303232 [crms] Prevention Star
+- 21702241 [crms] Vengeful Servant
+- 67196946 [crms] Star Blast
+- 94681654 [crms] Raptor Wing Strike
+- 20686759 [crms] Morphtronic Rusty Engine
+- 56074358 [crms] Morphtronic Map
+- 93469007 [crms] Assault Overload
+- 29863101 [crms] Assault Teleport
+- 56252810 [crms] Assault Revival
+- 92346415 [crms] Psychic Sword
+- 28741524 [crms] Telekinetic Power Well
+- 55136228 [crms] Indomitable Gladiator Beast
+- 81524977 [crms] Seed Cannon
+- 28529976 [crms] Super Solar Nutrient
+- 54913680 [crms] Six Scrolls of the Samurai
+- 80402389 [crms] Verdant Sanctuary
+- 17896384 [crms] Arcane Barrier
+- 53291093 [crms] Mysterious Triangle
+- 80280737 [crms] Assault Mode Activate
+- 16674846 [crms] Spirit Force
+- 42079445 [crms] Descending Lost Star
+- 89563150 [crms] Shining Silver Force
+- 15552258 [crms] Half or Nothing
+- 42956963 [crms] Nightmare Archfiends
+- 88341502 [crms] Ebon Arrow
+- 14730606 [crms] Ivy Shackles
+- 41234315 [crms] Fake Explosion
+- 77229910 [crms] Morphtronic Forcefield
+- 14613029 [crms] Morphtronic Mix-up
+- 40012727 [crms] Assault Slash
+- 76407432 [crms] Assault Counter
+- 3891471 [crms] Psychic Tuning
+- 49980185 [crms] Supernatural Regeneration
+- 76384284 [crms] Trojan Gladiator Beast
+- 2779999 [crms] Wall of Thorns
+- 39163598 [crms] Planet Pollutant Virus
+- 65282484 [crms] Dark Voltanis
+- 1287123 [crms] Prime Material Falcon
+- 37675138 [crms] Bone Crusher
+- 64160836 [crms] Alien Kid
+- 564541 [crms] Totem Dragon
+- 37953640 [crms] Royal Swamp Eel
+- 63948258 [crms] Submarine Frog
+- 99342953 [crms] Code A Ancient Ruins
+- 36737092 [crms] Synchro Change
+- 40703222 [crms] Multiply
+- 27827272 [crms] Makiu, the Magical Mist
+- 88190790 [crms] Assault Armor
+- 3167573 [crms] Puppet King
+- 64382839 [crms] Zeta Reticulant
+- 87148330 [crms] Tethys, Goddess of Light
+- 35984222 [crms] Ido the Supreme Magical Force
+- 62379337 [crms] Violet Witch
+- 50263751 [crms] Greed Quasar
+- 73333463 [crms] Armoroid
+- 61257789 [dpct09] Stardust Dragon/Assault Mode
+- 36623431 [dpct09] Iron Core of Koa'ki Meiru
+- 58820853 [dpct09] Blackwing - Shura the Blue Flame
+- 45041488 [dpct09] Koa'ki Meiru Guardian
+- 94878265 [dpct09] Moja
+- 16191953 [dpct09] Master Gig
+- 86223870 [dpct09] Level Retuner
+- 40732515 [sdsc] Endymion, the Master Magician
+- 76137614 [sdsc] Disenchanter
+- 2525268 [sdsc] Defender, the Magical Knight
+- 423585 [sdsc] Summoner Monk
+- 39910367 [sdsc] Magical Citadel of Endymion
+- 75014062 [sdsc] Spell Power Grasp
+- 88643579 [sjcs09] Dark End Dragon
+- 69695704 [rgbtsp] Battlestorm
+- 51987571 [rgbt] Rockstone Warrior
+- 97385276 [rgbt] Level Warrior
+- 23770284 [rgbt] Strong Wind Dragon
+- 50164989 [rgbt] Dark Verger
+- 96553688 [rgbt] Phoenixian Seed
+- 23558733 [rgbt] Phoenixian Cluster Amaryllis
+- 41160533 [rgbt] Rose Tentacles
+- 59042331 [rgbt] Hedge Guard
+- 85431040 [rgbt] Evil Thorn
+- 22835145 [rgbt] Blackwing - Blizzard the Far North
+- 85215458 [rgbt] Blackwing - Kalut the Moon Shadow
+- 11613567 [rgbt] Blackwing - Elphin the Raven
+- 57108202 [rgbt] Morphtronic Remoten
+- 84592800 [rgbt] Morphtronic Videon
+- 10591919 [rgbt] Morphtronic Scopen
+- 47985614 [rgbt] Gadget Arms
+- 83370323 [rgbt] Torapart
+- 10875327 [rgbt] Earthbound Immortal Aslla piscu
+- 46263076 [rgbt] Earthbound Immortal Ccapac Apu
+- 72258771 [rgbt] Koa'ki Meiru Valafar
+- 19642889 [rgbt] Koa'ki Meiru Powerhand
+- 12435193 [rgbt] Koa'ki Meiru Drago
+- 54520292 [rgbt] Koa'ki Meiru Ice
+- 80925836 [rgbt] Koa'ki Meiru Doom
+- 17313545 [rgbt] Brain Golem

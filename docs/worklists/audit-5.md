@@ -1,0 +1,251 @@
+# Audit 5 : 249 cartes à revérifier (texte dans cards/<set>.json)
+
+- 47929865 [tshd] Magidog
+- 73318863 [tshd] Lyna the Light Charmer
+- 402568 [tshd] Wattgiraffe
+- 46897277 [tshd] Wattfox
+- 12296376 [tshd] Wattwoodpecker
+- 49680980 [tshd] Koa'ki Meiru Sandman
+- 75675029 [tshd] Memory Crush King
+- 12079734 [tshd] Delta Tri
+- 48568432 [tshd] Trigon
+- 74952447 [tshd] Testudo erat Numen
+- 1357146 [tshd] Ronintoadin
+- 47346845 [tshd] Batteryman AAA
+- 74730899 [tshd] Batteryman Fuel Cell
+- 135598 [tshd] Key Mouse
+- 36629203 [tshd] Ally of Justice Core Destroyer
+- 73018302 [tshd] Hunter of Black Feathers
+- 44665365 [tshd] Herald of Perfection
+- 9012916 [tshd] Black-Winged Dragon
+- 36407615 [tshd] Chaos King Archfiend
+- 72896720 [tshd] Infernity Doom Dragon
+- 4290468 [tshd] Splendid Rose
+- 31385077 [tshd] Chaos Goddess
+- 67779172 [tshd] Black-Winged Strafe
+- 4168871 [tshd] Cards for Black Feathers
+- 30562585 [tshd] ZERO-MAX
+- 66957584 [tshd] Infernity Launcher
+- 93946239 [tshd] Into the Void
+- 39440937 [tshd] Intercept Wave
+- 66835946 [tshd] Pyramid of Wonders
+- 92223641 [tshd] The Fountain in the Sky
+- 29228350 [tshd] Dragon Laser
+- 65612454 [tshd] Wattcube
+- 91107093 [tshd] Electromagnetic Shield
+- 28506708 [tshd] Worm Call
+- 64990807 [tshd] Magic Triangle of the Ice Barrier
+- 91985515 [tshd] Koa'ki Meiru Initialize!
+- 27383110 [tshd] Dawn of the Herald
+- 53778229 [tshd] Silent Graveyard
+- 90263923 [tshd] Leeching the Light
+- 26257572 [tshd] Corridor of Agony
+- 53656677 [tshd] Power Frame
+- 89040386 [tshd] Blackwing - Backlash
+- 25435080 [tshd] Blackwing - Bombardment
+- 52833089 [tshd] Black Thunder
+- 88928798 [tshd] Guard Mines
+- 15313433 [tshd] Infernity Reflector
+- 51717541 [tshd] Infernity Break
+- 87106146 [tshd] Damage Gate
+- 14550855 [tshd] Infernity Inferno
+- 40555959 [tshd] Phantom Hand
+- 87043568 [tshd] Assault Spirits
+- 13438207 [tshd] Blossom Bombardment
+- 49833312 [tshd] Morphtronics, Scramble!
+- 86821010 [tshd] Power Break
+- 12216615 [tshd] Koa'ki Meiru Shield
+- 49600724 [tshd] Crevice Into the Different Dimension
+- 75105429 [tshd] Synchro Ejection
+- 11593137 [tshd] Chaos Trap Hole
+- 31383545 [tshd] XX-Saber Darksoul
+- 176392 [tshd] Koa'ki Meiru Prototype
+- 35448319 [tshd] Snyffus
+- 2843014 [tshd] Nimble Sunfish
+- 38837163 [tshd] Akz, the Pumer
+- 73787254 [tshd] Saber Vault
+- 36560997 [tshd] Core Overclock
+- 63665606 [tshd] Wave-Motion Inferno
+- 9059700 [tshd] Infernity Barrier
+- 19182751 [tshd] Genex Neutron
+- 98954375 [tshd] Infernity Destroyer
+- 80367387 [tshd] Koa'ki Meiru Bergzak
+- 85771019 [ycsw] Darklord Asmodeus
+- 11260714 [ycsw] Darklord Superbia
+- 47664723 [ycsw] Darklord Edeh Arae
+- 27762803 [dt02] Naturia Beetle
+- 54161401 [dt02] Naturia Rock
+- 80555116 [dt02] Naturia Guardian
+- 16940215 [dt02] Naturia Vein
+- 53944920 [dt02] Genex Furnace
+- 89333528 [dt02] Genex Gaia
+- 16828633 [dt02] Genex Spare
+- 52222372 [dt02] Genex Turbine
+- 89211486 [dt02] Genex Doctor
+- 15605085 [dt02] Genex Solar
+- 41090784 [dt02] Dai-sojo of the Ice Barrier
+- 88494899 [dt02] Medium of the Ice Barrier
+- 14983497 [dt02] Mist Valley Baby Roc
+- 41978142 [dt02] Mist Valley Executor
+- 77372241 [dt02] Flamvell Grunika
+- 13761956 [dt02] Flamvell Baby
+- 76650663 [dt02] Ally of Justice Nullfier
+- 3648368 [dt02] Ally of Justice Searcher
+- 45033006 [dt02] Ally of Justice Enemy Catcher
+- 71438011 [dt02] Ally of Justice Thunder Armor
+- 8822710 [dt02] Ally of Justice Cosmic Gateway
+- 44811425 [dt02] Worm Linx
+- 71315423 [dt02] Worm Millidith
+- 7700132 [dt02] Worm Noble
+- 33198837 [dt02] Naturia Beast
+- 70583986 [dt02] Dewloren, Tiger King of the Ice Barrier
+- 6588580 [dt02] Thermal Genex
+- 33972299 [dt02] Geo Genex
+- 69461394 [dt02] Ally of Justice Field Marshal
+- 97651498 [dt02] Fabled Lurrie
+- 24040093 [dt02] Fabled Grimro
+- 60434101 [dt02] Fabled Gallabas
+- 97439806 [dt02] Fabled Kushano
+- 23927545 [dt02] Jurrac Protops
+- 59312550 [dt02] Jurrac Velo
+- 36717258 [dt02] Jurrac Monoloph
+- 62701967 [dt02] Jurrac Tyrannus
+- 99150062 [dt02] Naturia Antjaw
+- 25654671 [dt02] Naturia Spiderfang
+- 61049315 [dt02] Naturia Rosewhip
+- 98437424 [dt02] Naturia Cosmobeet
+- 24432029 [dt02] Genex Blastfan
+- 51827737 [dt02] Genex Recycled
+- 93211836 [dt02] Genex Army
+- 20700531 [dt02] Pilgrim of the Ice Barrier
+- 56704140 [dt02] Geomancer of the Ice Barrier
+- 82199284 [dt02] Mist Valley Falcon
+- 29587993 [dt02] Mist Valley Apex Avian
+- 55982698 [dt02] Ally of Justice Reverse Break
+- 82377606 [dt02] Ally of Justice Unlimiter
+- 28465301 [dt02] Worm Opera
+- 54860010 [dt02] Worm Prince
+- 81254059 [dt02] Worm Queen
+- 17649753 [dt02] Worm Rakuyeh
+- 54048462 [dt02] Fabled Valkyrus
+- 80032567 [dt02] Jurrac Giganoto
+- 16527176 [dt02] Naturia Leodrake
+- 43925870 [dt02] Windmill Genex
+- 89310929 [dt02] Mist Valley Thunder Lord
+- 255998 [5ds3] Rapid Warrior
+- 36643046 [5ds3] Synchron Explorer
+- 73048641 [5ds3] Half Shut
+- 47766694 [5ds3] Wild Tornado
+- 74860293 [5ds3] Junk Destroyer
+- 17573739 [yr05] Alector, Sovereign of Birds
+- 9666558 [j807] Golem Dragon
+- 45815891 [drevsp] Scrap Archfiend
+- 84133008 [wcpp] Monster Eye
+- 3366982 [wcpp] Alligator's Sword Dragon
+- 58074572 [wcpp] Mooyan Curry
+- 61864793 [drev] Earthquake Giant
+- 97268402 [drev] Effect Veiler
+- 34257001 [drev] Dash Warrior
+- 60741115 [drev] Damage Eater
+- 96146814 [drev] A/D Changer
+- 23535429 [drev] Stronghold Guardian
+- 69529567 [drev] Playful Possum
+- 96914272 [drev] Egotistical Ape
+- 22318971 [drev] Uni-Horned Familiar
+- 58807980 [drev] Monoceros
+- 95291684 [drev] D.D. Unicorn Knight
+- 21296383 [drev] Unibird
+- 58685438 [drev] Bicorn Re'em
+- 94079037 [drev] Mine Mole
+- 20474741 [drev] Trident Warrior
+- 57568840 [drev] Delta Flyer
+- 83957459 [drev] Rhinotaurus
+- 20351153 [drev] Hypnocorn
+- 56746202 [drev] Scrap Chimera
+- 83135907 [drev] Scrap Goblin
+- 19139516 [drev] Scrap Beast
+- 55624610 [drev] Scrap Hunter
+- 82012319 [drev] Scrap Golem
+- 18407024 [drev] Wattbetta
+- 45801022 [drev] Wattlemur
+- 81896771 [drev] Wattpheasant
+- 17285476 [drev] Naturia Mosquito
+- 44789585 [drev] Naturia Beans
+- 20174189 [drev] Naturia Bamboo Shoot
+- 53162898 [drev] Amazoness Sage
+- 89567993 [drev] Amazoness Trainee
+- 15951532 [drev] Amazoness Queen
+- 52346240 [drev] Lock Cat
+- 88845345 [drev] Elephun
+- 15839054 [drev] Synchro Fusionist
+- 41224658 [drev] Ambitious Gofer
+- 87622767 [drev] Final Psychic Ogre
+- 14017402 [drev] Dragon Knight Draco-Equiste
+- 40101111 [drev] Ultimate Axon Kicker
+- 77506119 [drev] Thunder Unicorn
+- 13995824 [drev] Voltic Bicorn
+- 49389523 [drev] Lightning Tricorn
+- 76774528 [drev] Scrap Dragon
+- 2772236 [drev] Wattchimera
+- 49267971 [drev] Blind Spot Strike
+- 75652080 [drev] Double Cyclone
+- 1050684 [drev] Scrapyard
+- 48445393 [drev] Scrapstorm
+- 74439492 [drev] Scrap Sheen
+- 1834107 [drev] Wattcine
+- 37322745 [drev] Naturia Forest
+- 74717840 [drev] Landoise's Luminous Moss
+- 712559 [drev] Amazoness Village
+- 36100154 [drev] Amazoness Fighting Spirit
+- 63595262 [drev] Unicorn Beacon
+- 9999961 [drev] Beast Rage
+- 36484016 [drev] Miracle Synchro Fusion
+- 62472614 [drev] Pestilence
+- 98867329 [drev] Cursed Armaments
+- 35262428 [drev] Wiseman's Chalice
+- 61650133 [drev] Summoning Curse
+- 98645731 [drev] Pot of Duality
+- 34149830 [drev] Desperate Tag
+- 60534585 [drev] Battle Instinct
+- 97922283 [drev] Howl of the Wild
+- 23327298 [drev] Parallel Selection
+- 60312997 [drev] Reanimation Wave
+- 96700602 [drev] Barrier Wave
+- 22205600 [drev] Chain Whirlwind
+- 59699355 [drev] Scrap Rage
+- 95084054 [drev] Wattcannon
+- 22082163 [drev] Amazoness Willpower
+- 58477767 [drev] Queen's Pawn
+- 84962466 [drev] Beast Rising
+- 21350571 [drev] Horn of the Phantom Beast
+- 57355219 [drev] Paradox Fusion
+- 84749824 [drev] Solemn Warning
+- 20138923 [drev] Anti-Magic Prism
+- 56532632 [drev] Chivalry
+- 83027236 [drev] Light of Destruction
+- 71209500 [drev] Amazoness Scouts
+- 7304544 [drev] Naturia Pineapple
+- 44792253 [drev] D.D. Destroyer
+- 70187958 [drev] Dark Desertapir
+- 7582066 [drev] Psychic Nightmare
+- 33970665 [drev] Guts of Steel
+- 79965360 [drev] Amazoness Heirloom
+- 6459419 [drev] Amazoness Shamanism
+- 32854013 [drev] Super Rush Recklessly
+- 35563539 [drev] Mystical Refpanel
+- 47217354 [drev] Fabled Raven
+- 45586855 [drev] Ally of Justice Cyclone Creator
+- 21636650 [drev] Miracle's Wake
+- 13521194 [drev] Stygian Street Patrol
+- 36521459 [j809] Malefic Stardust Dragon
+- 73040500 [dt03] Fabled Urustos
+- 19439119 [dt03] Fabled Krus
+- 46833854 [dt03] Fabled Topi
+- 72328962 [dt03] Fabled Soulkius
+- 8316661 [dt03] Fabled Miztoji
+- 45711266 [dt03] Jurrac Ptera
+- 71106375 [dt03] Jurrac Iguanon
+- 8594079 [dt03] Jurrac Brachis
+- 44689688 [dt03] Jurrac Spinos
+- 70083723 [dt03] Naturia Dragonfly
+- 7478431 [dt03] Naturia Sunflower
