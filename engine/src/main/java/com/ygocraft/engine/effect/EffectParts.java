@@ -801,6 +801,8 @@ public final class EffectParts {
         NO_LP_COSTS,
         /** « Treated as a Tuner while face-up » (Lightwave Tuning). */
         TREATED_AS_TUNER,
+        /** Les monstres concernés ne peuvent pas servir de Matériel Synchro (Kagetokage). */
+        CANNOT_BE_SYNCHRO_MATERIAL,
         /** Ne peut pas être Sacrifié (Grapple Blocker). */
         CANNOT_BE_TRIBUTED,
         /** « You can Set this card from your hand to your Spell &amp; Trap Zone as a Spell » (Toy Magician). */

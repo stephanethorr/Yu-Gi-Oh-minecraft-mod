@@ -524,7 +524,7 @@ public final class MaterialRules {
         var m = XYZ_LINE.matcher(xyz.text());
         if (!m.find()) return null;
         String q = m.group(4) == null ? "" : m.group(4).replace("-Type", "");
-        if (!q.isEmpty() && attribute(q) == null && race(q) == null) return null;
+        if (!q.isEmpty() && !q.equals("Normal") && attribute(q) == null && race(q) == null) return null;
         return new XyzLine(Integer.parseInt(m.group(1)), m.group(2) != null, Integer.parseInt(m.group(3)), q);
     }
 
@@ -547,6 +547,7 @@ public final class MaterialRules {
         String q = line.qualifier();
         if (q.isEmpty()) return true;
         var a = attribute(q);
+        if (q.equals("Normal")) return materials.stream().allMatch(m -> m.monster().frame() == MonsterFrame.NORMAL);
         return materials.stream().allMatch(m -> a != null ? m.monster().attribute() == a : m.monster().race() == race(q));
     }
 
