@@ -1612,6 +1612,20 @@ public final class DuelScreen extends Screen {
             buttons.add(new UiButton(ok, Component.translatable("ygocraft.prompt.confirm"), () -> { if (ready) confirmPicks(); }));
         }
         pilePanel = new Rect(px, py, pw, ph);
+        Rect from = mode == Mode.PILE_VIEW ? selectRects.get(pileActionUid) : null;
+        if (from != null) {
+            g.nextStratum();                                          // les boutons recouvrent les cartes, textes compris
+            int y = from.y() + from.h() - 4;
+            for (UiButton a : pileActions(pileActionUid)) {
+                int bw = Math.max(60, font.width(a.label()) + 12);
+                Rect r = new Rect(Math.max(2, Math.min(width - bw - 2, from.x() + from.w() / 2 - bw / 2)), y, bw, 16);
+                g.fill(r.x(), r.y(), r.x() + r.w(), r.y() + r.h(), r.contains(mx, my) ? BUTTON_HOVER : BUTTON);
+                g.outline(r.x(), r.y(), r.w(), r.h(), GOLD);
+                g.centeredText(font, a.label(), r.x() + r.w() / 2, r.y() + 4, TEXT);
+                buttons.add(0, new UiButton(r, a.label(), a.onClick()));
+                y += 18;
+            }
+        }
         if (mode == Mode.EXTRA_VIEW || pile) {                        // simple consultation : bouton Fermer
             Rect close = new Rect(px + pw - 22, py + 4, 18, 14);
             g.fill(close.x(), close.y(), close.x() + close.w(), close.y() + close.h(), close.contains(mx, my) ? BUTTON_HOVER : BUTTON);
@@ -1660,6 +1674,7 @@ public final class DuelScreen extends Screen {
         selectShown.clear();
         selectShown.putAll(cards);
         pileTitle = title;
+        pileActionUid = -1;
         if (choosing) pilePick = true;
         else beginPick(Set.of(), 0, 0, chosen -> {}, Mode.PILE_VIEW);
         panelFocusUid = -1;
@@ -1669,6 +1684,7 @@ public final class DuelScreen extends Screen {
     // =========================================================================== Cimetières / bannies consultables
 
     private Component pileTitle = Component.empty();
+    private int pileActionUid = -1;              // carte de la pile cliquée : ses boutons d'action sont dessous
     private Rect pilePanel;
 
     /**
@@ -1686,6 +1702,26 @@ public final class DuelScreen extends Screen {
         for (CardView c : cards) shown.put(c.uid(), c.cardId());
         String key = (zone == ZoneType.GRAVEYARD ? "ygocraft.ui.pile.graveyard_" : "ygocraft.ui.pile.banished_") + (mine ? "mine" : "opp");
         showPile(shown, Component.translatable(key, cards.size()));
+    }
+
+    /** Actions proposées pour une carte d'une pile : effets du serveur et Invocation depuis le Cimetière. */
+    private List<UiButton> pileActions(int uid) {
+        List<UiButton> acts = new ArrayList<>();
+        DuelPrompt p = duel.prompt();
+        CardView c = duel.card(uid);
+        DuelView v = duel.view();
+        if (p == null || c == null || v == null) return acts;
+        Rect none = new Rect(0, 0, 0, 0);
+        long offered = p.activatable().stream().filter(e -> e.uid() == uid).count();
+        for (ActivatableEffect e : p.activatable())
+            if (e.uid() == uid) acts.add(new UiButton(none, Component.translatable(offered > 1 ? "ygocraft.ui.action.activate."
+                    + (e.effectKey().startsWith("borrowed_") ? "borrowed" : e.effectKey()) : "ygocraft.ui.action.activate"),
+                    () -> { endPick(); activate(e); }));
+        if (p.kind() == PromptKind.OPEN && v.phase().startsWith("MAIN") && !c.hidden() && c.zone() == ZoneType.GRAVEYARD
+                && c.controller() == duel.bottomPlayer() && ClientCardData.graveProcedure(c.cardId()))
+            acts.add(new UiButton(none, Component.translatable("ygocraft.ui.action.special_summon"),
+                    () -> { endPick(); send(new Action.ProcedureSummon(uid, List.of(), Action.ANY_ZONE)); }));
+        return acts;
     }
 
     /** Clic sur une zone Cimetière / bannies (la sienne ou celle de l'adversaire) ? */
@@ -1809,9 +1845,9 @@ public final class DuelScreen extends Screen {
             for (Map.Entry<Integer, Rect> e : selectRects.entrySet())     // clic sur une carte = son détail reste affiché
                 if (e.getValue().contains(x, y)) {
                     panelFocusUid = e.getKey();
-                    DuelPrompt p = duel.prompt();                         // effet depuis le Cimetière : la pile se ferme sur son bouton « Activer »
-                    int uid = e.getKey();
-                    if (p != null && p.activatable().stream().anyMatch(act -> act.uid() == uid)) { endPick(); selectedUid = uid; }
+                    int uid = e.getKey();             // effet depuis le Cimetière : bouton sous la carte, et en bas à gauche une fois fermé
+                    pileActionUid = uid;
+                    if (!pileActions(uid).isEmpty()) selectedUid = uid;
                     return true;
                 }
             if (pilePanel == null || !pilePanel.contains(x, y)) endPick();

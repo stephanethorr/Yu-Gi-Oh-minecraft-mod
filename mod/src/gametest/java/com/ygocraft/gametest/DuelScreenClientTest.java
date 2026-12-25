@@ -2476,6 +2476,21 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             ctx.waitTicks(10);
             ctx.takeScreenshot(shot.getKey());
             if (!shown) throw new AssertionError("Apophis introuvable à l'écran : " + shot.getKey());
+            if (pile) {                                                  // effet depuis le Cimetière : bouton sur la carte cliquée
+                ctx.runOnClient(mc -> {
+                    ((DuelScreen) mc.gui.screen()).testClosePile();
+                    YgoClientNetworking.DUEL.apply(fakePrompt(java.util.List.of(
+                            new com.ygocraft.engine.decision.PendingDecision.ActivatableEffect(9034, "grave", 0, 0, java.util.List.of()))));
+                    ((DuelScreen) mc.gui.screen()).testOpenPile(true, gy);
+                });
+                ctx.waitTicks(5);
+                ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClickSelect(9034));
+                ctx.waitTicks(3);
+                var keys = ctx.computeOnClient(mc -> ((DuelScreen) mc.gui.screen()).testButtonKeys());
+                if (!keys.contains("ygocraft.ui.action.activate"))
+                    throw new AssertionError("Cimetière : pas de bouton Activer sur la carte cliquée : " + keys);
+                ctx.takeScreenshot("16a_cimetiere_bouton_sur_la_carte");
+            }
         }
         ctx.runOnClient(mc -> ((DuelScreen) mc.gui.screen()).testClosePile());
 
