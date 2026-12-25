@@ -1551,6 +1551,8 @@ public final class DuelEngine {
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
         if (monsterEffectsBlocked(c)) return false;   // Level Modulation
+        if (!state.chain().isEmpty() && state.chain().top().effect().type() == EffectType.CARD_ACTIVATION
+                && hasOwnRule(state.chain().top().source(), EffectParts.RestrictionKind.NO_RESPONSE_TO_ITS_ACTIVATION)) return false;   // Xing Zhen Hu
         if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap())              // Medium of the Ice Barrier
                 && spellTrapActivationTurn[player] == state.turnNumber()
                 && restricted(c, EffectParts.RestrictionKind.ONE_SPELL_TRAP_ACTIVATION_PER_TURN)) return false;
@@ -3658,6 +3660,9 @@ public final class DuelEngine {
             recentEvents = happened;
             segoc();
         }
+        // une destruction faite par un observateur (Scrap Shark) déclenche aussi
+        if (!state.isOver() && events.subList(triggerScan, events.size()).stream().anyMatch(e -> e instanceof DuelEvent.CardDestroyed))
+            collectTriggers();
     }
 
     /**

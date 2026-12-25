@@ -358,7 +358,7 @@ public final class MaterialRules {
     private static final java.util.regex.Pattern NAMED_TUNER = java.util.regex.Pattern.compile("^\"([^\"]+)\" \\+ (\\d)(?: or more|\\+) non-Tuner");
 
     private static final java.util.regex.Pattern NAMED_NON_TUNERS =
-            java.util.regex.Pattern.compile("^\"[^\"]+\" \\+ \\d(?: or more|\\+) non-Tuner ([A-Za-z-]+?)(?:-Type)? monsters");
+            java.util.regex.Pattern.compile("^(?:1 )?\"[^\"]+\"(?: Tuner)? \\+ \\d(?: or more|\\+) non-Tuner ([A-Za-z-]+?)(?:-Type)? monsters");
 
     /** « … + 2 or more non-Tuner … » : au moins 2 non-Syntoniseurs (Mist Wurm, Silverwind). */
     private static final java.util.regex.Pattern MIN_NON_TUNERS = java.util.regex.Pattern.compile("^[^\n]*? \\+ (\\d)(?: or more|\\+) ");
@@ -403,7 +403,7 @@ public final class MaterialRules {
                 .noneMatch(i -> tuning.get(i) && isFrame(materials.get(i), MonsterFrame.SYNCHRO)
                         && !tuning.get(1 - i) && materials.get(1 - i).name().equals(synTuner.group(1))))) return false;
         for (CardData m : materials)                                        // Scrap Chimera : les AUTRES Matériels sont « Scrap »
-            if (m.text().contains("all other Synchro Material Monsters must also be \"Scrap\"")
+            if (m.text().matches("(?s).*all other Synchro Material Monsters must (also )?be \"Scrap\".*")   // Chimera, Mind Reader
                     && materials.stream().anyMatch(o -> o != m && !o.name().contains("Scrap"))) return false;
         var group = ARCHETYPE_TUNER.matcher(synchro.text());                // « 1 "Blackwing" Tuner + … »
         if (group.find()) for (int i = 0; i < materials.size(); i++)

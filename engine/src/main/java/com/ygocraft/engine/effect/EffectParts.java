@@ -728,6 +728,8 @@ public final class EffectParts {
         /** règle de la carte elle-même : ses déclencheurs s'activent aussi depuis le Deck (Theinen the Great Sphinx) ; filtre non utilisé */
         TRIGGERS_FROM_DECK,
         /** aucun joueur ne peut activer de Carte Magie / Piège en réponse à l'activation d'un effet de cette carte (Uria) ; filtre non utilisé */
+        /** « Cards and effects cannot be activated in response to this card's activation » (Xing Zhen Hu) : porté par la carte elle-même. */
+        NO_RESPONSE_TO_ITS_ACTIVATION,
         NO_CARD_ACTIVATIONS_IN_RESPONSE,
         /** l'effet d'un Piège qui cible une carte concernée est annulé SANS détruire le Piège (pendant de NEGATE_TARGETING_SPELLS_KEEP : Cyber Phoenix) */
         NEGATE_TARGETING_TRAPS_KEEP,

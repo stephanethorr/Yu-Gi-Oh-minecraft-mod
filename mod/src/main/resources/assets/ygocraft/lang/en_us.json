@@ -1316,5 +1316,7 @@
   "ygocraft.ui.action.activate.ravine#add": "Add monster",
   "ygocraft.ui.action.activate.ravine#send": "Send to GY",
   "ygocraft.select.equip_from_hand": "Choose the monster to equip from your hand",
-  "ygocraft.ui.action.activate.arm": "Equip from hand"
+  "ygocraft.ui.action.activate.arm": "Equip from hand",
+  "ygocraft.select.count": "How many?",
+  "ygocraft.select.discard_to_negate": "Discard 1 card to negate the effect (or none)"
 }
