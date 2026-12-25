@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YG09",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 33574806,
+      "set_number": "YG09-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Escuridao",
+        "fr": "Escuridao, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "1 \"Elemental HERO\" monster + 1 DARK monster\nMust be Fusion Summoned and cannot be Special Summoned by other ways. This card gains 100 ATK for each \"Elemental HERO\" monster in your Graveyard.",
+        "fr": "1 monstre \"HÉROS Élémentaire\" + 1 monstre TÉNÈBRES\nUniquement Invocable par Fusion. Gagne 100 ATK pour chaque monstre \"HÉROS Élémentaire\" dans votre Cimetière."
+      },
+      "image": {
+        "id": 33574806
+      }
+    }
+  ]
+}

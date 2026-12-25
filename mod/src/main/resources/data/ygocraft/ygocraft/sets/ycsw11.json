@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YCSW11",
+  "name": {
+    "en": "Yu-Gi-Oh! Championship Series 2011 Prize Card"
+  },
+  "release_date": "2011-08-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/ycsw11.json",
+  "boosters": [
+    "ygocraft:ycsw11_special"
+  ],
+  "cover_card": 30757396
+}

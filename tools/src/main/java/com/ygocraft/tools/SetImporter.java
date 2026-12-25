@@ -98,11 +98,11 @@ public final class SetImporter {
             }
         }
 
+        code = opt.getOrDefault("code", code).toUpperCase(Locale.ROOT);   // « DT05B » : produit dont le code de l'API est déjà pris
         YgoprodeckConverter.Result r = YgoprodeckConverter.convert(code, name, date, english, localized, outside,
                 "YGOPRODeck API v7 (db.ygoprodeck.com), importe le " + LocalDate.now());
         String booster = "_classic";
         if (opt.containsKey("special")) {
-            code = opt.getOrDefault("code", code).toUpperCase(Locale.ROOT);
             String n = opt.get("special");
             r = YgoprodeckConverter.special(r, code, n.equals("fixed") ? 0 : Integer.parseInt(n), Long.parseLong(opt.getOrDefault("price", n.equals("fixed") ? "1000" : n.equals("1") ? "150" : "80")), image);
             booster = "_special";

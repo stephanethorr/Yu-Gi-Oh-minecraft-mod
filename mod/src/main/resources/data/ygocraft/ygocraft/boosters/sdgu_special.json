@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Gates of the Underworld Structure Deck"
+  },
+  "category": "special",
+  "price": 1000,
+  "sets": [
+    "SDGU"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [],
+  "cover_card": 34230233,
+  "image_url": "https://images.ygoprodeck.com/images/sets/SDGU.jpg"
+}

@@ -380,7 +380,20 @@ public final class SealedBoosters {
             new Bundled("ygocraft:sdls_special", "Lost Sanctuary Structure Deck"),
             new Bundled("ygocraft:gld4_special", "Gold Series 4: Pyramids Edition"),
             new Bundled("ygocraft:yf01_special", "Yu-Gi-Oh! 5D's Volume 1 promotional card"),
-            new Bundled("ygocraft:ys11_special", "Starter Deck: Dawn of the Xyz"));
+            new Bundled("ygocraft:ys11_special", "Starter Deck: Dawn of the Xyz"),
+            new Bundled("ygocraft:genfsp_special", "Generation Force Sneak Peek Participation Card"),
+            new Bundled("ygocraft:ycsw11_special", "Yu-Gi-Oh! Championship Series 2011 Prize Card"),
+            new Bundled("ygocraft:yg09_special", "Yu-Gi-Oh! GX Volume 9 promotional card"),
+            new Bundled("ygocraft:genf_classic", "Generation Force"),
+            new Bundled("ygocraft:yg07_special", "Yu-Gi-Oh! GX Volume 7 promotional card"),
+            new Bundled("ygocraft:j908_special", "Shonen Jump Vol. 9, Issue 8 promotional card"),
+            new Bundled("ygocraft:dt05b_classic", "Duel Terminal 5b"),
+            new Bundled("ygocraft:lc02_special", "Legendary Collection 2: The Duel Academy Years"),
+            new Bundled("ygocraft:lcgx_special", "Legendary Collection 2: The Duel Academy Years Mega Pack"),
+            new Bundled("ygocraft:sdgu_special", "Gates of the Underworld Structure Deck"),
+            new Bundled("ygocraft:ct8b_special", "Collectible Tins 2011 Wave 2"),
+            new Bundled("ygocraft:phswsp_special", "Photon Shockwave Sneak Peek Participation Card"),
+            new Bundled("ygocraft:phsw_classic", "Photon Shockwave"));
 
     /** Boosters qui peuvent sortir d'un coffre : non désactivés et avec au moins une carte débloquée, triés par id. */
     public static List<BoosterDefinition> available(Collection<BoosterDefinition> boosters, BoosterOpener opener, Set<String> disabled) {

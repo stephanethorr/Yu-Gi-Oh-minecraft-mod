@@ -1,0 +1,217 @@
+{
+  "format": 1,
+  "set": "CT8B",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 93717133,
+      "set_number": "CT08-EN003",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Galaxy-Eyes Photon Dragon",
+        "fr": "Dragon Photon aux Yeux Galactiques"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "You can Special Summon this card (from your hand) by Tributing 2 monsters with 2000 or more ATK. During the Battle Step, if this card battles an opponent's monster (Quick Effect): You can target that opponent's monster; banish both this card from the field and that target. Return those banished monsters to the field at the end of the Battle Phase, and if you banished an Xyz Monster, this card gains 500 ATK for each material it had when it was banished.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre main) en Sacrifiant 2 monstres avec min. 2000 ATK. Durant la Battle Step, si cette carte combat un monstre de l'adversaire (Effet Rapide) : vous pouvez cibler le monstre de l'adversaire ; bannissez cette carte depuis le Terrain ainsi que la cible. Renvoyez ces monstres bannis sur le Terrain à la fin de la Battle Phase, et si vous avez banni un Monstre Xyz, cette carte gagne 500 ATK pour chaque Matériel qu'il avait lorsqu'il a été banni."
+      },
+      "image": {
+        "id": 93717133
+      }
+    },
+    {
+      "id": 11411223,
+      "set_number": "CT08-EN004",
+      "rarity": "secret_rare",
+      "name": {
+        "en": "Number 10: Illumiknight",
+        "fr": "Numéro 10 : Illumiknight"
+      },
+      "kind": "monster",
+      "frame": "xyz",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "rank": 4,
+      "atk": 2400,
+      "def": 2400,
+      "text": {
+        "en": "3 Level 4 monsters\nOnce per turn: You can detach 1 Xyz Material from this card; send 1 card from your hand to the Graveyard, and if you do, draw 1 card.",
+        "fr": "3 monstres de Niveau 4\nUne fois par tour : vous pouvez détacher 1 Matériel Xyz de cette carte ; envoyez 1 carte depuis votre main au Cimetière, et si vous le faites, piochez 1 carte."
+      },
+      "image": {
+        "id": 11411223
+      }
+    },
+    {
+      "id": 42009836,
+      "set_number": "CT08-EN012",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Fossil Dyna Pachycephalo",
+        "fr": "Fossile Dyna Pachycéphalosaure"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "rock",
+      "level": 4,
+      "atk": 1200,
+      "def": 1300,
+      "text": {
+        "en": "If this card is flipped face-up: Destroy all Special Summoned monsters on the field. Neither player can Special Summon monsters.",
+        "fr": "Si cette carte est retournée face recto : détruisez tous les monstres Invoqués Spécialement sur le Terrain. Aucun joueur ne peut Invoquer Spécialement de monstres."
+      },
+      "image": {
+        "id": 42009836
+      }
+    },
+    {
+      "id": 34022290,
+      "set_number": "CT08-EN013",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Guardian Eatos",
+        "fr": "Gardien Eatos"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "If you have no monsters in your Graveyard, you can Special Summon this card (from your hand). You can send 1 of your Equip Spell Cards equipped to this card to the Graveyard, then target up to 3 monsters in your opponent's Graveyard; banish those targets, and if you do, this card gains 500 ATK for each monster banished by this effect, until the end of this turn.",
+        "fr": "Si vous n'avez aucun monstre dans votre Cimetière, vous pouvez Invoquer Spécialement cette carte (depuis votre main). Vous pouvez envoyer 1 de vos Magies d'Équipement équipées à cette carte au Cimetière, puis ciblez max. 3 monstres dans le Cimetière de votre adversaire ; bannissez les cibles, et si vous le faites, cette carte gagne 500 ATK pour chaque monstre banni par cet effet jusqu'à la fin de ce tour."
+      },
+      "image": {
+        "id": 34022290
+      }
+    },
+    {
+      "id": 36521459,
+      "set_number": "CT08-EN014",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Malefic Stardust Dragon",
+        "fr": "Dragon Poussière d'Étoile Corrompu"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "dragon",
+      "level": 8,
+      "atk": 2500,
+      "def": 2000,
+      "text": {
+        "en": "Cannot be Normal Summoned or Set. Must be Special Summoned (from your hand) by banishing 1 \"Stardust Dragon\" from your Extra Deck, and cannot be Special Summoned by other ways. There can only be 1 face-up \"Malefic\" monster on the field. Face-up Field Spell Cards cannot be destroyed by effects. Other monsters you control cannot declare an attack. If there is no face-up Field Spell Card on the field, destroy this card.",
+        "fr": "Ni Invocable Normalement ni Posable. Uniquement Invocable Spécialement (depuis votre main) en bannissant 1 \"Dragon Poussière d'Étoile\" depuis votre Extra Deck et non Invocable Spécialement autrement. Il ne peut y avoir qu'1 monstre \"Corrompu\" face recto sur le Terrain. Les Cartes Magie de Terrain face recto ne peuvent pas être détruites par des effets. Les autres monstres que vous contrôlez ne peuvent pas déclarer d'attaque. S'il n'y a aucune Carte Magie de Terrain face recto sur le Terrain, détruisez cette carte."
+      },
+      "image": {
+        "id": 36521459
+      }
+    },
+    {
+      "id": 84749824,
+      "set_number": "CT08-EN015",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Solemn Warning",
+        "fr": "Avertissement Divin"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When a monster(s) would be Summoned, OR when a Spell/Trap Card, or monster effect, is activated that includes an effect that Special Summons a monster(s): Pay 2000 LP; negate the Summon or activation, and if you do, destroy it.",
+        "fr": "Lorsqu'un ou plusieurs monstres vont être Invoqués, OU lorsqu'une Carte Magie/Piège ou un effet de monstre qui inclut un effet qui Invoque Spécialement un ou plusieurs monstres est activé : payez 2000 LP ; annulez l'Invocation ou l'activation, et si vous le faites, détruisez-les."
+      },
+      "image": {
+        "id": 84749824
+      }
+    },
+    {
+      "id": 44178886,
+      "set_number": "CT08-EN016",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ehren, Lightsworn Monk",
+        "fr": "Ehren le Moine, Seigneur Lumière"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "warrior",
+      "level": 4,
+      "atk": 1600,
+      "def": 1000,
+      "text": {
+        "en": "If this card attacks a Defense Position monster, before damage calculation: Shuffle that monster into the Deck. Once per turn, during your End Phase: Send the top 3 cards of your Deck to the Graveyard.",
+        "fr": "Si cette carte attaque un monstre en Position de Défense, avant le calcul des dommages : mélangez le monstre dans le Deck. Une fois par tour, durant votre End Phase : envoyez les 3 cartes du dessus de votre Deck au Cimetière."
+      },
+      "image": {
+        "id": 44178886
+      }
+    },
+    {
+      "id": 31383545,
+      "set_number": "CT08-EN017",
+      "rarity": "super_rare",
+      "name": {
+        "en": "XX-Saber Darksoul",
+        "fr": "Âme Sombre, Sabre XX"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "EARTH",
+      "race": "beast",
+      "level": 3,
+      "atk": 100,
+      "def": 100,
+      "text": {
+        "en": "During the End Phase, if this card was sent from your side of the field to your Graveyard this turn: You can add 1 \"X-Saber\" monster from your Deck to your hand.",
+        "fr": "Durant la End Phase, si cette carte a été envoyée depuis votre Terrain à votre Cimetière ce tour : vous pouvez ajouter 1 monstre \"Sabre X\" depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 31383545
+      }
+    },
+    {
+      "id": 88071625,
+      "set_number": "CT08-EN018",
+      "rarity": "super_rare",
+      "name": {
+        "en": "The Tyrant Neptune",
+        "fr": "Neptune, le Tyran"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 10,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Special Summoned. You can Tribute Summon this card by Tributing 1 monster. This card gains the total original ATK and DEF of the monster(s) Tributed for its Tribute Summon. When this card is Tribute Summoned: Target 1 Effect Monster in the Graveyard that was Tributed for the Tribute Summon; this card's name becomes that target's name, and this card gains that target's effects.",
+        "fr": "Non Invocable Spécialement. Vous pouvez Invoquer par Sacrifice cette carte en Sacrifiant 1 monstre. Cette carte gagne la somme des ATK et DEF d'origine des monstres Sacrifiés pour son Invocation Sacrifice. Lorsque cette carte est Invoquée par Sacrifice : ciblez 1 Monstre à Effet dans le Cimetière Sacrifié pour l'Invocation Sacrifice ; le nom de cette carte devient le nom de la cible et cette carte gagne les effets de la cible."
+      },
+      "image": {
+        "id": 88071625
+      }
+    }
+  ]
+}

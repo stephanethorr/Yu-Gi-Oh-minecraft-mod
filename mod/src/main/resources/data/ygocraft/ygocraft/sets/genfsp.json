@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "GENFSP",
+  "name": {
+    "en": "Generation Force Sneak Peek Participation Card"
+  },
+  "release_date": "2011-08-06",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/genfsp.json",
+  "boosters": [
+    "ygocraft:genfsp_special"
+  ],
+  "cover_card": 96457619
+}

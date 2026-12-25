@@ -1,0 +1,301 @@
+{
+  "format": 1,
+  "set": "LC02",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 6007213,
+      "set_number": "LC02-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Uria, Lord of Searing Flames",
+        "fr": "Uria, Seigneur des Flammes Aveuglantes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "FIRE",
+      "race": "pyro",
+      "level": 10,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 face-up Traps you control to the GY. Gains 1000 ATK for each Continuous Trap in your GY. Once per turn: You can target 1 Set Spell/Trap your opponent controls; destroy that target. Neither player can activate Spell/Trap Cards in response to this effect's activation.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 Pièges face recto que vous contrôlez au Cimetière. Cette carte gagne 1000 ATK pour chaque Piège Continu dans votre Cimetière. Une fois par tour : vous pouvez cibler 1 Magie/Piège Posé contrôlé par votre adversaire ; détruisez la cible. Aucun joueur ne peut activer de Cartes Magie/Piège en réponse à l'activation de cet effet."
+      },
+      "image": {
+        "id": 6007213
+      }
+    },
+    {
+      "id": 32491822,
+      "set_number": "LC02-EN002",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Hamon, Lord of Striking Thunder",
+        "fr": "Hamon, Seigneur du Tonnerre Fracassant"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "thunder",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by sending 3 face-up Continuous Spell Cards you control to the Graveyard, and cannot be Special Summoned by other ways. If this card destroys an opponent's monster by battle and sends it to the Graveyard: Inflict 1000 damage to your opponent. While this card is in face-up Defense Position, monsters your opponent controls cannot target monsters for attacks, except this one.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en envoyant 3 Magies Continues face recto que vous contrôlez au Cimetière. Si cette carte détruit un monstre de l'adversaire au combat et l'envoie au Cimetière : infligez 1000 points de dommages à votre adversaire. Tant que cette carte est en Position de Défense face recto, les monstres contrôlés par votre adversaire ne peuvent pas cibler de monstres (celui-ci exclu) avec une attaque."
+      },
+      "image": {
+        "id": 32491822
+      }
+    },
+    {
+      "id": 69890967,
+      "set_number": "LC02-EN003",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Raviel, Lord of Phantasms",
+        "fr": "Raviel, Empereur des Phantasmes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": 4000,
+      "def": 4000,
+      "text": {
+        "en": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) by Tributing 3 Fiend-Type monsters, and cannot be Special Summoned by other ways. If your opponent Normal Summons a monster(s): Special Summon 1 \"Phantasm Token\" (Fiend-Type/DARK/Level 1/ATK 1000/DEF 1000) for each monster Summoned, but it cannot declare an attack. Once per turn: You can Tribute 1 monster; this card gains ATK equal to the original ATK of the Tributed monster until the end of this turn.",
+        "fr": "Ni Invocable Normalement ni Posable Normalement. Uniquement Invocable Spécialement (depuis votre main) en Sacrifiant 3 monstres Démon. Chaque fois que votre adversaire Invoque Normalement un monstre : Invoquez Spécialement 1 \"Jeton Fantôme\" (Démon/TÉNÈBRES/Niveau 1/ATK 1000/DEF 1000), mais il ne peut pas déclarer d'attaque. Une fois par tour : vous pouvez Sacrifier 1 monstre ; jusqu'à la fin de ce tour, cette carte gagne une ATK égale à l'ATK d'origine du monstre Sacrifié."
+      },
+      "image": {
+        "id": 69890967
+      }
+    },
+    {
+      "id": 85771019,
+      "set_number": "LC02-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Asmodeus",
+        "fr": "Ange Déchu Asmodée"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 8,
+      "atk": 3000,
+      "def": 2500,
+      "text": {
+        "en": "Cannot be Special Summoned from the Deck or Graveyard. Once per turn: You can send 1 Fairy-Type monster from your Deck to the Graveyard. If this card you control is destroyed and sent to your Graveyard: Special Summon 1 \"Asmo Token\" (Fairy-Type/DARK/Level 5/ATK 1800/DEF 1300) and 1 \"Deus Token\" (Fairy-Type/DARK/Level 3/ATK 1200/DEF 1200). \"Asmo Token\" cannot be destroyed by card effects. \"Deus Token\" cannot be destroyed by battle.",
+        "fr": "Non Invocable Spécialement depuis le Deck ou Cimetière. Une fois par tour : vous pouvez envoyer 1 monstre de Type Elfe depuis votre Deck au Cimetière. Si cette carte que vous contrôlez est détruite et envoyée à votre Cimetière : Invoquez Spécialement 1 \"Jeton Asmo\" (Type Elfe/TÉNÈBRES/Niveau 5/ATK 1800/DEF 1300) et 1 \"Jeton Dée\" (Type Elfe/TÉNÈBRES/Niveau 3/ATK 1200/DEF 1200). \"Jeton Asmo\" ne peut pas être détruit par des effets de carte. \"Jeton Dée\" ne peut pas être détruit au combat."
+      },
+      "image": {
+        "id": 85771019
+      }
+    },
+    {
+      "id": 11260714,
+      "set_number": "LC02-EN005",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Superbia",
+        "fr": "Ange Déchu Superbia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 8,
+      "atk": 2900,
+      "def": 2400,
+      "text": {
+        "en": "When this card is Special Summoned from the Graveyard: You can target 1 Fairy-Type monster in your Graveyard, except \"Darklord Superbia\"; Special Summon that target.",
+        "fr": "Lorsque cette carte est Invoquée Spécialement depuis le Cimetière : vous pouvez cibler 1 monstre de Type Elfe (\"Ange Déchu Superbia\" exclu) dans votre Cimetière ; Invoquez Spécialement la cible."
+      },
+      "image": {
+        "id": 11260714
+      }
+    },
+    {
+      "id": 47664723,
+      "set_number": "LC02-EN006",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Darklord Edeh Arae",
+        "fr": "Ange Déchu Edeh Ahraeh"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fairy",
+      "level": 5,
+      "atk": 2300,
+      "def": 2000,
+      "text": {
+        "en": "If this card is Special Summoned from the Graveyard, it gains this effect.\n● If this card attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Si cette carte est Invoquée Spécialement depuis le Cimetière, elle gagne cet effet.\n●Si cette carte attaque un monstre en Position de Défense, infligez des dommages de combat perçants à votre adversaire."
+      },
+      "image": {
+        "id": 47664723
+      }
+    },
+    {
+      "id": 35050257,
+      "set_number": "LC02-EN007",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Cyber Larva",
+        "fr": "Larve Cyber"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "machine",
+      "level": 1,
+      "atk": 400,
+      "def": 600,
+      "text": {
+        "en": "If this card is targeted for an attack: You take no battle damage for the rest of this turn. When this card is destroyed by battle and sent to the GY: You can Special Summon 1 \"Cyber Larva\" from your Deck.",
+        "fr": "Si cette carte est ciblée par une attaque : le reste de ce tour, vous ne recevez aucun dommage de combat. Lorsque cette carte est détruite au combat et envoyée au Cimetière : vous pouvez Invoquer Spécialement 1 \"Larve Cyber\" depuis votre Deck."
+      },
+      "image": {
+        "id": 35050257
+      }
+    },
+    {
+      "id": 4611269,
+      "set_number": "LC02-EN008",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Lion Alligator",
+        "fr": "Alligator Lion"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 4,
+      "atk": 1900,
+      "def": 200,
+      "text": {
+        "en": "While you control a Reptile-Type monster (other than this card), if a Reptile-Type monster you control attacks a Defense Position monster, inflict piercing battle damage to your opponent.",
+        "fr": "Tant que vous contrôlez un autre monstre Reptile, si un monstre Reptile que vous contrôlez attaque un monstre en Position de Défense, infligez des dommages de combat perçants."
+      },
+      "image": {
+        "id": 4611269
+      }
+    },
+    {
+      "id": 39984786,
+      "set_number": "LC02-EN009",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Spawn Alligator",
+        "fr": "Alligator Démon"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "WATER",
+      "race": "reptile",
+      "level": 5,
+      "atk": 2200,
+      "def": 1000,
+      "text": {
+        "en": "During the End Phase of the turn this card was Tribute Summoned by Tributing a Reptile-Type monster: Target 1 monster that was used for the Tribute Summon of this card; Special Summon it from the Graveyard.",
+        "fr": "Durant la End Phase du tour où cette carte a été Invoquée par Invocation Sacrifice en sacrifiant un monstre de type Reptile : ciblez 1 monstre qui a été utilisé pour l'Invocation Sacrifice de cette carte ; Invoquez-le Spécialement depuis le Cimetière.\n"
+      },
+      "image": {
+        "id": 39984786
+      }
+    },
+    {
+      "id": 3642509,
+      "set_number": "LC02-EN010",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Elemental HERO Great Tornado",
+        "fr": "Grande Tornade, HÉROS Élémentaire"
+      },
+      "kind": "monster",
+      "frame": "fusion",
+      "abilities": [],
+      "attribute": "WIND",
+      "race": "warrior",
+      "level": 8,
+      "atk": 2800,
+      "def": 2200,
+      "text": {
+        "en": "1 \"Elemental HERO\" monster + 1 WIND monster\nMust be Fusion Summoned and cannot be Special Summoned by other ways. If this card is Fusion Summoned: Halve the ATK and DEF of all face-up monsters your opponent currently controls.",
+        "fr": "1 monstre \"HÉROS Élémentaire\" + 1 monstre VENT\nUniquement Invocable par Fusion et non Invocable Spécialement autrement. Si cette carte est Invoquée par Fusion : divisez par deux l'ATK/DEF de tous les monstres face recto actuellement contrôlés par votre adversaire."
+      },
+      "image": {
+        "id": 3642509
+      }
+    },
+    {
+      "id": 54283059,
+      "set_number": "LC02-EN011",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Parallel World Fusion",
+        "fr": "Monde de Fusion Parallèle"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Fusion Summon 1 \"Elemental HERO\" Fusion Monster from your Extra Deck, by shuffling your banished Fusion Materials listed on it into your Deck. You cannot Special Summon monsters except by this card's effect, during the turn you activate this card.",
+        "fr": "Invoquez par Fusion 1 Monstre de Fusion \"HÉROS Élémentaire\" depuis votre Extra Deck, en mélangeant vos Matériels de Fusion bannis listés sur celui-ci dans votre Deck. Durant le tour où vous activez cette carte, vous ne pouvez Invoquer Spécialement de monstres sauf par l'effet de cette carte."
+      },
+      "image": {
+        "id": 54283059
+      }
+    },
+    {
+      "id": 72549351,
+      "set_number": "LC02-EN012",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Dragonic Tactics",
+        "fr": "Tactique Dragonienne"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Tribute 2 Dragon monsters; Special Summon 1 Level 8 Dragon monster from your Deck.",
+        "fr": "Sacrifiez 2 monstres Dragon ; Invoquez Spécialement 1 monstre Dragon de Niveau 8 depuis votre Deck."
+      },
+      "image": {
+        "id": 72549351
+      }
+    },
+    {
+      "id": 24449083,
+      "set_number": "LC02-EN013",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Court of Justice",
+        "fr": "Manteau de Justice"
+      },
+      "kind": "spell",
+      "spell_type": "continuous",
+      "text": {
+        "en": "Once per turn: You can Special Summon 1 Fairy-Type monster from your hand. You must control a face-up Level 1 Fairy-Type monster to activate and to resolve this effect. You can only activate the effect of one \"Court of Justice\" per turn.",
+        "fr": "Une fois par tour : vous pouvez Invoquer Spécialement 1 monstre de type Elfe depuis votre main. Vous devez contrôler 1 monstre de Type Elfe de Niveau 1 face recto pour activer et résoudre cet effet. Vous ne pouvez activer l'effet de \"Manteau de Justice\" qu'une fois par tour.\n"
+      },
+      "image": {
+        "id": 24449083
+      }
+    }
+  ]
+}

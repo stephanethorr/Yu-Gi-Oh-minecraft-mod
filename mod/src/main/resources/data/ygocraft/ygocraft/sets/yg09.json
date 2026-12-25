@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "YG09",
+  "name": {
+    "en": "Yu-Gi-Oh! GX Volume 9 promotional card"
+  },
+  "release_date": "2011-08-07",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/yg09.json",
+  "boosters": [
+    "ygocraft:yg09_special"
+  ],
+  "cover_card": 33574806
+}

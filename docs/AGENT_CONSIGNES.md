@@ -27,11 +27,6 @@ pas de recherche linéaire sur le catalogue ; un FLIP se résout après la Damag
 Jetons et Pièges-Monstres disparus, cartes sans ATK/DEF, limites de zone ; textes de cartes sur plusieurs lignes ;
 `deck()` renvoie une copie ; restrictions « ce tour » : réutilise un genre existant paramétré par joueur.
 
-## Lot G (tests et fuzz plus rapides) et lot H (CI et moteur) — pas de cartes
-
-G : profil JFR d'abord (StblHTest ~150 s, les `*FuzzTest` de lots 60-110 s, FocusFuzz1-6). Accélère sans retirer de vérification
-ni de parties ; donne avant/après par classe (`build/local-test/durations.txt`) et total.
-H : rééquilibrer `tools/durations.txt` d'après les lignes « LENT » du dernier run CI (2 tâches : 10 min contre 6 min 30) et toute
-autre accélération de la CI ; puis : lieu d'activation retenu dans `ChainLink` (Naturia Sunflower) ; test qui refuse tout effet
-IGNITION du Cimetière sans clé `grave_` ; test : chaque marqueur `DuelView` a glyphe et ligne de langue ; aides de test (équiper,
-choisir à travers un PlaceTrigger, Synchro « proprement Invoqué », répondre dans la fenêtre).
+Xyz (recette : docs/AGENT_START.md) : des « "X" monsters » nommés en Matériels ne sont pas encore lus (`MaterialRules.xyzLine`) :
+étends-le avec un test qui Invoque chacun de tes Xyz. « Niveau N ou moins » = `ctx.levelAtMost(c, N)`, jamais `level() <= N`
+(un Xyz a le Niveau 0). « Special Summoned » par types : ne pas oublier XYZ. Teste les effets annulés APRÈS détachement.

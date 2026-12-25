@@ -1,0 +1,841 @@
+{
+  "format": 1,
+  "set": "SDGU",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 34230233,
+      "set_number": "SDGU-EN001",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Grapha, Dragon Lord of Dark World",
+        "fr": "Grapha, Seigneur Dragon du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2700,
+      "def": 1800,
+      "text": {
+        "en": "You can Special Summon this card (from your Graveyard) by returning 1 \"Dark World\" monster you control to the hand, except \"Grapha, Dragon Lord of Dark World\". If this card is discarded to the Graveyard by a card effect: Target 1 card your opponent controls; destroy that target, then, if this card was discarded from your hand to your Graveyard by an opponent's card effect, look at 1 random card in your opponent's hand, then, if it was a monster, you can Special Summon it to your side of the field.",
+        "fr": "Vous pouvez Invoquer Spécialement cette carte (depuis votre Cimetière) en renvoyant 1 monstre \"Monde Ténébreux\" que vous contrôlez (\"Grapha, Seigneur Dragon du Monde Ténébreux\" exclu) à la main. Si cette carte est défaussée au Cimetière par un effet de carte : ciblez 1 carte contrôlée par votre adversaire ; détruisez la cible, puis, si cette carte a été défaussée depuis votre main à votre Cimetière par un effet de carte de l'adversaire, regardez 1 carte au hasard dans la main de votre adversaire, puis, si c'était un monstre, vous pouvez l'Invoquer Spécialement sur votre Terrain."
+      },
+      "image": {
+        "id": 34230233
+      }
+    },
+    {
+      "id": 60228941,
+      "set_number": "SDGU-EN002",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Snoww, Unlight of Dark World",
+        "fr": "Snoww, Chanoinesse du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1700,
+      "def": 0,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: If it was discarded from your hand to your Graveyard by an opponent's card effect, you can target 1 monster in your opponent's Graveyard; add 1 \"Dark World\" card from your Deck to your hand, then Special Summon that target (if any) in face-up Defense Position.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : si elle a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, vous pouvez cibler 1 monstre dans le Cimetière de votre adversaire ; ajoutez 1 carte \"Monde Ténébreux\" depuis votre Deck à votre main, puis Invoquez Spécialement la cible (s'il y en a une) en Position de Défense face recto."
+      },
+      "image": {
+        "id": 60228941
+      }
+    },
+    {
+      "id": 7623640,
+      "set_number": "SDGU-EN003",
+      "rarity": "super_rare",
+      "name": {
+        "en": "Ceruli, Guru of Dark World",
+        "fr": "Ceruli, Guru du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 100,
+      "def": 300,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Special Summon this card from the Graveyard to your opponent's side of the field in face-up Defense Position. When this card is Special Summoned by the effect of a \"Dark World\" card: Your opponent must discard 1 card.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : Invoquez Spécialement cette carte depuis le Cimetière sur le Terrain de votre adversaire en Position de Défense face recto. Lorsque cette carte est Invoquée Spécialement par l'effet d'une carte \"Monde Ténébreux\" : votre adversaire doit défausser 1 carte."
+      },
+      "image": {
+        "id": 7623640
+      }
+    },
+    {
+      "id": 7459013,
+      "set_number": "SDGU-EN004",
+      "rarity": "common",
+      "name": {
+        "en": "Zure, Knight of Dark World",
+        "fr": "Zure, Chevalier du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 1500,
+      "text": {
+        "en": "The name of this illustrious knight is known by all residents of Dark World. He never oppresses the commoners.",
+        "fr": "Le nom de cet illustre chevalier est connu dans tout le Monde Ténébreux. Il ne pense jamais à opprimer le commun des mortels."
+      },
+      "image": {
+        "id": 7459013
+      }
+    },
+    {
+      "id": 60606759,
+      "set_number": "SDGU-EN005",
+      "rarity": "common",
+      "name": {
+        "en": "Renge, Gatekeeper of Dark World",
+        "fr": "Renge, Sentinelle du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 100,
+      "def": 2100,
+      "text": {
+        "en": "His renowned athletic physique has made him famous with the populace of Dark World. They call him \"Iron Wall Renge\" because no one can break through his incredible defenses.",
+        "fr": "Son remarquable physique l'a rendu populaire dans tout le Monde Ténébreux. On le surnomme \"Renge le Mur de Fer\" car personne n'est venu à bout de son incroyable défense."
+      },
+      "image": {
+        "id": 60606759
+      }
+    },
+    {
+      "id": 5498296,
+      "set_number": "SDGU-EN006",
+      "rarity": "common",
+      "name": {
+        "en": "Scarr, Scout of Dark World",
+        "fr": "Scarr, Éclaireur du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 500,
+      "def": 500,
+      "text": {
+        "en": "When this card is destroyed by battle and sent to the Graveyard: Add 1 Level 4 or lower \"Dark World\" monster from your Deck to your hand.",
+        "fr": "Lorsque cette carte est détruite au combat et envoyée au Cimetière : ajoutez 1 monstre \"Monde Ténébreux\" de max. Niveau 4 depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 5498296
+      }
+    },
+    {
+      "id": 25847467,
+      "set_number": "SDGU-EN007",
+      "rarity": "common",
+      "name": {
+        "en": "Kahkki, Guerilla of Dark World",
+        "fr": "Kahkki, Guérilla du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Target 1 monster on the field; destroy that target.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 25847467
+      }
+    },
+    {
+      "id": 51232472,
+      "set_number": "SDGU-EN008",
+      "rarity": "common",
+      "name": {
+        "en": "Gren, Tactician of Dark World",
+        "fr": "Gren, Stratège du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 2,
+      "atk": 300,
+      "def": 500,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Target 1 Spell/Trap Card on the field; destroy that target.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : ciblez 1 Carte Magie/Piège sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 51232472
+      }
+    },
+    {
+      "id": 79126789,
+      "set_number": "SDGU-EN009",
+      "rarity": "common",
+      "name": {
+        "en": "Broww, Huntsman of Dark World",
+        "fr": "Broww, Chasseur du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1400,
+      "def": 800,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Draw 1 card, plus another card if this card was discarded from your hand to your Graveyard by an opponent's card effect.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : piochez 1 carte, et si cette carte a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, piochez 1 autre carte."
+      },
+      "image": {
+        "id": 79126789
+      }
+    },
+    {
+      "id": 33731070,
+      "set_number": "SDGU-EN010",
+      "rarity": "common",
+      "name": {
+        "en": "Beiige, Vanguard of Dark World",
+        "fr": "Beiige, Avant-garde du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 1300,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Special Summon it from the Graveyard.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : Invoquez-la Spécialement depuis le Cimetière."
+      },
+      "image": {
+        "id": 33731070
+      }
+    },
+    {
+      "id": 6214884,
+      "set_number": "SDGU-EN011",
+      "rarity": "common",
+      "name": {
+        "en": "Brron, Mad King of Dark World",
+        "fr": "Brron, Roi Fou du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1800,
+      "def": 400,
+      "text": {
+        "en": "When this card inflicts battle damage to your opponent: You can discard 1 card.",
+        "fr": "Lorsque cette carte inflige des dommages de combat à votre adversaire : vous pouvez défausser 1 carte."
+      },
+      "image": {
+        "id": 6214884
+      }
+    },
+    {
+      "id": 32619583,
+      "set_number": "SDGU-EN012",
+      "rarity": "common",
+      "name": {
+        "en": "Sillva, Warlord of Dark World",
+        "fr": "Sillva, Seigneur de Guerre du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: Special Summon it from the Graveyard, then, if this card was discarded from your hand to your Graveyard by an opponent's card effect, your opponent returns exactly 2 cards from their hand to the bottom of their Deck, in any order.",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : Invoquez-la Spécialement depuis le Cimetière, puis, si cette carte a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, votre adversaire renvoie exactement 2 cartes depuis sa main au-dessous de son Deck dans l'ordre de son choix."
+      },
+      "image": {
+        "id": 32619583
+      }
+    },
+    {
+      "id": 78004197,
+      "set_number": "SDGU-EN013",
+      "rarity": "common",
+      "name": {
+        "en": "Goldd, Wu-Lord of Dark World",
+        "fr": "Goldd, Wu-Lord du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 5,
+      "atk": 2300,
+      "def": 1400,
+      "text": {
+        "en": "If this card is discarded to the Graveyard by a card effect: If it was discarded from your hand to your Graveyard by an opponent's card effect, you can target up to 2 cards your opponent controls; Special Summon this card from the Graveyard, then destroy those targets (if any).",
+        "fr": "Si cette carte est défaussée au Cimetière par un effet de carte : si elle a été défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire, vous pouvez cibler max. 2 cartes contrôlées par votre adversaire ; Invoquez Spécialement cette carte depuis le Cimetière, puis détruisez les cibles (s'il y en a)."
+      },
+      "image": {
+        "id": 78004197
+      }
+    },
+    {
+      "id": 99458769,
+      "set_number": "SDGU-EN014",
+      "rarity": "common",
+      "name": {
+        "en": "Reign-Beaux, Overlord of Dark World",
+        "fr": "Règne-Galant, Chef Suprême du Monde Ténébreux"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 7,
+      "atk": 2500,
+      "def": 1800,
+      "text": {
+        "en": "If this card is discarded from your hand to your Graveyard by an opponent's card effect: Special Summon this card from the Graveyard. When this card is Special Summoned this way: Destroy all monsters your opponent controls OR all Spell/Trap Cards they control.",
+        "fr": "Si cette carte est défaussée depuis votre main à votre Cimetière par un effet de carte de votre adversaire : Invoquez Spécialement cette carte depuis le Cimetière. Lorsque cette carte est Invoquée Spécialement de cette façon : détruisez tous les monstres contrôlés par votre adversaire OU toutes les Cartes Magie/Piège qu'il contrôle."
+      },
+      "image": {
+        "id": 99458769
+      }
+    },
+    {
+      "id": 33655493,
+      "set_number": "SDGU-EN015",
+      "rarity": "common",
+      "name": {
+        "en": "Belial - Marquis of Darkness",
+        "fr": "Bélial le Marquis des Ténèbres"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2800,
+      "def": 2400,
+      "text": {
+        "en": "Your opponent cannot target any face-up monster you control, except \"Belial - Marquis of Darkness\", for an attack, or with Spell/Trap effects.",
+        "fr": "Votre adversaire ne peut cibler aucun monstre face recto que vous contrôlez (\"Bélial le Marquis des Ténèbres\" exclu) avec une attaque ou un effet de Magie/Piège."
+      },
+      "image": {
+        "id": 33655493
+      }
+    },
+    {
+      "id": 98777036,
+      "set_number": "SDGU-EN016",
+      "rarity": "common",
+      "name": {
+        "en": "Tragoedia",
+        "fr": "Tragoedia"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 10,
+      "atk": -1,
+      "def": -1,
+      "text": {
+        "en": "When you take battle damage: You can Special Summon this card from your hand. Gains 600 ATK/DEF for each card in your hand. Once per turn: You can send 1 monster from your hand to the GY, then target 1 face-up monster your opponent controls with the same Level the sent monster had in the hand; take control of that face-up monster. Once per turn: You can target 1 monster in your GY; this card's Level becomes the same as that target's, until the end of this turn.",
+        "fr": "Lorsque vous recevez des dommages de combat : vous pouvez Invoquer Spécialement cette carte depuis votre main. Gagne 600 ATK/DEF pour chaque carte dans votre main. Une fois par tour : vous pouvez envoyer 1 monstre depuis votre main au Cimetière, puis ciblez 1 monstre face recto contrôlé par votre adversaire du même Niveau que le monstre envoyé avait dans la main ; prenez le contrôle du monstre face recto. Une fois par tour : vous pouvez cibler 1 monstre dans votre Cimetière ; jusqu'à la fin de ce tour, le Niveau de cette carte devient le même que celui de la cible."
+      },
+      "image": {
+        "id": 98777036
+      }
+    },
+    {
+      "id": 26202165,
+      "set_number": "SDGU-EN017",
+      "rarity": "common",
+      "name": {
+        "en": "Sangan",
+        "fr": "Sangan"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 3,
+      "atk": 1000,
+      "def": 600,
+      "text": {
+        "en": "If this card is sent from the field to the GY: Add 1 monster with 1500 or less ATK from your Deck to your hand, but you cannot activate cards, or the effects of cards, with that name for the rest of this turn. You can only use this effect of \"Sangan\" once per turn.",
+        "fr": "Si cette carte est envoyée depuis le Terrain au Cimetière : ajoutez 1 monstre avec max. 1500 ATK depuis votre Deck à votre main, mais vous ne pouvez activer ni de cartes ni d'effets de carte de ce nom le reste de ce tour. Vous ne pouvez utiliser cet effet de \"Sangan\" qu'une fois par tour."
+      },
+      "image": {
+        "id": 26202165
+      }
+    },
+    {
+      "id": 4335645,
+      "set_number": "SDGU-EN018",
+      "rarity": "common",
+      "name": {
+        "en": "Newdoria",
+        "fr": "Newdoria"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1200,
+      "def": 800,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the GY: Target 1 monster on the field; destroy that target.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 monstre sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 4335645
+      }
+    },
+    {
+      "id": 18590133,
+      "set_number": "SDGU-EN019",
+      "rarity": "common",
+      "name": {
+        "en": "Goblin King",
+        "fr": "Roi Gobelin"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "While you control another Fiend-Type monster, this card cannot be attacked. The ATK and DEF of this card are each equal to the number of Fiend-Type monsters on the field (excluding this card) x 1000.",
+        "fr": "Tant que vous contrôlez un autre monstre Démon, cette carte ne peut pas être attaquée. L'ATK/DEF de cette carte deviennent égales au nombre d'autres monstres Démon sur le Terrain x 1000."
+      },
+      "image": {
+        "id": 18590133
+      }
+    },
+    {
+      "id": 48343627,
+      "set_number": "SDGU-EN020",
+      "rarity": "common",
+      "name": {
+        "en": "Grave Squirmer",
+        "fr": "Faufilleur du Tombeau"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "If this card is destroyed by battle and sent to the Graveyard: Target 1 card on the field; destroy that target.",
+        "fr": "Si cette carte est détruite au combat et envoyée au Cimetière : ciblez 1 carte sur le Terrain ; détruisez la cible."
+      },
+      "image": {
+        "id": 48343627
+      }
+    },
+    {
+      "id": 4694209,
+      "set_number": "SDGU-EN021",
+      "rarity": "common",
+      "name": {
+        "en": "Card Guard",
+        "fr": "Garde des Cartes"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 4,
+      "atk": 1600,
+      "def": 500,
+      "text": {
+        "en": "If this card is Normal or Special Summoned: Place 1 Guard Counter on it. This card gains 300 ATK for each Guard Counter on it. Once per turn: You can target 1 other face-up card you control; remove 1 Guard Counter from this card, and if you do, place 1 Guard Counter on that target (if that card would ever be destroyed, remove 1 Guard Counter from it instead).",
+        "fr": "Si cette carte est Invoquée Normalement ou Spécialement : placez 1 Compteur Garde sur elle. Cette carte gagne 300 ATK pour chaque Compteur Garde sur elle. Une fois par tour : vous pouvez cibler 1 autre carte face recto que vous contrôlez ; retirez 1 Compteur Garde de cette carte, et si vous le faites, placez 1 Compteur Garde sur la cible (si jamais la carte va être détruite, retirez-lui 1 Compteur Garde à la place)."
+      },
+      "image": {
+        "id": 4694209
+      }
+    },
+    {
+      "id": 19665973,
+      "set_number": "SDGU-EN022",
+      "rarity": "common",
+      "name": {
+        "en": "Battle Fader",
+        "fr": "Pendulier de Combat"
+      },
+      "kind": "monster",
+      "frame": "effect",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 1,
+      "atk": 0,
+      "def": 0,
+      "text": {
+        "en": "When an opponent's monster declares a direct attack: You can Special Summon this card from your hand, then end the Battle Phase. If Summoned this way, banish it when it leaves the field.",
+        "fr": "Lorsqu'un monstre de l'adversaire déclare une attaque directe : vous pouvez Invoquer Spécialement cette carte depuis votre main, puis terminez la Battle Phase. Si elle est Invoquée de cette façon, bannissez-la lorsqu'elle quitte le Terrain."
+      },
+      "image": {
+        "id": 19665973
+      }
+    },
+    {
+      "id": 33017655,
+      "set_number": "SDGU-EN023",
+      "rarity": "common",
+      "name": {
+        "en": "The Gates of Dark World",
+        "fr": "Portail du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "field",
+      "text": {
+        "en": "All Fiend-Type monsters gain 300 ATK and DEF. Once per turn: You can banish 1 Fiend-Type monster from your Graveyard; discard 1 Fiend-Type monster, then draw 1 card.",
+        "fr": "Tous les monstres de Type Démon gagnent 300 ATK/DEF. Une fois par tour : vous pouvez bannir 1 monstre de Type Démon depuis votre Cimetière ; défaussez 1 monstre de Type Démon, puis piochez 1 carte."
+      },
+      "image": {
+        "id": 33017655
+      }
+    },
+    {
+      "id": 93554166,
+      "set_number": "SDGU-EN024",
+      "rarity": "common",
+      "name": {
+        "en": "Dark World Lightning",
+        "fr": "Foudre du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 Set card on the field; destroy that target, then discard 1 card.",
+        "fr": "Ciblez 1 carte Posée sur le Terrain ; détruisez la cible, puis défaussez 1 carte."
+      },
+      "image": {
+        "id": 93554166
+      }
+    },
+    {
+      "id": 93431518,
+      "set_number": "SDGU-EN025",
+      "rarity": "common",
+      "name": {
+        "en": "Gateway to Dark World",
+        "fr": "Passage vers le Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "quick_play",
+      "text": {
+        "en": "Target 1 \"Dark World\" monster in your Graveyard; Special Summon that target. You cannot Summon other monsters the turn you activate this card (but you can Set).",
+        "fr": "Ciblez 1 monstre \"Monde Ténébreux\" dans votre Cimetière ; Invoquez Spécialement la cible. Vous ne pouvez pas Invoquer d'autres monstres le tour où vous activez cette carte (mais vous pouvez Poser)."
+      },
+      "image": {
+        "id": 93431518
+      }
+    },
+    {
+      "id": 74117290,
+      "set_number": "SDGU-EN026",
+      "rarity": "common",
+      "name": {
+        "en": "Dark World Dealings",
+        "fr": "Transactions du Monde Ténébreux"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Each player draws 1 card, then each player discards 1 card.",
+        "fr": "Chaque joueur pioche 1 carte, puis chaque joueur défausse 1 carte."
+      },
+      "image": {
+        "id": 74117290
+      }
+    },
+    {
+      "id": 1475311,
+      "set_number": "SDGU-EN027",
+      "rarity": "common",
+      "name": {
+        "en": "Allure of Darkness",
+        "fr": "Invitation des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Draw 2 cards, then banish 1 DARK monster from your hand, or, if you do not have any in your hand, send your entire hand to the GY.",
+        "fr": "Piochez 2 cartes, puis bannissez 1 monstre TÉNÈBRES depuis votre main, ou, si vous n'en avez aucun dans votre main, envoyez toute votre main au Cimetière."
+      },
+      "image": {
+        "id": 1475311
+      }
+    },
+    {
+      "id": 72892473,
+      "set_number": "SDGU-EN028",
+      "rarity": "common",
+      "name": {
+        "en": "Card Destruction",
+        "fr": "Destruction de Carte"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Both players discard as many cards as possible from their hands, then each player draws the same number of cards they discarded.",
+        "fr": "Chaque joueur défausse autant de cartes que possible depuis sa main, puis chaque joueur pioche le même nombre de cartes qu'il a défaussées."
+      },
+      "image": {
+        "id": 72892473
+      }
+    },
+    {
+      "id": 73628505,
+      "set_number": "SDGU-EN029",
+      "rarity": "common",
+      "name": {
+        "en": "Terraforming",
+        "fr": "Terra Formation"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Add 1 Field Spell from your Deck to your hand.",
+        "fr": "Ajoutez 1 Magie de Terrain depuis votre Deck à votre main."
+      },
+      "image": {
+        "id": 73628505
+      }
+    },
+    {
+      "id": 674561,
+      "set_number": "SDGU-EN030",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Eruption",
+        "fr": "Éruption des Ténèbres"
+      },
+      "kind": "spell",
+      "spell_type": "normal",
+      "text": {
+        "en": "Target 1 DARK monster with 1500 or less ATK in your GY; add that target to your hand.",
+        "fr": "Ciblez 1 monstre TÉNÈBRES avec max. 1500 ATK dans votre Cimetière ; ajoutez la cible à votre main."
+      },
+      "image": {
+        "id": 674561
+      }
+    },
+    {
+      "id": 69402394,
+      "set_number": "SDGU-EN031",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Scheme",
+        "fr": "Combine Ténébreuse"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Your opponent can discard 1 card to negate this card's effect, otherwise both players discard 2 cards, then draw 2 cards.",
+        "fr": "Votre adversaire peut défausser 1 carte pour annuler l'effet de cette carte, sinon chaque joueur défausse 2 cartes, puis pioche 2 cartes."
+      },
+      "image": {
+        "id": 69402394
+      }
+    },
+    {
+      "id": 29826127,
+      "set_number": "SDGU-EN032",
+      "rarity": "common",
+      "name": {
+        "en": "The Forces of Darkness",
+        "fr": "Les Forces des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 \"Dark World\" monsters in your Graveyard; add those targets to your hand.",
+        "fr": "Ciblez 2 monstres \"Monde Ténébreux\" dans votre Cimetière ; ajoutez les cibles à votre main."
+      },
+      "image": {
+        "id": 29826127
+      }
+    },
+    {
+      "id": 35027493,
+      "set_number": "SDGU-EN033",
+      "rarity": "common",
+      "name": {
+        "en": "Deck Devastation Virus",
+        "fr": "Virus Démoniaque de Destruction de Deck"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 2000 or more ATK; look at your opponent's hand, all monsters they control, and all cards they draw until the end of their 3rd turn after this card's activation, and destroy all those monsters with 1500 or less ATK.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec min. 2000 ATK ; regardez la main de votre adversaire, tous les monstres qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après activation de cette carte, et détruisez tous ces monstres avec max. 1500 ATK."
+      },
+      "image": {
+        "id": 35027493
+      }
+    },
+    {
+      "id": 54974237,
+      "set_number": "SDGU-EN034",
+      "rarity": "common",
+      "name": {
+        "en": "Eradicator Epidemic Virus",
+        "fr": "Virus Épidémique d'Éradication"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Tribute 1 DARK monster with 2500 or more ATK, and declare 1 type of card (Spell or Trap); look at your opponent's hand, all Spells/Traps they control, and all cards they draw until the end of their 3rd turn after this card's activation, and destroy all cards of that declared type.",
+        "fr": "Sacrifiez 1 monstre TÉNÈBRES avec min. 2500 ATK, et déclarez 1 type de carte (Magie ou Piège) ; regardez la main de votre adversaire, tous les Magies/Pièges qu'il contrôle et toutes les cartes qu'il pioche jusqu'à la fin de son 3e tour après activation de cette carte, et détruisez toutes les cartes du type déclaré."
+      },
+      "image": {
+        "id": 54974237
+      }
+    },
+    {
+      "id": 15800838,
+      "set_number": "SDGU-EN035",
+      "rarity": "common",
+      "name": {
+        "en": "Mind Crush",
+        "fr": "Cohue Cérébrale"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Declare 1 card name; if that card is in your opponent's hand, they must discard all copies of it, otherwise you discard 1 random card.",
+        "fr": "Déclarez 1 nom de carte ; si la carte est dans la main de votre adversaire, il doit en défausser tous les exemplaires, sinon vous défaussez 1 carte au hasard."
+      },
+      "image": {
+        "id": 15800838
+      }
+    },
+    {
+      "id": 65824822,
+      "set_number": "SDGU-EN036",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Deal",
+        "fr": "Échange Ténébreux"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "When your opponent activates a Normal Spell Card: Pay 1000 Life Points; the effect of that Normal Spell Card becomes \"Your opponent discards 1 random card\".",
+        "fr": "Lorsque votre adversaire active une Carte Magie Normale : payez 1000 Life Points ; l'effet de la Carte Magie Normale devient \"Votre adversaire défausse 1 carte au hasard\"."
+      },
+      "image": {
+        "id": 65824822
+      }
+    },
+    {
+      "id": 46652477,
+      "set_number": "SDGU-EN037",
+      "rarity": "common",
+      "name": {
+        "en": "The Transmigration Prophecy",
+        "fr": "La Prophétie de la Transmigration"
+      },
+      "kind": "trap",
+      "trap_type": "normal",
+      "text": {
+        "en": "Target 2 cards in the GY(s); shuffle those targets into the Deck(s).",
+        "fr": "Ciblez 2 cartes dans le(s) Cimetière(s) ; mélangez les cibles dans le Deck de leur propriétaire."
+      },
+      "image": {
+        "id": 46652477
+      }
+    },
+    {
+      "id": 31550470,
+      "set_number": "SDGU-EN038",
+      "rarity": "common",
+      "name": {
+        "en": "Escape from the Dark Dimension",
+        "fr": "Délivrance de la Dimension des Ténèbres"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Target 1 of your banished DARK monsters; Special Summon that target. When this card leaves the field, destroy that target, and if you do, banish it. When that target is destroyed, destroy this card.",
+        "fr": "Ciblez 1 de vos monstres TÉNÈBRES bannis ; Invoquez Spécialement la cible. Lorsque cette carte quitte le Terrain, détruisez la cible, et si vous le faites, bannissez-la. Lorsque la cible est détruite, détruisez cette carte."
+      },
+      "image": {
+        "id": 31550470
+      }
+    },
+    {
+      "id": 77538567,
+      "set_number": "SDGU-EN039",
+      "rarity": "common",
+      "name": {
+        "en": "Dark Bribe",
+        "fr": "Pot-de-Vin du Temple Maudit"
+      },
+      "kind": "trap",
+      "trap_type": "counter",
+      "text": {
+        "en": "When your opponent activates a Spell/Trap Card: Your opponent draws 1 card, also negate the Spell/Trap activation, and if you do, destroy it.",
+        "fr": "Lorsque votre adversaire active une Carte Magie/Piège : votre adversaire pioche 1 carte, et aussi, annulez l'activation de la Magie/Piège, et si vous le faites, détruisez-la."
+      },
+      "image": {
+        "id": 77538567
+      }
+    }
+  ]
+}

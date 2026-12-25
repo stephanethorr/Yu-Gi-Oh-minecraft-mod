@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "PHSWSP",
+  "name": {
+    "en": "Photon Shockwave Sneak Peek Participation Card"
+  },
+  "release_date": "2011-11-05",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/phswsp.json",
+  "boosters": [
+    "ygocraft:phswsp_special"
+  ],
+  "cover_card": 43096270
+}

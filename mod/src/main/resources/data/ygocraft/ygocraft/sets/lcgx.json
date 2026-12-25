@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LCGX",
+  "name": {
+    "en": "Legendary Collection 2: The Duel Academy Years Mega Pack"
+  },
+  "release_date": "2011-10-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 261,
+  "cards": "ygocraft:cards/lcgx.json",
+  "boosters": [
+    "ygocraft:lcgx_special"
+  ],
+  "cover_card": 21844577
+}

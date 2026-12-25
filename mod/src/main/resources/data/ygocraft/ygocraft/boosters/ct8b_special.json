@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "name": {
+    "en": "Collectible Tins 2011 Wave 2"
+  },
+  "category": "special",
+  "price": 150,
+  "sets": [
+    "CT8B"
+  ],
+  "rarity_table": "ygocraft:tcg_standard",
+  "slots": [
+    {
+      "count": 1,
+      "weights": {
+        "super_rare": 6,
+        "secret_rare": 1
+      }
+    }
+  ],
+  "cover_card": 93717133,
+  "image_url": "https://images.ygoprodeck.com/images/sets/CT08.jpg"
+}

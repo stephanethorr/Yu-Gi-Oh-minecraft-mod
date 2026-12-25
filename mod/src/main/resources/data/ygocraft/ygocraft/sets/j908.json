@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "J908",
+  "name": {
+    "en": "Shonen Jump Vol. 9, Issue 8 promotional card"
+  },
+  "release_date": "2011-09-01",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 1,
+  "cards": "ygocraft:cards/j908.json",
+  "boosters": [
+    "ygocraft:j908_special"
+  ],
+  "cover_card": 68140974
+}

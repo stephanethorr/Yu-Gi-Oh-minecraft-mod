@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "YCSW11",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 30757396,
+      "set_number": "YCSW-EN004",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Blood Mefist",
+        "fr": "Malfaiteur de Sang"
+      },
+      "kind": "monster",
+      "frame": "synchro",
+      "abilities": [],
+      "attribute": "DARK",
+      "race": "fiend",
+      "level": 8,
+      "atk": 2800,
+      "def": 1300,
+      "text": {
+        "en": "1 Tuner + 1 or more non-Tuner monsters\nOnce per turn, during your opponent's Standby Phase: You can inflict 300 damage to your opponent for each card your opponent controls. Each time your opponent Sets a Spell or Trap Card(s): Inflict 300 damage to your opponent.",
+        "fr": "1 Syntoniseur + 1 monstre non-Syntoniseur ou plus\r\nUne fois par tour, durant la Standby Phase de votre adversaire : vous pouvez infliger 300 points de dommages à votre adversaire pour chaque carte qu'il contrôle. Chaque fois que votre adversaire Pose une Carte Magie ou Piège : infligez 300 points de dommages à votre adversaire.\n"
+      },
+      "image": {
+        "id": 30757396
+      }
+    }
+  ]
+}

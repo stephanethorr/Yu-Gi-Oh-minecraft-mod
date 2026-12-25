@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "set": "PHSWSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 43096270,
+      "set_number": "PHSW-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Alexandrite Dragon",
+        "fr": "Dragon Alexandrite"
+      },
+      "kind": "monster",
+      "frame": "normal",
+      "abilities": [],
+      "attribute": "LIGHT",
+      "race": "dragon",
+      "level": 4,
+      "atk": 2000,
+      "def": 100,
+      "text": {
+        "en": "Many of the czars' lost jewels can be found in the scales of this priceless dragon. Its creator remains a mystery, along with how they acquired the imperial treasures. But whosoever finds this dragon has hit the jackpot... whether they know it or not.",
+        "fr": "Nombre de joyaux disparus du tsar se retrouvent dans les écailles de cet inestimable dragon. Personne ne connaît son créateur ni comment celui-ci a acquis ces trésors impériaux. Mais une chose est sûre, quiconque trouvera ce monstre mettra la main sur le gros lot... qu'il le sache ou non."
+      },
+      "image": {
+        "id": 43096270
+      }
+    }
+  ]
+}

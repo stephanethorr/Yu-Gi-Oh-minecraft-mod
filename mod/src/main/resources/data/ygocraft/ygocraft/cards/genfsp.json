@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "set": "GENFSP",
+  "source": "YGOPRODeck API v7 (db.ygoprodeck.com), importe le 2026-12-25",
+  "cards": [
+    {
+      "id": 96457619,
+      "set_number": "GENF-ENSP1",
+      "rarity": "ultra_rare",
+      "name": {
+        "en": "Xyz Veil",
+        "fr": "Voile Xyz"
+      },
+      "kind": "trap",
+      "trap_type": "continuous",
+      "text": {
+        "en": "Face-up Xyz Monsters with Xyz Material cannot be targeted by card effects.",
+        "fr": "Les Monstres Xyz face recto avec du Matériel Xyz ne peuvent pas être ciblés par des effets de carte."
+      },
+      "image": {
+        "id": 96457619
+      }
+    }
+  ]
+}

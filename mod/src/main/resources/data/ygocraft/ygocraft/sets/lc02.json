@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "code": "LC02",
+  "name": {
+    "en": "Legendary Collection 2: The Duel Academy Years"
+  },
+  "release_date": "2011-10-04",
+  "region": "TCG",
+  "category": "special",
+  "card_count": 13,
+  "cards": "ygocraft:cards/lc02.json",
+  "boosters": [
+    "ygocraft:lc02_special"
+  ],
+  "cover_card": 6007213
+}
