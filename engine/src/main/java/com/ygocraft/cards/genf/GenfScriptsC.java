@@ -145,7 +145,7 @@ final class GenfScriptsC {
                             ctx.setCardCounter(me, "arrested", uid + 1);
                             ctx.setCardCounter(me, "arrested_life", b.incarnation());
                         }),
-                on("release", TRIGGER)
+                on("release", TRIGGER).specialSummons()
                         .when((ctx, e) -> e instanceof DuelEvent.CardMoved m && m.uid() == ctx.source().uid
                                 && m.from() == ZoneType.MONSTER_ZONE && ctx.previousCardCounter(ctx.source(), "arrested") > 0)
                         .resolve(ctx -> {

@@ -1036,6 +1036,7 @@
         "Gachi Gachi Gantetsu": 2,
         "Grenosaurus": 2
       }
-    }
+    },
+    {"name": "Test 19 - Generation Force et Photon Shockwave", "try": ["Mask Change : cible un HERO, choisis le Masked HERO de l'Extra Deck.", "Gishki Diviner : déclare un nom de carte ; la carte du dessus du Deck est montrée.", "Star Changer : deux boutons, Niveau +1 ou -1.", "Galaxy-Eyes Photon Dragon : au combat contre un Xyz, bannis les deux ; ils reviennent en fin de Battle Phase (+500 ATK par Matériel).", "Xyz Territory : quand un Xyz serait détruit, le jeu propose de détacher à la place.", "Grapha : renvoie un Dark World pour le ramener du Cimetière."], "cards": {"Mask Change": 3, "Elemental HERO Sparkman": 3, "Gishki Diviner": 2, "Star Changer": 3, "Galaxy-Eyes Photon Dragon": 2, "Xyz Territory": 2, "Grapha, Dragon Lord of Dark World": 2, "Snoww, Unlight of Dark World": 3, "The Gates of Dark World": 2, "Gagaga Magician": 3, "Gogogo Golem": 3, "Pot of Greed": 3, "Graceful Charity": 3, "Upstart Goblin": 3, "Harpie's Feather Duster": 1, "Gene-Warped Warwolf": 2, "Number 39: Utopia": 2, "Masked HERO Goka": 1, "Masked HERO Vapor": 1}}
   ]
 }

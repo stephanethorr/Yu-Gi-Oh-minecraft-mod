@@ -163,6 +163,8 @@ Lis `CLAUDE.md` en entier (court).
 - Audit des textes : une aide `static` écrite sur UNE ligne fait lire à l'audit la méthode suivante ; une aide au nom banal (`monsters`, `named`) peut casser la relecture d'une carte d'une autre extension.
 - Carte Xyz : rien à coder pour l'Invocation (`MaterialRules.xyzLine` lit « N[+] Level L [Attribut|Type] monsters » ; une autre condition = l'étendre là, avec un test). Détacher comme coût = `Cost.detach(n)` (tout Matériel de vos monstres : `ctx.detachMaterial`) ; nombre = `ctx.overlayCount` ; « détachez 1 à la place de la destruction » = `MAY_DETACH_INSTEAD`. Un Xyz n'a pas de Niveau : filtres « Niveau N ou moins » = `levelAtMost(N)` / `ctx.levelAtMost(c, N)`, jamais `level() <= N`. Modèle : `SpecialScriptsYs11`, tests `Ys11Test`.
 
+- Lots en parallèle : une même règle lue dans le texte (« cannot be used as a Synchro Material Monster ») est codée par presque chaque agent : après fusion, chercher les doublons (`RestrictionKind`, `MaterialRules`, `DuelEngine`). Le fuzz croisé (`HaseMergeFuzzTest`) trouve les drapeaux oubliés (`specialSummons()`).
+
 ## 4. Vérifier avant de pousser
 
 - Tests locaux : `tools/local-test.sh --parallel`.

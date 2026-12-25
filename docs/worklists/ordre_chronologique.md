@@ -5,7 +5,7 @@ Produit spécial sans aucune carte nouvelle à sa date : ne pas le créer, retir
 Consigne du propriétaire (2026-12-23) : UNE SEULE liste (lots parallèles : tranches contiguës). Prendre toujours la PREMIÈRE ligne, spéciale ou classique, dans
 l'ordre de sortie TCG ; ne jamais avancer les classiques d'un côté et les spéciaux de l'autre. Une ligne validée (CI verte) est SUPPRIMÉE.
 
-Déjà dans le mod : tout ce qui est sorti jusqu'au 2011-07-06 (Yu-Gi-Oh! 5D's Volume 1 promo).
+Déjà dans le mod : tout ce qui est sorti jusqu'au 2011-11-10 (Photon Shockwave).
 
 Source : API YGOPRODeck (`cardsets.php`, relevé du 2026-12-24, complété le même jour), nombre de cartes entre parenthèses. Prix et règles : `CLAUDE.md`, règle 16.
 Avant une ligne, vérifier qu'elle n'est pas déjà importée sous un autre nom ou un autre code. Plusieurs petites lignes voisines = un seul lot.
@@ -13,25 +13,27 @@ Liste finie : relever les produits suivants de la même façon et continuer.
 
 ## Liste
 
-- [ ] 2011-07-08 · YS11 · Starter Deck: Dawn of the Xyz (43) — PREMIERS Xyz (moteur, Rang, Matériels superposés, écran) : à faire avant tout le reste
-- [ ] 2011-07-22 · HASE · Hidden Arsenal: Special Edition (2)
-- [ ] 2011-07-25 · MOV2 · 3D Bonds Beyond Time DVD promotional card (1)
-- [ ] 2011-08-01 · WP11 · World Championship 2011 Card Pack (20)
-- [ ] 2011-08-04 · TU06 · Turbo Pack: Booster Six (21)
-- [ ] 2011-08-06 · GENF · Generation Force Sneak Peek Participation Card (1)
-- [ ] 2011-08-07 · YCSW · Championship Series 2011 Prize Card (1)
-- [ ] 2011-08-07 · YG09 · Yu-Gi-Oh! GX Volume 9 promo (1)
-- [ ] 2011-08-16 · GENF · Generation Force (100)
-- [ ] 2011-08-18 · YG07 · Yu-Gi-Oh! GX Volume 7 promo (1)
-- [ ] 2011-08-25 · CT08 · Collectible Tins 2011 Wave 1 (9)
-- [ ] 2011-09-01 · JUMP · Shonen Jump Vol. 9, Issue 8 promo (1)
-- [ ] 2011-09-15 · GENF · Generation Force: Special Edition (2)
-- [ ] 2011-09-29 · DT05 · Duel Terminal 5b (50) — code `DT05B` (DT05 est pris par la 5a)
-- [ ] 2011-10-04 · LC02 · Legendary Collection 2 (13) + Mega Pack LCGX (266)
-- [ ] 2011-10-13 · SDGU · Gates of the Underworld Structure Deck (39)
-- [ ] 2011-11-01 · CT08 · Collectible Tins 2011 Wave 2 (9)
-- [ ] 2011-11-05 · PHSW · Photon Shockwave Sneak Peek (1)
-- [ ] 2011-11-10 · PHSW · Photon Shockwave (100)
+- [ ] 2011-12-01 · DL13 · Duelist League 13 (20)
+- [ ] 2011-12-01 · HA05 · Hidden Arsenal 5: Steelswarm Invasion (60)
+- [ ] 2011-12-01 · JUMP · Shonen Jump December 2011 subscription bonus (2)
+- [ ] 2011-12-01 · JUMP · Shonen Jump Vol. 9, Issue 10 promo (1)
+- [ ] 2011-12-06 · SAAS · Samurai Assault (1)
+- [ ] 2012-01-01 · JUMP · Shonen Jump Vol. 10, Issue 1 promo (1)
+- [ ] 2012-01-01 · TU07 · Turbo Pack: Booster Seven (21)
+- [ ] 2012-01-03 · YG08 · Yu-Gi-Oh! GX Volume 8 promo (1)
+- [ ] 2012-01-14 · ORCS · Order of Chaos Sneak Peek (1)
+- [ ] 2012-01-20 · ORCS · Order of Chaos (100)
+- [ ] 2012-02-03 · SDDC · Dragons Collide Structure Deck (40)
+- [ ] 2012-02-03 · DT06 · Duel Terminal 6a (50) et DT06 (2)
+- [ ] 2012-02-07 · YF02 · Yu-Gi-Oh! 5D's Volume 2 promo (1)
+- [ ] 2012-02-17 · RYMP · Ra Yellow Mega Pack (113)
+- [ ] 2012-03-01 · JUMP · Shonen Jump Vol. 10, Issue 3 promo (1)
+- [ ] 2012-03-02 · ORCS · Order of Chaos: Special Edition (2)
+- [ ] 2012-03-16 · PRC1 · Premium Collection Tin (25)
+- [ ] 2012-03-30 · H5SE · Hidden Arsenal 5: Special Edition (2)
+- [ ] 2012-04-01 · JUMP · Shonen Jump Vol. 10, Issue 4 promo (1)
+- [ ] 2012-04-13 · YS12 · Starter Deck: Xyz Symphony (43)
+- [ ] 2012-04-28 · GAOV · Galactic Overlord Sneak Peek (1)
 
 Synchros : une procédure « "X" + 1 or more non-Tuner monsters » est lue dans le texte (`MaterialRules.synchro`) ; toute autre
 condition de matériels (Type, Attribut, 2+ non-Syntoniseurs, Syntoniseur d'archétype) est à y ajouter avec son test.
