@@ -375,6 +375,7 @@ public final class ProtocolCodec {
             case DuelEvent.LifePointsChanged l -> w.varInt(15).varInt(l.player()).varInt(l.oldLp()).varInt(l.newLp());
             case DuelEvent.DuelEnded d -> w.varInt(16).varInt(d.winner()).nullableString(d.reason());
             case DuelEvent.AttackReplay a -> w.varInt(17).varInt(a.attackerUid());
+            case DuelEvent.AttackNegated a -> w.varInt(33).varInt(a.attackerUid()).varInt(a.targetUid());
             case DuelEvent.CardDiscarded d -> w.varInt(18).varInt(d.uid()).varInt(d.player());
             case DuelEvent.PendulumScaleActivated p -> w.varInt(19).varInt(p.uid()).varInt(p.player()).varInt(p.zone());
             case DuelEvent.CoinTossed c -> w.varInt(20).varInt(c.player()).bool(c.heads());
@@ -413,6 +414,7 @@ public final class ProtocolCodec {
             case 15 -> new DuelEvent.LifePointsChanged(r.varInt(), r.varInt(), r.varInt());
             case 16 -> new DuelEvent.DuelEnded(r.varInt(), r.nullableString());
             case 17 -> new DuelEvent.AttackReplay(r.varInt());
+            case 33 -> new DuelEvent.AttackNegated(r.varInt(), r.varInt());
             case 18 -> new DuelEvent.CardDiscarded(r.varInt(), r.varInt());
             case 19 -> new DuelEvent.PendulumScaleActivated(r.varInt(), r.varInt(), r.varInt());
             case 20 -> new DuelEvent.CoinTossed(r.varInt(), r.bool());

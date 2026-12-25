@@ -198,8 +198,20 @@ public final class EffectParts {
         /** « Tribute this card » (monstre face recto sur le Terrain, Sacrifiable), à réutiliser au lieu d'une aide privée. */
         /** « Detach {@code n} Xyz Material(s) from this card » : le joueur choisit lesquels. */
         static Cost detach(int n) {
-            return choose("ygocraft.select.detach", ctx -> ctx.source().zone() == com.ygocraft.engine.state.ZoneType.MONSTER_ZONE
-                    ? ctx.source().overlayUnits() : java.util.List.of(), n, (ctx, chosen) -> chosen.forEach(ctx::detachMaterial));
+            return choose("ygocraft.select.detach", Cost::detachable, n, (ctx, chosen) -> chosen.forEach(c -> {
+                if (c.zone() == com.ygocraft.engine.state.ZoneType.OVERLAY) ctx.detachMaterial(c);
+                else ctx.sendToGraveyard(c);
+            }));
+        }
+
+        /** Matériels de la source, plus les Équipements qui comptent comme tels (« detach this card as 1 of the Xyz Materials » : Xyz Unit). */
+        private static java.util.List<com.ygocraft.engine.state.CardInstance> detachable(EffectContext ctx) {
+            var xyz = ctx.source();
+            if (xyz.zone() != com.ygocraft.engine.state.ZoneType.MONSTER_ZONE) return java.util.List.of();
+            var all = new java.util.ArrayList<>(xyz.overlayUnits());
+            ctx.state().allCards().stream().filter(c -> Integer.valueOf(xyz.uid).equals(c.equippedToUid()) && c.isFaceUp() && c.controller() == xyz.controller()
+                    && c.data.text().contains("detach this card as 1 of the Xyz Materials") && !ctx.effectsNegated(c)).forEach(all::add);
+            return all;
         }
 
         static Cost tributeSelf() {
@@ -565,6 +577,10 @@ public final class EffectParts {
         MAY_SUMMON_WITHOUT_TRIBUTES,
         /** règle de la carte elle-même : « Must be Special Summoned by … » — seulement par sa procédure, jamais ressuscitée (Fushioh Richie) */
         SPECIAL_SUMMONED_ONLY_PROPERLY,
+        /** règle de la carte : Invocable Spécialement seulement par les cartes qui passent le filtre (White Dragon Ninja : « Ninjitsu Art ») */
+        SPECIAL_SUMMONED_ONLY_BY,
+        /** le monstre concerné ne peut attaquer que des monstres en Défense face verso (Reverse Buster) */
+        ONLY_ATTACKS_FACE_DOWN,
         /** la DEF des monstres concernés est divisée par 2, arrondie au supérieur (The Wicked Dreadroot) */
         HALVE_DEF,
         /** les monstres concernés ne sont pas détruits par les cartes Magie, les Pièges restant sans limite (Evil HERO Infernal Sniper) */
@@ -793,6 +809,8 @@ public final class EffectParts {
         /** Carte face recto : « you can detach 1 Xyz Material from a monster you control instead » (Xyz Territory). */
         MAY_DETACH_ANY_INSTEAD,
         MAY_DETACH_INSTEAD,
+        /** « if this card would be destroyed, you can send 1 [filtre] card from your hand to the GY instead » (Lady of D.) : sans défausse */
+        MAY_SEND_INSTEAD,
         /** les effets des monstres face recto concernés sont annulés tant que la carte est face recto (Brain Golem) */
         NEGATES_EFFECTS,
         /** les cartes sur le Terrain ne peuvent pas retourner dans le Deck ni l'Extra Deck (G.B. Hunter) ; filtre non utilisé */

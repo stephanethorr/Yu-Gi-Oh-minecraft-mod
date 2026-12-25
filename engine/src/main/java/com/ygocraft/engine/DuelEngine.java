@@ -2994,6 +2994,8 @@ public final class DuelEngine {
         // ce sont les seuls, l'attaque directe reste possible
         List<CardInstance> attackable = oppMonsters.stream()
                 .filter(m -> !restricted(m, EffectParts.RestrictionKind.CANNOT_BE_ATTACKED)).toList();
+        if (restricted(atk, EffectParts.RestrictionKind.ONLY_ATTACKS_FACE_DOWN)
+                && oppMonsters.stream().noneMatch(m -> m.uid == targetUid && !m.isFaceUp())) return E_CANNOT_ATTACK;
         if (targetUid == Action.DeclareAttack.DIRECT) {
             boolean toonDirect = restricted(atk, EffectParts.RestrictionKind.TOON);   // déjà vérifié : aucun Toon adverse
             if (!attackable.isEmpty() && !toonDirect && !restricted(atk, EffectParts.RestrictionKind.CAN_ATTACK_DIRECTLY)) return E_CANNOT_ATTACK;
@@ -3107,7 +3109,10 @@ public final class DuelEngine {
      */
     private void startDamageStep() {
         if (pendingAttack == null) {                                     // attaque annulée (Magic Cylinder)
+            boolean negated = events.stream().anyMatch(e -> e instanceof DuelEvent.AttackNegated);
             backToBattleStep();
+            // « When a monster's attack is negated » : l'adversaire peut répondre à l'annulation (Counterforce)
+            if (negated && responseWindow == null && !state.isOver()) openAfterChainWindow();
             return;
         }
         int attackerUid = pendingAttack[0], targetUid = pendingAttack[1], oppCount = pendingAttack[2];
@@ -3487,6 +3492,10 @@ public final class DuelEngine {
             moveCard(sub, ZoneType.GRAVEYARD, -1);
             return;
         }
+        if (sub.zone() == ZoneType.HAND && hasOwnRule(victim, EffectParts.RestrictionKind.MAY_SEND_INSTEAD)) {
+            new Ctx(victim, victim.controller(), List.of()).paying().sendToGraveyard(sub);
+            return;
+        }
         if (sub.zone() == ZoneType.HAND) { new Ctx(victim, victim.controller(), List.of()).paying().discard(sub); return; }
         if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
         moveCard(sub, ZoneType.GRAVEYARD, -1);
@@ -3570,6 +3579,7 @@ public final class DuelEngine {
     private boolean mayDecline(CardInstance m) {
         return m.isFaceUp() && (hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_SEND_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)) && !effectsNegated(m);
     }
@@ -3608,7 +3618,8 @@ public final class DuelEngine {
             }
         if (m.isFaceUp() && !effectsNegated(m))                              // Gravekeeper's Visionary : défausser à la place
             for (EffectDefinition e : effectsOf(m)) {
-                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD) continue;
+                if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD
+                        && e.restriction().kind() != EffectParts.RestrictionKind.MAY_SEND_INSTEAD) continue;
                 for (CardInstance h : state.player(m.controller()).hand())
                     if (e.restriction().affected().test(new Ctx(m, m.controller(), List.of()), h)) out.add(h);
             }
@@ -6608,7 +6619,12 @@ public final class DuelEngine {
             if (attacking != null && shielded(attacking)) return false;      // insensible à cet effet (Wildheart contre un Piège)
             silentMutation = true;
             recordAttackEnd();
-            if (attacking != null) negatedAttacker = new int[]{attacking.uid, attacking.incarnation(), state.turnNumber()};
+            if (attacking != null) {
+                CardInstance aimed = pendingAttack[1] == Action.DeclareAttack.DIRECT ? null : state.card(pendingAttack[1]);
+                negatedAttacker = new int[]{attacking.uid, attacking.incarnation(), state.turnNumber(),
+                        aimed == null ? -1 : aimed.uid, aimed == null ? -1 : aimed.incarnation()};
+                events.add(new DuelEvent.AttackNegated(attacking.uid, aimed == null ? -1 : aimed.uid));
+            }
             pendingAttack = null;
             replayAttacker = -1;
             return true;
@@ -6617,6 +6633,12 @@ public final class DuelEngine {
         @Override public CardInstance negatedAttacker() {
             CardInstance c = negatedAttacker == null || state.phase() != Phase.BATTLE ? null : state.card(negatedAttacker[0]);
             return c != null && c.incarnation() == negatedAttacker[1] && negatedAttacker[2] == state.turnNumber() && c.zone() == ZoneType.MONSTER_ZONE ? c : null;
+        }
+
+        @Override public CardInstance negatedAttackTarget() {
+            if (negatedAttacker() == null || negatedAttacker[3] < 0) return null;
+            CardInstance c = state.card(negatedAttacker[3]);
+            return c != null && c.incarnation() == negatedAttacker[4] && c.zone() == ZoneType.MONSTER_ZONE ? c : null;
         }
 
         @Override public List<CardInstance> directAttackersThisBattlePhase() {
@@ -8596,6 +8618,8 @@ public final class DuelEngine {
             if (c.zone() == ZoneType.HAND && c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED_FROM_HAND)) return false;
             if (c.data.isMonster() && !specialSummonConditionMet(c, controller)) return false;     // Guardians
             if (pos.isFaceUp() && warlordsForbid(c, controller)) return false;                     // Rivalry of Warlords
+            if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY)
+                    && !(source != c && ownRuleAllows(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_BY, source))) return false;   // White Dragon Ninja
             if (c.data.isMonster() && hasOwnRule(c, EffectParts.RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY)
                     && properSummonInProgress != c) return false;                                          // Fushioh Richie
             if (c.data.isMonster() && (ownRuleAllows(c, EffectParts.RestrictionKind.CANNOT_BE_SPECIAL_SUMMONED, c) && properSummonInProgress != c       // Spirit ; filtre : Evil HERO, Alexander

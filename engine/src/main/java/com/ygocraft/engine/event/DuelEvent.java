@@ -39,6 +39,8 @@ public sealed interface DuelEvent {
     record DuelEnded(int winner, String reason) implements DuelEvent {}
     /** L'attaque n'a pas lieu (le nombre de monstres adverses a changé) : l'attaquant peut redéclarer. */
     record AttackReplay(int attackerUid) implements DuelEvent {}
+    /** Attaque annulée ; {@code targetUid} -1 : attaque directe. */
+    record AttackNegated(int attackerUid, int targetUid) implements DuelEvent {}
     /** Carte défaussée pour la limite de main (End Phase). */
     record CardDiscarded(int uid, int player) implements DuelEvent {}
     /** Monstre Pendule activé comme Échelle (zone Pendule 0 ou 4). */
