@@ -2121,9 +2121,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
         if (maxScroll <= 0) throw new AssertionError("À petite taille, la liste des " + shopState.items().size() + " paquets devrait défiler");
         if (ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ShopScreen) mc.gui.screen()).testTileVisible(lastId)))
             throw new AssertionError("Le dernier paquet est déjà visible sans défiler : test inutile");
-        // molette (comme le joueur) jusqu'en bas
-        for (int i = 0; i <= maxScroll / 24; i++) {   // un cran = 24 px ; la liste grandit à chaque extension
-            ctx.runOnClient(mc -> mc.gui.screen().mouseScrolled(100, 100, 0, -1));
+        // molette (comme le joueur) jusqu'en bas ; 20 crans par tick, sinon ~100 s de CI à l'écran virtuel (la liste grandit)
+        for (int left = maxScroll / 24 + 1; left > 0; left -= 20) {   // un cran = 24 px
+            int notches = Math.min(20, left);
+            ctx.runOnClient(mc -> { for (int i = 0; i < notches; i++) mc.gui.screen().mouseScrolled(100, 100, 0, -1); });
             ctx.waitTick();
         }
         ctx.waitTicks(5);
