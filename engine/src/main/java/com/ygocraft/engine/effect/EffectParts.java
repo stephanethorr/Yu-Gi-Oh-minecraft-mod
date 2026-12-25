@@ -938,6 +938,8 @@ public final class EffectParts {
         RITUAL_TRIBUTE_FROM_GRAVEYARD,
         /** « If a [filtre] monster you control would be destroyed, banish 1 [filtre] monster from your GY instead » (Ghoulungulate) */
         GRAVE_BANISH_SUBSTITUTE,
+        /** « If this card would be destroyed by a card effect, you can banish 1 … from your GY instead » : jamais au combat (Laval the Greater) */
+        GRAVE_BANISH_SUBSTITUTE_VS_EFFECT,
         /** « if this card would be destroyed by your opponent's card effect, you can discard 1 card instead » (Clear Vice Dragon) */
         DISCARD_INSTEAD_OF_OPPONENT_EFFECT,
         /**
@@ -1002,6 +1004,8 @@ public final class EffectParts {
         NORMAL_SUMMON_CANNOT_BE_NEGATED,
         /** l'adversaire du contrôleur n'active une Magie qu'en envoyant aussi 1 Magie de son Deck au Cimetière (Tyrant's Tantrum) */
         OPPONENT_SPELLS_SEND_DECK_SPELL,
+        /** « the other Synchro Materials must be 2 … monsters in your hand » : filtre des deux partenaires (Mara of the Nordic Alfar) */
+        TWO_SYNCHRO_PARTNERS_FROM_HAND,
         /** pendant que ce monstre attaque, son adversaire n'active aucune carte Magie / Piège (Frozen Fitzgerald) */
         LOCKS_SPELL_TRAPS_WHILE_ATTACKING,
         /** un monstre concerné, seul à devoir être détruit, peut l'être « à la place » en bannissant un du Cimetière (Archfiend Empress) */

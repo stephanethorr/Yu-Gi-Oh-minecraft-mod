@@ -976,8 +976,9 @@ public final class DuelEngine {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c))) return false;
         long hand = mats.stream().filter(c -> c.zone() == ZoneType.HAND).count();
         CardInstance partner = mats.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && needsHandPartner(c)).findFirst().orElse(null);
+        int need = partner != null && hasOwnRule(partner, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND) ? 2 : 1;
         return partner == null ? hand == 0 || mats.stream().anyMatch(t -> mats.stream()
-                .allMatch(h -> h.zone() != ZoneType.HAND || handNonTuner(t, h, synchro))) : mats.size() == 2 && hand == 1
+                .allMatch(h -> h.zone() != ZoneType.HAND || handNonTuner(t, h, synchro))) : mats.size() == need + 1 && hand == need
                 && mats.stream().allMatch(h -> h.zone() != ZoneType.HAND || handPartnerOf(partner, h));
     }
 
@@ -991,12 +992,14 @@ public final class DuelEngine {
     }
 
     private boolean needsHandPartner(CardInstance c) {
-        return hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER) || hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_PARTNER_FROM_HAND);
+        return hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER) || hasOwnRule(c, EffectParts.RestrictionKind.SYNCHRO_PARTNER_FROM_HAND)
+                || hasOwnRule(c, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND);
     }
 
     private boolean handPartnerOf(CardInstance field, CardInstance hand) {
-        return !hasOwnRule(field, EffectParts.RestrictionKind.SYNCHRO_PARTNER_FROM_HAND)
-                || ownRuleAllows(field, EffectParts.RestrictionKind.SYNCHRO_PARTNER_FROM_HAND, hand);
+        for (var k : List.of(EffectParts.RestrictionKind.SYNCHRO_PARTNER_FROM_HAND, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND))
+            if (hasOwnRule(field, k)) return ownRuleAllows(field, k, hand);
+        return true;
     }
 
     /** Effets que les Matériels donnent au Synchro (relevés avant qu'ils quittent le Terrain). */
@@ -1098,8 +1101,12 @@ public final class DuelEngine {
         for (CardInstance boy : List.copyOf(field)) {
             if (!needsHandPartner(boy)) continue;
             field.remove(boy);
-            for (CardInstance h : state.player(player).hand())
-                if (h.data.isMonster() && handPartnerOf(boy, h)) addSynchroSet(player, m, List.of(boy, h), out);
+            List<CardInstance> hand = state.player(player).hand().stream().filter(h -> h.data.isMonster() && handPartnerOf(boy, h)).toList();
+            if (!hasOwnRule(boy, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND))
+                for (CardInstance h : hand) addSynchroSet(player, m, List.of(boy, h), out);
+            else
+                for (int i = 0; i < hand.size(); i++)
+                    for (int j = i + 1; j < hand.size(); j++) addSynchroSet(player, m, List.of(boy, hand.get(i), hand.get(j)), out);
         }
         List<CardInstance> pool = new ArrayList<>(field);
         for (CardInstance h : state.player(player).hand())                                       // T.G. Cyber Magician
@@ -1820,6 +1827,7 @@ public final class DuelEngine {
         List<CardInstance> targets = a.targetUids().stream().map(state::card).toList();
         List<Integer> incarnations = a.targetUids().stream().map(u -> state.card(u).incarnation()).toList();
         activatingFromGraveyard = c.zone() == ZoneType.GRAVEYARD;                      // The End of Anubis : lieu d'ACTIVATION
+        activatingFromHand |= c.data.isMonster() && c.zone() == ZoneType.HAND;          // Debunk : effet de monstre dans la main
         Ctx payCtx = new Ctx(c, player, targets).paying();
         if (declared >= 0) payCtx.costValue = declared;       // lisible pendant le paiement (Wall of Revealing Light)
         lpToCounter = useCounter ? lab : null;
@@ -3566,6 +3574,7 @@ public final class DuelEngine {
                 for (EffectDefinition e : effectsOf(src)) {
                     // shortcut: Empress ne protège que les monstres de son contrôleur (le texte dit « sur le Terrain »)
                     if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.GRAVE_BANISH_SUBSTITUTE
+                            && !(!battle && e.restriction().kind() == EffectParts.RestrictionKind.GRAVE_BANISH_SUBSTITUTE_VS_EFFECT)
                             && !(e.restriction().kind() == EffectParts.RestrictionKind.LONE_GRAVE_BANISH_SUBSTITUTE && destroyGroup.size() <= 1
                                     && src != m)) continue;
                     Ctx k = new Ctx(src, src.controller(), List.of());
