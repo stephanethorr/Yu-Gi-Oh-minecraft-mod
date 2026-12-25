@@ -359,7 +359,7 @@ public final class MaterialRules {
     private static final String SYNCHRON_WILD = "substitute this card for any 1 \"Synchron\" Tuner";
 
     private static final java.util.regex.Pattern ONLY_FOR_TYPE =
-            java.util.regex.Pattern.compile("Cannot be used as Synchro Material, except for the Synchro Summon of an? ([A-Za-z-]+) monster");
+            java.util.regex.Pattern.compile("Cannot be used as (?:a )?Synchro Material, except for the Synchro Summon of an? ([A-Za-z-]+?)(?:-Type)? monster");
     private static final java.util.regex.Pattern ONLY_FOR_ARCHETYPE =
             java.util.regex.Pattern.compile("except for the Synchro Summon of an? \"([^\"]+)\" (?:Synchro )?[Mm]onster");
     private static final java.util.regex.Pattern NAMED_PAIR =              // « "Majestic Dragon" + "Stardust Dragon" + 1 non-Tuner »

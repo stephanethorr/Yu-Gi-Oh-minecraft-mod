@@ -673,6 +673,10 @@ public final class EffectParts {
         UNAFFECTED_BY_TRAPS,
         /** l'ATK des monstres concernés devient 0 (Water Dragon) */
         ATK_BECOMES_ZERO,
+        /** l'ATK et la DEF des monstres concernés deviennent 100 (Darkworld Shackles) */
+        STATS_BECOME_100,
+        /** règle du Matériel : le Synchro qui l'a utilisé inflige les dommages perforants (Needle Soldier) */
+        SYNCHRO_PIERCING,
         /** l'ATK des monstres concernés est doublée (Cyber Blader) */
         DOUBLE_ATK,
         /** aucune Invocation Fusion ; les Fusions « sans Polymerization » restent permises (Non-Fusion Area) ; filtre non utilisé */
