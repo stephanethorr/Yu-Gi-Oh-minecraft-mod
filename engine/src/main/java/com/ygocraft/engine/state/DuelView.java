@@ -57,6 +57,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
+        /** Carte de la main : Invocation / Pose par Sacrifice avec 1 Sacrifice de moins (Simorgh, Geartown). */
+        public static final String ONE_FEWER_TRIBUTE = "one_fewer_tribute";
         /** Main du joueur : sa procédure d'Invocation Spéciale ne prend aucun matériel (Dark Armed Dragon). */
         public static final String NO_MATERIAL = "no_material";
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */

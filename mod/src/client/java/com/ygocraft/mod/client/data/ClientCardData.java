@@ -131,12 +131,7 @@ public final class ClientCardData {
     }
 
     /** Behemoth the King of All Animals : peut être Invoqué / Posé Normalement avec 1 Sacrifice (le serveur le revérifie). */
-    public static synchronized boolean mayTributeOne(long id) {
-        return englishText(id).contains("Normal Summoned or Set with 1 Tribute")
-                || englishText(id).contains("can be Normal Summoned with 1 Tribute")                                           // Gangi'el
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 monster")   // The Tyrant Neptune
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 Fairy-Type");   // Darklord Desire
-    }
+    public static synchronized boolean mayTributeOne(long id) { return com.ygocraft.core.catalog.TributeText.mayTributeOne(englishText(id)); }
 
     /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
     public static synchronized boolean fewerTributesToSummon(long id, int tributes) {
@@ -153,9 +148,7 @@ public final class ClientCardData {
     }
 
     /** Fusilier Dragon : peut être Invoqué / Posé Normalement sans Sacrifice (le serveur le revérifie). */
-    public static synchronized boolean maySummonWithoutTributes(long id) {
-        return englishText(id).contains("Normal Summon/Set this card without Tributing");
-    }
+    public static synchronized boolean maySummonWithoutTributes(long id) { return com.ygocraft.core.catalog.TributeText.maySummonWithoutTributes(englishText(id)); }
 
     /** … ou en bannissant des cartes de son Cimetière (esprits de LON, Dark Necrofear) : le serveur demande lesquelles. */
     public static synchronized boolean banishingProcedure(long id) {

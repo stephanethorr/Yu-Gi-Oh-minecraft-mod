@@ -5943,6 +5943,9 @@ public final class DuelEngine {
         if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())
             if (scripts.effectsOf(h.data.id()).stream().anyMatch(e -> e.summonProcedure() != null && e.summonProcedure().materials() instanceof EffectParts.NoMaterials))
                 out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_MATERIAL, 1));
+        if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())
+            if (h.data.isMonster() && restricted(h, EffectParts.RestrictionKind.ONE_FEWER_TRIBUTE))
+                out.add(new DuelView.Marker(h.uid, DuelView.Marker.ONE_FEWER_TRIBUTE, 1));
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;

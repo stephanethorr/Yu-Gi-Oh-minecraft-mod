@@ -376,6 +376,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case DuelView.Marker.NO_MATERIAL -> "\u2191";
+            case DuelView.Marker.ONE_FEWER_TRIBUTE -> "-1\u2605";
             case DuelView.Marker.MATERIALS -> "\u25C9" + m.value();
             case "shown_type" -> "Type";
             case "shown_attribute", "shown_new_attribute" -> "Att.";
@@ -1129,8 +1130,11 @@ public final class DuelScreen extends Screen {
     }
 
     /** Sacrifices demandés par son Niveau actuel ; toujours 3 pour Ulevo et Meteo the Matchless. */
-    private static int tributesFor(CardView c, CardInfo info) {
-        return ClientCardData.mustTributeThree(c.cardId()) ? 3 : SummonRules.tributesRequired(currentLevel(c, info));
+    private int tributesFor(CardView c, CardInfo info) {
+        if (ClientCardData.mustTributeThree(c.cardId())) return 3;
+        int required = SummonRules.tributesRequired(currentLevel(c, info));
+        return required > 0 && duel.view().markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.ONE_FEWER_TRIBUTE))
+                ? required - 1 : required;                                              // Simorgh, Geartown
     }
 
     /** Niveau actuel envoyé par le serveur (A Legendary Ocean le réduit), sinon le Niveau imprimé. */
