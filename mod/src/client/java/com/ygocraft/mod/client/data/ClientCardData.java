@@ -143,7 +143,10 @@ public final class ClientCardData {
     /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
     public static synchronized boolean fewerTributesToSummon(long id, int tributes) {
         return englishText(id).contains("You can Normal Summon this card without Tributing") && tributes == 0
-                || englishText(id).contains("You can Tribute Summon (but not Set) this card with 1 Tribute") && tributes == 1;
+                || tributes == 1 && (englishText(id).contains("You can Tribute Summon (but not Set) this card with 1 Tribute")
+                || englishText(id).contains("You can Normal Summon this card with 1 Tribute")           // Emissary from Pandemonium
+                || englishText(id).contains("Tribute Summon this card face-up by Tributing 1 ")        // Sauropod Brachion
+                || englishText(id).contains("Tribute Summon this card by Tributing 1 \""));            // Koa'ki Meiru Rooklord
     }
 
     /** Ancient Gear Castle ({@code id}) : peut être sacrifiée à la place, pour Invoquer face recto {@code summoned} (compteurs vérifiés à part). */
@@ -192,7 +195,9 @@ public final class ClientCardData {
                 || opponentFieldProcedure(id)
                 || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
                 || en.contains("to Special Summon this card from your hand.") && (en.contains("\"Eva Token\"") || removesACounters(id))
-                || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
+                || en.contains("Special Summon it (from your hand)")                  // Guardian Grarl
+                || en.contains("Special Summon this card by removing from play")       // Gaia Plate the Earth Giant
+                || en.contains("and Special Summon this card from your hand"));        // Mother Spider
     }
 
     /** Xyz aussi Invocable avec 1 seul monstre nommé comme Matériel (Number C39: Utopia Ray). */

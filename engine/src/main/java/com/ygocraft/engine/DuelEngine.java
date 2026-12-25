@@ -6111,10 +6111,10 @@ public final class DuelEngine {
         }
 
         private List<CardInstance> doSelect(int player, String promptKey, List<CardInstance> candidates, int min, int max, boolean revealed) {
+            if (candidates.isEmpty() || max <= 0) return List.of();      // rien à choisir : aucune réponse consommée, même au rejeu
             if (answerIndex < answers.size()) {                    // rejeu : réponse déjà donnée
                 return answers.get(answerIndex++).stream().map(state::card).toList();
             }
-            if (candidates.isEmpty() || max <= 0) return List.of();      // rien à choisir (identique au rejeu)
             if (events.size() > eventsAtStart || silentMutation)
                 throw new IllegalStateException("script " + source.data.id() + ": select() after modifying the duel");
             List<CardInstance> unique = candidates.stream().distinct().toList();   // un Piège-Monstre compte parmi les monstres ET les Pièges
@@ -6126,8 +6126,8 @@ public final class DuelEngine {
 
 
         @Override public int chooseOption(int player, String promptKey, List<String> optionKeys) {
+            if (optionKeys.size() <= 1) return 0;                                             // avant le rejeu : rien n'a été enregistré
             if (answerIndex < answers.size()) return answers.get(answerIndex++).getFirst();   // rejeu
-            if (optionKeys.size() <= 1) return 0;
             if (events.size() > eventsAtStart || silentMutation)
                 throw new IllegalStateException("script " + source.data.id() + ": chooseOption() after modifying the duel");
             throw new NeedSelection(PendingDecision.SelectCards.option(player, promptKey, optionKeys));
