@@ -632,6 +632,8 @@
   "ygocraft.duel.error.spell_traps_locked": "Cold Wave: no Spell or Trap can be played or Set for now.",
   "ygocraft.ui.marker.shown_name": "Prohibited name: %s",
   "ygocraft.ui.action.activate.trade": "Trade",
+  "ygocraft.ui.action.activate.cash": "Draw 2",
+  "ygocraft.ui.action.activate.null": "Negate Spell",
   "ygocraft.ui.marker.shown_greed": "Greed Counters: %s",
   "ygocraft.ui.marker.shown_end_phases": "End Phases passed: %s",
   "ygocraft.ui.marker.blocked_zones": "Blocked Monster Zones: %s",

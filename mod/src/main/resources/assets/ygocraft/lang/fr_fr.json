@@ -632,6 +632,8 @@
   "ygocraft.duel.error.spell_traps_locked": "Cold Wave : aucune Magie ni aucun Piège ne peut être joué ou Posé pour l'instant.",
   "ygocraft.ui.marker.shown_name": "Nom interdit : %s",
   "ygocraft.ui.action.activate.trade": "Échanger",
+  "ygocraft.ui.action.activate.cash": "Piocher 2",
+  "ygocraft.ui.action.activate.null": "Annuler Magie",
   "ygocraft.ui.marker.shown_greed": "Compteurs Cupidité : %s",
   "ygocraft.ui.marker.shown_end_phases": "End Phases passées : %s",
   "ygocraft.ui.marker.blocked_zones": "Zones Monstre bloquées : %s",
