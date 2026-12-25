@@ -873,6 +873,8 @@ public final class EffectParts {
         UNIQUE_ARCHETYPE_ON_FIELD,
         /** les ATK et DEF d'origine des monstres concernés sont échangées (Ojama Country) */
         SWAP_ORIGINAL_STATS,
+        /** « Switch the ATK and DEF » des monstres visés (valeurs actuelles ; Super Crashbug). */
+        SWAP_STATS,
         /** règle de la carte : comme Matériel Synchro, son Niveau baisse de 2 pour les Synchros que le filtre accepte (Road Synchron) */
         SYNCHRO_LEVEL_MINUS_TWO,
         /** aucun joueur n'ajoute de carte de son Deck à sa main, sauf en piochant (Thunder King Rai-Oh) ; filtre non utilisé */

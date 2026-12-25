@@ -793,6 +793,9 @@ public interface EffectContext {
      * « Once per turn, you can either: … OR: … » : utilisation partagée par plusieurs effets de la carte source, pour ce
      * tour (même si elle change de zone sur le Terrain ; oublié quand elle quitte le Terrain).
      */
+    /** Clé de {@link #usedThisTurn} posée quand un Matériel a été détaché à la place de la destruction. */
+    String DETACH_INSTEAD_USED = "detach_instead";
+
     boolean usedThisTurn(String key);
     void markUsedThisTurn(String key);
 

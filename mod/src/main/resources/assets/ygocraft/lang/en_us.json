@@ -1549,5 +1549,7 @@
   "ygocraft.ui.pile.materials": "Xyz Materials (%s)",
   "ygocraft.ui.marker.materials": "Xyz Materials: %s",
   "ygocraft.select.detach": "Cost: choose the Material to detach",
-  "ygocraft.ui.action.xyz": "Xyz Summon"
+  "ygocraft.ui.action.xyz": "Xyz Summon",
+  "ygocraft.select.peek_bottom": "Card to put on the bottom of the opponent's Deck",
+  "ygocraft.select.peek_top": "Card to put on top of the opponent's Deck"
 }

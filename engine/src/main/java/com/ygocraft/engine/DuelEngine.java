@@ -3472,7 +3472,11 @@ public final class DuelEngine {
     /** Le substitut part : banni depuis le Cimetière, « envoyé » (Équipement facultatif) ou détruit. */
     private void useSubstitute(CardInstance sub, CardInstance victim, boolean may) {
         if (sub.zone() == ZoneType.GRAVEYARD) { moveCard(sub, ZoneType.BANISHED, -1); return; }
-        if (sub.zone() == ZoneType.OVERLAY) { moveCard(sub, ZoneType.GRAVEYARD, -1); return; }
+        if (sub.zone() == ZoneType.OVERLAY) {
+            softOptUsed.add(victim.uid + ":shared:" + EffectContext.DETACH_INSTEAD_USED);      // Wind-Up Zenmaines
+            moveCard(sub, ZoneType.GRAVEYARD, -1);
+            return;
+        }
         if (sub.zone() == ZoneType.HAND) { new Ctx(victim, victim.controller(), List.of()).paying().discard(sub); return; }
         if (!(sub.zone() == ZoneType.SPELL_TRAP_ZONE && (may || optionalGuard(sub, victim)))) events.add(new DuelEvent.CardDestroyed(sub.uid, false));
         moveCard(sub, ZoneType.GRAVEYARD, -1);
@@ -5387,6 +5391,10 @@ public final class DuelEngine {
     // ---------------------------------------------------------------- stats continues
 
     public int effectiveAtk(CardInstance c) {
+        return statsSwapped(c) ? unswappedDef(c) : unswappedAtk(c);
+    }
+
+    private int unswappedAtk(CardInstance c) {
         if (mirrored(c) != null) return effectiveAtk(mirrored(c));       // Option Token
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.ATK_BECOMES_ZERO)) return 0;   // Water Dragon
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.STATS_BECOME_100)) return 100;  // Darkworld Shackles
@@ -5402,6 +5410,11 @@ public final class DuelEngine {
             for (int n = restrictions(c, EffectParts.RestrictionKind.HALVE_ATK); n > 0; n--) atk = (atk + 1) / 2;
         return atk;
     }
+    /** Super Crashbug : ATK et DEF actuelles échangées (deux échanges s'annulent). */
+    private boolean statsSwapped(CardInstance c) {
+        return c.zone() == ZoneType.MONSTER_ZONE && restrictions(c, EffectParts.RestrictionKind.SWAP_STATS) % 2 == 1;
+    }
+
     /** ATK d'origine pour les effets : remplacée par un effet (Adhesion Trap Hole…), ou 200 contre Cat's Ear Tribe. */
     public int originalAtk(CardInstance c) { return originalStat(c, true) + catsEarDelta(c); }
 
@@ -5478,6 +5491,10 @@ public final class DuelEngine {
     }
 
     public int effectiveDef(CardInstance c) {
+        return statsSwapped(c) ? unswappedAtk(c) : unswappedDef(c);
+    }
+
+    private int unswappedDef(CardInstance c) {
         if (mirrored(c) != null) return effectiveDef(mirrored(c));
         if (c.zone() == ZoneType.MONSTER_ZONE && restricted(c, EffectParts.RestrictionKind.STATS_BECOME_100)) return 100;
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.STATS_FIXED)

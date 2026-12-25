@@ -1549,5 +1549,7 @@
   "ygocraft.ui.pile.materials": "Matériels Xyz (%s)",
   "ygocraft.ui.marker.materials": "Matériels Xyz : %s",
   "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
-  "ygocraft.ui.action.xyz": "Invocation Xyz"
+  "ygocraft.ui.action.xyz": "Invocation Xyz",
+  "ygocraft.select.peek_bottom": "Carte à placer au-dessous du Deck adverse",
+  "ygocraft.select.peek_top": "Carte à placer au-dessus du Deck adverse"
 }
