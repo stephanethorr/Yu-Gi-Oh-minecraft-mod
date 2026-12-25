@@ -147,7 +147,8 @@ final class DrevScriptsG {
         CardInstance a = ctx.attacker(), d = ctx.attackTarget();
         if (a == null || d == null || t != DamageStepTiming.BEFORE_CALCULATION) return null;
         CardInstance mine = a.controller() == ctx.controller() ? a : d, other = mine == a ? d : a;
-        if (mine.controller() != ctx.controller() || mine.position() != BattlePosition.FACE_UP_ATTACK) return null;
+        if (mine.controller() != ctx.controller() || mine.position() != BattlePosition.FACE_UP_ATTACK
+                || other.position() == null) return null;   // l'autre a déjà quitté le Terrain
         int my = ctx.effectiveAtk(mine);
         int theirs = other.position().isAttack() ? ctx.effectiveAtk(other) : -1;   // en Défense, il ne détruit pas
         return theirs > 0 && theirs >= my ? mine : null;
