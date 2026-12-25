@@ -32,9 +32,9 @@ Commandes : `./gradlew :engine:test :core:test` (rapide, sans Minecraft) ; `./gr
     (vérifie via `gh api repos/stephanethorr/Yu-Gi-Oh-minecraft-mod/releases/tags/dernier-build` que le commit cité = ton dernier push)
     et le texte à coller dans la prochaine conversation.
 16. **Produits spéciaux** (decks de démarrage et de structure, packs de tournoi, promos, tins…) : on n'en crée un QUE s'il
-    apporte au moins une carte introuvable dans les extensions classiques et produits spéciaux déjà sortis (autre
-    illustration = même carte ; les sorties futures ne comptent pas). Ceux déjà créés sans carte nouvelle sont retirés de
-    la boutique automatiquement (`BoosterOpener.isRetired`), pas supprimés. Sinon, mêmes exigences qu'une
+    apporte au moins une carte introuvable ailleurs (autre illustration = même carte). Un produit dont TOUTES les cartes
+    s'obtiennent dans une extension classique débloquée (même sortie après lui) ou un produit spécial sorti avant lui est
+    retiré de la vente et des dons automatiquement (`BoosterOpener.isRetired`), pas supprimé. Sinon, mêmes exigences qu'une
     extension normale (tous les scripts, un test par carte, audit, bots, déblocage par date). Seuls changent le prix et le contenu :
     - deck de démarrage ou de structure : 1000, deck entier ;
     - pack de tournoi et petit pack du même genre : 80 (3 cartes au hasard pour un pack de tournoi) ;

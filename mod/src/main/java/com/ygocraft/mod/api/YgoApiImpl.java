@@ -117,9 +117,13 @@ public final class YgoApiImpl implements YgoApi {
         PlayerProfile p = ProfileManager.get().online(player).orElse(null);
         if (p == null) return GrantResult.NOT_READY;
         Map<Long, Integer> given = cards == null ? Map.of() : new HashMap<>(cards);
+        var opener = ShopService.opener();
         var status = ProfileGrants.apply(p, grantId, currency, given, boosters,
                 ServerConfigLoader.get().economy().maxBalance(), id -> cards().find(id).isPresent(),
-                id -> SealedBoosters.RANDOM_ID.equals(id) || CardDataReloader.data().boosters().containsKey(id));
+                id -> {                                                   // spéciaux retirés de la vente : plus offerts
+                    var def = CardDataReloader.data().boosters().get(id);
+                    return SealedBoosters.RANDOM_ID.equals(id) || def != null && !opener.isRetired(def);
+                });
         if (status == ProfileGrants.Status.APPLIED) {
             YgoCraftMod.LOG.info("Grant (API, {}) {} to {}: currency {}, cards {}, boosters {}",
                     source, grantId, player, currency, given, boosters);

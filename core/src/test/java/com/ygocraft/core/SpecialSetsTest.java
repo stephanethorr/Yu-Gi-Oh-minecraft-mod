@@ -96,17 +96,17 @@ class SpecialSetsTest {
         assertEquals(DECK, SealedBoosters.resolve("t:deck", available).orElseThrow(), "l'objet scellé (onglet créatif) s'ouvre");
     }
 
-    /** Règle 16 : un spécial sans aucune carte nouvelle à sa date n'est plus vendu (mais son objet scellé s'ouvre). */
+    /** Règle 16 : un spécial sans aucune carte introuvable ailleurs n'est plus vendu (mais son objet scellé s'ouvre). */
     @Test
     void aSpecialProductWithoutAnyNewCardIsRetired() throws Exception {
         CardData a = CardData.trap(1, "A", com.ygocraft.engine.card.TrapType.NORMAL, ""), b = CardData.trap(2, "B", com.ygocraft.engine.card.TrapType.NORMAL, "");
         var cat = InMemoryCardCatalog.builder().card(a).card(b)
-                .set(new CardSetInfo("OLD", "Promo", LocalDate.of(2002, 1, 1), "special", 1))     // avant l'extension : gardé
+                .set(new CardSetInfo("OLD", "Promo", LocalDate.of(2002, 1, 1), "special", 1))     // avant l'extension : retiré quand même
                 .set(new CardSetInfo("EXT", "Extension", LocalDate.of(2002, 3, 8), "classic", 1))
-                .set(new CardSetInfo("DUP", "Reprint", LocalDate.of(2002, 3, 8), "special", 1))   // même jour : retiré
-                .set(new CardSetInfo("NEW", "New card", LocalDate.of(2002, 4, 1), "special", 2))  // B pas encore sortie : gardé
+                .set(new CardSetInfo("DUP", "Reprint", LocalDate.of(2002, 3, 8), "special", 1))   // même jour qu'elle : retiré
+                .set(new CardSetInfo("NEW", "New card", LocalDate.of(2002, 4, 1), "special", 2))  // B pas encore dans une extension débloquée
                 .set(new CardSetInfo("AGAIN", "Again", LocalDate.of(2002, 5, 1), "special", 1))   // B déjà dans NEW : retiré
-                .set(new CardSetInfo("LATE", "Late", LocalDate.of(2002, 6, 1), "classic", 1))     // le futur ne compte pas
+                .set(new CardSetInfo("LATE", "Late", LocalDate.of(2002, 6, 1), "classic", 1))     // débloquée ou non : voir plus bas
                 .printing(new CardPrinting(1, "OLD", "OLD-1", "common"))
                 .printing(new CardPrinting(1, "EXT", "EXT-1", "common"))
                 .printing(new CardPrinting(1, "DUP", "DUP-1", "common"))
@@ -114,18 +114,34 @@ class SpecialSetsTest {
                 .printing(new CardPrinting(2, "NEW", "NEW-2", "common"))
                 .printing(new CardPrinting(2, "AGAIN", "AGA-1", "common"))
                 .printing(new CardPrinting(2, "LATE", "LAT-1", "common")).build();
-        BoosterOpener opener = new BoosterOpener(cat, UnlockPolicy.everythingUnlocked(), ShopTest.rarities());
+        BoosterOpener opener = new BoosterOpener(cat, new UnlockPolicy(LocalDate.of(2002, 5, 15), Set.of(), Set.of()), ShopTest.rarities());
         List<BoosterDefinition> specials = java.util.stream.Stream.of("OLD", "DUP", "NEW", "AGAIN")
                 .map(s -> new BoosterDefinition("t:" + s, s, "special", 150, List.of(s), List.of())).toList();
-        assertEquals(List.of("t:OLD", "t:NEW"), ShopListing.items(specials, opener, CLASSIC, Set.of()).stream().map(Message.ShopItem::id).toList());
+        BoosterOpener later = new BoosterOpener(cat, UnlockPolicy.everythingUnlocked(), ShopTest.rarities());
+        assertTrue(specials.stream().allMatch(later::isRetired), "LATE débloquée : B s'obtient aussi en extension");
+        assertEquals(List.of("t:NEW"), ShopListing.items(specials, opener, CLASSIC, Set.of()).stream().map(Message.ShopItem::id).toList());
         PlayerProfile p = new PlayerProfile(UUID.randomUUID());
         p.setWallet(1000);
-        assertEquals(BoosterShop.E_NOT_FOR_SALE, new BoosterShop(opener, CLASSIC).buy(p, specials.get(1), new SplittableRandom(1)).errorKey());
+        assertEquals(BoosterShop.E_NOT_FOR_SALE, new BoosterShop(opener, CLASSIC).buy(p, specials.get(1), new SplittableRandom(1)).errorKey());   // DUP
         var available = SealedBoosters.available(specials, opener, Set.of());
         assertEquals("t:DUP", SealedBoosters.resolve("t:DUP", available).orElseThrow().id(), "booster déjà possédé : s'ouvre");
     }
 
-    /** Données réelles : aucune carte ne devient inobtenable, et chaque retiré était déjà couvert à sa date. */
+    /** L'exemple du propriétaire : le promo Summoned Skull (2001) disparaît quand Metal Raiders est débloqué. */
+    @Test
+    void theSummonedSkullPromoIsRetiredOnceMetalRaidersIsUnlocked() throws Exception {
+        InMemoryCardCatalog catalog = RealDuel.catalog();
+        BoosterDefinition promo;
+        try (Reader r = Files.newBufferedReader(LobDataAndBotTest.DATA.resolve("boosters/sdys_special.json"))) {
+            promo = BoosterJsonParser.parseBooster("ygocraft:sdys_special", r);
+        }
+        LocalDate mrd = catalog.set("MRD").orElseThrow().releaseDate();
+        for (LocalDate today : List.of(mrd.minusDays(1), mrd))
+            assertEquals(today.equals(mrd), new BoosterOpener(catalog, new UnlockPolicy(today, Set.of(), Set.of()), ShopTest.rarities())
+                    .isRetired(promo), today.toString());
+    }
+
+    /** Données réelles : aucune carte ne devient inobtenable. */
     @Test
     void retiringSpecialProductsLosesNoCard() throws Exception {
         InMemoryCardCatalog catalog = RealDuel.catalog();
@@ -139,7 +155,7 @@ class SpecialSetsTest {
                 Set<Long> cards = new HashSet<>();
                 opener.pool(def).values().forEach(l -> l.forEach(c -> cards.add(catalog.ruleId(c.cardId()))));
                 all.addAll(cards);
-                if (opener.isRetired(def)) retired++;
+                if (opener.isRetired(def)) { retired++; System.out.println("RETIRE " + def.id() + " | " + def.name()); }
                 else {
                     sold.addAll(cards);
                     if (def.isSpecial()) kept++;

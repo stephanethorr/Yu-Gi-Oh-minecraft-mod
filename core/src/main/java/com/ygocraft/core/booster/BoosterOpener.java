@@ -57,9 +57,9 @@ public final class BoosterOpener {
     private java.util.Set<String> retired;
 
     /**
-     * Produit spécial retiré de la vente (CLAUDE.md, règle 16) : aucune de ses cartes ne manquait aux extensions
-     * classiques sorties jusqu'à sa date ni aux produits spéciaux gardés sortis avant lui (une autre illustration =
-     * la même carte). Ses boosters déjà possédés s'ouvrent toujours.
+     * Produit spécial retiré de la vente (CLAUDE.md, règle 16) : toutes ses cartes s'obtiennent ailleurs, dans une
+     * extension classique débloquée (même sortie après lui) ou un produit spécial sorti avant lui (une autre
+     * illustration = la même carte). Ses boosters déjà possédés s'ouvrent toujours.
      */
     public boolean isRetired(BoosterDefinition def) {
         if (!def.isSpecial() || def.sets().isEmpty()) return false;
@@ -70,19 +70,22 @@ public final class BoosterOpener {
     private java.util.Set<String> retiredSets() {
         java.util.Set<String> out = new java.util.HashSet<>();
         java.util.Set<Long> obtainable = new java.util.HashSet<>(), sameDay = new java.util.HashSet<>();
+        for (var set : catalog.sets())
+            if (set.isClassic() && unlock.isSetUnlocked(set)) obtainable.addAll(ruleIds(set.code()));
         java.time.LocalDate day = null;
-        // par date ; le même jour, les extensions classiques d'abord. Un spécial gardé ne compte qu'à partir du lendemain.
-        for (var set : catalog.sets().stream().sorted(Comparator.comparing(com.ygocraft.core.catalog.CardSetInfo::releaseDate)
-                .thenComparing(s -> !s.isClassic())).toList()) {
+        // par date ; un spécial gardé ne compte qu'à partir du lendemain (un retiré n'apporte rien de plus)
+        for (var set : catalog.sets().stream().filter(s -> s.category().equals(BoosterDefinition.SPECIAL))
+                .sorted(Comparator.comparing(com.ygocraft.core.catalog.CardSetInfo::releaseDate)).toList()) {
             if (!set.releaseDate().equals(day)) { obtainable.addAll(sameDay); sameDay.clear(); day = set.releaseDate(); }
-            List<Long> cards = catalog.printingsInSet(set.code()).stream().map(p -> catalog.ruleId(p.cardId())).toList();
-            if (set.isClassic()) obtainable.addAll(cards);
-            else if (set.category().equals(BoosterDefinition.SPECIAL)) {
-                if (obtainable.containsAll(cards)) out.add(set.code());
-                else sameDay.addAll(cards);
-            }
+            List<Long> cards = ruleIds(set.code());
+            if (obtainable.containsAll(cards)) out.add(set.code());
+            else sameDay.addAll(cards);
         }
         return out;
+    }
+
+    private List<Long> ruleIds(String setCode) {
+        return catalog.printingsInSet(setCode).stream().map(p -> catalog.ruleId(p.cardId())).toList();
     }
 
     /** Sortie de la plus ancienne extension du booster (ordre de la boutique). */
