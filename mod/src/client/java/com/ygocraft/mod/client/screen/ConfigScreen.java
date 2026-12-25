@@ -414,11 +414,13 @@ public final class ConfigScreen extends Screen {
                 else found.put(p[0], p[2] + " (" + p[0] + ")");
             }
         }
-        // sans texte, seules les catégories (peu nombreuses) sont proposées
+        // sans texte, tout est proposé (la page défile) sauf ce qui est déjà dans la liste ; les cartes (des milliers) se cherchent
+        var chosen = current(s) instanceof JsonArray a ? a : new JsonArray();
         List<Entry> out = new ArrayList<>(found.entrySet().stream()
-                .filter(e -> s.type() == Type.CATEGORIES || !q.isEmpty())
+                .filter(e -> !chosen.contains(new JsonPrimitive(e.getKey())))
                 .filter(e -> e.getValue().toLowerCase(Locale.ROOT).contains(q))
-                .limit(8).map(e -> new Entry(e.getValue(), new JsonPrimitive(e.getKey()))).toList());
+                .sorted(Map.Entry.comparingByValue(String.CASE_INSENSITIVE_ORDER))
+                .map(e -> new Entry(e.getValue(), new JsonPrimitive(e.getKey()))).toList());
         if (s.type() == Type.UNLOCKS)
             for (Entry c : cards()) out.add(new Entry(c.label(), new JsonPrimitive(c.value().getAsString())));   // ID en texte
         return out;
