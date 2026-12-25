@@ -16,4 +16,4 @@ allprojects {
     swap(buildscript.repositories); swap(repositories)
 }
 G
-exec "$DIR/gradle-$VER/bin/gradle" -I "$DIR/mirror.gradle" :mod:compileJava :mod:compileClientJava --console=plain "$@"
+exec "$DIR/gradle-$VER/bin/gradle" -I "$DIR/mirror.gradle" :mod:compileJava :mod:compileClientJava :mod:compileGametestJava --console=plain "$@"

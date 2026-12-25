@@ -1418,9 +1418,10 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             int total = profile.totalCards();
             server.getCommands().performPrefixedCommand(src, "ygo admin cards @a");
             var all = com.ygocraft.core.profile.AdminGrants.cards(com.ygocraft.mod.data.CardDataReloader.catalog(), null,
-                    com.ygocraft.mod.data.CardDataReloader.incompleteSets());
+                    com.ygocraft.mod.data.CardDataReloader.incompleteSets(), com.ygocraft.mod.config.ServerConfigLoader.unlockPolicy());
             if (all.stream().anyMatch(id -> profile.count(id) < 3)) sb.append(" toutes les cartes pas à 3;");
-            if (profile.totalCards() <= total) sb.append(" rien ajouté par la commande générale;");
+            // date par défaut : seule LOB est débloquée, la commande générale ne donne donc rien de plus
+            if (lob.containsAll(all) && profile.totalCards() != total) sb.append(" cartes pas débloquées données;");
             var previous = profile.activeDeckId();
             server.getCommands().performPrefixedCommand(src, "decktest give @a");
             for (int i = 1; i <= com.ygocraft.mod.collection.DeckService.TEST_DECKS.size(); i++) {
