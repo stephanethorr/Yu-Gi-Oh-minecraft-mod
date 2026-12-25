@@ -6772,7 +6772,8 @@ public final class DuelEngine {
 
         @Override public boolean specialSummonToken(CardData token, int player, BattlePosition position) {
             int zone = state.player(player).freeMonsterZone();
-            if (zone < 0 || summonForbidden(true, player) || summonBlocked(state.detached(token, player), player)) return false;
+            if (zone < 0 || summonsStopped(true) || controllerRule(player, EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON)   // Acid Golem
+                    || summonBlocked(state.detached(token, player), player)) return false;
             CardInstance c = state.createToken(token, player, zone);
             c.setPosition(position);
             c.setTurnPlaced(state.turnNumber());
