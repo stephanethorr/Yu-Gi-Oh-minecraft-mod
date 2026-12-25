@@ -1252,6 +1252,12 @@ public interface EffectContext {
 
     /** Ce monstre ne peut pas servir de Matériel Synchro tant qu'il reste sur le Terrain. */
     void forbidSynchroMaterial(CardInstance monster);
+    /** Ce tour, {@code monster} (adverse) peut servir de Matériel Synchro au contrôleur comme s'il le contrôlait (Synchro Material). */
+    void lendSynchroMaterial(CardInstance monster);
+    /** Pour le reste de ce tour, aucune carte ne va du Main Deck à la main d'un joueur, pioche comprise (Droll &amp; Lock Bird). */
+    void lockDeckToHandThisTurn();
+    /** Une fois par tour, {@code c} n'est pas détruit au combat, puis perd {@code penalty} ATK / DEF en fin de Damage Step. */
+    void guardFromBattle(CardInstance c, int penalty);
 
     /** « You cannot Synchro Summon the turn you activate this card. » */
     void forbidSynchroSummonThisTurn(int player);

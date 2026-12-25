@@ -112,8 +112,10 @@ public final class DuelEngine {
     /** Dernier ajout du Deck à la main par un effet : uid → {incarnation, carte de l'effet}. */
     private final Map<Integer, Object[]> addedFromDeck = new HashMap<>();
     private final Map<Integer, Integer> synchroPiercing = new HashMap<>();           // uid → incarnation (Needle Soldier)
-    private final Map<Integer, int[]> synchroGuards = new HashMap<>();              // uid → {incarnation, tour d'utilisation}
-    private final List<CardInstance> guardPenalties = new ArrayList<>();             // -400/-400 à la fin du Damage Step
+    private final Map<Integer, int[]> synchroGuards = new HashMap<>();              // uid → {incarnation, tour d'utilisation, perte d'ATK/DEF}
+    private final Map<Integer, int[]> lentMaterials = new HashMap<>();             // uid → {incarnation, tour, joueur} (Synchro Material)
+    private int deckToHandLockTurn = -1;                                          // Droll & Lock Bird
+    private final List<Object[]> guardPenalties = new ArrayList<>();                 // {monstre, perte} à la fin du Damage Step
     private final int[] noSynchroTurn = {-1, -1}, synchroDoneTurn = {-1, -1};
     private final Map<Integer, List<int[]>> synchroMaterials = new HashMap<>();   // uid du Synchro → {uid, incarnation au Cimetière}
     private final Map<Integer, Integer> synchroSummoned = new HashMap<>();        // uid du Synchro → incarnation sur le Terrain
@@ -881,7 +883,8 @@ public final class DuelEngine {
             CardInstance c = state.card(uid);
             boolean fromHand = frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && c != null && c.zone() == ZoneType.HAND
                     && c.controller() == player && c.data.isMonster();
-            if (!fromHand && (c == null || c.zone() != ZoneType.MONSTER_ZONE || c.controller() != player || !c.isFaceUp())) return E_MATERIALS;
+            if (!fromHand && (c == null || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || c.controller() != player
+                    && !(frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && lentTo(c, player)))) return E_MATERIALS;
             mats.add(c);
         }
         if (frame == com.ygocraft.engine.card.MonsterFrame.SYNCHRO && (noSynchroTurn[player] == state.turnNumber()
@@ -944,6 +947,11 @@ public final class DuelEngine {
                 && m.data.text().contains("your opponent cannot activate Trap Cards until the end of the Damage Step"));
     }
 
+    private boolean lentTo(CardInstance c, int player) {
+        int[] l = lentMaterials.get(c.uid);
+        return l != null && l[0] == c.incarnation() && l[1] == state.turnNumber() && l[2] == player;
+    }
+
     /** Matériels sur le Terrain, sauf avec un Eccentric Boy : exactement lui et 1 monstre de la main. */
     private boolean synchroPlacesOk(List<CardInstance> mats) {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c))) return false;
@@ -967,7 +975,7 @@ public final class DuelEngine {
         synchroDoneTurn[player] = state.turnNumber();
         for (EffectParts.RestrictionKind k : granted) switch (k) {
             case SYNCHRO_BONUS_ATK_300 -> new Ctx(m, player, List.of()).modifyStats(m, 300, 0);
-            case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1});
+            case SYNCHRO_GUARD -> synchroGuards.put(m.uid, new int[]{m.incarnation(), -1, 400});
             case SYNCHRO_PIERCING -> synchroPiercing.put(m.uid, m.incarnation());
             default -> {
                 negatedVictims.put(m.uid, m.incarnation());
@@ -1045,6 +1053,7 @@ public final class DuelEngine {
                 || prohibited(m) || summonBlocked(m, player) || summonForbidden(true, player) || warlordsForbid(m, player)
                 || ruleActive(EffectParts.RestrictionKind.NO_SYNCHRO_SUMMONS) || noSynchroTurn[player] == state.turnNumber()) return out;
         List<CardInstance> field = new ArrayList<>(state.player(player).monsters().stream().filter(CardInstance::isFaceUp).toList());
+        state.player(1 - player).monsters().stream().filter(c -> c.isFaceUp() && lentTo(c, player)).forEach(field::add);
         // Eccentric Boy : jamais avec le Terrain, seulement avec 1 monstre de la main
         for (CardInstance boy : List.copyOf(field)) {
             if (!hasOwnRule(boy, EffectParts.RestrictionKind.SYNCHRO_HAND_PARTNER)) continue;
@@ -1105,6 +1114,11 @@ public final class DuelEngine {
     /** Après une Invocation par procédure : position Attaque / Défense au choix (Lien : toujours Attaque), puis fenêtre. */
     private void askProcedurePosition(int player, CardInstance m) {
         EffectParts.SummonProcedure proc = summonProcedureOf(m.data);
+        if (hasOwnRule(m, EffectParts.RestrictionKind.PROCEDURE_IN_DEFENSE)) {
+            m.setPosition(BattlePosition.FACE_UP_DEFENSE);
+            openResponseWindow("summon:" + m.uid);
+            return;
+        }
         if (m.data.monster().isLink() || proc != null && proc.attackOnly()) { openResponseWindow("summon:" + m.uid); return; }
         pendingPositionUid = m.uid;
         // la fenêtre de réponse s'ouvrira après le choix de la position (autre action) : l'Invocation doit rester « ce qui
@@ -2870,8 +2884,9 @@ public final class DuelEngine {
             }
         }
         recordAttackEnd();
-        for (CardInstance g : guardPenalties)
-            if (g.zone() == ZoneType.MONSTER_ZONE) new Ctx(g, g.controller(), List.of()).modifyStats(g, -400, -400);
+        for (Object[] o : guardPenalties)
+            if (o[0] instanceof CardInstance g && g.zone() == ZoneType.MONSTER_ZONE)
+                new Ctx(g, g.controller(), List.of()).modifyStats(g, -(int) o[1], -(int) o[1]);
         guardPenalties.clear();
         noBattleDamage[0] = false;
         noBattleDamage[1] = false;
@@ -4577,7 +4592,7 @@ public final class DuelEngine {
         int[] guard = synchroGuards.get(c.uid);                                          // Trust Guardian
         if (guard != null && guard[0] == c.incarnation() && guard[1] != state.turnNumber()) {
             guard[1] = state.turnNumber();
-            guardPenalties.add(c);
+            guardPenalties.add(new Object[]{c, guard[2]});
             return true;
         }
         if (restricted(c, EffectParts.RestrictionKind.TWICE_PER_TURN_BATTLE_INDESTRUCTIBLE)) {          // Shield Wing
@@ -5622,6 +5637,11 @@ public final class DuelEngine {
         }
         for (int p = 0; p < 2; p++)
             if (borrowedTribute(p) != null) out.add(new DuelView.Marker(borrowedTribute(p).uid, DuelView.Marker.BORROWED_TRIBUTE, 1));
+        for (int uid : lentMaterials.keySet()) {
+            CardInstance c = state.card(uid);
+            if (c != null && c.zone() == ZoneType.MONSTER_ZONE && lentTo(c, 1 - c.controller()))
+                out.add(new DuelView.Marker(uid, DuelView.Marker.BORROWED_MATERIAL, 1));
+        }
         for (Object[] b : zoneBlocks)
             if (blockActive(b)) out.add(new DuelView.Marker(((CardInstance) b[0]).uid, DuelView.BLOCKED_ZONES, (int) b[2]));
         for (Object[] h : phaseHooks) {                                  // Final Countdown : seulement une carte visible de tous
@@ -6926,6 +6946,15 @@ public final class DuelEngine {
 
         @Override public void banishWhenItLeaves(CardInstance m) { silentMutation = true; banishOnLeave.put(m.uid, m.incarnation()); }
         @Override public void banishWhenDestroyed(CardInstance m) { silentMutation = true; banishOnDestroy.put(m.uid, m.incarnation()); }
+        @Override public void lendSynchroMaterial(CardInstance m) {
+            silentMutation = true;
+            lentMaterials.put(m.uid, new int[]{m.incarnation(), state.turnNumber(), controller});
+        }
+        @Override public void lockDeckToHandThisTurn() { silentMutation = true; deckToHandLockTurn = state.turnNumber(); }
+        @Override public void guardFromBattle(CardInstance c, int penalty) {
+            silentMutation = true;
+            synchroGuards.put(c.uid, new int[]{c.incarnation(), -1, penalty});
+        }
         @Override public void forbidSynchroMaterial(CardInstance m) { silentMutation = true; noSynchroMaterial.put(m.uid, m.incarnation()); }
         @Override public void forbidSynchroSummonThisTurn(int p) { silentMutation = true; noSynchroTurn[p] = state.turnNumber(); }
         @Override public boolean synchroSummonedThisTurn(int p) { return synchroDoneTurn[p] == state.turnNumber(); }
@@ -6960,6 +6989,7 @@ public final class DuelEngine {
             if (shielded(c) || necroLocked(c)) return;
             if (c.zone() == ZoneType.DECK && (ruleActive(EffectParts.RestrictionKind.DECK_LOCKED)          // Deck Lockdown
                     || ruleActive(EffectParts.RestrictionKind.NO_SEARCH))) return;                     // Thunder King Rai-Oh
+            if (c.zone() == ZoneType.DECK && deckToHandLockTurn == state.turnNumber()) return;
             ZoneType from = c.zone();
             int holder = c.controller();
             boolean monster = c.data.isMonster() && from == ZoneType.MONSTER_ZONE;
@@ -6980,6 +7010,7 @@ public final class DuelEngine {
         @Override public void draw(int player, int count) {
             player = swapped(player);
             if (state.phase() != com.ygocraft.engine.phase.Phase.DRAW && ruleOfOpponentOf(player, EffectParts.RestrictionKind.OPPONENT_DRAWS_ONLY_IN_DRAW_PHASE)) return;
+            if (deckToHandLockTurn == state.turnNumber()) return;
             for (int i = 0; i < count; i++) {
                 int from = events.size();
                 boolean drawn = DuelEngine.this.draw(player);

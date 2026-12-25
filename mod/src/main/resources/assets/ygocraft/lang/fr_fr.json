@@ -1299,5 +1299,15 @@
   "ygocraft.option.opponent": "Adversaire",
   "ygocraft.select.player": "Choisissez un joueur",
   "ygocraft.select.reveal_to_negate": "Vous pouvez montrer 1 monstre pour annuler l'effet",
-  "ygocraft.ui.action.activate.rise": "ATK Bête"
+  "ygocraft.ui.action.activate.rise": "ATK Bête",
+  "ygocraft.ui.marker.borrowed_material": "Utilisable comme Matériel Synchro par votre adversaire ce tour",
+  "ygocraft.select.bushido": "Choisissez la carte d'où retirer 1 Compteur de Bushido",
+  "ygocraft.ui.action.activate.monsters": "Détr. monstres",
+  "ygocraft.ui.action.activate.faceup": "Détr. recto",
+  "ygocraft.ui.action.activate.set": "Détr. Posées",
+  "ygocraft.ui.action.activate.gardna": "Changer position",
+  "ygocraft.ui.action.activate.formula": "Synchro",
+  "ygocraft.ui.action.activate.enishi": "Renvoyer",
+  "ygocraft.ui.action.activate.daredevil": "Compteur",
+  "ygocraft.ui.action.activate.grave_guard": "Protéger Dragon"
 }
