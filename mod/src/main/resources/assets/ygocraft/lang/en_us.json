@@ -1267,5 +1267,9 @@
   "ygocraft.option.opponent": "Opponent",
   "ygocraft.select.player": "Choose a player",
   "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
-  "ygocraft.ui.action.activate.rise": "Beast ATK"
+  "ygocraft.ui.action.activate.rise": "Beast ATK",
+  "ygocraft.select.discard_or_negate": "Discard 1 card, or choose nothing to have your effect negated",
+  "ygocraft.select.banish_hand_card": "Also banish 1 random card from your opponent's hand?",
+  "ygocraft.select.vylon_matter": "Vylon Matter: choose an effect",
+  "ygocraft.option.draw": "Draw 1"
 }
