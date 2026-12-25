@@ -1007,7 +1007,12 @@ public final class EffectParts {
      * {@code choices} (null = aucun choix) : cartes parmi lesquelles le joueur en choisit 1, lue par {@code pay} avec {@code target(0)}.
      */
     public record AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay,
-                             java.util.function.Function<EffectContext, List<CardInstance>> choices) {}
+                             java.util.function.Function<EffectContext, List<CardInstance>> choices, String prompt) {
+        public AttackCost(Condition canPay, java.util.function.Consumer<EffectContext> pay,
+                          java.util.function.Function<EffectContext, List<CardInstance>> choices) {
+            this(canPay, pay, choices, "ygocraft.select.tribute");
+        }
+    }
 
     /**
      * Taxe d'attaque d'une carte face recto sur le Terrain : {@code affected} est testé avec le contrôleur de cette carte ;

@@ -30,6 +30,12 @@ public interface EffectContext {
     List<CardInstance> targets();
     default CardInstance target(int i) { return targets().get(i); }
 
+    /** Une activation de ce tour (même annulée ensuite). {@code card} : activation d'une carte Magie/Piège (pas l'effet d'une carte). */
+    record Activation(int turn, int player, int uid, boolean card) {}
+
+    /** Toutes les activations de ce tour, dans l'ordre, que la source ait été en jeu ou non (Naturia Spiderfang, Rosewhip). */
+    List<Activation> activationsThisTurn();
+
     /** Une cible est-elle toujours valide à la résolution (encore au même endroit, face recto…) ? */
     boolean isStillValidTarget(CardInstance target);
 
