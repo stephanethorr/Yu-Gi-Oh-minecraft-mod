@@ -108,6 +108,7 @@ public final class DuelEngine {
     private final Set<Integer> negatedSummons = new HashSet<>();
     private final Map<Integer, Integer> banishOnLeave = new HashMap<>();            // uid → incarnation
     private final Map<Integer, Integer> banishOnDestroy = new HashMap<>();
+    private final Map<Integer, Object[]> synchroOnlyFor = new HashMap<>();   // uid → {incarnation, archétype}
     private final Map<Integer, Integer> noSynchroMaterial = new HashMap<>();
     private final Map<Integer, int[]> targetingLocks = new HashMap<>();             // uid attaquant → {incarnation, tour} (Force Resonator)
     private int mutedPlayer = -1;                                                  // n'active rien jusqu'à l'état libre (Kogarashi)
@@ -976,6 +977,9 @@ public final class DuelEngine {
 
     private boolean synchroPlacesOk(CardInstance synchro, List<CardInstance> mats) {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL))) return false;
+        if (mats.stream().anyMatch(c -> {                                        // Vylon Element : Synchro d'un archétype seulement
+            Object[] o = synchroOnlyFor.get(c.uid);
+            return o != null && (int) o[0] == c.incarnation() && !com.ygocraft.engine.effect.Filters.isArchetype(synchro, (String) o[1]); })) return false;
         if (synchro.data.monster().race() != com.ygocraft.engine.card.MonsterRace.ZOMBIE && mats.stream().anyMatch(c -> {
             int[] z = cardCounters.get(c.uid + ":" + ZOMBIE_SYNCHRO_ONLY);
             return z != null && z[0] == c.incarnation() && z[1] == state.turnNumber(); })) return false;
@@ -2481,6 +2485,14 @@ public final class DuelEngine {
     /** Propriété de la carte elle-même (où qu'elle soit) : « cannot be negated ». */
     private boolean cannotBeNegated(CardInstance c) { return hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_NEGATED) || negationProof(c); }
 
+    /** Activation impossible à annuler : la carte elle-même, ou un effet de monstre LUMIÈRE sous Constellar Belt. */
+    private boolean activationUnnegatable(ChainLink link) {
+        CardInstance c = link.source();
+        return cannotBeNegated(c) || c.data.isMonster() && link.effect().type() != EffectType.CARD_ACTIVATION
+                && c.data.monster().attribute() == com.ygocraft.engine.card.Attribute.LIGHT
+                && cardRestrictionActive(EffectParts.RestrictionKind.LIGHT_ACTIVATIONS_CANNOT_BE_NEGATED);
+    }
+
     /** Vehicroid Connection Zone : les effets de ce monstre du Terrain ne peuvent pas être annulés. */
     private boolean negationProof(CardInstance c) {
         for (Object[] f : floatingRestrictions)
@@ -3571,7 +3583,8 @@ public final class DuelEngine {
         return m.isFaceUp() && (hasOwnRule(m, EffectParts.RestrictionKind.MAY_DESTROY_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DISCARD_INSTEAD)
                 || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_INSTEAD)
-                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)) && !effectsNegated(m);
+                || hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD)) && !effectsNegated(m)
+                || m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD);
     }
 
     /** Toutes les Unions qui protègent {@code m} (voir {@link #equipSubstitute}). */
@@ -3580,6 +3593,7 @@ public final class DuelEngine {
         if (m.zone().isOnField() && m.isFaceUp() && !effectsNegated(m) && hasOwnRule(m, EffectParts.RestrictionKind.MAY_DETACH_ANY_INSTEAD))
             state.player(m.controller()).monsters().forEach(x -> out.addAll(x.overlayUnits()));   // Xyz Territory
         if (m.zone() != ZoneType.MONSTER_ZONE) return out;
+        if (m.isFaceUp() && restricted(m, EffectParts.RestrictionKind.GRANTS_DETACH_INSTEAD)) out.addAll(m.overlayUnits());   // Maestroke
         if (m.isFaceUp() && !effectsNegated(m))                              // Zanji : un autre Six Samurai à sa place
             for (EffectDefinition e : effectsOf(m)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.DESTROYS_INSTEAD_OF_SELF) continue;
@@ -7326,6 +7340,10 @@ public final class DuelEngine {
             synchroGuards.put(c.uid, new int[]{c.incarnation(), -1, penalty});
         }
         @Override public void forbidSynchroMaterial(CardInstance m) { silentMutation = true; noSynchroMaterial.put(m.uid, m.incarnation()); }
+        @Override public void restrictSynchroMaterialTo(CardInstance m, String archetype) {
+            silentMutation = true;
+            synchroOnlyFor.put(m.uid, new Object[]{m.incarnation(), archetype});
+        }
         @Override public void forbidSynchroSummonThisTurn(int p) { silentMutation = true; noSynchroTurn[p] = state.turnNumber(); }
         @Override public boolean synchroSummonedThisTurn(int p) { return synchroDoneTurn[p] == state.turnNumber(); }
 
@@ -7581,14 +7599,14 @@ public final class DuelEngine {
         @Override public ChainLink resolvingLink() { return resolving; }
 
         @Override public void negateActivation(ChainLink link) {
-            if (link == null || cannotBeNegated(link.source())) return;
+            if (link == null || activationUnnegatable(link)) return;
             negatedLinks.add(link.number());
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             if (link.source().zone().isOnField()) destroy(link.source());
         }
 
         @Override public boolean negateActivationOnly(ChainLink link) {
-            if (link == null || cannotBeNegated(link.source())) return false;
+            if (link == null || activationUnnegatable(link)) return false;
             negatedLinks.add(link.number());
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             return true;
@@ -7640,7 +7658,7 @@ public final class DuelEngine {
         }
 
         @Override public boolean negateEffect(ChainLink link) {
-            if (link == null || cannotBeNegated(link.source())) return false;
+            if (link == null || activationUnnegatable(link)) return false;
             silentMutation = true;
             negatedEffectLinks.add(link.number());
             return true;
@@ -8449,6 +8467,7 @@ public final class DuelEngine {
             List<CardInstance> grave = tributes.stream().filter(t -> t.zone() == ZoneType.GRAVEYARD).toList();
             if (!graveRitualTributes().containsAll(grave.stream().filter(t -> !ritualFromGraveyard(t, controller)).toList())) return false;
             List<CardInstance> own = tributes.stream().filter(t -> t != borrowedTribute() && !grave.contains(t)).toList();
+            if (ritualAnywhere) own = own.stream().filter(t -> !(t.zone() == ZoneType.MONSTER_ZONE && t.isFaceUp())).toList();
             if (!own.isEmpty() && !materialsUsable(own, true) || tributes.stream().anyMatch(t -> !grave.contains(t) && cannotBeTributed(t, false))
                     || new HashSet<>(tributes).size() != tributes.size()) return false;
             if (!(tributes.size() == 1 && ritualAlone(tributes.getFirst(), ritual))
@@ -8458,6 +8477,14 @@ public final class DuelEngine {
             if (!procedureSummon(ritual, tributes, SummonType.RITUAL)) return false;
             if (!grave.isEmpty()) setCardCounter(ritual, "djinn_lock", controller + 1);
             return true;
+        }
+
+        private boolean ritualAnywhere;
+
+        @Override public boolean ritualSummonFromEitherField(CardInstance ritual, List<CardInstance> tributes) {
+            if (tributes.stream().anyMatch(t -> t.zone() != ZoneType.MONSTER_ZONE || !t.isFaceUp())) return false;
+            ritualAnywhere = true;
+            try { return ritualSummon(ritual, tributes, true); } finally { ritualAnywhere = false; }
         }
 
         @Override public List<CardInstance> graveRitualTributes() {
