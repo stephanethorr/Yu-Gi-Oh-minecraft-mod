@@ -974,7 +974,9 @@ public final class DuelEngine {
     }
 
     private boolean synchroPlacesOk(CardInstance synchro, List<CardInstance> mats) {
-        if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c))) return false;
+        if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c)
+                || c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && hasOwnRule(c, EffectParts.RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL)
+                && !effectsNegated(c))) return false;
         long hand = mats.stream().filter(c -> c.zone() == ZoneType.HAND).count();
         CardInstance partner = mats.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && needsHandPartner(c)).findFirst().orElse(null);
         int need = partner != null && hasOwnRule(partner, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND) ? 2 : 1;

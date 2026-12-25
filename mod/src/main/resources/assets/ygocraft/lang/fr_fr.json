@@ -1549,5 +1549,11 @@
   "ygocraft.ui.pile.materials": "Matériels Xyz (%s)",
   "ygocraft.ui.marker.materials": "Matériels Xyz : %s",
   "ygocraft.select.detach": "Coût : choisissez le Matériel à détacher",
-  "ygocraft.ui.action.xyz": "Invocation Xyz"
+  "ygocraft.ui.action.xyz": "Invocation Xyz",
+  "ygocraft.option.destroy_monsters": "Détruire les autres monstres",
+  "ygocraft.option.destroy_spells_traps": "Détruire les Magies/Pièges",
+  "ygocraft.select.banish_from_field": "Choisissez une carte à bannir",
+  "ygocraft.ui.action.activate.grave_mirror": "Récup. Rituel",
+  "ygocraft.ui.action.activate.grave_rekindle": "Récupérer",
+  "ygocraft.ui.action.activate.harden": "Gagner DÉF"
 }

@@ -1549,5 +1549,11 @@
   "ygocraft.ui.pile.materials": "Xyz Materials (%s)",
   "ygocraft.ui.marker.materials": "Xyz Materials: %s",
   "ygocraft.select.detach": "Cost: choose the Material to detach",
-  "ygocraft.ui.action.xyz": "Xyz Summon"
+  "ygocraft.ui.action.xyz": "Xyz Summon",
+  "ygocraft.option.destroy_monsters": "Destroy all other monsters",
+  "ygocraft.option.destroy_spells_traps": "Destroy all Spells/Traps",
+  "ygocraft.select.banish_from_field": "Choose a card to banish",
+  "ygocraft.ui.action.activate.grave_mirror": "Recover ritual",
+  "ygocraft.ui.action.activate.grave_rekindle": "Rekindle",
+  "ygocraft.ui.action.activate.harden": "Gain DEF"
 }

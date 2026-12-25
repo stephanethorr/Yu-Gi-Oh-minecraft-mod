@@ -78,6 +78,8 @@ public final class Filters {
         String t = c.data.text();
         if (t.contains("not treated as a \"" + x + "\"") || t.contains("not treated as an \"" + x + "\"")) return false;
         return c.data.name().contains(x)
+                || x.equals("Gishki") && c.data.name().contains("Evigishki")       // noms composés du même archétype
+                || x.equals("Gusto") && c.data.name().contains("Daigusto")
                 || t.contains("always treated as a \"" + x + "\" card") || t.contains("always treated as an \"" + x + "\" card");
     }
 

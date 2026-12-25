@@ -769,6 +769,8 @@ public final class EffectParts {
         PROCEDURE_DISTINCT_NAMES,
         /** règle propre : ne peut être Sacrifié pour une Invocation Sacrifice que d'un monstre qui passe le filtre (Jetons Doomsday) */
         TRIBUTABLE_ONLY_FOR,
+        /** règle propre : ne peut pas être utilisé comme Matériel Synchro tant qu'il est face recto (Steelswarm Cell, Scout) */
+        CANNOT_BE_SYNCHRO_MATERIAL,
         /** règle de la carte : détruite au combat, ou envoyée par un effet de la main/du Deck au Cimetière, elle est bannie à la place */
         DEPARTED_BANISH,
         /** les dommages d'EFFET rendent des LP du même montant à la place (Prime Material Dragon) ; filtre non utilisé */
