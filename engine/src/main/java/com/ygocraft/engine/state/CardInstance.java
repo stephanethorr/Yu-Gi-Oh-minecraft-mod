@@ -1,9 +1,13 @@
 package com.ygocraft.engine.state;
 
 import com.ygocraft.engine.card.CardData;
+import com.ygocraft.engine.effect.CardScriptRegistry;
+import com.ygocraft.engine.effect.EffectDefinition;
+import com.ygocraft.engine.effect.EffectParts;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Exemplaire physique d'une carte pendant un duel. {@code uid} est unique dans le duel et
@@ -49,6 +53,21 @@ public final class CardInstance {
     int seat;
 
     public int seat() { return seat; }
+
+    // caches du script de la carte actuelle (périmés quand data change) : le moteur les demande des millions de fois par duel
+    private CardData ruledData, scriptedData;
+    private Set<EffectParts.RestrictionKind> rules;
+    private List<EffectDefinition> scripted;
+
+    public Set<EffectParts.RestrictionKind> declared(CardScriptRegistry scripts) {
+        if (ruledData != data) { rules = scripts.declared(data.id()); ruledData = data; }
+        return rules;
+    }
+
+    public List<EffectDefinition> scriptEffects(CardScriptRegistry scripts) {
+        if (scriptedData != data) { scripted = scripts.effectsOf(data.id()); scriptedData = data; }
+        return scripted;
+    }
 
     CardInstance(int uid, CardData data, int owner, ZoneType zone) {
         this.uid = uid;

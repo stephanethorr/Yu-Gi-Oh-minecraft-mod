@@ -35,7 +35,8 @@ jobs:
           gradle-version: '9.9.2'
 
       - name: Tests (moteur + core, sans Minecraft)
-        run: gradle :engine:test :core:test :tools:test -Pshard=${{ matrix.shard }}/3 --stacktrace
+        # --configure-on-demand : ne configure pas :mod (Loom), inutile ici
+        run: gradle :engine:test :core:test :tools:test -Pshard=${{ matrix.shard }}/3 --configure-on-demand --stacktrace
 
   mod:
     runs-on: ubuntu-latest
@@ -116,17 +117,23 @@ jobs:
         run: |
           dir=mod/build/run/clientGameTest/screenshots
           [ -f .github/ci-show-screenshots.txt ] && [ -d "$dir" ] || exit 0
+          pairs=(); outs=()
           while read -r prefix; do
             [ -z "$prefix" ] && continue
             for f in "$dir"/*"$prefix"*.png; do
               [ -f "$f" ] || continue
               out=/tmp/$(basename "$f" .png).jpg
-              java -Djava.awt.headless=true .github/scripts/ShotToJpeg.java "$f" "$out" || continue
-              echo "===SHOT-BEGIN $(basename "$out")==="
-              base64 -w 120 "$out"
-              echo "===SHOT-END==="
+              pairs+=("$f" "$out"); outs+=("$out")
             done
           done < .github/ci-show-screenshots.txt
+          [ ${#pairs[@]} -gt 0 ] || exit 0
+          java -Djava.awt.headless=true .github/scripts/ShotToJpeg.java "${pairs[@]}"
+          for out in "${outs[@]}"; do
+            [ -f "$out" ] || continue
+            echo "===SHOT-BEGIN $(basename "$out")==="
+            base64 -w 120 "$out"
+            echo "===SHOT-END==="
+          done
 
       - name: Jar disponible en artefact
         continue-on-error: true          # quota de stockage plein : pas un échec du mod
