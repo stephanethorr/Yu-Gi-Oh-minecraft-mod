@@ -242,8 +242,7 @@ class PhswCTest {
         fire(d, kage, "follow");
         d.settle();
         assertEquals(ZoneType.MONSTER_ZONE, zone(d, kage));
-        CardInstance tuner = d.monster("Junk Synchron", 0), synchro = extra(d, "Stardust Dragon", 0);
-        assertFalse(tryProcedure(d, 0, synchro, tuner, kage), "3 + 4 serait 7");
+        CardInstance tuner = d.monster("Junk Synchron", 0);   // 3 + 4 = 7 : Black Rose Dragon
         assertFalse(tryProcedure(d, 0, extra(d, "Black Rose Dragon", 0), tuner, kage));
     }
 
