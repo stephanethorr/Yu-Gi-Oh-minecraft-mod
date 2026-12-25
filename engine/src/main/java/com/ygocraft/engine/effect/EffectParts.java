@@ -788,6 +788,8 @@ public final class EffectParts {
         /** « If a [filtre] monster you control would be destroyed, you can destroy this card instead » (Desert Protector) : demandé. */
         OPTIONAL_DESTROYED_INSTEAD,
         /** « If this face-up card would be destroyed, you can detach 1 Xyz Material from this card instead » : demandé. */
+        /** Carte face recto : « you can detach 1 Xyz Material from a monster you control instead » (Xyz Territory). */
+        MAY_DETACH_ANY_INSTEAD,
         MAY_DETACH_INSTEAD,
         /** les effets des monstres face recto concernés sont annulés tant que la carte est face recto (Brain Golem) */
         NEGATES_EFFECTS,
