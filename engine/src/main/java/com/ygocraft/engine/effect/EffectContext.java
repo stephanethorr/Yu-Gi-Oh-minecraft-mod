@@ -1270,6 +1270,8 @@ public interface EffectContext {
 
     /** Ce monstre ne peut pas servir de Matériel Synchro tant qu'il reste sur le Terrain. */
     void forbidSynchroMaterial(CardInstance monster);
+    /** Ce tour, si {@code attacker} attaque, son adversaire ne peut cibler aucun monstre jusqu'à la fin du Damage Step (Force Resonator). */
+    void lockMonsterTargetingWhileAttacking(CardInstance attacker);
     /** Ce tour, {@code monster} (adverse) peut servir de Matériel Synchro au contrôleur comme s'il le contrôlait (Synchro Material). */
     void lendSynchroMaterial(CardInstance monster);
     /** Pour le reste de ce tour, aucune carte ne va du Main Deck à la main d'un joueur, pioche comprise (Droll &amp; Lock Bird). */

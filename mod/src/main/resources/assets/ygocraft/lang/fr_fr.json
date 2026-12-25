@@ -1526,5 +1526,8 @@
   "ygocraft.select.banish_from_grave": "Bannissez depuis le Cimetière",
   "ygocraft.select.summon_materials": "Invoquer ses Matériels ?",
   "ygocraft.ui.action.activate.blade_dodge": "Se bannir",
-  "ygocraft.ui.action.activate.blade_negate": "Annuler"
+  "ygocraft.ui.action.activate.blade_negate": "Annuler",
+  "ygocraft.ui.action.activate.taming_turn": "Changer position",
+  "ygocraft.ui.action.activate.taming_take": "Contrôler",
+  "ygocraft.ui.action.activate.dojo": "Invoquer (Dojo)"
 }

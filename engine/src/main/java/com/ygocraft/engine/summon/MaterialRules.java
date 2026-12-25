@@ -18,7 +18,9 @@ import java.util.Map;
 public final class MaterialRules {
     private MaterialRules() {}
 
-    private static boolean neverFusionMaterial(CardData m) { return m.text().contains("Cannot be used as Fusion Material"); }
+    public static boolean neverFusionMaterial(CardData m) {
+        return m.text().contains("Cannot be used as Fusion Material") || m.text().contains("cannot be used as a Fusion Material");
+    }
 
     /** « Must be Special Summoned with "Dark Fusion" » : ni Polymerization ni autre carte Fusion ({@code darkFusionSummon} seulement). */
     public static boolean darkOnly(CardData fusion) {
@@ -119,12 +121,12 @@ public final class MaterialRules {
         return false;
     }
 
-    private static final java.util.regex.Pattern TWO_OF = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 \"\\1\" monster");
+    private static final java.util.regex.Pattern TWO_OF = java.util.regex.Pattern.compile("^(?:1 \"([^\"]+)\" monster \\+ 1 \"\\1\" monster|2 \"([^\"]+)\" monsters)");
 
-    /** « 1 "Ojama" monster + 1 "Ojama" monster » (Ojama Knight) : deux monstres de l'archétype, sinon {@code null}. */
+    /** « 1 "Ojama" monster + 1 "Ojama" monster » (Ojama Knight), « 2 "Gladiator Beast" monsters » (Essedarii) : deux monstres de l'archétype, sinon {@code null}. */
     private static String pairOf(CardData fusion) {
         var m = TWO_OF.matcher(fusion.text());
-        return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) : null;
+        return fusion.monster().namedMaterials().isEmpty() && m.find() ? m.group(1) != null ? m.group(1) : m.group(2) : null;
     }
 
     private static final java.util.regex.Pattern ARCH_ATTR = java.util.regex.Pattern.compile("^1 \"([^\"]+)\" monster \\+ 1 ([A-Z]+) monster");

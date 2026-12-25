@@ -1526,5 +1526,8 @@
   "ygocraft.select.banish_from_grave": "Banish from your Graveyard",
   "ygocraft.select.summon_materials": "Special Summon its Materials?",
   "ygocraft.ui.action.activate.blade_dodge": "Banish self",
-  "ygocraft.ui.action.activate.blade_negate": "Negate"
+  "ygocraft.ui.action.activate.blade_negate": "Negate",
+  "ygocraft.ui.action.activate.taming_turn": "Change position",
+  "ygocraft.ui.action.activate.taming_take": "Take control",
+  "ygocraft.ui.action.activate.dojo": "Summon (Dojo)"
 }
