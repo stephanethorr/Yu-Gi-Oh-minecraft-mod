@@ -501,6 +501,9 @@ public interface EffectContext {
     /** Annule l'activation sans détruire la carte (Goblin Out of the Frying Pan, Malfunction). @return false si elle ne peut pas être annulée */
     boolean negateActivationOnly(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Joueur dont un effet de monstre a banni cette carte (encore bannie), sinon -1 (Mirror of the Ice Barrier). */
+    int banishedByMonsterEffectOf(CardInstance c);
+
     /** Cette carte a été activée depuis la main (et non depuis le Terrain où elle était Posée). */
     boolean activatedFromHand(com.ygocraft.engine.chain.ChainLink link);
 

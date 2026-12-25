@@ -677,6 +677,12 @@ public final class EffectParts {
         MONSTER_EFFECTS_CANNOT_BE_ACTIVATED,
         /** règle du monstre porteur : face recto, il n'est pas affecté par les effets des Pièges (Elemental HERO Wildheart) */
         UNAFFECTED_BY_TRAPS,
+        /** les cartes et effets activés par l'adversaire sont annulés à leur résolution et ces cartes détruites (The Fabled Unicore) */
+        NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS,
+        /** les monstres concernés ne peuvent pas être ciblés par les effets des monstres de l'adversaire (Secret Guards of the Ice Barrier) */
+        CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS,
+        /** face recto : l'adversaire défausse 1 carte ou l'effet de son monstre du Terrain est annulé (General Raiho) ; filtre non utilisé */
+        OPPONENT_MONSTER_EFFECTS_TAXED,
         /** l'ATK des monstres concernés devient 0 (Water Dragon) */
         ATK_BECOMES_ZERO,
         /** l'ATK et la DEF des monstres concernés deviennent 100 (Darkworld Shackles) */

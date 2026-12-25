@@ -280,6 +280,21 @@ public final class ClientCardData {
              "race":"machine","level":1,"atk":200,"def":200,"rarity":"common",
              "text":{"en":"Special Summoned by the effect of \\"Fiendish Engine Omega\\".","fr":"Invoqué Spécialement par l'effet de la carte « Moteur Diabolique Oméga »."}}""";
 
+    private static final String DOPPEL_TOKEN = """
+            {"id":53855410,"name":{"en":"Doppel Token","fr":"Jeton Doppel"},"kind":"monster","frame":"normal","attribute":"DARK",
+             "race":"warrior","level":1,"atk":400,"def":400,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Doppelwarrior\\".","fr":"Invoqué Spécialement par l'effet de la carte « Doppelguerrier »."}}""";
+
+    private static final String MALUS_TOKEN = """
+            {"id":42671152,"name":{"en":"Malus Token","fr":"Jeton Malus"},"kind":"monster","frame":"normal","attribute":"DARK",
+             "race":"fiend","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"The Golden Apples\\".","fr":"Invoqué Spécialement par l'effet de la carte « Les Pommes d'Or »."}}""";
+
+    private static final String WALTZ_TOKEN = """
+            {"id":15629802,"name":{"en":"Waltz Token","fr":"Jeton Valse"},"kind":"monster","frame":"normal","attribute":"LIGHT",
+             "race":"warrior","level":1,"atk":0,"def":0,"rarity":"common",
+             "text":{"en":"Special Summoned by the effect of \\"Battle Waltz\\".","fr":"Invoqué Spécialement par l'effet de la carte « Valse de Combat »."}}""";
+
     private static final String FIREBALL_TOKEN = """
             {"id":23116809,"name":{"en":"Fireball Token","fr":"Jeton Boule de Feu"},"kind":"monster","frame":"normal","attribute":"FIRE",
              "race":"pyro","level":1,"atk":100,"def":100,"rarity":"common",
@@ -346,6 +361,9 @@ public final class ClientCardData {
         raw.put(63442605L, com.google.gson.JsonParser.parseString(MIRAGE_TOKEN).getAsJsonObject());
         raw.put(86871615L, com.google.gson.JsonParser.parseString(CLONE_TOKEN).getAsJsonObject());
         raw.put(97452818L, com.google.gson.JsonParser.parseString(MOON_TOKEN).getAsJsonObject());
+        raw.put(53855410L, com.google.gson.JsonParser.parseString(DOPPEL_TOKEN).getAsJsonObject());
+        raw.put(42671152L, com.google.gson.JsonParser.parseString(MALUS_TOKEN).getAsJsonObject());
+        raw.put(15629802L, com.google.gson.JsonParser.parseString(WALTZ_TOKEN).getAsJsonObject());
         raw.put(23116809L, com.google.gson.JsonParser.parseString(FIREBALL_TOKEN).getAsJsonObject());
         raw.put(93130022L, com.google.gson.JsonParser.parseString(OPTION_TOKEN).getAsJsonObject());
         raw.put(83239740L, com.google.gson.JsonParser.parseString(OYSTER_TOKEN).getAsJsonObject());

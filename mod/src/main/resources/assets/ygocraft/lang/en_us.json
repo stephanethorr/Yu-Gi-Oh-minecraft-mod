@@ -1326,5 +1326,10 @@
   "ygocraft.ui.action.activate.grave_echo": "Raise Level",
   "ygocraft.ui.action.activate.retype": "Change Type",
   "ygocraft.ui.action.activate.supreme#destroy": "Destroy",
-  "ygocraft.ui.action.activate.supreme#draw": "Draw"
+  "ygocraft.ui.action.activate.supreme#draw": "Draw",
+  "ygocraft.select.discard_or_negate": "Discard 1 card, or choose nothing to have your effect negated",
+  "ygocraft.select.banish_hand_card": "Also banish 1 random card from your opponent's hand?",
+  "ygocraft.select.vylon_matter": "Vylon Matter: choose an effect",
+  "ygocraft.option.draw": "Draw 1",
+  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)"
 }

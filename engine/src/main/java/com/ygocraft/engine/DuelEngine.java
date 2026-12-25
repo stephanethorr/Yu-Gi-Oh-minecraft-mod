@@ -1566,7 +1566,8 @@ public final class DuelEngine {
         if (c.data.isSpell() && cardRestrictionActive(EffectParts.RestrictionKind.NO_SPELLS)) return false;    // Spell Canceller
         if (c.data.isSpell() && e.type() == EffectType.CARD_ACTIVATION && !(c.zone().isOnField() && c.turnPlaced() < state.turnNumber()
                 && (state.turnPlayer() == c.controller() || c.turnPlaced() < state.turnNumber() - 1))
-                && trapRuleActive(EffectParts.RestrictionKind.SPELLS_MUST_BE_SET)) return false;   // Anti-Spell Fragrance
+                && (trapRuleActive(EffectParts.RestrictionKind.SPELLS_MUST_BE_SET)                // Anti-Spell Fragrance
+                || monsterSetRule())) return false;   // Warlock of the Ice Barrier
         if ((e.type() == EffectType.CARD_ACTIVATION || c.data.isSpell() || c.data.isTrap())
                 && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_ACTIVATED)) return false;   // Fairy of the Spring, Sasuke Samurai #2
         if (e.type() == EffectType.CARD_ACTIVATION && restricted(c, EffectParts.RestrictionKind.CARD_CANNOT_BE_ACTIVATED)) return false;  // Eagle Eye
@@ -1741,6 +1742,7 @@ public final class DuelEngine {
             }
         }
 
+        activatingFromMonsterZone = c.data.isMonster() && c.zone() == ZoneType.MONSTER_ZONE && e.type() != EffectType.CARD_ACTIVATION;
         // 0) Chain Energy : 500 LP par carte activée depuis la main (vérifié dans canActivate)
         if (c.zone() == ZoneType.HAND && !isTrigger) payHandTax(player, c, false);
         if (e.type() == EffectType.CARD_ACTIVATION && spellTax(c) > 0) changeLp(player, -spellTax(c));   // Clear World
@@ -1811,6 +1813,9 @@ public final class DuelEngine {
         if (isTrigger && specialSummonTriggers.remove(c.uid + ":" + e.key())) specialSummonLinks.add(link.number());
         else specialSummonLinks.remove(link.number());
         activatingFromHand = false;
+        if (activatingFromMonsterZone) fieldMonsterLinks.add(link.number());
+        else fieldMonsterLinks.remove(link.number());
+        activatingFromMonsterZone = false;
         if (damageAfterUse > 0) linkDamage.put(link.number(), damageAfterUse);
         if (isTrigger) state.chain().pushSimultaneous(link); else state.chain().push(link);
         if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap()))
@@ -2021,8 +2026,9 @@ public final class DuelEngine {
                 resolving = state.chain().pop();
                 answers = new ArrayList<>();
                 handLooksDone.clear();
+                monsterTaxDone.clear();
             }
-            if (askHandLook(resolving)) return;
+            if (askHandLook(resolving) || askMonsterTax(resolving)) return;
             if (!resolveLink(resolving)) return;              // en attente d'un choix
             resolving = continuation;                         // Double Spell : la Magie copiée se résout dans la foulée
             continuation = null;
@@ -2034,6 +2040,35 @@ public final class DuelEngine {
 
     private final Set<Integer> handLooksDone = new HashSet<>();         // Machina Fortress : déjà fait pour ce maillon
     private CardInstance pendingHandLook;
+
+    private final Set<Integer> monsterTaxDone = new HashSet<>();        // General Raiho : cartes déjà interrogées pour ce maillon
+    private CardInstance pendingMonsterTax;
+    private final Set<Integer> fieldMonsterLinks = new HashSet<>();      // n° de maillons activés par un monstre depuis la Zone Monstre
+    private boolean activatingFromMonsterZone;
+
+    /**
+     * General Raiho of the Ice Barrier : à la résolution d'un effet activé par un monstre du Terrain adverse, son contrôleur
+     * défausse 1 carte (son choix) ou l'effet est annulé.
+     */
+    private boolean askMonsterTax(ChainLink link) {
+        if (!fieldMonsterLinks.contains(link.number()) || !anyDeclares(EffectParts.RestrictionKind.OPPONENT_MONSTER_EFFECTS_TAXED)
+                || cannotBeNegated(link.source()) || negatedLinks.contains(link.number()) || negatedEffectLinks.contains(link.number())) return false;
+        for (CardInstance c : List.copyOf(state.allCards())) {
+            if (c.controller() == link.controller() || c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()
+                    || !hasOwnRule(c, EffectParts.RestrictionKind.OPPONENT_MONSTER_EFFECTS_TAXED) || effectsNegated(c)
+                    || !monsterTaxDone.add(c.uid)) continue;
+            List<CardInstance> hand = state.player(link.controller()).hand();
+            if (hand.isEmpty() || cardRestrictionActive(EffectParts.RestrictionKind.NO_DISCARD_COSTS)) {
+                negatedEffectLinks.add(link.number());
+                return false;
+            }
+            pendingMonsterTax = c;
+            pendingSelect = new PendingDecision.SelectCards(link.controller(), "ygocraft.select.discard_or_negate",
+                    hand.stream().map(x -> x.uid).toList(), hand.stream().map(x -> x.data.id()).toList(), 0, 1);
+            return true;
+        }
+        return false;
+    }
 
     /**
      * « Before resolving an opponent's monster effect that targets this face-up card, look at your opponent's hand and discard
@@ -2097,7 +2132,12 @@ public final class DuelEngine {
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && src.data.isMonster() && e.type() != EffectType.CARD_ACTIVATION
                 && restricted(src, EffectParts.RestrictionKind.NEGATE_ACTIVATIONS_ANYWHERE)) effectNegated = true;
         if (!fizzled && !effectNegated && !cannotBeNegated(src) && graveyardEffectNegated(link)) effectNegated = true;          // The End of Anubis
-        if (!fizzled && !effectNegated && !cannotBeNegated(src) && opponentNegates(link)) effectNegated = true;                 // Cyber Blader
+        if (!fizzled && !effectNegated && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS)) effectNegated = true;   // Cyber Blader
+        if (!fizzled && !cannotBeNegated(src) && opponentNegates(link, EffectParts.RestrictionKind.NEGATE_AND_DESTROY_OPPONENT_ACTIVATIONS)) {   // The Fabled Unicore
+            effectNegated = true;
+            events.add(new DuelEvent.ActivationNegated(link.number(), src.uid));
+            if (src.zone().isOnField()) new Ctx(src, link.controller(), List.of()).destroy(src);
+        }
         if (!fizzled && !effectNegated) {
             List<CardInstance> targets = link.targetUids().stream().map(state::card).toList();
             try {
@@ -2156,12 +2196,25 @@ public final class DuelEngine {
         return false;
     }
 
+    /** Warlock of the Ice Barrier : SPELLS_MUST_BE_SET porté par un monstre, tant que son filtre (testé sur lui) est vrai. */
+    private boolean monsterSetRule() {
+        if (!anyDeclares(EffectParts.RestrictionKind.SPELLS_MUST_BE_SET)) return false;
+        for (CardInstance c : state.allCards()) {
+            if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp() || !mayDeclare(c, EffectParts.RestrictionKind.SPELLS_MUST_BE_SET)) continue;
+            for (EffectDefinition e : effectsOf(c))
+                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.SPELLS_MUST_BE_SET
+                        && !effectsNegated(c) && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), c)) return true;
+        }
+        return false;
+    }
+
     /** Une carte face recto (non annulée) de l'adversaire annule tous les effets activés par le contrôleur de {@code link} (Cyber Blader). */
-    private boolean opponentNegates(ChainLink link) {
+    private boolean opponentNegates(ChainLink link, EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
         for (CardInstance c : state.allCards()) {
             if (c.controller() == link.controller() || !c.zone().isOnField() || !c.isFaceUp()) continue;
             for (EffectDefinition e : effectsOf(c))
-                if (e.restriction() != null && e.restriction().kind() == EffectParts.RestrictionKind.NEGATE_OPPONENT_ACTIVATIONS
+                if (e.restriction() != null && e.restriction().kind() == kind
                         && !effectsNegated(c) && e.restriction().affected().test(new Ctx(c, c.controller(), List.of()), c)) return true;
         }
         return false;
@@ -2536,6 +2589,14 @@ public final class DuelEngine {
             if (runPreDrawHooks(drawer) && !preDrawTriggers(drawer)) normalDraw();
             return null;
         }
+        if (pendingMonsterTax != null) {                     // General Raiho of the Ice Barrier
+            CardInstance taxer = pendingMonsterTax;
+            pendingMonsterTax = null;
+            if (uids.isEmpty()) negatedEffectLinks.add(resolving.number());
+            else new Ctx(taxer, taxer.controller(), List.of()).discard(state.card(uids.getFirst()));
+            continueResolving();
+            return null;
+        }
         if (pendingHandLook != null) {                       // Machina Fortress
             CardInstance looker = pendingHandLook;
             pendingHandLook = null;
@@ -2579,6 +2640,7 @@ public final class DuelEngine {
         negatedEffectLinks.clear();
         graveyardLinks.clear();
         handLinks.clear();
+        fieldMonsterLinks.clear();
         trapShields.clear();
         damageRedirects.clear();
         damageToLpLinks.clear();
@@ -4227,6 +4289,9 @@ public final class DuelEngine {
         if (shuffleOnLeave && c.zone() == ZoneType.DECK) state.shuffleDeck(c.owner, rng);
         if (asSpell) c.setFaceUp(true);
         events.add(new DuelEvent.CardMoved(c.uid, from, to));
+        if (to == ZoneType.BANISHED && from != to && resolving != null && resolving.source().data.isMonster()   // Mirror of the Ice Barrier
+                && resolving.effect().type() != EffectType.CARD_ACTIVATION)
+            monsterBanishers.put(c.uid, new int[]{c.incarnation(), resolving.controller()});
         if (from == ZoneType.MONSTER_ZONE && to != from && resolving != null)                  // Fortune Lady Light ; shortcut: « par un effet » = pendant un maillon, élargir si une carte hors chaîne l'exige
             leftByEffect.put(c.uid, c.incarnation());
         if (c.zone() == ZoneType.GRAVEYARD && from.isOnField() && resolving != null)          // Malice Doll of Demise
@@ -4250,6 +4315,7 @@ public final class DuelEngine {
     private final Map<Integer, Object[]> arrivedFrom = new HashMap<>(); // monstre du Terrain → {zone d'où il vient, incarnation}
     private final Map<Integer, Object[]> effectSummoners = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a Invoqué}
     private final Map<Integer, Integer> leftByEffect = new HashMap<>();   // sorti d'une Zone Monstre par un effet : uid → incarnation
+    private final Map<Integer, int[]> monsterBanishers = new HashMap<>(); // uid banni → {incarnation, contrôleur de l'effet de monstre}
     private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
@@ -5990,6 +6056,7 @@ public final class DuelEngine {
                     && !(source.data.isMonster() && source.data.monster().hasLevel() && effectiveLevel(source) <= 6
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_LEVEL_6_OR_LOWER_MONSTERS))
                     && !(source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_MONSTERS))
+                    && !(source.data.isMonster() && c.controller() != controller && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_MONSTERS))
                     && !(source.data.isTrap() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_TRAPS))
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT)
                     && (source.data.isMonster() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS)));
@@ -7318,6 +7385,11 @@ public final class DuelEngine {
             negatedLinks.add(link.number());
             events.add(new DuelEvent.ActivationNegated(link.number(), link.source().uid, resolving == null ? -1 : resolving.controller()));
             return true;
+        }
+
+        @Override public int banishedByMonsterEffectOf(CardInstance c) {
+            int[] v = monsterBanishers.get(c.uid);
+            return v != null && c.zone() == ZoneType.BANISHED && v[0] == c.incarnation() ? v[1] : -1;
         }
 
         @Override public boolean activatedFromHand(ChainLink link) { return handLinks.contains(link.number()); }
