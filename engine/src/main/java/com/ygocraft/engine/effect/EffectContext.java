@@ -157,6 +157,8 @@ public interface EffectContext {
     List<CardInstance> fusionMaterialsOf(CardInstance fusion);
     /** Prend le contrôle de {@code monster} tant que la carte source est sur le Terrain. */
     boolean takeControlWhileOnField(CardInstance monster);
+    /** Contrôle tant que {@code card} (une Carte d'Équipement qui n'est pas la source) reste sur le Terrain (Zekt Conversion). */
+    boolean takeControlBoundTo(CardInstance monster, CardInstance card);
 
     /** Rend tout de suite le monstre pris par {@code card} avec {@link #takeControlWhileOnField} (Mark of the Rose). */
     void releaseControlOf(CardInstance card);
@@ -435,6 +437,8 @@ public interface EffectContext {
     boolean detachMaterials(CardInstance xyz, int count);
     /** Détache ce Matériel précis (carte en {@code OVERLAY}) : il va au Cimetière de son propriétaire. */
     void detachMaterial(CardInstance unit);
+    /** Déplace un Matériel Xyz sous un autre monstre Xyz (Overlay Eater). */
+    boolean attachMaterial(CardInstance xyz, CardInstance unit);
 
     /**
      * Cette carte reste sur le Terrain après sa résolution (Magie Normale « reste pendant N tours », ex. Swords of
@@ -964,6 +968,8 @@ public interface EffectContext {
 
     /** Cette carte a quitté le Terrain encore équipée à son monstre (pas envoyée par la règle après le départ du monstre) (Elma). */
     boolean leftTheFieldEquipped(CardInstance c);
+    /** Uid du monstre qu'équipait cette carte quand elle a quitté le Terrain, -1 si elle n'équipait rien. */
+    int equipHolderWhenItLeftTheField(CardInstance c);
 
     /** Nombre de Cartes Équipement attachées à ce monstre quand il a quitté le Terrain (Vylon Vanguard). */
     int equipsWhenItLeftTheField(CardInstance c);

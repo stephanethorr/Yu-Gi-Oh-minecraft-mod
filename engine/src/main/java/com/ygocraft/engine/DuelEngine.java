@@ -1642,6 +1642,9 @@ public final class DuelEngine {
         if (e.type() == EffectType.CARD_ACTIVATION && (c.data.isSpell() || c.data.isTrap())              // Medium of the Ice Barrier
                 && spellTrapActivationTurn[player] == state.turnNumber()
                 && restricted(c, EffectParts.RestrictionKind.ONE_SPELL_TRAP_ACTIVATION_PER_TURN)) return false;
+        if (!state.chain().isEmpty() && state.chain().top().controller() != player
+                && state.chain().top().effect().type() != EffectType.CARD_ACTIVATION
+                && restricted(state.chain().top().source(), EffectParts.RestrictionKind.OPPONENT_CANNOT_RESPOND_TO_EFFECTS)) return false;   // Zektarrow
         // effet d'une carte annulée (sous Skill Drain, un monstre peut quand même activer son effet : annulé à la résolution)
         if (e.type() != EffectType.CARD_ACTIVATION && effectsNegatedBesidesSkillDrain(c)) return false;   // Skill Drain seul : encore activable
         if (e.oncePerTurn() && softOptUsed.contains(c.uid + ":" + e.key())) return false;
@@ -2065,6 +2068,7 @@ public final class DuelEngine {
     private final Map<CardInstance, Integer> leftFieldEquipped = new java.util.IdentityHashMap<>();
     private final Map<CardInstance, Integer> leftFieldEquips = new java.util.IdentityHashMap<>();     // monstre → nombre d'Équipements
     /** Équipement envoyé par la règle après le départ de son monstre (EDOPro : REASON_LOST_TARGET, plus de cible) (Elma). */
+    private final Map<CardInstance, Integer> leftFieldHolder = new java.util.IdentityHashMap<>();   // Équipement parti → uid du porteur
     private final Set<CardInstance> leftFieldLostTarget = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
     private boolean lostTargetRule;
     private final Map<CardInstance, Integer> leftFieldController = new java.util.IdentityHashMap<>();  // Ojama Trio
@@ -4745,6 +4749,7 @@ public final class DuelEngine {
         if (leftFieldEquipped.containsKey(c)) leftFieldEquipped.put(moved, leftFieldEquipped.get(c));
         if (leftFieldLostTarget.contains(c)) leftFieldLostTarget.add(moved);
         if (leftFieldEquips.containsKey(c)) leftFieldEquips.put(moved, leftFieldEquips.get(c));
+        if (leftFieldHolder.containsKey(c)) leftFieldHolder.put(moved, leftFieldHolder.get(c));
         if (leftFieldController.containsKey(c)) leftFieldController.put(moved, leftFieldController.get(c));
         if (leftFieldRace.containsKey(c)) leftFieldRace.put(moved, leftFieldRace.get(c));
     }
@@ -4758,6 +4763,8 @@ public final class DuelEngine {
             leftFieldEquips.put(c, (int) java.util.stream.IntStream.range(0, 2).mapToObj(state::player).flatMap(p -> p.spellTraps().stream())
                     .filter(e -> Integer.valueOf(c.uid).equals(e.equippedToUid())).count());
         }
+        if (equipBonus.containsKey(c.uid)) leftFieldHolder.put(c, equipBonus.get(c.uid)[0]);
+        else leftFieldHolder.remove(c);
         if (equipBonus.containsKey(c.uid)) leftFieldEquipped.put(c, c.controller());
         else leftFieldEquipped.remove(c);
         if (lostTargetRule) leftFieldLostTarget.add(c);
@@ -5454,13 +5461,27 @@ public final class DuelEngine {
     }
 
     private int unswappedOriginalStat(CardInstance c, boolean atk) {
-        if (!c.originalReplaced(atk) && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp())
-            for (EffectDefinition e : effectsOf(c)) {
-                if (e.scalingAura() == null || !e.scalingAura().original()) continue;
-                var fn = atk ? e.scalingAura().atk() : e.scalingAura().def();
-                if (fn != null && !effectsNegated(c)) return Math.max(0, fn.applyAsInt(new Ctx(c, c.controller(), List.of())));
+        if (!c.originalReplaced(atk) && c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()) {
+            Integer own = originalFrom(c, c, atk);
+            if (own != null) return own;
+            for (Map.Entry<Integer, int[]> en : equipBonus.entrySet()) {      // Inzektor Giga-Mantis : posée par l'Équipement
+                CardInstance eq = en.getValue()[0] == c.uid ? state.card(en.getKey()) : null;
+                Integer given = eq != null && eq.zone().isOnField() && eq.isFaceUp() ? originalFrom(eq, c, atk) : null;
+                if (given != null) return given;
             }
+        }
         return atk ? c.originalAtk() : c.originalDef();
+    }
+
+    /** ATK/DEF d'origine que la règle continue de {@code src} donne à {@code c}, sinon null. */
+    private Integer originalFrom(CardInstance src, CardInstance c, boolean atk) {
+        for (EffectDefinition e : effectsOf(src)) {
+            if (e.scalingAura() == null || !e.scalingAura().original()) continue;
+            var fn = atk ? e.scalingAura().atk() : e.scalingAura().def();
+            Ctx ctx = new Ctx(src, src.controller(), List.of());
+            if (fn != null && e.scalingAura().affected().test(ctx, c) && !effectsNegated(src)) return Math.max(0, fn.applyAsInt(ctx));
+        }
+        return null;
     }
 
     private FinalStat finalStat(CardInstance c, boolean atk) {
@@ -5872,7 +5893,7 @@ public final class DuelEngine {
                 Ctx actx = new Ctx(src, src.controller(), List.of());
                 if (e.aura() != null && e.aura().affected().test(actx, target))
                     part += atk ? e.aura().atk() : e.aura().def();
-                if (e.scalingAura() != null && e.scalingAura().affected().test(actx, target))
+                if (e.scalingAura() != null && !e.scalingAura().original() && e.scalingAura().affected().test(actx, target))
                     part += atk ? e.scalingAura().atk().applyAsInt(actx) : e.scalingAura().def().applyAsInt(actx);
             }
             // protection lue seulement si l'aura touche la cible : elle est coûteuse (Pole Position compare toutes les ATK)
@@ -6576,6 +6597,13 @@ public final class DuelEngine {
             return true;
         }
 
+        @Override public boolean takeControlBoundTo(CardInstance monster, CardInstance card) {
+            int was = monster.controller();
+            if (was == controller || !card.zone().isOnField() || !takeControl(monster, null)) return false;
+            controlLinks.put(card.uid, new Object[]{monster, monster.incarnation(), was});
+            return true;
+        }
+
         @Override public void releaseControlOf(CardInstance card) { releaseControl(card.uid); }
 
         @Override public boolean equipSwitchingControl(CardInstance card, CardInstance monster) {
@@ -6906,6 +6934,8 @@ public final class DuelEngine {
 
         @Override public int equipControllerWhenItLeftTheField(CardInstance c) { return leftFieldEquipped.getOrDefault(c, -1); }
         @Override public int equipsWhenItLeftTheField(CardInstance c) { return leftFieldEquips.getOrDefault(c, 0); }
+        @Override public int equipHolderWhenItLeftTheField(CardInstance c) { return leftFieldHolder.getOrDefault(c, -1); }
+
         @Override public boolean leftTheFieldEquipped(CardInstance c) { return leftFieldEquipped.containsKey(c) && !leftFieldLostTarget.contains(c); }
         @Override public int controllerWhenItLeftTheField(CardInstance c) { return leftFieldController.getOrDefault(c, c.owner); }
 
@@ -8369,6 +8399,13 @@ public final class DuelEngine {
 
         @Override public void detachMaterial(CardInstance unit) {
             if (unit.zone() == ZoneType.OVERLAY) moveCard(unit, ZoneType.GRAVEYARD, -1);
+        }
+        @Override public boolean attachMaterial(CardInstance xyz, CardInstance unit) {
+            if (xyz.zone() != ZoneType.MONSTER_ZONE || unit.zone() != ZoneType.OVERLAY || xyz.overlayUnits().contains(unit)) return false;
+            silentMutation = true;
+            state.moveCard(unit, ZoneType.OVERLAY, xyz.controller(), xyz.uid);
+            events.add(new DuelEvent.CardMoved(unit.uid, ZoneType.OVERLAY, ZoneType.OVERLAY));
+            return true;
         }
         @Override public boolean detachMaterials(CardInstance xyz, int count) {
             List<CardInstance> units = xyz.overlayUnits();
