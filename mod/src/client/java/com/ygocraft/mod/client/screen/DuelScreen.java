@@ -370,6 +370,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.ATTACKS_IN_DEFENSE -> "\u2694";
             case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
+            case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
             case "shown_type" -> "Type";
             case "shown_attribute" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();
@@ -1432,6 +1433,9 @@ public final class DuelScreen extends Screen {
                     || c.controller() == duel.bottomPlayer() && (c.zone() == ZoneType.MONSTER_ZONE && (c.faceUp() || contact)
                     || contact && c.zone() == ZoneType.SPELL_TRAP_ZONE && c.faceUp() && info(c.cardId()) != null && info(c.cardId()).isMonster()))
                 mine.add(c.uid());                                          // une Union équipée compte (W-Wing Catapult)
+        if ("synchro".equals(info.subtype()))                               // Synchro Material
+            for (CardView c : v.cards())
+                if (v.markersOf(c.uid()).stream().anyMatch(m -> m.key().equals(DuelView.Marker.BORROWED_MATERIAL))) mine.add(c.uid());
         if ("synchro".equals(info.subtype()) && v.cards().stream().anyMatch(c -> mine.contains(c.uid())
                 && ClientCardData.handSynchroPartner(c.cardId())))           // Eccentric Boy : l'autre Matériel vient de la main
             for (CardView c : v.cards()) {

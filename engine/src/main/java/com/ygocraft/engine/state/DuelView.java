@@ -59,6 +59,8 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         public static final String WIN_AT_END_OF = "win_at_end_of";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */
         public static final String BORROWED_TRIBUTE = "borrowed_tribute";
+        /** Synchro Material : ce monstre adverse peut servir de Matériel Synchro ce tour. */
+        public static final String BORROWED_MATERIAL = "borrowed_material";
     }
 
     /** Marqueurs d'une carte (vide si aucun). */

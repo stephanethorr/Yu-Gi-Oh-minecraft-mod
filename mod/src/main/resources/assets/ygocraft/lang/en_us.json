@@ -1267,5 +1267,15 @@
   "ygocraft.option.opponent": "Opponent",
   "ygocraft.select.player": "Choose a player",
   "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
-  "ygocraft.ui.action.activate.rise": "Beast ATK"
+  "ygocraft.ui.action.activate.rise": "Beast ATK",
+  "ygocraft.ui.marker.borrowed_material": "Can be used as your opponent's Synchro Material this turn",
+  "ygocraft.select.bushido": "Choose a card to remove 1 Bushido Counter from",
+  "ygocraft.ui.action.activate.monsters": "Destroy monsters",
+  "ygocraft.ui.action.activate.faceup": "Destroy face-up",
+  "ygocraft.ui.action.activate.set": "Destroy Set",
+  "ygocraft.ui.action.activate.gardna": "Change position",
+  "ygocraft.ui.action.activate.formula": "Synchro Summon",
+  "ygocraft.ui.action.activate.enishi": "Return monster",
+  "ygocraft.ui.action.activate.daredevil": "Move counter",
+  "ygocraft.ui.action.activate.grave_guard": "Protect Dragon"
 }
