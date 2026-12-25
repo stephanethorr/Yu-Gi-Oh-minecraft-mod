@@ -1190,7 +1190,7 @@ public final class EffectParts {
      * n'est pas null, il peut être Invoqué Spécialement depuis la main en sacrifiant des monstres que vous contrôlez qui
      * le satisfont (ex. Gate Guardian) — {@code ctx.source()} = le monstre à Invoquer.
      */
-    /** Procédure « sans matériel » : la condition seule. L'écran ne demande alors aucun monstre (marqueur {@code NO_MATERIAL}). */
+    /** Procédure « sans matériel » : la condition seule. L'écran ne demande alors aucun monstre (marqueur {@code PROCEDURE} à {@code PICK_NOTHING}). */
     public record NoMaterials(Condition when) implements java.util.function.BiPredicate<EffectContext, List<CardInstance>> {
         @Override public boolean test(EffectContext ctx, List<CardInstance> mats) { return mats.isEmpty() && when.test(ctx); }
     }

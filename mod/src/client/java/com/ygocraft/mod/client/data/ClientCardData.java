@@ -94,19 +94,7 @@ public final class ClientCardData {
         return englishText(id).contains("by sending the above cards from either field");
     }
 
-    /** … et qui s'Invoque Spécialement depuis la main en sacrifiant des monstres (Gate Guardian, Larvae Moth…). */
-    public static synchronized boolean tributeProcedure(long id) {
-        String en = englishText(id);                       // Toon Mermaid : « Special Summoned (from your hand) », sans Sacrifice
-        // Fushioh Richie (« … from your hand or your Deck by Tributing 1 "Great Dezard" ») : Invoqué par l'effet de Dezard
-        return cannotNormalSummon(id) && (en.contains("by Tributing") || en.contains("Special Summoned (from your hand)"))
-                && !en.contains("your Deck by Tributing") || banishingProcedure(id);
-    }
 
-    /** Lava Golem : Invoqué depuis la main sur le Terrain adverse en Sacrifiant des monstres de l'adversaire. */
-    public static synchronized boolean opponentFieldProcedure(long id) {
-        return englishText(id).contains("to your opponent's field by Tributing")
-                || englishText(id).contains("to Special Summon this card to your opponent's side of the field");               // Alien Skull
-    }
 
     /** Moisture Creature : peut être Invoqué par Sacrifice avec 3 monstres au lieu de 2 (le serveur le revérifie). */
     public static synchronized boolean mayTributeThree(long id) {
@@ -157,56 +145,15 @@ public final class ClientCardData {
         return englishText(id).contains("Normal Summon/Set this card without Tributing");
     }
 
-    /** … ou en bannissant des cartes de son Cimetière (esprits de LON, Dark Necrofear) : le serveur demande lesquelles. */
-    public static synchronized boolean banishingProcedure(long id) {
-        String en = englishText(id);
-        return cannotNormalSummon(id) && (en.contains("(from your hand) by banishing") || en.contains("Special Summoned by removing from play")
-                || en.contains("Special Summoned except by removing from play")                       // Yamato-no-Kami
-                || en.contains("(from your hand) by sending") || en.contains("Special Summoned except by sending")   // Uria, Neo Bubbleman
-                || en.contains("in face-up Attack Position, by sending"));                             // Card Breaker
-    }
 
-    /** « Remove 2 A-Counters from anywhere on the field … » (Alien Overlord) : les monstres se choisissent des deux côtés. */
-    public static synchronized boolean removesACounters(long id) {
-        return englishText(id).contains("remove 2 A-Counters from anywhere on the field to Special Summon");
-    }
 
-    /** Reptilianne Vaskii : la procédure de la main Sacrifie des monstres des deux Terrains. */
-    public static synchronized boolean tributesEitherField(long id) {
-        return englishText(id).contains("face-up monsters with 0 ATK from anywhere on the field");
-    }
 
-    /** « You can Special Summon this card (from your hand) » sans être « Cannot be Normal Summoned » (The Fiend Megacyber). */
-    public static synchronized boolean selfSpecialFromHand(long id) {
-        String en = englishText(id);
-        return !cannotNormalSummon(id) && (en.contains("Special Summon this card (from your hand)")
-                || graveProcedure(id)
-                || en.contains("to Special Summon this card when")                    // Andro Sphinx, Sphinx Teleia
-                || en.contains("Special Summon this card from your hand by removing from play")   // Izanagi
-                || en.contains("Special Summon this card from your hand by returning")            // Mist Condor
-                || en.contains("Normal Summoned a monster this turn, you can Special Summon this card")   // Turbo Booster
-                || opponentFieldProcedure(id)
-                || possessed(id)                                                      // Familiar-Possessed : le serveur demande les matériels
-                || en.contains("to Special Summon this card from your hand.") && (en.contains("\"Eva Token\"") || removesACounters(id))
-                || en.contains("Special Summon it (from your hand)"));                // Guardian Grarl
-    }
 
-    /** Endymion : la procédure de la main vaut aussi depuis le Cimetière. */
-    public static synchronized boolean graveProcedure(long id) {
-        String en = englishText(id);
-        return en.contains("You can Special Summon this card (from your hand or GY) by removing")
-                || en.contains("then Special Summon this card (from your hand or GY)");             // Machina Fortress
-    }
 
-    /** Ice Master : « (from your hand) by Tributing » dont le joueur choisit les Sacrifices. */
-    public static synchronized boolean picksTributes(long id) { return englishText(id).contains("by Tributing 2 WATER monsters")
-            || englishText(id).contains("from your hand by returning 1 face-up"); }                    // Mist Condor
 
     /** Toy Magician : peut être Posé depuis la main comme une Magie. */
     public static synchronized boolean settableAsSpell(long id) { return englishText(id).contains("to your Spell & Trap Zone as a Spell"); }
 
-    /** Familiar-Possessed : s'Invoque depuis la main ou le Deck. */
-    private static boolean possessed(long id) { return englishText(id).contains("Special Summon this card (from your hand or Deck)"); }
 
     /** Matériel d'un monstre Invoqué depuis le Deck : Charmers (Familiar-Possessed), Red-Eyes / Zoa (formes métal) ; le serveur revérifie. */
     public static synchronized boolean charmer(long id) {

@@ -57,8 +57,10 @@ public record DuelView(int viewer, int turnNumber, int turnPlayer, String phase,
         /** Monstre Xyz : nombre de Matériels attachés (ci-dessus) ; Gemini : voir ci-dessous. */
         public static final String GEMINI_ACTIVE = "gemini_active";
         public static final String NO_TRIBUTE = "no_tribute";
-        /** Main du joueur : sa procédure d'Invocation Spéciale ne prend aucun matériel (Dark Armed Dragon). */
-        public static final String NO_MATERIAL = "no_material";
+        /** Main (ou Cimetière) du joueur : la carte a une procédure d'Invocation Spéciale ; {@code value} = {@code PICK_…}. */
+        public static final String PROCEDURE = "procedure";
+        /** Monstres à désigner : aucun, les vôtres, ceux de l'adversaire (Lava Golem), ou les deux. */
+        public static final int PICK_NOTHING = 0, PICK_OWN = 1, PICK_THEIRS = 2, PICK_BOTH = 3;
         /** Final Countdown (carte face recto, au Cimetière en général) : son joueur gagne à la fin du tour {@code value}. */
         public static final String WIN_AT_END_OF = "win_at_end_of";
         /** Soul Exchange : l'adversaire de son contrôleur doit Sacrifier ce monstre s'il Sacrifie ce tour. */

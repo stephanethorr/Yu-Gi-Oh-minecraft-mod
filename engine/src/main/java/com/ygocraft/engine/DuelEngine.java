@@ -867,6 +867,23 @@ public final class DuelEngine {
      * conformes à {@link com.ygocraft.engine.summon.MaterialRules}. Synchro et Lien : matériels au Cimetière ;
      * Xyz : ils deviennent des unités de matériel. Zone : Master Rule 5 en comptant les zones libérées par les matériels.
      */
+    /**
+     * Ce que l'écran doit faire pour la procédure d'Invocation de cette carte (il ne le devine plus d'après le texte) :
+     * le bouton existe si le marqueur existe, et les monstres à désigner dépendent de sa valeur.
+     */
+    private void procedureMarker(List<DuelView.Marker> out, CardInstance c, int player) {
+        EffectParts.SummonProcedure proc = summonProcedureOf(c.data);
+        if (proc == null || proc.materials() == null || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ONLY_FROM_DECK)) return;
+        int pick = proc.banishCount() > 0 || proc.materials() instanceof EffectParts.NoMaterials          // le moteur demande, ou rien
+                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_DECK)
+                || proc.materials().test(new Ctx(c, player, List.of()), List.of()) ? DuelView.Marker.PICK_NOTHING
+                : proc.toOpponentField() ? DuelView.Marker.PICK_THEIRS
+                : hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_REMOVES_2_A_COUNTERS)
+                || hasOwnRule(c, EffectParts.RestrictionKind.PROCEDURE_TRIBUTES_EITHER_FIELD) ? DuelView.Marker.PICK_BOTH
+                : DuelView.Marker.PICK_OWN;
+        out.add(new DuelView.Marker(c.uid, DuelView.Marker.PROCEDURE, pick));
+    }
+
     private String procedureSummon(int player, int extraUid, List<Integer> materialUids, int wantedZone) {
         String err = requireOpenMainPhase(player);
         if (err != null) return err;
@@ -5940,9 +5957,11 @@ public final class DuelEngine {
             if (ownRuleAllows(h, EffectParts.RestrictionKind.MAY_NORMAL_SUMMON_WITHOUT_TRIBUTES_IF, h)
                     || ownRuleAllows(h, EffectParts.RestrictionKind.MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF, h)
                     || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveWaiver(h) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
-        if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())
-            if (scripts.effectsOf(h.data.id()).stream().anyMatch(e -> e.summonProcedure() != null && e.summonProcedure().materials() instanceof EffectParts.NoMaterials))
-                out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_MATERIAL, 1));
+        if (viewer != DuelView.SPECTATOR) {
+            for (CardInstance h : state.player(viewer).hand()) procedureMarker(out, h, viewer);
+            for (CardInstance g : state.player(viewer).graveyard())                                        // Endymion, Machina Fortress
+                if (hasOwnRule(g, EffectParts.RestrictionKind.PROCEDURE_ALSO_FROM_GRAVEYARD)) procedureMarker(out, g, viewer);
+        }
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;
