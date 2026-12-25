@@ -1267,5 +1267,7 @@
   "ygocraft.option.opponent": "Opponent",
   "ygocraft.select.player": "Choose a player",
   "ygocraft.select.reveal_to_negate": "You may reveal 1 monster to negate the effect",
-  "ygocraft.ui.action.activate.rise": "Beast ATK"
+  "ygocraft.ui.action.activate.rise": "Beast ATK",
+  "ygocraft.select.count": "How many?",
+  "ygocraft.select.discard_to_negate": "Discard 1 card to negate the effect (or none)"
 }

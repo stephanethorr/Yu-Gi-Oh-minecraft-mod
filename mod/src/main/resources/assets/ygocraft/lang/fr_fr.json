@@ -1267,5 +1267,7 @@
   "ygocraft.option.opponent": "Adversaire",
   "ygocraft.select.player": "Choisissez un joueur",
   "ygocraft.select.reveal_to_negate": "Vous pouvez montrer 1 monstre pour annuler l'effet",
-  "ygocraft.ui.action.activate.rise": "ATK Bête"
+  "ygocraft.ui.action.activate.rise": "ATK Bête",
+  "ygocraft.select.count": "Combien ?",
+  "ygocraft.select.discard_to_negate": "Défaussez 1 carte pour annuler l'effet (ou aucune)"
 }

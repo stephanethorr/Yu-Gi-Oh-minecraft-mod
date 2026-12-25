@@ -34,7 +34,7 @@ import java.util.stream.Stream;
 import static com.ygocraft.engine.effect.EffectType.*;
 
 /** Duelist Revolution, lot E : Jurrac, Scrap, Draco-Equiste, Shooting Star / Red Nova Dragon. */
-final class DrevScriptsE {
+public final class DrevScriptsE {
     private DrevScriptsE() {}
 
     private static final CardData SPINOS_TOKEN = CardData.monster(44689689L, "Spinos Token", new MonsterData(MonsterFrame.NORMAL, Set.of(),
@@ -106,7 +106,7 @@ final class DrevScriptsE {
         return ok ? c : null;
     }
 
-    private static void scrapDestroy(EffectContext ctx, List<CardInstance> cards) {
+    public static void scrapDestroy(EffectContext ctx, List<CardInstance> cards) {
         cards.forEach(c -> ctx.setCardCounter(c, SCRAPPED, 1));
         ctx.destroyAll(cards);
         cards.stream().filter(c -> c.zone().isOnField()).forEach(c -> ctx.setCardCounter(c, SCRAPPED, 0));
@@ -398,7 +398,7 @@ final class DrevScriptsE {
     }
 
     /** « Face-up Defense Position … targeted for an attack: destroy this card at the end of the Battle Phase. » */
-    private static EffectDefinition.Builder brittle() {
+    public static EffectDefinition.Builder brittle() {
         return on("brittle", CONTINUOUS).onEvent((ctx, e) -> {
             CardInstance s = ctx.source();
             if (!(e instanceof DuelEvent.AttackDeclared a) || a.targetUid() != s.uid || s.position() != BattlePosition.FACE_UP_DEFENSE) return;
@@ -407,7 +407,7 @@ final class DrevScriptsE {
         });
     }
 
-    private static EffectDefinition.Builder recover(String except) {
+    public static EffectDefinition.Builder recover(String except) {
         return on("recover", TRIGGER).optional().allowedInDamageStep()
                 .when(DrevScriptsE::scrappedToGrave)
                 .target(Targeting.exactly(1, (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && scrap(c)
