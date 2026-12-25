@@ -1,5 +1,6 @@
 package com.ygocraft.cards.special;
 
+import com.ygocraft.engine.effect.EffectParts;
 import com.ygocraft.engine.card.Attribute;
 import com.ygocraft.engine.effect.CardScriptRegistry;
 import com.ygocraft.engine.effect.EffectContext;
@@ -120,8 +121,7 @@ final class SpecialScriptsLot08 {
         // déclarée : envoyez 1 monstre (main ou Deck) au Cimetière. +1000 ATK par Monstre Normal du Cimetière. Quitte le
         // Terrain : banni. 5 cartes « Forbidden One » différentes envoyées par cet effet : victoire.
         r.register(new SimpleScript(13893596L, List.of(
-                EffectDefinition.builder("summon", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty()
-                        && me(ctx).graveyard().stream().anyMatch(c -> c.data.isMonster())).build(),
+                EffectDefinition.builder("summon", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> me(ctx).graveyard().stream().anyMatch(c -> c.data.isMonster()))).build(),
                 rule("shuffle", RestrictionKind.PROCEDURE_SHUFFLES_GRAVEYARD_MONSTERS),
                 rule("only", RestrictionKind.SPECIAL_SUMMONED_ONLY_PROPERLY),
                 rule("banished", RestrictionKind.BANISHED_WHEN_IT_LEAVES),

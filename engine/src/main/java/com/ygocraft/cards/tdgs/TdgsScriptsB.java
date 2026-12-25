@@ -107,7 +107,7 @@ final class TdgsScriptsB {
 
         // Izanagi — Invocation en bannissant 1 Spirit de la main ; vos Spirit n'ont pas à retourner dans la main.
         add(r, 6544078L,
-                on("banish", CONTINUOUS).banishingProcedure(1, (ctx, c) -> spirit(c)),
+                on("banish", CONTINUOUS).banishingProcedure(1, (ctx, c) -> spirit(c)).alsoNormalSummonable(),
                 rule("hand", RestrictionKind.PROCEDURE_BANISHES_FROM_HAND, (ctx, c) -> c == ctx.source()),
                 rule("stay", RestrictionKind.SPIRITS_STAY, (ctx, c) -> c.controller() == ctx.controller()));
 

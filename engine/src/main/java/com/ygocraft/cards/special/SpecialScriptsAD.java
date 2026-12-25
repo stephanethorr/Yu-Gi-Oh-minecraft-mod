@@ -94,7 +94,7 @@ final class SpecialScriptsAD {
         // Spell Striker — Invocation en bannissant 1 Magie de votre Cimetière ; attaque directe ; vous ne subissez pas ses combats.
         r.register(SimpleScript.of(93187568L,
                 EffectDefinition.builder("procedure", CONTINUOUS).banishingProcedure(1,
-                        (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isSpell()).build(),
+                        (ctx, c) -> c.zone() == ZoneType.GRAVEYARD && c.owner == ctx.controller() && c.data.isSpell()).alsoNormalSummonable().build(),
                 rule("any_card", RestrictionKind.PROCEDURE_BANISHES_ANY_CARD, (ctx, c) -> false),
                 rule("direct", RestrictionKind.CAN_ATTACK_DIRECTLY, Filters.self()),
                 rule("guard", RestrictionKind.NO_BATTLE_DAMAGE_IN_ITS_BATTLES, Filters.self())));

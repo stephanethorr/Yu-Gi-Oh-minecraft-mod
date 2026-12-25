@@ -65,8 +65,7 @@ final class AnprScriptsG {
 
         // Kasha — Invoqué par 2 Zombies ; mélange tous les autres monstres ; +1000 ATK par Zombie face recto parti.
         r.register(SimpleScript.of(52512994L,
-                EffectDefinition.builder("sealed", CONTINUOUS).summonProcedure((ctx, mats) -> mats.isEmpty()
-                        && ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && ctx.race(m) == MonsterRace.ZOMBIE).count() >= 2).build(),
+                EffectDefinition.builder("sealed", CONTINUOUS).summonProcedure(new EffectParts.NoMaterials(ctx -> ctx.state().player(ctx.controller()).monsters().stream().filter(m -> m.isFaceUp() && ctx.race(m) == MonsterRace.ZOMBIE).count() >= 2)).build(),
                 EffectDefinition.builder("sweep", TRIGGER)
                         .when((ctx, e) -> e instanceof DuelEvent.Summoned s && s.uid() == ctx.source().uid && s.type().isSpecial())
                         .resolve(ctx -> {

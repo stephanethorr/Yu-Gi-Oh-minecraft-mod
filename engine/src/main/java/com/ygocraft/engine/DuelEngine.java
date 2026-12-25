@@ -5941,8 +5941,15 @@ public final class DuelEngine {
                     || ownRuleAllows(h, EffectParts.RestrictionKind.MAY_SUMMON_OR_SET_WITHOUT_TRIBUTES_IF, h)
                     || SummonRules.tributesRequired(effectiveLevel(h)) > 0 && graveWaiver(h) != null) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_TRIBUTE, 1));
         if (viewer != DuelView.SPECTATOR) for (CardInstance h : state.player(viewer).hand())
-            if (scripts.effectsOf(h.data.id()).stream().anyMatch(e -> e.summonProcedure() != null && e.summonProcedure().materials() instanceof EffectParts.NoMaterials))
-                out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_MATERIAL, 1));
+        {
+                EffectParts.SummonProcedure p = summonProcedureOf(h.data);
+                if (p == null) continue;
+                boolean none = p.materials() instanceof EffectParts.NoMaterials;
+                if (none) out.add(new DuelView.Marker(h.uid, DuelView.Marker.NO_MATERIAL, 1));
+                out.add(new DuelView.Marker(h.uid, DuelView.Marker.HAND_PROCEDURE, (p.alsoNormalSummonable() ? 0 : DuelView.Marker.NOMI)
+                        + (p.materials() == null ? 0 : DuelView.Marker.FROM_HAND)
+                        + (none || p.banishCount() > 0 && !p.selectsMaterials() ? DuelView.Marker.ASKS_NOTHING : 0)));
+            }
         int turn = state.turnNumber();
         for (CardInstance c : state.allCards()) {
             if (!c.zone().isOnField() || !c.isFaceUp()) continue;

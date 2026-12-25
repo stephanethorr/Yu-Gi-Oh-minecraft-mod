@@ -347,7 +347,7 @@ public final class DuelScreen extends Screen {
         DuelView v = duel.view();
         if (v == null) return;
         int y = r.y() + 1;
-        for (DuelView.Marker m : v.markersOf(c.uid())) {
+        for (DuelView.Marker m : shownMarkers(v, c.uid())) {
             String s = shortMarker(m);
             float scale = Math.min(1f, (r.w() - 4) / (float) (font.width(s) + 6));
             int w = Math.round((font.width(s) + 6) * scale), h = Math.round(11 * scale);
@@ -361,6 +361,17 @@ public final class DuelScreen extends Screen {
             g.pose().popMatrix();
             y += h + 1;
         }
+    }
+
+    /** Marqueurs affichés (celui de la procédure d'Invocation ne sert qu'aux boutons). */
+    private static List<DuelView.Marker> shownMarkers(DuelView v, int uid) {
+        return v.markersOf(uid).stream().filter(m -> !m.key().equals(DuelView.Marker.HAND_PROCEDURE)).toList();
+    }
+
+    /** Procédure d'Invocation d'une carte de la main dite par le serveur ({@code HAND_PROCEDURE}), ou null. */
+    private static Integer handProcedure(DuelView v, int uid) {
+        return v.markersOf(uid).stream().filter(m -> m.key().equals(DuelView.Marker.HAND_PROCEDURE)).map(DuelView.Marker::value)
+                .findFirst().orElse(null);
     }
 
     private static String shortMarker(DuelView.Marker m) {
@@ -400,7 +411,7 @@ public final class DuelScreen extends Screen {
     private List<Component> markerLines(int uid) {
         DuelView v = duel.view();
         if (v == null) return List.of();
-        return v.markersOf(uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
+        return shownMarkers(v, uid).stream().map(m -> (Component) Component.translatable("ygocraft.ui.marker." + m.key(), markerValue(m))).toList();
     }
 
     /** Valeur affichée : le nom du Type déclaré (The Regulation of Tribe…), sinon le nombre. */
@@ -417,7 +428,7 @@ public final class DuelScreen extends Screen {
     /** Pour les tests : marqueurs affichés sur une carte. */
     public List<String> testMarkers(int uid) {
         DuelView v = duel.view();
-        return v == null ? List.of() : v.markersOf(uid).stream().map(DuelScreen::shortMarker).toList();
+        return v == null ? List.of() : shownMarkers(v, uid).stream().map(DuelScreen::shortMarker).toList();
     }
     private void drawPiles(GuiGraphicsExtractor g, DuelView v, int me, int opp) {
         for (int p : new int[]{me, opp}) {
@@ -1054,9 +1065,10 @@ public final class DuelScreen extends Screen {
         }
         if (myOpenTurn && info != null) {
             boolean main = phase.startsWith("MAIN");
-            boolean nomi = ClientCardData.cannotNormalSummon(c.cardId());
-            if (c.zone() == ZoneType.HAND && main && info.isMonster()
-                    && ((nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
+            Integer procedure = handProcedure(v, c.uid());                  // le serveur dit ; sinon, d'après le texte
+            boolean nomi = procedure != null ? (procedure & DuelView.Marker.NOMI) != 0 : ClientCardData.cannotNormalSummon(c.cardId());
+            if (c.zone() == ZoneType.HAND && main && info.isMonster() && (procedure != null ? (procedure & DuelView.Marker.FROM_HAND) != 0
+                    : (nomi && ClientCardData.tributeProcedure(c.cardId())) || ClientCardData.selfSpecialFromHand(c.cardId())))
                 acts.add(action("ygocraft.ui.action.special_summon", () -> beginHandProcedure(c.uid(), v, me)));
             if (c.zone() == ZoneType.HAND && main && info.isMonster() && !info.needsSpecialProcedure() && !nomi) {
                 int tributes = tributesFor(c, info);
@@ -1524,8 +1536,10 @@ public final class DuelScreen extends Screen {
                     || ClientCardData.tributesEitherField(card.cardId())))) mine.add(c.uid());
         // sans Sacrifice (Toon Mermaid sans monstre, The Fiend Megacyber, bannissement du Cimetière) : demande directe, le
         // serveur vérifie la procédure et demande lui-même les cartes à bannir
-        if (mine.isEmpty() || v.markersOf(handUid).stream().anyMatch(m -> m.key().equals(DuelView.Marker.NO_MATERIAL))
-                || (card != null && (ClientCardData.banishingProcedure(card.cardId()) || !theirs && ClientCardData.selfSpecialFromHand(card.cardId()) && !ClientCardData.picksTributes(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
+        Integer procedure = handProcedure(v, handUid);
+        if (mine.isEmpty() || (procedure != null ? (procedure & DuelView.Marker.ASKS_NOTHING) != 0
+                : card != null && (ClientCardData.banishingProcedure(card.cardId())
+                        || !theirs && ClientCardData.selfSpecialFromHand(card.cardId()) && !ClientCardData.picksTributes(card.cardId())))) { send(new Action.ProcedureSummon(handUid, List.of(), Action.ANY_ZONE)); return; }
         beginPick(mine, 0, Math.min(5, mine.size()), chosen -> send(new Action.ProcedureSummon(handUid, chosen, Action.ANY_ZONE)),
                 Mode.MATERIALS);
     }

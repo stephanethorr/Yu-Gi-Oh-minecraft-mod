@@ -468,7 +468,7 @@ final class DrevScriptsH {
 
     private static CardInstance defender(EffectContext ctx) {
         CardInstance a = ctx.attacker(), t = ctx.attackTarget();
-        return a != null && t != null && t.controller() == ctx.controller() && !t.position().isAttack() && t.isFaceUp() ? t : null;
+        return a != null && t != null && t.zone() == ZoneType.MONSTER_ZONE && t.controller() == ctx.controller() && !t.position().isAttack() && t.isFaceUp() ? t : null;
     }
 
     private static int banishedBeasts(EffectContext ctx) {
