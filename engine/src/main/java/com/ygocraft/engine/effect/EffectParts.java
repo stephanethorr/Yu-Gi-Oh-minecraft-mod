@@ -969,7 +969,11 @@ public final class EffectParts {
         /** les cartes concernées ne sont pas détruites par leur propre effet (Earthbound Linewalker) */
         NOT_DESTROYED_BY_OWN_EFFECT,
         /** Magie/Piège face recto : si le monstre concerné est seul détruit, elle peut être envoyée au Cimetière à sa place (Pyramid of Wonders) */
-        SENT_INSTEAD_OF_LONE_MONSTER
+        SENT_INSTEAD_OF_LONE_MONSTER,
+        /** les monstres concernés ne peuvent pas être ciblés par des effets de Piège (Jurrac Titano) */
+        CANNOT_BE_TARGETED_BY_TRAPS,
+        /** face recto en Attaque : l'adversaire subit les dommages d'effet de SES cartes que le contrôleur aurait subis (Draco-Equiste) */
+        REFLECTS_EFFECT_DAMAGE
     }
 
     public record Restriction(RestrictionKind kind, CardFilter affected) {}

@@ -1246,5 +1246,11 @@
   "ygocraft.option.destiny_damage": "Infliger des dommages",
   "ygocraft.select.spell_counter_holder": "Choisissez la carte qui reçoit le compteur Magie",
   "ygocraft.ui.action.activate.raid": "Finir Battle",
-  "ygocraft.ui.action.activate.spirit": "Renforcer"
+  "ygocraft.ui.action.activate.spirit": "Renforcer",
+  "ygocraft.select.field_side": "Sur quel Terrain ?",
+  "ygocraft.option.my_field": "Mon Terrain",
+  "ygocraft.option.opponent_field": "Terrain adverse",
+  "ygocraft.ui.action.activate.excavate": "Excaver 5",
+  "ygocraft.ui.action.activate.shield": "Annuler destr.",
+  "ygocraft.ui.action.activate.dodge": "Stopper attaque"
 }

@@ -5828,6 +5828,7 @@ public final class DuelEngine {
                     && !(source.data.isMonster() && source.data.monster().hasLevel() && effectiveLevel(source) <= 6
                     && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_LEVEL_6_OR_LOWER_MONSTERS))
                     && !(source.data.isMonster() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_MONSTERS))
+                    && !(source.data.isTrap() && restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_TRAPS))
                     && (c.controller() == controller || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT)
                     && (source.data.isMonster() || !restricted(c, EffectParts.RestrictionKind.CANNOT_BE_TARGETED_BY_OPPONENT_SPELLS_TRAPS)));
         }
@@ -6934,6 +6935,11 @@ public final class DuelEngine {
             return false;
         }
 
+        private boolean reflectsEffectDamage(int player) {
+            return state.player(player).monsters().stream().anyMatch(m -> m.isFaceUp() && m.position().isAttack()
+                    && restricted(m, EffectParts.RestrictionKind.REFLECTS_EFFECT_DAMAGE));
+        }
+
         @Override public void inflictDamage(int player, int amount) {
             if (amount <= 0) return;
             if (damageBlocked(player, source, false)) return;                     // Hallowed Life Barrier
@@ -6949,6 +6955,7 @@ public final class DuelEngine {
                     if (doubledDamageLinks.contains(resolving.number())) amount *= 2;
                 }
             }
+            if (controller != player && reflectsEffectDamage(player)) player = controller;   // Dragon Knight Draco-Equiste
             if (damageToLp(player, true)) { changeLp(player, amount); return; }
             if (damageBecomesCounter(player)) return;
             if (halvedEffectDamage[player] == state.turnNumber()) amount = (amount + 1) / 2;
