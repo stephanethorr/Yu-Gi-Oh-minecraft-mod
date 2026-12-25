@@ -86,6 +86,6 @@ final class SpecialScriptsM {
     /** ATK du monstre que cette carte vient de détruire au combat et d'envoyer au Cimetière, sinon -1. */
     private static int victimAtk(EffectContext ctx, DuelEvent e) {
         CardInstance v = e instanceof DuelEvent.CardDestroyed d && d.byBattle() ? ctx.state().card(d.uid()) : null;
-        return v != null && v.zone() == ZoneType.GRAVEYARD && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v) ? Math.max(0, v.data.monster().atk()) : -1;
+        return v != null && v.zone() == ZoneType.GRAVEYARD && v.data.isMonster() && ctx.destroyedByBattleThisTurn(ctx.source()).contains(v) ? Math.max(0, v.data.monster().atk()) : -1;
     }
 }
