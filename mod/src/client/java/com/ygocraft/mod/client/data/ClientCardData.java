@@ -124,7 +124,8 @@ public final class ClientCardData {
     public static synchronized boolean mayTributeOne(long id) {
         return englishText(id).contains("Normal Summoned or Set with 1 Tribute")
                 || englishText(id).contains("can be Normal Summoned with 1 Tribute")                                           // Gangi'el
-                || englishText(id).contains("Tribute Summon this card by Tributing 1 monster");                                // The Tyrant Neptune
+                || englishText(id).contains("Tribute Summon this card by Tributing 1 monster")   // The Tyrant Neptune
+                || englishText(id).contains("Tribute Summon this card by Tributing 1 Fairy-Type");   // Darklord Desire
     }
 
     /** … mais pas pour une Pose (Majestic Mech - Ohka, Goryu). */
@@ -403,6 +404,8 @@ public final class ClientCardData {
         token(82324106L, "Soul Token", "Jeton Âme", "DARK", "fiend", 1, 0, 0);
         token(35268888L, "Ghost Token", "Jeton Fantôme", "DARK", "fiend", 1, 0, 0);
         token(66661679L, "Ice Coffin Token", "Jeton Cercueil de Glace", "WATER", "aqua", 1, 1000, 0);
+        token(85771020L, "Asmo Token", "Jeton Asmo", "DARK", "fairy", 5, 1800, 1300);
+        token(85771021L, "Deus Token", "Jeton Dée", "DARK", "fairy", 3, 1200, 1200);
     }
 
     /** Empreintes des fichiers connus (pour ne demander au serveur que ce qui manque). */
