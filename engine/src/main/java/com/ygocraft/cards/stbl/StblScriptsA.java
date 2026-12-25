@@ -415,7 +415,7 @@ final class StblScriptsA {
                         .cost(Cost.declaring("ygocraft.select.declare_attribute", ctx -> attributeKeys()))
                         .target(Targeting.exactly(1, (ctx, c) -> symphonic(c)))
                         .resolve(ctx -> {
-                            if (ctx.isStillValidTarget(ctx.target(0))) ctx.changeAttributeWhileFaceUp(ctx.target(0), ATTRIBUTES[ctx.costValue()]);
+                            if (ctx.isStillValidTarget(ctx.target(0))) ctx.changeAttribute(ctx.target(0), ATTRIBUTES[ctx.costValue()], false);
                         }),
                 on("grave_tune", IGNITION)
                         .condition(ctx -> ctx.source().zone() == ZoneType.GRAVEYARD)
@@ -423,7 +423,7 @@ final class StblScriptsA {
                                 ctx -> ctx.banish(ctx.source())), "ygocraft.select.declare_attribute", ctx -> attributeKeys()))
                         .target(Targeting.exactly(1, (ctx, c) -> symphonic(c) && c.controller() == ctx.controller()))
                         .resolve(ctx -> {
-                            if (ctx.isStillValidTarget(ctx.target(0))) ctx.changeAttributeWhileFaceUp(ctx.target(0), ATTRIBUTES[ctx.costValue()]);
+                            if (ctx.isStillValidTarget(ctx.target(0))) ctx.changeAttribute(ctx.target(0), ATTRIBUTES[ctx.costValue()], false);
                         }));
 
         // Chain Dog — la restriction de Matériel Synchro est lue dans le texte (MaterialRules).

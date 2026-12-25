@@ -4314,8 +4314,6 @@ public final class DuelEngine {
         if (!c.data.isMonster()) return null;   // Magie/Piège (au Cimetière, Sacrifiée…) : aucun Attribut
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
-        int[] own = cardCounters.get(c.uid + ":" + NEW_ATTRIBUTE);                 // Symphonic Warrior Drumss
-        if (own != null && own[0] == c.incarnation() && own[1] > 0) out = com.ygocraft.engine.card.Attribute.values()[own[1] - 1];
         int best = -1;
         for (CardInstance src : state.allCards()) {
             if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
@@ -4764,6 +4762,8 @@ public final class DuelEngine {
      * un bonus déjà effacé.
      */
     private void turnFaceDown(CardInstance c) {
+        attributeChanges.remove(c.uid);                     // l'Attribut changé se perd face verso
+        cardCounters.remove(c.uid + ":" + NEW_ATTRIBUTE);
         tempMods.removeIf(m -> m[0] == c);
         tempRaces.remove(c.uid);
         finalAtk.remove(c.uid);
@@ -6333,6 +6333,7 @@ public final class DuelEngine {
 
         @Override public void changeAttribute(CardInstance c, com.ygocraft.engine.card.Attribute a, boolean thisTurnOnly) {
             attributeChanges.put(c.uid, new int[]{c.incarnation(), ++clock, a.ordinal(), thisTurnOnly ? state.turnNumber() : Integer.MAX_VALUE});
+            if (!thisTurnOnly) setCardCounter(c, NEW_ATTRIBUTE, a.ordinal() + 1);     // marqueur à l'écran
         }
 
         @Override public boolean synchroUsedAttribute(CardInstance synchro, com.ygocraft.engine.card.Attribute a) {
@@ -7973,9 +7974,6 @@ public final class DuelEngine {
 
         @Override public MonsterRace raceWhenItLeftTheField(CardInstance c) { return leftFieldRace.getOrDefault(c, raceOf(c)); }
 
-        @Override public void changeAttributeWhileFaceUp(CardInstance c, com.ygocraft.engine.card.Attribute a) {
-            if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp()) setCardCounter(c, NEW_ATTRIBUTE, a.ordinal() + 1);
-        }
 
         @Override public void changeRaceWhileFaceUp(CardInstance c, MonsterRace race) {
             if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return;

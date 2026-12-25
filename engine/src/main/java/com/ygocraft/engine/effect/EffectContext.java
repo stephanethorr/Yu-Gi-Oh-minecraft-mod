@@ -507,8 +507,6 @@ public interface EffectContext {
     /** Cette carte ou cet effet a été activé dans le Cimetière (Skull Meister), même si la carte l'a quitté depuis. */
     boolean activatedFromGraveyard(com.ygocraft.engine.chain.ChainLink link);
 
-    /** « That monster becomes that Attribute » : tant qu'il reste face recto sur le Terrain (Symphonic Warrior Drumss). */
-    void changeAttributeWhileFaceUp(CardInstance c, com.ygocraft.engine.card.Attribute a);
 
     /** Remet face verso à sa place une Magie / un Piège face recto dont l'activation est annulée : réactivable ce tour (Malfunction). */
     void setFaceDownAgain(CardInstance c);
