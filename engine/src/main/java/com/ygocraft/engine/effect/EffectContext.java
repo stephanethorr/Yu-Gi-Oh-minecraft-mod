@@ -510,6 +510,9 @@ public interface EffectContext {
     /** Cette carte ou cet effet a été activé dans le Cimetière (Skull Meister), même si la carte l'a quitté depuis. */
     boolean activatedFromGraveyard(com.ygocraft.engine.chain.ChainLink link);
 
+    /** Ce maillon a-t-il été activé par un monstre depuis la Zone Monstre (même s'il l'a quittée en payant son coût) ? */
+    boolean activatedFromMonsterZone(com.ygocraft.engine.chain.ChainLink link);
+
 
     /** Remet face verso à sa place une Magie / un Piège face recto dont l'activation est annulée : réactivable ce tour (Malfunction). */
     void setFaceDownAgain(CardInstance c);

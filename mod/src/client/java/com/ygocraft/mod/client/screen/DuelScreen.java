@@ -374,6 +374,7 @@ public final class DuelScreen extends Screen {
             case DuelView.Marker.GEMINI_ACTIVE -> "\u2726";
             case DuelView.Marker.BORROWED_TRIBUTE -> "\u2620";
             case DuelView.Marker.BORROWED_MATERIAL -> "\u21C4";
+            case DuelView.Marker.NO_TRIBUTE -> "0\u2605";
             case "shown_type" -> "Type";
             case "shown_attribute", "shown_new_attribute" -> "Att.";
             case "shown_ekibyo_left" -> "\u2620" + m.value();

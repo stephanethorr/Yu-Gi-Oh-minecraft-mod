@@ -7394,6 +7394,7 @@ public final class DuelEngine {
 
         @Override public boolean activatedFromHand(ChainLink link) { return handLinks.contains(link.number()); }
         @Override public boolean activatedFromGraveyard(ChainLink link) { return graveyardLinks.contains(link.number()); }
+        @Override public boolean activatedFromMonsterZone(ChainLink link) { return fieldMonsterLinks.contains(link.number()); }
 
         @Override public void setFaceDownAgain(CardInstance c) {
             if (c.zone() != ZoneType.SPELL_TRAP_ZONE || !c.isFaceUp()) return;

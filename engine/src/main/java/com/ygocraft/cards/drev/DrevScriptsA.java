@@ -308,12 +308,10 @@ final class DrevScriptsA {
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())));
 
         // Naturia Sunflower
-        // shortcut: le monstre doit encore être sur le Terrain (pas un monstre Sacrifié par son propre coût : le lieu d'activation n'est pas retenu).
         add(r, 7478431L,
                 negate("sunflower_block", ctx -> {
                     ChainLink l = ctx.respondingTo();
-                    return l.controller() == ctx.opponent() && l.effect().type() != CARD_ACTIVATION && l.source().data.isMonster()
-                            && l.source().zone() == ZoneType.MONSTER_ZONE && ctx.isEffectMonster(l.source());
+                    return l.controller() == ctx.opponent() && ctx.activatedFromMonsterZone(l) && ctx.isEffectMonster(l.source());
                 }).threatensMonsters()
                         .cost(tributeSelfAndNaturia())
                         .resolve(ctx -> ctx.negateActivation(ctx.respondingTo())));

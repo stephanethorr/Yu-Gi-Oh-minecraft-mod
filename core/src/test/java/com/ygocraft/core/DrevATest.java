@@ -334,6 +334,20 @@ class DrevATest {
     }
 
     @Test
+    void sunflowerNegatesAnEffectWhoseMonsterTributedItselfAsCost() {
+        RealDuel d = turn(2);
+        CardInstance sun = d.monster("Naturia Sunflower", 0);
+        d.monster("Naturia Beans", 0);
+        CardInstance cannon = d.monster("Cannon Soldier", 1);
+        d.activate(1, cannon);
+        pick(d, cannon);
+        d.activate(0, sun);
+        d.settle();
+        assertEquals(8000, d.lp(0), "l'effet est annulé bien que Cannon Soldier ait quitté le Terrain");
+        assertEquals(ZoneType.GRAVEYARD, zone(d, cannon));
+    }
+
+    @Test
     void cliffRecruitsInAttackPositionWhenSentFromTheField() {
         RealDuel d = turn(2);
         CardInstance cliff = d.monster("Naturia Cliff", 0, DEF), rock = d.deck("Naturia Rock", 0), big = d.deck("Naturia Bamboo Shoot", 0);

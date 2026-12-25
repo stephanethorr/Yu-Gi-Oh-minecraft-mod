@@ -1517,5 +1517,10 @@
   "ygocraft.select.banish_hand_card": "Also banish 1 random card from your opponent's hand?",
   "ygocraft.select.vylon_matter": "Vylon Matter: choose an effect",
   "ygocraft.option.draw": "Draw 1",
-  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)"
+  "ygocraft.ui.action.activate.grave_yokai": "Level -1 (GY)",
+  "ygocraft.ui.marker.attacks_in_defense": "Can attack while in Defense Position",
+  "ygocraft.ui.marker.shown_bushido": "Bushido Counters: %s",
+  "ygocraft.ui.marker.shown_chronicle": "Spell Counters: %s",
+  "ygocraft.ui.marker.shown_genex": "Genex Counters: %s",
+  "ygocraft.ui.marker.shown_spellstone": "Spellstone Counters: %s"
 }

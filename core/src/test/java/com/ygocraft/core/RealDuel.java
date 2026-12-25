@@ -161,7 +161,39 @@ final class RealDuel {
         return c;
     }
 
+    /** Équipe {@code holder} avec cette Magie activée depuis la main du joueur {@code p}. */
+    CardInstance equip(String name, int p, CardInstance holder) {
+        CardInstance c = hand(name, p);
+        activate(p, c, holder);
+        settle();
+        assertEquals(holder.uid, c.equippedToUid(), name + " équipée");
+        return c;
+    }
+
+    /** Monstre déjà en jeu et « Invoqué correctement » (Synchro, Fusion, Rituel : ressuscitable). */
+    CardInstance summonedMonster(String name, int p) {
+        CardInstance c = monster(name, p);
+        c.markProperlySummoned();
+        return c;
+    }
+
     // ------------------------------------------------------------------ actions
+
+    /** Passe les fenêtres de l'autre joueur jusqu'à celle de {@code p}. */
+    void windowFor(int p) {
+        for (int i = 0; i < 10; i++) {
+            if (!(e.pendingDecision() instanceof PendingDecision.RespondWindow w)) fail("pas de fenêtre pour " + p + " : " + e.pendingDecision());
+            else if (w.player() == p) return;
+            else ok(w.player(), new Action.Pass());
+        }
+    }
+
+    /** Passe les fenêtres et place les déclencheurs obligatoires jusqu'à une question, puis répond avec ces cartes. */
+    void choose(CardInstance... picks) {
+        for (int i = 0; i < 40 && !(e.pendingDecision() instanceof PendingDecision.SelectCards); i++) settleOne();
+        var q = (PendingDecision.SelectCards) e.pendingDecision();
+        ok(q.player(), new Action.Select(java.util.Arrays.stream(picks).map(x -> x.uid).toList()));
+    }
 
     SubmitResult submit(int p, Action a) {
         SubmitResult r = e.submit(p, a);

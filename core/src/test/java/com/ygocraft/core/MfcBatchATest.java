@@ -28,11 +28,7 @@ class MfcBatchATest {
 
     /** Équipe une Magie d'Équipement de la main de {@code p} au monstre {@code m}. */
     static CardInstance equip(RealDuel d, String name, int p, CardInstance m) {
-        CardInstance eq = d.hand(name, p);
-        d.activate(p, eq, m);
-        d.settle();
-        assertTrue(eq.zone().isOnField() && eq.isFaceUp(), name + " équipée");
-        return eq;
+        return d.equip(name, p, m);
     }
 
     /** Avance (en passant tout) jusqu'à ce que le déclencheur de {@code card} soit proposé à son joueur. */

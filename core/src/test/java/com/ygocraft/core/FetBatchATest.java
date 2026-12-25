@@ -15,14 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class FetBatchATest {
 
     /** Passe les fenêtres jusqu'à ce que {@code p} puisse répondre. */
-    static void windowFor(RealDuel d, int p) {
-        for (int i = 0; i < 10; i++) {
-            if (d.decision() instanceof PendingDecision.RespondWindow w) {
-                if (w.player() == p) return;
-                d.ok(w.player(), new Action.Pass());
-            } else fail("pas de fenêtre pour " + p + " : " + d.decision());
-        }
-    }
+    static void windowFor(RealDuel d, int p) { d.windowFor(p); }
 
     @Test
     void lightningVortexDestroysOnlyFaceUpOpponentMonsters() {

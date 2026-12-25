@@ -33,7 +33,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 
 - Desperate Tag : proposé pendant le calcul, la destruction est prédite d'après les ATK. Rhinotaurus compte les destructions au combat du tour entier.
 - Jurrac Ptera renvoie l'attaquant sans maillon de chaîne. Mine Mole ne voit que les retraits par un effet en chaîne.
-- Naturia Sunflower : le monstre doit encore être sur le Terrain (lieu d'activation non retenu). Mist Valley Apex Avian ne cible que du face recto.
+- Mist Valley Apex Avian ne cible que du face recto.
 - Psi-Blocker ne bloque pas les effets continus déjà sur le Terrain. Boost Warrior / Barrier Resonator ignorent les « traités comme Syntoniseur ».
 - Chaos Hunter ne bloque pas les bannissements liés à une destruction ; les coûts « bannir depuis le Terrain » des autres cartes ne le vérifient pas.
 - Dragunity Javelin passe par le Cimetière puis s'équipe. Brisote ne compte que les Blackwing détruits encore au Cimetière.
