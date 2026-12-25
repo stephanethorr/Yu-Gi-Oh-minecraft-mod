@@ -1522,5 +1522,9 @@
   "ygocraft.ui.marker.shown_bushido": "Bushido Counters: %s",
   "ygocraft.ui.marker.shown_chronicle": "Spell Counters: %s",
   "ygocraft.ui.marker.shown_genex": "Genex Counters: %s",
-  "ygocraft.ui.marker.shown_spellstone": "Spellstone Counters: %s"
+  "ygocraft.ui.marker.shown_spellstone": "Spellstone Counters: %s",
+  "ygocraft.select.banish_from_grave": "Banish from your Graveyard",
+  "ygocraft.select.summon_materials": "Special Summon its Materials?",
+  "ygocraft.ui.action.activate.blade_dodge": "Banish self",
+  "ygocraft.ui.action.activate.blade_negate": "Negate"
 }

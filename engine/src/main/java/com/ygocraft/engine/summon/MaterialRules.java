@@ -326,6 +326,7 @@ public final class MaterialRules {
         return true;
     }
 
+    private static final java.util.regex.Pattern ONE_TUNER_AND_NAMED = java.util.regex.Pattern.compile("1 Tuner \\+ \"([^\"]+)\"");
     private static final java.util.regex.Pattern TWO_TUNERS = java.util.regex.Pattern.compile("^2 Tuners \\+ \"([^\"]+)\"");
     private static final java.util.regex.Pattern SYNCHRO_TUNER = java.util.regex.Pattern.compile("^1 Tuner Synchro Monster \\+ \"([^\"]+)\"");
     private static final String DRAGON_SYNCHRO_AND_WARRIOR = "1 Dragon-Type Synchro Monster + 1 Warrior-Type monster";
@@ -477,7 +478,12 @@ public final class MaterialRules {
             return false;
         var min = MIN_NON_TUNERS.matcher(synchro.text());
         if (min.find() && materials.size() - 1 < Integer.parseInt(min.group(1))) return false;
-        String firstLine = synchro.text().split("\n", 2)[0];
+        String firstLine = synchro.text().split("\n", 2)[0].strip();
+        var named2 = ONE_TUNER_AND_NAMED.matcher(firstLine);                 // « 1 Tuner + "Power Tool Dragon" » (Life Stream)
+        if (named2.matches() && (materials.size() != 2 || java.util.stream.IntStream.range(0, 2)
+                .noneMatch(i -> !tuning.get(i) && materials.get(i).name().equals(named2.group(1))))) return false;
+        if (firstLine.contains("non-Tuner Synchro Monster")                  // « 1 Tuner Synchro Monster + … non-Tuner Synchro Monsters »
+                && materials.stream().anyMatch(m -> !isFrame(m, MonsterFrame.SYNCHRO))) return false;
         for (CardData m : materials)                                        // Quickdraw : seulement pour un « Synchron » nommé
             if (m.text().contains(SYNCHRON_WILD) && !firstLine.contains("Synchron\"")) return false;
         var named = NAMED_TUNER.matcher(synchro.text());
