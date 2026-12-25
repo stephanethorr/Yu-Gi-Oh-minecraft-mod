@@ -42,7 +42,7 @@ public final class ProtocolCodec {
 
     // identifiants de messages
     static final int DUEL_ACTION = 1, COLLECTION_REQUEST = 2, DECK_EDIT = 3, SHOP_REQUEST = 4, BUY_BOOSTER = 5, TRADE_ACTION = 6, CARD_FILES_REQUEST = 7, BOOSTER_CONTENTS_REQUEST = 8, CHALLENGE_REQUEST = 9, CHALLENGE_ANSWER = 10, SET_SLEEVE = 11, SELL_SURPLUS = 12, LOBBY_ACTION = 13, DISK_INVITE = 14, DISK_PLAYERS_REQUEST = 15, SPECTATE_REQUEST = 16, IMAGE_REQUEST = 17, MILLENNIUM_ACTION = 18;
-    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123;
+    static final int COLLECTION_PAGE = 105, DECK_STATE = 106, SHOP_STATE = 107, BOOSTER_OPENED = 108, TRADE_STATE = 109, CARD_FILES_OFFER = 110, CARD_FILE_CHUNK = 111, BOOSTER_CONTENTS = 112, DISK_WEARERS = 113, CHALLENGE_OFFER = 114, DUEL_SLEEVES = 115, WALLET_STATE = 116, SURPLUS_SOLD = 117, LOBBY_STATE = 118, DISK_PLAYERS = 119, BANLIST_STATE = 120, IMAGE_CHUNK = 121, MILLENNIUM_STATE = 122, MILLENNIUM_WEARERS = 123, CONFIG_SAVE = 124, CONFIG_STATE = 125;
     static final int DUEL_OPENED = 100, DUEL_SNAPSHOT = 101, DUEL_PROMPT = 102, ACTION_REJECTED = 103, DUEL_CLOSED = 104;
 
     // ===================================================================== messages
@@ -88,6 +88,10 @@ public final class ProtocolCodec {
             case Message.BoosterContentsRequest q -> w.varInt(BOOSTER_CONTENTS_REQUEST).string(q.boosterId());
             case Message.ChallengeRequest c -> w.varInt(CHALLENGE_REQUEST).string(c.targetUuid()).enumOrNull(c.kind());
             case Message.SetSleeve s -> w.varInt(SET_SLEEVE).string(s.sleeveId());
+            case Message.ConfigSave c -> w.varInt(CONFIG_SAVE).string(c.version()).bytes(c.changes().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            case Message.ConfigState c -> w.varInt(CONFIG_STATE).bool(c.open()).bytes(c.json().getBytes(java.nio.charset.StandardCharsets.UTF_8))
+                    .string(c.version()).list(c.sets(), WireWriter::string).list(c.boosters(), WireWriter::string)
+                    .string(c.statusKey()).string(c.detail());
             case Message.WalletState s -> w.varInt(WALLET_STATE).varLong(s.balance());
             case Message.SellSurplus s -> w.varInt(SELL_SURPLUS).varLong(s.cardId()).bool(s.wholeCard()).bool(s.all());
             case Message.LobbyAction a -> w.varInt(LOBBY_ACTION).enumOrNull(a.op()).varInt(a.value());
@@ -171,6 +175,9 @@ public final class ProtocolCodec {
             case BOOSTER_CONTENTS_REQUEST -> new Message.BoosterContentsRequest(r.string());
             case CHALLENGE_REQUEST -> new Message.ChallengeRequest(r.string(), r.enumValue(Message.ChallengeKind.class));
             case SET_SLEEVE -> new Message.SetSleeve(r.string());
+            case CONFIG_SAVE -> new Message.ConfigSave(r.string(), new String(r.bytes(), java.nio.charset.StandardCharsets.UTF_8));
+            case CONFIG_STATE -> new Message.ConfigState(r.bool(), new String(r.bytes(), java.nio.charset.StandardCharsets.UTF_8),
+                    r.string(), r.list(WireReader::string), r.list(WireReader::string), r.string(), r.string());
             case WALLET_STATE -> new Message.WalletState(r.varLong());
             case SELL_SURPLUS -> new Message.SellSurplus(r.varLong(), r.bool(), r.bool());
             case LOBBY_ACTION -> new Message.LobbyAction(r.enumValue(Message.LobbyOp.class), r.varInt());

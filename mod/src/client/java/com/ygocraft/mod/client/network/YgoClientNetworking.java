@@ -36,6 +36,12 @@ public final class YgoClientNetworking {
                 else if (page.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.BinderScreen(page));
                 return;
             }
+            if (msg instanceof Message.ConfigState cfg) {             // /ygo config
+                Minecraft mc = context.client();
+                if (mc.gui.screen() instanceof com.ygocraft.mod.client.screen.ConfigScreen c) c.update(cfg);
+                else if (cfg.open()) mc.gui.setScreen(new com.ygocraft.mod.client.screen.ConfigScreen(cfg));
+                return;
+            }
             if (msg instanceof Message.BanlistState banlist) {          // icônes interdite / limitée des cartes
                 com.ygocraft.mod.client.data.ClientBanlist.set(banlist.banlist());
                 return;

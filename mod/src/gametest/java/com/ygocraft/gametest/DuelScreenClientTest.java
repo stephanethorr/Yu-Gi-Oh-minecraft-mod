@@ -700,9 +700,85 @@ public final class DuelScreenClientTest implements FabricClientGameTest {
             deckShareSection(world);
             // ---------------------------------------------------------------- commandes d'administration (en dernier : remplit la collection)
             adminCommandsSection(world);
+            // ---------------------------------------------------------------- /ygo config (opérateurs)
+            configSection(ctx, world);
             // ---------------------------------------------------------------- API des add-ons (2e joueur simulé)
             organizedDuelSection(ctx, world);
         }
+    }
+
+    /** {@code /ygo config} : écran, enregistrement appliqué en direct, recherche par nom, refus d'un non-opérateur. */
+    private static void configSection(ClientGameTestContext ctx, TestSingleplayerContext world) {
+        ctx.setScreen(() -> null);
+        String before = world.getServer().computeOnServer(server -> readConfig());
+        world.getServer().runOnServer(server -> {
+            var me = server.getPlayerList().getPlayers().getFirst();
+            server.getPlayerList().op(me.nameAndId());
+            server.getCommands().performPrefixedCommand(me.createCommandSourceStack(), "ygo config");
+        });
+        ctx.waitForScreen(com.ygocraft.mod.client.screen.ConfigScreen.class);
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("60_config_deblocage");
+        onConfig(ctx, c -> c.testChoose("unlock.mode", "progressive"));
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("60b_config_progressif");
+        onConfig(ctx, c -> c.testChoose("unlock.mode", "fixed"));
+        onConfig(ctx, c -> c.testTab("economy"));
+        ctx.waitTicks(2);
+        onConfig(ctx, c -> c.testType("economy.win_reward", "123"));
+        onConfig(ctx, c -> c.testTab("banlist"));
+        onConfig(ctx, c -> c.testOpenList("banlist.forbidden", "Raigeki"));
+        ctx.waitTicks(2);
+        onConfig(ctx, c -> c.testAddFirstResult("banlist.forbidden"));
+        ctx.waitTicks(5);
+        ctx.takeScreenshot("61_config_cartes_interdites");
+        onConfig(ctx, com.ygocraft.mod.client.screen.ConfigScreen::testSave);
+        for (int i = 0; i < 100 && !"ygocraft.config.saved".equals(configStatus(ctx)); i++) ctx.waitTick();
+        expect("statut après enregistrement", configStatus(ctx), "ygocraft.config.saved");
+        expect("récompense appliquée en direct", world.getServer().computeOnServer(server ->
+                com.ygocraft.mod.config.ServerConfigLoader.get().economy().winReward()), 123L);
+        ctx.takeScreenshot("62_config_enregistre");
+        onConfig(ctx, c -> c.testTab("duel"));
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("63_config_duels");
+        onConfig(ctx, c -> c.testTab("banlist"));
+        onConfig(ctx, c -> { c.testOpenList("banlist.ban_rules", ""); c.testScrollToBottom(); });
+        ctx.waitTicks(3);
+        onConfig(ctx, com.ygocraft.mod.client.screen.ConfigScreen::testScrollToBottom);
+        ctx.waitTicks(3);
+        ctx.takeScreenshot("64_config_regles");
+        // un joueur non opérateur ne peut rien écrire, même en forgeant le message
+        var intruder = java.util.UUID.randomUUID();
+        world.getServer().runOnServer(server -> joinMockPlayer(server, intruder, "Intrus"));
+        ctx.waitTicks(10);
+        String saved = world.getServer().computeOnServer(server -> readConfig());
+        world.getServer().runOnServer(server -> com.ygocraft.mod.config.ConfigService.onSave(server.getPlayerList().getPlayer(intruder),
+                new com.ygocraft.core.protocol.Message.ConfigSave(com.ygocraft.core.config.ConfigEditor.version(saved),
+                        "{\"economy.win_reward\": 999999}")));
+        ctx.waitTicks(20);
+        expect("fichier intact après un non-opérateur", world.getServer().computeOnServer(server -> readConfig()), saved);
+        world.getServer().runOnServer(server -> {
+            server.getPlayerList().remove(server.getPlayerList().getPlayer(intruder));
+            server.getPlayerList().deop(server.getPlayerList().getPlayers().getFirst().nameAndId());
+            try { java.nio.file.Files.writeString(com.ygocraft.mod.config.ServerConfigLoader.path(), before); }
+            catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+            com.ygocraft.mod.config.ServerConfigLoader.reloadAsync(server, key -> {});
+        });
+        ctx.waitTicks(20);
+        ctx.setScreen(() -> null);
+    }
+
+    private static String readConfig() {
+        try { return java.nio.file.Files.readString(com.ygocraft.mod.config.ServerConfigLoader.path()); }
+        catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+    }
+
+    private static void onConfig(ClientGameTestContext ctx, java.util.function.Consumer<com.ygocraft.mod.client.screen.ConfigScreen> action) {
+        ctx.runOnClient(mc -> action.accept((com.ygocraft.mod.client.screen.ConfigScreen) mc.gui.screen()));
+    }
+
+    private static String configStatus(ClientGameTestContext ctx) {
+        return ctx.computeOnClient(mc -> ((com.ygocraft.mod.client.screen.ConfigScreen) mc.gui.screen()).testStatus());
     }
 
     /**

@@ -38,6 +38,7 @@ public final class YgoNetworking {
                 case Message.ChallengeRequest c -> com.ygocraft.mod.duel.ChallengeService.onRequest(player, c);
                 case Message.ChallengeAnswer a -> com.ygocraft.mod.duel.ChallengeService.onAnswer(player, a);
                 case Message.SetSleeve s -> com.ygocraft.mod.duel.SleeveService.onSet(player, s);
+                case Message.ConfigSave c -> com.ygocraft.mod.config.ConfigService.onSave(player, c);
                 case Message.SellSurplus s -> com.ygocraft.mod.collection.SurplusService.onSell(player, s);
                 case Message.TradeAction t -> com.ygocraft.mod.trade.TradeManager.get().onAction(player, t);
                 case Message.LobbyAction l -> com.ygocraft.mod.duel.TableManager.onAction(player, l);

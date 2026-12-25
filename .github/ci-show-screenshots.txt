@@ -10,3 +10,8 @@
 16h_
 70_consulter
 51_carte_entiere
+60_config
+61_config
+62_config
+63_config
+64_config

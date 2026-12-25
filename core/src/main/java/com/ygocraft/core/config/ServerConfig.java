@@ -41,7 +41,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
     }
 
     /** Règle de déblocage. {@code mode} = "fixed" ou "progressive". */
-    public record Unlock(String mode, LocalDate currentDate, LocalDate startRealDate, LocalDate startFormatDate,
+    public record Unlock(String mode, LocalDate currentDate, LocalDate startRealDate,
                          int daysPerStep, int stepMonths, Set<String> forceUnlock, Set<String> forceLock) {
 
         /** Date « du format » effective aujourd'hui (fixe, ou avancée par paliers en mode progressif). */
@@ -49,7 +49,7 @@ public record ServerConfig(Unlock unlock, Banlist banlist, boolean enforceBanlis
             if (!"progressive".equals(mode)) return currentDate;
             long days = Math.max(0, ChronoUnit.DAYS.between(startRealDate, today));
             long steps = days / Math.max(1, daysPerStep);
-            return startFormatDate.plusMonths(steps * stepMonths);
+            return currentDate.plusMonths(steps * stepMonths);
         }
 
         public UnlockPolicy policy(LocalDate today) {

@@ -2,10 +2,10 @@
   "config_version": 1,
 
   "unlock": {
-    "_comment": "mode 'fixed' : current_date fixe. mode 'progressive' : current_date avance de days_per_step jours réels à partir de start_date, par paliers de step_months mois du calendrier TCG.",
+    "_comment": "mode 'fixed' : la date du format reste current_date. mode 'progressive' : on part de current_date et on avance de step_months mois tous les days_per_step jours réels. Le mod note seul le jour de départ (progressive.start_real_date) ; supprimez-le pour repartir d'aujourd'hui.",
     "mode": "fixed",
     "current_date": "2002-06-01",
-    "progressive": { "start_real_date": "2026-12-01", "start_format_date": "2002-03-08", "days_per_step": 14, "step_months": 3 },
+    "progressive": { "days_per_step": 14, "step_months": 3 },
     "force_unlock": ["LOB"],
     "force_lock": ["33396948"]
   },

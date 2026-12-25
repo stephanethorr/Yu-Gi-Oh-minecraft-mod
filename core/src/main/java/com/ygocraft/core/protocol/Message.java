@@ -167,6 +167,16 @@ public sealed interface Message {
     /** Pochette choisie par le joueur (identifiant de {@code Sleeves} ; validée par le serveur). */
     record SetSleeve(String sleeveId) implements C2S {}
 
+    /** {@code /ygo config} : réglages modifiés ({"chemin": valeur}) ; opérateur et valeurs revérifiés par le serveur. */
+    record ConfigSave(String version, String changes) implements C2S {}
+
+    /**
+     * {@code server.json} pour l'écran {@code /ygo config}. {@code sets} = "CODE|nom", {@code boosters} =
+     * "id|catégorie|nom". {@code json} vide = seulement un message ({@code statusKey}).
+     */
+    record ConfigState(boolean open, String json, String version, java.util.List<String> sets, java.util.List<String> boosters,
+                       String statusKey, String detail) implements S2C {}
+
     /**
      * Vendre des exemplaires en trop (au-delà de 3) contre 1 point chacun : {@code all} = tout le surplus de la
      * collection, sinon 1 exemplaire de {@code cardId} ({@code wholeCard} = tout le surplus de cette carte).

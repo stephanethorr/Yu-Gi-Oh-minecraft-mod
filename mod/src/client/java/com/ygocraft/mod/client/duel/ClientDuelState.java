@@ -98,6 +98,7 @@ public final class ClientDuelState {
             case Message.LobbyState lobby -> { return false; }       // salon d'attente (LobbyScreen)
             case Message.DiskPlayers players -> { return false; }    // liste du Duel Disk (DiskScreen)
             case Message.BanlistState banlist -> { return false; }   // icônes de la liste (ClientBanlist)
+            case Message.ConfigState c -> { return false; }         // /ygo config (ConfigScreen)
             case Message.CardFilesOffer o -> { return false; }       // données de cartes (CardSyncClient)
             case Message.CardFileChunk c -> { return false; }
             case Message.ImageChunk c -> { return false; }           // image de secours (ServerImageFallback)

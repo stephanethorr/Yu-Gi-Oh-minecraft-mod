@@ -42,9 +42,11 @@ public final class ServerConfigParser {
             mode = "fixed";
         }
         ServerConfig.Unlock unlock = new ServerConfig.Unlock(mode,
-                date(u, "current_date", LocalDate.of(2002, 3, 8), w),
+                // ancien réglage start_format_date : la date de départ du mode progressif est maintenant current_date
+                date(mode.equals("progressive") && prog.has("start_format_date") ? prog : u,
+                        mode.equals("progressive") && prog.has("start_format_date") ? "start_format_date" : "current_date",
+                        LocalDate.of(2002, 3, 8), w),
                 date(prog, "start_real_date", LocalDate.now(), w),
-                date(prog, "start_format_date", LocalDate.of(2002, 3, 8), w),
                 positive(prog, "days_per_step", 14, w), positive(prog, "step_months", 3, w),
                 strings(u, "force_unlock"), strings(u, "force_lock"));
 
