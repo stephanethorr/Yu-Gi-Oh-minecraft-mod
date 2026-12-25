@@ -66,16 +66,16 @@ class DrevEDragonTest {
     }
 
     @Test
-    void shootingStarNeedsASynchroTunerAndStardust() {   // aucun Syntoniseur Synchro dans les données : carte factice
-        var tuner = com.ygocraft.engine.card.CardData.monster(1L, "Tuner Synchro", new com.ygocraft.engine.card.MonsterData(
-                com.ygocraft.engine.card.MonsterFrame.SYNCHRO, java.util.Set.of(com.ygocraft.engine.card.MonsterAbility.TUNER),
-                com.ygocraft.engine.card.Attribute.LIGHT, com.ygocraft.engine.card.MonsterRace.MACHINE, 2, 200, 1500), "");
-        var star = RealDuel.card("Shooting Star Dragon");
-        var levels = java.util.List.of(2, 8);
-        assertTrue(com.ygocraft.engine.summon.MaterialRules.synchro(star, java.util.List.of(tuner, RealDuel.card("Stardust Dragon")), levels));
-        assertFalse(com.ygocraft.engine.summon.MaterialRules.synchro(star,
-                java.util.List.of(RealDuel.card("Junk Synchron"), RealDuel.card("Stardust Dragon")), levels), "Syntoniseur non Synchro");
-        assertFalse(com.ygocraft.engine.summon.MaterialRules.synchro(star, java.util.List.of(tuner, RealDuel.card("Red Dragon Archfiend")), levels));
+    void shootingStarIsSynchroSummonedWithFormulaSynchron() {
+        RealDuel d = turn(3);
+        CardInstance formula = d.monster("Formula Synchron", 0), stardust = d.monster("Stardust Dragon", 0);
+        CardInstance junk = d.monster("Junk Synchron", 0), star = extra(d, "Shooting Star Dragon", 0);
+        assertFalse(tryProcedure(d, 0, star, junk, stardust), "Syntoniseur non Synchro");
+        procedure(d, 0, star, formula, stardust);
+        d.settle();
+        assertEquals(ZoneType.MONSTER_ZONE, zone(d, star));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, formula));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, stardust));
     }
 
     @Test

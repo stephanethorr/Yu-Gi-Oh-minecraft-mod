@@ -35,7 +35,6 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - Jurrac Ptera renvoie l'attaquant sans maillon de chaîne. Mine Mole ne voit que les retraits par un effet en chaîne.
 - Naturia Sunflower : le monstre doit encore être sur le Terrain (lieu d'activation non retenu). Mist Valley Apex Avian ne cible que du face recto.
 - Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
-- Shooting Star Dragon : aucun Syntoniseur Synchro importé, il ne peut pas encore être Invoqué.
 
 ## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
 

@@ -17,6 +17,10 @@ permissions:
 jobs:
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]            # classes réparties sur deux machines (tools/durations.txt)
     timeout-minutes: 150          # un test qui boucle doit finir par échouer (la limite par défaut est de 6 h)
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +35,7 @@ jobs:
           gradle-version: '9.9.2'
 
       - name: Tests (moteur + core, sans Minecraft)
-        run: gradle :engine:test :core:test :tools:test --stacktrace
+        run: gradle :engine:test :core:test :tools:test -Pshard=${{ matrix.shard }}/2 --stacktrace
 
   mod:
     runs-on: ubuntu-latest

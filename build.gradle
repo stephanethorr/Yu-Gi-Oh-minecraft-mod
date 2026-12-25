@@ -17,6 +17,21 @@ configure([project(':engine'), project(':core'), project(':tools')]) {
     // une JVM de test par cœur : les fuzz rendaient la CI très longue quand les classes passaient une par une
     test {
         useJUnitPlatform()
+        // CI : -Pshard=0/2 ne garde qu'un paquet de classes, équilibré par tools/durations.txt (les inconnues : par leur nom)
+        def shard = rootProject.findProperty('shard')
+        if (shard != null) {
+            def (i, n) = shard.split('/')*.toInteger()
+            def load = [0] * n, where = [:]
+            rootProject.file('tools/durations.txt').eachLine { line ->
+                def (t, c) = line.split(' ')
+                def k = load.indexOf(load.min()); load[k] += t.toInteger() + 1; where[c] = k
+            }
+            exclude { e ->
+                if (e.directory || !e.name.endsWith('.class')) return false
+                def c = e.name[0..-7].tokenize('$')[0]
+                where.getOrDefault(c, Math.floorMod(c.hashCode(), n)) != i
+            }
+        }
         maxParallelForks = Runtime.runtime.availableProcessors()
         // classes de plus de 60 s : pour comparer la CI classe par classe (la durée d'un run entier varie du simple au double)
         afterSuite { desc, result ->
