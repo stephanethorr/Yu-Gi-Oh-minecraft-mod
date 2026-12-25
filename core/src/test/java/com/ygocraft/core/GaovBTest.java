@@ -250,4 +250,25 @@ class GaovBTest {
         d2.settle();
         attack(d2, flipped, null);
     }
+
+    /** L'écran envoie une procédure SANS matériel : le serveur demande lui-même la carte à défausser. */
+    @Test
+    void grepherAndDaedalusAsTheScreenSendsThem() {
+        RealDuel d = turn(1);
+        emptyHand(d, 0);
+        CardInstance grepher = d.hand("Lightray Grepher", 0);
+        CardInstance big = d.hand("Blue-Eyes White Dragon", 0);
+        d.monster("Sangan", 0);
+        d.ok(0, new Action.ProcedureSummon(grepher.uid, java.util.List.of(), Action.ANY_ZONE));
+        for (int i = 0; i < 4 && d.decision() instanceof PendingDecision.SelectCards q; i++)
+            d.ok(q.player(), new Action.Select(q.candidates().contains(big.uid) ? java.util.List.of(big.uid) : java.util.List.of(0)));
+        d.settle();
+        assertNotNull(d.onField(0, "Lightray Grepher"));
+        assertEquals(ZoneType.GRAVEYARD, zone(d, big));
+        CardInstance dae = d.hand("Lightray Daedalus", 0);
+        for (String n : LIGHTS) d.grave(n, 0);
+        d.ok(0, new Action.ProcedureSummon(dae.uid, java.util.List.of(), Action.ANY_ZONE));
+        d.settle();
+        assertNotNull(d.onField(0, "Lightray Daedalus"));
+    }
 }
