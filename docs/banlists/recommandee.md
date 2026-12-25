@@ -1,6 +1,6 @@
-# Liste conseillée — jusqu'à Storm of Ragnarok (LOB → STOR, avec les produits jusqu'à mars 2011)
+# Liste conseillée — jusqu'à Extreme Victory (LOB → EXVC, avec les produits jusqu'à juillet 2011)
 
-Liste refaite à la fin de chaque extension terminée (dernière relecture : STBL, DP10, DT04, STOR et les produits jusqu'à mars 2011 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
+Liste refaite à la fin de chaque extension terminée (dernière relecture : EXVC, HA04, DT05, DP11 et les produits jusqu'à juillet 2011 ; seules les cartes nouvelles ont été relues). Elle part des listes officielles de l’époque
 (2004-2006) et les adapte avec ce qu'on sait aujourd'hui de la force des cartes. Il y a moins de cartes qu'à l'époque,
 donc chaque carte qui pioche, retire ou vole pèse plus lourd. Elle s'applique toute seule (voir la fin du fichier).
 
@@ -45,6 +45,7 @@ sont refusés en duel. Les joueurs qui en ont sont prévenus à leur connexion.
 | Trishula, Dragon of the Ice Barrier (DT04) | À l'Invocation Synchro, bannit une carte de la main, du Terrain et du Cimetière adverses : trois cartes d'un coup. Interdite plus tard. |
 | Maxx "C" (STOR) | Piochez à chaque Invocation Spéciale adverse : l'adversaire arrête de jouer ou vous remplit la main. |
 | Vanity's Emptiness (STOR) | Plus aucune Invocation Spéciale pour personne : verrou complet des decks Synchro. Interdite plus tard. |
+| T.G. Hyper Librarian (WQ11) | Pioche à chaque Synchro de qui que ce soit : avec les Synchros en série, la pioche ne s'arrête plus. Limitée plus tard. |
 | Dark Armed Dragon (PTDN) | Sans Sacrifice, détruit une carte par monstre TÉNÈBRES banni : dès qu'on a 3 TÉNÈBRES au Cimetière, il vide le Terrain adverse. Limité en 2008. |
 | Allure of Darkness (PTDN) | Pioche 2 pour 1 TÉNÈBRES banni : presque une Pot of Greed dans un deck TÉNÈBRES. Limitée plus tard pour cette raison. |
 | Pot of Greed | +1 carte gratuit. Limitée comme à l'époque (interdite plus tard, quand la pioche est devenue plus forte). |

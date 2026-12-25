@@ -38,6 +38,7 @@ script (Extra Deck compris). Les tests `<Set>ScriptCoverageTest` comptent mainte
 - Chaos Hunter ne bloque pas les bannissements liés à une destruction ; les coûts « bannir depuis le Terrain » des autres cartes ne le vérifient pas.
 - Dragunity Javelin passe par le Cimetière puis s'équipe. Brisote ne compte que les Blackwing détruits encore au Cimetière.
 - Jetons Valse / Malus : fiche client fixe (ATK 0, Type). Les bots n'Invoquent jamais Naturia Exterio. La défausse de Dianaira n'est pas déclarée.
+- Out of the Blue se détruit après la chaîne. Le perçant de Meklord Army of Wisel vaut aussi pour une 2e attaque.
 - Mystical Refpanel : seulement les Magies qui déclarent dommages, soin ou pioche pour un seul joueur.
 
 ## Jamais essayé à la main en jeu (compilé et couvert par la CI seulement)
@@ -58,6 +59,7 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
   compilé que par la CI GitHub.
 
 ## Journal
+- 2026-12-25 : 8 agents cloud (146 cartes) : TU05 → YF01 (HA04, EXVC, DT05, DP11, SDLS, GLD4 et promos) ; non créés (règle 16) : JUMP 9-4, TU05, DT05 (2), DL12, JUMP 6/11 et 9-6 ; T.G. Hyper Librarian limité ; CI en 3 paquets ; fuzz plus rapide. REPRISE : YS11 (Xyz d'abord).
 - 2026-12-25 : 8 agents cloud (282 cartes) : STBL → DPC5 (STBL, DP10, DT04, STOR, SDDL et promos) ; non créés (règle 16) : TU04, XSPU, DL11, HA03, DEM1, MOV2, STOR SE ; Trishula, Maxx "C", Vanity's Emptiness limités ; objets du Millénium libres ; historique de duel ; `/ygo admin cards` limité au débloqué. REPRISE : première ligne de `ordre_chronologique.md` (JUMP Vol. 9 Issue 4).
 - 2026-12-25 : 8 agents cloud (236 cartes) : YCSW → CT07 vague 2 (DREV, DT02, DT03, 5DS3, SDMA et promos) ; non créés (règle 16) : GLD3, TU03, HA02, DREV SE, LC01, CT07 vague 1, JUMP 8-11. REPRISE : première ligne de `ordre_chronologique.md` (STBL).
 - 2026-12-24 : 8 agents cloud (247 cartes) : J801 → The Shining Darkness (ABPF, TSHD, DT01, SDMM) ; non créés (règle 16) : TWED, JMP Ultimate, TU02, YR01, ABPF SE, YR04 ; Infernity Launcher limité ; duels de bots 4 fois plus rapides. REPRISE : première ligne de `ordre_chronologique.md` (YCSW).
@@ -67,4 +69,3 @@ La liste est dans `mod/src/main/resources/ygocraft/test_decks.json` (commande `/
 - 2026-12-23 : annulation d'Invocation avant les déclencheurs obligatoires ; TDGS (100) + Sneak Peek, CT05 vague 1, CP07, JUMP 6-9 ; banlist relue (TDGS). REPRISE : première ligne de `ordre_chronologique.md` (CT05 Exclusive 2008).
 - 2026-12-23 : Synchros (moteur, interface, bots), 5DS1, DTP1 ; produits spéciaux sans carte nouvelle retirés de la boutique. REPRISE : première ligne de `ordre_chronologique.md` (TDGS Sneak Peek).
 - 2026-12-23 : 10 lots parallèles (JUMP07 → PP02 : TAEV, GLAS, PTDN, LODT) fusionnés, CI verte ; REPRISE : case 26 (Synchros).
-- 2026-12-23 : SD10 → FOTB Special Edition (dont STON et FOTB ; 5 sessions), banlist relue jusqu'à FOTB. REPRISE : première ligne de `ordre_chronologique.md` (JUMP 2007-07-15).
