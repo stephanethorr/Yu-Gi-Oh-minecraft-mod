@@ -1569,5 +1569,9 @@
   "ygocraft.select.banish_from_field": "Choose a card to banish",
   "ygocraft.ui.action.activate.grave_mirror": "Recover ritual",
   "ygocraft.ui.action.activate.grave_rekindle": "Rekindle",
-  "ygocraft.ui.action.activate.harden": "Gain DEF"
+  "ygocraft.ui.action.activate.harden": "Gain DEF",
+  "ygocraft.ui.action.activate.up": "Level +1",
+  "ygocraft.ui.action.activate.down": "Level -1",
+  "ygocraft.ui.action.activate.unleash": "Unleash",
+  "ygocraft.select.direct_attacker": "Choose the monster that can attack directly"
 }

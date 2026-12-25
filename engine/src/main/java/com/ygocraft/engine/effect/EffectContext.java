@@ -266,6 +266,8 @@ public interface EffectContext {
     int cardsDrawnByEffectThisTurn(int player);
     /** Carte dont l'effet (maillon en résolution) a envoyé {@code c} du Terrain à ce Cimetière, sinon null (Malice Doll of Demise). */
     com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c);
+    /** Comme {@link #sentToGraveyardBy}, pour une carte envoyée depuis la main (Pinecono). */
+    com.ygocraft.engine.card.CardData sentFromHandBy(CardInstance c);
     /** Ce monstre a été Invoqué Normalement (Sacrifice compris) ou par Flip ce tour-ci. */
     boolean normalOrFlipSummonedThisTurn(CardInstance c);
     /** Début de la Main Phase 1 : aucune action n'y a encore été faite. */

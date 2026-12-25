@@ -976,6 +976,9 @@ public final class DuelEngine {
 
     private boolean synchroPlacesOk(CardInstance synchro, List<CardInstance> mats) {
         if (mats.stream().anyMatch(c -> marked(noSynchroMaterial, c) || restricted(c, EffectParts.RestrictionKind.CANNOT_BE_SYNCHRO_MATERIAL))) return false;
+        if (synchro.data.monster().race() != com.ygocraft.engine.card.MonsterRace.ZOMBIE && mats.stream().anyMatch(c -> {
+            int[] z = cardCounters.get(c.uid + ":" + ZOMBIE_SYNCHRO_ONLY);
+            return z != null && z[0] == c.incarnation() && z[1] == state.turnNumber(); })) return false;
         long hand = mats.stream().filter(c -> c.zone() == ZoneType.HAND).count();
         CardInstance partner = mats.stream().filter(c -> c.zone() == ZoneType.MONSTER_ZONE && needsHandPartner(c)).findFirst().orElse(null);
         int need = partner != null && hasOwnRule(partner, EffectParts.RestrictionKind.TWO_SYNCHRO_PARTNERS_FROM_HAND) ? 2 : 1;
@@ -1457,7 +1460,8 @@ public final class DuelEngine {
         if (opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SUMMON_OR_SET_MONSTERS)) return true;
         if (special && opponentForbids(player, EffectParts.RestrictionKind.OPPONENT_CANNOT_SPECIAL_SUMMON)) return true;   // Guard Dog
         if (special && floatingRestrictions.stream().anyMatch(f -> f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SPECIAL_SUMMON
-                && (int) f[4] == player && (int) f[0] >= state.turnNumber())) return true;                               // Pot of Duality
+                && (int) f[4] == player && (int) f[0] >= state.turnNumber()
+                && (resolving == null || resolving.source() != f[3]))) return true;          // Pot of Duality ; Parallel World Fusion : sauf son effet
         for (Object[] f : floatingRestrictions)          // « You cannot Summon other monsters this turn » (Stray Lambs) : Poser reste permis
             if (f[1] == EffectParts.RestrictionKind.CONTROLLER_CANNOT_SUMMON && (int) f[4] == player && (int) f[0] >= state.turnNumber()
                     && (resolving == null || resolving.source() != f[3])) return true;     // « other monsters » : pas l'effet de la carte elle-même (Gateway)
@@ -4405,6 +4409,8 @@ public final class DuelEngine {
             leftByEffect.put(c.uid, c.incarnation());
         if (c.zone() == ZoneType.GRAVEYARD && from.isOnField() && resolving != null)          // Malice Doll of Demise
             graveSenders.put(c.uid, new Object[]{c.incarnation(), resolving.source().data});
+        if (c.zone() == ZoneType.GRAVEYARD && from == ZoneType.HAND && resolving != null)     // Pinecono (envoyé par « Acorno »)
+            handSenders.put(c.uid, new Object[]{c.incarnation(), resolving.source().data});
         if (to == ZoneType.MONSTER_ZONE && from != to) arrivedFrom.put(c.uid, new Object[]{from, c.incarnation()});
         if (!zoneBlocks.isEmpty()) refreshBlockedZones();
     }
@@ -4426,6 +4432,7 @@ public final class DuelEngine {
     private final Map<Integer, Integer> leftByEffect = new HashMap<>();   // sorti d'une Zone Monstre par un effet : uid → incarnation
     private final Map<Integer, int[]> monsterBanishers = new HashMap<>(); // uid banni → {incarnation, contrôleur de l'effet de monstre}
     private final Map<Integer, Object[]> graveSenders = new HashMap<>(); // uid → {incarnation, carte dont l'effet l'a envoyée du Terrain au Cimetière}
+    private final Map<Integer, Object[]> handSenders = new HashMap<>();   // idem, envoyée de la main
     private final List<Object[]> endOfTurnReturns = new ArrayList<>(); // {carte, incarnation}
     private final List<Object[]> standbySummons = new ArrayList<>();   // {carte, incarnation, joueur, position, tour}
     private final List<Object[]> zoneBlocks = new ArrayList<>();       // {carte, incarnation, masque de 20 bits : 10 Monstre puis 10 Magie/Piège}
@@ -5743,6 +5750,9 @@ public final class DuelEngine {
      */
     /** Compteur : « il devient de Niveau N » tant qu'il reste face recto sur le Terrain. */
     public static final String LEVEL_FIXED_KEY = "level_fixed";
+
+    /** Pain Painter : « cannot be used as Synchro Material, except for a Zombie Synchro » ce tour (compteur = n° du tour). */
+    public static final String ZOMBIE_SYNCHRO_ONLY = "zombie_synchro_only";
 
     public int effectiveLevel(CardInstance c) {
         if (mirrored(c) != null) return effectiveLevel(mirrored(c));
@@ -7230,6 +7240,10 @@ public final class DuelEngine {
         @Override public boolean drawnByEffect(DuelEvent.CardDrawn e) { return effectDraws.contains(e); }
         @Override public com.ygocraft.engine.card.CardData sentToGraveyardBy(CardInstance c) {
             Object[] v = graveSenders.get(c.uid);
+            return v != null && (int) v[0] == c.incarnation() && c.zone() == ZoneType.GRAVEYARD ? (com.ygocraft.engine.card.CardData) v[1] : null;
+        }
+        @Override public com.ygocraft.engine.card.CardData sentFromHandBy(CardInstance c) {
+            Object[] v = handSenders.get(c.uid);
             return v != null && (int) v[0] == c.incarnation() && c.zone() == ZoneType.GRAVEYARD ? (com.ygocraft.engine.card.CardData) v[1] : null;
         }
         @Override public int cardsDrawnByEffectThisTurn(int player) {

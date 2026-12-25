@@ -1569,5 +1569,9 @@
   "ygocraft.select.banish_from_field": "Choisissez une carte à bannir",
   "ygocraft.ui.action.activate.grave_mirror": "Récup. Rituel",
   "ygocraft.ui.action.activate.grave_rekindle": "Récupérer",
-  "ygocraft.ui.action.activate.harden": "Gagner DÉF"
+  "ygocraft.ui.action.activate.harden": "Gagner DÉF",
+  "ygocraft.ui.action.activate.up": "Niveau +1",
+  "ygocraft.ui.action.activate.down": "Niveau -1",
+  "ygocraft.ui.action.activate.unleash": "Libérer",
+  "ygocraft.select.direct_attacker": "Choisissez le monstre qui peut attaquer directement"
 }

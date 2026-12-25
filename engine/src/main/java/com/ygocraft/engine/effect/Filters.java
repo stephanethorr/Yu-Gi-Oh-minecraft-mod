@@ -85,6 +85,9 @@ public final class Filters {
 
     private static final java.util.regex.Pattern FIELD_NAME = java.util.regex.Pattern.compile("name (?:becomes|is treated as) \"([^\"]+)\" while(?! (?:it is )?in the (?:GY|Graveyard))");
 
+    private static final java.util.regex.Pattern PAINTED_NAME =
+            java.util.regex.Pattern.compile("^While this card is face-up on the field, its name is treated as \"([^\"]+)\"");
+
     private static final java.util.regex.Pattern GRAVE_NAME = java.util.regex.Pattern.compile("name becomes \"([^\"]+)\" while (?:it is )?in the (?:Graveyard|GY)");
 
     /**
@@ -99,6 +102,8 @@ public final class Filters {
         if (c.zone() == ZoneType.SPELL_TRAP_ZONE && c.isFaceUp() && c.data.text().contains("this card's name becomes \"Umi\"")) return "Umi";
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return c.data.name();
         if (c.nameOverride() != null) return c.nameOverride();
+        var painted = PAINTED_NAME.matcher(c.data.text());                    // Pain Painter
+        if (painted.find()) return painted.group(1);
         if (c.isDormantGemini() || !c.data.text().contains("\" while ")) return c.data.name();
         java.util.regex.Matcher m = FIELD_NAME.matcher(c.data.text());
         return m.find() ? m.group(1) : c.data.name();
