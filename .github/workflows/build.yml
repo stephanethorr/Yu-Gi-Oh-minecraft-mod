@@ -13,10 +13,29 @@ permissions:
   contents: write
   actions: write          # ménage des anciens artefacts
 
+# Tests et mod en PARALLÈLE (deux jobs) ; publication seulement si les deux sont verts.
 jobs:
-  build:
+  tests:
     runs-on: ubuntu-latest
     timeout-minutes: 150          # un test qui boucle doit finir par échouer (la limite par défaut est de 6 h)
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.2'
+
+      - name: Tests (moteur + core, sans Minecraft)
+        run: gradle :engine:test :core:test :tools:test --stacktrace
+
+  mod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -45,9 +64,6 @@ jobs:
           n=0
           for id in $ids; do [ "$id" = "$keep" ] || { gh api -X DELETE "repos/$R/actions/artifacts/$id" && n=$((n+1)); }; done
           echo "$n artefact(s) supprimé(s), gardé : ${keep:-aucun}"
-
-      - name: Tests (moteur + core, sans Minecraft)
-        run: gradle :engine:test :core:test :tools:test --stacktrace
 
       - name: Build du mod Fabric
         run: gradle :mod:build --stacktrace
@@ -116,6 +132,25 @@ jobs:
           retention-days: 3
           path: mod/build/libs/*.jar
           if-no-files-found: error
+
+      - name: Jar gardé pour la publication (cache, le quota d'artefacts est souvent plein)
+        uses: actions/cache/save@v4
+        with:
+          path: mod/build/libs
+          key: jar-${{ github.run_id }}-${{ github.run_attempt }}
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [tests, mod]          # rien n'est publié si les tests ou le client échouent
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: mod/build/libs
+          key: jar-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
 
       - name: Dernier build de main (pré-version « dernier-build »)
         # les artefacts expirent et dépendent d'un quota de stockage souvent plein : le .jar de chaque build vert de main
