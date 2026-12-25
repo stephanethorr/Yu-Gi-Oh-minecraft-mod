@@ -2494,14 +2494,14 @@ public final class DuelEngine {
         if (inDuelStamp != state.uidStamp()) {
             inDuelStamp = state.uidStamp();
             inDuel.clear();
-            for (CardInstance c : state.allCards()) inDuel.addAll(scripts.declared(c.data.id()));
+            for (CardInstance c : state.allCards()) inDuel.addAll(c.declared(scripts));
         }
         return inDuel.contains(kind);
     }
 
     /** Tri rapide avant {@link #effectsOf} : faux = aucun effet de cette carte ne peut porter la règle. */
     private boolean mayDeclare(CardInstance c, EffectParts.RestrictionKind kind) {
-        return scripts.declares(c.data.id(), kind) || gainedEffects.containsKey(c.uid);
+        return c.declared(scripts).contains(kind) || !gainedEffects.isEmpty() && gainedEffects.containsKey(c.uid);
     }
 
     private String select(int player, List<Integer> uids) {
@@ -4464,10 +4464,10 @@ public final class DuelEngine {
         if (c.zone() == ZoneType.MONSTER_ZONE && c.isFaceUp() && restricted(c, EffectParts.RestrictionKind.TREATED_AS_PLANT))
             return MonsterRace.PLANT;                             // Ivy Shackles
         if (restricted(c, EffectParts.RestrictionKind.TREATED_AS_REPTILE)) return MonsterRace.REPTILE;   // Reptilianne Rage
-        for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+        if (!typeStamps.isEmpty()) for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             int[] stamp = typeStamps.get(src.uid);
-            if (stamp == null || stamp[0] != src.incarnation() || stamp[1] <= best) continue;
+            if (stamp == null || stamp[0] != src.incarnation() || stamp[1] <= best || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 Ctx sctx = new Ctx(src, src.controller(), List.of());
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.BECOMES_DECLARED_TYPE
@@ -4489,10 +4489,10 @@ public final class DuelEngine {
         com.ygocraft.engine.card.Attribute out = c.data.monster().attribute();
         if (c.zone() != ZoneType.MONSTER_ZONE || !c.isFaceUp()) return out;
         int best = -1;
-        for (CardInstance src : state.allCards()) {
-            if (!src.zone().isOnField() || !src.isFaceUp() || effectsNegated(src)) continue;
+        if (!attributeStamps.isEmpty()) for (CardInstance src : state.allCards()) {
+            if (!src.zone().isOnField() || !src.isFaceUp()) continue;
             int[] stamp = attributeStamps.get(src.uid);
-            if (stamp == null || stamp[0] != src.incarnation() || stamp[1] <= best) continue;
+            if (stamp == null || stamp[0] != src.incarnation() || stamp[1] <= best || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src)) {
                 if (e.restriction() == null || e.restriction().kind() != EffectParts.RestrictionKind.BECOMES_DECLARED_ATTRIBUTE
                         || !e.restriction().affected().test(new Ctx(src, src.controller(), List.of()), c)) continue;
@@ -4652,6 +4652,7 @@ public final class DuelEngine {
 
     /** Zombie World. La règle est cherchée avant « effets annulés ? », qui peut lui-même lire des Types. */
     private boolean zombified() {
+        if (!anyDeclares(EffectParts.RestrictionKind.MONSTERS_BECOME_ZOMBIE)) return false;
         for (CardInstance src : state.allCards())
             if (src != consideredGone && src.zone().isOnField() && src.isFaceUp()
                     && hasOwnRule(src, EffectParts.RestrictionKind.MONSTERS_BECOME_ZOMBIE) && !effectsNegated(src)) return true;
@@ -4674,6 +4675,7 @@ public final class DuelEngine {
     }
 
     private boolean ruleActive(EffectParts.RestrictionKind kind) {
+        if (!anyDeclares(kind)) return false;
         for (CardInstance src : state.allCards()) {
             if (src == consideredGone || !src.zone().isOnField() || !src.isFaceUp() || !mayDeclare(src, kind) || effectsNegated(src)) continue;
             for (EffectDefinition e : effectsOf(src))
@@ -5290,7 +5292,7 @@ public final class DuelEngine {
         if (graveSpellUsable(c)) return scripts.effectsOf(c.data.id()).stream().filter(e -> e.type() == EffectType.CARD_ACTIVATION)
                 .map(EffectDefinition::fromGraveyard).toList();
         if (c.isDisguised() && !c.isTrapMonster()) return List.of();           // un Piège-Monstre garde ses effets
-        List<EffectDefinition> all = List.copyOf(scripts.effectsOf(c.data.id()));
+        List<EffectDefinition> all = List.copyOf(c.scriptEffects(scripts));
         // Gemini endormi : seuls les restes d'un effet déjà appliqué (clés « linger_… ») existent
         if (dormant(c)) return all.stream().filter(e -> e.key().startsWith("linger_")).toList();
         List<long[]> gained = gainedEffects.get(c.uid);                          // Elemental HERO Divine Neos
@@ -5785,6 +5787,11 @@ public final class DuelEngine {
         return false;
     }
 
+    private static boolean hasAura(List<EffectDefinition> effects) {
+        for (EffectDefinition e : effects) if (e.aura() != null || e.scalingAura() != null) return true;
+        return false;
+    }
+
     private int auraBonus(CardInstance target, boolean atk, Set<List<Integer>> except) {
         int sum = 0;
         for (CardInstance src : state.allCards()) {
@@ -5792,8 +5799,7 @@ public final class DuelEngine {
                     && !(src.zone() == ZoneType.GRAVEYARD && hasOwnRule(src, EffectParts.RestrictionKind.AURA_FROM_GRAVEYARD))
                     || !except.isEmpty() && except.contains(List.of(src.uid, src.incarnation()))) continue;
             List<EffectDefinition> effects = effectsOf(src);
-            if (effects.stream().allMatch(e -> e.aura() == null && e.scalingAura() == null)
-                    || effectsNegated(src)) continue;             // ex. Magie de Terrain sous Imperial Order
+            if (!hasAura(effects) || effectsNegated(src)) continue;             // ex. Magie de Terrain sous Imperial Order
             int part = 0;
             for (EffectDefinition e : effects) {
                 Ctx actx = new Ctx(src, src.controller(), List.of());

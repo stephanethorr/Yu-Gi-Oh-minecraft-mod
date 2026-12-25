@@ -139,6 +139,12 @@ final class RealDuel {
         return c;
     }
 
+    CardInstance banished(String name, int p) {
+        CardInstance c = hand(name, p);
+        e.state().moveCard(c, ZoneType.BANISHED, p, -1);
+        return c;
+    }
+
     /** Monstre face recto en Attaque, posé lors d'un tour précédent. */
     CardInstance monster(String name, int p) { return monster(name, p, BattlePosition.FACE_UP_ATTACK); }
 
@@ -324,6 +330,11 @@ final class RealDuel {
     /** Active, passe les fenêtres, puis répond à chaque question avec celles des {@code picks} qui sont candidates. */
     void activateAndPick(int p, CardInstance c, CardInstance... picks) {
         activate(p, c);
+        passThenPick(picks);
+    }
+
+    /** Après une activation (avec cibles ou clé) : passe les fenêtres, puis répond aux questions avec {@code picks}. */
+    void passThenPick(CardInstance... picks) {
         passAll();
         List<Integer> wanted = new ArrayList<>(java.util.Arrays.stream(picks).map(x -> x.uid).toList());
         for (int i = 0; i < 10 && e.pendingDecision() instanceof PendingDecision.SelectCards q; i++) {
@@ -344,6 +355,26 @@ final class RealDuel {
             else return;
         }
         fail("fenêtres de réponse sans fin");
+    }
+
+    /** Invocation Synchro en Attaque ; refusée : le message dit les Niveaux, Tuners et zones des matériels. */
+    void synchro(int p, CardInstance synchro, CardInstance... mats) {
+        var r = submit(p, SynchroTest.summonOf(synchro, mats));
+        assertTrue(r.accepted(), () -> "Synchro refusée (" + r.errorKey() + ") : " + whySynchro(synchro, mats));
+        ok(p, new Action.Select(List.of(0)));
+    }
+
+    String whySynchro(CardInstance synchro, CardInstance... mats) {
+        var out = new StringBuilder(synchro.data.name() + " (Niveau " + e.effectiveLevel(synchro) + ", " + synchro.zone() + ") « "
+                + synchro.data.text().lines().findFirst().orElse("") + " » ; décision : " + e.pendingDecision());
+        int sum = 0;
+        for (CardInstance m : mats) {
+            int level = e.effectiveLevel(m);
+            sum += level;
+            out.append("\n  ").append(m).append(" Niveau ").append(level).append(m.data.monster().isTuner() ? " Tuner " : " non-Tuner ")
+                    .append(m.zone()).append(m.isFaceUp() ? "" : " face verso").append(" contrôlé par ").append(m.controller());
+        }
+        return out.append("\n  somme des Niveaux ").append(sum).toString();
     }
 
     // ------------------------------------------------------------------ lecture

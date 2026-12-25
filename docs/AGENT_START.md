@@ -154,9 +154,10 @@ Lis `CLAUDE.md` en entier (court).
 
 - Synchro : `d.e.synchroOptions(joueur)` (bots, fuzz) ; test = `SynchroTest.synchro(d, extra(d, nom), matériels…)` ; Niveau modifié = `LEVEL_PLUS_ONE` / `LEVEL_MINUS_ONE` ; « Set this card again » = `ctx.setAgain`.
 
-- Aides RealDuel : `endTurn()`, `activateAndPick(joueur, carte, choix…)`, `assertNeverOffered(joueur, carte)` ; `onField` (nom), `untilOffered`, `toTrigger`.
+- Aides RealDuel : `endTurn()`, `activateAndPick(joueur, carte, choix…)`, `assertNeverOffered(joueur, carte)`, `banished(nom, joueur)`, `passThenPick(choix…)` (après `activate` avec cibles ou clé), `synchro(joueur, synchro, matériels…)` (dit POURQUOI c'est refusé) ; `onField` (nom), `untilOffered`, `toTrigger`.
 - Un nouveau balayage de `state.allCards()` pour une règle commence par `if (!anyDeclares(kind)) return false;` (genres portés par les cartes du duel ; un `disguise` remet `inDuelStamp = -1`). Il a divisé la suite par deux.
 - Règle continue demandée à chaque carte : passer par `CardScriptRegistry.declares(id, kind)` (mémorisé) AVANT `effectsOf` ; ne jamais balayer les effets de tout le Terrain dans une méthode appelée par `effectsOf` (les fuzz perdaient 75 % de leur temps).
+- Moteur, chemin chaud : genres de règles et effets d'une carte = `c.declared(scripts)` / `c.scriptEffects(scripts)` (gardés sur la carte) ; avant un balayage, `anyDeclares(kind)` ; tester le gratuit (tampon, zone) avant `effectsNegated`.
 - Lenteur d'un test : `java -XX:StartFlightRecording=filename=f.jfr,settings=profile …` puis `jfr print --events jdk.ExecutionSample f.jfr` ; la CI affiche `LENT <s> <classe>` au-delà de 60 s.
 - Travail à plusieurs : un bug ancien trouvé par le fuzz est corrigé par PLUSIEURS agents à la fois (Lifeforce Harmonizer, 5 fois) : après `keep-both.py`, chercher les lignes doublées. Faire `git fetch` des branches juste avant de fusionner (une branche poussée après le fetch manque sans erreur).
 - Audit des textes : une aide `static` écrite sur UNE ligne fait lire à l'audit la méthode suivante ; une aide au nom banal (`monsters`, `named`) peut casser la relecture d'une carte d'une autre extension.
